@@ -2,6 +2,35 @@
   display: grid;
   gap: 1rem;
 }
+/* The opt-in lesson uses contextual terms in Hint; leave other lessons' word
+   help and the shared vocabulary panel unchanged. */
+body:has(.hb-teaching[data-common-support]) .vocabulary-toolbar,
+body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: none; }
+.hb-teaching[data-common-support] .hb-route-current {
+  margin: 0;
+  border-block-end: 1px solid var(--line, #a4a8af);
+  padding-block: .5rem;
+  font-weight: 700;
+}
+.hb-teaching[data-common-support] .hb-route-current span {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: .4em;
+}
+.hb-teaching[data-common-support] .hb-hints:not([hidden]) {
+  margin-block: 1rem;
+  padding: .75rem 1rem .75rem 2.2rem;
+  border-inline-start: 4px solid var(--line, #a4a8af);
+  background: var(--grey-soft, #f5f5f2);
+  border-radius: 0 .55rem .55rem 0;
+}
+.hb-teaching[data-common-support] .hb-targeted-teaching { margin-block: 1rem; }
+.hb-teaching[data-common-support] .hb-storage { margin: 0; font-size: .875rem; }
+.hb-teaching[data-common-support] .hb-pilot-scroll-cue {
+  margin: .5rem 0 0;
+  color: var(--muted, #52616c);
+  font-size: .875rem;
+}
 .hb-teaching [hidden] {
   display: none !important;
 }

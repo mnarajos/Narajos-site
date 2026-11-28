@@ -17,13 +17,17 @@
 .article-disclosure > summary { cursor: pointer; min-height: 44px; padding-block: 1rem; font-size: 1.12rem; font-weight: 650; line-height: 1.5; }
 .article-disclosure > summary:focus-visible { outline: 3px solid var(--narajos-focus-ring, var(--accent)); outline-offset: 3px; border-radius: 4px; }
 .disclosure-content { padding: .25rem 0 1.5rem; }
+.principle-section { margin-block: 2rem; scroll-margin-top: 1rem; }
+.principle-section h3, .disclosure-content h3 { font-size: 1.25rem; line-height: 1.35; margin-block: 2rem .8rem; }
+.diagnostic-scenario { padding-block: .4rem 1rem; }
+.diagnostic-scenario h4 { font-size: 1.05rem; line-height: 1.5; margin-block: .6rem .8rem; }
+.diagnostic-scenario p:last-child { margin-bottom: 0; }
 .further-reading > p { margin-bottom: 1.5rem; }
 .article-figure { margin: 2.3rem 0 2.6rem; }
 .article-figure picture, .article-figure img { display: block; width: 100%; height: auto; }
 .article-figure img { background: #fff; }
 .article-figure figcaption { color: var(--muted); font-size: .9rem; line-height: 1.65; margin-top: .7rem; }
 .article-figure figcaption strong { color: var(--ink); }
-.print-diagram-parts { display: none; }
 .diagnostic-scenario:last-child { border-block-end: 1px solid var(--line); }
 .diagnostic-scenario > div { padding: .2rem 0 1rem 1.35rem; }
 .diagnostic-scenario > div p:last-child { margin-bottom: 0; }
@@ -44,12 +48,7 @@
  .teaching-article .article-body { max-width: none; padding: 0; }
  .article-figure { break-inside: avoid; }
  .article-figure img { max-height: 21cm; width: auto; max-width: 100%; margin-inline: auto; }
- /* Print the tall figure in two parts, cut in whitespace between nodes. */
- .principal-figure { break-inside: auto; }
- .principal-figure > picture { display: none; }
- .print-diagram-parts { display: block; }
- .print-diagram-sheet { break-inside: avoid; }
- .print-diagram-label { position: relative; z-index: 1; background: #fff; font-size: 10pt; margin: .2rem 0; }
- .print-diagram-part { display: block; width: min(100%, 6.2in); height: auto; margin-inline: auto; }
+ /* The compact comparison now fits on one page at a readable scale. */
+ .principal-figure img { max-height: 20.5cm; max-width: 6.2in; }
  .diagnostic-scenario { break-inside: avoid; }
 }

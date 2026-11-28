@@ -202,12 +202,13 @@ window.KeystoneHumanLessons = {
         "8 mm = 8,000 µm. The image is 8,000 ÷ 2 = 4,000 times its actual size.")
     },
     "f170/1.1.4": {
+      commonSupportPilot: true,
       further: [["catchup/f170/1.1.4.surface", "Interpret a membrane and investigate its components"]],
       goal: "Use gradients and the membrane to explain the direction of net transport.",
       activate: ["What is a concentration gradient?", "A difference in concentration between two places. Name the substance before comparing its concentrations."],
       explain: [
-        "Particles move randomly. In diffusion, more particles move down the concentration gradient than move the other way, giving net movement. Some solutes diffuse through membrane proteins.",
-        "Osmosis is net movement of water through a partially permeable membrane from higher to lower water potential. Active transport uses energy and membrane proteins to move a substance against its gradient."
+        "Particles move randomly. For an uncharged substance, more particles diffuse down the concentration gradient than move the other way, giving net movement. An ion's electrochemical gradient combines the effects of concentration and electrical potential. Some solutes diffuse through membrane proteins.",
+        "Osmosis is net movement of water through a partially permeable membrane from higher to lower water potential. Active transport uses energy and membrane proteins to move a substance against its gradient; for an ion this is its electrochemical gradient."
       ],
       compare: {
         caption: "Read a membrane example by comparing both sides",
@@ -215,7 +216,7 @@ window.KeystoneHumanLessons = {
         rows: [
           ["Oxygen", "Higher to lower oxygen concentration", "Directly through the lipid bilayer"],
           ["Water", "Higher to lower water potential", "Partially permeable membrane, often via water channels"],
-          ["Ion in active uptake", "Lower to higher ion concentration", "A transporter and an energy source"]
+          ["Ion in active uptake", "Against its electrochemical gradient", "A transporter and an energy source"]
         ]
       },
       modelTitle: "Decide which way particles move overall",
@@ -225,15 +226,19 @@ window.KeystoneHumanLessons = {
         "Oxygen can pass through the lipid bilayer. Individual oxygen molecules cross in both directions.",
         "More cross in than out. The net movement is into the cell down the oxygen concentration gradient."
       ],
-      guided: choice("A cell takes up a mineral ion even though its concentration is already higher inside. Which explanation fits?", 2,
-        [["Ions diffuse from low to high concentration.", "Diffusion gives net movement down the gradient."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
-        "Compare the ion concentration first. Uptake from the lower concentration requires an energy-coupled mechanism.", ["Name the particle and compare the two concentrations.", "Which process can move that particle uphill?"]),
-      apply: written("A cell is placed in a solution of lower water potential than its cytoplasm. Explain its change in volume.",
+      guided: choice("An animal cell takes up a mineral ion even though its concentration is already higher inside. The ion's electrochemical gradient opposes uptake. Which explanation fits?", 2,
+        [["Ions diffuse into the cell down their electrochemical gradient.", "The stated electrochemical gradient opposes uptake."], ["Water enters by osmosis and brings the ion through the bilayer.", "Osmosis describes water movement. Ions usually require membrane proteins."], ["A membrane transporter uses energy to move the ion against its gradient.", ""]],
+        "The ion's electrochemical gradient opposes uptake, so moving it into the cell requires an energy-coupled mechanism.", ["Compare the ion concentrations and check what the electrochemical gradient tells you about uptake.", "Which process can move that particle uphill?"],
+        {supportTeaching: "An electrochemical gradient combines the effects of concentration and electrical potential on an ion. Facilitated diffusion through a protein moves an ion down that gradient; active transport can use energy to move it against the gradient."}),
+      apply: {...written("An animal cell is placed in a solution of lower water potential than its cytoplasm. Explain its change in volume.",
         ["The membrane is partially permeable.", "There is net movement of water out, down its water potential gradient.", "Loss of water reduces cell volume."],
         "Water moves in both directions, with net movement out into the lower-water-potential solution. The cell loses water and shrinks.", ["Track water and compare water potential."]),
+        supportTeaching: "Osmosis is the net movement of water through a partially permeable membrane from higher to lower water potential. Water can cross the membrane in both directions at the same time."
+      },
       followup: choice("A membrane channel opens when the concentration of a permeant, uncharged solute is equal on both sides. What happens?", 1,
         [["All crossings stop.", "Individual particles still move randomly."], ["Crossings occur in both directions with no net movement.", ""], ["The channel automatically pumps solute inward.", "Opening a channel does not supply energy to pump solute."]],
-        "At equal concentrations, the rates of crossing balance.")
+        "At equal concentrations, the rates of crossing balance.", ["Consider whether particles stop moving when the concentrations match."],
+        {supportTeaching: "Particles keep moving randomly. Net movement depends on comparing the rates of crossing in the two directions."})
     },
     "f170/2.1.2": {
       revision: 1,

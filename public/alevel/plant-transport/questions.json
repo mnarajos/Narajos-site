@@ -6,8 +6,8 @@
   "schema_note": "Question content used by the plant transport activity and adapted to the existing shared learning interface.",
   "alignment": {
     "standard": "docs/learning-and-ui-standards.md",
-    "reviewed_main": "9f2116645ed0c390122522ae25e3ba9650bcb4aa",
-    "course_plan": "The proposed A-level learning structure in open PR #120 was reviewed alongside the merged shared standards.",
+    "reviewed_main": "8a6e2ef426dd67117344e51592b729f12542aaa1",
+    "course_plan": "docs/alevel-learning-structure-plan.md",
     "reuse_candidates": [
       "public/alevel/learning-pilot.js",
       "public/alevel/chromatography-pilot.js",

@@ -4,6 +4,10 @@
 
   const storageKey = "narajos-human-catchup-v1";
   const main = document.getElementById("main");
+  // Only unsaved opt-in records live here. Successfully saved records continue
+  // to come from localStorage, so a course reset cannot revive a stale copy.
+  const volatileRecords = Object.create(null);
+  const unreadableRecords = new Set();
 
   function escape(value) {
     return String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -19,14 +23,33 @@
     }
   }
 
-  function save(key, value) {
+  function readStrict() {
+    const all = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    if (!all || typeof all !== "object" || Array.isArray(all)) throw new Error("Invalid saved progress");
+    return all;
+  }
+
+  function save(key, value, strictRead = false) {
     try {
-      const all = load();
+      // Never replace the course record with an empty object when a read or
+      // parse fails on the opt-in lesson. Existing lessons retain their logic.
+      const all = strictRead ? readStrict() : load();
       all[key] = value;
       localStorage.setItem(storageKey, JSON.stringify(all));
+      return true;
     } catch (_) {
       // The current page still works if local storage is unavailable.
+      return false;
     }
+  }
+
+  function canStore() {
+    const probe = storageKey + ".probe." + Math.random().toString(36).slice(2);
+    try {
+      readStrict();
+      localStorage.setItem(probe, "1"); localStorage.removeItem(probe); return true;
+    }
+    catch (_) { return false; }
   }
 
   function savedStages() {
@@ -128,7 +151,7 @@
       (detail ? '<small>' + escape(detail) + '</small>' : '') + '</summary>';
   }
 
-  function task(stage, title, question, sequence, booklet, extra) {
+  function task(stage, title, question, sequence, booklet, extra, commonSupport) {
     if (!question) return "";
     const id = "hb-" + stage;
     const choice = Array.isArray(question.options);
@@ -139,26 +162,33 @@
     const tag = booklet ? "section" : "details";
     const help = (question.hints?.length ? '<button type="button" class="button secondary" data-hb-action="hint">' + icon("bulb") + '<span>Get a hint</span></button>' : '') +
       '<button type="button" class="button quiet" data-hb-action="explain">Show explanation</button>';
+    const commonHelp = '<button type="button" class="button secondary" data-hb-action="hint"><span>Hint</span></button>' +
+      '<button type="button" class="button quiet" data-hb-action="explain" hidden>Help (shows answer explanation)</button>';
+    const teaching = commonSupport ? '<details class="hb-targeted-teaching"><summary data-hb-reteach>Revisit teaching</summary><p>' +
+      escape(question.supportTeaching || "") + '</p><button type="button" class="button quiet" data-hb-return-question>Return to question</button></details>' : '';
     return '<' + tag + ' class="paper panel hb-teach-stage" data-hb-stage="' + stage + '"' + (booklet ? ' hidden' : '') + '>' +
-      stageSummary(stage === "guided" ? "steps" : choice ? "target" : "pen", title, null, booklet) + (extra || '') + '<form novalidate><fieldset><legend id="' + id + '-prompt">' + escape(question.prompt) +
+      stageSummary(stage === "guided" ? "steps" : choice ? "target" : "pen", title, null, booklet) +
+      (commonSupport ? openStageButton(stage === "guided" ? "model" : stage === "independent" ? "guided" : "independent", "Back", "quiet") : '') + (extra || '') + '<form novalidate><fieldset><legend id="' + id + '-prompt">' + escape(question.prompt) +
       '</legend>' + illustration(question.illustration) + figure(question.photo) + (question.photos || []).map((photo, index) => figure(photo, index + 1)).join("") + table(question.table) + paragraphs(question.starter ? [question.starter] : []) +
-      inputs + '</fieldset><ol class="hb-hints" hidden></ol><div class="actions hb-controls">' +
+      inputs + '</fieldset>' + (commonSupport ? '' : '<ol class="hb-hints" hidden></ol>') + '<div class="actions hb-controls">' +
       '<button type="submit" class="button primary">' + (!choice && sequence ? icon("pen") : "") +
-      (choice ? "Check" : "Compare my explanation") + '</button>' +
-      (booklet ? '</div><details class="hb-help"><summary>Need help?</summary><div class="actions">' + help +
+      (choice ? "Check" : commonSupport ? "Review answer" : "Compare my explanation") + '</button>' +
+      (commonSupport ? commonHelp + '</div><ol class="hb-hints" hidden></ol><p class="sr-only" role="status" aria-live="polite" data-hb-help-status></p>' + teaching :
+       booklet ? '</div><details class="hb-help"><summary>Need help?</summary><div class="actions">' + help +
         (stage === "independent" ? openStageButton("guided", "Try with support", "quiet") : '') +
         openStageButton("model", "Revisit worked example", "quiet") + '</div></details>' : help) +
-      (booklet ? '' : '</div>') + '<div class="hb-feedback" role="status" aria-atomic="true" tabindex="-1"></div>' +
-      '<div data-hb-review hidden></div><div class="actions hb-stage-next" hidden></div></form></' + tag + '>' +
-      (booklet && stage === "guided" ? '<div class="hb-skip" data-hb-guided-skip hidden>' + openStageButton("independent", "Skip to independent practice", "quiet") + '</div>' : '');
+      (!commonSupport && !booklet ? '</div>' : '') + '<div class="hb-feedback" role="status" aria-atomic="true" tabindex="-1"></div>' +
+      '<div data-hb-review hidden></div>' + (commonSupport ? '<button type="button" class="button quiet" data-hb-retry hidden>Try again</button>' : '') + '<div class="actions hb-stage-next" hidden></div></form></' + tag + '>' +
+      (booklet && stage === "guided" && !commonSupport ? '<div class="hb-skip" data-hb-guided-skip hidden>' + openStageButton("independent", "Skip to independent practice", "quiet") + '</div>' : '');
   }
 
   function openStageButton(stage, label, style) {
     return '<button type="button" data-hb-open="' + stage + '" class="button ' + style + '">' +
-      (stage === "model" ? icon("eye") : "") + label + '</button>';
+      (stage === "model" && label !== "Back" ? icon("eye") : "") + label + '</button>';
   }
 
   function render(lesson, context) {
+    const commonSupport = Boolean(lesson.commonSupportPilot && context.booklet);
     const prior = lesson.prior ?
       '<a href="#catchup/' + escape(lesson.prior[0]) + '">' + escape(lesson.prior[1]) + '</a>' : "";
     const activate = lesson.activate
@@ -184,12 +214,12 @@
       (evidenceModel ? '<button type="button" class="button quiet hb-model-back" hidden>Previous step</button>' : '') +
       (lesson.revision || context.booklet ? '<div class="actions" data-hb-after-model' + (lesson.model.length > 1 ? ' hidden' : '') + '>' +
         openStageButton("guided", "Try with support", "primary") + '</div>' : '') +
-      (context.booklet ? '<div class="hb-skip">' + openStageButton("independent", "Skip to independent practice", "quiet") + '</div></section>' : '</details>') : "";
-    return '<div class="hb-teaching' + (lesson.revision ? ' hb-teaching-sequence' : '') + (context.booklet ? ' hb-teaching-booklet' : '') + '"><p class="lead hb-objective">' + escape(lesson.goal) + '</p>' + activate +
-      explanation + model + (context.booklet ? '' : context.method) + task("guided", "With support", lesson.guided, false, context.booklet) +
+      (context.booklet ? (commonSupport ? '<div class="actions"><button type="button" class="button quiet" data-hb-return-stage hidden>Return to question</button>' + openStageButton("independent", "Go to your turn", "quiet") + '</div></section>' : '<div class="hb-skip">' + openStageButton("independent", "Skip to independent practice", "quiet") + '</div></section>') : '</details>') : "";
+    return '<div class="hb-teaching' + (lesson.revision ? ' hb-teaching-sequence' : '') + (context.booklet ? ' hb-teaching-booklet' : '') + '"' + (commonSupport ? ' data-common-support' : '') + '>' + (commonSupport ? '<p class="hb-route-current"><span aria-current="page">Learn</span></p><p class="hb-storage" role="status"></p>' : '') + '<p class="lead hb-objective">' + escape(lesson.goal) + '</p>' + activate +
+      explanation + model + (context.booklet ? '' : context.method) + task("guided", "With support", lesson.guided, false, context.booklet, "", commonSupport) +
       (context.booklet ? '' : writingExample(lesson.writing)) +
-      task("independent", "Your turn", lesson.apply, lesson.revision, context.booklet, context.booklet ? writingExample(lesson.writing) : '') +
-      '<div data-hb-followup hidden>' + task("followup", "Try a fresh check", lesson.followup, false, context.booklet) + '</div>' +
+      task("independent", "Your turn", lesson.apply, lesson.revision, context.booklet, context.booklet ? writingExample(lesson.writing) : '', commonSupport) +
+      '<div data-hb-followup hidden>' + task("followup", "Try a fresh check", lesson.followup, false, context.booklet, "", commonSupport) + '</div>' +
       (context.booklet ? context.method : '') + context.related + '</div>';
   }
 
@@ -198,7 +228,7 @@
     selfReview: "Compare your reasoning with each point."
   };
 
-  function reviewFields(stage, question, state, evidenceVisible) {
+  function reviewFields(stage, question, state, evidenceVisible, commonSupport) {
     const complete = state.outcome === "selfReview";
     const checks = question.points.map((point, index) => {
       const id = "hb-" + stage + "-criterion-" + index;
@@ -212,11 +242,11 @@
       (evidenceVisible ? "" : paragraphs([question.prompt])) + '<div class="hb-review-answers">' +
       '<section><h4>Your answer</h4><p>' + escape(state.original) + '</p></section>' +
       '<section><h4>Model explanation</h4><p>' + escape(question.explanation) + '</p></section></div>' +
-      '<p>Compare the reasoning against each criterion.</p><ul>' + checks + '</ul>' +
+      '<p>Compare the reasoning against each criterion.' + (commonSupport ? ' The site has not marked your writing.' : '') + '</p><ul>' + checks + '</ul>' +
       '<label for="hb-' + stage + '-revision">Improve your answer (optional)</label>' +
       '<textarea id="hb-' + stage + '-revision" data-hb-revision rows="4" maxlength="3000"' +
       (complete ? ' readonly' : '') + '>' + escape(state.revised ?? state.original) + '</textarea>' +
-      (complete ? '<p>Your self-review is saved.</p>' : '<div class="actions"><button type="button" class="button primary" data-hb-action="finish-review">' + icon("check") + 'Finish review</button></div>');
+      (complete ? (commonSupport ? '<p>Review complete.</p>' : '<p>Your self-review is saved.</p>') : '<div class="actions"><button type="button" class="button primary" data-hb-action="finish-review">' + icon("check") + 'Finish review</button></div>');
   }
 
   function mount(key, lesson, reviewStep, resumeStage) {
@@ -224,16 +254,58 @@
     if (!root) return;
     // Keep responses to earlier task versions separate from the new questions.
     key += lesson.revision ? "/" + lesson.revision : "";
-    const record = load()[key] || {};
     const booklet = root.classList.contains("hb-teaching-booklet");
+    const commonSupport = root.hasAttribute("data-common-support");
+    if (commonSupport) root.querySelectorAll(".kc-visual-art:not(.kc-visual-art-compact)").forEach((art, index) => {
+      const cue = document.createElement("p");
+      cue.className = "hb-pilot-scroll-cue";
+      cue.id = "hb-pilot-diagram-cue-" + index;
+      cue.textContent = "Scroll sideways to see the full diagram.";
+      cue.hidden = true;
+      art.insertAdjacentElement("afterend", cue);
+      let observer;
+      const update = () => {
+        if (!art.isConnected) { observer?.disconnect(); return; }
+        const visible = window.innerWidth < 540 && art.scrollWidth > art.clientWidth + 1;
+        cue.hidden = !visible;
+        if (visible) art.setAttribute("aria-describedby", cue.id);
+        else art.removeAttribute("aria-describedby");
+      };
+      if (typeof ResizeObserver !== "undefined") { observer = new ResizeObserver(update); observer.observe(art); }
+      update();
+    });
+    const hasUnsavedRecord = commonSupport && Boolean(volatileRecords[key]);
+    let savedRecords;
+    try { savedRecords = commonSupport ? readStrict() : load(); }
+    catch (_) { savedRecords = {}; if (!hasUnsavedRecord) unreadableRecords.add(key); }
+    const record = (commonSupport && volatileRecords[key]) || savedRecords[key] || {};
+    const storage = root.querySelector(".hb-storage");
+    let storageAvailable = !commonSupport || (!hasUnsavedRecord && !unreadableRecords.has(key) && canStore());
+    if (storage) storage.textContent = storageAvailable ? "Responses are saved in this browser on this device." : hasUnsavedRecord ? "Your response could not be saved. Avoid reloading or closing this page to retain it." : "Saving is unavailable. Avoid reloading or closing this page to retain your responses.";
+    function persistRecord() {
+      // If the lesson could not be read at first, it may contain unseen prior
+      // work. Never overwrite it during this page session, even if reads recover.
+      const saved = !(commonSupport && unreadableRecords.has(key)) && save(key, record, commonSupport);
+      if (!commonSupport) return;
+      if (saved) {
+        delete volatileRecords[key];
+        storageAvailable = true;
+        if (storage.textContent !== "Responses are saved in this browser on this device.") storage.textContent = "Responses are saved in this browser on this device.";
+      } else {
+        volatileRecords[key] = record;
+        storageAvailable = false;
+        if (storage.textContent !== "Your response could not be saved. Avoid reloading or closing this page to retain it.") storage.textContent = "Your response could not be saved. Avoid reloading or closing this page to retain it.";
+      }
+    }
+    const helpTimers = new Map();
     let resetModel = () => {};
     const questions = { guided: lesson.guided, independent: lesson.apply, followup: lesson.followup };
     const recommended = root.querySelector("[data-hb-resume], [data-hb-build], [data-hb-practice]");
 
     function updateFollowup() {
       const state = record.independent;
-      root.querySelector("[data-hb-followup]").hidden = !lesson.followup ||
-        !state || !(state.wrong || state.hint || state.vocabularyHelp || state.revealed || state.outcome === "selfReview");
+      root.querySelector("[data-hb-followup]").hidden = !lesson.followup || (!commonSupport &&
+        (!state || !(state.wrong || state.hint || state.vocabularyHelp || state.revealed || state.outcome === "selfReview")));
     }
 
     function nextAction(section, state) {
@@ -241,16 +313,17 @@
       const stage = section.dataset.hbStage;
       const actions = section.querySelector(".hb-stage-next");
       const completed = state.accepted || state.outcome === "selfReview";
+      const canContinue = completed || (commonSupport && state.revealed);
       const controls = section.querySelector(".hb-controls");
       if (completed) controls.hidden = true;
       const skip = root.querySelector("[data-hb-guided-skip]");
       if (skip && stage === "guided" && completed) skip.hidden = true;
       actions.innerHTML = "";
-      if (completed && stage === "guided") {
-        actions.innerHTML = openStageButton("independent", "Apply it independently", "primary");
-      } else if (completed && stage === "independent" && !root.querySelector("[data-hb-followup]").hidden) {
-        actions.innerHTML = openStageButton("followup", record.followup?.accepted ? "Review fresh check" : "Try a fresh check", "primary");
-      } else if (completed && recommended) {
+      if (canContinue && stage === "guided") {
+        actions.innerHTML = openStageButton("independent", commonSupport ? "Continue: Your turn" : "Apply it independently", "primary");
+      } else if (canContinue && stage === "independent" && !root.querySelector("[data-hb-followup]").hidden) {
+        actions.innerHTML = openStageButton("followup", commonSupport ? "Continue: Try a fresh check" : record.followup?.accepted ? "Review fresh check" : "Try a fresh check", "primary");
+      } else if (canContinue && recommended) {
         const next = document.createElement("a");
         next.className = "button primary";
         next.href = recommended.href;
@@ -261,6 +334,11 @@
       }
       if (completed && booklet) actions.insertAdjacentHTML("beforeend", openStageButton("model", "Review worked example", "quiet"));
       actions.hidden = !actions.hasChildNodes();
+      if (commonSupport && !controls.hidden) {
+        const submit = controls.querySelector('[type="submit"]');
+        submit.classList.toggle("primary", !canContinue);
+        submit.classList.toggle("secondary", canContinue);
+      }
     }
 
     function showState(section, state, question, animate = false) {
@@ -270,12 +348,12 @@
       const comparing = state.original !== undefined;
       const wordHelp = question.wordHelp || {};
       window.SiteVocabulary?.setAssessment(section, state.accepted || state.outcome || comparing ? { completed: true } : {
-        incidental: wordHelp.incidental,
+        incidental: commonSupport && section.dataset.hbStage === "guided" && state.hint ? ["aaq-concentration"] : wordHelp.incidental,
         targets: wordHelp.targets,
         reveal() {
           if (!section.isConnected || state.accepted || state.outcome || state.original !== undefined) return false;
           state.vocabularyHelp = true;
-          save(key, record);
+          persistRecord();
           return true;
         }
       });
@@ -284,19 +362,57 @@
       const count = state.hint || 0;
       hintList.hidden = !count;
       hintList.innerHTML = count ? question.hints.slice(0, count).map(hint => '<li>' + escape(hint) + '</li>').join("") : "";
+      if (commonSupport && count && section.dataset.hbStage === "guided") {
+        const li = hintList.querySelector("li"), clue = question.hints[0], word = "concentrations", at = clue.indexOf(word);
+        if (li && at >= 0 && window.SiteVocabulary) {
+          li.textContent = "";
+          window.SiteVocabulary.append(li, [clue.slice(0, at), {term: "aaq-concentration", label: word}, clue.slice(at + word.length)]);
+        }
+      }
       const hint = section.querySelector('[data-hb-action="hint"]');
       if (hint) {
-        hint.setAttribute("aria-disabled", String(count >= question.hints.length));
-        hint.querySelector("span").textContent = count >= question.hints.length ? "All hints shown" : count ? "Another hint" : "Get a hint";
+        hint.setAttribute("aria-disabled", String(commonSupport ? count > 0 : count >= question.hints.length));
+        if (commonSupport) hint.disabled = count > 0;
+        hint.querySelector("span").textContent = commonSupport ? count ? "Hint shown" : "Hint" : count >= question.hints.length ? "All hints shown" : count ? "Another hint" : "Get a hint";
+      }
+      if (commonSupport) {
+        const helpButton = section.querySelector('[data-hb-action="explain"]');
+        const remaining = typeof state.hintOpenedAt === "number" ? Math.max(0, Math.min(10000, 10000 - (Date.now() - state.hintOpenedAt))) : 0;
+        helpButton.hidden = !count || remaining > 0 || Boolean(state.revealed) || Boolean(state.accepted) || comparing;
+        const timer = helpTimers.get(section);
+        if (timer) { window.clearTimeout(timer); helpTimers.delete(section); }
+        if (count && remaining > 0 && !state.revealed && !state.accepted && !comparing) {
+          helpTimers.set(section, window.setTimeout(() => {
+            helpTimers.delete(section);
+            if (!section.isConnected) return;
+            // Do not rebuild the hint: it may contain the focused glossary
+            // trigger for an open definition panel.
+            if (state.hint && !state.revealed && !state.accepted && state.original === undefined) {
+              helpButton.hidden = false;
+              section.querySelector("[data-hb-help-status]").textContent = "Help is available.";
+            }
+          }, remaining));
+        }
+        section.querySelector("[data-hb-reteach]").textContent = state.revealed || state.wrong ? "Reteach" : "Revisit teaching";
+        section.querySelector("[data-hb-retry]").hidden = !(state.accepted || state.outcome === "selfReview");
+        window.SiteVocabulary?.update();
       }
       let html = "";
       const submitted = state.outcome && state.outcome !== "explained" && !question.points;
+      if (commonSupport && !comparing) {
+        section.querySelector("fieldset").hidden = false;
+        const text = section.querySelector("fieldset textarea");
+        if (text) text.hidden = false;
+        section.querySelectorAll('input[type="radio"]').forEach(input => { input.disabled = Boolean(submitted); });
+        section.querySelector('button[type="submit"]').disabled = Boolean(submitted);
+        section.querySelector(".hb-controls").hidden = false;
+      }
       if (submitted) {
         section.querySelectorAll('input[type="radio"]').forEach(input => { input.disabled = true; });
         section.querySelector('button[type="submit"]').disabled = true;
       }
       if (state.note) html = '<p>' + escape(state.note) + '</p>';
-      if (state.outcome === "selfReview" && comparing) html = '<p>Self-review saved.</p>';
+      if (state.outcome === "selfReview" && comparing && !commonSupport) html = '<p>Self-review saved.</p>';
       if (state.outcome && !comparing) {
         let heading = outcomeLabels[state.outcome];
         if (state.accepted && state.outcome === "explained") {
@@ -319,7 +435,7 @@
       if (comparing) {
         const fieldset = section.querySelector("fieldset");
         const evidenceVisible = Boolean(fieldset.querySelector("img, table"));
-        review.innerHTML = reviewFields(section.dataset.hbStage, question, state, evidenceVisible);
+        review.innerHTML = reviewFields(section.dataset.hbStage, question, state, evidenceVisible, commonSupport);
         fieldset.hidden = !evidenceVisible;
         fieldset.querySelector("textarea").hidden = true;
         section.querySelector(".hb-controls").hidden = true;
@@ -335,7 +451,7 @@
       const question = questions[stage];
       const form = section.querySelector("form");
       const textarea = form.querySelector("textarea");
-      const detailedReview = lesson.revision && textarea;
+      const detailedReview = (lesson.revision || commonSupport) && textarea;
       const state = record[stage] ||= {};
       if (textarea) textarea.value = state.draft || "";
       else if (Number.isInteger(state.selected)) {
@@ -345,11 +461,14 @@
 
       form.addEventListener("input", event => {
         const input = event.target;
+        const clearOldFeedback = commonSupport && Boolean(state.note) && (input === textarea || input.matches('input[type="radio"]'));
         if (input.matches("[data-hb-revision]")) state.revised = input.value;
         else if (input.matches("[data-hb-criterion]")) (state.criteria ||= {})[input.dataset.hbCriterion] = input.value;
         else if (input === textarea) state.draft = textarea.value;
         else if (input.matches('input[type="radio"]')) state.selected = Number(input.value);
-        save(key, record);
+        if (clearOldFeedback) state.note = "";
+        persistRecord();
+        if (clearOldFeedback) showState(section, state, question);
       });
 
       form.addEventListener("click", event => {
@@ -359,15 +478,17 @@
           state.outcome = "selfReview";
           state.note = "";
         } else if (button.dataset.hbAction === "hint") {
-          if ((state.hint || 0) >= question.hints.length) return;
+          if (commonSupport && state.hint || (state.hint || 0) >= question.hints.length) return;
           state.hint = (state.hint || 0) + 1;
+          if (commonSupport) state.hintOpenedAt = Date.now();
         } else {
           state.revealed = true;
           state.note = "";
           state.outcome ||= textarea && !detailedReview ? "selfReview" : "explained";
         }
-        save(key, record);
+        persistRecord();
         showState(section, state, question);
+        if (commonSupport && button.dataset.hbAction === "hint") section.querySelector("[data-hb-help-status]").textContent = "Hint shown.";
         if (button.dataset.hbAction === "finish-review") section.querySelector("[data-hb-review] h3").focus();
       });
 
@@ -378,26 +499,44 @@
         if (textarea) {
           if (detailedReview && textarea.value.trim()) state.original = textarea.value.trim();
           else if (textarea.value.trim()) state.outcome = "selfReview";
-          else state.note = "Write an explanation first, or show the model for help.";
+          else state.note = commonSupport ? "Write an explanation first. You can use Hint or revisit teaching." : "Write an explanation first, or show the model for help.";
         } else {
           const selected = form.querySelector("input:checked");
           if (!selected) state.note = "Choose one answer.";
           else if (Number(selected.value) !== question.answer) {
-            state.note = question.options[Number(selected.value)][1];
+            state.note = (commonSupport ? "Not quite. " : "") + question.options[Number(selected.value)][1];
             state.wrong = true;
           } else if (!state.outcome || state.outcome === "explained") {
             state.accepted = true;
             state.outcome = state.revealed ? "explained" : state.wrong ? "corrected" :
-              stage === "guided" || state.hint || state.vocabularyHelp ? "guided" : stage === "followup" ? "followup" : "independent";
+              stage === "guided" || state.hint || state.vocabularyHelp || (commonSupport && state.teachingViewed) ? "guided" : stage === "followup" ? "followup" : "independent";
           }
         }
-        save(key, record);
+        persistRecord();
         showState(section, state, question, !wasAccepted && Boolean(state.accepted));
         if (state.original !== undefined) section.querySelector("[data-hb-review] h3").focus();
         else if (lesson.revision && state.accepted) section.querySelector(".hb-feedback").focus();
       });
 
       showState(section, state, question);
+      if (commonSupport) {
+        const targeted = section.querySelector(".hb-targeted-teaching");
+        const markTeachingViewed = () => { if (!state.teachingViewed) { state.teachingViewed = true; persistRecord(); } };
+        targeted.querySelector("summary").addEventListener("click", () => { if (!targeted.open) markTeachingViewed(); });
+        targeted.addEventListener("toggle", () => { if (targeted.open) markTeachingViewed(); });
+        section.querySelector("[data-hb-return-question]").addEventListener("click", () => { targeted.open = false; const legend = section.querySelector("legend"); legend.tabIndex = -1; legend.focus(); });
+        section.querySelector("[data-hb-retry]").addEventListener("click", () => {
+          if (textarea && state.original !== undefined) {
+            // Keep an intentionally empty revision as well as improved text.
+            const revision = section.querySelector("[data-hb-revision]");
+            state.draft = revision ? revision.value : (state.revised ?? state.original);
+            textarea.value = state.draft;
+          }
+          delete state.outcome; delete state.accepted; delete state.original; delete state.criteria; delete state.revised; state.note = "";
+          persistRecord(); showState(section, state, question);
+          (textarea || form.querySelector('input[type="radio"]:checked') || form.querySelector('input[type="radio"]'))?.focus();
+        });
+      }
     });
     const modelButton = root.querySelector('[data-hb-action="model"]');
     if (modelButton) {
@@ -417,7 +556,7 @@
         cells.forEach(cell => cell.classList.toggle("hb-cell-focus", active.includes(cell.dataset.hbCell)));
         const finished = index === steps.children.length - 1;
         if (booklet) modelButton.hidden = finished;
-        if (persist && booklet) { record.modelStep = index; save(key, record); }
+        if (persist && booklet) { record.modelStep = index; persistRecord(); }
         if (back) back.hidden = index === 0;
         modelButton.textContent = finished ? "Replay example" : "Show next step";
         if (advance) {
@@ -482,7 +621,19 @@
       setAssessmentVisuals(id);
       const skip = root.querySelector("[data-hb-guided-skip]");
       if (skip) skip.hidden = id !== "guided" || Boolean(record.guided?.accepted || record.guided?.outcome === "selfReview");
-      if (persist) { record.view = id; save(key, record); }
+      if (persist) {
+        record.view = id;
+        persistRecord();
+        if (commonSupport && /^#catchup\/f170\/1\.1\.4(?:\?|$)/.test(location.hash)) {
+          const direct = "#catchup/f170/1.1.4" + (id === "model" ? "" : "?continue=" + id);
+          try {
+            if (window.KeystoneHumanApp?.replaceRoute) window.KeystoneHumanApp.replaceRoute(direct.slice(1));
+            else history.replaceState(history.state, "", direct);
+          } catch (_) { /* The activity still works if URL updates are blocked. */ }
+        }
+      }
+      const returnButton = root.querySelector("[data-hb-return-stage]");
+      if (returnButton) returnButton.hidden = !(id === "model" && ["guided", "independent", "followup"].includes(record.returnStage));
       if (focus) next.querySelector(".hb-stage-heading")?.focus();
     }
     function prepareStage(next) {
@@ -499,7 +650,16 @@
         const next = id === "model" ? root.querySelector("[data-hb-model-step]") :
           root.querySelector('[data-hb-stage="' + id + '"]');
         if (!next) return;
-        if (booklet) { if (id === "model") resetModel(); showBookletStage(id, true, true); return; }
+        if (booklet) {
+          if (id === "model") {
+            if (commonSupport) {
+              const source = button.closest("[data-hb-stage]");
+              if (source) { record.returnStage = source.dataset.hbStage; persistRecord(); }
+            }
+            if (!commonSupport) resetModel();
+          }
+          showBookletStage(id, true, true); return;
+        }
         prepareStage(next);
         next.open = true;
         next.querySelector("summary").focus();
@@ -507,6 +667,11 @@
         const summary = event.target.closest(".hb-teach-stage > summary");
         if (summary && !summary.parentElement.open) prepareStage(summary.parentElement);
       }
+    });
+    root.querySelector("[data-hb-return-stage]")?.addEventListener("click", () => {
+      const stage = record.returnStage;
+      if (!["guided", "independent", "followup"].includes(stage)) return;
+      delete record.returnStage; persistRecord(); showBookletStage(stage, true, true);
     });
     updateFollowup();
     if (booklet) {

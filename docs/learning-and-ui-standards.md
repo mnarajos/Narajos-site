@@ -169,7 +169,7 @@ Two existing resources are **design checks**, not verified implementations of th
 
 ## Course plans and implementation sequence
 
-Course plans own syllabus coverage, practical matrices and implementation detail; this document owns shared learning and interface decisions. The A-level learning-structure plan was not available in the audited main checkout. Its existing planning task retains responsibility for that course-specific matrix and detail; link it here and link back to this standard when the plan is available, rather than creating a substitute.
+Course plans own syllabus coverage, practical matrices and implementation detail; this document owns shared learning and interface decisions. The [A-level learning-structure plan](alevel-learning-structure-plan.md) records that course's practical matrix, pilot content and implementation detail.
 
 Some current resources need later changes to meet this standard. The [Human Biology question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md#5-hints-that-genuinely-help) prescribes timed graduated hints, while the [Keystone companion guidance](ORACLE_KEYSTONE_PEDAGOGY.md#shared-companion-model-revision-catch-up-and-reteach) describes earlier modes with Revise as the default. Existing delayed hints and earlier companion modes are legacy behaviour pending phased adoption; immediate Hint and access to targeted teaching, the optional timed Help above, and the route rules govern new work and phased revisions. Preserve non-conflicting course-specific guidance. Legacy features retain their current behaviour until they are revised.
 
