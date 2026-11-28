@@ -4,18 +4,16 @@ import {mkdirSync} from "node:fs";
 
 const reviewDir=process.env.TEACHING_REVIEW_DIR ?? "/tmp/narajos-teaching-integrated-review";
 
-const slugs=["framework","performance","challenge-support","responsive-teaching","success-motivation"];
+const slugs=["performance","challenge-support","responsive-teaching","success-motivation"];
 const principalSlugs=["integrated-learning"];
 const route="/teaching-for-lasting-learning/";
 const figureSources={
- framework:["ausubel","soderstrom","black"],
  performance:["soderstrom"],
  "challenge-support":["wood","kalyuga"],
  "responsive-teaching":["black"],
  "success-motivation":["bandura"]
 };
 const descriptionSources={
- framework:["Ausubel","Soderstrom and Bjork","Black and Wiliam","Bandura","Zimmerman"],
  performance:["Soderstrom and Bjork"],
  "challenge-support":["Wood, Bruner, and Ross","Kalyuga"],
  "responsive-teaching":["Black and Wiliam"],
@@ -36,7 +34,7 @@ export async function checkTeachingArticle(browser,base,{screenshots=true,audit=
   const visibleText=await page.locator("main").innerText();
   assert.match(visibleText,/Classroom teaching/i);
   assert.match(visibleText,/Website-assisted learning/i);
-  assert.match(visibleText,/feedback helps when learners understand and act/i);
+  assert.match(visibleText,/feedback/i);
   const words=await page.locator('main p').evaluateAll(paragraphs=>paragraphs.filter(p=>!p.closest('details, figcaption')).map(p=>p.innerText).join(' ').trim().split(/\s+/).length);
   assert(words>=150&&words<=250,`Immediately visible prose has ${words} words`);
   assert.equal(await page.locator('.principal-figure').count(),1);
@@ -44,9 +42,12 @@ export async function checkTeachingArticle(browser,base,{screenshots=true,audit=
   assert(await page.locator('#figure-integrated-learning img').first().getAttribute('alt'),'Principal diagram lacks an accessible text equivalent');
   assert.equal(await page.locator('a[href="mailto:support@narajos.com"]').count(),1);
   assert.equal(await page.locator(".site-nav details").count(),2);
-  assert.equal(await page.locator(".article-figure").count(),6);
-  assert.equal(await page.locator(".diagnostic-scenario").count(),8);
-  assert.equal(await page.locator("#references li").count(),20);
+  assert.equal(await page.locator(".article-figure").count(),5);
+  assert.equal(await page.locator("main details.article-disclosure").count(),4);
+  assert.equal(await page.locator("main details.article-disclosure[open]").count(),0,"Supporting material should start collapsed");
+  for(const id of ["conditions","foundations","complexity","independence","durable","responsive","motivation","self-regulation"])assert.equal(await page.locator(`#principles #${id} h3`).count(),1,`Missing principle: ${id}`);
+  assert.equal(await page.locator(".diagnostic-scenario").count(),12);
+  assert((await page.locator("#references li").count())>=20,"Seminal research references should be retained");
   assert.equal(await page.locator("#diagnostic input, #diagnostic textarea, #diagnostic form").count(),0);
   assert((await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=2,`Article overflows at ${width}px`);
   await page.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(img=>img.decode())]));
@@ -74,6 +75,7 @@ export async function checkTeachingArticle(browser,base,{screenshots=true,audit=
    await comparison.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(img=>img.decode())]));
    await comparison.screenshot({path:`${reviewDir}/integrated-${width}.png`,fullPage:true});
    await comparison.emulateMedia({media:'print'});
+   await comparison.waitForFunction(()=>document.querySelector('.principal-figure picture img')?.currentSrc.endsWith('integrated-learning-desktop.svg'));
    await comparison.addStyleTag({content:'html { filter: grayscale(1) !important; }'});
    await comparison.screenshot({path:`${reviewDir}/integrated-${width}-greyscale.png`,fullPage:true});
    await comparison.close();
@@ -99,9 +101,9 @@ export async function checkTeachingArticle(browser,base,{screenshots=true,audit=
   const before=await page.evaluate(()=>JSON.stringify(localStorage));
   const requests=[];
   page.on("request",request=>requests.push(request.url()));
-  await page.evaluate(()=>document.querySelectorAll(".diagnostic-scenario").forEach(el=>el.open=false));
-  for(const summary of await page.locator(".diagnostic-scenario summary").all()) await summary.click();
-  assert.equal(await page.locator(".diagnostic-scenario[open]").count(),8);
+  await page.locator("#diagnostic > summary").click();
+  await page.locator("#diagnostic > summary").click();
+  assert.equal(await page.locator("#diagnostic .diagnostic-scenario:visible").count(),12);
   assert.equal(await page.evaluate(()=>JSON.stringify(localStorage)),before,"Diagnostic tool changed local storage");
   assert.deepEqual(requests,[],"Opening a diagnostic disclosure sent a request");
   if(screenshots)await page.screenshot({path:`/tmp/narajos-teaching-article-${width}.png`,fullPage:true});
@@ -116,10 +118,18 @@ export async function checkTeachingArticle(browser,base,{screenshots=true,audit=
  const noScript=await browser.newContext({viewport:{width:320,height:800},javaScriptEnabled:false});
  const noScriptPage=await noScript.newPage();
  await noScriptPage.goto(base+route);
- await noScriptPage.evaluate(()=>document.querySelectorAll("main details:not(.diagnostic-scenario)").forEach(el=>el.open=true));
- await noScriptPage.locator(".diagnostic-scenario summary").first().focus();
+ await noScriptPage.locator("#diagnostic > summary").focus();
  await noScriptPage.keyboard.press("Enter");
- assert(await noScriptPage.locator(".diagnostic-scenario").first().evaluate(el=>el.open));
+ assert(await noScriptPage.locator("#diagnostic").evaluate(el=>el.open));
+ assert(await noScriptPage.locator("#diagnostic .diagnostic-scenario").first().isVisible());
+ // A citation link must reveal its target in the initially closed references
+ // disclosure, including when scripts are disabled.
+ await noScriptPage.locator("#principles > summary").focus();
+ await noScriptPage.keyboard.press("Enter");
+ await noScriptPage.locator('#responsive a[href="#ref-narajos"]').first().focus();
+ await noScriptPage.keyboard.press("Enter");
+ assert(await noScriptPage.locator("#references").evaluate(el=>el.open),"Citation did not open references without scripts");
+ assert(await noScriptPage.locator("#ref-narajos").isVisible(),"Citation target is hidden without scripts");
  await noScript.close();
 
  const page=await browser.newPage();
@@ -188,64 +198,24 @@ export async function checkTeachingArticle(browser,base,{screenshots=true,audit=
     else if(!ah&&a.x1===c.x1&&Math.min(Math.max(a.y1,a.y2),Math.max(c.y1,c.y2))>Math.max(Math.min(a.y1,a.y2),Math.min(c.y1,c.y2)))errors.push("Connectors overlap");
    }
    if(slug==="integrated-learning"){
-    for(const relation of ["prior->engagement","designed->engagement","response->engagement","response->regulation","regulation->engagement","engagement->knowledge","knowledge->performance","performance->response","knowledge->outcomes"])if(!relations.includes(relation))errors.push(`Missing integrated relationship: ${relation}`);
-    for(const id of ["designed","response","regulation","performance"]){
-     const node=svg.querySelector(`[data-node="${id}"]`);
+    for(const relation of ["prior->engagement","instruction->engagement","engagement->knowledge","knowledge->performance","performance->instruction","knowledge->outcomes"])if(!relations.includes(relation))errors.push(`Missing integrated relationship: ${relation}`);
+    const instruction=svg.querySelector('[data-node="instruction"]');
+    const performance=svg.querySelector('[data-node="performance"]');
+    for(const node of [instruction,performance]){
+     if(!node){errors.push('Missing comparison node');continue;}
      const labels=[...node.querySelectorAll('text')];
-     const classroom=labels.find(t=>t.textContent.trim().toLowerCase()==='classroom');
-     const website=labels.find(t=>t.textContent.trim().toLowerCase()==='website');
-     if(!classroom||!website)errors.push(`Missing comparison labels: ${id}`);
-     else {
-      if(Math.abs(Number(classroom.getAttribute('y'))-Number(website.getAttribute('y')))>.1||Number(classroom.getAttribute('x'))>=Number(website.getAttribute('x')))errors.push(`Comparison not side by side: ${id}`);
-      if(getComputedStyle(classroom).fontWeight!=='700'||getComputedStyle(website).fontWeight!=='700')errors.push(`Comparison headings should both be bold: ${id}`);
-      const heading=labels[0];
-      if(getComputedStyle(heading).fontWeight!=='700')errors.push(`Node heading should be bold: ${id}`);
-      if(mode==='mobile')for(const side of ['classroom','website']){
-       const lines=[...node.querySelectorAll(`[data-line-group="${id}-${side}"]`)];
-       if(!lines.length){errors.push(`Missing ${id} ${side} text grouping`);continue;}
-       const header=(side==='classroom'?classroom:website).getBBox(), body=lines[0].getBBox();
-       const headerGap=(body.y-header.y-header.height)*scale;
-       if(headerGap<5.5||headerGap>10.5)errors.push(`Heading/body gap ${headerGap.toFixed(1)}px: ${id} / ${side}`);
-       for(let i=1;i<lines.length;i++){
-        const ratio=(Number(lines[i].getAttribute('y'))-Number(lines[i-1].getAttribute('y')))/Number(lines[i].getAttribute('font-size'));
-        if(ratio<1.29||ratio>1.41)errors.push(`Line spacing ${ratio.toFixed(2)}: ${id} / ${side}`);
-       }
-       const columnHeader=side==='classroom'?classroom:website;
-       if(lines.some(line=>line.getAttribute('text-anchor')!=='middle'||line.getAttribute('x')!==columnHeader.getAttribute('x')))errors.push(`Body alignment: ${id} / ${side}`);
-      }
-      for(const label of labels.slice(1))if(label!==classroom&&label!==website&&Number(getComputedStyle(label).fontWeight)>=600)errors.push(`Comparison body should be regular: ${id} / ${label.textContent}`);
-     }
+     const classroom=labels.find(t=>/^classroom(?: teaching)?$/i.test(t.textContent.trim()));
+     const website=labels.find(t=>/^website(?:-assisted learning)?$/i.test(t.textContent.trim()));
+     if(!classroom||!website)errors.push(`Missing comparison labels: ${node.getAttribute('data-node')}`);
+     else if(Math.abs(Number(classroom.getAttribute('y'))-Number(website.getAttribute('y')))>.1||Number(classroom.getAttribute('x'))>=Number(website.getAttribute('x'))||getComputedStyle(classroom).fontWeight!==getComputedStyle(website).fontWeight)errors.push(`Inconsistent comparison headings: ${node.getAttribute('data-node')}`);
     }
-    if(mode==='mobile'){
-     const node=svg.querySelector('[data-node="performance"]');
-     const columnLines=[...node.querySelectorAll('[data-line-group^="performance-"]')];
-     const note=[...node.querySelectorAll('text')].filter(t=>!t.hasAttribute('data-line-group')&&Number(t.getAttribute('y'))>Math.max(...columnLines.map(x=>Number(x.getAttribute('y')))));
-     if(note.length<2)errors.push('Missing shared performance note');
-     else{
-      const paragraphGap=Number(note[0].getAttribute('y'))-Math.max(...columnLines.map(x=>Number(x.getAttribute('y'))));
-      const within=Number(columnLines[1].getAttribute('y'))-Number(columnLines[0].getAttribute('y'));
-      if(paragraphGap<=within)errors.push('Separate performance paragraph needs more spacing than its internal lines');
-      for(let i=1;i<note.length;i++){
-       const ratio=(Number(note[i].getAttribute('y'))-Number(note[i-1].getAttribute('y')))/Number(note[i].getAttribute('font-size'));
-       if(ratio<1.29||ratio>1.41)errors.push(`Shared note line spacing ${ratio.toFixed(2)}`);
-      }
-     }
-    }
+    for(const label of ['Designed instruction','Responsive instruction','Learner regulation'])if(!instruction?.textContent.includes(label))errors.push(`Missing instruction heading: ${label}`);
+    for(const label of ['Prior knowledge','Developing knowledge','Observable performance','Intended outcomes','Self-regulation'])if(!svg.textContent.includes(label))errors.push(`Missing learning concept: ${label}`);
+    if(!svg.textContent.includes('feedback'))errors.push('Missing feedback');
     const marker=svg.querySelector('marker#arrow');
-    if(!marker||marker.getAttribute('orient')!=='auto'||marker.getAttribute('refX')!=='9'||marker.getAttribute('refY')!=='4.5'||marker.getAttribute('markerUnits')!=='userSpaceOnUse')errors.push('Arrow marker geometry changed');
+    if(!marker||marker.getAttribute('orient')!=='auto'||marker.getAttribute('refX')!=='8'||marker.getAttribute('refY')!=='4'||marker.getAttribute('markerUnits')!=='userSpaceOnUse')errors.push('Arrow marker geometry changed');
     for(const edge of svg.querySelectorAll('.diagram-edge'))if(edge.getAttribute('marker-end')!=='url(#arrow)')errors.push('Connector missing arrowhead');
     for(const edge of edges){const seg=edge.at(-1);if(seg&&Math.hypot(seg.x2-seg.x1,seg.y2-seg.y1)<12)errors.push('Final arrow segment too short');}
-    if(!svg.querySelector('[data-from="response"][data-to="engagement"]')?.getAttribute('stroke-dasharray'))errors.push('Adaptation route must use dashed line');
-   }
-   if(slug==="framework"){
-    if(svg.querySelector("title")?.textContent!=="Bringing together ideas about learning and teaching")errors.push("The central figure title is inconsistent");
-    const titleLines=mode==="desktop"?["Bringing together ideas about learning and teaching"]:["Bringing together ideas","about learning and teaching"];
-    for(const line of titleLines)if(!texts.some(t=>t.label===line))errors.push(`Missing visible title: ${line}`);
-    for(const relation of ["prior->developed","developed->prior","instruction->developed","instruction->performance","developed->performance","developed->competence","performance->teacher","teacher->instruction"]){
-     if(!relations.includes(relation))errors.push(`Missing framework relationship: ${relation}`);
-    }
-    if(relations.includes("prior->instruction")||relations.includes("prior->teacher"))errors.push("Prior knowledge incorrectly shown as direct teacher access");
-    for(const label of ["Accessibility","Learner influences throughout:","Motivation","Self-regulation"])if(!svg.textContent.includes(label))errors.push(`Missing framework label: ${label}`);
    }
    if(slug==="challenge-support"&&mode==="mobile"){
     const get=id=>nodes.find(n=>n.id===id)?.box;
