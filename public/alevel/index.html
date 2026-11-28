@@ -7380,7 +7380,7 @@ function plantTransportRoute(hash){
  var params=new URLSearchParams(hash.indexOf("?")<0?"":hash.slice(hash.indexOf("?")+1));
  var route=params.get("route");
  if(["learn","revise","challenge"].indexOf(route)<0)route="learn";
- return {route:route,task:params.get("task"),returnTask:params.get("return")};
+ return {route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"};
 }
 function showPlantTransport(options,focus){
  L=null;window._tc="a3";

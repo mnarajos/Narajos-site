@@ -84,6 +84,17 @@ export async function checkPlantTransportPilot(browser, base) {
     await page.reload();
     await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
     assert.equal(await host.getByRole("textbox").inputValue(), written);
+    await go("challenge", "challenge-apoplast-e");
+    await host.getByRole("textbox").fill("Water can also cross living cell membranes.");
+    await host.getByRole("button", { name: "Review answer" }).press("Enter");
+    await host.getByRole("link", { name: /Continue: The Casparian strip and mineral uptake · part a/ }).press("Enter");
+    await host.getByRole("heading", { name: "The Casparian strip and mineral uptake · part a" }).waitFor();
+    await host.getByRole("link", { name: /Back: Cellulose and the apoplast · part e/ }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part e" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), "Water can also cross living cell membranes.");
+    await page.goto(`${app}#plant-transport?route=challenge&task=challenge-apoplast-a&from=revise-evidence`);
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.match(await host.getByRole("link", { name: "The Casparian strip and mineral uptake", exact: true }).getAttribute("href"), /from=revise-evidence/);
     assert.equal(errors.length, 0, errors.join("\n"));
   } finally { await page.close(); }
 

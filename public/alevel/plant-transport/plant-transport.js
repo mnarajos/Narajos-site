@@ -2,8 +2,8 @@
   "use strict";
 
   const escape = value => String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const tissueFigure = `<figure class="osm-figure"><div class="plant-figure-scroll" tabindex="0" role="region" aria-label="Scrollable plant transport tissue diagram"><img src="/alevel/plant-transport/transport-tissues.svg" width="1400" height="900" alt="A mature xylem vessel is a hollow tube with lignified walls and pits; water moves up. A phloem sieve tube has living elements joined by sieve plates and a neighbouring companion cell with a nucleus and mitochondria. The example shows sap moving from source to sink. Other sieve tubes can transport sap in another direction."></div><figcaption>Simplified longitudinal views, not to scale. The phloem arrow shows one example of source-to-sink movement. Scroll the diagram if needed.</figcaption></figure>`;
-  const rootFigure = `<figure class="osm-figure"><div class="plant-figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram of routes through a root"><img src="/alevel/plant-transport/root-pathways.svg" width="1400" height="940" alt="Simplified root from outside towards its centre: a root hair cell, cortex, endodermis and xylem, with some inner tissues omitted. Solid route A follows connected cell interiors. Dashed route B follows cell walls, meets the band marked 1 in the endodermal wall and turns into the endodermal cell before continuing towards the xylem."></div><figcaption>A simplified model of routes across a root; arrows show direction, not measured rates. Scroll the diagram if needed. The band labelled 1 blocks the wall pathway.</figcaption></figure>`;
+  const tissueFigure = `<figure class="osm-figure"><p>On a small screen, scroll the diagram sideways to see both tissues.</p><div class="plant-figure-scroll" tabindex="0" role="region" aria-label="Scrollable plant transport tissue diagram"><img src="/alevel/plant-transport/transport-tissues.svg" width="1400" height="900" alt="A mature xylem vessel is a hollow tube with lignified walls and pits; water moves up. A phloem sieve tube has living elements joined by sieve plates and a neighbouring companion cell with a nucleus and mitochondria. The example shows sap moving from source to sink. Other sieve tubes can transport sap in another direction."></div><figcaption>Simplified longitudinal views, not to scale. The phloem arrow shows one example of source-to-sink movement.</figcaption></figure>`;
+  const rootFigure = `<figure class="osm-figure"><p>On a small screen, scroll sideways to follow the routes across the root.</p><div class="plant-figure-scroll" tabindex="0" role="region" aria-label="Scrollable diagram of routes through a root"><img src="/alevel/plant-transport/root-pathways.svg" width="1400" height="940" alt="Simplified root from outside towards its centre: a root hair cell, cortex, endodermis and xylem, with some inner tissues omitted. Solid route A follows connected cell interiors. Dashed route B follows cell walls, meets the band marked 1 in the endodermal wall and turns into the endodermal cell before continuing towards the xylem."></div><figcaption>A simplified model of routes across a root; arrows show direction, not measured rates. The band labelled 1 blocks the wall pathway.</figcaption></figure>`;
   const membraneTeaching = `<p>Water moves by osmosis from higher to lower water potential across a partially permeable membrane. Net diffusion of a solute is down its concentration gradient; a charged ion needs a suitable membrane protein to cross the hydrophobic core of a phospholipid bilayer. Active transport uses energy to move a substance against its gradient.</p><p>Cellulose has polar hydroxyl groups that can form hydrogen bonds with water. Cell walls lie outside the cell-surface membrane; movement within a wall does not in itself require a membrane crossing.</p>`;
   const xylemTeaching = `<p>Water evaporates from mesophyll cell walls and diffuses out through stomata. As leaf water potential falls, water is drawn from the xylem. Tension in the xylem pulls a continuous column upward; cohesion between water molecules helps keep it continuous. Lignin strengthens mature xylem vessel walls.</p>`;
   const phloemTeaching = `<p>At a source, sucrose loading lowers the water potential of sieve-tube sap. Water enters by osmosis, raising hydrostatic pressure. A pressure difference can drive mass flow towards a sink, where sucrose is removed. Different sieve tubes can carry sap in different directions.</p><p>Evidence must be interpreted carefully: sap flowing from a cut aphid stylet suggests pressure above that at the cut end. It does not by itself measure a pressure difference all along a sieve tube.</p>`;
@@ -122,8 +122,12 @@
   }
   function makePilot(bank) {
     if (!Array.isArray(bank.sets) || bank.sets.length !== shortIds.length) throw new Error("Question bank unavailable");
-    const links = bank.sets.map((set, i) => `<li><a href="#plant-transport?route=challenge&amp;task=challenge-${shortIds[i]}-a">${escape(set.title)}</a></li>`).join("");
-    const contextPicker = open => `<details class="plant-contexts"${open ? " open" : ""}><summary>Choose an unfamiliar context</summary><ul>${links}</ul></details>`;
+    const contextPicker = (open, options) => {
+      const suffix = (Object.hasOwn(tasks, options.returnTask) ? `&amp;return=${encodeURIComponent(options.returnTask)}` : "") +
+        (Object.hasOwn(tasks, options.modeFrom) ? `&amp;from=${encodeURIComponent(options.modeFrom)}` : "");
+      const links = bank.sets.map((set, i) => `<li><a href="#plant-transport?route=challenge&amp;task=challenge-${shortIds[i]}-a${suffix}">${escape(set.title)}</a></li>`).join("");
+      return `<details class="plant-contexts"${open ? " open" : ""}><summary>Choose an unfamiliar context</summary><ul>${links}</ul></details>`;
+    };
     const percentTasks = new Set();
     bank.sets.forEach((set, i) => {
       const short = shortIds[i];
@@ -135,16 +139,17 @@
         const numericInstruction = isNumber ? (part.unit === "%" ? " Enter a number; the % sign is optional." : ` Enter a number in ${part.unit}, without a unit symbol.`) : " Write your answer, then compare it with the criteria.";
         tasks[id] = {
           route: "challenge", title: `${escape(set.title)} · part ${escape(part.id)}`,
-          intro: contextPicker(id === routeInfo.challenge.first) + context + (id === "challenge-casparian-a" ? rootFigure : ""),
+          intro: "", contextIntro: context + (id === "challenge-casparian-a" ? rootFigure : ""),
           prompt: escape(part.prompt + numericInstruction), kind: isNumber ? "number" : "written",
           hints: [part.hint], model: escape(model),
           ...(isNumber ? { answer: part.answer, tolerance: 0.000001, correct: "Correct. " + model, retry: "Recheck the values, units and calculation, then try again." } : { criteria: escape(criteria[key] || "Use the information given and link it to the relevant biology.") }),
-          next: j + 1 < set.parts.length ? `challenge-${short}-${set.parts[j + 1].id}` : null
+          next: j + 1 < set.parts.length ? `challenge-${short}-${set.parts[j + 1].id}` : i + 1 < bank.sets.length ? `challenge-${shortIds[i + 1]}-a` : null
         };
         if (j > 0) previousTask[id] = `challenge-${short}-${set.parts[j - 1].id}`;
+        else if (i > 0) previousTask[id] = `challenge-${shortIds[i - 1]}-${bank.sets[i - 1].parts.at(-1).id}`;
       });
     });
-    return window.NarajosLearningPilot.create({
+    const shared = window.NarajosLearningPilot.create({
       practicalId: "plant-transport", pageHeadingId: "plant-transport-page-heading", topicHref: "#topic-a3",
       storagePrefix: "narajos.plant-transport.pilot.v1.", tasks, previousTask, hintTerms, wordHelpTargets, routeInfo,
       incidentalTerms: ["cellulose", "xylem", "phloem", "sucrose", "transpiration", "osmosis", "water-potential", "diffusion", "active-transport", "hydrostatic-pressure"],
@@ -154,6 +159,12 @@
       acceptsPercent: id => percentTasks.has(id),
       invalidNumberMessage: id => percentTasks.has(id) ? "Enter a number for the percentage; the % sign is optional." : "Enter a number in the requested units, without a unit symbol."
     });
+    return { mount(host, options) {
+      Object.entries(tasks).forEach(([id, task]) => {
+        if (task.route === "challenge") task.intro = contextPicker(id === routeInfo.challenge.first, options) + task.contextIntro;
+      });
+      return shared.mount(host, options);
+    } };
   }
   function loadPilot() {
     if (pilot) return Promise.resolve(pilot);
