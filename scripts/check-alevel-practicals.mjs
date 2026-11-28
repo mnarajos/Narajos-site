@@ -32,6 +32,7 @@ try {
       const hash = "#practical-" + (index + 1);
       await page.locator('main a[href="' + hash + '"]').click();
       await page.waitForURL("**/" + hash);
+      await page.waitForFunction(() => document.activeElement.tagName === "H1");
       if (index === 2) {
         const fullPractical = page.locator(".rp-full-practical");
         assert.equal(await fullPractical.evaluate(el => el.open), false);
@@ -41,7 +42,6 @@ try {
         throw new Error(hash + " at " + width + "px: " + (await page.locator("main").innerText()).slice(0, 500) + "\n" + errors.join("\n"), { cause: error });
       });
       assert.equal(new URL(page.url()).hash, hash);
-      assert.equal(await page.evaluate(() => document.activeElement.tagName), "H1");
       assert(await page.locator("#rp-activity").evaluate(el => Boolean(el.querySelector("img, svg"))));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), hash + " overflows at " + width);
       await page.getByRole("link", { name: "Review key ideas" }).click();
