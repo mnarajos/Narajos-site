@@ -1,8 +1,8 @@
 (function () {
   "use strict";
 
-  // Shared by the two practical pilots. Course-specific content, teaching and
-  // checks remain in their own modules; saved RP3 keys and links are unchanged.
+  // Shared by the practical pilots. Course-specific content, teaching and
+  // checks remain in their own modules; existing task keys and links are unchanged.
   function create(config) {
     const { tasks, previousTask = {}, hintTerms = {}, wordHelpTargets = {}, routeInfo,
       practicalId, pageHeadingId, topicHref = "#topic-a2" } = config;
@@ -27,16 +27,29 @@
       const id = tasks[options.task] && tasks[options.task].route === route ? options.task : routeInfo[route].first;
       const task = tasks[id];
       const returnTask = Object.hasOwn(tasks, options.returnTask) ? options.returnTask : null;
-      const taskHref = target => href(target) + (returnTask ? `&return=${encodeURIComponent(returnTask)}` : "");
+      const modeFrom = Object.hasOwn(tasks, options.modeFrom) && options.modeFrom !== id ? options.modeFrom : null;
+      const taskHref = target => href(target) + (returnTask ? `&return=${encodeURIComponent(returnTask)}` : "") + (modeFrom ? `&from=${encodeURIComponent(modeFrom)}` : "");
+      const originHref = target => href(target);
+      const questionReturnHref = returnTask ? href(returnTask) + (modeFrom && modeFrom !== returnTask ? `&from=${encodeURIComponent(modeFrom)}` : "") : "";
       const extraIntro = config.extraIntro?.(id, returnTask) || "";
       const key = PREFIX + id;
       const state = read(key);
       let canSave = storageAvailable();
       const targetedTeaching = config.targetedTeaching?.(route, id) || config.teaching || "";
       const targetedTeachingTitle = config.targetedTeachingTitle?.(route, id) || "Revisit teaching";
-      const navigation = Object.entries(routeInfo).map(([name, item]) => `<a href="${taskHref(item.first)}"${name === route ? ' aria-current="page"' : ""}>${item.title}</a>`).join("");
+      const navigation = Object.entries(routeInfo).map(([name, item]) => {
+        if (name === route) return `<a href="${taskHref(id)}" aria-current="page">${item.title}</a>`;
+        if (modeFrom && tasks[modeFrom].route === name) return `<a href="${originHref(modeFrom)}">${item.title}</a>`;
+        const match = config.modeMatches?.[id]?.[name];
+        const mapped = match && tasks[match] && tasks[match].route === name ? match : null;
+        const origin = modeFrom || id;
+        const target = href(mapped || item.first) + (returnTask ? `&return=${encodeURIComponent(returnTask)}` : "") + `&from=${encodeURIComponent(origin)}` + (mapped ? "" : "&overview=1");
+        return `<a href="${target}">${item.title}</a>`;
+      }).join("");
+      const modeReturn = modeFrom ? `<p class="osm-return"><a href="${originHref(modeFrom)}">Return to ${escapeText(tasks[modeFrom].title)}</a></p>` : "";
+      const modeOverview = modeFrom && tasks[modeFrom].route !== route && options.modeOverview ? `<section class="osm-mode-overview" aria-labelledby="osm-mode-heading"><h2 id="osm-mode-heading" tabindex="-1">${escapeText(routeInfo[route].title)}: choose an activity</h2><p>No exact activity matches ${escapeText(tasks[modeFrom].title)}. Choose an activity in this practical; the first is shown below.</p><ul>${Object.entries(tasks).filter(([, candidate]) => candidate.route === route).map(([key, candidate]) => `<li><a href="${taskHref(key)}">${escapeText(candidate.title)}</a></li>`).join("")}</ul></section>` : "";
       const optionsHTML = task.kind === "choice" ? `<fieldset><legend>${task.prompt}</legend>${task.choices.map(([value, label]) => `<label class="osm-choice"><input type="radio" name="osmosis-answer" value="${value}"${state.answer === value ? " checked" : ""}> ${label}</label>`).join("")}</fieldset>` : `<label for="osmosis-answer">${task.prompt}</label>${task.kind === "written" ? `<textarea id="osmosis-answer" rows="5">${escapeText(state.answer || "")}</textarea>` : `<input id="osmosis-answer" type="text" inputmode="decimal" autocomplete="off" value="${escapeText(state.answer || "")}">`}`;
-      host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="${pageHeadingId}"><div class="osm-heading"><p>${routeInfo[route].description}</p><a href="${topicHref}">Back to topic</a></div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${href(returnTask)}">Return to question</a></p>` : ""}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title}</p><h2 id="osm-task-heading" tabindex="-1">${task.title}</h2>${previousTask[id] ? `<p class="osm-back"><a href="${taskHref(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${extraIntro}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button></div><p class="sr-only osm-hint-status" role="status" aria-live="polite"></p><div class="osm-hints"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><details class="osm-teaching"><summary>${targetedTeachingTitle}</summary>${targetedTeaching}<p>Close this explanation to return to your response.</p></details><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use the explanation above without leaving the task."}</p><div class="osm-next"></div></section></section>`;
+      host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="${pageHeadingId}"><div class="osm-heading"><p>${routeInfo[route].description}</p><a href="${topicHref}">Back to topic</a></div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${questionReturnHref}">Return to question</a></p>` : ""}${modeReturn}${modeOverview}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title}</p><h2 id="osm-task-heading" tabindex="-1">${task.title}</h2>${previousTask[id] ? `<p class="osm-back"><a href="${taskHref(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${extraIntro}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button></div><p class="sr-only osm-hint-status" role="status" aria-live="polite"></p><div class="osm-hints"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><details class="osm-teaching"><summary>${targetedTeachingTitle}</summary>${targetedTeaching}<p>Close this explanation to return to your response.</p></details><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use the explanation above without leaving the task."}</p><div class="osm-next"></div></section></section>`;
       const form = host.querySelector("form");
       const feedback = host.querySelector(".osm-feedback");
       const hints = host.querySelector(".osm-hints");
@@ -60,7 +73,7 @@
       updateWordHelp(state.helpViewed === true);
       function reteachURL() {
         const teachTask = config.reteachTarget(id, route);
-        return `${href(teachTask)}&return=${encodeURIComponent(returnTask || id)}`;
+        return `${href(teachTask)}&return=${encodeURIComponent(returnTask || id)}` + (modeFrom ? `&from=${encodeURIComponent(modeFrom)}` : "");
       }
       function syncHelpContinuation() {
         const helpContinuation = hints.querySelector(".osm-help-continuation");
@@ -68,7 +81,7 @@
       }
       function offerNext() {
         form.querySelector('button[type="submit"]').classList.replace("osm-primary", "osm-quiet");
-        next.innerHTML = task.next ? `<a class="osm-primary osm-next-link" href="${taskHref(task.next)}">Continue: ${tasks[task.next].title}</a>` : `<p>You have reached the end of this route. <a href="${returnTask ? href(returnTask) : topicHref}">${returnTask ? "Return to original question" : "Return to the topic"}</a> or choose another route above.</p>`;
+        next.innerHTML = task.next ? `<a class="osm-primary osm-next-link" href="${taskHref(task.next)}">Continue: ${tasks[task.next].title}</a>` : `<p>You have reached the end of this route. <a href="${returnTask ? questionReturnHref : topicHref}">${returnTask ? "Return to original question" : "Return to the topic"}</a> or choose another route above.</p>`;
         syncHelpContinuation();
       }
       function clearFeedback() {
@@ -108,7 +121,7 @@
         continuation.className = "osm-help-continuation";
         continuation.append("You can revise your response or ");
         const onward = document.createElement("a");
-        onward.href = task.next ? taskHref(task.next) : returnTask ? href(returnTask) : topicHref;
+        onward.href = task.next ? taskHref(task.next) : returnTask ? questionReturnHref : topicHref;
         onward.textContent = task.next ? `Continue: ${tasks[task.next].title}` : returnTask ? "return to original question" : "return to the topic";
         continuation.append(onward, ".");
         hints.append(continuation);

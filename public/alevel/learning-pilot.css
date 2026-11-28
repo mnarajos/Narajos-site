@@ -28,6 +28,11 @@ body:has(:is(#osmosis-pilot, #mitosis-pilot, #chromatography-pilot)):not(:has(.r
 .osm-routes { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1rem 0; border-bottom: 1px solid var(--osm-line); }
 .osm-routes a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .25rem; font-weight: 600; }
 .osm-routes a[aria-current="page"] { color: var(--osm-ink); text-decoration-thickness: 3px; text-underline-offset: .4em; }
+.osm-mode-overview { margin: .75rem 0 1.25rem; }
+.osm-mode-overview h2 { font-size: 1.125rem; margin: 0 0 .5rem; }
+.osm-mode-overview ul { margin: .5rem 0; padding-left: 1.25rem; }
+.osm-mode-overview li { margin: 0; }
+.osm-mode-overview li a { display: inline-flex; align-items: center; min-height: 44px; }
 .osm-task { padding: clamp(1rem, 3vw, 1.5rem); background: var(--osm-paper); border: 1px solid var(--osm-line); border-radius: .875rem; }
 .osm-task p { margin: .75rem 0; }
 .osm-explanation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem); gap: 1.5rem; align-items: start; }
@@ -70,3 +75,4 @@ body:has(:is(#osmosis-pilot, #mitosis-pilot, #chromatography-pilot)):not(:has(.r
 .osm-feedback[data-outcome="notice"], .osm-feedback[data-outcome="review"], .osm-feedback[data-outcome="revealed"] { border-color: var(--osm-line); background: var(--grey-soft, #f5f5f2); }
 .osm-help-slot:not(:empty) { margin-top: .75rem; }
 .osm-return { margin: .5rem 0 1rem; }
+.osm-return a { display: inline-flex; align-items: center; min-height: 44px; }

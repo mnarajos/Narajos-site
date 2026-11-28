@@ -278,8 +278,6 @@ export async function checkOsmosisPilot(browser, base) {
     await host.locator('.osm-routes a').getByText("Revise", { exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
     await host.locator('.osm-routes a').getByText("Learn", { exact: true }).press("Enter");
-    await host.getByRole("heading", { name: "Predict net water movement" }).waitFor();
-    await blocked.evaluate(() => { location.hash = "#practical-3?route=learn&task=learn-results"; });
     await host.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
     assert.equal(await text.inputValue(), "A response kept in memory.");
   } finally {
