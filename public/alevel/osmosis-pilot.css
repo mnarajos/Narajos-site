@@ -1,0 +1,62 @@
+/* Local styling for the RP3 pilot; course tokens provide light and dark colours. */
+#main .rp-full-practical > summary { min-height: 44px; padding: .625rem 0; cursor: pointer; }
+#main .rp-full-practical > summary:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 3px; }
+.osmosis-pilot {
+  --osm-paper: var(--card, #fff);
+  --osm-ink: var(--ink, #24323e);
+  --osm-line: var(--line, #e3e4e2);
+  --osm-accent: var(--acc, #146c69);
+  color: var(--osm-ink);
+  font-family: 'Poppins', 'Avenir Next', ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 1.5rem 0 2rem;
+}
+.osmosis-pilot *, .osmosis-pilot *::before, .osmosis-pilot *::after { box-sizing: border-box; }
+.osmosis-pilot p, .osmosis-pilot li { max-width: 70ch; }
+.osmosis-pilot a { color: var(--osm-accent); text-decoration: underline; text-underline-offset: .16em; }
+.osmosis-pilot a:focus-visible, .osmosis-pilot button:focus-visible, .osmosis-pilot input:focus-visible, .osmosis-pilot textarea:focus-visible, .osmosis-pilot summary:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 3px; }
+.osm-heading h2, .osm-task h3 { margin: 0 0 .5rem; line-height: 1.25; }
+.osm-heading p { margin: .5rem 0; }
+.osm-eyebrow { margin: 0 0 .5rem; color: var(--muted, #586677); font-size: .875rem; font-weight: 600; }
+.osm-routes { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1rem 0; border-bottom: 1px solid var(--osm-line); }
+.osm-routes a { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem .25rem; font-weight: 600; }
+.osm-routes a[aria-current="page"] { color: var(--osm-ink); text-decoration-thickness: 3px; text-underline-offset: .4em; }
+.osm-task { padding: clamp(1rem, 3vw, 1.5rem); background: var(--osm-paper); border: 1px solid var(--osm-line); border-radius: .875rem; }
+.osm-task p { margin: .75rem 0; }
+.osm-explanation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 23rem); gap: 1rem; align-items: start; }
+.osm-figure { margin: .5rem 0 1rem; }
+.osm-figure figcaption, .osm-storage { color: var(--muted, #586677); font-size: .875rem; }
+.osm-table-wrap { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
+.osm-table-wrap table { border-collapse: collapse; min-width: 18rem; max-width: 100%; text-align: left; }
+.osm-table-wrap caption { text-align: left; font-weight: 600; margin-bottom: .5rem; }
+.osm-table-wrap th, .osm-table-wrap td { border: 1px solid var(--osm-line); padding: .5rem .75rem; }
+.osm-task form { margin-top: 1.5rem; }
+.osm-task form > label, .osm-task legend { display: block; font-weight: 600; margin-bottom: .5rem; max-width: 70ch; }
+.osm-task fieldset { border: 0; margin: 0; padding: 0; }
+.osm-choice { display: flex; gap: .5rem; align-items: center; min-height: 44px; padding: .375rem 0; cursor: pointer; }
+.osm-choice input { width: 1.15rem; height: 1.15rem; flex: none; accent-color: var(--osm-accent); }
+.osm-task input[type="text"], .osm-task textarea { display: block; width: min(100%, 38rem); min-height: 44px; padding: .65rem .75rem; font: inherit; color: var(--osm-ink); background: var(--osm-paper); border: 1px solid var(--muted, #586677); border-radius: .55rem; }
+.osm-task textarea { resize: vertical; }
+.osm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; }
+.osmosis-pilot button, .osmosis-pilot .osm-next-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--osm-accent); border-radius: .55rem; padding: .55rem 1rem; font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.osmosis-pilot .osm-primary { color: var(--acc-ink, #fff); background: var(--osm-accent); text-decoration: none; }
+.osmosis-pilot .osm-quiet { color: var(--osm-accent); background: transparent; }
+.osmosis-pilot button:disabled { cursor: default; opacity: .7; }
+.osm-hints:not(:empty), .osm-feedback:not(:empty) { margin-top: 1rem; padding: .75rem 1rem; border-left: 4px solid var(--osm-accent); background: var(--acc-soft, #e7f1f0); border-radius: 0 .55rem .55rem 0; }
+.osm-hints p, .osm-feedback p { margin: .25rem 0; }
+.osm-teaching { margin: 1rem 0; }
+.osm-teaching summary { cursor: pointer; min-height: 44px; display: list-item; padding: .625rem 0; color: var(--osm-accent); text-decoration: underline; text-underline-offset: .16em; }
+.osm-next { margin-top: 1rem; }
+@media (max-width: 700px) { .osm-explanation { grid-template-columns: 1fr; } .osm-figure { max-width: 25rem; } }
+.osm-diagram { padding: 1rem; border: 1px solid var(--osm-line); border-radius: .875rem; background: var(--acc-soft, #e7f1f0); }
+.osm-diagram p { margin: 0 0 .75rem; }
+.osm-diagram-path { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
+.osm-diagram-path > span:first-child { font-size: 2rem; line-height: 1; }
+.osm-tissue { padding: .75rem; border: 2px solid var(--osm-accent); border-radius: .55rem; background: var(--osm-paper); }
+.osm-hints:not(:empty) { border-color: var(--osm-line); background: var(--grey-soft, #f5f5f2); }
+.osm-feedback[data-outcome="correct"] { border-color: var(--good, #17672f); background: var(--good-soft, #e4f3e8); }
+.osm-feedback[data-outcome="retry"] { border-color: var(--bad, #a3221a); background: var(--bad-soft, #fbe9e7); }
+.osm-feedback[data-outcome="notice"], .osm-feedback[data-outcome="review"], .osm-feedback[data-outcome="revealed"] { border-color: var(--osm-line); background: var(--grey-soft, #f5f5f2); }
+.osm-help-slot:not(:empty) { margin-top: .75rem; }
+.osm-return { margin: .5rem 0 1rem; }

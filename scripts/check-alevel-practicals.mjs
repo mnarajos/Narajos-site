@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
 import { checkPracticalSimulations } from "./check-practical-simulations.mjs";
+import { checkOsmosisPilot } from "./check-osmosis-pilot.mjs";
 
 const { server, base } = await servePublic();
 let browser;
@@ -31,6 +32,11 @@ try {
       const hash = "#practical-" + (index + 1);
       await page.locator('main a[href="' + hash + '"]').click();
       await page.waitForURL("**/" + hash);
+      if (index === 2) {
+        const fullPractical = page.locator(".rp-full-practical");
+        assert.equal(await fullPractical.evaluate(el => el.open), false);
+        await fullPractical.locator("summary").click();
+      }
       await page.locator("#rp-activity:not([aria-busy]) h2").first().waitFor({ timeout: 7000 }).catch(async error => {
         throw new Error(hash + " at " + width + "px: " + (await page.locator("main").innerText()).slice(0, 500) + "\n" + errors.join("\n"), { cause: error });
       });
@@ -106,6 +112,7 @@ try {
     await page.close();
   }
   await checkPracticalSimulations(browser, base);
+  await checkOsmosisPilot(browser, base);
   assert.deepEqual(errors, []);
   console.log("A-level practicals passed: 12 student routes and Catch up round trips at 320 and 1200 px, keyboard image enlargement, numerical tolerance, support, reveal, independent feedback and progress isolation.");
 } finally {
