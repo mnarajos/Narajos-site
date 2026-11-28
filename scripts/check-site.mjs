@@ -163,9 +163,9 @@ const teachingArticle=read("teaching-for-lasting-learning/index.html");
 requireTrue(about.includes('href="/teaching-for-lasting-learning/">Teaching and learning</a>'),"About article link missing");
 requireTrue(read("sitemap.xml").includes("https://narajos.com/teaching-for-lasting-learning/"),"Teaching article missing from sitemap");
 requireTrue(!sharedNav.includes('/teaching-for-lasting-learning/'),"Teaching article should not be added to the main navigation");
-requireTrue((teachingArticle.match(/class="article-figure"/g)||[]).length===5,"Teaching article needs five diagrams");
+requireTrue((teachingArticle.match(/class="article-figure(?: [^"]*)?"/g)||[]).length===6,"Teaching article needs six diagrams");
 requireTrue((teachingArticle.match(/class="diagnostic-scenario"/g)||[]).length===8,"Teaching article needs eight diagnostic scenarios");
-for(const slug of ["framework","performance","challenge-support","responsive-teaching","success-motivation"])for(const mode of ["desktop","mobile"]){
+for(const slug of ["framework","performance","challenge-support","responsive-teaching","success-motivation","integrated-learning"])for(const mode of ["desktop","mobile"]){
  const figure="assets/teaching-for-lasting-learning/"+slug+"-"+mode+".svg";
  requireTrue(existsSync(path.join(root,figure)),"Teaching diagram missing: "+figure);
  if(existsSync(path.join(root,figure)))requireTrue(/<title\b/.test(read(figure))&&/<desc\b/.test(read(figure)),"Accessible SVG title or description missing: "+figure);
