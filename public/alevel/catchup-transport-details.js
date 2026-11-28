@@ -11,8 +11,8 @@
   },
   "a3/phloem/1": {
    title:"Ringing and translocation evidence",
-   alt:"Two schematic stem sections are compared. Before ringing, outer bark and phloem surround the xylem. After a ring of bark and phloem is removed, the xylem remains continuous through the gap. Tissue swells above the ring as transported sugars accumulate there.",
-   caption:"Compare the stems: after the phloem is removed, sugars can accumulate above the ring and the tissue swells. The xylem remains intact; this is a simplified stem section.",
+   alt:"Two schematic stem sections are compared. Before ringing, outer bark and phloem surround the xylem. After a ring of bark and phloem is removed, the xylem remains continuous through the gap. Tissue swells above the ring.",
+   caption:"Compare the stems. Sugar accumulation above the missing phloem can help explain the swelling. A chemical test is needed to identify the accumulated substance; the xylem remains intact.",
    height:330,
    art:`<text x="62" y="24" text-anchor="middle">Before</text><text x="153" y="24" text-anchor="middle">After</text><rect x="34" y="42" width="56" height="181" fill="#c79b77" stroke="#805d45" stroke-width="2"/><rect x="51" y="42" width="22" height="181" fill="#efe1c9" stroke="#a68262" stroke-width="2"/><path d="M125 42h56v62q13 13 7 28h-70q-6-15 7-28Z" fill="#c79b77" stroke="#805d45" stroke-width="2"/><rect x="125" y="168" width="56" height="55" fill="#c79b77" stroke="#805d45" stroke-width="2"/><rect x="142" y="42" width="22" height="181" fill="#efe1c9" stroke="#a68262" stroke-width="2"/><text x="205" y="76">Swelling</text><text x="205" y="94">above ring</text><path d="M204 101l-17 17" stroke="#344958" stroke-width="2"/><text x="205" y="146">Ring</text><text x="205" y="164">removed</text><path d="M202 153h-23" stroke="#344958" stroke-width="2"/><text x="205" y="206">Xylem</text><text x="205" y="224">continuous</text><path d="M202 213l-38-20" stroke="#344958" stroke-width="2"/><text x="150" y="265" text-anchor="middle">Outer layer: bark and phloem</text>`
   }
