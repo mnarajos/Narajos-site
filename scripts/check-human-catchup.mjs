@@ -32,9 +32,9 @@ export async function checkHumanCatchup(browser, base) {
       else { await help(active); await active.getByRole("button", {name: "Revisit worked example"}).click(); }
     } else if (name === "independent") {
       if (await followup.isVisible()) await expand(model);
-      const primary = guided.getByRole("button", {name: "Apply it independently"});
+      const primary = guided.getByRole("button", {name: /^(Apply it independently|Continue: Your turn)$/});
       if (await guided.isVisible() && await primary.isVisible()) await primary.click();
-      else await page.getByRole("button", {name: "Skip to independent practice"}).click();
+      else await page.getByRole("button", {name: /^(Skip to independent practice|Go to your turn)$/}).click();
     } else if (name === "guided") {
       if (await independent.isVisible() && await independent.locator(".hb-help").isVisible()) {
         await help(independent);
@@ -120,8 +120,8 @@ export async function checkHumanCatchup(browser, base) {
         assert(await feedback(stage("independent"), "correct").isVisible(), key);
       } else {
         await stage("independent").getByRole("textbox").fill("An explanation to compare with the key points.");
-        await stage("independent").getByRole("button", { name: "Compare my explanation" }).press("Enter");
-        if (lesson.revision) {
+        await stage("independent").getByRole("button", { name: lesson.commonSupportPilot ? "Review answer" : "Compare my explanation" }).press("Enter");
+        if (lesson.revision || lesson.commonSupportPilot) {
           const review = stage("independent").locator("[data-hb-review]");
           assert.equal(await review.getByRole("listitem").count(), lesson.apply.points.length);
           await review.getByRole("button", { name: "Finish review" }).click();
