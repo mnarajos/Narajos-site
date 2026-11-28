@@ -1,0 +1,78 @@
+(function () {
+  "use strict";
+
+  // RP2 reuses the root-tip photograph and counting convention from the existing
+  // practical. The counts in other questions are illustrative, not measured data.
+  const teaching = `<p>A root-tip meristem contains cells that divide. Softening the tissue helps separate the cells, and a stain makes chromosomes easier to see. Pressing the coverslip straight down spreads cells into a thin layer so that neighbouring cells can be distinguished.</p><p>Locate the root-tip region at low power first; centre and focus it before changing to a higher-power objective. Use fine focus at high power. The online activity supports understanding of the practical; it does not demonstrate hands-on competence.</p>`;
+  const counting = `<p>The mitotic index is the number of cells in mitosis divided by the total number of clearly classifiable cells counted, including those in interphase. It is a proportion; multiply by 100 to express it as a percentage.</p><p>Use the centre of a nucleus, or the midpoint between two chromosome groups in one cell, to decide whether it is in the frame. Include centres on the top and left edges; exclude those on the bottom and right. At corners, include only the top-left corner. Record unclear cells separately and exclude them from both numerator and denominator. Sample several fields from the same root-tip region using positions chosen without selecting for visible dividing cells.</p>`;
+  const fieldA = `<figure class="osm-figure"><img src="/assets/required-practicals/rp2-onion-field-a.webp" width="515" height="221" alt="Onion root-tip micrograph: a cell with condensed chromosomes lies to the left of two diffuse nuclei. A partial nucleus at the far left has its centre outside the frame."><figcaption>Field A: onion root-tip micrograph. <a href="https://www.cellimagelibrary.org/images/CIL_43552">Shoba Shanti · CIL:43552</a>, public domain; cropped and converted to WebP.</figcaption></figure>`;
+  const tasks = {
+    "learn-squash": {
+      route: "learn", title: "Prepare cells to observe", intro: `<div class="osm-explanation"><div><p class="osm-eyebrow">Key idea</p>${teaching}<p><strong>Worked example:</strong> If cells overlap, it is difficult to decide where one cell ends and another begins. A thin squash helps make the cells distinguishable, making a count more reliable.</p></div>${fieldA}</div>`,
+      prompt: "Why is the stained root-tip tissue gently squashed under a coverslip?", kind: "choice",
+      choices: [["spread", "To spread cells into a thinner layer so they can be distinguished"], ["divide", "To make the cells divide more quickly"], ["stain", "To make the chromosomes absorb the stain after observation"]], answer: "spread",
+      hints: ["Think about what happens when cells in the meristem overlap in the microscope image."],
+      correct: "Correct. Squashing spreads the tissue, helping you distinguish cells rather than counting overlapping material as one cell.",
+      retry: "Think about whether the purpose is to change the cells' appearance for observation or to make living cells divide. Try again.",
+      model: "The squash spreads the tissue into a thin layer, so neighbouring cells are easier to distinguish and count.", next: "learn-count"
+    },
+    "learn-count": {
+      route: "learn", title: "Count cells in a field", intro: `<div class="osm-explanation"><div><p>In Field A, the partial nucleus at the far left has its centre outside the frame. There is one cell with condensed chromosomes and two cells in interphase whose centres lie inside.</p>${counting}<p><strong>Worked example:</strong> The mitotic index for these three clearly classified cells is 1 ÷ 3 ≈ 0.33. A single field is practice, not a representative estimate for the whole root tip.</p></div>${fieldA}</div>`,
+      prompt: "Why are the two interphase cells included in the total, even though they are not counted as cells in mitosis? Write your explanation, then compare it with the criteria.", kind: "written",
+      hints: ["What group of cells does the denominator of the mitotic index represent?"],
+      criteria: "State that the denominator includes all clearly classified cells counted, including interphase; distinguish this from the numerator, which includes cells in mitosis.",
+      model: "The denominator is all clearly classified cells counted, including interphase. The numerator is only the cells in mitosis, so the index is the fraction of the counted cells in mitosis.", next: "revise-index"
+    },
+    "revise-index": {
+      route: "revise", title: "Calculate a mitotic index", intro: `<p>In an illustrative root-tip sample, 12 cells are in mitosis out of 80 clearly classified cells in total, including interphase.</p>`,
+      prompt: "Calculate the mitotic index. Enter the proportion as a decimal.", kind: "number", answer: 0.15, tolerance: 0.000001,
+      hints: ["Divide the number of cells in mitosis by the total number of cells counted."],
+      correct: "Correct. The mitotic index is 12 ÷ 80 = 0.15. This is a proportion, equivalent to 15%.",
+      retry: "Check that you divided the number in mitosis by all 80 clearly classified cells. Enter the proportion as a decimal.",
+      model: "12 ÷ 80 = 0.15. The numerator is the number in mitosis; the denominator is all clearly classified cells counted.", next: "revise-apply"
+    },
+    "revise-apply": {
+      route: "revise", title: "Apply the calculation again", intro: `<p>In another illustrative sample, 14 of 70 clearly classified root-tip cells are in mitosis.</p>`,
+      prompt: "Calculate the mitotic index. Enter the proportion as a decimal.", kind: "number", answer: 0.2, tolerance: 0.000001,
+      hints: ["Use all 70 clearly classified cells as the denominator."],
+      correct: "Correct. The mitotic index is 14 ÷ 70 = 0.20, equivalent to 20%.",
+      retry: "Divide the 14 cells in mitosis by the 70 classified cells and enter a decimal proportion.",
+      model: "14 ÷ 70 = 0.20. This means 20% of the clearly classified cells counted were in mitosis.", next: "challenge-sample"
+    },
+    "challenge-sample": {
+      route: "challenge", title: "Choose fields fairly", intro: `<p>A student wants an estimate of the mitotic index for the meristem of an onion root tip. The slide contains many microscope fields.</p>`,
+      prompt: "Which sampling decision best reduces bias towards dividing cells?", kind: "choice",
+      choices: [["positions", "Choose field positions across the meristem before looking for dividing cells"], ["clusters", "Choose only fields with many clear chromosome clusters"], ["first", "Count one field chosen because it gives the highest index"]], answer: "positions",
+      hints: ["Would choosing fields because of the dividing cells already visible affect the sample?"],
+      correct: "Correct. Choosing positions without selecting for visible dividing cells reduces selection bias. Use the same region and consistent counting rules.",
+      retry: "Consider whether selecting fields because they contain many dividing cells makes them representative of the meristem. Try again.",
+      model: "Choose field positions across the same meristem region without selecting for visible dividing cells. This reduces selection bias; it does not guarantee a representative sample.", next: "challenge-evaluate"
+    },
+    "challenge-evaluate": {
+      route: "challenge", title: "Interpret and evaluate an estimate", intro: `<p>Two students use the same counting rules on illustrative onion root-tip samples. Student A chooses fields across the meristem before looking for dividing cells and finds 12 cells in mitosis out of 60 clearly classified cells. Student B selects the fields with the most visible dividing cells and finds 15 cells in mitosis out of 100 clearly classified cells.</p>`,
+      prompt: "Calculate each mitotic index and explain why these results alone cannot establish that the root tips differ in their underlying mitotic index. Write your reasoning, then review it against the criteria.", kind: "written",
+      hints: ["First calculate each proportion, then consider how the fields were selected and what else could vary."],
+      criteria: "Calculate A as 0.20 and B as 0.15; explain the difference in field selection and a source of uncertainty; avoid concluding that the root tips necessarily differ.",
+      model: "A: 12 ÷ 60 = 0.20. B: 15 ÷ 100 = 0.15. B selected fields for visible dividing cells, which can bias an estimate; A chose positions without that criterion. The results may also vary with the fields or roots sampled. The two figures alone do not establish a difference between the root tips; comparable sampling of several fields and roots would strengthen the comparison.", next: null
+    }
+  };
+  const previousTask = { "learn-count": "learn-squash", "revise-apply": "revise-index", "challenge-evaluate": "challenge-sample" };
+  const hintTerms = { "learn-squash": ["meristem", "meristem"] };
+  const wordHelpTargets = {
+    "learn-count": ["mitotic-index"], "revise-index": ["mitotic-index"], "revise-apply": ["mitotic-index"]
+  };
+  const routeInfo = {
+    learn: { title: "Learn", description: "Understand the root-tip squash and mitotic index.", first: "learn-squash" },
+    revise: { title: "Revise", description: "Retrieve and apply the mitotic-index calculation.", first: "revise-index" },
+    challenge: { title: "Challenge", description: "Apply sampling and evaluation to practical evidence.", first: "challenge-sample" }
+  };
+  window.MitosisPilot = window.NarajosLearningPilot.create({
+    practicalId: "practical-2", pageHeadingId: "mitosis-page-heading", topicHref: "#topic-a2", storagePrefix: "narajos.mitosis-rp2.pilot.v1.",
+    tasks, previousTask, hintTerms, wordHelpTargets, routeInfo, teaching,
+    incidentalTerms: ["meristem", "interphase", "mitosis"],
+    targetedTeaching: (route) => route === "revise" ? counting + teaching : teaching + counting,
+    targetedTeachingTitle: (route) => route === "revise" ? "Revisit mitotic index and sampling" : "Revisit the root-tip practical",
+    invalidNumberMessage: () => "Enter the mitotic index as a decimal proportion, without a % sign.",
+    reteachTarget: (id, route) => route === "revise" || route === "challenge" ? "learn-count" : "learn-squash"
+  });
+})();

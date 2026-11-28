@@ -3,6 +3,7 @@ import { chromium } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
 import { checkPracticalSimulations } from "./check-practical-simulations.mjs";
 import { checkOsmosisPilot } from "./check-osmosis-pilot.mjs";
+import { checkMitosisPilot } from "./check-mitosis-pilot.mjs";
 
 const { server, base } = await servePublic();
 let browser;
@@ -33,7 +34,7 @@ try {
       await page.locator('main a[href="' + hash + '"]').click();
       await page.waitForURL("**/" + hash);
       await page.waitForFunction(() => document.activeElement.tagName === "H1");
-      if (index === 2) {
+      if (index === 1 || index === 2) {
         const fullPractical = page.locator(".rp-full-practical");
         assert.equal(await fullPractical.evaluate(el => el.open), false);
         await fullPractical.locator(":scope > summary").click();
@@ -96,6 +97,7 @@ try {
     assert.equal(await correct.locator('[data-learning-feedback="corrected"]').textContent(), "You corrected your mistake!");
 
     await page.goto(course + "#practical-2");
+    await page.locator(".rp-full-practical > summary").click();
     const zoom = page.getByRole("button", { name: /enlarge/i }).first();
     await zoom.press("Enter");
     const imageDialog = page.getByRole("dialog");
@@ -113,6 +115,7 @@ try {
   }
   await checkPracticalSimulations(browser, base);
   await checkOsmosisPilot(browser, base);
+  await checkMitosisPilot(browser, base);
   assert.deepEqual(errors, []);
   console.log("A-level practicals passed: 12 student routes and Catch up round trips at 320 and 1200 px, keyboard image enlargement, numerical tolerance, support, reveal, independent feedback and progress isolation.");
 } finally {
