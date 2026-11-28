@@ -1,10 +1,12 @@
 # Plant transport source material
 
-The original, editable diagram drafts remain in `diagrams/`. The question bank
-has moved to [`public/alevel/plant-transport/questions.json`](../../public/alevel/plant-transport/questions.json),
-where it supplies the Challenge activities. Its numbers are illustrative, and
-the unfamiliar terms are supplied in each context. The activities are original
-teaching material and are not produced or endorsed by AQA.
+The original, editable diagram drafts remain in `diagrams/`, and
+`questions.json` retains the earlier editorial snapshot. The reviewed and
+adapted bank that supplies the Challenge activities is
+[`public/alevel/plant-transport/questions.json`](../../public/alevel/plant-transport/questions.json).
+Its numbers are illustrative, and the unfamiliar terms are supplied in each
+context. The activities are original teaching material and are not produced or
+endorsed by AQA.
 
 The website uses the shared A-level learning-pilot renderer. The course-specific
 activity config and its selected, adapted diagrams are in
