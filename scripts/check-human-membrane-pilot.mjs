@@ -97,8 +97,10 @@ export async function checkHumanMembranePilot(browser, base) {
     assert.doesNotMatch(await review.innerText(), /self-review is saved|review completed/i, "opening criteria is not review completion");
     assert.notEqual((await record())[lessonKey].independent.outcome, "selfReview");
     assert.equal(await independent.locator("[data-learning-feedback]").count(), 0, "writing is not auto-marked");
+    const improved = "Water moves out by osmosis, so the animal cell shrinks.";
+    await review.locator("[data-hb-revision]").fill(improved);
     await review.getByRole("button", { name: "Finish review" }).press("Enter");
-    assert.match(await review.innerText(), /self-review is saved/i);
+    assert.match(await review.innerText(), /review complete/i);
     await independent.getByRole("button", { name: "Continue: Try a fresh check" }).press("Enter");
     const followup = stage("followup");
     await followup.waitFor({ state: "visible" });
@@ -106,12 +108,33 @@ export async function checkHumanMembranePilot(browser, base) {
     await followup.getByRole("button", { name: "Back", exact: true }).press("Enter");
     await independent.waitFor({ state: "visible" });
     assert.match(new URL(page.url()).hash, /\?continue=independent$/);
-    assert.match(await review.innerText(), /self-review is saved/i, "Back restores a completed self-review");
+    assert.match(await review.innerText(), /review complete/i, "Back restores a completed self-review");
     assert.match(await review.innerText(), /water leaves the cell/i, "Back restores the written response");
     await page.reload();
     await independent.waitFor({ state: "visible" });
     assert.match(await review.innerText(), /water leaves the cell/i, "review and answer restore after reload");
+    assert.equal(await review.locator("[data-hb-revision]").inputValue(), improved, "the improvement survives completion and reload");
     assert.equal((await record())[lessonKey].independent.outcome, "selfReview");
+    await independent.getByRole("button", { name: "Try again", exact: true }).press("Enter");
+    const writtenAnswer = independent.locator("#hb-independent");
+    assert.equal(await writtenAnswer.inputValue(), improved, "Try again keeps the latest improved response editable");
+    assert(await writtenAnswer.isEditable());
+    await page.reload();
+    await independent.waitFor({ state: "visible" });
+    assert.equal(await writtenAnswer.inputValue(), improved, "the improved retry survives reload");
+    await independent.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
+    await review.locator("[data-hb-revision]").fill("");
+    await review.getByRole("button", { name: "Finish review" }).press("Enter");
+    await independent.getByRole("button", { name: "Try again", exact: true }).press("Enter");
+    assert.equal(await writtenAnswer.inputValue(), "", "an intentionally empty improvement remains empty on retry");
+    await page.reload();
+    await independent.waitFor({ state: "visible" });
+    assert.equal(await writtenAnswer.inputValue(), "", "an intentionally empty retry survives reload");
+    await writtenAnswer.fill("An original answer without changes.");
+    await independent.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
+    await review.getByRole("button", { name: "Finish review" }).press("Enter");
+    await independent.getByRole("button", { name: "Try again", exact: true }).press("Enter");
+    assert.equal(await writtenAnswer.inputValue(), "An original answer without changes.", "an untouched optional improvement keeps the original response");
     assert.equal(errors.length, 0, errors.join("\n"));
   } finally { await page.close(); }
 
@@ -145,6 +168,10 @@ export async function checkHumanMembranePilot(browser, base) {
   try {
     await blocked.addInitScript(key => {
       const set = Storage.prototype.setItem;
+      if (!sessionStorage.getItem("human-blocked-fixture-seeded")) {
+        set.call(localStorage, key, JSON.stringify({ "f171/example": { independent: { draft: "Unrelated saved work" } } }));
+        sessionStorage.setItem("human-blocked-fixture-seeded", "1");
+      }
       Storage.prototype.setItem = function (name, value) {
         if (name === key) throw new DOMException("Storage blocked", "QuotaExceededError");
         return set.call(this, name, value);
@@ -161,6 +188,13 @@ export async function checkHumanMembranePilot(browser, base) {
     await independent.waitFor({ state: "visible" });
     assert.equal(await independent.getByRole("textbox").inputValue(), "A response that cannot be saved.", "a draft must survive in-page remount while storage is unavailable");
     assert.match(await blocked.locator(".hb-storage").innerText(), /unavailable|could not be saved|not saved/i, "a successful storage probe must not label an unsaved draft saved");
+    await independent.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
+    const review = independent.locator("[data-hb-review]");
+    await review.getByRole("button", { name: "Finish review" }).press("Enter");
+    assert.match(await review.innerText(), /review complete/i, "the review can complete without persistent storage");
+    assert.doesNotMatch(await independent.innerText(), /self-review (?:is )?saved|your self-review is saved/i, "review completion must not falsely claim it was saved");
+    assert.match(await blocked.locator(".hb-storage").innerText(), /unavailable|could not be saved|not saved/i);
+    assert.equal((await blocked.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey))["f171/example"].independent.draft, "Unrelated saved work", "failed writes must preserve unrelated course progress");
   } finally { await blocked.close(); }
 
   // A failing read must never be converted to an empty record and written over

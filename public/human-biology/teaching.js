@@ -246,7 +246,7 @@
       '<label for="hb-' + stage + '-revision">Improve your answer (optional)</label>' +
       '<textarea id="hb-' + stage + '-revision" data-hb-revision rows="4" maxlength="3000"' +
       (complete ? ' readonly' : '') + '>' + escape(state.revised ?? state.original) + '</textarea>' +
-      (complete ? '<p>Your self-review is saved.</p>' : '<div class="actions"><button type="button" class="button primary" data-hb-action="finish-review">' + icon("check") + 'Finish review</button></div>');
+      (complete ? (commonSupport ? '<p>Review complete.</p>' : '<p>Your self-review is saved.</p>') : '<div class="actions"><button type="button" class="button primary" data-hb-action="finish-review">' + icon("check") + 'Finish review</button></div>');
   }
 
   function mount(key, lesson, reviewStep, resumeStage) {
@@ -412,7 +412,7 @@
         section.querySelector('button[type="submit"]').disabled = true;
       }
       if (state.note) html = '<p>' + escape(state.note) + '</p>';
-      if (state.outcome === "selfReview" && comparing) html = '<p>Self-review saved.</p>';
+      if (state.outcome === "selfReview" && comparing && !commonSupport) html = '<p>Self-review saved.</p>';
       if (state.outcome && !comparing) {
         let heading = outcomeLabels[state.outcome];
         if (state.accepted && state.outcome === "explained") {
@@ -526,6 +526,12 @@
         targeted.addEventListener("toggle", () => { if (targeted.open) markTeachingViewed(); });
         section.querySelector("[data-hb-return-question]").addEventListener("click", () => { targeted.open = false; const legend = section.querySelector("legend"); legend.tabIndex = -1; legend.focus(); });
         section.querySelector("[data-hb-retry]").addEventListener("click", () => {
+          if (textarea && state.original !== undefined) {
+            // Keep an intentionally empty revision as well as improved text.
+            const revision = section.querySelector("[data-hb-revision]");
+            state.draft = revision ? revision.value : (state.revised ?? state.original);
+            textarea.value = state.draft;
+          }
           delete state.outcome; delete state.accepted; delete state.original; delete state.criteria; delete state.revised; state.note = "";
           persistRecord(); showState(section, state, question);
           (textarea || form.querySelector('input[type="radio"]:checked') || form.querySelector('input[type="radio"]'))?.focus();

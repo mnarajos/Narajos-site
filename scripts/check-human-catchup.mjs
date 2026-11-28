@@ -125,7 +125,7 @@ export async function checkHumanCatchup(browser, base) {
           const review = stage("independent").locator("[data-hb-review]");
           assert.equal(await review.getByRole("listitem").count(), lesson.apply.points.length);
           await review.getByRole("button", { name: "Finish review" }).click();
-          assert(await review.getByText("Your self-review is saved.").isVisible());
+          assert(await review.getByText(lesson.commonSupportPilot ? "Review complete." : "Your self-review is saved.").isVisible());
           assert.equal(await stage("independent").locator("[data-learning-feedback]").count(), 0, "Self-review is not a checked answer");
         } else {
           assert.equal(await stage("independent").getByRole("status").getByRole("listitem").count(), lesson.apply.points.length);
