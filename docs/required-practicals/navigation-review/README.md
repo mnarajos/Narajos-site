@@ -1,6 +1,6 @@
 # Required practicals: navigation review
 
-The before captures predate the navigation draft. The after captures show the local branch integrated with the shared learning/UI standard and the merged RP2, RP3 and RP7 pilots, based on `main` at `9f21166` and the proposed pilot follow-up in [PR #122](https://github.com/mnarajos/Narajos-site/pull/122). They do not show the older private hosted preview.
+The before captures predate the navigation draft. The after captures show the local branch integrated with the shared learning/UI standard and the merged RP2, RP3 and RP7 pilots, captured against `main` at `9f21166` and the pilot follow-up in [PR #122](https://github.com/mnarajos/Narajos-site/pull/122), now merged. They do not show the older private hosted preview.
 
 The before and after screenshots show the A-level home, catalogue and the RP7 and RP11 practical pages at 1280 px and 390 px. The captures use the same local static site, with external fonts blocked and system fallbacks; full-page captures include the existing activities below the navigation.
 
@@ -28,9 +28,9 @@ The RP2, RP3 and RP7 pilots provide Learn / Revise / Challenge; their Learn rout
 | 7 | TLC setup, worked Rf, photographic measurement, supported and independent questions | Separate paper chromatography simulation, retaining its own saved progress and internal design |
 | 8 | DCPIP preparation, interactive treatment comparison, then a new-run application | Embedded with its investigation and practice |
 | 9 | Yeast endpoint setup, interactive comparison and evidence questions | Separate respiration simulation, retaining its own saved progress and internal design |
-| 10 | Choice-chamber model, observations and a directly accessible independent application | Embedded; application questions use the student's model evidence |
+| 10 | Choice-chamber model, observations and a directly accessible independent application | Embedded; the supported comparison uses the student's model evidence |
 | 11 | Quantitative Benedict’s setup, calibration graph, worked interpolation and dilution application | Separate glucose calibration simulation, retaining its own saved progress and internal design |
-| 12 | Quadrat and transect model, observations and a directly accessible independent application | Embedded; application questions use the student's sample |
+| 12 | Quadrat and transect model, observations and a directly accessible independent application | Embedded; the supported comparison uses the student's sample |
 
 The method explanations and worked examples stay with their original activities as scaffolds. Only repeated links promoting the separate RP7, RP9 and RP11 simulations were removed from those activity bodies. Their simulations, questions, diagrams, feedback, storage keys and learning sequences remain in their original applications. On RP8, RP10 and RP12, switching between the in-page links keeps the mounted investigation and its current evidence during the visit. RP10 and RP12 keep their normal evidence-based progression, while their self-contained application questions can also be opened directly. The original `#practical-N` links and standalone simulation URLs still work; the optional `#practical-N-practice` and embedded `#practical-N-simulation` fragments provide direct destinations.
 
