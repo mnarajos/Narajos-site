@@ -33,6 +33,11 @@ body:has(:is(#osmosis-pilot, #mitosis-pilot, #chromatography-pilot)):not(:has(.r
 .osm-mode-overview ul { margin: .5rem 0; padding-left: 1.25rem; }
 .osm-mode-overview li { margin: 0; }
 .osm-mode-overview li a { display: inline-flex; align-items: center; min-height: 44px; }
+.osm-contents { margin: .5rem 0 1rem; }
+.osm-contents summary { min-height: 44px; padding: .625rem 0; cursor: pointer; color: var(--osm-accent); text-decoration: underline; text-underline-offset: .16em; }
+.osm-contents ol { margin: .5rem 0; padding-left: 1.5rem; }
+.osm-contents li a { display: inline-flex; align-items: center; min-height: 44px; }
+.osm-contents a[aria-current="page"] { color: var(--osm-ink); font-weight: 600; }
 .osm-task { padding: clamp(1rem, 3vw, 1.5rem); background: var(--osm-paper); border: 1px solid var(--osm-line); border-radius: .875rem; }
 .osm-task p { margin: .75rem 0; }
 .osm-explanation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem); gap: 1.5rem; align-items: start; }

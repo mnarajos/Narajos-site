@@ -34,6 +34,15 @@ export async function checkPilotTransfer(browser, base) {
     await go("practical-3?route=learn&task=learn-method");
     let host = page.locator("#osmosis-pilot");
     await host.getByRole("heading", { name: "Prepare a fair comparison" }).waitFor();
+    assert.match(await host.locator(".osm-task > .osm-eyebrow").innerText(), /Learn · 3 of 5/);
+    await host.locator(".osm-contents summary").press("Enter");
+    assert.deepEqual(await host.locator(".osm-contents a").allTextContents(), ["Predict net water movement", "Explain a change in mass", "Prepare a fair comparison", "Interpret a mass-change graph", "Apply the evidence to a different tissue"]);
+    assert.equal(await host.locator('.osm-contents [aria-current="page"]').innerText(), "Prepare a fair comparison");
+    assert(await host.locator(".osm-contents a").evaluateAll(links => links.every(link => link.getBoundingClientRect().height >= 44)), "contents links need touch-friendly targets");
+    await host.locator(".osm-contents").getByRole("link", { name: "Interpret a mass-change graph" }).press("Enter");
+    await host.getByRole("heading", { name: "Interpret a mass-change graph" }).waitFor();
+    await host.getByRole("link", { name: "Back: Prepare a fair comparison" }).press("Enter");
+    await host.getByRole("heading", { name: "Prepare a fair comparison" }).waitFor();
     await host.getByRole("radio", { name: /remove all the water from inside/ }).check();
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await host.locator(".osm-feedback").innerText(), /not quite/i);

@@ -22,6 +22,17 @@
     function escapeText(value) {
       return String(value).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
+    function orderedTasks(route) {
+      const ordered = [], seen = new Set();
+      let current = routeInfo[route].first;
+      while (tasks[current] && tasks[current].route === route && !seen.has(current)) {
+        ordered.push(current);
+        seen.add(current);
+        current = tasks[current].next;
+      }
+      Object.keys(tasks).forEach(key => { if (tasks[key].route === route && !seen.has(key)) ordered.push(key); });
+      return ordered;
+    }
     function mount(host, options = {}) {
       const route = Object.hasOwn(routeInfo, options.route) ? options.route : "learn";
       const id = tasks[options.task] && tasks[options.task].route === route ? options.task : routeInfo[route].first;
@@ -37,6 +48,8 @@
       let canSave = storageAvailable();
       const targetedTeaching = config.targetedTeaching?.(route, id) || config.teaching || "";
       const targetedTeachingTitle = config.targetedTeachingTitle?.(route, id) || "Revisit teaching";
+      const routeTasks = orderedTasks(route);
+      const position = routeTasks.indexOf(id) + 1;
       const navigation = Object.entries(routeInfo).map(([name, item]) => {
         if (name === route) return `<a href="${taskHref(id)}" aria-current="page">${item.title}</a>`;
         if (modeFrom && tasks[modeFrom].route === name) return `<a href="${originHref(modeFrom)}">${item.title}</a>`;
@@ -48,9 +61,10 @@
         return `<a href="${target}">${item.title}</a>`;
       }).join("");
       const modeReturn = modeFrom ? `<p class="osm-return"><a href="${originHref(modeFrom)}">Return to ${escapeText(tasks[modeFrom].title)}</a></p>` : "";
-      const modeOverview = modeFrom && tasks[modeFrom].route !== route && options.modeOverview ? `<section class="osm-mode-overview" aria-labelledby="osm-mode-heading"><h2 id="osm-mode-heading" tabindex="-1">${escapeText(routeInfo[route].title)}: choose an activity</h2><p>No exact activity matches ${escapeText(tasks[modeFrom].title)}. Choose an activity in this practical; the first is shown below.</p><ul>${Object.entries(tasks).filter(([, candidate]) => candidate.route === route).map(([key, candidate]) => `<li><a href="${taskHref(key)}">${escapeText(candidate.title)}</a></li>`).join("")}</ul></section>` : "";
+      const modeOverview = modeFrom && tasks[modeFrom].route !== route && options.modeOverview ? `<section class="osm-mode-overview" aria-labelledby="osm-mode-heading"><h2 id="osm-mode-heading" tabindex="-1">${escapeText(routeInfo[route].title)}: choose an activity</h2><p>No exact activity matches ${escapeText(tasks[modeFrom].title)}. Choose an activity in this practical; the first is shown below.</p><ul>${routeTasks.map(key => `<li><a href="${taskHref(key)}">${escapeText(tasks[key].title)}</a></li>`).join("")}</ul></section>` : "";
+      const contents = modeOverview ? "" : `<details class="osm-contents"><summary>Contents: ${escapeText(routeInfo[route].title)}</summary><ol>${routeTasks.map(key => `<li><a href="${taskHref(key)}"${key === id ? ' aria-current="page"' : ""}>${escapeText(tasks[key].title)}</a></li>`).join("")}</ol></details>`;
       const optionsHTML = task.kind === "choice" ? `<fieldset><legend>${task.prompt}</legend>${task.choices.map(([value, label]) => `<label class="osm-choice"><input type="radio" name="osmosis-answer" value="${value}"${state.answer === value ? " checked" : ""}> ${label}</label>`).join("")}</fieldset>` : `<label for="osmosis-answer">${task.prompt}</label>${task.kind === "written" ? `<textarea id="osmosis-answer" rows="5">${escapeText(state.answer || "")}</textarea>` : `<input id="osmosis-answer" type="text" inputmode="decimal" autocomplete="off" value="${escapeText(state.answer || "")}">`}`;
-      host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="${pageHeadingId}"><div class="osm-heading"><p>${routeInfo[route].description}</p><a href="${topicHref}">Back to topic</a></div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${questionReturnHref}">Return to question</a></p>` : ""}${modeReturn}${modeOverview}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title}</p><h2 id="osm-task-heading" tabindex="-1">${task.title}</h2>${previousTask[id] ? `<p class="osm-back"><a href="${taskHref(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${extraIntro}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button></div><p class="sr-only osm-hint-status" role="status" aria-live="polite"></p><div class="osm-hints"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><details class="osm-teaching"><summary>${targetedTeachingTitle}</summary>${targetedTeaching}<p>Close this explanation to return to your response.</p></details><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use the explanation above without leaving the task."}</p><div class="osm-next"></div></section></section>`;
+      host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="${pageHeadingId}"><div class="osm-heading"><p>${routeInfo[route].description}</p><a href="${topicHref}">Back to topic</a></div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${questionReturnHref}">Return to question</a></p>` : ""}${modeReturn}${modeOverview}${contents}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title} · ${position} of ${routeTasks.length}</p><h2 id="osm-task-heading" tabindex="-1">${task.title}</h2>${previousTask[id] ? `<p class="osm-back"><a href="${taskHref(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${extraIntro}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button></div><p class="sr-only osm-hint-status" role="status" aria-live="polite"></p><div class="osm-hints"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><details class="osm-teaching"><summary>${targetedTeachingTitle}</summary>${targetedTeaching}<p>Close this explanation to return to your response.</p></details><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use the explanation above without leaving the task."}</p><div class="osm-next"></div></section></section>`;
       const form = host.querySelector("form");
       const feedback = host.querySelector(".osm-feedback");
       const hints = host.querySelector(".osm-hints");
