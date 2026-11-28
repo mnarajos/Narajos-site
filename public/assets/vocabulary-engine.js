@@ -140,10 +140,6 @@
     if (local && roots.includes(local)) return scopePolicy(local);
     const active = roots.filter(root => !scopePolicy(root).completed);
     if (!origin && active.includes(lastAssessment)) return scopePolicy(lastAssessment);
-    // A single explicitly opted-in practical task can supply its own safe
-    // lookup policy before the student has focused the question. Multiple
-    // open assessments remain restricted until a task is selected.
-    if (!origin && context.practical && active.length === 1 && active[0].hasAttribute("data-word-help-default-assessment")) return scopePolicy(active[0]);
     if (context.practical || page.sectional) {
       // Multiple independent prompts can share a page. Each prompt's allowlist only
       // applies within that prompt or when the student has selected that task.

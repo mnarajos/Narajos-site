@@ -1,6 +1,9 @@
 /* Local styling for the RP3 pilot; course tokens provide light and dark colours. */
 #main .rp-full-practical > summary { min-height: 44px; padding: .625rem 0; cursor: pointer; }
 #main .rp-full-practical > summary:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 3px; }
+/* RP3 uses contextual glossary controls in its hints. Other routes retain the toolbar. */
+body:has(#osmosis-pilot) .vocabulary-toolbar,
+body:has(#osmosis-pilot) .vocabulary-lookup-again { display: none; }
 .osmosis-pilot {
   --osm-paper: var(--card, #fff);
   --osm-ink: var(--ink, #24323e);
@@ -43,6 +46,7 @@
 .osmosis-pilot .osm-primary { color: var(--acc-ink, #fff); background: var(--osm-accent); text-decoration: none; }
 .osmosis-pilot .osm-quiet { color: var(--osm-accent); background: transparent; }
 .osmosis-pilot button:disabled { cursor: default; opacity: .7; }
+.osmosis-pilot button.context-vocabulary-term { display: inline; min-height: 0; padding: 0; border: 0; border-radius: .125em; background: transparent; color: inherit; font: inherit; text-align: start; text-decoration: underline dotted; text-underline-offset: .2em; }
 .osm-hints:not(:empty), .osm-feedback:not(:empty) { margin-top: 1rem; padding: .75rem 1rem; border-left: 4px solid var(--osm-accent); background: var(--acc-soft, #e7f1f0); border-radius: 0 .55rem .55rem 0; }
 .osm-hints p, .osm-feedback p { margin: .25rem 0; }
 .osm-teaching { margin: 1rem 0; }

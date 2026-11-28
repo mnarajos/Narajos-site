@@ -39,7 +39,7 @@ Worked examples expose decisions and reasoning, not only the result. Do not add 
 
 | Control | Meaning |
 | --- | --- |
-| **Hint** | Immediately opens an optional task-specific cue without penalty. |
+| **Hint** | Immediately opens an optional task-specific cue without penalty and, where relevant, reveals links on terms for contextual glossary support. |
 | **Help** | Optional support becomes available 10 seconds after Hint is opened, without a visible countdown. Label it clearly as revealing and explaining the answer before it is opened; it does not claim the response has been marked. Targeted teaching remains immediately available. There is no separate answer-reveal control. |
 | **Show an example** | Opens a worked example or analogous step; it does not submit or mark the response. Omit when the relevant example is already visible. |
 | **Check** | The site evaluates a response it can judge reliably and states the result. Use deterministic checking only where appropriate. |
@@ -58,14 +58,13 @@ Other controls should name their scope and consequence:
 | **Reset all progress** | Confirm that this clears progress for the current course in this browser on this device, with Cancel before deleting. The course areas are KS3 Science, GCSE Science (Biology, Chemistry and Physics together), A-level Biology and Human Biology. Preserve unrelated courses and settings where feasible. Report blocked storage or limits involving other open tabs truthfully; do not claim a complete reset if it could not be completed. Do not introduce additional reset modes. |
 | **Skip ahead** | Offer only in Revise after five consecutive independent first-attempt correct answers to distinct tasks, and only when authored Stretch questions exist at the end of that same activity. Selecting it offers the explicit choice **Skip to Stretch questions**; identify what would be skipped and keep normal continuation available. Skipped questions are not completed work, and a short correct run is evidence of performance, not definitive mastery. Do not offer this control in Learn or Challenge. |
 | **Cancel** | Closes the pending action without carrying it out or discarding work. |
-| **Word help** | Opens contextual definitions, distinct from a question Hint or answer-revealing Help. |
 | Exam controls | Name the actual action, such as **Start**, **Pause**, **Resume** or **Finish**. State timing, saving and submission effects where relevant; do not imply a response is submitted or assessed when it is not. |
 
 Feedback explains relevant science and what to do next, with an opportunity to revise, retry or apply the idea again. Offer a link to targeted teaching where useful. An individual answer can suggest a possible misunderstanding but does not establish a misconception; use cautious language. Preserve the response when opening support or revisiting teaching. Make clear whether the site checked the response or the student compared it with a model or criteria.
 
 When a hinge check or a pattern of responses suggests support may help, offer optional targeted Reteach with a return to the same task and response; do not block other routes. A teacher can interpret a hinge question using wider classroom evidence and professional judgement. Prepared software feedback has less context and must not infer a misconception from one response.
 
-Provide contextual glossary help for terms that may obstruct the task, accessible by keyboard and without blocking the question. Explain an idea in accessible language alongside its specialist term. Use existing vocabulary support where suitable.
+Where a question needs contextual glossary support, Hint reveals links on relevant words rather than adding a separate word-help control. Make the links and definitions keyboard-accessible and usable without blocking the question. Definitions must not reveal the task's answer ahead of the Hint-to-Help sequence, and opening them must not imply a checked answer or completed task. Explain an idea in accessible language alongside its specialist term and reuse existing vocabulary support where suitable. Glossary access for other purposes may use a different appropriate pattern.
 
 ### Sequenced activities and video
 
