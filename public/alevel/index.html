@@ -610,6 +610,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/learning-pilot.js"></script>
 <script src="/alevel/osmosis-pilot.js"></script>
 <script src="/alevel/mitosis-pilot.js"></script>
+<script src="/alevel/chromatography-pilot.js"></script>
 <script src="/alevel/essay-practice.js"></script>
 <script src="/alevel/drawing-bank.js"></script>
 <script src="/alevel/drawing-worked.js"></script>
@@ -4772,12 +4773,14 @@ function showPractical(number,focus,pilot){
   from==="lesson-"+t+"-"+id?["Back to lesson questions",from]:
   from.startsWith("topic-")?["Back to topic",from]:
   /^prac-p[123]$/.test(from)?["Back to paper practicals",from]:["All required practicals","practicals"];
- var isPilot=number===2||number===3;
+ var isPilot=number===2||number===3||number===7;
  var h='<p class="crumb"><a href="#'+esc(back[1])+'">← '+back[0]+'</a></p>'+
   (number===3?'<p class="spec">A-level Biology · Required practical 3</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
    number===2?'<p class="spec">A-level Biology · Required practical 2</p><h1 id="mitosis-page-heading">Mitosis in root tips</h1>':
+   number===7?'<p class="spec">A-level Biology · Required practical 7</p><h1 id="chromatography-page-heading">Chromatography of leaf pigments</h1>':
    '<p class="spec">Required practical '+number+'</p><h1>'+esc(r[1])+'</h1><p class="lead">Online preparation and practice for teacher-assessed practical work.</p>')+
-  (isPilot?'<div id="'+(number===3?'osmosis':'mitosis')+'-pilot"></div><details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>':'')+
+  (number===7?'<p><a href="/alevel/chromatography/">Open the RP7 simulation</a> (paper chromatography)</p>':'')+
+  (isPilot?'<div id="'+(number===3?'osmosis':number===2?'mitosis':'chromatography')+'-pilot"></div><details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>':'')+
   '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div>'+
   (isPilot?'</details>':'')+
   '<div class="rp-footer"><a class="btn" href="#catchup-'+t+'-'+id+'">Review key ideas</a>'+
@@ -4785,6 +4788,7 @@ function showPractical(number,focus,pilot){
  render(h,focus);
  if(number===3 && window.OsmosisPilot)leaveOsmosisPilot=window.OsmosisPilot.mount($("#osmosis-pilot"),pilot || {route:"learn",task:null,returnTask:null});
  if(number===2 && window.MitosisPilot)leaveOsmosisPilot=window.MitosisPilot.mount($("#mitosis-pilot"),pilot || {route:"learn",task:null,returnTask:null});
+ if(number===7 && window.ChromatographyPilot)leaveOsmosisPilot=window.ChromatographyPilot.mount($("#chromatography-pilot"),pilot || {route:"learn",task:null,returnTask:null});
  var host=$("#rp-activity");
  window.ALevelPracticals.mount(number,host).then(function(teardown){
   if(typeof teardown!=="function")return;
@@ -7360,7 +7364,7 @@ function setOrigin(h){var m;
  else if(h===""||h==="home")ORIGIN={h:"",label:"Back to home"};}
 function backTo(t){if(ORIGIN&&!(ORIGIN.t&&t&&ORIGIN.t!==t))return ORIGIN;return t?{h:"topic-"+t,label:"Back to "+DATA[t].code}:{h:"",label:"Back to home"};}
 function osmosisPilotRoute(hash){
- var match=/^practical-([23])(?:\?|$)/.exec(hash);
+ var match=/^practical-([237])(?:\?|$)/.exec(hash);
  if(!match)return null;
  var params=new URLSearchParams(hash.indexOf("?")<0?"":hash.slice(hash.indexOf("?")+1));
  var route=params.get("route");
@@ -7369,9 +7373,10 @@ function osmosisPilotRoute(hash){
 }
 function route(focus){
  var nextHash=location.hash.slice(1),pilotRoute=osmosisPilotRoute(nextHash),previousPilot=osmosisPilotRoute(viewedRoute);
- var pilotHost=pilotRoute&&$(pilotRoute.number===3?"#osmosis-pilot":"#mitosis-pilot"),pilotModule=pilotRoute&&(pilotRoute.number===3?window.OsmosisPilot:window.MitosisPilot);
+ var pilotHost=pilotRoute&&$(pilotRoute.number===3?"#osmosis-pilot":pilotRoute.number===2?"#mitosis-pilot":"#chromatography-pilot");
+ var pilotModule=pilotRoute&&(pilotRoute.number===3?window.OsmosisPilot:pilotRoute.number===2?window.MitosisPilot:window.ChromatographyPilot);
  // Keep the existing practical form and its responses intact when changing
- // only the pilot route or task. Do not remount the full RP3 activity.
+ // only the pilot route or task. Do not remount the full practical activity.
  if(pilotRoute&&previousPilot&&pilotRoute.number===previousPilot.number&&pilotHost&&pilotModule){
   if(nextHash===viewedRoute)return;
   viewedRoute=nextHash;
