@@ -3,7 +3,7 @@
 
   const PREFIX = "narajos.osmosis-rp3.pilot.v1.";
   const memory = Object.create(null);
-  const teaching = `<p>Water moves by osmosis from a higher (less negative) water potential to a lower water potential through a partially permeable membrane. In plant tissue, water crosses cell membranes. Water moves in both directions; the net movement is towards the lower water potential.</p><p>Adding sucrose generally lowers a solution’s water potential. Sucrose concentration and water potential are different quantities. A solution causing zero net mass change gives an estimate of tissue water potential if the tissue and solution have reached equilibrium.</p>`;
+  const teaching = `<p>Water moves by osmosis from a higher (less negative) water potential to a lower water potential through a partially permeable membrane. In plant tissue, water crosses cell membranes. Water moves in both directions; the net movement is towards the lower water potential.</p><p>Adding sucrose generally lowers a solution’s water potential. Sucrose concentration and water potential are different quantities. At zero net mass change, if equilibrium is reached, the solution and tissue have approximately equal water potentials. A calibration is needed to find a numerical water potential from the concentration.</p>`;
   const table = `<div class="osm-table-wrap"><table><caption>Simulated mean percentage mass change in potato cylinders</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Mean mass change / %</th></tr></thead><tbody><tr><td>0.00</td><td>+13</td></tr><tr><td>0.10</td><td>+9</td></tr><tr><td>0.20</td><td>+4</td></tr><tr><td>0.30</td><td>−1</td></tr><tr><td>0.40</td><td>−6</td></tr><tr><td>0.50</td><td>−10</td></tr></tbody></table></div>`;
   const tasks = {
     "learn-water": {
@@ -89,6 +89,10 @@
       memory[key] = { ...state };
       if (canSave && !save(key, state)) { canSave = false; storage.textContent = "Your response could not be saved. Keep this page open to avoid losing it; use the explanation above without leaving the task."; }
     }
+    function reteachURL() {
+      const teachTask = route === "revise" ? "learn-results" : "learn-water";
+      return `#practical-3?route=learn&task=${teachTask}&return=${id}`;
+    }
     function offerNext() {
       form.querySelector('button[type="submit"]').classList.replace("osm-primary", "osm-quiet");
       next.innerHTML = task.next ? `<a class="osm-primary osm-next-link" href="${href(task.next)}">Continue: ${tasks[task.next].title}</a>` : `<p>You have reviewed this task. <a href="#topic-a2">Return to the topic</a> or choose another route above.</p>`;
@@ -115,8 +119,7 @@
           hints.append(explanation);
           const reteach = document.createElement("a");
           reteach.textContent = "Reteach";
-          const teachTask = route === "revise" ? "learn-results" : "learn-water";
-          reteach.href = `#practical-3?route=learn&task=${teachTask}&return=${id}`;
+          reteach.href = reteachURL();
           hints.append(reteach);
           help.remove();
         }, { once: true });
@@ -138,7 +141,16 @@
       const correct = task.kind === "choice" ? value === task.answer : Number.isFinite(n) && Math.abs(n - task.answer) <= task.tolerance + 1e-9;
       feedback.dataset.outcome = correct ? "correct" : "retry";
       feedback.textContent = correct ? task.correct : "Not quite. " + task.retry;
-      if (correct) offerNext(); else { next.innerHTML = ""; form.querySelector('button[type="submit"]').classList.replace("osm-quiet", "osm-primary"); }
+      if (correct) offerNext(); else {
+        const link = document.createElement("a");
+        link.href = reteachURL();
+        link.textContent = "Reteach";
+        const prompt = document.createElement("p");
+        prompt.append("Need another explanation? ", link);
+        feedback.append(prompt);
+        next.innerHTML = "";
+        form.querySelector('button[type="submit"]').classList.replace("osm-quiet", "osm-primary");
+      }
     });
     const reveal = host.querySelector(".osm-reveal");
     if (reveal) reveal.addEventListener("click", () => { feedback.dataset.outcome = "revealed"; feedback.innerHTML = task.kind === "written" ? `<p><strong>Model answer:</strong> ${task.model}</p><p>Your response has not been marked by the site.</p>` : `<p><strong>Answer:</strong> ${task.model}</p>`; offerNext(); });

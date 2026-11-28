@@ -35,7 +35,7 @@ try {
       if (index === 2) {
         const fullPractical = page.locator(".rp-full-practical");
         assert.equal(await fullPractical.evaluate(el => el.open), false);
-        await fullPractical.locator("summary").click();
+        await fullPractical.locator(":scope > summary").click();
       }
       await page.locator("#rp-activity:not([aria-busy]) h2").first().waitFor({ timeout: 7000 }).catch(async error => {
         throw new Error(hash + " at " + width + "px: " + (await page.locator("main").innerText()).slice(0, 500) + "\n" + errors.join("\n"), { cause: error });

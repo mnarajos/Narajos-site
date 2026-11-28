@@ -72,6 +72,12 @@ export async function checkOsmosisPilot(browser, base) {
     await page.clock.resume();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /initial mass.*try again/i);
+    await feedback.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await pilot.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
+    await pilot.getByRole("link", { name: "Return to question" }).press("Enter");
+    await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
+    assert.match(new URL(page.url()).hash, /route=revise&task=revise-mass/);
+    assert.equal(await answer.inputValue(), "5", "feedback reteaching must retain the attempted response");
     // Revisit teaching and return without discarding the attempted response.
     await pilot.getByText("Revisit percentage change and water potential", { exact: true }).press("Enter");
     assert(await pilot.getByText(/Water moves by osmosis/).isVisible());
