@@ -51,7 +51,7 @@ Other controls should name their scope and consequence:
 
 | Control | Meaning |
 | --- | --- |
-| **Exit** or **Leave [activity]** | Leaves for the stated destination. Preserve saved work; warn about work that would actually be lost. |
+| **Exit** | Leaves the current lesson or activity for a stated destination. Identify the activity in context, preserve saved work and warn about work that would actually be lost. |
 | **Save and pause** | Saves restorable work on this device and pauses or leaves the activity; report failure. When saving is automatic, describe that status rather than offering a misleading save button. |
 | **Clear progress** | Identify the affected activity or course and device, and ask for confirmation with Cancel before deleting. Report the outcome; do not clear unrelated work. |
 | **Skip ahead** | Name the questions skipped and destination, and explain progress effects. Keep normal continuation available; skipped work is not completed work. |
