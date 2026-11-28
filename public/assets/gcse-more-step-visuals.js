@@ -648,8 +648,8 @@ function highLightExperiment() {
     '<path d="M160 82 H286 V153 H160 Z" fill="#dbeef4"/>'+
     '<path d="M158 47 V155 H288 V47 M208 98 V19 H257 V98" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
     '<path d="M200 147 Q214 120 211 105 M212 123 Q190 114 192 105 M211 117 Q230 109 229 97" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    circle(222,87,3,'white',blue)+circle(230,74,3,'white',blue)+text(280,56,'Gas',blue,14)+text(225,172,'Pondweed',teal,14)+text(225,198,'CO₂ in solution',blue,14),
-    'Collect oxygen per minute. Change carbon dioxide supply in the solution while keeping other factors the same.',215);
+    circle(222,87,3,'white',blue)+circle(230,74,3,'white',blue)+text(280,56,'Gas',blue,14)+text(225,172,'Pondweed',teal,14)+text(225,208,'CO₂ in solution',blue,14),
+    'Collect oxygen per minute. Change carbon dioxide supply in the solution while keeping other factors the same.',225);
 }
 function homeostasis() {
   return fig('A negative feedback response',
