@@ -56,6 +56,8 @@ export async function checkOsmosisPilot(browser, base) {
     await pilot.getByRole("heading", { name: "Estimate the matching concentration" }).waitFor();
     await pilot.getByRole("link", { name: "Back: Identify water loss" }).press("Enter");
     assert(await pilot.getByRole("radio", { name: /−1% at 0.30/ }).isChecked());
+    await page.evaluate(() => sessionStorage.removeItem("narajos.osmosis-rp3.pilot.v1.revise-mass"));
+    await page.reload(); // Clear the module's in-memory fallback for this fresh timing scenario.
     await go("practical-3?route=revise&task=revise-mass");
     const answer = pilot.getByLabel(/Calculate the percentage change in mass/);
     const feedback = pilot.locator(".osm-feedback");
@@ -70,17 +72,30 @@ export async function checkOsmosisPilot(browser, base) {
     assert.equal(await answer.inputValue(), "5");
     assert.equal(await pilot.getByRole("button", { name: "Help (shows answer explanation)", exact: true }).count(), 0);
     assert.doesNotMatch(await pilot.innerText(), /\b\d+ seconds?\b/i);
-    await page.clock.fastForward(9999);
+    await page.clock.fastForward(5000);
+    await pilot.getByRole("link", { name: "Learn", exact: true }).press("Enter");
+    await pilot.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
+    assert(await pilot.locator(".osm-hints p").first().isVisible());
+    await page.clock.fastForward(4999);
     assert.equal(await pilot.getByRole("button", { name: "Help (shows answer explanation)", exact: true }).count(), 0);
     await page.clock.fastForward(1);
+    await pilot.getByRole("link", { name: "Learn", exact: true }).press("Enter");
+    await pilot.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
+    assert(await pilot.locator(".osm-hints p").first().isVisible());
+    assert(await pilot.getByRole("button", { name: "Help (shows answer explanation)", exact: true }).isVisible(), "available help stays available after navigating away and back");
     await pilot.getByRole("button", { name: "Help (shows answer explanation)", exact: true }).press("Enter");
     assert.match(await pilot.locator(".osm-hints").innerText(), /Help:/);
     await pilot.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await pilot.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
+    assert.equal(await pilot.getByText(/Worked example: estimate a zero-change concentration/).count(), 0);
     await pilot.getByRole("link", { name: "Return to question" }).press("Enter");
     await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
     assert.match(new URL(page.url()).hash, /route=revise&task=revise-mass/);
     assert.equal(await answer.inputValue(), "5");
+    assert.match(await pilot.locator(".osm-hints").innerText(), /Help:/, "opened explanation remains visible on return");
+    assert(await pilot.getByRole("link", { name: "Reteach", exact: true }).isVisible());
     await page.clock.resume();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /initial mass.*try again/i);
@@ -115,6 +130,7 @@ export async function checkOsmosisPilot(browser, base) {
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /Correct/);
     await go("practical-3?route=learn&task=learn-results");
+    assert.equal(await pilot.getByText(/Worked example: estimate a zero-change concentration/).count(), 0);
     const writing = pilot.getByRole("textbox");
     const draft = "Water leaves the tissue because its water potential is higher.";
     await pilot.getByRole("button", { name: "Show answer" }).press("Enter");
@@ -167,6 +183,7 @@ export async function checkOsmosisPilot(browser, base) {
     await host.getByRole("link", { name: "Return to question" }).press("Enter");
     await host.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
     assert.equal(await text.inputValue(), "A response kept in memory.");
+    assert.match(await host.locator(".osm-hints").innerText(), /Help:/);
     await blocked.clock.resume();
     await host.getByText("Revisit water potential", { exact: true }).press("Enter");
     assert.equal(await text.inputValue(), "A response kept in memory.");

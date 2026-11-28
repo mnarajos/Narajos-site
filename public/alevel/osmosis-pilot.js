@@ -105,29 +105,53 @@
     }
     form.addEventListener("input", onEdit);
     form.addEventListener("change", onEdit);
-    hintButton.addEventListener("click", () => {
-      const p = document.createElement("p"); p.textContent = task.hints[0]; hints.append(p);
+    function showHint() {
+      const p = document.createElement("p");
+      p.textContent = task.hints[0];
+      hints.append(p);
       hintButton.disabled = true;
       hintButton.textContent = "Hint shown";
-      helpTimer = window.setTimeout(() => {
-        const help = document.createElement("button");
-        help.type = "button";
-        help.className = "osm-quiet osm-help";
-        help.textContent = "Help (shows answer explanation)";
-        help.addEventListener("click", () => {
-          const explanation = document.createElement("p");
-          explanation.textContent = "Help: " + task.model;
-          hints.append(explanation);
-          const reteach = document.createElement("a");
-          reteach.textContent = "Reteach";
-          reteach.href = reteachURL();
-          hints.append(reteach);
-          help.remove();
-        }, { once: true });
-        host.querySelector(".osm-help-slot").append(help);
-        helpTimer = null;
-      }, 10000);
-    }, { once: true });
+    }
+    function showHelpExplanation() {
+      const explanation = document.createElement("p");
+      explanation.textContent = "Help: " + task.model;
+      hints.append(explanation);
+      const reteach = document.createElement("a");
+      reteach.textContent = "Reteach";
+      reteach.href = reteachURL();
+      hints.append(reteach);
+    }
+    function showHelpButton() {
+      const help = document.createElement("button");
+      help.type = "button";
+      help.className = "osm-quiet osm-help";
+      help.textContent = "Help (shows answer explanation)";
+      help.addEventListener("click", () => {
+        state.helpViewed = true;
+        remember();
+        showHelpExplanation();
+        help.remove();
+      }, { once: true });
+      host.querySelector(".osm-help-slot").append(help);
+      helpTimer = null;
+    }
+    function restoreHelp() {
+      if (state.helpViewed === true) { showHelpExplanation(); return; }
+      const remaining = Math.max(0, Math.min(10000, 10000 - (Date.now() - state.hintOpenedAt)));
+      if (remaining === 0) showHelpButton();
+      else helpTimer = window.setTimeout(showHelpButton, remaining);
+    }
+    if (typeof state.hintOpenedAt === "number" && Number.isFinite(state.hintOpenedAt)) {
+      showHint();
+      restoreHelp();
+    } else {
+      hintButton.addEventListener("click", () => {
+        state.hintOpenedAt = Date.now();
+        remember();
+        showHint();
+        restoreHelp();
+      }, { once: true });
+    }
     form.addEventListener("submit", event => {
       event.preventDefault();
       const value = answer().trim();
