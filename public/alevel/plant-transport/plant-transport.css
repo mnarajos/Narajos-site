@@ -1,0 +1,10 @@
+/* Page-specific layout around the existing learning-pilot styles. */
+body:has(#plant-transport-pilot) .vocabulary-toolbar,
+body:has(#plant-transport-pilot) .vocabulary-lookup-again { display: none; }
+#main.wrap:has(> #plant-transport-pilot) { max-width: 64rem; }
+.plant-contexts { margin: 1rem 0; }
+.plant-contexts summary { min-height: 44px; padding: .625rem 0; cursor: pointer; }
+.plant-contexts li { margin: .35rem 0; }
+.plant-figure-scroll { max-width: 100%; overflow-x: auto; }
+.plant-figure-scroll img { display: block; width: 100%; min-width: 850px; max-width: none; height: auto; }
+#plant-transport-pilot :is(.plant-figure-scroll, .osm-table-wrap):focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 3px; }

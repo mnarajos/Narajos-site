@@ -1,0 +1,202 @@
+import assert from "node:assert/strict";
+import { pathToFileURL } from "node:url";
+
+// The plant activities use the existing pilot renderer. Check their own data,
+// routing and state continuity, including genuinely open written responses.
+export async function checkPlantTransportPilot(browser, base) {
+  const app = base + "/alevel/";
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const host = page.locator("#plant-transport-pilot");
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const go = async (route, task) => {
+    await page.goto(`${app}#plant-transport?route=${route}&task=${task}`);
+    await host.locator("#osm-task-heading").waitFor();
+  };
+  try {
+    await page.clock.install();
+    await page.goto(app + "#topic-a3");
+    assert(await page.getByRole("link", { name: "Plant transport: Learn, Revise and Challenge" }).count() >= 1);
+    for (const [route, id, heading] of [
+      ["learn", "learn-tissues", "Compare transport tissues"],
+      ["revise", "revise-cohesion", "Retrieve a link in xylem transport"],
+      ["challenge", "challenge-apoplast-a", "Cellulose and the apoplast · part a"]
+    ]) {
+      await go(route, id);
+      assert.equal(await host.locator("#osm-task-heading").innerText(), heading);
+      assert.equal((await host.locator('.osm-routes [aria-current="page"]').innerText()).toLowerCase(), route);
+      assert(await host.getByRole("button", { name: "Hint", exact: true }).isEnabled());
+      assert(await host.locator(".osm-teaching summary").isVisible());
+    }
+    for (const [id, heading] of [
+      ["apoplast", "Cellulose and the apoplast"], ["casparian", "The Casparian strip and mineral uptake"],
+      ["plasmodesmata", "Plasmodesmata and the symplast"], ["root-pressure", "Root pressure and respiration"],
+      ["aquaporins", "Aquaporins and water movement"], ["tracer", "Aphid stylets and labelled carbon"]
+    ]) {
+      await go("challenge", `challenge-${id}-a`);
+      assert.match(await host.locator("#osm-task-heading").innerText(), new RegExp(heading));
+      assert(await host.getByRole("table", { name: "Illustrative data" }).isVisible());
+    }
+    for (const [id, answer] of [
+      ["apoplast-c", "60%"], ["casparian-c", "60"], ["plasmodesmata-b", "40"],
+      ["root-pressure-b", "62.5"], ["aquaporins-c", "40"], ["tracer-b", "10"]
+    ]) {
+      await go("challenge", `challenge-${id}`);
+      const field = host.locator("#osmosis-answer");
+      if (id === "casparian-c") {
+        await field.fill("60%");
+        await host.getByRole("button", { name: "Check answer" }).press("Enter");
+        assert.match(await host.locator(".osm-feedback").innerText(), /without a unit symbol/i);
+      }
+      await field.fill(answer);
+      await host.getByRole("button", { name: "Check answer" }).press("Enter");
+      assert.match(await host.locator(".osm-feedback").innerText(), /^Correct\./);
+    }
+    await go("challenge", "challenge-apoplast-a");
+    const written = "The polar groups can interact with water.";
+    await host.getByRole("textbox").fill(written);
+    await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
+    const term = host.locator('.osm-hints button.context-vocabulary-term[data-vocabulary-term="cellulose"]');
+    await term.press("Enter");
+    const glossary = page.locator("dialog.vocabulary-panel[open]");
+    await glossary.locator(".vocabulary-meaning").waitFor();
+    assert.doesNotMatch(await glossary.innerText(), /hydrogen bonds/i, "the incidental definition must not disclose the answer");
+    await page.keyboard.press("Escape");
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
+    assert.equal(await host.getByRole("button", { name: "Help (shows answer explanation)" }).count(), 0);
+    await page.clock.fastForward(10000);
+    await host.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
+    await host.getByRole("button", { name: "Review answer" }).press("Enter");
+    assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
+    // An unmatched mode switch offers an overview and preserves the originating
+    // question, including its response and self-review, by either return path.
+    await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Revise: choose an activity" }).waitFor();
+    assert.doesNotMatch(await host.locator(".osm-mode-overview").innerText(), /this practical/i, "plant transport is a topic");
+    assert(await host.locator("#osm-mode-heading").evaluate(el => el === document.activeElement), "mode overview receives focus");
+    await host.getByRole("link", { name: "Return to Cellulose and the apoplast · part a", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
+    assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
+    await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Revise: choose an activity" }).waitFor();
+    await host.getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
+    await host.locator(".osm-hints").getByRole("link", { name: "Reteach" }).press("Enter");
+    await host.getByRole("heading", { name: "Compare water potentials" }).waitFor();
+    await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Revise: choose an activity" }).waitFor();
+    await host.getByRole("link", { name: "Learn", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Compare water potentials" }).waitFor();
+    assert.equal(await host.getByRole("link", { name: "Return to Compare water potentials", exact: true }).count(), 0, "no self-return link");
+    await host.getByRole("link", { name: "Return to question" }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
+    assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
+    await host.getByRole("link", { name: /Continue: Cellulose and the apoplast · part b/ }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part b" }).waitFor();
+    await host.getByRole("link", { name: /Back: Cellulose and the apoplast · part a/ }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
+    await page.reload();
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
+    await go("challenge", "challenge-apoplast-e");
+    await host.getByRole("textbox").fill("Water can also cross living cell membranes.");
+    await host.getByRole("button", { name: "Review answer" }).press("Enter");
+    await host.getByRole("link", { name: /Continue: The Casparian strip and mineral uptake · part a/ }).press("Enter");
+    await host.getByRole("heading", { name: "The Casparian strip and mineral uptake · part a" }).waitFor();
+    await host.getByRole("link", { name: /Back: Cellulose and the apoplast · part e/ }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part e" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), "Water can also cross living cell membranes.");
+    await page.goto(`${app}#plant-transport?route=challenge&task=challenge-apoplast-a&from=revise-evidence`);
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.match(await host.getByRole("link", { name: "The Casparian strip and mineral uptake", exact: true }).getAttribute("href"), /from=revise-evidence/);
+    assert.equal(errors.length, 0, errors.join("\n"));
+  } finally { await page.close(); }
+
+  const blocked = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await blocked.addInitScript(() => Object.defineProperty(window, "sessionStorage", { configurable: true, get() { throw new Error("Storage blocked"); } }));
+    await blocked.goto(`${app}#plant-transport?route=challenge&task=challenge-apoplast-a`);
+    const host = blocked.locator("#plant-transport-pilot");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.match(await host.locator(".osm-storage").innerText(), /kept on this page only/i);
+    await host.getByRole("textbox").fill("A draft in memory");
+    await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Retrieve a link in xylem transport" }).waitFor();
+    await host.getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), "A draft in memory");
+  } finally { await blocked.close(); }
+
+  for (const [label, width, height] of [["desktop", 1280, 900], ["phone", 390, 844], ["narrow-phone", 320, 760]]) {
+    const capture = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
+    const host = capture.locator("#plant-transport-pilot");
+    const output = state => `/tmp/narajos-plant-${label}-${state}.png`;
+    try {
+      await capture.goto(`${app}#plant-transport?route=learn&task=learn-tissues`);
+      await host.getByRole("heading", { name: "Compare transport tissues" }).waitFor();
+      assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${label}: page overflow`);
+      const diagram = host.getByRole("region", { name: "Scrollable plant transport tissue diagram" });
+      assert(await diagram.isVisible());
+      if (width < 500) {
+        assert(await diagram.evaluate(el => el.scrollWidth > el.clientWidth), `${label}: the wide diagram should scroll locally`);
+        await diagram.focus();
+        await capture.keyboard.press("ArrowRight");
+        await capture.waitForFunction(el => el.scrollLeft > 0, await diagram.elementHandle(), { timeout: 3000 });
+      }
+      await capture.screenshot({ path: output("opening") });
+      await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+      await host.locator(".osm-hints").evaluate(el => el.scrollIntoView({ block: "center" }));
+      await capture.screenshot({ path: output("hint") });
+      await host.locator('.osm-hints button.context-vocabulary-term[data-vocabulary-term="xylem"]').press("Enter");
+      await capture.locator("dialog.vocabulary-panel[open] .vocabulary-meaning").waitFor();
+      await capture.screenshot({ path: output("hint-glossary") });
+      await capture.keyboard.press("Escape");
+      await host.getByRole("radio", { name: "Its lignified walls" }).check();
+      await host.getByRole("button", { name: "Check answer" }).press("Enter");
+      await host.locator(".osm-feedback").evaluate(el => el.scrollIntoView({ block: "center" }));
+      await capture.screenshot({ path: output("feedback") });
+      await capture.goto(`${app}#plant-transport?route=challenge&task=challenge-casparian-a`);
+      await host.getByRole("heading", { name: "The Casparian strip and mineral uptake · part a" }).waitFor();
+      await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+      await host.getByRole("textbox").fill("The strip blocks the wall pathway.");
+      await host.getByRole("button", { name: "Review answer" }).press("Enter");
+      assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${label}: challenge overflows`);
+      await host.locator(".osm-feedback").evaluate(el => el.scrollIntoView({ block: "center" }));
+      await capture.screenshot({ path: output("challenge-review") });
+      await host.getByRole("region", { name: "Scrollable diagram of routes through a root" }).evaluate(el => el.scrollIntoView({ block: "center" }));
+      await capture.screenshot({ path: output("root-diagram") });
+      await capture.goto(`${app}#plant-transport?route=challenge&task=challenge-root-pressure-b`);
+      await host.getByRole("heading", { name: "Root pressure and respiration · part b" }).waitFor();
+      const table = host.getByRole("region", { name: "Scrollable illustrative data table" });
+      if (width === 320) {
+        assert(await table.evaluate(el => el.scrollWidth > el.clientWidth), "narrow phone: data table should scroll locally");
+        await table.focus();
+        await capture.keyboard.press("ArrowRight");
+        await capture.waitForFunction(el => el.scrollLeft > 0, await table.elementHandle(), { timeout: 3000 });
+      }
+      await table.evaluate(el => el.scrollIntoView({ block: "center" }));
+      await capture.screenshot({ path: output("data-table") });
+    } finally { await capture.close(); }
+  }
+  console.log("Plant transport routes, calculations, self-review, support, continuity and viewports passed.");
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const { chromium } = await import("playwright");
+  const { servePublic } = await import("./browser-test-site.mjs");
+  const { server, base } = await servePublic();
+  let browser;
+  try {
+    browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
+    await checkPlantTransportPilot(browser, base);
+  } finally {
+    if (browser) await browser.close();
+    server.close();
+  }
+}

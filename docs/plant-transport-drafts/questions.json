@@ -1,0 +1,530 @@
+{
+  "version": "2026-11-28-review-3",
+  "status": "Draft for scientific and editorial review; not published or validated by AQA",
+  "intended_use": "Editorial content draft: the six multipart unfamiliar-context sequences are candidates for Challenge; selected shorter applications may also be adapted as end-of-Revise Stretch. Challenge remains directly accessible and distinct from Stretch. Navigation, presentation, interactions and progress follow the shared standard and the A-level course plan when available.",
+  "data_note": "All numerical datasets are invented for instructional use, not observed results.",
+  "schema_note": "Editorial draft data, not a proposed shared component or runtime schema; existing IDs are stable editorial identifiers, not route assignments.",
+  "alignment": {
+    "standard": "docs/learning-and-ui-standards.md",
+    "reviewed_main": "1465e3f03161c1968a4ba0c9b1ef053a8f9c517e",
+    "course_plan": "A-level learning-structure plan was not available on main during this review.",
+    "reuse_candidates": [
+      "public/alevel/learning-pilot.js",
+      "public/alevel/chromatography-pilot.js",
+      "existing A-level passage practice"
+    ],
+    "implementation_check": "Verify reuse of shared context and diagrams, accessible descriptions, numeric units, direct links and response restoration; follow the standard for Hint, Help, Review answer and Reteach."
+  },
+  "mark_note": "Marks are provisional author indications, not official AQA marks. Hints and model points are draft content; their presentation and checking must follow the merged shared standard.",
+  "sets": [
+    {
+      "id": "stretch_apoplast_cellulose",
+      "title": "Cellulose and the apoplast",
+      "core_links": [
+        "3.1.2 carbohydrates and cellulose",
+        "3.1.7 water",
+        "3.2.3 transport across membranes"
+      ],
+      "context": [
+        "The apoplast is the network of plant cell walls and spaces outside cell-surface membranes. Water can move through water-filled parts of this network.",
+        "Plant cell walls contain cellulose. Cellulose molecules contain many hydroxyl (–OH) groups.",
+        "Researchers used artificial cellulose-based matrices as models of cell walls. They treated some matrices so that fewer hydroxyl groups were available to water. The treatment also narrowed some spaces in the matrices. All matrices were tested under the same pressure difference and temperature.",
+        "The table shows illustrative data. Each value is the mean from six matrices; no variation is shown."
+      ],
+      "table": [
+        [
+          "Matrix",
+          "Mean rate of water flow / mm³ s⁻¹"
+        ],
+        [
+          "Untreated",
+          "12.0"
+        ],
+        [
+          "Treated",
+          "4.8"
+        ]
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "marks": 2,
+          "prompt": "Use your knowledge of cellulose and water to suggest why a cellulose-rich wall can become wetted, allowing water to enter the apoplast.",
+          "hint": "Think about the hydroxyl groups and the type of interaction they can form with water.",
+          "points": [
+            "Hydroxyl groups are polar and can form hydrogen bonds with water.",
+            "This makes cellulose hydrophilic so water can wet the wall and occupy spaces within it."
+          ],
+          "note": "This explains wetting; a suitable driving force is still required for net flow."
+        },
+        {
+          "id": "b",
+          "marks": 2,
+          "prompt": "Explain why the movement of water through spaces in a cell wall is not necessarily osmosis.",
+          "hint": "Recall the defining role of a partially permeable membrane in osmosis.",
+          "points": [
+            "A water-filled cell-wall pathway does not itself require water to cross a partially permeable membrane.",
+            "Osmosis is the net movement of water across a partially permeable membrane down a water-potential gradient."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 2,
+          "prompt": "Calculate the percentage decrease in mean water flow after treatment.",
+          "hint": "Find the difference, divide by the untreated value and multiply by 100.",
+          "points": [
+            "Decrease = 12.0 − 4.8 = 7.2 mm³ s⁻¹.",
+            "Percentage decrease = 7.2 ÷ 12.0 × 100 = 60%."
+          ],
+          "answer": 60,
+          "unit": "%"
+        },
+        {
+          "id": "d",
+          "marks": 3,
+          "prompt": "A scientist concludes that reduced hydrogen bonding alone caused the decrease. Evaluate this conclusion and suggest one improvement to the investigation.",
+          "hint": "Consider how many properties were changed and what the model represents.",
+          "points": [
+            "The treatment also narrowed spaces, which could reduce flow independently of changes in hydrogen bonding.",
+            "Only means are given, so variation or uncertainty between matrices cannot be assessed.",
+            "Compare treatments that change wettability while keeping pore size similar, or vary the two factors separately."
+          ],
+          "note": "A model matrix alone does not establish how an intact living root will respond."
+        },
+        {
+          "id": "e",
+          "marks": 2,
+          "prompt": "Another scientist predicts that the same change to cell walls in a living root would stop all water uptake. Suggest why this prediction may be incorrect.",
+          "hint": "A living root contains more than cell walls and may have more than one pathway.",
+          "points": [
+            "Water can also move across cell-surface membranes and through living cells, if suitable water-potential gradients remain.",
+            "The model measures flow through a cellulose matrix, not total water uptake by a living root."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stretch_casparian_barrier",
+      "title": "The Casparian strip and mineral uptake",
+      "core_links": [
+        "3.2.3 membrane structure, active transport and diffusion",
+        "3.3.4.2 plant transport"
+      ],
+      "context": [
+        "An endodermis is a layer of cells surrounding the vascular tissue in a root. A band in its cell walls, called the Casparian strip, blocks the pathway through the walls at this layer.",
+        "Ion X⁺ has reached the outside of an endodermal cell. Its concentration in the cell-wall solution is 0.30 mmol dm⁻³; its concentration in the cell cytoplasm is 1.20 mmol dm⁻³. Assume that electrical effects do not change the direction of the concentration gradient. The phospholipid bilayer does not allow X⁺ to pass freely.",
+        "In a separate investigation, a water-soluble dye could move through cell walls but could not cross intact cell-surface membranes. Researchers examined ten roots with an intact strip and ten roots with an altered, leaky strip. They noted that occasional damage or contamination during sampling could give a positive result even for an intact strip. The table shows illustrative data."
+      ],
+      "table": [
+        [
+          "Root group",
+          "Roots with dye detected inside the vascular tissue"
+        ],
+        [
+          "Intact strip",
+          "2 out of 10"
+        ],
+        [
+          "Altered strip",
+          "8 out of 10"
+        ]
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "marks": 2,
+          "prompt": "Suggest why an ion travelling through cell walls must cross a cell-surface membrane before it can pass the intact endodermis.",
+          "hint": "Follow the wall pathway as far as the band, then consider the living cells.",
+          "points": [
+            "The strip interrupts the pathway through the cell walls.",
+            "The ion must enter a living cell, or have done so earlier, by crossing a cell-surface membrane to move past the barrier."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 3,
+          "prompt": "Use the information about X⁺ to explain how it could enter the endodermal cell.",
+          "hint": "Compare the concentrations and consider how a charged ion crosses a phospholipid bilayer.",
+          "points": [
+            "X⁺ is charged and cannot pass freely through the hydrophobic phospholipid core; it needs a suitable membrane transport protein.",
+            "The move from 0.30 to 1.20 mmol dm⁻³ is against the concentration gradient under the stated assumptions.",
+            "Active transport requires energy, supplied by ATP directly or indirectly."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 2,
+          "prompt": "Calculate the difference, in percentage points, between the proportions of roots with dye inside the vascular tissue.",
+          "hint": "Convert each group to a percentage before subtracting.",
+          "points": [
+            "Intact group = 20%; altered group = 80%.",
+            "Difference = 80% − 20% = 60 percentage points."
+          ],
+          "answer": 60,
+          "unit": "percentage points"
+        },
+        {
+          "id": "d",
+          "marks": 3,
+          "prompt": "Evaluate the claim that an altered strip must increase the uptake of all mineral ions into every root.",
+          "hint": "Distinguish the substance measured from the substances in the claim, and look at the size and results of the groups.",
+          "points": [
+            "The investigation measured the dye, not uptake of each mineral ion; ions differ in membrane transport and other properties.",
+            "The result is not universal: 2 of 10 intact roots showed dye beyond the layer and 2 of 10 altered roots did not.",
+            "Only ten roots were tested in each group; more roots and controls for other differences would improve the evidence."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stretch_plasmodesmata",
+      "title": "Plasmodesmata and the symplast",
+      "core_links": [
+        "3.2.3 diffusion and transport",
+        "3.2.1 plant cells"
+      ],
+      "context": [
+        "The symplast is the cytoplasm of living plant cells connected by channels called plasmodesmata.",
+        "Researchers placed a small fluorescent tracer into one root cell. The tracer could diffuse through open plasmodesmata but could not cross the cell-surface membrane. A treatment closed some plasmodesmata without damaging the cell membranes.",
+        "They counted how many cells contained detectable tracer after ten minutes. The same starting concentration and conditions were used. The table shows illustrative means from three roots in each group."
+      ],
+      "table": [
+        [
+          "Group",
+          "Mean number of cells with detectable tracer"
+        ],
+        [
+          "Untreated",
+          "50"
+        ],
+        [
+          "Treated",
+          "30"
+        ]
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "marks": 2,
+          "prompt": "Explain how the tracer can spread between adjacent cells even though it cannot cross the cell-surface membrane.",
+          "hint": "Use the description of the cytoplasmic connections.",
+          "points": [
+            "Open plasmodesmata connect the cytoplasm of adjacent cells.",
+            "The tracer can diffuse through these connections without crossing a cell-surface membrane between the connected cells."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 2,
+          "prompt": "Calculate the percentage decrease in the mean number of cells containing detectable tracer.",
+          "hint": "Use the untreated mean as the starting value.",
+          "points": [
+            "Decrease = 50 − 30 = 20 cells.",
+            "Percentage decrease = 20 ÷ 50 × 100 = 40%."
+          ],
+          "answer": 40,
+          "unit": "%"
+        },
+        {
+          "id": "c",
+          "marks": 2,
+          "prompt": "The starting tracer concentration in the first cell is increased. Other conditions remain the same. Predict and explain the effect on the initial rate of net diffusion into an adjacent cell.",
+          "hint": "Compare the concentration difference before and after the change.",
+          "points": [
+            "The initial rate of net diffusion would increase.",
+            "The concentration difference between the first cell and the adjacent cell is greater."
+          ]
+        },
+        {
+          "id": "d",
+          "marks": 3,
+          "prompt": "A student concludes that the treatment would stop all water uptake by the root. Evaluate this conclusion.",
+          "hint": "Consider what was actually measured and whether the tracer and water have the same routes.",
+          "points": [
+            "Tracer spread fell but was not eliminated in the treated group.",
+            "The investigation did not measure total water uptake, and the tracer cannot be assumed to behave like water.",
+            "Water may cross cell membranes and move through other available routes; three roots per group also provide limited evidence."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stretch_root_pressure",
+      "title": "Root pressure and respiration",
+      "core_links": [
+        "3.1.7 water",
+        "3.2.3 water potential and active transport",
+        "3.3.4.2 cohesion–tension"
+      ],
+      "context": [
+        "In some plants, living root cells move mineral ions into the xylem. This can create a positive hydrostatic pressure in the xylem, called root pressure.",
+        "Researchers kept transpiration low and compared two groups of roots. Chemical R reduced respiration and the ATP available to root cells; the cells remained alive. Other measured conditions were kept the same.",
+        "The table shows illustrative mean measurements for five roots in each group. Xylem pressure is shown relative to atmospheric pressure; no measures of variation are given."
+      ],
+      "table": [
+        [
+          "Measurement",
+          "Control",
+          "Chemical R"
+        ],
+        [
+          "Mineral-ion concentration of xylem sap / mmol dm⁻³",
+          "12.0",
+          "4.0"
+        ],
+        [
+          "Xylem pressure / kPa",
+          "+120",
+          "+45"
+        ]
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "marks": 3,
+          "prompt": "Suggest how the movement of mineral ions into the xylem could lead to root pressure.",
+          "hint": "Link dissolved ions to water potential, osmosis and hydrostatic pressure.",
+          "points": [
+            "More ions make the water potential of the xylem sap more negative.",
+            "Water moves down a water-potential gradient, crossing living cell membranes by osmosis before entering the xylem.",
+            "The entry of water increases hydrostatic pressure in the xylem."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 2,
+          "prompt": "Calculate the percentage decrease in mean xylem pressure after treatment with R. Give your answer to one decimal place.",
+          "hint": "Use the control pressure as the starting value.",
+          "points": [
+            "Decrease = 120 − 45 = 75 kPa.",
+            "Percentage decrease = 75 ÷ 120 × 100 = 62.5%."
+          ],
+          "answer": 62.5,
+          "unit": "%"
+        },
+        {
+          "id": "c",
+          "marks": 3,
+          "prompt": "Explain how reducing the ATP available to root cells could contribute to the changes in the table.",
+          "hint": "Consider the transport of ions and the consequences for water movement.",
+          "points": [
+            "Less ATP can reduce energy available for active ion transport by living root cells.",
+            "Fewer ions may enter the xylem, so its water potential becomes less negative than in the control.",
+            "Less water may enter by osmosis, reducing the increase in hydrostatic pressure."
+          ]
+        },
+        {
+          "id": "d",
+          "marks": 3,
+          "prompt": "A student concludes that all upward water transport in plants depends on root pressure. Use your knowledge and the investigation to evaluate this conclusion.",
+          "hint": "Consider a second mechanism and the conditions in which these measurements were made.",
+          "points": [
+            "The investigation was carried out under low-transpiration conditions and does not test every plant or condition.",
+            "Cohesion–tension can pull water upward when evaporation from leaves creates tension in a continuous water column.",
+            "The measurements show a pressure difference after treatment, not proof that root pressure is the only mechanism of water movement."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stretch_aquaporins",
+      "title": "Aquaporins and water movement",
+      "core_links": [
+        "3.2.3 osmosis and membrane proteins",
+        "3.3.4.2 water transport"
+      ],
+      "context": [
+        "Aquaporins are membrane proteins that provide channels through which water can cross a cell-surface membrane. They do not pump water.",
+        "A researcher measured water uptake across the outer root-cell membranes of similar seedlings. The water potential outside the cells was −0.10 MPa and inside the cells was −0.50 MPa. A treatment reduced the number of functioning aquaporins without changing these water potentials.",
+        "The table shows illustrative mean rates from five root samples in each group. No measure of variation is given."
+      ],
+      "table": [
+        [
+          "Root samples",
+          "Mean water uptake / µL min⁻¹"
+        ],
+        [
+          "Untreated",
+          "9.0"
+        ],
+        [
+          "Treated",
+          "5.4"
+        ]
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "marks": 2,
+          "prompt": "Predict the net direction of water movement across the cell-surface membrane. Explain your answer using the values given.",
+          "hint": "The less negative value is the higher water potential.",
+          "points": [
+            "Water moves into the root cells by osmosis.",
+            "Outside water potential (−0.10 MPa) is higher than inside water potential (−0.50 MPa)."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 2,
+          "prompt": "Suggest why a membrane with more functioning aquaporins could allow a faster rate of water uptake at the same water-potential difference.",
+          "hint": "Think about how the number of available pathways through a membrane affects transport.",
+          "points": [
+            "Aquaporins provide additional channels for water across the membrane.",
+            "More functioning channels can increase the rate at which water crosses while the gradient is maintained."
+          ]
+        },
+        {
+          "id": "c",
+          "marks": 2,
+          "prompt": "Calculate the percentage decrease in mean water uptake after treatment.",
+          "hint": "Compare the fall in uptake with the untreated rate.",
+          "points": [
+            "Decrease = 9.0 − 5.4 = 3.6 µL min⁻¹.",
+            "Percentage decrease = 3.6 ÷ 9.0 × 100 = 40%."
+          ],
+          "answer": 40,
+          "unit": "%"
+        },
+        {
+          "id": "d",
+          "marks": 2,
+          "prompt": "A student says that ATP must directly power water movement through each aquaporin. Explain why the information does not support this statement.",
+          "hint": "Use the stated role of aquaporins and the direction of the water-potential gradient.",
+          "points": [
+            "The channels are not pumps; water moves down its water-potential gradient by osmosis.",
+            "Direct ATP hydrolysis is not required to move water through the aquaporin."
+          ],
+          "note": "ATP may still be needed elsewhere in the plant to establish or maintain gradients."
+        },
+        {
+          "id": "e",
+          "marks": 3,
+          "prompt": "A researcher concludes that the treatment causes a 50% fall in transpiration. Evaluate this conclusion.",
+          "hint": "Compare what was measured with the variable in the claim and calculate the actual change.",
+          "points": [
+            "The mean measured root water uptake fell by 40%, not 50%.",
+            "Root water uptake is not a direct measurement of transpiration; water can also be used or retained.",
+            "Five samples per group and no variation data limit evaluation; measure transpiration directly with suitable repeats."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stretch_phloem_stylet_tracer",
+      "title": "Aphid stylets and labelled carbon",
+      "core_links": [
+        "3.3.4.2 phloem transport and evidence",
+        "3.2.3 active transport and osmosis",
+        "mathematical skills: speed"
+      ],
+      "context": [
+        "An aphid feeds by inserting a narrow mouthpart, called a stylet, into a phloem sieve tube. In an investigation, the aphid is removed while its stylet remains in the tube. Sap flows from the cut stylet without the aphid sucking.",
+        "Researchers supply a source leaf with carbon dioxide containing radioactive carbon (¹⁴CO₂). They measure radioactivity in sap collected from stylets at two points in the stem. The ¹⁴C may become part of several organic substances.",
+        "The table shows illustrative data. Assume that the two peaks represent the passage of the same group of labelled molecules along the measured 30 cm route between the points."
+      ],
+      "table": [
+        [
+          "Collection point",
+          "Distance below the leaf / cm",
+          "Time of peak radioactivity / h"
+        ],
+        [
+          "A",
+          "20",
+          "4.0"
+        ],
+        [
+          "B",
+          "50",
+          "7.0"
+        ]
+      ],
+      "parts": [
+        {
+          "id": "a",
+          "marks": 2,
+          "prompt": "Suggest what sap flowing from the cut stylet without suction indicates about the pressure in the sieve tube.",
+          "hint": "Compare the pressure in the sieve tube with the pressure at the cut end.",
+          "points": [
+            "The hydrostatic pressure in the sieve tube is higher than the pressure at the open cut end.",
+            "This pressure difference can drive sap out of the stylet."
+          ]
+        },
+        {
+          "id": "b",
+          "marks": 2,
+          "prompt": "Calculate the mean speed of movement of the labelled peak between points A and B. Give your answer in cm h⁻¹.",
+          "hint": "Use the distance between the points and the time between the two peaks.",
+          "points": [
+            "Distance = 50 − 20 = 30 cm; time = 7.0 − 4.0 = 3.0 h.",
+            "Mean speed = 30 ÷ 3.0 = 10 cm h⁻¹."
+          ],
+          "answer": 10,
+          "unit": "cm h⁻¹"
+        },
+        {
+          "id": "c",
+          "marks": 2,
+          "prompt": "A student says that detecting radioactivity in the sap proves that the sap contains labelled sucrose. Explain why this conclusion is not justified.",
+          "hint": "The question states what else may happen to the labelled carbon.",
+          "points": [
+            "Radioactivity shows that the sap contains ¹⁴C, but the labelled carbon could be present in several organic substances.",
+            "The sap would need to be analysed to identify which substance contains the label."
+          ]
+        },
+        {
+          "id": "d",
+          "marks": 3,
+          "prompt": "The student says that sap flowing without suction proves the mass-flow hypothesis. Evaluate this conclusion.",
+          "hint": "Consider what this observation measures and what the hypothesis predicts along the sieve tube.",
+          "points": [
+            "Outflow supports the idea that the sap is under pressure relative to the surroundings.",
+            "It does not by itself demonstrate a hydrostatic pressure difference from source to sink or establish the whole transport mechanism.",
+            "Measurements of pressure at different points, with suitable controls and additional evidence, could test that prediction."
+          ]
+        },
+        {
+          "id": "e",
+          "marks": 3,
+          "prompt": "Use your knowledge to explain how active sucrose loading at the source could help produce mass flow towards a sink.",
+          "hint": "Link sucrose loading to water potential, osmosis and hydrostatic pressure.",
+          "points": [
+            "Sucrose loading makes the water potential in the sieve tube more negative.",
+            "Water enters across a partially permeable membrane by osmosis, increasing hydrostatic pressure near the source.",
+            "Sap can move as a mass towards the sink if hydrostatic pressure there is lower."
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "AQA: 3.1 biological molecules",
+      "url": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules"
+    },
+    {
+      "title": "AQA: 3.2 cells and membrane transport",
+      "url": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells"
+    },
+    {
+      "title": "AQA: 3.3 exchange and transport",
+      "url": "https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-exchange-substances-with-their-environment"
+    },
+    {
+      "title": "AQA: guidance on unfamiliar contexts",
+      "url": "https://www.aqa.org.uk/professional-development/inside-assessment/bringing-assessment-to-life/biology"
+    },
+    {
+      "title": "Research review: root endodermal barriers",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4213085/"
+    },
+    {
+      "title": "Research review: water transport pathways",
+      "url": "https://academic.oup.com/plphys/article/178/4/1689/6116781"
+    },
+    {
+      "title": "OpenStax: plant transport",
+      "url": "https://openstax.org/books/biology/pages/30-5-transport-of-water-and-solutes-in-plants"
+    }
+  ]
+}
