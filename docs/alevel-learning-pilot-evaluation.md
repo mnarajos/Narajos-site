@@ -26,7 +26,7 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 4. In a described root-tip cell, two groups of visibly condensed chromosomes are moving apart toward opposite poles. Identify the stage and the clue you used.
 5. Explain why spreading a stained root tip into a thin squash helps a student count cells.
-6. A sample has 18 cells in mitosis among 120 clearly classified cells, including cells in interphase. Calculate the mitotic index. Explain how an unclear cell should be treated if the rule is to exclude unclear cells.
+6. A sample has 18 cells in mitosis among 120 clearly classified cells, including cells in interphase. Calculate the mitotic index. Explain how an unclear cell should be treated if the rule is to exclude unclear cells. Separately, a cell image on a printed micrograph measures 21.0 mm at ×300 for that exact print size. Calculate its actual length in µm.
 
 **RP7**
 
@@ -46,7 +46,7 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 4. In a described root-tip cell, visibly condensed chromosomes are gathered at the cell's equator. Identify the stage and the clue you used.
 5. Explain why a student stains a root-tip squash before observing it.
-6. A sample has 16 cells in mitosis among 80 clearly classified cells, including cells in interphase. Calculate the mitotic index. Explain how an unclear cell should be treated if the rule is to exclude unclear cells.
+6. A sample has 16 cells in mitosis among 80 clearly classified cells, including cells in interphase. Calculate the mitotic index. Explain how an unclear cell should be treated if the rule is to exclude unclear cells. Separately, a cell image on a printed micrograph measures 30.0 mm at ×400 for that exact print size. Calculate its actual length in µm.
 
 **RP7**
 
@@ -66,7 +66,7 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 4. In a described root-tip cell, two groups of chromosomes have reached opposite ends and two daughter nuclei are reforming. Identify the stage and the clue you used.
 5. Explain why choosing microscope fields in advance, rather than selecting fields with obvious dividing cells, helps an estimate of mitotic index.
-6. A sample has 18 cells in mitosis among 150 clearly classified cells, including cells in interphase. Calculate the mitotic index. Explain how an unclear cell should be treated if the rule is to exclude unclear cells.
+6. A sample has 18 cells in mitosis among 150 clearly classified cells, including cells in interphase. Calculate the mitotic index. Explain how an unclear cell should be treated if the rule is to exclude unclear cells. Separately, a cell image on a printed micrograph measures 32.0 mm at ×400 for that exact print size. Calculate its actual length in µm.
 
 **RP7**
 
@@ -76,7 +76,7 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 ## Teacher key and review criteria
 
-Use the same criteria at each time point. A suggested score is one point for each recognition item and method explanation and two points for each application item: **four points per strand, twelve per complete set**. Award application points for the calculation/estimate and the substantive explanation or assumption. The score is a convenient organising aid; inspect the explanations and omissions as well.
+Use the same criteria at each time point. A suggested score is one point for each recognition item and method explanation, two points for each osmosis/RP3 and RP7 application, and three points for the RP2 application: **thirteen points per complete set**. Award RP2 application points for the index, treatment of unclear cells and actual-size calculation; award the other application points for the calculation/estimate and the substantive explanation or assumption. The score is a convenient organising aid; inspect the explanations and omissions as well.
 
 | Strand | Set A | Set B | Set C |
 | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Use the same criteria at each time point. A suggested score is one point for eac
 | **RP3 3** | Zero at **0.25 mol dm⁻³**, estimate **−600 kPa**. | Zero at **0.2375 mol dm⁻³**, estimate **−570 kPa**. | Zero at **0.35 mol dm⁻³**, estimate **−840 kPa**. |
 | **RP2 4** | Anaphase; two visibly separated, moving groups. | Metaphase; condensed chromosomes at the equator. | Telophase; daughter nuclei reform at opposite ends. |
 | **RP2 5** | A thin layer makes neighbouring cells distinguishable rather than overlapping. | Stain increases contrast, helping chromosomes become visible. | Preselected fields reduce selection bias and improve the basis for an estimate. |
-| **RP2 6** | **18/120 = 0.15**; exclude unclear cells from both counts. | **16/80 = 0.20**; same exclusion rule. | **18/150 = 0.12**; same exclusion rule. |
+| **RP2 6** | **18/120 = 0.15**; exclude unclear cells from both counts. **21.0/300 = 0.070 mm = 70 µm.** | **16/80 = 0.20**; same exclusion rule. **30.0/400 = 0.075 mm = 75 µm.** | **18/150 = 0.12**; same exclusion rule. **32.0/400 = 0.080 mm = 80 µm.** |
 | **RP7 7** | Moving solvent; stationary paper. | Moving solvent; stationary paper. | Moving solvent; stationary silica coating. |
 | **RP7 8** | The solvent can evaporate, so its furthest position becomes difficult to locate. | The sample can dissolve into the solvent pool and wash off instead of separating from the origin. | Soluble ink can move with the solvent and add spots or obscure the sample. |
 | **RP7 9** | **27/60 = 0.45**; similar evidence supports a possible match but does not prove identity. | **33/60 = 0.55**; same limitation. | **42/70 = 0.60**; same limitation. |
