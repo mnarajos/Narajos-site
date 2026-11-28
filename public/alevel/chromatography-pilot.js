@@ -25,7 +25,16 @@
       hints: ["Use the distance from the origin to the spot centre as the numerator, and the distance to the solvent front as the denominator."],
       correct: "Correct. Both distances start at the origin: 15 ÷ 50 = 0.30. Rf has no units.",
       retry: "Divide the spot distance by the solvent-front distance, both from the origin. Enter a decimal ratio.",
-      model: "15 ÷ 50 = 0.30. The spot travelled 0.30 of the distance travelled by the solvent front; the ratio has no units.", next: "revise-rf"
+      model: "15 ÷ 50 = 0.30. The spot travelled 0.30 of the distance travelled by the solvent front; the ratio has no units.", next: "learn-apply"
+    },
+    "learn-apply": {
+      route: "learn", title: "Apply the comparison", intro: `<p>A student runs an unfamiliar leaf extract next to a known reference on the same paper, in the same solvent. A clearly separated yellow spot from the extract and a yellow spot from the reference each have centres 24 mm from the origin. The solvent front is 60 mm from the same origin. These measurements are illustrative.</p>`,
+      prompt: "What can the student conclude from the two spots?", kind: "choice",
+      choices: [["possible", "Their matching colour and Rf support a possible match, but do not prove identity"], ["certain", "The spots must be the same pigment because their Rf values match"], ["different", "The spots must be different pigments because they moved less than the solvent front"]], answer: "possible",
+      hints: ["Calculate or compare each spot's Rf, then consider whether different substances can travel similarly."],
+      correct: "Correct. Both spots have Rf = 24 ÷ 60 = 0.40 and the same colour. That supports a possible match under these conditions, but different pigments can give similar results.",
+      retry: "Compare the two distances relative to the same solvent front. A matching Rf supports a possibility; consider whether it proves identity.",
+      model: "Both spots have Rf 0.40 and the same colour under matched conditions. They may contain the same pigment, but matching results alone do not prove identity.", next: "revise-rf"
     },
     "revise-rf": {
       route: "revise", title: "Calculate an Rf value",
@@ -64,7 +73,7 @@
       model: "The spots have similar Rf values (56 ÷ 80 = 0.70 and 54 ÷ 80 ≈ 0.68) and the same observed colour. That is consistent with, but does not prove, the same pigment: different substances can give similar results and spot-centre measurements are approximate. Run known standards under the same conditions and repeat measurements; further evidence using another method can strengthen identification.", next: null
     }
   };
-  const previousTask = { "learn-rf": "learn-setup", "revise-apply": "revise-rf", "challenge-evaluate": "challenge-compare" };
+  const previousTask = { "learn-rf": "learn-setup", "learn-apply": "learn-rf", "revise-apply": "revise-rf", "challenge-evaluate": "challenge-compare" };
   const hintTerms = { "learn-setup": ["solvent", "solvent"], "learn-rf": ["solvent-front", "solvent front"] };
   const wordHelpTargets = {
     "learn-rf": ["rf-value"], "revise-rf": ["rf-value"], "revise-apply": ["rf-value"]
@@ -77,6 +86,7 @@
   window.ChromatographyPilot = window.NarajosLearningPilot.create({
     practicalId: "practical-7", pageHeadingId: "chromatography-page-heading", topicHref: "#topic-a5", storagePrefix: "narajos.chromatography-rp7.pilot.v1.",
     tasks, previousTask, hintTerms, wordHelpTargets, routeInfo, teaching,
+    modeMatches: { "learn-rf": { revise: "revise-rf" }, "revise-rf": { learn: "learn-rf" } },
     incidentalTerms: ["solvent", "solvent-front", "pigment", "chromatography"],
     extraIntro: (id, returnTask) => id === "learn-rf" && returnTask === "challenge-compare" ? `<p><strong>Comparing movement:</strong> Under matched conditions, a lower Rf means less travel relative to the solvent front. This is consistent with greater retention by the stationary phase relative to transport in the solvent. Rf alone does not distinguish the separate effects of retention and solubility.</p>` : "",
     targetedTeaching: (route) => route === "learn" ? teaching + measuring : measuring + teaching,
