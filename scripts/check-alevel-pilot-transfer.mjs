@@ -189,15 +189,46 @@ export async function checkPilotTransfer(browser, base) {
     assert.equal(await host.getByRole("textbox").inputValue(), "0.25");
     await host.getByRole("link", { name: "Back: Count cells in a field" }).press("Enter");
     await host.getByRole("heading", { name: "Count cells in a field" }).waitFor();
-    await go("practical-2?route=revise&task=revise-size");
-    await host.getByRole("heading", { name: "Calculate actual size" }).waitFor();
-    await host.getByRole("textbox").fill("0.05");
-    await host.getByRole("button", { name: "Check answer" }).press("Enter");
-    await host.locator(".osm-feedback").getByRole("link", { name: "Reteach" }).press("Enter");
-    await host.getByRole("heading", { name: "Estimate actual cell size" }).waitFor();
-    await host.getByRole("link", { name: "Return to question" }).press("Enter");
-    await host.getByRole("heading", { name: "Calculate actual size" }).waitFor();
-    assert.equal(await host.getByRole("textbox").inputValue(), "0.05", "reteaching should preserve the original response");
+    for (const [via, response] of [["Learn tab", "0.05"], ["return link", "0.06"]]) {
+      await go("practical-2?route=revise&task=revise-size");
+      await host.getByRole("heading", { name: "Calculate actual size" }).waitFor();
+      await host.getByRole("textbox").fill(response);
+      await host.getByRole("button", { name: "Check answer" }).press("Enter");
+      const originalFeedback = await host.locator(".osm-feedback").innerText();
+      assert.match(originalFeedback, /not quite/i);
+      await host.locator(".osm-feedback").getByRole("link", { name: "Reteach" }).press("Enter");
+      await host.getByRole("heading", { name: "Estimate actual cell size" }).waitFor();
+      assert.match(new URL(page.url()).hash, /task=learn-size&return=revise-size/);
+      await host.getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+      await host.getByRole("heading", { name: "Challenge: choose an activity" }).waitFor();
+      assert.match(new URL(page.url()).hash, /return=revise-size&from=learn-size&overview=1/);
+      const backToTeaching = via === "Learn tab"
+        ? host.locator(".osm-routes").getByRole("link", { name: "Learn", exact: true })
+        : host.getByRole("link", { name: "Return to Estimate actual cell size", exact: true });
+      await backToTeaching.press("Enter");
+      await host.getByRole("heading", { name: "Estimate actual cell size" }).waitFor();
+      assert.match(new URL(page.url()).hash, /task=learn-size&return=revise-size/, `${via} must retain the original question`);
+      await host.getByRole("link", { name: "Return to question", exact: true }).press("Enter");
+      await host.getByRole("heading", { name: "Calculate actual size" }).waitFor();
+      assert.equal(await host.getByRole("textbox").inputValue(), response, `${via} should restore the original response`);
+      assert.equal(await host.locator(".osm-feedback").innerText(), originalFeedback, `${via} should restore the original feedback`);
+      assert.equal(await host.getByRole("link", { name: "Return to question", exact: true }).count(), 0, "the original question must not link to itself");
+    }
+    // An origin and a question can identify the same task in a direct link.
+    // Neither way back should retain a return parameter pointing to itself.
+    for (const via of ["Revise tab", "return link"]) {
+      await go("practical-2?route=challenge&task=challenge-sample&return=revise-size&from=revise-size&overview=1");
+      await host.getByRole("heading", { name: "Challenge: choose an activity" }).waitFor();
+      const backToQuestion = via === "Revise tab"
+        ? host.locator(".osm-routes").getByRole("link", { name: "Revise", exact: true })
+        : host.getByRole("link", { name: "Return to Calculate actual size", exact: true });
+      await backToQuestion.press("Enter");
+      await host.getByRole("heading", { name: "Calculate actual size" }).waitFor();
+      assert.equal(new URL(page.url()).hash, "#practical-2?route=revise&task=revise-size", `${via} must not link the question back to itself`);
+      assert.equal(await host.getByRole("link", { name: "Return to question", exact: true }).count(), 0);
+      assert.equal(await host.getByRole("textbox").inputValue(), "0.06");
+      assert.match(await host.locator(".osm-feedback").innerText(), /not quite/i);
+    }
     await host.getByRole("textbox").fill("50");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await host.locator(".osm-feedback").innerText(), /0\.050 mm.*50 µm/i);

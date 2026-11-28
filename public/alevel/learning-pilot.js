@@ -40,7 +40,7 @@
       const returnTask = Object.hasOwn(tasks, options.returnTask) && options.returnTask !== id ? options.returnTask : null;
       const modeFrom = Object.hasOwn(tasks, options.modeFrom) && options.modeFrom !== id ? options.modeFrom : null;
       const taskHref = target => href(target) + (returnTask && returnTask !== target ? `&return=${encodeURIComponent(returnTask)}` : "") + (modeFrom && modeFrom !== target ? `&from=${encodeURIComponent(modeFrom)}` : "");
-      const originHref = target => href(target);
+      const originHref = target => href(target) + (returnTask && returnTask !== target ? `&return=${encodeURIComponent(returnTask)}` : "");
       const questionReturnHref = returnTask ? href(returnTask) + (modeFrom && modeFrom !== returnTask ? `&from=${encodeURIComponent(modeFrom)}` : "") : "";
       const extraIntro = config.extraIntro?.(id, returnTask) || "";
       const key = PREFIX + id;
