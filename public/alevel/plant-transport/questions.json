@@ -1,13 +1,13 @@
 {
   "version": "2026-11-28-review-3",
-  "status": "Draft for scientific and editorial review; not published or validated by AQA",
-  "intended_use": "Editorial content draft: the six multipart unfamiliar-context sequences are candidates for Challenge; selected shorter applications may also be adapted as end-of-Revise Stretch. Challenge remains directly accessible and distinct from Stretch. Navigation, presentation, interactions and progress follow the shared standard and the A-level course plan when available.",
+  "status": "Original instructional questions, not produced or endorsed by AQA.",
+  "intended_use": "Six directly accessible multipart unfamiliar-context activities for the plant transport Challenge route. The unfamiliar terms are supplied in context.",
   "data_note": "All numerical datasets are invented for instructional use, not observed results.",
-  "schema_note": "Editorial draft data, not a proposed shared component or runtime schema; existing IDs are stable editorial identifiers, not route assignments.",
+  "schema_note": "Question content used by the plant transport activity and adapted to the existing shared learning interface.",
   "alignment": {
     "standard": "docs/learning-and-ui-standards.md",
-    "reviewed_main": "1465e3f03161c1968a4ba0c9b1ef053a8f9c517e",
-    "course_plan": "A-level learning-structure plan was not available on main during this review.",
+    "reviewed_main": "9f2116645ed0c390122522ae25e3ba9650bcb4aa",
+    "course_plan": "The proposed A-level learning structure in open PR #120 was reviewed alongside the merged shared standards.",
     "reuse_candidates": [
       "public/alevel/learning-pilot.js",
       "public/alevel/chromatography-pilot.js",
@@ -15,7 +15,7 @@
     ],
     "implementation_check": "Verify reuse of shared context and diagrams, accessible descriptions, numeric units, direct links and response restoration; follow the standard for Hint, Help, Review answer and Reteach."
   },
-  "mark_note": "Marks are provisional author indications, not official AQA marks. Hints and model points are draft content; their presentation and checking must follow the merged shared standard.",
+  "mark_note": "The provisional author marks are not official AQA marks; the activity uses question-specific self-review.",
   "sets": [
     {
       "id": "stretch_apoplast_cellulose",
@@ -50,7 +50,7 @@
           "id": "a",
           "marks": 2,
           "prompt": "Use your knowledge of cellulose and water to suggest why a cellulose-rich wall can become wetted, allowing water to enter the apoplast.",
-          "hint": "Think about the hydroxyl groups and the type of interaction they can form with water.",
+          "hint": "Think about the hydroxyl groups in cellulose and the type of interaction they can form with water.",
           "points": [
             "Hydroxyl groups are polar and can form hydrogen bonds with water.",
             "This makes cellulose hydrophilic so water can wet the wall and occupy spaces within it."
@@ -285,7 +285,7 @@
           "prompt": "Suggest how the movement of mineral ions into the xylem could lead to root pressure.",
           "hint": "Link dissolved ions to water potential, osmosis and hydrostatic pressure.",
           "points": [
-            "More ions make the water potential of the xylem sap more negative.",
+            "Other things being equal, more dissolved ions lower the solute component of water potential in the xylem sap.",
             "Water moves down a water-potential gradient, crossing living cell membranes by osmosis before entering the xylem.",
             "The entry of water increases hydrostatic pressure in the xylem."
           ]
@@ -309,7 +309,7 @@
           "hint": "Consider the transport of ions and the consequences for water movement.",
           "points": [
             "Less ATP can reduce energy available for active ion transport by living root cells.",
-            "Fewer ions may enter the xylem, so its water potential becomes less negative than in the control.",
+            "Fewer ions may enter the xylem, making its solute potential less negative than in the control. This can reduce the water-potential difference driving water into the xylem.",
             "Less water may enter by osmosis, reducing the increase in hydrostatic pressure."
           ]
         },
@@ -317,7 +317,7 @@
           "id": "d",
           "marks": 3,
           "prompt": "A student concludes that all upward water transport in plants depends on root pressure. Use your knowledge and the investigation to evaluate this conclusion.",
-          "hint": "Consider a second mechanism and the conditions in which these measurements were made.",
+          "hint": "Consider transpiration in the investigation and a second mechanism that can move water upward.",
           "points": [
             "The investigation was carried out under low-transpiration conditions and does not test every plant or condition.",
             "Cohesion–tension can pull water upward when evaporation from leaves creates tension in a continuous water column.",
@@ -400,7 +400,7 @@
           "id": "e",
           "marks": 3,
           "prompt": "A researcher concludes that the treatment causes a 50% fall in transpiration. Evaluate this conclusion.",
-          "hint": "Compare what was measured with the variable in the claim and calculate the actual change.",
+          "hint": "Compare what was measured with transpiration and calculate the actual change.",
           "points": [
             "The mean measured root water uptake fell by 40%, not 50%.",
             "Root water uptake is not a direct measurement of transpiration; water can also be used or retained.",
@@ -444,7 +444,7 @@
           "id": "a",
           "marks": 2,
           "prompt": "Suggest what sap flowing from the cut stylet without suction indicates about the pressure in the sieve tube.",
-          "hint": "Compare the pressure in the sieve tube with the pressure at the cut end.",
+          "hint": "Compare hydrostatic pressure in the sieve tube with the pressure at the cut end.",
           "points": [
             "The hydrostatic pressure in the sieve tube is higher than the pressure at the open cut end.",
             "This pressure difference can drive sap out of the stylet."
@@ -464,6 +464,17 @@
         },
         {
           "id": "c",
+          "marks": 3,
+          "prompt": "Use your knowledge to explain how active sucrose loading at the source could help produce mass flow towards a sink.",
+          "hint": "Link sucrose loading to water potential, osmosis and hydrostatic pressure.",
+          "points": [
+            "Sucrose loading makes the water potential in the sieve tube more negative.",
+            "Water enters across a partially permeable membrane by osmosis, increasing hydrostatic pressure near the source.",
+            "Sap can move as a mass towards the sink if hydrostatic pressure there is lower."
+          ]
+        },
+        {
+          "id": "d",
           "marks": 2,
           "prompt": "A student says that detecting radioactivity in the sap proves that the sap contains labelled sucrose. Explain why this conclusion is not justified.",
           "hint": "The question states what else may happen to the labelled carbon.",
@@ -473,7 +484,7 @@
           ]
         },
         {
-          "id": "d",
+          "id": "e",
           "marks": 3,
           "prompt": "The student says that sap flowing without suction proves the mass-flow hypothesis. Evaluate this conclusion.",
           "hint": "Consider what this observation measures and what the hypothesis predicts along the sieve tube.",
@@ -481,17 +492,6 @@
             "Outflow supports the idea that the sap is under pressure relative to the surroundings.",
             "It does not by itself demonstrate a hydrostatic pressure difference from source to sink or establish the whole transport mechanism.",
             "Measurements of pressure at different points, with suitable controls and additional evidence, could test that prediction."
-          ]
-        },
-        {
-          "id": "e",
-          "marks": 3,
-          "prompt": "Use your knowledge to explain how active sucrose loading at the source could help produce mass flow towards a sink.",
-          "hint": "Link sucrose loading to water potential, osmosis and hydrostatic pressure.",
-          "points": [
-            "Sucrose loading makes the water potential in the sieve tube more negative.",
-            "Water enters across a partially permeable membrane by osmosis, increasing hydrostatic pressure near the source.",
-            "Sap can move as a mass towards the sink if hydrostatic pressure there is lower."
           ]
         }
       ]
