@@ -342,3 +342,12 @@ html[data-catchup-year="10"] .school-journey.school-b4-pilot {
   text-underline-offset: .16em;
   cursor: pointer;
 }
+
+/* Reclaim nested card padding on phones so the authored SVG labels keep
+   their readable size without introducing a clipped or scrolling diagram. */
+@media (max-width: 540px) {
+  html[data-catchup-year="10"] .school-journey.school-b4-pilot {
+    padding: .75rem .5rem;
+  }
+  .school-b4-pilot .school-step-notes { padding-inline: .35rem; }
+}
