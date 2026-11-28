@@ -157,15 +157,19 @@ export async function checkGCSECatchup(browser, base) {
         await page.evaluate(({key, step}) => localStorage.setItem(key, JSON.stringify({step})),
           {key, step: lesson.steps.length - 1});
         await page.reload();
-        const review = page.locator("#catchup-evidence > details.school-worked-example");
+        const pilot = id === "photosynthesis-limits";
+        const review = pilot ? dialog.locator("details.school-worked-example") : page.locator("#catchup-evidence > details.school-worked-example");
         assert(await review.isVisible(), `${id}: worked review is available`);
         assert.equal(await review.locator("figure, table").count(), 0, `${id}: unopened review must not mount figures`);
         assert.equal(await journey.locator(".school-current-stage .school-worked-line-visuals").count(), 0,
           `${id}: worked figures must not appear in independent practice`);
         await openCheck();
         assert.equal(await dialog.locator(".school-worked-line-visuals").count(), 0, `${id}: check must not contain the review`);
-        await dialog.getByText("Need help?", {exact: true}).press("Enter");
-        await dialog.getByRole("button", {name: "Revisit the worked example"}).press("Enter");
+        if (pilot) await review.locator("summary").press("Enter");
+        else {
+          await dialog.getByText("Need help?", {exact: true}).press("Enter");
+          await dialog.getByRole("button", {name: "Revisit the worked example"}).press("Enter");
+        }
         const items = review.locator("ol.school-worked-line-visuals > li");
         await items.first().waitFor({state: "visible"});
         assert.equal(await items.count(), lesson.steps[0].worked.lines.length, `${id}: review line count`);
@@ -188,13 +192,14 @@ export async function checkGCSECatchup(browser, base) {
         let saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
         assert.equal(Boolean(saved.done), false, `${id}: viewing a figure must not complete the lesson`);
         assert.equal(Boolean(saved.correct), false, `${id}: viewing a figure must not demonstrate understanding`);
-        assert.equal(saved.helped, true, `${id}: revisiting support must be recorded as help`);
-        await journey.getByRole("button", {name: "Resume check"}).press("Enter");
+        assert.equal(pilot ? saved.b4Pilot?.tasks?.[String(lesson.steps.length)]?.helped : saved.helped, true, `${id}: revisiting support must be recorded as help`);
+        if (!pilot) await journey.getByRole("button", {name: "Resume check"}).press("Enter");
         await choose(lesson.steps.at(-1).answer);
         await submit();
         await dialog.getByRole("button", {name: /^(Continue|Finish guided checks|Try one more on your own)$/}).press("Enter");
         saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
-        assert.equal(saved.outcomes[lesson.steps.length - 1], "supported", `${id}: revisited review must not count as independent`);
+        if (pilot) assert.equal(saved.b4Pilot?.tasks?.[String(lesson.steps.length)]?.helped, true, `${id}: revisited review must not count as independent`);
+        else assert.equal(saved.outcomes[lesson.steps.length - 1], "supported", `${id}: revisited review must not count as independent`);
         await page.evaluate(key => localStorage.removeItem(key), key);
       }
     }

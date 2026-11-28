@@ -116,6 +116,18 @@ function renderContinue(main, entries) {
   main.querySelector(".school-continue")?.remove();
   const unfinished = entries.filter(entry => !years.includes(year) || entry.groups.includes(year)).flatMap(entry => {
     const state = readCatchup(entry.key);
+    if (entry.key === "10.photosynthesis-limits" && state.b4Pilot?.tasks) {
+      const tasks = state.b4Pilot.tasks;
+      const active = Number.isInteger(state.b4Pilot.active) && state.b4Pilot.active >= 1 && state.b4Pilot.active <= 5
+        ? state.b4Pilot.active : 1;
+      const attempted = Object.values(tasks).some(task => task && typeof task === "object" &&
+        (task.selected || task.feedback || task.hintOpened || task.helpViewed || task.teachingViewed || task.correct || task.wrong));
+      const originalChecksDone = [1, 2, 3, 4].every(number => tasks[number]?.correct);
+      const finishedHere = originalChecksDone && ((active === 4 && tasks[4]?.correct) || (active === 5 && tasks[5]?.correct));
+      if (attempted && !finishedHere) {
+        return [{entry, stage: "Task " + active}];
+      }
+    }
     if (state.done) {
       const record = state.transfer20 || {};
       if (["independent","supported","self-reviewed"].includes(record.outcome)) return [];
