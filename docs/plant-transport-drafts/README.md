@@ -33,3 +33,13 @@ The longer multipart activities are in Challenge. Selecting an individual
 question as optional Stretch at the end of Revise would need an optional
 end-of-route destination in the shared pilot renderer; this PR leaves that
 shared behaviour to the coordinating work.
+
+The course-wide reset also needs shared coordination. The reset handler in
+`public/alevel/index.html` does not currently clear pilot response keys in
+`sessionStorage`; `public/alevel/learning-pilot.js` also retains an in-memory
+copy without a reset hook. This activity adds the prefix
+`narajos.plant-transport.pilot.v1.`. A shared reset solution needs to cover that
+prefix and the existing practical pilots, report blocked storage and the limits
+of other open tabs, and clear in-memory copies without changing other courses.
+The new activity does not advertise its tab-scoped responses as durable course
+progress, but the existing reset should not imply they were cleared.

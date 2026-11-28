@@ -57,6 +57,13 @@ export async function checkPlantTransportPilot(browser, base) {
     await host.getByRole("textbox").fill(written);
     await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
     assert.equal(await host.getByRole("textbox").inputValue(), written);
+    const term = host.locator('.osm-hints button.context-vocabulary-term[data-vocabulary-term="cellulose"]');
+    await term.press("Enter");
+    const glossary = page.locator("dialog.vocabulary-panel[open]");
+    await glossary.locator(".vocabulary-meaning").waitFor();
+    assert.doesNotMatch(await glossary.innerText(), /hydrogen bonds/i, "the incidental definition must not disclose the answer");
+    await page.keyboard.press("Escape");
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
     assert.equal(await host.getByRole("button", { name: "Help (shows answer explanation)" }).count(), 0);
     await page.clock.fastForward(10000);
     await host.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
@@ -115,6 +122,10 @@ export async function checkPlantTransportPilot(browser, base) {
       await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
       await host.locator(".osm-hints").evaluate(el => el.scrollIntoView({ block: "center" }));
       await capture.screenshot({ path: output("hint") });
+      await host.locator('.osm-hints button.context-vocabulary-term[data-vocabulary-term="xylem"]').press("Enter");
+      await capture.locator("dialog.vocabulary-panel[open] .vocabulary-meaning").waitFor();
+      await capture.screenshot({ path: output("hint-glossary") });
+      await capture.keyboard.press("Escape");
       await host.getByRole("radio", { name: "Its lignified walls" }).check();
       await host.getByRole("button", { name: "Check answer" }).press("Enter");
       await host.locator(".osm-feedback").evaluate(el => el.scrollIntoView({ block: "center" }));
