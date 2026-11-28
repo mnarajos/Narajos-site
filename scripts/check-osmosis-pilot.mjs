@@ -36,6 +36,18 @@ export async function checkOsmosisPilot(browser, base) {
       await hint.press("Enter");
       assert(await pilot.locator(".osm-hints p").first().isVisible());
     }
+    const interpolation = pilot.getByLabel(/Estimate the sucrose concentration/);
+    await interpolation.fill("0.3");
+    await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
+    const challengeFeedback = pilot.locator(".osm-feedback");
+    assert.match(await challengeFeedback.innerText(), /interpolate/i);
+    await challengeFeedback.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await pilot.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
+    assert(await pilot.getByText(/Worked example: estimate a zero-change concentration/).isVisible());
+    await pilot.getByRole("link", { name: "Return to question" }).press("Enter");
+    await pilot.getByRole("heading", { name: "Estimate the matching concentration" }).waitFor();
+    assert.match(new URL(page.url()).hash, /route=challenge&task=challenge-interpret/);
+    assert.equal(await interpolation.inputValue(), "0.3");
     await go("practical-3?route=challenge&task=challenge-loss");
     await pilot.getByRole("radio", { name: /−1% at 0.30/ }).check();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
