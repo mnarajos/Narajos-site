@@ -207,10 +207,11 @@ try {
  assert.deepEqual(accessibility,[]);
  await fresh();await page.addScriptTag({content:axe.source});const coreA11y=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}});return r.violations.map(v=>v.id)});assert.deepEqual(coreA11y,[]);
  await page.locator('[data-area="apply"]').click();const applyA11y=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}});return r.violations.map(v=>v.id)});assert.deepEqual(applyA11y,[]);
- // Course activity, overview, catch-up and catalogue all provide direct entry points.
- for(const path of ['/alevel/#practical-11','/alevel/#practicals','/alevel/#catchup-a6-glucal']){
-  await page.goto(base+path);await page.getByRole('link',{name:'Open the RP11 simulation',exact:true}).first().waitFor();
- }
+ // Each course entry point reaches the canonical practical page and its simulation route.
+ await page.goto(base+'/alevel/#practicals');await page.locator('a[href="#practical-11"]').click();
+ assert.equal(await page.getByRole('link',{name:'Simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
+ await page.goto(base+'/alevel/#catchup-a6-glucal');await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
+ assert.equal(await page.getByRole('link',{name:'Simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
  await page.goto(base+'/teaching/simulations/');assert.equal(await page.getByRole('link',{name:/Glucose calibration \(RP11\)/}).first().getAttribute('href'),'/alevel/glucose-calibration/');
  assert.deepEqual(errors,[]);
  console.log(`RP11 Core journey, independent Explore and Apply, model calculations, persistence, ${paths} MCQ, ${numericPaths} numerical and ${predictionPaths} prediction distractors, responsive layout and accessibility passed (${engineName}).`);

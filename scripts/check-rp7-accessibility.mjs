@@ -10,7 +10,7 @@ try {
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base + "/alevel/#practical-7");
-  await page.getByRole("link", { name: "Open the RP7 simulation" }).click();
+  await page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).click();
   assert.match(page.url(), /\/alevel\/chromatography\//);
   await page.evaluate(() => localStorage.clear());
   await page.reload();
@@ -45,7 +45,7 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement.textContent.trim()), "Enlarge diagram");
 
   await page.goto(base + "/alevel/#catchup-a5-chromat");
-  assert.equal(await page.getByRole("link", { name: "Open the RP7 simulation" }).count(), 1);
+  assert.equal(await page.getByRole("link", { name: "Explore the practical", exact: true }).count(), 1);
   for (const width of [320, 375, 1200]) {
     await page.setViewportSize({ width, height: 850 });
     await page.goto(base + "/alevel/chromatography/");

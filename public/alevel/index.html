@@ -2245,7 +2245,7 @@ DATA.a5={
    {"t":"num","tier":"F","q":"Look at the chromatogram. Calculate the Rf value of spot D.","a":0.3,"unit":"","why":"Rf = 2.4 ÷ 8.0 = 0.30.","fig":"chromFig","tol":0.011,"alt":"fx20"},
    {"t":"gen","tier":"F","g":"rf"},
    {"t":"match","tier":"F","q":"Match each step to its reason.","pairs":[["Draw the origin line in pencil","Pencil does not dissolve in the solvent"],["Keep the origin above the solvent level","Stops the pigments dissolving straight into the solvent"],["Dry between each spot","Keeps the spot small and concentrated"],["Mark the solvent front straight away","It cannot be seen once the solvent evaporates"]],"why":"Each step makes the separation or the measurement more accurate."},
-   {"t":"two","tier":"F","q":"Why does each pigment move a different distance up the paper?","opts":["Each has a different solubility in the solvent","Each is a different colour","Each was spotted a different number of times"],"a":0,"q2":"Which is the best reason?","opts2":["More soluble pigments are carried further by the solvent","Darker colours are heavier pigments, so they move a shorter distance up the paper","Pigments spotted more often move further","The solvent pushes larger pigments further"],"a2":0,"why":"Pigments separate according to how soluble they are in the solvent and how strongly they stick to the paper.","fixed":true},
+   {"t":"two","tier":"F","q":"Why do pigments in a leaf extract move different distances up the paper?","opts":["They distribute differently between the solvent and the stationary phase","Each is a different colour","Each was spotted a different number of times"],"a":0,"q2":"What helps one pigment travel farther than another?","opts2":["It spends a greater proportion of time in the moving solvent","Darker colours are heavier pigments, so they move a shorter distance up the paper","Pigments spotted more often move further","The solvent pushes larger pigments further"],"a2":0,"why":"Pigments separate according to how readily they dissolve in the moving solvent and how strongly they interact with the stationary phase.","fixed":true},
    {"t":"pick","err":true,"tier":"F","q":"A student wrote this method.","text":"Draw the origin line in ink, then stand the paper in the solvent so that the origin line is below the solvent level.","asks":[["Tap the wrong material for drawing the origin line.","ink"]],"why":"Use pencil because ink can dissolve and run. Also keep the origin above the solvent level."},
    {"t":"sort","tier":"H","q":"A student compares pigments in shade-tolerant and shade-intolerant plants. Sort each variable.","cats":["Independent variable","Dependent variable","Control variable"],"items":[["Type of plant (shade-tolerant or not)",0],["Rf values and number of pigment spots",1],["Type of solvent used",2],["Distance the solvent is allowed to run",2]],"why":"The type of plant is changed; the pigments are measured; the method must stay the same."},
    {"t":"two","tier":"H","q":"A question asks: “Explain how Rf values can be used to identify the pigments in a leaf extract.” (2 marks) Which answer would score more marks?","cards":["Calculate the Rf value of each spot on the chromatogram and compare it with a table of known Rf values for different pigments.","Calculate the Rf value of each spot and compare it with the Rf values of references run in the same solvent and on the same kind of paper."],"opts":["Answer A","Answer B","They would score the same"],"fixed":true,"a":1,"q2":"What is the best reason?","opts2":["B adds ‘in the same solvent’","A does not calculate Rf values","A is longer, so it has more points","A’s answer is enough, because Rf values never change"],"a2":0,"why":"Rf values depend on the solvent and stationary phase. Matching values under the same conditions support a possible identification. Different pigments can also migrate together.","hint":"Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."},
@@ -2855,7 +2855,7 @@ DATA.a6={
    {"t":"mcq","tier":"H","q":"A person with type II diabetes produces insulin, but their blood glucose concentration stays high after a meal. Why?","opts":["Their target cells respond less to insulin, so less glucose is taken up","Their β cells have been destroyed by their own immune system","Their liver converts insulin into glucagon after meals","Their insulin converts glucose directly into glycogen too slowly"],"a":0,"fb":[null,"That is type I diabetes.","Hormones are not converted into each other.","Insulin is a hormone and does not convert glucose itself."],"why":"Type I involves an insulin deficiency. In type II, tissues respond less well to insulin. A reduced response in muscle or fat cells can leave fewer glucose transporters in the membrane."}
   ]},
 
- {id:"glucal",title:"Glucose calibration curve (RP11)",spec:"3.6.4.2 · RP11",needs:["diabetes"],key:["Required practical 11: produce a dilution series of a glucose solution and use colorimetric techniques to produce a calibration curve, then use it to find the glucose concentration of an unknown sample (such as artificial urine).","Heat each standard with quantitative Benedict’s reagent. More glucose reduces more blue copper(II) ions and leaves a paler solution.","Let the white precipitate settle and transfer the liquid above it to a cuvette. Use a distilled-water blank and measure absorbance at 680 nm. Plot absorbance against glucose concentration.","Read the unknown’s value within the calibration range. If you diluted the sample before the assay, multiply the estimate by the dilution factor."],gate:"A calibration curve turns a colour into a number. Every standard must be treated in exactly the same way.",st:4,
+ {id:"glucal",title:"Glucose calibration curve (RP11)",spec:"3.6.4.2 · RP11",needs:["diabetes"],key:["Required practical 11: produce a dilution series of a glucose solution and use colorimetric techniques to produce a calibration curve, then use it to find the glucose concentration of an unknown sample (such as artificial urine).","Heat each standard with quantitative Benedict’s reagent. More glucose reduces more blue copper(II) ions and leaves a paler solution.","Let the white precipitate settle and transfer the liquid above it to a cuvette. In this example, use a distilled-water blank and measure absorbance at 680 nm. Plot absorbance against glucose concentration.","Read the unknown’s value within the calibration range. If you diluted the sample before the assay, multiply the estimate by the dilution factor."],gate:"A calibration curve turns a colour into a number. Every standard must be treated in exactly the same way.",st:4,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: a sample of urine contains glucose. Which condition might this suggest?","opts":["Diabetes","Asthma","Anaemia","Influenza"],"a":0,"why":"Glucose in the urine can be a sign of diabetes."},
    {"t":"order","tier":"F","q":"Put the steps of RP11 in order.","items":["Make a dilution series of glucose solutions of known concentration","Heat each with the same volume of quantitative Benedict’s reagent for the same time","Allow the precipitate to settle and measure the liquid above it in a colorimeter","Plot the calibration curve","Test the unknown sample in the same way","Read its glucose concentration from the curve"],"why":"Standards → identical treatment → colorimeter → curve → unknown → read off."},
@@ -2871,7 +2871,7 @@ DATA.a6={
    {"t":"num","tier":"F","q":"A student dilutes 3 cm³ of 10 mmol dm⁻³ glucose with 7 cm³ of water. What is the new concentration?","a":3,"unit":"mmol dm⁻³","why":"3 ÷ 10 of the original: 10 × 3 ÷ 10 = 3 mmol dm⁻³.","alt":"a6-glucal-5"},
    {"t":"num","tier":"H","q":"A student needs 20 cm³ of 1 mmol dm⁻³ glucose solution, made from a 10 mmol dm⁻³ stock solution. What volume of stock solution is needed, in cm³?","a":2,"unit":"cm³","why":"Dilution factor = 10 ÷ 1 = 10. Volume of stock = 20 ÷ 10 = 2 cm³. Make up to 20 cm³ with 18 cm³ of water.","alt":"a6-glucal-10"},
    {"t":"mcq","tier":"F","q":"Required practical 11: the student adds different volumes of Benedict’s reagent to each standard. What is the effect?","opts":["The colour depends on more than glucose, so the curve is inaccurate","The colours of all the standards will be the same","The calibration curve becomes a perfectly straight line","There is no effect, provided they are all heated for the same time"],"a":0,"fb":[null,"Different volumes give different colours for the same glucose concentration.","The shape of the curve does not become straight.","Heating time is only one of the control variables."],"why":"Volume of Benedict’s reagent is a control variable; it must be the same in every tube."},
-   {"t":"mcq","tier":"F","q":"Required practical 11: why is a blank used to zero the colorimeter?","opts":["To give zero absorbance for the reference cuvette with distilled water","So that the colorimeter has warmed up before use","So that the glucose in the sample reacts faster","So that the filter is cleaned before every reading"],"a":0,"fb":[null,"Warming up is a separate step.","The blank does not affect the reaction.","It sets zero; it does not clean anything."],"why":"The water-filled cuvette gives the optical reference. The treated zero-glucose standard contains blue reagent and is a separate measurement."}
+   {"t":"mcq","tier":"F","q":"Required practical 11: in an assay using distilled water as the blank, why is the water-filled cuvette used to zero the colorimeter?","opts":["To set the distilled-water reference to zero absorbance","So that the colorimeter has warmed up before use","So that the glucose in the sample reacts faster","So that the filter is cleaned before every reading"],"a":0,"fb":[null,"Warming up is a separate step.","The blank does not affect the reaction.","It sets zero; it does not clean anything."],"why":"The water-filled cuvette gives the optical reference. A treated zero-glucose standard can be used as a different blank; use the same reference for the standards and unknowns."}
   ]},
 
  {id:"kidney",title:"The nephron: ultrafiltration and selective reabsorption",spec:"3.6.4.3",needs:["homeo"],key:["The nephron has a <b>glomerulus</b> inside a <b>Bowman’s capsule</b>, a <b>proximal convoluted tubule</b>, a <b>loop of Henle</b>, a <b>distal convoluted tubule</b> and a <b>collecting duct</b>.","<b>Ultrafiltration</b>: the afferent arteriole is wider than the efferent arteriole, so hydrostatic pressure in the glomerulus is high. Water, glucose, ions and urea are forced into the Bowman’s capsule. Blood cells and large proteins stay in the blood.","<b>Selective reabsorption</b> in the proximal convoluted tubule: all the glucose is reabsorbed (by co-transport with sodium ions), along with many ions and much of the water (by osmosis).","Cells of the proximal convoluted tubule have <b>microvilli</b> and many <b>mitochondria</b>."],gate:"Ultrafiltration is about size and pressure; reabsorption is about co-transport and osmosis.",st:2,
@@ -4736,9 +4736,29 @@ function topicCard(id){
  var AL=availList(id),n=AL.length,m=AL.filter(function(c){return isMastered(id,c);}).length;
  return '<li><a class="topic tc-'+id+'" href="#topic-'+id+'"><span class="code">'+T.code+'</span><span class="tname">'+esc(T.title)+'</span><span class="tprog">'+n+' concepts</span></a></li>';
 }
+// One catalogue entry per practical; the same metadata drives every entry point.
+var RP_DETAILS=[
+ ["Enzyme activity","Investigate how a variable affects the rate of an enzyme-controlled reaction."],
+ ["Root-tip squashes","Prepare a root-tip squash and use cell observations to calculate a mitotic index."],
+ ["Water potential","Use a dilution series and changes in plant tissue mass to estimate water potential."],
+ ["Membrane permeability","Investigate how a variable affects the permeability of cell membranes."],
+ ["Dissection","Examine the structure of an organ used in gas exchange or mass transport."],
+ ["Antimicrobials","Use aseptic techniques to investigate the effects of antimicrobials on microbial growth."],
+ ["Chromatography of leaf pigments","Separate leaf pigments and use their movement to compare samples."],
+ ["Chloroplast extracts","Investigate how a factor affects electron transfer in chloroplast extracts."],
+ ["Respiration","Investigate how a variable affects respiration in single-celled organisms."],
+ ["Animal responses","Investigate how an environmental variable affects animal movement."],
+ ["Glucose calibration","Use glucose standards and a calibration curve to estimate an unknown concentration."],
+ ["Fieldwork","Investigate how an environmental factor affects the distribution of a species."]
+];
+var RP_SIMULATIONS={7:"/alevel/chromatography/",8:"#practical-8-simulation",9:"/alevel/respiration/",10:"#practical-10-simulation",11:"/alevel/glucose-calibration/",12:"#practical-12-simulation"};
 function rpItem(r){
- var c=DATA[r[2]]&&DATA[r[2]].byId[r[3]];if(!c)return '<li class="concept locked"><div class="chead"><h3>'+r[0]+'. '+esc(r[1])+'</h3><span class="status">Coming soon</span></div></li>';
- return '<li class="concept '+(isMastered(r[2],c)?'mastered':'ready')+'"><div class="chead"><h3>'+r[0]+'. '+esc(r[1])+'</h3>'+(isMastered(r[2],c)?'<span class="status">✓ Topic questions passed</span>':'')+'</div><p class="spec">'+esc(DATA[r[2]].code+': '+DATA[r[2]].title)+'</p><div class="rp-links">'+practicalLink(r[0],r[1])+(r[0]===11?'<a class="btn" href="/alevel/glucose-calibration/">Open the RP11 simulation</a>':'')+'<a class="btn" href="#lesson-'+r[2]+'-'+r[3]+'">Open lesson<span class="sr-only">: '+esc(r[1])+'</span></a></div></li>';
+ return '<li><a class="rp-entry" href="#practical-'+r[0]+'"><span class="rp-entry-number">RP'+r[0]+'</span><span class="rp-entry-copy"><strong>'+esc(RP_DETAILS[r[0]-1][0])+'</strong><span>'+esc(DATA[r[2]].code)+(RP_SIMULATIONS[r[0]]?' · Simulation':'')+'</span></span><span class="rp-entry-arrow" aria-hidden="true">→</span></a></li>';
+}
+function rpGroups(list){
+ return Array.from(new Set(list.map(function(r){return r[2];}))).map(function(t){
+  return '<section class="rp-group"><h2>'+esc(DATA[t].code+': '+DATA[t].title)+'</h2><ul class="rp-list">'+list.filter(function(r){return r[2]===t;}).map(rpItem).join("")+'</ul></section>';
+ }).join("");
 }
 function paperDone(p){return p.topics.filter(function(t){return DATA[t];}).every(function(t){return availList(t).every(function(c){return isMastered(t,c);});});}
 function showPaperOld(p,focus){
@@ -4768,9 +4788,31 @@ function practicalLink(number,title){
  return '<a class="btn" href="#practical-'+number+'">Explore the practical'+(title?'<span class="sr-only">: '+esc(title)+'</span>':'')+'</a>';
 }
 var leavePractical=null,leaveOsmosisPilot=null,leavePlantTransport=null,viewedRoute="",practicalReturn="";
+function practicalPracticeLink(number){
+ return '<p class="rp-independent"><a href="#practical-'+number+'-practice">Independent Practice: work with practical evidence</a></p>';
+}
+function addPilotPracticeLink(host,number){
+ var routes=host&&host.querySelector(".osm-routes");
+ if(routes)routes.insertAdjacentHTML("afterend",practicalPracticeLink(number));
+}
+function practicalResources(number){
+ var r=RPS[number-1],sim=RP_SIMULATIONS[number];
+ return '<nav class="rp-resources" aria-label="Practical resources"><a href="#catchup-'+r[2]+'-'+r[3]+'">Catch up</a>'+
+  (sim?'<a href="'+sim+'">Simulation</a>':'')+'</nav>';
+}
+function practicalJump(number,mode){
+ var target=mode==="simulation"?main.querySelector('#rp-activity'):main.querySelector('[data-rp-practice]');
+ if(target){
+  if(mode==="practice"&&target.hasAttribute('data-independent'))target.hidden=false;
+  var details=target.closest('details.rp-full-practical');if(details)details.open=true;
+  var destination=mode==="practice"?(target.querySelector('h2')||target):target;
+  destination.tabIndex=-1;destination.focus({preventScroll:true});destination.scrollIntoView({block:"start"});
+ }
+}
 function showPractical(number,focus,pilot){
+ var pilotOptions=pilot&&typeof pilot==="object"?pilot:null;
  L=null;
- var r=RPS[number-1],t=r[2],id=r[3];
+ var r=RPS[number-1],t=r[2],id=r[3],inline=[8,10,12].indexOf(number)!==-1;
  var from=practicalReturn;
  var back=from.startsWith("theory-a2-osmosis")?["Back to osmosis learning",from]:
   from.startsWith("catchup-")?["Back to Catch up",from]:
@@ -4779,25 +4821,40 @@ function showPractical(number,focus,pilot){
   /^prac-p[123]$/.test(from)?["Back to paper practicals",from]:["All required practicals","practicals"];
  var isPilot=number===2||number===3||number===7;
  var h='<p class="crumb"><a href="#'+esc(back[1])+'">← '+back[0]+'</a></p>'+
-  (number===3?'<p class="spec">A-level Biology · Required practical 3</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
-   number===2?'<p class="spec">A-level Biology · Required practical 2</p><h1 id="mitosis-page-heading">Mitosis in root tips</h1>':
-   number===7?'<p class="spec">A-level Biology · Required practical 7</p><h1 id="chromatography-page-heading">Chromatography of leaf pigments</h1>':
-   '<p class="spec">Required practical '+number+'</p><h1>'+esc(r[1])+'</h1><p class="lead">Online preparation and practice for teacher-assessed practical work.</p>')+
+  (number===3?'<p class="spec">A-level Biology · Required practical 3 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
+   number===2?'<p class="spec">A-level Biology · Required practical 2 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="mitosis-page-heading">Mitosis in root tips</h1>':
+   number===7?'<p class="spec">A-level Biology · Required practical 7 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="chromatography-page-heading">Chromatography of leaf pigments</h1>':
+   '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
+  '<p class="lead">'+esc(RP_DETAILS[number-1][1])+'</p>'+
   (number===7?'<p><a href="/alevel/chromatography/">Open the RP7 simulation</a> (paper chromatography)</p>':'')+
-  (isPilot?'<div id="'+(number===3?'osmosis':number===2?'mitosis':'chromatography')+'-pilot"></div><details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>':'')+
-  '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div>'+
-  (isPilot?'</details>':'')+
-  '<div class="rp-footer"><a class="btn" href="#catchup-'+t+'-'+id+'">Review key ideas</a>'+
-  '<a class="btn" href="#lesson-'+t+'-'+id+'">Open lesson questions</a></div>';
+  (isPilot?
+   '<div id="'+(number===3?'osmosis':number===2?'mitosis':'chromatography')+'-pilot"></div>'+
+   '<details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>'+
+   '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div></details>'+
+   '<div class="rp-footer"><a class="btn" href="#catchup-'+t+'-'+id+'">Review key ideas</a><a class="btn" href="#lesson-'+t+'-'+id+'">Open lesson questions</a></div>':
+   practicalResources(number)+
+   practicalPracticeLink(number)+
+   '<section class="rp-work" aria-labelledby="rp-work-title"><h2 id="rp-work-title">Practical activity</h2>'+
+   '<p>'+(inline?'Explore the investigation, or apply the ideas to a new context.':'Use the method, worked support and evidence questions to develop and apply your understanding.')+'</p>'+
+   '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div></section>'+
+   (isUnlocked(t,DATA[t].byId[id])?'<p class="rp-more"><a href="#lesson-'+t+'-'+id+'">More topic questions</a></p>':''));
  render(h,focus);
- if(number===3 && window.OsmosisPilot)leaveOsmosisPilot=window.OsmosisPilot.mount($("#osmosis-pilot"),pilot || {route:"learn",task:null,returnTask:null});
- if(number===2 && window.MitosisPilot)leaveOsmosisPilot=window.MitosisPilot.mount($("#mitosis-pilot"),pilot || {route:"learn",task:null,returnTask:null});
- if(number===7 && window.ChromatographyPilot)leaveOsmosisPilot=window.ChromatographyPilot.mount($("#chromatography-pilot"),pilot || {route:"learn",task:null,returnTask:null});
+ if(number===3 && window.OsmosisPilot)leaveOsmosisPilot=window.OsmosisPilot.mount($("#osmosis-pilot"),pilotOptions || {route:"learn",task:null,returnTask:null});
+ if(number===2 && window.MitosisPilot)leaveOsmosisPilot=window.MitosisPilot.mount($("#mitosis-pilot"),pilotOptions || {route:"learn",task:null,returnTask:null});
+ if(number===7 && window.ChromatographyPilot)leaveOsmosisPilot=window.ChromatographyPilot.mount($("#chromatography-pilot"),pilotOptions || {route:"learn",task:null,returnTask:null});
+ if(isPilot)addPilotPracticeLink($(number===3?"#osmosis-pilot":number===2?"#mitosis-pilot":"#chromatography-pilot"),number);
  var host=$("#rp-activity");
  window.ALevelPracticals.mount(number,host).then(function(teardown){
-  if(typeof teardown!=="function")return;
-  if(host.isConnected)leavePractical=teardown;
-  else teardown();
+  if(typeof teardown==="function"){if(host.isConnected)leavePractical=teardown;else teardown();}
+  if(!host.isConnected)return;
+  // Keep the data and context needed for independent questions beside their destination.
+  var target=[10,12].indexOf(number)!==-1?host.querySelector('[data-independent]'):
+   number===7||number===11?host.children[1]:
+   number===9?host.children[host.children.length-2]:
+   [1,4,6,8].indexOf(number)!==-1?host.lastElementChild:host;
+  if(target)target.setAttribute('data-rp-practice','');
+  var current=/^practical-\d+-(simulation|practice)$/.exec(location.hash.slice(1));
+  if(current)practicalJump(number,current[1]);
  });
 }
 function showOsmosisTheory(focus,pilot){
@@ -4808,8 +4865,8 @@ function showOsmosisTheory(focus,pilot){
 }
 function showPracticals(focus){
  L=null;
- var h='<p class="crumb"><a href="#">← Home</a></p><h1>Required practicals</h1><p class="lead">Explore the setup and practise using evidence for each of the 12 A-level required practicals. Topic questions are also available.</p>';
- h+='<section class="stage" aria-labelledby="rp-a"><h2 id="rp-a" class="sr-only">Practicals</h2><ul class="concepts">'+RPS.map(rpItem).join("")+'</ul></section>';
+ var h='<p class="crumb"><a href="#">← Home</a></p><h1>Required practicals</h1><p class="lead">Choose a practical to catch up, explore and practise.</p>';
+ h+=rpGroups(RPS);
  render(h,focus);
 }
 
@@ -6263,13 +6320,13 @@ function navMark(){
 /* Number ranges stay on one line: "Topics 1–4", "Required practicals 1–6", "1 to 6". */
 function keepRanges(root){if(!root||!document.createTreeWalker)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];while((n=w.nextNode()))if(/\d\s*(–|—|to)\s*\d/.test(n.nodeValue))list.push(n);
  list.forEach(function(t){var v=t.nodeValue.replace(/(\d)\s*([–—])\s*(?=\d)/g,"$1⁠$2⁠").replace(/(\d) to (?=\d)/g,"$1 to ").replace(/([A-Za-z]) (\d+(?:\.\d+)?(?:⁠[–—]⁠| to )\d)/g,"$1 $2");if(v!==t.nodeValue)t.nodeValue=v;});}
-var paperSummaries={p1:"Topics 1–4",p2:"Topics 5–8",p3:"Topics 1–8, data analysis and the essay"};
+var paperSummaries={p1:"Topics 1–4",p2:"Topics 5–8",p3:"Topics 1–8, data and essay"};
 function showHome(focus){
  L=null;
- var h='<h1>Choose a paper</h1><ul class="rows paper-selection">'+PAPERS.map(function(p){
-  return rowA("#paper-"+p.id,p.name,paperSummaries[p.id]);
- }).join("")+'</ul>';
- h+='<p class="course-home-links"><a href="#catchup">Catch up</a><a href="#practicals">Required practicals</a><a href="#exam">Exam Skills</a></p>';
+ var h='<h1>Choose where to start</h1><ul class="course-destinations">'+PAPERS.map(function(p){
+  return '<li><a href="#paper-'+p.id+'"><span class="destination-label">A-level Biology</span><strong>'+esc(p.name)+'</strong><span>'+esc(paperSummaries[p.id])+'</span><span class="destination-arrow" aria-hidden="true">→</span></a></li>';
+ }).join("")+'<li><a class="destination-practicals" href="#practicals"><span class="destination-label">A-level Biology</span><span class="destination-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-6 9.5A1.7 1.7 0 0 0 5.5 21h13a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 16h10"/></svg></span><strong>Required practicals</strong><span>Explore all 12 practicals</span><span class="destination-arrow" aria-hidden="true">→</span></a></li></ul>';
+ h+='<p class="course-home-links"><a href="#catchup">Catch up</a><a href="#exam">Exam Skills</a></p>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
  var due=KSReview.progress().due;
  h+='<p class="course-home-links"><a href="#flashcards">Flashcards</a>'+(due?'<a href="#spaced">'+due+' due for review</a>':'')+'</p>';
@@ -6328,8 +6385,8 @@ function showPTopics(p,focus){L=null;var soon=p.topics.filter(function(t){return
  if(soon.length)h+='<p class="note">Still to come: '+soon.join(", ")+'.</p>';
  h+='<ul class="topics">'+p.topics.map(topicCard).join("")+'</ul>';render(h,focus);}
 function showPPrac(p,focus){L=null;var rp=pRPs(p);
- var h=paperCrumb(p)+'<h1>'+esc(p.name)+' required practicals</h1><p class="lead">Explore the setup and practise using evidence, or open the topic lesson for questions.'+(p.id==="p3"?' Paper 3 can ask about any of them, and about practicals you have not done.':'')+'</p>';
- h+='<section class="stage" aria-label="Practicals"><ul class="concepts">'+rp.map(rpItem).join("")+'</ul></section>';render(h,focus);}
+ var h=paperCrumb(p)+'<h1>'+esc(p.name)+' required practicals</h1><p class="lead">Choose a practical to explore its learning routes.'+(p.id==="p3"?' Paper 3 can ask about any of them, and about practicals you have not done.':'')+'</p>';
+ h+=rpGroups(rp);render(h,focus);}
 function showPSkills(p,focus){L=null;var sk=pSkills(p);
  /* Paper 3 in a logical order (20 November, teacher): measure → dilute → count and logs; describe spread → choose and use a test → calculate */
  if(p.id==="p3"){var P3O=["perr","dil","dilb","logs","sdbar","stats","chi"];sk=sk.slice().sort(function(a,b){var i=P3O.indexOf(a.id),j=P3O.indexOf(b.id);return (i<0?99:i)-(j<0?99:j);});}
@@ -6602,8 +6659,6 @@ function showCatchup(t,c,step,focus,returnRoute){
  var h='<p class="crumb"><a href="#catchup-'+t+'">← Catch-up topics</a></p><h1>'+esc(c.title)+'</h1>';
  var practical=practicalFor(t,c.id);
  var practicalAction=practical?'<p>'+practicalLink(practical[0])+'</p>':"";
- if(t==='a5'&&c.id==='chromat')practicalAction+='<p><a class="btn" href="/alevel/chromatography/">Open the RP7 simulation</a></p>';
- if(t==='a6'&&c.id==='glucal')practicalAction+='<p><a class="btn" href="/alevel/glucose-calibration/">Open the RP11 simulation</a></p>';
  if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a> · approximately 20–25 minutes</p>';
  if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
  if(!returnRoute)h+=practicalAction;
@@ -7410,16 +7465,27 @@ function route(focus){
   leavePlantTransport=window.PlantTransportPilot.mount(plantHost,plantRoute);
   return;
  }
+ var previousAlias=/^practical-([237])-(?:simulation|practice)$/.exec(viewedRoute);
+ var previousPilotNumber=previousPilot?previousPilot.number:previousAlias?Number(previousAlias[1]):null;
  var pilotHost=pilotRoute&&$(pilotRoute.number===0?"#osmosis-theory-pilot":pilotRoute.number===3?"#osmosis-pilot":pilotRoute.number===2?"#mitosis-pilot":"#chromatography-pilot");
  var pilotModule=pilotRoute&&(pilotRoute.number===0?window.OsmosisTheoryPilot:pilotRoute.number===3?window.OsmosisPilot:pilotRoute.number===2?window.MitosisPilot:window.ChromatographyPilot);
- // Keep the existing practical form and its responses intact when changing
- // only the pilot route or task. Do not remount the full practical activity.
- if(pilotRoute&&previousPilot&&pilotRoute.number===previousPilot.number&&pilotHost&&pilotModule){
+ // Preserve the full practical while changing pilot tasks or using the practice link.
+ if(pilotRoute&&pilotRoute.number===previousPilotNumber&&pilotHost&&pilotModule){
   if(nextHash===viewedRoute)return;
   viewedRoute=nextHash;
   if(typeof leaveOsmosisPilot==="function")leaveOsmosisPilot();
   leaveOsmosisPilot=pilotModule.mount(pilotHost,pilotRoute);
+  if(pilotRoute.number!==0)addPilotPracticeLink(pilotHost,pilotRoute.number);
   if(focus!==false){var pilotHeading=pilotHost.querySelector(pilotRoute.modeOverview?"#osm-mode-heading":"#osm-task-heading")||pilotHost.querySelector("#osm-task-heading");if(pilotHeading){pilotHeading.tabIndex=-1;pilotHeading.focus();}}
+  return;
+ }
+ var nextPractical=/^practical-(1[0-2]|[1-9])(?:-(simulation|practice))?$/.exec(nextHash);
+ var currentPractical=/^practical-(1[0-2]|[1-9])(?:-(simulation|practice))?$/.exec(viewedRoute);
+ var currentPracticalNumber=currentPractical?Number(currentPractical[1]):previousPilotNumber;
+ if(nextPractical&&Number(nextPractical[1])===currentPracticalNumber&&main.querySelector('#rp-activity')){
+  viewedRoute=nextHash;
+  if(nextPractical[2])practicalJump(Number(nextPractical[1]),nextPractical[2]);
+  else {var title=main.querySelector("h1");if(title){title.tabIndex=-1;title.focus();title.scrollIntoView({block:"start"});}}
   return;
  }
  if(typeof leaveOsmosisPilot==="function")leaveOsmosisPilot();
@@ -7463,7 +7529,7 @@ function route(focus){
  if(h==="practicals")return showPracticals(focus);
  if(plantRoute)return showPlantTransport(plantRoute,focus);
  if(pilotRoute)return pilotRoute.number===0?showOsmosisTheory(focus,pilotRoute):showPractical(pilotRoute.number,focus,pilotRoute);
- if((m=/^practical-(1[0-2]|[1-9])$/.exec(h)))return showPractical(Number(m[1]),focus);
+ if((m=/^practical-(1[0-2]|[1-9])(?:-(simulation|practice))?$/.exec(h)))return showPractical(Number(m[1]),focus,m[2]);
  if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)return showPaper(pp,focus);}
  if((m=/^(ptopics|prac|pskills)-(p[123])$/.exec(h))){var px=PAPERS.filter(function(x){return x.id===m[2];})[0];if(px)return (m[1]==="ptopics"?showPTopics:m[1]==="prac"?showPPrac:showPSkills)(px,focus);}
  if(h==="settings")return showSettings(focus);
