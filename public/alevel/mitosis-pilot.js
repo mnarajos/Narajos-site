@@ -5,6 +5,7 @@
   // practical. The counts in other questions are illustrative, not measured data.
   const teaching = `<p>A root-tip meristem contains cells that divide. Softening the tissue helps separate the cells, and a stain makes chromosomes easier to see. Pressing the coverslip straight down spreads cells into a thin layer so that neighbouring cells can be distinguished.</p><p>Locate the root-tip region at low power first; centre and focus it before changing to a higher-power objective. Use fine focus at high power. The online activity supports understanding of the practical; it does not demonstrate hands-on competence.</p>`;
   const counting = `<p>The mitotic index is the number of cells in mitosis divided by the total number of clearly classifiable cells counted, including those in interphase. It is a proportion; multiply by 100 to express it as a percentage.</p><p>Use the centre of a nucleus, or the midpoint between two chromosome groups in one cell, to decide whether it is in the frame. Include centres on the top and left edges; exclude those on the bottom and right. At corners, include only the top-left corner. Record unclear cells separately and exclude them from both numerator and denominator. Sample several fields from the same root-tip region using positions chosen without selecting for visible dividing cells.</p>`;
+  const sizeTeaching = `<p>Actual size = image size ÷ magnification. If the image is measured in millimetres, multiply the answer by 1,000 to convert it to micrometres (µm).</p><p>For example, an image that measures 12.0 mm at ×300 represents an actual length of 12.0 ÷ 300 = 0.040 mm = 40 µm. A stated magnification applies to that particular physical image size; resizing a picture changes its effective magnification. The root-tip photographs in this practical have no verified scale for measuring actual cell size.</p>`;
   const fieldA = `<figure class="osm-figure"><img src="/assets/required-practicals/rp2-onion-field-a.webp" width="515" height="221" alt="Onion root-tip micrograph: a cell with condensed chromosomes lies to the left of two diffuse nuclei. A partial nucleus at the far left has its centre outside the frame."><figcaption>Field A: onion root-tip micrograph. <a href="https://www.cellimagelibrary.org/images/CIL_43552">Shoba Shanti · CIL:43552</a>, public domain; cropped and converted to WebP.</figcaption></figure>`;
   const tasks = {
     "learn-squash": {
@@ -21,7 +22,23 @@
       prompt: "Why are the two interphase cells included in the total, even though they are not counted as cells in mitosis? Write your explanation, then compare it with the criteria.", kind: "written",
       hints: ["What group of cells does the denominator of the mitotic index represent?"],
       criteria: "State that the denominator includes all clearly classified cells counted, including interphase; distinguish this from the numerator, which includes cells in mitosis.",
-      model: "The denominator is all clearly classified cells counted, including interphase. The numerator is only the cells in mitosis, so the index is the fraction of the counted cells in mitosis.", next: "revise-index"
+      model: "The denominator is all clearly classified cells counted, including interphase. The numerator is only the cells in mitosis, so the index is the fraction of the counted cells in mitosis.", next: "learn-apply"
+    },
+    "learn-size": {
+      route: "learn", title: "Estimate actual cell size", intro: `<p class="osm-eyebrow">Worked example</p>${sizeTeaching}<p>On a printed micrograph, an image of a root-tip cell is 18.0 mm long. The magnification is ×300 at this exact printed size.</p>`,
+      prompt: "Calculate the cell's actual length. Enter a number in µm.", kind: "number", answer: 60, tolerance: 0.01,
+      hints: ["Divide the image length by the stated magnification, then convert millimetres to micrometres."],
+      correct: "Correct. 18.0 ÷ 300 = 0.060 mm; 0.060 × 1,000 = 60 µm.",
+      retry: "Divide image size by magnification first. One millimetre is 1,000 micrometres.",
+      model: "18.0 mm ÷ 300 = 0.060 mm = 60 µm. The stated magnification applies to the printed image at its given size.", next: "revise-index"
+    },
+    "learn-apply": {
+      route: "learn", title: "Apply the counting rule", intro: `<p>A different illustrative field is described after applying the same boundary rule. It contains 36 clearly classified cells in interphase, 9 with chromosomes at the equator, and 3 with two chromosome groups moving apart. Four other cells are too unclear to classify and are recorded separately.</p><p>This description gives a counting practice; it is not a photograph or a representative estimate for a whole root tip.</p>`,
+      prompt: "Calculate the mitotic index for the clearly classified cells. Enter the proportion as a decimal.", kind: "number", answer: 0.25, tolerance: 0.000001,
+      hints: ["Which described cells are in mitosis, and which clearly classified cells belong in the denominator?"],
+      correct: "Correct. The 9 equator cells and 3 separating-group cells are in mitosis. There are 48 clearly classified cells, so the index is 12 ÷ 48 = 0.25. The four unclear cells are excluded.",
+      retry: "Include both described mitotic stages in the numerator and all clearly classified cells, including interphase, in the denominator. Exclude the unclear cells.",
+      model: "Nine cells at the equator and three with separating chromosome groups are in mitosis: 12 ÷ (36 + 9 + 3) = 0.25. The four unclear cells are excluded from both counts.", next: "learn-size"
     },
     "revise-index": {
       route: "revise", title: "Calculate a mitotic index", intro: `<p>In an illustrative root-tip sample, 12 cells are in mitosis out of 80 clearly classified cells in total, including interphase.</p>`,
@@ -37,7 +54,15 @@
       hints: ["Use all 70 clearly classified cells as the denominator."],
       correct: "Correct. The mitotic index is 14 ÷ 70 = 0.20, equivalent to 20%.",
       retry: "Divide the 14 cells in mitosis by the 70 classified cells and enter a decimal proportion.",
-      model: "14 ÷ 70 = 0.20. This means 20% of the clearly classified cells counted were in mitosis.", next: "challenge-sample"
+      model: "14 ÷ 70 = 0.20. This means 20% of the clearly classified cells counted were in mitosis.", next: "revise-size"
+    },
+    "revise-size": {
+      route: "revise", title: "Calculate actual size", intro: `<p>On another printed micrograph, the image of a root-tip cell is 20.0 mm long at a stated magnification of ×400 for that exact printed size.</p>`,
+      prompt: "Calculate the cell's actual length. Enter a number in µm.", kind: "number", answer: 50, tolerance: 0.01,
+      hints: ["Divide the printed image size by the magnification and convert millimetres to micrometres."],
+      correct: "Correct. 20.0 ÷ 400 = 0.050 mm, which is 50 µm.",
+      retry: "Use actual size = image size ÷ magnification, then multiply millimetres by 1,000 to get micrometres.",
+      model: "20.0 mm ÷ 400 = 0.050 mm = 50 µm. The calculation uses the magnification for the stated print size.", next: "challenge-sample"
     },
     "challenge-sample": {
       route: "challenge", title: "Choose fields fairly", intro: `<p>A student wants an estimate of the mitotic index for the meristem of an onion root tip. The slide contains many microscope fields.</p>`,
@@ -56,10 +81,10 @@
       model: "A: 12 ÷ 60 = 0.20. B: 15 ÷ 100 = 0.15. B selected fields for visible dividing cells, which can bias an estimate; A chose positions without that criterion. The results may also vary with the fields or roots sampled. The two figures alone do not establish a difference between the root tips; comparable sampling of several fields and roots would strengthen the comparison.", next: null
     }
   };
-  const previousTask = { "learn-count": "learn-squash", "revise-apply": "revise-index", "challenge-evaluate": "challenge-sample" };
+  const previousTask = { "learn-count": "learn-squash", "learn-apply": "learn-count", "learn-size": "learn-apply", "revise-apply": "revise-index", "revise-size": "revise-apply", "challenge-evaluate": "challenge-sample" };
   const hintTerms = { "learn-squash": ["meristem", "meristem"] };
   const wordHelpTargets = {
-    "learn-count": ["mitotic-index"], "revise-index": ["mitotic-index"], "revise-apply": ["mitotic-index"]
+    "learn-count": ["mitotic-index"], "learn-apply": ["mitotic-index"], "revise-index": ["mitotic-index"], "revise-apply": ["mitotic-index"]
   };
   const routeInfo = {
     learn: { title: "Learn", description: "Understand the root-tip squash and mitotic index.", first: "learn-squash" },
@@ -69,10 +94,11 @@
   window.MitosisPilot = window.NarajosLearningPilot.create({
     practicalId: "practical-2", pageHeadingId: "mitosis-page-heading", topicHref: "#topic-a2", storagePrefix: "narajos.mitosis-rp2.pilot.v1.",
     tasks, previousTask, hintTerms, wordHelpTargets, routeInfo, teaching,
+    modeMatches: { "learn-size": { revise: "revise-size" }, "revise-size": { learn: "learn-size" }, "learn-apply": { revise: "revise-index" }, "revise-index": { learn: "learn-apply" } },
     incidentalTerms: ["meristem", "interphase", "mitosis"],
-    targetedTeaching: (route) => route === "revise" ? counting + teaching : teaching + counting,
-    targetedTeachingTitle: (route) => route === "revise" ? "Revisit mitotic index and sampling" : "Revisit the root-tip practical",
-    invalidNumberMessage: () => "Enter the mitotic index as a decimal proportion, without a % sign.",
-    reteachTarget: (id, route) => route === "revise" || route === "challenge" ? "learn-count" : "learn-squash"
+    targetedTeaching: (route, id) => id === "learn-size" || id === "revise-size" ? sizeTeaching : route === "revise" ? counting + teaching : teaching + counting,
+    targetedTeachingTitle: (route, id) => id === "learn-size" || id === "revise-size" ? "Revisit actual size and magnification" : route === "revise" ? "Revisit mitotic index and sampling" : "Revisit the root-tip practical",
+    invalidNumberMessage: id => id === "learn-size" || id === "revise-size" ? "Enter a number in µm, without a unit or % sign." : "Enter the mitotic index as a decimal proportion, without a % sign.",
+    reteachTarget: (id, route) => id === "revise-size" ? "learn-size" : id === "learn-apply" || route === "revise" || route === "challenge" ? "learn-count" : "learn-squash"
   });
 })();

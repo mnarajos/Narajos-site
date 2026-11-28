@@ -46,13 +46,11 @@ of other open tabs, and clear in-memory copies without changing other courses.
 The new activity does not advertise its tab-scoped responses as durable course
 progress, but the existing reset should not imply they were cleared.
 
-Open PR [#122](https://github.com/mnarajos/Narajos-site/pull/122) changes the
-shared pilot's mode switching and the same A-level router. The plant route now
-passes its proposed `from` and `overview` parameters through and preserves the
-origin in context links, but the proposed shared overview says “this practical”
-and treats every Challenge part as one contents list. A reusable subject-neutral
-overview and appropriate grouping for the six contexts need coordination. Open
-PR [#124](https://github.com/mnarajos/Narajos-site/pull/124), based on #122,
-also changes the router. A read-only merge check found conflicts in
-`public/alevel/index.html`; reconcile and rerun the plant and practical suites
-after the relevant PRs merge, rather than importing their unmerged changes here.
+[PR #122](https://github.com/mnarajos/Narajos-site/pull/122) merged the shared
+pilot's mode switching and the A-level router. The plant route forwards its
+`from` and `overview` parameters and preserves the origin in context links.
+The shared overview currently says “this practical” and treats every Challenge
+part as one contents list. A subject-neutral overview and suitable grouping for
+the six contexts remain shared dependencies. Open PR
+[#124](https://github.com/mnarajos/Narajos-site/pull/124), based on #122, also
+changes the router; reconcile and test its overlap when it merges.

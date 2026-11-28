@@ -610,6 +610,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/required-practicals.js"></script>
 <script src="/alevel/learning-pilot.js"></script>
 <script src="/alevel/osmosis-pilot.js"></script>
+<script src="/alevel/osmosis-theory-pilot.js"></script>
 <script src="/alevel/mitosis-pilot.js"></script>
 <script src="/alevel/chromatography-pilot.js"></script>
 <script src="/alevel/plant-transport/plant-transport.js"></script>
@@ -3696,7 +3697,7 @@ DATA.p3e={
    {"t":"num","tier":"F","q":"Use the graph to give the mean rate at 30 °C.","a":0.9,"unit":"arbitrary units","why":"Read up from 30 °C to the point (the mean), not to the end of a bar: 0.9.","fig":"ebEnzyme","tol":0.02},
    {"t":"num","tier":"F","q":"Calculate the percentage increase in the mean rate between 20 °C and 40 °C.","a":180,"unit":"%","why":"(1.4 − 0.5) ÷ 0.5 × 100 = 180%.","fig":"ebEnzyme","tol":0.5},
    {"t":"two","tier":"H","q":"A student concludes that the optimum temperature is exactly 40 °C. Do the data support this?","opts":["No, not exactly 40 °C","Yes, exactly 40 °C","The graph cannot show an optimum"],"a":0,"q2":"Which is the best reason?","opts2":["40 °C gives the highest measured mean, and a higher rate could occur between tested temperatures","The point at 40 °C is the highest one on the graph, so it must be the optimum temperature","The rate falls after 40 °C, which proves that 40 °C is the optimum for this enzyme","The error bars are too short to tell one mean apart from any of the other means"],"a2":0,"why":"40 °C has the highest observed mean. To estimate the optimum more precisely, use smaller temperature steps around 40 °C and run independent reactions at each temperature. The SD bars describe variation in the measured rates at each temperature.","fig":"ebEnzyme"},
-   {"t":"num","tier":"F","q":"Use the graph to find the water potential of the potato tissue.","a":-335,"unit":"kPa","why":"The tissue’s water potential is where the line crosses 0% change in mass: about −335 kPa. Read the negative axis carefully: −335 is between −400 and −200.","fig":"wpGraph","tol":25},
+   {"t":"num","tier":"F","q":"Assuming the tissue reached equilibrium, use the line of best fit to estimate its water potential.","a":-335,"unit":"kPa","why":"The tissue’s water potential is estimated where the line crosses 0% change in mass: about −335 kPa. Read the negative axis carefully: −335 is between −400 and −200.","fig":"wpGraph","tol":25},
    {"t":"num","tier":"F","q":"Tomato plants with a drought-tolerance gene had a mean fruit mass of 152 g ± 18 g (± 2 SD). What is the lowest value of this range?","a":134,"unit":"g","why":"152 − 18 = 134 g. The range is 134 to 170 g."},
    {"t":"mcq","tier":"H","q":"Plants with the gene: 152 g ± 18 g. Plants without it: 118 g ± 14 g (both ± 2 SD). Which is the best conclusion?","opts":["Fruit mass is higher with the gene and the ± 2 SD ranges (134–170 g and 104–132 g) do not overlap, suggesting a difference on this comparison.","The gene increases fruit mass, because 152 g is a higher mean value than the 118 g without it","No conclusion can be made about fruit mass, because a statistical test was not described","The gene does not affect fruit mass, because the two standard deviations are different"],"a":0,"fb":[null,"A higher sample mean alone does not establish causation.","The descriptive comparison is still possible and worth reporting.","Different spreads do not demonstrate that the gene has no effect."],"why":"The two displayed ranges are separated. That supports a difference in a bar-based comparison. SD shows spread within samples. Overlap alone cannot determine statistical significance.","aqa":"sd"},
    {"t":"sort","tier":"H","q":"The mean ± 2 SD ranges are S1 without fertiliser 14–22, S1 with fertiliser 21.5–30.5, S2 without 15.7–21.3 and S2 with 13.7–19.7. Sort each comparison by whether its ranges overlap.","cats":["Do not overlap","Overlap"],"items":[["S1 without fertiliser vs S1 with fertiliser",1],["S1 with fertiliser vs S2 with fertiliser",0],["S2 without fertiliser vs S2 with fertiliser",1],["S1 without fertiliser vs S2 without fertiliser",1],["S1 with fertiliser vs S2 without fertiliser",0]],"why":"The ranges are S1 none 14–22, S1 fertiliser 21.5–30.5, S2 none 15.7–21.3 and S2 fertiliser 13.7–19.7. Compare the endpoints. Whether they overlap describes the plotted data rather than resolving significance."},
@@ -4771,7 +4772,8 @@ function showPractical(number,focus,pilot){
  L=null;
  var r=RPS[number-1],t=r[2],id=r[3];
  var from=practicalReturn;
- var back=from.startsWith("catchup-")?["Back to Catch up",from]:
+ var back=from.startsWith("theory-a2-osmosis")?["Back to osmosis learning",from]:
+  from.startsWith("catchup-")?["Back to Catch up",from]:
   from==="lesson-"+t+"-"+id?["Back to lesson questions",from]:
   from.startsWith("topic-")?["Back to topic",from]:
   /^prac-p[123]$/.test(from)?["Back to paper practicals",from]:["All required practicals","practicals"];
@@ -4797,6 +4799,12 @@ function showPractical(number,focus,pilot){
   if(host.isConnected)leavePractical=teardown;
   else teardown();
  });
+}
+function showOsmosisTheory(focus,pilot){
+ L=null;
+ var h='<p class="crumb"><a href="#">← A-level Biology</a></p><p class="spec">A-level Biology · Cells · Osmosis and water potential</p><h1 id="osmosis-theory-heading">Osmosis and water potential</h1><div id="osmosis-theory-pilot"></div><div class="rp-footer"><a class="btn" href="#practical-3">Explore required practical 3</a><p><a class="al-quiet-link" href="#catchup-a2-osmosis">Open the existing catch-up lesson</a></p></div>';
+ render(h,focus);
+ if(window.OsmosisTheoryPilot)leaveOsmosisPilot=window.OsmosisTheoryPilot.mount($("#osmosis-theory-pilot"),pilot || {route:"learn",task:null,returnTask:null});
 }
 function showPracticals(focus){
  L=null;
@@ -6245,7 +6253,7 @@ FIGS.wpGraph=function(){var x0=-800,x1=0,top=20,bot=-20,g='',P=[[-800,-16],[-600
  g+='<polyline class="f-line" points="'+gx(-800,x0,x1).toFixed(1)+','+gy(-16.5,bot,top).toFixed(1)+' '+gx(0,x0,x1).toFixed(1)+','+gy(11.7,bot,top).toFixed(1)+'"/>';
  P.forEach(function(p){g+=circ(gx(p[0],x0,x1).toFixed(1),gy(p[1],bot,top).toFixed(1),3.6,"f-dot");});
  g+='<line class="f-axis" x1="52" y1="14" x2="52" y2="204"/><line class="f-axis" x1="52" y1="204" x2="326" y2="204"/><text class="f-sm" x="189" y="242" text-anchor="middle">Water potential of solution / kPa</text><text class="f-sm" transform="translate(11 109) rotate(-90)" text-anchor="middle">Change in mass / %</text>';
- return svg("0 0 340 250","Graph of percentage change in mass of potato cylinders against the water potential of the solution, from minus 800 to 0 kPa. Points: minus 800 kPa, minus 16%; minus 600, minus 10%; minus 400, minus 2.5%; minus 200, plus 5%; 0 kPa, plus 12%. A straight line of best fit crosses 0% change at about minus 340 kPa.",g);};
+ return svg("0 0 340 250","Illustrative graph of percentage change in mass of potato cylinders against solution water potential, from minus 800 to 0 kPa. Plotted points: minus 800 kPa, minus 16%; minus 600, minus 10%; minus 400, minus 2.5%; minus 200, plus 5%; 0 kPa, plus 12%. The straight line of best fit runs from minus 16.5% at minus 800 kPa to plus 11.7% at 0 kPa.",g);};
 
 function navMark(){
  const settings = document.querySelector(".settings-shortcut");
@@ -6392,7 +6400,8 @@ function showTopic(t,focus){
    var ms=isMastered(t,c),best=bestFor(t,c),cls=ms?"mastered":"ready";
    var historical=best!=null && S.best[bkey(t,c)]?.checkedIndependent?.[S.tier]==null;
    var st=ms?"✓ Independent pass":historical?"Earlier practice":best!=null?"In progress":"";
-   h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="H"?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';
+   var conceptHref=t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':'#lesson-'+t+'-'+c.id;
+   h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="'+conceptHref+'">'+esc(c.title)+'</a>'+(c.tier==="H"?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';
    h+='<p class="spec">'+qsFor(c).length+' questions'+(best!=null?' · Recorded best '+best+'%':'')+'</p>';
    var pr=c.needs.filter(function(nid){return avail(T.byId[nid]);});
    if(pr.length)h+='<p class="rel">Prior understanding of '+names(t,pr).map(function(x){return '<strong>'+esc(x)+'</strong>';}).join(" and ")+' recommended.</p>';
@@ -7369,11 +7378,12 @@ function setOrigin(h){var m;
 function backTo(t){if(ORIGIN&&!(ORIGIN.t&&t&&ORIGIN.t!==t))return ORIGIN;return t?{h:"topic-"+t,label:"Back to "+DATA[t].code}:{h:"",label:"Back to home"};}
 function osmosisPilotRoute(hash){
  var match=/^practical-([237])(?:\?|$)/.exec(hash);
- if(!match)return null;
+ var theory=/^theory-a2-osmosis(?:\?|$)/.test(hash);
+ if(!match&&!theory)return null;
  var params=new URLSearchParams(hash.indexOf("?")<0?"":hash.slice(hash.indexOf("?")+1));
  var route=params.get("route");
  if(["learn","revise","challenge"].indexOf(route)<0)route="learn";
- return {number:Number(match[1]),route:route,task:params.get("task"),returnTask:params.get("return")};
+ return {number:theory?0:Number(match[1]),route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"};
 }
 function plantTransportRoute(hash){
  if(!/^plant-transport(?:\?|$)/.test(hash))return null;
@@ -7400,8 +7410,8 @@ function route(focus){
   leavePlantTransport=window.PlantTransportPilot.mount(plantHost,plantRoute);
   return;
  }
- var pilotHost=pilotRoute&&$(pilotRoute.number===3?"#osmosis-pilot":pilotRoute.number===2?"#mitosis-pilot":"#chromatography-pilot");
- var pilotModule=pilotRoute&&(pilotRoute.number===3?window.OsmosisPilot:pilotRoute.number===2?window.MitosisPilot:window.ChromatographyPilot);
+ var pilotHost=pilotRoute&&$(pilotRoute.number===0?"#osmosis-theory-pilot":pilotRoute.number===3?"#osmosis-pilot":pilotRoute.number===2?"#mitosis-pilot":"#chromatography-pilot");
+ var pilotModule=pilotRoute&&(pilotRoute.number===0?window.OsmosisTheoryPilot:pilotRoute.number===3?window.OsmosisPilot:pilotRoute.number===2?window.MitosisPilot:window.ChromatographyPilot);
  // Keep the existing practical form and its responses intact when changing
  // only the pilot route or task. Do not remount the full practical activity.
  if(pilotRoute&&previousPilot&&pilotRoute.number===previousPilot.number&&pilotHost&&pilotModule){
@@ -7409,7 +7419,7 @@ function route(focus){
   viewedRoute=nextHash;
   if(typeof leaveOsmosisPilot==="function")leaveOsmosisPilot();
   leaveOsmosisPilot=pilotModule.mount(pilotHost,pilotRoute);
-  if(focus!==false){var pilotHeading=pilotHost.querySelector("#osm-task-heading");if(pilotHeading){pilotHeading.tabIndex=-1;pilotHeading.focus();}}
+  if(focus!==false){var pilotHeading=pilotHost.querySelector(pilotRoute.modeOverview?"#osm-mode-heading":"#osm-task-heading")||pilotHost.querySelector("#osm-task-heading");if(pilotHeading){pilotHeading.tabIndex=-1;pilotHeading.focus();}}
   return;
  }
  if(typeof leaveOsmosisPilot==="function")leaveOsmosisPilot();
@@ -7452,7 +7462,7 @@ function route(focus){
  if(h==="practice")return showPractice(focus);
  if(h==="practicals")return showPracticals(focus);
  if(plantRoute)return showPlantTransport(plantRoute,focus);
- if(pilotRoute)return showPractical(pilotRoute.number,focus,pilotRoute);
+ if(pilotRoute)return pilotRoute.number===0?showOsmosisTheory(focus,pilotRoute):showPractical(pilotRoute.number,focus,pilotRoute);
  if((m=/^practical-(1[0-2]|[1-9])$/.exec(h)))return showPractical(Number(m[1]),focus);
  if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)return showPaper(pp,focus);}
  if((m=/^(ptopics|prac|pskills)-(p[123])$/.exec(h))){var px=PAPERS.filter(function(x){return x.id===m[2];})[0];if(px)return (m[1]==="ptopics"?showPTopics:m[1]==="prac"?showPPrac:showPSkills)(px,focus);}

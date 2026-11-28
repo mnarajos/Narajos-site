@@ -181,7 +181,10 @@
     loadPilot().then(loaded => {
       if (current !== generation || !host.isConnected) return;
       cleanup = loaded.mount(host, options);
-      if (options.focus !== false) host.querySelector("#osm-task-heading")?.focus({ preventScroll: true });
+      if (options.focus !== false) {
+        const heading = host.querySelector(options.modeOverview ? "#osm-mode-heading" : "#osm-task-heading") || host.querySelector("#osm-task-heading");
+        heading?.focus({ preventScroll: true });
+      }
     }).catch(() => {
       if (current === generation && host.isConnected) host.innerHTML = '<p role="alert">The activities could not be loaded. Please reload this page or return to the topic.</p><p><a href="#topic-a3">Back to topic</a></p>';
     });

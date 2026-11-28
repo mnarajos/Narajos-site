@@ -5,6 +5,7 @@ import { checkPracticalSimulations } from "./check-practical-simulations.mjs";
 import { checkOsmosisPilot } from "./check-osmosis-pilot.mjs";
 import { checkMitosisPilot } from "./check-mitosis-pilot.mjs";
 import { checkChromatographyPilot } from "./check-chromatography-pilot.mjs";
+import { checkPilotTransfer } from "./check-alevel-pilot-transfer.mjs";
 
 const { server, base } = await servePublic();
 let browser;
@@ -118,6 +119,7 @@ try {
   await checkOsmosisPilot(browser, base);
   await checkMitosisPilot(browser, base);
   await checkChromatographyPilot(browser, base);
+  await checkPilotTransfer(browser, base);
   assert.deepEqual(errors, []);
   console.log("A-level practicals passed: 12 student routes and Catch up round trips at 320 and 1200 px, keyboard image enlargement, numerical tolerance, support, reveal, independent feedback and progress isolation.");
 } finally {

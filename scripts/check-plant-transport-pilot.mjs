@@ -70,8 +70,27 @@ export async function checkPlantTransportPilot(browser, base) {
     assert.equal(await host.getByRole("textbox").inputValue(), written);
     await host.getByRole("button", { name: "Review answer" }).press("Enter");
     assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
+    // An unmatched mode switch offers an overview and preserves the originating
+    // question, including its response and self-review, by either return path.
+    await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Revise: choose an activity" }).waitFor();
+    assert(await host.locator("#osm-mode-heading").evaluate(el => el === document.activeElement), "mode overview receives focus");
+    await host.getByRole("link", { name: "Return to Cellulose and the apoplast · part a", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
+    assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
+    await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Revise: choose an activity" }).waitFor();
+    await host.getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
+    assert.equal(await host.getByRole("textbox").inputValue(), written);
     await host.locator(".osm-hints").getByRole("link", { name: "Reteach" }).press("Enter");
     await host.getByRole("heading", { name: "Compare water potentials" }).waitFor();
+    await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Revise: choose an activity" }).waitFor();
+    await host.getByRole("link", { name: "Learn", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Compare water potentials" }).waitFor();
+    assert.equal(await host.getByRole("link", { name: "Return to Compare water potentials", exact: true }).count(), 0, "no self-return link");
     await host.getByRole("link", { name: "Return to question" }).press("Enter");
     await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
     assert.equal(await host.getByRole("textbox").inputValue(), written);
