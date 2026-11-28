@@ -151,6 +151,17 @@ export async function checkPlantTransportPilot(browser, base) {
       await capture.screenshot({ path: output("challenge-review") });
       await host.getByRole("region", { name: "Scrollable diagram of routes through a root" }).evaluate(el => el.scrollIntoView({ block: "center" }));
       await capture.screenshot({ path: output("root-diagram") });
+      await capture.goto(`${app}#plant-transport?route=challenge&task=challenge-root-pressure-b`);
+      await host.getByRole("heading", { name: "Root pressure and respiration · part b" }).waitFor();
+      const table = host.getByRole("region", { name: "Scrollable illustrative data table" });
+      if (width === 320) {
+        assert(await table.evaluate(el => el.scrollWidth > el.clientWidth), "narrow phone: data table should scroll locally");
+        await table.focus();
+        await capture.keyboard.press("ArrowRight");
+        await capture.waitForFunction(el => el.scrollLeft > 0, await table.elementHandle(), { timeout: 3000 });
+      }
+      await table.evaluate(el => el.scrollIntoView({ block: "center" }));
+      await capture.screenshot({ path: output("data-table") });
     } finally { await capture.close(); }
   }
   console.log("Plant transport routes, calculations, self-review, support, continuity and viewports passed.");

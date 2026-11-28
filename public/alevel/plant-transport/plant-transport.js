@@ -118,7 +118,7 @@
   let pilot = null, pending = null, generation = 0;
 
   function tableHTML(rows) {
-    return `<div class="osm-table-wrap"><table><caption>Illustrative data</caption><thead><tr>${rows[0].map(cell => `<th scope="col">${escape(cell)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(row => `<tr>${row.map((cell, i) => i === 0 ? `<th scope="row">${escape(cell)}</th>` : `<td>${escape(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `<p>On a small screen, scroll the table sideways if needed.</p><div class="osm-table-wrap" tabindex="0" role="region" aria-label="Scrollable illustrative data table"><table><caption>Illustrative data</caption><thead><tr>${rows[0].map(cell => `<th scope="col">${escape(cell)}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(row => `<tr>${row.map((cell, i) => i === 0 ? `<th scope="row">${escape(cell)}</th>` : `<td>${escape(cell)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }
   function makePilot(bank) {
     if (!Array.isArray(bank.sets) || bank.sets.length !== shortIds.length) throw new Error("Question bank unavailable");
