@@ -72,7 +72,7 @@
     incidentalTerms: ["meristem", "interphase", "mitosis"],
     targetedTeaching: (route) => route === "revise" ? counting + teaching : teaching + counting,
     targetedTeachingTitle: (route) => route === "revise" ? "Revisit mitotic index and sampling" : "Revisit the root-tip practical",
-    invalidNumberMessage: () => "Enter the mitotic index as a decimal proportion without a % sign; for example, 0.15 rather than 15%.",
+    invalidNumberMessage: () => "Enter the mitotic index as a decimal proportion, without a % sign.",
     reteachTarget: (id, route) => route === "revise" || route === "challenge" ? "learn-count" : "learn-squash"
   });
 })();

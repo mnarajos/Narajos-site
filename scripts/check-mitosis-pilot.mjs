@@ -38,9 +38,13 @@ export async function checkMitosisPilot(browser, base) {
     await go("practical-2?route=revise&task=revise-index");
     const answer = pilot.getByLabel(/Calculate the mitotic index/);
     const feedback = pilot.locator(".osm-feedback");
-    await answer.fill("15%");
-    await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await feedback.innerText(), /decimal proportion without a % sign/i, "a percentage must not be accepted as a decimal proportion");
+    for (const invalid of ["abc", "15%", "0.15%"]) {
+      await answer.fill(invalid);
+      await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
+      const message = await feedback.innerText();
+      assert.equal(message, "Enter the mitotic index as a decimal proportion, without a % sign.");
+      assert.doesNotMatch(message, /0\.15|15%/, "invalid input must not reveal the answer");
+    }
     await answer.fill("0.12");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /not quite/i);
