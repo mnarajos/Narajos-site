@@ -4771,9 +4771,9 @@ function showPractical(number,focus,pilot){
   from.startsWith("topic-")?["Back to topic",from]:
   /^prac-p[123]$/.test(from)?["Back to paper practicals",from]:["All required practicals","practicals"];
  var h='<p class="crumb"><a href="#'+esc(back[1])+'">← '+back[0]+'</a></p>'+
-  '<p class="spec">Required practical '+number+'</p><h1>'+esc(r[1])+'</h1>'+
-  '<p class="lead">Online preparation and practice for teacher-assessed practical work.</p>'+
-  (number===3?'<div id="osmosis-pilot"></div><details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary>':'')+
+  (number===3?'<p class="spec">A-level Biology · Required practical 3</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
+   '<p class="spec">Required practical '+number+'</p><h1>'+esc(r[1])+'</h1><p class="lead">Online preparation and practice for teacher-assessed practical work.</p>')+
+  (number===3?'<div id="osmosis-pilot"></div><details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>':'')+
   '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div>'+
   (number===3?'</details>':'')+
   '<div class="rp-footer"><a class="btn" href="#catchup-'+t+'-'+id+'">Review key ideas</a>'+

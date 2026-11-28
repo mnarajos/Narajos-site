@@ -15,7 +15,7 @@
     },
     "learn-results": {
       route: "learn", title: "Explain a change in mass", intro: `<p>Comparable potato cylinders are weighed, placed in sucrose solutions for the same time, gently blotted and weighed again. A cylinder loses mass.</p><p><strong>Worked example: percentage change.</strong> An illustrative cylinder starts at 2.00 g and finishes at 2.10 g. Calculate (final mass − initial mass) ÷ initial mass × 100: (2.10 − 2.00) ÷ 2.00 × 100 = +5.0%. The positive sign shows a gain in mass.</p>`,
-      prompt: "Explain what the change in mass suggests about the initial water potentials and movement of water. Write your explanation, then compare it with the criteria.", kind: "written", hints: ["Consider whether the cylinder in the sucrose solution gained or lost mass.", "Compare tissue and solution water potentials, then name the partially permeable membranes."],
+      prompt: "For the cylinder that loses mass, explain what the change suggests about the initial water potentials and movement of water. Write your explanation, then compare it with the criteria.", kind: "written", hints: ["Consider whether the cylinder in the sucrose solution gained or lost mass.", "Compare tissue and solution water potentials, then name the partially permeable membranes."],
       model: "The tissue initially had a higher water potential than the surrounding solution. Water moved net out of the potato cells through partially permeable cell membranes by osmosis, so the cylinder lost mass.", criteria: "Compare the initial water potentials; state the direction of net water movement through partially permeable membranes; connect this to the fall in mass.", next: "revise-mass"
     },
     "revise-mass": {
@@ -76,15 +76,16 @@
     const route = Object.hasOwn(routeInfo, options.route) ? options.route : "learn";
     const id = tasks[options.task] && tasks[options.task].route === route ? options.task : routeInfo[route].first;
     const task = tasks[id];
-    const returnTask = route === "learn" && Object.hasOwn(tasks, options.returnTask) ? options.returnTask : null;
+    const returnTask = Object.hasOwn(tasks, options.returnTask) ? options.returnTask : null;
+    const taskHref = target => href(target) + (returnTask ? `&return=${encodeURIComponent(returnTask)}` : "");
     const interpolationExample = id === "learn-results" && (returnTask === "challenge-interpret" || returnTask === "challenge-explain") ? `<p><strong>Worked example: estimate a zero-change concentration.</strong> In a different illustrative dataset, +6% at 0.10 mol dm⁻³ and −2% at 0.20 mol dm⁻³ bracket zero. Assuming a straight line between these points, zero is three-quarters of the way from +6 to −2: 0.10 + (3/4 × 0.10) = 0.175 mol dm⁻³. This is a concentration, not a numerical water potential. If equilibrium was reached, the water potential of the solution at this concentration estimates the tissue’s water potential.</p>` : "";
     const key = PREFIX + id;
     const state = read(key);
     let canSave = storageAvailable();
     const targetedTeaching = route === "revise" ? `<p>Percentage mass change = (final mass − initial mass) ÷ initial mass × 100. A gain gives a positive result and a loss gives a negative result.</p><p>For example, an illustrative change from 2.00 g to 2.10 g is (2.10 − 2.00) ÷ 2.00 × 100 = +5.0%.</p>${teaching}` : teaching;
-    const navigation = Object.entries(routeInfo).map(([name, item]) => `<a href="${href(item.first)}"${name === route ? ' aria-current="page"' : ""}>${item.title}</a>`).join("");
+    const navigation = Object.entries(routeInfo).map(([name, item]) => `<a href="${taskHref(item.first)}"${name === route ? ' aria-current="page"' : ""}>${item.title}</a>`).join("");
     const optionsHTML = task.kind === "choice" ? `<fieldset><legend>${task.prompt}</legend>${task.choices.map(([value, label]) => `<label class="osm-choice"><input type="radio" name="osmosis-answer" value="${value}"${state.answer === value ? " checked" : ""}> ${label}</label>`).join("")}</fieldset>` : `<label for="osmosis-answer">${task.prompt}</label>${task.kind === "written" ? `<textarea id="osmosis-answer" rows="5">${escapeText(state.answer || "")}</textarea>` : `<input id="osmosis-answer" type="text" inputmode="decimal" autocomplete="off" value="${escapeText(state.answer || "")}">`}`;
-    host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="osm-heading"><div class="osm-heading"><p class="osm-eyebrow">A-level Biology · Required practical 3</p><h2 id="osm-heading">Osmosis and water potential</h2><p>${routeInfo[route].description}</p><a href="#topic-a2">Back to topic</a></div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${href(returnTask)}">Return to question</a></p>` : ""}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title}</p><h3 id="osm-task-heading" tabindex="-1">${task.title}</h3>${previousTask[id] ? `<p class="osm-back"><a href="${href(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${interpolationExample}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button></div><p class="sr-only osm-hint-status" role="status" aria-live="polite"></p><div class="osm-hints"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><details class="osm-teaching"><summary>${route === "revise" ? "Revisit percentage change and water potential" : "Revisit water potential"}</summary>${targetedTeaching}<p>Close this explanation to return to your response.</p></details><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use the explanation above without leaving the task."}</p><div class="osm-next"></div></section></section>`;
+    host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="osmosis-page-heading"><div class="osm-heading"><p>${routeInfo[route].description}</p><a href="#topic-a2">Back to topic</a></div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${href(returnTask)}">Return to question</a></p>` : ""}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title}</p><h2 id="osm-task-heading" tabindex="-1">${task.title}</h2>${previousTask[id] ? `<p class="osm-back"><a href="${taskHref(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${interpolationExample}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button></div><p class="sr-only osm-hint-status" role="status" aria-live="polite"></p><div class="osm-hints"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><details class="osm-teaching"><summary>${route === "revise" ? "Revisit percentage change and water potential" : "Revisit water potential"}</summary>${targetedTeaching}<p>Close this explanation to return to your response.</p></details><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use the explanation above without leaving the task."}</p><div class="osm-next"></div></section></section>`;
     const form = host.querySelector("form");
     const feedback = host.querySelector(".osm-feedback");
     const hints = host.querySelector(".osm-hints");
@@ -108,11 +109,11 @@
     updateWordHelp(state.helpViewed === true);
     function reteachURL() {
       const teachTask = route === "revise" || id === "challenge-interpret" || id === "challenge-explain" ? "learn-results" : "learn-water";
-      return `#practical-3?route=learn&task=${teachTask}&return=${id}`;
+      return `#practical-3?route=learn&task=${teachTask}&return=${encodeURIComponent(returnTask || id)}`;
     }
     function offerNext() {
       form.querySelector('button[type="submit"]').classList.replace("osm-primary", "osm-quiet");
-      next.innerHTML = task.next ? `<a class="osm-primary osm-next-link" href="${href(task.next)}">Continue: ${tasks[task.next].title}</a>` : `<p>You have reviewed this task. <a href="#topic-a2">Return to the topic</a> or choose another route above.</p>`;
+      next.innerHTML = task.next ? `<a class="osm-primary osm-next-link" href="${taskHref(task.next)}">Continue: ${tasks[task.next].title}</a>` : `<p>You have reached the end of this route. <a href="${returnTask ? href(returnTask) : "#topic-a2"}">${returnTask ? "Return to original question" : "Return to the topic"}</a> or choose another route above.</p>`;
     }
     function clearFeedback() {
       next.innerHTML = ""; feedback.textContent = ""; delete feedback.dataset.outcome;
@@ -146,6 +147,13 @@
       reteach.textContent = "Reteach";
       reteach.href = reteachURL();
       hints.append(reteach);
+      const continuation = document.createElement("p");
+      continuation.append("You can revise your response or ");
+      const onward = document.createElement("a");
+      onward.href = task.next ? taskHref(task.next) : returnTask ? href(returnTask) : "#topic-a2";
+      onward.textContent = task.next ? `Continue: ${tasks[task.next].title}` : returnTask ? "return to original question" : "return to the topic";
+      continuation.append(onward, ".");
+      hints.append(continuation);
     }
     function showHelpButton() {
       const help = document.createElement("button");
@@ -179,10 +187,20 @@
         restoreHelp();
       }, { once: true });
     }
+    function parseNumber(value) {
+      let text = value.trim().replace(/−/g, "-");
+      if (text.endsWith("%")) {
+        if (route !== "revise") return null;
+        text = text.slice(0, -1).trim();
+      }
+      if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
+      const number = Number(text);
+      return Number.isFinite(number) ? number : null;
+    }
     function isCorrect(value) {
       if (task.kind === "choice") return value === task.answer;
-      const n = Number(value.replace(/−/g, "-").replace(/%$/, "").trim());
-      return Number.isFinite(n) && Math.abs(n - task.answer) <= task.tolerance + 1e-9;
+      const n = parseNumber(value);
+      return n !== null && Math.abs(n - task.answer) <= task.tolerance + 1e-9;
     }
     function renderFeedback(outcome) {
       clearFeedback();
@@ -227,6 +245,11 @@
       event.preventDefault();
       const value = answer().trim();
       if (!value) { feedback.dataset.outcome = "notice"; feedback.textContent = "Enter or select an answer first. You can also use a hint."; return; }
+      if (task.kind === "number" && parseNumber(value) === null) {
+        feedback.dataset.outcome = "notice";
+        feedback.textContent = route === "revise" ? "Enter a number for the percentage change; the % sign is optional." : "Enter a number in mol dm⁻³ without a % sign or other unit.";
+        return;
+      }
       state.feedbackOutcome = task.kind === "written" ? "review" : isCorrect(value) ? "correct" : "retry";
       remember();
       renderFeedback(state.feedbackOutcome);

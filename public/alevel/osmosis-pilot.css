@@ -4,6 +4,7 @@
 /* RP3 uses contextual glossary controls in its hints. Other routes retain the toolbar. */
 body:has(#osmosis-pilot) .vocabulary-toolbar,
 body:has(#osmosis-pilot) .vocabulary-lookup-again { display: none; }
+#main.wrap:has(> #osmosis-pilot) { max-width: 64rem; }
 .osmosis-pilot {
   --osm-paper: var(--card, #fff);
   --osm-ink: var(--ink, #24323e);
@@ -13,13 +14,14 @@ body:has(#osmosis-pilot) .vocabulary-lookup-again { display: none; }
   font-family: 'Poppins', 'Avenir Next', ui-sans-serif, system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.55;
-  margin: 1.5rem 0 2rem;
+  margin: .75rem 0 2rem;
+  container-type: inline-size;
 }
 .osmosis-pilot *, .osmosis-pilot *::before, .osmosis-pilot *::after { box-sizing: border-box; }
 .osmosis-pilot p, .osmosis-pilot li { max-width: 70ch; }
 .osmosis-pilot a { color: var(--osm-accent); text-decoration: underline; text-underline-offset: .16em; }
 .osmosis-pilot a:focus-visible, .osmosis-pilot button:focus-visible, .osmosis-pilot input:focus-visible, .osmosis-pilot textarea:focus-visible, .osmosis-pilot summary:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 3px; }
-.osm-heading h2, .osm-task h3 { margin: 0 0 .5rem; line-height: 1.25; }
+.osm-task h2 { margin: 0 0 .5rem; line-height: 1.25; font-size: 1.25rem; }
 .osm-heading p { margin: .5rem 0; }
 .osm-eyebrow { margin: 0 0 .5rem; color: var(--muted, #586677); font-size: .875rem; font-weight: 600; }
 .osm-routes { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1rem 0; border-bottom: 1px solid var(--osm-line); }
@@ -27,7 +29,7 @@ body:has(#osmosis-pilot) .vocabulary-lookup-again { display: none; }
 .osm-routes a[aria-current="page"] { color: var(--osm-ink); text-decoration-thickness: 3px; text-underline-offset: .4em; }
 .osm-task { padding: clamp(1rem, 3vw, 1.5rem); background: var(--osm-paper); border: 1px solid var(--osm-line); border-radius: .875rem; }
 .osm-task p { margin: .75rem 0; }
-.osm-explanation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 23rem); gap: 1rem; align-items: start; }
+.osm-explanation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem); gap: 1.5rem; align-items: start; }
 .osm-figure { margin: .5rem 0 1rem; }
 .osm-figure figcaption, .osm-storage { color: var(--muted, #586677); font-size: .875rem; }
 .osm-table-wrap { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
@@ -53,6 +55,7 @@ body:has(#osmosis-pilot) .vocabulary-lookup-again { display: none; }
 .osm-teaching summary { cursor: pointer; min-height: 44px; display: list-item; padding: .625rem 0; color: var(--osm-accent); text-decoration: underline; text-underline-offset: .16em; }
 .osm-next { margin-top: 1rem; }
 @media (max-width: 700px) { .osm-explanation { grid-template-columns: 1fr; } .osm-figure { max-width: 25rem; } }
+@container (max-width: 43rem) { .osm-explanation { grid-template-columns: 1fr; } .osm-figure { max-width: 25rem; } }
 .osm-diagram { padding: 1rem; border: 1px solid var(--osm-line); border-radius: .875rem; background: var(--acc-soft, #e7f1f0); }
 .osm-diagram p { margin: 0 0 .75rem; }
 .osm-diagram-path { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
