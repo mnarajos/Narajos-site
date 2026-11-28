@@ -220,7 +220,7 @@ export async function checkHumanMembranePilot(browser, base) {
         assert.equal(await art.getAttribute("aria-describedby"), await cue.getAttribute("id"), "the cue must describe the keyboard-focusable region");
         await art.focus();
         await capture.keyboard.press("ArrowRight");
-        assert(await art.evaluate(el => el.scrollLeft > 0), "the keyboard must scroll the diagram");
+        await capture.waitForFunction(el => el.scrollLeft > 0, await art.elementHandle(), { timeout: 3000 });
       }
       await capture.screenshot({ path: output("opening") });
       await capture.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
