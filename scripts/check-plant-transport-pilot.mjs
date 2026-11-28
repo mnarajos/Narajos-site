@@ -74,6 +74,7 @@ export async function checkPlantTransportPilot(browser, base) {
     // question, including its response and self-review, by either return path.
     await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Revise: choose an activity" }).waitFor();
+    assert.doesNotMatch(await host.locator(".osm-mode-overview").innerText(), /this practical/i, "plant transport is a topic");
     assert(await host.locator("#osm-mode-heading").evaluate(el => el === document.activeElement), "mode overview receives focus");
     await host.getByRole("link", { name: "Return to Cellulose and the apoplast · part a", exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();

@@ -49,8 +49,8 @@ progress, but the existing reset should not imply they were cleared.
 [PR #122](https://github.com/mnarajos/Narajos-site/pull/122) merged the shared
 pilot's mode switching and the A-level router. The plant route forwards its
 `from` and `overview` parameters and preserves the origin in context links.
-The shared overview currently says “this practical” and treats every Challenge
-part as one contents list. A subject-neutral overview and suitable grouping for
-the six contexts remain shared dependencies. Open PR
+The shared overview now uses subject-neutral wording, but it treats every
+Challenge part as one contents list. Suitable grouping for the six contexts
+remains a shared dependency. Open PR
 [#124](https://github.com/mnarajos/Narajos-site/pull/124), based on #122, also
 changes the router; reconcile and test its overlap when it merges.
