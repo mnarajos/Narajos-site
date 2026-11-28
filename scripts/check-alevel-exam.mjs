@@ -34,7 +34,7 @@ export async function checkExistingRoutes(browser, base) {
       await main.getByRole("heading", { name: "Paper " + n, exact: true }).waitFor();
       await main.locator('a[href="#prac-p' + n + '"]').click();
       await main.getByRole("heading", { name: "Paper " + n + " required practicals", exact: true }).waitFor();
-      assert((await main.locator("li.concept").count()) > 0);
+      assert((await main.locator(".rp-entry").count()) > 0);
       await route("pskills-p" + n);
       await main.getByRole("heading", { name: "Paper " + n + " Maths Skills", exact: true }).waitFor();
       assert((await main.locator('a[href^="#practice-"]').count()) > 0);

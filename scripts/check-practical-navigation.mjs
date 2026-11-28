@@ -1,0 +1,131 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+const {server,base}=await servePublic();
+let browser;
+const pilotHost = {2:'#mitosis-pilot',3:'#osmosis-pilot',7:'#chromatography-pilot'};
+try {
+  browser=await chromium.launch({headless:true});
+  for(const [width,height,scheme] of [[1280,900,'light'],[390,844,'dark']]) {
+    const page=await browser.newPage({viewport:{width,height},colorScheme:scheme,reducedMotion:'reduce'});
+    const errors=[];page.on('pageerror',error=>errors.push(error.message));
+    await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
+    await page.goto(base+'/alevel/');
+    assert.equal(await page.locator('.course-destinations a').count(),4);
+    await page.getByRole('link',{name:/Required practicals/}).first().click();
+    await page.locator('.rp-entry').last().waitFor();
+    assert.equal(await page.locator('.rp-entry').count(),12);
+    assert.equal(await page.locator('.rp-entry a, .rp-entry button').count(),0);
+    for(let number=1;number<=12;number++) {
+      const entry=page.locator(`.rp-entry[href="#practical-${number}"]`);
+      assert.equal(await entry.count(),1);
+      await entry.click();
+      await page.waitForURL(`**/#practical-${number}`);
+      if (pilotHost[number]) {
+        const pilot=page.locator(pilotHost[number]);
+        for (const route of ['Learn','Revise','Challenge']) await pilot.getByRole('link',{name:route,exact:true}).waitFor();
+        assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Learn');
+        assert.equal(await pilot.locator('.osm-routes + .rp-independent').count(),1);
+        await page.locator('.rp-full-practical > summary').click();
+      } else {
+        await page.getByRole('link',{name:'Catch up',exact:true}).waitFor();
+        assert.equal(await page.getByRole('link',{name:'Learn',exact:true}).count(),0);
+      }
+      await page.getByRole('link',{name:/^Independent Practice:/}).waitFor();
+      await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
+      await page.getByRole('link',{name:/^Independent Practice:/}).focus();
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(()=>document.activeElement?.matches('[data-rp-practice] h2'));
+      assert.notEqual(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'none');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`RP${number} overflow at ${width}`);
+      await page.goto(base+'/alevel/#practicals');
+    }
+    for(const [paper,number] of [['p1',1],['p2',7],['p3',11]]) {
+      await page.goto(base+`/alevel/#prac-${paper}`);
+      await page.locator(`.rp-entry[href="#practical-${number}"]`).click();
+      assert.equal(new URL(page.url()).hash,`#practical-${number}`);
+    }
+    for(const [topic,number] of [['a5',7],['a6',11]]) {
+      await page.goto(base+`/alevel/#topic-${topic}`);
+      await page.locator(`main a[href="#practical-${number}"]`).click();
+      assert.equal(new URL(page.url()).hash,`#practical-${number}`);
+    }
+    for(const [topic,number] of [['a5-chromat',7],['a6-glucal',11]]) {
+      await page.goto(base+`/alevel/#catchup-${topic}`);
+      await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
+      assert.equal(new URL(page.url()).hash,`#practical-${number}`);
+      await page.getByRole('link',{name:/Back to Catch up/}).click();
+      assert.equal(new URL(page.url()).hash,`#catchup-${topic}`);
+    }
+    // Switching destinations within the DCPIP model preserves the investigation and focus.
+    await page.goto(base+'/alevel/#practical-8');
+    await page.locator('#rp-activity:not([aria-busy]) select').first().selectOption('0');
+    await page.getByRole('button',{name:'Advance 2 minutes'}).click();
+    assert.match(await page.locator('#rp-activity [role=status]').first().innerText(),/2 min/);
+    await page.getByRole('link',{name:'Simulation',exact:true}).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(()=>document.activeElement?.id==='rp-activity');
+    assert.notEqual(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'none');
+    await page.getByRole('link',{name:/^Independent Practice:/}).focus();
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(()=>document.activeElement?.matches('[data-rp-practice] h2'));
+    assert.notEqual(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'none');
+    assert.match(await page.locator('#rp-activity [role=status]').first().innerText(),/2 min/);
+    // Previous practice links retain the original evidence and draft across pilot-route changes.
+    for (const number of [2,3,7]) {
+      await page.goto(base+`/alevel/#practical-${number}-practice`);
+      await page.locator('.rp-full-practical[open] #rp-activity:not([aria-busy]) h2').first().waitFor();
+      const pilot=page.locator(pilotHost[number]);
+      const draft=page.locator('#rp-activity input[type="text"]').first();
+      await draft.fill('0.12');
+      await pilot.getByRole('link',{name:'Revise',exact:true}).click();
+      await page.waitForURL(/route=revise/);
+      assert.equal(await draft.inputValue(),'0.12');
+      await page.goBack();
+      await page.waitForURL(`**/#practical-${number}-practice`);
+      assert.equal(await draft.inputValue(),'0.12');
+    }
+    // Independent application can be answered without advancing either model.
+    for (const [number,answer] of [[10,/negative phototaxis/],[12,/1 m intervals along a line/]]) {
+      await page.goto(base+`/alevel/#practical-${number}-simulation`);
+      await page.locator('#rp-activity:not([aria-busy])').waitFor();
+      const independent=page.locator('#rp-activity [data-independent]');
+      assert.equal(await independent.isVisible(),false);
+      const evidence=number===10?page.locator('[data-time]'):page.locator('[data-status]');
+      const initial=await evidence.innerText();
+      await page.getByRole('link',{name:/^Independent Practice:/}).click();
+      await independent.waitFor({state:'visible'});
+      assert.equal(await evidence.innerText(),initial);
+      await independent.getByRole('radio',{name:answer}).check();
+      await independent.getByRole('button',{name:'Check answer'}).click();
+      assert.equal(await independent.getByRole('status').getAttribute('data-outcome'),'independent');
+      await page.getByRole('link',{name:'Simulation',exact:true}).click();
+      assert.equal(await independent.getByRole('status').getAttribute('data-outcome'),'independent');
+      assert.equal(await evidence.innerText(),initial);
+    }
+    await page.goto(base+'/teaching/simulations/');
+    for(const [number,destination] of [[7,'/alevel/chromatography/'],[8,'#practical-8-simulation'],[9,'/alevel/respiration/'],[10,'#practical-10-simulation'],[11,'/alevel/glucose-calibration/'],[12,'#practical-12-simulation']]) {
+      await page.goto(base+'/teaching/simulations/');
+      const link=page.getByRole('link',{name:new RegExp(`RP${number}\\b`)});
+      assert.equal(await link.count(),1);
+      await link.click();
+      assert(page.url().endsWith(destination),`RP${number} simulation destination: ${page.url()}`);
+      if(destination.startsWith('#')) await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
+      else await page.getByRole('link',{name:new RegExp(`Back to required practical ${number}`)}).waitFor();
+    }
+
+    for(const [number,path] of [[7,'chromatography'],[9,'respiration'],[11,'glucose-calibration']]) {
+      await page.goto(base+`/alevel/${path}/`);
+      const link=page.getByRole('link',{name:/^Independent Practice:/});
+      assert.equal(await link.getAttribute('href'),`/alevel/#practical-${number}-practice`);
+      if(number===7) for(const route of ['Learn','Revise','Challenge']) assert(await page.getByRole('navigation',{name:'RP7 learning routes'}).getByRole('link',{name:route,exact:true}).isVisible());
+      await link.click();
+      await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
+      assert.equal(new URL(page.url()).hash,`#practical-${number}-practice`);
+    }
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+  console.log('Practical navigation passed: 12 entries, catch-up and paper routes, six simulations, direct independent activities, saved in-page state and responsive light/dark views.');
+} finally {await browser?.close();server.close();}

@@ -27,7 +27,7 @@ try {
     });
     await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
     await page.goto(course);
-    await page.getByRole("link", { name: "Required practicals", exact: true }).click();
+    await page.locator('.course-destinations a[href="#practicals"]').click();
     const activities = page.locator('main a[href^="#practical-"]');
     await activities.last().waitFor();
     assert.equal(await activities.count(), 12);
@@ -47,10 +47,12 @@ try {
       assert.equal(new URL(page.url()).hash, hash);
       assert(await page.locator("#rp-activity").evaluate(el => Boolean(el.querySelector("img, svg"))));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), hash + " overflows at " + width);
-      await page.getByRole("link", { name: "Review key ideas" }).click();
-      await page.getByRole("link", { name: "Explore the practical", exact: true }).waitFor();
+      const pilot = index === 1 || index === 2 || index === 6;
+      await page.getByRole("link", { name: pilot ? "Review key ideas" : "Catch up", exact: true }).click();
+      const returnLink = page.getByRole("link", { name: "Explore the practical", exact: true });
+      await returnLink.waitFor();
       assert.equal(new URL(page.url()).hash, "#catchup-" + concept);
-      await page.getByRole("link", { name: "Explore the practical", exact: true }).click();
+      await returnLink.click();
       await page.getByRole("link", { name: /Back to Catch up/ }).waitFor();
       await page.goto(course + "#practicals");
     }

@@ -49,3 +49,39 @@
 .rp-question [aria-disabled="true"] { opacity: .72; cursor: default; }
 .rp-stretch summary .stretch-icon { margin-inline-end: .35rem; }
 .rp-footer { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: .75rem; }
+
+/* Course destinations and practical navigation share the course's restrained palette. */
+.course-destinations { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .65rem; }
+.course-destinations li { min-width: 0; }
+.course-destinations a { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; height: 100%; min-height: 8.5rem; padding: .9rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); text-decoration: none; box-shadow: var(--shadow); }
+.course-destinations a:hover, .rp-entry:hover { border-color: var(--acc); background: var(--acc-soft); }
+.course-destinations strong { font-size: 1.05rem; line-height: 1.3; }
+.course-destinations a > span:not(.destination-icon):not(.destination-arrow) { font-size: .875rem; line-height: 1.4; color: var(--muted); }
+.course-destinations .destination-label { font-weight: 700; }
+.course-destinations .destination-practicals { background: var(--acc-soft); border-color: var(--acc); }
+.destination-icon { display: flex; width: 2rem; height: 2rem; color: var(--acc); }
+.destination-icon svg { width: 100%; height: 100%; }
+.destination-arrow { margin-top: auto; color: var(--acc); font-size: 1.2rem; line-height: 1; }
+.rp-group { margin-top: 1.65rem; }
+.rp-group h2 { margin: 0 0 .55rem; font-size: 1.05rem; }
+.rp-list { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+.rp-entry { display: flex; gap: .85rem; align-items: center; padding: .7rem .85rem; min-height: 4.4rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); text-decoration: none; }
+.rp-entry-number { flex: none; min-width: 3rem; padding: .35rem .4rem; border-radius: 8px; background: var(--acc-soft); color: var(--acc); text-align: center; font-weight: 800; font-size: .9rem; }
+.rp-entry-copy { display: grid; flex: 1; gap: .1rem; line-height: 1.35; }
+.rp-entry-copy > span { color: var(--muted); font-size: .875rem; }
+.rp-entry-arrow { color: var(--acc); font-size: 1.2rem; }
+.rp-resources { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: .8rem 0; }
+.rp-resources a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acc); font-weight: 700; }
+.rp-independent { margin: 1rem 0; }
+.rp-independent a { display: inline-flex; align-items: center; min-height: 44px; color: var(--acc); font-weight: 700; }
+.rp-work { margin-top: 1.65rem; scroll-margin-top: 6rem; }
+.rp-work > h2 { margin-bottom: .2rem; }
+.rp-work > p { margin-top: 0; }
+.rp-activity, [data-rp-practice], [data-rp-practice] h2 { scroll-margin-top: 6rem; }
+.rp-more { margin-top: 1.5rem; }
+@media (max-width: 650px) { .course-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); } .course-destinations a { min-height: 8.5rem; } }
+@media (max-width: 360px) { .course-destinations a { padding: .75rem; } }
+
+.course-destinations .destination-icon { position: absolute; right: .8rem; top: .8rem; width: 1.6rem; height: 1.6rem; }
+.course-destinations .destination-practicals .destination-label { padding-right: 1.8rem; }
+.rp-activity:focus-visible, [data-rp-practice]:focus-visible, [data-rp-practice] h2:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
