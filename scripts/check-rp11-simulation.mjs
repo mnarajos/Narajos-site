@@ -141,8 +141,10 @@ try {
 
  // A real interruption preserves selected conditions and does not invent readings. The enlarged apparatus follows the live run.
  const live=await browser.newPage({viewport:{width:1000,height:850},reducedMotion:'no-preference'});const liveErrors=[];live.on('pageerror',e=>liveErrors.push(e.message));
- await live.goto(url);await live.locator('#cadvw summary').click();await chooseSetting(live,'ben','quant');await chooseSetting(live,'dil','serial');
- await live.locator('#call').click();await live.locator('#csvg + .diagram-zoom').click();const before=await live.locator('#zoom-content svg').innerHTML();await live.waitForTimeout(500);const after=await live.locator('#zoom-content svg').innerHTML();assert.notEqual(after,before);await live.keyboard.press('Escape');assert.equal(await live.locator('#zoom-dialog').evaluate(el=>el.open),false);
+ await live.goto(url);await live.bringToFront();await live.locator('#cadvw summary').click();await chooseSetting(live,'ben','quant');await chooseSetting(live,'dil','serial');
+ await live.locator('#call').click();await live.locator('#csvg + .diagram-zoom').click();const before=await live.locator('#zoom-content svg').innerHTML();
+ await live.waitForFunction(previous=>{const svg=document.querySelector('#zoom-content svg');return svg&&svg.innerHTML!==previous;},before,{timeout:5000});
+ await live.keyboard.press('Escape');assert.equal(await live.locator('#zoom-dialog').evaluate(el=>el.open),false);
  await live.reload();assert.match(await live.locator('#cnote').innerText(),/interrupted/);const interrupted=await live.evaluate(()=>JSON.parse(localStorage.getItem('kst-rp11-v3')));assert.equal(interrupted.runs.length,0);assert.equal(interrupted.ui.settings.ben,'quant');assert.equal(interrupted.ui.settings.dil,'serial');assert.deepEqual(liveErrors,[]);await live.close();
 
  // All authored MCQ distractors must show their own option-specific feedback, in every variant.
@@ -207,10 +209,11 @@ try {
  assert.deepEqual(accessibility,[]);
  await fresh();await page.addScriptTag({content:axe.source});const coreA11y=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}});return r.violations.map(v=>v.id)});assert.deepEqual(coreA11y,[]);
  await page.locator('[data-area="apply"]').click();const applyA11y=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}});return r.violations.map(v=>v.id)});assert.deepEqual(applyA11y,[]);
- // Course activity, overview, catch-up and catalogue all provide direct entry points.
- for(const path of ['/alevel/#practical-11','/alevel/#practicals','/alevel/#catchup-a6-glucal']){
-  await page.goto(base+path);await page.getByRole('link',{name:'Open the RP11 simulation',exact:true}).first().waitFor();
- }
+ // Each course entry point reaches the canonical practical page and its simulation route.
+ await page.goto(base+'/alevel/#practicals');await page.locator('a[href="#practical-11"]').click();
+ assert.equal(await page.getByRole('link',{name:'Simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
+ await page.goto(base+'/alevel/#catchup-a6-glucal');await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
+ assert.equal(await page.getByRole('link',{name:'Simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
  await page.goto(base+'/teaching/simulations/');assert.equal(await page.getByRole('link',{name:/Glucose calibration \(RP11\)/}).first().getAttribute('href'),'/alevel/glucose-calibration/');
  assert.deepEqual(errors,[]);
  console.log(`RP11 Core journey, independent Explore and Apply, model calculations, persistence, ${paths} MCQ, ${numericPaths} numerical and ${predictionPaths} prediction distractors, responsive layout and accessibility passed (${engineName}).`);

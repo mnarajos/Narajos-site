@@ -451,7 +451,7 @@ try{
  assert(await homeMenu.locator('a[href="/human-biology/"]').isVisible(),"Human Biology missing from homepage dropdown");
  assert.equal(await homeMenu.getByRole("link",{name:/^Year (7|8|9|10|11)$/}).count(),5);
  for(const [label, route, heading] of [
-  ["A-level Biology — AQA", "/alevel/", "Choose a paper"],
+  ["A-level Biology — AQA", "/alevel/", "Choose where to start"],
   ["Human Biology — Cambridge OCR AAQ", "/human-biology/", "Human Biology"]
  ]){
   await homeMenu.getByRole("link",{name:label,exact:true}).press("Enter");
@@ -505,7 +505,7 @@ try{
  await screen(desktop,"teaching-overview");
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
- assert.equal(await simulationCards.count(),6,"Simulation catalogue does not contain six clickable cards");
+ assert.equal(await simulationCards.count(),11,"Simulation catalogue does not contain eleven clickable cards");
  assert.equal(await simulationCards.filter({has:desktop.getByRole("heading",{name:"Glucose calibration (RP11)"})}).getAttribute("href"),"/alevel/glucose-calibration/");
  assert(!(await simulationCards.first().innerText()).includes("Open simulation"),"Redundant simulation CTA is still visible");
  await simulationCards.first().click();

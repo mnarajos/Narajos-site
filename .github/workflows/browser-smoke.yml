@@ -36,6 +36,8 @@ jobs:
         run: node scripts/check-alevel-practicals.mjs
       - name: Test plant transport learning and challenge
         run: node scripts/check-plant-transport-pilot.mjs
+      - name: Test required-practical navigation
+        run: node scripts/check-practical-navigation.mjs
       - name: Test RP7 chromatography simulation
         run: |
           node scripts/check-rp7-chromatography.mjs
