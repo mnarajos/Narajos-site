@@ -1,10 +1,11 @@
-/* Local styling for the RP3 pilot; course tokens provide light and dark colours. */
+/* Shared styling for the RP2 and RP3 learning pilots; course tokens provide light and dark colours. */
 #main .rp-full-practical > summary { min-height: 44px; padding: .625rem 0; cursor: pointer; }
 #main .rp-full-practical > summary:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 3px; }
-/* RP3 uses contextual glossary controls in its hints. Other routes retain the toolbar. */
-body:has(#osmosis-pilot) .vocabulary-toolbar,
-body:has(#osmosis-pilot) .vocabulary-lookup-again { display: none; }
-#main.wrap:has(> #osmosis-pilot) { max-width: 64rem; }
+/* The pilots use contextual terms in Hint; retain the existing glossary when
+   the full practical is opened, since that content has its own vocabulary. */
+body:has(:is(#osmosis-pilot, #mitosis-pilot)):not(:has(.rp-full-practical[open])) .vocabulary-toolbar,
+body:has(:is(#osmosis-pilot, #mitosis-pilot)):not(:has(.rp-full-practical[open])) .vocabulary-lookup-again { display: none; }
+#main.wrap:has(> :is(#osmosis-pilot, #mitosis-pilot)) { max-width: 64rem; }
 .osmosis-pilot {
   --osm-paper: var(--card, #fff);
   --osm-ink: var(--ink, #24323e);
@@ -31,6 +32,7 @@ body:has(#osmosis-pilot) .vocabulary-lookup-again { display: none; }
 .osm-task p { margin: .75rem 0; }
 .osm-explanation { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 21rem); gap: 1.5rem; align-items: start; }
 .osm-figure { margin: .5rem 0 1rem; }
+.osm-figure img { display: block; max-width: 100%; height: auto; }
 .osm-figure figcaption, .osm-storage { color: var(--muted, #586677); font-size: .875rem; }
 .osm-table-wrap { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
 .osm-table-wrap table { border-collapse: collapse; min-width: 18rem; max-width: 100%; text-align: left; }
@@ -55,7 +57,8 @@ body:has(#osmosis-pilot) .vocabulary-lookup-again { display: none; }
 .osm-teaching summary { cursor: pointer; min-height: 44px; display: list-item; padding: .625rem 0; color: var(--osm-accent); text-decoration: underline; text-underline-offset: .16em; }
 .osm-next { margin-top: 1rem; }
 @media (max-width: 700px) { .osm-explanation { grid-template-columns: 1fr; } .osm-figure { max-width: 25rem; } }
-@container (max-width: 43rem) { .osm-explanation { grid-template-columns: 1fr; } .osm-figure { max-width: 25rem; } }
+/* Keep prose readable when the desktop glossary shares the available width. */
+@container (max-width: 53rem) { .osm-explanation { grid-template-columns: 1fr; } .osm-figure { max-width: 25rem; } }
 .osm-diagram { padding: 1rem; border: 1px solid var(--osm-line); border-radius: .875rem; background: var(--acc-soft, #e7f1f0); }
 .osm-diagram p { margin: 0 0 .75rem; }
 .osm-diagram-path { display: flex; align-items: center; gap: .5rem; margin-bottom: .5rem; }
