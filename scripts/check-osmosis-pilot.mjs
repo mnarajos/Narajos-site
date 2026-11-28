@@ -212,6 +212,17 @@ export async function checkOsmosisPilot(browser, base) {
     assert.match(await feedback.innerText(), /site has not marked your writing/i, "Back restores self-review");
     await page.reload();
     assert.equal(await writing.inputValue(), draft);
+    await go("practical-3?route=challenge&task=challenge-explain");
+    const finalResponse = pilot.getByRole("textbox");
+    await finalResponse.fill("At equilibrium the water potentials may be similar, but measurements vary.");
+    await pilot.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
+    assert.match(await feedback.innerText(), /compare your response with these criteria/i);
+    assert.match(await feedback.innerText(), /site has not marked your writing/i);
+    assert.match(await feedback.innerText(), /identify and explain a relevant limitation/i);
+    assert.doesNotMatch(await feedback.innerText(), /\b(?:correct|incorrect|completed|mastery|score)\b/i);
+    const endRoute = pilot.locator(".osm-next");
+    assert.match(await endRoute.innerText(), /end of this route/i);
+    assert.doesNotMatch(await endRoute.innerText(), /\b(?:completed|reviewed|correct|score|mastery)\b/i, "opening criteria does not establish completion or accuracy");
     for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 844 });
       await go("practical-3?route=learn&task=learn-water");
