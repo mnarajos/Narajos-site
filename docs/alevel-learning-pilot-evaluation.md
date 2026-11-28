@@ -20,7 +20,9 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 1. Potato tissue has an initial water potential of −625 kPa and the surrounding solution is −275 kPa. State the initial net direction of water movement across the cell membranes and explain the comparison.
 2. Before the final weighing, a student gently blots a potato cylinder. Explain how surface solution could otherwise affect the result.
-3. A different tissue gives mean mass changes of **+2% at 0.20 mol dm⁻³** and **−2% at 0.30 mol dm⁻³** sucrose. An illustrative matching calibration gives **−480 kPa at 0.20**, **−600 kPa at 0.25** and **−720 kPa at 0.30 mol dm⁻³**. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
+3. The graph shows a different tissue. An illustrative matching calibration gives **−480 kPa at 0.20**, **−600 kPa at 0.25** and **−720 kPa at 0.30 mol dm⁻³** sucrose. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
+
+![Set A: a straight line joins mean mass changes of +2% at 0.20 and −2% at 0.30 mol dm⁻³; the horizontal axis is sucrose concentration and the vertical axis is mean mass change.](alevel-evaluation-graphs/rp3-set-a.svg)
 
 **RP2**
 
@@ -40,7 +42,9 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 1. Potato tissue has an initial water potential of −250 kPa and the surrounding solution is −800 kPa. State the initial net direction of water movement across the cell membranes and explain the comparison.
 2. A student cuts cylinders with comparable dimensions for each solution. Explain why this can make the comparison of mass changes fairer.
-3. A different tissue gives mean mass changes of **+3% at 0.20 mol dm⁻³** and **−5% at 0.30 mol dm⁻³** sucrose. An illustrative matching calibration gives **−480 kPa at 0.20**, **−570 kPa at 0.2375** and **−720 kPa at 0.30 mol dm⁻³**. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
+3. The graph shows a different tissue. An illustrative matching calibration gives **−480 kPa at 0.20**, **−570 kPa at 0.2375** and **−720 kPa at 0.30 mol dm⁻³** sucrose. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
+
+![Set B: a straight line joins mean mass changes of +3% at 0.20 and −5% at 0.30 mol dm⁻³; the horizontal axis is sucrose concentration and the vertical axis is mean mass change.](alevel-evaluation-graphs/rp3-set-b.svg)
 
 **RP2**
 
@@ -60,7 +64,9 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 1. Plant tissue has an initial water potential of −950 kPa and the surrounding solution is −350 kPa. State the initial net direction of water movement across the cell membranes and explain the comparison.
 2. A student leaves every cylinder in its assigned solution for the same duration. Explain why this helps the comparison.
-3. A different tissue gives mean mass changes of **+1% at 0.30 mol dm⁻³** and **−1% at 0.40 mol dm⁻³** sucrose. An illustrative matching calibration gives **−720 kPa at 0.30**, **−840 kPa at 0.35** and **−960 kPa at 0.40 mol dm⁻³**. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
+3. The graph shows a different tissue. An illustrative matching calibration gives **−720 kPa at 0.30**, **−840 kPa at 0.35** and **−960 kPa at 0.40 mol dm⁻³** sucrose. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
+
+![Set C: a straight line joins mean mass changes of +1% at 0.30 and −1% at 0.40 mol dm⁻³; the horizontal axis is sucrose concentration and the vertical axis is mean mass change.](alevel-evaluation-graphs/rp3-set-c.svg)
 
 **RP2**
 
@@ -94,6 +100,6 @@ For RP3 item 3, the estimate assumes an approximately linear segment and equilib
 
 ## What these checks do and do not cover
 
-The RP2 descriptions check recognition of stated signs; they do **not** establish that a student can recognise stages in an unfamiliar micrograph. A teacher should add a separate, appropriately licensed and labelled fresh field or equivalent accessible task after reviewing its clarity, boundary rule and answer. Do not reuse a field whose answer was shown during the learning activity as an independent visual test. The RP7 checks do not establish that a learner can operate the full simulator or handle real apparatus. The RP3 tables test interpolation; a separate accessible graph-reading task is needed to evaluate graph use.
+The RP2 descriptions check recognition of stated signs; they do **not** establish that a student can recognise stages in an unfamiliar micrograph. A teacher should add a separate, appropriately licensed and labelled fresh field or equivalent accessible task after reviewing its clarity, boundary rule and answer. Do not reuse a field whose answer was shown during the learning activity as an independent visual test. The RP7 checks do not establish that a learner can operate the full simulator or handle real apparatus. The RP3 graphs support reading a zero crossing; their non-visual descriptions supply the points for an equivalent interpolation task. A teacher should check that the alternative and marking are appropriate for the student.
 
 Before use, a biology teacher should review scientific wording, mark criteria, comparable demand and timing, and confirm the task fits what students have been taught. After use, record which set and strand were used, numbers completing each time point, notable misconceptions or omissions expressed cautiously, and the next design decision. Online activity does not demonstrate practical competence or award the Practical Endorsement.
