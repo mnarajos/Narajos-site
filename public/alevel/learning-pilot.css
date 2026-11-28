@@ -3,9 +3,9 @@
 #main .rp-full-practical > summary:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 3px; }
 /* The pilots use contextual terms in Hint; retain the existing glossary when
    the full practical is opened, since that content has its own vocabulary. */
-body:has(:is(#osmosis-pilot, #mitosis-pilot, #chromatography-pilot)):not(:has(.rp-full-practical[open])) .vocabulary-toolbar,
-body:has(:is(#osmosis-pilot, #mitosis-pilot, #chromatography-pilot)):not(:has(.rp-full-practical[open])) .vocabulary-lookup-again { display: none; }
-#main.wrap:has(> :is(#osmosis-pilot, #mitosis-pilot, #chromatography-pilot)) { max-width: 64rem; }
+body:has(:is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatography-pilot)):not(:has(.rp-full-practical[open])) .vocabulary-toolbar,
+body:has(:is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatography-pilot)):not(:has(.rp-full-practical[open])) .vocabulary-lookup-again { display: none; }
+#main.wrap:has(> :is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatography-pilot)) { max-width: 64rem; }
 .osmosis-pilot {
   --osm-paper: var(--card, #fff);
   --osm-ink: var(--ink, #24323e);
