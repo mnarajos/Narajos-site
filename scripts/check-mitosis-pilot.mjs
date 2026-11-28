@@ -50,6 +50,7 @@ export async function checkMitosisPilot(browser, base) {
     await pilot.getByRole("heading", { name: "Prepare cells to observe" }).waitFor();
     assert.match(await pilot.getByRole("link", { name: "Return to question" }).getAttribute("href"), /route=revise&task=revise-index/);
     await pilot.getByRole("link", { name: "Return to question" }).press("Enter");
+    await pilot.getByRole("heading", { name: "Calculate a mitotic index" }).waitFor();
     assert.equal(await answer.inputValue(), "0.12");
     assert.match(await feedback.innerText(), /not quite/i, "reteaching restores the attempted answer and feedback");
     await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
@@ -61,7 +62,9 @@ export async function checkMitosisPilot(browser, base) {
     assert.match(await pilot.locator(".osm-hints").innerText(), /12\s*÷\s*80\s*=\s*0\.15/);
     assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
+    await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
     await pilot.getByRole("link", { name: "Back: Calculate a mitotic index" }).press("Enter");
+    await pilot.getByRole("heading", { name: "Calculate a mitotic index" }).waitFor();
     assert.equal(await answer.inputValue(), "0.12");
     assert.match(await feedback.innerText(), /not quite/i, "viewing Help does not make a wrong answer correct");
     await page.clock.resume();
@@ -69,7 +72,9 @@ export async function checkMitosisPilot(browser, base) {
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /correct.*0\.15/i);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
+    await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
     await pilot.getByRole("link", { name: "Back: Calculate a mitotic index" }).press("Enter");
+    await pilot.getByRole("heading", { name: "Calculate a mitotic index" }).waitFor();
     assert.equal(await answer.inputValue(), "0.15");
     assert.match(await feedback.innerText(), /correct.*0\.15/i, "Back restores checked feedback");
     await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
@@ -80,6 +85,7 @@ export async function checkMitosisPilot(browser, base) {
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /reduces selection bias/i);
     await pilot.getByRole("link", { name: /Continue: Interpret and evaluate/ }).press("Enter");
+    await pilot.getByRole("heading", { name: "Interpret and evaluate an estimate" }).waitFor();
     await pilot.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
     assert.doesNotMatch(await feedback.innerText(), /completed|reviewed|correct/i);
     const written = "A is 0.20, B is 0.15; the sampling methods differ.";
@@ -88,7 +94,9 @@ export async function checkMitosisPilot(browser, base) {
     assert.match(await feedback.innerText(), /site has not marked your writing/i);
     assert.doesNotMatch(await feedback.innerText(), /review complete|you have completed/i);
     await pilot.getByRole("link", { name: "Back: Choose fields fairly" }).press("Enter");
+    await pilot.getByRole("heading", { name: "Choose fields fairly" }).waitFor();
     await pilot.getByRole("link", { name: /Continue: Interpret and evaluate/ }).press("Enter");
+    await pilot.getByRole("heading", { name: "Interpret and evaluate an estimate" }).waitFor();
     assert.equal(await pilot.getByRole("textbox").inputValue(), written);
     assert.match(await feedback.innerText(), /site has not marked your writing/i, "Back restores self-review feedback");
     assert.equal(errors.length, 0, errors.join("\n"));
