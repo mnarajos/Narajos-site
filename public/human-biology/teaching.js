@@ -184,7 +184,7 @@
 
   function openStageButton(stage, label, style) {
     return '<button type="button" data-hb-open="' + stage + '" class="button ' + style + '">' +
-      (stage === "model" ? icon("eye") : "") + label + '</button>';
+      (stage === "model" && label !== "Back" ? icon("eye") : "") + label + '</button>';
   }
 
   function render(lesson, context) {
@@ -256,6 +256,24 @@
     key += lesson.revision ? "/" + lesson.revision : "";
     const booklet = root.classList.contains("hb-teaching-booklet");
     const commonSupport = root.hasAttribute("data-common-support");
+    if (commonSupport) root.querySelectorAll(".kc-visual-art:not(.kc-visual-art-compact)").forEach((art, index) => {
+      const cue = document.createElement("p");
+      cue.className = "hb-pilot-scroll-cue";
+      cue.id = "hb-pilot-diagram-cue-" + index;
+      cue.textContent = "Scroll sideways to see the full diagram.";
+      cue.hidden = true;
+      art.insertAdjacentElement("afterend", cue);
+      let observer;
+      const update = () => {
+        if (!art.isConnected) { observer?.disconnect(); return; }
+        const visible = window.innerWidth < 540 && art.scrollWidth > art.clientWidth + 1;
+        cue.hidden = !visible;
+        if (visible) art.setAttribute("aria-describedby", cue.id);
+        else art.removeAttribute("aria-describedby");
+      };
+      if (typeof ResizeObserver !== "undefined") { observer = new ResizeObserver(update); observer.observe(art); }
+      update();
+    });
     const hasUnsavedRecord = commonSupport && Boolean(volatileRecords[key]);
     let savedRecords;
     try { savedRecords = commonSupport ? readStrict() : load(); }
@@ -367,8 +385,12 @@
           helpTimers.set(section, window.setTimeout(() => {
             helpTimers.delete(section);
             if (!section.isConnected) return;
-            showState(section, state, question);
-            section.querySelector("[data-hb-help-status]").textContent = "Help is available.";
+            // Do not rebuild the hint: it may contain the focused glossary
+            // trigger for an open definition panel.
+            if (state.hint && !state.revealed && !state.accepted && state.original === undefined) {
+              helpButton.hidden = false;
+              section.querySelector("[data-hb-help-status]").textContent = "Help is available.";
+            }
           }, remaining));
         }
         section.querySelector("[data-hb-reteach]").textContent = state.revealed || state.wrong ? "Reteach" : "Revisit teaching";

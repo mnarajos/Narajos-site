@@ -26,6 +26,11 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
 }
 .hb-teaching[data-common-support] .hb-targeted-teaching { margin-block: 1rem; }
 .hb-teaching[data-common-support] .hb-storage { margin: 0; font-size: .875rem; }
+.hb-teaching[data-common-support] .hb-pilot-scroll-cue {
+  margin: .5rem 0 0;
+  color: var(--muted, #52616c);
+  font-size: .875rem;
+}
 .hb-teaching [hidden] {
   display: none !important;
 }

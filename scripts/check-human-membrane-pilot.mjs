@@ -47,11 +47,15 @@ export async function checkHumanMembranePilot(browser, base) {
     const term = guided.locator('.hb-hints button.context-vocabulary-term[data-vocabulary-term="aaq-concentration"]');
     await term.waitFor({ state: "visible" });
     await term.press("Enter");
-    await page.locator("dialog.vocabulary-panel[open] .vocabulary-meaning").waitFor({ state: "visible" });
+    const glossary = page.locator("dialog.vocabulary-panel[open]");
+    await glossary.locator(".vocabulary-meaning").waitFor({ state: "visible" });
+    assert(!(await guided.locator('[data-hb-action="explain"]').evaluate(el => !el.hidden)), "Help is not immediate");
+    await page.clock.fastForward(10000);
+    assert(await glossary.isVisible(), "the delayed Help update must not close an open glossary");
+    assert(await glossary.evaluate(el => el.contains(document.activeElement)), "the delayed update must not steal focus from the glossary");
+    assert(await guided.locator('[data-hb-action="explain"]').evaluate(el => !el.hidden), "Help becomes available behind the glossary");
     await page.keyboard.press("Escape");
     assert(await term.evaluate(el => document.activeElement === el), "closing contextual vocabulary restores keyboard focus");
-    assert(!(await guided.getByRole("button", { name: "Help (shows answer explanation)" }).isVisible()), "Help is not immediate");
-    await page.clock.fastForward(10000);
     const help = guided.getByRole("button", { name: "Help (shows answer explanation)" });
     assert(await help.isVisible(), "Help is available after the delay without a countdown");
     await help.press("Enter");
@@ -206,6 +210,18 @@ export async function checkHumanMembranePilot(browser, base) {
       await capture.goto(`${app}#catchup/f170/1.1.4`);
       await capture.getByRole("heading", { name: "Cell membranes and transport" }).waitFor();
       assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${name} opening overflows`);
+      if (name !== "desktop") {
+        const art = capture.locator(".hb-teaching[data-common-support] .kc-visual-art:not(.kc-visual-art-compact)").first();
+        await art.waitFor({ state: "visible" });
+        assert(await art.evaluate(el => el.scrollWidth > el.clientWidth), `${name} diagram should scroll inside its own region`);
+        assert.equal(await art.getAttribute("tabindex"), "0", "a scrollable diagram must be reachable by keyboard");
+        const cue = art.locator("..").locator(".hb-pilot-scroll-cue");
+        assert(await cue.isVisible(), "the learner must be told the diagram scrolls");
+        assert.equal(await art.getAttribute("aria-describedby"), await cue.getAttribute("id"), "the cue must describe the keyboard-focusable region");
+        await art.focus();
+        await capture.keyboard.press("ArrowRight");
+        assert(await art.evaluate(el => el.scrollLeft > 0), "the keyboard must scroll the diagram");
+      }
       await capture.screenshot({ path: output("opening") });
       await capture.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
       const guided = capture.locator('[data-hb-stage="guided"]');
