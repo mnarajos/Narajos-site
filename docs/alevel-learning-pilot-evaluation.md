@@ -20,7 +20,7 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 1. Potato tissue has an initial water potential of −625 kPa and the surrounding solution is −275 kPa. State the initial net direction of water movement across the cell membranes and explain the comparison.
 2. Before the final weighing, a student gently blots a potato cylinder. Explain how surface solution could otherwise affect the result.
-3. A different tissue gives mean mass changes of **+2% at 0.20 mol dm⁻³** and **−2% at 0.30 mol dm⁻³** sucrose. A matching calibration gives **−460 kPa at 0.20**, **−535 kPa at 0.25** and **−610 kPa at 0.30 mol dm⁻³**. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
+3. A different tissue gives mean mass changes of **+2% at 0.20 mol dm⁻³** and **−2% at 0.30 mol dm⁻³** sucrose. An illustrative matching calibration gives **−480 kPa at 0.20**, **−600 kPa at 0.25** and **−720 kPa at 0.30 mol dm⁻³**. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
 
 **RP2**
 
@@ -40,7 +40,7 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 1. Potato tissue has an initial water potential of −250 kPa and the surrounding solution is −800 kPa. State the initial net direction of water movement across the cell membranes and explain the comparison.
 2. A student cuts cylinders with comparable dimensions for each solution. Explain why this can make the comparison of mass changes fairer.
-3. A different tissue gives mean mass changes of **+3% at 0.20 mol dm⁻³** and **−1% at 0.30 mol dm⁻³** sucrose. A matching calibration gives **−440 kPa at 0.20**, **−605 kPa at 0.275** and **−660 kPa at 0.30 mol dm⁻³**. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
+3. A different tissue gives mean mass changes of **+3% at 0.20 mol dm⁻³** and **−1% at 0.30 mol dm⁻³** sucrose. An illustrative matching calibration gives **−480 kPa at 0.20**, **−660 kPa at 0.275** and **−720 kPa at 0.30 mol dm⁻³**. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
 
 **RP2**
 
@@ -60,7 +60,7 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 1. Plant tissue has an initial water potential of −950 kPa and the surrounding solution is −350 kPa. State the initial net direction of water movement across the cell membranes and explain the comparison.
 2. A student leaves every cylinder in its assigned solution for the same duration. Explain why this helps the comparison.
-3. A different tissue gives mean mass changes of **+1% at 0.30 mol dm⁻³** and **−1% at 0.40 mol dm⁻³** sucrose. A matching calibration gives **−650 kPa at 0.30**, **−760 kPa at 0.35** and **−870 kPa at 0.40 mol dm⁻³**. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
+3. A different tissue gives mean mass changes of **+1% at 0.30 mol dm⁻³** and **−1% at 0.40 mol dm⁻³** sucrose. An illustrative matching calibration gives **−720 kPa at 0.30**, **−840 kPa at 0.35** and **−960 kPa at 0.40 mol dm⁻³**. Estimate the zero-change concentration and the tissue's water potential; state an assumption.
 
 **RP2**
 
@@ -82,7 +82,7 @@ Use the same criteria at each time point. A suggested score is one point for eac
 | --- | --- | --- | --- |
 | **Osmosis 1** | Into tissue; −275 kPa is higher than −625 kPa. | Out of tissue; −250 kPa is higher than −800 kPa. | Into tissue; −350 kPa is higher than −950 kPa. |
 | **RP3 2** | Surface solution contributes to final mass and obscures tissue mass change. | Comparable dimensions reduce differences in exposure/surface area and the tissue being compared; they do not remove all variation. | Different durations allow different amounts of exchange, confounding the effect of solution concentration. |
-| **RP3 3** | Zero at **0.25 mol dm⁻³**, estimate **−535 kPa**. | Zero at **0.275 mol dm⁻³**, estimate **−605 kPa**. | Zero at **0.35 mol dm⁻³**, estimate **−760 kPa**. |
+| **RP3 3** | Zero at **0.25 mol dm⁻³**, estimate **−600 kPa**. | Zero at **0.275 mol dm⁻³**, estimate **−660 kPa**. | Zero at **0.35 mol dm⁻³**, estimate **−840 kPa**. |
 | **RP2 4** | Anaphase; two visibly separated, moving groups. | Metaphase; condensed chromosomes at the equator. | Telophase; daughter nuclei reform at opposite ends. |
 | **RP2 5** | A thin layer makes neighbouring cells distinguishable rather than overlapping. | Stain increases contrast, helping chromosomes become visible. | Preselected fields reduce selection bias and improve the basis for an estimate. |
 | **RP2 6** | **18/120 = 0.15**; exclude unclear cells from both counts. | **16/80 = 0.20**; same exclusion rule. | **18/150 = 0.12**; same exclusion rule. |
