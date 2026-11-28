@@ -26,9 +26,9 @@
       const route = Object.hasOwn(routeInfo, options.route) ? options.route : "learn";
       const id = tasks[options.task] && tasks[options.task].route === route ? options.task : routeInfo[route].first;
       const task = tasks[id];
-      const returnTask = Object.hasOwn(tasks, options.returnTask) ? options.returnTask : null;
+      const returnTask = Object.hasOwn(tasks, options.returnTask) && options.returnTask !== id ? options.returnTask : null;
       const modeFrom = Object.hasOwn(tasks, options.modeFrom) && options.modeFrom !== id ? options.modeFrom : null;
-      const taskHref = target => href(target) + (returnTask ? `&return=${encodeURIComponent(returnTask)}` : "") + (modeFrom ? `&from=${encodeURIComponent(modeFrom)}` : "");
+      const taskHref = target => href(target) + (returnTask && returnTask !== target ? `&return=${encodeURIComponent(returnTask)}` : "") + (modeFrom && modeFrom !== target ? `&from=${encodeURIComponent(modeFrom)}` : "");
       const originHref = target => href(target);
       const questionReturnHref = returnTask ? href(returnTask) + (modeFrom && modeFrom !== returnTask ? `&from=${encodeURIComponent(modeFrom)}` : "") : "";
       const extraIntro = config.extraIntro?.(id, returnTask) || "";
@@ -43,7 +43,8 @@
         const match = config.modeMatches?.[id]?.[name];
         const mapped = match && tasks[match] && tasks[match].route === name ? match : null;
         const origin = modeFrom || id;
-        const target = href(mapped || item.first) + (returnTask ? `&return=${encodeURIComponent(returnTask)}` : "") + `&from=${encodeURIComponent(origin)}` + (mapped ? "" : "&overview=1");
+        const targetId = mapped || item.first;
+        const target = href(targetId) + (returnTask && returnTask !== targetId ? `&return=${encodeURIComponent(returnTask)}` : "") + (origin !== targetId ? `&from=${encodeURIComponent(origin)}` : "") + (mapped ? "" : "&overview=1");
         return `<a href="${target}">${item.title}</a>`;
       }).join("");
       const modeReturn = modeFrom ? `<p class="osm-return"><a href="${originHref(modeFrom)}">Return to ${escapeText(tasks[modeFrom].title)}</a></p>` : "";

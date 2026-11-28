@@ -141,6 +141,20 @@ export async function checkPilotTransfer(browser, base) {
     await host.getByRole("textbox").fill("50");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await host.locator(".osm-feedback").innerText(), /0\.050 mm.*50 µm/i);
+    await go("practical-2?route=learn&task=learn-size&return=revise-size");
+    await host.getByRole("heading", { name: "Estimate actual cell size" }).waitFor();
+    await host.getByRole("link", { name: "Continue: Calculate a mitotic index" }).press("Enter");
+    await host.getByRole("heading", { name: "Calculate a mitotic index" }).waitFor();
+    await host.getByRole("textbox").fill("0.15");
+    await host.getByRole("button", { name: "Check answer" }).press("Enter");
+    await host.getByRole("link", { name: "Continue: Apply the calculation again" }).press("Enter");
+    await host.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
+    await host.getByRole("textbox").fill("0.20");
+    await host.getByRole("button", { name: "Check answer" }).press("Enter");
+    await host.getByRole("link", { name: "Continue: Calculate actual size" }).press("Enter");
+    await host.getByRole("heading", { name: "Calculate actual size" }).waitFor();
+    assert.equal(await host.getByRole("link", { name: "Return to question", exact: true }).count(), 0, "reaching the original question should not create a link to itself");
+    assert.equal(await host.getByRole("textbox").inputValue(), "50");
 
     await go("practical-7?route=learn&task=learn-apply");
     host = page.locator("#chromatography-pilot");
