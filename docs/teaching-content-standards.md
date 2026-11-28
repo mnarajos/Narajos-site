@@ -1,6 +1,8 @@
 # Teaching content on Narajos
 
-Start with the essential idea a pupil needs to understand. Choose a prompt that makes that idea worth thinking about. Model the reasoning in short steps, then use a check that distinguishes a likely misunderstanding from a secure answer. Build in feedback, another attempt and a fresh application where useful.
+For site-wide learning routes, interface behaviour and review criteria, use the [learning and UI standards](learning-and-ui-standards.md). The guidance below adds detail for teaching content.
+
+Start with the essential idea a pupil needs to understand. Choose a prompt that makes that idea worth thinking about. Model the reasoning in short steps, then use a check that can help distinguish a possible misunderstanding from a secure answer. A single response may suggest an explanation but does not establish what a pupil understands. Build in feedback, another attempt and a fresh application where useful.
 
 ## Scientific explanations
 
