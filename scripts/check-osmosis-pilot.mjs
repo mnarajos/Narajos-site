@@ -128,6 +128,7 @@ export async function checkOsmosisPilot(browser, base) {
     await pilot.getByRole("button", { name: "Help (shows answer explanation)", exact: true }).press("Enter");
     assert.match(await pilot.locator(".osm-hints").innerText(), /Help:/);
     assert.doesNotMatch(await feedback.innerText(), /correct|independent|complete/i);
+    assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1, "Help offers exactly one continuation before checking");
     await pilot.locator(".osm-hints").getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
     await pilot.getByRole("link", { name: "Back: Calculate percentage change" }).press("Enter");
@@ -166,6 +167,7 @@ export async function checkOsmosisPilot(browser, base) {
     await answer.fill("+4%");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /Correct.*4\.0%/i);
+    assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1, "a correct check replaces rather than duplicates the Help continuation");
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
     assert.match(new URL(page.url()).hash, /route=revise&task=revise-apply/);
@@ -173,10 +175,12 @@ export async function checkOsmosisPilot(browser, base) {
     await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
     assert.equal(await answer.inputValue(), "+4%");
     assert.match(await feedback.innerText(), /Correct.*4\.0%/i, "Back restores correct feedback");
+    assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1, "restoring feedback retains a single continuation");
     await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
     assert.equal(await answer.inputValue(), "+4%", "Try again preserves the response");
     assert(await answer.evaluate(el => el === document.activeElement));
     assert.equal((await feedback.innerText()).trim(), "");
+    assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1, "Try again restores the Help continuation");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();

@@ -111,12 +111,18 @@
       const teachTask = route === "revise" || id === "challenge-interpret" || id === "challenge-explain" ? "learn-results" : "learn-water";
       return `#practical-3?route=learn&task=${teachTask}&return=${encodeURIComponent(returnTask || id)}`;
     }
+    function syncHelpContinuation() {
+      const helpContinuation = hints.querySelector(".osm-help-continuation");
+      if (helpContinuation) helpContinuation.hidden = !!next.querySelector("a");
+    }
     function offerNext() {
       form.querySelector('button[type="submit"]').classList.replace("osm-primary", "osm-quiet");
       next.innerHTML = task.next ? `<a class="osm-primary osm-next-link" href="${taskHref(task.next)}">Continue: ${tasks[task.next].title}</a>` : `<p>You have reached the end of this route. <a href="${returnTask ? href(returnTask) : "#topic-a2"}">${returnTask ? "Return to original question" : "Return to the topic"}</a> or choose another route above.</p>`;
+      syncHelpContinuation();
     }
     function clearFeedback() {
       next.innerHTML = ""; feedback.textContent = ""; delete feedback.dataset.outcome;
+      syncHelpContinuation();
       form.querySelector('button[type="submit"]').classList.replace("osm-quiet", "osm-primary");
     }
     function onEdit() {
@@ -148,12 +154,14 @@
       reteach.href = reteachURL();
       hints.append(reteach);
       const continuation = document.createElement("p");
+      continuation.className = "osm-help-continuation";
       continuation.append("You can revise your response or ");
       const onward = document.createElement("a");
       onward.href = task.next ? taskHref(task.next) : returnTask ? href(returnTask) : "#topic-a2";
       onward.textContent = task.next ? `Continue: ${tasks[task.next].title}` : returnTask ? "return to original question" : "return to the topic";
       continuation.append(onward, ".");
       hints.append(continuation);
+      syncHelpContinuation();
     }
     function showHelpButton() {
       const help = document.createElement("button");
