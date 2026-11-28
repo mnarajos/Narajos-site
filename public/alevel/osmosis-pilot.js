@@ -14,7 +14,7 @@
       correct: "Correct. The tissue has the higher water potential, so water moves net out through the partially permeable cell membranes into the solution.", retry: "Compare the water potentials again, then trace net movement from higher to lower.", model: "Water moves net out of the tissue: −600 kPa is higher than −900 kPa, and water crosses the partially permeable cell membranes.", next: "learn-results"
     },
     "learn-results": {
-      route: "learn", title: "Explain a change in mass", intro: `<p>Comparable potato cylinders are weighed, placed in sucrose solutions for the same time, gently blotted and weighed again. A cylinder loses mass.</p><p><strong>Worked example: percentage change.</strong> A different cylinder starts at 2.50 g and finishes at 2.60 g. Calculate (final mass − initial mass) ÷ initial mass × 100: (2.60 − 2.50) ÷ 2.50 × 100 = +4.0%. The positive sign shows a gain in mass.</p>`,
+      route: "learn", title: "Explain a change in mass", intro: `<p>Comparable potato cylinders are weighed, placed in sucrose solutions for the same time, gently blotted and weighed again. A cylinder loses mass.</p><p><strong>Worked example: percentage change.</strong> An illustrative cylinder starts at 2.00 g and finishes at 2.10 g. Calculate (final mass − initial mass) ÷ initial mass × 100: (2.10 − 2.00) ÷ 2.00 × 100 = +5.0%. The positive sign shows a gain in mass.</p>`,
       prompt: "Explain what the change in mass suggests about the initial water potentials and movement of water. Write your explanation, then compare it with the criteria.", kind: "written", hints: ["A fall in mass indicates net loss of water.", "Compare tissue and solution water potentials, then name the partially permeable membranes."],
       model: "The tissue initially had a higher water potential than the surrounding solution. Water moved net out of the potato cells through partially permeable cell membranes by osmosis, so the cylinder lost mass.", criteria: "Compare the initial water potentials; state the direction of net water movement through partially permeable membranes; connect this to the fall in mass.", next: "revise-mass"
     },
@@ -45,6 +45,13 @@
     }
   };
   const previousTask = { "learn-results": "learn-water", "revise-apply": "revise-mass", "challenge-interpret": "challenge-loss", "challenge-explain": "challenge-interpret" };
+  // Definitions that supply the task's reasoning are held until the learner
+  // checks successfully, reviews their answer or opens the full Help.
+  const wordHelpTargets = {
+    "learn-water": ["osmosis", "water-potential"],
+    "learn-results": ["osmosis", "water-potential"],
+    "challenge-explain": ["osmosis", "water-potential"]
+  };
   const routeInfo = {
     learn: { title: "Learn", description: "Build understanding of osmosis and the practical.", first: "learn-water" },
     revise: { title: "Revise", description: "Retrieve and apply the mass-change calculation.", first: "revise-mass" },
@@ -69,14 +76,14 @@
     const id = tasks[options.task] && tasks[options.task].route === route ? options.task : routeInfo[route].first;
     const task = tasks[id];
     const returnTask = route === "learn" && Object.hasOwn(tasks, options.returnTask) ? options.returnTask : null;
-    const interpolationExample = id === "learn-results" && (returnTask === "challenge-interpret" || returnTask === "challenge-explain") ? `<p><strong>Worked example: estimate a zero-change concentration.</strong> In simulated mean results, +4% at 0.20 mol dm⁻³ and −1% at 0.30 mol dm⁻³ bracket zero. Assuming a straight line between these points, zero is four-fifths of the way from +4 to −1: 0.20 + (4/5 × 0.10) = 0.28 mol dm⁻³. This is a concentration, not a numerical water potential. If equilibrium was reached, the water potential of the solution at this concentration estimates the tissue’s water potential.</p>` : "";
+    const interpolationExample = id === "learn-results" && (returnTask === "challenge-interpret" || returnTask === "challenge-explain") ? `<p><strong>Worked example: estimate a zero-change concentration.</strong> In a different illustrative dataset, +6% at 0.10 mol dm⁻³ and −2% at 0.20 mol dm⁻³ bracket zero. Assuming a straight line between these points, zero is three-quarters of the way from +6 to −2: 0.10 + (3/4 × 0.10) = 0.175 mol dm⁻³. This is a concentration, not a numerical water potential. If equilibrium was reached, the water potential of the solution at this concentration estimates the tissue’s water potential.</p>` : "";
     const key = PREFIX + id;
     const state = read(key);
     let canSave = storageAvailable();
-    const targetedTeaching = route === "revise" ? `<p>Percentage mass change = (final mass − initial mass) ÷ initial mass × 100. A gain gives a positive result and a loss gives a negative result.</p><p>For example, a change from 2.50 g to 2.60 g is (2.60 − 2.50) ÷ 2.50 × 100 = +4.0%.</p>${teaching}` : teaching;
+    const targetedTeaching = route === "revise" ? `<p>Percentage mass change = (final mass − initial mass) ÷ initial mass × 100. A gain gives a positive result and a loss gives a negative result.</p><p>For example, an illustrative change from 2.00 g to 2.10 g is (2.10 − 2.00) ÷ 2.00 × 100 = +5.0%.</p>${teaching}` : teaching;
     const navigation = Object.entries(routeInfo).map(([name, item]) => `<a href="${href(item.first)}"${name === route ? ' aria-current="page"' : ""}>${item.title}</a>`).join("");
     const optionsHTML = task.kind === "choice" ? `<fieldset><legend>${task.prompt}</legend>${task.choices.map(([value, label]) => `<label class="osm-choice"><input type="radio" name="osmosis-answer" value="${value}"${state.answer === value ? " checked" : ""}> ${label}</label>`).join("")}</fieldset>` : `<label for="osmosis-answer">${task.prompt}</label>${task.kind === "written" ? `<textarea id="osmosis-answer" rows="5">${escapeText(state.answer || "")}</textarea>` : `<input id="osmosis-answer" type="text" inputmode="decimal" autocomplete="off" value="${escapeText(state.answer || "")}">`}`;
-    host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="osm-heading"><div class="osm-heading"><p class="osm-eyebrow">A-level Biology · Required practical 3</p><h2 id="osm-heading">Osmosis and water potential</h2><p>${routeInfo[route].description}</p><a href="#topic-a2">Back to topic</a></div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${href(returnTask)}">Return to question</a></p>` : ""}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title}</p><h3 id="osm-task-heading" tabindex="-1">${task.title}</h3>${previousTask[id] ? `<p class="osm-back"><a href="${href(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${interpolationExample}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review your answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button><button type="button" class="osm-quiet osm-reveal">Show answer</button></div><div class="osm-hints" aria-live="polite"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><details class="osm-teaching"><summary>${route === "revise" ? "Revisit percentage change and water potential" : "Revisit water potential"}</summary>${targetedTeaching}<p>Close this explanation to return to your response.</p></details><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use the explanation above without leaving the task."}</p><div class="osm-next"></div></section></section>`;
+    host.innerHTML = `<section class="osmosis-pilot" aria-labelledby="osm-heading"><div class="osm-heading"><p class="osm-eyebrow">A-level Biology · Required practical 3</p><h2 id="osm-heading">Osmosis and water potential</h2><p>${routeInfo[route].description}</p><a href="#topic-a2">Back to topic</a></div><nav class="osm-routes" aria-label="Learning routes">${navigation}</nav>${returnTask ? `<p class="osm-return"><a href="${href(returnTask)}">Return to question</a></p>` : ""}<section class="osm-task" aria-labelledby="osm-task-heading"><p class="osm-eyebrow">${routeInfo[route].title}</p><h3 id="osm-task-heading" tabindex="-1">${task.title}</h3>${previousTask[id] ? `<p class="osm-back"><a href="${href(previousTask[id])}">Back: ${tasks[previousTask[id]].title}</a></p>` : ""}${task.intro}${interpolationExample}<form novalidate>${optionsHTML}<div class="osm-actions"><button type="submit" class="osm-primary"${task.kind === "written" ? "" : ' aria-label="Check answer"'}>${task.kind === "written" ? "Review answer" : "Check"}</button><button type="button" class="osm-quiet osm-hint">Hint</button></div><div class="osm-hints" aria-live="polite"></div><div class="osm-help-slot" aria-live="polite"></div><div class="osm-feedback" role="status" aria-live="polite"></div></form><details class="osm-teaching"><summary>${route === "revise" ? "Revisit percentage change and water potential" : "Revisit water potential"}</summary>${targetedTeaching}<p>Close this explanation to return to your response.</p></details><p class="osm-storage" role="status">${canSave ? "Responses are saved in this browser tab while you work." : "Your response is kept on this page only. Keep this page open to avoid losing it; use the explanation above without leaving the task."}</p><div class="osm-next"></div></section></section>`;
     const form = host.querySelector("form");
     const feedback = host.querySelector(".osm-feedback");
     const hints = host.querySelector(".osm-hints");
@@ -90,6 +97,16 @@
       memory[key] = { ...state };
       if (canSave && !save(key, state)) { canSave = false; storage.textContent = "Your response could not be saved. Keep this page open to avoid losing it; use the explanation above without leaving the task."; }
     }
+    function updateWordHelp(completed) {
+      const targets = wordHelpTargets[id] || [];
+      window.ALevelVocabulary?.setAssessment(form, completed ? { completed: true } : {
+        incidental: ["sucrose", "solute", "estimate", ...(["osmosis", "water-potential"].filter(term => !targets.includes(term)))],
+        targets
+      });
+    }
+    host.querySelectorAll(".osm-explanation > div, .osm-teaching").forEach(element => element.setAttribute("data-word-help-scope", ""));
+    form.setAttribute("data-word-help-default-assessment", "");
+    updateWordHelp(state.helpViewed === true);
     function reteachURL() {
       const teachTask = route === "revise" || id === "challenge-interpret" || id === "challenge-explain" ? "learn-results" : "learn-water";
       return `#practical-3?route=learn&task=${teachTask}&return=${id}`;
@@ -98,10 +115,15 @@
       form.querySelector('button[type="submit"]').classList.replace("osm-primary", "osm-quiet");
       next.innerHTML = task.next ? `<a class="osm-primary osm-next-link" href="${href(task.next)}">Continue: ${tasks[task.next].title}</a>` : `<p>You have reviewed this task. <a href="#topic-a2">Return to the topic</a> or choose another route above.</p>`;
     }
-    function onEdit() {
-      remember();
+    function clearFeedback() {
       next.innerHTML = ""; feedback.textContent = ""; delete feedback.dataset.outcome;
       form.querySelector('button[type="submit"]').classList.replace("osm-quiet", "osm-primary");
+    }
+    function onEdit() {
+      delete state.feedbackOutcome;
+      remember();
+      clearFeedback();
+      updateWordHelp(state.helpViewed === true);
     }
     form.addEventListener("input", onEdit);
     form.addEventListener("change", onEdit);
@@ -129,6 +151,7 @@
       help.addEventListener("click", () => {
         state.helpViewed = true;
         remember();
+        updateWordHelp(true);
         showHelpExplanation();
         help.remove();
       }, { once: true });
@@ -152,33 +175,58 @@
         restoreHelp();
       }, { once: true });
     }
+    function isCorrect(value) {
+      if (task.kind === "choice") return value === task.answer;
+      const n = Number(value.replace(/−/g, "-").replace(/%$/, "").trim());
+      return Number.isFinite(n) && Math.abs(n - task.answer) <= task.tolerance + 1e-9;
+    }
+    function renderFeedback(outcome) {
+      clearFeedback();
+      feedback.dataset.outcome = outcome;
+      if (outcome === "review") {
+        feedback.innerHTML = `<p><strong>Review answer.</strong> Compare your response with these criteria; the site has not marked your writing.</p><p>${task.criteria}</p><p><strong>Model:</strong> ${task.model}</p>`;
+      } else if (outcome === "revealed") {
+        feedback.innerHTML = task.kind === "written" ? `<p><strong>Model answer:</strong> ${task.model}</p><p>Your response has not been marked by the site.</p>` : `<p><strong>Answer:</strong> ${task.model}</p>`;
+      } else {
+        feedback.textContent = outcome === "correct" ? task.correct : "Not quite. " + task.retry;
+        if (outcome === "retry") {
+          const link = document.createElement("a");
+          link.href = reteachURL();
+          link.textContent = "Reteach";
+          const prompt = document.createElement("p");
+          prompt.append("Need another explanation? ", link);
+          feedback.append(prompt);
+        }
+      }
+      const retry = document.createElement("button");
+      retry.type = "button";
+      retry.className = "osm-quiet osm-try-again";
+      retry.textContent = "Try again";
+      retry.addEventListener("click", () => {
+        delete state.feedbackOutcome;
+        remember();
+        clearFeedback();
+        updateWordHelp(state.helpViewed === true);
+        const input = task.kind === "choice" ? form.querySelector('input[name="osmosis-answer"]:checked') || form.querySelector('input[name="osmosis-answer"]') : form.querySelector("#osmosis-answer");
+        input?.focus();
+      });
+      feedback.append(retry);
+      if (outcome !== "retry") offerNext();
+      updateWordHelp(outcome !== "retry" || state.helpViewed === true);
+    }
+    const savedOutcome = state.feedbackOutcome;
+    const savedValue = answer().trim();
+    if (savedOutcome === "revealed" || (task.kind === "written" && savedOutcome === "review" && savedValue) || (task.kind !== "written" && savedValue && ((savedOutcome === "correct" && isCorrect(savedValue)) || (savedOutcome === "retry" && !isCorrect(savedValue))))) {
+      renderFeedback(savedOutcome);
+    }
     form.addEventListener("submit", event => {
       event.preventDefault();
       const value = answer().trim();
-      remember();
       if (!value) { feedback.dataset.outcome = "notice"; feedback.textContent = "Enter or select an answer first. You can also use a hint."; return; }
-      if (task.kind === "written") {
-        feedback.dataset.outcome = "review";
-        feedback.innerHTML = `<p><strong>Review your answer.</strong> Compare your response with these criteria; the site has not marked your writing.</p><p>${task.criteria}</p><p><strong>Model:</strong> ${task.model}</p>`;
-        offerNext(); return;
-      }
-      const n = Number(value.replace(/−/g, "-").replace(/%$/, "").trim());
-      const correct = task.kind === "choice" ? value === task.answer : Number.isFinite(n) && Math.abs(n - task.answer) <= task.tolerance + 1e-9;
-      feedback.dataset.outcome = correct ? "correct" : "retry";
-      feedback.textContent = correct ? task.correct : "Not quite. " + task.retry;
-      if (correct) offerNext(); else {
-        const link = document.createElement("a");
-        link.href = reteachURL();
-        link.textContent = "Reteach";
-        const prompt = document.createElement("p");
-        prompt.append("Need another explanation? ", link);
-        feedback.append(prompt);
-        next.innerHTML = "";
-        form.querySelector('button[type="submit"]').classList.replace("osm-quiet", "osm-primary");
-      }
+      state.feedbackOutcome = task.kind === "written" ? "review" : isCorrect(value) ? "correct" : "retry";
+      remember();
+      renderFeedback(state.feedbackOutcome);
     });
-    const reveal = host.querySelector(".osm-reveal");
-    if (reveal) reveal.addEventListener("click", () => { feedback.dataset.outcome = "revealed"; feedback.innerHTML = task.kind === "written" ? `<p><strong>Model answer:</strong> ${task.model}</p><p>Your response has not been marked by the site.</p>` : `<p><strong>Answer:</strong> ${task.model}</p>`; offerNext(); });
     return () => { if (helpTimer !== null) window.clearTimeout(helpTimer); };
   }
   window.OsmosisPilot = { mount };

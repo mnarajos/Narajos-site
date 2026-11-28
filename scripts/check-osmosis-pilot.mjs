@@ -63,8 +63,14 @@ export async function checkOsmosisPilot(browser, base) {
     const feedback = pilot.locator(".osm-feedback");
     await answer.fill("5");
     assert.equal(await pilot.getByRole("button", { name: "Check answer" }).innerText(), "Check");
-    assert(await pilot.getByRole("button", { name: "Show answer" }).isEnabled());
+    assert.equal(await pilot.getByRole("button", { name: "Show answer" }).count(), 0);
     assert(await pilot.getByText("Revisit percentage change and water potential", { exact: true }).isVisible());
+    const targetedTeaching = pilot.locator(".osm-teaching");
+    await targetedTeaching.locator("summary").press("Enter");
+    assert.match(await targetedTeaching.innerText(), /final mass.*initial mass/i);
+    assert.match(await targetedTeaching.innerText(), /\+5\.0\s*%/);
+    assert.doesNotMatch(await targetedTeaching.innerText(), /\+?4\.0\s*%/, "immediate teaching must not disclose the current answer");
+    await targetedTeaching.locator("summary").press("Enter");
     await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
     assert.equal(await pilot.getByRole("button", { name: "Help (shows answer explanation)", exact: true }).count(), 0);
     await pilot.getByRole("button", { name: "Hint", exact: true }).press("Enter");
@@ -99,6 +105,10 @@ export async function checkOsmosisPilot(browser, base) {
     await page.clock.resume();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await feedback.innerText(), /initial mass.*try again/i);
+    await page.evaluate(() => { location.hash = "#practical-3?route=revise&task=revise-apply"; });
+    await pilot.getByRole("link", { name: "Back: Calculate percentage change" }).press("Enter");
+    assert.equal(await answer.inputValue(), "5");
+    assert.match(await feedback.innerText(), /initial mass.*try again/i, "Back restores incorrect feedback");
     await feedback.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await pilot.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
     await pilot.getByRole("link", { name: "Return to question" }).press("Enter");
@@ -116,12 +126,18 @@ export async function checkOsmosisPilot(browser, base) {
     assert.match(await feedback.innerText(), /Correct.*4\.0%/i);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     assert.match(new URL(page.url()).hash, /route=revise&task=revise-apply/);
+    await pilot.getByRole("link", { name: "Back: Calculate percentage change" }).press("Enter");
+    assert.equal(await answer.inputValue(), "4");
+    assert.match(await feedback.innerText(), /Correct.*4\.0%/i, "Back restores correct feedback");
+    await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
+    assert.equal(await answer.inputValue(), "4", "Try again preserves the response");
+    assert(await answer.evaluate(el => el === document.activeElement));
+    assert.equal((await feedback.innerText()).trim(), "");
+    await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
+    await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await page.reload();
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
-    // Revealing an answer requires no wrong attempt and does not claim it was checked.
-    await pilot.getByRole("button", { name: "Show answer" }).press("Enter");
-    assert.match(await feedback.innerText(), /−5\.8%/);
-    assert.doesNotMatch(await feedback.innerText(), /correct/i);
+    assert.equal(await pilot.getByRole("button", { name: "Show answer" }).count(), 0);
     const secondAnswer = pilot.getByLabel(/Calculate the percentage change in mass/);
     await secondAnswer.fill("-5.9");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
@@ -133,13 +149,16 @@ export async function checkOsmosisPilot(browser, base) {
     assert.equal(await pilot.getByText(/Worked example: estimate a zero-change concentration/).count(), 0);
     const writing = pilot.getByRole("textbox");
     const draft = "Water leaves the tissue because its water potential is higher.";
-    await pilot.getByRole("button", { name: "Show answer" }).press("Enter");
-    assert.match(await feedback.innerText(), /Model answer:/);
-    assert.match(await feedback.innerText(), /has not been marked/i);
+    assert.equal(await pilot.getByRole("button", { name: "Show answer" }).count(), 0);
     await writing.fill(draft);
-    await pilot.getByRole("button", { name: "Review your answer" }).press("Enter");
+    await pilot.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
     assert.match(await feedback.innerText(), /site has not marked your writing/i);
     assert.match(await feedback.innerText(), /Model:/);
+    await pilot.getByRole("link", { name: "Back: Predict net water movement" }).press("Enter");
+    await page.goBack();
+    await pilot.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
+    assert.equal(await writing.inputValue(), draft);
+    assert.match(await feedback.innerText(), /site has not marked your writing/i, "Back restores self-review");
     await page.reload();
     assert.equal(await writing.inputValue(), draft);
     for (const width of [320, 390, 1280]) {
@@ -174,6 +193,7 @@ export async function checkOsmosisPilot(browser, base) {
     const host = blocked.locator("#osmosis-pilot");
     const text = host.getByRole("textbox");
     await text.fill("A response kept in memory.");
+    await host.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
     assert.match(await host.locator(".osm-storage").innerText(), /keep.*page open|could not be saved/i);
     await blocked.clock.pauseAt((await blocked.evaluate(() => Date.now())) + 1000);
     await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
@@ -184,6 +204,10 @@ export async function checkOsmosisPilot(browser, base) {
     await host.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
     assert.equal(await text.inputValue(), "A response kept in memory.");
     assert.match(await host.locator(".osm-hints").innerText(), /Help:/);
+    assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
+    await host.getByRole("button", { name: "Try again", exact: true }).press("Enter");
+    assert.equal(await text.inputValue(), "A response kept in memory.");
+    assert.equal((await host.locator(".osm-feedback").innerText()).trim(), "");
     await blocked.clock.resume();
     await host.getByText("Revisit water potential", { exact: true }).press("Enter");
     assert.equal(await text.inputValue(), "A response kept in memory.");
@@ -194,6 +218,62 @@ export async function checkOsmosisPilot(browser, base) {
     assert.equal(await text.inputValue(), "A response kept in memory.");
   } finally {
     await blocked.close();
+  }
+  // Incidental terms are available before focusing the form. Answer-bearing
+  // terms remain protected until Help and are re-protected on another task.
+  const words = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await words.clock.install();
+    await words.goto(app + "#practical-3?route=learn&task=learn-water");
+    const panel = words.locator("dialog.vocabulary-panel[open]");
+    const open = words.getByRole("button", { name: "Word help", exact: true });
+    const search = panel.getByRole("searchbox", { name: "Find a biology term" });
+    const close = panel.getByRole("button", { name: "Close word help" });
+    await open.press("Enter");
+    await search.fill("sucrose");
+    await panel.getByRole("button", { name: "Sucrose", exact: true }).press("Enter");
+    assert(await panel.locator(".vocabulary-meaning").isVisible(), "incidental definition opens before the question is focused");
+    await panel.getByRole("button", { name: "Look up another word" }).press("Enter");
+    await search.fill("water potential");
+    assert.equal(await panel.getByRole("button", { name: "Water potential", exact: true }).count(), 0, "target knowledge is unavailable before Help");
+    await close.press("Enter");
+    await words.clock.pauseAt((await words.evaluate(() => Date.now())) + 1000);
+    await words.locator("#osmosis-pilot").getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    await words.clock.fastForward(10000);
+    await words.locator("#osmosis-pilot").getByRole("button", { name: "Help (shows answer explanation)", exact: true }).press("Enter");
+    assert.equal(await words.evaluate(() => JSON.parse(sessionStorage.getItem("narajos.osmosis-rp3.pilot.v1.learn-water") || "{}").helpViewed), true);
+    await open.press("Enter");
+    await search.fill("water potential");
+    await panel.getByRole("button", { name: "Water potential", exact: true }).press("Enter");
+    assert(await panel.locator(".vocabulary-meaning").isVisible());
+    await close.press("Enter");
+    await words.clock.resume();
+    await words.evaluate(() => { location.hash = "#practical-3?route=challenge&task=challenge-explain"; });
+    await words.locator("#osmosis-pilot").getByRole("heading", { name: "Interpret and evaluate" }).waitFor();
+    await open.press("Enter");
+    await search.fill("water potential");
+    assert.equal(await panel.getByRole("button", { name: "Water potential", exact: true }).count(), 0, "the target definition is protected again on the new task");
+    await close.press("Enter");
+    await words.evaluate(() => { location.hash = "#practical-3?route=revise&task=revise-mass"; });
+    await words.locator("#osmosis-pilot").getByRole("heading", { name: "Calculate percentage change" }).waitFor();
+    await open.press("Enter");
+    await search.fill("water potential");
+    await panel.getByRole("button", { name: "Water potential", exact: true }).press("Enter");
+    assert(await panel.locator(".vocabulary-meaning").isVisible(), "the term is incidental to this calculation");
+    await close.press("Enter");
+    await words.evaluate(() => sessionStorage.removeItem("narajos.osmosis-rp3.pilot.v1.learn-water"));
+    await words.goto(app + "#practical-3?route=learn&task=learn-water");
+    await words.evaluate(() => {
+      const form = document.createElement("form");
+      form.innerHTML = '<label>Another task <input></label>';
+      document.querySelector("main").append(form);
+      window.ALevelVocabulary.setAssessment(form, { incidental: ["solute"], targets: [] });
+    });
+    await open.press("Enter");
+    await search.fill("sucrose");
+    assert.equal(await panel.getByRole("button", { name: "Sucrose", exact: true }).count(), 0, "multiple active tasks must not apply an arbitrary single-task allowlist");
+  } finally {
+    await words.close();
   }
   console.log("Osmosis RP3 route, feedback, accessibility and continuity checks passed.");
 }
