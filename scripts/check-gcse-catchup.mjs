@@ -84,7 +84,11 @@ export async function checkGCSECatchup(browser, base) {
         await page.goto(lessonURL(id, lesson.year));
         await page.evaluate(({key, index}) => localStorage.setItem(key, JSON.stringify({step: index})),
           {key: `narajos.catchup.v1.${lesson.year}.${id}`, index});
-        await page.reload();
+        // The B4 pilot puts the current task in the address. A taskless entry
+        // is needed here to verify resuming a seeded legacy step; reloading
+        // an explicit task URL must continue to open that exact task.
+        if (id === "photosynthesis-limits") await page.goto(lessonURL(id, lesson.year));
+        else await page.reload();
         const notes = page.locator(".school-current-stage .school-step-notes");
         assert(await notes.locator("figure, table").count(), `${id} step ${index + 1}: missing visual`);
         if (id === "photosynthesis-limits" && index === 2) {
@@ -156,7 +160,8 @@ export async function checkGCSECatchup(browser, base) {
         await page.goto(lessonURL(id, lesson.year));
         await page.evaluate(({key, step}) => localStorage.setItem(key, JSON.stringify({step})),
           {key, step: lesson.steps.length - 1});
-        await page.reload();
+        if (id === "photosynthesis-limits") await page.goto(lessonURL(id, lesson.year));
+        else await page.reload();
         const pilot = id === "photosynthesis-limits";
         const review = pilot ? dialog.locator("details.school-worked-example") : page.locator("#catchup-evidence > details.school-worked-example");
         assert(await review.isVisible(), `${id}: worked review is available`);
@@ -196,7 +201,7 @@ export async function checkGCSECatchup(browser, base) {
         if (!pilot) await journey.getByRole("button", {name: "Resume check"}).press("Enter");
         await choose(lesson.steps.at(-1).answer);
         await submit();
-        await dialog.getByRole("button", {name: /^(Continue|Finish guided checks|Try one more on your own)$/}).press("Enter");
+        await dialog.getByRole("button", {name: /^(Continue|Continue: Further practice|Finish guided checks|Try one more on your own)$/}).press("Enter");
         saved = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
         if (pilot) assert.equal(saved.b4Pilot?.tasks?.[String(lesson.steps.length)]?.helped, true, `${id}: revisited review must not count as independent`);
         else assert.equal(saved.outcomes[lesson.steps.length - 1], "supported", `${id}: revisited review must not count as independent`);
@@ -473,7 +478,8 @@ export async function checkGCSECatchup(browser, base) {
         if (lesson.steps[0].worked.lineVisuals) {
           const key = `narajos.catchup.v1.${lesson.year}.${id}`;
           await page.evaluate(({key, step}) => localStorage.setItem(key, JSON.stringify({step})), {key, step: lesson.steps.length - 1});
-          await page.reload();
+          if (id === "photosynthesis-limits") await page.goto(lessonURL(id, lesson.year));
+          else await page.reload();
           assert.equal(await page.locator(".school-current-stage .school-worked-line-visuals").count(), 0,
             `${id}: worked figures leaked into independent practice`);
           await page.evaluate(key => localStorage.removeItem(key), key);
