@@ -1,10 +1,12 @@
 # Narajos visual conventions
 
-- Use the existing light styling on public pages and preserve the subject colours of the revision tools and simulations. Focused Questions follows the device colour preference for readability in class.
-- Use one clear page heading and organise instructions into short steps. Aim for 16px or more for explanation text and 14px for supporting labels. Keep decorative captions and metadata subordinate.
-- Use existing borders, card padding, and shared corner-radius tokens. Leave clear space between teaching, practice, and feedback.
-- Use filled buttons for the main action and outlined buttons for secondary actions. Use text links for navigation or supplementary actions. Put labels beside the controls they describe.
-- Mark selected choices with a clear state such as a checkmark, bolder text, or a labelled radio. Give keyboard focus its own visible outline. Pair feedback colour with words that state the outcome.
-- Give disclosures concise labels and enough height to open by touch. Keep inline vocabulary controls in sentence flow. Use icons where they clarify an action, and mark decorative SVGs as hidden from assistive technology.
-- Label diagrams and graphs clearly. Provide equivalent text or a data table when a visual alone would leave out useful information. Let wide diagrams scroll inside their own panel.
-- Use the existing tokens in `public/assets/home-link.css` for shared controls, focus, and surfaces. Apply them gradually when editing a component.
+Use these conventions alongside the [learning and UI standards](learning-and-ui-standards.md), which govern learning routes and interaction behaviour. Apply the visual language to new work and gradually when revising existing components.
+
+- Use the public site's Poppins typography with its existing fallbacks. Use one clear page heading and short steps; aim for at least 16px explanation text, 14px supporting labels, a 1.55 line height and a prose measure of about 70 characters. Keep decorative captions and metadata subordinate.
+- Use an 8px spacing rhythm, leaving clear space between teaching, practice and feedback. Reuse thin borders and existing radius tokens: approximately `.875rem` for panels and `.55rem` for controls. Use existing tokens in `public/assets/home-link.css` for shared controls, focus and surfaces.
+- Use the existing warm light palette: `#faf9f6` background, white surfaces and `#24323e` ink. Preserve course colours for orientation and keep them distinct from feedback colours. Preserve existing dark-mode behaviour; Focused Questions follows the device colour preference for readability in class.
+- Use one filled primary button for the current action, outlined secondary buttons and underlined text links for navigation or supplementary actions. Put labels beside the controls they describe.
+- Group available Learn / Revise / Challenge routes together. Identify the selected route with text and an underline as well as `aria-current`; present Independent Practice separately as an activity or assignment. Only link to available content.
+- Mark selected choices with a clear state such as a checkmark, bolder text or a labelled radio. Give keyboard focus a visible 3px outline. Pair feedback colour with words that state the outcome.
+- Give controls and disclosures touch targets of at least 44px and concise labels. Keep inline vocabulary controls in sentence flow. Use icons where they clarify an action, with a text label or accessible name; hide decorative SVGs from assistive technology. Preserve the existing stretch indicator's meaning as optional stretch.
+- Label diagrams and graphs clearly, including units and arrow meanings where relevant, and keep them close to the explanation or question. Provide equivalent text or a data table when a visual alone would leave out useful information. Let wide diagrams scroll inside their own panel. On mobile, stack content in reading order; specialist simulations may retain layouts suited to their controls.

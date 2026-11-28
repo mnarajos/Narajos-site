@@ -534,6 +534,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/plan-investigation.css">
 <link rel="stylesheet" href="/assets/stretch.css">
 <link rel="stylesheet" href="/alevel/required-practicals.css">
+<link rel="stylesheet" href="/alevel/osmosis-pilot.css">
 <link rel="stylesheet" href="/alevel/practical-simulations.css">
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
 <link rel="stylesheet" href="/assets/vocabulary-panel.css">
@@ -606,6 +607,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/passage-practice.js"></script>
 <script src="/alevel/investigation-practice.js"></script>
 <script src="/alevel/required-practicals.js"></script>
+<script src="/alevel/osmosis-pilot.js"></script>
 <script src="/alevel/essay-practice.js"></script>
 <script src="/alevel/drawing-bank.js"></script>
 <script src="/alevel/drawing-worked.js"></script>
@@ -4759,8 +4761,8 @@ function practicalFor(t,id){
 function practicalLink(number,title){
  return '<a class="btn" href="#practical-'+number+'">Explore the practical'+(title?'<span class="sr-only">: '+esc(title)+'</span>':'')+'</a>';
 }
-var leavePractical=null,viewedRoute="",practicalReturn="";
-function showPractical(number,focus){
+var leavePractical=null,leaveOsmosisPilot=null,viewedRoute="",practicalReturn="";
+function showPractical(number,focus,pilot){
  L=null;
  var r=RPS[number-1],t=r[2],id=r[3];
  var from=practicalReturn;
@@ -4769,11 +4771,15 @@ function showPractical(number,focus){
   from.startsWith("topic-")?["Back to topic",from]:
   /^prac-p[123]$/.test(from)?["Back to paper practicals",from]:["All required practicals","practicals"];
  var h='<p class="crumb"><a href="#'+esc(back[1])+'">← '+back[0]+'</a></p>'+
-  '<p class="spec">Required practical '+number+'</p><h1>'+esc(r[1])+'</h1>'+
-  '<p class="lead">Online preparation and practice for teacher-assessed practical work.</p><div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div>'+
+  (number===3?'<p class="spec">A-level Biology · Required practical 3</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
+   '<p class="spec">Required practical '+number+'</p><h1>'+esc(r[1])+'</h1><p class="lead">Online preparation and practice for teacher-assessed practical work.</p>')+
+  (number===3?'<div id="osmosis-pilot"></div><details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>':'')+
+  '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div>'+
+  (number===3?'</details>':'')+
   '<div class="rp-footer"><a class="btn" href="#catchup-'+t+'-'+id+'">Review key ideas</a>'+
   '<a class="btn" href="#lesson-'+t+'-'+id+'">Open lesson questions</a></div>';
  render(h,focus);
+ if(number===3 && window.OsmosisPilot)leaveOsmosisPilot=window.OsmosisPilot.mount($("#osmosis-pilot"),pilot || {route:"learn",task:null,returnTask:null});
  var host=$("#rp-activity");
  window.ALevelPracticals.mount(number,host).then(function(teardown){
   if(typeof teardown!=="function")return;
@@ -7348,12 +7354,35 @@ function setOrigin(h){var m;
  else if((m=/^(ptopics|prac|pskills)-(p[123])$/.exec(h))){var px=PAPERS.filter(function(x){return x.id===m[2];})[0];if(px)ORIGIN={h:h,label:"Back to "+px.name+" "+(m[1]==="ptopics"?"topics":m[1]==="prac"?"practicals":"maths skills")};}
  else if(h===""||h==="home")ORIGIN={h:"",label:"Back to home"};}
 function backTo(t){if(ORIGIN&&!(ORIGIN.t&&t&&ORIGIN.t!==t))return ORIGIN;return t?{h:"topic-"+t,label:"Back to "+DATA[t].code}:{h:"",label:"Back to home"};}
+function osmosisPilotRoute(hash){
+ if(!/^practical-3(?:\?|$)/.test(hash))return null;
+ var params=new URLSearchParams(hash.indexOf("?")<0?"":hash.slice(hash.indexOf("?")+1));
+ var route=params.get("route");
+ if(["learn","revise","challenge"].indexOf(route)<0)route="learn";
+ return {route:route,task:params.get("task"),returnTask:params.get("return")};
+}
 function route(focus){
+ var nextHash=location.hash.slice(1),pilotRoute=osmosisPilotRoute(nextHash),pilotHost=$("#osmosis-pilot");
+ // Keep the existing practical form and its responses intact when changing
+ // only the pilot route or task. Do not remount the full RP3 activity.
+ if(pilotRoute&&osmosisPilotRoute(viewedRoute)&&pilotHost&&window.OsmosisPilot){
+  if(nextHash===viewedRoute)return;
+  viewedRoute=nextHash;
+  if(typeof leaveOsmosisPilot==="function")leaveOsmosisPilot();
+  leaveOsmosisPilot=window.OsmosisPilot.mount(pilotHost,pilotRoute);
+  if(focus!==false){var pilotHeading=pilotHost.querySelector("#osm-task-heading");if(pilotHeading){pilotHeading.tabIndex=-1;pilotHeading.focus();}}
+  return;
+ }
+ if(typeof leaveOsmosisPilot==="function")leaveOsmosisPilot();
+ leaveOsmosisPilot=null;
  if(leavePractical){leavePractical();leavePractical=null;}
  siteLeaveAllowed=false;
  stopTimer();cdStop();NAVG.on=false;var dl=$(".lvdlg");if(dl&&dl.parentNode)dl.parentNode.removeChild(dl);
  var h=location.hash.slice(1),m;
- if(h!==viewedRoute){practicalReturn=viewedRoute;viewedRoute=h;}
+ if(h!==viewedRoute){
+  if(!(/^practical-3(?:\?|$)/.test(h)&&/^practical-3(?:\?|$)/.test(viewedRoute)))practicalReturn=viewedRoute;
+  viewedRoute=h;
+ }
  setOrigin(h);
  if(h==="exam"||/^exam-[a-z0-9-]+$/.test(h)){L=null;render('<div id="exam-host"></div>',false);window.ALevelExamSkills.route($("#exam-host"),h.slice(5));var eh=$("#exam-host h1");if(eh){eh.tabIndex=-1;eh.focus();}return;}
  if(h==="catchup")return showCatchupIndex(focus);
@@ -7381,6 +7410,7 @@ function route(focus){
  if((m=/^flash-(p[123])$/.exec(h))){var fq=PAPERS.filter(function(x){return x.id===m[1];})[0];if(fq)return showFlashP(fq);}
  if(h==="practice")return showPractice(focus);
  if(h==="practicals")return showPracticals(focus);
+ if(pilotRoute)return showPractical(3,focus,pilotRoute);
  if((m=/^practical-(1[0-2]|[1-9])$/.exec(h)))return showPractical(Number(m[1]),focus);
  if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)return showPaper(pp,focus);}
  if((m=/^(ptopics|prac|pskills)-(p[123])$/.exec(h))){var px=PAPERS.filter(function(x){return x.id===m[2];})[0];if(px)return (m[1]==="ptopics"?showPTopics:m[1]==="prac"?showPPrac:showPSkills)(px,focus);}

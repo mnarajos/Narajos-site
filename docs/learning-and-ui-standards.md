@@ -11,12 +11,14 @@ The [public teaching-for-lasting-learning article](https://narajos.com/teaching-
 Use **Learn / Revise / Challenge** for learning routes where they are relevant. Learn is the normal starting point. Learners and teachers can also open available Revise and Challenge material, individual activities and full simulations directly. Route names describe a current purpose, not an attainment group: every route can serve learners across the attainment range, including those working towards the highest grades and further exploration.
 
 - **Learn** develops or rebuilds understanding through purposeful visuals, manageable explanations, questioning, modelling and supported application. Reduce instructional support where appropriate. A substantial activity can use *Key idea → Worked example → With support → Your turn → Review*; adapt this sequence and omit unnecessary stages for short tasks.
-- **Revise** offers retrieval and application before an answer is revealed, followed by useful feedback, targeted teaching and another opportunity to practise. Support and answers remain available immediately.
+- **Revise** offers retrieval and application before an answer is revealed, followed by useful feedback, targeted teaching and another opportunity to practise. A hint and targeted teaching are available immediately; answer-explaining Help follows the timing below.
 - **Challenge** develops progressively demanding exam-style application and reasoning in unfamiliar contexts, appropriate to the course and examination board. An accessible early question can establish the relevant thinking; later questions, hints and explanations form a purposeful sequence towards greater independence. Increase demand through unfamiliarity, selecting relevant information, changing representations, integrating ideas, longer reasoning chains or evaluating evidence and methods. Supply the context needed to reason and use natural course-appropriate wording. Support remains available throughout.
 
-Unfamiliar application also belongs in Learn and Revise. Progression must change what the student thinks about, not just remove help. A demanding task can be highly scaffolded; an experienced learner can move efficiently without unnecessary scaffolding. Help must not depend on delay, compulsory failure or loss of access. Accessibility adjustments need not be faded with instructional scaffolds. Classroom use, independent use, task demand and amount of support are separate decisions.
+Unfamiliar application also belongs in Learn and Revise. Progression must change what the student thinks about, not just remove help. A demanding task can be highly scaffolded; an experienced learner can move efficiently without unnecessary scaffolding. A hint and targeted teaching are available immediately, without compulsory failure or loss of access. The optional answer-explaining Help control follows the timing below; it does not gate those immediate alternatives. Accessibility adjustments need not be faded with instructional scaffolds. Classroom use, independent use, task demand and amount of support are separate decisions.
 
 At task level, distinguish unfamiliar exam application from occasional open modelling or estimation. Exam feedback addresses the science and the question demand. For open work, provide useful criteria for reviewing assumptions, reasoning and limitations, including where more than one approach is defensible. The default website experience uses structured questions and prepared feedback; it does not require human-like dialogue or interpretation of unrestricted scientific argument.
+
+Challenge is a core learning route. Optional Stretch questions at the end of a Revise activity are a distinct destination within that activity and do not replace the Challenge route.
 
 **Practical catch-up** primarily reconstructs the practical's purpose, variables, method, results and interpretation, and naturally sits within Learn. **Independent Practice** is a distinct activity or assignment that consolidates and extends learning after teaching or a practical; it can draw on all three routes. Keep that exact label and do not present it as a fourth route. An online resource can develop practical understanding but cannot demonstrate hands-on competence.
 
@@ -37,16 +39,38 @@ Worked examples expose decisions and reasoning, not only the result. Do not add 
 
 | Control | Meaning |
 | --- | --- |
-| **Hint** | Opens an optional task-specific cue. Graduated hints may be revealed one at a time, immediately and without penalty. |
+| **Hint** | Immediately opens an optional task-specific cue without penalty and, where relevant, reveals links on terms for contextual glossary support. |
+| **Help** | Optional support becomes available 10 seconds after Hint is opened, without a visible countdown. Label it clearly as revealing and explaining the answer before it is opened; it does not claim the response has been marked. Targeted teaching remains immediately available. There is no separate answer-reveal control. |
 | **Show an example** | Opens a worked example or analogous step; it does not submit or mark the response. Omit when the relevant example is already visible. |
-| **Check answer** | The site evaluates a response it can judge reliably and states the result. Use deterministic checking only where appropriate. |
-| **Review your answer** | Opens question-specific criteria and/or a model for the learner to compare with their own response. It does not claim the site marked open prose. |
-| **Show answer** | Reveals an answer or model on request; it does not claim the learner answered correctly. |
+| **Check** | The site evaluates a response it can judge reliably and states the result. Use deterministic checking only where appropriate. |
+| **Review answer** | Opens question-specific criteria and/or a model for the learner to compare with their own response. It does not claim the site marked open prose. |
+| **Reteach** | Offered after Help or when a hinge check suggests it may help; opens the relevant Learn explanation, preserving the question, response and context and providing a return to the same question. A separate way to revisit targeted teaching remains available immediately. |
+| **Try again** | Lets the learner revise or retry the current response; it does not silently erase it. |
+| **Back** | Returns to the previous task with its response and feedback restored. Offer Try again separately when applicable; returning does not erase the response by default. |
 | **Continue** | Moves to the named next stage or task. It does not silently submit, mark or erase a response. |
+
+Other controls should name their scope and consequence:
+
+| Control | Meaning |
+| --- | --- |
+| **Exit** | Leaves the current lesson or activity for a stated destination. Identify the activity in context, preserve saved work and warn about work that would actually be lost. |
+| **Save and pause** | Saves restorable work on this device and pauses or leaves the activity; report failure. When saving is automatic, describe that status rather than offering a misleading save button. |
+| **Reset all progress** | Confirm that this clears progress for the current course in this browser on this device, with Cancel before deleting. The course areas are KS3 Science, GCSE Science (Biology, Chemistry and Physics together), A-level Biology and Human Biology. Preserve unrelated courses and settings where feasible. Report blocked storage or limits involving other open tabs truthfully; do not claim a complete reset if it could not be completed. Do not introduce additional reset modes. |
+| **Skip ahead** | Offer only in Revise after five consecutive independent first-attempt correct answers to distinct tasks, and only when authored Stretch questions exist at the end of that same activity. Selecting it offers the explicit choice **Skip to Stretch questions**; identify what would be skipped and keep normal continuation available. Skipped questions are not completed work, and a short correct run is evidence of performance, not definitive mastery. Do not offer this control in Learn or Challenge. |
+| **Cancel** | Closes the pending action without carrying it out or discarding work. |
+| Exam controls | Name the actual action, such as **Start**, **Pause**, **Resume** or **Finish**. State timing, saving and submission effects where relevant; do not imply a response is submitted or assessed when it is not. |
 
 Feedback explains relevant science and what to do next, with an opportunity to revise, retry or apply the idea again. Offer a link to targeted teaching where useful. An individual answer can suggest a possible misunderstanding but does not establish a misconception; use cautious language. Preserve the response when opening support or revisiting teaching. Make clear whether the site checked the response or the student compared it with a model or criteria.
 
-Provide contextual glossary help for terms that may obstruct the task, accessible by keyboard and without blocking the question. Explain an idea in accessible language alongside its specialist term. Use existing vocabulary support where suitable.
+When a hinge check or a pattern of responses suggests support may help, offer optional targeted Reteach with a return to the same task and response; do not block other routes. A teacher can interpret a hinge question using wider classroom evidence and professional judgement. Prepared software feedback has less context and must not infer a misconception from one response.
+
+Where a question needs contextual glossary support, Hint reveals links on relevant words rather than adding a separate word-help control. Make the links and definitions keyboard-accessible and usable without blocking the question. Definitions must not reveal the task's answer ahead of the Hint-to-Help sequence, and opening them must not imply a checked answer or completed task. Explain an idea in accessible language alongside its specialist term and reuse existing vocabulary support where suitable. Glossary access for other purposes may use a different appropriate pattern.
+
+### Sequenced activities and video
+
+Longer Learn and Challenge activities may use multiple screens to keep each stage manageable, especially on mobile. Give each stage a purposeful teaching or thinking task; do not add compulsory stages for their own sake. Make stages directly linkable with course and topic context. Back and next navigation preserve drafts and relevant context; optional immediate support remains available as described above. If progress is shown, describe steps visited or completed as such, not as mastery.
+
+When a question uses video, identify the source and its learning purpose, and provide clear context and relevant timestamps. Link to YouTube as an external destination where captions or a transcript are available. Place questions alongside the video or in a subsequent stage; preserve the learner's draft on return. Do not claim that a learner watched the video or collect viewing data. This pattern does not require video implementation in the pilot.
 
 ### Progress, simulations and accessibility
 
@@ -95,27 +119,27 @@ A-level osmosis examples below use potato tissue in a surrounding sucrose soluti
 
 ### Learn: explanation to supported application
 
-1. **Initial entry.** Show the key idea and a labelled diagram of potato tissue and surrounding solution. For example, solution at −300 kPa and tissue at −600 kPa: the arrow shows net water movement into the tissue. A visible worked example explains the comparison; no duplicate Show an example control appears. Follow it with a short supported question. The prominent action is **Check answer**; Hint and topic return are quieter options.
-2. **Support opened, optional.** Hint expands beside the question: “Which water potential is higher? Compare the signs as well as the numbers.” The entered response remains in place; Check answer remains prominent. An optional next hint can explain that −300 kPa is higher than −600 kPa.
+1. **Initial entry.** Show the key idea and a labelled diagram of potato tissue and surrounding solution. For example, solution at −300 kPa and tissue at −600 kPa: the arrow shows net water movement into the tissue. A visible worked example explains the comparison; no duplicate Show an example control appears. Follow it with a short supported question. The prominent action is **Check**; Hint, a way to revisit teaching and topic return are quieter options.
+2. **Support opened, optional.** Hint expands beside the question: “Which water potential is higher? Compare the signs as well as the numbers.” The entered response remains in place; Check remains prominent. After 10 seconds, optional Help becomes available, labelled to indicate that it reveals and explains the answer; no countdown is shown. A way to revisit teaching remains available throughout; after Help, offer Reteach.
 3. **After checking.** Show the result and concise reasoning next to the response. On an incorrect answer, offer a retry and a targeted link back to water potential; the link returns to this task with the response and context intact. Do not infer a misconception from one answer.
-4. **Self-review, where the task asks for an explanation.** Review your answer opens criteria and a model: compare water potentials, state net water movement through partially permeable membranes and connect this to mass. The learner compares their response; the site does not claim to have marked it.
+4. **Self-review, where the task asks for an explanation.** Review answer opens criteria and a model: compare water potentials, state net water movement through partially permeable membranes and connect this to mass. The learner compares their response; the site does not claim to have marked it.
 5. **Next task.** Once the current decision is complete, **Continue: interpret the results** is prominent; revisiting teaching and returning to the topic are secondary. The next task changes the context or representation, for example interpreting a mass-change graph.
 
 On desktop, the diagram sits next to the key idea or question; on mobile it follows the text it supports and precedes the response. Hint and feedback appear directly below the relevant question on both.
 
 ### Revise: attempt, feedback and targeted teaching
 
-- **Initial entry:** Show a concise retrieval question and any required graph or data, followed by a response field and prominent **Check answer**. For example: “A potato cylinder starts at 2.50 g and ends at 2.60 g. Calculate percentage mass change.” Hint and Show answer are available but do not open automatically.
+- **Initial entry:** Show a concise retrieval question and any required graph or data, followed by a response field and prominent **Check**. For example: “A potato cylinder starts at 2.50 g and ends at 2.60 g. Calculate percentage mass change.” Hint and targeted teaching are available immediately but do not open automatically.
 - **Support or feedback:** An optional Hint reminds the student to divide the change by the initial mass. After checking, explain `(2.60 − 2.50) / 2.50 × 100 = +4.0%` and what the positive sign means. Offer retry if appropriate and a targeted teaching link. Return from teaching to the same response and context.
-- **Apply again:** Continue leads to a new result requiring a signed percentage calculation and interpretation. For a written explanation, Review your answer opens criteria and a model; it is self-review rather than automatic marking.
+- **Apply again:** Continue leads to a new result requiring a signed percentage calculation and interpretation. For a written explanation, Review answer opens criteria and a model; it is self-review rather than automatic marking.
 
 Desktop places the data adjacent to the question when space permits. Mobile places question, data, response, help and feedback in that order.
 
 ### Challenge: sequenced unfamiliar application
 
-- **Initial entry:** Give a course-appropriate unfamiliar but sufficiently described context, such as a different plant tissue placed in sucrose solutions of known concentrations, with a table of mean percentage mass changes. An accessible first question asks which result indicates water loss. Check answer is prominent; Hint is optional.
+- **Initial entry:** Give a course-appropriate unfamiliar but sufficiently described context, such as a different plant tissue placed in sucrose solutions of known concentrations, with a table of mean percentage mass changes. An accessible first question asks which result indicates water loss. Check is prominent; Hint is optional.
 - **Progression:** A later question asks the learner to estimate the zero-change concentration from neighbouring results, then explain what it suggests about tissue water potential and evaluate a limitation of the method. The task supplies the information needed and distinguishes concentration from water potential.
-- **Support and feedback:** Optional graduated hints first direct attention to the sign change, then to interpolation. Prepared feedback shows the reasoning and its assumptions. For an explanation, Review your answer presents specific criteria and a model rather than claiming automatic prose marking. Continue opens the named next task; earlier teaching and the topic remain available.
+- **Support and feedback:** An optional immediate Hint directs attention to the sign change. Optional Help becomes available 10 seconds after the hint opens, clearly labelled as revealing and explaining the answer; a way to revisit teaching remains immediately available. After Help, offer Reteach. Prepared feedback shows the reasoning and its assumptions, including interpolation where needed. For an explanation, Review answer presents specific criteria and a model rather than claiming automatic prose marking. Continue opens the named next task; earlier teaching and the topic remain available.
 
 Desktop shows the table beside the relevant question; mobile places the table before the response and keeps help and feedback beside that response. These sketches do not require a full simulation. A shared simulation may instead be linked with a route-specific prompt and its full controls available.
 
@@ -125,8 +149,8 @@ Two existing resources are **design checks**, not verified implementations of th
 
 | Principle | UI behaviour | Observable criterion |
 | --- | --- | --- |
-| Purpose and support are distinct | Available routes are directly accessible; help is optional | A learner can open an available Challenge task directly and open a hint before answering. |
-| Retrieval supports revision | Answer is initially concealed; reveal is controlled | Revise allows an attempt before reveal, and Show answer works without a forced incorrect attempt. |
+| Purpose and support are distinct | Available routes are directly accessible; support is optional | A learner can open an available Challenge task directly and open Hint or targeted teaching immediately. Answer-explaining Help becomes available 10 seconds after Hint opens, with no visible countdown; Reteach is offered after Help. |
+| Retrieval supports revision | Answer is initially concealed; reveal is controlled | Revise allows an attempt before reveal, and Help can be opened after its timing without a forced incorrect attempt. |
 | Feedback enables action | Specific feedback, retry and targeted teaching are offered where useful | An incorrect checked response gets an actionable science-based next step and can be revised. |
 | Checking is honest | Checked responses and self-review use different controls | An open written answer is compared with criteria or a model without a claim of automatic marking. |
 | Context survives navigation | Task links retain context and responses | Opening targeted teaching and returning restores the same task, response and relevant route/context; storage failure is communicated. |
@@ -147,7 +171,7 @@ Two existing resources are **design checks**, not verified implementations of th
 
 Course plans own syllabus coverage, practical matrices and implementation detail; this document owns shared learning and interface decisions. The A-level learning-structure plan was not available in the audited main checkout. Its existing planning task retains responsibility for that course-specific matrix and detail; link it here and link back to this standard when the plan is available, rather than creating a substitute.
 
-Some current resources need later changes to meet this standard. The [Human Biology question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md#5-hints-that-genuinely-help) prescribes timed graduated hints, while the [Keystone companion guidance](ORACLE_KEYSTONE_PEDAGOGY.md#shared-companion-model-revision-catch-up-and-reteach) describes earlier modes with Revise as the default. Existing timed hints and earlier companion modes are legacy behaviour pending phased adoption; immediate access to help and the route rules above govern new work and phased revisions. This documentation change does not alter runtime behaviour.
+Some current resources need later changes to meet this standard. The [Human Biology question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md#5-hints-that-genuinely-help) prescribes timed graduated hints, while the [Keystone companion guidance](ORACLE_KEYSTONE_PEDAGOGY.md#shared-companion-model-revision-catch-up-and-reteach) describes earlier modes with Revise as the default. Existing delayed hints and earlier companion modes are legacy behaviour pending phased adoption; immediate Hint and access to targeted teaching, the optional timed Help above, and the route rules govern new work and phased revisions. Preserve non-conflicting course-specific guidance. Legacy features retain their current behaviour until they are revised.
 
 1. Pilot the standard on **Osmosis / RP3**, reusing the existing practical work, visuals and feedback where suitable. Implement only the shared orientation, navigation, support, feedback and return-to-task pieces the pilot actually needs.
 2. Apply the proven pattern to **RP2**, extracting or adapting shared pieces only where reuse is demonstrated.
