@@ -2,6 +2,8 @@
 
 This is the shared standard for student learning resources across KS3 Science, GCSE Science, A-level Biology and Human Biology. Apply it to new work and when revising existing resources, using phased adoption rather than assuming every current activity already conforms. The [teaching content standards](teaching-content-standards.md) give detailed guidance on scientific writing, visuals and Human Biology catch-up; [visual conventions](visual-conventions.md) describe the existing visual language. Apply relevant course-specific plans and guidance, including the [Human Biology question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md) and, where applicable, [Keystone pedagogy and privacy guidance](ORACLE_KEYSTONE_PEDAGOGY.md). Shared decisions belong here; course plans retain their course content, practical matrices and implementation detail.
 
+For new work and phased revisions, this standard takes precedence over conflicting guidance on shared learning-route names, default entry routes and access to help. The linked documents' non-conflicting scientific, course-specific, assessment and privacy guidance continues to apply.
+
 The [public teaching-for-lasting-learning article](https://narajos.com/teaching-for-lasting-learning/) explains the educational philosophy and its sources for a public audience. It is not an implementation specification. Its discussion of retrieval, scaffolding, feedback and the difference between observable performance and learning is research-informed and conditional on context. Route names, button labels, layout and the default sequence below are site design choices used to apply those principles, not claims that research prescribes a particular interface.
 
 ## Learning purposes and progression
@@ -145,7 +147,7 @@ Two existing resources are **design checks**, not verified implementations of th
 
 Course plans own syllabus coverage, practical matrices and implementation detail; this document owns shared learning and interface decisions. The A-level learning-structure plan was not available in the audited main checkout. Its existing planning task retains responsibility for that course-specific matrix and detail; link it here and link back to this standard when the plan is available, rather than creating a substitute.
 
-Some current resources need later changes to meet this standard. For example, the README describes a 10-second delay for graduated hints in Human Biology; immediate access to help is the standard for future adoption. This documentation change does not alter existing behaviour.
+Some current resources need later changes to meet this standard. The [Human Biology question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md#5-hints-that-genuinely-help) prescribes timed graduated hints, while the [Keystone companion guidance](ORACLE_KEYSTONE_PEDAGOGY.md#shared-companion-model-revision-catch-up-and-reteach) describes earlier modes with Revise as the default. Existing timed hints and earlier companion modes are legacy behaviour pending phased adoption; immediate access to help and the route rules above govern new work and phased revisions. This documentation change does not alter runtime behaviour.
 
 1. Pilot the standard on **Osmosis / RP3**, reusing the existing practical work, visuals and feedback where suitable. Implement only the shared orientation, navigation, support, feedback and return-to-task pieces the pilot actually needs.
 2. Apply the proven pattern to **RP2**, extracting or adapting shared pieces only where reuse is demonstrated.
