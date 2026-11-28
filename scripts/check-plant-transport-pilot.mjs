@@ -70,7 +70,9 @@ export async function checkPlantTransportPilot(browser, base) {
     assert.equal(await host.getByRole("textbox").inputValue(), written);
     assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
     await host.getByRole("link", { name: /Continue: Cellulose and the apoplast · part b/ }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part b" }).waitFor();
     await host.getByRole("link", { name: /Back: Cellulose and the apoplast · part a/ }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
     assert.equal(await host.getByRole("textbox").inputValue(), written);
     await page.reload();
     await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
@@ -87,7 +89,9 @@ export async function checkPlantTransportPilot(browser, base) {
     assert.match(await host.locator(".osm-storage").innerText(), /kept on this page only/i);
     await host.getByRole("textbox").fill("A draft in memory");
     await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Retrieve a link in xylem transport" }).waitFor();
     await host.getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await host.getByRole("heading", { name: "Cellulose and the apoplast · part a" }).waitFor();
     assert.equal(await host.getByRole("textbox").inputValue(), "A draft in memory");
   } finally { await blocked.close(); }
 
@@ -101,9 +105,16 @@ export async function checkPlantTransportPilot(browser, base) {
       assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${label}: page overflow`);
       const diagram = host.getByRole("region", { name: "Scrollable plant transport tissue diagram" });
       assert(await diagram.isVisible());
-      if (width < 500) assert(await diagram.evaluate(el => el.scrollWidth > el.clientWidth), `${label}: the wide diagram should scroll locally`);
+      if (width < 500) {
+        assert(await diagram.evaluate(el => el.scrollWidth > el.clientWidth), `${label}: the wide diagram should scroll locally`);
+        await diagram.focus();
+        await capture.keyboard.press("ArrowRight");
+        await capture.waitForFunction(el => el.scrollLeft > 0, await diagram.elementHandle(), { timeout: 3000 });
+      }
       await capture.screenshot({ path: output("opening") });
       await host.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+      await host.locator(".osm-hints").evaluate(el => el.scrollIntoView({ block: "center" }));
+      await capture.screenshot({ path: output("hint") });
       await host.getByRole("radio", { name: "Its lignified walls" }).check();
       await host.getByRole("button", { name: "Check answer" }).press("Enter");
       await host.locator(".osm-feedback").evaluate(el => el.scrollIntoView({ block: "center" }));
