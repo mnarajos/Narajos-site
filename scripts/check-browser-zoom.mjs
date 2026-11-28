@@ -44,7 +44,18 @@ export async function checkBrowserZoom(base) {
     await page.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())));
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),"Teaching article overflows at 200% zoom");
     for(const image of await page.locator(".article-figure img").all())assert(await image.evaluate(img=>img.getBoundingClientRect().width<=innerWidth),"Figure exceeds the zoomed viewport");
-    await page.locator(".diagnostic-scenario summary").first().press("Enter");
+    // The scenarios are nested in an article disclosure. Open both levels
+    // using the keyboard so the inner summary is visible and focusable.
+    const diagnostic=page.locator("#diagnostic");
+    const diagnosticSummary=diagnostic.locator(":scope > summary");
+    await diagnosticSummary.focus();
+    assert(await diagnosticSummary.evaluate(el=>el===document.activeElement),"Diagnostic section summary could not receive focus at 200% zoom");
+    await page.keyboard.press("Enter");
+    assert(await diagnostic.evaluate(el=>el.open),"Diagnostic section did not open with keyboard at 200% zoom");
+    const scenarioSummary=diagnostic.locator(".diagnostic-scenario summary").first();
+    await scenarioSummary.focus();
+    assert(await scenarioSummary.evaluate(el=>el===document.activeElement),"Diagnostic scenario summary could not receive focus at 200% zoom");
+    await page.keyboard.press("Enter");
     assert(await page.locator(".diagnostic-scenario").first().evaluate(el=>el.open),"Diagnostic disclosure did not open with keyboard at 200% zoom");
 
     assert(await page.evaluate(old=>devicePixelRatio>=old*1.95,before.ratio));
