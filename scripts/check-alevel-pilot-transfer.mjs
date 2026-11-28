@@ -24,6 +24,12 @@ export async function checkPilotTransfer(browser, base) {
     await go("lesson-a2-osmosis");
     await page.locator(".ltop").waitFor();
     assert.equal(new URL(page.url()).hash, "#lesson-a2-osmosis", "an old guided setting must not block a direct lesson");
+    await go("practical-3?route=challenge&task=challenge-interpret");
+    await page.getByRole("heading", { name: "Estimate the matching concentration" }).waitFor();
+    assert.match(new URL(page.url()).hash, /route=challenge&task=challenge-interpret/, "a direct Challenge link must not require a prerequisite pass");
+    await page.goto(app + "chromatography/");
+    await page.locator("#cstart").waitFor();
+    assert.match(new URL(page.url()).pathname, /\/alevel\/chromatography\/$/, "the full simulation must also open directly");
 
     await go("practical-3?route=learn&task=learn-method");
     let host = page.locator("#osmosis-pilot");
