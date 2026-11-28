@@ -143,7 +143,7 @@ try {
  const live=await browser.newPage({viewport:{width:1000,height:850},reducedMotion:'no-preference'});const liveErrors=[];live.on('pageerror',e=>liveErrors.push(e.message));
  await live.goto(url);await live.bringToFront();await live.locator('#cadvw summary').click();await chooseSetting(live,'ben','quant');await chooseSetting(live,'dil','serial');
  await live.locator('#call').click();await live.locator('#csvg + .diagram-zoom').click();const before=await live.locator('#zoom-content svg').innerHTML();
- await live.waitForFunction(previous=>document.querySelector('#zoom-content svg')?.innerHTML!==previous,before,{timeout:5000});
+ await live.waitForFunction(previous=>{const svg=document.querySelector('#zoom-content svg');return svg&&svg.innerHTML!==previous;},before,{timeout:5000});
  await live.keyboard.press('Escape');assert.equal(await live.locator('#zoom-dialog').evaluate(el=>el.open),false);
  await live.reload();assert.match(await live.locator('#cnote').innerText(),/interrupted/);const interrupted=await live.evaluate(()=>JSON.parse(localStorage.getItem('kst-rp11-v3')));assert.equal(interrupted.runs.length,0);assert.equal(interrupted.ui.settings.ben,'quant');assert.equal(interrupted.ui.settings.dil,'serial');assert.deepEqual(liveErrors,[]);await live.close();
 
