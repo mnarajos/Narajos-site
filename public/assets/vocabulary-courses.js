@@ -89,7 +89,7 @@
     triggerClass: ks3 ? "ks3-term" : "",
     scopeSelector: [
       ".ks3-lesson", ".ks3-explanation", ".school-step-notes", ".school-worked-example",
-      ".school-check", ".hb-teach-explain", ".hb-teach-stage", ".hb-prerequisite",
+      ".school-check", ".hb-teach-explain", ".hb-teach-stage", ".hb-prerequisite", ".hb-teaching[data-common-support] .hb-hints",
       ".k-catchup-concept .paper", ".learning .paper", ".keylines", ".hb-model-steps",
       "[data-catchup-check]"
     ].join(","),

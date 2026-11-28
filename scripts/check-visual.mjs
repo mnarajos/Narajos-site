@@ -3,6 +3,7 @@ import {checkLearningNavigation} from "./check-learning-navigation.mjs";
 import {checkHumanAssessment} from "./check-human-assessment.mjs";
 import {checkHumanReliability} from "./check-human-reliability.mjs";
 import {checkHumanCatchup} from "./check-human-catchup.mjs";
+import {checkHumanMembranePilot} from "./check-human-membrane-pilot.mjs";
 import {checkALevelExam} from "./check-alevel-exam.mjs";
 import {checkGCSECatchup} from "./check-gcse-catchup.mjs";
 import {checkCompactCatchupFigures} from "./check-catchup-compact-figures.mjs";
@@ -23,6 +24,7 @@ const pages = [
 ];
 
 try {
+  await checkHumanMembranePilot(browser,base);
   await checkTeachingArticle(browser,base,{audit:axe.source});
   await checkCompactCatchupFigures(browser,base);
   await checkLearningNavigation(browser,base);
