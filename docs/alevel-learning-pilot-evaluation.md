@@ -46,7 +46,7 @@ All values are **invented for these teaching checks**, not observed results. Eac
 
 4. In a described root-tip cell, visibly condensed chromosomes are gathered at the cell's equator. Identify the stage and the clue you used.
 5. Explain why a student stains a root-tip squash before observing it.
-6. A sample has 16 cells in mitosis among 80 clearly classified cells, including cells in interphase. Calculate the mitotic index. Explain how an unclear cell should be treated if the rule is to exclude unclear cells. Separately, a cell image on a printed micrograph measures 30.0 mm at ×400 for that exact print size. Calculate its actual length in µm.
+6. A sample has 24 cells in mitosis among 80 clearly classified cells, including cells in interphase. Calculate the mitotic index. Explain how an unclear cell should be treated if the rule is to exclude unclear cells. Separately, a cell image on a printed micrograph measures 30.0 mm at ×400 for that exact print size. Calculate its actual length in µm.
 
 **RP7**
 
@@ -85,7 +85,7 @@ Use the same criteria at each time point. A suggested score is one point for eac
 | **RP3 3** | Zero at **0.25 mol dm⁻³**, estimate **−600 kPa**. | Zero at **0.2375 mol dm⁻³**, estimate **−570 kPa**. | Zero at **0.35 mol dm⁻³**, estimate **−840 kPa**. |
 | **RP2 4** | Anaphase; two visibly separated, moving groups. | Metaphase; condensed chromosomes at the equator. | Telophase; daughter nuclei reform at opposite ends. |
 | **RP2 5** | A thin layer makes neighbouring cells distinguishable rather than overlapping. | Stain increases contrast, helping chromosomes become visible. | Preselected fields reduce selection bias and improve the basis for an estimate. |
-| **RP2 6** | **18/120 = 0.15**; exclude unclear cells from both counts. **21.0/300 = 0.070 mm = 70 µm.** | **16/80 = 0.20**; same exclusion rule. **30.0/400 = 0.075 mm = 75 µm.** | **18/150 = 0.12**; same exclusion rule. **32.0/400 = 0.080 mm = 80 µm.** |
+| **RP2 6** | **18/120 = 0.15**; exclude unclear cells from both counts. **21.0/300 = 0.070 mm = 70 µm.** | **24/80 = 0.30**; same exclusion rule. **30.0/400 = 0.075 mm = 75 µm.** | **18/150 = 0.12**; same exclusion rule. **32.0/400 = 0.080 mm = 80 µm.** |
 | **RP7 7** | Moving solvent; stationary paper. | Moving solvent; stationary paper. | Moving solvent; stationary silica coating. |
 | **RP7 8** | The solvent can evaporate, so its furthest position becomes difficult to locate. | The sample can dissolve into the solvent pool and wash off instead of separating from the origin. | Soluble ink can move with the solvent and add spots or obscure the sample. |
 | **RP7 9** | **27/60 = 0.45**; similar evidence supports a possible match but does not prove identity. | **33/60 = 0.55**; same limitation. | **42/70 = 0.60**; same limitation. |
