@@ -16,9 +16,8 @@ try {
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
   const routes = page.getByRole("navigation", {name: "Learning routes", exact: true});
   const selected = async (name) => {
-    const route = routes.getByRole("link", {name});
-    await route.waitFor();
-    assert.equal(await route.getAttribute("aria-current"), "page", page.url());
+    const current = routes.locator('a[aria-current="page"]');
+    await routes.getByRole("link", {name}).and(current).waitFor();
   };
   const fitsPhone = async () => {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), page.url());
