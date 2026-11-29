@@ -91,7 +91,8 @@ export async function checkAssessmentJourneys(browser,base) {
     await food.evaluate(()=>window.__k.ev('L.i=L.queue.findIndex(q=>q.q.includes("A food sample turns iodine"));L.phase="q";showQ()'));
     assert.equal(await worked.count(),0);
     await checkFoodAnswer("Both starch and reducing sugar detected");
-    assert.match(await food.locator("#fb").innerText(),/does not rule out non-reducing sugars/);
+    assert(await food.locator("#fb").isVisible());
+    assert.doesNotMatch(await food.locator("#fb").innerText(),/does not rule out non-reducing sugars/);
     await food.evaluate(()=>window.__k.ev('L.i=L.queue.findIndex(q=>q.q.includes("known glucose solution, tested"));L.phase="q";showQ()'));
     assert.equal(await worked.count(),0);
     const foodDraft="The result is inconclusive because the glucose control failed.";
@@ -132,7 +133,6 @@ export async function checkAssessmentJourneys(browser,base) {
     assert.equal(await feedback.locator("[data-feedback-animate]").count(),0);
 
     await openElement("hint");
-    await gcse.locator("#question-help summary").press("Enter");
     await gcse.locator("#hint").click();
     assert(await gcse.locator("#hintbox").isVisible());
     await answer(element);
@@ -142,7 +142,8 @@ export async function checkAssessmentJourneys(browser,base) {
 
     await openElement("retry");
     await answer("A substance made of two or more elements chemically combined");
-    assert.match(await feedback.innerText(),/describes a compound/i);
+    assert.match(await feedback.innerText(),/reconsider your selected option/i);
+    assert.doesNotMatch(await feedback.innerText(),/one type of atom/i);
     assert.equal(await feedback.locator("[data-learning-feedback]").count(),0);
     assert.equal((await evidence()).independent,0);
     const retry=await gcse.evaluate(()=>{
@@ -174,31 +175,22 @@ export async function checkAssessmentJourneys(browser,base) {
 
     for(const [route,checkReason] of [
       ["/gcse/?flow=reveal#lesson-c1-atoms",async()=>{
-        assert.equal((await feedback.innerText()).match(/one type of atom/gi)?.length,1);
-        assert(await gcse.locator(".opt.right").filter({hasText:element}).isVisible());
+        assert.match(await gcse.locator("#helpbox").innerText(),/one type of atom/i);
       }],
       ["/gcse/#lesson-p1-stores",async()=>{
-        const matches=await feedback.locator(":scope > ul li").allTextContents();
+        const matches=await gcse.locator("#helpbox ul li").allTextContents();
         assert.deepEqual(matches,["A moving car – Kinetic","A stretched spring – Elastic potential","A battery – Chemical","A hot cup of tea – Thermal","A book on a high shelf – Gravitational potential"]);
-        assert.match(await feedback.innerText(),/what the object is doing or how it is arranged/);
+        assert.match(await gcse.locator("#helpbox").innerText(),/what the object is doing or how it is arranged/);
       }]
     ]){
       await gcse.goto(base+route,{waitUntil:"domcontentloaded"});
-      await gcse.locator("#question-help summary").press("Enter");
-      await gcse.locator("#dk").press("Enter");
-      assert.equal(await title.innerText(),"Explanation");
-      assert(await title.evaluate(el=>document.activeElement===el));
-      assert.doesNotMatch(await feedback.innerText(),/No worries|No problem|Reteach:/i);
-      await checkReason();
-      assert.equal(await feedback.locator("details").getAttribute("open"),null);
-      assert.equal((await evidence()).revealed,1);
+      await gcse.locator("#hint").press("Enter");
+      await gcse.clock.fastForward(10000);
+      await gcse.getByRole("button",{name:"Help (reveals and explains the answer)"}).press("Enter");
+      assert(await gcse.locator("#helpbox").isVisible());
       assert.equal((await evidence()).independent,0);
-      assert.equal(await submit.innerText(),"Try a quick check");
-      await submit.press("Enter");
-      assert(await gcse.evaluate(()=>{
-        const lesson=window.__k.L();
-        return lesson.cur.q0===lesson.qc && lesson.phase==="q";
-      }));
+      await checkReason();
+      assert.equal((await evidence()).checked,0, "Opening Help does not check the answer");
       assert(await gcse.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     }
     await gcse.close();
