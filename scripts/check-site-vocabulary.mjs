@@ -218,7 +218,9 @@ async function checkCourseContexts(page) {
   await close(page).click();
   assert.match(await lookup(page, "vaccination", "Vaccination"), /giving a vaccine/i);
   await close(page).click();
-  await page.goto(base + "/science-catch-up/lesson/?topic=respiration-exercise&year=11");
+  // The guided Learn route retains the course vocabulary lookup; Revise uses
+  // contextual links in Hint instead of the separate Word help toolbar.
+  await page.goto(base + "/science-catch-up/lesson/?topic=respiration-exercise&year=10&route=learn");
   assert.match(await lookup(page, "aerobic respiration", "Aerobic respiration"), /use oxygen/i);
   await close(page).click();
   assert.match(await lookup(page, "anaerobic respiration", "Anaerobic respiration"), /without using oxygen/i);
@@ -364,6 +366,36 @@ async function checkAssessment(page) {
   const savedPilot = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), pilotKey);
   assert.equal(savedPilot.b4Pilot.tasks["3"].helped, true, "Hint use is recorded as support");
   await page.evaluate(key => localStorage.removeItem(key), pilotKey);
+
+  const respirationKey = "narajos.catchup.v1.10.respiration-exercise";
+  await page.goto(base + "/science-catch-up/lesson/?topic=respiration-exercise&year=10&task=1");
+  await page.evaluate(key => localStorage.removeItem(key), respirationKey);
+  await page.reload();
+  assert.equal(await toolbar(page).isVisible(), false, "Respiration Revise has no separate Word help toolbar");
+  let respirationCheck = page.locator(".school-check");
+  await respirationCheck.getByRole("button", {name:"Hint",exact:true}).click();
+  assert.equal(await respirationCheck.locator('button.context-vocabulary-term').count(), 0,
+    "The definitions for aerobic and anaerobic respiration would reveal the first answer");
+  await page.goto(base + "/science-catch-up/lesson/?topic=respiration-exercise&year=10&task=2");
+  respirationCheck = page.locator(".school-check");
+  await respirationCheck.getByRole("button", {name:"Hint",exact:true}).click();
+  assert.equal(await respirationCheck.locator('button.context-vocabulary-term').count(), 0,
+    "The anaerobic respiration definition would reveal the muscle product");
+  for (const task of [3, 4]) {
+    await page.goto(base + "/science-catch-up/lesson/?topic=respiration-exercise&year=10&task=" + task);
+    respirationCheck = page.locator(".school-check");
+    const contextualTerm = respirationCheck.locator('button.context-vocabulary-term[data-vocabulary-term="gcse-anaerobic-respiration"]');
+    assert.equal(await contextualTerm.count(), 0, "Contextual terminology appears only after Hint");
+    await respirationCheck.getByRole("button", {name:"Hint",exact:true}).click();
+    await contextualTerm.press("Enter");
+    const definition = await panel(page).locator(".vocabulary-meaning").innerText();
+    assert.match(definition, /without using oxygen/i);
+    assert.doesNotMatch(definition, task === 3 ? /carbon dioxide/i : /partly|incomplete/i,
+      "The definition must not disclose this task's answer");
+    await close(page).click();
+    assert(await contextualTerm.evaluate(button => button === document.activeElement), "Closing returns focus to the term");
+  }
+  await page.evaluate(key => localStorage.removeItem(key), respirationKey);
 
   // An unaffected GCSE catch-up lesson retains its original vocabulary
   // controls and continues to protect answer-revealing definitions.
