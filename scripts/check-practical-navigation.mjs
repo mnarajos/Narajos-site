@@ -159,10 +159,12 @@ try {
       assert.equal(await evidence.innerText(),initial);
     }
     await page.goto(base+'/teaching/simulations/');
-    for(const [number,destination] of [[7,'/alevel/chromatography/'],[8,'#practical-8-simulation'],[9,'/alevel/respiration/'],[10,'#practical-10-simulation'],[11,'/alevel/glucose-calibration/'],[12,'#practical-12-simulation']]) {
+    for(const [number,title,destination] of [[7,'Chromatography','/alevel/chromatography/'],[8,'Chloroplast extracts','#practical-8-simulation'],[9,'Respiration','/alevel/respiration/'],[10,'Animal responses','#practical-10-simulation'],[11,'Glucose calibration','/alevel/glucose-calibration/'],[12,'Fieldwork','#practical-12-simulation']]) {
       await page.goto(base+'/teaching/simulations/');
-      const link=page.getByRole('link',{name:new RegExp(`RP${number}\\b`)});
-      assert.equal(await link.count(),1);
+      const link=page.getByRole('link').filter({has:page.getByRole('heading',{name:new RegExp(`^${title}(?: \\(RP${number}\\))?$`,'i')})});
+      assert.equal(await link.count(),1,`RP${number}: catalogue card`);
+      assert.equal(new URL(await link.getAttribute('href'),base).pathname+new URL(await link.getAttribute('href'),base).hash,
+        destination.startsWith('#')?'/alevel/'+destination:destination,`RP${number}: catalogue link`);
       await link.click();
       assert(page.url().endsWith(destination),`RP${number} simulation destination: ${page.url()}`);
       if(destination.startsWith('#')) await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
