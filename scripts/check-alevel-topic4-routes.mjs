@@ -181,7 +181,7 @@ try {
     assert.match(await p.locator('main').innerText(),/3 \+ 5 \+ 4 \+ 4 \+ 5.*4\.2/s,'worked mean is available');
     await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
     await p.locator('#rp-activity').waitFor();
-    await p.getByRole('link',{name:/Back to Catch up/}).press('Enter');
+    await p.getByRole('link',{name:/Back to Learn/}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
     await p.locator('#qf').waitFor();

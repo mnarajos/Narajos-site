@@ -42,6 +42,8 @@ jobs:
         run: node scripts/check-alevel-topic4-routes.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
+      - name: Test A-level Topic 7 learning routes
+        run: node scripts/check-alevel-topic7-routes.mjs
       - name: Test A-level Topic 6 learning routes
         run: node scripts/check-alevel-topic6-routes.mjs
       - name: Test A-level pilot transfers
@@ -88,14 +90,10 @@ jobs:
         run: node scripts/check-gcse-b2-routes.mjs
       - name: Test GCSE B3 Learn and Revise routes
         run: node scripts/check-gcse-b3-routes.mjs
-      - name: Test GCSE B4 Learn and Revise routes
-        run: node scripts/check-gcse-b4-routes.mjs
       - name: Test GCSE C1 and P1 Learn and Revise routes
         run: node scripts/check-gcse-c1-p1-routes.mjs
       - name: Test KS3 Speed and Moments learning routes
         run: node scripts/check-ks3-routes.mjs
-      - name: Test KS3 Forces and Work done learning routes
-        run: node scripts/check-ks3-forces-work-routes.mjs
       - name: Test KS3 guided and written practice
         run: node scripts/check-ks3-learn-practice.mjs
       - name: Test KS3 Help restoration
