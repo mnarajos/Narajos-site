@@ -733,6 +733,8 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
  if(!Array.isArray(points)||!points.length)return showUnit(unit,render);
  step=Math.max(0,Math.min(points.length-1,Number(step)||0));
  var origin="catchup/"+unit+"/"+id+(step?"/"+step:""),key="#catchup/"+unit+"/"+id;
+ var tissueRoute=unit==="f170"&&window.KeystoneHumanProgressions?.tissueRoutes?.[id];
+ var routes=tissueRoute?'<nav class="hb-learning-routes" aria-label="Learning routes"><span aria-current="page">Learn</span><a href="#revise/f170/'+esc(id)+'?from='+esc(origin)+'">Revise · '+esc(tissueRoute.title)+'</a></nav>':"";
  var scope=topicPracticeScope(unit,id);
  var practice=scope?"challenge/"+unit+"/"+scope+"?from="+origin:null,label=practiceLabel(unit,id,topic);
  if(scope!==id&&!focus&&unit!=="f170")label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
@@ -754,7 +756,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   }
   var interactive=sim?'<details class="hb-inline-model"'+(simulationStage?' open':'')+'><summary>Open the reproductive pathway model</summary>'+sim.render(reviewFigures)+'</details>':"";
   render('<div class="k-wrap k-catchup-concept" data-unit="'+unit+'">'+crumb("catchup/"+unit,u.title)+
-   '<div class="k-eyebrow">'+unitKind(unit)+'</div><h1>'+esc(topic)+'</h1>'+
+   '<div class="k-eyebrow">'+unitKind(unit)+'</div><h1>'+esc(topic)+'</h1>'+routes+
    teaching.render(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(unit==="f170"||unit==="f171"?"":recap)+related})+'</div>');
   teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
   if(unit==="f170"&&id==="1.1.2"&&explanationTarget){
@@ -765,7 +767,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   return;
  }
 
- var h='<div class="k-wrap k-catchup-concept">'+crumb("catchup/"+unit,u.title)+'<div class="k-eyebrow">Catch-up · '+(step+1)+' of '+points.length+'</div><h1>'+esc(topic)+'</h1><div class="progress-track" role="progressbar" aria-label="Key ideas reviewed" aria-valuemin="0" aria-valuemax="'+points.length+'" aria-valuenow="'+(step+1)+'"><div style="width:'+(100*(step+1)/points.length)+'%"></div></div>';
+ var h='<div class="k-wrap k-catchup-concept">'+crumb("catchup/"+unit,u.title)+'<div class="k-eyebrow">Catch-up · '+(step+1)+' of '+points.length+'</div><h1>'+esc(topic)+'</h1>'+routes+'<div class="progress-track" role="progressbar" aria-label="Key ideas reviewed" aria-valuemin="0" aria-valuemax="'+points.length+'" aria-valuenow="'+(step+1)+'"><div style="width:'+(100*(step+1)/points.length)+'%"></div></div>';
  h+='<section class="paper panel"><h2>Key idea '+(step+1)+'</h2>'+recapBody(unit,id,step,points[step])+'</section>';
  if(step===0&&window.KeystoneCatchupVisuals)h+=window.KeystoneCatchupVisuals.render(unit,id);
  h+='<div class="k-catchup-controls">'+(step>0?'<a class="button secondary" href="'+key+'/'+(step-1)+'">Previous</a>':'')+
@@ -795,6 +797,9 @@ function linkFor(q){
 }
 function reteachFor(q,answer){
  var route=linkFor(q);
+ // The focused sequences use the explanation that teaches the question's idea.
+ var tissueTeaching={"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2","p-cell-organoid":"catchup/f170/1.2.3/2"}[q.point||(q.family?"p-"+q.family:"")];
+ if(tissueTeaching)return {route:tissueTeaching,href:tissueTeaching,label:"Reteach"};
  var targets={
   "f170/1.1.2":[3,"Revisit the scale-bar calculation"],
   "f170/1.1.3":[2,"Revisit how proteins move through the cell"],

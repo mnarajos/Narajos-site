@@ -80,6 +80,8 @@ jobs:
         run: node scripts/check-human-challenge-support.mjs
       - name: Test F170 teaching and practice links
         run: node scripts/check-human-f170-links.mjs
+      - name: Test F170 tissue teaching and practice links
+        run: node scripts/check-human-f170-tissue-links.mjs
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
       - name: Retain viewport screenshots for visual review

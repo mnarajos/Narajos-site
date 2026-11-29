@@ -45,14 +45,14 @@
       subject = topic?.[0] === "b" ? "biology" : topic?.[0] === "c" ? "chemistry" : topic?.[0] === "p" ? "physics" : "";
     } else {
       topic = /^catchup\/(f17[0-7])\//.exec(route)?.[1] ||
-        /^(?:challenge|skills)\/(f17[0-7])/.exec(route)?.[1] ||
+        /^(?:challenge|revise|skills)\/(f17[0-7])/.exec(route)?.[1] ||
         (/^learn\//.test(route) ? "f170" : undefined);
       subject = "human-biology";
       catchup = /^catchup\/f17[0-7]\//.test(route);
     }
     const visible = Boolean(topic) && (
       practical || teaching || catchup || /^lesson-/.test(route) || /^learn\//.test(route) ||
-      /^(?:challenge|skills|practice|cards)\//.test(route) || /^(?:practice|mix)-/.test(route)
+      /^(?:challenge|revise|skills|practice|cards)\//.test(route) || /^(?:practice|mix)-/.test(route)
     );
     return { route, topic, subject, tier, catchup, visible,
       contexts: new Set([route, topic, subject, catchup ? "catchup" : "revision"]),
@@ -112,7 +112,7 @@
     policyFor,
     protectedScreen() {
       const route = location.hash.slice(1);
-      return human && /^(?:challenge|skills|practice|cards)\//.test(route) ||
+      return human && /^(?:challenge|revise|skills|practice|cards)\//.test(route) ||
         gcse && Boolean(main.querySelector("#fcf,#revact,#tstop,#kr-input,.kr-review-card"));
     },
     catchupHref(href) {

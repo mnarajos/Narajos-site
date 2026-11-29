@@ -352,5 +352,11 @@ byId["p-health-screening-diagnostic"].safeOptionFeedback=[1];
 byId["p-micro-culture-phases-foundation"].hintCue="Focus on one division of a single bacterium, rather than repeated generations of growth.";
 byId["p-cell-stage-metaphase-foundation"].hintCue="Consider what each new cell will need to carry out its functions after division.";
 byId["p-health-bp-repeat-foundation"].hintCue="Think about the body system that a blood-pressure cuff is used to assess.";
-window.KeystoneHumanProgressions={points:points,get:function(id){return points.filter(function(p){return p.id===id;})[0]||null;}};
+// These Revise routes reuse the existing focused sequences and their teaching.
+var tissueRoutes={
+ "1.2.1":{scope:"p-f170-tissue-hierarchy",title:"Tissues, organs and systems"},
+ "1.2.2":{scope:"p-cell-epithelium",title:"Epithelial structure and function"},
+ "1.2.3":{scope:"p-cell-organoid",title:"Tissue cultures and organoids"}
+};
+window.KeystoneHumanProgressions={points:points,tissueRoutes:tissueRoutes,get:function(id){return points.filter(function(p){return p.id===id;})[0]||null;}};
 })();

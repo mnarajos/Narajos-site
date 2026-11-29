@@ -387,3 +387,6 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-unit-area-f171 .hb-area-lessons > summary { color: var(--brand); cursor: pointer; font-weight: 650; min-height: 44px; padding: .5rem 1rem; }
 
 .k-question-view [data-k-action="help"][hidden]{display:none}
+.hb-learning-routes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1rem 0; }
+.hb-learning-routes [aria-current="page"] { font-weight: 700; border-bottom: .18rem solid currentColor; }
+.hb-learning-routes a:focus-visible { outline: 3px solid #994500; outline-offset: 3px; }
