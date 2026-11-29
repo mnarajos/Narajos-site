@@ -29,7 +29,7 @@ try {
       if(screenshots) await page.screenshot({path:join(screenshots,screen+'-'+device+'.png'),fullPage:true});
     }
     await page.goto(base+'/');
-    await activate(page.getByRole('link',{name:/Explore A-level Biology/}));
+    await activate(page.locator('main a[href="/alevel/"]'));
     await heading('Choose where to start');
     await capture('course');
     assert.deepEqual(await hashes(main.locator('.course-destinations a')),['#topics','#practicals']);
