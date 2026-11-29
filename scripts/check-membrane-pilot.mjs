@@ -91,6 +91,11 @@ try {
     const nav = routes.locator(".osm-routes");
     assert.deepEqual(await nav.getByRole("link").allTextContents(), ["Learn", "Revise", "Challenge"]);
     assert.equal((await nav.locator('[aria-current="page"]').innerText()).trim(), "Revise");
+    await nav.getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await routes.getByRole("heading", { name: "Site in development" }).waitFor();
+    assert.equal((await nav.locator('[aria-current="page"]').innerText()).trim(), "Challenge");
+    await nav.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+    await routes.locator("#membrane-pilot form").waitFor();
     await nav.getByRole("link", { name: "Learn", exact: true }).press("Enter");
     await routes.locator("#rp-activity").waitFor();
     assert.match(new URL(routes.url()).hash, /^#practical-4(?:\?route=learn)?$/);
@@ -124,6 +129,7 @@ try {
       assert.equal(await pilot.locator(".osm-hints [data-vocabulary-term]").count(), 0);
       if (protectedTerm) assert.equal(await pilot.locator(`[data-vocabulary-term="${protectedTerm}"]`).count(), 0, `${task} must not expose an answer-bearing definition`);
       await pilot.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+      if (protectedTerm) assert.equal(await pilot.locator(`[data-vocabulary-term="${protectedTerm}"]`).count(), 0, `${task} Hint must not expose an answer-bearing definition`);
       const term = pilot.locator(`.osm-hints button.context-vocabulary-term[data-vocabulary-term="${key}"]`);
       await term.press("Enter");
       const panel = words.locator("dialog.vocabulary-panel[open]");
