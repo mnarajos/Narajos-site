@@ -34,6 +34,10 @@ jobs:
         run: node scripts/check-learning-feedback.mjs
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
+      - name: Test A-level Topic 2 learning routes
+        run: node scripts/check-alevel-topic2-routes.mjs
+      - name: Test A-level pilot transfers
+        run: node scripts/check-alevel-pilot-transfer.mjs
       - name: Test A-level practical activities
         run: node scripts/check-alevel-practicals.mjs
       - name: Test RP4 membrane permeability revision
