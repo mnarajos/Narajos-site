@@ -731,7 +731,7 @@ function drawQuestion(animateFeedback=false){
   save();
  }
 
- var tissueSection=/^revise\/f170\/(1\.2\.[123])(?:\?|$)/.exec(session.route||"");
+ var tissueSection=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234])(?:\?|$)/.exec(session.route||"");
  var tissue=tissueSection&&ladders?.tissueRoutes?.[tissueSection[1]];
  var sub=tissue?tissue.title:session.scope==="methods"?"Choose and apply a method":session.skillId?skills.get(session.skillId).name:title(q.unit),num=session.index+1,max=session.skillId?10:session.queue.length;
  var prog=(100*(session.index/max)).toFixed(1),showing=session.phase==="feedback";
@@ -1005,7 +1005,7 @@ function route(r,renderer){
   if(completed){visible=false;lastRoute=completed.route;return showCompletion(completed);}
   return landing();
  }
- var revise=/^revise\/f170\/(1\.2\.[123])(?:\?from=(catchup\/f170\/1\.2\.[123](?:\/\d+)?))?$/.exec(r);
+ var revise=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234])(?:\?from=(catchup\/f170\/(?:1\.2\.[123]|2\.1\.[1234])(?:\/\d+)?))?$/.exec(r);
  if(revise&&revise[2]&&revise[2].split("/")[2]!==revise[1])return intro("f170");
  var entry=revise&&ladders?.tissueRoutes?.[revise[1]];
  var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([a-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
