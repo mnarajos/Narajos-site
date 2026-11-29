@@ -88,8 +88,14 @@
       feedback = '<div class="feedback" data-result tabindex="-1"><h3>Review your answer</h3><p>Compare your explanation with these points. This is self-review; your writing has not been automatically marked.</p><ul>' + q.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul><p><strong>Example:</strong> ' + esc(q.model) + '</p></div>';
     }
     const canContinue = (q.type === 'choice' && r.checked === q.answer) || r.reviewed || r.helpOpen;
+    // A reviewed written response is not an automatically marked result. A
+    // correct checked choice takes precedence over earlier Help or mistakes.
+    const checkedCorrect = q.type === 'choice' && r.checked === q.answer;
+    const offerReteach = !checkedCorrect && (r.needsReteach || r.helpOpen ||
+      (q.type === 'choice' && Number.isInteger(r.checked) && r.checked !== q.answer));
+    const teachingLabel = offerReteach ? 'Reteach' : 'Learn: revisit this idea';
     const next = canContinue ? (i < 3 ? '<a class="button primary" href="#q' + (i + 2) + '">Continue</a>' : '<p>You have reached the end of this Revise activity.</p><a class="button primary" href="/human-biology/#challenge/f170/f170-vesicle-directions?from=catchup/f170/1.1.4.surface">Continue to vesicle directions challenge</a>') : '';
-    area.innerHTML = '<h2 id="question-title" tabindex="-1">' + esc(q.title) + '</h2>' + (i ? '<p><a href="#q' + i + '">← Back</a></p>' : '') + '<form novalidate><fieldset><legend>' + esc(q.prompt) + '</legend>' + table + choices + '</fieldset><div class="actions"><button class="button ' + (canContinue ? 'secondary' : 'primary') + '" type="submit">' + (q.type === 'choice' ? 'Check' : 'Review answer') + '</button><button class="button secondary" type="button" data-action="hint">Hint</button>' + (hasHelp && !r.helpOpen ? '<button class="button quiet" type="button" data-action="help">Help (reveals and explains the answer)</button>' : '') + '</div>' + (r.hintAt ? hintMarkup(q) : '') + (r.helpOpen ? '<div class="feedback" data-help-text tabindex="-1"><strong>Help:</strong> ' + esc(q.help) + '</div>' : '') + '<details data-reteach><summary>Reteach</summary><p>' + esc(q.reteach) + '</p><img src="' + q.image + '" alt="' + esc(q.alt) + '" width="280"><p><button type="button" class="button quiet" data-action="return">Return to question</button></p></details>' + feedback + '<div class="actions" data-next>' + next + '</div></form>';
+    area.innerHTML = '<h2 id="question-title" tabindex="-1">' + esc(q.title) + '</h2>' + (i ? '<p><a href="#q' + i + '">← Back</a></p>' : '') + '<form novalidate><fieldset><legend>' + esc(q.prompt) + '</legend>' + table + choices + '</fieldset><div class="actions"><button class="button ' + (canContinue ? 'secondary' : 'primary') + '" type="submit">' + (q.type === 'choice' ? 'Check' : 'Review answer') + '</button><button class="button secondary" type="button" data-action="hint">Hint</button>' + (hasHelp && !r.helpOpen ? '<button class="button quiet" type="button" data-action="help">Help (reveals and explains the answer)</button>' : '') + '</div>' + (r.hintAt ? hintMarkup(q) : '') + (r.helpOpen ? '<div class="feedback" data-help-text tabindex="-1"><strong>Help:</strong> ' + esc(q.help) + '</div>' : '') + '<details data-reteach><summary>' + teachingLabel + '</summary><p>' + esc(q.reteach) + '</p><img src="' + q.image + '" alt="' + esc(q.alt) + '" width="280"><p><button type="button" class="button quiet" data-action="return">Return to question</button></p></details>' + feedback + '<div class="actions" data-next>' + next + '</div></form>';
     if (r.hintAt && !hasHelp && !r.helpOpen) timer = setTimeout(() => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'button quiet'; button.dataset.action = 'help';
@@ -120,7 +126,10 @@
         storage.textContent = 'Enter an answer before checking or reviewing.'; input.focus(); return;
       }
       if (available) storage.textContent = '';
-      if (q.type === 'choice') r.checked = r.answer; else r.reviewed = true;
+      if (q.type === 'choice') {
+        r.checked = r.answer;
+        r.needsReteach = r.answer !== q.answer;
+      } else r.reviewed = true;
       save(); render(false);
       area.querySelector('[data-result]')?.focus();
     });
@@ -135,7 +144,7 @@
       area.querySelector('[data-hint-text]').focus();
     });
     function openHelp() {
-      r.helpOpen = true; save(); render(false); area.querySelector('[data-help-text]').focus();
+      r.helpOpen = true; r.needsReteach = true; save(); render(false); area.querySelector('[data-help-text]').focus();
     }
     form.querySelector('[data-action="help"]')?.addEventListener('click', openHelp);
     form.querySelector('[data-action="return"]').addEventListener('click', () => {
