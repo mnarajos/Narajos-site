@@ -41,6 +41,8 @@ export async function checkChromatographyPilot(browser, base) {
     const simulationLink = page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).first();
     assert(await simulationLink.isVisible(), "full simulation link must be visible outside the practical disclosure");
     assert.equal(await simulationLink.getAttribute("href"), "/alevel/chromatography/");
+    assert.equal(await simulationLink.getAttribute("target"), "_blank");
+    assert.match(await page.locator("#" + await simulationLink.getAttribute("aria-describedby")).innerText(), /opens in a new tab/i);
     const practical = page.locator(".rp-full-practical");
     await practical.locator(":scope > summary").press("Enter");
     const oldAnswer = page.locator("#rp-activity").getByLabel(/highest clearly separated spot in the basswood lane/i);
@@ -137,14 +139,19 @@ export async function checkChromatographyPilot(browser, base) {
     assert.equal(await pilot.getByRole("textbox").inputValue(), written);
     assert.match(await feedback.innerText(), /site has not marked your writing/i);
     assert.equal(await page.evaluate(() => localStorage.getItem("kst-rp7-v2")), simulationBefore);
-    await page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).first().press("Enter");
-    await page.waitForURL("**/alevel/chromatography/");
-    await page.locator("#tasks").waitFor();
-    const simulationAfter = await page.evaluate(() => JSON.parse(localStorage.getItem("kst-rp7-v2")));
+    const [simulationPage] = await Promise.all([
+      page.waitForEvent("popup"),
+      page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).first().press("Enter")
+    ]);
+    await simulationPage.waitForURL("**/alevel/chromatography/");
+    await simulationPage.locator("#tasks").waitFor();
+    const simulationAfter = await simulationPage.evaluate(() => JSON.parse(localStorage.getItem("kst-rp7-v2")));
     assert.deepEqual(simulationAfter.state.adv, JSON.parse(simulationBefore).state.adv, "simulation progress must remain available after returning from the pilot");
     assert.deepEqual(simulationAfter.cRuns, JSON.parse(simulationBefore).cRuns, "saved simulation runs must remain available");
     assert.equal(simulationAfter.cr.status, "paused", "returning to the simulation must restore the interrupted run paused");
-    assert.equal(await page.locator("#cstate").innerText(), "Paused");
+    assert.equal(await simulationPage.locator("#cstate").innerText(), "Paused");
+    assert.equal(await pilot.getByRole("textbox").inputValue(), written, "the original pilot response remains available");
+    await simulationPage.close();
     assert.equal(errors.length, 0, errors.join("\n"));
   } finally { await page.close(); }
 
