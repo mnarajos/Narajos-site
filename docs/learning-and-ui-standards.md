@@ -20,11 +20,13 @@ At task level, distinguish unfamiliar exam application from occasional open mode
 
 Challenge is a core learning route. Optional Stretch questions at the end of a Revise activity are a distinct destination within that activity and do not replace the Challenge route.
 
-**Practical catch-up** primarily reconstructs the practical's purpose, variables, method, results and interpretation, and naturally sits within Learn. **Independent Practice** is a distinct activity or assignment that consolidates and extends learning after teaching or a practical; it can draw on all three routes. Keep that exact label and do not present it as a fourth route. An online resource can develop practical understanding but cannot demonstrate hands-on competence.
+During rollout, phase out **Catch up** as a separate route and move its useful teaching, visuals and worked examples into Learn. Keep existing teaching accessible throughout the transition and preserve useful direct URLs and anchors, mapping them to the relevant material where necessary. Practical teaching in Learn reconstructs the practical's purpose, variables, method, results and interpretation. **Independent Practice** is a distinct activity or assignment that consolidates and extends learning after teaching or a practical; it can draw on all three routes. Keep that exact label and do not present it as a fourth route. An online resource can develop practical understanding but cannot demonstrate hands-on competence.
 
 ## Interface conventions
 
 ### Orientation, navigation and adoption
+
+Practicals use the same grouped Learn / Revise / Challenge routes as topics. Where a simulation exists, provide a separate **Open simulation** action that opens it directly; it is not a fourth route. Independent Practice remains a distinct activity or assignment.
 
 - Give directly opened resources a course, topic, title, concise purpose and a visible route back to the topic. Provide stable links to specific tasks, explanations and simulations so a teacher can open the exact item in class.
 - Where relevant, group Learn / Revise / Challenge together and identify the current route in text and programmatically. Many resources may have Revise first. Available routes lead directly to their real learning content. During phased adoption, Learn and Challenge may also appear when their content is not yet available: mark those routes as in development and open a clear, course- and topic-specific **Site in development** state, not a dead link or a claim that the route is ready. Offer a clear return to the available Revise content or topic. Keep existing Learn and Challenge content and direct task and simulation links available.
@@ -65,7 +67,7 @@ Feedback explains relevant science and what to do next, with an opportunity to r
 
 For a checked correct answer, reuse the [shared learning-feedback component](../public/assets/learning-feedback.js) for varied, warm praise such as “Spot on!”, “Nailed it!”, “Lovely stuff!”, “That’s the one!” or “Nicely done!”, followed by the question-specific scientific explanation. Use the same encouraging tone after support or a retry; retain support and attempt history internally without qualifications such as “Correct with support” or “Correct after another try”. Opening Help, viewing an answer or reviewing prose does not itself mean that a response was checked and correct. Avoid sarcasm at the learner's expense, backhanded praise and claims of mastery from one answer.
 
-In Revise, follow a checked correct answer with brief praise, useful scientific feedback and a prominent **Continue** action. Keep the existing quiet Reteach access available, but do not add duplicate teaching prompts to the success feedback. After Help, or when a response suggests a relevant explanation would help, offer Reteach without removing access to other routes. Keep fuller teaching appropriate to Learn; Revise should move forward after success.
+Across Learn, Revise and Challenge, follow a checked correct answer with brief praise, useful scientific feedback and a prominent **Continue** action. Keep the existing quiet Reteach access available, but do not add duplicate teaching prompts to the success feedback. After Help, or when a response suggests a relevant explanation would help, offer Reteach without removing access to other routes. Keep fuller teaching appropriate to Learn; the learner should be able to move forward after success.
 
 Any accompanying star, fire, sparkle or rainbow is decorative, not a grade, streak or support badge. Keep any animation brief, local, non-blocking and limited to the new success; respect reduced motion and make the outcome understandable in text. Restore feedback without replaying the celebration when returning to a saved answer or navigating Back.
 
@@ -100,6 +102,7 @@ Desktop
 Course / Topic                                      Topic overview
 Activity title — short purpose
 [Learn: current]  [Revise]  [Challenge]              (mark a route in development)
+Open simulation →                                    (separate, where available)
 Independent Practice: assignment title →             (separate, when relevant)
 
 Main reading column                       Visual or data, adjacent to task
@@ -114,6 +117,7 @@ Mobile reading order
 Course / Topic · Topic overview
 Activity title — short purpose
 [Learn: current] [Revise] [Challenge]   (mark a route in development)
+Open simulation →                        (where available; separate)
 Independent Practice: assignment title → (when relevant; separate)
 Current teaching or question
 Visual or data and its text equivalent
@@ -160,7 +164,7 @@ Two existing resources are **design checks**, not verified implementations of th
 | Phased adoption is clear | Unavailable Learn or Challenge routes open an honest development state | A student can return to available Revise; the optional support message is directed to adults. Reteach still opens usable teaching and returns to the student's response. |
 | Retrieval supports revision | Answer is initially concealed; reveal is controlled | Revise allows an attempt before reveal, and Help can be opened after its timing without a forced incorrect attempt. |
 | Feedback enables action | Specific feedback, retry and targeted teaching are offered where useful | An incorrect checked response gets an actionable science-based next step and can be revised. |
-| Successful revision moves forward | Brief checked-success feedback leads to a prominent Continue, with one quiet Reteach access | A correct Revise answer gets praise and scientific explanation without a duplicate teaching prompt; Reteach remains available before and after the attempt, after Help and when an explanation would help. |
+| Checked success moves forward | Brief checked-success feedback leads to a prominent Continue, with one quiet Reteach access | A correct checked answer in any route gets praise and scientific explanation without a duplicate teaching prompt; Reteach remains available before and after the attempt, after Help and when an explanation would help. |
 | Encouragement is consistent and truthful | Correct checked answers use shared praise and task-specific science without support qualifiers | Correct answers after a retry or Help get encouraging feedback; Help and prose self-review alone do not claim a correct checked answer. Returning to feedback does not replay its animation. |
 | Checking is honest | Checked responses and self-review use different controls | An open written answer is compared with criteria or a model without a claim of automatic marking. |
 | Context survives navigation | Task links retain context and responses | Opening targeted teaching and returning restores the same task, response and relevant route/context; storage failure is communicated. |
@@ -172,7 +176,7 @@ Two existing resources are **design checks**, not verified implementations of th
 
 - Is the purpose clear and is the thinking, application and progression appropriate for the course and task?
 - Are routes, level of support and classroom/independent use distinct? Do available routes lead to content and any unavailable Learn or Challenge routes clearly open the development state with a way back? Does Reteach still provide usable teaching?
-- Are control labels, checking, self-review, feedback and completion claims accurate? Is correct-answer praise encouraging without support qualifiers or replayed animation? Does successful Revise make Continue prominent while retaining one quiet Reteach action? Can a student return from teaching with their response?
+- Are control labels, checking, self-review, feedback and completion claims accurate? Is correct-answer praise encouraging without support qualifiers or replayed animation? Does a checked correct answer make Continue prominent while retaining one quiet Reteach action? Can a student return from teaching with their response?
 - Are diagrams scientifically precise, useful, readable and accessible? Are questions and models reviewed for the intended course and exam board?
 - Are useful direct links and the no-account, no-personal-data approach preserved? Are save and progress descriptions truthful?
 - Have desktop, mobile, keyboard and relevant assistive technology been checked alongside the applicable course plan and existing conventions?
@@ -188,4 +192,4 @@ Some current resources need later changes to meet this standard. The [Human Biol
 3. Apply it to **RP7**, including the specialised simulation controls and current-session behaviour.
 4. Adopt in phases, prioritising A-level, Human Biology and GCSE while ensuring KS3 remains supported. Link available routes to content; clearly identify any Learn or Challenge route that is still in development.
 
-After this standard is merged, content authors can prepare and review scientific explanations, diagrams, questions and prepared feedback to the specification independently. Integration relying on new shared components waits for the pilot implementation to merge. Coordinate shared CSS, navigation, feedback, vocabulary, practical scripts and osmosis files with the pilot owner. The pilot must check scientific accuracy and pedagogical sequence, desktop/mobile and keyboard use, direct links, feedback and reveals, return-to-task behaviour, and truthful save and progress descriptions. Practical catch-up must not be presented as proof of hands-on competence.
+After this standard is merged, content authors can prepare and review scientific explanations, diagrams, questions and prepared feedback to the specification independently. Integration relying on new shared components waits for the pilot implementation to merge. Coordinate shared CSS, navigation, feedback, vocabulary, practical scripts and osmosis files with the pilot owner. The pilot must check scientific accuracy and pedagogical sequence, desktop/mobile and keyboard use, direct links, feedback and reveals, return-to-task behaviour, and truthful save and progress descriptions. Practical teaching must not be presented as proof of hands-on competence. Course-wide reset work is separate from this rollout.
