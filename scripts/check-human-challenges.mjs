@@ -225,26 +225,11 @@ assert.equal(stageSequence[0],0,"Area practice must begin with an accessible war
 assert(stageSequence.every((stage,i)=>i===0||stage>=stageSequence[i-1]),"Area practice must progress from recall to application");
 assert(main.innerHTML.includes("<svg"),"Expected in-app SVG icons");
 assert(typeof mainEvents.click==="function","Practice input handler missing");
-function unlockHintClock(){
- const saved=JSON.parse(data.get("narajos-human-challenge-v2-session"));
- saved.hintReadyAt=0;data.set("narajos-human-challenge-v2-session",JSON.stringify(saved));
- app.pause();app.route(saved.route,html=>{main.innerHTML=html;});
-}
-unlockHintClock();
+assert(main.innerHTML.includes('data-k-action="hint"'),"Hint should be available immediately");
+assert(!main.innerHTML.includes('data-k-action="skip"'),"An immediate answer reveal must not be offered");
 mainEvents.click({target:{closest(selector){return selector==="[data-k-action]"?{dataset:{kAction:"hint"}}:null;}}});
-assert(main.innerHTML.includes("Hint 1"),"A learner-controlled hint should appear");
+assert(main.innerHTML.includes('data-hint-content'),"A learner-controlled hint should appear");
 assert(JSON.parse(data.get("narajos-human-challenge-v2-session")).hintsUsed[record.queue[0]]===1,"Hint use should be recorded on the local session");
-mainEvents.click({target:{closest(selector){return selector==="[data-k-action]"?{dataset:{kAction:"skip"}}:null;}}});
-assert(main.innerHTML.includes("Expected answer"),"Answer reveal failed");
-assert(/class="k-feedback pending">[\s\S]*?Explanation<\/h2>/.test(main.innerHTML),"Unknown answers should show a neutral explanation");
-const afterSkip=JSON.parse(data.get("narajos-human-challenge-v2-session"));
-for(const id of Object.keys(afterSkip.quickCheckIds)){const next=db.questions.find(q=>q.id===id),missed=db.questions.find(q=>q.id===record.queue[0]);assert.equal(next.family,missed.family,"A warm-up follow-up must test the same idea");assert.equal(next.level,"warmup","A missed warm-up must not trigger a harder follow-up");}
-assert(afterSkip.queue.includes(record.queue[0]),"Missed warm-up should be returned to later");
-assert.equal(main.innerHTML.includes("Try a quick check"),Object.keys(afterSkip.quickCheckIds).length>0,"Quick-check promise must match an actual related item");
-assert(window.KeystoneHumanChallenge.stats("f170").weak>=1,"Not sure should record an area for re-practice");
-mainEvents.click({target:{closest(selector){return selector==="[data-k-action]"?{dataset:{kAction:"next"}}:null;}}});
-record=JSON.parse(data.get("narajos-human-challenge-v2-session"));
-assert(record.index>=1,"Question did not advance");
 assert.equal(window.KeystoneHumanChallenge.questionCount,597);
 // Verify the entire deterministic answer flow, not merely presence of new item types.
 function forcedQuestion(id){
@@ -317,7 +302,8 @@ inheritedSave.objectiveFirst={[proved]:"independent",[inherited.id]:"independent
 delete inheritedSave.evidenceVersion;inheritedSave.correctFirst=2;
 data.set("narajos-human-challenge-v2-session",JSON.stringify(inheritedSave));
 app.pause();app.route(inheritedSave.route,h=>main.innerHTML=h);
-clickAction("skip");
+main.querySelectorAll=()=>[{value:"0"}];
+clickAction("check");
 inheritedSave=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.equal(inheritedSave.correctFirst,1);assert.equal(inheritedSave.objectiveFirst[proved],"independent");
 assert.equal(inheritedSave.earlierPractice.first[inherited.id],true);
@@ -336,7 +322,7 @@ assert.match(main.innerHTML,/<li>Fertilisation<\/li><li>Cleavage.*<\/li><li>Blas
 assert.equal(JSON.parse(data.get("narajos-human-challenge-v2-session")).lastResult,true);
 const warm=forcedQuestion("warm-f170-cells");
 main.querySelector=()=>null;main.querySelectorAll=()=>[{value:String(warm.correct)}];
-unlockHintClock();clickAction("hint");assert(main.innerHTML.includes("Hint 1"),"Warm-up should offer a hint");
+clickAction("hint");assert(main.innerHTML.includes("data-hint-content"),"Warm-up should offer a hint");
 clickAction("check");
 const guided=JSON.parse(data.get("narajos-human-challenge-v2-progress"))[warm.id];
 assert.equal(guided.guided,1,"Guided success must be recorded as guided");
@@ -346,8 +332,8 @@ assert.equal(state.correctFirst,0,"Hints must not inflate independent first-atte
 assert.equal(Object.keys(state.quickCheckIds).length,1,"A guided answer should now have an independent same-family alternative");
 assert.equal(db.questions.find(q=>q.id===Object.keys(state.quickCheckIds)[0]).family,warm.family);
 // For a related core concept, a quick check can follow immediately.
-forcedQuestion("cell-ser");main.querySelector=()=>null;main.querySelectorAll=()=>[];
-clickAction("skip");
+const cellSer=forcedQuestion("cell-ser");main.querySelector=()=>null;main.querySelectorAll=()=>[{value:String((cellSer.correct+1)%cellSer.options.length)}];
+clickAction("check");
 const linked=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.equal(db.questions.find(q=>q.id===Object.keys(linked.quickCheckIds)[0]).family,"cell-ser","Prefer the same objective over a different organelle in the same subtopic");
 forcedQuestion("cell-magnification");
@@ -355,19 +341,6 @@ main.querySelector=selector=>selector===".k-error"?{textContent:""}:selector==="
 main.querySelectorAll=()=>[];
 clickAction("check");
 assert.equal(JSON.parse(data.get("narajos-human-challenge-v2-session")).phase,"ask","Malformed numeric input must not be credited");
-
-// Timed hints are not available immediately and require another wait after a rung.
-const delayed=forcedQuestion("warm-f171-heart");
-const initialTimer=JSON.parse(data.get("narajos-human-challenge-v2-session"));
-assert(initialTimer.hintReadyAt>Date.now(),"Hint should initially have a ten-second delay");
-clickAction("hint");
-assert.equal(Object.keys(JSON.parse(data.get("narajos-human-challenge-v2-session")).hintsUsed).length,0,"Premature hint tap must do nothing");
-unlockHintClock();clickAction("hint");
-let afterHint=JSON.parse(data.get("narajos-human-challenge-v2-session"));
-assert.equal(afterHint.hintsUsed[delayed.id],1,"Timed hint should reveal one rung");
-assert(afterHint.hintReadyAt>Date.now(),"More help should have another ten-second delay");
-clickAction("hint");
-assert.equal(JSON.parse(data.get("narajos-human-challenge-v2-session")).hintsUsed[delayed.id],1,"One tap must not reveal two rungs");
 
 // Simulate physical pointer taps, separately from keyboard selections.
 const physical=forcedQuestion("warm-f170-cells");
@@ -417,33 +390,28 @@ app.pause();app.route(sorting.route,h=>main.innerHTML=h);
 assert(main.innerHTML.includes("Review this row"),"Correction should restore the submitted work");
 wrongRow=false;
 clickAction("check");
-assert.match(main.innerHTML,/data-learning-feedback="corrected" data-feedback-animate/);
+assert.match(main.innerHTML,/data-learning-feedback="correct" data-feedback-animate/);
 const afterCorrection=main.innerHTML;
 clickAction("check");
 assert.equal(main.innerHTML,afterCorrection,"Repeated submission must not redraw correction feedback");
 app.pause();app.route(sorting.route,h=>main.innerHTML=h);
-assert.match(main.innerHTML,/data-learning-feedback="corrected"/);
+assert.match(main.innerHTML,/data-learning-feedback="correct"/);
 assert.doesNotMatch(main.innerHTML,/data-feedback-animate/,"Restoring feedback must not replay the celebration");
 sorting=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.equal(sorting.outcomes[0],"corrected");
 assert.equal(sorting.objectiveFirst[sort.id],"incorrect");
 clickAction("next");
 assert.equal(JSON.parse(data.get("narajos-human-challenge-v2-completed")).outcomes[0],"corrected","Retry evidence must remain saved on completion");
-for(const [firstAction,firstOutcome] of [["check","incorrect"],["skip","revealed"]]){
+// A checked error remains recorded when a later attempt is correct.
+{
  const q=forcedQuestion("warm-f170-physiology");
- const currentState=()=>JSON.parse(data.get("narajos-human-challenge-v2-session"));
  main.querySelectorAll=()=>[{value:String((q.correct+1)%q.options.length)}];
- clickAction(firstAction);
- assert.equal(currentState().outcomes[0],firstOutcome);
- clickAction("next");
- while(currentState().queue[currentState().index]!==q.id){clickAction("skip");clickAction("next");}
+ clickAction("check");
+ assert.equal(JSON.parse(data.get("narajos-human-challenge-v2-session")).outcomes[0],"incorrect");
+ clickAction("retry");
  main.querySelectorAll=()=>[{value:String(q.correct)}];
  clickAction("check");
- if(firstOutcome==="incorrect")assert.match(main.innerHTML,/data-learning-feedback="corrected" data-feedback-animate/);
- else{
-  assert.match(main.innerHTML,/Correct on this attempt/);
-  assert.doesNotMatch(main.innerHTML,/data-feedback-animate/);
- }
+ assert.match(main.innerHTML,/data-learning-feedback="correct" data-feedback-animate/);
 }
 // Each new schematic must support feedback, without disclosing an answer in alt text.
 for(const id of ["f172-diagram-alleles","f173-diagram-blood","f174-diagram-glucose","f175-diagram-oviduct","f176-diagram-brain","f177-diagram-randomise"]){
@@ -451,7 +419,7 @@ for(const id of ["f172-diagram-alleles","f173-diagram-blood","f174-diagram-gluco
  assert(main.innerHTML.includes("<svg")&&!main.innerHTML.includes("Look again:"),"Diagram should appear without worked caption on the question");
  main.querySelectorAll=()=>[{value:String(question.correct)}];
  main.querySelector=()=>null;
- clickAction("skip");
+ clickAction("check");
  assert(main.innerHTML.includes("Look again:"),"Feedback should include an annotated diagram");
 }
 const html=read("human-biology/index.html");
@@ -486,40 +454,35 @@ for(const unit of ["f170","f171"]){
   assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,s.queue,"Resume rotated an unfinished set");
  }
 }
-// Deterministic clock checks: no countdown/fill, genuine inactivity reset,
-// learner-controlled conceptual hints and keyboard access to a visible hint.
+// Hint is immediate; Help appears ten seconds after it, regardless of activity.
 let fakeNow=Date.now(),nextTimer=1;const timers=new Map();
 class ClockDate extends Date {static now(){return fakeNow;}}
 c.Date=ClockDate;c.setTimeout=(fn,delay=0)=>{const id=nextTimer++;timers.set(id,{fn,at:fakeNow+delay});return id;};c.clearTimeout=id=>timers.delete(id);
 function tick(ms){fakeNow+=ms;for(const [id,t] of [...timers])if(t.at<=fakeNow){timers.delete(id);t.fn();}}
-const hintButton={hidden:false,disabled:false,textContent:"",setAttribute(){}};
-main.querySelector=sel=>sel==='[data-k-action="hint"]'?hintButton:null;
+const helpButton={hidden:false,disabled:false,textContent:"",setAttribute(){}};
+main.querySelector=sel=>sel==='[data-k-action="help"]'?helpButton:null;
 main.querySelectorAll=()=>[];
 forcedQuestion("cell-ser");
-assert(hintButton.hidden,"Hint must initially be invisible");
-assert(!main.innerHTML.includes("hint-wait")&&!main.innerHTML.includes("--hint-progress"),"Countdown/fill styling returned");
-tick(9999);assert(hintButton.hidden);
-mainEvents.input({target:{matches:selector=>selector.includes("#k-written"),value:"starting an answer"}});
-tick(20);assert(hintButton.hidden,"Activity must reset the ten-second inactivity period");
-tick(10000);assert(!hintButton.hidden,"Hint must appear after inactivity");
-assert.equal(hintButton.textContent,"Hint");
-mainEvents.keydown({key:"Enter",target:{closest:()=>({})}});
-assert(!hintButton.hidden,"Keyboard activation must not hide the hint before its click");
+assert(main.innerHTML.includes('data-k-action="hint"'));
+assert(!main.innerHTML.includes('data-k-action="skip"'));
 clickAction("hint");
-assert(main.innerHTML.includes("A new cell membrane needs material"),"First hint must use the authored prompt");
-assert(hintButton.hidden,"More help must wait for another inactive interval");
-tick(10010);clickAction("hint");
-assert(main.innerHTML.includes("Separate the production of membrane lipids"),"Second hint must teach the prerequisite principle");
-// Exercise the learner-visible progression hints before submitting an answer.
+assert(main.innerHTML.includes(db.questions.find(q=>q.id==="cell-ser").hintCue || db.questions.find(q=>q.id==="cell-ser").hints[0]),"Hint uses authored biological guidance");
+assert(helpButton.hidden,"Help is initially hidden after Hint");
+clickAction("help");
+assert(!main.innerHTML.includes('data-help-content'),"Help cannot open before ten seconds");
+tick(9999);assert(helpButton.hidden);
+mainEvents.input({target:{matches:()=>false}});
+tick(6);assert(!helpButton.hidden,"Answer activity must not postpone Help");
+clickAction("help");
+assert(main.innerHTML.includes('data-help-content')&&main.innerHTML.includes("Answer and explanation"));
+assert(!main.innerHTML.includes("hint-wait")&&!main.innerHTML.includes("--hint-progress"),"No visible countdown");
 for(const id of ["p-cell-membrane-transport-challenge","p-health-screening-foundation","p-f171-monitoring-repeats-diagnostic",...["f172","f173","f174","f175","f176","f177"].map(unit=>db.questions.find(q=>q.unit===unit&&q.hintCue).id)]){
  const question=forcedQuestion(id);
- tick(10010);clickAction("hint");
- assert(main.innerHTML.includes("Hint 1")&&!main.innerHTML.includes("Hint 2"),id);
- tick(10010);clickAction("hint");
- assert(main.innerHTML.includes("Hint 2")&&!main.innerHTML.includes("Expected answer"),id);
+ clickAction("hint");
+ assert(main.innerHTML.includes('data-hint-content'),id);
  assert(question.hintCue&&!question.explain.includes(question.hintCue)&&!question.model.includes(question.hintCue),id);
 }
-console.log("Human Biology checks passed: 597 questions, 92 rotating families, same-idea follow-ups, exact resume and quiet inactivity-based conceptual hints.");
+console.log("Human Biology checks passed: question banks, direct routes, feedback, immediate hints and delayed Help.");
 
 
 // Point practice must preserve one biological idea while support is withdrawn.

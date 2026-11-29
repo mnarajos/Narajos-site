@@ -684,6 +684,7 @@ var additions=[
   },
   {
     "id": "health-missing-status",
+    "hintCue": "An unknown reading is not a measured value. How many measurements actually contribute to the mean?",
     "section": "5.1.2",
     "area": 5,
     "type": "single",
@@ -734,6 +735,7 @@ var additions=[
 additions.push(...[
   {
     "id": "visual-f170-airway-goblet",
+    "hintCue": "The layer traps inhaled particles. Which specialised airway cell secretes it?",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -755,6 +757,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-airway-alveolus",
+    "hintCue": "Think about how the thickness of a barrier affects the distance oxygen must diffuse.",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -775,6 +778,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-airway-block",
+    "hintCue": "Think about what traps particles first, and what beating cilia normally move toward the throat.",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -793,6 +797,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-airway-cause",
+    "hintCue": "Separate the trapping of particles in mucus from the movement of that mucus by cilia.",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -811,6 +816,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-volume-pressure",
+    "hintCue": "Consider how an increase in chest volume affects lung pressure relative to atmospheric pressure.",
     "unit": "f170",
     "area": 2,
     "section": "2.2.2",
@@ -832,6 +838,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-quiet-expiration",
+    "hintCue": "Start with muscle relaxation, then consider how volume changes pressure and the direction of airflow.",
     "unit": "f170",
     "area": 2,
     "section": "2.2.2",
@@ -851,6 +858,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-minute-ventilation",
+    "hintCue": "Combine the volume per breath with the number of breaths per minute; check that breaths cancel from the units.",
     "unit": "f170",
     "area": 2,
     "section": "2.2.2",
@@ -867,6 +875,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-volume-effort",
+    "hintCue": "Trace the consequences of a smaller movement through chest volume, pressure difference and airflow.",
     "unit": "f170",
     "area": 2,
     "section": "2.2.2",
@@ -884,6 +893,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cuff-systolic",
+    "hintCue": "Systolic pressure is associated with ventricular contraction; compare it with pressure during relaxation.",
     "unit": "f171",
     "area": 4,
     "section": "4.1",
@@ -905,6 +915,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cuff-supported",
+    "hintCue": "Think about keeping the conditions of both measurements consistent, including posture and arm position.",
     "unit": "f171",
     "area": 4,
     "section": "4.1",
@@ -925,6 +936,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-pressure-range",
+    "hintCue": "The range describes the spread between the highest and lowest readings, not their average.",
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
@@ -941,6 +953,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cuff-odd",
+    "hintCue": "Consider how movement could affect measurement and how a repeat under comparable conditions might clarify the result.",
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
@@ -958,6 +971,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cast-mechanism",
+    "hintCue": "Distinguish the mechanical role of the cast from the work living cells do during bone repair.",
     "unit": "f171",
     "area": 2,
     "section": "2.1",
@@ -979,6 +993,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cast-followup",
+    "hintCue": "Consider whether the fracture can maintain its alignment during healing without extra support.",
     "unit": "f171",
     "area": 2,
     "section": "2.1",
@@ -999,6 +1014,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-antibody-region",
+    "hintCue": "Consider the fit between the antigen-binding surface and the specific region of the antigen.",
     "unit": "f171",
     "area": 3,
     "section": "3.1",
@@ -1020,6 +1036,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-antibody-change",
+    "hintCue": "Compare the changed antigen surface with the antibody binding site and consider the effect on their interaction.",
     "unit": "f171",
     "area": 3,
     "section": "3.1",
@@ -1038,6 +1055,7 @@ additions.push(...[
   },
   {
     "id": "case-visual-rested-pressure",
+    "hintCue": "Compare the variation within each set with the difference between the resting and post-walk conditions.",
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
@@ -1077,6 +1095,7 @@ additions.push(...[
   },
   {
     "id": "case-visual-cast-comparison",
+    "hintCue": "Compare proportions rather than raw totals, then consider whether the groups were equally stable before treatment.",
     "unit": "f171",
     "area": 5,
     "section": "5.2",
