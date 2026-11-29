@@ -310,7 +310,12 @@ export function mountJourney(host, model, lesson) {
       const transfer = appendTransfer(next, id, state, write, () => id === "quadrat-evidence"
         ? steps.at(-1).reference?.render() : model.querySelector("figure")?.cloneNode(true));
       if (transfer) next.append(element("p", "You can also review your checks or move on to revision."));
-      if (code) next.append(link("Revise " + code, "/gcse/#topic-" + code.toLowerCase(), transfer ? "school-secondary" : "school-primary"));
+      if (lesson.completion) {
+        const destination = lesson.completion;
+        next.append(destination.action
+          ? button(destination.label, destination.action, "school-primary")
+          : link(destination.label, destination.href, "school-primary"));
+      } else if (code) next.append(link("Revise " + code, "/gcse/#topic-" + code.toLowerCase(), transfer ? "school-secondary" : "school-primary"));
       if (id === "enzymes") next.append(link("Try a guided enzyme investigation",
         "/teaching/enzyme-investigations/gcse/", "school-secondary"));
       if (practice) next.append(button("Try it yourself", () => {

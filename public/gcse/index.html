@@ -371,6 +371,7 @@ dialog.gcse-learn-dialog{width:min(100%,70rem);max-width:100%;height:min(94dvh,6
 dialog.gcse-learn-dialog::backdrop{background:rgba(0,0,0,.6)}
 .gcse-learn-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .75rem;background:var(--card);border-bottom:1px solid var(--line)}
 .gcse-learn-head h2{font-size:1rem;margin:0}.gcse-learn-dialog[open]{display:flex;flex-direction:column}.gcse-learn-dialog iframe{display:block;flex:1;min-height:0;width:100%;border:0;background:var(--bg)}
+.gcse-learn-warning{padding:.6rem .75rem;background:var(--card);border-bottom:1px solid var(--line)}.gcse-learn-warning p{margin:0 0 .5rem}.gcse-learn-warning .btn{margin:.15rem .4rem .15rem 0}
 .b1-routes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0 0}.b1-routes a{position:relative;z-index:2}
 .res-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1rem;background:var(--card);border-bottom:1px solid var(--line);z-index:1}.res-head h2{margin:0;font-size:1.15rem}
 dialog.resdlg>table,dialog.resdlg>p,dialog.resdlg>.pt-wrap,dialog.resdlg>#pt-zoom{margin:.7rem 1rem}
@@ -6160,9 +6161,10 @@ function mountStudyFinder(){
 /* Reviewed B1 teaching pairs. Existing direct question and Year 9 URLs stay valid. */
 var B1_LEARN={cells:{id:"cell-structures",title:"Cell structures"},mitosis:{id:"mitosis",title:"Mitosis"},osmosis:{id:"osmosis",title:"Osmosis"},active:{id:"active-transport",title:"Active transport"}};
 function b1LearnHref(pair){return '/science-catch-up/lesson/?topic='+pair.id+'&from=gcse';}
-var learnReturnFocus=null,learnPushed=false,learnClosingPop=false,lastLearn=null;
+var learnReturnFocus=null,learnPushed=false,learnClosingPop=false,lastLearn=null,learnObserver=null;
 function closeB1Learn(fromHistory){
  var d=$("#gcse-learn-dialog");if(!d||!d.open)return;
+ if(learnObserver){learnObserver.disconnect();learnObserver=null;}
  d.close();d.remove();
  if(!fromHistory&&learnPushed&&history.state&&history.state.gcseLearn){learnClosingPop=true;history.back();}
  learnPushed=false;if(learnReturnFocus&&learnReturnFocus.isConnected)learnReturnFocus.focus({preventScroll:true});learnReturnFocus=null;
@@ -6173,7 +6175,33 @@ function openB1Learn(pair,trigger,fromHistory){
  $("#fb [data-feedback-animate]")?.removeAttribute("data-feedback-animate");
  learnReturnFocus=trigger;lastLearn={pair:pair,trigger:trigger,cur:L&&L.cur};
  var d=document.createElement("dialog");d.id="gcse-learn-dialog";d.className="gcse-learn-dialog";d.setAttribute("aria-labelledby","gcse-learn-title");
- d.innerHTML='<div class="gcse-learn-head"><h2 id="gcse-learn-title">Learn: '+esc(pair.title)+'</h2><button type="button" class="btn" id="close-gcse-learn" aria-label="Close Learn and return to question">Close Learn</button></div><iframe title="Learn: '+esc(pair.title)+'" src="'+b1LearnHref(pair)+'&amp;returnToQuestion=1"></iframe>';
+ d.innerHTML='<div class="gcse-learn-head"><h2 id="gcse-learn-title">Learn: '+esc(pair.title)+'</h2><button type="button" class="btn" id="close-gcse-learn">Return to question</button></div><div class="gcse-learn-warning" id="gcse-learn-warning" role="group" aria-label="Leave question" hidden><p>Opening GCSE here will leave the question. Your current response and feedback will not be saved.</p><button type="button" class="btn" id="gcse-learn-stay">Stay in Learn</button><button type="button" class="btn" id="gcse-learn-leave">Leave question and open GCSE</button></div><iframe title="Learn: '+esc(pair.title)+'" src="'+b1LearnHref(pair)+'&amp;returnToQuestion=1"></iframe>';
+ var frame=$("iframe",d);
+ frame.addEventListener("load",function(){
+  if(learnObserver){learnObserver.disconnect();learnObserver=null;}
+  $("#gcse-learn-warning",d).hidden=true;
+  try{
+   var doc=frame.contentDocument;if(!doc||frame.contentWindow.location.origin!==location.origin)return;
+   function title(){var h=doc.querySelector("h1"),name=h&&h.textContent.trim();if(name){$("#gcse-learn-title",d).textContent="Learn: "+name;frame.title="Learn: "+name;}}
+   title();learnObserver=new MutationObserver(title);learnObserver.observe(doc.body,{subtree:true,childList:true,characterData:true});
+   doc.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+    var u;try{u=new URL(a.href,doc.location.href);}catch(_){return;}
+    if(u.origin!==location.origin)return;
+    // Keep prerequisite teaching in the same history entry, so Return and
+    // browser Back both return to the suspended question after following it.
+    if(/^\/(?:science-catch-up|ks3)\/lesson\//.test(u.pathname)&&(u.pathname!==doc.location.pathname||u.search!==doc.location.search)){
+     e.preventDefault();e.stopImmediatePropagation();frame.contentWindow.location.replace(u.href);return;
+    }
+    if(!/^\/gcse(?:\/|$)/.test(u.pathname))return;
+    e.preventDefault();e.stopImmediatePropagation();var warning=$("#gcse-learn-warning",d);warning.hidden=false;
+    $("#gcse-learn-stay",d).onclick=function(){warning.hidden=true;frame.focus();};
+    $("#gcse-learn-leave",d).onclick=function(){if(learnObserver){learnObserver.disconnect();learnObserver=null;}siteLeaveAllowed=true;d.close();d.remove();learnPushed=false;location.assign(u.href);};
+    $("#gcse-learn-stay",d).focus();
+   },true);
+  }catch(_){} // A cross-origin page cannot be inspected; the outer Return remains available.
+ });
  document.body.appendChild(d);$("#close-gcse-learn",d).onclick=function(){closeB1Learn(false);};
  d.addEventListener("cancel",function(e){e.preventDefault();closeB1Learn(false);});
  if(fromHistory)learnPushed=true;else try{history.pushState({gcseLearn:1},"",location.href);learnPushed=true;}catch(e){learnPushed=false;}

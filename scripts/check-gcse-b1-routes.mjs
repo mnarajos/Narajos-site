@@ -66,9 +66,10 @@ try {
     const dialog=page.locator('#gcse-learn-dialog');
     await dialog.waitFor({state:'visible'});
     const frame=page.frameLocator('#gcse-learn-dialog iframe');
-    await frame.getByRole('button',{name:'Return to question',exact:true}).waitFor();
+    await page.getByRole('button',{name:'Return to question',exact:true}).waitFor();
+    await frame.getByRole('heading',{name:pair.learnTitle,exact:true}).waitFor();
     assert.match(await frame.locator('h1').innerText(),new RegExp(pair.learnTitle,'i'));
-    await frame.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+    await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
     await dialog.waitFor({state:'hidden'});
     assert.equal(await page.locator('#qf legend').innerText(),question,`${pair.id}: returns to the same question`);
   }
@@ -88,7 +89,7 @@ try {
     await page.getByRole('button',{name:'Learn: Cell structures'}).press('Enter');
     const dialog=page.locator('#gcse-learn-dialog');
     await dialog.waitFor({state:'visible'});
-    await page.frameLocator('#gcse-learn-dialog iframe').getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+    await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
     await dialog.waitFor({state:'hidden'});
     assert.equal(await page.locator('#qf legend').innerText(),prompt,'Return preserves exact question');
     assert(await page.locator(`input[name=a][value="${selected}"]`).isChecked(),'Return preserves response');
@@ -98,7 +99,7 @@ try {
   await openAndReturn();
   assert(await page.locator('#fb').isHidden(),'Unchecked response stays unchecked');
   await page.getByRole('button',{name:'Learn: Cell structures'}).press('Enter');
-  await page.frameLocator('#gcse-learn-dialog iframe').getByRole('button',{name:'Return to question',exact:true}).waitFor();
+  await page.getByRole('button',{name:'Return to question',exact:true}).waitFor();
   await page.goBack();
   await page.locator('#gcse-learn-dialog').waitFor({state:'hidden'});
   assert(await page.locator(`input[name=a][value="${selected}"]`).isChecked(),'Browser Back from teaching preserves the draft');
@@ -109,6 +110,83 @@ try {
   assert(await page.locator('#fb').isVisible(),'Checked feedback stays visible');
   assert.equal(await page.locator('#fb').innerText(),feedback,'Checked feedback is unchanged');
   assert.equal(await page.locator('#fb [data-feedback-animate]').count(),0,'Praise does not replay');
+  // Complete the Cell structures lesson through its real guided checks on
+  // direct entry and from a suspended question. Broader pairs are checked below.
+  const cellAnswers=['Ribosomes','Mitochondria','Its job is absorption, and it usually grows out of the light.','A'];
+  async function completeCellLesson(surface) {
+    for (let i=0;i<cellAnswers.length;i++) {
+      await surface.locator('.school-current-stage').getByRole('button',{name:'Check',exact:true}).press('Enter');
+      const dialog=surface.locator('dialog.school-check');
+      await dialog.locator(`input[name="answer"][value=${JSON.stringify(cellAnswers[i])}]`).check();
+      await dialog.getByRole('button',{name:'Check answer',exact:true}).press('Enter');
+      await dialog.getByRole('button',{name:i===cellAnswers.length-1?'Finish guided checks':'Continue',exact:true}).press('Enter');
+    }
+    await surface.locator('.school-completion').waitFor();
+  }
+  await page.evaluate(() => localStorage.removeItem('narajos.catchup.v1.9.cell-structures'));
+  await page.goto(base+'/science-catch-up/lesson/?topic=cell-structures&from=gcse');
+  await completeCellLesson(page);
+  assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Animal and plant cells'}).getAttribute('href'),'/gcse/#lesson-b1-cells','Real completed Learn opens matching Revise');
+  await page.evaluate(() => localStorage.removeItem('narajos.catchup.v1.9.cell-structures'));
+  await page.goto(base+'/gcse/#lesson-b1-cells');
+  const actualCellPrompt=await page.locator('#qf legend').innerText();
+  await page.getByRole('button',{name:'Learn: Cell structures'}).press('Enter');
+  const realCellFrame=page.frameLocator('#gcse-learn-dialog iframe');
+  await completeCellLesson(realCellFrame);
+  await realCellFrame.locator('.school-completion').getByRole('button',{name:'Return to question'}).press('Enter');
+  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+  assert.equal(await page.locator('#qf legend').innerText(),actualCellPrompt,'Real completed embedded Learn returns to original question');
+  // A completed Learn lesson leads to its matching set on direct entry, or
+  // returns to the live question when it was opened from Revise.
+  for (const pair of pairs) {
+    await page.evaluate(learn => localStorage.setItem('narajos.catchup.v1.9.'+learn, JSON.stringify({step:3,done:true})), pair.learn);
+    await page.goto(base+`/science-catch-up/lesson/?topic=${pair.learn}`);
+    const completion=page.locator('.school-completion');
+    await completion.waitFor();
+    assert.equal(await page.locator('.school-breadcrumb').getAttribute('href'),'/science-catch-up/?year=9',`${pair.id}: completed Year 9 breadcrumb remains`);
+    assert.equal(await completion.getByRole('link',{name:`Revise: ${pair.title}`}).getAttribute('href'),`/gcse/#lesson-b1-${pair.id}`,`${pair.id}: completion leads to matching Revise`);
+    await page.goto(base+`/science-catch-up/lesson/?topic=${pair.learn}&from=gcse`);
+    await page.locator('.school-completion').waitFor();
+    assert.equal(await page.locator('.school-completion').getByRole('link',{name:`Revise: ${pair.title}`}).getAttribute('href'),`/gcse/#lesson-b1-${pair.id}`,`${pair.id}: direct GCSE Learn completion leads to matching Revise`);
+    await page.goto(base+`/gcse/#lesson-b1-${pair.id}`);
+    const promptBefore=await page.locator('#qf legend').innerText();
+    await page.getByRole('button',{name:`Learn: ${pair.learnTitle}`}).press('Enter');
+    const completedFrame=page.frameLocator('#gcse-learn-dialog iframe');
+    const done=completedFrame.locator('.school-completion');
+    await done.waitFor();
+    assert.equal(await done.locator('a[href^="/gcse/"]').count(),0,`${pair.id}: embedded completion does not open nested GCSE`);
+    await done.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+    await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+    assert.equal(await page.locator('#qf legend').innerText(),promptBefore,`${pair.id}: completion returns to live question`);
+  }
+  // An earlier idea can be explored within Learn while the original checked
+  // Active transport response remains available in the outer question.
+  await page.evaluate(() => localStorage.removeItem('narajos.catchup.v1.9.active-transport'));
+  await page.goto(base+'/gcse/#lesson-b1-active');
+  const activeInput=page.locator('input[name=a]').first();
+  await activeInput.press('Space');
+  const activeValue=await activeInput.inputValue();
+  await page.locator('#act').press('Enter');
+  const activePrompt=await page.locator('#qf legend').innerText();
+  const activeFeedback=await page.locator('#fb').innerText();
+  await page.getByRole('button',{name:'Learn: Active transport'}).press('Enter');
+  const earlierFrame=page.frameLocator('#gcse-learn-dialog iframe');
+  await earlierFrame.getByText('Revisit an earlier idea',{exact:true}).press('Enter');
+  await earlierFrame.getByRole('link',{name:'Osmosis and partially permeable membranes'}).press('Enter');
+  await earlierFrame.getByRole('heading',{name:'Osmosis',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Learn: Osmosis',exact:true}).waitFor();
+  assert.equal(await page.locator('#gcse-learn-dialog iframe').getAttribute('title'),'Learn: Osmosis');
+  assert.equal(await earlierFrame.locator('form#qf').count(),0,'Earlier idea does not open GCSE inside GCSE');
+  await earlierFrame.locator('a[href="/gcse/"]').first().evaluate(link => link.click());
+  assert(await page.locator('#gcse-learn-warning').isVisible(),'A GCSE navigation asks before leaving the saved question');
+  assert.equal(await earlierFrame.locator('form#qf').count(),0,'GCSE is not nested in Learn');
+  await page.getByRole('button',{name:'Stay in Learn'}).press('Enter');
+  assert(await page.locator('#gcse-learn-warning').isHidden());
+  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+  assert.equal(await page.locator('#qf legend').innerText(),activePrompt);
+  assert(await page.locator(`input[name=a][value="${activeValue}"]`).isChecked(),'Earlier idea preserves checked selection');
+  assert.equal(await page.locator('#fb').innerText(),activeFeedback,'Earlier idea preserves checked feedback');
   await page.goto(base+'/gcse/');
   assert.equal(await page.locator('#study-tier').inputValue(),'FH','Higher tier is preserved');
   assert.deepEqual(errors,[]);

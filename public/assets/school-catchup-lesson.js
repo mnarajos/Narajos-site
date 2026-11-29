@@ -34,11 +34,11 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const questionReturn = gcseContext && params.get("returnToQuestion") === "1" && window.parent !== window;
   if (gcseContext) {
     const trail = document.querySelector(".resource-breadcrumb");
-    const course = document.createElement("a");
-    course.href = "/gcse/";
+    const course = document.createElement(questionReturn ? "span" : "a");
+    if (!questionReturn) course.href = "/gcse/";
     course.textContent = "GCSE Science";
-    const topic = document.createElement("a");
-    topic.href = "/gcse/#topic-b1";
+    const topic = document.createElement(questionReturn ? "span" : "a");
+    if (!questionReturn) topic.href = "/gcse/#topic-b1";
     topic.textContent = "Cell biology";
     const separator = () => {
       const span = document.createElement("span");
@@ -71,14 +71,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     current.textContent = "Learn: " + lesson.title;
     current.setAttribute("aria-current", "page");
     routes.append(current);
-    if (questionReturn) {
-      const backToQuestion = document.createElement("button");
-      backToQuestion.type = "button";
-      backToQuestion.className = "school-secondary";
-      backToQuestion.textContent = "Return to question";
-      backToQuestion.addEventListener("click", () => window.parent.postMessage({type: "gcse-return-to-question"}, location.origin));
-      routes.append(backToQuestion);
-    } else {
+    if (!questionReturn) {
       const revise = document.createElement("a");
       revise.href = "/gcse/#lesson-b1-" + pair[0];
       revise.textContent = "Revise: " + pair[1];
@@ -141,7 +134,15 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     const summary = document.createElement("summary");
     const link = document.createElement("a");
     summary.textContent = "Revisit an earlier idea";
-    [link.textContent, link.href] = earlier;
+    link.textContent = earlier[0];
+    const earlierUrl = new URL(earlier[1], location.origin);
+    // Keep the suspended GCSE question reachable in the outer dialog while
+    // moving between related catch-up lessons inside it.
+    if (gcseContext && earlierUrl.pathname === "/science-catch-up/lesson/") {
+      earlierUrl.searchParams.set("from", "gcse");
+      if (questionReturn) earlierUrl.searchParams.set("returnToQuestion", "1");
+    }
+    link.href = earlierUrl.pathname + earlierUrl.search + earlierUrl.hash;
     prerequisite.append(summary, link);
     model.append(prerequisite);
   }
@@ -182,5 +183,8 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     extra.append(summary, createWritingPractice("9." + id, year9Writing[id]));
     host.append(extra);
   }
-  mountJourney(model, model, {...lesson, id});
+  const completion = pair ? (questionReturn
+    ? {label: "Return to question", action: () => window.parent.postMessage({type: "gcse-return-to-question"}, location.origin)}
+    : {label: "Revise: " + pair[1], href: "/gcse/#lesson-b1-" + pair[0]}) : null;
+  mountJourney(model, model, {...lesson, id, completion});
 }
