@@ -1409,7 +1409,7 @@ additions.push({
  misconception:"Recombination within a chromosome and assortment of entire homologues can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
 });
 additions.push({
- id:"f170-blood-cell-evidence",unit:"f170",area:1,section:"1.1.1",type:"match",level:"apply",
+ id:"f170-blood-cell-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1",type:"match",level:"apply",
  stem:"Each observation points to a different cellular job. Match the observation to the function it best supports.",
  pairs:[["A haemoglobin-rich disc bends through a narrow passage","Carrying oxygen through a capillary"],["A cell with a multi-lobed nucleus encloses a small particle and delivers enzymes into the pocket","Neutrophil digestion of an engulfed particle"],["A B cell binds one antigen and its descendants secrete matching antibodies","Antigen-specific lymphocyte response"],["A cell with a two-lobed nucleus releases large granules against an external target","Eosinophil action without engulfing the target"],["A labelled blood cell enters tissue and matures into a large phagocyte","Monocyte contribution to tissue macrophages"]],
  model:"The disc carries haemoglobin through a narrow capillary. The neutrophil digests material inside a compartment. Specific binding initiates a B-cell response. Eosinophil granules can act outside the cell. A monocyte can mature into a tissue macrophage.",

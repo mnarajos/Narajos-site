@@ -159,7 +159,7 @@ function filter(unit,scope){
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
  else if(scope==="core"||scope==="apply"||scope==="stretch")list=list.filter(function(q){return q.level===scope;});
  else if(scope.startsWith("case-"))list=list.filter(q=>q.id===scope&&q.caseTitle);
- else if(scope==="f175-transport"||byId[scope]?.catchup)list=list.filter(q=>q.id===scope);
+ else if(scope==="f175-transport"||byId[scope]?.catchup||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
  else if(scope==="sam")list=list.filter(function(q){return q.samAligned;});
  else if(scope==="weak")list=list.filter(function(q){return needsPractice(progress[q.id]);});
  return list;
@@ -818,6 +818,7 @@ function validateAnswer(q,a){
 }
 function planQuickCheck(q){
  if(session&&(session.skillId||session.point||session.scope==="methods"))return null; // Keep authored point sequences in their intended order.
+ if(session&&session.topicContext&&session.unit==="f170"&&/^catchup\/f170\/1\.1\./.test(session.returnTo||"")&&byId[session.scope])return null; // A linked single question should not introduce a different objective.
  if(!session||isQuickCheck(q)||(session.quickChecksPlanned||0)>=2)return null;
  var seen=session.first||{};
  var rank={warmup:0,core:1,apply:2,stretch:3};
@@ -966,7 +967,7 @@ function showCompletion(old,animate=false){
   var sk=skills.get(old.skillId);
   show('<div class="k-wrap k-done">'+heading+summary+'<p>Highest practice step: '+old.maxSkillLevel+' of 4.</p><div class="actions"><button class="button primary" type="button" data-start-skill="'+sk.id+'">Practise this skill again</button><a class="button secondary" href="#skills/'+sk.unit+'">Choose another skill</a><a class="button secondary" href="#challenge/'+sk.unit+'">Apply to topic questions</a>'+skillReturnLink(old.returnTo)+'</div></div>');return;
  }
- if(old.point){var p=ladders.get(old.point);show('<div class="k-wrap k-done">'+heading+'<p>'+esc(p.statement)+'</p>'+summary+'<div class="actions"><a class="button primary" href="#challenge/'+old.unit+'/build">Choose another idea</a><button class="button secondary" type="button" data-repeat-point="'+p.id+'">Repeat this idea</button><a class="button secondary" href="#catchup/'+old.unit+'/'+p.section+'">Revisit the explanation</a></div></div>');return;}
+ if(old.point){var p=ladders.get(old.point);show('<div class="k-wrap k-done">'+heading+'<p>'+esc(p.statement)+'</p>'+summary+'<div class="actions"><a class="button primary" href="#challenge/'+old.unit+'/build">Choose another idea</a><button class="button secondary" type="button" data-repeat-point="'+p.id+'"'+(old.returnTo?' data-return-to="'+esc(old.returnTo)+'"':'')+'>Repeat this idea</button><a class="button secondary" href="#'+esc(old.returnTo||('catchup/'+old.unit+'/'+p.section))+'">Revisit the explanation</a></div></div>');return;}
  var h='<div class="k-wrap k-done"><p class="crumb"><a href="#challenge/'+old.unit+'">← Unit overview</a></p>'+heading+summary+'<div class="actions">'+
  (old.needsReview?'<a class="button primary" href="#challenge/'+old.unit+'/weak">Practise questions to revisit</a>':'')+
  '<a class="button '+(old.needsReview?'secondary':'primary')+'" href="#challenge/'+old.unit+'">Choose another set</a>'+skillReturnLink(old.returnTo)+'</div></div>';show(h);
@@ -996,7 +997,7 @@ function route(r,renderer){
   var source=origin.split("/");
   var topicScope=(source[2]===scope||window.KeystoneHumanCatchup?.topicPracticeScope(unit,source[2])===scope)&&/^(?:a[1-5]|\d+(?:\.\d+)*)$/.test(scope);
   var focusedScope=byId[scope]?.unit===unit&&byId[scope].catchup===source[2]&&window.KeystoneHumanCatchup?.topicPracticeScope(unit,source[2])===scope;
-  var relatedScope=byId[scope]?.unit===unit&&(window.KeystoneHumanLessons?.[unit+"/"+source[2]]?.further||[]).some(function(item){return item[0]==="challenge/"+unit+"/"+scope;});
+  var relatedScope=(byId[scope]?.unit===unit||ladders?.get(scope)?.unit===unit)&&(window.KeystoneHumanLessons?.[unit+"/"+source[2]]?.further||[]).some(function(item){return item[0]==="challenge/"+unit+"/"+scope;});
   var buildScope=window.KeystoneHumanCatchup?.practiceScope(unit,source[2])===scope;
   var reproductionTransfer=unit==="f175"&&source[2]==="a1"&&scope==="f175-transport";
   if(source[1]!==unit||(!topicScope&&!focusedScope&&!relatedScope&&!buildScope&&!reproductionTransfer)||!filter(unit,scope).length)return intro(unit);
@@ -1040,7 +1041,7 @@ main.addEventListener("input",function(e){
 main.addEventListener("click",function(e){
  var help=e.target.closest("[data-k-action]");if(!help||help.dataset.kAction!=="hint")noteAnswerActivity();
  var start=e.target.closest("[data-start-skill]");
- var repeatPoint=e.target.closest("[data-repeat-point]");if(repeatPoint&&ladders){var point=ladders.get(repeatPoint.getAttribute("data-repeat-point"));if(point){var again="challenge/"+point.unit+"/"+point.id;if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(again);return makeSession(point.unit,point.id,again);}}
+ var repeatPoint=e.target.closest("[data-repeat-point]");if(repeatPoint&&ladders){var point=ladders.get(repeatPoint.getAttribute("data-repeat-point"));if(point){var origin=repeatPoint.dataset.returnTo||null,again="challenge/"+point.unit+"/"+point.id+(origin?"?from="+origin:"");if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(again);return makeSession(point.unit,point.id,again,origin);}}
  if(start&&skills){var sk=skills.get(start.getAttribute("data-start-skill"));var path=parseSkillRoute(lastRoute);if(sk&&path&&path.skillId===sk.id&&path.unit===sk.unit){if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(lastRoute);return startSkill(sk,lastRoute);}}
  if(!session||!visible)return;
  var move=e.target.closest("[data-move]");

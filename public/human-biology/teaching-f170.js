@@ -160,7 +160,7 @@ window.KeystoneHumanLessons = {
     },
     "f170/1.1.2": {
       revision: 1,
-      further: [["challenge/f170/f170-fractionation-guided", "Practise separating cell fractions"], ["challenge/f170/f170-fractionation-transfer", "Apply fractionation to a fresh sample"]],
+      further: [["challenge/f170/cell-microscope-method", "Choose a microscopy method"], ["challenge/f170/f170-microscopy-preparation-transfer", "Choose a preparation for living cells"], ["challenge/f170/f170-fractionation-guided", "Practise separating cell fractions"], ["challenge/f170/f170-fractionation-transfer", "Apply fractionation to a fresh sample"]],
       goal: "Use microscopy measurements and explain how cell components can be separated into fractions.",
       activate: ["Quick check: how many µm are in 1 mm?", "1 mm = 1,000 µm and 1 µm = 1,000 nm. Convert to the same unit before dividing two lengths."],
       explain: [
@@ -547,6 +547,7 @@ window.KeystoneHumanLessons = {
         ["Separate the evidence for entry from the evidence for breakdown."]),
       practice: "f170-blood-cell-evidence",
       further: [
+        ["challenge/f170/p-cell-stem-benefits", "Explore stem cells and differentiation"],
         ["catchup/f170/1.1.1.surfaces", "Compare transporting and protective surfaces"],
         ["catchup/f170/1.1.1.signals", "Compare neurones, rods and cones"],
         ["catchup/f170/1.1.1.muscle", "Compare muscle cells"],
@@ -596,7 +597,8 @@ window.KeystoneHumanLessons = {
         ["Cone types contain pigments with different wavelength sensitivities. Comparing their signals supports colour discrimination.", "Preserved faint-light detection is consistent with functioning rod pathways.", "These results cannot locate the change to the receptor itself or prove one particular diagnosis."],
         "Investigate cone pathways first. Their different pigments respond best to different wavelengths, so comparing signals supports colour discrimination. Faint-light detection can remain effective through rods. A later change in the visual pathway could also affect the colour task.",
         ["Which condition depends on comparing wavelength sensitivities?"]),
-      practice: "p-endo-reflex-arc"
+      practice: false,
+      further: [["challenge/f170/p-endo-reflex-arc", "Explore a related reflex pathway"]]
     },
     "f170/1.1.1.muscle": {
       revision: 1, title: "How muscle cells produce force together",
@@ -620,7 +622,8 @@ window.KeystoneHumanLessons = {
       followup: choice("Strip X has long, parallel, multinucleate fibres attached to a tendon. Strip Y forms a band of spindle-shaped cells around a narrow tube. What change would shortening cause?", 1,
         [["X narrows a lumen and Y pulls a tendon.", "Trace the direction of each strip. The tube is surrounded by Y."], ["X pulls along the tendon and Y reduces the lumen diameter.", ""], ["Only X can shorten because Y lacks visible stripes.", "Smooth muscle also has contractile filaments."]],
         "The orientation of the cells determines where force acts. Striations alone do not determine whether tissue can generate force."),
-      practice: "p-f170-tissue-hierarchy"
+      practice: false,
+      further: [["challenge/f170/p-f170-tissue-hierarchy", "Explore the related tissue and organ hierarchy"]]
     }
   });
 })();
