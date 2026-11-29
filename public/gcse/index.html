@@ -6202,13 +6202,6 @@ function caseAt(w,start){if(!w||keepCase(w))return w;return start?w.charAt(0).to
 function gapStarts(parts){var st=[];for(var i=1;i<parts.length;i+=2){var t=parts[i-1].replace(/<[^>]+>/g,"").replace(/\s+$/,"");st.push(t===""?i===1:/[.!?¶]["”’)]?$/.test(t));}return st;}
 function clozeParts(q){var parts=q.text.split(/\{([^}]+)\}/),gaps=[],ch=[];for(var i=1;i<parts.length;i+=2){var o=parts[i].split("|");gaps.push(o[0]);ch.push(o.length>1?o.slice().sort(function(a,b){return a.localeCompare(b);}):null);}return {parts:parts,gaps:gaps,ch:ch};}
 
-/* ---------- One-tap answers: a single tap marks the answer, no Check needed ----------
-   Only for questions answered by one tap (multiple choice, each step of a two-step question,
-   tap the word, spot the error, tap a point). Keyboard users still use the Check button,
-   because arrow keys move between options. */
-var lastPtr=0;
-document.addEventListener("pointerdown",function(){lastPtr=Date.now();},true);
-document.addEventListener("keydown",function(){lastPtr=0;},true);
 /* Enter presses the main button (Check, Next question, Start…), as in Duolingo (v1.1, 15 November).
    Not on buttons, links or drop-downs (Enter already works there), not while a panel such as Resources is open,
    and in a free-text box Ctrl/Cmd + Enter is used, so Enter still makes a new line. A short pause stops a held or
@@ -6220,24 +6213,6 @@ document.addEventListener("keydown",function(e){if(e.key!=="Enter"||e.repeat||e.
  if(tag==="BUTTON"||tag==="A"||tag==="SELECT"||tag==="SUMMARY")return;
  if(tag==="TEXTAREA"&&!(e.ctrlKey||e.metaKey))return;
  e.preventDefault();var now=Date.now();if(now-enterAt<400)return;enterAt=now;act.click();});
-function oneTapGo(){
- var a=$("#act"),current=L&&L.cur;
- if(!a||a.textContent!=="Check"||!current||L.phase!=="q")return;
- var step=current.step;
- setTimeout(function(){if(L&&L.cur===current&&L.phase==="q"&&current.step===step&&a===$("#act")&&a.textContent==="Check")a.click();},140);
-}
-function wireOneTap(f){if(!f)return;var q=L.cur&&L.cur.q;if(!q)return;
- var tapT=q.t==="mcq"||q.t==="two"||q.t==="pick"||(q.t==="tap"&&q.mode==="spot");if(!tapT)return;
- /* One tap answers only if the FIRST tap for this part is right. A wrong first tap is not marked:
-    one-tap is then off for that part, so the student must choose again and press Check. */
- function firstTap(key,right){var c=L.cur;if(!c)return;c.otUsed=c.otUsed||{};if(c.otUsed[key])return;c.otUsed[key]=1;if(right)oneTapGo();}
- f.addEventListener("change",function(e){if(Date.now()-lastPtr>1500)return;var t=e.target;if(t.type!=="radio")return;
-  if((q.t==="mcq"||q.t==="two")&&t.name==="a")firstTap("a",+t.value===q.a);
-  else if(q.t==="two"&&t.name==="b")firstTap("b",+t.value===q.a2);});
- f.addEventListener("click",function(e){if(Date.now()-lastPtr>1500)return;var t=e.target.closest?e.target.closest(".tok,.tgt"):null;if(!t||t.disabled)return;
-  if(q.t==="pick"&&t.classList.contains("tok")){var st=L.cur.step||0;firstTap("p"+st,t.dataset.w===q.asks[st][1].toLowerCase());}
-  else if(q.t==="tap"&&q.mode==="spot")firstTap("spot",+t.dataset.k===q.a);});
-}
 function dontKnow(){if(L.phase!=="q")return;L.dk=true;try{check();}finally{L.dk=false;}}
 function showQ(){
  if(!L.slop&&L.qc&&L.queue[L.i]!==L.qc)L.qc=null;
@@ -6300,7 +6275,6 @@ function showQ(){
  var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
  $("#hint").onclick=function(){if(!this.disabled)showHint();};hintWait(HINT_FIRST);if($(".dgap"))wireDnd($("#qf"));
  $("#qf").onsubmit=function(e){e.preventDefault();if(L.phase==="q")check();else next();};
- wireOneTap($("#qf"));
 }
 
 function drawOrder(done){
