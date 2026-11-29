@@ -1,0 +1,141 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+const ids=['sav','insects','fish','leafgas','lungs','ventilation','lungdata','dissect','digestion','absorption','haemo','bohr','circulation','heart','vessels','cvd','traps3','ctx3','bwater'];
+const {server,base}=await servePublic();
+const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
+const app=base+'/alevel/';
+try {
+  const page=await browser.newPage();
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(app+'#topic-a3');
+  const rendered=await page.locator('.concept-links a[href^="#catchup-a3-"]').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href').slice('#catchup-a3-'.length)).sort());
+  assert.deepEqual(rendered,[...ids].sort(),'all Topic 3 mappings are covered');
+  for(const id of ids){
+    const learn='#catchup-a3-'+id,revise='#lesson-a3-'+id;
+    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
+    assert.equal(await card.count(),1,`${id}: card`);
+    const title=(await card.locator('h3 a').innerText()).trim();
+    assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
+    assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
+    await page.goto(app+learn);
+    assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
+    assert((await page.locator('main').innerText()).length>120,`${id}: teaching content`);
+    await page.goto(app+revise);
+    assert(await page.locator('#qf, #go').count(),`${id}: direct question entry`);
+    await page.goto(app+'#topic-a3');
+  }
+  for(const id of ['xylem','phloem']){
+    const card=page.locator('.concept').filter({has:page.locator(`.concept-links a[href="#lesson-a3-${id}"]`)});
+    assert.equal(await card.count(),1,`${id}: card`);
+    assert.equal(await card.locator(`h3 a[href="#plant-transport?route=learn&task=learn-${id}"]`).count(),1,`${id}: title`);
+    assert.equal(await card.locator(`.concept-links a[href="#plant-transport?route=learn&task=learn-${id}"]`).count(),1,`${id}: Learn`);
+    assert.equal(await card.locator('a[href="#plant-transport?route=learn"]').count(),1,`${id}: shared pilot`);
+    await page.goto(app+`#plant-transport?route=learn&task=learn-${id}`);
+    await page.locator('#plant-transport-pilot #osm-task-heading').waitFor();
+    await page.goto(app+`#catchup-a3-${id}`);
+    assert((await page.locator('main').innerText()).length>120,`${id}: legacy teaching`);
+    await page.goto(app+`#lesson-a3-${id}`);
+    assert(await page.locator('#qf, #go').count(),`${id}: direct questions`);
+    await page.goto(app+'#topic-a3');
+  }
+  for(const id of ['pass3','pass3b']){
+    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a3-${id}"]`)});
+    assert.equal(await card.count(),1,`${id}: direct passage`);
+    assert.equal(await card.locator(`a[href="#catchup-a3-${id}"]`).count(),1,`${id}: existing guidance`);
+    await page.goto(app+'#catchup-a3-'+id);
+    assert.match(await page.locator('main').innerText(),/passage/i);
+    await page.goto(app+'#lesson-a3-'+id);
+    assert(await page.locator('#go, #qf').count(),`${id}: passage entry`);
+    await page.goto(app+'#topic-a3');
+  }
+  assert.deepEqual(errors,[]);
+  await page.close();
+
+  for(const viewport of [{width:1280,height:900},{width:375,height:812}]){
+    const p=await browser.newPage({viewport,reducedMotion:'reduce'});
+    await p.goto(app+'#topic-a3');
+    await p.locator('h3 a[href="#catchup-a3-sav"]').press('Enter');
+    await p.locator('main h1').filter({hasText:/surface area/i}).waitFor();
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learn reflows');
+    await p.getByRole('link',{name:'Revise',exact:true}).press('Enter');
+    const answer=p.getByText('Diffusion through their outer surface would be too slow',{exact:true}).locator('..').locator('input');
+    await answer.focus();await p.keyboard.press('Space');
+    await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+    await p.locator('#qf').waitFor();
+    assert(await answer.isChecked(),'Learn return restores draft');
+    await p.locator('#act').press('Enter');
+    await p.locator('#fb').waitFor({state:'visible'});
+    const feedback=await p.locator('#fb').innerText();
+    await p.locator('#act').press('Enter');
+    await p.locator('#qback').press('Enter');
+    assert(await answer.isChecked(),'Back restores response');
+    assert.equal(await p.locator('#fb').innerText(),feedback,'Back restores feedback');
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Revise reflows');
+    // Both legacy plant banks open their matching Learn pilot task and preserve the draft.
+    for(const id of ['xylem','phloem']){
+      await p.goto(app+`#lesson-a3-${id}`);
+      await p.evaluate(() => {window.testOutcomes=[];if(!window.testRecording){window.testRecording=true;const original=window.NarajosAssessment.recordLessonAnswer;window.NarajosAssessment.recordLessonAnswer=function(...args){window.testOutcomes.push(args[2]);return original.apply(this,args);};}});
+      const field=p.getByText(id==='xylem'?'Xylem':'Phloem',{exact:true}).locator('..').locator('input');
+      await field.focus();await p.keyboard.press('Space');
+      await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+      await p.locator('#plant-transport-pilot #osm-task-heading').waitFor();
+      assert.match(p.url(),new RegExp(`task=learn-${id}`));
+      await p.locator('#plant-transport-pilot').getByRole('link',{name:'Revise',exact:true}).press('Enter');
+      await p.waitForURL(/#plant-transport\?route=revise/);
+      await p.locator('#plant-transport-pilot .osm-routes [aria-current="page"]').filter({hasText:'Revise'}).waitFor();
+      await p.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
+      await p.waitForURL(new RegExp(`#lesson-a3-${id}$`));
+      await p.locator('#qf').waitFor();
+      assert(await field.isChecked(),`${id}: pilot return preserves draft`);
+      await p.getByRole('link',{name:'Reteach',exact:true}).press('Enter');
+      await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
+      await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+      await p.locator('#qf').waitFor();
+      assert(await field.isChecked(),`${id}: recap return preserves draft`);
+      await p.locator('#act').press('Enter');
+      assert.deepEqual(await p.evaluate(()=>window.testOutcomes),['supported'],`${id}: teaching records support`);
+    }
+    // RP5 remains linked from dissection teaching and returns to the original question.
+    await p.goto(app+'#lesson-a3-dissect');
+    await p.locator('#go').press('Enter');
+    const scalpel=p.getByText('Scalpel',{exact:true}).locator('..').locator('input');
+    await scalpel.focus();await p.keyboard.press('Space');
+    await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
+    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.locator('#rp-activity').waitFor();
+    await p.goBack();
+    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+    await p.locator('#qf').waitFor();
+    assert(await scalpel.isChecked(),'RP5 detour restores draft');
+
+    // The pilot remains directly accessible and keeps its own task and draft.
+    await p.goto(app+'#plant-transport?route=revise&task=revise-cohesion');
+    const plant=p.locator('#plant-transport-pilot');
+    const radio=plant.getByRole('radio',{name:'ATP bonds joining adjacent water molecules'});
+    await radio.focus();await p.keyboard.press('Space');
+    await plant.locator('.osm-teaching').getByRole('link',{name:'Reteach',exact:true}).press('Enter');
+    await plant.getByRole('heading',{name:'Explain the transpiration pull'}).waitFor();
+    await plant.getByRole('link',{name:'Return to question',exact:true}).press('Enter');
+    assert(await radio.isChecked(),'plant pilot return preserves its own response');
+    await p.close();
+  }
+  const independent=await browser.newPage();
+  await independent.goto(app+'#lesson-a3-xylem');
+  await independent.evaluate(()=>{window.outcomes=[];const original=window.NarajosAssessment.recordLessonAnswer;window.NarajosAssessment.recordLessonAnswer=function(...args){window.outcomes.push(args[2]);return original.apply(this,args);};});
+  await independent.getByText('Xylem',{exact:true}).locator('..').locator('input').focus();
+  await independent.keyboard.press('Space');
+  await independent.locator('#act').press('Enter');
+  assert.deepEqual(await independent.evaluate(()=>window.outcomes),['independent']);
+  await independent.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+  await independent.locator('#plant-transport-pilot #osm-task-heading').waitFor();
+  await independent.getByRole('link',{name:'Return to your topic question',exact:true}).press('Enter');
+  await independent.locator('#fb').waitFor({state:'visible'});
+  assert.deepEqual(await independent.evaluate(()=>window.outcomes),['independent'],'later pilot visit leaves independent result unchanged');
+  await independent.close();
+  console.log(`Checked ${ids.length} Topic 3 mappings and desktop/mobile learning and plant pilot journeys.`);
+} finally {await browser.close();server.close();}
