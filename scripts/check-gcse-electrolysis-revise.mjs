@@ -1,0 +1,110 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+const {server, base} = await servePublic();
+const browser = await chromium.launch({headless: true, ...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {})});
+const url = base + '/science-catch-up/lesson/?topic=salt-electrolysis&year=10';
+const key = 'narajos.catchup.v1.10.salt-electrolysis';
+const first = 'Why does solid sodium chloride not conduct electricity?';
+const second = 'In molten sodium chloride, where do sodium ions move?';
+const answers = [
+  'Its ions cannot move through the solid.', 'To the negative electrode.', 'Chlorine.',
+  'Water is present and can supply hydrogen.',
+  'Hydrogen at the negative electrode and chlorine at the positive electrode.', 'Copper.', 'Oxygen.'
+];
+const errors = [];
+try {
+  const page = await browser.newPage({viewport: {width: 390, height: 844}, reducedMotion: 'reduce'});
+  page.on('pageerror', e => errors.push(e.message));
+  await page.clock.install();
+  await page.goto(url + '&route=revise&task=1');
+  const card = page.locator('.school-check');
+  const feedback = card.locator('.school-check-feedback');
+  const reteach = card.locator('.school-b4-teaching');
+  await card.getByRole('heading', {name: first}).waitFor();
+  assert.equal(await card.getByText('Reteach', {exact: true}).count(), 1);
+  assert(await card.getByRole('button', {name: 'Hint', exact: true}).isEnabled());
+  assert(!(await card.getByRole('button', {name: 'Help (shows answer explanation)'}).isVisible()));
+  const wrong = card.getByRole('radio', {name: 'It has no ions.', exact: true});
+  await wrong.check();
+  await reteach.locator('summary').press('Enter');
+  await reteach.getByRole('button', {name: 'Return to question'}).press('Enter');
+  assert(await wrong.isChecked(), 'Reteach preserves the selected response');
+  assert(await card.getByRole('heading', {name: first}).evaluate(e => e === document.activeElement), 'Returning focuses the question');
+  await card.getByRole('button', {name: 'Check', exact: true}).press('Enter');
+  const incorrect = await feedback.innerText();
+  assert.match(incorrect, /not quite.*contains ions/i);
+  await page.locator('.school-b4-task-chooser summary').press('Enter');
+  await page.getByRole('link', {name: second, exact: true}).press('Enter');
+  await page.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
+  assert(await wrong.isChecked());
+  assert.equal(await feedback.innerText(), incorrect, 'Back restores answer and feedback');
+  await card.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
+  assert(!(await card.getByRole('button', {name: 'Help (shows answer explanation)'}).isVisible()));
+  await page.clock.fastForward(10000);
+  await card.getByRole('button', {name: 'Help (shows answer explanation)'}).press('Enter');
+  assert.match(await card.locator('.school-b4-help').innerText(), /ions cannot move/i);
+  assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0, 'Help is not a checked answer');
+  assert(await wrong.isChecked());
+  await card.getByRole('radio', {name: answers[0], exact: true}).check();
+  await card.getByRole('button', {name: 'Check', exact: true}).press('Enter');
+  assert.match(await feedback.innerText(), /fixed positions/i);
+  const praise = feedback.locator('[data-learning-feedback="correct"]');
+  assert.equal(await praise.count(), 1, 'Checked success uses shared feedback');
+  const expected = await page.evaluate(() => {
+    const template = document.createElement('template');
+    template.innerHTML = window.KeystoneFeedback.markup('correct', {key: 'salt-electrolysis:1'});
+    return template.content.textContent.trim();
+  });
+  assert.equal((await praise.innerText()).trim(), expected);
+  assert.doesNotMatch(await feedback.innerText(), /correct (with support|after help|after another try)/i);
+  await page.reload();
+  assert(await card.getByRole('radio', {name: answers[0], exact: true}).isChecked());
+  assert.equal(await praise.getAttribute('data-feedback-animate'), null, 'Restored praise does not replay');
+  await card.getByRole('button', {name: 'Continue', exact: true}).press('Enter');
+  await card.getByRole('heading', {name: second}).waitFor();
+  await page.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
+  await card.getByRole('button', {name: 'Try again', exact: true}).press('Enter');
+  assert(await card.getByRole('radio', {name: answers[0], exact: true}).isChecked());
+  await page.goto(url + '&route=learn');
+  assert(await page.getByText('Mobile ions', {exact: true}).first().isVisible(), 'Existing teaching remains accessible');
+  await page.goto(url + '&route=challenge');
+  assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
+  await page.getByRole('link', {name: 'Back to Revise'}).press('Enter');
+  await card.getByRole('heading', {name: first}).waitFor();
+  await page.close();
+
+  const complete = await browser.newPage();
+  for (let n = 1; n <= answers.length; n++) {
+    await complete.goto(url + '&route=revise&task=' + n);
+    const task = complete.locator('.school-check');
+    await task.getByRole('radio', {name: answers[n - 1], exact: true}).check();
+    await task.getByRole('button', {name: 'Check', exact: true}).press('Enter');
+    assert.equal(await task.locator('[data-learning-feedback="correct"]').count(), 1, `Task ${n} checks the expected answer`);
+  }
+  assert(await complete.locator('.school-check').getByRole('button', {name: 'Return to C4 revision'}).isVisible());
+  const record = await complete.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+  assert.notEqual(record.done, true, 'Revise does not mark Learn complete');
+  assert.equal(Object.keys(record.electrolysisRevise.tasks).length, answers.length);
+  await complete.close();
+
+  const blocked = await browser.newPage();
+  await blocked.addInitScript(key => {
+    const original = Storage.prototype.setItem;
+    Storage.prototype.setItem = function(name, value) {
+      if (name === key) throw new Error('blocked');
+      return original.call(this, name, value);
+    };
+  }, key);
+  await blocked.goto(url + '&route=revise&task=1');
+  await blocked.locator('.school-check').getByRole('radio', {name: 'It has no ions.', exact: true}).check();
+  assert.match(await blocked.locator('.school-storage-note').innerText(), /could not be saved/i);
+  await blocked.locator('.school-b4-task-chooser summary').press('Enter');
+  await blocked.getByRole('link', {name: second, exact: true}).press('Enter');
+  await blocked.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
+  assert(await blocked.locator('.school-check').getByRole('radio', {name: 'It has no ions.', exact: true}).isChecked(), 'In-page draft survives blocked storage');
+  await blocked.close();
+  assert.deepEqual(errors, []);
+  console.log('Electrolysis Revise support, feedback, restoration, routes and all seven answers passed.');
+} finally { await browser.close(); server.close(); }

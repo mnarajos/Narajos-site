@@ -36,6 +36,8 @@ jobs:
         run: node scripts/check-alevel-practicals.mjs
       - name: Test GCSE respiration revision
         run: node scripts/check-gcse-respiration-revise.mjs
+      - name: Test GCSE electrolysis revision
+        run: node scripts/check-gcse-electrolysis-revise.mjs
       - name: Test plant transport learning and challenge
         run: node scripts/check-plant-transport-pilot.mjs
       - name: Test required-practical navigation
