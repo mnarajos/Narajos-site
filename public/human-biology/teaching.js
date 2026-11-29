@@ -617,6 +617,11 @@
       };
       const next = stages[id];
       if (!next || (id === "followup" && root.querySelector("[data-hb-followup]").hidden)) return;
+      // Hidden stages keep their DOM. Remove the one-shot animation marker
+      // before switching so returning to feedback cannot replay its success.
+      if (commonSupport) root.querySelectorAll("[data-feedback-animate]").forEach(feedback => {
+        feedback.removeAttribute("data-feedback-animate");
+      });
       Object.entries(stages).forEach(([name, stage]) => { if (stage) stage.hidden = name !== id; });
       // Some teaching figures answer a later independent question directly.
       // Restore them when a learner returns to a teaching or guided stage.
