@@ -28,7 +28,7 @@ export async function checkCatchupScaffolds(browser, base) {
       assert.equal(new Set(urls).size, count, `Year ${year} has duplicate lesson links`);
       for (const url of urls) {
         await page.goto(url);
-        const routedMotion = /topic=(?:journey-speed|balanced-moments|forces|work-done)(?:&|$)/.test(url);
+        const routedMotion = /topic=(?:journey-speed|balanced-moments|forces|work-done|energy-transfers|electricity|light-and-sound)(?:&|$)/.test(url);
         if (routedMotion) {
           // These lessons now open their teaching route instead of the legacy
           // modal journey. Exercise their direct Revise question as well.
@@ -39,12 +39,18 @@ export async function checkCatchupScaffolds(browser, base) {
           await narrow(teaching, `${url} teaching`);
           const practice = page.locator(".school-lesson-extras");
           await practice.getByText("More practice", {exact: true}).click();
-          const guided = practice.locator("[data-ks3-guided-practice]").first();
-          assert(await guided.locator(".school-guided-prompt").isVisible(), `${url}: guided cue`);
-          if (url.includes("balanced-moments")) assert(await guided.getByRole("img", {name: /12 N acts down/}).isVisible(), `${url}: guided seesaw`);
-          await guided.locator("button[data-correct]").click();
-          await guided.getByRole("button", {name: "Check", exact: true}).click();
-          assert.equal(await guided.locator('[data-learning-feedback="correct"]').count(), 1, `${url}: guided answer checked`);
+          const id = new URL(url).searchParams.get("topic");
+          const guidedChecks = practice.locator("[data-ks3-guided-practice]");
+          const expectedGuides = (ks3Scaffolds[id] || []).filter(step => step.guide).length;
+          assert.equal(await guidedChecks.count(), expectedGuides, `${url}: authored guided questions`);
+          if (expectedGuides) {
+            const guided = guidedChecks.first();
+            assert(await guided.locator(".school-guided-prompt").isVisible(), `${url}: guided cue`);
+            if (id === "balanced-moments") assert(await guided.getByRole("img", {name: /12 N acts down/}).isVisible(), `${url}: guided seesaw`);
+            await guided.locator("button[data-correct]").click();
+            await guided.getByRole("button", {name: "Check", exact: true}).click();
+            assert.equal(await guided.locator('[data-learning-feedback="correct"]').count(), 1, `${url}: guided answer checked`);
+          }
           const originalCheck = practice.locator(".ks3-checks [data-catchup-check]").first();
           assert(await originalCheck.getByRole("button", {name: "Check", exact: true}).isVisible(), `${url}: existing practice check`);
           const written = practice.locator("[data-ks3-transfer]");
@@ -56,7 +62,6 @@ export async function checkCatchupScaffolds(browser, base) {
           await page.reload();
           await page.locator(".school-lesson-extras").getByText("More practice", {exact: true}).click();
           assert.equal(await page.locator("[data-ks3-transfer]").getByRole("textbox", {name: "Your answer"}).inputValue(), "My practice draft", `${url}: practice draft survives reload`);
-          const id = new URL(url).searchParams.get("topic");
           await page.evaluate(({year, id}) => localStorage.removeItem(`narajos.catchup.v1.${year}.${id}.practice`), {year, id});
           await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise", exact: true}).click();
           const question = page.locator(".school-check-inline");
@@ -307,7 +312,7 @@ export async function checkCatchupScaffolds(browser, base) {
         await page.evaluate(({key, step}) => localStorage.setItem(key, JSON.stringify({step})), {key, step});
         const route = year === 9 ? `/science-catch-up/lesson/?topic=${id}` : `/ks3/lesson/?topic=${id}&guided=1`;
         await page.goto(base + route);
-        const worked = page.locator(["balanced-moments", "forces", "work-done"].includes(id) ? ".school-worked-example" : ".school-current-stage > .school-worked-example")
+        const worked = page.locator(["balanced-moments", "forces", "work-done", "energy-transfers", "electricity", "light-and-sound"].includes(id) ? ".school-worked-example" : ".school-current-stage > .school-worked-example")
           .filter({has: page.getByRole("heading", {name: example.title, exact: true})});
         await worked.getByRole("heading", {name: example.title, exact: true}).waitFor();
         assert.equal(await worked.locator(":scope > ol > li").count(), example.lines.length, `${id}/${step}: worked lines`);

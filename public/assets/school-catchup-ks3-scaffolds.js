@@ -116,7 +116,7 @@ export const ks3Scaffolds = {
       guide: "Use the same method with the distance for Cart B.", diagram: {...bars("Both carts are pushed with 10 N", ["Cart A", 2, "m"], ["Cart B", 4, "m"]), max: 4}}
   ],
   electricity: [
-    {diagram: {type: "circuits", caption: "Circuit A and Circuit B before changing either switch"},
+    {diagram: {type: "circuits", caption: "Circuit A and Circuit B before changing either switch", neutralLamp: true},
       clue: "Start at one terminal of the cell. Trace the wire through the lamp and switch to the other terminal.",
       hint: "A switch drawn with separated contacts leaves a gap."},
     {guide: "Trace an imaginary path from the cell. A single gap breaks the whole path."}
