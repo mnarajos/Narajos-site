@@ -8,6 +8,14 @@ import { readableGcseFigure } from "./gcse-more-step-visuals.js";
 
 const params = new URLSearchParams(location.search);
 const id = params.get("topic");
+// These four reviewed B1 pairs share the existing Year 9 teaching. Keep their
+// original URLs and progress keys; the GCSE context is only navigation.
+const gcseB1Pairs = {
+  "cell-structures": ["cells", "Animal and plant cells"],
+  mitosis: ["mitosis", "Mitosis and the cell cycle"],
+  osmosis: ["osmosis", "Osmosis (part 1)"],
+  "active-transport": ["active", "Active transport"]
+};
 if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
@@ -21,6 +29,28 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   breadcrumb.href = id === "salt-electrolysis" ? "/gcse/#topic-c4" : "/science-catch-up/?year=" + back;
   breadcrumb.textContent = id === "salt-electrolysis" ? "← GCSE Chemistry · C4" : "← Year " + back + " topics";
   document.querySelector("[data-lesson-breadcrumb]").textContent = lesson.title;
+  const pair = Object.hasOwn(gcseB1Pairs, id) ? gcseB1Pairs[id] : null;
+  const gcseContext = pair && params.get("from") === "gcse";
+  const questionReturn = gcseContext && params.get("returnToQuestion") === "1" && window.parent !== window;
+  if (gcseContext) {
+    const trail = document.querySelector(".resource-breadcrumb");
+    const course = document.createElement("a");
+    course.href = "/gcse/";
+    course.textContent = "GCSE Science";
+    const topic = document.createElement("a");
+    topic.href = "/gcse/#topic-b1";
+    topic.textContent = "Cell biology";
+    const separator = () => {
+      const span = document.createElement("span");
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = "›";
+      return span;
+    };
+    const current = document.createElement("span");
+    current.setAttribute("aria-current", "page");
+    current.textContent = lesson.title;
+    trail.replaceChildren(course, separator(), topic, separator(), current);
+  }
   identifyCatchupYear(back);
   const host = document.querySelector("[data-catchup-lesson]");
   const model = document.createElement("section");
@@ -33,6 +63,29 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   code.className = "school-code";
   code.textContent = lesson.code;
   heading.before(code);
+  if (pair) {
+    const routes = document.createElement("nav");
+    routes.setAttribute("aria-label", "Cell biology learning routes");
+    routes.className = "school-b1-routes";
+    const current = document.createElement("span");
+    current.textContent = "Learn: " + lesson.title;
+    current.setAttribute("aria-current", "page");
+    routes.append(current);
+    if (questionReturn) {
+      const backToQuestion = document.createElement("button");
+      backToQuestion.type = "button";
+      backToQuestion.className = "school-secondary";
+      backToQuestion.textContent = "Return to question";
+      backToQuestion.addEventListener("click", () => window.parent.postMessage({type: "gcse-return-to-question"}, location.origin));
+      routes.append(backToQuestion);
+    } else {
+      const revise = document.createElement("a");
+      revise.href = "/gcse/#lesson-b1-" + pair[0];
+      revise.textContent = "Revise: " + pair[1];
+      routes.append(revise);
+    }
+    heading.after(routes);
+  }
   const title = document.createElement("h2");
   title.textContent = "Catch-up notes";
   const notice = document.createElement("p");
