@@ -6,7 +6,7 @@
   function addChecks() {
     for (const question of document.querySelectorAll("[data-catchup-check]")) {
       const status = question.querySelector("[role=status]");
-      if (!status || !question.querySelector("button[data-feedback]")) continue;
+      if (!status || !question.querySelector("button[data-feedback]") || question.querySelector(".ks3-check-button")) continue;
       const check = document.createElement("button");
       check.type = "button";
       check.className = "ks3-check-button";
