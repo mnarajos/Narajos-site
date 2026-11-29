@@ -95,8 +95,8 @@
       (q.type === 'choice' && Number.isInteger(r.checked) && r.checked !== q.answer));
     const teachingLabel = offerReteach ? 'Reteach' : 'Learn: revisit this idea';
     const next = canContinue ? (i < 3 ? '<a class="button primary" href="#q' + (i + 2) + '">Continue</a>' : '<p>You have reached the end of this Revise activity.</p><a class="button primary" href="/human-biology/#challenge/f170/f170-vesicle-directions?from=catchup/f170/1.1.4.surface">Continue to vesicle directions challenge</a>') : '';
-    area.innerHTML = '<h2 id="question-title" tabindex="-1">' + esc(q.title) + '</h2>' + (i ? '<p><a href="#q' + i + '">← Back</a></p>' : '') + '<form novalidate><fieldset><legend>' + esc(q.prompt) + '</legend>' + table + choices + '</fieldset><div class="actions"><button class="button ' + (canContinue ? 'secondary' : 'primary') + '" type="submit">' + (q.type === 'choice' ? 'Check' : 'Review answer') + '</button><button class="button secondary" type="button" data-action="hint">Hint</button>' + (hasHelp && !r.helpOpen ? '<button class="button quiet" type="button" data-action="help">Help (reveals and explains the answer)</button>' : '') + '</div>' + (r.hintAt ? hintMarkup(q) : '') + (r.helpOpen ? '<div class="feedback" data-help-text tabindex="-1"><strong>Help:</strong> ' + esc(q.help) + '</div>' : '') + '<details data-reteach><summary>' + teachingLabel + '</summary><p>' + esc(q.reteach) + '</p><img src="' + q.image + '" alt="' + esc(q.alt) + '" width="280"><p><button type="button" class="button quiet" data-action="return">Return to question</button></p></details>' + feedback + '<div class="actions" data-next>' + next + '</div></form>';
-    if (r.hintAt && !hasHelp && !r.helpOpen) timer = setTimeout(() => {
+    area.innerHTML = '<h2 id="question-title" tabindex="-1">' + esc(q.title) + '</h2>' + (i ? '<p><a href="#q' + i + '">← Back</a></p>' : '') + '<form novalidate><fieldset><legend>' + esc(q.prompt) + '</legend>' + table + choices + '</fieldset><div class="actions"><button class="button ' + (canContinue ? 'secondary' : 'primary') + '" type="submit">' + (q.type === 'choice' ? 'Check' : 'Review answer') + '</button><button class="button secondary" type="button" data-action="hint">Hint</button>' + (!checkedCorrect && hasHelp && !r.helpOpen ? '<button class="button quiet" type="button" data-action="help">Help (reveals and explains the answer)</button>' : '') + '</div>' + (r.hintAt ? hintMarkup(q) : '') + (!checkedCorrect && r.helpOpen ? '<div class="feedback" data-help-text tabindex="-1"><strong>Help:</strong> ' + esc(q.help) + '</div>' : '') + (!checkedCorrect ? '<details data-reteach><summary>' + teachingLabel + '</summary><p>' + esc(q.reteach) + '</p><img src="' + q.image + '" alt="' + esc(q.alt) + '" width="280"><p><button type="button" class="button quiet" data-action="return">Return to question</button></p></details>' : '') + feedback + '<div class="actions" data-next>' + next + '</div></form>';
+    if (!checkedCorrect && r.hintAt && !hasHelp && !r.helpOpen) timer = setTimeout(() => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'button quiet'; button.dataset.action = 'help';
       button.textContent = 'Help (reveals and explains the answer)';
@@ -108,6 +108,7 @@
     const input = form.querySelector('[name="answer"]');
     form.addEventListener('input', event => {
       if (event.target.name !== 'answer') return;
+      const wasCorrect = q.type === 'choice' && r.checked === q.answer;
       r.answer = q.type === 'choice' ? Number(event.target.value) : event.target.value;
       if (q.type === 'choice') {
         delete r.checked;
@@ -119,6 +120,10 @@
         }
       }
       save();
+      if (wasCorrect) {
+        render(false);
+        area.querySelector('[name="answer"][value="' + r.answer + '"]').focus();
+      }
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -147,7 +152,7 @@
       r.helpOpen = true; r.needsReteach = true; save(); render(false); area.querySelector('[data-help-text]').focus();
     }
     form.querySelector('[data-action="help"]')?.addEventListener('click', openHelp);
-    form.querySelector('[data-action="return"]').addEventListener('click', () => {
+    form.querySelector('[data-action="return"]')?.addEventListener('click', () => {
       form.querySelector('[data-reteach]').open = false; input.focus();
     });
     if (focus) area.querySelector('#question-title').focus();
