@@ -250,6 +250,8 @@ export function mountRespirationRevise(host, model, lesson) {
     hintStatus.setAttribute("role", "status");
     hintStatus.setAttribute("aria-live", "polite");
     const teaching = el("details", "", "school-b4-teaching");
+    const teachingAccess = el("div", "", "school-b4-teaching-access");
+    const teachingOffer = el("p", "Need another explanation?", "school-b4-teaching-offer");
     const summary = el("summary", "Reteach");
     const supportText = el("p", q.supportTeaching || "Look again at the teaching above and the information in this question.");
     const returnToQuestion = action("Return to question", () => {
@@ -257,6 +259,7 @@ export function mountRespirationRevise(host, model, lesson) {
       prompt.focus();
     });
     teaching.append(summary, supportText, returnToQuestion);
+    teachingAccess.append(teachingOffer, teaching);
     summary.addEventListener("click", () => { if (!teaching.open) { state.teachingViewed = true; state.helped = true; persist(); } });
     let workedReview;
     if (workedModel && !q.worked) {
@@ -293,11 +296,21 @@ export function mountRespirationRevise(host, model, lesson) {
     next.hidden = !(state.correct || state.helpViewed);
     nextActions.append(tryAgain, next);
     if (!next.hidden) check.className = "school-secondary";
-    form.append(choices, controls, hints, hintStatus, teaching, modelAnswer, feedback, nextActions);
+    form.append(choices, controls, hints, hintStatus, teachingAccess, modelAnswer, feedback, nextActions);
     if (workedReview) teaching.after(workedReview);
     panel.append(form);
     stage.append(panel);
     current.append(stage);
+
+    // One access point is available from the start. Bring that same control
+    // beside the response after Help or an incorrect check; after success it
+    // stays quiet so the feedback and Continue action can lead the way.
+    function syncTeachingAccess() {
+      const offer = !state.correct && Boolean(state.helpViewed || state.feedback);
+      teachingOffer.hidden = !offer;
+      if (offer) feedback.after(teachingAccess);
+      else hintStatus.after(teachingAccess);
+    }
 
     function setVocabulary() {
       const target = [];
@@ -347,6 +360,7 @@ export function mountRespirationRevise(host, model, lesson) {
       modelAnswer.replaceChildren(el("p", "Help: " + q.answer + " " + q.reasoning));
       next.hidden = false;
       check.className = "school-secondary";
+      syncTeachingAccess();
       setVocabulary();
       modelAnswer.focus();
     }
@@ -356,6 +370,7 @@ export function mountRespirationRevise(host, model, lesson) {
       state.feedback = "";
       feedback.textContent = "";
       delete feedback.dataset.verdict;
+      syncTeachingAccess();
       persist();
     });
     form.addEventListener("submit", event => {
@@ -372,6 +387,7 @@ export function mountRespirationRevise(host, model, lesson) {
         check.hidden = true;
         hint.hidden = true;
         help.hidden = true;
+        teaching.open = false;
         tryAgain.hidden = false;
         next.hidden = false;
       } else {
@@ -381,9 +397,10 @@ export function mountRespirationRevise(host, model, lesson) {
         state.feedback = "Not quite. " + (option?.feedback || "Look again at the information in the question and try again.");
       }
       drawFeedback(state.correct);
+      syncTeachingAccess();
       persist(); setVocabulary();
     });
-    drawHint(); setVocabulary(); updateHelp();
+    drawHint(); setVocabulary(); updateHelp(); syncTeachingAccess();
     if (focus) heading.focus();
   }
 

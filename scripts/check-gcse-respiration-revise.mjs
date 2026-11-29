@@ -31,7 +31,12 @@ try {
   await page.goto(url + '&task=1');
   const task = page.locator('.school-check');
   await task.getByRole('heading', {name: first}).waitFor();
-  assert.equal(await task.getByText('Reteach', {exact: true}).count(), 1);
+  assert(await page.getByRole('navigation', {name: 'Learning routes'}).getByRole('link', {name: 'Learn', exact: true}).isVisible(), 'Learn is available before an attempt');
+  const reteach = task.locator('.school-b4-teaching');
+  const reteachOffer = task.locator('.school-b4-teaching-offer');
+  assert.equal(await task.getByText('Reteach', {exact: true}).count(), 1, 'A single quiet Reteach action is available before an attempt');
+  assert(await reteach.locator('summary').isVisible());
+  assert.equal(await reteachOffer.isVisible(), false, 'No teaching prompt before an attempt');
   assert.equal(await task.getByRole('button', {name: 'Help (shows answer explanation)'}).isVisible(), false);
   await task.getByRole('radio', {name: 'Glucose', exact: true}).check();
   await task.getByText('Reteach', {exact: true}).press('Enter');
@@ -42,10 +47,18 @@ try {
   const feedback = task.locator('.school-check-feedback');
   const wrongFeedback = await feedback.innerText();
   assert.match(wrongFeedback, /not quite.*glucose is used in both/i);
+  assert(await reteachOffer.isVisible(), 'An incorrect response offers targeted teaching');
+  assert.equal(await task.getByText('Reteach', {exact: true}).count(), 1, 'The offer uses the existing Reteach action');
+  await reteach.locator('summary').press('Enter');
+  assert.match(await reteach.innerText(), /aerobic respiration uses glucose and oxygen/i);
+  await reteach.getByRole('button', {name: 'Return to question'}).press('Enter');
+  assert(await task.getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
+  assert.equal(await feedback.innerText(), wrongFeedback, 'Returning from teaching preserves incorrect feedback');
   await page.goto(url + '&task=2');
   await page.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
   assert(await task.getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
   assert.equal(await feedback.innerText(), wrongFeedback);
+  assert(await reteachOffer.isVisible(), 'Back restores the teaching offer after an incorrect response');
   await task.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
   assert.equal(await task.getByRole('button', {name: 'Help (shows answer explanation)'}).isVisible(), false);
   await page.clock.fastForward(10000);
@@ -53,14 +66,30 @@ try {
   assert.match(await task.innerText(), /Help: Oxygen/);
   assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0);
   assert.equal(await task.getByText('Reteach', {exact: true}).count(), 1);
+  assert(await reteachOffer.isVisible(), 'Help offers targeted teaching');
+  await reteach.locator('summary').press('Enter');
+  await reteach.getByRole('button', {name: 'Return to question'}).press('Enter');
+  assert(await task.getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
+  assert.equal(await feedback.innerText(), wrongFeedback, 'Returning after Help preserves feedback');
+  assert.match(await task.locator('.school-b4-help').innerText(), /Help: Oxygen/, 'Returning preserves the Help explanation');
   await task.getByRole('radio', {name: 'Oxygen', exact: true}).check();
   await task.getByRole('button', {name: 'Check', exact: true}).press('Enter');
   assert.match(await feedback.innerText(), /aerobic respiration uses oxygen/i);
   assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 1);
+  assert.equal(await reteachOffer.isVisible(), false, 'Success has no duplicate teaching prompt');
+  assert.equal(await task.getByText('Reteach', {exact: true}).count(), 1, 'Quiet Reteach remains available after success');
+  assert.doesNotMatch(await feedback.innerText(), /reteach|another explanation/i);
   assert.match(await task.getByRole('button', {name: 'Continue', exact: true}).getAttribute('class'), /school-primary/);
+  const correctFeedback = await feedback.innerText();
+  await reteach.locator('summary').press('Enter');
+  await reteach.getByRole('button', {name: 'Return to question'}).press('Enter');
+  assert(await task.getByRole('radio', {name: 'Oxygen', exact: true}).isChecked());
+  assert.equal(await feedback.innerText(), correctFeedback, 'Returning from teaching preserves successful feedback');
   await page.reload();
   assert(await task.getByRole('radio', {name: 'Oxygen', exact: true}).isChecked());
   assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute('data-feedback-animate'), null);
+  assert.equal(await reteachOffer.isVisible(), false, 'Reloaded success does not show the teaching prompt');
+  assert(await reteach.locator('summary').isVisible(), 'Quiet teaching remains available after reload');
   await task.getByRole('button', {name: 'Continue', exact: true}).press('Enter');
   await task.getByRole('heading', {name: second}).waitFor();
   await page.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
@@ -81,6 +110,24 @@ try {
   await page.getByRole('link', {name: 'Back to Revise'}).press('Enter');
   await task.getByRole('heading', {name: /During a fast run/}).waitFor();
   await page.close();
+
+  // Help alone should offer teaching, without requiring a previous wrong check.
+  const helpOnly = await browser.newPage();
+  await helpOnly.clock.install();
+  await helpOnly.goto(url + '&task=1');
+  const helpCard = helpOnly.locator('.school-check');
+  await helpCard.getByRole('radio', {name: 'Glucose', exact: true}).check();
+  await helpCard.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
+  await helpOnly.clock.fastForward(10000);
+  await helpCard.getByRole('button', {name: 'Help (shows answer explanation)'}).press('Enter');
+  assert(await helpCard.locator('.school-b4-teaching-offer').isVisible(), 'Help alone offers Reteach');
+  assert.equal(await helpCard.getByText('Reteach', {exact: true}).count(), 1);
+  await helpCard.locator('.school-b4-teaching summary').press('Enter');
+  await helpCard.getByRole('button', {name: 'Return to question'}).press('Enter');
+  assert(await helpCard.getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
+  assert.equal(await helpCard.locator('.school-check-feedback').innerText(), '');
+  assert.match(await helpCard.locator('.school-b4-help').innerText(), /Help: Oxygen/);
+  await helpOnly.close();
 
   // Completing Revise must not report the distinct Learn checks as complete.
   const completion = await browser.newPage();
