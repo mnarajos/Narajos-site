@@ -149,10 +149,6 @@ export function mountRespirationRevise(host, model, lesson) {
         // earlier step unchanged; an empty new record starts at zero.
         if (!Object.hasOwn(latest, "step")) latest.step = 0;
         latest.respirationRevise = pilot;
-        // Only mark legacy completion after every original check was checked
-        // correctly. A direct link or a revealed answer is not completion.
-        const finished = steps.every((_, index) => Boolean(pilot.tasks[index + 1]?.correct));
-        if (finished) latest.done = true;
         localStorage.setItem(key, JSON.stringify(latest));
         original = latest;
         volatile.delete(key);

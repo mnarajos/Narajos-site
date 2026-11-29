@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
 
 const {server, base} = await servePublic();
@@ -67,6 +68,25 @@ try {
   await task.getByRole('heading', {name: /During a fast run/}).waitFor();
   await page.close();
 
+  // Completing Revise must not report the distinct Learn checks as complete.
+  const completion = await browser.newPage();
+  const answers = ['Oxygen', 'Lactic acid', 'Carbon dioxide', 'Glucose is only partly broken down.', 'To deliver more oxygen to working muscles'];
+  for (let index = 0; index < answers.length; index++) {
+    await completion.goto(url + '&task=' + (index + 1));
+    const card = completion.locator('.school-check');
+    await card.getByRole('radio', {name: answers[index], exact: true}).check();
+    await card.getByRole('button', {name: 'Check', exact: true}).press('Enter');
+    assert.equal(await card.locator('[data-learning-feedback="correct"]').count(), 1);
+  }
+  await completion.reload();
+  assert(await completion.locator('.school-check').getByRole('radio', {name: answers.at(-1), exact: true}).isChecked());
+  const completedRecord = await completion.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
+  assert.notEqual(completedRecord.done, true, 'Revise must not mark the Learn checks complete');
+  await completion.goto(url + '&route=learn');
+  assert.equal(await completion.getByText('Guided checks complete', {exact: true}).count(), 0);
+  assert(await completion.getByText('Trace oxygen from the lungs to a working muscle').first().isVisible());
+  await completion.close();
+
   const legacy = await browser.newPage();
   await legacy.addInitScript(key => localStorage.setItem(key, JSON.stringify({step: 0, open: true, selected: 'Glucose', correct: false, feedback: 'Incorrect.', draft: 'My old draft', notes: {0: ['My old note']}})), key);
   await legacy.goto(url);
@@ -110,13 +130,32 @@ try {
     const panel = capture.locator('.school-check');
     await panel.getByRole('heading', {name: first}).waitFor();
     assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${name} initial page overflow`);
-    await capture.screenshot({path: `/tmp/respiration-${name}-question.png`, fullPage: true});
+    await capture.screenshot({path: `/tmp/narajos-respiration-${name}-question.png`, fullPage: true});
     await panel.getByRole('radio', {name: 'Oxygen', exact: true}).check();
     await panel.getByRole('button', {name: 'Check', exact: true}).press('Enter');
     assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${name} feedback page overflow`);
-    await capture.screenshot({path: `/tmp/respiration-${name}-feedback.png`, fullPage: true});
+    await capture.screenshot({path: `/tmp/narajos-respiration-${name}-feedback.png`, fullPage: true});
+    await capture.addScriptTag({content: axe.source});
+    const violations = await capture.evaluate(async () => (await window.axe.run({runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']}})).violations.filter(rule => ['serious', 'critical'].includes(rule.impact)).map(rule => ({id: rule.id, targets: rule.nodes.map(node => node.target)})));
+    assert.deepEqual(violations, [], `${name} feedback accessibility`);
     await capture.close();
   }
+  const glossary = await browser.newPage({viewport: {width: 390, height: 844}});
+  for (const n of [3, 4]) {
+    await glossary.goto(url + '&task=' + n);
+    const card = glossary.locator('.school-check');
+    await card.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
+    const term = card.locator('button.context-vocabulary-term[data-vocabulary-term="gcse-anaerobic-respiration"]');
+    await term.press('Enter');
+    const dialog = glossary.locator('dialog.vocabulary-panel[open]');
+    await dialog.locator('.vocabulary-meaning').waitFor();
+    await glossary.keyboard.press('Escape');
+    assert(await term.evaluate(el => el === document.activeElement), 'Closing the glossary returns keyboard focus');
+    await glossary.addScriptTag({content: axe.source});
+    const violations = await glossary.evaluate(async () => (await window.axe.run({runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']}})).violations.filter(rule => ['serious', 'critical'].includes(rule.impact)).map(rule => rule.id));
+    assert.deepEqual(violations, [], `Task ${n} hint accessibility`);
+  }
+  await glossary.close();
   assert.deepEqual(errors, []);
   console.log('Respiration Revise direct links, feedback, support, restoration, legacy work, routes and responsive checks passed.');
 } finally { await browser.close(); server.close(); }

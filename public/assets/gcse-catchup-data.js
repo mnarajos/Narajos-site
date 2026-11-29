@@ -785,12 +785,15 @@ const respirationRevise = complementary["respiration-exercise"];
 const respirationSupport = [
   ["Compare the inputs of the two types of respiration.", "Aerobic respiration uses glucose and oxygen. Anaerobic respiration does not require oxygen.", ["Glucose is used in both types of respiration.", "Carbon dioxide is a product of aerobic respiration, not an input."]],
   ["Recall the muscle equation rather than the yeast equation.", "In muscle cells, anaerobic respiration converts glucose to lactic acid. Aerobic respiration can continue alongside it.", ["Ethanol is a product of anaerobic respiration in yeast.", "Oxygen is not a product of anaerobic respiration in muscles."]],
-  ["Recall the products of fermentation in yeast.", "Yeast can respire anaerobically: glucose is converted to ethanol and carbon dioxide.", ["Oxygen is not a product of fermentation.", "Hydrogen is not a product of fermentation in yeast."]],
-  ["Compare how completely glucose is broken down.", "Anaerobic respiration breaks glucose down incompletely; its products retain some energy.", ["Glucose is converted into products rather than disappearing.", "Muscle cells still use glucose during anaerobic respiration."]]
+  ["Recall what happens during anaerobic respiration in yeast.", "Yeast can respire anaerobically: glucose is converted to ethanol and carbon dioxide.", ["Oxygen is not a product of fermentation.", "Hydrogen is not a product of fermentation in yeast."]],
+  ["Compare how completely glucose is broken down during anaerobic respiration.", "Anaerobic respiration breaks glucose down incompletely; its products retain some energy.", ["Glucose is converted into products rather than disappearing.", "Muscle cells still use glucose during anaerobic respiration."]]
 ];
 [...respirationRevise.steps, respirationRevise.retry].forEach((q, i) => {
   const [hint, supportTeaching, feedback] = respirationSupport[i];
   Object.assign(q, {hint, supportTeaching});
+  // These definitions support the question without exposing its answer. The
+  // aerobic and anaerobic definitions reveal the answers to tasks 1 and 2.
+  if (i === 2 || i === 3) q.hintTerm = {id: "gcse-anaerobic-respiration", label: "anaerobic respiration"};
   q.options.forEach((option, n) => { option.feedback = feedback[n]; });
 });
 respirationRevise.exerciseApplication = {
