@@ -461,7 +461,7 @@ window.KeystoneHumanLessons = {
         "Use the positions and sizes of cells and spaces as evidence. The colour depends on the stain and is less useful for identification.",
         "In this testis field, several layers of developing germ cells lining the pale lumen indicate a seminiferous tubule."
       ],
-      explainPhotos: [[], [], [testicular]],
+      explainPhotos: [[], [], [{...testicular, caption: "Follow the layers of developing germ cells towards the pale lumen of this seminiferous tubule.", changes: "Resized and converted to WebP"}]],
       compare: {caption: "Two gametes and their contributions", head: ["Gamete", "Feature and function"], rows: [
         ["Sperm cell", "A flagellum propels the cell. Mitochondria in the midpiece supply some of the ATP for movement. The head carries a haploid nucleus and an acrosome whose contents help the sperm penetrate the coverings around the oocyte."],
         ["Oocyte (egg cell)", "The large cytoplasm provides organelles, stored RNA and nutrients for early development. Following sperm entry, cortical granules release material that changes the surrounding coat and helps prevent entry by another sperm."]
