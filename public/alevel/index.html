@@ -6393,12 +6393,13 @@ var paperSummaries={p1:"Topics 1–4",p2:"Topics 5–8",p3:"Topics 1–8, data a
 function showHome(focus){
  L=null;
  var h='<h1>Choose where to start</h1><ul class="course-destinations">'+
-  '<li><a href="#topics"><strong>Topics</strong><span>Learn and revise all eight topics</span><span class="destination-arrow" aria-hidden="true">→</span></a></li>'+
-  '<li><a href="#practicals"><strong>Required practicals</strong><span>Explore all 12 practicals</span><span class="destination-arrow" aria-hidden="true">→</span></a></li></ul>';
+  '<li><a class="destination-topics" href="#topics"><strong>Topics</strong><span>Learn and revise all eight topics</span><span class="destination-arrow" aria-hidden="true">→</span></a></li>'+
+  '<li><a class="destination-practicals" href="#practicals"><strong>Required practicals</strong><span>Explore all 12 practicals</span><span class="destination-arrow" aria-hidden="true">→</span></a></li></ul>';
  var due=KSReview.progress().due;
- h+='<nav class="course-home-links" aria-label="Study shortcuts"><a href="#exam">Exam Skills</a><a href="#flashcards">Flashcards</a><a href="#quick">Quick questions</a>'+
-  (due?'<a href="#spaced">'+due+' due for review</a>':'')+'</nav>';
- h+='<section aria-labelledby="browse-papers"><h2 id="browse-papers">Browse by paper</h2><ul class="rows course-papers">'+PAPERS.map(function(p){
+ h+='<nav class="study-shortcuts" aria-label="Study shortcuts">'+
+  studyShortcut("#exam","Exam Skills","exam")+studyShortcut("#flashcards","Flashcards","flashcards")+
+  (due?studyShortcut("#spaced",due+" due for review","flashcards"):"")+'</nav>';
+ h+='<section aria-labelledby="browse-papers"><h2 id="browse-papers">Browse by paper</h2><ul class="rows course-papers paper-selection">'+PAPERS.map(function(p){
   return rowA("#paper-"+p.id,p.name,paperSummaries[p.id]);
  }).join("")+'</ul></section>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
@@ -6432,12 +6433,17 @@ function pRPs(p){var built=p.topics.filter(function(t){return DATA[t];});return 
 function pSkills(p){return SKILLS.filter(function(x){return (p.id==="p3"?x.p3:(x.ts||[x.t]).some(function(tt){return p.topics.indexOf(tt)>-1;}))&&!(x.ht&&S.tier==="F");});}
 var CHEV='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 function rowA(href,title,sub,key){return '<li><a href="'+href+'">'+(key?'<span class="rk">'+key+'</span>':'')+'<span class="rt">'+esc(title)+(sub?'<span class="rs">'+esc(sub)+'</span>':'')+'</span>'+CHEV+'</a></li>';}
+function studyShortcut(href,label,kind){
+ return '<a class="shortcut-'+kind+'" href="'+href+'">'+esc(label)+CHEV+'</a>';
+}
 function showPaper(p,focus){
  L=null;
  var h='<p class="crumb"><a href="#">← Home</a></p><h1>'+esc(p.name)+'</h1><p class="spec">'+esc(p.d)+'</p>';
  h+='<h2>Topics</h2><ul class="topics">'+p.topics.map(topicCard).join("")+
   (p.id==="p3"?'<li><a class="topic" href="#exam-essaywriting"><span class="code">25 marks</span><span class="tname">Essay skills</span><span class="tprog">Plan and write a synoptic essay</span></a></li>':'')+'</ul>';
- h+='<p class="course-home-links"><a href="#flash-'+p.id+'">Flashcards</a><a href="#prac-'+p.id+'">Practicals</a><a href="#pskills-'+p.id+'">Maths Skills</a><a href="#exam">Exam Skills</a></p>';
+ h+='<nav class="study-shortcuts" aria-label="Paper study shortcuts">'+
+  studyShortcut("#flash-"+p.id,"Flashcards","flashcards")+studyShortcut("#prac-"+p.id,"Practicals","practicals")+
+  studyShortcut("#pskills-"+p.id,"Maths Skills","maths")+studyShortcut("#exam","Exam Skills","exam")+'</nav>';
  if(p.id==="p3")h+='<ul class="rows">'+
   rowA("/alevel/evidence/","Evaluate unfamiliar data","Practise selecting evidence and qualifying a scientific conclusion.")+'</ul>';
  var rows="";
@@ -6483,7 +6489,7 @@ function showSettings(focus){L=null;
 }
 /* Quick 2 minutes (20 November, teacher: Option 3 – on each paper's Flashcards page and each topic page, not on home).
    Scope: p1/p2 = that paper's topics; p3 = the decks ticked on the Paper 3 flashcards page; aN = one topic. */
-function qcardHTML(href,sub){return '<a class="qcard" href="'+href+'"><span class="qi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="qt"><b>Quick 2 minutes</b><small>'+sub+'</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>';}
+function qcardHTML(href,sub){return '<a class="qcard" href="'+href+'"><span class="qi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><span class="qt"><b>Two-minute round</b><small>'+sub+'</small></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>';}
 function startQuick(sc){var ks,pp=null;
  if(sc&&/^a\d$/.test(sc))ks=[sc];
  else if(sc&&(pp=PAPERS.filter(function(p){return p.id===sc;})[0])){ks=pp.id==="p3"?fcSel(pp):pp.topics;}
@@ -7424,9 +7430,13 @@ var FC_GROUPS=[["Topic key words","Read the definition and type the key word.",n
 function fcToggle(on){return '<fieldset class="tier fctog"><legend class="sr-only">Timed</legend><div class="seg"><label><input type="radio" name="fct" value="0"'+(on?'':' checked')+'><span>Untimed</span></label><label><input type="radio" name="fct" value="1"'+(on?' checked':'')+'><span>Timed</span></label></div></fieldset>';}
 function wireFcToggle(){$$("input[name=fct]").forEach(function(x){x.onchange=function(){S.fcTimed=x.value==="1";save();if(S.fcTimed)showTimedMenu();else showFlash();};});}
 function topicDecks(){return SCI[0].topics.filter(function(x){return DATA[x[0]]&&CARDS[x[0]];}).map(function(x){return x[0];});}
+function flashcardsHeader(timed){
+ return '<p class="crumb"><a href="#">← Home</a></p><h1>Flashcards</h1>'+
+  qcardHTML('#quick','10 key words from the whole course')+fcToggle(timed);
+}
 function showFlash(){stopTimer();if(G)G.over=true;L=null;
  if(S.fcTimed)return showTimedMenu();
- var h='<p class="crumb"><a href="#">← Home</a></p><h1>Flashcards</h1><p class="lead">Untimed: cards you miss or pass come back at the end, until you have them all. Timed: ten words against the clock, getting harder as you improve.</p>'+fcToggle(false);
+ var h=flashcardsHeader(false)+'<p class="lead">Cards you miss or pass come back at the end, until you have them all.</p>';
  h+='<section class="kr-entry"><h2>Spaced review</h2><p>Review terms you previously missed and revisit successful cards after a delay.</p><a class="btn primary" href="#spaced">Open review dashboard</a></section>';
  FC_GROUPS.forEach(function(g){var ks=g[2]||topicDecks();h+='<section class="fcg"><h2>'+esc(g[0])+'</h2><p class="lead">'+esc(g[1])+'</p><p class="sklinks">'+ks.map(function(k){return '<a class="btn" href="#cards-'+k+'">'+esc(DATA[k]?DATA[k].code:deckName(k).split(":")[0])+' <span class="small">('+CARDS[k].length+')</span></a>';}).join("")+'</p></section>';});
  h+='<section class="fcg"><h2>Reverse cards</h2><p class="lead">See the key word and give the definition – say it or write it, then check it and mark yourself honestly. Cards you have not got yet come back at the end.</p><p class="sklinks">'+topicDecks().map(function(k){return '<a class="btn" href="#rev-'+k+'">'+esc(DATA[k].code)+' <span class="small">('+CARDS[k].length+')</span></a>';}).join("")+'</p></section>';
@@ -7566,7 +7576,7 @@ function showFlashP(p){stopTimer();if(G)G.over=true;L=null;FCP=p;
  draw();}
 function showTimedMenu(){stopTimer();if(G)G.over=true;L=null;var tf=tfState(),ts=SCI[0].topics.filter(function(x){return DATA[x[0]]&&CARDS[x[0]];}).concat([["where","Where does it happen?",""],["ions","Ions and their roles",""],["confused","Commonly confused pairs",""],["proteins","Proteins",""],["enzymes","Enzymes",""],["hormones","Hormones",""],["msw","Mark-scheme words",""]]);
  var sel=tf.topics&&tf.topics.length?tf.topics.filter(function(k){return CARDS[k];}):topicDecks();
- var h='<p class="crumb"><a href="#">← Home</a></p><h1>Flashcards</h1>'+fcToggle(true)+'<p class="lead">Ten clues, one key word each. Get as many right as you can before the time runs out. Aim for 80% or more, then try a faster level. The words get harder as you improve, and easier if you find them hard.</p>';
+ var h=flashcardsHeader(true)+'<p class="lead">Ten clues, one key word each. Get as many right as you can before the time runs out. Aim for 80% or more, then try a faster level. The words get harder as you improve, and easier if you find them hard.</p>';
  h+='<fieldset class="tsel"><legend>Decks to include</legend>'+ts.map(function(x){return '<label class="opt"><input type="checkbox" name="tt" value="'+x[0]+'"'+(sel.indexOf(x[0])>=0?' checked':'')+'><span class="otext">'+esc(x[2]?x[1]+": "+x[2]:x[1])+'</span></label>';}).join("")+'</fieldset>';
  h+='<h2>Choose a level</h2><div class="tlv">'+LEVELS.map(function(L0,i){var b=tf.best[i];return '<button type="button" class="btn big'+(i===tf.lv?' primary':'')+'" data-l="'+i+'">'+L0.n+': 10 words in '+secs(L0.s)+(b!==undefined?' · best '+b+'%':'')+'</button>';}).join("")+'</div><p id="msg" class="msg" aria-live="polite"></p>';
  render(h);wireFcToggle();$$("button[data-l]").forEach(function(b){b.onclick=function(){var t=$$("input[name=tt]:checked").map(function(x){return x.value;});if(!t.length){$("#msg").textContent="Tick at least one topic.";return;}tf.topics=t;save();startTimed(t,+b.dataset.l);};});}
