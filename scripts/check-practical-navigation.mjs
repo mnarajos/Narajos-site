@@ -97,7 +97,7 @@ try {
       await page.goto(base+`/alevel/#catchup-${topic}`);
       await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
       assert.equal(new URL(page.url()).hash,`#practical-${number}`);
-      await page.getByRole('link',{name:/Back to Catch up/}).click();
+      await page.getByRole('link',{name:number===11?/Back to Learn/:/Back to Catch up/}).click();
       assert.equal(new URL(page.url()).hash,`#catchup-${topic}`);
     }
     // Full RP7 and RP9 simulations open separately so the practical stays available.

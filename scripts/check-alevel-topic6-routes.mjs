@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {chromium} from 'playwright';
+import {servePublic} from './browser-test-site.mjs';
+
+const ids = 'tropisms taxes reflex pacinian eye heartrate hrcontrol resting actionpot speed synapse summation muscle sliding sliding2 fibres homeo glucose secondmsg diabetes glucal kidney loop adh'.split(' ');
+const {server, base} = await servePublic();
+const course = base + '/alevel/';
+const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
+const errors = [];
+async function openPage(width) {
+  const page = await browser.newPage({viewport:{width, height:850}, reducedMotion:'reduce'});
+  page.on('pageerror', error => errors.push(error.message));
+  return page;
+}
+
+async function findQuestion(page, concept, target) {
+  await page.goto(course + '#lesson-a6-' + concept);
+  if (await page.locator('#go').count()) await page.locator('#go').click();
+  for (let i = 0; i < 70; i++) {
+    if (await target.isVisible()) return;
+    if (await page.locator('#rtgo').count()) {
+      await page.locator('#rtgo').click();
+      continue;
+    }
+    assert(await page.locator('#qf').count(), concept + ': ran out of questions');
+    await page.locator('#qhelp summary').click();
+    await page.locator('#idk').click();
+    await page.locator('#act').click();
+  }
+  assert.fail(concept + ': expected question was not reached');
+}
+
+try {
+  const page = await openPage(1280);
+  const topic = course + '#topic-a6';
+  await page.goto(topic);
+  const learnCards = page.locator('.concept-links a[href^="#catchup-a6-"]').filter({hasText:/^Learn/});
+  assert.deepEqual(await learnCards.evaluateAll(links => links.map(a => a.hash.slice('#catchup-a6-'.length)).sort()), [...ids].sort());
+  for (const id of ids) {
+    const learn = '#catchup-a6-' + id, revise = '#lesson-a6-' + id;
+    const card = page.locator('.concept').filter({has:page.locator('h3 a[href="' + learn + '"]')});
+    const title = await card.locator('h3 a').innerText();
+    assert.equal(await card.locator('.concept-links').getByRole('link',{name:/^Revise/}).getAttribute('href'), revise);
+    await card.locator('.concept-links').getByRole('link',{name:/^Learn/}).click();
+    await page.getByRole('heading',{level:1, name:title, exact:true}).waitFor();
+    assert.equal(new URL(page.url()).hash, learn);
+    const routes = page.getByRole('navigation',{name:'Learning routes'});
+    assert.equal(await routes.getByRole('link',{name:'Learn', exact:true}).getAttribute('aria-current'), 'page');
+    if (id === 'kidney') assert.equal(await page.getByRole('link',{name:/Independent Practice: Co-transport/i}).first().getAttribute('href'), '/alevel/independent-practice/co-transport/');
+    if (id === 'heartrate') assert.equal(await page.getByRole('link',{name:/Cardiac model/}).getAttribute('href'), '/teaching/simulations/cardiac-cycle/');
+    if (id === 'hrcontrol') assert.equal(await page.getByRole('link',{name:/Cardiac model/}).count(), 0);
+    await routes.getByRole('link',{name:'Revise', exact:true}).click();
+    await page.locator('#go, #qf').first().waitFor();
+    assert.equal(new URL(page.url()).hash, revise);
+    await page.goto(topic);
+  }
+  for (const id of ['ctx6','traps6','pass6','pass6b']) {
+    await page.locator('h3 a[href="#lesson-a6-' + id + '"]').click();
+    await page.locator('#go, #qf').first().waitFor();
+    await page.goto(topic);
+  }
+  for (const [hash, evidence] of [
+    ['#catchup-a6-summation', /temporal summation/i], ['#catchup-a6-secondmsg', /adenylate cyclase/i],
+    ['#catchup-a1-tests', /2 cm³ stock plus 8 cm³ water/], ['#catchup-p3s-dilutions', /Volume of stock = final volume ÷ dilution factor/i],
+    ['#practice-nerve', /speed and frequency/i], ['#practical-10', /choice chamber/i], ['#practical-11', /calibration/i],
+    ['#exam-passages', /passage/i]
+  ]) {
+    await page.goto(course + hash);
+    await page.locator('main').getByText(evidence).first().waitFor({state:'attached'});
+  }
+  for (const path of ['/alevel/independent-practice/co-transport/', '/teaching/simulations/cardiac-cycle/']) {
+    const response = await page.goto(base + path);
+    assert.equal(response.status(), 200, path);
+    if (path.includes('cardiac')) {
+      await page.getByRole('button',{name:/Electrical conduction/i}).click();
+      assert.equal(await page.locator('body').getAttribute('data-scene'), 'elec');
+    }
+  }
+  await page.close();
+
+  for (const width of [375,1280]) {
+    const p = await openPage(width);
+    const inverse = p.getByRole('link',{name:'Reteach: finding the stock volume', exact:true});
+    await findQuestion(p, 'glucal', inverse);
+    const legend = p.locator('#qf legend'), input = p.locator('#numin'), feedback = p.locator('#fb');
+    const question = await legend.innerText();
+    assert.match(question, /What volume of stock solution is needed/);
+    const answer = question.includes('needs 10 cm³') ? '0.5' : '2';
+    await input.fill(answer);
+    await p.locator('#act').press('Enter');
+    await feedback.waitFor({state:'visible'});
+    const checked = await feedback.innerText();
+    assert.match(checked, /Correct/);
+    const learn = p.getByRole('link',{name:'Learn', exact:true});
+    for (const [link, viaTeaching] of [[inverse, false], [inverse, true], [learn, false]]) {
+      await link.press('Enter');
+      await p.getByRole('link',{name:/^Explore the practical/}).press('Enter');
+      await p.locator('#rp-activity .rp-question').first().waitFor();
+      assert.equal(new URL(p.url()).hash, '#practical-11');
+      if (viaTeaching) {
+        await p.getByRole('link',{name:/Back to Learn/}).press('Enter');
+        assert.equal(new URL(p.url()).hash, '#catchup-p3s-dilutions');
+        await p.getByRole('link',{name:'Return to your question', exact:true}).press('Enter');
+      } else {
+        await p.getByRole('link',{name:'Return to your topic question', exact:true}).press('Enter');
+      }
+      await feedback.waitFor({state:'visible'});
+      assert.equal(new URL(p.url()).hash, '#lesson-a6-glucal');
+      assert.equal(await legend.innerText(), question);
+      assert.equal(await input.inputValue(), answer);
+      assert.equal(await feedback.innerText(), checked);
+    }
+    const nerve = p.getByRole('link',{name:'Reteach: conduction speed', exact:true});
+    await findQuestion(p, width === 375 ? 'ctx6' : 'speed', nerve);
+    const original = await legend.innerText();
+    await input.fill('47');
+    await nerve.click();
+    await p.getByText(/Speed = distance ÷ time/).first().waitFor();
+    await p.getByRole('link',{name:'Return to your topic question', exact:true}).click();
+    assert.equal(await legend.innerText(), original);
+    assert.equal(await input.inputValue(), '47');
+    await p.close();
+  }
+  assert.deepEqual(errors, []);
+  console.log('All 24 Topic 6 pairs, mixed and passage entrances, RP11 checked returns and conduction-speed drafts passed.');
+} finally {
+  await browser.close();
+  server.close();
+}

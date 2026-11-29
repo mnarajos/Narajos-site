@@ -53,7 +53,7 @@ try {
       await returnLink.waitFor();
       assert.equal(new URL(page.url()).hash, "#catchup-" + concept);
       await returnLink.click();
-      const back = page.getByRole("link", { name: index === 3 ? /Back to membrane teaching/ : index === 4 ? /Back to Learn/ : /Back to Catch up/ });
+      const back = page.getByRole("link", { name: index === 3 ? /Back to membrane teaching/ : [4, 9, 10].includes(index) ? /Back to Learn/ : /Back to Catch up/ });
       await back.waitFor();
       assert.equal(await back.getAttribute("href"), "#catchup-" + concept);
       await page.goto(course + "#practicals");
