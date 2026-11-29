@@ -22,9 +22,11 @@ const gcsePairs = {
   "atomic-number": {topic: "c1", scope: "This lesson covers protons, electrons, ions and isotope identity. The isotope revision set also includes weighted relative atomic mass calculations.", revisions: [["particles", "Protons, neutrons, and electrons"], ["isotopes", "Isotopes and relative atomic mass"]]},
   "periodic-table": {topic: "c1", scope: "This lesson focuses on groups and outer-shell electrons. The revision set also covers Mendeleev and the history of the table.", revisions: [["ptable", "The periodic table"]]},
   "energy-stores": {topic: "p1", scope: "This lesson introduces energy stores, transfers and dissipation. The revision sets also cover wider systems, conservation, insulation and lubrication.", revisions: [["stores", "Energy stores and systems"], ["conserve", "Conservation and dissipation of energy"]]},
-  "energy-transfer": {topic: "p1", scope: "This lesson introduces power and efficiency using energy transfers. The revision set also includes efficiency calculated using power.", revisions: [["power", "Power"], ["efficiency", "Efficiency"]]}
+  "energy-transfer": {topic: "p1", scope: "This lesson introduces power and efficiency using energy transfers. The revision set also includes efficiency calculated using power.", revisions: [["power", "Power"], ["efficiency", "Efficiency"]]},
+  "vaccine-memory": {topic: "b3", scope: "This lesson introduces specific antibodies, vaccination and why antibiotics do not treat viruses. The revision sets also cover memory-cell detail, population immunity and other infection topics.", revisions: [["vaccination", "Vaccination"], ["traps", "Exam traps: Infection and response"]]},
+  "prevention-and-medicines": {topic: "b3", scope: "This lesson introduces transmission, symptoms, antibiotic resistance and medicine testing. The revision sets also cover other diseases and aspects of drug development, including placebo and double-blind trials.", revisions: [["viral", "Viral diseases"], ["bacterial", "Bacterial diseases"], ["fungprot", "Fungal and protist diseases"], ["pathogens", "Pathogens and how they spread"], ["drugs", "Antibiotics and painkillers"], ["devel", "Discovering and developing drugs"], ["traps", "Exam traps: Infection and response"]]}
 };
-const gcseTopicTitles = {b1: "Cell biology", b2: "Organisation", c1: "Atomic structure and the periodic table", p1: "Energy"};
+const gcseTopicTitles = {b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
 if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];

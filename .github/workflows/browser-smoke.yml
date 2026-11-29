@@ -38,6 +38,8 @@ jobs:
         run: node scripts/check-alevel-topic2-routes.mjs
       - name: Test A-level Topic 3 learning routes
         run: node scripts/check-alevel-topic3-routes.mjs
+      - name: Test A-level Topic 4 learning routes
+        run: node scripts/check-alevel-topic4-routes.mjs
       - name: Test A-level pilot transfers
         run: node scripts/check-alevel-pilot-transfer.mjs
       - name: Test A-level practical activities
@@ -80,8 +82,18 @@ jobs:
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes
         run: node scripts/check-gcse-b2-routes.mjs
+      - name: Test GCSE B3 Learn and Revise routes
+        run: node scripts/check-gcse-b3-routes.mjs
       - name: Test GCSE C1 and P1 Learn and Revise routes
         run: node scripts/check-gcse-c1-p1-routes.mjs
+      - name: Test KS3 Speed and Moments learning routes
+        run: node scripts/check-ks3-routes.mjs
+      - name: Test KS3 guided and written practice
+        run: node scripts/check-ks3-learn-practice.mjs
+      - name: Test KS3 Help restoration
+        run: node scripts/check-ks3-help-return.mjs
+      - name: Test KS3 Learn return to question
+        run: node scripts/check-ks3-learn-return.mjs
       - name: Test KS3 answer selection and checking
         run: node scripts/check-ks3-check.mjs
       - name: Test Human Biology membrane components Revise
