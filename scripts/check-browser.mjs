@@ -455,8 +455,21 @@ try{
  assert(await desktop.title(),"Homepage title missing");
  assert.equal(await desktop.title(),"Learning & Teaching in Science | Narajos");
  assert(await desktop.getByRole("heading",{name:"Learning & Teaching in Science",exact:true}).isVisible());
- assert(await desktop.getByRole("heading",{name:"Biology Simulations",exact:true}).isVisible());
- assert(await desktop.getByRole("heading",{name:"Learning Companions"}).isVisible(),"Learning Companions missing from homepage");
+ assert(await desktop.getByRole("heading",{name:"Choose your course",exact:true}).isVisible());
+ const courseRoutes=[["KS3 Science","/ks3/"],["GCSE Science","/gcse/"],["A-level Biology","/alevel/"],["Human Biology","/human-biology/"]];
+ for(const [name,route] of courseRoutes){
+  const card=desktop.locator(".home-courses a").filter({has:desktop.getByText(name,{exact:true})});
+  assert.equal(await card.count(),1,`Missing ${name} course entrance`);
+  assert.equal(await card.getAttribute("href"),route);
+  await card.click();
+  await desktop.waitForURL(base+route);
+  assert(await desktop.locator("main h1").first().isVisible(),`${name} destination did not render`);
+  if(route==="/ks3/") assert.equal(await desktop.getByRole("link",{name:"Years 7–11 Science Catch-up"}).getAttribute("href"),"/science-catch-up/");
+  await desktop.goto(base+"/");
+ }
+ assert(await desktop.getByRole("heading",{name:"Models and simulations",exact:true}).isVisible());
+ assert(await desktop.getByRole("heading",{name:"Teacher tools",exact:true}).isVisible());
+ assert.deepEqual(await desktop.locator(".home-option--sim .home-links a").evaluateAll(links=>links.map(a=>a.pathname)),["/teaching/simulations/","/teaching/enzyme-investigations/"]);
  assert((await desktop.locator(".home-philosophy").innerText()).includes("complement classroom teaching"),"Public purpose statement missing");
  assert.deepEqual(await desktop.locator(".home-option--questions .home-links a").evaluateAll(links=>links.map(a=>a.pathname)),["/teacher/","/teaching/focused-writing/"]);
  const homeMenu=desktop.locator(".site-nav details").first();
@@ -495,7 +508,7 @@ try{
  await desktop.keyboard.press("Escape");
  await desktop.waitForFunction(()=>!document.querySelector(".site-nav details").open);
  assert(await menus.nth(0).locator("summary").evaluate(el=>document.activeElement===el),"Escape did not return focus to menu summary");
- assert((await desktop.locator(".home-option--learn .home-links").innerText()).includes("GCSE Combined Science (AQA)"),"Missing AQA on homepage");
+ assert((await desktop.locator(".home-courses").innerText()).includes("AQA Combined Science"),"Missing AQA on homepage");
  const teacherMenu=desktop.locator(".site-nav .teacher-menu");
  await teacherMenu.locator("summary").click();
  assert(await teacherMenu.getByRole("link",{name:"Focused Writing",exact:true}).isVisible());
@@ -1575,11 +1588,15 @@ try{
  assert(!(await ks3Menu8.locator("ul").isVisible()),"Year 8 topics should stay collapsed when choosing Year 7");
  const year7Paths=await ks3Menu7.getByRole("link").evaluateAll(links=>links.map(link=>link.href));
  await ks3Menu8.locator("summary").click();
- assert.equal(await ks3Menu8.getByRole("link").count(),11);
+ assert.equal(await ks3Menu8.getByRole("link").count(),13);
  assert(!(await ks3Menu7.locator("ul").isVisible()),"Only one year list should open at a time");
  const year8Paths=await ks3Menu8.getByRole("link").evaluateAll(links=>links.map(link=>link.href));
  for(const path of [...year7Paths,...year8Paths]){
-  await navPage.goto(path);
+  const lessonURL=new URL(path);
+  assert.equal(lessonURL.searchParams.get("guided"),"1","KS3 year links should open guided activities");
+  // The checks below exercise the complete lesson, including content outside the guided flow.
+  lessonURL.searchParams.delete("guided");
+  await navPage.goto(lessonURL.href);
   await navPage.getByRole("heading",{name:"Check your understanding",exact:true}).waitFor();
   const firstCheck=navPage.locator("[data-catchup-check]").first();
   const expectedChecks=new URL(path).searchParams.get("topic")==="fair-tests" ? 4 : /\/ks3\/(lesson|cells)\//.test(path) ? 3 : 2;
@@ -1736,12 +1753,12 @@ try{
  await navPage.goto(base+"/ks3/adaptation/");
  await navPage.getByText("Compare rock pocket mouse populations",{exact:true}).click();
  assert((await navPage.getByRole("link",{name:/Open the HHMI pictures/}).getAttribute("href")).endsWith("MouseColorVar-Illustrations-act.pdf"));
- await navPage.goto(year7Paths[11]);
+ await navPage.goto(base+"/ks3/lesson/?topic=space");
  const earthOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  const rotateEarth=earthOpening.getByRole("button",{name:"Turn Earth a quarter turn"});
  await rotateEarth.click();
  await earthOpening.getByRole("status").filter({hasText:"Daytime. The location faces the Sun."}).waitFor();
- await navPage.goto(year8Paths[9]);
+ await navPage.goto(base+"/ks3/lesson/?topic=electricity");
  const circuitOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  await circuitOpening.getByRole("button",{name:"Close switch in circuit A"}).click();
  await circuitOpening.getByRole("status").filter({hasText:"The lamp lights."}).waitFor();
@@ -1751,7 +1768,7 @@ try{
  const momentsOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  await momentsOpening.getByRole("button",{name:"3 m",exact:true}).click();
  await momentsOpening.getByRole("status").filter({hasText:"The right end drops."}).waitFor();
- await navPage.goto(year8Paths[10]);
+ await navPage.goto(base+"/ks3/lesson/?topic=metals");
  await navPage.getByRole("link",{name:"Choose another Year 8 topic"}).click();
  await navPage.waitForURL(base+"/science-catch-up/?year=8");
  await navPage.getByRole("heading",{name:"Year 8 Science",exact:true}).waitFor();
@@ -2058,7 +2075,7 @@ try{
  await mobile.close();
  await desktop.close();
  assert.deepEqual(errors,[],"Uncaught page errors: "+errors.join("; "));
- console.log("Browser smoke checks passed: dropdown dismissal and keyboard focus, AQA label, simulation card links, accessible diagrams, curated simulation cross-links, A-level/Human Biology catch-up, F170 transplant activities and mobile layout.");
+ console.log("Browser smoke checks passed: dropdown dismissal and keyboard focus, course entrances, AQA label, simulation card links, accessible diagrams, curated simulation cross-links, A-level/Human Biology catch-up, F170 transplant activities and mobile layout.");
 }finally{
  await browser.close();await new Promise(done=>server.close(done));
 }

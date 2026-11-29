@@ -32,8 +32,11 @@ export async function checkPilotTransfer(browser, base) {
     assert.match(new URL(page.url()).pathname, /\/alevel\/chromatography\/$/, "the full simulation must also open directly");
 
     await go("topic-a2");
-    await page.locator('a[href="#theory-a2-osmosis"]').press("Enter");
+    await page.getByRole("link", { name: "Osmosis and water potential (RP3)", exact: true }).press("Enter");
     let theory = page.locator("#osmosis-theory-pilot");
+    await theory.getByRole("heading", { name: "Compare water potentials" }).waitFor();
+    await go("topic-a2");
+    await page.getByRole("link", { name: /^Learn\s*:\s*Osmosis and water potential \(RP3\)$/i }).press("Enter");
     await theory.getByRole("heading", { name: "Compare water potentials" }).waitFor();
     assert.equal(await theory.locator('.osm-routes [aria-current="page"]').innerText(), "Learn");
     assert(await theory.getByRole("img", { name: /number line.*minus 600.*minus 200/i }).isVisible(), "the theory guide should reuse the labelled comparison visual");
