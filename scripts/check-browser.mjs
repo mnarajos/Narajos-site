@@ -1603,7 +1603,7 @@ try{
   // The checks below exercise the complete lesson, including content outside the guided flow.
   lessonURL.searchParams.delete("guided");
   await navPage.goto(lessonURL.href);
-  const routedMotion=["journey-speed","balanced-moments","forces","work-done"].includes(lessonURL.searchParams.get("topic"));
+  const routedMotion=["journey-speed","balanced-moments","forces","work-done","energy-transfers","electricity","light-and-sound"].includes(lessonURL.searchParams.get("topic"));
   if(routedMotion) await navPage.getByText("More practice",{exact:true}).click();
   await navPage.getByRole("heading",{name:"Check your understanding",exact:true}).waitFor();
   const originalChecks=navPage.locator(routedMotion ? ".ks3-checks [data-catchup-check]" : "[data-catchup-check]");
@@ -1771,6 +1771,7 @@ try{
  const circuitOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  await circuitOpening.getByRole("button",{name:"Close switch in circuit A"}).click();
  await circuitOpening.getByRole("status").filter({hasText:"The lamp lights."}).waitFor();
+ await navPage.getByText("More practice",{exact:true}).click();
  await navPage.getByText("Explore with PhET (optional)",{exact:true}).click();
  assert(await navPage.getByRole("link",{name:/Open Circuit Construction Kit/}).isVisible());
  await navPage.goto(base+"/ks3/lesson/?topic=balanced-moments");

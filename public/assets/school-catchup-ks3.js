@@ -259,7 +259,13 @@ export function addKS3Journey(model, lesson, year, renderVisual) {
     steps.push(extension.transfer);
   }
   const scaffolded = withKS3Scaffolds(lesson.id, steps, renderVisual);
-  if (["journey-speed", "balanced-moments", "forces", "work-done"].includes(lesson.id)) {
+  // The first light question refers to the observed arrival order, already
+  // given in the prompt. Keep that context without showing the teaching
+  // model's answer-explaining stages during retrieval.
+  if (lesson.id === "light-and-sound") {
+    scaffolded[0].reference = {label: "The two signals", render: () => renderVisual({...lesson.visual, reference: true})};
+  }
+  if (["journey-speed", "balanced-moments", "forces", "work-done", "energy-transfers", "electricity", "light-and-sound"].includes(lesson.id)) {
     mountKS3LearningRoutes(model, lesson, scaffolded, ks3FollowUps[lesson.id]);
     return;
   }
