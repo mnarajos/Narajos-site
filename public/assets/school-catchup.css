@@ -271,6 +271,17 @@ html[data-catchup-year="11"] .school-check-inline {
 
 .school-check-inline .school-check-support[hidden] { display: none; }
 
+/* Identify the selected respiration route with text emphasis as well as colour. */
+.school-respiration-routes a[aria-current="page"] {
+  color: #fff;
+  background: #175466;
+  border-color: #175466;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+}
+
 .school-check-inline .school-question-evidence { background: transparent; border: 0; border-radius: 0; padding: 0; }
 .school-check-inline .school-question-evidence h3 { font-size: 1rem; margin: .5rem 0 .25rem; }
 
@@ -278,6 +289,11 @@ html[data-catchup-year="11"] .school-check-inline {
    existing toolbar remains available in all other catch-up lessons. */
 body:has(.school-b4-pilot) .vocabulary-toolbar,
 body:has(.school-b4-pilot) .vocabulary-lookup-again { display: none; }
+/* Keep inline glossary controls large enough to tap in this revision route. */
+.school-journey[aria-label="Respiration and exercise revision"] button.context-vocabulary-term {
+  min-width: 24px;
+  min-height: 24px;
+}
 html[data-catchup-year="10"] .school-journey.school-b4-pilot {
   min-width: 0;
   padding: clamp(1rem, 3vw, 1.5rem);
