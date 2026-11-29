@@ -19,9 +19,11 @@ try {
     assert.equal(await page.locator('.rp-entry a, .rp-entry button').count(),0);
     for(let number=1;number<=12;number++) {
       const entry=page.locator(`.rp-entry[href="#practical-${number}"]`);
+      await entry.waitFor();
       assert.equal(await entry.count(),1);
       await entry.click();
       await page.waitForURL(`**/#practical-${number}`);
+      await page.getByRole("navigation",{name:"Learning routes"}).waitFor();
       if (pilotHost[number]) {
         const pilot=page.locator(pilotHost[number]);
         for (const route of ['Learn','Revise','Challenge']) await pilot.getByRole('link',{name:route,exact:true}).waitFor();
@@ -48,8 +50,10 @@ try {
         await page.getByRole('heading',{name:'Site in development'}).waitFor();
         await page.getByRole('link',{name:'Open Revise',exact:true}).press('Enter');
         await page.waitForURL(`**/#practical-${number}?route=revise`);
+        const questions=page.getByRole('link',{name:'Open questions',exact:true});
+        await questions.waitFor();
         assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Revise');
-        assert.match(await page.getByRole('link',{name:'Open questions',exact:true}).getAttribute('href'),/^#lesson-a[1-8]-/);
+        assert.match(await questions.getAttribute('href'),/^#lesson-a[1-8]-/);
         await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
         await page.waitForURL(`**/#practical-${number}`);
       }

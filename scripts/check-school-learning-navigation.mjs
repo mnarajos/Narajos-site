@@ -44,17 +44,21 @@ try {
   // The Learn directory draws all topic teaching from the existing lesson data.
   for (const [subject, count] of [["b", 7], ["c", 10], ["p", 7]]) {
     for (let i = 1; i <= count; i++) {
-      await page.goto(base + "/gcse/#topic-" + subject + i + "?route=learn");
-      await selected("Learn");
+      const fragment = "#topic-" + subject + i + "?route=learn";
+      await page.goto(base + "/gcse/" + fragment);
+      await routes.locator('a[aria-current="page"][href="' + fragment + '"]').waitFor();
       await page.locator(".gcse-teaching-links a").first().waitFor();
     }
   }
 
   await page.goto(base + "/gcse/#practicals");
-  const practicalLinks = await page.locator('h3 > a[href^="#practical-"]').evaluateAll(links => links.map(a => a.href));
-  assert.equal(new Set(practicalLinks).size, 21);
-  for (const href of practicalLinks) {
+  const practicalList = page.locator('h3 > a[href^="#practical-"]');
+  await practicalList.first().waitFor();
+  const practicalLinks = await practicalList.evaluateAll(links => links.map(a => ({href: a.href, title: a.textContent})));
+  assert.equal(new Set(practicalLinks.map(item => item.href)).size, 21);
+  for (const {href, title} of practicalLinks) {
     await page.goto(href);
+    await page.getByRole("heading", {level: 1, name: title, exact: true}).waitFor();
     assert.match(await page.locator("main .spec").first().innerText(), /AQA Combined Science: Trilogy/);
     const isLearn = await routes.getByRole("link", {name: "Learn", exact: true}).count();
     await selected(isLearn ? "Learn" : "Revise");
