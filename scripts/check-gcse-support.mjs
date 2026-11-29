@@ -42,6 +42,10 @@ try {
   assert(await help().isVisible(), 'Help becomes available after ten seconds');
   await help().tap();
   assert.match(await page.locator('#qf').innerText(), /carbon dioxide provides carbon/i, 'Help explains the answer');
+  assert.equal(await page.evaluate(() => window.__k.L().first.size), 0, 'Help alone does not check the question');
+  await page.locator('input[name=a][value="0"]').tap();
+  await page.locator('#act').tap();
+  assert.equal(await page.evaluate(() => window.__k.L().first.get(window.__k.L().cur.q0)), 'revealed', 'A correct answer after Help is recorded as revealed');
 
   await load();
   await page.locator('input[name=a][value="1"]').press('Space');
@@ -49,6 +53,11 @@ try {
   assert(await page.locator('#fb').isVisible(), 'Incorrect check gives feedback');
   assert.doesNotMatch(await page.locator('#qf').innerText(), /carbon dioxide provides carbon|correct answer/i, 'Incorrect check does not reveal the answer or explanation');
   assert.equal(await page.locator('.opt[data-i="0"].right, .opt[data-i="0"].missed').count(), 0, 'Correct option is not marked after an incorrect check');
+  await hint().press('Enter');
+  await page.clock.fastForward(10000);
+  await help().press('Enter');
+  assert.equal(await page.evaluate(() => window.__k.L().first.get(window.__k.L().cur.q0)), 'incorrect', 'Help does not overwrite an incorrect check');
+  assert(await page.evaluate(() => window.__k.L().answerReveals.has(window.__k.L().cur.q0)), 'Help records the answer reveal');
   await page.getByRole('button', {name:'Try this answer again'}).press('Enter');
   assert(await page.locator('input[name=a][value="1"]').isChecked(), 'Retry preserves the checked draft');
   assert(await page.locator('input[name=a][value="1"]').isEnabled(), 'Retry re-enables the draft');
