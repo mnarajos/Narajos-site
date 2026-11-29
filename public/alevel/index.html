@@ -4838,8 +4838,7 @@ function showPractical(number,focus,pilot){
    '<details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>'+
    '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div></details>'+
    '<div class="rp-footer"><a class="btn" href="#catchup-'+t+'-'+id+'">Review key ideas</a><a class="btn" href="#lesson-'+t+'-'+id+'">Open lesson questions</a></div>':
-   practicalResources(number)+
-   (number===4?membraneRoutes("learn",pilotOptions&&pilotOptions.returnTask)+membraneReturnLink(pilotOptions&&pilotOptions.returnTask):'')+
+   (number===4?membraneRoutes("learn",pilotOptions&&pilotOptions.returnTask)+membraneReturnLink(pilotOptions&&pilotOptions.returnTask)+membraneTeachingLink(pilotOptions&&pilotOptions.returnTask):practicalResources(number))+
    practicalPracticeLink(number)+
    '<section class="rp-work" aria-labelledby="rp-work-title"><h2 id="rp-work-title">Practical activity</h2>'+
    '<p>'+(inline?'Explore the investigation, or apply the ideas to a new context.':'Use the method, worked support and evidence questions to develop and apply your understanding.')+'</p>'+
@@ -7469,6 +7468,10 @@ function membranePracticalHref(returnTask){
  var task=membraneReturnTask(returnTask);
  return task?'#practical-4?route=learn&amp;return='+encodeURIComponent(task):'#practical-4';
 }
+function membraneTeachingLink(returnTask){
+ var task=membraneReturnTask(returnTask);
+ return '<p><a class="al-quiet-link" href="#catchup-a2-membrane'+(task?'?return=rp4-'+encodeURIComponent(task):'')+'">Review membrane structure and permeability</a></p>';
+}
 function membraneRoutes(current,returnTask){
  var task=membraneReturnTask(returnTask),suffix=task?'&amp;return='+encodeURIComponent(task):'';
  return '<nav class="osm-routes" aria-label="Learning routes">'+
@@ -7573,6 +7576,7 @@ function route(focus){
  if(h==="exam"||/^exam-[a-z0-9-]+$/.test(h)){L=null;render('<div id="exam-host"></div>',false);window.ALevelExamSkills.route($("#exam-host"),h.slice(5));var eh=$("#exam-host h1");if(eh){eh.tabIndex=-1;eh.focus();}return;}
  if(h==="catchup")return showCatchupIndex(focus);
  if((m=/^catchup-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showCatchupTopic(m[1],focus);
+ if((m=/^catchup-a2-membrane\?return=rp4-(revise-(?:barriers|method|evidence|transfer))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.membrane,null,focus,"practical-4?route=revise&task="+m[1]);
  if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-(\d+))?(?:\?return=(exam-[a-z0-9]+|catchup-[a-z0-9]+-[a-z0-9]+))?$/.exec(h))&&DATA[m[1]]){
   var cc=DATA[m[1]].byId[m[2]],back=m[4],parts=back&&back.split("-");
   if(parts){

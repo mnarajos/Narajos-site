@@ -29,7 +29,9 @@ try {
         assert.equal(await pilot.locator('.osm-routes + .rp-independent').count(),1);
         await page.locator('.rp-full-practical > summary').click();
       } else if (number===4) {
-        await page.getByRole('link',{name:'Catch up',exact:true}).waitFor();
+        assert.equal(await page.getByRole('link',{name:'Catch up',exact:true}).count(),0);
+        const teaching=page.getByRole('link',{name:'Review membrane structure and permeability',exact:true});
+        assert.equal(await teaching.getAttribute('href'),'#catchup-a2-membrane');
         const routes=page.getByRole('navigation',{name:'Learning routes'});
         assert.deepEqual(await routes.getByRole('link').allTextContents(),['Learn','Revise','Challenge']);
         assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Learn');
@@ -63,6 +65,21 @@ try {
     await page.waitForURL('**/#practical-4');
     await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
     assert.equal(await page.locator('.osm-routes [aria-current="page"]').innerText(),'Learn');
+    // RP4 Learn retains the original teaching URL and a return to the originating question.
+    await page.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).click();
+    assert.equal(new URL(page.url()).hash,'#catchup-a2-membrane');
+    await page.getByRole('heading',{name:/fluid-mosaic model and membrane permeability/i}).waitFor();
+    await page.goto(base+'/alevel/#catchup-a2-membrane-1');
+    await page.getByRole('heading',{name:/fluid-mosaic model and membrane permeability/i}).waitFor();
+    await page.goto(base+'/alevel/#practical-4?route=revise&task=revise-method');
+    await page.locator('#membrane-pilot input[value="pq"]').check();
+    await page.locator('#membrane-pilot .osm-teaching').getByRole('link',{name:'Reteach'}).click();
+    await page.getByRole('heading',{name:'Revisit membrane permeability'}).waitFor();
+    await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).click();
+    await page.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).click();
+    await page.getByRole('link',{name:'Return to your question'}).click();
+    await page.getByRole('heading',{name:'Compare temperature treatments'}).waitFor();
+    assert(await page.locator('#membrane-pilot input[value="pq"]').isChecked());
     for(const [paper,number] of [['p1',1],['p2',7],['p3',11]]) {
       await page.goto(base+`/alevel/#prac-${paper}`);
       await page.locator(`.rp-entry[href="#practical-${number}"]`).click();
