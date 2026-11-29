@@ -28,7 +28,7 @@ export async function checkCatchupScaffolds(browser, base) {
       assert.equal(new Set(urls).size, count, `Year ${year} has duplicate lesson links`);
       for (const url of urls) {
         await page.goto(url);
-        const routedMotion = /topic=(?:journey-speed|balanced-moments)(?:&|$)/.test(url);
+        const routedMotion = /topic=(?:journey-speed|balanced-moments|forces|work-done)(?:&|$)/.test(url);
         if (routedMotion) {
           // These lessons now open their teaching route instead of the legacy
           // modal journey. Exercise their direct Revise question as well.
@@ -57,7 +57,7 @@ export async function checkCatchupScaffolds(browser, base) {
           await page.locator(".school-lesson-extras").getByText("More practice", {exact: true}).click();
           assert.equal(await page.locator("[data-ks3-transfer]").getByRole("textbox", {name: "Your answer"}).inputValue(), "My practice draft", `${url}: practice draft survives reload`);
           const id = new URL(url).searchParams.get("topic");
-          await page.evaluate(id => localStorage.removeItem(`narajos.catchup.v1.8.${id}.practice`), id);
+          await page.evaluate(({year, id}) => localStorage.removeItem(`narajos.catchup.v1.${year}.${id}.practice`), {year, id});
           await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise", exact: true}).click();
           const question = page.locator(".school-check-inline");
           assert(await question.getByRole("radio").count(), `${url}: Revise choices`);
@@ -110,42 +110,26 @@ export async function checkCatchupScaffolds(browser, base) {
       await page.evaluate(({year, id}) => localStorage.removeItem(`narajos.catchup.v1.${year}.${id}`), {year, id});
     }
 
-    await page.goto(base + "/ks3/lesson/?topic=forces&guided=1");
-    // The coverage pass opens and pauses each first check but leaves it unattempted.
-    const reopen = journey.getByRole("button", {name: "Resume check", exact: true});
-    assert(await journey.getByRole("heading", {name: "Read the arrows on the cyclist"}).isVisible());
-    await reopen.press("Enter");
-    const balancedForces = dialog.locator(".school-question-evidence");
-    assert(await balancedForces.getByRole("img", {name: /40 newton force acts left and a 40 newton force acts right/}).isVisible());
-    assert.equal(await balancedForces.getByText("40 N", {exact: true}).count(), 2);
-    assert.doesNotMatch(await balancedForces.innerText(), /keeps moving at the same speed/);
-    await narrow(dialog, "Balanced forces check");
-    await choose("It stays the same.");
-    assert(await journey.getByRole("heading", {name: "We do · Guided practice"}).isVisible());
-    await check.press("Enter");
-    assert(await dialog.getByRole("img", {name: /40 newton force acts left and a 20 newton force acts right/}).isVisible());
-    assert(await dialog.getByText(/Subtract the smaller force/).isVisible());
-    await choose("The cyclist slows down.");
-    assert(await journey.getByRole("heading", {name: "You do · On your own"}).isVisible());
-    await check.press("Enter");
-    await dialog.getByRole("button", {name: "Need a clue?"}).press("Enter");
-    assert.match(await dialog.locator(".school-clue").innerText(), /Compare the sizes/);
-    await dialog.getByRole("button", {name: "Another clue"}).press("Enter");
-    assert.match(await dialog.locator(".school-clue").innerText(), /Subtract 30 N/);
-    await choose("It speeds up. The resultant force is 40 N to the right.");
-    await dialog.getByRole("heading", {name: /A skateboard moves right/}).waitFor();
-    await choose("It speeds up. The resultant force is 30 N to the right.", "Finish guided checks");
-    await journey.getByRole("heading", {name: "Guided checks complete"}).waitFor();
-    const evidence = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos.catchup.v1.7.forces")));
-    assert.deepEqual(Object.values(evidence.outcomes), ["supported", "supported", "supported"]);
-    assert.equal(evidence.followUp, "independent");
-    await journey.getByRole("button", {name: "Try it yourself"}).press("Enter");
-    await page.getByText("Help with your answer", {exact: true}).press("Enter");
-    await page.getByText(/Give the size and direction of the resultant/).waitFor();
-    await page.getByRole("textbox", {name: "Your answer"}).fill("The resultant is 40 N to the right, so the crate speeds up.");
-    await page.reload();
-    await journey.getByRole("button", {name: "Try it yourself"}).press("Enter");
-    assert.match(await page.getByRole("textbox", {name: "Your answer"}).inputValue(), /40 N/);
+    // Both force diagrams must stay with their respective questions. The
+    // learner starts moving; equal forces do not imply that they stop.
+    await page.goto(base + "/ks3/lesson/?topic=forces&guided=1&route=revise&task=1");
+    const forceQuestion = page.locator(".school-check-inline");
+    assert(await forceQuestion.getByRole("img", {name: /40 newton force acts left and a 40 newton force acts right/}).isVisible());
+    assert.equal(await forceQuestion.getByText("40 N", {exact: true}).count(), 2);
+    await narrow(forceQuestion, "Balanced forces check");
+    await forceQuestion.getByRole("radio", {name: "It stays the same.", exact: true}).check();
+    await forceQuestion.getByRole("button", {name: "Check", exact: true}).click();
+    assert.match(await forceQuestion.locator(".school-check-feedback").innerText(), /equal|same speed/i);
+    await forceQuestion.getByRole("button", {name: "Continue", exact: true}).click();
+    assert(await forceQuestion.getByRole("img", {name: /40 newton force acts left and a 20 newton force acts right/}).isVisible());
+    await forceQuestion.getByRole("button", {name: "Hint", exact: true}).click();
+    assert.match(await forceQuestion.innerText(), /40 N|larger|subtract/i);
+    await forceQuestion.getByRole("radio", {name: "The cyclist slows down.", exact: true}).check();
+    await forceQuestion.getByRole("button", {name: "Check", exact: true}).click();
+    await forceQuestion.getByRole("button", {name: "Continue", exact: true}).click();
+    await forceQuestion.getByRole("radio", {name: "It speeds up. The resultant force is 40 N to the right.", exact: true}).check();
+    await forceQuestion.getByRole("button", {name: "Check", exact: true}).click();
+    assert(await forceQuestion.getByRole("button", {name: "Return to KS3 topics", exact: true}).isVisible());
 
     await page.goto(base + "/ks3/lesson/?topic=balanced-moments&guided=1");
     const momentsWorked = page.locator(".school-worked-example");
@@ -161,6 +145,7 @@ export async function checkCatchupScaffolds(browser, base) {
       if (next === "Continue") await momentsQuestion.getByRole("button", {name: next, exact: true}).click();
     }
 
+    const reopen = journey.getByRole("button", {name: "Resume check", exact: true});
     await page.goto(base + "/science-catch-up/lesson/?topic=atomic-number");
     assert(await journey.getByText(/\+11 from the protons and −10/).isVisible());
     assert(await journey.getByRole("region", {name: "Isotope and ion comparisons"}).isVisible());
@@ -291,7 +276,7 @@ export async function checkCatchupScaffolds(browser, base) {
     assert.match(await gas.locator("#gas-result").textContent(), /0\.9 times the starting 14-particle box/);
     await page.evaluate(() => localStorage.setItem("narajos.catchup.v1.7.forces", JSON.stringify({step: 1})));
     await page.goto(base + "/ks3/lesson/?topic=forces&guided=1");
-    const forceWorked = page.locator(".school-current-stage .school-worked-example");
+    const forceWorked = page.locator(".school-worked-example");
     assert(await forceWorked.getByRole("img", {name: /35 newton force acts right and a 25 newton force acts left/}).isVisible());
     await page.evaluate(() => localStorage.removeItem("narajos.catchup.v1.7.forces"));
     await page.evaluate(() => localStorage.removeItem("narajos.catchup.v1.8.balanced-moments"));
@@ -322,7 +307,8 @@ export async function checkCatchupScaffolds(browser, base) {
         await page.evaluate(({key, step}) => localStorage.setItem(key, JSON.stringify({step})), {key, step});
         const route = year === 9 ? `/science-catch-up/lesson/?topic=${id}` : `/ks3/lesson/?topic=${id}&guided=1`;
         await page.goto(base + route);
-        const worked = page.locator(id === "balanced-moments" ? ".school-worked-example" : ".school-current-stage > .school-worked-example");
+        const worked = page.locator(["balanced-moments", "forces", "work-done"].includes(id) ? ".school-worked-example" : ".school-current-stage > .school-worked-example")
+          .filter({has: page.getByRole("heading", {name: example.title, exact: true})});
         await worked.getByRole("heading", {name: example.title, exact: true}).waitFor();
         assert.equal(await worked.locator(":scope > ol > li").count(), example.lines.length, `${id}/${step}: worked lines`);
         const images = worked.locator('img, svg[role="img"], [role="img"]');
