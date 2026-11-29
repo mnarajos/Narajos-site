@@ -147,12 +147,19 @@ try {
     const task = routePage.locator('.school-check');
     await task.getByRole('heading', {name: second}).waitFor();
     assert.equal(await routes.getByRole('link', {name: 'Revise', exact: true}).getAttribute('aria-current'), 'page');
+    assert.match(routePage.url(), /[?&]route=revise(?:&|$)/, 'An active task URL names its route');
+    await routePage.locator('.school-b4-task-chooser summary').press('Enter');
+    const firstTaskLink = routePage.getByRole('link', {name: first, exact: true});
+    assert.match(await firstTaskLink.getAttribute('href'), /[?&]route=revise(?:&|$)/, 'A copyable task link names its route');
+    assert.match(await firstTaskLink.getAttribute('href'), /[?&]task=1(?:&|$)/);
     assert(await routePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `Year ${year} Revise reflows`);
     await routes.getByRole('link', {name: 'Challenge (in development)', exact: true}).click();
     await routePage.getByRole('heading', {name: 'Site in development'}).waitFor();
     assert.match(await routePage.getByRole('link', {name: 'GCSE Chemistry · C4'}).last().getAttribute('href'), /^\/gcse\/#topic-c4$/);
     await routePage.getByRole('link', {name: 'Back to Revise'}).click();
     await routePage.locator('.school-check').getByRole('heading', {name: first}).waitFor();
+    await routePage.goto(routeUrl + '&task=999');
+    assert.equal(await routes.getByRole('link', {name: 'Learn', exact: true}).getAttribute('aria-current'), 'page', 'Invalid task-only entry opens Learn');
     await routePage.close();
   }
   assert.deepEqual(errors, []);

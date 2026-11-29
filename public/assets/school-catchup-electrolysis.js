@@ -99,6 +99,7 @@ export function mountElectrolysisRevise(host, model, lesson) {
   for (let index = 0; index < questions.length; index++) {
     const item = el("li"), link = el("a", questions[index].prompt);
     const destination = new URL(location.href);
+    destination.searchParams.set("route", "revise");
     destination.searchParams.set("task", String(index + 1));
     link.href = destination.href;
     if (index + 1 === active) link.setAttribute("aria-current", "page");
@@ -160,6 +161,7 @@ export function mountElectrolysisRevise(host, model, lesson) {
 
   function setAddress() {
     const url = new URL(location.href);
+    url.searchParams.set("route", "revise");
     url.searchParams.set("task", String(active));
     try { history.replaceState(history.state, "", url); } catch (_) { /* The task remains usable if URL updates are unavailable. */ }
   }

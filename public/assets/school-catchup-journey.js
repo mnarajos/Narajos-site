@@ -1,6 +1,7 @@
 import {appendTransfer} from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
 import { mountElectrolysisRevise } from "./school-catchup-electrolysis.js";
+import { electrolysisQuestions } from "./school-catchup-electrolysis-questions.js";
 import { mountRespirationRevise } from "./school-catchup-respiration.js";
 import { mountPhotosynthesisPilot } from "./school-catchup-photosynthesis-pilot.js";
 
@@ -78,7 +79,9 @@ export function mountJourney(host, model, lesson) {
     const routeParams = new URLSearchParams(location.search);
     // A direct task link remains a revision link; the unqualified lesson
     // opens its available teaching route.
-    const route = routeParams.get("route") || (electrolysis && !routeParams.has("task") ? "learn" : "revise");
+    const requestedTask = routeParams.get("task");
+    const validElectrolysisTask = /^[1-9]\d*$/.test(requestedTask || "") && Number(requestedTask) <= electrolysisQuestions.length;
+    const route = routeParams.get("route") || (electrolysis && !validElectrolysisTask ? "learn" : "revise");
     if (route === "challenge") {
       host.dataset.journeyMounted = "true";
       host.replaceChildren();

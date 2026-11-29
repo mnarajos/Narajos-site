@@ -37,10 +37,9 @@ export async function checkGCSECatchup(browser, base) {
   const choose = label => dialog.getByRole("radio", {name: label, exact: true}).click();
   const submit = () => dialog.getByRole("button", {name: "Check", exact: true}).press("Enter");
   const lessonURL = (id, year) => base + "/science-catch-up/lesson/?topic=" + id + "&year=" + year;
-  // Respiration now opens in Revise. Its authored figures still belong to
-  // the guided Learn route, so audit them there rather than requiring a
-  // teaching visual in each retrieval question.
-  const teachingURL = (id, year) => lessonURL(id, year) + (id === "respiration-exercise" ? "&route=learn" : "");
+  // These authored figures belong to Learn, so audit them on that route
+  // rather than requiring a teaching visual in each retrieval question.
+  const teachingURL = (id, year) => lessonURL(id, year) + (["respiration-exercise", "salt-electrolysis"].includes(id) ? "&route=learn" : "");
   const checkSvgLabels = async (container, context) => {
     const issues = await container.evaluate(async root => {
       await Promise.all([...document.fonts].filter(face => ["CatchupAuditPoppins", "CatchupAuditDejaVu"].includes(face.family)).map(face => face.load()));
@@ -282,7 +281,7 @@ export async function checkGCSECatchup(browser, base) {
     ]) {
       const key = `narajos.catchup.v1.10.${id}`;
       const diagram = `svg[aria-label*="${fragment}"]`;
-      await page.goto(lessonURL(id, 10));
+      await page.goto(teachingURL(id, 10));
       assert.equal(await page.locator(`#catchup-evidence ${diagram}`).count(), inOpening ? 1 : 0, `${id}: incorrect opening figure`);
       for (const index of [1, gcseCatchup[id].steps.length - 1]) {
         await page.evaluate(({key, index}) => localStorage.setItem(key, JSON.stringify({step: index})), {key, index});
