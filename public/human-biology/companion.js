@@ -757,6 +757,8 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
  if(scope!==id&&!focus&&unit!=="f170")label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
  var related=relatedLinks(unit,id,origin,practice,label);
  var lesson=lessonFor(unit,id),teaching=window.KeystoneHumanTeaching;
+ var learningContext=unit.toUpperCase()+" · Learn";
+ if(unit!=="f170"&&unit!=="f171")learningContext+=" · "+unitKind(unit);
  var lessonId=unit==="f171"?({"a2":"2.1","a4":"4.2.2"}[id]||id):id;
  if(lesson&&teaching&&step===0){
   var visual=window.KeystoneCatchupVisuals?window.KeystoneCatchupVisuals.render(...(lesson.visualFrom||[unit,id]),Boolean(lesson.revision&&lesson.visual==="model")):"";
@@ -773,7 +775,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   }
   var interactive=sim?'<details class="hb-inline-model"'+(simulationStage?' open':'')+'><summary>Open the reproductive pathway model</summary>'+sim.render(reviewFigures)+'</details>':"";
   render('<div class="k-wrap k-catchup-concept" data-unit="'+unit+'">'+breadcrumb+
-   '<div class="k-eyebrow">'+unit.toUpperCase()+' · Learn</div><h1>'+esc(topic)+'</h1>'+routes+
+   '<div class="k-eyebrow">'+esc(learningContext)+'</div><h1>'+esc(topic)+'</h1>'+routes+
    teaching.render(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(unit==="f170"||unit==="f171"?"":recap)+related})+'</div>');
   teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
   if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum")||(id==="3.1.2"&&explanationTarget==="diabetes")||(id==="3.2.1"&&["reflex","myelin"].includes(explanationTarget))||(id==="3.3.1"&&["gamete-contributions","testis"].includes(explanationTarget))||(id==="3.3.2"&&explanationTarget==="reproductive-hormones"))){
@@ -784,7 +786,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   return;
  }
 
- var h='<div class="k-wrap k-catchup-concept">'+breadcrumb+'<div class="k-eyebrow">'+unit.toUpperCase()+' · Learn · '+(step+1)+' of '+points.length+'</div><h1>'+esc(topic)+'</h1>'+routes+'<div class="progress-track" role="progressbar" aria-label="Key ideas reviewed" aria-valuemin="0" aria-valuemax="'+points.length+'" aria-valuenow="'+(step+1)+'"><div style="width:'+(100*(step+1)/points.length)+'%"></div></div>';
+ var h='<div class="k-wrap k-catchup-concept">'+breadcrumb+'<div class="k-eyebrow">'+esc(learningContext)+' · '+(step+1)+' of '+points.length+'</div><h1>'+esc(topic)+'</h1>'+routes+'<div class="progress-track" role="progressbar" aria-label="Key ideas reviewed" aria-valuemin="0" aria-valuemax="'+points.length+'" aria-valuenow="'+(step+1)+'"><div style="width:'+(100*(step+1)/points.length)+'%"></div></div>';
  h+='<section class="paper panel"><h2>Key idea '+(step+1)+'</h2>'+recapBody(unit,id,step,points[step])+'</section>';
  if(step===0&&window.KeystoneCatchupVisuals)h+=window.KeystoneCatchupVisuals.render(unit,id);
  h+='<div class="k-catchup-controls">'+(step>0?'<a class="button secondary" href="'+key+'/'+(step-1)+'">Previous</a>':'')+
