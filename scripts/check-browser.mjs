@@ -418,7 +418,13 @@ try{
   await seniorCheck.getByRole("button",{name:"Check",exact:true}).click();
   await seniorCheck.getByRole("button",{name:index===3?"Finish guided checks":"Continue",exact:true}).click();
  }
- await guide.getByRole("link",{name:"Revise B3",exact:true}).click();
+ const vaccinationRevision=guide.getByRole("link",{name:"Revise: Vaccination",exact:true});
+ assert.equal(await vaccinationRevision.getAttribute("href"),"/gcse/#lesson-b3-vaccination");
+ await vaccinationRevision.click();
+ await pilotPage.waitForURL(base+"/gcse/#lesson-b3-vaccination");
+ await pilotPage.locator("#qf legend").waitFor();
+ // Continue the existing catalogue-and-progress journey from the topic.
+ await pilotPage.goto(base+"/gcse/#topic-b3");
  await pilotPage.getByRole("link",{name:"Catch up on this topic",exact:true}).click();
  await pilotPage.waitForURL(base+"/science-catch-up/?topic=b3");
  const vaccineLesson=pilotPage.getByRole("link",{name:"Vaccination and the immune response",exact:true});
