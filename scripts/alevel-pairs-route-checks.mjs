@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {chromium} from 'playwright';
+import {servePublic} from './browser-test-site.mjs';
+
+export async function checkTopic({topic, concepts, mixed, passages, targets}, journey) {
+  const {server, base} = await servePublic();
+  const systemChromium = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium');
+  const browser = await chromium.launch(systemChromium ? {executablePath:'/usr/bin/chromium'} : {});
+  const course = base + '/alevel/';
+  const overview = course + '#topic-' + topic;
+  const errors = [];
+  try {
+    const page = await browser.newPage();
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(overview);
+    const learnCards = page.locator('.concept-links a').filter({hasText:/^Learn/});
+    const hashes = await learnCards.evaluateAll(links => links.map(link => link.hash).sort());
+    assert.deepEqual(hashes, concepts.map(id => '#catchup-' + topic + '-' + id).sort());
+    for (const id of [...concepts, ...mixed, ...passages]) {
+      const learn = '#catchup-' + topic + '-' + id, revise = '#lesson-' + topic + '-' + id;
+      const card = page.locator('.concept').filter({has:page.locator('.concept-links a[href="' + learn + '"]')});
+      const title = await card.locator('h3 a').innerText();
+      const paired = concepts.includes(id);
+      const practice = card.locator('.concept-links a[href="' + revise + '"]');
+      assert.match(await practice.innerText(), paired ? /^Revise/ : passages.includes(id) ? /^Passage practice/ : /^Mixed practice/);
+      await card.locator('.concept-links a[href="' + learn + '"]').press('Enter');
+      await page.getByRole('heading',{level:1,name:title,exact:true}).waitFor();
+      assert.equal(new URL(page.url()).hash, learn);
+      if (paired) {
+        const nav = page.getByRole('navigation',{name:'Learning routes'});
+        assert.equal(await nav.getByRole('link',{name:'Learn',exact:true}).getAttribute('aria-current'), 'page');
+        await nav.getByRole('link',{name:'Revise',exact:true}).click();
+      } else {
+        await page.goto(overview);
+        await practice.press('Enter');
+      }
+      await page.locator('#qf, #go').first().waitFor();
+      assert.equal(new URL(page.url()).hash, revise);
+      await page.goto(overview);
+    }
+    for (const [hash, heading] of targets) {
+      await page.goto(course + hash);
+      await page.locator('main h1').filter({hasText:heading}).first().waitFor();
+      assert.equal(new URL(page.url()).hash,hash);
+    }
+    await page.close();
+    for (const width of [375,1280]) {
+      const p = await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+      p.on('pageerror', error => errors.push(error.message));
+      await journey(p, course, width);
+      await p.close();
+    }
+    assert.deepEqual(errors,[]);
+    console.log(topic + ': verified ' + concepts.length + ' concept pairs, separate practice entrances, targeted destinations and phone/desktop returns.');
+  } finally {
+    await browser.close();
+    server.close();
+  }
+}
+
+export async function findQuestion(page, url, target) {
+  await page.goto(url);
+  await page.locator('#go, #qf').first().waitFor();
+  if (await page.locator('#go').count()) await page.locator('#go').click();
+  for (let step = 0; step < 85; step++) {
+    if (await target.isVisible()) return;
+    if (await page.locator('#rtgo').count()) {
+      await page.locator('#rtgo').press('Enter');
+      continue;
+    }
+    assert(await page.locator('#qf').count(), 'Question set ended before ' + target);
+    await page.locator('#qhelp summary').press('Enter');
+    await page.locator('#idk').press('Enter');
+    await page.locator('#act').press('Enter');
+  }
+  assert.fail('Question was not reached at ' + url);
+}
+
+export async function checkQuestionReturns(page, {answer, readAnswer, detours}) {
+  const questionURL = page.url();
+  const prompt = await page.locator('#qf legend').innerText();
+  const feedback = page.locator('#fb');
+  await answer();
+  const expectedAnswer = await readAnswer();
+  for (const checked of [false, true]) {
+    if (checked) {
+      await page.locator('#act').press('Enter');
+      await feedback.waitFor({state:'visible'});
+    }
+    const expectedFeedback = checked ? await feedback.innerText() : null;
+    if (checked) assert(expectedFeedback.trim());
+    for (const detour of detours) {
+      await detour();
+      await page.locator('#qf legend').waitFor();
+      assert.equal(page.url(), questionURL);
+      assert.equal(await page.locator('#qf legend').innerText(), prompt);
+      assert.deepEqual(await readAnswer(), expectedAnswer);
+      assert.equal(await feedback.isVisible(), checked);
+      if (checked) assert.equal(await feedback.innerText(), expectedFeedback);
+    }
+  }
+}

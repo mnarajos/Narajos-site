@@ -128,7 +128,8 @@ try {
     await p.locator('#qhelp summary').click();
     if (elapsed < 10000) {
       assert(await p.locator('#hint').isDisabled(),`${returnMethod}: Hint stays locked before its deadline`);
-      await p.clock.fastForward(5300);
+      // Run the 150 ms Hint updates across the deadline.
+      await p.clock.runFor(5300);
     }
     assert(await p.locator('#hint').isEnabled(),`${returnMethod}: Hint unlocks after elapsed teaching time`);
     if (returnMethod === 'link') {

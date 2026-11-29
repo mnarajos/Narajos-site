@@ -42,6 +42,8 @@ jobs:
         run: node scripts/check-alevel-topic4-routes.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
+      - name: Test A-level Topic 7 learning routes
+        run: node scripts/check-alevel-topic7-routes.mjs
       - name: Test A-level Topic 6 learning routes
         run: node scripts/check-alevel-topic6-routes.mjs
       - name: Test A-level pilot transfers
