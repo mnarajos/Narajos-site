@@ -97,7 +97,7 @@ try{
   const src=new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base);
   assert.equal(src.searchParams.get('topic'),set==='resp'||set==='exercise'?'respiration-exercise':'photosynthesis-limits');
   assert.equal(src.searchParams.get('year'),'10');assert.equal(src.searchParams.get('revise'),set);
-  if(set==='resp'||set==='exercise')assert.equal(src.searchParams.get('route'),'learn');
+  assert.equal(src.searchParams.get('route'),'learn');
   if(set==='limitht'&&index===1){
    assert.equal(src.searchParams.get('focus'),'light-distance');
    const higher=frame.getByText('Higher Tier',{exact:true}).locator('..');
