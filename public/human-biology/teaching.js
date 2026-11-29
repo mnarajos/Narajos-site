@@ -114,7 +114,9 @@
 
   function explanationParagraphs(lesson) {
     return (lesson.explain || []).map((line, index) =>
-      paragraphs([line]) + (lesson.explainPhotos?.[index] || []).map(photo => figure(photo)).join("") + (lesson.explainDiagrams?.[index] || []).map(teachingDiagram).join("")
+      (index === 0 && lesson.explanationTargets?.includes("septum")
+        ? '<p data-hb-explanation="septum" tabindex="-1">' + escape(line) + '</p>'
+        : paragraphs([line])) + (lesson.explainPhotos?.[index] || []).map(photo => figure(photo)).join("") + (lesson.explainDiagrams?.[index] || []).map(teachingDiagram).join("")
     ).join("");
   }
 

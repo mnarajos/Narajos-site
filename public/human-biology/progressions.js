@@ -356,7 +356,11 @@ byId["p-health-bp-repeat-foundation"].hintCue="Think about the body system that 
 var tissueRoutes={
  "1.2.1":{scope:"p-f170-tissue-hierarchy",title:"Tissues, organs and systems"},
  "1.2.2":{scope:"p-cell-epithelium",title:"Epithelial structure and function"},
- "1.2.3":{scope:"p-cell-organoid",title:"Tissue cultures and organoids"}
+ "1.2.3":{scope:"p-cell-organoid",title:"Tissue cultures and organoids"},
+ "2.1.1":{scope:"p-f170-physiology-function",title:"Anatomy and physiology"},
+ "2.1.2":{scope:"p-phys-heart-septum",title:"The cardiac septum"},
+ "2.1.3":{scope:"p-phys-bone-dexa",title:"DEXA and osteoporosis"},
+ "2.1.4":{scope:"p-phys-transplant",title:"Donor organ rejection"}
 };
 window.KeystoneHumanProgressions={points:points,tissueRoutes:tissueRoutes,get:function(id){return points.filter(function(p){return p.id===id;})[0]||null;}};
 })();
