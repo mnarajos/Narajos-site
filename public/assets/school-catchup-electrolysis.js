@@ -88,8 +88,6 @@ export function mountElectrolysisRevise(host, model, lesson) {
   const journey = el("section", "", "school-journey school-b4-pilot");
   journey.setAttribute("aria-label", "Electrolysis revision");
   evidence.after(journey);
-  const marker = el("p", "Revise", "school-b4-route");
-  marker.setAttribute("aria-current", "page");
   const storage = el("p", "", "school-storage-note");
   storage.setAttribute("role", "status");
   const revisionLink = el("a", "C4 revision questions", "school-b4-revision-link");
@@ -130,7 +128,7 @@ export function mountElectrolysisRevise(host, model, lesson) {
     routes.append(a);
   }
   evidence.hidden = true;
-  journey.append(routes, marker, revisionLink, storage, taskChooser, current);
+  journey.append(routes, revisionLink, storage, taskChooser, current);
   storage.textContent = "Responses save in this browser on this device when storage is available.";
   if (readBlocked || remembered) storage.textContent = "Saving is unavailable. Avoid reloading or closing this page to retain your response.";
 

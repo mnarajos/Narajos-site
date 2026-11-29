@@ -4838,6 +4838,7 @@ function syncPracticalMode(number,mode){
  var learn=main.querySelector("#rp-learn"), choice=main.querySelector("#rp-route-work");
  if(!learn||!choice)return;
  learn.hidden=mode!=="learn";
+ if(learn.hidden)learn.querySelectorAll("[data-feedback-animate]").forEach(function(node){node.removeAttribute("data-feedback-animate");});
  choice.innerHTML=mode==="revise"?practicalReviseIntro(RPS[number-1]):
   mode==="challenge"?routeInDevelopment("Challenge activities for this practical are in development.",practicalRoute(number,"revise"),"Open Revise"):"";
  var nav=main.querySelector(".learning-routes");
@@ -7666,7 +7667,7 @@ function mountMembranePilot(host,options){
  var crumb=main.querySelector('.crumb');
  if(crumb)crumb.innerHTML='<a href="'+membranePracticalHref(returnTask)+'">← Required practical 4</a>';
  if(options.route==="challenge"){
-  host.innerHTML='<section class="osmosis-pilot" aria-labelledby="membrane-page-heading"><div class="osm-heading"><p>Apply the beetroot practical in a new context.</p><a href="#topic-a2">Back to topic</a></div>'+membraneRoutes("challenge",returnTask)+membraneReturnLink(returnTask)+'<section class="osm-task" aria-labelledby="osm-task-heading"><h2 id="osm-task-heading" tabindex="-1">Site in development</h2><p>The RP4 Challenge route is not available yet. You can use the existing practical and independent practice while it is developed.</p><p><a href="'+membranePracticalHref(returnTask)+'">Open the practical</a> · <a href="#practical-4-practice">Independent Practice</a></p><p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><p><a href="/support/">Support on Ko-fi</a></p></section></section>';
+  host.innerHTML='<section class="osmosis-pilot" aria-labelledby="membrane-page-heading">'+membraneRoutes("challenge",returnTask)+membraneReturnLink(returnTask)+'<section class="osm-task" aria-labelledby="osm-task-heading"><h2 id="osm-task-heading" tabindex="-1">Site in development</h2><p>The RP4 Challenge route is not available yet. You can use the existing practical and independent practice while it is developed.</p><p><a href="'+membranePracticalHref(returnTask)+'">Open the practical</a> · <a href="#practical-4-practice">Independent Practice</a></p><p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><p><a href="/support/">Support on Ko-fi</a></p></section></section>';
   return null;
  }
  var leave=window.MembranePilot.mount(host,Object.assign({},options,{returnTask:returnTask}));

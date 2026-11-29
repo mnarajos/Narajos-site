@@ -84,8 +84,6 @@ export function mountRespirationRevise(host, model, lesson) {
   const journey = el("section", "", "school-journey school-b4-pilot");
   journey.setAttribute("aria-label", "Respiration and exercise revision");
   evidence.after(journey);
-  const marker = el("p", "Revise", "school-b4-route");
-  marker.setAttribute("aria-current", "page");
   const storage = el("p", "", "school-storage-note");
   storage.setAttribute("role", "status");
   const revisionLink = el("a", "B4 revision questions", "school-b4-revision-link");
@@ -125,7 +123,7 @@ export function mountRespirationRevise(host, model, lesson) {
     routes.append(a);
   }
   evidence.hidden = true;
-  journey.append(routes, marker);
+  journey.append(routes);
   if (!questionReturn) journey.append(revisionLink);
   journey.append(storage, taskChooser, current);
   storage.textContent = "Responses save in this browser on this device when storage is available.";
