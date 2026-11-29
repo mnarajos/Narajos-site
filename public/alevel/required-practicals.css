@@ -62,6 +62,9 @@
   .rows.course-papers a { height: 100%; border-bottom: 0; }
   .course-papers li + li { border-inline-start: 1px solid var(--line); }
 }
+@media (prefers-color-scheme: light) {
+  .topics .tc-a6 .code { color: #994414; }
+}
 .destination-arrow { margin-top: auto; color: var(--acc); font-size: 1.2rem; line-height: 1; }
 .rp-group { margin-top: 1.65rem; }
 .rp-group h2 { margin: 0 0 .55rem; font-size: 1.05rem; }

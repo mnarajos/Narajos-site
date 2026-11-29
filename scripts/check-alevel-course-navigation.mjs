@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {join} from 'node:path';
+import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
 const {server,base}=await servePublic();
 const screenshots=process.env.ALEVEL_NAV_SCREENSHOTS;
+const axeScript=createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 let browser;
 try {
   if(screenshots) await mkdir(screenshots,{recursive:true});
@@ -66,6 +68,11 @@ try {
         await heading('Paper 1');
       }
       if(number===3) {
+        await page.addScriptTag({path:axeScript});
+        const violations=await page.evaluate(async()=>(await window.axe.run('main',{
+          runOnly:['wcag2a','wcag2aa','wcag21aa']
+        })).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));
+        assert.deepEqual(violations,[]);
         await activate(link(/Essay skills/));
         await page.waitForURL('**/#exam-essaywriting');
         await main.locator('.al-paper-practice h1').waitFor();
