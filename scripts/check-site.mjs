@@ -175,7 +175,7 @@ requireTrue(about.includes('id="feedback"') && about.includes('href="mailto:supp
 for(const href of ["https://my.chartered.college/impact_article/feedback-is-not-a-gift/","https://www.sagepub.com/shop/buy-a-book/teaching-hacks-fixing-everyday-classroom-issues-with-metacognition-1-285877"]){
  requireTrue(about.includes('href="'+href+'"'),"About publication link missing: "+href);
 }
-requireTrue(sharedNav.indexOf('id="nav-qualifications"') < sharedNav.indexOf('id="nav-simulations"'),"Simulations must follow qualifications in shared navigation");
+requireTrue(sharedNav.indexOf('id="nav-courses"') < sharedNav.indexOf('Models and simulations') && sharedNav.indexOf('Models and simulations') < sharedNav.indexOf('id="nav-years"'),"Courses and simulations must precede year links in shared navigation");
 requireTrue(sharedNav.includes('["/about/","About"]') && sharedNav.includes('["/about/#feedback","Feedback & Suggestions"]'),"Shared footer links missing");
 for(const p of ["gcse/index.html","alevel/index.html","human-biology/index.html","teacher/index.html","alevel/respiration/index.html"]){
  const html=read(p);

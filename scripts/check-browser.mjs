@@ -225,7 +225,7 @@ try{
  assert.equal(await osmosisBreadcrumb.getByRole("link",{name:"Science Catch-up",exact:true}).getAttribute("href"),"/science-catch-up/");
  assert.equal(await osmosisBreadcrumb.getByRole("link",{name:"← Year 9 topics",exact:true}).getAttribute("href"),"/science-catch-up/?year=9");
  assert.equal(await osmosisBreadcrumb.locator('[aria-current="page"]').textContent(),"Osmosis");
- assert.equal(await pilotPage.locator('.site-nav [aria-current=location]').textContent(),"Year 9");
+ assert.equal(await pilotPage.locator('.site-nav [aria-current=location]').textContent(),"GCSE Science");
  assert.match(await pilotPage.locator('link[rel="canonical"]').getAttribute("href"),/\?topic=osmosis$/);
 
  await pilotPage.getByText("Read the table",{exact:true}).click();
@@ -477,8 +477,8 @@ try{
  assert(await homeMenu.locator('a[href="/human-biology/"]').isVisible(),"Human Biology missing from homepage dropdown");
  assert.equal(await homeMenu.getByRole("link",{name:/^Year (7|8|9|10|11)$/}).count(),5);
  for(const [label, route, heading] of [
-  ["A-level Biology — AQA", "/alevel/", "Choose where to start"],
-  ["Human Biology — Cambridge OCR AAQ", "/human-biology/", "Human Biology"]
+  ["A-level Biology", "/alevel/", "Choose where to start"],
+  ["Human Biology", "/human-biology/", "Human Biology"]
  ]){
   await homeMenu.getByRole("link",{name:label,exact:true}).press("Enter");
   await desktop.waitForURL(base+route);
@@ -488,9 +488,9 @@ try{
  }
  await homeMenu.locator("summary").press("Enter");
  const navTargets=await desktop.locator(".site-nav a").evaluateAll(links=>links.map(a=>[a.getAttribute("href"),a.textContent]));
- assert.deepEqual(navTargets.slice(0,8).map(([route])=>route),[
-  ...[7,8,9,10,11].map(year=>"/science-catch-up/?year="+year),
-  "/gcse/","/alevel/","/human-biology/"
+ assert.deepEqual(navTargets.slice(0,10).map(([route])=>route),[
+  "/ks3/", "/gcse/", "/alevel/", "/human-biology/", "/teaching/simulations/",
+  ...[7,8,9,10,11].map(year=>"/science-catch-up/?year="+year)
  ]);
  for(const path of ["/teaching/","/privacy/","/about/","/teaching/simulations/","/science-catch-up/?year=8","/teaching/focused-writing/"]){
   await desktop.goto(base+path);
@@ -793,8 +793,8 @@ try{
  assert(await mobileMenu.locator('a[href="/human-biology/"]').isVisible(),"Human Biology missing from mobile homepage dropdown");
  assert((await mobile.evaluate(()=>document.documentElement.scrollWidth-window.innerWidth))<=3,"Mobile homepage has horizontal overflow");
  await mobile.setViewportSize({width:320,height:780});
- assert.equal(await mobileMenu.getByRole("group",{name:"Catch up by year"}).getByRole("link").count(),5);
- assert.equal(await mobileMenu.getByRole("group",{name:"By qualification"}).getByRole("link").count(),3);
+ assert.equal(await mobileMenu.getByRole("group",{name:"Browse by year"}).getByRole("link").count(),5);
+ assert.equal(await mobileMenu.getByRole("group",{name:"Courses"}).getByRole("link").count(),4);
  const dropdown=await mobileMenu.locator(".site-dropdown").boundingBox();
  assert(dropdown.x>=0&&dropdown.x+dropdown.width<=321,"The grouped menu must fit a narrow phone");
  await mobile.setViewportSize({width:390,height:844});
