@@ -105,6 +105,20 @@ try {
     assert(await pilot.locator('input[value="pq"]').isChecked(), "the original response survives route changes");
     assert.equal(await pilot.locator('.osm-feedback').getAttribute("data-outcome"), "retry");
 
+    // The development page's practical shortcut must retain the original
+    // question just like its Learn route, including the draft and feedback.
+    await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach" }).press("Enter");
+    await pilot.getByRole("heading", { name: "Revisit membrane permeability" }).waitFor();
+    await continuity.locator('.osm-routes').getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await continuity.getByRole("heading", { name: "Site in development" }).waitFor();
+    await continuity.getByRole("link", { name: "Open the practical", exact: true }).press("Enter");
+    await continuity.locator('#rp-activity').waitFor();
+    assert.match(new URL(continuity.url()).hash, /route=learn&return=revise-method/);
+    await continuity.getByRole("link", { name: "Return to question", exact: true }).press("Enter");
+    await pilot.getByRole("heading", { name: "Compare temperature treatments" }).waitFor();
+    assert(await pilot.locator('input[value="pq"]').isChecked(), "the original response survives the practical shortcut");
+    assert.equal(await pilot.locator('.osm-feedback').getAttribute("data-outcome"), "retry");
+
     // The first task is also the Revise route's default, so it must not lose
     // the return context merely because the learner revisits that same task.
     await continuity.goto(`${app}#practical-4?route=revise&task=revise-barriers`);
@@ -148,6 +162,7 @@ try {
     await routes.getByRole("heading", { name: "Site in development" }).waitFor();
     assert.match(await routes.locator("main").innerText(), /challenge/i);
     assert.match(await routes.locator("main").innerText(), /adult/i);
+    assert.equal(await routes.getByRole("link", { name: "Open the practical", exact: true }).getAttribute("href"), "#practical-4", "the shortcut without return context keeps its existing destination");
     assert(await routes.getByRole("link", { name: "Support on Ko-fi", exact: true }).isVisible());
     assert.equal(await routes.getByRole("link", { name: "Support on Ko-fi", exact: true }).getAttribute("href"), "/support/");
     assert.equal(await routes.locator("#membrane-pilot form").count(), 0, "direct Challenge must not silently show Learn");

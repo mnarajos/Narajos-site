@@ -7465,17 +7465,21 @@ function membraneReturnLink(task){
  task=membraneReturnTask(task);
  return task?'<p class="osm-return"><a href="#practical-4?route=revise&amp;task='+encodeURIComponent(task)+'">Return to question</a></p>':'';
 }
+function membranePracticalHref(returnTask){
+ var task=membraneReturnTask(returnTask);
+ return task?'#practical-4?route=learn&amp;return='+encodeURIComponent(task):'#practical-4';
+}
 function membraneRoutes(current,returnTask){
  var task=membraneReturnTask(returnTask),suffix=task?'&amp;return='+encodeURIComponent(task):'';
  return '<nav class="osm-routes" aria-label="Learning routes">'+
-  '<a href="'+(task?'#practical-4?route=learn'+suffix:'#practical-4')+'"'+(current==="learn"?' aria-current="page"':'')+'>Learn</a>'+
+  '<a href="'+membranePracticalHref(task)+'"'+(current==="learn"?' aria-current="page"':'')+'>Learn</a>'+
   '<a href="#practical-4?route=revise'+suffix+'"'+(current==="revise"?' aria-current="page"':'')+'>Revise</a>'+
   '<a href="#practical-4?route=challenge'+suffix+'"'+(current==="challenge"?' aria-current="page"':'')+'>Challenge</a></nav>';
 }
 function mountMembranePilot(host,options){
  var returnTask=membraneReturnTask(options.returnTask);
  if(options.route==="challenge"){
-  host.innerHTML='<section class="osmosis-pilot" aria-labelledby="membrane-page-heading"><div class="osm-heading"><p>Apply the beetroot practical in a new context.</p><a href="#topic-a2">Back to topic</a></div>'+membraneRoutes("challenge",returnTask)+membraneReturnLink(returnTask)+'<section class="osm-task" aria-labelledby="osm-task-heading"><h2 id="osm-task-heading" tabindex="-1">Site in development</h2><p>The RP4 Challenge route is not available yet. You can use the existing practical and independent practice while it is developed.</p><p><a href="#practical-4">Open the practical</a> · <a href="#practical-4-practice">Independent Practice</a></p><p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><p><a href="/support/">Support on Ko-fi</a></p></section></section>';
+  host.innerHTML='<section class="osmosis-pilot" aria-labelledby="membrane-page-heading"><div class="osm-heading"><p>Apply the beetroot practical in a new context.</p><a href="#topic-a2">Back to topic</a></div>'+membraneRoutes("challenge",returnTask)+membraneReturnLink(returnTask)+'<section class="osm-task" aria-labelledby="osm-task-heading"><h2 id="osm-task-heading" tabindex="-1">Site in development</h2><p>The RP4 Challenge route is not available yet. You can use the existing practical and independent practice while it is developed.</p><p><a href="'+membranePracticalHref(returnTask)+'">Open the practical</a> · <a href="#practical-4-practice">Independent Practice</a></p><p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><p><a href="/support/">Support on Ko-fi</a></p></section></section>';
   return null;
  }
  var leave=window.MembranePilot.mount(host,Object.assign({},options,{returnTask:returnTask}));
