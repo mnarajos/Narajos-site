@@ -286,7 +286,7 @@ export async function checkPilotTransfer(browser, base) {
     assert.match(await host.locator(".osm-feedback").innerText(), /0\.40.*possible match.*different pigments/i);
     const [simulationPage] = await Promise.all([
       page.waitForEvent("popup"),
-      page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).press("Enter")
+      page.getByRole("link", { name: "Open simulation", exact: true }).press("Enter")
     ]);
     await simulationPage.locator("#cstart").waitFor();
     assert.match(new URL(simulationPage.url()).pathname, /\/alevel\/chromatography\/$/);

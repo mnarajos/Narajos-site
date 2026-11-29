@@ -86,7 +86,7 @@ try{
   await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
   await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
   await p.locator('#chromatography-pilot').waitFor();
-  const rp7Simulation=p.getByRole('link',{name:/Open the RP7 simulation/});
+  const rp7Simulation=p.getByRole('link',{name:/Open simulation/});
   assert.equal(await rp7Simulation.getAttribute('target'),'_blank');
   assert.match(await p.locator('#'+await rp7Simulation.getAttribute('aria-describedby')).innerText(),/opens in a new tab/i);
   const [rp7Tab]=await Promise.all([p.waitForEvent('popup'),rp7Simulation.press('Enter')]);
@@ -105,7 +105,7 @@ try{
   await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
   await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
   await p.locator('#rp-activity').waitFor();
-  const rp9Simulation=p.getByRole('link',{name:'Simulation',exact:true});
+  const rp9Simulation=p.getByRole('link',{name:'Open simulation',exact:true});
   assert.equal(await rp9Simulation.getAttribute('target'),'_blank');
   assert.match(await p.locator('#'+await rp9Simulation.getAttribute('aria-describedby')).innerText(),/opens in a new tab/i);
   const [rp9Tab]=await Promise.all([p.waitForEvent('popup'),rp9Simulation.press('Enter')]);
