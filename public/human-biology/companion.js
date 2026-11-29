@@ -348,9 +348,9 @@ function indexComparisons(){
 indexComparisons();
 function lessonFor(unit,id){return (window.KeystoneHumanLessons||{})[unit+"/"+id];}
 var buildPractice={
- "f170/1.1.1":"p-cell-stem-benefits",
  "f170/1.1.2":"p-cell-actual-width",
  "f170/1.1.3":"p-cell-protein-route",
+ "f170/1.1.4":"p-cell-membrane-transport",
  "f170/1.1.5":"p-cell-stage-metaphase",
  "f170/2.1.2":"p-phys-heart-septum",
  "f170/2.1.3":"p-phys-homeostasis-cross",
@@ -382,6 +382,7 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
+ if(lessonFor(unit,id)?.practice===false)return null;
  return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){
@@ -405,13 +406,14 @@ function skillLinks(unit,id,lesson){
 }
 function practiceLabel(unit,id,topic){
  var labels={"2.1":"Practise treatment decisions","2.3":"Practise prevention and early detection","3.2.1":"Practise immune dysfunction","3.2.2":"Practise vaccine types","4.2.1":"Practise interpreting screening results","4.2.2":"Practise monitoring and repeat measurements"};
+ if(unit==="f170"&&id==="1.1.5.meiosis")return "Practise crossing over";
  return (unit==="f171"&&labels[id])||"Practise "+topic.toLowerCase();
 }
 function relatedLinks(unit,id,origin,practice,label){
  const back=questionReturn(origin);
  const build=buildLink(unit,id,origin);
  const resume=back?'<a data-hb-resume href="#'+esc(back)+'">Return to your unfinished question set</a>':"";
- const practiceLink=back===practice?"":'<a data-hb-practice href="#'+esc(practice)+'">'+esc(label)+'</a>';
+ const practiceLink=!practice||back===practice?"":'<a data-hb-practice href="#'+esc(practice)+'">'+esc(label)+'</a>';
  const exactLessonPractice=unit==="f170"&&lessonFor(unit,id)?.practice;
  const transplantTopic=unit==="f170"&&id==="2.1.4";
  const activities=transplantTopic?["kidney-evidence","dialysis-judgement"].map(key=>window.KeystoneTransplantActivities?.get(key)).filter(Boolean).map(activity=>
@@ -714,7 +716,7 @@ function recapBody(unit,id,step,point) {
   return '<div class="k-recap-group"><h3>'+esc(group.heading)+'</h3><p class="k-catchup-text">'+esc(group.text)+'</p>'+recapFigures(unit,id,step,group.figures)+'</div>';
  }).join("");
 }
-function showConcept(unit,id,step,render,review,simulationStage,resumeStage){
+function showConcept(unit,id,step,render,review,simulationStage,resumeStage,explanationTarget){
  var u=units.filter(function(x){return x.id===unit;})[0];
  if(!u)return showHome(render);
  indexComparisons();
@@ -732,7 +734,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage){
  step=Math.max(0,Math.min(points.length-1,Number(step)||0));
  var origin="catchup/"+unit+"/"+id+(step?"/"+step:""),key="#catchup/"+unit+"/"+id;
  var scope=topicPracticeScope(unit,id);
- var practice="challenge/"+unit+"/"+scope+"?from="+origin,label=practiceLabel(unit,id,topic);
+ var practice=scope?"challenge/"+unit+"/"+scope+"?from="+origin:null,label=practiceLabel(unit,id,topic);
  if(scope!==id&&!focus&&unit!=="f170")label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
  var related=relatedLinks(unit,id,origin,practice,label);
  var lesson=lessonFor(unit,id),teaching=window.KeystoneHumanTeaching;
@@ -755,6 +757,10 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage){
    '<div class="k-eyebrow">'+unitKind(unit)+'</div><h1>'+esc(topic)+'</h1>'+
    teaching.render(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(unit==="f170"||unit==="f171"?"":recap)+related})+'</div>');
   teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
+  if(unit==="f170"&&id==="1.1.2"&&explanationTarget){
+   var target=document.querySelector('[data-hb-explanation="'+explanationTarget+'"]');
+   if(target)target.focus();
+  }
   if(sim)sim.mount(document,simulationStage,simulationStage&&document.querySelector("[data-hb-resume]"));
   return;
  }
@@ -763,7 +769,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage){
  h+='<section class="paper panel"><h2>Key idea '+(step+1)+'</h2>'+recapBody(unit,id,step,points[step])+'</section>';
  if(step===0&&window.KeystoneCatchupVisuals)h+=window.KeystoneCatchupVisuals.render(unit,id);
  h+='<div class="k-catchup-controls">'+(step>0?'<a class="button secondary" href="'+key+'/'+(step-1)+'">Previous</a>':'')+
- (step<points.length-1?'<a class="button primary" href="'+key+'/'+(step+1)+'">Next key idea →</a>':'<a class="button primary" href="#'+esc(practice)+'">'+esc(label)+' →</a>')+'</div>';
+ (step<points.length-1?'<a class="button primary" href="'+key+'/'+(step+1)+'">Next key idea →</a>':practice?'<a class="button primary" href="#'+esc(practice)+'">'+esc(label)+' →</a>':'<a class="button primary" href="#catchup/'+esc(unit)+'">Choose another topic</a>')+'</div>';
  h+='<p class="k-small-note">Short recap of selected key ideas.</p>'+related;
  if(unit==="f175"&&id==="a1"&&step===points.length-1&&window.KeystoneReproductionSimulation){
   h+=window.KeystoneReproductionSimulation.render();
@@ -776,7 +782,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage){
 function linkFor(q){
  if(!q)return null;
  if(q.unit==="f170" && sectionById[q.catchup])return "catchup/f170/"+q.catchup;
- if(q.id==="f170-microvilli-transfer")return "catchup/f170/1.2.1";
+ if(q.id==="f170-microvilli-transfer")return "catchup/f170/1.1.1.surfaces";
  if(focusedLessons[q.unit+"/"+q.catchup])return "catchup/"+q.unit+"/"+q.catchup;
  if(q.unit==="f170"&&sectionById[q.section])return "catchup/f170/"+q.section;
  if(q.unit==="f171"&&q.section==="5.2")return "catchup/f171/a5";
@@ -811,6 +817,8 @@ function reteachFor(q,answer){
   "f171/a5":[3,"Revisit what the evidence supports"]
  };
  if(!route)return null;
+ if(route==="catchup/f170/1.1.2"&&q.id==="cell-microscope-method")return {route:route,href:route+"?explain=comparison",label:"Compare microscopy methods"};
+ if(route==="catchup/f170/1.1.2"&&q.id==="f170-fractionation-guided")return {route:route,href:route+"?explain=fractionation",label:"Revisit pellet and supernatant"};
  var reproduction={
   "f175-w1":["transport","Revisit where the gametes can meet"],
   "f175-hormones":["follicle","Revisit follicle development and ovulation"],
@@ -887,11 +895,11 @@ function resumeActivities(){
 }
 window.KeystoneHumanCatchup={route:function(hash,render){
  if(hash==="catchup")return showHome(render);
- var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup))?$/.exec(hash);
+ var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation))?$/.exec(hash);
  if(!m)return showHome(render);
  if(!m[2])return showUnit(m[1],render);
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;
- return showConcept(m[1],m[2],m[3],render,Number(m[4])||0,simulationStage,m[6]);
+ return showConcept(m[1],m[2],m[3],render,Number(m[4])||0,simulationStage,m[6],m[7]);
 },unitList:units,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,searchTopics:function(){
  const aliases={
   "f170/1.1.2.counting":"haemocytometer coulter electronic impedance cell count",
@@ -929,8 +937,9 @@ window.KeystoneHumanCatchup={route:function(hash,render){
    const actions=[["Catch up",studyRoute]];
    if(point)actions.push(["Build Understanding","#challenge/"+unit.id+"/"+point+"?from="+studyRoute.slice(1)]);
    if(unit.id==="f175"&&id==="a1")actions.push(["Open interactive model",studyRoute+"?stage=follicle"]);
-   if(topic.practice||(unit.id==="f173"&&id==="a3")||(unit.id==="f177"&&id==="a3")){
-    actions.push(["Practise","#challenge/"+unit.id+"/"+topicPracticeScope(unit.id,id)+"?from="+studyRoute.slice(1)]);
+   const topicScope=topicPracticeScope(unit.id,id);
+   if(topicScope&&(topic.practice||(unit.id==="f173"&&id==="a3")||(unit.id==="f177"&&id==="a3"))){
+    actions.push(["Practise","#challenge/"+unit.id+"/"+topicScope+"?from="+studyRoute.slice(1)]);
    }
    entries.push({group:unit.id,title:unit.id==="f173"&&id==="a3"?"Biomolecule tests and chromatography":topic.title,
     context:code+" · "+unit.title,keywords:(aliases[unit.id+"/"+id]||"")+" "+id,
