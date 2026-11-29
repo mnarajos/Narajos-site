@@ -360,7 +360,10 @@ var tissueRoutes={
  "2.1.1":{scope:"p-f170-physiology-function",title:"Anatomy and physiology"},
  "2.1.2":{scope:"p-phys-heart-septum",title:"The cardiac septum"},
  "2.1.3":{scope:"p-phys-bone-dexa",title:"DEXA and osteoporosis"},
- "2.1.4":{scope:"p-phys-transplant",title:"Donor organ rejection"}
+ "2.1.4":{scope:"p-phys-transplant",title:"Donor organ rejection"},
+ "2.2.1":{scope:"focus-system-hierarchy",title:"Cells, tissues, organs and systems"},
+ "2.2.2":{scope:"p-phys-homeostasis-cross",title:"Oxygen delivery to working muscle"},
+ "2.2.3":{scope:"focus-ventilation",title:"Calculating pulmonary ventilation"}
 };
 window.KeystoneHumanProgressions={points:points,tissueRoutes:tissueRoutes,get:function(id){return points.filter(function(p){return p.id===id;})[0]||null;}};
 })();

@@ -94,6 +94,8 @@ jobs:
         run: node scripts/check-human-f170-tissue-links.mjs
       - name: Test F170 organ-system teaching and practice links
         run: node scripts/check-human-f170-organ-links.mjs
+      - name: Test F170 systems interaction teaching and practice links
+        run: node scripts/check-human-f170-system-links.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
