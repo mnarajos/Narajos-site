@@ -2,13 +2,13 @@
 
 This is the shared standard for student learning resources across KS3 Science, GCSE Science, A-level Biology and Human Biology. Apply it to new work and when revising existing resources, using phased adoption rather than assuming every current activity already conforms. The [teaching content standards](teaching-content-standards.md) give detailed guidance on scientific writing, visuals and Human Biology catch-up; [visual conventions](visual-conventions.md) describe the existing visual language. Apply relevant course-specific plans and guidance, including the [Human Biology question-writing standard](HUMAN_BIOLOGY_QUESTION_WRITING_STANDARD.md) and, where applicable, [Keystone pedagogy and privacy guidance](ORACLE_KEYSTONE_PEDAGOGY.md). Shared decisions belong here; course plans retain their course content, practical matrices and implementation detail.
 
-For new work and phased revisions, this standard takes precedence over conflicting guidance on shared learning-route names, default entry routes and access to help. The linked documents' non-conflicting scientific, course-specific, assessment and privacy guidance continues to apply.
+For new work and phased revisions, this standard takes precedence over conflicting guidance on shared learning-route names, default entry routes, access to help and the handling of previously saved progress during the current development phase. The linked documents' non-conflicting scientific, course-specific, assessment and privacy guidance continues to apply.
 
 The [public teaching-for-lasting-learning article](https://narajos.com/teaching-for-lasting-learning/) explains the educational philosophy and its sources for a public audience. It is not an implementation specification. Its discussion of retrieval, scaffolding, feedback and the difference between observable performance and learning is research-informed and conditional on context. Route names, button labels, layout and the default sequence below are site design choices used to apply those principles, not claims that research prescribes a particular interface.
 
 ## Learning purposes and progression
 
-Use **Learn / Revise / Challenge** for learning routes where they are relevant. Learn is the normal starting point. Learners and teachers can also open available Revise and Challenge material, individual activities and full simulations directly. Route names describe a current purpose, not an attainment group: every route can serve learners across the attainment range, including those working towards the highest grades and further exploration.
+Use **Learn / Revise / Challenge** for learning routes where they are relevant. Learn is the normal starting point when available; where it is not yet available, start with available Revise content. Learners and teachers can also open available Revise and Challenge material, individual activities and full simulations directly. Route names describe a current purpose, not an attainment group: every route can serve learners across the attainment range, including those working towards the highest grades and further exploration.
 
 - **Learn** develops or rebuilds understanding through purposeful visuals, manageable explanations, questioning, modelling and supported application. Reduce instructional support where appropriate. A substantial activity can use *Key idea → Worked example → With support → Your turn → Review*; adapt this sequence and omit unnecessary stages for short tasks.
 - **Revise** offers retrieval and application before an answer is revealed, followed by useful feedback and another opportunity to practise. Hint and optional targeted teaching are available immediately; answer-explaining Help follows the timing below. Keep teaching concise and available on request, rather than carrying the fuller Learn presentation into every Revise state.
@@ -20,16 +20,19 @@ At task level, distinguish unfamiliar exam application from occasional open mode
 
 Challenge is a core learning route. Optional Stretch questions at the end of a Revise activity are a distinct destination within that activity and do not replace the Challenge route.
 
-**Practical catch-up** primarily reconstructs the practical's purpose, variables, method, results and interpretation, and naturally sits within Learn. **Independent Practice** is a distinct activity or assignment that consolidates and extends learning after teaching or a practical; it can draw on all three routes. Keep that exact label and do not present it as a fourth route. An online resource can develop practical understanding but cannot demonstrate hands-on competence.
+During rollout, phase out **Catch up** as a separate route and move its useful teaching, visuals and worked examples into Learn. Keep existing teaching accessible throughout the transition and preserve useful direct URLs and anchors, mapping them to the relevant material where necessary. Practical teaching in Learn reconstructs the practical's purpose, variables, method, results and interpretation. **Independent Practice** is a distinct activity or assignment that consolidates and extends learning after teaching or a practical; it can draw on all three routes. Keep that exact label and do not present it as a fourth route. An online resource can develop practical understanding but cannot demonstrate hands-on competence.
 
 ## Interface conventions
 
 ### Orientation, navigation and adoption
 
+Practicals use the same grouped Learn / Revise / Challenge routes as topics. Where a simulation exists, provide a separate **Open simulation** action that opens it directly; it is not a fourth route. Independent Practice remains a distinct activity or assignment.
+
 - Give directly opened resources a course, topic, title, concise purpose and a visible route back to the topic. Provide stable links to specific tasks, explanations and simulations so a teacher can open the exact item in class.
-- Where relevant, group Learn / Revise / Challenge together and identify the current route in text and programmatically. Link only to content that exists. During phased adoption, show available routes as links; do not add dead links, empty placeholders or a control that implies unavailable content exists. Existing resources remain directly reachable while routes are introduced.
+- Where relevant, group Learn / Revise / Challenge together and identify the current route in text and programmatically. Many resources may have Revise first. Available routes lead directly to their real learning content. During phased adoption, Learn and Challenge may also appear when their content is not yet available: mark those routes as in development and open a clear, course- and topic-specific **Site in development** state, not a dead link or a claim that the route is ready. Offer a clear return to the available Revise content or topic. Keep existing Learn and Challenge content and direct task and simulation links available.
+- Beneath the development heading, use the home page's optional adult-only support message: “These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.” Link **Support on Ko-fi** to the existing [support page](https://narajos.com/support/), which explains the eligibility confirmation. Do not solicit contributions from students or make support a condition of access.
 - Show one visually prominent action for the current task or decision. Present useful alternatives, including support and topic navigation, at a quieter visual priority. After targeted teaching, provide a clear return to the same task with the student's response and relevant route/context preserved. Handle unavailable storage honestly and do not silently lose the draft.
-- Preserve useful existing URLs, anchors and device-local progress. Keep existing storage keys or supply a tested migration. Do not require student accounts or collect personal student data.
+- Preserve useful existing URLs and anchors. During the current development phase, preserving or migrating previously saved device-local progress is not a release prerequisite; an update may reset older progress. Keep save and progress descriptions truthful. Do not require student accounts or collect personal student data.
 
 ### Teaching and questions
 
@@ -44,7 +47,7 @@ Worked examples expose decisions and reasoning, not only the result. Do not add 
 | **Show an example** | Opens a worked example or analogous step; it does not submit or mark the response. Omit when the relevant example is already visible. |
 | **Check** | The site evaluates a response it can judge reliably and states the result. Use deterministic checking only where appropriate. |
 | **Review answer** | Opens question-specific criteria and/or a model for the learner to compare with their own response. It does not claim the site marked open prose. |
-| **Reteach** | The student-facing label for the targeted teaching action. Keep it quietly available from the start, including before an attempt, and offer it after Help or when a response suggests an explanation may help. Open the relevant Learn explanation, preserving the question, response and context, with a clear return to the same question. One access point may serve these purposes; do not duplicate it. |
+| **Reteach** | The student-facing label for the targeted teaching action. Keep it quietly available from the start, including before an attempt, and offer it after Help or when a response suggests an explanation may help. Open the relevant Learn explanation, preserving the question, response and context, with a clear return to the same question. If Learn is in development, provide a usable relevant explanation or existing teaching instead; the development state is not teaching. One access point may serve these purposes; do not duplicate it. |
 | **Try again** | Lets the learner revise or retry the current response; it does not silently erase it. |
 | **Back** | Returns to the previous task with its response and feedback restored. Offer Try again separately when applicable; returning does not erase the response by default. |
 | **Continue** | Moves to the named next stage or task. It does not silently submit, mark or erase a response. |
@@ -64,7 +67,7 @@ Feedback explains relevant science and what to do next, with an opportunity to r
 
 For a checked correct answer, reuse the [shared learning-feedback component](../public/assets/learning-feedback.js) for varied, warm praise such as “Spot on!”, “Nailed it!”, “Lovely stuff!”, “That’s the one!” or “Nicely done!”, followed by the question-specific scientific explanation. Use the same encouraging tone after support or a retry; retain support and attempt history internally without qualifications such as “Correct with support” or “Correct after another try”. Opening Help, viewing an answer or reviewing prose does not itself mean that a response was checked and correct. Avoid sarcasm at the learner's expense, backhanded praise and claims of mastery from one answer.
 
-In Revise, follow a checked correct answer with brief praise, useful scientific feedback and a prominent **Continue** action. Keep the existing quiet Reteach access available, but do not add duplicate teaching prompts to the success feedback. After Help, or when a response suggests a relevant explanation would help, offer Reteach without removing access to other routes. Keep fuller teaching appropriate to Learn; Revise should move forward after success.
+Across Learn, Revise and Challenge, follow a checked correct answer with brief praise, useful scientific feedback and a prominent appropriate next action: **Continue** when there is a next task, or **Finish** or **Return to topic** where appropriate. Keep the existing quiet Reteach access available, but do not add duplicate teaching prompts to the success feedback. After Help, or when a response suggests a relevant explanation would help, offer Reteach without removing access to other routes. Keep fuller teaching appropriate to Learn; the learner should be able to move forward after success.
 
 Any accompanying star, fire, sparkle or rainbow is decorative, not a grade, streak or support badge. Keep any animation brief, local, non-blocking and limited to the new success; respect reduced motion and make the outcome understandable in text. Restore feedback without replaying the celebration when returning to a saved answer or navigating Back.
 
@@ -98,7 +101,8 @@ These are design sketches, not claims of current implementation. The same shell 
 Desktop
 Course / Topic                                      Topic overview
 Activity title — short purpose
-[Learn: current]  [Revise]  [Challenge]              (available routes only)
+[Learn: current]  [Revise]  [Challenge]              (mark a route in development)
+Open simulation →                                    (separate, where available)
 Independent Practice: assignment title →             (separate, when relevant)
 
 Main reading column                       Visual or data, adjacent to task
@@ -112,7 +116,8 @@ State-dependent feedback or review
 Mobile reading order
 Course / Topic · Topic overview
 Activity title — short purpose
-[Learn: current] [Revise] [Challenge]   (available routes only)
+[Learn: current] [Revise] [Challenge]   (mark a route in development)
+Open simulation →                        (where available; separate)
 Independent Practice: assignment title → (when relevant; separate)
 Current teaching or question
 Visual or data and its text equivalent
@@ -149,30 +154,31 @@ Desktop places the data adjacent to the question when space permits. Mobile plac
 
 Desktop shows the table beside the relevant question; mobile places the table before the response and keeps help and feedback beside that response. These sketches do not require a full simulation. A shared simulation may instead be linked with a route-specific prompt and its full controls available.
 
-Two existing resources are **design checks**, not verified implementations of this standard. The [Year 9 osmosis catch-up](https://narajos.com/science-catch-up/lesson/?topic=osmosis) provides a key idea, model and optional extension: a short task can retain that compact form without every Learn stage, while any added controls must use the meanings above. The [RP7 paper chromatography simulation](required-practicals-chromatography.md) has specialised run and measurement steps, saved drafts and evidence, and restores interrupted runs paused. Route-specific prompts can lead into those controls; a later implementation must test direct entry, accessible controls and preservation of that existing state. Inspect and test both actual resources before claiming conformance.
+Two existing resources are **design checks**, not verified implementations of this standard. The [Year 9 osmosis catch-up](https://narajos.com/science-catch-up/lesson/?topic=osmosis) provides a key idea, model and optional extension: a short task can retain that compact form without every Learn stage, while any added controls must use the meanings above. The [RP7 paper chromatography simulation](required-practicals-chromatography.md) has specialised run and measurement steps, saved drafts and evidence, and restores interrupted runs paused. Route-specific prompts can lead into those controls; a later implementation must test direct entry, accessible controls and current-session behaviour. Inspect and test both actual resources before claiming conformance.
 
 ## Acceptance criteria
 
 | Principle | UI behaviour | Observable criterion |
 | --- | --- | --- |
 | Purpose and support are distinct | Available routes are directly accessible; support is optional | A learner can open an available Challenge task directly and open Hint or targeted teaching immediately. Answer-explaining Help becomes available 10 seconds after Hint opens, with no visible countdown; Reteach is offered after Help. |
+| Phased adoption is clear | Unavailable Learn or Challenge routes open an honest development state | A student can return to available Revise; the optional support message is directed to adults. Reteach still opens usable teaching and returns to the student's response. |
 | Retrieval supports revision | Answer is initially concealed; reveal is controlled | Revise allows an attempt before reveal, and Help can be opened after its timing without a forced incorrect attempt. |
 | Feedback enables action | Specific feedback, retry and targeted teaching are offered where useful | An incorrect checked response gets an actionable science-based next step and can be revised. |
-| Successful revision moves forward | Brief checked-success feedback leads to a prominent Continue, with one quiet Reteach access | A correct Revise answer gets praise and scientific explanation without a duplicate teaching prompt; Reteach remains available before and after the attempt, after Help and when an explanation would help. |
+| Checked success moves forward | Brief checked-success feedback leads to a prominent appropriate next action, with one quiet Reteach access | A correct checked answer in any route gets praise and scientific explanation, followed by Continue for a next task or Finish or Return to topic where appropriate, without a duplicate teaching prompt; Reteach remains available before and after the attempt, after Help and when an explanation would help. |
 | Encouragement is consistent and truthful | Correct checked answers use shared praise and task-specific science without support qualifiers | Correct answers after a retry or Help get encouraging feedback; Help and prose self-review alone do not claim a correct checked answer. Returning to feedback does not replay its animation. |
 | Checking is honest | Checked responses and self-review use different controls | An open written answer is compared with criteria or a model without a claim of automatic marking. |
 | Context survives navigation | Task links retain context and responses | Opening targeted teaching and returning restores the same task, response and relevant route/context; storage failure is communicated. |
 | Status is truthful | Only useful, accurate event labels are shown | Viewing a model or hint alone is not reported as mastery or a correct answer. |
 | Visuals support thinking | Diagrams, labels and alternatives are close to the task | At mobile width and by keyboard, the student can access the question, essential diagram information, controls and feedback. |
-| Continuity and privacy | Existing links and local work are preserved | Existing pilot links resolve and existing progress remains available or is migrated; no account or personal student data is required. |
+| Continuity and privacy | Useful links remain available; progress descriptions are truthful | Existing pilot links resolve and current save and progress behaviour matches its description; previously saved progress may reset during development. No account or personal student data is required. |
 
 ## Content and interface PR checklist
 
 - Is the purpose clear and is the thinking, application and progression appropriate for the course and task?
-- Are routes, level of support and classroom/independent use distinct? Are links only offered for available content?
-- Are control labels, checking, self-review, feedback and completion claims accurate? Is correct-answer praise encouraging without support qualifiers or replayed animation? Does successful Revise make Continue prominent while retaining one quiet Reteach action? Can a student return from teaching with their response?
+- Are routes, level of support and classroom/independent use distinct? Do available routes lead to content and any unavailable Learn or Challenge routes clearly open the development state with a way back? Does Reteach still provide usable teaching?
+- Are control labels, checking, self-review, feedback and completion claims accurate? Is correct-answer praise encouraging without support qualifiers or replayed animation? Does a checked correct answer make the appropriate next action prominent while retaining one quiet Reteach action? Can a student return from teaching with their response?
 - Are diagrams scientifically precise, useful, readable and accessible? Are questions and models reviewed for the intended course and exam board?
-- Are direct links, existing local progress and the no-account, no-personal-data approach preserved?
+- Are useful direct links and the no-account, no-personal-data approach preserved? Are save and progress descriptions truthful?
 - Have desktop, mobile, keyboard and relevant assistive technology been checked alongside the applicable course plan and existing conventions?
 
 ## Course plans and implementation sequence
@@ -183,7 +189,7 @@ Some current resources need later changes to meet this standard. The [Human Biol
 
 1. Pilot the standard on **Osmosis / RP3**, reusing the existing practical work, visuals and feedback where suitable. Implement only the shared orientation, navigation, support, feedback and return-to-task pieces the pilot actually needs.
 2. Apply the proven pattern to **RP2**, extracting or adapting shared pieces only where reuse is demonstrated.
-3. Apply it to **RP7**, including the specialised simulation controls and preservation of existing progress.
-4. Adopt in phases, prioritising A-level, Human Biology and GCSE while ensuring KS3 remains supported. Check available routes before exposing links.
+3. Apply it to **RP7**, including the specialised simulation controls and current-session behaviour.
+4. Adopt in phases, prioritising A-level, Human Biology and GCSE while ensuring KS3 remains supported. Link available routes to content; clearly identify any Learn or Challenge route that is still in development.
 
-After this standard is merged, content authors can prepare and review scientific explanations, diagrams, questions and prepared feedback to the specification independently. Integration relying on new shared components waits for the pilot implementation to merge. Coordinate shared CSS, navigation, feedback, vocabulary, practical scripts and osmosis files with the pilot owner. The pilot must check scientific accuracy and pedagogical sequence, desktop/mobile and keyboard use, direct links, feedback and reveals, return-to-task behaviour, and preservation of existing device-local progress. Practical catch-up must not be presented as proof of hands-on competence.
+After this standard is merged, content authors can prepare and review scientific explanations, diagrams, questions and prepared feedback to the specification independently. Integration relying on new shared components waits for the pilot implementation to merge. Coordinate shared CSS, navigation, feedback, vocabulary, practical scripts and osmosis files with the pilot owner. The pilot must check scientific accuracy and pedagogical sequence, desktop/mobile and keyboard use, direct links, feedback and reveals, return-to-task behaviour, and truthful save and progress descriptions. Practical teaching must not be presented as proof of hands-on competence. Course-wide reset work is separate from this rollout.

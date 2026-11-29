@@ -342,5 +342,10 @@ const caseComparisons={
 Object.entries(caseComparisons).forEach(function([id,comparison]){
  db.questions.find(function(q){return q.id===id;}).comparison=comparison;
 });
+// A shared progression cue can accidentally name the answer to its foundation task.
+byId["p-cell-epithelium-foundation"].hintCue="Think about where this tissue is found in relation to body surfaces and cavities.";
+byId["p-micro-virus-foundation"].hintCue="A capsid surrounds viral genetic material; consider which class of macromolecule can form its shell.";
+byId["p-endo-menopause-foundation"].hintCue="Which reproductive organ produces hormones and contains the follicles?";
+byId["p-micro-microbiota-foundation"].hintCue="The term refers to a community rather than a single organism.";
 window.KeystoneHumanProgressions={points:points,get:function(id){return points.filter(function(p){return p.id===id;})[0]||null;}};
 })();

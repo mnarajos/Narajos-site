@@ -1,5 +1,8 @@
 import {appendTransfer} from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
+import { mountElectrolysisRevise } from "./school-catchup-electrolysis.js";
+import { electrolysisQuestions } from "./school-catchup-electrolysis-questions.js";
+import { mountRespirationRevise } from "./school-catchup-respiration.js";
 import { mountPhotosynthesisPilot } from "./school-catchup-photosynthesis-pilot.js";
 
 const lessonStages = ["Notice", "Practise", "Apply it", "Try it on your own"];
@@ -71,6 +74,39 @@ export function identifyCatchupYear(year) {
 
 export function mountJourney(host, model, lesson) {
   if (!host || !model || !lesson?.steps?.length || host.dataset.journeyMounted) return;
+  if (["respiration-exercise", "salt-electrolysis"].includes(lesson.id)) {
+    const electrolysis = lesson.id === "salt-electrolysis";
+    const routeParams = new URLSearchParams(location.search);
+    // A direct task link remains a revision link; the unqualified lesson
+    // opens its available teaching route.
+    const requestedTask = routeParams.get("task");
+    const validElectrolysisTask = /^[1-9]\d*$/.test(requestedTask || "") && Number(requestedTask) <= electrolysisQuestions.length;
+    const route = routeParams.get("route") || (electrolysis && !validElectrolysisTask ? "learn" : "revise");
+    if (route === "challenge") {
+      host.dataset.journeyMounted = "true";
+      host.replaceChildren();
+      const section = element("section", "", "practice-card");
+      section.append(element("h2", "Site in development"), element("p", "The Challenge route for " + (electrolysis ? "electrolysis" : "respiration and exercise") + " is in development."), element("p", "These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."));
+      section.append(link("Support on Ko-fi", "/support/", "school-secondary"));
+      const back = new URL(location.href); back.searchParams.set("route", "revise"); back.searchParams.delete("task");
+      section.append(link("Back to Revise", back.href, "school-primary"), electrolysis
+        ? link("GCSE Chemistry · C4", "/gcse/#topic-c4", "school-secondary")
+        : link("Year 10 topics", "/science-catch-up/?year=10", "school-secondary"));
+      host.append(section); return;
+    }
+    if (route !== "learn") {
+      host.dataset.journeyMounted = "true";
+      if (electrolysis) mountElectrolysisRevise(host, model, lesson);
+      else mountRespirationRevise(host, model, lesson);
+      return;
+    }
+    const nav = element("nav", "", "school-journey-actions school-respiration-routes"); nav.setAttribute("aria-label", "Learning routes");
+    for (const [label, destination] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge (in development)", "challenge"]]) {
+      const url = new URL(location.href); url.searchParams.set("route", destination); url.searchParams.delete("task");
+      const a = link(label, url.href, "school-secondary"); if (destination === "learn") a.setAttribute("aria-current", "page"); nav.append(a);
+    }
+    model.before(nav);
+  }
   if (lesson.commonSupportPilot && lesson.id === "photosynthesis-limits") {
     if (!document.documentElement.dataset.catchupYear) identifyCatchupYear(lesson.year);
     host.dataset.journeyMounted = "true";

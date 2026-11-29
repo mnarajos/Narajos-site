@@ -466,7 +466,7 @@ window.KeystoneHumanChallenges={
       "explain": "Peak flow requires a maximum effort and suitable technique.",
       "misconception": "Typically record the highest of three technically acceptable attempts.",
       "samAligned": true,
-      "hintCue": "A good attempt needs an airtight seal and a maximal, forceful exhalation."
+      "hintCue": "Think about what could reduce the measured flow even if the person's lungs have not changed, and how to make attempts comparable."
     },
     {
       "id": "phys-peakflow-record",
@@ -591,7 +591,7 @@ window.KeystoneHumanChallenges={
       "explain": "Immunosuppression and matching reduce rejection risk, not abolish it.",
       "misconception": "A successful transplant can restore substantial organ function.",
       "samAligned": false,
-      "hintCue": "Consider whether the recipient's immune system recognises foreign tissue and whether organs are available."
+      "hintCue": "Consider both biological compatibility and the practical supply of organs."
     },
     {
       "id": "phys-homeostasis-cross",
@@ -1002,7 +1002,7 @@ window.KeystoneHumanChallenges={
       "explain": "Populations tend to stop increasing as nutrient availability, waste accumulation, and mortality change.",
       "misconception": "Stationary does not mean that all bacteria have stopped dividing.",
       "samAligned": false,
-      "hintCue": "The population first adjusts, then divides quickly, then plateaus as resources become limiting."
+      "hintCue": "How might the population change as cells adjust to a new environment and resources become limited?"
     },
     {
       "id": "micro-aseptic",
@@ -1330,7 +1330,7 @@ window.KeystoneHumanChallenges={
       "explain": "Standardised technique helps reduce preventable measurement error.",
       "misconception": "A single high clinic reading is not always sufficient for a final diagnosis.",
       "samAligned": true,
-      "hintCue": "Measurement conditions should remain stable, with the correct cuff for the patient's arm.",
+      "hintCue": "Which sources of variation could come from the person or the equipment rather than a real change in pressure?",
       "assessmentRevision": 1,
       "optionFeedback": [
         null,
@@ -1364,7 +1364,7 @@ window.KeystoneHumanChallenges={
       "explain": "A poor seal lets air escape; position and effort affect measurements.",
       "misconception": "Choose a technically valid, maximal reading.",
       "samAligned": true,
-      "hintCue": "Think about actions that cause air to escape elsewhere or change the way the test is performed."
+      "hintCue": "Consider both the path air takes through the device and consistency between attempts."
     },
     {
       "id": "health-count-mean",
@@ -1484,7 +1484,7 @@ window.KeystoneHumanChallenges={
       "explain": "Material characteristics affect use; padding and fitting still matter.",
       "misconception": "Fibreglass casts are not automatically completely waterproof.",
       "samAligned": true,
-      "hintCue": "Compare typical mass and moisture resistance, without assuming either material removes clinical risks."
+      "hintCue": "Consider how the material might affect daily comfort and practical use while the fracture heals."
     },
     {
       "id": "health-screening",
@@ -1502,7 +1502,7 @@ window.KeystoneHumanChallenges={
       "explain": "Distinguish screening from a definitive diagnostic test.",
       "misconception": "A positive result is not a diagnosis in every context.",
       "samAligned": true,
-      "hintCue": "A positive test can occur even in someone who does not have the condition."
+      "hintCue": "Consider whether a screening test can distinguish perfectly between people with and without the condition."
     },
     {
       "id": "health-infection-control",
@@ -1616,7 +1616,7 @@ window.KeystoneHumanChallenges={
       "explain": "The numerical values remain unchanged, but the displayed bar-height differences can be misleading.",
       "misconception": "Bar charts representing counts are usually most interpretable when the vertical scale starts at zero.",
       "samAligned": false,
-      "hintCue": "If zero is hidden from a count axis, small numeric differences can occupy much more visual space."
+      "hintCue": "Compare the apparent height of the bars with the numerical difference between their values."
     },
     {
       "id": "warm-f170-cells",
@@ -1852,7 +1852,7 @@ window.KeystoneHumanChallenges={
         "This concerns confidentiality, not the quality of instruments."
       ],
       "samAligned": false,
-      "hintCue": "Identifying data could expose confidential information about a patient."
+      "hintCue": "Consider who could be affected if health records were linked to a named individual."
     },
     {
       "id": "best-f170-magnification",
@@ -1884,7 +1884,7 @@ window.KeystoneHumanChallenges={
         "Recheck which dimension is made larger in the image."
       ],
       "samAligned": false,
-      "hintCue": "The numerator of the ratio is the length measured on the image, not the specimen itself."
+      "hintCue": "Consider what magnification compares, and make sure the two measurements use the same units."
     },
     {
       "id": "best-f170-insulin",
@@ -1916,7 +1916,7 @@ window.KeystoneHumanChallenges={
         "How does a hormone signal to a target cell?"
       ],
       "samAligned": false,
-      "hintCue": "The signal must bind to a receptor; hormones are not enzymes that digest blood glucose."
+      "hintCue": "Consider how a hormone communicates with its target cell and how this changes cell activity."
     },
     {
       "id": "best-f170-myelin",
@@ -2122,7 +2122,7 @@ window.KeystoneHumanChallenges={
         "Check whether the student's wording confuses a process with a related but different process."
       ],
       "samAligned": false,
-      "hintCue": "Viruses require host cells to translate the proteins encoded by their genetic material."
+      "hintCue": "Consider which cellular machinery is needed to translate genetic instructions into proteins."
     },
     {
       "id": "error-f171-peakflow",

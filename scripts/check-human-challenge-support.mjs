@@ -41,5 +41,81 @@ try {
    assert(await page.getByRole('link',{name:'Reteach'}).isVisible());
   } finally {await page.close();}
  }
- console.log('Human challenge support passed: direct route, immediate Hint, timed Help, preserved selection, keyboard, checked praise, Reteach and phone layouts.');
+ // A wrong check must not expose the model or explanation; retry preserves the selection.
+ const page=await browser.newPage();
+ try {
+  await page.clock.install({time:new Date('2026-01-01T12:00:00Z')});
+  await page.addInitScript(()=>localStorage.setItem('narajos-human-challenge-v2-session',JSON.stringify({unit:'f170',scope:'a1',route:'challenge/f170/a1',queue:['warm-f170-cells','warm-f170-cells'],index:0,first:{},correctFirst:0,guidedFirst:0,phase:'ask',answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,complete:false,started:Date.now()})));
+  await page.goto(base+'/human-biology/#challenge/f170/a1');
+  const q=await page.evaluate(()=>window.KeystoneHumanChallenges.questions.find(q=>q.id==='warm-f170-cells'));
+  const wrong=page.locator(`input[name="kchoice"]:not([value="${q.correct}"])`).first();
+  const wrongValue=await wrong.getAttribute('value');
+  await wrong.check();await page.getByRole('button',{name:'Check',exact:true}).click();
+  const feedback=page.locator('.k-feedback');
+  assert(await feedback.isVisible());
+  assert(!(await feedback.innerText()).includes(q.explain),'incorrect feedback must not show the full explanation');
+  assert.equal(await feedback.locator('.k-model').count(),0,'incorrect feedback must not show the expected answer');
+  await page.getByRole('button',{name:'Try again',exact:true}).click();
+  assert(await page.locator(`input[name="kchoice"][value="${wrongValue}"]`).isChecked());
+  await page.getByRole('button',{name:'Hint',exact:true}).click();
+  await page.clock.fastForward(10010);
+  await page.locator('[data-k-action="help"]').click();
+  assert(await page.locator('[data-help-content]').isVisible());
+  await page.locator('[data-k-action="continue-help"]').click();
+  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session')));
+  assert.notEqual(saved.outcomes[0],'independent','viewing Help is not an independent correct answer');
+  assert.notEqual(saved.outcomes[0],'supported','viewing Help alone is not a checked correct answer');
+  assert.equal(saved.index,1,'Continue after Help advances without Check');
+ } finally {await page.close();}
+ for(const blocked of [false,true]){
+  const reteachPage=await browser.newPage();
+  try {
+   await reteachPage.addInitScript(()=>localStorage.setItem('narajos-human-challenge-v2-session',JSON.stringify({unit:'f170',scope:'a1',route:'challenge/f170/a1',queue:['warm-f170-cells','warm-f170-cells'],index:0,first:{},correctFirst:0,guidedFirst:0,phase:'ask',answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,complete:false,started:Date.now()})));
+   await reteachPage.goto(base+'/human-biology/#challenge/f170/a1');
+   const q=await reteachPage.evaluate(()=>window.KeystoneHumanChallenges.questions.find(q=>q.id==='warm-f170-cells'));
+   if(blocked)await reteachPage.evaluate(()=>{window.originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new Error('blocked');};});
+   await reteachPage.locator(`input[name="kchoice"][value="${q.correct}"]`).check();
+   await reteachPage.getByRole('link',{name:'Reteach',exact:true}).click();
+   const dialog=reteachPage.locator('#leave-dialog');
+   assert(await dialog.isVisible());
+   if(blocked)assert.match(await dialog.innerText(),/could not be saved/i,'leave dialog must report blocked storage');
+   await reteachPage.locator('#leave-confirm').click();
+   const back=reteachPage.locator('[data-hb-resume]');
+   await back.waitFor({state:'visible'});
+   await back.click();
+   assert(await reteachPage.locator(`input[name="kchoice"][value="${q.correct}"]`).isChecked(),'Reteach round trip preserves the response');
+   if(blocked)await reteachPage.evaluate(()=>{Storage.prototype.setItem=window.originalSetItem;});
+   await reteachPage.getByRole('button',{name:'Check',exact:true}).click();
+   assert(await reteachPage.locator('[data-learning-feedback="correct"]').isVisible());
+   const saved=await reteachPage.evaluate(()=>JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session')));
+   assert.equal(saved.outcomes[0],'supported','returning from Reteach records supported success');
+  } finally {await reteachPage.close();}
+ }
+ for(const id of ['warm-f170-cells','cell-organoid','phys-peakflow-technique']){
+  const casePage=await browser.newPage();
+  try {
+   await casePage.clock.install({time:new Date('2026-01-01T12:00:00Z')});
+   await casePage.addInitScript(id=>localStorage.setItem('narajos-human-challenge-v2-session',JSON.stringify({unit:'f170',scope:'a1',route:'challenge/f170/a1',queue:[id,'warm-f170-cells'],index:0,first:{},correctFirst:0,guidedFirst:0,phase:'ask',answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,complete:false,started:Date.now()})),id);
+   await casePage.goto(base+'/human-biology/#challenge/f170/a1');
+   if(id==='warm-f170-cells'){
+    await casePage.getByRole('button',{name:'Hint',exact:true}).click();
+    await casePage.clock.fastForward(10010);
+    await casePage.locator('[data-k-action="help"]').click();
+    await casePage.locator('[data-k-action="continue-help"]').click();
+    const saved=await casePage.evaluate(()=>JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session')));
+    assert.equal(saved.outcomes[0],'revealed','Help without Check records a reveal, not a correct response');
+    assert.equal(saved.index,1);
+   } else if(id==='cell-organoid'){
+    await casePage.locator('#k-written').fill('An organoid does not contain the entire body.');
+    await casePage.getByRole('button',{name:'Review answer',exact:true}).click();
+    assert(await casePage.locator('.k-review-criteria').isVisible(),'written answers retain intentional self-review');
+    assert.equal(await casePage.locator('[data-learning-feedback="correct"]').count(),0);
+   } else {
+    await casePage.getByRole('button',{name:'Hint',exact:true}).click();
+    const hint=(await casePage.locator('[data-hint-content]').innerText()).toLowerCase();
+    assert(!/tight seal|seal around|strong.{0,10}rapid|blow hard and fast/.test(hint),'peak-flow hint must not disclose the correct actions');
+   }
+  } finally {await casePage.close();}
+ }
+ console.log('Human challenge support passed: direct route, immediate Hint, timed Help, retry, honest Help continuation, keyboard, checked praise, Reteach and phone layouts.');
 } finally {await browser.close();server.close();}

@@ -26,7 +26,7 @@ function localSessionKeys(){
  try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-"))keys.push(key);}}catch(_){}
  return keys;
 }
-var saveFailed=false;
+var saveFailed=false,pausedSession=null;
 function save(){
  try{if(session)localStorage.setItem(sessionKey(session),JSON.stringify(session));saveFailed=false;}
  catch(_){saveFailed=true;}
@@ -49,7 +49,7 @@ function rotatePool(list){
 }
 function rememberVersions(ids){ids.forEach(function(id){var q=byId[id];if(!q||!q.family)return;var past=rotation[q.family]||[];rotation[q.family]=past.filter(function(x){return x!==id;}).concat(id).slice(-2);});try{localStorage.setItem(RK,JSON.stringify(rotation));}catch(_){}}
 function familyInQueue(q){return session&&session.queue.some(function(id){var x=byId[id];return x&&(x.family||x.id)===(q.family||q.id);});}
-function restore(key=SK){try{var x=JSON.parse(localStorage.getItem(key)||"null");if(x&&x.skillId){if(!skills||x.skillsVersion!==skills.version||!skills.get(x.skillId)||!Array.isArray(x.generated)||x.generated.length>10)return null;x.generated.forEach(function(g){var q=skills.generate(x.skillId,g.level,g.seed);byId[q.id]=q;});}if(x&&Array.isArray(x.queue)&&x.queue.length&&x.queue.every(function(id){return !!byId[id];})&&x.index<x.queue.length&&!x.complete&&x.route&&x.unit){x.hintsUsed=x.hintsUsed||{};x.quickCheckIds=x.quickCheckIds||{};x.quickCheckLinks=x.quickCheckLinks||{};x.guidedFirst=x.guidedFirst||0;x.quickChecksSeen=x.quickChecksSeen||0;x.quickChecksPassed=x.quickChecksPassed||0;initialiseOutcomes(x);return x;}}catch(_){}return null;}
+function restore(key=SK){try{var x=pausedSession&&sessionKey(pausedSession)===key?pausedSession:JSON.parse(localStorage.getItem(key)||"null");if(x&&x.skillId){if(!skills||x.skillsVersion!==skills.version||!skills.get(x.skillId)||!Array.isArray(x.generated)||x.generated.length>10)return null;x.generated.forEach(function(g){var q=skills.generate(x.skillId,g.level,g.seed);byId[q.id]=q;});}if(x&&Array.isArray(x.queue)&&x.queue.length&&x.queue.every(function(id){return !!byId[id];})&&x.index<x.queue.length&&!x.complete&&x.route&&x.unit){x.hintsUsed=x.hintsUsed||{};x.quickCheckIds=x.quickCheckIds||{};x.quickCheckLinks=x.quickCheckLinks||{};x.guidedFirst=x.guidedFirst||0;x.quickChecksSeen=x.quickChecksSeen||0;x.quickChecksPassed=x.quickChecksPassed||0;initialiseOutcomes(x);return x;}}catch(_){}return null;}
 function initialiseOutcomes(item){
  if(item.evidenceVersion===2)return;
  item.evidenceVersion=2;
@@ -83,18 +83,26 @@ function needsPractice(p){
  return !!(p&&(p.needsPractice===true||p.lastCorrect===false||(p.guided||0)>0&&!(p.independent||0)));
 }
 function isActive(){return !!session&&session.index<session.queue.length;}
-function pause(){stopHintTimer();session=null;visible=false;} // Preserve the unfinished set in localStorage.
-function discard(){stopHintTimer();clearSession(session);session=null;visible=false;}
+function pause(){stopHintTimer();pausedSession=saveFailed?session:null;session=null;visible=false;} // Keep an unsaved draft in this tab when storage is unavailable.
+function discard(){stopHintTimer();clearSession(session);session=null;pausedSession=null;visible=false;}
+function prepareLeave(){if(!session||!visible)return;if(session.phase==="ask")readForm();else save();}
+function prepareReteach(route){
+ if(!session||!visible)return;
+ if(session.phase==="ask")readForm();
+ session.reteachTo=route;
+ supportState().reteach=true;
+ save();
+}
 function savedSession(origin){
  var standard=restore();
  if(!origin&&standard)return standard;
- var candidates=[standard].concat(localSessionKeys().map(function(key){return restore(key);}))
+ var candidates=[pausedSession,standard].concat(localSessionKeys().map(function(key){return restore(key);}))
   .filter(Boolean).sort(function(a,b){return b.started-a.started;});
  if(origin)return candidates.find(function(item){return item.reteachTo===origin;})||candidates.find(function(item){return item.returnTo===origin;})||null;
  return candidates[0]||null;
 }
 function resumeActivities(){
- const keys=[SK,...localSessionKeys().filter(key=>key!==CK).sort()];
+ const keys=[SK,...(pausedSession?[sessionKey(pausedSession)]:[]),...localSessionKeys().filter(key=>key!==CK).sort()];
  const labels={all:"Quick mix",core:"Core questions",sam:"Exam-style questions",stretch:"Challenge",weak:"Fix mistakes",methods:"Choosing a method"};
  return Array.from(new Set(keys)).map(key=>restore(key)).filter(Boolean).map(item=>{
   const question=byId[item.queue[item.index]];
@@ -412,7 +420,7 @@ function skillRoute(r){
  if(!sk||sk.unit!==path.unit)return skillsMenu(path.unit);
  var old=restore(path.returnTo?contextualKey(sk.id):SK);
  if(old&&old.skillId===sk.id){
-  session=old;session.returnTo=path.returnTo;session.route=r;save();return drawQuestion();
+  session=old;if(pausedSession===old)pausedSession=null;session.returnTo=path.returnTo;session.route=r;save();return drawQuestion();
  }
  return skillExample(sk,path.returnTo);
 }
@@ -695,7 +703,7 @@ function drawQuestion(animateFeedback=false){
  if(q.type==="number"||q.calculator)h+='<div class="k-calculator-note">'+icon("calc")+'<span>Calculator may help</span></div>';
  if(q.figure&&!showing)h+=figure(q.figure);
  if(q.graph&&skills)h+=skills.graphHTML(q.graph);
- if(q.evidenceTable)h+=evidenceTable(q.evidenceTable,showing);
+ if(q.evidenceTable)h+=evidenceTable(q.evidenceTable,showing&&(session.lastResult!==false||session.wasSkipped));
  if(isQuickCheck(q))h+='<p class="k-quick-label"><strong>Quick check:</strong> Apply the same idea independently.</p>';
  if(!showing){if(a.correction)h+='<h2 class="k-correction-title" data-correction-heading tabindex="-1">Review and try again</h2>';
   h+=inputForm(q,a);
@@ -705,7 +713,12 @@ function drawQuestion(animateFeedback=false){
  else if(q.type==="written"&&!session.wasSkipped)h+=writtenReview(q,a);
  else if(canCorrect(q,a)){
   var rows=correctionRows(q,a),reviewCount=rows.filter(function(ok){return !ok;}).length;
-  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">Review and improve</h2><p>'+reviewCount+' '+(q.type==="order"?(reviewCount===1?"position needs":"positions need"):(reviewCount===1?"row needs":"rows need"))+' another look. Your choices are saved.</p><p>'+esc(correctionCue(q,rows))+'</p></div>';
+  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">Review and improve</h2><p>'+reviewCount+' '+(q.type==="order"?(reviewCount===1?"position needs":"positions need"):(reviewCount===1?"row needs":"rows need"))+' another look. Your choices are saved.</p><p>'+esc(correctionCue(q,rows))+'</p>'+(hint?'<p>'+esc(hint)+'</p>':'')+'</div>';
+ }
+ else if(session.lastResult===false&&!session.wasSkipped){
+  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+(q.type==="short"?'Answer not recognised':'Not yet')+'</h2>'+
+   (q.type==="short"?'<p>Your wording did not match the accepted terms. Try another term or use support to compare your answer.</p>':'<p>Review your response and try again.</p>')+
+   (hint?'<p>'+esc(hint)+'</p>':'<p>Review the relevant teaching and reconsider the question.</p>')+'</div>';
  }
  else{
   var correct=session.lastResult===true,subjective=!session.wasSkipped&&(session.lastResult===null||q.type==="written");
@@ -743,7 +756,7 @@ function drawQuestion(animateFeedback=false){
  if(catchup)h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
- if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions"><button class="button primary k-cta" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Help · reveal and explain the answer</button>':'')+'</div>';
+ if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions"><button class="button primary k-cta" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Help · reveal and explain the answer</button>':'')+(state.help?'<button class="button secondary" type="button" data-k-action="continue-help">Continue →</button>':'')+'</div>';
  else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button></div>';
  else if(session.lastResult===false&&!session.wasSkipped)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button><button class="button secondary" data-k-action="next" type="button">Continue →</button></div>';
  else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button></div>';
@@ -807,7 +820,7 @@ function planQuickCheck(q){
 function record(q,outcome){
  initialiseOutcomes(session);
  if(session.outcomes[session.index])return;
- var helped=!!session.hintsUsed[q.id],quick=isQuickCheck(q);
+ var helped=!!session.hintsUsed[q.id]||!!supportState().reteach,quick=isQuickCheck(q);
  var previous=Object.prototype.hasOwnProperty.call(session.first,q.id);
  if(outcome==="correct")outcome=previous || currentAnswer().unitCorrection?"corrected":helped?"supported":"independent";
  var independent=outcome==="independent",got=independent||outcome==="supported"||outcome==="corrected";
@@ -860,7 +873,6 @@ function check(skip){
  if(!skip&&!v.ready){if(v.incompatibleUnit){a.unitCorrection ||= a.text;save();}var msg=main.querySelector(".k-error");if(!msg){msg=document.createElement("p");msg.className="k-error";msg.setAttribute("role","alert");main.querySelector(".k-foot-actions").prepend(msg);}msg.textContent=v.msg||"Choose an answer before checking.";return;}
  session.lastResult=skip?false:v.correct;
  session.wasSkipped=!!skip;
- if(!skip&&q.type==="short"&&session.lastResult===false)session.lastResult=null; // allow scientifically equivalent synonyms to be self-assessed
  session.phase="feedback";
  if(skip)record(q,"revealed");
  else if(session.lastResult!==null)record(q,session.lastResult?"correct":"incorrect");
@@ -965,7 +977,7 @@ function route(r,renderer){
  if(old&&old.unit===unit&&old.scope===scope&&(origin||old.route===r||old.returnTo&&!old.topicContext&&!old.skillId)){
   // An unstarted legacy Quick Mix may still open on a random hard question.
   if(scope==="all"&&!old.quickMixVersion&&old.index===0&&old.phase==="ask"&&!Object.keys(old.first||{}).length)return makeSession(unit,scope,r);
-  session=old;
+  session=old;if(pausedSession===old)pausedSession=null;
   if(origin){session.returnTo=origin;session.route=r;save();}
   return drawQuestion();
  }
@@ -1000,8 +1012,6 @@ main.addEventListener("click",function(e){
  var repeatPoint=e.target.closest("[data-repeat-point]");if(repeatPoint&&ladders){var point=ladders.get(repeatPoint.getAttribute("data-repeat-point"));if(point){var again="challenge/"+point.unit+"/"+point.id;if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(again);return makeSession(point.unit,point.id,again);}}
  if(start&&skills){var sk=skills.get(start.getAttribute("data-start-skill"));var path=parseSkillRoute(lastRoute);if(sk&&path&&path.skillId===sk.id&&path.unit===sk.unit){if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(lastRoute);return startSkill(sk,lastRoute);}}
  if(!session||!visible)return;
- var reteach=e.target.closest("[data-reteach-to]");
- if(reteach){session.reteachTo=reteach.dataset.reteachTo;save();}
  var move=e.target.closest("[data-move]");
  if(move){var q=current();if(!q||q.type!=="order")return;
   var a=session.answers[q.id],i=Number(move.dataset.pos),j=i+(move.dataset.move==="up"?-1:1);
@@ -1014,6 +1024,9 @@ main.addEventListener("click",function(e){
  var btn=e.target.closest("[data-k-action]");if(!btn)return;
  if(btn.dataset.kAction==="hint")showNextHint();
  if(btn.dataset.kAction==="help")showHelp();
+ if(btn.dataset.kAction==="continue-help"&&supportState().help&&session.phase==="ask"){
+  session.phase="feedback";session.lastResult=false;session.wasSkipped=true;record(current(),"revealed");next();return;
+ }
  if(btn.dataset.kAction==="retry"){delete session.outcomes[session.index];session.phase="ask";save();drawQuestion();}
  if(btn.dataset.kAction==="check")check(false);
  if(btn.dataset.kAction==="reveal")check(false);
@@ -1027,5 +1040,5 @@ main.addEventListener("click",function(e){
 });
 main.addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest('[data-k-action="hint"]'))return;if(e.key!=="Tab"&&e.key!=="Shift")noteAnswerActivity();});
 window.addEventListener("beforeunload",function(e){if(isActive()){e.preventDefault();e.returnValue="";}});
-window.KeystoneHumanChallenge={route:route,isActive:isActive,discard:discard,pause:pause,stats:unitStats,questionCount:all.length,types:Array.from(new Set(all.map(function(q){return q.type;}))),icon:icon,resumeActivities:resumeActivities,localSessionKeys:localSessionKeys,hasResume:function(){return !!savedSession();},resumeRoute:function(origin){var old=savedSession(origin);return old?old.route:null;}};
+window.KeystoneHumanChallenge={route:route,isActive:isActive,discard:discard,pause:pause,prepareLeave:prepareLeave,prepareReteach:prepareReteach,saveFailed:function(){return saveFailed;},stats:unitStats,questionCount:all.length,types:Array.from(new Set(all.map(function(q){return q.type;}))),icon:icon,resumeActivities:resumeActivities,localSessionKeys:localSessionKeys,hasResume:function(){return !!savedSession();},resumeRoute:function(origin){var old=savedSession(origin);return old?old.route:null;}};
 })();

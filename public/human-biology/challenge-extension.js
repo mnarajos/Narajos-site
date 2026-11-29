@@ -176,7 +176,7 @@ var additions=[
     "model": "The immune response mistakenly targets self tissues.",
     "explain": "Autoimmunity involves inappropriate immune responses against components of the person's own body.",
     "misconception": "An immunodeficiency is impaired defence; it is not the same as an autoimmune attack on self.",
-    "hintCue": "Distinguish an attack on 'self' from failure to respond adequately to infection."
+    "hintCue": "Whose tissues are affected by the immune response in this condition?"
   },
   {
     "id": "f171-immune-dysfunction-match",
@@ -402,7 +402,7 @@ var additions=[
     "model": "Kidney filtration and regulation of body-fluid composition.",
     "explain": "Loss of functioning kidney tissue can impair removal of wastes and regulation of water and dissolved ions.",
     "misconception": "The kidney's main role is not the digestion of food or ventilation of the lungs.",
-    "hintCue": "Focus on the role of functional kidney tissue in blood filtration and fluid balance.",
+    "hintCue": "What normally passes through the kidneys, and how do they help maintain the internal environment?",
     "samAligned": false
   },
   {
@@ -778,7 +778,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-airway-block",
-    "hintCue": "Think about what traps particles first, and what beating cilia normally move toward the throat.",
+    "hintCue": "Consider how the airway surface normally clears inhaled material and which part is affected by reduced beating.",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -797,7 +797,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-airway-cause",
-    "hintCue": "Separate the trapping of particles in mucus from the movement of that mucus by cilia.",
+    "hintCue": "Think about how a particle enters the airway and what must happen before it can be removed.",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -838,7 +838,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-quiet-expiration",
-    "hintCue": "Start with muscle relaxation, then consider how volume changes pressure and the direction of airflow.",
+    "hintCue": "Consider the state of the breathing muscles and how a change in chest volume affects pressure.",
     "unit": "f170",
     "area": 2,
     "section": "2.2.2",
@@ -915,7 +915,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cuff-supported",
-    "hintCue": "Think about keeping the conditions of both measurements consistent, including posture and arm position.",
+    "hintCue": "Which measurement conditions could change the pressure reading without a change in the person’s resting blood pressure?",
     "unit": "f171",
     "area": 4,
     "section": "4.1",
