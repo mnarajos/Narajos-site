@@ -716,7 +716,7 @@ function recapBody(unit,id,step,point) {
   return '<div class="k-recap-group"><h3>'+esc(group.heading)+'</h3><p class="k-catchup-text">'+esc(group.text)+'</p>'+recapFigures(unit,id,step,group.figures)+'</div>';
  }).join("");
 }
-function showConcept(unit,id,step,render,review,simulationStage,resumeStage){
+function showConcept(unit,id,step,render,review,simulationStage,resumeStage,explanationTarget){
  var u=units.filter(function(x){return x.id===unit;})[0];
  if(!u)return showHome(render);
  indexComparisons();
@@ -757,6 +757,10 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage){
    '<div class="k-eyebrow">'+unitKind(unit)+'</div><h1>'+esc(topic)+'</h1>'+
    teaching.render(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(unit==="f170"||unit==="f171"?"":recap)+related})+'</div>');
   teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
+  if(unit==="f170"&&id==="1.1.2"&&explanationTarget){
+   var target=document.querySelector('[data-hb-explanation="'+explanationTarget+'"]');
+   if(target)target.focus();
+  }
   if(sim)sim.mount(document,simulationStage,simulationStage&&document.querySelector("[data-hb-resume]"));
   return;
  }
@@ -813,6 +817,8 @@ function reteachFor(q,answer){
   "f171/a5":[3,"Revisit what the evidence supports"]
  };
  if(!route)return null;
+ if(route==="catchup/f170/1.1.2"&&q.id==="cell-microscope-method")return {route:route,href:route+"?explain=comparison",label:"Compare microscopy methods"};
+ if(route==="catchup/f170/1.1.2"&&q.id==="f170-fractionation-guided")return {route:route,href:route+"?explain=fractionation",label:"Revisit pellet and supernatant"};
  var reproduction={
   "f175-w1":["transport","Revisit where the gametes can meet"],
   "f175-hormones":["follicle","Revisit follicle development and ovulation"],
@@ -889,11 +895,11 @@ function resumeActivities(){
 }
 window.KeystoneHumanCatchup={route:function(hash,render){
  if(hash==="catchup")return showHome(render);
- var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup))?$/.exec(hash);
+ var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation))?$/.exec(hash);
  if(!m)return showHome(render);
  if(!m[2])return showUnit(m[1],render);
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;
- return showConcept(m[1],m[2],m[3],render,Number(m[4])||0,simulationStage,m[6]);
+ return showConcept(m[1],m[2],m[3],render,Number(m[4])||0,simulationStage,m[6],m[7]);
 },unitList:units,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,searchTopics:function(){
  const aliases={
   "f170/1.1.2.counting":"haemocytometer coulter electronic impedance cell count",

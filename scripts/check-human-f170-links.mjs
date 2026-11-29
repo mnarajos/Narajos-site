@@ -83,20 +83,75 @@ try {
     } finally { await page.close(); }
   }
 
-  // A response survives a trip through teaching and returns to the same question.
-  {
+  // Reteach opens the question's actual explanation, then restores its draft.
+  for (const scope of ["cell-microscope-method", "f170-fractionation-guided"]) {
     const page = await browser.newPage();
     try {
-      await followPractice(page, "1.1.2", "f170-fractionation-guided");
-      const answer = page.getByRole("radio", { name: /Pellet P, containing most of the nuclei/ });
-      await answer.check();
+      await followPractice(page, "1.1.2", scope);
+      const match = page.locator('[data-match="0"]');
+      const pellet = page.getByRole("radio", { name: /Pellet P, containing most of the nuclei/ });
+      if (scope === "cell-microscope-method") await match.selectOption("2");
+      else await pellet.check();
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
       await page.locator("#leave-confirm").press("Enter");
+      const target = page.locator(scope === "cell-microscope-method"
+        ? '[data-hb-explanation="comparison"]' : '[data-hb-explanation="fractionation"]');
+      await target.waitFor({ state: "visible" });
+      const teaching = await target.innerText();
+      if (scope === "cell-microscope-method") {
+        assert.match(teaching, /light micrograph/i);
+        assert.match(teaching, /TEM.*internal/i);
+        assert.match(teaching, /SEM.*surface/i);
+      } else {
+        assert.match(teaching, /pellet.*supernatant/is);
+        assert.match(teaching, /transfer.*supernatant.*fresh tube/is);
+      }
       const resume = page.locator("[data-hb-resume]");
       await resume.waitFor({ state: "visible" });
       await resume.press("Enter");
-      assert(await answer.isChecked(), "Reteach preserves the response on return");
-      assert.match(page.url(), /#challenge\/f170\/f170-fractionation-guided\?from=catchup\/f170\/1\.1\.2$/);
+      if (scope === "cell-microscope-method") assert.equal(await match.inputValue(), "2");
+      else assert(await pellet.isChecked());
+      assert.match(page.url(), new RegExp(`#challenge/f170/${scope}\\?from=catchup/f170/1\\.1\\.2$`));
+    } finally { await page.close(); }
+  }
+
+  // A shared single-question URL and its lesson link use the same objective rule.
+  for (const direct of [true, false]) {
+    const page = await browser.newPage();
+    const id = "f170-microscopy-preparation-transfer";
+    try {
+      if (direct) {
+        await page.goto(`${root}#challenge/f170/${id}`);
+        await page.locator(".k-question-view").waitFor();
+      } else await followPractice(page, "1.1.2", id);
+      await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+      await page.getByRole("radio", { name: /A living specimen observed with a light microscope/ }).check();
+      await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
+      const key = direct ? "narajos-human-challenge-v2-session" : sessionKey(id);
+      const state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+      assert.equal(state.outcomes[0], "supported");
+      assert.deepEqual(state.queue, [id, id], "support repeats this question without adding another objective");
+      await page.locator('[data-k-action="next"]').press("Enter");
+      assert.match(await page.locator(".k-reading-prompt").innerText(), /cilia.*living epithelial cells/i);
+    } finally { await page.close(); }
+  }
+
+  // Another focused question retains its objective through either entrance.
+  for (const direct of [true, false]) {
+    const page = await browser.newPage();
+    const id = "f170-microvilli-transfer";
+    try {
+      if (direct) {
+        await page.goto(`${root}#challenge/f170/${id}`);
+        await page.locator(".k-question-view").waitFor();
+      } else await followPractice(page, "1.1.1.surfaces", id);
+      await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+      await page.getByRole("radio", { name: /P could transfer solute faster because more exposed membrane/ }).check();
+      await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
+      const key = direct ? "narajos-human-challenge-v2-session" : sessionKey(id);
+      const state = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), key);
+      assert.equal(state.outcomes[0], "supported");
+      assert.deepEqual(state.queue, [id, id], "a focused contextual question cannot insert a different objective");
     } finally { await page.close(); }
   }
 

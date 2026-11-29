@@ -160,6 +160,7 @@ window.KeystoneHumanLessons = {
     },
     "f170/1.1.2": {
       revision: 1,
+      explanationTargets: ["comparison", "fractionation"],
       further: [["challenge/f170/cell-microscope-method", "Choose a microscopy method"], ["challenge/f170/f170-microscopy-preparation-transfer", "Choose a preparation for living cells"], ["challenge/f170/f170-fractionation-guided", "Practise separating cell fractions"], ["challenge/f170/f170-fractionation-transfer", "Apply fractionation to a fresh sample"]],
       goal: "Use microscopy measurements and explain how cell components can be separated into fractions.",
       activate: ["Quick check: how many µm are in 1 mm?", "1 mm = 1,000 µm and 1 µm = 1,000 nm. Convert to the same unit before dividing two lengths."],

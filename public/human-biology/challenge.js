@@ -818,7 +818,8 @@ function validateAnswer(q,a){
 }
 function planQuickCheck(q){
  if(session&&(session.skillId||session.point||session.scope==="methods"))return null; // Keep authored point sequences in their intended order.
- if(session&&session.topicContext&&session.unit==="f170"&&/^catchup\/f170\/1\.1\./.test(session.returnTo||"")&&byId[session.scope])return null; // A linked single question should not introduce a different objective.
+ if(session&&session.unit==="f170"&&byId[session.scope]&&
+    (/^1\.1\./.test(byId[session.scope].section||"")||/^1\.1\./.test(byId[session.scope].catchup||"")||session.scope==="f170-microvilli-transfer"||(session.topicContext&&/^catchup\/f170\/1\.1\./.test(session.returnTo||""))))return null; // Keep linked single questions on their objective, regardless of entry route.
  if(!session||isQuickCheck(q)||(session.quickChecksPlanned||0)>=2)return null;
  var seen=session.first||{};
  var rank={warmup:0,core:1,apply:2,stretch:3};
