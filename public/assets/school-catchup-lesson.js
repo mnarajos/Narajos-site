@@ -11,6 +11,13 @@ const id = params.get("topic");
 // These reviewed connections reuse existing teaching. Keep the original
 // year-based URLs and progress keys; GCSE context changes navigation only.
 const gcsePairs = {
+  "ionic-conduction": {topic: "c2", revisions: [["ionic2", "Ionic bonding (part 2)"], ["ioniccmp", "Properties of ionic compounds"], ["traps", "Exam traps: Bonding, structure, and the properties of matter"]]},
+  "molecular-melting": {topic: "c2", revisions: [["covalent", "Covalent bonding and small molecules (part 1)"], ["traps", "Exam traps: Bonding, structure, and the properties of matter"]]},
+  "parallel-circuits": {topic: "p2", revisions: [["series", "Series and parallel circuits"], ["current", "Circuits, charge, and current"], ["traps", "Exam traps: Electricity"]]},
+  "current-potential-difference": {topic: "p2", revisions: [["resistance", "Potential difference and resistance"], ["series", "Series and parallel circuits"], ["components", "Resistors and I–V characteristics"], ["traps", "Exam traps: Electricity"]]},
+  "circuit-resistance": {topic: "p2", revisions: [["power", "Power and energy transfer"]]},
+  "domestic-electricity": {topic: "p2", revisions: [["mains", "Mains electricity"]]},
+  "national-grid": {topic: "p2", revisions: [["grid", "The National Grid"], ["traps", "Exam traps: Electricity"], ["power", "Power and energy transfer"]]},
   "reproductive-hormones": {topic: "b5", revisions: [["repro", "Hormones in human reproduction"], ["endocrine", "The endocrine system"], ["contra", "Contraception"], ["fertility", "Treating infertility"], ["traps", "Exam traps: Homeostasis and response"]]},
   "glucose-control": {topic: "b5", revisions: [["glucose", "Control of blood glucose"], ["traps", "Exam traps: Homeostasis and response"]]},
   "reflex-response": {topic: "b5", revisions: [["nervous", "The nervous system and reflexes"], ["homeo", "Homeostasis"], ["traps", "Exam traps: Homeostasis and response"]]},
@@ -30,7 +37,7 @@ const gcsePairs = {
   "vaccine-memory": {topic: "b3", scope: "This lesson introduces specific antibodies, vaccination and why antibiotics do not treat viruses. The revision sets also cover memory-cell detail, population immunity and other infection topics.", revisions: [["vaccination", "Vaccination"], ["traps", "Exam traps: Infection and response"]]},
   "prevention-and-medicines": {topic: "b3", scope: "This lesson introduces transmission, symptoms, antibiotic resistance and medicine testing. The revision sets also cover other diseases and aspects of drug development, including placebo and double-blind trials.", revisions: [["viral", "Viral diseases"], ["bacterial", "Bacterial diseases"], ["fungprot", "Fungal and protist diseases"], ["pathogens", "Pathogens and how they spread"], ["drugs", "Antibiotics and painkillers"], ["devel", "Discovering and developing drugs"], ["traps", "Exam traps: Infection and response"]]}
 };
-const gcseTopicTitles = {b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
+const gcseTopicTitles = {c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
 if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
@@ -96,6 +103,12 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
       routes.append(revise);
     }
     heading.after(routes);
+    if (id === "current-potential-difference" && !questionReturn) {
+      const practice = document.createElement("a");
+      practice.href = "/gcse/practicals/#current-potential-difference";
+      practice.textContent = "Additional reasoning practice: current and potential difference";
+      routes.after(practice);
+    }
     if (pair.scope) {
       const scope = document.createElement("p");
       scope.textContent = pair.scope;

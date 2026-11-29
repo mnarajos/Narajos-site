@@ -584,13 +584,15 @@ export async function checkGCSECatchup(browser, base) {
         await dialog.getByRole("button", {name: "Finish guided checks"}).press("Enter");
       }
       const completionLinks = async () => {
-        const expected = id === "amylase-endpoint"
-          ? [["Revise: Enzymes (part 1)", "/gcse/#lesson-b2-enzymes"], ["Revise: Enzymes (part 2)", "/gcse/#lesson-b2-enzymes2"]]
-          : id === "plant-transport"
-            ? [["Revise: Transpiration and translocation", "/gcse/#lesson-b2-transpiration"]]
-            : id === "ruler-drop"
-              ? [["Revise: The nervous system and reflexes", "/gcse/#lesson-b5-nervous"]]
-              : [["Revise " + lesson.code, "/gcse/#topic-" + lesson.code.toLowerCase()]];
+        const paired = {
+          "ruler-drop": [["Revise: The nervous system and reflexes", "/gcse/#lesson-b5-nervous"]],
+          "amylase-endpoint": [["Revise: Enzymes (part 1)", "/gcse/#lesson-b2-enzymes"], ["Revise: Enzymes (part 2)", "/gcse/#lesson-b2-enzymes2"]],
+          "plant-transport": [["Revise: Transpiration and translocation", "/gcse/#lesson-b2-transpiration"]],
+          "current-potential-difference": [["Revise: Potential difference and resistance", "/gcse/#lesson-p2-resistance"], ["Revise: Series and parallel circuits", "/gcse/#lesson-p2-series"], ["Revise: Resistors and I–V characteristics", "/gcse/#lesson-p2-components"], ["Revise: Exam traps: Electricity", "/gcse/#lesson-p2-traps"]],
+          "domestic-electricity": [["Revise: Mains electricity", "/gcse/#lesson-p2-mains"]],
+          "national-grid": [["Revise: The National Grid", "/gcse/#lesson-p2-grid"], ["Revise: Exam traps: Electricity", "/gcse/#lesson-p2-traps"], ["Revise: Power and energy transfer", "/gcse/#lesson-p2-power"]],
+        };
+        const expected = paired[id] || [["Revise " + lesson.code, "/gcse/#topic-" + lesson.code.toLowerCase()]];
         const links = journey.locator(".school-completion").getByRole("link", {name: /^Revise/});
         await links.first().waitFor();
         assert.equal(await links.count(), expected.length, `${id}: completion revision choices`);
