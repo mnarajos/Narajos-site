@@ -243,9 +243,10 @@ window.KeystoneHumanLessons = {
     },
     "f170/2.1.2": {
       revision: 1,
+      explanationTargets: ["septum"],
       goal: "Use chamber pressure to explain blood flow and trace how circulation delivers oxygen in different situations.",
       activate: ["What makes blood flow through an open valve?", "Blood moves from higher to lower pressure. A valve opens when its upstream pressure exceeds its downstream pressure."],
-      explain: ["The right heart pumps to the lungs. The left heart pumps to the body. Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood."],
+      explain: ["The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.", "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood."],
       modelTitle: "Follow a red cell from the right ventricle",
       nodes: ["Right ventricle", "Lung capillaries", "Left heart and body"],
       model: [
