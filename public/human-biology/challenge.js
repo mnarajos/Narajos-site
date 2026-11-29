@@ -731,7 +731,7 @@ function drawQuestion(animateFeedback=false){
   save();
  }
 
- var tissueSection=/^revise\/f170\/(1\.2\.[123])(?:\?|$)/.exec(session.route||"");
+ var tissueSection=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234])(?:\?|$)/.exec(session.route||"");
  var tissue=tissueSection&&ladders?.tissueRoutes?.[tissueSection[1]];
  var sub=tissue?tissue.title:session.scope==="methods"?"Choose and apply a method":session.skillId?skills.get(session.skillId).name:title(q.unit),num=session.index+1,max=session.skillId?10:session.queue.length;
  var prog=(100*(session.index/max)).toFixed(1),showing=session.phase==="feedback";
@@ -803,7 +803,7 @@ function drawQuestion(animateFeedback=false){
  else if(session.lastResult===false&&!session.wasSkipped)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button><button class="button secondary" data-k-action="next" type="button">Continue →</button></div>';
  else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button></div>';
  else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button></div>';
- else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&session.lastResult===true?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button></div>';
+ else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&(session.lastResult===true||(tissueSection[1].startsWith("2.1.")&&q.type==="written"&&["reviewed","review-needs-work"].includes(session.outcomes[session.index])))?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button></div>';
  h+='</div><p class="k-question-footer">Topic '+q.area+' · '+esc(areaName(q.unit,q.area))+(q.knowledgeOnly?' · Knowledge practice only':q.samAligned?' · Skills reflected in OCR sample material':' · Specification coverage')+' · Original question</p></div>';
  show(h);
  // Only individually reviewed incidental definitions are available on Hint.
@@ -1005,7 +1005,7 @@ function route(r,renderer){
   if(completed){visible=false;lastRoute=completed.route;return showCompletion(completed);}
   return landing();
  }
- var revise=/^revise\/f170\/(1\.2\.[123])(?:\?from=(catchup\/f170\/1\.2\.[123](?:\/\d+)?))?$/.exec(r);
+ var revise=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234])(?:\?from=(catchup\/f170\/(?:1\.2\.[123]|2\.1\.[1234])(?:\/\d+)?))?$/.exec(r);
  if(revise&&revise[2]&&revise[2].split("/")[2]!==revise[1])return intro("f170");
  var entry=revise&&ladders?.tissueRoutes?.[revise[1]];
  var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([a-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);

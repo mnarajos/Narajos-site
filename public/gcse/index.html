@@ -6161,6 +6161,21 @@ function mountStudyFinder(){
 /* Reviewed B1 teaching pairs. Existing direct question and Year 9 URLs stay valid. */
 var B1_LEARN={cells:{id:"cell-structures",title:"Cell structures"},mitosis:{id:"mitosis",title:"Mitosis"},osmosis:{id:"osmosis",title:"Osmosis"},active:{id:"active-transport",title:"Active transport"}};
 var B2_LEARN={lungs:[{id:"gas-exchange",title:"Gas exchange",label:"Oxygen diffusion and exchange surfaces"}],transpiration:[{id:"plant-transport",title:"Two transport systems in plants",label:"Xylem and phloem pathways and selected rate factors",year:10}],enzymes:[{id:"enzymes",title:"Enzymes and temperature",label:"Active-site shape and denaturation"},{id:"amylase-endpoint",title:"Measuring amylase activity at different pH values",label:"Amylase pH practical and data",year:10}],enzymes2:[{id:"enzymes",title:"Enzymes and temperature",label:"Active-site shape and denaturation"},{id:"amylase-endpoint",title:"Measuring amylase activity at different pH values",label:"Amylase pH practical and data",year:10}]};
+var C1_LEARN={particles:[{id:"atomic-number",title:"Atomic number and isotopes",label:"Atomic number and charge",scope:"Learn covers proton number and charge; Revise also includes particle properties and mass-number calculations."}],isotopes:[{id:"atomic-number",title:"Atomic number and isotopes",label:"Proton number and isotopes",scope:"Learn covers proton identity and isotopes; Revise also includes relative atomic mass calculations."}],ptable:[{id:"periodic-table",title:"Groups in the periodic table",label:"Groups and outer-shell electrons",scope:"Learn covers groups and outer electrons; Revise also includes periodic-table history and ordering."}]};
+var P1_LEARN={stores:[{id:"energy-stores",title:"Energy stores and transfers",label:"Energy stores in falling and braking",scope:"Learn covers a falling ball and braking; Revise also includes other stores and transfers."}],conserve:[{id:"energy-stores",title:"Energy stores and transfers",label:"Conservation and energy dissipated",scope:"Learn covers conservation and energy spreading to surroundings; Revise also includes insulation and other ways to reduce unwanted transfers."}],power:[{id:"energy-transfer",title:"Power and energy",label:"Power as energy transferred per second",scope:"Learn relates power, energy and time; Revise also includes power as work done per second."}],efficiency:[{id:"energy-transfer",title:"Power and energy",label:"Efficiency from energy transfers",scope:"Learn calculates efficiency from useful and input energy; Revise also includes efficiency from power and ways to increase it."}]};
+var CP_REVIEWED_STEMS={
+ c1:{
+  particles:["What is the atomic number of the atom in the diagram?","Why does an atom have no overall charge?"],
+  isotopes:["What are isotopes?","Atom X has 6 protons and 6 neutrons. Atom Y has 6 protons and 8 neutrons. Are X and Y atoms of the same element?"],
+  ptable:["Why do elements in the same group have similar chemical properties?","Which group of the periodic table is the element in the diagram in?"]
+ },
+ p1:{
+  stores:["A car brakes and stops. Where does the energy from its kinetic store go?"],
+  conserve:["Which statement about energy is correct?","Where does most ‘wasted’ energy end up?","A ball is dropped and hits the ground. Describe the energy transfers as it falls and when it lands.","A student wrote this about energy.","A bouncing ball rises a little lower after each bounce. Which explanation is correct?"],
+  power:["A motor transfers 1200 J in 60 s. Calculate its power.","What is 1 watt equal to?","Complete the sentences about power.","A 2000 W kettle is switched on for 90 s. Calculate the energy it transfers."],
+  efficiency:["The diagram shows energy transfers in a lamp. Calculate its efficiency as a percentage.","A motor is supplied with 500 J. It transfers 400 J usefully. Calculate its efficiency as a percentage.","Complete the efficiency equation and the sentence after it."]
+ }
+};
 // These sets mix underlying enzyme science and practical/data work. Only
 // explicitly reviewed prompts receive the corresponding question-level link.
 var B2_ENZYME_LEARN={
@@ -6191,9 +6206,9 @@ var B2_REVIEWED_STEMS={
  lungs:["Which gas diffuses from the alveoli into the blood for use in respiration?","Which three features make the alveoli efficient at gas exchange?","Why are the walls of the alveoli very thin?","Explain how the alveoli are adapted for gas exchange."],
  transpiration:["In simple words, what is translocation?","Now in exam wording. What is translocation?","What is transpiration?","Complete the sentences about transport in plants.","A plant is moved from still air into moving air. What happens to its rate of transpiration?","Why does transpiration slow down when the air is very humid?"]
 };
-function gcseLearnPairs(t,c){if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];return t==="b2"?(B2_LEARN[c]||[]):[];}
-function gcseLearnHref(pair,c){return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+'&from=gcse'+(c&&B2_LEARN[c]?'&revise='+c:'');}
-function questionLearnPair(t,c,q){var pairs=gcseLearnPairs(t,c);if(t!=="b2")return pairs[0];if(B2_REVIEWED_STEMS[c])return B2_REVIEWED_STEMS[c].indexOf(q.q)>-1?pairs[0]:undefined;if(!(c==="enzymes"||c==="enzymes2"))return;var id=B2_ENZYME_LEARN[c][q.q];return pairs.find(function(p){return p.id===id;});}
+function gcseLearnPairs(t,c){if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];if(t==="b2")return B2_LEARN[c]||[];if(t==="c1")return C1_LEARN[c]||[];if(t==="p1")return P1_LEARN[c]||[];return [];}
+function gcseLearnHref(pair,c){return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+'&from=gcse'+(c&&(B2_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
+function questionLearnPair(t,c,q,q0){var pairs=gcseLearnPairs(t,c);if(t==="b1")return pairs[0];if(t==="c1"||t==="p1"){var stems=CP_REVIEWED_STEMS[t][c];return q0.t!=="gen"&&stems&&stems.indexOf(q.q)>-1?pairs[0]:undefined;}if(t!=="b2")return;if(B2_REVIEWED_STEMS[c])return B2_REVIEWED_STEMS[c].indexOf(q.q)>-1?pairs[0]:undefined;if(!(c==="enzymes"||c==="enzymes2"))return;var id=B2_ENZYME_LEARN[c][q.q];return pairs.find(function(p){return p.id===id;});}
 var learnReturnFocus=null,learnPushed=false,learnClosingPop=false,lastLearn=null,learnObserver=null;
 function closeB1Learn(fromHistory){
  var d=$("#gcse-learn-dialog");if(!d||!d.open)return;
@@ -6264,7 +6279,8 @@ function showTopic(t,focus){
    if(pairs.length){if(t==="b2"&&(c.id==="enzymes"||c.id==="enzymes2"))h+='<p class="rel">These Learn lessons cover different parts of this mixed question set: enzyme action and temperature, or the amylase pH practical.</p>';
     if(t==="b2"&&c.id==="lungs")h+='<p class="rel">Learn covers oxygen diffusion and exchange-surface adaptations; Revise also includes airways and carbon dioxide data.</p>';
     if(t==="b2"&&c.id==="transpiration")h+='<p class="rel">Learn covers transport pathways and selected rate factors; Revise also includes further factors and rate calculations.</p>';
-    h+='<div class="b1-routes">'+pairs.map(function(pair){var label=pair.label||pair.title;return '<a class="btn" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+(t==="b2"?'Learn: '+esc(label):'Learn')+'</a>';}).join("")+'<a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';}
+    if((t==="c1"||t==="p1")&&pairs[0].scope)h+='<p class="rel">'+esc(pairs[0].scope)+'</p>';
+    h+='<div class="b1-routes">'+pairs.map(function(pair){var label=pair.label||pair.title;return '<a class="btn" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+(t!=="b1"?'Learn: '+esc(label):'Learn')+'</a>';}).join("")+'<a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';}
    var nd=c.needs.filter(function(x){return avail(T.byId[x]);}),ul=c.unlocks.filter(function(x){return avail(T.byId[x]);});
    if(nd.length)h+='<p class="rel"><strong>Builds on:</strong> '+esc(names(t,nd).join(", "))+'</p>';
    h+='</li>';
@@ -6393,7 +6409,7 @@ function showQ(){
  var foodLesson=!L.slop&&!L.rvMode&&L.t==="b2"&&L.c.id==="foodtests";
  var foodTeaching=foodLesson&&L.i===0?'<section class="key food-method" aria-labelledby="food-teaching-title"><h2 id="food-teaching-title">Learn the method</h2><table><caption class="sr-only">Food tests and positive results</caption><thead><tr><th scope="col">Food</th><th scope="col">Reagent / method</th><th scope="col">Positive result</th></tr></thead><tbody><tr><th scope="row">Reducing sugar</th><td>Benedict’s; heat in a water bath</td><td>Blue → green, yellow, orange or brick-red</td></tr><tr><th scope="row">Starch</th><td>Iodine</td><td>Orange-brown → blue-black</td></tr><tr><th scope="row">Protein</th><td>Biuret</td><td>Blue → purple</td></tr><tr><th scope="row">Lipid</th><td>Shake with ethanol, then add water; keep away from flames</td><td>Cloudy white emulsion</td></tr></tbody></table><p>Benedict’s detects reducing sugars such as glucose. If the test works, blue means none was detected; non-reducing sugars such as sucrose could still be present.</p><p>Test a known positive and a water negative control in the same way. If the positive control fails, a negative sample is inconclusive.</p></section><h2 class="food-practice-title">Practise the method</h2>':'';
  var foodWorked=foodLesson&&q.q.indexOf("A sample stays blue after a Benedict’s test.")===0?'<section class="food-worked" aria-labelledby="food-worked-title"><h2 id="food-worked-title">Worked example</h2><p>A drink heated with Benedict’s turns green; a glucose control turns orange and a water control stays blue. The controls support the test, so reducing sugar was detected in the drink.</p></section>':'';
- var learnPair=!L.slop&&L.c&&questionLearnPair(L.t,L.c.id,q);
+ var learnPair=!L.slop&&L.c&&questionLearnPair(L.t,L.c.id,q,q0);
  var h=lessonTop()+foodTeaching+foodWorked+'<form id="qf"'+(foodTeaching?' class="food-start"':'')+' novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.rvMode?'Looking again at question '+(RV.k+1):L.slop?'Question '+(L.n+1):'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(retry?'Have another go ':'')+badge+'</h1>'+resBtn(q)+'</div>'+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.tip?'<p class="tipbox"><strong>How to do it:</strong> '+fmt(q.tip)+'</p>':'')+(q.eqshow?'<p class="eqn">'+q.eqshow.map(function(sd,i){return '<span class="eqside">'+(i?'→ ':'')+sd.map(fmt).join(" + ")+'</span>';}).join(" ")+'</p>':'')+body+'</fieldset>'+

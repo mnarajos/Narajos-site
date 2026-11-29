@@ -763,7 +763,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
    '<div class="k-eyebrow">'+unitKind(unit)+'</div><h1>'+esc(topic)+'</h1>'+routes+
    teaching.render(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(unit==="f170"||unit==="f171"?"":recap)+related})+'</div>');
   teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
-  if(unit==="f170"&&id==="1.1.2"&&explanationTarget){
+  if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum"))){
    var target=document.querySelector('[data-hb-explanation="'+explanationTarget+'"]');
    if(target)target.focus();
   }
@@ -802,6 +802,10 @@ function linkFor(q){
 function reteachFor(q,answer){
  var route=linkFor(q);
  // The focused sequences use the explanation that teaches the question's idea.
+ var organPoint=q.point||(q.family?"p-"+q.family:"");
+ if(organPoint==="p-phys-heart-septum")return {route:"catchup/f170/2.1.2",href:"catchup/f170/2.1.2?explain=septum",label:"Reteach"};
+ var organTeaching={"p-f170-physiology-function":"catchup/f170/2.1.1","p-phys-bone-dexa":"catchup/f170/2.1.3/2","p-phys-transplant":"catchup/f170/2.1.4"}[organPoint];
+ if(organTeaching)return {route:organTeaching,href:organTeaching,label:"Reteach"};
  var tissueTeaching=q.id==="p-cell-organoid-foundation"?"catchup/f170/1.2.3/1":
   {"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2","p-cell-organoid":"catchup/f170/1.2.3/2"}[q.point||(q.family?"p-"+q.family:"")];
  if(tissueTeaching)return {route:tissueTeaching,href:tissueTeaching,label:"Reteach"};
@@ -905,7 +909,7 @@ function resumeActivities(){
 }
 window.KeystoneHumanCatchup={route:function(hash,render){
  if(hash==="catchup")return showHome(render);
- var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation))?$/.exec(hash);
+ var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation|septum))?$/.exec(hash);
  if(!m)return showHome(render);
  if(!m[2])return showUnit(m[1],render);
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;

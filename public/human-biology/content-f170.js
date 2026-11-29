@@ -522,7 +522,7 @@ window.KeystoneHumanData={
           "points": [
             "Examples include atherosclerosis, valve defects, osteoporosis, cirrhosis, COPD, inflammatory bowel disease, kidney failure, and pancreatic disorders.",
             "Atherosclerotic plaques narrow arteries and may restrict blood supply. COPD can reduce effective ventilation and gas exchange.",
-            "DEXA scans estimate bone mineral density and help assess osteoporosis."
+            "Bone mineral density describes mineral content relative to a measured quantity of bone. DEXA scans estimate it and help assess osteoporosis. Low density can indicate reduced bone strength and increased fracture risk, but does not by itself prove a fracture or identify every cause of bone pain."
           ],
           "cards": [
             {
@@ -568,7 +568,7 @@ window.KeystoneHumanData={
           "title": "Transplants and artificial organs",
           "summary": "Replacing organ function can be lifesaving, but transplantation and artificial support have limitations.",
           "points": [
-            "Donor-organ immune recognition can trigger rejection; matching and immunosuppressive medication reduce risk.",
+            "A donor organ can replace a failing organ, but the recipient's immune system can recognise donor antigens as foreign and attack it. Matching and immunosuppressive medication reduce rejection risk, but suppressing immunity can also weaken defence against infection.",
             "Artificial or mechanical organs can bridge to recovery or transplant, but may carry infection, clotting, mechanical, or resource burdens.",
             "Corrective surgery may repair a damaged organ without replacing it."
           ],
