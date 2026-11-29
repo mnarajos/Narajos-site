@@ -260,7 +260,7 @@ window.KeystoneHumanKnowledge={
       "model": "Carriers (heterozygous)",
       "explain": "An affected child can inherit one recessive allele from each carrier parent.",
       "misconception": "Being a carrier does not mean showing the condition.",
-      "hintCue": "Could each healthy parent have one recessive allele?",
+      "hintCue": "Consider whether an unaffected person can pass a recessive allele to a child.",
       "samAligned": false,
       "knowledgeOnly": true
     },
@@ -447,7 +447,7 @@ window.KeystoneHumanKnowledge={
       "model": "Microscope",
       "explain": "Microscopes produce magnified images of small structures.",
       "misconception": "Other instruments measure temperature, time, or mass.",
-      "hintCue": "Which instrument produces a cell image?",
+      "hintCue": "Think about how a lens can make small objects visible.",
       "samAligned": false,
       "knowledgeOnly": true,
       "warmup": true,
@@ -743,7 +743,7 @@ window.KeystoneHumanKnowledge={
       "model": "Excessive fluid loss",
       "explain": "Losing more water than is replaced can disrupt fluid balance.",
       "misconception": "Thirst is often a response to fluid loss.",
-      "hintCue": "What happens if water loss exceeds intake?",
+      "hintCue": "Consider the balance between water entering and leaving the body.",
       "samAligned": false,
       "knowledgeOnly": true,
       "warmup": true,
@@ -767,7 +767,7 @@ window.KeystoneHumanKnowledge={
       "model": "Iron",
       "explain": "The haem group of haemoglobin contains iron, needed for oxygen binding.",
       "misconception": "Calcium is vital for bone mineralisation but not haemoglobin's haem group.",
-      "hintCue": "Which mineral is linked to iron-deficiency anaemia?",
+      "hintCue": "Think about the component of haemoglobin that binds oxygen in red blood cells.",
       "samAligned": false,
       "knowledgeOnly": true
     },
@@ -953,7 +953,7 @@ window.KeystoneHumanKnowledge={
       "model": "It does not distinguish fat from muscle",
       "explain": "BMI relates mass to height but is an imperfect indicator of body composition.",
       "misconception": "BMI is not a blood test or body-composition scan.",
-      "hintCue": "Can two people have the same BMI with different muscle mass?",
+      "hintCue": "Consider what a ratio of mass to height cannot describe about body composition.",
       "samAligned": false,
       "knowledgeOnly": true
     },
@@ -990,7 +990,7 @@ window.KeystoneHumanKnowledge={
       "model": "Digestive enzymes produce smaller absorbable molecules.",
       "explain": "Digestion prepares molecules for movement across the gut wall.",
       "misconception": "Enzymes do not themselves transport every nutrient into blood.",
-      "hintCue": "What limits the absorption of very large food molecules?",
+      "hintCue": "Think about molecule size before and after digestion and passage across the gut lining.",
       "samAligned": false,
       "knowledgeOnly": true
     },
@@ -1036,7 +1036,7 @@ window.KeystoneHumanKnowledge={
       "model": "Exchange of substances",
       "explain": "The placenta enables oxygen, nutrient and waste exchange without usual direct mixing of blood.",
       "misconception": "Placental exchange is not the same as blood mixing.",
-      "hintCue": "Which structure links maternal and foetal supplies?",
+      "hintCue": "Consider whether the two circulations must mix for substances to pass between them.",
       "samAligned": false,
       "knowledgeOnly": true,
       "warmup": true,
@@ -1096,6 +1096,7 @@ window.KeystoneHumanKnowledge={
         "The case says that ovulation occurs normally. Find the next step after release that depends on the fimbriae.",
         "The fimbriae act before the usual meeting of gametes. Attachment of an existing blastocyst takes place in the uterine lining."
       ],
+      "safeOptionFeedback": [2],
       "samAligned": false,
       "knowledgeOnly": true
     },
@@ -1347,7 +1348,7 @@ window.KeystoneHumanKnowledge={
       "model": "Brain",
       "explain": "The cerebellum is a structure within the hindbrain.",
       "misconception": "It is not part of the spinal cord.",
-      "hintCue": "Where is the cerebellum found?",
+      "hintCue": "This structure helps coordinate movement and balance.",
       "samAligned": false,
       "knowledgeOnly": true,
       "warmup": true,
@@ -2196,6 +2197,7 @@ window.KeystoneHumanKnowledge={
         "Different substances can move the same relative distance under one set of conditions.",
         "0.50 applies to the lower unknown spot. The question asks about the upper one, which aligns with K."
       ],
+      "safeOptionFeedback": [0],
       "misconception": "Distance travelled starts at the baseline. Matching movement supports a possible match.",
       "hintCue": "Compare where the spot and solvent front ended with where each started.",
       "samAligned": false,

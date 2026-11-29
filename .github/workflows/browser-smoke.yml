@@ -32,6 +32,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check learning feedback and reduced motion
         run: node scripts/check-learning-feedback.mjs
+      - name: Test A-level Topic 1 learning routes
+        run: node scripts/check-alevel-topic1-routes.mjs
       - name: Test A-level practical activities
         run: node scripts/check-alevel-practicals.mjs
       - name: Test RP4 membrane permeability revision
@@ -66,10 +68,14 @@ jobs:
         run: node scripts/check-site-vocabulary.mjs
       - name: Test GCSE answer selection and checking
         run: node scripts/check-gcse-selection.mjs
+      - name: Test GCSE question support
+        run: node scripts/check-gcse-support.mjs
       - name: Test KS3 answer selection and checking
         run: node scripts/check-ks3-check.mjs
       - name: Test Human Biology membrane components Revise
         run: node scripts/check-human-membrane-components.mjs
+      - name: Test Human Biology challenge support
+        run: node scripts/check-human-challenge-support.mjs
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
       - name: Retain viewport screenshots for visual review

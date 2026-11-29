@@ -176,7 +176,7 @@ var additions=[
     "model": "The immune response mistakenly targets self tissues.",
     "explain": "Autoimmunity involves inappropriate immune responses against components of the person's own body.",
     "misconception": "An immunodeficiency is impaired defence; it is not the same as an autoimmune attack on self.",
-    "hintCue": "Distinguish an attack on 'self' from failure to respond adequately to infection."
+    "hintCue": "Whose tissues are affected by the immune response in this condition?"
   },
   {
     "id": "f171-immune-dysfunction-match",
@@ -402,7 +402,7 @@ var additions=[
     "model": "Kidney filtration and regulation of body-fluid composition.",
     "explain": "Loss of functioning kidney tissue can impair removal of wastes and regulation of water and dissolved ions.",
     "misconception": "The kidney's main role is not the digestion of food or ventilation of the lungs.",
-    "hintCue": "Focus on the role of functional kidney tissue in blood filtration and fluid balance.",
+    "hintCue": "What normally passes through the kidneys, and how do they help maintain the internal environment?",
     "samAligned": false
   },
   {
@@ -684,6 +684,7 @@ var additions=[
   },
   {
     "id": "health-missing-status",
+    "hintCue": "An unknown reading is not a measured value. How many measurements actually contribute to the mean?",
     "section": "5.1.2",
     "area": 5,
     "type": "single",
@@ -734,6 +735,7 @@ var additions=[
 additions.push(...[
   {
     "id": "visual-f170-airway-goblet",
+    "hintCue": "The layer traps inhaled particles. Which specialised airway cell secretes it?",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -755,6 +757,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-airway-alveolus",
+    "hintCue": "Think about how the thickness of a barrier affects the distance oxygen must diffuse.",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -775,6 +778,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-airway-block",
+    "hintCue": "Consider how the airway surface normally clears inhaled material and which part is affected by reduced beating.",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -793,6 +797,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-airway-cause",
+    "hintCue": "Think about how a particle enters the airway and what must happen before it can be removed.",
     "unit": "f170",
     "area": 1,
     "section": "1.2.2",
@@ -811,6 +816,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-volume-pressure",
+    "hintCue": "Consider how an increase in chest volume affects lung pressure relative to atmospheric pressure.",
     "unit": "f170",
     "area": 2,
     "section": "2.2.2",
@@ -832,6 +838,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-quiet-expiration",
+    "hintCue": "Consider the state of the breathing muscles and how a change in chest volume affects pressure.",
     "unit": "f170",
     "area": 2,
     "section": "2.2.2",
@@ -851,6 +858,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-minute-ventilation",
+    "hintCue": "Combine the volume per breath with the number of breaths per minute; check that breaths cancel from the units.",
     "unit": "f170",
     "area": 2,
     "section": "2.2.2",
@@ -867,6 +875,7 @@ additions.push(...[
   },
   {
     "id": "visual-f170-volume-effort",
+    "hintCue": "Trace the consequences of a smaller movement through chest volume, pressure difference and airflow.",
     "unit": "f170",
     "area": 2,
     "section": "2.2.2",
@@ -884,6 +893,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cuff-systolic",
+    "hintCue": "Systolic pressure is associated with ventricular contraction; compare it with pressure during relaxation.",
     "unit": "f171",
     "area": 4,
     "section": "4.1",
@@ -905,6 +915,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cuff-supported",
+    "hintCue": "Which measurement conditions could change the pressure reading without a change in the person’s resting blood pressure?",
     "unit": "f171",
     "area": 4,
     "section": "4.1",
@@ -925,6 +936,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-pressure-range",
+    "hintCue": "The range describes the spread between the highest and lowest readings, not their average.",
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
@@ -941,6 +953,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cuff-odd",
+    "hintCue": "Consider how movement could affect measurement and how a repeat under comparable conditions might clarify the result.",
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
@@ -958,6 +971,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cast-mechanism",
+    "hintCue": "Distinguish the mechanical role of the cast from the work living cells do during bone repair.",
     "unit": "f171",
     "area": 2,
     "section": "2.1",
@@ -979,6 +993,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-cast-followup",
+    "hintCue": "Consider whether the fracture can maintain its alignment during healing without extra support.",
     "unit": "f171",
     "area": 2,
     "section": "2.1",
@@ -999,6 +1014,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-antibody-region",
+    "hintCue": "Consider the fit between the antigen-binding surface and the specific region of the antigen.",
     "unit": "f171",
     "area": 3,
     "section": "3.1",
@@ -1020,6 +1036,7 @@ additions.push(...[
   },
   {
     "id": "visual-f171-antibody-change",
+    "hintCue": "Compare the changed antigen surface with the antibody binding site and consider the effect on their interaction.",
     "unit": "f171",
     "area": 3,
     "section": "3.1",
@@ -1038,6 +1055,7 @@ additions.push(...[
   },
   {
     "id": "case-visual-rested-pressure",
+    "hintCue": "Compare the variation within each set with the difference between the resting and post-walk conditions.",
     "unit": "f171",
     "area": 4,
     "section": "4.2.2",
@@ -1077,6 +1095,7 @@ additions.push(...[
   },
   {
     "id": "case-visual-cast-comparison",
+    "hintCue": "Compare proportions rather than raw totals, then consider whether the groups were equally stable before treatment.",
     "unit": "f171",
     "area": 5,
     "section": "5.2",
@@ -1175,6 +1194,7 @@ additions.push({
  correct:15,answerUnit:"%",tolerance:1e-6,model:"15%",
  explain:"The fall is 80 − 68 = 12. Relative to the original count, 12 ÷ 80 × 100 = 15%.",
  numberFeedback:[[12,"12 is the number of reports, not the percentage."],[18,"This uses 68 as the denominator. The baseline count is 80."],[85,"This is the proportion that remained. Use the amount of change."]],
+ safeNumberFeedback:[1],
  misconception:"The baseline is the denominator.",
  hintCue:"Find the change first. Which time point is the baseline?"
 },{
@@ -1241,6 +1261,7 @@ additions.push({
  correct:1,model:"Inspect and count intact cells in the haemocytometer’s known volume, then account for any dilution.",
  explain:"The distinction depends on appearance rather than volume alone. The chamber allows visual selection and supplies the volume needed for concentration.",
  optionFeedback:["Both fragments and cells can produce pulses.","", "Fragments overlap the cells in volume. This size filter cannot reliably distinguish them.","Visible identification is useful, but concentration also needs a known sampled volume."],
+ safeOptionFeedback:[2],
  misconception:"An electrical pulse indicates a particle. It does not identify that particle as an intact cell.",
  hintCue:"Decide what distinguishes the intact cells in this particular mixture."
 },{
@@ -1250,6 +1271,7 @@ additions.push({
  correct:3,model:"Weaker resistance to backflow can explain why stomach contents reached the oesophagus.",
  explain:"The junction normally works with the diaphragm to reduce reflux. If the two no longer align, the barrier can be less effective. Finding a hernia on its own would not establish that reflux occurred.",
  optionFeedback:["The evidence records the presence of stomach contents in the oesophagus. Increased secretion was not measured.","Sensitivity might affect how the person feels. It does not explain the detected movement of contents.","The observations show reflux but do not measure how quickly the stomach empties.",""],
+ safeOptionFeedback:[0],
  misconception:"Reflux describes movement of existing contents rather than production of more acid.",
  hintCue:"Trace which way the stomach contents have travelled and what would normally resist that movement."
 },{
@@ -1259,6 +1281,7 @@ additions.push({
  correct:0,model:"The enlarged lymph nodes could compress the adjacent oesophagus.",
  explain:"Tumour tissue and accompanying inflammation can enlarge lymph nodes. A nearby structure may then be compressed, providing a plausible mechanism for the symptom. The symptom alone would not identify the cause.",
  optionFeedback:["","The biopsy identifies the disease in lymphatic tissue. A symptom can come from pressure outside the oesophagus.","An enlarged node can have a local effect on another structure as well as lymphatic or immune effects.","Neither the location of the nodes nor the report of difficulty swallowing measures reflux or injury to the lining."],
+ safeOptionFeedback:[2],
  misconception:"Symptoms can arise from the position of an enlarged lymph node rather than from where a person feels the effect.",
  hintCue:"Use the location of the enlarged nodes in relation to the structure involved in swallowing."
 });
@@ -1324,6 +1347,7 @@ additions.push({
  correct:1,model:"Ventilation addresses shared air. Condoms address one route by which HIV can be transmitted.",
  explain:"The biological group does not specify the exposure. HIV is not acquired by sharing air. Blood-product screening addresses a blood route.",
  optionFeedback:["Viral classification does not imply a shared route.","","Screening donated blood does not reduce exposure to respiratory particles in a room.","A measure can reduce risk without preventing every case."],
+ safeOptionFeedback:[0],
  misconception:"Preventive measures must act on the relevant route of exposure.",
  hintCue:"Identify the route affected by each proposed measure.",catchup:"1.3.1.viruses"
 });
@@ -1381,6 +1405,7 @@ additions.push({
  model:"Crossing over between the loci can put A and b on the same chromatid.",
  explain:"Independent orientation changes which whole homologues from different pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between homologues can.",
  optionFeedback:["Orientation can change the combination across chromosomes. These markers are on the same chromosome.","","There is no additional S phase between the divisions. Copying an intact AB sequence also keeps the two alleles together.","Separating unchanged copies does not exchange their segments."],
+ safeOptionFeedback:[0],
  misconception:"Recombination within a chromosome and assortment of entire homologues can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
 });
 additions.push({
@@ -1405,6 +1430,7 @@ additions.push({
  correct:1,model:"The first supernatant is transferred and spun again. It contains the particles that remained suspended after the first spin.",
  explain:"Follow the actual material moved between tubes. Pellet P stays behind, so it is not spun in the second tube. The second pellet forms from particles in the transferred liquid.",
  optionFeedback:["The first pellet is left in its tube. Follow the liquid transferred into the clean tube.","","The first pellet is not transferred with the supernatant in this procedure.","Pellet Q forms during the second spin; it cannot already be the starting material for that spin."],
+ safeOptionFeedback:[0,2,3],
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
  id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",

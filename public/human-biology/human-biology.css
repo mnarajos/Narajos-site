@@ -385,3 +385,5 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-lesson-link small::after { content: ' ›'; font-size: 1.1rem; }
 
 .hb-unit-area-f171 .hb-area-lessons > summary { color: var(--brand); cursor: pointer; font-weight: 650; min-height: 44px; padding: .5rem 1rem; }
+
+.k-question-view [data-k-action="help"][hidden]{display:none}

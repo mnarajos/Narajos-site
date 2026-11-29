@@ -342,5 +342,15 @@ const caseComparisons={
 Object.entries(caseComparisons).forEach(function([id,comparison]){
  db.questions.find(function(q){return q.id===id;}).comparison=comparison;
 });
+// A shared progression cue can accidentally name the answer to its foundation task.
+byId["p-cell-epithelium-foundation"].hintCue="Think about where this tissue is found in relation to body surfaces and cavities.";
+byId["p-micro-virus-foundation"].hintCue="Think about the molecular building blocks used to assemble the virus's outer coat.";
+byId["p-endo-reflex-arc-foundation"].hintCue="Think about the role at the beginning of the pathway, before signals travel along neurones.";
+byId["p-endo-menopause-foundation"].hintCue="Which reproductive organ produces hormones and contains the follicles?";
+byId["p-micro-microbiota-foundation"].hintCue="The term refers to a community rather than a single organism.";
+byId["p-health-screening-diagnostic"].safeOptionFeedback=[1];
+byId["p-micro-culture-phases-foundation"].hintCue="Focus on one division of a single bacterium, rather than repeated generations of growth.";
+byId["p-cell-stage-metaphase-foundation"].hintCue="Consider what each new cell will need to carry out its functions after division.";
+byId["p-health-bp-repeat-foundation"].hintCue="Think about the body system that a blood-pressure cuff is used to assess.";
 window.KeystoneHumanProgressions={points:points,get:function(id){return points.filter(function(p){return p.id===id;})[0]||null;}};
 })();

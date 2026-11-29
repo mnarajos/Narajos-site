@@ -274,7 +274,14 @@ function recordEntry(){
 function runRoute(){
  var r=currentRoute();previousRoute=r;recordEntry();
  if(r==="home"||r==="units"||r==="find"){showHome(r);return;}
- if(r==="catchup"||r.startsWith("catchup/")){if(window.KeystoneHumanCatchup)return window.KeystoneHumanCatchup.route(r,render);return notFound();}
+ if(r==="catchup"||r.startsWith("catchup/")){
+  if(window.KeystoneHumanCatchup){
+   window.KeystoneHumanCatchup.route(r,render);
+   window.KeystoneHumanChallenge?.confirmReteach(r,!!main.querySelector(".k-catchup-concept"));
+   return;
+  }
+  return notFound();
+ }
  if(r==="knowledge"||r==="challenge"||r.startsWith("challenge/")||r==="skills"||r.startsWith("skills/")){if(window.KeystoneHumanChallenge)return window.KeystoneHumanChallenge.route(r,render);return notFound();}
  if(r==="topics"){showTopics();return;}
  if(r==="flashcards"){showFlashMenu();return;}
@@ -287,13 +294,18 @@ function runRoute(){
  if(m[1]==="learn")return showLearn(m[2]);
  if(m[1]==="cards"||m[1]==="practice"){var type=m[1]==="cards"?"cards":"practice";if(!active){var old=restoreSession();if(old&&old.type===type&&old.scope===m[2])active=old;}if(!active||active.type!==type||active.scope!==m[2])createSession(type,m[2]);else drawSession();return;}
 }
-function showLeave(callback,stay){
+function showLeave(callback,stay,reteachTo){
  var modal=document.getElementById("leave-dialog");
  pending=callback;var returnFocus=document.activeElement;modal.hidden=false;
  var keep=document.getElementById("leave-stay"),go=document.getElementById("leave-confirm");
+ if(window.KeystoneHumanChallenge?.isActive())window.KeystoneHumanChallenge.prepareLeave();
+ var failed=window.KeystoneHumanChallenge?.isActive()&&window.KeystoneHumanChallenge.saveFailed();
+ document.getElementById("leave-desc").textContent=failed
+  ? "Your work could not be saved on this device. It may be lost if you leave or reload this page or close the tab."
+  : "Your work is saved in this browser. You can resume from the Human Biology overview.";
  keep.focus();
  keep.onclick=function(){modal.hidden=true;pending=null;if(stay)stay();if(returnFocus&&returnFocus.isConnected)returnFocus.focus();};
- go.onclick=function(){var cb=pending;pending=null;modal.hidden=true;active=null;if(window.KeystoneHumanChallenge)window.KeystoneHumanChallenge.pause();if(cb)cb();};
+ go.onclick=function(){var cb=pending;pending=null;modal.hidden=true;active=null;if(window.KeystoneHumanChallenge){if(reteachTo)window.KeystoneHumanChallenge.prepareReteach(reteachTo);window.KeystoneHumanChallenge.pause();}if(cb)cb();};
 }
 document.addEventListener("click",function(e){
  var btn=e.target.closest("#clear-human-bio");if(!btn)return;
@@ -323,7 +335,7 @@ document.addEventListener("click",function(e){
  if(!hasActiveActivity()||href==="#"+previousRoute)return;
  if(href.startsWith("#")||href.startsWith("/")){
   e.preventDefault();
-  showLeave(function(){location.assign(href);});
+  showLeave(function(){location.assign(href);},null,a.dataset.reteachTo);
  }
 });
 window.addEventListener("hashchange",function(){

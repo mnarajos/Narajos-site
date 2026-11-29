@@ -532,7 +532,10 @@ try{
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
  assert.equal(await simulationCards.count(),11,"Simulation catalogue does not contain eleven clickable cards");
- assert.equal(await simulationCards.filter({has:desktop.getByRole("heading",{name:"Glucose calibration (RP11)"})}).getAttribute("href"),"/alevel/glucose-calibration/");
+ const glucoseCard=simulationCards.filter({has:desktop.getByRole("heading",{name:"Glucose calibration",exact:true})});
+ assert.equal(await glucoseCard.count(),1);
+ assert.equal(await glucoseCard.locator(".sim-meta").innerText(),"A-level Biology · AQA required practical 11");
+ assert.equal(await glucoseCard.getAttribute("href"),"/alevel/glucose-calibration/");
  assert(!(await simulationCards.first().innerText()).includes("Open simulation"),"Redundant simulation CTA is still visible");
  await simulationCards.first().click();
  await desktop.waitForURL("**/teaching/simulations/enzyme-kinetics/");
@@ -599,22 +602,26 @@ try{
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");
  await desktop.setViewportSize({width:1280,height:900});
- // Quiet hints: an interaction restarts the inactivity delay, then keyboard
- // activation reveals the conceptual prompt without stealing navigation.
+ // Hint is available immediately; editing an answer does not postpone Help.
+ // Exercise the support controls and an answer choice by keyboard.
  await desktop.goto(base+"/human-biology/#skills/f170/units");
  await desktop.getByRole("button",{name:"Now try one"}).click();
- const quietHint=desktop.locator('[data-k-action="hint"]');
- assert(await quietHint.isHidden(),"Hint must initially be hidden");
+ const hint=desktop.locator('[data-k-action="hint"]');
+ assert(await hint.isVisible(),"Hint must be available immediately");
+ await hint.focus();await desktop.keyboard.press("Enter");
+ await desktop.locator('[data-hint-content]').waitFor();
+ const help=desktop.locator('[data-k-action="help"]');
+ assert(await help.isHidden(),"Answer-explaining Help must initially be hidden");
  await desktop.waitForTimeout(6000);
  await desktop.locator('input[name="kchoice"]').first().focus();
  await desktop.keyboard.press("Space");
- await desktop.waitForTimeout(4200);
- assert(await quietHint.isHidden(),"Changing an answer should restart the inactivity delay");
- await quietHint.waitFor({state:"visible",timeout:8000});
- assert.equal(await quietHint.innerText(),"Hint");
- await quietHint.focus();await desktop.keyboard.press("Enter");
- await desktop.locator(".k-hint-box").waitFor();
- assert(await quietHint.isHidden(),"More help should wait quietly after the first hint");
+ await desktop.waitForTimeout(1500);
+ assert(await help.isHidden(),"Help must remain hidden until ten seconds after Hint");
+ await help.waitFor({state:"visible",timeout:5000});
+ assert.match(await help.innerText(),/reveal and explain the answer/i);
+ await help.focus();await desktop.keyboard.press("Enter");
+ assert(await desktop.locator('[data-help-content]').isVisible(),"Keyboard activation must open Help");
+ assert(await desktop.locator('input[name="kchoice"]').first().isChecked(),"Opening support must preserve the answer");
  await desktop.getByRole("link",{name:"← Leave this set"}).click();
  await desktop.locator("#leave-confirm").click();
  await desktop.getByRole("link",{name:"← Home",exact:true}).click();

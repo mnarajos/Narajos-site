@@ -161,10 +161,10 @@ F("micro-growth-curve","Recognise exponential population growth",["Look at how t
 F("micro-doublings","Calculate population size after doublings",["Each generation multiplies the existing population; it does not add the starting number once.","After n doublings, multiply the initial population by 2 raised to the power n."],[
  N("A culture begins with 40 bacteria and undergoes five complete doublings. Calculate the final number.",1280,"bacteria","40 × 2^5 = 40 × 32 = 1280 bacteria."),
  N("Ten bacteria each divide once per generation. Assuming no deaths, how many are present after six generations?",640,"bacteria","Population = 10 × 2^6 = 640 bacteria.")]);
-F("micro-culture-phases","Order phases of a closed bacterial culture",["Consider adjustment to a new medium, rapid growth, resource limitation and then declining survival.","The population pattern changes as resources are used and waste accumulates; the environment is not continuously renewed."],[
+F("micro-culture-phases","Order phases of a closed bacterial culture",["How might conditions in a closed culture change as the bacteria grow?","The population pattern changes as resources are used and waste accumulates; the environment is not continuously renewed."],[
  O("Order the typical phases in a closed bacterial culture.",["Lag","Exponential","Stationary","Death"],"Cells first adjust, then increase rapidly; limiting resources and accumulating waste eventually restrict growth and survival."),
  P("Match each culture phase to its characteristic population pattern.",[["Lag","Adjustment with little net increase"],["Exponential","Rapid repeated doublings"],["Stationary","Little net population change"],["Death","Decline in viable cell number"]],"The phase names describe population behaviour rather than a claim that every cell behaves identically.")]);
-F("micro-aseptic","Explain why aseptic technique matters",["Think about both the validity of the culture and the protection of people and surroundings.","Unwanted microbes can change experimental results; escape of cultured microbes can create exposure outside the intended system."],[
+F("micro-aseptic","Explain why aseptic technique matters",["Consider movement of microorganisms between the culture and its surroundings.","Unwanted microbes can change experimental results; escape of cultured microbes can create exposure outside the intended system."],[
  W("Give TWO reasons for using aseptic technique in a microbial culture investigation.",["It reduces contamination by unwanted microorganisms.","It reduces the chance that cultured microorganisms contaminate people or the environment."],"Aseptic technique supports valid observations and reduces avoidable microbial exposure."),
  M("Which TWO are purposes of aseptic technique?",["Reducing contamination of the culture","Reducing spread of cultured microorganisms","Making every microbial species harmless","Eliminating the need for any risk assessment"],"Aseptic technique reduces contamination and exposure; it does not make all organisms harmless.")]);
 F("micro-hypha","Distinguish a hypha from a mycelium",["Distinguish a single fungal thread from the larger network formed by many threads.","Biological structures can be organised hierarchically: individual filaments join to form a network."],[
@@ -254,7 +254,7 @@ F("f171-autoimmunity","Distinguish autoimmunity from other immune dysfunction",[
 F("f171-immune-dysfunction-match","Distinguish allergy, autoimmunity, and immunodeficiency",["Classify the problem by the target and effectiveness of the immune response.","A misdirected response, an excessive response to a harmless antigen and an inadequate defence describe different dysfunctions."],[
  P("Match each description to the immune dysfunction.",[["Response against self components","Autoimmunity"],["Inappropriate response to an ordinarily harmless external antigen","Allergy"],["Reduced ability to defend against infection","Immunodeficiency"]],"The target and effectiveness of the response distinguish the three categories."),
  C("A person has inadequate immune defence and increased susceptibility to infection. Which category best fits?",["Immunodeficiency","Autoimmunity by definition","Normal immune memory","Allergy in every case"],"Immunodeficiency is inadequate immune function; susceptibility alone does not identify a specific cause.")]);
-F("f171-transplant-immunosuppression","Explain the benefit-risk link of immunosuppression",["The same immune mechanisms can act against a graft and against pathogens. Think about what happens if both are reduced.","Reducing immune activity may protect transplanted tissue while weakening protection against infection."],[
+F("f171-transplant-immunosuppression","Explain the benefit-risk link of immunosuppression",["What does the immune system normally respond to, and how might changing its activity have more than one effect?","Reducing immune activity may protect transplanted tissue while weakening protection against infection."],[
  W("Explain why a transplant recipient taking immunosuppressants may have both less rejection and greater infection risk.",["Immune responses against the donor tissue are reduced.","Immune responses against pathogens may also be reduced."],"The desired effect and the risk follow from suppressing immune function rather than from two unrelated actions."),
  M("Which TWO effects are plausible consequences of immunosuppression after transplantation?",["Reduced immune attack on the graft","Reduced resistance to some infections","Guaranteed compatibility with every donor","Permanent elimination of all pathogens"],"Suppression can protect the graft but also impair host defence.")]);
 F("f171-vaccine-types","Distinguish vaccine platforms by what they deliver",["Separate whole-organism preparations, isolated components, and genetic instructions.","The antigen presented to the immune system can arrive directly or be produced by cells using delivered instructions."],[
@@ -320,5 +320,23 @@ F("phys-peakflow-technique","Explain valid technique for peak-flow measurement",
 F("f171-antigen-antibody-complex","Explain specific antigen–antibody binding",["Separate the recognised target from the immune protein that binds it.","Complementarity between the antigenic region and the antibody binding site explains why some pairings bind and others do not."],[
  C("Which statement correctly describes formation of an antigen–antibody complex?",["An antibody binds a complementary antigenic region","An antibody converts into the antigen","Every antibody binds every antigen equally","A red blood cell makes a new antigen-binding site"],"A complex forms by binding between distinct complementary components."),
  W("Explain why one antibody may bind an antigen on one pathogen but not an unrelated antigen.",["The antibody has a particular antigen-binding-site structure.","Binding requires suitable complementarity, which an unrelated antigen may lack."],"Specific binding depends on complementary structure rather than the antibody recognising all foreign material indiscriminately.")]);
+// Some original anchor cues predate the shared Hint control and state the answer.
+// Keep these cues at the level of the reasoning needed for that exact question.
+var anchorCues={
+ "phys-peakflow-record":"What is this measurement intended to capture about the person's expiratory effort?",
+ "health-screening":"Does a screening test provide the same certainty as a diagnostic assessment?",
+ "health-immunisation":"Which immune cells can persist after the first exposure and respond again later?",
+ "f171-immune-dysfunction-match":"Consider whether each description concerns the origin of the condition or the target of an immune response.",
+ "phys-transplant":"Think about what is needed to obtain a suitable organ and what must happen after it is transplanted.",
+ "endo-menopause":"Consider how a change in hormone secretion could affect more than one body system.",
+ "micro-culture-phases":"How do conditions in a closed culture change as its population grows?",
+ "micro-aseptic":"Consider movement of microorganisms between the culture and its surroundings.",
+ "health-antibiotic-control":"What would you need to compare with the antibiotic disc to identify which part caused an effect?",
+ "health-review-charts":"Compare the scale of the axis with the visual length of the bars.",
+ "health-bp-repeat":"Consider which parts of the measurement procedure could change a reading independently of blood pressure.",
+ "f171-pkd-physiology":"What does healthy kidney tissue normally do for the rest of the body?",
+ "f171-transplant-immunosuppression":"What does the immune system normally respond to, and how might changing its activity have more than one effect?"
+};
+Object.keys(anchorCues).forEach(function(id){anchors[id].hintCue=anchorCues[id];});
 db.families=families;
 })();

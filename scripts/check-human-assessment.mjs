@@ -33,12 +33,13 @@ export async function checkHumanAssessment(browser, base) {
     await action("check").press("Enter");
     const note = page.getByText("A positive screen can be a false positive. Diagnosis investigates whether the condition is present.", { exact: true });
     await note.waitFor();
+    assert.equal(await page.locator(".k-model").count(), 0, "Wrong-check feedback must not expose the model answer");
     assert(await page.locator("[data-feedback-heading]").evaluate(el => document.activeElement === el));
     await page.reload();
     await note.waitFor();
     assert.equal((await read(session)).outcomes[0], "incorrect");
 
-    await page.getByRole("link", { name: "Revisit why a positive screen can be false" }).press("Enter");
+    await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await page.locator("#leave-confirm").press("Enter");
     await page.getByText("False positive", { exact: true }).last().waitFor();
     const resume = page.getByRole("link", { name: "Return to your unfinished question set" });
@@ -55,6 +56,7 @@ export async function checkHumanAssessment(browser, base) {
     await page.locator("#k-number").fill("18");
     await action("check").press("Enter");
     await page.getByText("This uses 68 as the denominator. The baseline count is 80.", { exact: true }).waitFor();
+    assert.equal(await page.locator(".k-model").count(), 0, "Numeric feedback must not expose the model answer");
     await action("next").press("Enter");
     await page.getByRole("img", { name: /Cumulative beats/ }).waitFor();
     await page.getByText("Graph values in a table", { exact: true }).press("Enter");
