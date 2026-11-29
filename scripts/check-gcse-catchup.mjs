@@ -583,11 +583,25 @@ export async function checkGCSECatchup(browser, base) {
         await submit();
         await dialog.getByRole("button", {name: "Finish guided checks"}).press("Enter");
       }
-      await journey.getByRole("link", {name: "Revise " + lesson.code}).waitFor();
+      const completionLinks = async () => {
+        const expected = id === "amylase-endpoint"
+          ? [["Revise: Enzymes (part 1)", "/gcse/#lesson-b2-enzymes"], ["Revise: Enzymes (part 2)", "/gcse/#lesson-b2-enzymes2"]]
+          : id === "plant-transport"
+            ? [["Revise: Transpiration and translocation", "/gcse/#lesson-b2-transpiration"]]
+            : [["Revise " + lesson.code, "/gcse/#topic-" + lesson.code.toLowerCase()]];
+        const links = journey.locator(".school-completion").getByRole("link", {name: /^Revise/});
+        await links.first().waitFor();
+        assert.equal(await links.count(), expected.length, `${id}: completion revision choices`);
+        assert.deepEqual((await links.allTextContents()).map(text => text.trim()), expected.map(([name]) => name), `${id}: completion labels`);
+        for (const [name, href] of expected)
+          assert.equal(await links.filter({hasText: name}).getAttribute("href"), href, `${id}: ${name}`);
+      };
+      await completionLinks();
       assert.equal(await completion.getAttribute("data-feedback-animate"), "");
       await page.reload();
       await journey.getByRole("heading", {name: /Guided checks complete/}).waitFor();
       assert.equal(await completion.getAttribute("data-feedback-animate"), null);
+      await completionLinks();
       if (id === "motor-effect") {
         await journey.getByText("Review answers", {exact: true}).press("Enter");
         await journey.getByRole("button", {name: "Check 1", exact: true}).press("Enter");
