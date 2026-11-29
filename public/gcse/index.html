@@ -367,6 +367,12 @@ a.topic[href^="#topic-b"] .code{color:var(--bio-s)}a.topic[href^="#topic-c"] .co
 .resbtn+.hintic{margin-left:0}
 dialog.resdlg{width:min(96vw,980px);max-height:90vh;padding:0;border:0;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.35)}
 dialog.resdlg::backdrop{background:rgba(0,0,0,.45)}
+dialog.gcse-learn-dialog{width:min(100%,70rem);max-width:100%;height:min(94dvh,60rem);max-height:94dvh;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+dialog.gcse-learn-dialog::backdrop{background:rgba(0,0,0,.6)}
+.gcse-learn-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.5rem .75rem;background:var(--card);border-bottom:1px solid var(--line)}
+.gcse-learn-head h2{font-size:1rem;margin:0}.gcse-learn-dialog[open]{display:flex;flex-direction:column}.gcse-learn-dialog iframe{display:block;flex:1;min-height:0;width:100%;border:0;background:var(--bg)}
+.gcse-learn-warning{padding:.6rem .75rem;background:var(--card);border-bottom:1px solid var(--line)}.gcse-learn-warning p{margin:0 0 .5rem}.gcse-learn-warning .btn{margin:.15rem .4rem .15rem 0}
+.b1-routes{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0 0}.b1-routes a{position:relative;z-index:2}
 .res-head{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.7rem 1rem;background:var(--card);border-bottom:1px solid var(--line);z-index:1}.res-head h2{margin:0;font-size:1.15rem}
 dialog.resdlg>table,dialog.resdlg>p,dialog.resdlg>.pt-wrap,dialog.resdlg>#pt-zoom{margin:.7rem 1rem}
 .pt-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -6152,6 +6158,56 @@ function mountStudyFinder(){
  finder.mount(main,{groups,entries});
 }
 
+/* Reviewed B1 teaching pairs. Existing direct question and Year 9 URLs stay valid. */
+var B1_LEARN={cells:{id:"cell-structures",title:"Cell structures"},mitosis:{id:"mitosis",title:"Mitosis"},osmosis:{id:"osmosis",title:"Osmosis"},active:{id:"active-transport",title:"Active transport"}};
+function b1LearnHref(pair){return '/science-catch-up/lesson/?topic='+pair.id+'&from=gcse';}
+var learnReturnFocus=null,learnPushed=false,learnClosingPop=false,lastLearn=null,learnObserver=null;
+function closeB1Learn(fromHistory){
+ var d=$("#gcse-learn-dialog");if(!d||!d.open)return;
+ if(learnObserver){learnObserver.disconnect();learnObserver=null;}
+ d.close();d.remove();
+ if(!fromHistory&&learnPushed&&history.state&&history.state.gcseLearn){learnClosingPop=true;history.back();}
+ learnPushed=false;if(learnReturnFocus&&learnReturnFocus.isConnected)learnReturnFocus.focus({preventScroll:true});learnReturnFocus=null;
+}
+function openB1Learn(pair,trigger,fromHistory){
+ if(!pair||$("#gcse-learn-dialog"))return;
+ if(L&&L.cur&&(L.phase==="q"||L.cur.lastIncorrect))L.cur.hinted=true;
+ $("#fb [data-feedback-animate]")?.removeAttribute("data-feedback-animate");
+ learnReturnFocus=trigger;lastLearn={pair:pair,trigger:trigger,cur:L&&L.cur};
+ var d=document.createElement("dialog");d.id="gcse-learn-dialog";d.className="gcse-learn-dialog";d.setAttribute("aria-labelledby","gcse-learn-title");
+ d.innerHTML='<div class="gcse-learn-head"><h2 id="gcse-learn-title">Learn: '+esc(pair.title)+'</h2><button type="button" class="btn" id="close-gcse-learn">Return to question</button></div><div class="gcse-learn-warning" id="gcse-learn-warning" role="group" aria-label="Leave question" hidden><p>Opening GCSE here will leave the question. Your current response and feedback will not be saved.</p><button type="button" class="btn" id="gcse-learn-stay">Stay in Learn</button><button type="button" class="btn" id="gcse-learn-leave">Leave question and open GCSE</button></div><iframe title="Learn: '+esc(pair.title)+'" src="'+b1LearnHref(pair)+'&amp;returnToQuestion=1"></iframe>';
+ var frame=$("iframe",d);
+ frame.addEventListener("load",function(){
+  if(learnObserver){learnObserver.disconnect();learnObserver=null;}
+  $("#gcse-learn-warning",d).hidden=true;
+  try{
+   var doc=frame.contentDocument;if(!doc||frame.contentWindow.location.origin!==location.origin)return;
+   function title(){var h=doc.querySelector("h1"),name=h&&h.textContent.trim();if(name){$("#gcse-learn-title",d).textContent="Learn: "+name;frame.title="Learn: "+name;}}
+   title();learnObserver=new MutationObserver(title);learnObserver.observe(doc.body,{subtree:true,childList:true,characterData:true});
+   doc.addEventListener("click",function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest("a[href]");if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
+    var u;try{u=new URL(a.href,doc.location.href);}catch(_){return;}
+    if(u.origin!==location.origin)return;
+    // Keep prerequisite teaching in the same history entry, so Return and
+    // browser Back both return to the suspended question after following it.
+    if(/^\/(?:science-catch-up|ks3)\/lesson\//.test(u.pathname)&&(u.pathname!==doc.location.pathname||u.search!==doc.location.search)){
+     e.preventDefault();e.stopImmediatePropagation();frame.contentWindow.location.replace(u.href);return;
+    }
+    if(!/^\/gcse(?:\/|$)/.test(u.pathname))return;
+    e.preventDefault();e.stopImmediatePropagation();var warning=$("#gcse-learn-warning",d);warning.hidden=false;
+    $("#gcse-learn-stay",d).onclick=function(){warning.hidden=true;frame.focus();};
+    $("#gcse-learn-leave",d).onclick=function(){if(learnObserver){learnObserver.disconnect();learnObserver=null;}siteLeaveAllowed=true;d.close();d.remove();learnPushed=false;location.assign(u.href);};
+    $("#gcse-learn-stay",d).focus();
+   },true);
+  }catch(_){} // A cross-origin page cannot be inspected; the outer Return remains available.
+ });
+ document.body.appendChild(d);$("#close-gcse-learn",d).onclick=function(){closeB1Learn(false);};
+ d.addEventListener("cancel",function(e){e.preventDefault();closeB1Learn(false);});
+ if(fromHistory)learnPushed=true;else try{history.pushState({gcseLearn:1},"",location.href);learnPushed=true;}catch(e){learnPushed=false;}
+ d.showModal();$("#close-gcse-learn",d).focus();
+}
+window.addEventListener("message",function(e){var d=$("#gcse-learn-dialog"),frame=d&&$("iframe",d);if(d&&d.open&&frame&&e.origin===location.origin&&e.source===frame.contentWindow&&e.data&&e.data.type==="gcse-return-to-question")closeB1Learn(false);});
 function showTopic(t,focus){
  L=null;var T=DATA[t];
  var n=availList(t).length;
@@ -6169,8 +6225,10 @@ function showTopic(t,focus){
  stages.forEach(function(list,d){if(!list)return;
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+STN[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
-   h+='<li class="concept ready tapcard"><div class="chead"><h3><a class="cardlink" href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="HT"?'<span class="ht" title="Higher tier content">HT</span>':'')+'</h3><span class="chev" aria-hidden="true">›</span></div>';
+   var pair=t==="b1"&&B1_LEARN[c.id];
+   h+=pair?'<li class="concept ready"><div class="chead"><h3>'+esc(c.title)+'</h3></div>':'<li class="concept ready tapcard"><div class="chead"><h3><a class="cardlink" href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="HT"?'<span class="ht" title="Higher tier content">HT</span>':'')+'</h3><span class="chev" aria-hidden="true">›</span></div>';
    h+='<p class="spec">'+qsFor(c).length+' questions</p>';var lp=linkPaper(t,c.id);if(lp)h+='<p class="rel">'+esc(linkNote(lp))+'</p>';
+   if(pair)h+='<div class="b1-routes"><a class="btn" href="'+b1LearnHref(pair)+'" aria-label="Learn: '+esc(pair.title)+'">Learn</a><a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';
    var nd=c.needs.filter(function(x){return avail(T.byId[x]);}),ul=c.unlocks.filter(function(x){return avail(T.byId[x]);});
    if(nd.length)h+='<p class="rel"><strong>Builds on:</strong> '+esc(names(t,nd).join(", "))+'</p>';
    h+='</li>';
@@ -6299,13 +6357,14 @@ function showQ(){
  var foodLesson=!L.slop&&!L.rvMode&&L.t==="b2"&&L.c.id==="foodtests";
  var foodTeaching=foodLesson&&L.i===0?'<section class="key food-method" aria-labelledby="food-teaching-title"><h2 id="food-teaching-title">Learn the method</h2><table><caption class="sr-only">Food tests and positive results</caption><thead><tr><th scope="col">Food</th><th scope="col">Reagent / method</th><th scope="col">Positive result</th></tr></thead><tbody><tr><th scope="row">Reducing sugar</th><td>Benedict’s; heat in a water bath</td><td>Blue → green, yellow, orange or brick-red</td></tr><tr><th scope="row">Starch</th><td>Iodine</td><td>Orange-brown → blue-black</td></tr><tr><th scope="row">Protein</th><td>Biuret</td><td>Blue → purple</td></tr><tr><th scope="row">Lipid</th><td>Shake with ethanol, then add water; keep away from flames</td><td>Cloudy white emulsion</td></tr></tbody></table><p>Benedict’s detects reducing sugars such as glucose. If the test works, blue means none was detected; non-reducing sugars such as sucrose could still be present.</p><p>Test a known positive and a water negative control in the same way. If the positive control fails, a negative sample is inconclusive.</p></section><h2 class="food-practice-title">Practise the method</h2>':'';
  var foodWorked=foodLesson&&q.q.indexOf("A sample stays blue after a Benedict’s test.")===0?'<section class="food-worked" aria-labelledby="food-worked-title"><h2 id="food-worked-title">Worked example</h2><p>A drink heated with Benedict’s turns green; a glucose control turns orange and a water control stays blue. The controls support the test, so reducing sugar was detected in the drink.</p></section>':'';
+ var learnPair=!L.slop&&L.t==="b1"&&L.c&&B1_LEARN[L.c.id];
  var h=lessonTop()+foodTeaching+foodWorked+'<form id="qf"'+(foodTeaching?' class="food-start"':'')+' novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.rvMode?'Looking again at question '+(RV.k+1):L.slop?'Question '+(L.n+1):'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(retry?'Have another go ':'')+badge+'</h1>'+resBtn(q)+'</div>'+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.tip?'<p class="tipbox"><strong>How to do it:</strong> '+fmt(q.tip)+'</p>':'')+(q.eqshow?'<p class="eqn">'+q.eqshow.map(function(sd,i){return '<span class="eqside">'+(i?'→ ':'')+sd.map(fmt).join(" + ")+'</span>';}).join(" ")+'</p>':'')+body+'</fieldset>'+
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+teachingForQuestion(q,q0):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Need help?</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Show a hint</button><button type="button" class="dkbtn" id="dk">I don’t know – show me</button></details>')+'</div></form>';
+  '<div class="actions'+(q.graphs||q.dc?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Need help?</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Show a hint</button><button type="button" class="dkbtn" id="dk">I don’t know – show me</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="btn" id="question-learn">Learn: '+esc(learnPair.title)+'</button></p>':'');
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  var vocabPolicy={
@@ -6318,6 +6377,7 @@ function showQ(){
  };
  current.vocabPolicy=vocabPolicy;
  window.SiteVocabulary?.setAssessment(questionForm,vocabPolicy);
+ var learnButton=$("#question-learn");if(learnButton)learnButton.onclick=function(){openB1Learn(learnPair,learnButton);};
  if(current.supportStandard){
   var reteach=$("details.question-help",questionForm);
   if(reteach)reteach.addEventListener("toggle",function(){
@@ -6835,11 +6895,11 @@ function onBrowserBack(){if(KGFC.isActive()){pushGuard();siteLeavePrompt(functio
  if(goBack()){pushGuard();return;}
  var P=LIVE||L;if(P&&P.slop&&answered()){pushGuard();if(RV)restoreLive();finishSlop();return;}
  if(P&&!P.over)askLeave(function(){pushGuard();});else leaveNow();}
-window.addEventListener("popstate",function(e){var st=e.state;if(!(st&&(st.kl||st.kg)))return;if(!L&&!LIVE&&!KGFC.isActive())return;if(document.body.dataset.view!=="lesson")return;onBrowserBack();});
+window.addEventListener("popstate",function(e){if(learnClosingPop){learnClosingPop=false;return;}var ld=$("#gcse-learn-dialog");if(ld&&ld.open){closeB1Learn(true);return;}var st=e.state;if(st&&st.gcseLearn){if(lastLearn&&L&&L.cur===lastLearn.cur&&lastLearn.trigger.isConnected)openB1Learn(lastLearn.pair,lastLearn.trigger,true);else try{history.replaceState({kg:1},"",location.href);}catch(_){}return;}if(!(st&&(st.kl||st.kg)))return;if(!L&&!LIVE&&!KGFC.isActive())return;if(document.body.dataset.view!=="lesson")return;onBrowserBack();});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".qback");if(b){e.preventDefault();goBack();return;}
  var a=e.target.closest&&e.target.closest("a.exit");if(a&&!a.classList.contains("finpr")&&answered()){e.preventDefault();askLeave();}});
 document.addEventListener("keydown",function(e){if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing)return;if(e.key!=="ArrowLeft"&&e.key!=="ArrowRight")return;
- if(!L||document.getElementById("leavebox"))return;var t=e.target,tag=t&&t.tagName;if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA"||(t&&(t.isContentEditable||t.closest(".context-vocabulary-term,.vocabulary-toolbar,.vocabulary-panel"))))return;
+ if(!L||document.getElementById("leavebox")||$("#gcse-learn-dialog[open]"))return;var t=e.target,tag=t&&t.tagName;if(tag==="INPUT"||tag==="SELECT"||tag==="TEXTAREA"||(t&&(t.isContentEditable||t.closest(".context-vocabulary-term,.vocabulary-toolbar,.vocabulary-panel"))))return;
  var g=document.getElementById("gear");if(g&&g.open)return;if(document.querySelector(".respanel:not([hidden]),.resp:not([hidden])"))return;
  if(e.key==="ArrowLeft"){if(goBack())e.preventDefault();}
  else if(L.rvMode||L.phase==="fb"){e.preventDefault();next();}});

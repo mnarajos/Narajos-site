@@ -8,6 +8,14 @@ import { readableGcseFigure } from "./gcse-more-step-visuals.js";
 
 const params = new URLSearchParams(location.search);
 const id = params.get("topic");
+// These four reviewed B1 pairs share the existing Year 9 teaching. Keep their
+// original URLs and progress keys; the GCSE context is only navigation.
+const gcseB1Pairs = {
+  "cell-structures": ["cells", "Animal and plant cells"],
+  mitosis: ["mitosis", "Mitosis and the cell cycle"],
+  osmosis: ["osmosis", "Osmosis (part 1)"],
+  "active-transport": ["active", "Active transport"]
+};
 if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
@@ -21,6 +29,28 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   breadcrumb.href = id === "salt-electrolysis" ? "/gcse/#topic-c4" : "/science-catch-up/?year=" + back;
   breadcrumb.textContent = id === "salt-electrolysis" ? "← GCSE Chemistry · C4" : "← Year " + back + " topics";
   document.querySelector("[data-lesson-breadcrumb]").textContent = lesson.title;
+  const pair = Object.hasOwn(gcseB1Pairs, id) ? gcseB1Pairs[id] : null;
+  const gcseContext = pair && params.get("from") === "gcse";
+  const questionReturn = gcseContext && params.get("returnToQuestion") === "1" && window.parent !== window;
+  if (gcseContext) {
+    const trail = document.querySelector(".resource-breadcrumb");
+    const course = document.createElement(questionReturn ? "span" : "a");
+    if (!questionReturn) course.href = "/gcse/";
+    course.textContent = "GCSE Science";
+    const topic = document.createElement(questionReturn ? "span" : "a");
+    if (!questionReturn) topic.href = "/gcse/#topic-b1";
+    topic.textContent = "Cell biology";
+    const separator = () => {
+      const span = document.createElement("span");
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = "›";
+      return span;
+    };
+    const current = document.createElement("span");
+    current.setAttribute("aria-current", "page");
+    current.textContent = lesson.title;
+    trail.replaceChildren(course, separator(), topic, separator(), current);
+  }
   identifyCatchupYear(back);
   const host = document.querySelector("[data-catchup-lesson]");
   const model = document.createElement("section");
@@ -33,6 +63,22 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   code.className = "school-code";
   code.textContent = lesson.code;
   heading.before(code);
+  if (pair) {
+    const routes = document.createElement("nav");
+    routes.setAttribute("aria-label", "Cell biology learning routes");
+    routes.className = "school-b1-routes";
+    const current = document.createElement("span");
+    current.textContent = "Learn: " + lesson.title;
+    current.setAttribute("aria-current", "page");
+    routes.append(current);
+    if (!questionReturn) {
+      const revise = document.createElement("a");
+      revise.href = "/gcse/#lesson-b1-" + pair[0];
+      revise.textContent = "Revise: " + pair[1];
+      routes.append(revise);
+    }
+    heading.after(routes);
+  }
   const title = document.createElement("h2");
   title.textContent = "Catch-up notes";
   const notice = document.createElement("p");
@@ -88,7 +134,15 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     const summary = document.createElement("summary");
     const link = document.createElement("a");
     summary.textContent = "Revisit an earlier idea";
-    [link.textContent, link.href] = earlier;
+    link.textContent = earlier[0];
+    const earlierUrl = new URL(earlier[1], location.origin);
+    // Keep the suspended GCSE question reachable in the outer dialog while
+    // moving between related catch-up lessons inside it.
+    if (gcseContext && earlierUrl.pathname === "/science-catch-up/lesson/") {
+      earlierUrl.searchParams.set("from", "gcse");
+      if (questionReturn) earlierUrl.searchParams.set("returnToQuestion", "1");
+    }
+    link.href = earlierUrl.pathname + earlierUrl.search + earlierUrl.hash;
     prerequisite.append(summary, link);
     model.append(prerequisite);
   }
@@ -129,5 +183,8 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     extra.append(summary, createWritingPractice("9." + id, year9Writing[id]));
     host.append(extra);
   }
-  mountJourney(model, model, {...lesson, id});
+  const completion = pair ? (questionReturn
+    ? {label: "Return to question", action: () => window.parent.postMessage({type: "gcse-return-to-question"}, location.origin)}
+    : {label: "Revise: " + pair[1], href: "/gcse/#lesson-b1-" + pair[0]}) : null;
+  mountJourney(model, model, {...lesson, id, completion});
 }

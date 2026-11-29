@@ -280,7 +280,7 @@ try{
  await check.getByRole("button",{name:"Check answer",exact:true}).click();
  await check.getByRole("radio",{name:"Water moves out by osmosis.",exact:true}).check();
  await check.getByRole("button",{name:"Check answer",exact:true}).click();
- assert.equal(await guide.getByRole("link",{name:"Revise B1",exact:true}).count(),0);
+ assert.equal(await guide.getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true}).count(),0);
  await check.getByRole("button",{name:"Continue",exact:true}).click();
  await guide.getByRole("button",{name:"Check",exact:true}).click();
  await check.getByRole("radio",{name:"From the cells into the water",exact:true}).check();
@@ -292,7 +292,7 @@ try{
  await check.getByRole("radio",{name:"From the water into the potato cells",exact:true}).check();
  await check.getByRole("button",{name:"Check answer",exact:true}).click();
  await check.getByRole("button",{name:"Finish guided checks",exact:true}).click();
- assert.equal(await guide.getByRole("link",{name:"Revise B1",exact:true}).getAttribute("href"),"/gcse/#topic-b1");
+ assert.equal(await guide.getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true}).getAttribute("href"),"/gcse/#lesson-b1-osmosis");
  assert.equal(await guide.getByRole("link",{name:/Choose another Year/}).count(),0);
  await pilotPage.reload();
  await guide.getByRole("heading",{name:"Guided checks complete",exact:true}).waitFor();

@@ -36,6 +36,10 @@
 .school-topic-list h3, .school-topic-list p { margin: .25rem 0; }
 .school-topic-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 .school-code { display: inline-block; margin-inline-end: .4rem; padding: .06rem .28rem; border-radius: .3rem; background: #e5f0f4; color: #244b64; font-size: .89rem; }
+.school-b1-routes { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; margin-block: .5rem; }
+.school-b1-routes [aria-current="page"] { font-weight: 700; }
+.school-b1-routes a { display: inline-flex; align-items: center; min-height: 44px; }
+.school-b1-routes :is(a,button):focus-visible { outline: 3px solid var(--narajos-focus-ring,#a34b1c); outline-offset: 3px; }
 .school-concept-list { padding: 0; margin: .4rem 0; list-style: none; }
 .school-concept-list a, .school-revise-link { display: inline-flex; align-items: center; min-height: 44px; padding-block: .2rem; }
 .school-concept-list li + li { margin-top: .55rem; }
