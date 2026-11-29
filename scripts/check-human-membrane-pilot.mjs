@@ -223,6 +223,18 @@ export async function checkHumanMembranePilot(browser, base) {
     assert.equal(saved[lessonKey].guided.accepted, true);
     assert.equal(saved[lessonKey].guided.outcome, "corrected", "the retry remains recorded internally");
     assert.equal(saved[lessonKey].guided.wrong, true);
+    await guided.getByRole("button", { name: "Back", exact: true }).press("Enter");
+    const returnToQuestion = retried.locator("[data-hb-return-stage]");
+    await returnToQuestion.waitFor({ state: "visible" });
+    await returnToQuestion.press("Enter");
+    await guided.waitFor({ state: "visible" });
+    assert.equal(await assertCheckedPraise(guided, "guided", false), retryPraise, "returning from the worked example does not replay praise");
+    assert.equal(await feedback.locator('[data-learning-feedback="correct"] svg').evaluate(icon => icon.getAnimations({ subtree: true }).length), 0,
+      "returning to feedback does not replay the animation when motion is allowed");
+    await guided.getByRole("button", { name: "Continue: Your turn" }).press("Enter");
+    await retried.locator('[data-hb-stage="independent"]').getByRole("button", { name: "Back", exact: true }).press("Enter");
+    await guided.waitFor({ state: "visible" });
+    assert.equal(await assertCheckedPraise(guided, "guided", false), retryPraise, "Back from the next stage does not replay praise");
     await retried.reload();
     await guided.waitFor({ state: "visible" });
     assert.equal(await assertCheckedPraise(guided, "guided", false), retryPraise, "a retry restores without replay");
