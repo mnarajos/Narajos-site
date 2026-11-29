@@ -114,7 +114,7 @@ export function mountRespirationRevise(host, model, lesson) {
     taskLinks.append(item);
   }
   taskChooser.append(taskLinks);
-  const routes = el("nav", "", "school-journey-actions");
+  const routes = el("nav", "", "school-journey-actions school-respiration-routes");
   routes.setAttribute("aria-label", "Learning routes");
   for (const [label, route] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge (in development)", "challenge"]]) {
     const a = el("a", label, "school-secondary");

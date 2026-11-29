@@ -88,7 +88,7 @@ export function mountJourney(host, model, lesson) {
       host.dataset.journeyMounted = "true";
       mountRespirationRevise(host, model, lesson); return;
     }
-    const nav = element("nav", "", "school-journey-actions"); nav.setAttribute("aria-label", "Learning routes");
+    const nav = element("nav", "", "school-journey-actions school-respiration-routes"); nav.setAttribute("aria-label", "Learning routes");
     for (const [label, destination] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge (in development)", "challenge"]]) {
       const url = new URL(location.href); url.searchParams.set("route", destination); url.searchParams.delete("task");
       const a = link(label, url.href, "school-secondary"); if (destination === "learn") a.setAttribute("aria-current", "page"); nav.append(a);

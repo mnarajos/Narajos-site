@@ -10,6 +10,20 @@ const key = 'narajos.catchup.v1.10.respiration-exercise';
 const first = 'Which substance is used in aerobic respiration and is not needed for anaerobic respiration?';
 const second = 'Which anaerobic product is formed by muscles?';
 const errors = [];
+async function checkCurrentRoute(page, current, other) {
+  const routes = page.getByRole('navigation', {name: 'Learning routes'});
+  const active = routes.getByRole('link', {name: current, exact: true});
+  const inactive = routes.getByRole('link', {name: other, exact: true});
+  assert.equal(await active.getAttribute('aria-current'), 'page');
+  assert.equal(await inactive.getAttribute('aria-current'), null);
+  const [activeStyle, inactiveStyle] = await Promise.all([active, inactive].map(link => link.evaluate(node => {
+    const style = getComputedStyle(node);
+    return {background: style.backgroundColor, decoration: style.textDecorationLine, weight: Number(style.fontWeight)};
+  })));
+  assert.notEqual(activeStyle.background, inactiveStyle.background, `${current} route has a distinct background`);
+  assert.match(activeStyle.decoration, /underline/, `${current} route is underlined`);
+  assert(activeStyle.weight > inactiveStyle.weight, `${current} route is emphasised`);
+}
 try {
   const page = await browser.newPage({viewport: {width: 390, height: 844}, reducedMotion: 'reduce'});
   page.on('pageerror', error => errors.push(error.message));
@@ -127,6 +141,7 @@ try {
     const capture = await browser.newPage({viewport: {width,height}, reducedMotion: 'reduce'});
     capture.on('pageerror', error => errors.push(error.message));
     await capture.goto(url + '&task=1');
+    await checkCurrentRoute(capture, 'Revise', 'Learn');
     const panel = capture.locator('.school-check');
     await panel.getByRole('heading', {name: first}).waitFor();
     assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${name} initial page overflow`);
@@ -138,6 +153,8 @@ try {
     await capture.addScriptTag({content: axe.source});
     const violations = await capture.evaluate(async () => (await window.axe.run({runOnly: {type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']}})).violations.filter(rule => ['serious', 'critical'].includes(rule.impact)).map(rule => ({id: rule.id, targets: rule.nodes.map(node => node.target)})));
     assert.deepEqual(violations, [], `${name} feedback accessibility`);
+    await capture.goto(url + '&route=learn');
+    await checkCurrentRoute(capture, 'Learn', 'Revise');
     await capture.close();
   }
   const glossary = await browser.newPage({viewport: {width: 390, height: 844}});
