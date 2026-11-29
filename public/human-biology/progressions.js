@@ -363,7 +363,9 @@ var tissueRoutes={
  "2.1.4":{scope:"p-phys-transplant",title:"Donor organ rejection"},
  "2.2.1":{scope:"focus-system-hierarchy",title:"Cells, tissues, organs and systems"},
  "2.2.2":{scope:"p-phys-homeostasis-cross",title:"Oxygen delivery to working muscle"},
- "2.2.3":{scope:"focus-ventilation",title:"Calculating pulmonary ventilation"}
+ "2.2.3":{scope:"focus-ventilation",title:"Calculating pulmonary ventilation"},
+ "3.1.1":{scope:"p-endo-insulin-loop",title:"Insulin and blood glucose"},
+ "3.1.2":{scope:"focus-glucose-tolerance",title:"Interpreting glucose-tolerance data"}
 };
 window.KeystoneHumanProgressions={points:points,tissueRoutes:tissueRoutes,get:function(id){return points.filter(function(p){return p.id===id;})[0]||null;}};
 })();

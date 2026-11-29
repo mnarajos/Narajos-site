@@ -24,7 +24,7 @@ export const investigations = {
      "Repeat both pH conditions at one controlled temperature.","Temperature can alter enzyme activity independently of pH.",
      ["Repeat the original pair more times.","Repeats leave the temperature difference in every comparison."],["Keep it fair.","Specify the water-bath temperature as the control and explain its effect on activity."]],
     ["Samples at 30 s and 40 s are blue-black and orange-brown respectively. What is justified?","Starch became undetectable between the tests.","Sampling only at intervals limits endpoint resolution.",["Digestion finished exactly at 40 s.","The preceding 10 seconds were unsampled."]]),
-  "ruler-drop": investigation(10,"B5","Reaction time and ruler-drop evidence","A ruler falls further during a longer reaction time. Compare repeated catches under consistent conditions.",
+  "ruler-drop": investigation(10,"B5","Reaction time","A ruler falls further during a longer reaction time. Compare repeated catches under consistent conditions.",
     ["Distance fallen before catch (cm)",["Participant","Trial 1","Trial 2","Trial 3"],[["A","23","20","17"],["B","18","19","17"]]],
     ["Align zero with the top of the open thumb and finger. Release the vertical ruler without warning. Read the distance at the catch and use the conversion scale for reaction time.",
     "A averaged 20 cm and B averaged 18 cm. B caught it sooner on average in these trials. One pair cannot represent all people.",
