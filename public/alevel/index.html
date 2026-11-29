@@ -332,6 +332,8 @@ main.pgin{animation:pgin .18s ease-out}@keyframes pgin{from{opacity:0;transform:
 @media (forced-colors:active){.bar>span{background:Highlight}.seg input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 
 #tierfs{display:none}main #tierfs{display:block;border:0;padding:0;margin:.3rem 0 1rem}
+body:has(#membrane-pilot) .vocabulary-toolbar,
+body:has(#membrane-pilot) .vocabulary-lookup-again{display:none}
 main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 .hb-hero h1{font-size:1.8rem;margin:.5rem 0 .1rem;letter-spacing:-.3px}.hb-hero p{margin:0 0 .9rem;color:var(--muted)}
 .aqarule{background:var(--warn-soft);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0}.aqarule p{margin:.2rem 0}.aqarule summary{cursor:pointer;font-weight:600;color:var(--acc)}
@@ -613,6 +615,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/osmosis-theory-pilot.js"></script>
 <script src="/alevel/mitosis-pilot.js"></script>
 <script src="/alevel/chromatography-pilot.js"></script>
+<script src="/alevel/membrane-pilot.js"></script>
 <script src="/alevel/plant-transport/plant-transport.js"></script>
 <script src="/alevel/essay-practice.js"></script>
 <script src="/alevel/drawing-bank.js"></script>
@@ -4817,8 +4820,10 @@ function showPractical(number,focus,pilot){
  L=null;
  var r=RPS[number-1],t=r[2],id=r[3],inline=[8,10,12].indexOf(number)!==-1;
  var from=practicalReturn;
+ var rp4BackTask=number===4&&pilotOptions&&membraneReturnTask(pilotOptions.returnTask);
+ if(rp4BackTask&&/^catchup-a2-membrane(?:-|\?|$)/.test(from))from='catchup-a2-membrane?return=rp4-'+encodeURIComponent(rp4BackTask);
  var back=from.startsWith("theory-a2-osmosis")?["Back to osmosis learning",from]:
-  from.startsWith("catchup-")?["Back to Catch up",from]:
+  from.startsWith("catchup-")?[number===4&&/^catchup-a2-membrane(?:-|\?|$)/.test(from)?"Back to membrane teaching":"Back to Catch up",from]:
   from==="lesson-"+t+"-"+id?["Back to lesson questions",from]:
   from.startsWith("topic-")?["Back to topic",from]:
   /^prac-p[123]$/.test(from)?["Back to paper practicals",from]:["All required practicals","practicals"];
@@ -4835,7 +4840,7 @@ function showPractical(number,focus,pilot){
    '<details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>'+
    '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div></details>'+
    '<div class="rp-footer"><a class="btn" href="#catchup-'+t+'-'+id+'">Review key ideas</a><a class="btn" href="#lesson-'+t+'-'+id+'">Open lesson questions</a></div>':
-   practicalResources(number)+
+   (number===4?membraneRoutes("learn",pilotOptions&&pilotOptions.returnTask)+membraneReturnLink(pilotOptions&&pilotOptions.returnTask)+membraneTeachingLink(pilotOptions&&pilotOptions.returnTask):practicalResources(number))+
    practicalPracticeLink(number)+
    '<section class="rp-work" aria-labelledby="rp-work-title"><h2 id="rp-work-title">Practical activity</h2>'+
    '<p>'+(inline?'Explore the investigation, or apply the ideas to a new context.':'Use the method, worked support and evidence questions to develop and apply your understanding.')+'</p>'+
@@ -6671,6 +6676,10 @@ function showCatchup(t,c,step,focus,returnRoute){
  var h='<p class="crumb"><a href="#catchup-'+t+'">← Catch-up topics</a></p><h1>'+esc(c.title)+'</h1>';
  var practical=practicalFor(t,c.id);
  var practicalAction=practical?'<p>'+practicalLink(practical[0])+'</p>':"";
+ // RP4 teaching can be opened from a specific Revise question. Keep that
+ // destination when the learner chooses the practical from this teaching.
+ var rp4Return=t==='a2'&&c.id==='membrane'&&/^practical-4\?route=revise&task=(revise-(?:barriers|method|evidence|transfer))$/.exec(returnRoute||'');
+ if(rp4Return)practicalAction='<p><a class="btn" href="'+membranePracticalHref(rp4Return[1])+'">Explore the practical</a></p>';
  if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a> · approximately 20–25 minutes</p>';
  if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
  if(!returnRoute)h+=practicalAction;
@@ -7444,13 +7453,64 @@ function setOrigin(h){var m;
  else if(h===""||h==="home")ORIGIN={h:"",label:"Back to home"};}
 function backTo(t){if(ORIGIN&&!(ORIGIN.t&&t&&ORIGIN.t!==t))return ORIGIN;return t?{h:"topic-"+t,label:"Back to "+DATA[t].code}:{h:"",label:"Back to home"};}
 function osmosisPilotRoute(hash){
- var match=/^practical-([237])(?:\?|$)/.exec(hash);
+ var match=/^practical-([237])(?:\?|$)/.exec(hash) || (/^practical-4\?/.test(hash)?[null,"4"]:null);
  var theory=/^theory-a2-osmosis(?:\?|$)/.test(hash);
  if(!match&&!theory)return null;
  var params=new URLSearchParams(hash.indexOf("?")<0?"":hash.slice(hash.indexOf("?")+1));
  var route=params.get("route");
  if(["learn","revise","challenge"].indexOf(route)<0)route="learn";
  return {number:theory?0:Number(match[1]),route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"};
+}
+// Carry only authored Revise task IDs through RP4 route changes. The original
+// question remains directly reachable without making the route controls submit it.
+function membraneReturnTask(task){
+ return ["revise-barriers","revise-method","revise-evidence","revise-transfer"].indexOf(task)!==-1?task:null;
+}
+function membraneReturnLink(task){
+ task=membraneReturnTask(task);
+ return task?'<p class="osm-return"><a href="#practical-4?route=revise&amp;task='+encodeURIComponent(task)+'">Return to question</a></p>':'';
+}
+function membranePracticalHref(returnTask){
+ var task=membraneReturnTask(returnTask);
+ return task?'#practical-4?route=learn&amp;return='+encodeURIComponent(task):'#practical-4';
+}
+function membraneTeachingLink(returnTask){
+ var task=membraneReturnTask(returnTask);
+ return '<p><a class="al-quiet-link" href="#catchup-a2-membrane'+(task?'?return=rp4-'+encodeURIComponent(task):'')+'">Review membrane structure and permeability</a></p>';
+}
+function membraneRoutes(current,returnTask){
+ var task=membraneReturnTask(returnTask),suffix=task?'&amp;return='+encodeURIComponent(task):'';
+ return '<nav class="osm-routes" aria-label="Learning routes">'+
+  '<a href="'+membranePracticalHref(task)+'"'+(current==="learn"?' aria-current="page"':'')+'>Learn</a>'+
+  '<a href="#practical-4?route=revise'+suffix+'"'+(current==="revise"?' aria-current="page"':'')+'>Revise</a>'+
+  '<a href="#practical-4?route=challenge'+suffix+'"'+(current==="challenge"?' aria-current="page"':'')+'>Challenge</a></nav>';
+}
+function mountMembranePilot(host,options){
+ var returnTask=membraneReturnTask(options.returnTask);
+ // This host remains mounted across route changes, so refresh the outer
+ // breadcrumb as well as the route links when a return context changes.
+ var crumb=main.querySelector('.crumb');
+ if(crumb)crumb.innerHTML='<a href="'+membranePracticalHref(returnTask)+'">← Required practical 4</a>';
+ if(options.route==="challenge"){
+  host.innerHTML='<section class="osmosis-pilot" aria-labelledby="membrane-page-heading"><div class="osm-heading"><p>Apply the beetroot practical in a new context.</p><a href="#topic-a2">Back to topic</a></div>'+membraneRoutes("challenge",returnTask)+membraneReturnLink(returnTask)+'<section class="osm-task" aria-labelledby="osm-task-heading"><h2 id="osm-task-heading" tabindex="-1">Site in development</h2><p>The RP4 Challenge route is not available yet. You can use the existing practical and independent practice while it is developed.</p><p><a href="'+membranePracticalHref(returnTask)+'">Open the practical</a> · <a href="#practical-4-practice">Independent Practice</a></p><p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><p><a href="/support/">Support on Ko-fi</a></p></section></section>';
+  return null;
+ }
+ var leave=window.MembranePilot.mount(host,Object.assign({},options,{returnTask:returnTask}));
+ var nav=host.querySelector('.osm-routes');
+ if(nav){
+  nav.outerHTML=membraneRoutes(options.route==="revise"?"revise":null,returnTask);
+  // The shared pilot omits its return link when the destination is the current
+  // task; keep it visible so the original context can still be explicitly closed.
+  if(returnTask&&!host.querySelector('.osm-return a[href*="task='+encodeURIComponent(returnTask)+'"]')){
+   host.querySelector('.osm-routes').insertAdjacentHTML('afterend',membraneReturnLink(returnTask));
+  }
+ }
+ return leave;
+}
+function showMembranePilot(options,focus){
+ L=null; window._tc="a2";
+ render('<p class="crumb"><a href="#practical-4">← Required practical 4</a></p><p class="spec">A-level Biology · Required practical 4 · Cells</p><h1 id="membrane-page-heading">Membrane permeability</h1><div id="membrane-pilot"></div>',focus);
+ leaveOsmosisPilot=mountMembranePilot($("#membrane-pilot"),options);
 }
 function plantTransportRoute(hash){
  if(!/^plant-transport(?:\?|$)/.test(hash))return null;
@@ -7479,15 +7539,15 @@ function route(focus){
  }
  var previousAlias=/^practical-([237])-(?:simulation|practice)$/.exec(viewedRoute);
  var previousPilotNumber=previousPilot?previousPilot.number:previousAlias?Number(previousAlias[1]):null;
- var pilotHost=pilotRoute&&$(pilotRoute.number===0?"#osmosis-theory-pilot":pilotRoute.number===3?"#osmosis-pilot":pilotRoute.number===2?"#mitosis-pilot":"#chromatography-pilot");
- var pilotModule=pilotRoute&&(pilotRoute.number===0?window.OsmosisTheoryPilot:pilotRoute.number===3?window.OsmosisPilot:pilotRoute.number===2?window.MitosisPilot:window.ChromatographyPilot);
+ var pilotHost=pilotRoute&&$(pilotRoute.number===0?"#osmosis-theory-pilot":pilotRoute.number===4?"#membrane-pilot":pilotRoute.number===3?"#osmosis-pilot":pilotRoute.number===2?"#mitosis-pilot":"#chromatography-pilot");
+ var pilotModule=pilotRoute&&(pilotRoute.number===0?window.OsmosisTheoryPilot:pilotRoute.number===4?{mount:mountMembranePilot}:pilotRoute.number===3?window.OsmosisPilot:pilotRoute.number===2?window.MitosisPilot:window.ChromatographyPilot);
  // Preserve the full practical while changing pilot tasks or using the practice link.
- if(pilotRoute&&pilotRoute.number===previousPilotNumber&&pilotHost&&pilotModule){
+ if(pilotRoute&&!(pilotRoute.number===4&&pilotRoute.route==="learn"&&pilotRoute.task!=="learn-reteach")&&pilotRoute.number===previousPilotNumber&&pilotHost&&pilotModule){
   if(nextHash===viewedRoute)return;
   viewedRoute=nextHash;
   if(typeof leaveOsmosisPilot==="function")leaveOsmosisPilot();
   leaveOsmosisPilot=pilotModule.mount(pilotHost,pilotRoute);
-  if(pilotRoute.number!==0)addPilotPracticeLink(pilotHost,pilotRoute.number);
+  if(pilotRoute.number!==0&&pilotRoute.number!==4)addPilotPracticeLink(pilotHost,pilotRoute.number);
   if(focus!==false){var pilotHeading=pilotHost.querySelector(pilotRoute.modeOverview?"#osm-mode-heading":"#osm-task-heading")||pilotHost.querySelector("#osm-task-heading");if(pilotHeading){pilotHeading.tabIndex=-1;pilotHeading.focus();}}
   return;
  }
@@ -7526,6 +7586,7 @@ function route(focus){
  if(h==="exam"||/^exam-[a-z0-9-]+$/.test(h)){L=null;render('<div id="exam-host"></div>',false);window.ALevelExamSkills.route($("#exam-host"),h.slice(5));var eh=$("#exam-host h1");if(eh){eh.tabIndex=-1;eh.focus();}return;}
  if(h==="catchup")return showCatchupIndex(focus);
  if((m=/^catchup-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showCatchupTopic(m[1],focus);
+ if((m=/^catchup-a2-membrane\?return=rp4-(revise-(?:barriers|method|evidence|transfer))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.membrane,null,focus,"practical-4?route=revise&task="+m[1]);
  if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-(\d+))?(?:\?return=(exam-[a-z0-9]+|catchup-[a-z0-9]+-[a-z0-9]+))?$/.exec(h))&&DATA[m[1]]){
   var cc=DATA[m[1]].byId[m[2]],back=m[4],parts=back&&back.split("-");
   if(parts){
@@ -7550,7 +7611,7 @@ function route(focus){
  if(h==="practice")return showPractice(focus);
  if(h==="practicals")return showPracticals(focus);
  if(plantRoute)return showPlantTransport(plantRoute,focus);
- if(pilotRoute)return pilotRoute.number===0?showOsmosisTheory(focus,pilotRoute):showPractical(pilotRoute.number,focus,pilotRoute);
+ if(pilotRoute)return pilotRoute.number===4?(pilotRoute.route==="learn"&&pilotRoute.task!=="learn-reteach"?showPractical(4,focus,pilotRoute):showMembranePilot(pilotRoute,focus)):pilotRoute.number===0?showOsmosisTheory(focus,pilotRoute):showPractical(pilotRoute.number,focus,pilotRoute);
  if((m=/^practical-(1[0-2]|[1-9])(?:-(simulation|practice))?$/.exec(h)))return showPractical(Number(m[1]),focus,m[2]);
  if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)return showPaper(pp,focus);}
  if((m=/^(ptopics|prac|pskills)-(p[123])$/.exec(h))){var px=PAPERS.filter(function(x){return x.id===m[2];})[0];if(px)return (m[1]==="ptopics"?showPTopics:m[1]==="prac"?showPPrac:showPSkills)(px,focus);}

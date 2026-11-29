@@ -34,6 +34,8 @@ jobs:
         run: node scripts/check-learning-feedback.mjs
       - name: Test A-level practical activities
         run: node scripts/check-alevel-practicals.mjs
+      - name: Test RP4 membrane permeability revision
+        run: node scripts/check-membrane-pilot.mjs
       - name: Test GCSE respiration revision
         run: node scripts/check-gcse-respiration-revise.mjs
       - name: Test plant transport learning and challenge
