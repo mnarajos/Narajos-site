@@ -151,6 +151,16 @@ try {
   await useHelp();
   await onePrimaryContinue();
 
+  await load('b1','cells',rootHair);
+  await page.locator('input[name=a][value="2"]').press('Space');
+  await page.locator('#act').press('Enter');
+  await page.locator('#act').press('Enter');
+  await page.getByRole('button', {name:'Previous question'}).press('Enter');
+  assert(await page.locator('#fb').isVisible(), 'Back restores incorrect feedback');
+  await checkChloroplastLookup(false);
+  await page.getByRole('button', {name:'Try this answer again'}).press('Enter');
+  await checkChloroplastLookup(false);
+
   // An unreviewed item keeps the earlier support interface and is not falsely
   // counted as hinted when the new interaction is unavailable.
   await load('b1','osmosis','Which is the correct definition of osmosis?');
