@@ -4826,7 +4826,8 @@ function showPractical(number,focus,pilot){
  var from=practicalReturn;
  var rp4BackTask=number===4&&pilotOptions&&membraneReturnTask(pilotOptions.returnTask);
  if(rp4BackTask&&/^catchup-a2-membrane(?:-|\?|$)/.test(from))from='catchup-a2-membrane?return=rp4-'+encodeURIComponent(rp4BackTask);
- var back=from.startsWith("theory-a2-osmosis")?["Back to osmosis learning",from]:
+ var back=number===5&&from==="catchup-a3-dissect"?["Back to Learn",from]:
+  from.startsWith("theory-a2-osmosis")?["Back to osmosis learning",from]:
   from.startsWith("catchup-")?[number===4&&/^catchup-a2-membrane(?:-|\?|$)/.test(from)?"Back to membrane teaching":"Back to Catch up",from]:
   from==="lesson-"+t+"-"+id?["Back to lesson questions",from]:
   from.startsWith("topic-")?["Back to topic",from]:

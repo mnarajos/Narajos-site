@@ -18,7 +18,7 @@ permissions:
   contents: read
 
 jobs:
-  chromium-smoke:
+  chromium-checks:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -78,6 +78,8 @@ jobs:
         run: node scripts/check-gcse-support.mjs
       - name: Test GCSE B1 Learn and Revise routes
         run: node scripts/check-gcse-b1-routes.mjs
+      - name: Test GCSE B2 Learn and Revise routes
+        run: node scripts/check-gcse-b2-routes.mjs
       - name: Test KS3 answer selection and checking
         run: node scripts/check-ks3-check.mjs
       - name: Test Human Biology membrane components Revise
@@ -86,6 +88,30 @@ jobs:
         run: node scripts/check-human-challenge-support.mjs
       - name: Test F170 teaching and practice links
         run: node scripts/check-human-f170-links.mjs
+      - name: Test F170 tissue teaching and practice links
+        run: node scripts/check-human-f170-tissue-links.mjs
+      - name: Retain viewport screenshots for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chromium-checks-screenshots
+          path: /tmp/narajos-*.png
+          if-no-files-found: ignore
+          retention-days: 7
+
+
+  chromium-interactions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
       - name: Retain viewport screenshots for visual review
@@ -96,6 +122,17 @@ jobs:
           path: /tmp/narajos-*.png
           if-no-files-found: ignore
           retention-days: 7
+
+  chromium-smoke:
+    if: ${{ always() }}
+    needs: [chromium-checks, chromium-interactions]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require both Chromium jobs to succeed
+        env:
+          CHECKS_RESULT: ${{ needs.chromium-checks.result }}
+          INTERACTIONS_RESULT: ${{ needs.chromium-interactions.result }}
+        run: test "$CHECKS_RESULT" = success && test "$INTERACTIONS_RESULT" = success
 
 
   additional-browser-smoke:

@@ -54,6 +54,20 @@ try {
   assert.deepEqual(errors,[]);
   await page.close();
 
+  // The dissection-specific breadcrumb does not alter other RP5 entry points.
+  const direct=await browser.newPage();
+  await direct.goto(app+'#practical-5');
+  assert.equal((await direct.locator('main .crumb a').first().innerText()).trim(),'← All required practicals');
+  assert.equal(await direct.locator('main .crumb a').first().getAttribute('href'),'#practicals');
+  await direct.close();
+  const fromTopic=await browser.newPage();
+  await fromTopic.goto(app+'#topic-a3');
+  await fromTopic.locator('a[href="#practical-5"]').first().press('Enter');
+  await fromTopic.locator('#rp-activity').waitFor();
+  assert.equal((await fromTopic.locator('main .crumb a').first().innerText()).trim(),'← Back to topic');
+  assert.equal(await fromTopic.locator('main .crumb a').first().getAttribute('href'),'#topic-a3');
+  await fromTopic.close();
+
   for(const viewport of [{width:1280,height:900},{width:375,height:812}]){
     const p=await browser.newPage({viewport,reducedMotion:'reduce'});
     await p.goto(app+'#topic-a3');
@@ -104,14 +118,22 @@ try {
     await p.locator('#go').press('Enter');
     const scalpel=p.getByText('Scalpel',{exact:true}).locator('..').locator('input');
     await scalpel.focus();await p.keyboard.press('Space');
+    const dissectionQuestion=await p.locator('#qf legend').innerText();
+    await p.locator('#act').press('Enter');
+    await p.locator('#fb').waitFor({state:'visible'});
+    const dissectionFeedback=await p.locator('#fb').innerText();
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
     await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
     await p.locator('#rp-activity').waitFor();
-    await p.goBack();
+    const backToLearn=p.getByRole('link',{name:/Back to Learn/});
+    assert(await backToLearn.isVisible(),'RP5 offers visible Back to Learn');
+    await backToLearn.press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
     await p.locator('#qf').waitFor();
-    assert(await scalpel.isChecked(),'RP5 detour restores draft');
+    assert.equal(await p.locator('#qf legend').innerText(),dissectionQuestion,'RP5 restores the same question');
+    assert(await scalpel.isChecked(),'RP5 restores checked response');
+    assert.equal(await p.locator('#fb').innerText(),dissectionFeedback,'RP5 restores feedback');
 
     // The pilot remains directly accessible and keeps its own task and draft.
     await p.goto(app+'#plant-transport?route=revise&task=revise-cohesion');
