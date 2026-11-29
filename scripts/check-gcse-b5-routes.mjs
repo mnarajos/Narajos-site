@@ -64,7 +64,7 @@ try {
     await page.getByLabel('Exam tier', {exact: true}).selectOption(chosenTier);
     await page.goto(base + '/gcse/#lesson-b5-repro');
     await reach(5);
-    assert.equal(await learn.textContent(), 'Learn: Hormones and the menstrual cycle');
+    assert.equal(await learn.getAttribute('aria-label'), 'Reteach: Hormones and the menstrual cycle');
     const activate = (control, key = 'Enter') => mode === 'touch' ? control.tap() : control.press(key);
     await page.goto(base + '/gcse/#topic-b5');
     await activate(page.getByRole('link', {name: 'Learn: Reaction time', exact: true}));
@@ -72,8 +72,8 @@ try {
     await activate(page.getByRole('link', {name: 'Revise: The nervous system and reflexes', exact: true}));
     await page.waitForURL('**/gcse/#lesson-b5-nervous');
     await reach(8);
-    assert.equal(await page.getByRole('button', {name: /^Learn:/}).count(), 1);
-    assert.equal(await learn.textContent(), 'Learn: Reaction time');
+    assert.equal(await page.getByRole('button', {name: /^Reteach:/}).count(), 1);
+    assert.equal(await learn.getAttribute('aria-label'), 'Reteach: Reaction time');
     await reach(15);
     const legend = page.locator('#qf legend');
     assert((await legend.innerText()).includes(prompt));

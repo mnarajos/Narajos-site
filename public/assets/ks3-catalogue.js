@@ -33,6 +33,15 @@ function link(text, href) {
   return node;
 }
 
+const activityLabels = {
+  "energy-transfers": "Energy transfers",
+  "work-done": "Work done",
+  "journey-speed": "Speed",
+  "balanced-moments": "Moments",
+  "/ks3/particles/": "Gas pressure"
+};
+const activityName = topic => activityLabels[topic.id || topic.href] || topic.unit;
+
 // Keep the topic list and the legacy year menus sourced from the same catalogue.
 function topicsForYear(year) {
   return year === "8" ? [...curriculum[year], ...motionLessons] : curriculum[year];
@@ -43,7 +52,7 @@ function topicItem(topic, year, showYear = false) {
   const url = new URL(topic.href || "/ks3/lesson/?topic=" + topic.id, location.origin);
   url.searchParams.set("guided", "1");
   const lessonLink = link("", url.pathname + url.search);
-  lessonLink.append(element("strong", topic.unit), element("span", (showYear ? "Year " + year + " · " : "") + topic.title));
+  lessonLink.append(element("strong", activityName(topic)), element("span", (showYear ? "Year " + year + " · " : "") + topic.title));
   item.append(lessonLink);
   return item;
 }
@@ -51,7 +60,7 @@ function topicItem(topic, year, showYear = false) {
 const topicList = document.querySelector("[data-ks3-topics]");
 if (topicList) {
   const topics = Object.keys(curriculum).flatMap(year => topicsForYear(year).map(topic => ({topic, year})));
-  topics.sort((a, b) => a.topic.unit.localeCompare(b.topic.unit) || a.year.localeCompare(b.year));
+  topics.sort((a, b) => activityName(a.topic).localeCompare(activityName(b.topic)) || a.year.localeCompare(b.year));
   for (const {topic, year} of topics) topicList.append(topicItem(topic, year));
 }
 

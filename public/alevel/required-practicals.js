@@ -43,37 +43,65 @@
   function answerForm(host, config, field, read, evaluate, model) {
     const form = element("form", "", "rp-question rp-card");
     const actions = element("div", "", "actions");
-    const check = element("button", "Check answer", "btn primary");
-    const reveal = element("button", "Reveal answer", "btn");
+    const check = element("button", "Check", "btn primary");
+    const hint = element("button", "Hint", "btn");
+    const help = element("button", "Help", "btn");
+    const helpNote = element("span", "Shows and explains the answer.");
+    const clue = element("p", config.hint, "rp-hint");
     const result = element("p", "", "rp-feedback");
-    const hint = config.hint && disclosure("Show a hint", config.hint);
+    const announcement = element("p", "", "sr-only");
     let revised = false;
     let supported = false;
     let finished = false;
+    let helpTimer = null;
 
     check.type = "submit";
-    reveal.type = "button";
+    check.setAttribute("aria-label", "Check answer");
+    hint.type = help.type = "button";
+    helpNote.id = "rp-help-note-" + (++fieldId);
+    help.setAttribute("aria-describedby", helpNote.id);
+    clue.setAttribute("data-word-help-text", "");
+    clue.hidden = help.hidden = helpNote.hidden = true;
     result.setAttribute("role", "status");
-    actions.append(check, reveal);
-    form.append(field);
-    if (hint) {
-      hint.addEventListener("toggle", () => { supported ||= hint.open; });
-      form.append(hint);
-    }
-    form.append(actions, result);
+    announcement.setAttribute("aria-live", "polite");
+    actions.append(check, hint, help, helpNote);
+    form.append(field, actions, clue, announcement, result);
     host.append(form);
-    window.ALevelVocabulary?.setAssessment(form, {
-      ...config.wordHelp,
-      reveal() {
-        if (!form.isConnected || finished) return false;
-        supported = true;
-        return true;
-      },
-    });
+
+    function setVocabulary() {
+      window.ALevelVocabulary?.setAssessment(form, finished ? { completed: true } : {
+        targets: config.wordHelp?.targets,
+        incidental: supported ? config.wordHelp?.incidental : [],
+      });
+    }
+    setVocabulary();
+
+    function continueAfterHelp() {
+      const activity = form.closest("#rp-activity");
+      if (!activity) return;
+      const forms = [...activity.querySelectorAll(".rp-question")];
+      const next = forms.slice(forms.indexOf(form) + 1).find(question => question.getClientRects().length);
+      if (next) {
+        const advance = element("button", "Continue", "btn primary");
+        advance.type = "button";
+        advance.addEventListener("click", () => {
+          const destination = next.querySelector("input:not([disabled])") || next;
+          if (destination === next) next.tabIndex = -1;
+          destination.focus();
+        });
+        form.append(advance);
+      } else {
+        const onward = element("a", "Continue to Revise", "btn primary");
+        onward.href = "#practical-" + activity.dataset.practicalNumber + "?route=revise";
+        form.append(onward);
+      }
+    }
 
     function finish(message, status, marker = "") {
       finished = true;
-      window.ALevelVocabulary?.setAssessment(form, { completed: true });
+      if (helpTimer !== null) window.clearTimeout(helpTimer);
+      help.hidden = helpNote.hidden = true;
+      setVocabulary();
       result.dataset.outcome = status;
       result.innerHTML = marker;
       result.append(marker ? " " + message : message);
@@ -82,8 +110,23 @@
         else input.readOnly = true;
       }
       check.setAttribute("aria-disabled", "true");
-      reveal.setAttribute("aria-disabled", "true");
+      hint.setAttribute("aria-disabled", "true");
     }
+
+    hint.addEventListener("click", () => {
+      if (supported || finished) return;
+      supported = true;
+      clue.hidden = false;
+      hint.setAttribute("aria-disabled", "true");
+      announcement.textContent = "Hint shown.";
+      setVocabulary();
+      helpTimer = window.NarajosLearningPilot.scheduleHelp(Date.now(), () => {
+        helpTimer = null;
+        if (finished || !form.closest("#rp-activity")) return;
+        help.hidden = helpNote.hidden = false;
+        announcement.textContent = "Help is available.";
+      });
+    });
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
@@ -96,13 +139,9 @@
       }
       const { correct, feedback } = evaluate(value);
       if (correct) {
-        const assisted = !config.independent || supported || hint?.open;
+        const assisted = !config.independent || supported;
         const outcome = assisted ? "supported" : revised ? "revised" : "independent";
-        const marker = KeystoneFeedback.markup(outcome === "revised" ? "corrected" : "correct", {
-          key: config.prompt,
-          animate: true,
-          label: assisted ? "Correct with support." : undefined
-        });
+        const marker = KeystoneFeedback.markup("correct", { key: config.prompt, animate: true });
         finish(feedback, outcome, marker);
       } else {
         revised = true;
@@ -110,8 +149,13 @@
         result.textContent = "Try again. " + feedback;
       }
     });
-    reveal.addEventListener("click", () => {
-      if (!finished) finish("Answer revealed. " + model, "revealed");
+    help.addEventListener("click", () => {
+      if (finished || help.hidden) return;
+      finish("Help: " + model, "revealed");
+      check.classList.remove("primary");
+      continueAfterHelp();
+      result.tabIndex = -1;
+      result.focus();
     });
     return form;
   }
@@ -183,6 +227,7 @@
       activities.set(number, mount);
     },
     async mount(number, host) {
+      host.dataset.practicalNumber = number;
       host.setAttribute("aria-busy", "true");
       try {
         await load(number);

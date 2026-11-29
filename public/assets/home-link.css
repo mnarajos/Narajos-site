@@ -24,6 +24,173 @@ header.brand:has(> h1 .eyebrow):has(> a.narajos-home) {
   --narajos-choice-selected: #dceeea;
 }
 
+/* The existing learning shells share a control rhythm and the local course colour. */
+main, main [data-unit] {
+  --learning-accent: var(--course-accent, var(--acc, var(--brand, #175466)));
+  --learning-surface: var(--course-surface, var(--card, var(--paper, #fff)));
+  --learning-ink: var(--ink, #24323e);
+  --learning-tint: color-mix(in srgb, var(--learning-accent) 10%, var(--learning-surface));
+}
+
+main :is(.learning-primary, .learning-secondary, .osmosis-pilot :is(.osm-primary, .osm-quiet),
+  :is(.school-journey, .school-check) :is(.school-primary, .school-secondary),
+  .k-foot-actions .button, .membrane-revise .actions .button):where(:not(nav *)) {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  border-width: 1px;
+  border-radius: var(--narajos-control-radius);
+  padding: .55rem .875rem;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+main :is(.learning-primary, .learning-secondary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-style: solid;
+  font-family: inherit;
+  font-size: .95rem;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+main :is(.learning-primary, .osmosis-pilot .osm-primary, .school-journey .school-primary,
+  .school-check .school-primary):where(:not(nav *)) {
+  background: var(--learning-accent);
+  border-color: var(--learning-accent);
+  color: var(--acc-ink, #fff);
+}
+
+main :is(.learning-secondary, .osmosis-pilot .osm-quiet, .school-journey .school-secondary,
+  .school-check .school-secondary):where(:not(nav *)) {
+  border-color: color-mix(in srgb, var(--learning-accent) 68%, var(--learning-surface));
+  background: var(--learning-surface);
+  color: var(--learning-ink);
+}
+
+main :is(.learning-primary, .osmosis-pilot .osm-primary, .school-journey .school-primary,
+  .school-check .school-primary, .k-foot-actions .button.primary,
+  .membrane-revise .actions .button.primary):where(:not(nav *)):hover:not(:disabled) {
+  background: color-mix(in srgb, var(--learning-accent) 87%, var(--acc-ink, #fff));
+  color: var(--acc-ink, #fff);
+}
+
+main :is(.learning-secondary, .osmosis-pilot .osm-quiet, .school-journey .school-secondary,
+  .school-check .school-secondary, .k-foot-actions .button.secondary,
+  .membrane-revise .actions .button.secondary):where(:not(nav *)):hover:not(:disabled) {
+  background: var(--learning-tint);
+  color: var(--learning-ink);
+}
+
+main :is(.learning-primary, .learning-secondary, .osmosis-pilot :is(.osm-primary, .osm-quiet),
+  :is(.school-journey, .school-check) :is(.school-primary, .school-secondary),
+  .k-foot-actions .button, .membrane-revise .actions .button):where(:not(nav *)):active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+main :is(.learning-primary, .learning-secondary):disabled { opacity: .7; cursor: default; }
+
+/* Shared route groups. Existing groups use the same appearance during migration. */
+main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+  .membrane-route-group, nav.school-journey-actions, .school-b1-routes) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .375rem;
+  margin-block: 1rem;
+  padding: 0 0 .75rem;
+  border-block-end: 1px solid var(--line, #d4dcd8);
+}
+
+main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+  .membrane-route-group, nav.school-journey-actions, .school-b1-routes) > :is(a, [aria-current]),
+main :is(.learning-routes, .membrane-route-group) > details > summary {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 .25em;
+  min-block-size: 44px;
+  min-inline-size: 5.25rem;
+  max-inline-size: 100%;
+  padding: .5rem .7rem;
+  border: 1px solid color-mix(in srgb, var(--learning-accent) 60%, var(--learning-surface));
+  border-radius: var(--narajos-control-radius);
+  background: var(--learning-surface);
+  color: var(--learning-ink);
+  font-size: .9375rem;
+  font-weight: 650;
+  line-height: 1.3;
+  text-decoration: none;
+  text-align: center;
+}
+
+main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+  .membrane-route-group, nav.school-journey-actions, .school-b1-routes) > :is(a:hover, [aria-current="page"]),
+main :is(.learning-routes, .membrane-route-group) > details > summary:hover {
+  background: var(--learning-tint);
+  border-color: var(--learning-accent);
+  color: var(--learning-ink);
+}
+
+main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+  .membrane-route-group, nav.school-journey-actions, .school-b1-routes) > [aria-current="page"] {
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .25em;
+}
+
+.learning-routes > a > small {
+  flex-basis: 100%;
+  color: var(--muted, #586677);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+@media (forced-colors: active) {
+  main :is(.learning-primary, .learning-secondary) { border-color: ButtonText; }
+}
+
+main :is(.learning-primary, .learning-secondary, .osmosis-pilot :is(.osm-primary, .osm-quiet),
+  :is(.school-journey, .school-check) :is(.school-primary, .school-secondary),
+  .k-foot-actions .button, .membrane-revise .actions .button):focus-visible,
+main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+  .membrane-route-group, nav.school-journey-actions, .school-b1-routes) :is(a, summary):focus-visible {
+  outline: 3px solid var(--focus, var(--narajos-focus-ring));
+  outline-offset: 3px;
+}
+
+@media (max-width: 30rem) {
+  main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+    nav.school-journey-actions):not(:has(> details)) {
+    align-items: stretch;
+  }
+
+  main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+    nav.school-journey-actions) > :is(a, [aria-current]) {
+    flex: 1 1 26%;
+  }
+
+  main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+    .membrane-route-group, nav.school-journey-actions, .school-b1-routes) > :is(a, [aria-current]),
+  main :is(.learning-routes, .membrane-route-group) > details > summary {
+    min-inline-size: 0;
+    padding-inline: .4rem;
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .learning-routes > a > small {
+    font-size: .75rem;
+  }
+}
+
 /* The revision apps retain their own subject colours and marked-answer states. */
 main .opt:has(input:enabled):not(:has(input:checked)),
 main .k-option:has(input:enabled):not(.selected):not(:has(input:checked)) {

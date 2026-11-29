@@ -1,6 +1,13 @@
 (function () {
   "use strict";
 
+  function scheduleHelp(hintOpenedAt, reveal) {
+    const remaining = Math.max(0, Math.min(10000, 10000 - (Date.now() - hintOpenedAt)));
+    if (remaining > 0) return window.setTimeout(reveal, remaining);
+    reveal();
+    return null;
+  }
+
   // Shared by the practical pilots. Course-specific content, teaching and
   // checks remain in their own modules; existing task keys and links are unchanged.
   function create(config) {
@@ -196,9 +203,7 @@
       }
       function restoreHelp() {
         if (state.helpViewed === true) { showHelpExplanation(); return; }
-        const remaining = Math.max(0, Math.min(10000, 10000 - (Date.now() - state.hintOpenedAt)));
-        if (remaining === 0) showHelpButton();
-        else helpTimer = window.setTimeout(showHelpButton, remaining);
+        helpTimer = scheduleHelp(state.hintOpenedAt, showHelpButton);
       }
       if (typeof state.hintOpenedAt === "number" && Number.isFinite(state.hintOpenedAt)) {
         showHint();
@@ -288,5 +293,5 @@
     }
     return { mount };
   }
-  window.NarajosLearningPilot = { create };
+  window.NarajosLearningPilot = { create, scheduleHelp };
 })();

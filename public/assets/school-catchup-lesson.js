@@ -56,7 +56,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const pair = Object.hasOwn(gcsePairs, id) ? gcsePairs[id] : null;
   // A shared lesson can lead back to a revision set in another GCSE topic.
   const matchingRevision = pair?.revisions.find(([key]) => key === params.get("revise"));
-  const contextTopic = matchingRevision?.[2] || pair?.topic || (["respiration-exercise", "photosynthesis-limits"].includes(id) ? "b4" : null);
+  const contextTopic = matchingRevision?.[2] || pair?.topic || lesson.code.toLowerCase();
   const gcseContext = contextTopic && params.get("from") === "gcse";
   const questionReturn = gcseContext && params.get("returnToQuestion") === "1" && window.parent !== window;
   const completionRevisions = matchingRevision ? [matchingRevision] : pair?.revisions;
@@ -67,7 +67,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     course.textContent = "GCSE Science";
     const topic = document.createElement(questionReturn ? "span" : "a");
     if (!questionReturn) topic.href = "/gcse/#topic-" + contextTopic;
-    topic.textContent = contextTopic === "b4" ? "Bioenergetics" : gcseTopicTitles[contextTopic];
+    topic.textContent = contextTopic === "b4" ? "Bioenergetics" : (gcseTopicTitles[contextTopic] || lesson.code);
     const separator = () => {
       const span = document.createElement("span");
       span.setAttribute("aria-hidden", "true");
@@ -78,6 +78,13 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     current.setAttribute("aria-current", "page");
     current.textContent = lesson.title;
     trail.replaceChildren(course, separator(), topic, separator(), current);
+    const practicalNumber = params.get("practical");
+    if (!questionReturn && /^(?:[1-9]|1[0-9]|2[01])$/.test(practicalNumber || "")) {
+      const practical = document.createElement("a");
+      practical.href = "/gcse/#practical-" + practicalNumber;
+      practical.textContent = "Back to the practical";
+      trail.after(practical);
+    }
   }
   identifyCatchupYear(back);
   const host = document.querySelector("[data-catchup-lesson]");

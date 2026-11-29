@@ -259,7 +259,7 @@ function finish(){
  render(h);
 }
 function empty(message){render(crumb("home","Overview")+'<div class="empty"><h2>Nothing to review here</h2><p>'+esc(message)+'</p><div class="actions">'+link("flashcards","Choose flashcards","primary")+link("practice","Practice instead")+'</div></div>');}
-function notFound(){render('<div class="empty"><h1>Topic not found</h1><p>Try the topic overview to choose a current F170 section.</p>'+link("topics","Browse topics","primary")+'</div>');}
+function notFound(){render('<div class="empty"><h1>Topic not found</h1><p>Open the Human Biology overview to choose a unit.</p>'+link("home","Browse units","primary")+'</div>');}
 function currentRoute(){
  const route=location.hash.slice(1)||"home";
  try{return decodeURIComponent(route);}catch(_){return route;}
@@ -282,7 +282,7 @@ function runRoute(){
   }
   return notFound();
  }
- if(r==="knowledge"||r==="challenge"||r.startsWith("challenge/")||r.startsWith("revise/f170/")||r==="skills"||r.startsWith("skills/")){if(window.KeystoneHumanChallenge)return window.KeystoneHumanChallenge.route(r,render);return notFound();}
+ if(r==="knowledge"||r.startsWith("unit/")||r==="challenge"||r.startsWith("challenge/")||r.startsWith("revise/f170/")||r==="skills"||r.startsWith("skills/")){if(window.KeystoneHumanChallenge)return window.KeystoneHumanChallenge.route(r,render);return notFound();}
  if(r==="topics"){showTopics();return;}
  if(r==="flashcards"){showFlashMenu();return;}
  if(r==="flashcards/f171"){showF171FlashMenu();return;}

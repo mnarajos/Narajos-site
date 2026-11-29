@@ -146,7 +146,7 @@ const home=read("index.html"),teacher=read("teacher/index.html");
 const alevel=read("alevel/index.html"),gcse=read("gcse/index.html");
 const humanIndex=read("human-biology/index.html");
 requireTrue(humanIndex.includes('/human-biology/companion.js'),"Human Biology companion not loaded");
-requireTrue(alevel.includes('href="#catchup-')&&alevel.includes('href="#catchup"'),"A-level catch-up navigation missing");
+requireTrue(alevel.includes('href="#catchup-')&&alevel.includes('if(h==="catchup")')&&alevel.includes('href="#topics"'),"A-level Topics or legacy teaching routes are missing");
 requireTrue(home.includes('href="/human-biology/"'),"Human Biology link missing from homepage");
 requireTrue(read("human-biology/index.html").includes('/human-biology/app.js'),"Human Biology application script missing");
 requireTrue(read("human-biology/index.html").includes('href="/" id="site-home"'),"Human Biology site return link missing");

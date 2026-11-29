@@ -91,7 +91,7 @@ try{
  for(const row of [...photosynthesis,...respiratory]){
   const [set,index,type,prompt,tier]=row;const source=await loadSource(set,index,prompt,type,tier);
   const label=set==='limitht'&&index!==1?'Interacting limiting factors':labels[set];
-  const button=page.getByRole('button',{name:`Learn: ${label}`,exact:true});await button.press('Enter');
+  const button=page.getByRole('button',{name:`Reteach: ${label}`,exact:true});await button.press('Enter');
   const frame=page.frameLocator('#gcse-learn-dialog iframe');
   await frame.getByRole('heading',{name:set==='resp'||set==='exercise'?'Respiration in muscles and yeast':'Photosynthesis and limiting factors',exact:true}).waitFor();
   const src=new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base);
@@ -164,7 +164,7 @@ try{
   const selected=page.locator('input[name=a]').first();await selected.press('Space');const value=await selected.inputValue(),prompt=await page.locator('#qf legend').innerText(),tier=await page.evaluate(()=>window.__k.ev('L.tier'));
   if(checked)await page.locator('#act').press('Enter');
   const feedback=checked?await page.locator('#fb').innerText():'';
-  await page.getByRole('button',{name:'Learn: Aerobic and anaerobic respiration',exact:true}).press('Enter');
+  await page.getByRole('button',{name:'Reteach: Aerobic and anaerobic respiration',exact:true}).press('Enter');
   const dialog=page.locator('#gcse-learn-dialog'),frame=page.frameLocator('#gcse-learn-dialog iframe');
   await frame.getByRole('heading',{name:'Respiration in muscles and yeast',exact:true}).waitFor();
   const nav=frame.getByRole('navigation',{name:'Learning routes'});await nav.getByRole('link',{name:'Revise',exact:true}).press('Enter');
@@ -188,7 +188,7 @@ try{
   const selected=page.locator('input[name=a]').first();await selected.press('Space');
   const value=await selected.inputValue(),prompt=await page.locator('#qf legend').innerText(),tier=await page.evaluate(()=>window.__k.ev('L.tier'));
   if(checked)await page.locator('#act').press('Enter');const feedback=checked?await page.locator('#fb').innerText():'';
-  await page.getByRole('button',{name:'Learn: Photosynthesis inputs and products',exact:true}).press('Enter');
+  await page.getByRole('button',{name:'Reteach: Photosynthesis inputs and products',exact:true}).press('Enter');
   const dialog=page.locator('#gcse-learn-dialog'),frame=page.frameLocator('#gcse-learn-dialog iframe'),task=frame.locator('.school-check');
   await task.getByRole('heading',{name:photoTasks[0],exact:true}).waitFor();
   const chooser=frame.locator('.school-b4-task-chooser');await chooser.locator('summary').press('Enter');
@@ -209,7 +209,7 @@ try{
  await blocked.addInitScript(()=>{window.name='kstest';Storage.prototype.getItem=function(){throw new Error('blocked');};Storage.prototype.setItem=function(){throw new Error('blocked');};});
  await blocked.goto(base+'/gcse/#lesson-b4-photo');
  await blocked.evaluate(()=>window.__k.ev('L.queue=[L.c.qs[0]];L.i=0;L.total=1;L.first=new Map();L.retried=new Set();L.phase="q";showQ()'));
- await blocked.getByRole('button',{name:'Learn: Photosynthesis inputs and products'}).press('Enter');
+ await blocked.getByRole('button',{name:'Reteach: Photosynthesis inputs and products'}).press('Enter');
  const frame=blocked.frameLocator('#gcse-learn-dialog iframe'),task=frame.locator('.school-check');
  await task.getByRole('heading',{name:photoTasks[0],exact:true}).waitFor();await task.getByRole('radio',{name:'Carbon dioxide',exact:true}).check();
  let chooser=frame.locator('.school-b4-task-chooser');await chooser.locator('summary').press('Enter');await chooser.getByRole('link',{name:photoTasks[1],exact:true}).press('Enter');

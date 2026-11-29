@@ -118,6 +118,10 @@ jobs:
         run: node scripts/check-ks3-learn-return.mjs
       - name: Test KS3 answer selection and checking
         run: node scripts/check-ks3-check.mjs
+      - name: Test GCSE and KS3 course and practical navigation
+        run: node scripts/check-school-learning-navigation.mjs
+      - name: Test Human Biology course, topic and route navigation
+        run: node scripts/check-human-course-navigation.mjs
       - name: Test Human Biology membrane components Revise
         run: node scripts/check-human-membrane-components.mjs
       - name: Test Human Biology challenge support

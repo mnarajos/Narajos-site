@@ -175,6 +175,14 @@ try {
     assert(await routePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `Year ${year} Revise reflows`);
     await routes.getByRole('link', {name: 'Challenge (in development)', exact: true}).click();
     await routePage.getByRole('heading', {name: 'Site in development'}).waitFor();
+    assert.equal(await routes.getByRole('link', {name: 'Challenge (in development)', exact: true}).getAttribute('aria-current'), 'page');
+    const routeTargets = await routes.getByRole('link').evaluateAll(links => links.map(link => {
+      const {top, width, height} = link.getBoundingClientRect();
+      return {top, width, height};
+    }));
+    assert.equal(routeTargets.length, 3);
+    assert(routeTargets.every(({top, width, height}) => top === routeTargets[0].top && width >= 44 && height >= 44),
+      'The route group stays on one row with touch-sized links');
     assert.match(await routePage.getByRole('link', {name: 'GCSE Chemistry · C4'}).last().getAttribute('href'), /^\/gcse\/#topic-c4$/);
     await routePage.getByRole('link', {name: 'Back to Revise'}).click();
     await routePage.locator('.school-check').getByRole('heading', {name: first}).waitFor();

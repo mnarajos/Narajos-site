@@ -117,7 +117,9 @@ try {
   await checkChloroplastLookup(true);
 
   await load('b1','cells',rootHair);
-  await page.getByText('Reteach: lesson key ideas', {exact:true}).press('Enter');
+  await page.getByRole('button', {name:'Reteach: Cell structures', exact:true}).press('Enter');
+  const teaching = page.getByRole('dialog', {name:'Learn: Cell structures', exact:true});
+  await teaching.getByRole('button', {name:'Return to question', exact:true}).press('Enter');
   await page.waitForFunction(() => window.__k.L().cur.hinted === true);
   await page.locator('input[name=a][value="0"]').press('Space');
   await page.locator('#act').press('Enter');

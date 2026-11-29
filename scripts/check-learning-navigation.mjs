@@ -27,15 +27,21 @@ export async function checkLearningNavigation(browser, base) {
       await main.locator('.hb-unit-list [href="#challenge/' + unit + '"]').tap();
       await main.getByRole("heading", { name: title, level: 1, exact: true }).waitFor();
       const exam = unit === "f170" || unit === "f171";
-      const actions = main.getByRole("region", { name: "Learning activities" });
-      assert.equal(await actions.getByRole("link").count(), exam ? 3 : 2);
-      assert(await actions.getByRole("link", { name: exam ? /Catch up/ : /Learn concepts/ }).isVisible());
-      assert(await actions.getByRole("link", { name: exam ? /Practise questions/ : /Check knowledge/ }).isVisible());
+      const learningRoutes = main.getByRole("navigation", { name: "Learning routes" });
+      assert.equal(await learningRoutes.getByRole("link").count(), 3);
+      assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Learn");
+      assert(await main.getByRole("heading", { name: "Topics", exact: true }).isVisible());
+      assert((await main.locator('.hb-unit-topics a[href^="#unit/' + unit + '/"]').count()) > 0);
+      await learningRoutes.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+      await main.getByRole("link", { name: "Start Revise", exact: true }).waitFor();
+      assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Revise");
+      assert.equal(await main.getByRole("heading", { level: 1 }).innerText(), title);
       const more = main.locator(".hb-more-practice");
       assert.equal(await more.getAttribute("open"), null);
       await more.locator("summary").press("Enter");
-      assert((await more.getByRole("link").count()) >= 3);
-      assert.equal(await main.getByRole("link", { name: "Interactive reproduction model" }).count(), unit === "f175" ? 1 : 0);
+      assert((await more.getByRole("link").count()) >= (exam ? 3 : 2));
+      if (exam) assert(await more.getByRole("link", { name: "Flashcards", exact: true }).isVisible());
+      assert.equal(await main.getByRole("link", { name: "Open simulation", exact: true }).count(), unit === "f175" ? 1 : 0);
       await overview.press("Enter");
     }
     await page.getByRole("link", { name: "Units", exact: true }).press("Enter");

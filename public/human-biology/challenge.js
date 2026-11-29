@@ -40,6 +40,10 @@ var render=null,visible=false,lastRoute="",skillExampleStem="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(a){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[a];});}
 function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t;}return b;}
 const methodKey=SK+"-mixed-method";
+function scopedLearning(scope){return /^(a[1-5])-(revise|challenge)$/.exec(scope);}
+function learningLocation(unit,mode,area){
+ return "unit/"+unit+(area?"/"+area:"")+(mode==="learn"?"":"?route="+mode);
+}
 const reviewedStretchCase="case-visual-cast-comparison";
 function contextualKey(skillId){return SK+"-catchup-"+skillId;}
 function topicKey(unit,scope){return SK+"-topic-"+unit+"/"+scope;}
@@ -47,7 +51,7 @@ function reviseKey(unit,scope){return SK+"-revise-"+unit+"/"+scope;}
 function sessionKey(item){
  if(item&&item.scope==="methods")return methodKey;
  if(item&&item.route?.startsWith("revise/f170/"))return reviseKey(item.unit,item.scope);
- if(item&&item.topicContext)return topicKey(item.unit,item.scope);
+ if(item&&(item.topicContext||scopedLearning(item.scope)))return topicKey(item.unit,item.scope);
  return item&&item.skillId&&item.returnTo?contextualKey(item.skillId):SK;
 }
 function localSessionKeys(){
@@ -63,7 +67,7 @@ function save(){
 }
 function clearSession(item){try{localStorage.removeItem(sessionKey(item));}catch(_){}}
 function skillReturnLink(route){
- return route?'<a class="button secondary" href="#'+esc(route)+'">Return to the catch-up lesson</a>':"";
+ return route?'<a class="button secondary" href="#'+esc(route)+'">Return to lesson</a>':"";
 }
 function parseSkillRoute(route){
  var match=/^skills(?:\/(f17[01]))?(?:\/([a-z]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+))?$/.exec(route);
@@ -189,10 +193,15 @@ function iconFor(q){return {single:"target",multi:"check",order:"layers",match:"
 function isKnowledge(unit){return /^f17[2-7]$/.test(unit);}
 function unitMeta(unit){return db.units.filter(function(x){return x.id===unit;})[0]||null;}
 function areaName(unit,area){var F=["","Human cells and tissues","Physiology and organ systems","Endocrinology, nerves, and reproduction","Microbiology"];var H=["","Causes and effects of disease","Treatment and prevention","Immunology","Diagnosis and monitoring","Research and confidentiality"];var U=unitMeta(unit);return (unit==="f170"?F:unit==="f171"?H:U&&U.areas||[])[area]||"Topic";}
+function studyArea(unit,area){
+ return window.KeystoneHumanCatchup?.unitList.find(item=>item.id===unit)?.areas.find(item=>item.code===area);
+}
 function filter(unit,scope){
  if(scope==="focus-glucose-tolerance")return unit==="f170"?ensureGlucoseQuestions():[];
  var list=all.filter(function(q){return q.unit===unit;});
- if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
+ var learning=scopedLearning(scope);
+ if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
+ else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return q.section===scope;});
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
  else if(scope==="focus-system-hierarchy")list=list.filter(function(q){return q.id==="p-phys-tissue-order-diagnostic";});
@@ -224,45 +233,67 @@ function knowledgeLanding(){
   '<div class="k-unit-hero"><h1>NEA units</h1><p>General knowledge support for F172–F177.</p></div><ul class="hb-link-list">'+
   modules.map(u=>unitRow("challenge/"+u.id,u.title,u.id.toUpperCase())).join("")+'</ul></div>');
 }
-function actionTile(route,label,description,symbol,colour){
- return '<a class="k-action '+colour+'" href="#'+route+'"><span class="k-icon">'+icon(symbol)+'</span>'+
-  '<span><strong>'+label+'</strong><small>'+description+'</small></span><span class="k-arrow">'+icon("chevron")+'</span></a>';
+function routeNav(unit,current,area,choices={}){
+ const modes=[["learn","Learn"],["revise","Revise"],["challenge","Challenge"]];
+ return '<nav class="hb-learning-routes learning-routes" aria-label="Learning routes">'+
+  modes.map(([mode,label])=>{
+   const target=choices[mode]?.route||learningLocation(unit,mode,area);
+   const reteach=choices[mode]?.reteach?(' data-reteach-to="'+esc(target)+'"'):"";
+   const development=mode==="challenge"&&!filter(unit,area?area+"-challenge":"stretch").length;
+   return '<a href="#'+esc(target)+'"'+(mode===current?' aria-current="page"':"")+reteach+'>'+label+
+    (development?'<small>In development</small>':"")+'</a>';
+  }).join("")+'</nav>';
 }
-function intro(unit){
+function development(unit,area){
+ return '<section class="paper panel"><h2>Site in development</h2>'+
+  '<p>The Challenge route for '+esc(area?.title||unit.title)+' is in development.</p>'+
+  '<a class="button primary learning-primary" href="#'+esc(learningLocation(unit.id,"revise",area?.code))+'">Back to Revise</a>'+
+  '<p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p>'+
+  '<a href="/support/">Support on Ko-fi</a></section>';
+}
+function intro(unit,mode="learn",areaCode){
  const f170=unit==="f170",knowledge=isKnowledge(unit),meta=unitMeta(unit),prefix="challenge/"+unit+"/";
- const areas=knowledge?meta.areas.map((_,i)=>i).filter(i=>i>0&&filter(unit,"a"+i).length>0):f170?[1,2,3,4]:[1,2,3,4,5];
+ const companion=window.KeystoneHumanCatchup;
+ const course=companion?.unitList.find(item=>item.id===unit);
  const titleText=meta.title.replace(/^F17[01] /,"");
- const primary=knowledge?[
-  ["catchup/"+unit,"Learn concepts","Learn with explanations and worked examples.","book","blue"],
-  [prefix+"all","Check knowledge","Apply the biology in general examples.","target","teal"]
+ const areas=course?.areas||meta.areas.map((title,i)=>({code:"a"+i,title})).filter(area=>/^a[1-5]$/.test(area.code)&&area.title);
+ const area=studyArea(unit,areaCode)||areas.find(item=>item.code===areaCode);
+ const shortcuts=knowledge?[
+  [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
  ]:[
-  ["catchup/"+unit,"Catch up","Learn with explanations and worked examples.","book","blue"],
-  [prefix+"core","Practise questions","Check understanding and apply the biology.","target","teal"],
-  [f170?"flashcards":"flashcards/f171","Flashcards","Recall knowledge and review it over time.","layers","purple"]
- ];
- const extra=knowledge?[
-  [prefix+"core","Core knowledge"],[prefix+"weak","Fix mistakes"],[prefix+"stretch","Challenge"]
- ]:[
+  [f170?"flashcards":"flashcards/f171","Flashcards"],
   ...(ladders?[[prefix+"build","Build Understanding"]]:[]),
-  [prefix+"weak","Fix mistakes"],[prefix+"all","Quick Mix"],[prefix+"stretch","Challenge"],
+  [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"],
   ...(skills?[["skills/"+unit,"Skills Practice"]]:[]),
   ...(f170?[["practice","Explanation practice"]]:[[prefix+"clinical","Clinical case questions"]]),
   [prefix+"sam","Exam-style focus"]
  ];
- let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'"><p class="crumb"><a href="#home">← Human Biology overview</a></p>'+
+ const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
+ let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'"><p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
-  '</p><h1>'+esc(titleText)+'</h1>'+(knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
-  '<section class="k-action-grid hb-unit-actions" aria-label="Learning activities">'+primary.map(t=>actionTile(...t)).join("")+'</section>';
- if(unit==="f175")h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Interactive reproduction model</a></p>';
- h+='<details class="hb-more-practice"><summary>'+(knowledge?"Further practice":"More practice options")+
-  '</summary><ul class="hb-link-list">'+extra.map(t=>unitRow(...t)).join("")+'</ul></details>'+
-  '<section class="hb-unit-topics" aria-labelledby="hb-topics-heading"><h2 id="hb-topics-heading">Choose a topic</h2>'+
-  '<ul class="hb-link-list">'+areas.map(a=>unitRow(prefix+"a"+a,areaName(unit,a),String(a))).join("")+'</ul></section>'+
-  (f170&&transplantActivities?'<section class="hb-unit-topics" aria-labelledby="hb-transplant-heading"><h2 id="hb-transplant-heading">Transplants and artificial organs</h2><ul class="hb-link-list">'+
+  '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&mode==="learn"&&!knowledge?'<p>Study explanations and worked examples by topic.</p>':"")+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
+  routeNav(unit,mode,area?.code);
+ if(mode==="learn"&&area)h+='<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+ if(mode!=="learn"){
+  const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"core"):"stretch";
+  if(!filter(unit,scope).length&&mode==="challenge")h+=development(meta,area);
+  else{
+   const action=mode==="revise"?"Start Revise":"Start Challenge";
+   const purpose=mode==="revise"?"Retrieve key ideas and apply them in questions.":"Apply your understanding in more demanding questions and unfamiliar contexts.";
+   h+='<div class="hb-route-start"><p>'+purpose+'</p><a class="button primary learning-primary" href="#'+prefix+scope+'">'+action+'</a></div>';
+  }
+ }
+ if(!area)h+='<section class="hb-unit-topics" aria-labelledby="hb-topics-heading"><h2 id="hb-topics-heading">Topics</h2>'+
+  '<ul class="hb-link-list">'+areas.map(item=>unitRow(learningLocation(unit,mode,item.code),item.title,item.code.slice(1))).join("")+'</ul></section>';
+ if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
+ if(!area){
+  h+='<details class="hb-more-practice"><summary>More practice options</summary><ul class="hb-link-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></details>';
+  if(f170&&transplantActivities)h+='<section class="hb-unit-topics" aria-labelledby="hb-transplant-heading"><h2 id="hb-transplant-heading">Transplants and artificial organs</h2><ul class="hb-link-list">'+
    transplantRows("challenge/f170",["kidney-evidence","dialysis-judgement"])+
-   unitRow("challenge/f170/p-phys-treatment-types","Classify surgery, transplantation and artificial support")+'</ul></section>':'')+
-  (knowledge?"":source())+'</div>';
- show(h);
+   unitRow("challenge/f170/p-phys-treatment-types","Classify surgery, transplantation and artificial support")+'</ul></section>';
+  if(!knowledge)h+=source();
+ }
+ show(h+'</div>');
 }
 function landing(){
  var h='<div class="k-wrap"><p class="crumb"><a href="#home">← Home</a></p><div class="k-unit-hero"><div class="k-eyebrow">Keystone Human Biology</div><h1>Choose an exam unit</h1><p>Short, varied questions first. See an explanation when you need it.</p></div><div class="k-unit-tiles">'+["f170","f171"].map(function(u){var s=unitStats(u);return '<a href="#challenge/'+u+'" class="k-unit-tile '+(u==="f170"?"teal":"blue")+'"><span class="k-icon">'+icon(u==="f170"?"brain":"flask")+'</span><span><small>'+u.toUpperCase()+' · 60-mark paper</small><strong>'+esc(u==="f170"?"Fundamentals of human biology":"Health and disease")+'</strong><em>'+s.questions+' questions · '+s.seen+' attempted'+(u==="f171"?" · preview":"")+'</em></span>'+icon("chevron")+'</a>';}).join("")+'</div>'+source()+'</div>';show(h);
@@ -367,7 +398,8 @@ function makeSession(unit,scope,route,origin){
  var point=ladders&&ladders.get(scope);
  if(point&&point.unit!==unit)return intro(unit);
  var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
- var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"?6:8;
+ var learning=scopedLearning(scope);
+ var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:8;
  // Mixed sessions deliberately span question formats; the sample-informed mode
  // also spreads questions across topic areas where the bank permits.
  var pool=shuffle(selected),chosen=[];
@@ -391,7 +423,12 @@ function makeSession(unit,scope,route,origin){
  else if(scope==="methods"){ids=selected.sort(function(a,b){return a.methodOrder-b.methodOrder;}).map(function(q){return q.id;});}
  else if(scope==="focus-glucose-tolerance"){ids=ensureGlucoseQuestions().map(function(q){return q.id;});}
  else if(scope==="all"){ids=quickMixQueue(unit,size);}
- else if(/^a[1-5]$/.test(scope)){
+ else if(scope==="stretch"||learning?.[2]==="challenge"){
+  // Use more accessible response formats first, followed by longer explanations.
+  const formatOrder={single:0,multi:1,diagram:1,sort:2,match:2,order:2,number:2,short:3,best:4,written:5};
+  ids=chosen.sort((a,b)=>(a.marks||1)-(b.marks||1)||(formatOrder[a.type]||0)-(formatOrder[b.type]||0)).map(q=>q.id);
+ }
+ else if(/^a[1-5]$/.test(scope)||learning?.[2]==="revise"){
   // Topic practice is instructionally sequenced; unlike the mixed revision mode,
   // it must not begin with the hardest randomly selected application task.
   var buckets=[[],[],[],[]],quota=[1,2,3,2],arr=[];
@@ -764,11 +801,15 @@ function drawQuestion(animateFeedback=false){
 
  var tissueSection=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12]|3\.2\.[12]|3\.3\.[123])(?:\?|$)/.exec(session.route||"");
  var tissue=tissueSection&&ladders?.tissueRoutes?.[tissueSection[1]];
- var sub=tissue?tissue.title:session.scope==="methods"?"Choose and apply a method":session.skillId?skills.get(session.skillId).name:title(q.unit),num=session.index+1,max=session.skillId?10:session.queue.length;
+ var learning=scopedLearning(session.scope);
+ var sub=learning?title(q.unit)+" · "+(studyArea(q.unit,learning[1])?.title||areaName(q.unit,Number(learning[1].slice(1)))):tissue?tissue.title:session.scope==="methods"?"Choose and apply a method":session.skillId?skills.get(session.skillId).name:title(q.unit),num=session.index+1,max=session.skillId?10:session.queue.length;
  var prog=(100*(session.index/max)).toFixed(1),showing=session.phase==="feedback";
  var used=session.hintsUsed&&session.hintsUsed[q.id]||0,state=supportState(),hint=hintFor(q);
- var routes=tissue?'<nav class="hb-learning-routes" aria-label="Learning routes"><a href="#'+esc(session.returnTo)+'" data-reteach-to="'+esc(session.returnTo)+'">Learn</a><span aria-current="page">Revise</span></nav>':"";
- var h='<div class="k-wrap k-question-view"><p data-save-notice role="alert"'+(saveFailed?'':' hidden')+'>Your work could not be saved on this device. Your response may be lost if you leave this activity.</p><p class="crumb"><a href="#'+(session.skillId?'skills/'+q.unit:'challenge/'+q.unit)+'">← Leave this set</a></p>'+routes+(tissue?'':skillReturnLink(session.returnTo))+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
+ var routes=learning?routeNav(q.unit,learning[2],learning[1],{
+  [learning[2]]:{route:session.route}
+ }):tissue?'<nav class="hb-learning-routes learning-routes" aria-label="Learning routes"><a href="#'+esc(session.returnTo)+'" data-reteach-to="'+esc(session.returnTo)+'">Learn</a><span aria-current="page">Revise</span></nav>':"";
+ var exit=learning?learningLocation(q.unit,learning[2],learning[1]):session.skillId?"skills/"+q.unit:"challenge/"+q.unit;
+ var h='<div class="k-wrap k-question-view"><p data-save-notice role="alert"'+(saveFailed?'':' hidden')+'>Your work could not be saved on this device. Your response may be lost if you leave this activity.</p><p class="crumb"><a href="#'+exit+'">← Leave this set</a></p>'+routes+(tissue?'':skillReturnLink(session.returnTo))+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
  if(session.point){var point=ladders.get(session.point);h+='<p class="k-sequence-note"><strong>'+esc(point.statement)+'</strong><br>'+esc(q.stage==="foundation"?"1 · Activate prior knowledge":q.stage==="diagnostic"?"2 · Check a misconception":q.stage==="challenge"?(tissue?"4 · Apply the idea":"4 · Transfer and challenge"):"3 · Use the idea")+'</p>';}
  h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"||tissue?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
  if(q.type==="number"||q.calculator)h+='<div class="k-calculator-note">'+icon("calc")+'<span>Calculator may help</span></div>';
@@ -826,7 +867,7 @@ function drawQuestion(animateFeedback=false){
  var catchup=window.KeystoneHumanCatchup?.reteachFor(q,a);
  // The grouped Learn link remains available after success. Avoid a second
  // teaching prompt there, while retaining targeted Reteach during support and retry.
- if(catchup&&!(tissue&&showing&&session.lastResult===true))h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
+ if(catchup&&!((tissue||learning)&&showing&&session.lastResult===true))h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
  if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Help · reveal and explain the answer</button>':'')+'</div>';
@@ -1018,13 +1059,20 @@ function showCompletion(old,animate=false){
   show('<div class="k-wrap k-done">'+heading+summary+'<p>Highest practice step: '+old.maxSkillLevel+' of 4.</p><div class="actions"><button class="button primary" type="button" data-start-skill="'+sk.id+'">Practise this skill again</button><a class="button secondary" href="#skills/'+sk.unit+'">Choose another skill</a><a class="button secondary" href="#challenge/'+sk.unit+'">Apply to topic questions</a>'+skillReturnLink(old.returnTo)+'</div></div>');return;
  }
  if(old.point){var p=ladders.get(old.point);show('<div class="k-wrap k-done">'+heading+'<p>'+esc(p.statement)+'</p>'+summary+'<div class="actions"><a class="button primary" href="#challenge/'+old.unit+'/build">Choose another idea</a><button class="button secondary" type="button" data-repeat-point="'+p.id+'"'+(old.returnTo?' data-return-to="'+esc(old.returnTo)+'"':'')+((old.route||'').startsWith('revise/f170/')?' data-revise-route="'+esc(old.route)+'"':'')+'>Repeat this idea</button><a class="button secondary" href="#'+esc(old.returnTo||('catchup/'+old.unit+'/'+p.section))+'">Revisit the explanation</a></div></div>');return;}
- var h='<div class="k-wrap k-done"><p class="crumb"><a href="#challenge/'+old.unit+'">← Unit overview</a></p>'+heading+summary+'<div class="actions">'+
- (old.needsReview?'<a class="button primary" href="#challenge/'+old.unit+'/weak">Practise questions to revisit</a>':'')+
- '<a class="button '+(old.needsReview?'secondary':'primary')+'" href="#challenge/'+old.unit+'">Choose another set</a>'+skillReturnLink(old.returnTo)+'</div></div>';show(h);
+ const learning=scopedLearning(old.route?.split("/")[2]);
+ const overview=learning?learningLocation(old.unit,learning[2],learning[1]):"challenge/"+old.unit;
+ var h='<div class="k-wrap k-done"><p class="crumb"><a href="#'+overview+'">← '+(learning?"Topic overview":"Unit overview")+'</a></p>'+heading+summary+'<div class="actions">'+
+ (old.needsReview&&!learning?'<a class="button primary" href="#challenge/'+old.unit+'/weak">Practise questions to revisit</a>':'')+
+ '<a class="button '+(old.needsReview&&!learning?'secondary':'primary')+'" href="#'+overview+'">Choose another set</a>'+skillReturnLink(old.returnTo)+'</div></div>';show(h);
 }
 function route(r,renderer){
  ensureGlucoseQuestions();
  render=renderer;lastRoute=r;
+ const learningOverview=/^unit\/(f17[0-7])(?:\/(a[1-5]))?(?:\?route=(learn|revise|challenge))?$/.exec(r);
+ if(learningOverview){
+  visible=false;
+  return intro(learningOverview[1],learningOverview[3]||"learn",learningOverview[2]);
+ }
  const matchActivity=/^challenge\/f170\/([a-z-]+)(?:\?from=(.+))?$/.exec(r);
  const activity=matchActivity&&transplantActivities?.get(matchActivity[1]);
  if(activity){
@@ -1056,7 +1104,11 @@ function route(r,renderer){
   var reproductionTransfer=unit==="f175"&&source[2]==="a1"&&scope==="f175-transport";
   if(source[1]!==unit||(!topicScope&&!focusedScope&&!relatedScope&&!buildScope&&!reproductionTransfer)||!filter(unit,scope).length)return intro(unit);
  }
- var key=entry?reviseKey(unit,scope):scope==="methods"?methodKey:origin?topicKey(unit,scope):SK;
+ var learning=scopedLearning(scope);
+ if(learning&&(!studyArea(unit,learning[1])||!filter(unit,scope).length)){
+  visible=false;return intro(unit,learning[2],learning[1]);
+ }
+ var key=entry?reviseKey(unit,scope):scope==="methods"?methodKey:(origin||learning)?topicKey(unit,scope):SK;
  var old=sessionKey(session)===key?session:null;
  old=old||restore(key);
  if(origin&&!old&&!entry)old=restore();

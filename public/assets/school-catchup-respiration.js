@@ -84,8 +84,6 @@ export function mountRespirationRevise(host, model, lesson) {
   const journey = el("section", "", "school-journey school-b4-pilot");
   journey.setAttribute("aria-label", "Respiration and exercise revision");
   evidence.after(journey);
-  const marker = el("p", "Revise", "school-b4-route");
-  marker.setAttribute("aria-current", "page");
   const storage = el("p", "", "school-storage-note");
   storage.setAttribute("role", "status");
   const revisionLink = el("a", "B4 revision questions", "school-b4-revision-link");
@@ -112,16 +110,20 @@ export function mountRespirationRevise(host, model, lesson) {
     taskLinks.append(item);
   }
   taskChooser.append(taskLinks);
-  const routes = el("nav", "", "school-journey-actions school-respiration-routes");
+  const routes = el("nav", "", "school-journey-actions school-respiration-routes learning-routes");
   routes.setAttribute("aria-label", "Learning routes");
-  for (const [label, route] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge (in development)", "challenge"]]) {
+  for (const [label, route] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge", "challenge"]]) {
     const a = el("a", label, "school-secondary");
     const url = new URL(location.href); url.searchParams.set("route", route); url.searchParams.delete("task"); a.href = url.href;
     if (route === "revise") a.setAttribute("aria-current", "page");
+    if (route === "challenge") {
+      a.setAttribute("aria-label", "Challenge (in development)");
+      a.append(el("small", "In development"));
+    }
     routes.append(a);
   }
   evidence.hidden = true;
-  journey.append(routes, marker);
+  journey.append(routes);
   if (!questionReturn) journey.append(revisionLink);
   journey.append(storage, taskChooser, current);
   storage.textContent = "Responses save in this browser on this device when storage is available.";

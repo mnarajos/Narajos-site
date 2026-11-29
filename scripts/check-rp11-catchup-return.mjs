@@ -10,7 +10,7 @@ const course = base + "/alevel/";
 let browser;
 
 async function catchup(page) {
-  await page.getByRole("link", { name: "Catch up", exact: true }).click();
+  await page.getByRole("link", { name: "Review key ideas", exact: true }).click();
   await page.getByRole("link", { name: "Explore the practical", exact: true }).waitFor();
 }
 async function back(page) {
@@ -34,17 +34,21 @@ try {
       await first.getByRole("button", { name: "Check answer" }).click();
       assert.equal(await first.getByRole("status").getAttribute("data-outcome"), "retry");
       const retry = await first.getByRole("status").innerText();
-      await first.getByText("Show a hint", { exact: true }).click();
+      await page.clock.install();
+      await first.getByRole("button", { name: "Hint", exact: true }).click();
+      assert.equal(await first.getByRole("button", { name: "Help", exact: true }).count(), 0);
       await firstAnswer.fill("4.5");
       await secondAnswer.fill("13.75");
       await catchup(page);
+      await page.clock.fastForward(10000);
       await back(page);
       assert.equal(new URL(page.url()).hash, "#practical-11");
       assert.equal(await firstAnswer.inputValue(), "4.5");
       assert.equal(await secondAnswer.inputValue(), "13.75");
       assert.equal(await secondAnswer.evaluate(el => document.activeElement === el), true);
       assert.equal(await first.getByRole("status").innerText(), retry);
-      assert.equal(await first.locator("details").evaluate(el => el.open), true);
+      assert(await first.locator(".rp-hint").isVisible());
+      assert(await first.getByRole("button", { name: "Help", exact: true }).isVisible());
       await firstAnswer.fill("5");
       await first.getByRole("button", { name: "Check answer" }).press("Enter");
       assert.equal(await first.getByRole("status").getAttribute("data-outcome"), "supported");
@@ -112,7 +116,7 @@ try {
     await catchup(simulation);
     await back(simulation);
     assert.equal(await simulation.locator("#rp-activity input[type=text]").first().inputValue(), "4");
-    await simulation.getByRole("link", { name: "Simulation", exact: true }).click();
+    await simulation.getByRole("link", { name: "Open simulation", exact: true }).click();
     await simulation.locator("#in-c2").waitFor();
     assert.equal(await simulation.locator("#in-c2").inputValue(), "0.8");
   } finally { await simulation.close(); }

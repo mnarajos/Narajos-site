@@ -44,7 +44,7 @@ export async function checkPracticalSimulations(browser, base) {
     assert(lightDirection > humidityDirection + 20, lightDirection);
 
     const supported = page.locator("[data-supported]");
-    await supported.getByText("Show a hint").click();
+    await supported.getByRole("button", { name: "Hint", exact: true }).click();
     await supported.getByRole("radio").nth(0).check();
     await supported.getByRole("button", { name: "Check answer" }).click();
     assert.equal(await supported.locator(".rp-feedback").getAttribute("data-outcome"), "retry");
@@ -104,7 +104,10 @@ export async function checkPracticalSimulations(browser, base) {
     }
     await reveal.click();
     assert.match(await page.locator("[data-field-total]").innerText(), /^Extrapolating your sample to 48 m² gives about 24 daisies/);
-    await supported.getByRole("button", { name: "Reveal answer" }).click();
+    await page.clock.install();
+    await supported.getByRole("button", { name: "Hint", exact: true }).click();
+    await page.clock.fastForward(10000);
+    await supported.getByRole("button", { name: "Help", exact: true }).click();
     assert.equal(await supported.locator(".rp-feedback").getAttribute("data-outcome"), "revealed");
     assert.deepEqual(errors, []);
     console.log("Choice chamber movement and fieldwork sampling checks passed.");

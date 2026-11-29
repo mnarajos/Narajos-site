@@ -211,9 +211,9 @@ try {
  await page.locator('[data-area="apply"]').click();const applyA11y=await page.evaluate(async()=>{const r=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}});return r.violations.map(v=>v.id)});assert.deepEqual(applyA11y,[]);
  // Each course entry point reaches the canonical practical page and its simulation route.
  await page.goto(base+'/alevel/#practicals');await page.locator('a[href="#practical-11"]').click();
- assert.equal(await page.getByRole('link',{name:'Simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
+ assert.equal(await page.getByRole('link',{name:'Open simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
  await page.goto(base+'/alevel/#catchup-a6-glucal');await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
- assert.equal(await page.getByRole('link',{name:'Simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
+ assert.equal(await page.getByRole('link',{name:'Open simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
  await page.goto(base+'/teaching/simulations/');
  const glucoseCard=page.locator('.simulation-list a.sim-card').filter({has:page.getByRole('heading',{name:'Glucose calibration',exact:true})});
  assert.equal(await glucoseCard.count(),1);

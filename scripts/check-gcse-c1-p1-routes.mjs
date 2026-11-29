@@ -53,7 +53,7 @@ try {
  }
  for(const pair of links) for(const prompt of pair.positives){
   await loadQuestion(pair.topic,pair.id,prompt);
-  await page.getByRole('button',{name:`Learn: ${pair.label}`,exact:true}).press('Enter');
+  await page.getByRole('button',{name:`Reteach: ${pair.label}`,exact:true}).press('Enter');
   await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:pair.learnTitle,exact:true}).waitFor();
   assert.equal(new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base).searchParams.get('revise'),pair.id);
   await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
@@ -68,13 +68,13 @@ try {
  await page.goto(base+'/gcse/');await page.locator('#study-tier').selectOption('FH');
  await loadQuestion('c1','particles','What is the atomic number of the atom in the diagram?');
  const tier=await page.evaluate(()=>window.__k.ev('L.tier'));const cPrompt=await page.locator('#qf legend').innerText();
- const cInput=page.locator('input[name=a][value="1"]');await cInput.press('Space');await page.getByRole('button',{name:'Learn: Atomic number and charge'}).press('Enter');
+ const cInput=page.locator('input[name=a][value="1"]');await cInput.press('Space');await page.getByRole('button',{name:'Reteach: Atomic number and charge'}).press('Enter');
  await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Atomic number and isotopes',exact:true}).waitFor();
  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  assert(await cInput.isChecked(),'Unchecked C1 response is preserved');assert.equal(await page.locator('#qf legend').innerText(),cPrompt);assert(await page.locator('#fb').isHidden());assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier);
  await loadQuestion('p1','stores','A car brakes and stops. Where does the energy from its kinetic store go?');
  const input=page.locator('input[name=a][value="1"]');await input.press('Space');await page.locator('#act').press('Enter');const feedback=await page.locator('#fb').innerText(), prompt=await page.locator('#qf legend').innerText();
- await page.getByRole('button',{name:'Learn: Energy stores in falling and braking'}).press('Enter');await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Energy stores and transfers',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Reteach: Energy stores in falling and braking'}).press('Enter');await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:'Energy stores and transfers',exact:true}).waitFor();
  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
  assert(await input.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);assert.equal(await page.locator('#qf legend').innerText(),prompt);assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier);
  // Complete the real guided Power and energy lesson, then follow the exact

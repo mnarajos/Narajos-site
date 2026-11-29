@@ -11,7 +11,7 @@ try {
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(base + "/alevel/#practical-7");
   const opener=page;
-  const link=opener.getByRole("link", { name: "Open the RP7 simulation", exact: true }).first();
+  const link=opener.getByRole("link", { name: "Open simulation", exact: true }).first();
   assert.equal(await link.getAttribute("target"),"_blank");
   assert.match(await opener.locator(`#${await link.getAttribute("aria-describedby")}`).innerText(),/opens in a new tab/i);
   [page]=await Promise.all([opener.waitForEvent("popup"),link.click()]);

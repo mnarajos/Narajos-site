@@ -98,7 +98,7 @@ try {
     await continuity.locator('.osm-routes').getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await pilot.locator('.osm-task h2').waitFor();
     assert(await continuity.getByRole("link", { name: "Return to question" }).isVisible());
-    await continuity.locator('.osm-routes').getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await continuity.locator('.osm-routes').getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
     await continuity.getByRole("heading", { name: "Site in development" }).waitFor();
     await continuity.getByRole("link", { name: "Return to question" }).press("Enter");
     await pilot.getByRole("heading", { name: "Compare temperature treatments" }).waitFor();
@@ -109,7 +109,7 @@ try {
     // question just like its Learn route, including the draft and feedback.
     await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach" }).press("Enter");
     await pilot.getByRole("heading", { name: "Revisit membrane permeability" }).waitFor();
-    await continuity.locator('.osm-routes').getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await continuity.locator('.osm-routes').getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
     await continuity.getByRole("heading", { name: "Site in development" }).waitFor();
     await continuity.getByRole("link", { name: "Open the practical", exact: true }).press("Enter");
     await continuity.locator('#rp-activity').waitFor();
@@ -132,7 +132,7 @@ try {
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     await pilot.getByRole("link", { name: /Continue: Compare temperature treatments/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Compare temperature treatments" }).waitFor();
-    await continuity.locator('.osm-routes').getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await continuity.locator('.osm-routes').getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
     await continuity.getByRole("heading", { name: "Site in development" }).waitFor();
     await continuity.locator('.osm-routes').getByRole("link", { name: "Learn", exact: true }).press("Enter");
     await continuity.locator('#rp-activity').waitFor();
@@ -164,7 +164,7 @@ try {
         }
       } else {
         if (path === "challenge-breadcrumb") {
-          await journey.locator('.osm-routes').getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+          await journey.locator('.osm-routes').getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
           await journey.getByRole("heading", { name: "Site in development" }).waitFor();
         }
         await journey.locator('.crumb').getByRole("link", { name: /Required practical 4/ }).press("Enter");
@@ -197,11 +197,11 @@ try {
   try {
     await routes.goto(app + "#practical-4?route=revise");
     const nav = routes.locator(".osm-routes");
-    assert.deepEqual(await nav.getByRole("link").allTextContents(), ["Learn", "Revise", "Challenge"]);
+    assert.deepEqual(await nav.getByRole("link").allTextContents(), ["Learn", "Revise", "ChallengeIn development"]);
     assert.equal((await nav.locator('[aria-current="page"]').innerText()).trim(), "Revise");
-    await nav.getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+    await nav.getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
     await routes.getByRole("heading", { name: "Site in development" }).waitFor();
-    assert.equal((await nav.locator('[aria-current="page"]').innerText()).trim(), "Challenge");
+    assert.match((await nav.locator('[aria-current="page"]').innerText()).trim(), /^Challenge/);
     await nav.getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await routes.locator("#membrane-pilot form").waitFor();
     await nav.getByRole("link", { name: "Learn", exact: true }).press("Enter");
@@ -216,7 +216,7 @@ try {
     assert(await routes.getByRole("link", { name: "Support on Ko-fi", exact: true }).isVisible());
     assert.equal(await routes.getByRole("link", { name: "Support on Ko-fi", exact: true }).getAttribute("href"), "/support/");
     assert.equal(await routes.locator("#membrane-pilot form").count(), 0, "direct Challenge must not silently show Learn");
-    assert.equal((await routes.locator('.osm-routes [aria-current="page"]').innerText()).trim(), "Challenge");
+    assert.match((await routes.locator('.osm-routes [aria-current="page"]').innerText()).trim(), /^Challenge/);
     await routes.goto(app + "#practical-4?route=learn");
     await routes.locator("#rp-activity").waitFor();
     assert.equal(await routes.locator("#membrane-pilot .osm-task").count(), 0, "Learn opens the existing practical");

@@ -47,15 +47,15 @@ try {
       assert.equal(new URL(page.url()).hash, hash);
       assert(await page.locator("#rp-activity").evaluate(el => Boolean(el.querySelector("img, svg"))));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), hash + " overflows at " + width);
-      const pilot = index === 1 || index === 2 || index === 6;
-      await page.getByRole("link", { name: pilot ? "Review key ideas" : index === 3 ? "Review membrane structure and permeability" : "Catch up", exact: true }).click();
-      const returnLink = page.getByRole("link", { name: "Explore the practical", exact: true });
+      await page.getByRole("link", { name: index === 2 ? "Osmosis theory" : index === 3 ? "Review membrane structure and permeability" : "Review key ideas", exact: true }).click();
+      const returnLink = page.getByRole("link", { name: index === 2 ? "Explore required practical 3" : "Explore the practical", exact: true });
       await returnLink.waitFor();
-      assert.equal(new URL(page.url()).hash, "#catchup-" + concept);
+      const learnHash = index === 2 ? "#theory-a2-osmosis" : "#catchup-" + concept;
+      assert.equal(new URL(page.url()).hash, learnHash);
       await returnLink.click();
-      const back = page.getByRole("link", { name: index === 3 ? /Back to membrane teaching/ : [4, 9, 10, 11].includes(index) ? /Back to Learn/ : /Back to Catch up/ });
+      const back = page.getByRole("link", { name: index === 2 ? /Back to osmosis learning/ : index === 3 ? /Back to membrane teaching/ : /Back to Learn/ });
       await back.waitFor();
-      assert.equal(await back.getAttribute("href"), "#catchup-" + concept);
+      assert.equal(await back.getAttribute("href"), learnHash);
       await page.goto(course + "#practicals");
     }
 
@@ -72,15 +72,24 @@ try {
     await rate.getByRole("textbox").fill("0.0167");
     await rate.getByRole("button", { name: "Check answer" }).click();
     assert.equal(await rate.getByRole("status").getAttribute("data-outcome"), "retry");
-    await rate.getByText("Show a hint", { exact: true }).click();
+    await rate.getByRole("button", { name: "Hint", exact: true }).click();
     await rate.getByRole("textbox").fill("1/45 s⁻¹");
     await rate.getByRole("textbox").press("Enter");
     assert.equal(await rate.getByRole("status").getAttribute("data-outcome"), "supported");
-    assert.equal(await rate.locator('[data-learning-feedback="correct"]').textContent(), "Correct with support.");
+    assert.match(await rate.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!|Spot on!|Nailed it!|Lovely stuff!|That’s the one!)$/);
 
     const method = page.locator(".rp-question").last();
-    await method.getByRole("button", { name: "Reveal answer" }).click();
+    await page.clock.install();
+    const help = method.getByRole("button", { name: "Help", exact: true });
+    assert.equal(await help.count(), 0);
+    await method.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    assert(await method.locator(".rp-hint").isVisible());
+    assert.equal(await help.count(), 0);
+    await page.clock.fastForward(10000);
+    await help.press("Enter");
     assert.equal(await method.getByRole("status").getAttribute("data-outcome"), "revealed");
+    assert.match(await method.getByRole("status").innerText(), /^Help:/);
+    assert.equal(await method.getByRole("link", { name: "Continue to Revise" }).getAttribute("href"), "#practical-1?route=revise");
     assert.equal(await method.locator("[data-learning-feedback]").count(), 0);
     assert.equal(await method.getByRole("button", { name: "Check answer" }).getAttribute("aria-disabled"), "true");
     assert.equal(await page.evaluate(() => localStorage.getItem("keystone-aqa-alevel-biology-v1")), lessonProgress);
@@ -100,7 +109,7 @@ try {
     await method.getByRole("radio", { name: /warm the milk and buffered trypsin separately/i }).check();
     await method.getByRole("button", { name: "Check answer" }).click();
     assert.equal(await correct.getAttribute("data-outcome"), "revised");
-    assert.equal(await correct.locator('[data-learning-feedback="corrected"]').textContent(), "You corrected your mistake!");
+    assert.match(await correct.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!|Spot on!|Nailed it!|Lovely stuff!|That’s the one!)$/);
 
     await page.goto(course + "#practical-2");
     await page.locator(".rp-full-practical > summary").click();
@@ -125,7 +134,7 @@ try {
   await checkChromatographyPilot(browser, base);
   await checkPilotTransfer(browser, base);
   assert.deepEqual(errors, []);
-  console.log("A-level practicals passed: 12 student routes and Catch up round trips at 320 and 1200 px, keyboard image enlargement, numerical tolerance, support, reveal, independent feedback and progress isolation.");
+  console.log("A-level practicals passed: 12 student routes and theory round trips at 320 and 1200 px, keyboard image enlargement, numerical tolerance, support, reveal, independent feedback and progress isolation.");
 } finally {
   await browser?.close();
   server.close();

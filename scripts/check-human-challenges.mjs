@@ -28,7 +28,7 @@ assert(companion,"Human Biology companion not available");
 assert.equal(companion.count().units,8,"Both examined and six knowledge-only units need catch-up entry points");
 for(const u of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
  let html="";companion.route("catchup/"+u,h=>{html=h;});
- assert(html.includes("Catch up")||html.includes("Catch-up"),"Missing unit catch-up page "+u);
+ assert(html.includes(" · Learn"),"Missing unit Learn page "+u);
 }
 let help="";
 companion.route("catchup/f170/1.1.1",h=>{help=h;});
@@ -58,7 +58,7 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   app.route(href,h=>{main.innerHTML=h;});
   const state=JSON.parse(data.get("narajos-human-challenge-v2-session-topic-"+unit+"/"+scope));
   assert.equal(state.returnTo,topic);
-  assert(main.innerHTML.includes('href="#'+topic+'"')&&main.innerHTML.includes("Return to the catch-up lesson"));
+  assert(main.innerHTML.includes('href="#'+topic+'"')&&main.innerHTML.includes("Return to lesson"));
   assert(state.queue.every(id=>{
    const q=db.questions.find(q=>q.id===id);
    return q&&q.unit===unit&&(scope.startsWith("a")?q.area===+scope.slice(1):q.id===scope||q.section===scope);
