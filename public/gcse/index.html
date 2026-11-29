@@ -4539,8 +4539,14 @@ function scheduleQC(q0){
  if(best<0)return;var x=L.queue.splice(best,1)[0];L.queue.splice(L.i+1,0,x);L.qc=x;}
 function recordQuickCheck(independent){L.qcN=(L.qcN||0)+1;if(independent)L.qcOk=(L.qcOk||0)+1;}
 /* Each part starts with an immediate hint. Help is unlocked only after the hint is opened. */
-var HINT_FIRST=0;
-function hintWait(){
+var HINT_FIRST=10,HINT_NEXT=10;
+function legacyHintWait(sec){var b=$("#hint");if(!b)return;clearTimeout(window.__hintT);var cur=L&&L.cur;
+ b.hidden=false;b.disabled=true;b.textContent="Hint available shortly";b.classList.add("wait");b.style.setProperty("--wait",sec+"s");b.title="A hint will be ready in "+sec+" seconds";
+ b.classList.remove("ring");void b.offsetWidth;b.classList.add("ring");
+ window.__hintT=setTimeout(function(){if(!L||L.cur!==cur)return;b.disabled=false;b.textContent="Show a hint";b.classList.remove("wait","ring");b.title=b.getAttribute("aria-label")||"Hint";},sec*1000);}
+
+function hintWait(sec){
+ if(!L.cur.supportStandard)return legacyHintWait(sec);
  clearTimeout(window.__hintT);
  var hint=$("#hint"),help=$("#help-answer"),box=$("#hintbox"),answer=$("#helpbox");
  if(hint){hint.hidden=false;hint.disabled=false;}
@@ -4567,35 +4573,68 @@ function wireDnd(f){var chips=$$(".wchip",f),gaps=$$(".dgap",f),active=null,bank
   b.addEventListener("dragleave",function(){b.classList.remove("over");});
   b.addEventListener("drop",function(e){e.preventDefault();b.classList.remove("over");var ci=e.dataTransfer.getData("text/plain");if(ci!=="")place(b,+ci);});});
  setActive(gaps[0]);}
+function legacyShowHint(){
+ var q=L.cur.q,q0=L.cur.q0,f=$("#qf"),box=$("#hintbox"),parts=[],ma=memFor(q);
+ if(L.cur.kgReveal&&L.cur.kgReveal.step===(L.cur.step||0)){box.insertAdjacentHTML("beforeend",'<p><strong>Hint 2</strong>: the key idea in full:</p><p>'+fmt(L.cur.kgReveal.r)+'</p>');L.cur.kgReveal=null;L.hints=(L.hints||0)+1;$("#hint").hidden=true;box.scrollIntoView({block:"center"});return;}
+ if(L.cur.memNext&&ma){box.insertAdjacentHTML("beforeend",'<div class="memaid"><p class="rt-h">🧠 Memory aid</p><p>'+memAid(ma)+'</p></div>');L.cur.memNext=false;L.cur.memShown=true;$("#hint").hidden=true;L.hints=(L.hints||0)+1;box.scrollIntoView({block:"center"});return;}
+ L.cur.hinted=true;
+ var eqx=q.t==="num"&&!isSk()?(eqFrom(q)||(q0.t==="gen"?SKH[q0.g]:"")||kwMethod(q.q)):"";
+ if(q.t==="num"&&!isSk()&&!eqx){parts.push("Read the question again: what exactly is it asking for? Find the numbers you need in the question"+(q.fig?", the graph or the table":"")+", and show each step.");}
+ if(q.t==="num"&&!isSk()&&eqx){L.cur.hstep=(L.cur.hstep||0)+1;var hs=L.cur.hstep,ps=[];
+  if(hs===1){ps.push("Which equation links the quantities in the question? Try to write it down before you go on.");if(q.hint)ps.push(q.hint);}
+  else ps.push("The equation you need: "+eqx.replace(/\.\s*$/,"")+". Now put in the numbers, and check the units match.");
+  box.innerHTML='<p><strong>Hint '+hs+' of 2</strong></p>'+ps.map(function(x){return '<p>'+fmt(x)+'</p>';}).join("")+(hs===1&&ma?'<div class="memaid"><p class="rt-h">🧠 Memory aid</p><p>'+memAid(ma)+'</p></div>':'');box.hidden=false;
+  var hb=$("#hint");hb.setAttribute("aria-label","Next hint");if(hs>=2)hb.hidden=true;else hintWait(HINT_NEXT);
+  L.hints=(L.hints||0)+1;box.focus({preventScroll:true});box.scrollIntoView({block:"center"});return;}
+ function ruleOut(scope,a){
+  var all=$$(".opt",scope),ls=all.filter(function(l){var i=+l.dataset.i;return (Array.isArray(a)?a.indexOf(i)<0:i!==a)&&!$("input",l).checked;});
+  if(!ls.length||all.length<3)return false;
+  var l=pick(ls);l.classList.add("out");$("input",l).disabled=true;$(".mark",l).textContent="Ruled out";return true;
+ }
+ if(q.t==="mcq"||q.t==="multi"||q.t==="two"){var kg=keyGapHint(q);if(kg){parts.push(kg.t);if(kg.r)L.cur.kgReveal={step:L.cur.step||0,r:kg.r};}else if(!isSk())parts.push("Before you look at the options, say the answer to yourself in your own words. Then find the option that matches it.");}
+ else if(q.t==="sort")parts.push("One of them: "+q.items[0][0]+" goes in the group “"+q.cats[q.items[0][1]]+"”.");
+ else if(q.t==="pick"&&q.err){var sn=q.text.split(/[.!?]\s/).findIndex(function(x){return new RegExp("\\b"+q.asks[0][1]+"\\b","i").test(x);});parts.push("The wrong word is in the "+(["first","second","third","fourth","fifth","sixth"][sn]||"text")+" sentence.");}
+ else if(q.t==="pick")parts.push("The word you need begins with “"+q.asks[L.cur.step||0][1].charAt(0)+"”.");
+ else if(q.t==="cloze"&&q.six)parts.push("Read the whole answer first. Then fill the gaps you are sure of.");
+ else if(q.t==="cloze"){var gs=$$("select.gap",f),gi=gs.findIndex(function(x){return !x.value;});if(gi<0)gi=0;parts.push("Gap "+(gi+1)+" is: "+letterPat(caseAt(L.cur.gaps[+(gs[gi]?gs[gi].dataset.g:0)],(L.cur.gstart||[])[+(gs[gi]?gs[gi].dataset.g:0)]))+" (one dash for each missing letter).");}
+ else if(q.t==="tick")parts.push("One row: “"+q.rows[0][0]+"” – tick "+q.rows[0][1].map(function(c){return q.cols[c];}).join(" and ")+".");
+ else if(q.t==="match")parts.push("One pair: "+q.pairs[0][0]+" goes with "+q.pairs[0][1]+".");
+ else if(q.t==="order")parts.push("The first one is: "+q.items[0]);
+ else if(q.t==="short"){var kws=[],sn={};q.marks.forEach(function(m2){kwList(m2).forEach(function(w){var k=kwStem(w);if(!sn[k]&&w.length>=5){sn[k]=1;kws.push(w.toLowerCase());}});});
+  parts.push("There are "+q.marks.length+" marks, so make "+q.marks.length+" separate points.");
+  if(kws.length)parts.push("Try to use these key words: "+shuffle(kws).slice(0,8).sort().join(", ")+".");}
+ else if(q.t==="tap"&&q.mode!=="spot"){var fr=L.cur.place.map(function(l,k){return l===k?-1:k;}).filter(function(k){return k>=0;});if(fr.length){var hk=fr[0];parts.push("Position "+(hk+1)+" is the "+q.labels[hk]+".");}}
+ else if(q.t==="build")parts.push("Your answer uses "+q.tiles.length+" tiles. It starts with “"+q.tiles[0]+"”.");
+ else if(q.t==="balance")parts.push("Count the atoms of each element on both sides. Change one number at a time.");
+ else if(q.t==="ions")parts.push("The total positive charge must equal the total negative charge.");
+ if(q.t==="tap"&&q.mode==="spot"&&!q.hint)parts.push("Read the axis labels first. Then find the part of the diagram the question describes.");
+ if(q.hint)parts.push(q.hint);
+ var sh=isSk()?SKH[L.slop.id]:(q0&&q0.t==="gen"?SKH[q0.g]:"");
+ if(sh)parts.push(sh);
+ if(!parts.length)parts.push("Read the question again slowly. Find the key word that tells you what to do.");
+ var h='<p><strong>Hint</strong></p>'+parts.map(function(p){return p.split("¶").map(function(x){return '<p>'+fmt(x)+'</p>';}).join("");}).join("");
+ if(ma)h+='<div class="memaid"><p class="rt-h">🧠 Memory aid</p><p>'+memAid(ma)+'</p></div>';
+ var kr=L.cur.kgReveal&&L.cur.kgReveal.step===(L.cur.step||0);box.innerHTML=h;box.hidden=false;if(kr){$("#hint").setAttribute("aria-label","Next hint: the key idea in full");hintWait(HINT_NEXT);}else $("#hint").hidden=true;L.hints=(L.hints||0)+1;box.focus({preventScroll:true});box.scrollIntoView({block:"center"});
+}
+
+function standardHint(q){
+ if(!L||!L.c)return "";
+ if(L.t==="b1"&&L.c.id==="cells"&&q.t==="mcq"&&q.q==="Root hair cells grow underground. Why do they have no chloroplasts?")return "What do chloroplasts do, and what conditions does that process need?";
+ if(L.t==="b1"&&L.c.id==="osmosis"&&q.t==="tap"&&q.mode==="spot"&&q.fig==="osmoAnom"&&q.q==="A student plotted her osmosis results. Tap the anomalous result.")return q.hint;
+ if(L.t==="p5"&&L.c.id==="springs"&&q.t==="tap"&&q.mode==="spot"&&q.fig==="springAnom"&&q.q==="Tap the anomalous result on the graph.")return q.hint;
+ if(L.t==="b1"&&L.c.id==="osmosis2"&&q.t==="num"&&q.fig==="osmoAnom"&&q.q==="Use the line of best fit. At what sugar concentration is there no change in the mass of the potato?")return q.hint;
+ return "";
+}
 function showHint(){
- var q=L.cur.q,box=$("#hintbox"), cue="";
- // Only use authored cues reviewed for use before an answer reveal.
- var reviewedHints=[
-  "Look for the point that is furthest from the line of best fit.",
-  "Find a branch with one end on either side of the resistor.",
-  "Find the time for the count rate to halve once. Then halve it again.",
-  "The person’s right side is on the left of the diagram.",
-  "Find where the dashed line crosses the 0% line, then read down to the concentration axis.",
-  "Mark each answer against what the question asks for. Look for correct key words used in the right way, and for points that are linked together.",
-  "Count the atoms of each element on both sides. Change one number at a time."
- ];
- if(reviewedHints.indexOf(q.hint)>=0)cue=q.hint;
- if(!cue){
-  var cues={mcq:"A question-specific hint is not yet available. You can review the lesson key ideas where available.",multi:"A question-specific hint is not yet available. You can review the lesson key ideas where available.",two:"A question-specific hint is not yet available. You can review the lesson key ideas where available.",num:"Identify the quantity requested, the information given and the units before calculating.",sort:"For each item, consider the defining feature of each group.",match:"Compare the features of each item with the descriptions before pairing them.",tick:"Consider each column separately for every row.",order:"Think about what must happen before the next step in the sequence.",cloze:"Read the whole sentence and consider the meaning needed in each gap.",pick:"Read the question, then look for a word in the passage that fits its meaning.",tap:"Use the labels and information in the diagram to decide where each answer belongs.",build:"Read the question and arrange the relevant tiles into a meaningful answer.",balance:"Count the atoms of each element on both sides. Change coefficients, not formulae.",ions:"Compare the total positive and negative charges.",estruct:"Use the electron count and fill the shells in order.",dotx:"Work out the electron count before placing electrons in shells.",short:"Plan separate points that address the command word and the context."};
-  cue=cues[q.t]||"A question-specific hint is not yet available. You can review the lesson key ideas where available.";
- }
- box.innerHTML='<p><strong>Hint</strong></p><p>'+fmt(cue)+'</p>';box.hidden=false;
- L.cur.hinted=true;L.hints=(L.hints||0)+1;$("#hint").hidden=true;
- var cur=L.cur,step=cur.step||0;
- // These formats need reviewed explanations before answer Help can be offered.
- if((q.t==="dotx"&&q.mode==="outer")||(q.t==="two"&&!step)||(q.t==="pick"&&step<q.asks.length-1)||(!q.why&&q.t!=="short")){
-  box.insertAdjacentHTML("beforeend",'<p>Answer-explaining Help is not yet available for this part. Try Reteach where available.</p>');
-  box.focus({preventScroll:true});return;
- }
+ if(!L.cur.supportStandard)return legacyShowHint();
+ var box=$("#hintbox"),cur=L.cur;
+ box.innerHTML='<p><strong>Hint</strong></p><p>'+fmt(standardHint(cur.q))+'</p>';box.hidden=false;
+ cur.hinted=true;L.hints=(L.hints||0)+1;$("#hint").hidden=true;
  clearTimeout(window.__hintT);
- window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&(cur.step||0)===step&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},10000);
+ window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},10000);
  box.focus({preventScroll:true});
 }
+
 function showAnswerHelp(){
  var q=L.cur.q,answer="";
  if(q.t==="two")answer=(L.cur.step?'<p><strong>Reason:</strong> '+fmt(q.opts2[q.a2])+'</p>':'<p><strong>Answer:</strong> '+fmt(q.opts[q.a])+'</p>');
@@ -4605,8 +4644,8 @@ function showAnswerHelp(){
  else answer=dkAnswer(q);
  var box=$("#helpbox");box.innerHTML='<h2>Help: answer and explanation</h2>'+answer+(q.why?'<p>'+fmt(q.why)+'</p>':'');
  box.hidden=false;L.cur.hinted=true;L.cur.answerRevealed=true;
- if(!L.rvMode)(L.answerReveals=L.answerReveals||new Set()).add(L.cur.q0);
- $("#help-answer").hidden=true;box.focus({preventScroll:true});
+ if(!L.rvMode){(L.answerReveals=L.answerReveals||new Set()).add(L.cur.q0);L.run=0;}
+ $("#help-answer").hidden=true;$("#continue-help").hidden=false;box.focus({preventScroll:true});
 }
 function teachingForQuestion(q,q0){
  if(!isSk()&&L.c&&L.c.key&&L.c.key.length)return '<details class="question-help"><summary>Reteach: lesson key ideas</summary><ul>'+L.c.key.map(function(k){return '<li>'+rich(k)+'</li>';}).join("")+'</ul></details>';
@@ -6221,7 +6260,7 @@ function dontKnow(){if(L.phase!=="q")return;L.dk=true;try{check();}finally{L.dk=
 function showQ(){
  if(!L.slop&&L.qc&&L.queue[L.i]!==L.qc)L.qc=null;
  var q0=L.queue[L.i],q=q0.t==="gen"?genQ(q0):q0,retry=L.first.has(q0)&&!L.rvMode,body="";
- L.cur={q:q,q0:q0,step:0};
+ L.cur={q:q,q0:q0,step:0,supportStandard:!L.slop&&q0.t!=="gen"&&Boolean(standardHint(q)),answerRevealed:!!L.answerReveals?.has(q0),hinted:!!L.answerReveals?.has(q0)};
  if(q.t==="mcq"||q.t==="multi"){
   var type=q.t==="mcq"?"radio":"checkbox";
   var ord=q.graphs||q.dc?shuffle(q.opts.map(function(_,i){return i;})):optOrder(q.opts,q.fixed);
@@ -6260,10 +6299,10 @@ function showQ(){
  var h=lessonTop()+foodTeaching+foodWorked+'<form id="qf"'+(foodTeaching?' class="food-start"':'')+' novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.rvMode?'Looking again at question '+(RV.k+1):L.slop?'Question '+(L.n+1):'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(retry?'Have another go ':'')+badge+'</h1>'+resBtn(q)+'</div>'+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.tip?'<p class="tipbox"><strong>How to do it:</strong> '+fmt(q.tip)+'</p>':'')+(q.eqshow?'<p class="eqn">'+q.eqshow.map(function(sd,i){return '<span class="eqside">'+(i?'→ ':'')+sd.map(fmt).join(" + ")+'</span>';}).join(" ")+'</p>':'')+body+'</fieldset>'+
-  '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div><div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+teachingForQuestion(q,q0)+
+  '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+teachingForQuestion(q,q0):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button><button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button></div></form>';
+  '<div class="actions'+(q.graphs||q.dc?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button><button type="button" class="btn" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Need help?</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Show a hint</button><button type="button" class="dkbtn" id="dk">I don’t know – show me</button></details>')+'</div></form>';
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  window.SiteVocabulary?.setAssessment(questionForm,{
@@ -6277,7 +6316,12 @@ function showQ(){
  if(q.t==="short")L.cur.compareDraft=NarajosAssessment.bindWrittenDraft(q.q,$("#sa"));
  if(q.t==="order")drawOrder(false);
  var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
- $("#hint").onclick=showHint;$("#help-answer").onclick=showAnswerHelp;hintWait(HINT_FIRST);if($(".dgap"))wireDnd($("#qf"));
+ $("#hint").onclick=showHint;if(L.cur.supportStandard){$("#help-answer").onclick=showAnswerHelp;$("#continue-help").onclick=function(){
+  if(!L.rvMode){
+   if(!L.cur.pastRecorded){(L.past=L.past||[]).push({q:L.cur.q,q0:L.cur.q0});L.cur.pastRecorded=true;}
+  }
+  next();
+ };}hintWait(HINT_FIRST);if($(".dgap"))wireDnd($("#qf"));
  $("#qf").onsubmit=function(e){e.preventDefault();if(L.phase==="q")check();else next();};
 }
 
@@ -6322,7 +6366,259 @@ function answerHTML(q){
  return "";
 }
 
+function legacyDxCheckOuter(q,f){var probs=[],tips=[],P=q.parts,multi=P.length>1;
+ if(L.cur.dxs.every(function(st){return !st.sh.join("").length&&!st.ch&&!st.br;})){$("#msg").textContent="Add the outer shell and electrons, or the brackets and charge, first.";return null;}
+ $("#msg").textContent="";
+ P.forEach(function(p,i){var z=p[0],ion=p[1],st=L.cur.dxs[i],nm=dxIonName(z,ion),pre=multi?capF(nm)+": ":"",o=st.sh.join(""),n=o.length,own=shellFill(z).slice(-1)[0],ch=DX_CH[String(ion)];
+  if(ion>0){if(n!==0&&n!==8)probs.push(pre+capF(PTZ[z][2].toLowerCase())+" loses its "+(own===1?"outer electron":own+" outer electrons")+", so show no electrons in the outer shell (or the full shell of 8 underneath).");}
+  else if(n!==8)probs.push(pre+"Show 8 electrons in the outer shell: "+(8+ion)+" of its own plus "+(-ion)+" gained.");
+  else{var xs=(o.match(/x/g)||[]).length,g=-ion;if(xs!==g&&8-xs!==g)tips.push(pre+"Show the "+(g>1?g+" gained electrons":"gained electron")+" with the other symbol, so it is clear where "+(g>1?"they":"it")+" came from.");}
+  if(st.ch!==ch)probs.push(pre+(st.ch?"The charge should be "+ch+", not "+st.ch+".":"Add the charge, "+ch+", at the top right."));
+  if(!st.br)tips.push(pre+"Draw the ion inside square brackets, with the charge at the top right. This is how AQA draws ions.");});
+ $$("button,input",f).forEach(function(x){if(x.id!=="act")x.disabled=true;});
+ var ok=!probs.length;
+ return {ok:ok,head:ok?"":"✗ Not quite",note:ok?(tips.length?"✓ The electrons are right. Tip: "+tips.join(" "):""):probs.concat(tips).join(" ")};}
+function legacyDxCheck(q,f){if(q.mode==="outer")return legacyDxCheckOuter(q,f);var st=L.cur.dx,T=dxTarget(q),probs=[],tips=[];/* probs = chemistry errors (marked wrong); tips = drawing conventions (still marked right) */
+ if(!st.sh.length||st.sh.every(function(s){return !s.length;})){$("#msg").textContent="Add a shell and some electrons first.";return null;}
+ $("#msg").textContent="";
+ var sh=st.sh.slice();while(sh.length>T.counts.length&&q.ion>0&&!sh[sh.length-1].length)sh.pop();
+ var counts=sh.map(function(s){return s.length;}),tot=counts.reduce(function(a,b){return a+b;},0),want=T.counts.reduce(function(a,b){return a+b;},0);
+ if(tot!==want)probs.push("This has "+tot+" electron"+(tot===1?"":"s")+". "+(q.ion?"The ion":"The atom")+" needs "+want+(q.ion?" ("+q.z+" in the atom, "+(q.ion>0?"minus "+q.ion+" lost":"plus "+(-q.ion)+" gained")+")":" – the same as the atomic number")+".");
+ else if(counts.join()!==T.counts.join())probs.push("Fill the inner shells first: up to 2 in the first shell, then up to 8 in each of the next two. It should be "+T.counts.join(",")+".");
+ var all=sh.join(""),xs=(all.match(/x/g)||[]).length,os=(all.match(/o/g)||[]).length;
+ if(q.ion<0&&tot===want){var outer=sh[sh.length-1],gain=-q.ion,ox=(outer.match(/x/g)||[]).length,oo=(outer.match(/o/g)||[]).length,minor=Math.min(xs,os);
+  if(!(minor===gain&&(ox===gain&&xs===gain||oo===gain&&os===gain)))tips.push("Show the "+(gain>1?gain+" gained electrons":"gained electron")+" with the other symbol – for example, a dot when all the others are crosses. AQA accepts either, but it shows clearly where "+(gain>1?"they":"it")+" came from.");}
+ else if(q.ion>=0&&xs&&os)tips.push("Use one symbol for "+(q.ion?"the ion’s":"an atom’s")+" own electrons. AQA accepts a mixture, but one symbol is clearer.");
+ if(q.ion&&!st.br)tips.push("Draw an ion inside square brackets, with the charge at the top right. This is how AQA draws ions, so it is the safe way.");
+ if(!q.ion&&st.br)tips.push("An atom has no overall charge, so it does not need square brackets.");
+ if(q.ion&&st.ch!==T.ch)probs.push(st.ch?"The charge should be "+T.ch+", not "+st.ch+".":"Add the charge, "+T.ch+", at the top right.");
+ if(!q.ion&&st.ch)probs.push("An atom has no charge: protons and electrons are equal.");
+ $$("button,input",f).forEach(function(x){if(x.id!=="act")x.disabled=true;});
+ var ok=!probs.length;
+ return {ok:ok,head:ok?"":"✗ Not quite",note:ok?(tips.length?"✓ The electrons are right. Tip: "+tips.join(" "):""):probs.concat(tips).join(" ")};}
+
+function legacyMarkOpts(box,name,a){
+ var r=$('input[name='+name+']:checked',box);if(!r)return null;var v=+r.value;
+ $$(".opt",box).forEach(function(l){var i=+l.dataset.i,mk=$(".mark",l);
+  if(i===a){l.classList.add("right");mk.textContent=i===v?"✓ Your answer":"✓ Correct answer";}
+  else if(i===v){l.classList.add("wrong");mk.textContent="✗ Your answer";}});
+ $$("input",box).forEach(function(x){x.disabled=true;});
+ return v===a;
+}
+function legacyCheckExtra(q,f){
+ if(q.t==="dotx")return legacyDxCheck(q,f);
+ if(q.t==="match"&&q.tp){
+  if(L.cur.done<q.pairs.length){$("#msg").textContent="Match every pair first.";return null;}
+  $("#msg").textContent="";var mi=L.cur.miss;
+  return {ok:true,head:mi?"All pairs matched after "+mi+" incorrect selection"+(mi===1?"":"s"):"All pairs matched first time"};}
+ if(q.t==="tick"){
+  var rowsOk=q.rows.map(function(r,i){return $$('input[data-r="'+i+'"]',f).some(function(x){return x.checked;});});
+  if(rowsOk.some(function(x){return !x;})){$("#msg").textContent="Tick at least one box in every row first.";return null;}
+  $("#msg").textContent="";var wr=0;
+  q.rows.forEach(function(r,i){var tr=$('tr[data-r="'+i+'"]',f),good=true;
+   $$('input[data-r="'+i+'"]',f).forEach(function(x){var c=+x.dataset.c,want=r[1].indexOf(c)>-1;x.disabled=true;
+    if(x.checked!==want){good=false;x.parentNode.classList.add(want?"should":"shouldnot");}});
+   if(!good)wr++;tr.classList.add(good?"right":"wrong");
+   $(".tmark",tr).textContent=good?"✓":"✗ Answer: "+r[1].map(function(c){return plain(q.cols[c]);}).join(" and ");});
+  var okt=wr===0;
+  return {ok:okt,head:(okt?"✓ ":"✗ ")+(q.rows.length-wr)+" of "+q.rows.length+" rows correct",note:okt?"":"Review the marked rows."};}
+ var msg=$("#msg");
+ if(q.t==="balance"){
+  var raw=$$(".cin",f).map(function(x){return x.value.trim();});
+  if(raw.every(function(v){return !v;})){msg.textContent="Type a number in at least one box first.";return null;}
+  var v=raw.map(function(x){return x?wholeNum(x):1;});
+  if(raw.some(function(x){return /^0+$/.test(x);})){msg.textContent="You can’t put 0 in front of a formula – 0 would mean none of it is there. Leave the box empty if you mean 1.";return null;}
+  if(v.some(isNaN)){msg.textContent="Use whole numbers, such as 2 or 3.";return null;}
+  var one=raw.some(function(x){return x&&wholeNum(x)===1;}),oneTip="Tip: you don’t need to write 1. An empty box means 1.";
+  var co=q.L.concat(q.R).map(function(x){return x[1];});
+  var ok=v.every(function(x,i){return x*co[0]===co[i]*v[0];});
+  return {ok:ok,note:[ok&&v[0]!==co[0]?"Your equation is balanced. The simplest version is "+q.eq+".":"",one?oneTip:""].filter(Boolean).join(" ")};
+ }
+ if(q.t==="ions"){
+  var a=$("#ion0").value.trim(),b=$("#ion1").value.trim();
+  if(!a||!b){msg.textContent="Type a number in both boxes first.";return null;}
+  a=wholeNum(a);b=wholeNum(b);
+  if(isNaN(a)||isNaN(b)){msg.textContent="Use whole numbers, such as 1, 2 or 3.";return null;}
+  if(a*q.y===b*q.x&&a!==q.x){msg.textContent="The charges balance, but use the smallest whole numbers. Try again.";return null;}
+  return {ok:a===q.x&&b===q.y};
+ }
+ if(q.t==="estruct"){
+  var dg=$("#esin").value.trim();
+  if(!dg){msg.textContent="Type the numbers first, for example 2,8,1.";return null;}
+  return {ok:NarajosAssessment.shellsMatch(dg,q.a)};
+ }
+ if(q.t==="short"){
+  var n=q.marks.length;
+  if(!L.cur.step){
+   if(!$("#sa").value.trim()){msg.textContent="Write your answer first.";return null;}
+   msg.textContent="";$("#sa").readOnly=true;L.cur.step=1;$("#hint").hidden=true;
+   var ans=$("#sa").value,used={},kwa=q.marks.map(function(m2){return kwList(m2);});
+   var mh=q.marks.map(function(m2,i){var hit=0,need=Math.max(1,Math.ceil(kwa[i].length/2)),html=fmt(m2).replace(/(<[^>]+>)|([A-Za-z][A-Za-z\-’]*)/g,function(x,tag,w){if(tag)return tag;var u=kwUsed(w,ans);if(u){used[u]=1;hit++;return '<mark>'+w+'</mark>';}return w;});
+    return '<label class="opt"><input type="checkbox" name="mk" value="'+i+'"><span class="otext">'+html+(hit>=need?'<span class="kwnote">Related words found · compare the whole point</span>':'')+'</span></label>';});
+   var ul=Object.keys(used);
+   $("#ms").innerHTML='<h2 class="q2" tabindex="-1">Compare your answer with the model points</h2>'+(ul.length?'<p class="kwused">Related words found in your answer: '+ul.map(function(w){return '<mark>'+esc(w)+'</mark>';}).join(" ")+'</p>':'<p class="kwused">Compare your wording with each model point, including ideas expressed in different words.</p>')+
+    '<p class="hint">Tick the points you think your answer explains. Check the scientific relationship and its direction. A highlighted word is only a prompt for comparison.</p>'+mh.join("");
+   L.cur.compareDraft($("#ms"));
+   $("#act").textContent="Finish self-review";$("#ms h2").focus();return null;
+  }
+  var got=$$("input[name=mk]:checked",f).length;
+  return {ok:true,head:"Written response self-reviewed",note:"You ticked "+got+" of "+n+" model points. Your original answer and your revision are shown above."};
+ }
+ if(q.t==="sort"){
+  var miss=q.items.some(function(it,i){return !$("input[name=s"+i+"]:checked",f);});
+  if(miss){msg.textContent="Choose a group for every item first.";return null;}
+  var wr=0;q.items.forEach(function(it,i){var v=+$("input[name=s"+i+"]:checked",f).value,row=$(".srow[data-i='"+i+"']",f),mk=$(".gmark",row);
+   if(v===it[1]){row.classList.add("right");mk.className="gmark right";mk.textContent="✓";}else{wr++;row.classList.add("wrong");mk.className="gmark wrong";mk.textContent="✗ "+plain(q.cats[it[1]]);}});
+  $$("input",f).forEach(function(x){x.disabled=true;});msg.textContent="";
+  if(q.venn){var vf=$("#vennfig",f);if(vf)vf.outerHTML=vennFull(q);}
+  var oks=wr===0;
+  return {ok:oks,head:(oks?"✓ ":"✗ ")+(q.items.length-wr)+" of "+q.items.length+" correct",note:oks?"":"Compare each misplaced item with its group."};
+ }
+ if(q.t==="pick"){
+  var st=L.cur.step||0,sel=$(".tok.sel",f);
+  if(!sel){msg.textContent="Tap a word in the text first.";return null;}
+  var ans=q.asks[st][1],okp=sel.dataset.w===ans.toLowerCase();
+  (L.cur.res=L.cur.res||[]).push(okp);msg.textContent="";
+  $("#pkr").insertAdjacentHTML("beforeend",'<p class="'+(okp?'pkok':'pkno')+'">'+(okp?'✓ ':'✗ ')+fmt(q.asks[st][0])+' <strong>'+esc(ans)+'</strong></p>');
+  $$(".tok",f).forEach(function(b){b.classList.remove("sel");b.setAttribute("aria-pressed","false");});
+  if(st+1<q.asks.length){L.cur.step=st+1;if(okp)chime();$("#pkq").innerHTML="Part "+(st+2)+" of "+q.asks.length+": "+fmt(q.asks[st+1][0]);hintWait(HINT_FIRST);$("#hintbox").hidden=true;$("#pkq").focus({preventScroll:true});return null;}
+  var gotp=L.cur.res.filter(function(x){return x;}).length,okk=gotp===q.asks.length;
+  $("#pkq").hidden=true;$$(".tok",f).forEach(function(b){b.disabled=true;});
+  return {ok:okk,head:(okk?"✓ ":"✗ ")+gotp+" of "+q.asks.length+" correct",note:okk?"":"Compare the word for each part with the text."};
+ }
+ if(q.t==="tap"){
+  msg.textContent="";
+  if(q.mode==="spot"){var sp=$(".tgt.sel",f);if(!sp){msg.textContent=q.need||"Tap your answer on the diagram first.";return null;}
+   var v=+sp.dataset.k;$$(".tgt",f).forEach(function(b){var k=+b.dataset.k;if(k===q.a)b.classList.add("right");else if(k===v)b.classList.add("wrong");b.disabled=true;});
+   return {ok:v===q.a};}
+  var P=L.cur.place;if(P.some(function(x){return x<0;})){msg.textContent="Place a label on every numbered circle first.";return null;}
+  var wr2=0,res="";P.forEach(function(l,k){var b=$('.tgt[data-k="'+k+'"]',f),okk=l===k,lt=l<q.labels.length?q.labels[l]:q.extra[l-q.labels.length];if(!okk)wr2++;b.classList.add(okk?"right":"wrong");
+   res+='<li>'+(okk?'✓ '+fmt(q.labels[k]):'✗ You put '+fmt(lt)+'. It is '+fmt(q.labels[k])+'.')+'</li>';});
+  $$(".tgt,.chip",f).forEach(function(b){b.disabled=true;});var tr=$("#tapres");tr.innerHTML=res;tr.hidden=false;
+  var ok3=wr2===0;
+  return {ok:ok3,head:(ok3?"✓ ":"✗ ")+(q.labels.length-wr2)+" of "+q.labels.length+" correct",note:ok3?"":"Recheck the labels identified above."};
+ }
+ if(q.t==="build"){
+  var seq=L.cur.seq;if(!seq.length){msg.textContent="Tap the tiles to build your answer first.";return null;}
+  var all2=q.tiles.concat(q.extra||[]),ok4=sameEq(seq.map(function(i){return all2[i];}),q.tiles,q.chem);
+  $("#bline").classList.add(ok4?"right":"wrong");$$(".tile",f).forEach(function(b){b.disabled=true;});msg.textContent="";
+  return {ok:ok4};
+ }
+ if(q.t==="two"){
+  if(!L.cur.step){
+   var r1=legacyMarkOpts($("#p1"),"a",q.a);
+   if(r1===null){msg.textContent="Choose an answer first.";return null;}
+   msg.textContent="";L.cur.ok1=r1;L.cur.step=1;hintWait(HINT_FIRST);$("#hintbox").hidden=true;$("#p2").hidden=false;$("#p2 h2").focus();return null;
+  }
+  var r2=legacyMarkOpts($("#p2"),"b",q.a2);
+  if(r2===null){msg.textContent="Choose an answer for the second part first.";return null;}
+  var both=L.cur.ok1&&r2;
+  return {ok:both,head:both?"✓ Both parts correct":L.cur.ok1?(q.q2?"✗ First part right, second part wrong":"✗ Right answer, wrong reason"):r2?(q.q2?"✗ First part wrong, second part right":"✗ Wrong answer, right reason"):"✗ Not quite"};
+ }
+ return {ok:false};
+}
+
+function legacyCheck(){
+ if(!L||L.phase!=="q")return;
+ var q=L.cur.q,q0=L.cur.q0,f=$("#qf"),ok=false,given=true,whyNot="",head="",note="";
+ if(L.dk){given=true;ok=false;head="Explanation";}
+ else if(q.t==="mcq"){
+  var r=$("input[name=a]:checked",f);
+  if(!r)given=false;else{var v=+r.value;ok=v===q.a;
+   if(!ok&&q.fb&&q.fb[v])whyNot=q.fb[v];
+   $$(".opt",f).forEach(function(l){var i=+l.dataset.i,mk=$(".mark",l);
+    if(i===q.a){l.classList.add("right");mk.textContent=i===v?"✓ Your answer":"✓ Correct answer";}
+    else if(i===v){l.classList.add("wrong");mk.textContent="✗ Your answer";}});}
+ }else if(q.t==="multi"){
+  var sel=$$("input[name=a]:checked",f).map(function(x){return +x.value;});
+  if(!sel.length)given=false;
+  else if(sel.length!==q.n){$("#msg").textContent="Select exactly "+q.n+" answers.";return;}
+  else{var A=q.a;ok=sel.every(function(x){return A.indexOf(x)>-1;});
+   $$(".opt",f).forEach(function(l){var i=+l.dataset.i,pk=sel.indexOf(i)>-1,mk=$(".mark",l),inA=A.indexOf(i)>-1;
+    if(inA&&pk){l.classList.add("right");mk.textContent="✓ Correct";}
+    else if(inA){l.classList.add("missed");mk.textContent="Missed – this is correct";}
+    else if(pk){l.classList.add("wrong");mk.textContent="✗ Not correct";}});}
+ }else if(q.t==="num"){
+  var raw=$("#numin").value.trim();
+  if(!raw)given=false;else{var reading=NarajosAssessment.parse(raw,q.unit,q.q),n=reading.value,tol=q.tol!=null?q.tol:Math.max(1e-9,Math.abs(q.a)*0.005);
+   if(!Number.isFinite(n)){if(reading.incompatibleUnit)L.cur.quantityFeedback=true;$("#msg").textContent=reading.message;return;}
+   if(q.abs)n=Math.abs(n);
+   ok=NarajosAssessment.matches(n,q.a,q.tol,q.q,q.unit);}
+ }else if(q.t==="order"){
+  ok=L.cur.list.every(function(ii,p){return ii===p;});drawOrder(true);
+ }else if(q.t==="match"&&!q.tp){
+  var sels=$$("select",f);
+  if(sels.some(function(s){return !s.value;}))given=false;else{ok=true;
+   sels.forEach(function(s){var i=+s.dataset.i,row=s.parentNode,mk=$(".mark",row);
+    if(+s.value===i){row.classList.add("right");mk.textContent="✓ Correct";}
+    else{ok=false;row.classList.add("wrong");mk.textContent="✗ Correct answer: "+q.pairs[i][1];}});}
+ }else if(q.t==="cloze"){
+  var gs=$$("select.gap",f);
+  if(gs.some(function(s){return !s.value;}))given=false;else{ok=true;
+   gs.forEach(function(s){var g=+s.dataset.g,ans=L.cur.gaps[g],mk=$('.gmark[data-g="'+g+'"]',f);
+    var db=$('.dgap[data-g="'+g+'"]',f);if(db)db.classList.add(s.value===ans?"right":"wrong");
+    if(s.value===ans){s.classList.add("right");mk.className="gmark right";mk.textContent="✓";}
+    else{ok=false;s.classList.add("wrong");mk.className="gmark wrong";mk.textContent="✗ "+caseAt(ans,(L.cur.gstart||[])[g]);}});
+   if(q.six){var got=gs.filter(function(s){return s.classList.contains("right");}).length;ok=got===gs.length;head=got+" of "+gs.length+" gaps correct";note=ok?"Read the completed explanation.":"Review the corrected gaps above.";}}
+ }else{var ex=legacyCheckExtra(q,f);if(ex===null)return;ok=ex.ok;head=ex.head||"";note=ex.note||"";}
+ if(!given){$("#msg").textContent=q.t==="match"?"Choose a match for every item first.":q.t==="cloze"?"Choose a word for every gap first.":q.t==="num"?"Type an answer first.":q.t==="multi"?"Select "+q.n+" answers first.":"Choose an answer first.";return;}
+ $("#msg").textContent="";$("#hint").hidden=true;var dkb=$("#dk");if(dkb)dkb.hidden=true;var help=$("#question-help");if(help)help.hidden=true;
+ $$("input,select,textarea,.wchip,.dgap",f).forEach(function(x){x.disabled=true;});
+ if(L.dk){$$("button",f).forEach(function(b){if(b.id!=="act")b.disabled=true;});if(q.t==="mcq"||q.t==="multi"||q.t==="two"){var want=[].concat(q.a);$$("#p1 .opt, .opt",f).forEach(function(l){if(!l.closest("#p2")&&want.indexOf(+l.dataset.i)>-1){l.classList.add("right");var mk=$(".mark",l);if(mk)mk.textContent="✓ Correct answer";}});}if(q.t==="tap"&&q.mode==="spot"){var rt=$('.tgt[data-k="'+q.a+'"]',f);if(rt)rt.classList.add("right");}if(q.t==="match"&&q.tp){$$(".ptile",f).forEach(function(t){t.classList.remove("sel");t.classList.add("done");});pairLines(f);}}
+ var firstTime=!L.first.has(q0), written=q.t==="short", helped=Boolean(L.cur.hinted);
+ var outcome=L.dk?"revealed":written?"self-reviewed":!ok?"incorrect":
+   L.cur.quantityFeedback||(q.t==="match"&&q.tp&&L.cur.miss>0)||(!firstTime&&L.first.get(q0)!=="independent")?"corrected":helped?"supported":"independent";
+ var independent=outcome==="independent";
+ // A generated retry can use different numbers. A reveal or validation prompt is not a checked wrong answer.
+ var wrongBefore=(q0.t!=="gen"&&L.first.get(q0)==="incorrect")||(q.t==="match"&&q.tp&&L.cur.miss>0);
+ var animate=!L.rvMode&&(firstTime||(!L.corrections?.has(q0)&&L.first.get(q0)!=="independent"));
+ if(ok&&!written&&!L.dk){
+  head=KeystoneFeedback.markup(wrongBefore&&!L.rvMode?"corrected":"correct",{key:L.i,animate:animate});
+ }
+ NarajosAssessment.recordLessonAnswer(L,q0,outcome);
+ L.run=independent?(L.run||0)+1:0;
+ L.mtype=null;if(!ok&&!L.dk){var mtv=null;if(q.t==="mcq"&&q.mt){var rr=$("input[name=a]:checked",f);if(rr)mtv=q.mt[+rr.value];}
+  else if(q.t==="two"&&(q.mt2||q.mt)){var r2=$("input[name=b]:checked",f),r1=$("input[name=a]:checked",f);if(q.mt2&&r2&&+r2.value!==q.a2)mtv=q.mt2[+r2.value];if(!mtv&&q.mt&&r1&&+r1.value!==q.a)mtv=typeof q.mt==="string"?q.mt:q.mt[+r1.value];}
+  if(!mtv&&typeof q.mt==="string")mtv=q.mt;L.mtype=mtv||null;}
+
+ var requeue=!L.slop&&!ok&&!L.retried.has(q0);
+ if(requeue){L.retried.add(q0);L.queue.push(q0);}
+ var isQC=L.slop?!!q.qc:(L.qc===q0);
+ if(isQC){recordQuickCheck(independent);if(!L.slop)L.qc=null;}
+ helped=ok&&helped&&!written;
+ if(helped&&firstTime&&!L.slop)(L.helped=L.helped||new Set()).add(q0);
+ if((!ok||helped)&&!isQC){if(L.slop)L.qcNext=true;else if(!L.qc)scheduleQC(q0);}
+ if(L.slop){L.n++;if(independent)L.right++;var tl=$("#tally");if(tl&&!L.rvMode)tl.textContent="Score: "+L.right+" of "+L.n;L.lvMsg=L.rvMode?"":lvStep(independent,q0);}
+ L.phase="fb";
+ window.SiteVocabulary?.setAssessment(f,{completed:true});
+ if(!L.rvMode)(L.past=L.past||[]).push({q:q,q0:q0});
+ var fb=$("#fb");fb.className="fb "+(written||L.dk?"dk":ok?"good":"bad");
+ var explanation=q.why&&(!ok||!q.answerInWhy)?'<p>'+fmt(q.why)+'</p>':'';
+ fb.innerHTML='<h2 tabindex="-1">'+(head||"Not quite.")+'</h2>'+
+  (whyNot?'<p class="why-not"><strong>About your answer:</strong> '+fmt(whyNot)+'</p>':'')+
+  (ok||q.answerInWhy?'':L.dk?dkAnswer(q):answerHTML(q))+explanation+
+  (!ok&&L.mtype?'<p><span class="mtype">'+esc(L.mtype)+'</span></p>':'')+
+  (note?'<p>'+fmt(note)+'</p>':'')+
+  (ok||(isQC&&!L.dk)?'':reteachHTML(q0.t==="gen"?q:q0,Boolean(explanation)))+
+  (L.slop&&L.lvMsg?L.lvMsg:'')+(fastOK(ok)?fastHTML():'')+(backOK(ok)?backHTML():'')+
+  (requeue&&!L.dk?'<p class="small">This question will come back at the end of the lesson.</p>':'');
+ fb.hidden=false;
+ var old=$(".ltop .bar");if(old)old.outerHTML=bar(L.first.size,L.total,"Lesson progress");
+ if(L.slop&&!L.rvMode&&!$("#act").nextElementSibling.classList.contains("finpr"))$("#act").insertAdjacentHTML("afterend",'<button type="button" class="btn big finpr fin2">Finish practice</button>'),$(".fin2").onclick=finishSlop;
+ if(L.slop&&L.slop.mix){var ob=$(".ltop .bar");if(ob)ob.outerHTML=bar(L.n,L.mixN,"Practice progress");}
+ $("#act").textContent=L.slop?(L.slop.mix&&L.n>=L.mixN?"See results":L.mastered?"Keep going":"Next question"):
+  L.qc&&L.queue[L.i+1]===L.qc?"Try a quick check":L.i+1<L.queue.length?"Continue":"See results";
+ if(L.rvMode)$("#act").textContent=rvAtEnd()?"Back to where I was":"Next";
+ var fbt=$("#fast");if(fbt)fbt.onclick=fastFinish;var bbt=$("#back");if(bbt)bbt.onclick=backFinish;
+ $("h2",fb).focus({preventScroll:true});
+ var top=fb.getBoundingClientRect().top+window.scrollY-80;
+ var end=document.documentElement.scrollHeight-window.innerHeight;
+ window.scrollTo(0,Math.max(0,Math.min(top,end)));
+}
+
+
 function check(){
+ if(L&&L.cur&&!L.cur.supportStandard)return legacyCheck();
  if(!L||L.phase!=="q")return;
  var q=L.cur.q,q0=L.cur.q0,f=$("#qf"),ok=false,given=true,whyNot="",head="",note="";
  var enabledBefore=$$("input,select,textarea,button",f).filter(function(el){return !el.disabled;});
@@ -6369,6 +6665,9 @@ function check(){
   var retryNotes={mcq:"Reconsider your selected option against the question.",multi:"Review the selected statements and the number requested.",num:"Recheck the quantities, calculation and units.",order:"Recheck the positions marked above.",match:"Recheck the pairs marked above.",cloze:"Recheck the gaps marked above.",balance:"Count each element on both sides again.",ions:"Recheck the total positive and negative charges.",estruct:"Recheck the electron count and shell order.",build:"Recheck the tiles and their order.",tap:"Recheck your selection against the diagram."};
   note=retryNotes[q.t]||"Review your answer and the question before trying again.";
  }
+ if(!ok&&q.q==="Root hair cells grow underground. Why do they have no chloroplasts?"&&whyNot)note=whyNot;
+ if(!ok&&q.t==="tap"&&(q.fig==="osmoAnom"||q.fig==="springAnom"))note="That point lies on the line of best fit. Look for a point that does not follow the pattern.";
+ if(!ok&&q.t==="num"&&q.fig==="osmoAnom")note="No change in mass corresponds to 0% on the vertical axis. Find where the line crosses it and read the concentration on the horizontal axis.";
  $("#msg").textContent="";if(ok||L.dk){$("#hint").hidden=true;$("#help-answer").hidden=true;}else{$("#hint").disabled=false;$("#help-answer").disabled=false;}var dkb=$("#dk");if(dkb)dkb.hidden=true;
  $$("input,select,textarea,.wchip,.dgap",f).forEach(function(x){x.disabled=true;});
  if(L.dk){$$("button",f).forEach(function(b){if(b.id!=="act")b.disabled=true;});if(q.t==="mcq"||q.t==="multi"||q.t==="two"){var want=[].concat(q.a);$$("#p1 .opt, .opt",f).forEach(function(l){if(!l.closest("#p2")&&want.indexOf(+l.dataset.i)>-1){l.classList.add("right");var mk=$(".mark",l);if(mk)mk.textContent="✓ Correct answer";}});}if(q.t==="tap"&&q.mode==="spot"){var rt=$('.tgt[data-k="'+q.a+'"]',f);if(rt)rt.classList.add("right");}if(q.t==="match"&&q.tp){$$(".ptile",f).forEach(function(t){t.classList.remove("sel");t.classList.add("done");});pairLines(f);}}
@@ -6380,7 +6679,7 @@ function check(){
  var wrongBefore=L.first.get(q0)==="incorrect"||(q.t==="match"&&q.tp&&L.cur.miss>0);
  var animate=!L.rvMode&&(firstTime||(!L.corrections?.has(q0)&&L.first.get(q0)!=="independent"));
  if(ok&&!written&&!L.dk){
-  head=KeystoneFeedback.markup(wrongBefore&&!L.rvMode?"corrected":"correct",{key:L.i,animate:animate});
+  head=KeystoneFeedback.markup("correct",{key:L.i,animate:animate});
  }
  NarajosAssessment.recordLessonAnswer(L,q0,outcome);
  L.run=independent?(L.run||0)+1:0;
@@ -6530,11 +6829,11 @@ function finish(){
  NarajosAssessment.finishWrittenDrafts();
  L.over=true;
  var t=L.t,c=L.c,result=NarajosAssessment.lessonEvidence(L),pct=result.percent,ms=result.checked>0&&pct>=80;
- result.revealed=Math.max(result.revealed,L.answerReveals?.size||0);
+ result.revealed=new Set([...(L.answerReveals||[]),...Array.from(L.first).filter(function(entry){return entry[1]==="revealed";}).map(function(entry){return entry[0];})]).size;
  var leads=c.unlocks.map(function(id){return DATA[t].byId[id];}).filter(avail);
- var completion=KeystoneFeedback.markup("complete",{label:ms?"Lesson passed":"Lesson complete",animate:result.checked>0});
+ var completion=KeystoneFeedback.markup("complete",{label:ms?"Lesson passed":result.checked?"Lesson complete":"Lesson summary",animate:result.checked>0});
  var h='<h1>'+completion+'</h1>'+
-  (!result.checked?'<p class="endmsg">This lesson contained written self-review only.</p>':'')+
+  (!result.checked?'<p class="endmsg">No objective answers were checked.</p>':'')+
   resStats(result)+(NarajosAssessment.evidenceNote(result)?'<p class="small">'+NarajosAssessment.evidenceNote(result)+'</p>':'')+
   (ms||!result.checked?'':'<p class="small">A pass requires 80% of the objective answers correct without help on first submission.</p>');
  var nextC=null;
