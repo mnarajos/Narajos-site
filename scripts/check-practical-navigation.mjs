@@ -147,10 +147,11 @@ try {
       assert.equal(await evidence.innerText(),initial);
     }
     await page.goto(base+'/teaching/simulations/');
-    for(const [number,destination] of [[7,'/alevel/chromatography/'],[8,'#practical-8-simulation'],[9,'/alevel/respiration/'],[10,'#practical-10-simulation'],[11,'/alevel/glucose-calibration/'],[12,'#practical-12-simulation']]) {
+    for(const [number,heading,destination] of [[7,'Chromatography','/alevel/chromatography/'],[8,'Chloroplast extracts','#practical-8-simulation'],[9,'Respiration','/alevel/respiration/'],[10,'Animal responses','#practical-10-simulation'],[11,'Glucose calibration','/alevel/glucose-calibration/'],[12,'Fieldwork','#practical-12-simulation']]) {
       await page.goto(base+'/teaching/simulations/');
-      const link=page.getByRole('link',{name:new RegExp(`RP${number}\\b`)});
+      const link=page.locator('.simulation-list a.sim-card').filter({has:page.getByRole('heading',{name:heading,exact:true})});
       assert.equal(await link.count(),1);
+      assert.equal(await link.locator('.sim-meta').innerText(),`A-level Biology · AQA required practical ${number}`);
       await link.click();
       assert(page.url().endsWith(destination),`RP${number} simulation destination: ${page.url()}`);
       if(destination.startsWith('#')) await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
