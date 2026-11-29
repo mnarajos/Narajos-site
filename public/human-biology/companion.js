@@ -387,7 +387,7 @@ function topicPracticeScope(unit,id){
 }
 function buildLink(unit,id,origin){
  var scope=practiceScope(unit,id);
- var label=unit==="f170"&&id==="3.1.2"?"Explore type 1 diabetes and insulin replacement":"Build understanding";
+ var label=unit==="f170"&&id==="3.1.2"?"Explore type 1 diabetes and insulin replacement":unit==="f170"&&id==="3.3.1"?"Practise sperm production and maturation":"Build understanding";
  return scope?'<a data-hb-build href="#challenge/'+esc(unit)+'/'+esc(scope)+'?from='+esc(origin)+'">'+esc(label)+'</a>':"";
 }
 function questionReturn(origin){
@@ -764,7 +764,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
    '<div class="k-eyebrow">'+unitKind(unit)+'</div><h1>'+esc(topic)+'</h1>'+routes+
    teaching.render(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(unit==="f170"||unit==="f171"?"":recap)+related})+'</div>');
   teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
-  if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum")||(id==="3.1.2"&&explanationTarget==="diabetes"))){
+  if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum")||(id==="3.1.2"&&explanationTarget==="diabetes")||(id==="3.2.1"&&["reflex","myelin"].includes(explanationTarget))||(id==="3.3.1"&&["gamete-contributions","testis"].includes(explanationTarget))||(id==="3.3.2"&&explanationTarget==="reproductive-hormones"))){
    var target=document.querySelector('[data-hb-explanation="'+explanationTarget+'"]');
    if(target)target.focus();
   }
@@ -802,6 +802,15 @@ function linkFor(q){
 }
 function reteachFor(q,answer){
  var route=linkFor(q);
+ var area3Point=q.point||(q.family?"p-"+q.family:"");
+ if(area3Point==="p-endo-reflex-arc")return {route:"catchup/f170/3.2.1",href:"catchup/f170/3.2.1?explain=reflex",label:"Reteach"};
+ if(q.id==="endo-ms-myelin"||q.family==="endo-ms-myelin")return {route:"catchup/f170/3.2.1",href:"catchup/f170/3.2.1?explain=myelin",label:"Reteach"};
+ if(area3Point==="p-endo-brain")return {route:"catchup/f170/3.2.2",href:"catchup/f170/3.2.2",label:"Reteach"};
+ if(q.id==="cell-testis-photo-evidence")return {route:"catchup/f170/3.3.1",href:"catchup/f170/3.3.1?explain=testis",label:"Reteach"};
+ if(q.id==="f170-gamete-contributions")return {route:"catchup/f170/3.3.1",href:"catchup/f170/3.3.1?explain=gamete-contributions",label:"Reteach"};
+ if(area3Point==="p-endo-gametes")return {route:"catchup/f170/3.3.1/1",href:"catchup/f170/3.3.1/1",label:"Reteach"};
+ if(area3Point==="p-endo-repro-hormones")return {route:"catchup/f170/3.3.2",href:"catchup/f170/3.3.2?explain=reproductive-hormones",label:"Reteach"};
+ if(area3Point==="p-endo-menopause")return {route:"catchup/f170/3.3.3",href:"catchup/f170/3.3.3",label:"Reteach"};
  // The focused sequences use the explanation that teaches the question's idea.
  if(q.point==="p-endo-insulin-loop"||q.family==="endo-insulin-loop")return {route:"catchup/f170/3.1.1",href:"catchup/f170/3.1.1?review="+(q.stage==="foundation"?1:q.stage==="diagnostic"?3:4),label:"Reteach"};
  if(q.point==="p-endo-type1"||q.family==="endo-type1")return {route:"catchup/f170/3.1.2",href:"catchup/f170/3.1.2?explain=diabetes",label:"Reteach"};
@@ -916,7 +925,7 @@ function resumeActivities(){
 }
 window.KeystoneHumanCatchup={route:function(hash,render){
  if(hash==="catchup")return showHome(render);
- var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation|septum|diabetes))?$/.exec(hash);
+ var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation|septum|diabetes|reflex|myelin|gamete-contributions|reproductive-hormones|testis))?$/.exec(hash);
  if(!m)return showHome(render);
  if(!m[2])return showUnit(m[1],render);
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;

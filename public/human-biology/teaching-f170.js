@@ -425,11 +425,14 @@ window.KeystoneHumanLessons = {
         "Describe the time pattern directly. Additional evidence is necessary to identify its mechanism.")
     },
     "f170/3.2.1": {
+      explanationTargets: ["reflex", "myelin"],
+      further: [["challenge/f170/endo-ms-myelin", "Practise effects of myelin loss"]],
       goal: "Follow a reflex pathway and predict which parts still work if one link is interrupted.",
       activate: ["What is an effector?", "A muscle or gland that produces a response to a signal."],
       explain: [
         "Electrical signals travel along neurones. At a chemical synapse, a neurotransmitter carries information across the gap. A relay neurone in the spinal cord can connect sensory input to a motor response.",
-        "Myelin insulates sections of an axon. Current spreads quickly under myelin and action potentials are regenerated at nodes of Ranvier, the small gaps in the sheath. This faster node-to-node propagation is saltatory conduction. In multiple sclerosis, damage to myelin in the CNS can slow or interrupt conduction along affected axons."
+        "Myelin insulates sections of an axon. Current spreads quickly under myelin and action potentials are regenerated at nodes of Ranvier, the small gaps in the sheath. This faster node-to-node propagation is saltatory conduction. In multiple sclerosis, damage to myelin in the CNS can slow or interrupt conduction along affected axons.",
+        "A hot surface activates receptors in the skin. The sensory neurone carries impulses towards the CNS. Neurotransmitter passes the signal across synapses in the spinal pathway. A motor neurone carries impulses to a muscle. Contraction causes withdrawal of the limb."
       ],
       explanationDiagram: {src:"/human-biology/myelinated-axon.svg",width:280,height:270,compact:true,
         alt:"A schematic axon has three myelin-covered sections separated by nodes of Ranvier. An arrow shows current spreading along the axon, and the nodes are marked as places where action potentials regenerate.",
@@ -449,13 +452,16 @@ window.KeystoneHumanLessons = {
         "The interruption is upstream of the spinal relay and motor neurone. The effector may still respond to other signals, but this input cannot trigger the reflex.", ["Trace the affected pathway in order before deciding what the muscle can do."])
     },
     "f170/3.3.1": {
+      explanationTargets: ["gamete-contributions", "testis"],
       revision: 1,
       goal: "Use visible features to distinguish uterine lining, ovarian follicle and testicular tissue in micrographs.",
       activate: ["How does a tissue section differ from an anatomy diagram?", "A section is a thin slice. A tube may look round or elongated depending on the cut, and a field of view may show only part of the tissue."],
       explain: [
         "The endometrium is the uterine lining, with glands. Ovarian follicles enclose developing oocytes. Seminiferous tubules in testes have layers of developing germ cells around a lumen.",
-        "Use the positions and sizes of cells and spaces as evidence. The colour depends on the stain and is less useful for identification."
+        "Use the positions and sizes of cells and spaces as evidence. The colour depends on the stain and is less useful for identification.",
+        "In this testis field, several layers of developing germ cells lining the pale lumen indicate a seminiferous tubule."
       ],
+      explainPhotos: [[], [], [{...testicular, caption: "Follow the layers of developing germ cells towards the pale lumen of this seminiferous tubule.", changes: "Resized and converted to WebP"}]],
       compare: {caption: "Two gametes and their contributions", head: ["Gamete", "Feature and function"], rows: [
         ["Sperm cell", "A flagellum propels the cell. Mitochondria in the midpiece supply some of the ATP for movement. The head carries a haploid nucleus and an acrosome whose contents help the sperm penetrate the coverings around the oocyte."],
         ["Oocyte (egg cell)", "The large cytoplasm provides organelles, stored RNA and nutrients for early development. Following sperm entry, cortical granules release material that changes the surrounding coat and helps prevent entry by another sperm."]
@@ -482,11 +488,12 @@ window.KeystoneHumanLessons = {
         "Identify what sits around the space. Repeated profiles with layers of germ cells support seminiferous tubules.")
     },
     "f170/3.3.2": {
+      explanationTargets: ["reproductive-hormones"],
       goal: "Connect reproductive hormones to the processes they regulate.",
       activate: ["Where do FSH and LH come from?", "Both are released by the anterior pituitary and carried in the blood to their target tissues."],
       explain: [
         "FSH supports ovarian follicle development. A surge of LH triggers ovulation. After ovulation the corpus luteum produces progesterone, which helps maintain the uterine lining.",
-        "In testes, FSH acts through Sertoli cells to support sperm production. LH stimulates Leydig cells to produce testosterone, which also supports sperm production. Follow the fuller ovarian sequence in the F175 model."
+        "In testes, FSH acts through Sertoli cells to support sperm production. LH stimulates Leydig cells to produce testosterone, which also supports sperm production and male-typical secondary sexual characteristics. Follow the fuller ovarian sequence in the F175 model."
       ],
       prior: ["f175/a1", "Explore ovulation and fertilisation in the F175 model"],
       nodes: ["Follicle development", "Ovulation", "After ovulation"],

@@ -114,7 +114,15 @@
 
   function explanationParagraphs(lesson) {
     return (lesson.explain || []).map((line, index) =>
-      (index === 0 && lesson.explanationTargets?.includes("septum")
+      (index === 2 && lesson.explanationTargets?.includes("testis")
+        ? '<p data-hb-explanation="testis" tabindex="-1">' + escape(line) + '</p>'
+        : index === 2 && lesson.explanationTargets?.includes("reflex")
+        ? '<p data-hb-explanation="reflex" tabindex="-1">' + escape(line) + '</p>'
+        : index === 1 && lesson.explanationTargets?.includes("myelin")
+        ? '<p data-hb-explanation="myelin" tabindex="-1">' + escape(line) + '</p>'
+        : index === 0 && lesson.explanationTargets?.includes("reproductive-hormones")
+        ? '<p data-hb-explanation="reproductive-hormones" tabindex="-1">' + escape(line) + '</p>'
+        : index === 0 && lesson.explanationTargets?.includes("septum")
         ? '<p data-hb-explanation="septum" tabindex="-1">' + escape(line) + '</p>'
         : index === 1 && lesson.explanationTargets?.includes("diabetes")
         ? '<p data-hb-explanation="diabetes" tabindex="-1">' + escape(line) + '</p>'
@@ -203,7 +211,7 @@
       ? '<details class="hb-prerequisite"><summary>' + escape(lesson.activate[0]) + '</summary><p>' +
         escape(lesson.activate[1]) + '</p>' + prior + '</details>' : prior;
     const explanation = (context.booklet ? '<section class="paper panel hb-teach-explain"><h2>Understand the idea</h2>' : '<details class="paper panel hb-teach-explain" open><summary><h2>Understand the idea</h2></summary>') +
-      explanationParagraphs(lesson) + figure(lesson.explanationPhoto) + figure(lesson.explanationPhoto2) + teachingDiagram(lesson.explanationDiagram) + (lesson.explanationDiagrams || []).map(teachingDiagram).join("") + (lesson.teachingDiagramModelOnly ? "" : teachingDiagram(lesson.teachingDiagram)) + targeted(comparison, "comparison") +
+      explanationParagraphs(lesson) + figure(lesson.explanationPhoto) + figure(lesson.explanationPhoto2) + teachingDiagram(lesson.explanationDiagram) + (lesson.explanationDiagrams || []).map(teachingDiagram).join("") + (lesson.teachingDiagramModelOnly ? "" : teachingDiagram(lesson.teachingDiagram)) + targeted(targeted(comparison, "gamete-contributions"), "comparison") +
       targeted(afterComparison, "fractionation") +
       context.inline +
       (lesson.revision && !context.booklet ? '<div class="actions hb-start">' + openStageButton("model", "See worked example", "primary") + '</div>' : '') +
