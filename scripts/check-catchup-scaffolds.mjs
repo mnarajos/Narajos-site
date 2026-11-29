@@ -89,7 +89,7 @@ export async function checkCatchupScaffolds(browser, base) {
           assert((await image.getAttribute("alt"))?.trim(), `${url} is missing a diagram description`);
         }
         await narrow(dialog, url);
-        assert(!(await dialog.getByRole("button", {name: "Catch-up notes", exact: true}).count()));
+        assert(!(await dialog.getByRole("button", {name: "Lesson notes", exact: true}).count()));
         await page.keyboard.press("Escape");
         await dialog.waitFor({state: "hidden"});
         assert(await journey.getByRole("button", {name: "Resume check"}).evaluate(button => document.activeElement === button));
@@ -342,7 +342,7 @@ export async function checkCatchupScaffolds(browser, base) {
         const key = `narajos.catchup.v1.${year}.${id}`;
         await page.evaluate(key => localStorage.setItem(key, JSON.stringify({step: 1, outcomes: {0: "supported"}})), key);
         await page.goto(base + route);
-        await journey.getByRole("button", {name: "Catch-up notes", exact: true}).click();
+        await journey.getByRole("button", {name: "Lesson notes", exact: true}).click();
         const notes = page.locator("#catchup-evidence");
         assert(await notes.isVisible());
         assert.equal(await notes.locator(".school-worked-example").count(), 0, `${id}: KS3 notes must not copy a worked example without its figure`);

@@ -116,7 +116,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     }
   }
   const title = document.createElement("h2");
-  title.textContent = "Catch-up notes";
+  title.textContent = "Lesson notes";
   const notice = document.createElement("p");
   notice.textContent = lesson.notice;
   const idea = document.createElement("p");
