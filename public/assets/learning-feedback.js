@@ -1,7 +1,10 @@
 (function (root) {
   "use strict";
 
-  const praise = ["Correct!", "Well done!", "Nicely done!", "That’s right!"];
+  const praise = [
+    "Correct!", "Well done!", "Nicely done!", "That’s right!",
+    "Spot on!", "Nailed it!", "Lovely stuff!", "That’s the one!"
+  ];
   const labels = {
     corrected: "You corrected your mistake!",
     complete: "Activity complete"

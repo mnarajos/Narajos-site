@@ -62,6 +62,10 @@ Other controls should name their scope and consequence:
 
 Feedback explains relevant science and what to do next, with an opportunity to revise, retry or apply the idea again. Offer a link to targeted teaching where useful. An individual answer can suggest a possible misunderstanding but does not establish a misconception; use cautious language. Preserve the response when opening support or revisiting teaching. Make clear whether the site checked the response or the student compared it with a model or criteria.
 
+For a checked correct answer, reuse the [shared learning-feedback component](../public/assets/learning-feedback.js) for varied, warm praise such as “Spot on!”, “Nailed it!”, “Lovely stuff!”, “That’s the one!” or “Nicely done!”, followed by the question-specific scientific explanation. Use the same encouraging tone after support or a retry; retain support and attempt history internally without qualifications such as “Correct with support” or “Correct after another try”. Opening Help, viewing an answer or reviewing prose does not itself mean that a response was checked and correct. Avoid sarcasm at the learner's expense, backhanded praise and claims of mastery from one answer.
+
+Any accompanying star, fire, sparkle or rainbow is decorative, not a grade, streak or support badge. Keep any animation brief, local, non-blocking and limited to the new success; respect reduced motion and make the outcome understandable in text. Restore feedback without replaying the celebration when returning to a saved answer or navigating Back.
+
 When a hinge check or a pattern of responses suggests support may help, offer optional targeted Reteach with a return to the same task and response; do not block other routes. A teacher can interpret a hinge question using wider classroom evidence and professional judgement. Prepared software feedback has less context and must not infer a misconception from one response.
 
 Where a question needs contextual glossary support, Hint reveals links on relevant words rather than adding a separate word-help control. Make the links and definitions keyboard-accessible and usable without blocking the question. Definitions must not reveal the task's answer ahead of the Hint-to-Help sequence, and opening them must not imply a checked answer or completed task. Explain an idea in accessible language alongside its specialist term and reuse existing vocabulary support where suitable. Glossary access for other purposes may use a different appropriate pattern.
@@ -152,6 +156,7 @@ Two existing resources are **design checks**, not verified implementations of th
 | Purpose and support are distinct | Available routes are directly accessible; support is optional | A learner can open an available Challenge task directly and open Hint or targeted teaching immediately. Answer-explaining Help becomes available 10 seconds after Hint opens, with no visible countdown; Reteach is offered after Help. |
 | Retrieval supports revision | Answer is initially concealed; reveal is controlled | Revise allows an attempt before reveal, and Help can be opened after its timing without a forced incorrect attempt. |
 | Feedback enables action | Specific feedback, retry and targeted teaching are offered where useful | An incorrect checked response gets an actionable science-based next step and can be revised. |
+| Encouragement is consistent and truthful | Correct checked answers use shared praise and task-specific science without support qualifiers | Correct answers after a retry or Help get encouraging feedback; Help and prose self-review alone do not claim a correct checked answer. Returning to feedback does not replay its animation. |
 | Checking is honest | Checked responses and self-review use different controls | An open written answer is compared with criteria or a model without a claim of automatic marking. |
 | Context survives navigation | Task links retain context and responses | Opening targeted teaching and returning restores the same task, response and relevant route/context; storage failure is communicated. |
 | Status is truthful | Only useful, accurate event labels are shown | Viewing a model or hint alone is not reported as mastery or a correct answer. |
@@ -162,7 +167,7 @@ Two existing resources are **design checks**, not verified implementations of th
 
 - Is the purpose clear and is the thinking, application and progression appropriate for the course and task?
 - Are routes, level of support and classroom/independent use distinct? Are links only offered for available content?
-- Are control labels, checking, self-review, feedback and completion claims accurate? Can a student return from teaching with their response?
+- Are control labels, checking, self-review, feedback and completion claims accurate? Is correct-answer praise encouraging without support qualifiers or replayed animation? Can a student return from teaching with their response?
 - Are diagrams scientifically precise, useful, readable and accessible? Are questions and models reviewed for the intended course and exam board?
 - Are direct links, existing local progress and the no-account, no-personal-data approach preserved?
 - Have desktop, mobile, keyboard and relevant assistive technology been checked alongside the applicable course plan and existing conventions?

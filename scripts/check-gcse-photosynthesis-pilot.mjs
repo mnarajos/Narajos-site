@@ -11,6 +11,24 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
   const task = page.locator(".school-check");
   const stored = () => page.evaluate(key => JSON.parse(localStorage.getItem(key) || "{}"), key);
   const open = n => page.goto(url + (n ? `&task=${n}` : ""));
+  // Compare against the shared component itself, rather than duplicating its
+  // phrase list in this pilot's tests.
+  const checkedPraise = async (target, taskNumber, animate) => {
+    const praise = target.locator('[data-learning-feedback="correct"]');
+    assert.equal(await praise.count(), 1, "A checked correct answer gets shared feedback");
+    const expected = await target.page().evaluate(key => {
+      const template = document.createElement("template");
+      template.innerHTML = window.KeystoneFeedback.markup("correct", { key });
+      return template.content.textContent.trim();
+    }, `photosynthesis-limits:${taskNumber}`);
+    assert.equal((await praise.innerText()).trim(), expected, "Use the shared praise selection");
+    assert.equal(await praise.getAttribute("data-feedback-animate"), animate ? "" : null,
+      animate ? "A new checked success can animate once" : "Restored feedback must not replay");
+    assert.equal(await praise.locator("svg").getAttribute("aria-hidden"), "true", "The motif is decorative");
+    assert.doesNotMatch(await target.locator(".school-check-feedback").innerText(),
+      /correct (?:with support|after help|after another try)/i, "Support history is not displayed as a qualification");
+    return expected;
+  };
   try {
     await page.clock.install();
     await open(1);
@@ -52,24 +70,43 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     await help.waitFor({ state: "visible" });
     await help.press("Enter");
     assert.match(await task.innerText(), /oxygen/i, "Help supplies the prepared explanation");
+    assert.equal(await result.locator('[data-learning-feedback="correct"]').count(), 0, "Opening Help cannot claim a checked success");
     const afterHelp = await stored();
     assert.notEqual(afterHelp.b4Pilot?.tasks?.["1"]?.outcome, "independent", "Help is not independently correct");
+    await task.getByRole("radio", { name: "Oxygen", exact: true }).check();
+    await task.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    const supportedPraise = await checkedPraise(task, 1, true);
+    assert.match(await result.innerText(), /oxygen is a product of photosynthesis/i, "A checked success explains the science");
+    assert.equal((await stored()).b4Pilot.tasks["1"].outcome, "after-help", "Support history remains internal");
+    await page.reload();
+    await task.getByRole("heading", { name: "Which gas does photosynthesis produce?" }).waitFor();
+    assert.equal(await checkedPraise(task, 1, false), supportedPraise, "Reload restores the same praise without replay");
     await task.getByRole("button", { name: "Continue", exact: true }).press("Enter");
     await task.getByRole("heading", { name: "What does the rate do from medium to high light?" }).waitFor();
     assert.notEqual((await stored()).b4Pilot?.tasks?.["1"]?.outcome, "independent");
     const plateau = task.getByRole("radio", { name: "It stays at 5 cm³ per minute.", exact: true });
     await plateau.check();
     await task.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    assert.match(await result.innerText(), /correct/i);
+    const plateauPraise = await checkedPraise(task, 2, true);
+    assert.match(await result.innerText(), /positive measured rate stays the same/i, "Feedback explains the plateau");
+    assert.equal(await result.locator('[data-learning-feedback="correct"] svg').evaluate(icon => icon.getAnimations({ subtree: true }).length), 0,
+      "Reduced motion suppresses the success animation");
     await task.getByRole("button", { name: "Continue", exact: true }).press("Enter");
     await task.getByRole("heading", { name: "Which result would support carbon dioxide being limiting?" }).waitFor();
     await page.locator(".school-current-stage").getByRole("button", { name: "Back", exact: true }).press("Enter");
     await task.getByRole("heading", { name: "What does the rate do from medium to high light?" }).waitFor();
     assert(await plateau.isChecked(), "Back restores the checked response");
-    assert.match(await result.innerText(), /correct/i, "Back restores checked feedback");
+    assert.equal(await checkedPraise(task, 2, false), plateauPraise, "Back restores checked feedback without replay");
     await task.getByRole("button", { name: "Try again", exact: true }).press("Enter");
     assert(await plateau.isChecked(), "Try again keeps the response for editing");
     assert.equal((await result.innerText()).trim(), "");
+    await task.getByRole("radio", { name: "It drops to zero.", exact: true }).check();
+    await task.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    assert.equal(await result.locator('[data-learning-feedback="correct"]').count(), 0, "An incorrect retry is not a success");
+    await plateau.check();
+    await task.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    assert.equal(await checkedPraise(task, 2, true), plateauPraise, "Retry uses the same shared praise for this task");
+    assert.equal((await stored()).b4Pilot.tasks["2"].outcome, "corrected", "Retry history stays internal");
     await open(3);
     await task.getByRole("heading", { name: "Which result would support carbon dioxide being limiting?" }).waitFor();
     await task.getByRole("button", { name: "Hint", exact: true }).press("Enter");
@@ -102,6 +139,25 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert.deepEqual((await legacy.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).notes.previous, ["Keep this note"]);
   } finally { await legacy.close(); }
 
+  // Existing pilot snapshots may contain the former support-qualified text.
+  // They must restore a truthful checked success without replay or badges.
+  const qualifiedLegacy = await browser.newPage();
+  try {
+    await qualifiedLegacy.addInitScript(key => localStorage.setItem(key, JSON.stringify({
+      step: 0, b4Pilot: { version: 1, active: 1, tasks: { 1: {
+        selected: "Oxygen", correct: true, helped: true, hintOpened: true, helpViewed: true,
+        outcome: "after-help", feedback: "Correct after Help. Oxygen is a product of photosynthesis; carbon dioxide and water are reactants."
+      } } }
+    })), key);
+    await qualifiedLegacy.goto(url);
+    const oldTask = qualifiedLegacy.locator(".school-check");
+    await oldTask.getByRole("heading", { name: "Which gas does photosynthesis produce?" }).waitFor();
+    await checkedPraise(oldTask, 1, false);
+    assert.match(await oldTask.locator(".school-check-feedback").innerText(), /oxygen is a product of photosynthesis/i);
+    assert.equal((await qualifiedLegacy.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).b4Pilot.tasks["1"].outcome, "after-help",
+      "Earlier support history remains stored");
+  } finally { await qualifiedLegacy.close(); }
+
   const completedLegacy = await browser.newPage();
   try {
     await completedLegacy.addInitScript(key => localStorage.setItem(key, JSON.stringify({
@@ -115,6 +171,19 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert.equal(saved.done, true);
     assert.deepEqual(saved.outcomes, ["independent", "supported", "independent", "explained"]);
     assert.deepEqual(saved.notes.previous, ["Keep completed work"]);
+    for (const question of ["Which gas does photosynthesis produce?", "What does the rate do from medium to high light?"]) {
+      const chooser = completedLegacy.locator(".school-b4-task-chooser");
+      await chooser.locator("summary").press("Enter");
+      await chooser.getByRole("link", { name: question, exact: true }).press("Enter");
+      const oldTask = completedLegacy.locator(".school-current-stage");
+      await oldTask.getByRole("heading", { name: question }).waitFor();
+      assert.equal(await oldTask.locator(".school-b4-earlier-status").innerText(), "Earlier activity: answer checked and correct.",
+        "Earlier independent and supported outcomes share neutral wording");
+      assert.equal(await oldTask.locator('[data-learning-feedback="correct"]').count(), 0,
+        "A legacy completion status must not invent a restored checked response");
+    }
+    assert.deepEqual((await completedLegacy.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).outcomes,
+      ["independent", "supported", "independent", "explained"], "Legacy support history remains stored");
   } finally { await completedLegacy.close(); }
 
   const catalogue = await browser.newPage();
@@ -151,6 +220,21 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     await catalogue.locator(".school-check").getByRole("heading", { name: "Which result would support carbon dioxide being limiting?" }).waitFor();
   } finally { await catalogue.close(); }
 
+  // An immediate Hint is available without attaching a visible support grade.
+  const hintOnly = await browser.newPage();
+  try {
+    await hintOnly.goto(url + "&task=3");
+    const scoped = hintOnly.locator(".school-check");
+    await scoped.getByRole("heading", { name: "Which result would support carbon dioxide being limiting?" }).waitFor();
+    await scoped.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    assert.equal(await scoped.locator('[data-learning-feedback="correct"]').count(), 0, "A Hint alone does not check an answer");
+    await scoped.getByRole("radio", { name: "More oxygen collected per minute after adding carbon dioxide.", exact: true }).check();
+    await scoped.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    await checkedPraise(scoped, 3, true);
+    assert.match(await scoped.locator(".school-check-feedback").innerText(), /higher collection rate/i);
+    assert.equal((await hintOnly.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).b4Pilot.tasks["3"].outcome, "supported");
+  } finally { await hintOnly.close(); }
+
   const directFinal = await browser.newPage();
   try {
     await directFinal.clock.install();
@@ -160,6 +244,8 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     await scoped.getByRole("button", { name: "Hint", exact: true }).press("Enter");
     await directFinal.clock.fastForward(10000);
     await scoped.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+    assert.equal(await scoped.locator('[data-learning-feedback="correct"]').count(), 0, "Viewing Help without checking is not correct feedback");
+    assert.notEqual(await scoped.locator(".school-check-feedback").getAttribute("data-verdict"), "correct");
     assert.notEqual((await directFinal.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).done, true, "Help is not completion");
     await directFinal.goto(base + "/science-catch-up/?year=10");
     const resume = directFinal.locator(".school-continue");

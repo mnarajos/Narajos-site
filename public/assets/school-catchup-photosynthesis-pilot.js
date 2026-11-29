@@ -200,8 +200,8 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
     if (q.guide) stage.append(el("p", q.guide, "school-guided-prompt"));
     const legacyOutcome = active <= steps.length ? original.outcomes?.[active - 1] : original.followUp;
     const legacyStatus = {
-      independent: "Earlier activity: correct without recorded support.",
-      supported: "Earlier activity: correct with support.",
+      independent: "Earlier activity: answer checked and correct.",
+      supported: "Earlier activity: answer checked and correct.",
       explained: "Earlier activity: explanation viewed."
     }[legacyOutcome];
     if (legacyStatus) stage.append(el("p", legacyStatus, "school-b4-earlier-status"));
@@ -240,9 +240,23 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
       label.append(input, document.createTextNode(option.label));
       choices.append(label);
     }
-    const feedback = el("p", state.feedback || "", "school-check-feedback");
+    const feedback = el("p", "", "school-check-feedback");
     feedback.setAttribute("role", "status");
-    if (state.feedback) feedback.dataset.verdict = state.correct ? "correct" : "incorrect";
+    function drawFeedback(animate = false) {
+      feedback.replaceChildren();
+      if (state.correct) {
+        feedback.dataset.verdict = "correct";
+        // Rebuild correct feedback from the checked state, not the old saved
+        // wording. This also keeps previously saved support labels out of view.
+        feedback.innerHTML = window.KeystoneFeedback?.markup("correct", {key: id + ":" + active, animate}) ?? "Nicely done!";
+        feedback.append(document.createTextNode(" " + q.reasoning));
+      } else {
+        if (state.feedback) feedback.dataset.verdict = "incorrect";
+        else delete feedback.dataset.verdict;
+        feedback.textContent = state.feedback || "";
+      }
+    }
+    drawFeedback();
     const controls = el("div", "", "school-journey-actions");
     const check = el("button", "Check", "school-primary");
     check.type = "submit";
@@ -381,7 +395,7 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
       state.correct = state.selected === q.answer;
       if (state.correct) {
         state.outcome = state.helpViewed ? "after-help" : state.wrong ? "corrected" : state.helped || state.teachingViewed ? "supported" : "independent";
-        state.feedback = (state.helpViewed ? "Correct after Help. " : state.wrong ? "Correct after another try. " : state.helped || state.teachingViewed ? "Correct with support. " : "Correct. ") + q.reasoning;
+        state.feedback = q.reasoning;
         choices.disabled = true;
         check.hidden = true;
         hint.hidden = true;
@@ -395,8 +409,7 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
         state.feedback = "Not quite. " + (option?.feedback || "Look again at the information in the question and try again.");
         summary.textContent = "Reteach";
       }
-      feedback.dataset.verdict = state.correct ? "correct" : "incorrect";
-      feedback.textContent = state.feedback;
+      drawFeedback(state.correct);
       persist(); setVocabulary();
     });
     drawHint(); setVocabulary(); updateHelp();
