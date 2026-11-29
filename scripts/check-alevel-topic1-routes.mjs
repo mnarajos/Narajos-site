@@ -125,11 +125,10 @@ try {
     if (returnMethod === 'link') await p.getByRole('link',{name:'Return to your question',exact:true}).click();
     else await p.goBack();
     await p.locator('#qf').waitFor();
-    await p.clock.fastForward(300);
     await p.locator('#qhelp summary').click();
     if (elapsed < 10000) {
       assert(await p.locator('#hint').isDisabled(),`${returnMethod}: Hint stays locked before its deadline`);
-      await p.clock.fastForward(5000);
+      await p.clock.fastForward(5300);
     }
     assert(await p.locator('#hint').isEnabled(),`${returnMethod}: Hint unlocks after elapsed teaching time`);
     if (returnMethod === 'link') {
