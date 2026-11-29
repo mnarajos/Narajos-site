@@ -175,7 +175,7 @@ requireTrue(about.includes('id="feedback"') && about.includes('href="mailto:supp
 for(const href of ["https://my.chartered.college/impact_article/feedback-is-not-a-gift/","https://www.sagepub.com/shop/buy-a-book/teaching-hacks-fixing-everyday-classroom-issues-with-metacognition-1-285877"]){
  requireTrue(about.includes('href="'+href+'"'),"About publication link missing: "+href);
 }
-requireTrue(sharedNav.indexOf('id="nav-qualifications"') < sharedNav.indexOf('id="nav-simulations"'),"Simulations must follow qualifications in shared navigation");
+requireTrue(sharedNav.indexOf('id="nav-courses"') < sharedNav.indexOf('Models and simulations') && sharedNav.indexOf('Models and simulations') < sharedNav.indexOf('id="nav-years"'),"Courses and simulations must precede year links in shared navigation");
 requireTrue(sharedNav.includes('["/about/","About"]') && sharedNav.includes('["/about/#feedback","Feedback & Suggestions"]'),"Shared footer links missing");
 for(const p of ["gcse/index.html","alevel/index.html","human-biology/index.html","teacher/index.html","alevel/respiration/index.html"]){
  const html=read(p);
@@ -195,8 +195,11 @@ const support=read("support/index.html");
 requireTrue(home.includes('<a href="/support/">Support this website</a>'),"Footer support link missing");
 requireTrue(support.includes("I am aged 18 or over")&&support.includes("current students"),"Support declaration is incomplete");
 requireTrue(!support.includes('href="https://ko-fi.com/narajos"'),"Ko-fi link must only be enabled after both declarations");
-requireTrue(home.includes("GCSE Combined Science (AQA)"),"Homepage must name AQA after GCSE Combined Science");
-requireTrue((home.match(/class="home-icon"/g)||[]).length===3,"Homepage must give each resource type a distinctive icon");
+for(const [route,label] of [["/ks3/","KS3 Science"],["/gcse/","GCSE Science"],["/alevel/","A-level Biology"],["/human-biology/","Human Biology"]]){
+ requireTrue(home.includes(`href="${route}"`)&&home.includes(label),`Homepage course entrance missing: ${label}`);
+}
+requireTrue(home.includes("AQA Combined Science"),"Homepage must identify the GCSE qualification");
+requireTrue((home.match(/class="home-icon"/g)||[]).length===2,"Homepage tools must have distinctive icons");
 const simulated=read("teaching/simulations/index.html");
 requireTrue((simulated.match(/class="app-card sim-card sim-card--/g)||[]).length===11,"Simulation catalogue should have eleven fully clickable cards");
 requireTrue(existsSync(path.join(root,"assets/site-nav.js")),"Site nav script missing");

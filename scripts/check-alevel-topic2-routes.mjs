@@ -1,0 +1,155 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','traps2','ctx2','osmchain'];
+const {server,base} = await servePublic();
+const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
+const app = base+'/alevel/';
+try {
+  const page = await browser.newPage();
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(app+'#topic-a2');
+  const rendered = await page.locator('.concept-links a[href^="#catchup-a2-"]').evaluateAll(links => links.filter(a => a.textContent.trim().startsWith('Learn')).map(a => a.getAttribute('href').slice('#catchup-a2-'.length)).sort());
+  assert.deepEqual(rendered,[...ids].sort(),'all ordinary Learn mappings are covered');
+  for(const id of ids){
+    const learn='#catchup-a2-'+id, revise='#lesson-a2-'+id;
+    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
+    assert.equal(await card.count(),1,`${id}: concept card`);
+    const title=(await card.locator('h3 a').innerText()).trim();
+    assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
+    assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
+    await page.goto(app+learn);
+    assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
+    assert((await page.locator('main').innerText()).length > 120,`${id}: teaching content`);
+    await page.goto(app+revise);
+    assert(await page.locator('#qf, #go').count(),`${id}: direct questions`);
+    await page.goto(app+'#topic-a2');
+  }
+  const osmosis=page.locator('.concept').filter({has:page.locator('h3 a[href="#theory-a2-osmosis"]')});
+  assert.equal(await osmosis.count(),1,'osmosis retains its theory pilot');
+  assert.equal(await osmosis.locator('.concept-links a[href="#theory-a2-osmosis"]').count(),1);
+  assert.equal(await osmosis.locator('.concept-links a[href="#lesson-a2-osmosis"]').count(),1);
+  await page.goto(app+'#lesson-a2-osmosis');
+  assert(await page.locator('#qf, #go').count(),'old direct osmosis questions remain available');
+  for(const [id,title] of [['pass2','Cholera'],['pass2b','']]){
+    const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#lesson-a2-${id}"]`)});
+    await page.goto(app+'#topic-a2');
+    assert.equal(await card.count(),1,`${id}: direct passage activity`);
+    assert.equal(await card.locator(`a[href="#catchup-a2-${id}"]`).count(),1,`${id}: passage guidance`);
+    await page.goto(app+'#catchup-a2-'+id);
+    assert.match(await page.locator('main').innerText(),/passage/i);
+  }
+  assert.deepEqual(errors,[],'destinations should not throw');
+  await page.close();
+
+  for(const viewport of [{width:1280,height:900},{width:375,height:812}]){
+    const p=await browser.newPage({viewport,reducedMotion:'reduce'});
+    await p.goto(app+'#topic-a2');
+    await p.locator('h3 a[href="#catchup-a2-euk"]').press('Enter');
+    await p.locator('main h1').filter({hasText:/eukaryotic/i}).waitFor();
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learn reflows');
+    await p.getByRole('link',{name:'Revise',exact:true}).press('Enter');
+    const answer=p.getByText('Nucleus',{exact:true}).locator('..').locator('input');
+    await answer.focus(); await p.keyboard.press('Space');
+    await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+    await p.locator('#qf').waitFor();
+    assert(await answer.isChecked(),'Learn return restores draft');
+    await p.locator('#act').press('Enter');
+    await p.locator('#fb').waitFor({state:'visible'});
+    const feedback=await p.locator('#fb').innerText();
+    await p.locator('#act').press('Enter');
+    await p.locator('#qback').press('Enter');
+    assert(await answer.isChecked(),'Back restores response');
+    assert.equal(await p.locator('#fb').innerText(),feedback,'Back restores feedback');
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Revise reflows');
+
+    // A lesson draft survives a detour through its matching practical pilot.
+    await p.goto(app+'#lesson-a2-mitindex');
+    await p.locator('#go').press('Enter');
+    const mitAnswer=p.getByText('The tips of roots and shoots',{exact:true}).locator('..').locator('input');
+    await mitAnswer.focus(); await p.keyboard.press('Space');
+    await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
+    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.locator('#mitosis-pilot').waitFor();
+    await p.goBack();
+    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+    await p.locator('#qf').waitFor();
+    assert(await mitAnswer.isChecked(),'RP2 detour restores the lesson draft');
+
+    // The osmosis pilot keeps its own route and task-aware return behaviour.
+    await p.goto(app+'#topic-a2');
+    await p.locator('h3 a[href="#theory-a2-osmosis"]').press('Enter');
+    const theory=p.locator('#osmosis-theory-pilot');
+    await theory.getByRole('heading',{name:'Compare water potentials'}).waitFor();
+    await theory.getByRole('link',{name:'Revise',exact:true}).press('Enter');
+    await theory.getByRole('heading',{name:'Retrieve the direction'}).waitFor();
+    assert.match(p.url(),/#theory-a2-osmosis\?route=revise/);
+
+    // The legacy osmosis questions use targeted teaching with a return to the draft.
+    await p.goto(app+'#lesson-a2-osmosis');
+    await p.locator('#go').press('Enter');
+    const water=p.getByText('Water',{exact:true}).locator('..').locator('input');
+    await water.focus(); await p.keyboard.press('Space');
+    await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
+    assert.match(p.url(),/#theory-a2-osmosis$/);
+    await p.locator('#osmosis-theory-pilot').getByRole('link',{name:'Revise',exact:true}).press('Enter');
+    await p.locator('#osmosis-theory-pilot').getByRole('heading',{name:'Retrieve the direction'}).waitFor();
+    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+    await p.locator('#qf').waitFor();
+    assert(await water.isChecked(),'direct osmosis question draft survives teaching');
+
+    // Nested RP4 teaching must preserve both the pilot answer and the original lesson.
+    await p.goto(app+'#lesson-a2-membrane');
+    await p.locator('#go').press('Enter');
+    const outer=p.getByText('Controls what enters and leaves the cell',{exact:true}).locator('..').locator('input');
+    await outer.focus(); await p.keyboard.press('Space');
+    await p.locator('#act').press('Enter');
+    await p.locator('#fb').waitFor({state:'visible'});
+    const outerFeedback=await p.locator('#fb').innerText();
+    await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
+    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.locator('#rp-activity').waitFor();
+    await p.locator('.osm-routes').getByRole('link',{name:'Revise',exact:true}).press('Enter');
+    const nested=p.locator('#membrane-pilot');
+    await nested.locator('input[value="surface"]').check();
+    await nested.getByRole('button',{name:'Check answer'}).press('Enter');
+    await nested.locator('.osm-teaching').getByRole('link',{name:'Reteach'}).press('Enter');
+    await nested.getByRole('heading',{name:'Revisit membrane permeability'}).waitFor();
+    await p.locator('.osm-routes').getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).press('Enter');
+    await p.getByRole('link',{name:/Return to your question/}).press('Enter');
+    await nested.getByRole('heading',{name:'Trace the pigment'}).waitFor();
+    assert(await nested.locator('input[value="surface"]').isChecked(),'nested RP4 answer restored');
+    assert.equal(await nested.locator('.osm-feedback').getAttribute('data-outcome'),'retry');
+    for(let i=0;i<12 && new URL(p.url()).hash!=='#catchup-a2-membrane';i++) await p.goBack();
+    assert.equal(new URL(p.url()).hash,'#catchup-a2-membrane','browser Back reaches original teaching');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+    await p.locator('#qf').waitFor();
+    assert(await outer.isChecked(),'original checked response restored');
+    assert.equal(await p.locator('#fb').innerText(),outerFeedback,'original feedback restored');
+
+    // Existing RP4 teaching return retains the pilot's question and response.
+    await p.goto(app+'#practical-4?route=revise&task=revise-evidence');
+    const pilot=p.locator('#membrane-pilot');
+    await pilot.locator('input[value="tonoplast"]').check();
+    await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+    await pilot.locator('.osm-teaching').getByRole('link',{name:'Reteach'}).press('Enter');
+    await pilot.getByRole('heading',{name:'Revisit membrane permeability'}).waitFor();
+    await p.locator('.osm-routes').getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).press('Enter');
+    await p.getByRole('link',{name:/Return to your question/}).press('Enter');
+    await pilot.getByRole('heading',{name:'Interpret the reading'}).waitFor();
+    assert.match(p.url(),/#practical-4\?route=revise&task=revise-evidence/);
+    assert(await pilot.locator('input[value="tonoplast"]').isChecked(),'RP4 draft restored');
+    assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'retry','RP4 feedback restored');
+    await p.close();
+  }
+  console.log(`Checked ${ids.length} Topic 2 mappings, osmosis pilot, and desktop/mobile question and RP4 returns.`);
+} finally {await browser.close();server.close();}

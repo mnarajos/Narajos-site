@@ -10,7 +10,7 @@ const sessionKey = scope => `narajos-human-challenge-v2-session-revise-f170/${sc
 const cases = [
   { section: "1.2.1", scope: "p-f170-tissue-hierarchy", origin: "catchup/f170/1.2.1", teaching: /Several tissues work together in an organ/i },
   { section: "1.2.2", scope: "p-cell-epithelium", origin: "catchup/f170/1.2.2/1", teaching: /thin squamous epithelium gives substances a short path for exchange/i },
-  { section: "1.2.3", scope: "p-cell-organoid", origin: "catchup/f170/1.2.3/1", teaching: /whole-body physiology/i }
+  { section: "1.2.3", scope: "p-cell-organoid", origin: "catchup/f170/1.2.3/1", teaching: /Organoids are three-dimensional, self-organised tissue models/i }
 ];
 
 async function saved(page, scope) {
@@ -46,13 +46,14 @@ try {
       const state = await openPair(page, item);
       const id = state.queue[0];
       const correct = await page.evaluate(qid => window.KeystoneHumanChallenges.questions.find(q => q.id === qid).correct, id);
-      const radio = page.locator(`input[name="kchoice"][value="${correct}"]`);
+      const wrong = (correct + 1) % 4;
+      const radio = page.locator(`input[name="kchoice"][value="${wrong}"]`);
       await radio.focus();
       await page.keyboard.press("Space");
       await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
-      await page.locator('[data-feedback-heading] [data-learning-feedback="correct"]').waitFor();
+      await page.locator('.k-feedback.incorrect').waitFor();
       const before = await saved(page, item.scope);
-      assert.deepEqual(before.answers[id].selected, [correct]);
+      assert.deepEqual(before.answers[id].selected, [wrong]);
       assert.equal(before.phase, "feedback");
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
       await page.locator("#leave-confirm").press("Enter");
@@ -61,12 +62,83 @@ try {
       const resume = page.locator("[data-hb-resume]");
       await resume.waitFor({ state: "visible" });
       await resume.press("Enter");
-      await page.locator('[data-feedback-heading] [data-learning-feedback="correct"]').waitFor();
+      await page.locator('.k-feedback.incorrect').waitFor();
       const after = await saved(page, item.scope);
-      assert.deepEqual(after.answers[id].selected, [correct], "Reteach return preserves the response");
+      assert.deepEqual(after.answers[id].selected, [wrong], "Reteach return preserves the response");
       assert.equal(after.phase, "feedback", "Reteach return preserves checked feedback");
       assert.equal(after.returnTo, item.origin, "Reteach return preserves originating Learn step");
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 3), "phone layout fits");
+    } finally { await page.close(); }
+  }
+
+  // Either teaching return link resumes the same draft and keeps the original Learn step.
+  for (const returnPath of ["grouped", "dedicated"]) {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const item = cases[1];
+    try {
+      const state = await openPair(page, item);
+      const choice = page.locator('input[name="kchoice"]').first();
+      await choice.check();
+      const selected = (await saved(page, item.scope)).answers[state.queue[0]].selected;
+      await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+      await page.locator("#leave-confirm").press("Enter");
+      await page.getByText(item.teaching).first().waitFor({ state: "visible" });
+      const grouped = page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: /Revise/i });
+      const dedicated = page.locator("[data-hb-resume]");
+      await dedicated.waitFor({ state: "visible" });
+      assert.equal(await grouped.getAttribute("href"), await dedicated.getAttribute("href"), "both links return to the same Revise session and original Learn step");
+      await (returnPath === "grouped" ? grouped : dedicated).press("Enter");
+      await page.locator(".k-question-view").waitFor();
+      const restored = await saved(page, item.scope);
+      assert.deepEqual(restored.answers[state.queue[0]].selected, selected, `${returnPath} return preserves selection`);
+      assert.equal(restored.returnTo, item.origin, `${returnPath} return preserves the original Learn step`);
+      const learn = page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: "Learn", exact: true });
+      assert.equal(await learn.getAttribute("href"), `#${item.origin}`);
+      await learn.press("Enter");
+      await page.locator("#leave-confirm").press("Enter");
+      await page.locator(".k-catchup-concept").waitFor();
+      assert.match(page.url(), /#catchup\/f170\/1\.2\.2\/1$/, `${returnPath} return retains the actual Learn destination`);
+    } finally { await page.close(); }
+  }
+
+  // Organoid diagnostic and evaluation ask about the limits, not the definition.
+  {
+    const page = await browser.newPage();
+    const item = cases[2];
+    try {
+      const state = await openPair(page, item);
+      await page.evaluate(([key, value]) => { value.index = 1; localStorage.setItem(key, JSON.stringify(value)); }, [sessionKey(item.scope), state]);
+      await page.reload();
+      assert.match(await page.locator(".k-question-paper").innerText(), /drug.*organoid/i);
+      await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+      await page.locator("#leave-confirm").press("Enter");
+      await page.getByText(/whole-body physiology/i).first().waitFor({ state: "visible" });
+      assert.match(page.url(), /#catchup\/f170\/1\.2\.3\/2$/);
+    } finally { await page.close(); }
+  }
+
+  // Checked success moves forward with one quiet Learn route; support stays available after Help or error.
+  {
+    const page = await browser.newPage();
+    const item = cases[1];
+    try {
+      await page.clock.install({ time: new Date("2026-01-01T12:00:00Z") });
+      const state = await openPair(page, item);
+      await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+      await page.clock.fastForward(10010);
+      await page.locator('[data-k-action="help"]').press("Enter");
+      assert(await page.getByRole("link", { name: "Reteach", exact: true }).isVisible(), "targeted Reteach remains after Help");
+      const correct = await page.evaluate(id => window.KeystoneHumanChallenges.questions.find(q => q.id === id).correct, state.queue[0]);
+      await page.locator(`input[name="kchoice"][value="${correct}"]`).check();
+      await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
+      await page.locator('[data-feedback-heading] [data-learning-feedback="correct"]').waitFor();
+      assert.match(await page.locator(".k-feedback.correct").innerText(), /Why it works:/);
+      assert.equal(await page.getByRole("link", { name: "Reteach", exact: true }).count(), 0, "success does not add an inline teaching prompt");
+      assert(await page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: "Learn", exact: true }).isVisible());
+      const next = page.getByRole("button", { name: /^Continue/ });
+      assert(await next.evaluate(el => el.classList.contains("primary")), "Continue is prominent when another question follows");
+      await next.press("Enter");
+      assert.equal((await saved(page, item.scope)).index, 1, "Continue advances to the next question");
     } finally { await page.close(); }
   }
 
@@ -88,7 +160,7 @@ try {
       assert.equal(before.answers[id].text, draft);
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
       await page.locator("#leave-confirm").press("Enter");
-      await page.getByText(item.teaching).first().waitFor({ state: "visible" });
+      await page.getByText(/whole-body physiology/i).first().waitFor({ state: "visible" });
       await page.locator("[data-hb-resume]").press("Enter");
       const after = await saved(page, item.scope);
       assert.equal(after.answers[id].text, draft);

@@ -4878,7 +4878,7 @@ function showPractical(number,focus,pilot){
 }
 function showOsmosisTheory(focus,pilot){
  L=null;
- var h='<p class="crumb"><a href="#">← A-level Biology</a></p><p class="spec">A-level Biology · Cells · Osmosis and water potential</p><h1 id="osmosis-theory-heading">Osmosis and water potential</h1><div id="osmosis-theory-pilot"></div><div class="rp-footer"><a class="btn" href="#practical-3">Explore required practical 3</a><p><a class="al-quiet-link" href="#catchup-a2-osmosis">Open the existing catch-up lesson</a></p></div>';
+ var h='<p class="crumb"><a href="#">← A-level Biology</a></p><p class="spec">A-level Biology · Cells · Osmosis and water potential</p><h1 id="osmosis-theory-heading">Osmosis and water potential</h1>'+(suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a2-osmosis'?'<p><a href="#lesson-a2-osmosis">Return to your question</a></p>':'')+'<div id="osmosis-theory-pilot"></div><div class="rp-footer"><a class="btn" href="#practical-3">Explore required practical 3</a><p><a class="al-quiet-link" href="#catchup-a2-osmosis">Open the existing catch-up lesson</a></p></div>';
  render(h,focus);
  if(window.OsmosisTheoryPilot)leaveOsmosisPilot=window.OsmosisTheoryPilot.mount($("#osmosis-theory-pilot"),pilot || {route:"learn",task:null,returnTask:null});
 }
@@ -6465,6 +6465,14 @@ function a1LearnAvailable(t,c){return t==="a1"&&!!c&&A1_LEARN_CONCEPTS.indexOf(c
 function a1RouteNav(c,current){
  return '<nav class="osm-routes" aria-label="Learning routes"><a href="#catchup-a1-'+c.id+'"'+(current==="learn"?' aria-current="page"':'')+'>Learn</a><a href="#lesson-a1-'+c.id+'"'+(current==="revise"?' aria-current="page"':'')+'>Revise</a></nav>';
 }
+// Topic 2 uses the same existing teaching and question-set destinations.
+var A2_LEARN_CONCEPTS=["euk","prok","micro","fract","mitosis","mitindex","membrane","diffusion","osmosis","active","phago","cellmed","humoral","vaccines","hiv","traps2","ctx2","osmchain"];
+function topicLearnAvailable(t,c){return a1LearnAvailable(t,c)||(t==="a2"&&!!c&&A2_LEARN_CONCEPTS.indexOf(c.id)!==-1);}
+function topicRouteNav(t,c,current){
+ var osmosis=t==='a2'&&c.id==='osmosis';
+ return '<nav class="osm-routes" aria-label="Learning routes"><a href="'+(osmosis?'#theory-a2-osmosis':'#catchup-'+t+'-'+c.id)+'"'+(current==="learn"?' aria-current="page"':'')+'>Learn</a><a href="#lesson-'+t+'-'+c.id+'"'+(current==="revise"?' aria-current="page"':'')+'>Revise</a></nav>'+(osmosis&&current==='revise'?'<p><a class="al-quiet-link" href="#catchup-a2-osmosis">Reteach</a></p>':'');
+}
+function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||(L.t==="a2"&&topicLearnAvailable(L.t,L.c)));}
 function showTopic(t,focus){
  L=null;var T=DATA[t];window._tc=t;
  var AL=availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
@@ -6482,13 +6490,13 @@ function showTopic(t,focus){
    var ms=isMastered(t,c),best=bestFor(t,c),cls=ms?"mastered":"ready";
    var historical=best!=null && S.best[bkey(t,c)]?.checkedIndependent?.[S.tier]==null;
    var st=ms?"✓ Independent pass":historical?"Earlier practice":best!=null?"In progress":"";
-   var conceptHref=a1LearnAvailable(t,c)?'#catchup-'+t+'-'+c.id:(t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':'#lesson-'+t+'-'+c.id);
+   var conceptHref=t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':topicLearnAvailable(t,c)?'#catchup-'+t+'-'+c.id:'#lesson-'+t+'-'+c.id;
    h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="'+conceptHref+'">'+esc(c.title)+'</a>'+(c.tier==="H"?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';
    h+='<p class="spec">'+qsFor(c).length+' questions'+(best!=null?' · Recorded best '+best+'%':'')+'</p>';
    var pr=c.needs.filter(function(nid){return avail(T.byId[nid]);});
    if(pr.length)h+='<p class="rel">Prior understanding of '+names(t,pr).map(function(x){return '<strong>'+esc(x)+'</strong>';}).join(" and ")+' recommended.</p>';
    if(/^\d/.test(c.spec))h+='<p class="specref"><em>AQA spec '+esc(c.spec)+'</em></p>';
-   h+='<div class="concept-links">'+(a1LearnAvailable(t,c)?'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Catch up<span class="sr-only">: '+esc(c.title)+'</span></a>');
+   h+='<div class="concept-links">'+(topicLearnAvailable(t,c)?'<a class="al-quiet-link" href="'+(t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':'#catchup-'+t+'-'+c.id)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Catch up<span class="sr-only">: '+esc(c.title)+'</span></a>');
    if(t==='a2'&&c.id==='active')h+='<a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice<span class="sr-only">: co-transport, same direction, different gradients</span></a>';
    if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))h+='<a class="al-quiet-link" href="#plant-transport?route=learn">Plant transport: Learn, Revise and Challenge</a>';
    h+='</div>';
@@ -6681,11 +6689,13 @@ function showCatchup(t,c,step,focus,returnRoute){
  var notes=Array.isArray(c.key)?c.key:[];
  var synapse=t==="a6"&&c.id==="synapse";
  var ready=isUnlocked(t,c),exam=window.ALevelExamSkills;
- var h=a1LearnAvailable(t,c)?'<p class="crumb"><a href="#topic-a1">← Topic 1: Biological molecules</a></p><h1>'+esc(c.title)+'</h1><p class="spec">A-level Biology · Topic 1 · Learn</p>'+a1RouteNav(c,'learn'):'<p class="crumb"><a href="#catchup-'+t+'">← Catch-up topics</a></p><h1>'+esc(c.title)+'</h1>';
- if(a1LearnAvailable(t,c)){
+ var mapped=topicLearnAvailable(t,c)&&!(t==='a2'&&(returnRoute||c.id==='osmosis'));
+ var h=mapped?'<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code)+': '+esc(DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1><p class="spec">A-level Biology · '+esc(DATA[t].code)+' · Learn</p>'+topicRouteNav(t,c,'learn'):'<p class="crumb"><a href="#catchup-'+t+'">← Catch-up topics</a></p><h1>'+esc(c.title)+'</h1>';
+ if(mapped){
   ready=true;
-  if(suspendedA1Lesson&&suspendedA1Lesson.teaching==="catchup-a1-"+c.id)h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
+  if(suspendedA1Lesson&&suspendedA1Lesson.teaching==="catchup-"+t+"-"+c.id)h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
  }
+ if(t==='a2'&&c.id==='osmosis'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a2-osmosis')h+='<p><a href="#lesson-a2-osmosis">Return to your question</a></p>';
  var practical=practicalFor(t,c.id);
  var practicalAction=practical?'<p>'+practicalLink(practical[0])+'</p>':"";
  // RP4 teaching can be opened from a specific Revise question. Keep that
@@ -6699,6 +6709,7 @@ function showCatchup(t,c,step,focus,returnRoute){
   h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← Return to your question</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
    catchupChunks(notes,synapse,t,c.id)+'</section>';
   if(window.KeystoneCatchupVisuals)h+=window.KeystoneCatchupVisuals.render(t,c.id);
+  if(rp4Return&&suspendedA1Lesson&&suspendedA1Lesson.teaching==="catchup-a2-membrane")h+='<p><a class="al-quiet-link" href="#catchup-a2-membrane">Return to Topic 2 teaching</a></p>';
   h+=practicalAction;
   render(h,focus);
   return;
@@ -6797,13 +6808,13 @@ document.addEventListener("keydown",function(e){
 // Keep live question controls and their event handlers while navigating this lesson.
 // This also retains unsubmitted inputs, checked feedback and generated question values.
 function saveTopicOneQuestion(){
- if(!L||L.slop||L.t!=="a1"||!$("#qf"))return;
+ if(!topicLessonRestorable(L)||!$("#qf"))return;
  var nodes=document.createDocumentFragment();while(main.firstChild)nodes.appendChild(main.firstChild);
  (L.questionViews||(L.questionViews={}))[L.i]={nodes:nodes,cur:L.cur,phase:L.phase,q0:L.queue[L.i],reteachQ:L.reteachQ,reteachHint:L.reteachHint};
 }
 // Used when a student opens the matching teaching page from a question.
 function suspendTopicOneLesson(){
- if(!L||L.slop||L.t!=="a1")return null;
+ if(!topicLessonRestorable(L))return null;
  // A teaching visit before checking is support for this attempt.
  if(L.phase==="q"&&L.cur&&$("#qf"))L.cur.teachingViewed=true;
  var nodes=document.createDocumentFragment();while(main.firstChild)nodes.appendChild(main.firstChild);
@@ -6823,7 +6834,7 @@ function resumeTopicOneLesson(saved){
  if(history.state&&history.state.kg){NAVG.on=true;NAVG.h=location.hash;}else guardOn();return true;
 }
 function restoreTopicOneQuestion(){
- var view=L&&!L.slop&&L.t==="a1"&&L.questionViews&&L.questionViews[L.i];
+ var view=topicLessonRestorable(L)&&L.questionViews&&L.questionViews[L.i];
  if(!view||view.q0!==L.queue[L.i])return false;
  delete L.questionViews[L.i];L.cur=view.cur;L.phase=view.phase;L.reteachQ=view.reteachQ;L.reteachHint=view.reteachHint;
  main.replaceChildren(view.nodes);document.body.classList.add("inl");document.body.setAttribute("data-tc",L.t);
@@ -6832,7 +6843,7 @@ function restoreTopicOneQuestion(){
  var heading=$("h1",main);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}window.scrollTo(0,0);
  return true;
 }
-function goBack(){if(!L)return;var wasReteach=L.phase==="rt";saveTopicOneQuestion();L.reteachQ=null;if(wasReteach&&!L.slop&&L.t==="a1"){if(!restoreTopicOneQuestion())showQ();}else if(L.i>0){L.i--;L.phase="q";L.rev=L.i;if(!restoreTopicOneQuestion())showQ();}else if(!L.slop){L.phase="intro";showIntro();}}
+function goBack(){if(!L)return;var wasReteach=L.phase==="rt";saveTopicOneQuestion();L.reteachQ=null;if(wasReteach&&topicLessonRestorable(L)){if(!restoreTopicOneQuestion())showQ();}else if(L.i>0){L.i--;L.phase="q";L.rev=L.i;if(!restoreTopicOneQuestion())showQ();}else if(!L.slop){L.phase="intro";showIntro();}}
 
 function introCues(c){if(typeof MNEM==="undefined"||c.passage)return "";var txt=c.title+" "+c.key.join(" ").replace(/<[^>]+>/g," "),seen=[];
  MNEM.forEach(function(m){if(seen.length>=3||!m.t||(m.t.indexOf("*")<0&&m.t.indexOf(L.t)<0))return;try{if(new RegExp(m.k,"i").test(txt))seen.push(m.m);}catch(e){}});
@@ -6913,7 +6924,7 @@ function showQ(){
   body+='</p>';
  }else{body=renderExtra(q);}
  var badge=!L.slop&&L.qc===q0&&!L.first.has(q0)?'<span class="badge">Quick check</span>':L.slop&&q.lv?'<span class="badge">Level '+q.lv+' of '+slopMax(L.slop)+': '+LADDER[q.lv].n+'</span>':q.warm?'<span class="badge">Warm-up</span>':q.tier==="H"?'<span class="badge">Stretch</span>':q.tier==="HT"?'<span class="badge">HT only</span>':'';
- var h=lessonTop()+(L.t==='a1'&&a1LearnAvailable(L.t,L.c)?'<p class="crumb"><a href="#topic-a1">← Topic 1: Biological molecules</a></p><p class="spec">AQA A-level Biology · Topic 1 · '+esc(L.c.title)+'</p>'+a1RouteNav(L.c,'revise'):'')+'<form id="qf" novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.slop?'Question '+(L.n+1):L.rev===L.i&&L.first.has(q0)?'An earlier question':'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(L.rev===L.i&&L.first.has(q0)?'<span class="badge">Looking again</span> ':retry?'Have another go ':'')+badge+'</h1></div>'+
+ var h=lessonTop()+(topicLearnAvailable(L.t,L.c)?'<p class="crumb"><a href="#topic-'+L.t+'">← '+esc(DATA[L.t].code)+': '+esc(DATA[L.t].title)+'</a></p><p class="spec">AQA A-level Biology · '+esc(DATA[L.t].code)+' · '+esc(L.c.title)+'</p>'+topicRouteNav(L.t,L.c,'revise'):'')+'<form id="qf" novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.slop?'Question '+(L.n+1):L.rev===L.i&&L.first.has(q0)?'An earlier question':'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(L.rev===L.i&&L.first.has(q0)?'<span class="badge">Looking again</span> ':retry?'Have another go ':'')+badge+'</h1></div>'+
   (L.c&&L.c.passage&&!q.warm?passageHTML(L.c.passage,L.psgOpen!==false):'')+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   (L.slop&&q.lv?slopEx(q,q.lv===1):'')+
@@ -7166,7 +7177,7 @@ function fastFinish(){var p=fastPlan();
 }
 
 function next(){
- if(!L.slop&&L.t==="a1"){
+ if(topicLessonRestorable(L)){
   saveTopicOneQuestion();
   var forward=L.questionViews&&L.questionViews[L.i+1];
   if(forward&&forward.q0===L.queue[L.i+1]){L.i++;restoreTopicOneQuestion();return;}
@@ -7584,15 +7595,23 @@ function showPlantTransport(options,focus){
  leavePlantTransport=window.PlantTransportPilot.mount($("#plant-transport-pilot"),options);
 }
 var suspendedA1Lesson=null;
+function suspendedPracticalMatches(saved,hash){
+ if(!saved)return false;
+ if(saved.lesson==='lesson-a2-osmosis'&&(/^(?:theory-a2-osmosis|practical-3)(?:$|[?-])/.test(hash)||hash==='catchup-a2-osmosis'))return true;
+ // RP4 can open targeted membrane teaching while an outer topic question is paused.
+ if(saved.teaching==="catchup-a2-membrane"&&/^catchup-a2-membrane\?return=rp4-revise-(?:barriers|method|evidence|transfer)$/.test(hash))return true;
+ var match=/^catchup-(a[12])-([a-z0-9]+)$/.exec(saved.teaching), practical=match&&practicalFor(match[1],match[2]);
+ return !!practical&&new RegExp("^practical-"+practical[0]+"(?:$|[?-])").test(hash);
+}
 function route(focus){
  var nextHash=location.hash.slice(1),pilotRoute=osmosisPilotRoute(nextHash),previousPilot=osmosisPilotRoute(viewedRoute);
  var plantRoute=plantTransportRoute(nextHash),previousPlant=plantTransportRoute(viewedRoute),plantHost=$("#plant-transport-pilot");
  // Keep the live question screen in memory while its matching teaching is open.
- if(L&&L.c&&a1LearnAvailable(L.t,L.c)&&viewedRoute==="lesson-a1-"+L.c.id&&nextHash==="catchup-a1-"+L.c.id){
+ if(L&&L.c&&topicLearnAvailable(L.t,L.c)&&viewedRoute==="lesson-"+L.t+"-"+L.c.id&&(nextHash==="catchup-"+L.t+"-"+L.c.id||(L.t==='a2'&&L.c.id==='osmosis'&&/^theory-a2-osmosis(?:\?|$)/.test(nextHash)))){
   var snapshot=suspendTopicOneLesson();
   suspendedA1Lesson=snapshot?{lesson:viewedRoute, teaching:nextHash, work:snapshot}:null;
  } else if(suspendedA1Lesson&&nextHash!==suspendedA1Lesson.lesson&&nextHash!==suspendedA1Lesson.teaching&&
-   !(/^catchup-a1-enzfactors2?$/.test(suspendedA1Lesson.teaching)&&/^practical-1(?:-(?:simulation|practice))?$/.test(nextHash))){
+   !suspendedPracticalMatches(suspendedA1Lesson,nextHash)){
   suspendedA1Lesson=null;
  }
  if(plantRoute&&previousPlant&&plantHost&&window.PlantTransportPilot){
@@ -7667,7 +7686,7 @@ function route(focus){
  if((m=/^topic-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showTopic(m[1],focus);
  if((m=/^lesson-([a-z0-9]+)-([a-z0-9]+)$/.exec(h))&&DATA[m[1]]){
   var c=DATA[m[1]].byId[m[2]];
-  if(c&&(m[1]==="a1"||isUnlocked(m[1],c)))return startLesson(m[1],c);
+  if(c&&(m[1]==="a1"||(m[1]==="a2"&&topicLearnAvailable(m[1],c))||isUnlocked(m[1],c)))return startLesson(m[1],c);
   return showTopic(m[1],focus);
  }
  if(h==="spaced"||/^spaced-(?:due|new|weak|reverse|resume)$/.test(h)){L=null;stopTimer();return KSReview.route(h);}
@@ -7760,7 +7779,7 @@ document.addEventListener("click",function(e){
  if(!a||a.target==="_blank"||a.hasAttribute("download"))return;
  var href=a.getAttribute("href"),url;if(!href)return;
  // Matching Topic 1 teaching suspends the current question and restores it on return.
- if(L&&L.c&&a1LearnAvailable(L.t,L.c)&&href==="#catchup-a1-"+L.c.id&&$("#qf"))return;
+ if(L&&L.c&&topicLearnAvailable(L.t,L.c)&&$("#qf")&&(href==="#catchup-"+L.t+"-"+L.c.id||(L.t==='a2'&&L.c.id==='osmosis'&&href==="#theory-a2-osmosis")))return;
  if(L&&L.phase==="intro"&&!L.first.size&&/^#practical-\d+$/.test(href))return;
  try{url=new URL(href,location.href);}catch(_){return;}
  if(url.href===location.href)return;

@@ -734,7 +734,11 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
  step=Math.max(0,Math.min(points.length-1,Number(step)||0));
  var origin="catchup/"+unit+"/"+id+(step?"/"+step:""),key="#catchup/"+unit+"/"+id;
  var tissueRoute=unit==="f170"&&window.KeystoneHumanProgressions?.tissueRoutes?.[id];
- var routes=tissueRoute?'<nav class="hb-learning-routes" aria-label="Learning routes"><span aria-current="page">Learn</span><a href="#revise/f170/'+esc(id)+'?from='+esc(origin)+'">Revise · '+esc(tissueRoute.title)+'</a></nav>':"";
+ // A teaching visit can come from a different step in an unfinished Revise
+ // session. Both return links must retain that session's original route.
+ var reviseBase="revise/f170/"+id,back=tissueRoute&&questionReturn(origin);
+ var reviseHref=back&&back.split("?")[0]===reviseBase?back:reviseBase+"?from="+origin;
+ var routes=tissueRoute?'<nav class="hb-learning-routes" aria-label="Learning routes"><span aria-current="page">Learn</span><a href="#'+esc(reviseHref)+'">Revise · '+esc(tissueRoute.title)+'</a></nav>':"";
  var scope=topicPracticeScope(unit,id);
  var practice=scope?"challenge/"+unit+"/"+scope+"?from="+origin:null,label=practiceLabel(unit,id,topic);
  if(scope!==id&&!focus&&unit!=="f170")label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
@@ -798,7 +802,8 @@ function linkFor(q){
 function reteachFor(q,answer){
  var route=linkFor(q);
  // The focused sequences use the explanation that teaches the question's idea.
- var tissueTeaching={"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2","p-cell-organoid":"catchup/f170/1.2.3/2"}[q.point||(q.family?"p-"+q.family:"")];
+ var tissueTeaching=q.id==="p-cell-organoid-foundation"?"catchup/f170/1.2.3/1":
+  {"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2","p-cell-organoid":"catchup/f170/1.2.3/2"}[q.point||(q.family?"p-"+q.family:"")];
  if(tissueTeaching)return {route:tissueTeaching,href:tissueTeaching,label:"Reteach"};
  var targets={
   "f170/1.1.2":[3,"Revisit the scale-bar calculation"],

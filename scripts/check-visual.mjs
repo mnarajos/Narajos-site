@@ -17,7 +17,7 @@ const browser = await chromium.launch();
 const { server, base } = await servePublic();
 const pages = [
   "/", "/about/", "/teaching-for-lasting-learning/", "/science-catch-up/?year=9", "/science-catch-up/lesson/?topic=osmosis",
-  "/gcse/", "/alevel/#catchup-a1-enzfactors", "/human-biology/",
+  "/ks3/", "/gcse/", "/alevel/#catchup-a1-enzfactors", "/human-biology/",
   "/human-biology/#challenge/f171", "/human-biology/#challenge/f175",
   "/human-biology/#catchup/f171/4.2.1",
   "/teacher/", "/teaching/focused-writing/ks3/", "/teaching/focused-writing/order/",
@@ -79,10 +79,19 @@ try {
   const support = page.getByRole("region", { name: "Support the development of these resources" });
   assert.equal(await support.getByRole("link", { name: "Support on Ko-fi" }).getAttribute("href"), "/support/");
   assert.match(await support.locator("p").textContent(), /Contributions are neither requested nor accepted from students\.$/);
-  assert.equal(await page.getByRole("link", { name: "Catch up Science · Years 7–11" }).getAttribute("href"), "/science-catch-up/");
-  assert.equal(await page.getByRole("heading", { name: "Biology Simulations", exact: true }).count(), 1);
+  for (const [name, route] of [["KS3 Science", "/ks3/"], ["GCSE Science", "/gcse/"], ["A-level Biology", "/alevel/"], ["Human Biology", "/human-biology/"]]) {
+    const card = page.locator(".home-courses a").filter({ has: page.getByText(name, { exact: true }) });
+    assert.equal(await card.getAttribute("href"), route);
+    assert(await card.isVisible(), name + " course entrance is not visible");
+  }
+  assert.equal(await page.getByRole("heading", { name: "Models and simulations", exact: true }).count(), 1);
+  assert.equal(await page.getByRole("heading", { name: "Teacher tools", exact: true }).count(), 1);
+  assert.deepEqual(await page.locator(".home-option--sim .home-links a").evaluateAll(links => links.map(a => a.pathname)), ["/teaching/simulations/", "/teaching/enzyme-investigations/"]);
+  assert.deepEqual(await page.locator(".home-option--questions .home-links a").evaluateAll(links => links.map(a => a.pathname)), ["/teacher/", "/teaching/focused-writing/"]);
   assert.equal(await page.getByRole("link", { name: /Put digestive enzymes to the test/ }).count(), 1);
   assert(await page.locator(".home-option--sim p").evaluate(p => parseFloat(getComputedStyle(p).fontSize) >= 16));
+  await page.goto(base + "/ks3/");
+  assert.equal(await page.getByRole("link", { name: "Years 7–11 Science Catch-up" }).getAttribute("href"), "/science-catch-up/");
 
   await page.goto(base + "/teaching/focused-writing/order/");
   const paragraphOrder = page.locator('[data-writing-order="sandstone"]');

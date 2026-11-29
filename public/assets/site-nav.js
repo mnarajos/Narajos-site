@@ -30,17 +30,16 @@
  nav.innerHTML=`
   <details><summary>Learning Tools</summary>
    <div class="site-dropdown">
+    <div class="site-dropdown-group" role="group" aria-labelledby="nav-courses">
+     <p id="nav-courses">Courses</p>
+     <a href="/ks3/">KS3 Science</a><a href="/gcse/">GCSE Science</a><a href="/alevel/">A-level Biology</a><a href="/human-biology/">Human Biology</a>
+    </div>
+    <div class="site-dropdown-group">
+     <a href="/teaching/simulations/">Models and simulations</a>
+    </div>
     <div class="site-dropdown-group" role="group" aria-labelledby="nav-years">
-     <p id="nav-years">Catch up by year</p>
+     <p id="nav-years">Browse by year</p>
      <div class="site-year-links"><a href="/science-catch-up/?year=7">Year 7</a><a href="/science-catch-up/?year=8">Year 8</a><a href="/science-catch-up/?year=9">Year 9</a><a href="/science-catch-up/?year=10">Year 10</a><a href="/science-catch-up/?year=11">Year 11</a></div>
-    </div>
-    <div class="site-dropdown-group" role="group" aria-labelledby="nav-qualifications">
-     <p id="nav-qualifications">By qualification</p>
-     <a href="/gcse/">GCSE Combined Science — AQA Trilogy</a><a href="/alevel/">A-level Biology — AQA</a><a href="/human-biology/">Human Biology — Cambridge OCR AAQ</a>
-    </div>
-    <div class="site-dropdown-group" role="group" aria-labelledby="nav-simulations">
-     <p id="nav-simulations">Biology simulations</p>
-     <a href="/teaching/simulations/">All simulations</a><a href="/teaching/simulations/#gcse-and-alevel">GCSE &amp; A-level</a><a href="/teaching/simulations/#alevel">A-level Biology</a><a href="/alevel/glucose-calibration/">Glucose calibration (RP11)</a><a href="/teaching/enzyme-investigations/">Guided enzyme investigations</a>
     </div>
    </div>
   </details>
@@ -50,17 +49,18 @@
 
  function showCurrentPage(){
   var pathname=location.pathname;
-  var section=pathname.startsWith("/ks3/")?"/science-catch-up/":pathname;
-  if(section.startsWith("/science-catch-up/")){
-   section="/science-catch-up/";
-   var year=document.documentElement.dataset.catchupYear;
-   if(year)section+="?year="+year;
+  var section=pathname;
+  var params=new URLSearchParams(location.search);
+  if(pathname==="/science-catch-up/" && params.has("year")){
+   section=pathname+"?year="+params.get("year");
+  }else if(pathname.startsWith("/science-catch-up/lesson/") || (pathname==="/science-catch-up/" && params.has("topic"))){
+   section="/gcse/";
   }
   nav.querySelectorAll(".site-section-current").forEach(function(menu){menu.classList.remove("site-section-current");});
   nav.querySelectorAll("[aria-current]").forEach(function(link){link.removeAttribute("aria-current");});
   var pageLinks=Array.from(nav.querySelectorAll(".site-dropdown a"));
   var current=pageLinks.find(function(link){return link.pathname+link.search+link.hash===section;});
-  if(!current)current=pageLinks.find(function(link){return !link.search&&!link.hash&&pathname.startsWith(link.pathname);});
+  if(!current)current=pageLinks.find(function(link){return !link.search&&!link.hash&&section.startsWith(link.pathname);});
   if(!current){
    if(section==="/science-catch-up/")nav.querySelector("details").classList.add("site-section-current");
    return;
