@@ -214,7 +214,11 @@ try {
  assert.equal(await page.getByRole('link',{name:'Simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
  await page.goto(base+'/alevel/#catchup-a6-glucal');await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
  assert.equal(await page.getByRole('link',{name:'Simulation',exact:true}).getAttribute('href'),'/alevel/glucose-calibration/');
- await page.goto(base+'/teaching/simulations/');assert.equal(await page.getByRole('link',{name:/Glucose calibration \(RP11\)/}).first().getAttribute('href'),'/alevel/glucose-calibration/');
+ await page.goto(base+'/teaching/simulations/');
+ const glucoseCard=page.locator('.simulation-list a.sim-card').filter({has:page.getByRole('heading',{name:'Glucose calibration',exact:true})});
+ assert.equal(await glucoseCard.count(),1);
+ assert.equal(await glucoseCard.locator('.sim-meta').innerText(),'A-level Biology · AQA required practical 11');
+ assert.equal(await glucoseCard.getAttribute('href'),'/alevel/glucose-calibration/');
  assert.deepEqual(errors,[]);
  console.log(`RP11 Core journey, independent Explore and Apply, model calculations, persistence, ${paths} MCQ, ${numericPaths} numerical and ${predictionPaths} prediction distractors, responsive layout and accessibility passed (${engineName}).`);
 } finally {await browser.close();server.close();}
