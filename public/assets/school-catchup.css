@@ -294,6 +294,10 @@ body:has(.school-b4-pilot) .vocabulary-lookup-again { display: none; }
   min-width: 24px;
   min-height: 24px;
 }
+.school-journey[aria-label="Electrolysis revision"] button.context-vocabulary-term {
+  min-width: 44px;
+  min-height: 44px;
+}
 :is(html[data-catchup-year="10"], html[data-catchup-year="11"]) .school-journey.school-b4-pilot {
   min-width: 0;
   padding: clamp(1rem, 3vw, 1.5rem);

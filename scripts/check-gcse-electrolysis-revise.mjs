@@ -131,6 +131,26 @@ try {
     await glossary.close();
   }
 
+  for (const [n, term, choice] of [[2, 'gcse-ion', 'To the positive electrode.'], [6, 'gcse-reactivity-series', 'Hydrogen.']]) {
+    const phone = await browser.newPage({viewport: {width: 320, height: 760}, hasTouch: true, isMobile: true});
+    await phone.goto(url + '&route=revise&task=' + n);
+    const task = phone.locator('.school-check');
+    const selected = task.getByRole('radio', {name: choice, exact: true});
+    await selected.tap();
+    await task.getByRole('button', {name: 'Hint', exact: true}).tap();
+    const entry = task.locator(`button.context-vocabulary-term[data-vocabulary-term="${term}"]`);
+    const box = await entry.boundingBox();
+    assert(box && box.width >= 44 && box.height >= 44, `Task ${n} glossary touch target is at least 44px in each dimension`);
+    await entry.tap();
+    const panel = phone.locator('dialog.vocabulary-panel[open]');
+    await panel.locator('.vocabulary-meaning').waitFor();
+    await panel.getByRole('button', {name: 'Close word help'}).tap();
+    assert(!(await panel.isVisible()), 'Touch closes the glossary');
+    assert(await selected.isChecked(), 'Opening and closing the glossary preserves the response');
+    assert(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), 'Glossary hint reflows on a narrow phone');
+    await phone.close();
+  }
+
   // The same stable topic URL works in both year contexts. Learn is the
   // default; an explicit task link opens the exact Revise question.
   for (const year of [10, 11]) for (const [width, height] of [[1280, 900], [390, 844]]) {
