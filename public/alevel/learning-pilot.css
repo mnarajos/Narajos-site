@@ -63,6 +63,7 @@ body:has(:is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatogra
 .osmosis-pilot button.context-vocabulary-term { display: inline; min-height: 0; padding: 0; border: 0; border-radius: .125em; background: transparent; color: inherit; font: inherit; text-align: start; text-decoration: underline dotted; text-underline-offset: .2em; }
 .osm-hints:not(:empty), .osm-feedback:not(:empty) { margin-top: 1rem; padding: .75rem 1rem; border-left: 4px solid var(--osm-accent); background: var(--acc-soft, #e7f1f0); border-radius: 0 .55rem .55rem 0; }
 .osm-hints p, .osm-feedback p { margin: .25rem 0; }
+.osm-feedback .osm-try-again { display: flex; width: fit-content; margin-top: .75rem; }
 .osm-teaching { margin: 1rem 0; }
 .osm-teaching summary { cursor: pointer; min-height: 44px; display: list-item; padding: .625rem 0; color: var(--osm-accent); text-decoration: underline; text-underline-offset: .16em; }
 .osm-reteach { display: inline-flex; align-items: center; min-height: 44px; }
