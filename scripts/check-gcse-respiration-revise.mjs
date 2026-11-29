@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
 const {server, base} = await servePublic();
-const browser = await chromium.launch({headless: true, executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium'});
+const browser = await chromium.launch({headless: true, ...(process.env.CHROMIUM_PATH ? {executablePath: process.env.CHROMIUM_PATH} : {})});
 const url = base + '/science-catch-up/lesson/?topic=respiration-exercise&year=10';
 const key = 'narajos.catchup.v1.10.respiration-exercise';
 const first = 'Which substance is used in aerobic respiration and is not needed for anaerobic respiration?';
