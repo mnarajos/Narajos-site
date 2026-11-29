@@ -16,7 +16,7 @@ const photosynthesis=[
  ['rate',12,'mcq','A student investigates light intensity and photosynthesis in pondweed. Here are four steps from his method. Which step would make his results invalid?','F'],
  ['rate',15,'mcq','Which graph shows how light intensity affects the rate of photosynthesis, when carbon dioxide is in short supply?','F'],
  ['limitht',1,'mcq','A lamp is moved from 10 cm to 20 cm away from some pondweed. What happens to the light intensity?','HT'],
- ['limitht',3,'mcq','Look at the line for 0.04% CO_2 at high light intensity. Which change would increase the rate of photosynthesis?','HT'],
+ ['limitht',3,'mcq','At the same high light intensity, why is the 0.1% CO_2 curve higher than the 0.04% CO_2 curve?','HT'],
  ['limitht',7,'two','On a bright, warm day, a grower adds extra carbon dioxide to a greenhouse and the plants grow faster. Which factor was limiting photosynthesis?','HT']
 ];
 const excluded=[
@@ -97,7 +97,7 @@ try{
   const src=new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base);
   assert.equal(src.searchParams.get('topic'),set==='resp'||set==='exercise'?'respiration-exercise':'photosynthesis-limits');
   assert.equal(src.searchParams.get('year'),'10');assert.equal(src.searchParams.get('revise'),set);
-  if(set==='resp'||set==='exercise')assert.equal(src.searchParams.get('route'),'learn');
+  assert.equal(src.searchParams.get('route'),'learn');
   if(set==='limitht'&&index===1){
    assert.equal(src.searchParams.get('focus'),'light-distance');
    const higher=frame.getByText('Higher Tier',{exact:true}).locator('..');
@@ -124,6 +124,21 @@ try{
  const storedOxygenFeedback=await page.locator('#fb').innerText();
  assert.match(storedOxygenFeedback,/oxygen debt is the extra oxygen needed after exercise to support recovery/i,'Feedback distinguishes recovery oxygen from oxygen stored before exercise');
  assert.doesNotMatch(storedOxygenFeedback,/muscles don.t store oxygen/i,'Feedback does not deny that muscles store oxygen');
+ // Check the reason for the vertical difference at fixed light intensity.
+ const curveQuestion = photosynthesis.find(([set, index]) => set === 'limitht' && index === 3);
+ for (const [choice, feedback] of [
+  ['More carbon dioxide is available as a reactant for photosynthesis', /carbon dioxide limits the rate/i],
+  ['The plants on the higher curve receive more light', /same point on the horizontal axis/i],
+  ['Carbon dioxide supplies the energy for photosynthesis', /light supplies the energy/i],
+  ['The higher curve shows more carbon dioxide produced by photosynthesis', /vertical axis shows the rate/i]
+ ]) {
+  const [set, index, type, prompt, tier] = curveQuestion;
+  await loadSource(set, index, prompt, type, tier);
+  await page.getByRole('radio', {name: choice, exact: true}).press('Space');
+  await page.locator('#act').press('Enter');
+  assert.match(await page.locator('#fb').innerText(), feedback);
+  assert.equal(await page.locator('#qf .opt.right input:checked').count(), choice.startsWith('More carbon dioxide') ? 1 : 0);
+ }
  // The agreed oxygen-debt wording correction also covers the existing key
  // ideas and adjacent unlinked questions without expanding the audited set.
  const q13=await loadSource('exercise',13,'Explain what is meant by an oxygen debt.','short','HT');

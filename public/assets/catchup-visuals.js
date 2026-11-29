@@ -257,7 +257,7 @@ var diagrams={
 var simulations={
  kinetics:{name:"Enzyme kinetics",href:"/teaching/simulations/enzyme-kinetics/"},
  inhibition:{name:"Enzyme inhibition",href:"/teaching/simulations/enzyme-inhibition/"},
- molecular:{name:"Molecular biology",href:"/teaching/simulations/molecular-biology/"},
+ molecular:{name:"Molecular biology simulation (opens on DNA replication; select a process)",href:"/teaching/simulations/molecular-biology/"},
  bioenergetics:{name:"Bioenergetics",href:"/teaching/simulations/bioenergetics/"},
  cardiac:{name:"Cardiac cycle",href:"/teaching/simulations/cardiac-cycle/"}
 };

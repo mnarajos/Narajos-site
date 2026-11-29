@@ -329,7 +329,7 @@ window.KeystoneHumanLessons = {
       model: [
         "When a cyclist's leg muscles work harder, their demand for oxygen rises as aerobic respiration increases.",
         "Deeper or more frequent breaths renew alveolar air. Oxygen diffuses into the blood and binds to haemoglobin.",
-        "If more blood reaches the working muscles per minute, delivery can rise. Oxygen leaves haemoglobin and diffuses towards respiring cells."
+        "If more blood reaches the working muscles per minute, delivery can rise. Oxygen leaves haemoglobin and diffuses towards respiring cells. Carbon dioxide produced by respiring muscle cells diffuses into the blood. Blood carries it back to the lungs, where it diffuses into the alveoli and is breathed out."
       ],
       guided: choice("Lung exchange is normal and the oxygen content of arterial blood stays similar, but blood flow to a working muscle falls. Which link limits delivery?", 1,
         [["Oxygen can no longer diffuse into the lungs from the air.", "Ventilation brings air into the lungs. Exchange is stated to be normal."], ["Less oxygen-carrying blood reaches the muscle per minute.", ""], ["The muscle must now require less ATP.", "The change in blood flow does not establish lower demand."]],
@@ -395,11 +395,12 @@ window.KeystoneHumanLessons = {
     },
     "f170/3.1.2": {
       revision: 1,
+      explanationTargets: ["diabetes"],
       goal: "Interpret fictional glucose-tolerance data and separate a slower return from an explanation of its cause.",
       activate: ["Quick check: what is a baseline?", "A value at the start that you compare later readings with. Fasting helps reduce the immediate influence of a recent meal before the starting measurement."],
       explain: [
         "A glucose-tolerance test tracks blood glucose after a measured glucose load under a standard procedure. Compare the starting value, peak and later readings. The graph shows how glucose changes over time.",
-        "In type 1 diabetes, autoimmune damage to pancreatic beta cells can lead to very little insulin being produced. In type 2 diabetes, target tissues respond poorly to insulin, and insulin secretion may later become insufficient. Both can result in raised blood glucose. A glucose curve alone does not identify the type."
+        "In type 1 diabetes, autoimmune damage to pancreatic beta cells can lead to very little insulin being produced. Insulin replacement supplies the missing signal; monitoring is needed because requirements vary with food and activity, and too much insulin can cause hypoglycaemia. In type 2 diabetes, target tissues respond poorly to insulin, and insulin secretion may later become insufficient. Both can result in raised blood glucose. A glucose curve alone does not identify the type."
       ],
       prior: ["f170/3.1.1", "Review the insulin feedback loop"],
       graph: { times: [0, 30, 60, 90, 120], values: [5, 8.8, 7.6, 6.1, 5.3], scaleMax: 12,

@@ -116,6 +116,8 @@
     return (lesson.explain || []).map((line, index) =>
       (index === 0 && lesson.explanationTargets?.includes("septum")
         ? '<p data-hb-explanation="septum" tabindex="-1">' + escape(line) + '</p>'
+        : index === 1 && lesson.explanationTargets?.includes("diabetes")
+        ? '<p data-hb-explanation="diabetes" tabindex="-1">' + escape(line) + '</p>'
         : paragraphs([line])) + (lesson.explainPhotos?.[index] || []).map(photo => figure(photo)).join("") + (lesson.explainDiagrams?.[index] || []).map(teachingDiagram).join("")
     ).join("");
   }

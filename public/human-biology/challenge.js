@@ -8,6 +8,33 @@ var K="narajos-human-challenge-v2-",SK=K+"session",PK=K+"progress",RK=K+"rotatio
 try{var r=JSON.parse(localStorage.getItem(PK)||"{}");if(r&&typeof r==="object"&&!Array.isArray(r))progress=r;}catch(_){}
 try{var rr=JSON.parse(localStorage.getItem(RK)||"{}");if(rr&&typeof rr==="object"&&!Array.isArray(rr))rotation=rr;}catch(_){}
 var all=db.questions,byId={},skills=window.KeystoneHumanSkills,ladders=window.KeystoneHumanProgressions;all.forEach(function(q){byId[q.id]=q;});
+// Reuse the authored Learn activities; do not add duplicates to the broader bank.
+// The lesson is loaded after this engine, so construct its focused questions lazily.
+var glucoseQuestions=null;
+function ensureGlucoseQuestions(){
+ if(glucoseQuestions)return glucoseQuestions;
+ var lesson=window.KeystoneHumanLessons?.["f170/3.1.2"];
+ if(!lesson?.guided||!lesson?.followup||!lesson?.apply||!lesson?.graph)return [];
+ function choice(id,source,hint){
+  var q={id:id,unit:"f170",area:3,section:"3.1.2",level:"apply",type:"single",stem:source.prompt,
+   options:source.options.map(function(o){return o[0];}),correct:source.answer,model:source.options[source.answer][0],explain:source.explanation,
+   optionFeedback:source.options.map(function(o){return o[1];}),
+   safeOptionFeedback:source.options.map(function(o,i){return i;}).filter(function(i){return i!==source.answer;}),
+   hintCue:hint||source.hints?.[0]};
+  return q;
+ }
+ var guided=choice("learn-glucose-guided",lesson.guided),followup=choice("learn-glucose-followup",lesson.followup,"What does the graph measure directly, and what would need a separate measurement?");
+ // The standalone follow-up describes only a slow fall. Its original feedback
+ // about an earlier rise depended on the Learn graph, which is not shown here.
+ followup.safeOptionFeedback=[0];
+ guided.graph=lesson.graph;
+ var source=lesson.apply,table=source.table;
+ var written={id:"learn-glucose-apply",unit:"f170",area:3,section:"3.1.2",level:"apply",type:"written",stem:source.prompt,
+  markPoints:source.points,model:source.points.join(" "),explain:source.explanation,hintCue:source.hints?.[0],
+  evidenceTable:{caption:table.caption,columns:table.head,rows:table.rows}};
+ glucoseQuestions=[guided,followup,written];glucoseQuestions.forEach(function(q){byId[q.id]=q;});
+ return glucoseQuestions;
+}
 const transplantActivities=window.KeystoneTransplantActivities;
 var render=null,visible=false,lastRoute="",skillExampleStem="";
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(a){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[a];});}
@@ -51,7 +78,7 @@ function rotatePool(list){
 }
 function rememberVersions(ids){ids.forEach(function(id){var q=byId[id];if(!q||!q.family)return;var past=rotation[q.family]||[];rotation[q.family]=past.filter(function(x){return x!==id;}).concat(id).slice(-2);});try{localStorage.setItem(RK,JSON.stringify(rotation));}catch(_){}}
 function familyInQueue(q){return session&&session.queue.some(function(id){var x=byId[id];return x&&(x.family||x.id)===(q.family||q.id);});}
-function restore(key=SK){try{var x=pausedSession&&sessionKey(pausedSession)===key?pausedSession:JSON.parse(localStorage.getItem(key)||"null");if(x&&x.skillId){if(!skills||x.skillsVersion!==skills.version||!skills.get(x.skillId)||!Array.isArray(x.generated)||x.generated.length>10)return null;x.generated.forEach(function(g){var q=skills.generate(x.skillId,g.level,g.seed);byId[q.id]=q;});}if(x&&Array.isArray(x.queue)&&x.queue.length&&x.queue.every(function(id){return !!byId[id];})&&x.index<x.queue.length&&!x.complete&&x.route&&x.unit){x.hintsUsed=x.hintsUsed||{};x.quickCheckIds=x.quickCheckIds||{};x.quickCheckLinks=x.quickCheckLinks||{};x.guidedFirst=x.guidedFirst||0;x.quickChecksSeen=x.quickChecksSeen||0;x.quickChecksPassed=x.quickChecksPassed||0;initialiseOutcomes(x);return x;}}catch(_){}return null;}
+function restore(key=SK){try{ensureGlucoseQuestions();var x=pausedSession&&sessionKey(pausedSession)===key?pausedSession:JSON.parse(localStorage.getItem(key)||"null");if(x&&x.skillId){if(!skills||x.skillsVersion!==skills.version||!skills.get(x.skillId)||!Array.isArray(x.generated)||x.generated.length>10)return null;x.generated.forEach(function(g){var q=skills.generate(x.skillId,g.level,g.seed);byId[q.id]=q;});}if(x&&Array.isArray(x.queue)&&x.queue.length&&x.queue.every(function(id){return !!byId[id];})&&x.index<x.queue.length&&!x.complete&&x.route&&x.unit){x.hintsUsed=x.hintsUsed||{};x.quickCheckIds=x.quickCheckIds||{};x.quickCheckLinks=x.quickCheckLinks||{};x.guidedFirst=x.guidedFirst||0;x.quickChecksSeen=x.quickChecksSeen||0;x.quickChecksPassed=x.quickChecksPassed||0;initialiseOutcomes(x);return x;}}catch(_){}return null;}
 function initialiseOutcomes(item){
  if(item.evidenceVersion===2)return;
  item.evidenceVersion=2;
@@ -163,13 +190,16 @@ function isKnowledge(unit){return /^f17[2-7]$/.test(unit);}
 function unitMeta(unit){return db.units.filter(function(x){return x.id===unit;})[0]||null;}
 function areaName(unit,area){var F=["","Human cells and tissues","Physiology and organ systems","Endocrinology, nerves, and reproduction","Microbiology"];var H=["","Causes and effects of disease","Treatment and prevention","Immunology","Diagnosis and monitoring","Research and confidentiality"];var U=unitMeta(unit);return (unit==="f170"?F:unit==="f171"?H:U&&U.areas||[])[area]||"Topic";}
 function filter(unit,scope){
+ if(scope==="focus-glucose-tolerance")return unit==="f170"?ensureGlucoseQuestions():[];
  var list=all.filter(function(q){return q.unit===unit;});
  if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return q.section===scope;});
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
+ else if(scope==="focus-system-hierarchy")list=list.filter(function(q){return q.id==="p-phys-tissue-order-diagnostic";});
+ else if(scope==="focus-ventilation")list=list.filter(function(q){return q.family==="phys-ventilation";});
  else if(scope==="core"||scope==="apply"||scope==="stretch")list=list.filter(function(q){return q.level===scope;});
  else if(scope.startsWith("case-"))list=list.filter(q=>q.id===scope&&q.caseTitle);
- else if(scope==="f175-transport"||byId[scope]?.catchup||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
+ else if(scope==="f175-transport"||byId[scope]?.catchup||byId[scope]?.family==="phys-ventilation"||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
  else if(scope==="sam")list=list.filter(function(q){return q.samAligned;});
  else if(scope==="weak")list=list.filter(function(q){return needsPractice(progress[q.id]);});
  return list;
@@ -336,7 +366,7 @@ function makeSession(unit,scope,route,origin){
  if(unit==="f171"&&scope==="clinical")return showClinicalCases();
  var point=ladders&&ladders.get(scope);
  if(point&&point.unit!==unit)return intro(unit);
- var selected=rotatePool(filter(unit,scope));if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
+ var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
  var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"?6:8;
  // Mixed sessions deliberately span question formats; the sample-informed mode
  // also spreads questions across topic areas where the bank permits.
@@ -359,6 +389,7 @@ function makeSession(unit,scope,route,origin){
  var ids;
  if(point){ids=[point.foundation,rotatePool(point.core.map(function(id){return byId[id];}))[0].id];ids=[ids[0],point.diagnostic,ids[1],point.challenge];}
  else if(scope==="methods"){ids=selected.sort(function(a,b){return a.methodOrder-b.methodOrder;}).map(function(q){return q.id;});}
+ else if(scope==="focus-glucose-tolerance"){ids=ensureGlucoseQuestions().map(function(q){return q.id;});}
  else if(scope==="all"){ids=quickMixQueue(unit,size);}
  else if(/^a[1-5]$/.test(scope)){
   // Topic practice is instructionally sequenced; unlike the mixed revision mode,
@@ -731,7 +762,7 @@ function drawQuestion(animateFeedback=false){
   save();
  }
 
- var tissueSection=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234])(?:\?|$)/.exec(session.route||"");
+ var tissueSection=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12])(?:\?|$)/.exec(session.route||"");
  var tissue=tissueSection&&ladders?.tissueRoutes?.[tissueSection[1]];
  var sub=tissue?tissue.title:session.scope==="methods"?"Choose and apply a method":session.skillId?skills.get(session.skillId).name:title(q.unit),num=session.index+1,max=session.skillId?10:session.queue.length;
  var prog=(100*(session.index/max)).toFixed(1),showing=session.phase==="feedback";
@@ -803,7 +834,7 @@ function drawQuestion(animateFeedback=false){
  else if(session.lastResult===false&&!session.wasSkipped)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button><button class="button secondary" data-k-action="next" type="button">Continue →</button></div>';
  else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button></div>';
  else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button></div>';
- else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&(session.lastResult===true||(tissueSection[1].startsWith("2.1.")&&q.type==="written"&&["reviewed","review-needs-work"].includes(session.outcomes[session.index])))?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button></div>';
+ else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&(session.lastResult===true||((tissueSection[1].startsWith("2.")||tissueSection[1].startsWith("3.1."))&&q.type==="written"&&["reviewed","review-needs-work"].includes(session.outcomes[session.index])))?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button></div>';
  h+='</div><p class="k-question-footer">Topic '+q.area+' · '+esc(areaName(q.unit,q.area))+(q.knowledgeOnly?' · Knowledge practice only':q.samAligned?' · Skills reflected in OCR sample material':' · Specification coverage')+' · Original question</p></div>';
  show(h);
  // Only individually reviewed incidental definitions are available on Hint.
@@ -833,6 +864,8 @@ function validateAnswer(q,a){
 }
 function planQuickCheck(q){
  if(session&&(session.skillId||session.point||session.scope==="methods"))return null; // Keep authored point sequences in their intended order.
+ if(session&&["focus-system-hierarchy","focus-ventilation","focus-glucose-tolerance"].includes(session.scope))return null; // Focused practice stays on its stated objective.
+ if(session&&byId[session.scope]?.family==="phys-ventilation")return null; // Direct ventilation questions retain the same objective too.
  if(session&&session.unit==="f170"&&byId[session.scope]&&
     (/^1\.1\./.test(byId[session.scope].section||"")||/^1\.1\./.test(byId[session.scope].catchup||"")||session.scope==="f170-microvilli-transfer"||(session.topicContext&&/^catchup\/f170\/1\.1\./.test(session.returnTo||""))))return null; // Keep linked single questions on their objective, regardless of entry route.
  if(!session||isQuickCheck(q)||(session.quickChecksPlanned||0)>=2)return null;
@@ -989,6 +1022,7 @@ function showCompletion(old,animate=false){
  '<a class="button '+(old.needsReview?'secondary':'primary')+'" href="#challenge/'+old.unit+'">Choose another set</a>'+skillReturnLink(old.returnTo)+'</div></div>';show(h);
 }
 function route(r,renderer){
+ ensureGlucoseQuestions();
  render=renderer;lastRoute=r;
  const matchActivity=/^challenge\/f170\/([a-z-]+)(?:\?from=(.+))?$/.exec(r);
  const activity=matchActivity&&transplantActivities?.get(matchActivity[1]);
@@ -1005,7 +1039,7 @@ function route(r,renderer){
   if(completed){visible=false;lastRoute=completed.route;return showCompletion(completed);}
   return landing();
  }
- var revise=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234])(?:\?from=(catchup\/f170\/(?:1\.2\.[123]|2\.1\.[1234])(?:\/\d+)?))?$/.exec(r);
+ var revise=/^revise\/f170\/(1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12])(?:\?from=(catchup\/f170\/(?:1\.2\.[123]|2\.1\.[1234]|2\.2\.[123]|3\.1\.[12])(?:\/\d+)?))?$/.exec(r);
  if(revise&&revise[2]&&revise[2].split("/")[2]!==revise[1])return intro("f170");
  var entry=revise&&ladders?.tissueRoutes?.[revise[1]];
  var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([a-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
