@@ -11,6 +11,10 @@ const id = params.get("topic");
 // These reviewed connections reuse existing teaching. Keep the original
 // year-based URLs and progress keys; GCSE context changes navigation only.
 const gcsePairs = {
+  "reproductive-hormones": {topic: "b5", revisions: [["repro", "Hormones in human reproduction"], ["endocrine", "The endocrine system"], ["contra", "Contraception"], ["fertility", "Treating infertility"], ["traps", "Exam traps: Homeostasis and response"]]},
+  "glucose-control": {topic: "b5", revisions: [["glucose", "Control of blood glucose"], ["traps", "Exam traps: Homeostasis and response"]]},
+  "reflex-response": {topic: "b5", revisions: [["nervous", "The nervous system and reflexes"], ["homeo", "Homeostasis"], ["traps", "Exam traps: Homeostasis and response"]]},
+  "ruler-drop": {topic: "b5", revisions: [["nervous", "The nervous system and reflexes"]]},
   "cell-structures": {topic: "b1", revisions: [["cells", "Animal and plant cells"]]},
   mitosis: {topic: "b1", revisions: [["mitosis", "Mitosis and the cell cycle"]]},
   osmosis: {topic: "b1", revisions: [["osmosis", "Osmosis (part 1)"]]},
@@ -26,7 +30,7 @@ const gcsePairs = {
   "vaccine-memory": {topic: "b3", scope: "This lesson introduces specific antibodies, vaccination and why antibiotics do not treat viruses. The revision sets also cover memory-cell detail, population immunity and other infection topics.", revisions: [["vaccination", "Vaccination"], ["traps", "Exam traps: Infection and response"]]},
   "prevention-and-medicines": {topic: "b3", scope: "This lesson introduces transmission, symptoms, antibiotic resistance and medicine testing. The revision sets also cover other diseases and aspects of drug development, including placebo and double-blind trials.", revisions: [["viral", "Viral diseases"], ["bacterial", "Bacterial diseases"], ["fungprot", "Fungal and protist diseases"], ["pathogens", "Pathogens and how they spread"], ["drugs", "Antibiotics and painkillers"], ["devel", "Discovering and developing drugs"], ["traps", "Exam traps: Infection and response"]]}
 };
-const gcseTopicTitles = {b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
+const gcseTopicTitles = {b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
 if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
@@ -170,7 +174,8 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     // A targeted question opens the relevant existing Higher Tier note while
     // keeping the lesson heading and orientation at the top of the page.
     const lightDistance = id === "photosynthesis-limits" && params.get("focus") === "light-distance";
-    if (lightDistance || (id === "respiration-exercise" && params.get("focus") === "oxygen-debt")) extension.open = true;
+    const b5Higher = pair?.topic === "b5" && params.get("focus") === "higher";
+    if (b5Higher || lightDistance || (id === "respiration-exercise" && params.get("focus") === "oxygen-debt")) extension.open = true;
     const summary = document.createElement("summary");
     const detail = document.createElement("p");
     if (Array.isArray(lesson.higher)) {
@@ -178,7 +183,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
       summary.textContent = label;
       detail.textContent = prompt;
       const worked = document.createElement("details");
-      if (lightDistance) worked.open = true;
+      if (lightDistance || b5Higher) worked.open = true;
       const reveal = document.createElement("summary");
       reveal.textContent = "Check your reasoning";
       const reasoning = document.createElement("p");

@@ -6179,6 +6179,109 @@ var B4_REVIEWED_STEMS={
  resp:["Which is the word equation for aerobic respiration?","What does anaerobic respiration in muscles produce?","What does anaerobic respiration in yeast produce?","Why does anaerobic respiration transfer less energy than aerobic respiration?","Compare aerobic respiration and anaerobic respiration in muscles.","Use the table. What is X?","Build the word equation for aerobic respiration.","Which statement about respiration is correct?"],
  exercise:["Why does heart rate increase during exercise?","What happens when muscles don’t get enough oxygen?","A student starts to run. What happens to their breathing rate?","Build the word equation for anaerobic respiration in muscles.","A question asks: “Explain why muscles may respire anaerobically during vigorous exercise.” (2 marks) Which answer would score more marks?","What happens to the lactic acid after exercise?","What is oxygen debt?","Why does the heart rate stay high for a few minutes after the exercise stops?"]
 };
+// Approved B5 links use the authored prompt and tier within each revision set.
+var B5_TEACHING = [
+ {id: "ruler-drop", title: "Reaction time", year: 10, questions: {
+  nervous: {
+   F: [
+    "In the ruler-drop test, what shows a faster reaction time?",
+    "Required practical: some catchers watch the dropper’s hand and guess when the ruler will fall. How can this be improved?"
+   ],
+  },
+ }},
+ {id: "reflex-response", title: "Reflexes and nervous coordination", year: 10, questions: {
+  nervous: {
+   F: [
+    "Put the parts of a reflex arc in order.",
+    "How does information cross a synapse?",
+    "Why are reflex actions important?",
+    "Complete the sentences about neurones.",
+    "A person touches a hot object and pulls their hand away. Describe the pathway of this reflex.",
+    "Look at the flow diagram of a reflex arc. What is X?",
+    "Read the text about a reflex action.",
+    "A student wrote this about a reflex arc."
+   ],
+  },
+  homeo: {
+   F: [
+    "Which of these is an effector?"
+   ],
+  },
+  traps: {
+   F: [
+    "Which is the correct pathway for a reflex action?",
+    "A question asks: “Explain why reflex actions are rapid.” (2 marks) Which answer would score more marks?",
+    "Which explanation fits? Why is a reflex action faster than a response you think about?"
+   ],
+  },
+ }},
+ {id: "glucose-control", title: "Maintaining blood glucose", year: 10, questions: {
+  glucose: {
+   F: [
+    "Which organ monitors and controls blood glucose concentration?",
+    "What does insulin do?",
+    "Complete the sentences about blood glucose.",
+    "Explain how the body brings the blood glucose concentration back to normal after a meal.",
+    "A question asks: “Explain how blood glucose concentration is brought back down after a meal.” (3 marks) Which answer would score more marks?"
+   ],
+   HT: [
+    "What does glucagon do?",
+    "Explain how insulin and glucagon control blood glucose by negative feedback."
+   ],
+  },
+  traps: {
+   F: [
+    "After a meal, blood glucose concentration rises. What does the pancreas do?",
+    "A person with type 2 diabetes still produces insulin. Why is their blood glucose high after a meal?",
+    "Precision check. An exam question asks: ‘Describe what insulin does.’ Sort each answer.",
+    "Which explanation fits? Why does blood glucose fall after insulin is released?"
+   ],
+   HT: [
+    "Insulin, glucagon, or glycogen? Sort each statement.",
+    "‘Explain why blood glucose falls after a meal.’ (2 marks) A student wrote: ‘The pancreas releases insulin. Insulin makes glucose move into cells. Glucagon is also released, which lowers blood glucose too.’ Does the answer get both marks?"
+   ],
+  },
+ }},
+ {id: "reproductive-hormones", title: "Hormones and the menstrual cycle", year: 10, questions: {
+  repro: {
+   F: [
+    "Match each hormone to its role in the menstrual cycle.",
+    "What is ovulation?",
+    "Use the table. What is the role of LH?"
+   ],
+  },
+  endocrine: {
+   F: [
+    "How do hormones reach their target organs?",
+    "Complete the sentences about hormones."
+   ],
+  },
+  contra: {
+   F: [
+    "Which method also reduces the risk of sexually transmitted infections?",
+    "Use the table. What is X?"
+   ],
+  },
+  fertility: {
+   HT: [
+    "Which two hormones are given as a fertility drug?"
+   ],
+  },
+  traps: {
+   F: [
+    "A student wrote this about hormones."
+   ],
+  },
+ }},
+];
+function b5QuestionPair(pairs, set, question) {
+ for (var pair of pairs) {
+  var prompts = pair.questions[set][question.tier];
+  if (prompts && prompts.includes(question.q)) {
+   return question.tier === "HT" ? Object.assign({}, pair, {focus: "higher"}) : pair;
+  }
+ }
+}
 var B3_SCOPE={vaccination:"Learn covers how vaccination prepares an immune response; this set also asks about memory cells and protection across populations.",viral:"Learn covers measles transmission; this set also covers HIV and plant viruses.",bacterial:"Learn covers transmission through contaminated food; this set also covers other bacterial diseases.",fungprot:"Learn covers malaria transmission and prevention; this set also covers fungal disease.",pathogens:"Learn covers examples of disease transmission and malaria; this set also covers a wider range of pathogens.",drugs:"Learn compares antibiotics and painkillers; this set also covers antibiotic resistance.",devel:"Learn covers safety, effectiveness and dosage; this set also covers stages and trial design.",traps:"The Learn lessons cover selected ideas about vaccines, transmission and medicines; this set also covers population immunity and trial design."};
 // Only questions supported by the relevant teaching are linked. These mixed
 // sets also contain other content that needs separate teaching review.
@@ -6235,9 +6338,11 @@ var B2_REVIEWED_STEMS={
  lungs:["Which gas diffuses from the alveoli into the blood for use in respiration?","Which three features make the alveoli efficient at gas exchange?","Why are the walls of the alveoli very thin?","Explain how the alveoli are adapted for gas exchange."],
  transpiration:["In simple words, what is translocation?","Now in exam wording. What is translocation?","What is transpiration?","Complete the sentences about transport in plants.","A plant is moved from still air into moving air. What happens to its rate of transpiration?","Why does transpiration slow down when the air is very humid?"]
 };
-function gcseLearnPairs(t,c){if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];if(t==="b2")return B2_LEARN[c]||[];if(t==="b3")return B3_LEARN[c]||[];if(t==="b4")return B4_LEARN[c]||[];if(t==="c1")return C1_LEARN[c]||[];if(t==="p1")return P1_LEARN[c]||[];return [];}
-function gcseLearnHref(pair,c){return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(c&&(B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
-function questionLearnPair(t,c,q,q0){var pairs=gcseLearnPairs(t,c);if(t==="b1")return pairs[0];if(t==="b4"){var b4=B4_REVIEWED_STEMS[c];if(q0.t==="gen"||!b4||b4.indexOf(q.q)<0)return;if(c==="exercise"&&["What happens to the lactic acid after exercise?","What is oxygen debt?","Why does the heart rate stay high for a few minutes after the exercise stops?"].indexOf(q.q)>-1)return Object.assign({},pairs[0],{focus:"oxygen-debt"});if(c==="limitht"){if(q.q==="A lamp is moved from 10 cm to 20 cm away from some pondweed. What happens to the light intensity?")return Object.assign({},pairs[0],{focus:"light-distance"});return Object.assign({},pairs[0],{label:"Interacting limiting factors"});}return pairs[0];}if(t==="c1"||t==="p1"){var stems=CP_REVIEWED_STEMS[t][c];return q0.t!=="gen"&&stems&&stems.indexOf(q.q)>-1?pairs[0]:undefined;}if(t==="b3"){var reviewed=B3_REVIEWED_STEMS[c],target=q0.t!=="gen"&&reviewed&&reviewed[q.q],pair=pairs.find(function(p){return p.id===target;});if(!pair)return;if(c==="fungprot"&&q.q==="What is the role of the mosquito in malaria?")return Object.assign({},pair,{label:"How mosquitoes carry the malaria pathogen"});if(c==="traps"&&q.q==="Which explanation fits? Why are antibiotics not prescribed for a cold?")return Object.assign({},pair,{label:"Why antibiotics do not treat viruses"});return pair;}if(t!=="b2")return;if(B2_REVIEWED_STEMS[c])return B2_REVIEWED_STEMS[c].indexOf(q.q)>-1?pairs[0]:undefined;if(!(c==="enzymes"||c==="enzymes2"))return;var id=B2_ENZYME_LEARN[c][q.q];return pairs.find(function(p){return p.id===id;});}
+function gcseLearnPairs(t,c){if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];if(t==="b2")return B2_LEARN[c]||[];if(t==="b3")return B3_LEARN[c]||[];if(t==="b4")return B4_LEARN[c]||[];if(t==="b5")return B5_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));if(t==="c1")return C1_LEARN[c]||[];if(t==="p1")return P1_LEARN[c]||[];return [];}
+function gcseLearnHref(pair,c){return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+(pair.route?'&route='+pair.route:'')+(pair.focus?'&focus='+pair.focus:'')+'&from=gcse'+(c&&(pair.questions||B2_LEARN[c]||B3_LEARN[c]||B4_LEARN[c]||C1_LEARN[c]||P1_LEARN[c])?'&revise='+c:'');}
+function questionLearnPair(t,c,q,q0){var pairs=gcseLearnPairs(t,c);
+ if(t==="b5")return b5QuestionPair(pairs,c,q0);
+ if(t==="b1")return pairs[0];if(t==="b4"){var b4=B4_REVIEWED_STEMS[c];if(q0.t==="gen"||!b4||b4.indexOf(q.q)<0)return;if(c==="exercise"&&["What happens to the lactic acid after exercise?","What is oxygen debt?","Why does the heart rate stay high for a few minutes after the exercise stops?"].indexOf(q.q)>-1)return Object.assign({},pairs[0],{focus:"oxygen-debt"});if(c==="limitht"){if(q.q==="A lamp is moved from 10 cm to 20 cm away from some pondweed. What happens to the light intensity?")return Object.assign({},pairs[0],{focus:"light-distance"});return Object.assign({},pairs[0],{label:"Interacting limiting factors"});}return pairs[0];}if(t==="c1"||t==="p1"){var stems=CP_REVIEWED_STEMS[t][c];return q0.t!=="gen"&&stems&&stems.indexOf(q.q)>-1?pairs[0]:undefined;}if(t==="b3"){var reviewed=B3_REVIEWED_STEMS[c],target=q0.t!=="gen"&&reviewed&&reviewed[q.q],pair=pairs.find(function(p){return p.id===target;});if(!pair)return;if(c==="fungprot"&&q.q==="What is the role of the mosquito in malaria?")return Object.assign({},pair,{label:"How mosquitoes carry the malaria pathogen"});if(c==="traps"&&q.q==="Which explanation fits? Why are antibiotics not prescribed for a cold?")return Object.assign({},pair,{label:"Why antibiotics do not treat viruses"});return pair;}if(t!=="b2")return;if(B2_REVIEWED_STEMS[c])return B2_REVIEWED_STEMS[c].indexOf(q.q)>-1?pairs[0]:undefined;if(!(c==="enzymes"||c==="enzymes2"))return;var id=B2_ENZYME_LEARN[c][q.q];return pairs.find(function(p){return p.id===id;});}
 var learnReturnFocus=null,learnPushed=false,learnClosingPop=false,lastLearn=null,learnObserver=null;
 function closeB1Learn(fromHistory){
  var d=$("#gcse-learn-dialog");if(!d||!d.open)return;
