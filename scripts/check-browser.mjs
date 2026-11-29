@@ -1718,10 +1718,12 @@ try{
  assert(await navPage.getByText(/small green bodies inside the cells are chloroplasts/).isVisible());
  const microscopeCheck=navPage.locator('[aria-labelledby="catchup-q3"]');
  await microscopeCheck.getByRole("button",{name:/edges are straight/}).press("Enter");
+ await microscopeCheck.getByRole("button",{name:"Check",exact:true}).press("Enter");
  await microscopeCheck.getByRole("status").filter({hasText:/Some animal cells/}).waitFor();
  await microscopeCheck.getByRole("button",{name:"There is too little evidence to decide."}).press("Enter");
+ await microscopeCheck.getByRole("button",{name:"Check",exact:true}).press("Enter");
  const microscopeResult=microscopeCheck.getByRole("status");
- await microscopeResult.locator('[data-learning-feedback="corrected"]').waitFor();
+ await microscopeResult.locator('[data-learning-feedback="correct"]').waitFor();
  assert.match(await microscopeResult.innerText(), /Both types can have nuclei/);
  await checkReadingSpacing(navPage,"Year 7 cell diagrams");
  await navPage.goto(base+"/ks3/adaptation/");
@@ -1830,11 +1832,14 @@ try{
  await navPage.goto(base+"/science-practice/#ks3-cells");
  await navPage.waitForURL(base+"/ks3/cells/");
  await navPage.getByRole("heading",{name:"Cells and microscopes",exact:true}).waitFor();
- await navPage.getByRole("button",{name:"Cell membrane",exact:true}).click();
- await navPage.getByRole("status").filter({hasText:"firm layer outside it is the cell wall"}).waitFor();
- await navPage.getByRole("button",{name:"Cell wall",exact:true}).click();
- const cellFeedback=navPage.getByRole("status").filter({hasText:"The cell wall gives the cell support"});
- await cellFeedback.locator('[data-learning-feedback="corrected"]').waitFor();
+ const cellCheck=navPage.locator('[aria-labelledby="catchup-q1"]');
+ await cellCheck.getByRole("button",{name:"Cell membrane",exact:true}).click();
+ await cellCheck.getByRole("button",{name:"Check",exact:true}).click();
+ await cellCheck.getByRole("status").filter({hasText:"firm layer outside it is the cell wall"}).waitFor();
+ await cellCheck.getByRole("button",{name:"Cell wall",exact:true}).click();
+ await cellCheck.getByRole("button",{name:"Check",exact:true}).click();
+ const cellFeedback=cellCheck.getByRole("status").filter({hasText:"The cell wall gives the cell support"});
+ await cellFeedback.locator('[data-learning-feedback="correct"]').waitFor();
  await navPage.getByText("Compare your explanation",{exact:true}).click();
  assert(await navPage.getByText(/The cell wall supports the plant cell/).isVisible());
 
