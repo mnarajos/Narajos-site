@@ -52,12 +52,12 @@ const topicList = document.querySelector("[data-ks3-topics]");
 if (topicList) {
   const topics = Object.keys(curriculum).flatMap(year => topicsForYear(year).map(topic => ({topic, year})));
   topics.sort((a, b) => a.topic.unit.localeCompare(b.topic.unit) || a.year.localeCompare(b.year));
-  for (const {topic, year} of topics) topicList.append(topicItem(topic, year, true));
+  for (const {topic, year} of topics) topicList.append(topicItem(topic, year));
 }
 
 for (const list of document.querySelectorAll("[data-ks3-year]")) {
   const year = list.dataset.ks3Year;
-  for (const topic of topicsForYear(year)) list.append(topicItem(topic, year));
+  for (const topic of topicsForYear(year)) list.append(topicItem(topic, year, true));
   if (location.hash === "#year-" + year) list.closest("details").open = true;
 }
 
