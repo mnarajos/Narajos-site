@@ -57,9 +57,12 @@ try {
   assert(await first.isChecked(), "Reteach preserves response");
   await page.getByRole("button", { name: /Help \(reveals/ }).press("Enter");
   assert.match(await page.locator("#activity").innerText(), /receptor can receive a signal/i);
+  assert.equal(await page.getByRole("button", { name: /Help \(reveals/ }).count(), 0, "opened Help does not offer a redundant reveal button");
+  assert(await page.locator("[data-help-text]").evaluate(el => document.activeElement === el), "opened explanation receives focus");
   await page.reload();
   assert(await first.isChecked(), "reload restores response");
   assert.match(await page.locator("#activity").innerText(), /receptor can receive a signal/i);
+  assert.equal(await page.getByRole("button", { name: /Help \(reveals/ }).count(), 0, "restored Help remains open without a redundant reveal button");
   await page.getByRole("radio").nth(1).check();
   await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
   assert.match(await page.locator("[data-result]").innerText(), /changed receptor binding site/i);
