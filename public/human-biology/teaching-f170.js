@@ -329,7 +329,7 @@ window.KeystoneHumanLessons = {
       model: [
         "When a cyclist's leg muscles work harder, their demand for oxygen rises as aerobic respiration increases.",
         "Deeper or more frequent breaths renew alveolar air. Oxygen diffuses into the blood and binds to haemoglobin.",
-        "If more blood reaches the working muscles per minute, delivery can rise. Oxygen leaves haemoglobin and diffuses towards respiring cells."
+        "If more blood reaches the working muscles per minute, delivery can rise. Oxygen leaves haemoglobin and diffuses towards respiring cells. Carbon dioxide produced by respiring muscle cells diffuses into the blood. Blood carries it back to the lungs, where it diffuses into the alveoli and is breathed out."
       ],
       guided: choice("Lung exchange is normal and the oxygen content of arterial blood stays similar, but blood flow to a working muscle falls. Which link limits delivery?", 1,
         [["Oxygen can no longer diffuse into the lungs from the air.", "Ventilation brings air into the lungs. Exchange is stated to be normal."], ["Less oxygen-carrying blood reaches the muscle per minute.", ""], ["The muscle must now require less ATP.", "The change in blood flow does not establish lower demand."]],
