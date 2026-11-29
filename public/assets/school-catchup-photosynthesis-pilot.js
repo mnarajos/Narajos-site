@@ -72,6 +72,8 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
   }
 
   const params = new URLSearchParams(location.search);
+  const questionReturn = params.get("from") === "gcse" && params.get("returnToQuestion") === "1" && window.parent !== window;
+  const returnToBank = () => window.parent.postMessage({type: "gcse-return-to-question"}, location.origin);
   const requested = params.get("task");
   const requestedTask = requested && /^[1-9]\d*$/.test(requested) ? Number(requested) : 0;
   let active = requestedTask > 0 && requestedTask <= questions.length ? requestedTask
@@ -90,8 +92,10 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
   marker.setAttribute("aria-current", "page");
   const storage = el("p", "", "school-storage-note");
   storage.setAttribute("role", "status");
-  const revisionLink = el("a", "B4 revision questions", "school-b4-revision-link");
-  revisionLink.href = "/gcse/#topic-" + code.toLowerCase();
+  const revisionLink = questionReturn
+    ? action("Return to question", returnToBank, "school-b4-revision-link")
+    : el("a", "B4 revision questions", "school-b4-revision-link");
+  if (!questionReturn) revisionLink.href = "/gcse/#topic-" + code.toLowerCase();
   const current = el("div", "", "school-stages");
   const taskChooser = el("details", "", "school-b4-task-chooser");
   taskChooser.append(el("summary", "Choose a task"));
@@ -308,15 +312,16 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
       current.querySelector('input[name="answer"]:checked')?.focus();
     });
     tryAgain.hidden = !state.correct;
-    const next = action(active === questions.length ? "Return to B4 revision" : active === steps.length ? "Continue: Further practice" : "Continue", () => {
+    const next = action(active === questions.length ? (questionReturn ? "Return to question" : "Return to B4 revision") : active === steps.length ? "Continue: Further practice" : "Continue", () => {
       if (active < questions.length) openTask(active + 1);
+      else if (questionReturn) returnToBank();
       else location.href = "/gcse/#topic-" + code.toLowerCase();
     }, "school-primary");
     next.hidden = !(state.correct || state.helpViewed);
     nextActions.append(tryAgain, next);
     if (active === steps.length) {
-      const revision = el("a", "Return to B4 revision", "school-secondary");
-      revision.href = "/gcse/#topic-" + code.toLowerCase();
+      const revision = questionReturn ? action("Return to question", returnToBank) : el("a", "Return to B4 revision", "school-secondary");
+      if (!questionReturn) revision.href = "/gcse/#topic-" + code.toLowerCase();
       nextActions.append(revision);
     }
     if (!next.hidden) check.className = "school-secondary";
