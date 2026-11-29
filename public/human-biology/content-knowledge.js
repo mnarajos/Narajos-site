@@ -1096,6 +1096,7 @@ window.KeystoneHumanKnowledge={
         "The case says that ovulation occurs normally. Find the next step after release that depends on the fimbriae.",
         "The fimbriae act before the usual meeting of gametes. Attachment of an existing blastocyst takes place in the uterine lining."
       ],
+      "safeOptionFeedback": [2],
       "samAligned": false,
       "knowledgeOnly": true
     },
@@ -2196,6 +2197,7 @@ window.KeystoneHumanKnowledge={
         "Different substances can move the same relative distance under one set of conditions.",
         "0.50 applies to the lower unknown spot. The question asks about the upper one, which aligns with K."
       ],
+      "safeOptionFeedback": [0],
       "misconception": "Distance travelled starts at the baseline. Matching movement supports a possible match.",
       "hintCue": "Compare where the spot and solvent front ended with where each started.",
       "samAligned": false,

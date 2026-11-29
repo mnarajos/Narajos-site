@@ -34,6 +34,8 @@ try {
    await help.focus();await page.keyboard.press('Enter');
    assert(await page.locator('[data-help-content]').isVisible());
    assert(await correct.isChecked());
+   assert(await page.locator('[data-k-action="continue-help"]').evaluate(el=>el.classList.contains('primary')),'Continue is prominent after Help');
+   assert(await page.getByRole('button',{name:'Check',exact:true}).evaluate(el=>el.classList.contains('secondary')),'Check remains available as a secondary action');
    await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
    assert(await page.locator('[data-learning-feedback="correct"]').isVisible());
    assert.match(await page.locator('.k-feedback').innerText(),/Why it works:/);
@@ -61,6 +63,7 @@ try {
   await page.clock.fastForward(10010);
   await page.locator('[data-k-action="help"]').click();
   assert(await page.locator('[data-help-content]').isVisible());
+  assert(await page.locator(`input[name="kchoice"][value="${wrongValue}"]`).isChecked(),'Help preserves the draft before continuing');
   await page.locator('[data-k-action="continue-help"]').click();
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session')));
   assert.notEqual(saved.outcomes[0],'independent','viewing Help is not an independent correct answer');
@@ -123,6 +126,11 @@ try {
    assert(!/rule[ds]? out|eliminat/i.test(await fallbackPage.locator('[data-hint-content]').innerText()));
    await fallbackPage.clock.fastForward(10010);
    assert(await fallbackPage.locator('[data-k-action="help"]').isVisible(),'Help remains available for the fallback');
+   const correct=await fallbackPage.evaluate(()=>window.KeystoneHumanChallenges.questions.find(q=>q.id==='warm-f170-cells').correct);
+   await fallbackPage.locator(`input[name="kchoice"][value="${correct}"]`).check();
+   await fallbackPage.getByRole('button',{name:'Check',exact:true}).click();
+   const saved=await fallbackPage.evaluate(()=>JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session')));
+   assert.equal(saved.outcomes[0],'independent','opening only the missing-hint notice does not count as support');
   } finally {await fallbackPage.close();}
  }
  // Hint offers reviewed, contextual word support without disclosing the answer.
@@ -144,7 +152,10 @@ try {
  }
  for(const [id,expected,forbidden] of [
   ['p-micro-virus-foundation',/virus.*outer coat/i,/protein/i],
-  ['p-endo-reflex-arc-foundation',/beginning.*pathway/i,/detect.*stimulus|stimulus.*detect/i]
+  ['p-endo-reflex-arc-foundation',/beginning.*pathway/i,/detect.*stimulus|stimulus.*detect/i],
+  ['p-micro-culture-phases-foundation',/one division.*bacterium/i,/population.*death|two daughter/i],
+  ['p-cell-stage-metaphase-foundation',/each new cell.*functions/i,/chromatid|complete set/i],
+  ['p-health-bp-repeat-foundation',/body system.*blood-pressure cuff/i,/conditions.*compar|pressure in arteries/i]
  ]){
   const cuePage=await browser.newPage();
   try {

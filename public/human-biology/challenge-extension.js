@@ -1260,6 +1260,7 @@ additions.push({
  correct:1,model:"Inspect and count intact cells in the haemocytometer’s known volume, then account for any dilution.",
  explain:"The distinction depends on appearance rather than volume alone. The chamber allows visual selection and supplies the volume needed for concentration.",
  optionFeedback:["Both fragments and cells can produce pulses.","", "Fragments overlap the cells in volume. This size filter cannot reliably distinguish them.","Visible identification is useful, but concentration also needs a known sampled volume."],
+ safeOptionFeedback:[2],
  misconception:"An electrical pulse indicates a particle. It does not identify that particle as an intact cell.",
  hintCue:"Decide what distinguishes the intact cells in this particular mixture."
 },{
@@ -1269,6 +1270,7 @@ additions.push({
  correct:3,model:"Weaker resistance to backflow can explain why stomach contents reached the oesophagus.",
  explain:"The junction normally works with the diaphragm to reduce reflux. If the two no longer align, the barrier can be less effective. Finding a hernia on its own would not establish that reflux occurred.",
  optionFeedback:["The evidence records the presence of stomach contents in the oesophagus. Increased secretion was not measured.","Sensitivity might affect how the person feels. It does not explain the detected movement of contents.","The observations show reflux but do not measure how quickly the stomach empties.",""],
+ safeOptionFeedback:[0],
  misconception:"Reflux describes movement of existing contents rather than production of more acid.",
  hintCue:"Trace which way the stomach contents have travelled and what would normally resist that movement."
 },{
@@ -1278,6 +1280,7 @@ additions.push({
  correct:0,model:"The enlarged lymph nodes could compress the adjacent oesophagus.",
  explain:"Tumour tissue and accompanying inflammation can enlarge lymph nodes. A nearby structure may then be compressed, providing a plausible mechanism for the symptom. The symptom alone would not identify the cause.",
  optionFeedback:["","The biopsy identifies the disease in lymphatic tissue. A symptom can come from pressure outside the oesophagus.","An enlarged node can have a local effect on another structure as well as lymphatic or immune effects.","Neither the location of the nodes nor the report of difficulty swallowing measures reflux or injury to the lining."],
+ safeOptionFeedback:[2],
  misconception:"Symptoms can arise from the position of an enlarged lymph node rather than from where a person feels the effect.",
  hintCue:"Use the location of the enlarged nodes in relation to the structure involved in swallowing."
 });
@@ -1343,6 +1346,7 @@ additions.push({
  correct:1,model:"Ventilation addresses shared air. Condoms address one route by which HIV can be transmitted.",
  explain:"The biological group does not specify the exposure. HIV is not acquired by sharing air. Blood-product screening addresses a blood route.",
  optionFeedback:["Viral classification does not imply a shared route.","","Screening donated blood does not reduce exposure to respiratory particles in a room.","A measure can reduce risk without preventing every case."],
+ safeOptionFeedback:[0],
  misconception:"Preventive measures must act on the relevant route of exposure.",
  hintCue:"Identify the route affected by each proposed measure.",catchup:"1.3.1.viruses"
 });
@@ -1400,6 +1404,7 @@ additions.push({
  model:"Crossing over between the loci can put A and b on the same chromatid.",
  explain:"Independent orientation changes which whole homologues from different pairs travel together. It cannot alone rearrange two alleles on the same chromosome. Exchanging corresponding segments between homologues can.",
  optionFeedback:["Orientation can change the combination across chromosomes. These markers are on the same chromosome.","","There is no additional S phase between the divisions. Copying an intact AB sequence also keeps the two alleles together.","Separating unchanged copies does not exchange their segments."],
+ safeOptionFeedback:[0],
  misconception:"Recombination within a chromosome and assortment of entire homologues can give different evidence.",hintCue:"Are the two markers on one chromosome or on separate pairs?"
 });
 additions.push({
@@ -1424,6 +1429,7 @@ additions.push({
  correct:1,model:"The first supernatant is transferred and spun again. It contains the particles that remained suspended after the first spin.",
  explain:"Follow the actual material moved between tubes. Pellet P stays behind, so it is not spun in the second tube. The second pellet forms from particles in the transferred liquid.",
  optionFeedback:["The first pellet is left in its tube. Follow the liquid transferred into the clean tube.","","The first pellet is not transferred with the supernatant in this procedure.","Pellet Q forms during the second spin; it cannot already be the starting material for that spin."],
+ safeOptionFeedback:[0,2,3],
  misconception:"Each new pellet forms from the supernatant transferred from the preceding spin, not from the pellet left behind.",hintCue:"Which part of the first tube moves to the clean tube?"
 },{
  id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",

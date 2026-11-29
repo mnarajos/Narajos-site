@@ -154,10 +154,18 @@ export async function checkHumanCatchup(browser, base) {
     await page.getByRole("radio", {name:/Pellet P, containing most of the nuclei/}).check();
     await page.locator('[data-k-action="check"]').press("Enter");
     await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).waitFor();
+    assert.equal(await page.locator(".k-model").count(), 0, "A wrong check does not reveal the model answer");
+    assert.equal(await page.locator('[data-help-content]').count(), 0, "A wrong check does not open Help");
     const fractionGuided = practiceKey + "-topic-f170/f170-fractionation-guided";
     assert.equal((await saved(fractionGuided)).outcomes[0], "incorrect");
     await page.reload();
     await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).waitFor();
+    assert.equal(await page.locator(".k-model").count(), 0, "Reload does not reveal the model answer");
+    await page.locator('[data-k-action="retry"]').press("Enter");
+    await page.getByRole("radio", {name:/Only mitochondria that had already formed pellet Q/}).check();
+    await page.locator('[data-k-action="check"]').press("Enter");
+    await page.getByText("Pellet Q forms during the second spin; it cannot already be the starting material for that spin.", {exact:true}).waitFor();
+    assert.equal(await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).count(), 0, "Feedback follows the selected option");
     await open("catchup/f170/1.1.2");
     await page.getByText("Related learning and practice", {exact:true}).press("Enter");
     await page.getByRole("link", {name:"Apply fractionation to a fresh sample"}).press("Enter");
@@ -227,8 +235,8 @@ export async function checkHumanCatchup(browser, base) {
     await page.getByRole("button", {name: /^Check$/}).press("Enter");
     assert.equal((await saved(matchKey)).outcomes[0], "corrected");
 
-    for (const [route, questionId, wrongAnswer, diagnosis, reteachLabel = "Revisit the worked example"] of [
-      ["f170/1.1.5.meiosis", "f170-division-variation", /Independent orientation of intact/, /markers are on the same chromosome/, "Revisit assortment and crossing over"],
+    for (const [route, questionId, wrongAnswer, diagnosis] of [
+      ["f170/1.1.5.meiosis", "f170-division-variation", /Independent orientation of intact/, /markers are on the same chromosome/],
       ["f171/1.3.1.viruses", "f171-route-prevention-transfer", /ventilation reduces exposure to all viruses/, /Viral classification does not imply a shared route/],
       ["f170/1.1.2.counting", "f170-cell-counting-transfer", /target volume/, /overlap the cells in volume/],
       ["f171/1.2.1.hiatus", "f171-hiatus-mechanism-transfer", /effective reflux barrier/, /Increased secretion was not measured/],
@@ -254,7 +262,7 @@ export async function checkHumanCatchup(browser, base) {
       await page.getByRole("radio", {name: wrongAnswer}).check();
       await page.getByRole("button", {name: "Check", exact: true}).press("Enter");
       await page.getByText(diagnosis).waitFor();
-      await page.getByRole("link", {name: reteachLabel, exact: true}).press("Enter");
+      await page.getByRole("link", {name: "Reteach", exact: true}).press("Enter");
       await page.locator("#leave-confirm").press("Enter");
       await page.locator("[data-hb-model-step]:not([hidden])").waitFor({state: "visible"});
       await page.getByRole("link", {name: "Return to your unfinished question set", exact: true}).press("Enter");
@@ -427,14 +435,14 @@ export async function checkHumanCatchup(browser, base) {
     await page.locator(".k-question-view").waitFor();
     assert.deepEqual((await saved(practiceKey)).queue, standard.queue);
 
-    await page.getByRole("button", { name: /show me/ }).click();
-    await page.getByRole("link", { name: /Revisit the (scale-bar calculation|worked unit conversion)/ }).click();
+    await page.getByRole("button", { name: "Hint", exact: true }).click();
+    await page.getByRole("button", { name: /Help · reveal and explain/ }).click({timeout: 15000});
+    await page.getByRole("link", { name: "Reteach", exact: true }).click();
     await page.locator("#leave-confirm").click();
     await page.getByRole("heading", { name: "Microscopy and cell measurements", exact: true }).waitFor();
     assert(await page.locator("[data-hb-model-step]:not([hidden])").isVisible());
     await page.getByRole("link", { name: "Return to your unfinished question set" }).click();
-    await page.getByRole("heading", { name: "Explanation", exact: true }).waitFor();
-    assert(await page.locator(".k-feedback.pending .k-model").isVisible());
+    await page.locator("[data-help-content]").waitFor({state: "visible"});
 
     await open("catchup/f171/4.2.1");
     await page.getByRole("link", { name: "Build understanding", exact: true }).click();
@@ -443,15 +451,15 @@ export async function checkHumanCatchup(browser, base) {
     const build = await saved(buildKey);
     assert.equal(build.queue.length, 4);
     assert.equal(build.returnTo, "catchup/f171/4.2.1");
-    await page.getByRole("button", { name: /show me/ }).click();
+    await page.getByRole("button", { name: "Hint", exact: true }).click();
+    await page.getByRole("button", { name: /Help · reveal and explain/ }).click({timeout: 15000});
     const queueWithRetry = (await saved(buildKey)).queue;
     assert.deepEqual(queueWithRetry.slice(0, build.queue.length), build.queue);
-    await page.getByRole("link", { name: "Revisit why a positive screen can be false" }).click();
+    await page.getByRole("link", { name: "Reteach", exact: true }).click();
     await page.locator("#leave-confirm").click();
     assert.equal(await page.locator("[data-hb-model-step]").getAttribute("data-hb-model-step"), "2");
     await page.getByRole("link", { name: "Build understanding", exact: true }).click();
-    await page.getByRole("heading", { name: "Explanation", exact: true }).waitFor();
-    assert(await page.locator(".k-feedback.pending .k-model").isVisible());
+    await page.locator("[data-help-content]").waitFor({state: "visible"});
     assert.deepEqual((await saved(buildKey)).queue, queueWithRetry);
     console.log("Batch 11 pilot success, help and reteaching journeys passed.");
 
@@ -576,7 +584,7 @@ export async function checkHumanCatchup(browser, base) {
     await page.getByRole("button", { name: /^Check$/ }).press("Enter");
     const transportFeedback = page.getByText(/Find the next step after release that depends on the fimbriae/);
     await transportFeedback.waitFor();
-    await page.getByRole("link", { name: "Revisit how the oocyte enters the oviduct" }).press("Enter");
+    await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await page.locator("#leave-confirm").press("Enter");
     await checkpoint.waitFor();
     assert.equal(await checkpoint.inputValue(), "ovulation");
@@ -644,7 +652,7 @@ export async function checkHumanCatchup(browser, base) {
     await page.reload();
     await page.getByRole("radio", { name: "Guarantee the treatment works" }).check();
     await page.getByRole("button", { name: /^Check$/ }).press("Enter");
-    await page.getByRole("link", { name: "Revisit what random allocation changes" }).press("Enter");
+    await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await page.locator("#leave-confirm").press("Enter");
     await page.locator('[data-hb-model-step="2"] [aria-current="step"]').waitFor();
     assert(await page.getByText(/Random allocation reduces systematic differences/).isVisible());

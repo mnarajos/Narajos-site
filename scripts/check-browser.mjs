@@ -586,22 +586,26 @@ try{
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");
  await desktop.setViewportSize({width:1280,height:900});
- // Quiet hints: an interaction restarts the inactivity delay, then keyboard
- // activation reveals the conceptual prompt without stealing navigation.
+ // Hint is available immediately; editing an answer does not postpone Help.
+ // Exercise the support controls and an answer choice by keyboard.
  await desktop.goto(base+"/human-biology/#skills/f170/units");
  await desktop.getByRole("button",{name:"Now try one"}).click();
- const quietHint=desktop.locator('[data-k-action="hint"]');
- assert(await quietHint.isHidden(),"Hint must initially be hidden");
+ const hint=desktop.locator('[data-k-action="hint"]');
+ assert(await hint.isVisible(),"Hint must be available immediately");
+ await hint.focus();await desktop.keyboard.press("Enter");
+ await desktop.locator('[data-hint-content]').waitFor();
+ const help=desktop.locator('[data-k-action="help"]');
+ assert(await help.isHidden(),"Answer-explaining Help must initially be hidden");
  await desktop.waitForTimeout(6000);
  await desktop.locator('input[name="kchoice"]').first().focus();
  await desktop.keyboard.press("Space");
- await desktop.waitForTimeout(4200);
- assert(await quietHint.isHidden(),"Changing an answer should restart the inactivity delay");
- await quietHint.waitFor({state:"visible",timeout:8000});
- assert.equal(await quietHint.innerText(),"Hint");
- await quietHint.focus();await desktop.keyboard.press("Enter");
- await desktop.locator(".k-hint-box").waitFor();
- assert(await quietHint.isHidden(),"More help should wait quietly after the first hint");
+ await desktop.waitForTimeout(1500);
+ assert(await help.isHidden(),"Help must remain hidden until ten seconds after Hint");
+ await help.waitFor({state:"visible",timeout:5000});
+ assert.match(await help.innerText(),/reveal and explain the answer/i);
+ await help.focus();await desktop.keyboard.press("Enter");
+ assert(await desktop.locator('[data-help-content]').isVisible(),"Keyboard activation must open Help");
+ assert(await desktop.locator('input[name="kchoice"]').first().isChecked(),"Opening support must preserve the answer");
  await desktop.getByRole("link",{name:"← Leave this set"}).click();
  await desktop.locator("#leave-confirm").click();
  await desktop.getByRole("link",{name:"← Home",exact:true}).click();
@@ -1596,8 +1600,10 @@ try{
   const firstOption=firstCheck.getByRole("button").first();
   await firstOption.focus();
   await navPage.keyboard.press("Enter");
-  await firstCheck.getByRole("status").filter({hasText:/\S/}).waitFor();
   assert.equal(await firstOption.getAttribute("aria-pressed"),"true");
+  assert.equal((await firstCheck.getByRole("status").innerText()).trim(), "", "Selecting an answer must not check it");
+  await firstCheck.getByRole("button", {name:"Check", exact:true}).press("Enter");
+  await firstCheck.getByRole("status").filter({hasText:/\S/}).waitFor();
   assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"KS3 catch-up lesson overflows at phone width");
  }
  await navPage.goto(base+"/ks3/lesson/?topic=fair-tests");
@@ -1716,10 +1722,12 @@ try{
  assert(await navPage.getByText(/small green bodies inside the cells are chloroplasts/).isVisible());
  const microscopeCheck=navPage.locator('[aria-labelledby="catchup-q3"]');
  await microscopeCheck.getByRole("button",{name:/edges are straight/}).press("Enter");
+ await microscopeCheck.getByRole("button",{name:"Check",exact:true}).press("Enter");
  await microscopeCheck.getByRole("status").filter({hasText:/Some animal cells/}).waitFor();
  await microscopeCheck.getByRole("button",{name:"There is too little evidence to decide."}).press("Enter");
+ await microscopeCheck.getByRole("button",{name:"Check",exact:true}).press("Enter");
  const microscopeResult=microscopeCheck.getByRole("status");
- await microscopeResult.locator('[data-learning-feedback="corrected"]').waitFor();
+ await microscopeResult.locator('[data-learning-feedback="correct"]').waitFor();
  assert.match(await microscopeResult.innerText(), /Both types can have nuclei/);
  await checkReadingSpacing(navPage,"Year 7 cell diagrams");
  await navPage.goto(base+"/ks3/adaptation/");
@@ -1828,11 +1836,14 @@ try{
  await navPage.goto(base+"/science-practice/#ks3-cells");
  await navPage.waitForURL(base+"/ks3/cells/");
  await navPage.getByRole("heading",{name:"Cells and microscopes",exact:true}).waitFor();
- await navPage.getByRole("button",{name:"Cell membrane",exact:true}).click();
- await navPage.getByRole("status").filter({hasText:"firm layer outside it is the cell wall"}).waitFor();
- await navPage.getByRole("button",{name:"Cell wall",exact:true}).click();
- const cellFeedback=navPage.getByRole("status").filter({hasText:"The cell wall gives the cell support"});
- await cellFeedback.locator('[data-learning-feedback="corrected"]').waitFor();
+ const cellCheck=navPage.locator('[aria-labelledby="catchup-q1"]');
+ await cellCheck.getByRole("button",{name:"Cell membrane",exact:true}).click();
+ await cellCheck.getByRole("button",{name:"Check",exact:true}).click();
+ await cellCheck.getByRole("status").filter({hasText:"firm layer outside it is the cell wall"}).waitFor();
+ await cellCheck.getByRole("button",{name:"Cell wall",exact:true}).click();
+ await cellCheck.getByRole("button",{name:"Check",exact:true}).click();
+ const cellFeedback=cellCheck.getByRole("status").filter({hasText:"The cell wall gives the cell support"});
+ await cellFeedback.locator('[data-learning-feedback="correct"]').waitFor();
  await navPage.getByText("Compare your explanation",{exact:true}).click();
  assert(await navPage.getByText(/The cell wall supports the plant cell/).isVisible());
 
