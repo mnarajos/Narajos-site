@@ -131,7 +131,18 @@ export async function checkCatchupScaffolds(browser, base) {
     await choose("−1");
     await check.press("Enter");
     await choose("A magnesium ion with charge +2", "Finish guided checks");
-    await journey.getByRole("link", {name: "Revise C1", exact: true}).waitFor();
+    const completionLinks = async pairs => {
+      await journey.locator(".school-completion").waitFor();
+      const links = journey.locator(".school-completion").getByRole("link", {name: /^Revise:/});
+      assert.equal(await links.count(), pairs.length);
+      for (const [name, href] of pairs) {
+        assert.equal(await journey.locator(".school-completion").getByRole("link", {name, exact: true}).getAttribute("href"), href);
+      }
+    };
+    await completionLinks([
+      ["Revise: Protons, neutrons, and electrons", "/gcse/#lesson-c1-particles"],
+      ["Revise: Isotopes and relative atomic mass", "/gcse/#lesson-c1-isotopes"]
+    ]);
 
     await page.goto(base + "/science-catch-up/lesson/?topic=energy-transfer");
     await reopen.press("Enter");
@@ -144,6 +155,22 @@ export async function checkCatchupScaffolds(browser, base) {
     await choose("35%, because 70 ÷ 200 = 0.35", "Finish guided checks");
     const powerProgress = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos.catchup.v1.9.energy-transfer")));
     assert.deepEqual(Object.values(powerProgress.outcomes), ["supported", "supported", "independent"]);
+    await completionLinks([
+      ["Revise: Power", "/gcse/#lesson-p1-power"],
+      ["Revise: Efficiency", "/gcse/#lesson-p1-efficiency"]
+    ]);
+    // Revisit each direct Year 9 completion, including the two lessons whose
+    // checks are exercised elsewhere, and verify the exact linked sets.
+    for (const [id, pairs] of [
+      ["atomic-number", [["Revise: Protons, neutrons, and electrons", "/gcse/#lesson-c1-particles"], ["Revise: Isotopes and relative atomic mass", "/gcse/#lesson-c1-isotopes"]]],
+      ["periodic-table", [["Revise: The periodic table", "/gcse/#lesson-c1-ptable"]]],
+      ["energy-stores", [["Revise: Energy stores and systems", "/gcse/#lesson-p1-stores"], ["Revise: Conservation and dissipation of energy", "/gcse/#lesson-p1-conserve"]]],
+      ["energy-transfer", [["Revise: Power", "/gcse/#lesson-p1-power"], ["Revise: Efficiency", "/gcse/#lesson-p1-efficiency"]]]
+    ]) {
+      await page.evaluate(id => localStorage.setItem(`narajos.catchup.v1.9.${id}`, JSON.stringify({step: 99, done: true})), id);
+      await page.goto(base + "/science-catch-up/lesson/?topic=" + id);
+      await completionLinks(pairs);
+    }
     for (const [id, name] of [["space", /Earth spins on its axis/], ["electricity", /A cell, closed switch and wire coil/], ["acids-and-alkalis", /On a pH scale/]]) {
       await page.goto(base + "/ks3/lesson/?topic=" + id + "&guided=1");
       const explanation = page.locator(".ks3-explanation");
