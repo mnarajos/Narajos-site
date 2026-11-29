@@ -173,7 +173,7 @@ async function checkCourseContexts(page) {
   await close(page).click();
   await page.goto(base + "/gcse/practicals/");
   const physicsCard = page.locator('[data-vocabulary-topic="p2"]');
-  await physicsCard.getByText("Compare your explanation", {exact:true}).click();
+  await physicsCard.getByText("Review answer", {exact:true}).click();
   await physicsCard.locator('[data-vocabulary-term="gcse-potential-difference"]').first().press("Enter");
   assert.match(await panel(page).innerText(), /energy transferred per unit of charge/i);
   await close(page).click();
