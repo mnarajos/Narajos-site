@@ -38,7 +38,7 @@ export async function checkChromatographyPilot(browser, base) {
     assert(JSON.parse(simulationBefore).state.adv.l1, "the previously completed simulation step must be retained");
     assert(JSON.parse(simulationBefore).cRuns.length > 0, "the completed simulation run must be retained");
     assert.equal(JSON.parse(simulationBefore).cr.status, "paused", "the interrupted simulation run must remain paused");
-    const simulationLink = page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).first();
+    const simulationLink = page.getByRole("link", { name: "Open simulation", exact: true }).first();
     assert(await simulationLink.isVisible(), "full simulation link must be visible outside the practical disclosure");
     assert.equal(await simulationLink.getAttribute("href"), "/alevel/chromatography/");
     assert.equal(await simulationLink.getAttribute("target"), "_blank");
@@ -60,7 +60,7 @@ export async function checkChromatographyPilot(browser, base) {
       assert.match(new URL(page.url()).hash, new RegExp(`route=${route}&task=${task}`));
       assert.equal((await pilot.locator('.osm-routes [aria-current="page"]').innerText()).toLowerCase(), route);
       assert(await pilot.getByRole("button", { name: "Hint", exact: true }).isEnabled());
-      assert(await page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).first().isVisible());
+      assert(await page.getByRole("link", { name: "Open simulation", exact: true }).first().isVisible());
     }
     await go("practical-7?route=revise&task=revise-rf");
     const answer = pilot.locator('input[type="text"]');
@@ -141,7 +141,7 @@ export async function checkChromatographyPilot(browser, base) {
     assert.equal(await page.evaluate(() => localStorage.getItem("kst-rp7-v2")), simulationBefore);
     const [simulationPage] = await Promise.all([
       page.waitForEvent("popup"),
-      page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).first().press("Enter")
+      page.getByRole("link", { name: "Open simulation", exact: true }).first().press("Enter")
     ]);
     await simulationPage.waitForURL("**/alevel/chromatography/");
     await simulationPage.locator("#tasks").waitFor();
