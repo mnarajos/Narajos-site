@@ -55,28 +55,21 @@ export function mountRespirationRevise(host, model, lesson) {
   if (!original.respirationRevise) pilot.legacyDone = Boolean(original.done);
   if (!pilot.tasks || typeof pilot.tasks !== "object" || Array.isArray(pilot.tasks)) pilot.tasks = {};
 
-  // An old lesson record contains only its current answer. Retain it only when
-  // it belongs to the same question; leave all legacy progress fields intact.
+  // Learn's current step and notes belong to the guided activity. Never
+  // import its answer or revealed explanation as a Revise attempt.
   const oldIndex = Number.isInteger(original.step) ? Math.max(0, Math.min(original.step, steps.length - 1)) : 0;
   const oldQuestion = original.repeating && retry ? retry : steps[oldIndex];
   const oldTask = original.repeating && retry ? steps.length + 1 : oldIndex + 1;
   const oldChoice = original.selected;
   const matchesOld = !original.prompt || original.prompt === oldQuestion.prompt;
   const validOld = !oldChoice || oldChoice === oldQuestion.answer || oldQuestion.options.some(option => option.label === oldChoice);
-  if (!original.respirationRevise && matchesOld && validOld && (oldChoice || original.explained || original.clues || original.hintOpen)) {
-    pilot.tasks[oldTask] = {
-      selected: oldChoice || "", feedback: original.feedback || "", correct: Boolean(original.correct && oldChoice === oldQuestion.answer),
-      wrong: Boolean(original.incorrectAttempt), helped: Boolean(original.helped),
-      hintOpened: Boolean(original.clues || original.hintOpen), helpViewed: Boolean(original.explained)
-    };
-  }
 
   const params = new URLSearchParams(location.search);
   const requested = params.get("task");
   const requestedTask = requested && /^[1-9]\d*$/.test(requested) ? Number(requested) : 0;
   let active = requestedTask > 0 && requestedTask <= questions.length ? requestedTask
     : Number.isInteger(pilot.active) && pilot.active >= 1 && pilot.active <= questions.length ? pilot.active
-    : oldTask;
+    : 1;
   let helpTimer = null;
 
   const evidence = el("div", "", "school-evidence-panel");
@@ -190,13 +183,6 @@ export function mountRespirationRevise(host, model, lesson) {
     heading.tabIndex = -1;
     stage.append(heading);
     if (active > 1) stage.append(action("Back", () => openTask(active - 1)));
-    const legacyOutcome = active <= steps.length ? original.outcomes?.[active - 1] : original.followUp;
-    const legacyStatus = {
-      independent: "Earlier activity: answer checked and correct.",
-      supported: "Earlier activity: answer checked and correct.",
-      explained: "Earlier activity: explanation viewed."
-    }[legacyOutcome];
-    if (legacyStatus) stage.append(el("p", legacyStatus, "school-b4-earlier-status"));
     const previousNotes = Array.isArray(original.notes?.[active - 1]) ? original.notes[active - 1].filter(note => typeof note === "string" && note.trim()) : [];
     if (matchesOld && validOld && active === oldTask && typeof original.draft === "string" && original.draft.trim()) previousNotes.push(original.draft);
     if (previousNotes.length) {

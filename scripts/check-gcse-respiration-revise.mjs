@@ -101,10 +101,51 @@ try {
   assert(await completion.getByText('Trace oxygen from the lungs to a working muscle').first().isVisible());
   await completion.close();
 
+  // Learn and Revise ask related questions, but the learner must make a fresh
+  // retrieval attempt in Revise even after answering or opening Help in Learn.
+  for (const learnAction of ['checked', 'explained', 'advanced']) {
+    const transfer = await browser.newPage();
+    await transfer.goto(url + '&route=learn');
+    await transfer.locator('.school-current-stage').getByRole('button', {name: 'Check', exact: true}).press('Enter');
+    const learn = transfer.locator('.school-check-inline');
+    await learn.getByRole('heading', {name: first}).waitFor();
+    if (learnAction !== 'explained') {
+      await learn.getByRole('radio', {name: 'Oxygen', exact: true}).check();
+      await learn.getByRole('button', {name: 'Check', exact: true}).press('Enter');
+      assert.equal(await learn.locator('[data-learning-feedback="correct"]').count(), 1);
+      if (learnAction === 'advanced') {
+        await learn.getByRole('button', {name: 'Continue', exact: true}).press('Enter');
+        assert(await transfer.getByText('Step 2 of 3', {exact: true}).isVisible());
+      }
+    } else {
+      await learn.getByText('Need help?', {exact: true}).press('Enter');
+      await learn.getByRole('button', {name: 'I don’t know — explain it'}).press('Enter');
+      assert(await learn.locator('.school-check-explanation').isVisible());
+    }
+    await transfer.getByRole('navigation', {name: 'Learning routes'}).getByRole('link', {name: 'Revise', exact: true}).click();
+    await transfer.waitForLoadState('load');
+    const revise = transfer.locator('.school-check-inline');
+    await revise.getByRole('heading', {name: first}).waitFor();
+    assert.equal(await revise.locator('input:checked').count(), 0, `${learnAction}: no Learn choice in Revise`);
+    assert.equal(await revise.locator('.school-check-feedback').innerText(), '', `${learnAction}: no checked feedback in Revise`);
+    assert.equal(await revise.locator('.school-b4-help').innerText(), '', `${learnAction}: no revealed Help in Revise`);
+    assert(await revise.getByRole('button', {name: 'Check', exact: true}).isVisible());
+    // An actual Revise attempt still survives Back.
+    await revise.getByRole('radio', {name: 'Glucose', exact: true}).check();
+    await revise.getByRole('button', {name: 'Check', exact: true}).press('Enter');
+    const reviseFeedback = await revise.locator('.school-check-feedback').innerText();
+    await transfer.locator('.school-b4-task-chooser summary').press('Enter');
+    await transfer.getByRole('link', {name: second}).press('Enter');
+    await transfer.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
+    assert(await revise.getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
+    assert.equal(await revise.locator('.school-check-feedback').innerText(), reviseFeedback);
+    await transfer.close();
+  }
+
   const legacy = await browser.newPage();
   await legacy.addInitScript(key => localStorage.setItem(key, JSON.stringify({step: 0, open: true, selected: 'Glucose', correct: false, feedback: 'Incorrect.', draft: 'My old draft', notes: {0: ['My old note']}})), key);
   await legacy.goto(url);
-  assert(await legacy.locator('.school-check').getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
+  assert.equal(await legacy.locator('.school-check input:checked').count(), 0, 'Earlier Learn answers are not Revise attempts');
   await legacy.getByText('Saved notes from the earlier activity').press('Enter');
   assert(await legacy.getByText('My old draft').isVisible());
   assert(await legacy.getByText('My old note').isVisible());
