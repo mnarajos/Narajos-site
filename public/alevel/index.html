@@ -6382,10 +6382,11 @@ function mountStudyFinder(){
    ...topic.concepts.filter(avail).filter(c=>t!=="a8"||c.id!=="transfac").map(c=>{
     const skill=byConcept.get(t+"-"+c.id);
     const questions=isUnlocked(t,c)?[["Practise questions","#lesson-"+t+"-"+c.id]]:[];
+    const recap="#catchup-"+t+"-"+c.id, learn=topicLearnHref(t,c);
     return skill?{...skill,group:p.id,groups:[p.id,"exam"],title:skill.title,context:topic.title+" · Exam Skills",
-      keywords:c.title+" "+skill.keywords,actions:[[skill.actions[0][0],"#catchup-"+t+"-"+c.id],...questions,
+      keywords:c.title+" "+skill.keywords,actions:[...(learn!==recap?[["Learn",learn]]:[]),[skill.actions[0][0],recap],...questions,
         ...(c.id==="epigen"?[["Review transcription factors","#catchup-a8-transfac"]]:[])]}:
-      {group:p.id,title:c.title,context:topic.title,concept:true,actions:[["Learn",topicLearnHref(t,c)],...questions]};
+      {group:p.id,title:c.title,context:topic.title,concept:true,actions:[["Learn",learn],...questions]};
    })];
  }));
  entries.push(...skills.filter(skill=>!skill.equivalent));

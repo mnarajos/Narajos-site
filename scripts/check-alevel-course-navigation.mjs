@@ -94,7 +94,18 @@ try {
     await main.locator('.rp-entry').first().waitFor();
     await home();
 
-    await main.getByRole('searchbox').fill('Monomers');
+    assert.equal(await link('Flashcards').getAttribute('href'),'#flashcards');
+    assert.equal(await link('Quick questions').getAttribute('href'),'#quick');
+    const search=main.getByRole('searchbox');
+    await search.fill('water potential');
+    const theory=main.locator('a[href="#theory-a2-osmosis"]');
+    assert.match(await theory.innerText(),/Learn/);
+    assert.equal(await main.locator('a[href="#catchup-a2-osmosis"]').count(),1);
+    await activate(theory);
+    await heading('Osmosis and water potential');
+    await page.goBack();
+    await heading('Choose where to start');
+    await search.fill('Monomers');
     await activate(main.locator('a[href="#catchup-a1-monopoly"]'));
     await main.locator('h1').filter({hasText:/monomers/i}).waitFor();
     await page.goto(base+'/alevel/#ptopics-p1');
