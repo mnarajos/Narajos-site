@@ -73,6 +73,45 @@ try {
       } finally {await page.close();}
     }
   }
+  // A completed written DEXA review remains self-review and names the next action accurately.
+  for (const hasNext of [false, true]) {
+    const page=await browser.newPage();
+    const item=cases[2];
+    try {
+      const state=await openPair(page,item);
+      const questionId=state.queue.at(-1);
+      assert.equal(questionId,'p-phys-bone-dexa-challenge');
+      if(hasNext)state.queue.push(state.queue[0]);
+      state.index=hasNext?state.queue.length-2:state.queue.length-1;
+      await page.evaluate(([k,v])=>localStorage.setItem(k,JSON.stringify(v)),[key(item.scope),state]);
+      await page.reload();
+      const draft='A DEXA result measures bone mineral density, but pain has several possible causes.';
+      await page.locator('#k-written').fill(draft);
+      await page.getByRole('button',{name:'Review answer',exact:true}).press('Enter');
+      assert.equal(await page.locator('[data-learning-feedback="correct"]').count(),0,'written review is not marked correct');
+      for(const select of await page.locator('[data-review-criterion]').all())await select.selectOption('met');
+      await page.getByRole('button',{name:'Finish review',exact:true}).press('Enter');
+      await page.getByText('Self-reviewed',{exact:true}).waitFor();
+      const reviewed=await saved(page,item.scope);
+      assert.equal(reviewed.answers[questionId].text,draft);
+      assert.equal(reviewed.outcomes[state.index],'reviewed');
+      assert.equal(await page.locator('[data-learning-feedback="correct"]').count(),0,'finished self-review is not praised as checked success');
+      const next=page.locator('[data-k-action="next"]');
+      assert.match(await next.innerText(),hasNext?/^Continue\b/:/^Finish\b/);
+      assert(await next.evaluate(el=>el.classList.contains('primary')),'next action is prominent');
+      await next.press('Enter');
+      if(hasNext){
+        await page.locator('.k-question-view').waitFor();
+        const current=await saved(page,item.scope);
+        assert.equal(current.index,state.index+1,'Continue opens the next question');
+        assert.equal(current.queue[current.index],state.queue.at(-1));
+      }else{
+        await page.locator('.k-done').waitFor();
+        assert.equal(await page.locator('.k-outcome-stats div').filter({has:page.getByText('self-reviewed',{exact:true})}).locator('dd').innerText(),'1','completion reports self-review');
+        assert.match(await page.locator('.k-done').innerText(),/No objective first submissions were recorded/i);
+      }
+    } finally {await page.close();}
+  }
   // Keep existing direct question links, individual progression routes and broader section queues.
   for(const scope of ['p-f170-physiology-function','p-phys-heart-septum','p-phys-bone-dexa','p-phys-transplant','2.1.1','2.1.2','2.1.3','2.1.4']){
     const page=await browser.newPage();
