@@ -1753,12 +1753,12 @@ try{
  await navPage.goto(base+"/ks3/adaptation/");
  await navPage.getByText("Compare rock pocket mouse populations",{exact:true}).click();
  assert((await navPage.getByRole("link",{name:/Open the HHMI pictures/}).getAttribute("href")).endsWith("MouseColorVar-Illustrations-act.pdf"));
- await navPage.goto(year7Paths[11]);
+ await navPage.goto(base+"/ks3/lesson/?topic=space");
  const earthOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  const rotateEarth=earthOpening.getByRole("button",{name:"Turn Earth a quarter turn"});
  await rotateEarth.click();
  await earthOpening.getByRole("status").filter({hasText:"Daytime. The location faces the Sun."}).waitFor();
- await navPage.goto(year8Paths[9]);
+ await navPage.goto(base+"/ks3/lesson/?topic=electricity");
  const circuitOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  await circuitOpening.getByRole("button",{name:"Close switch in circuit A"}).click();
  await circuitOpening.getByRole("status").filter({hasText:"The lamp lights."}).waitFor();
@@ -1768,7 +1768,7 @@ try{
  const momentsOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  await momentsOpening.getByRole("button",{name:"3 m",exact:true}).click();
  await momentsOpening.getByRole("status").filter({hasText:"The right end drops."}).waitFor();
- await navPage.goto(year8Paths[10]);
+ await navPage.goto(base+"/ks3/lesson/?topic=metals");
  await navPage.getByRole("link",{name:"Choose another Year 8 topic"}).click();
  await navPage.waitForURL(base+"/science-catch-up/?year=8");
  await navPage.getByRole("heading",{name:"Year 8 Science",exact:true}).waitFor();
