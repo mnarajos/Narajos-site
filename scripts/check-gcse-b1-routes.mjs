@@ -19,8 +19,25 @@ try {
   await page.addInitScript(() => { window.name='kstest'; });
   const errors=[];
   page.on('pageerror', e => errors.push(e.message));
-  // An existing stable direct GCSE question link must still enter the set.
-  await page.goto(base+'/gcse/');
+  await page.goto(base+'/');
+  await page.locator('main a[href="/gcse/"]').tap();
+  const subjects=page.getByRole('navigation',{name:'GCSE Science subjects'});
+  for(const [subject,count,lastTopic] of [
+    ['Biology',7,'Ecology'],['Chemistry',10,'Using resources'],['Physics',7,'Magnetism and electromagnetism']
+  ]){
+    await subjects.getByRole('link',{name:subject+' '+count+' topics'}).press('Enter');
+    await page.getByRole('heading',{name:subject+' topics',level:1}).waitFor();
+    assert.equal(await page.locator('.topics .topic').count(),count);
+    await page.locator('.topics').getByRole('link',{name:new RegExp(lastTopic)}).tap();
+    await page.getByRole('heading',{name:new RegExp(lastTopic),level:1}).waitFor();
+    await page.locator('.crumb').getByRole('link',{name:subject,exact:true}).press('Enter');
+    await page.reload();
+    await page.getByRole('heading',{name:subject+' topics',level:1}).waitFor();
+    await page.getByRole('link',{name:'← GCSE Science',exact:true}).press('Enter');
+  }
+  await page.getByRole('link',{name:'Browse by paper'}).press('Enter');
+  await page.getByRole('heading',{name:'Browse by paper',level:1}).waitFor();
+  assert.equal(await page.locator('.hsci a').count(),6);
   await page.getByRole('link',{name:'Biology Paper 1',exact:true}).press('Enter');
   await page.locator('a[href="#topic-b1"]').first().press('Enter');
   assert.match(page.url(),/#topic-b1$/,'A GCSE student reaches Cell biology without a school-year choice');
