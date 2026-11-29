@@ -72,6 +72,7 @@
   window.MembranePilot = window.NarajosLearningPilot.create({
     practicalId: "practical-4", pageHeadingId: "membrane-page-heading", topicHref: "#topic-a2",
     storagePrefix: "narajos.membrane-rp4.pilot.v1.", tasks, routeInfo, teaching,
+    preserveReturnWhenCurrent: true,
     hintTerms, wordHelpTargets, incidentalTerms: ["pigment", "cuvette", "colorimeter"],
     previousTask: { "revise-method": "revise-barriers", "revise-evidence": "revise-method", "revise-transfer": "revise-evidence" },
     reteachTarget: () => "learn-reteach",

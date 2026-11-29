@@ -28,6 +28,14 @@ try {
         assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Learn');
         assert.equal(await pilot.locator('.osm-routes + .rp-independent').count(),1);
         await page.locator('.rp-full-practical > summary').click();
+      } else if (number===4) {
+        await page.getByRole('link',{name:'Catch up',exact:true}).waitFor();
+        const routes=page.getByRole('navigation',{name:'Learning routes'});
+        assert.deepEqual(await routes.getByRole('link').allTextContents(),['Learn','Revise','Challenge']);
+        assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Learn');
+        for (const [route,href] of [['Learn','#practical-4'],['Revise','#practical-4?route=revise'],['Challenge','#practical-4?route=challenge']]) {
+          assert.equal(await routes.getByRole('link',{name:route,exact:true}).getAttribute('href'),href);
+        }
       } else {
         await page.getByRole('link',{name:'Catch up',exact:true}).waitFor();
         assert.equal(await page.getByRole('link',{name:'Learn',exact:true}).count(),0);
@@ -41,6 +49,20 @@ try {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`RP${number} overflow at ${width}`);
       await page.goto(base+'/alevel/#practicals');
     }
+    // RP4's Learn route is the existing practical; its other routes have distinct destinations.
+    await page.goto(base+'/alevel/#practical-4');
+    await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true}).click();
+    await page.waitForURL('**/#practical-4?route=revise');
+    await page.locator('#membrane-pilot .osm-task').waitFor();
+    assert.equal(await page.locator('#membrane-pilot .osm-routes [aria-current="page"]').innerText(),'Revise');
+    await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Challenge',exact:true}).click();
+    await page.waitForURL('**/#practical-4?route=challenge');
+    await page.getByRole('heading',{name:'Site in development'}).waitFor();
+    assert.equal(await page.locator('#membrane-pilot .osm-routes [aria-current="page"]').innerText(),'Challenge');
+    await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).click();
+    await page.waitForURL('**/#practical-4');
+    await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
+    assert.equal(await page.locator('.osm-routes [aria-current="page"]').innerText(),'Learn');
     for(const [paper,number] of [['p1',1],['p2',7],['p3',11]]) {
       await page.goto(base+`/alevel/#prac-${paper}`);
       await page.locator(`.rp-entry[href="#practical-${number}"]`).click();
