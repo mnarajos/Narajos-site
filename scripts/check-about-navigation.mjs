@@ -55,9 +55,10 @@ export async function checkAboutNavigation(browser, base) {
  await page.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
  assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"KS3 Science");
  await page.goto(base+"/gcse/#topic-b1");
- await page.getByRole("link",{name:"Catch up on this topic",exact:true}).click();
- await page.waitForURL(base+"/science-catch-up/?topic=b1");
- await page.getByRole("link",{name:"Cell structures",exact:true}).click();
+ const learn=page.getByRole("link",{name:"Learn: Cell structures",exact:true});
+ assert.equal(await learn.getAttribute("href"),"/science-catch-up/lesson/?topic=cell-structures&from=gcse");
+ await learn.click();
+ await page.waitForURL(base+"/science-catch-up/lesson/?topic=cell-structures&from=gcse");
  assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"GCSE Science");
  await page.goto(base+"/science-catch-up/?year=9");
  assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(),"Year 9");
