@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {checkTopic,findQuestion} from './alevel-pairs-route-checks.mjs';
+import {checkTopic,findQuestion,checkQuestionReturns} from './alevel-pairs-route-checks.mjs';
 
 await checkTopic({
   topic:'a7',
@@ -11,38 +11,44 @@ await checkTopic({
     ['#practical-12',/fieldwork|sampling|investigation/i], ['#practical-12-simulation',/fieldwork|sampling|investigation/i]
   ]
 }, async (p, course, width) => {
-  for (const [id, href] of [['ctx7','#exam-hardy'],['fieldwork','#catchup-a7-fieldwork']]) {
-    const link = p.locator('#qf a[href="' + href + '"]').filter({hasText:/Related teaching/});
-    await findQuestion(p, course + '#lesson-a7-' + id, link);
-    const legend = p.locator('#qf legend'), input = p.locator('#numin'), feedback = p.locator('#fb');
-    const prompt = await legend.innerText();
-    assert.match(prompt,id === 'ctx7' ? /1 in (2500|3600)/ : /quadrat/i);
-    await input.fill('37');
-    await p.locator('#act').press('Enter');
-    await feedback.waitFor({state:'visible'});
-    const checked = await feedback.innerText();
-    assert(checked.trim());
-    await link.press('Enter');
-    await p.waitForURL('**/' + href);
-    if (id === 'fieldwork') {
-      await p.getByRole('link',{name:'Explore the practical',exact:true}).click();
-      await p.waitForURL('**/#practical-12');
-      if (width === 375) await p.goBack();
-      else await p.getByRole('link',{name:/Back to Learn/}).press('Enter');
-    }
-    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
-    await feedback.waitFor({state:'visible'});
-    assert.equal(new URL(p.url()).hash,'#lesson-a7-' + id);
-    assert.equal(await legend.innerText(),prompt);
-    assert.equal(await input.inputValue(),'37');
-    assert.equal(await feedback.innerText(),checked);
+  const numerical = p.locator('#numin');
+  const quietLearn = p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true});
+  const goBack = () => p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+  const routes = [
+    ['ctx7','#exam-hardy',/1 in (2500|3600)/],
+    ['fieldwork','#catchup-a7-fieldwork',/quadrat/i],
+    ['sexlink','#catchup-a7-pedigree',/probability/i],
+    ['mrrc','#practice-mrr',/recapture|mark|population/i]
+  ];
+  for (const [id, href, question] of routes) {
+    const targeted = p.locator('#qf a[href="' + href + '"]');
+    await findQuestion(p,course + '#lesson-a7-' + id,targeted);
+    assert.match(await p.locator('#qf legend').innerText(),question);
+    const detours = [async () => {
+      await targeted.press('Enter');
+      await p.waitForURL('**/' + href);
+      if (id === 'fieldwork') {
+        await p.getByRole('link',{name:'Explore the practical',exact:true}).click();
+        await p.waitForURL('**/#practical-12');
+        if (width === 375) await p.goBack();
+        else await p.getByRole('link',{name:/Back to Learn/}).press('Enter');
+      }
+      if (id === 'mrrc') await p.getByRole('link',{name:'Return to your topic question',exact:true}).click();
+      else await goBack();
+    }];
+    if (id === 'sexlink') detours.push(async () => {
+      await quietLearn.press('Enter');
+      await p.waitForURL('**/#catchup-a7-sexlink');
+      await goBack();
+    });
+    await checkQuestionReturns(p,{answer:()=>numerical.fill('37'),readAnswer:()=>numerical.inputValue(),detours});
   }
-  const mrr = p.locator('#qf a[href="#practice-mrr"]');
-  await findQuestion(p,course + '#lesson-a7-mrrc',mrr);
-  const prompt = await p.locator('#qf legend').innerText();
-  await p.locator('#numin').fill('23');
-  await mrr.click();
-  await p.getByRole('link',{name:'Return to your topic question',exact:true}).click();
-  assert.equal(await p.locator('#qf legend').innerText(),prompt);
-  assert.equal(await p.locator('#numin').inputValue(),'23');
+  const uncertain = p.locator('#qf legend').filter({hasText:/Two pink plants/});
+  await findQuestion(p,course + '#lesson-a7-codom',uncertain);
+  await p.locator('#qhelp summary').press('Enter');
+  await p.locator('#idk').press('Enter');
+  await p.locator('#fb').waitFor({state:'visible'});
+  assert.equal(await p.locator('#qf a[href^="#catchup-"]').count(),0);
+  assert.equal(await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a7-codom');
+
 });

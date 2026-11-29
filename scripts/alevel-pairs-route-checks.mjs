@@ -76,3 +76,28 @@ export async function findQuestion(page, url, target) {
   }
   assert.fail('Question was not reached at ' + url);
 }
+
+export async function checkQuestionReturns(page, {answer, readAnswer, detours}) {
+  const questionURL = page.url();
+  const prompt = await page.locator('#qf legend').innerText();
+  const feedback = page.locator('#fb');
+  await answer();
+  const expectedAnswer = await readAnswer();
+  for (const checked of [false, true]) {
+    if (checked) {
+      await page.locator('#act').press('Enter');
+      await feedback.waitFor({state:'visible'});
+    }
+    const expectedFeedback = checked ? await feedback.innerText() : null;
+    if (checked) assert(expectedFeedback.trim());
+    for (const detour of detours) {
+      await detour();
+      await page.locator('#qf legend').waitFor();
+      assert.equal(page.url(), questionURL);
+      assert.equal(await page.locator('#qf legend').innerText(), prompt);
+      assert.deepEqual(await readAnswer(), expectedAnswer);
+      assert.equal(await feedback.isVisible(), checked);
+      if (checked) assert.equal(await feedback.innerText(), expectedFeedback);
+    }
+  }
+}
