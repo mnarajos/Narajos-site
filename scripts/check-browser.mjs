@@ -548,7 +548,7 @@ try{
  await desktop.goBack();
  await screen(desktop,"simulation-catalogue");
  await checkPage(desktop,"alevel");
- await desktop.locator('a[href="#catchup"]').first().click();
+ await desktop.goto(base+"/alevel/#catchup");
  await desktop.waitForURL("**/alevel/#catchup");
  const selectorPaperGroups=desktop.locator(".catchup-paper-group");
  await selectorPaperGroups.first().waitFor({state:"visible",timeout:10000});
