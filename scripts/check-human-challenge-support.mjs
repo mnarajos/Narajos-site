@@ -91,6 +91,71 @@ try {
    assert.equal(saved.outcomes[0],'supported','returning from Reteach records supported success');
   } finally {await reteachPage.close();}
  }
+ // Cancelling the leave dialog is not a teaching visit and must not change support history.
+ {
+  const cancelPage=await browser.newPage();
+  try {
+   await cancelPage.addInitScript(()=>localStorage.setItem('narajos-human-challenge-v2-session',JSON.stringify({unit:'f170',scope:'a1',route:'challenge/f170/a1',queue:['warm-f170-cells','warm-f170-cells'],index:0,first:{},correctFirst:0,guidedFirst:0,phase:'ask',answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,complete:false,started:Date.now()})));
+   await cancelPage.goto(base+'/human-biology/#challenge/f170/a1');
+   const q=await cancelPage.evaluate(()=>window.KeystoneHumanChallenges.questions.find(q=>q.id==='warm-f170-cells'));
+   await cancelPage.locator(`input[name="kchoice"][value="${q.correct}"]`).check();
+   await cancelPage.getByRole('link',{name:'Reteach',exact:true}).click();
+   assert(await cancelPage.locator('#leave-dialog').isVisible());
+   await cancelPage.locator('#leave-stay').click();
+   assert(await cancelPage.locator(`input[name="kchoice"][value="${q.correct}"]`).isChecked());
+   await cancelPage.getByRole('button',{name:'Check',exact:true}).click();
+   const saved=await cancelPage.evaluate(()=>JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session')));
+   assert.equal(saved.outcomes[0],'independent','cancelling Reteach does not count as opening teaching');
+  } finally {await cancelPage.close();}
+ }
+ // A future question with no usable authored cue must identify that gap, not eliminate an option.
+ {
+  const fallbackPage=await browser.newPage();
+  try {
+   await fallbackPage.clock.install({time:new Date('2026-01-01T12:00:00Z')});
+   await fallbackPage.addInitScript(()=>localStorage.setItem('narajos-human-challenge-v2-session',JSON.stringify({unit:'f170',scope:'a1',route:'challenge/f170/a1',queue:['warm-f170-cells','warm-f170-cells'],index:0,first:{},correctFirst:0,guidedFirst:0,phase:'ask',answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,complete:false,started:Date.now()})));
+   await fallbackPage.goto(base+'/human-biology/#challenge/f170/a1');
+   await fallbackPage.evaluate(()=>{const q=window.KeystoneHumanChallenges.questions.find(q=>q.id==='warm-f170-cells');delete q.hintCue;q.hints=[];});
+   const choiceCount=await fallbackPage.locator('input[name="kchoice"]:enabled').count();
+   await fallbackPage.getByRole('button',{name:'Hint',exact:true}).click();
+   assert.match(await fallbackPage.locator('[data-hint-content]').innerText(),/question-specific hint is not available/i);
+   assert.equal(await fallbackPage.locator('input[name="kchoice"]:enabled').count(),choiceCount,'fallback must not eliminate choices');
+   assert(!/rule[ds]? out|eliminat/i.test(await fallbackPage.locator('[data-hint-content]').innerText()));
+   await fallbackPage.clock.fastForward(10010);
+   assert(await fallbackPage.locator('[data-k-action="help"]').isVisible(),'Help remains available for the fallback');
+  } finally {await fallbackPage.close();}
+ }
+ // Hint offers reviewed, contextual word support without disclosing the answer.
+ {
+  const vocabPage=await browser.newPage();
+  try {
+   await vocabPage.addInitScript(()=>localStorage.setItem('narajos-human-challenge-v2-session',JSON.stringify({unit:'f170',scope:'a1',route:'challenge/f170/a1',queue:['endo-neuron','warm-f170-cells'],index:0,first:{},correctFirst:0,guidedFirst:0,phase:'ask',answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,complete:false,started:Date.now()})));
+   await vocabPage.goto(base+'/human-biology/#challenge/f170/a1');
+   const term=vocabPage.locator('.context-vocabulary-term[data-vocabulary-term="aaq-neurone"]');
+   assert.equal(await term.count(),0,'contextual vocabulary stays closed until Hint');
+   await vocabPage.getByRole('button',{name:'Hint',exact:true}).click();
+   assert(await term.isVisible(),'Hint makes the relevant vocabulary term available');
+   await term.focus();await vocabPage.keyboard.press('Enter');
+   const panel=vocabPage.locator('.vocabulary-panel');
+   assert(await panel.isVisible(),'vocabulary definition is keyboard accessible');
+   assert.match(await panel.innerText(),/nerve cell that carries electrical signals/i);
+   assert(!/motor neurone|sensory neurone/i.test(await panel.innerText()),'definition does not disclose the answer');
+  } finally {await vocabPage.close();}
+ }
+ for(const [id,expected,forbidden] of [
+  ['p-micro-virus-foundation',/virus.*outer coat/i,/protein/i],
+  ['p-endo-reflex-arc-foundation',/beginning.*pathway/i,/detect.*stimulus|stimulus.*detect/i]
+ ]){
+  const cuePage=await browser.newPage();
+  try {
+   await cuePage.addInitScript(id=>localStorage.setItem('narajos-human-challenge-v2-session',JSON.stringify({unit:'f170',scope:'a1',route:'challenge/f170/a1',queue:[id,'warm-f170-cells'],index:0,first:{},correctFirst:0,guidedFirst:0,phase:'ask',answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,complete:false,started:Date.now()})),id);
+   await cuePage.goto(base+'/human-biology/#challenge/f170/a1');
+   await cuePage.getByRole('button',{name:'Hint',exact:true}).click();
+   const cue=await cuePage.locator('[data-hint-content]').innerText();
+   assert.match(cue,expected,`${id} hint is relevant to its foundation question`);
+   assert.doesNotMatch(cue,forbidden,`${id} hint must not give away the answer`);
+  } finally {await cuePage.close();}
+ }
  for(const id of ['warm-f170-cells','cell-organoid','phys-peakflow-technique']){
   const casePage=await browser.newPage();
   try {

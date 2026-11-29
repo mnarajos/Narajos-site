@@ -274,7 +274,14 @@ function recordEntry(){
 function runRoute(){
  var r=currentRoute();previousRoute=r;recordEntry();
  if(r==="home"||r==="units"||r==="find"){showHome(r);return;}
- if(r==="catchup"||r.startsWith("catchup/")){if(window.KeystoneHumanCatchup)return window.KeystoneHumanCatchup.route(r,render);return notFound();}
+ if(r==="catchup"||r.startsWith("catchup/")){
+  if(window.KeystoneHumanCatchup){
+   window.KeystoneHumanCatchup.route(r,render);
+   window.KeystoneHumanChallenge?.confirmReteach(r,!!main.querySelector(".k-catchup-concept"));
+   return;
+  }
+  return notFound();
+ }
  if(r==="knowledge"||r==="challenge"||r.startsWith("challenge/")||r==="skills"||r.startsWith("skills/")){if(window.KeystoneHumanChallenge)return window.KeystoneHumanChallenge.route(r,render);return notFound();}
  if(r==="topics"){showTopics();return;}
  if(r==="flashcards"){showFlashMenu();return;}

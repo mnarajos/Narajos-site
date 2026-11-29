@@ -722,6 +722,7 @@ window.KeystoneHumanChallenges={
     },
     {
       "id": "endo-ms-myelin",
+      "wordHelp": {"incidental": ["aaq-neurone"]},
       "unit": "f170",
       "area": 3,
       "section": "3.2.1",
@@ -764,6 +765,7 @@ window.KeystoneHumanChallenges={
     },
     {
       "id": "endo-neuron",
+      "wordHelp": {"incidental": ["aaq-neurone"]},
       "unit": "f170",
       "area": 3,
       "section": "3.2.1",
@@ -1132,6 +1134,7 @@ window.KeystoneHumanChallenges={
     },
     {
       "id": "health-copd",
+      "wordHelp": {"incidental": ["aaq-alveolus"]},
       "unit": "f171",
       "area": 1,
       "section": "1.2.2",
@@ -1433,6 +1436,7 @@ window.KeystoneHumanChallenges={
     },
     {
       "id": "health-immunisation",
+      "wordHelp": {"incidental": ["aaq-antigen"]},
       "unit": "f171",
       "area": 3,
       "section": "3.2.2",

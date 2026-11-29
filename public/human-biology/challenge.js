@@ -26,7 +26,7 @@ function localSessionKeys(){
  try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-"))keys.push(key);}}catch(_){}
  return keys;
 }
-var saveFailed=false,pausedSession=null;
+var saveFailed=false,pausedSession=null,pendingReteachSession=null;
 function save(){
  try{if(session)localStorage.setItem(sessionKey(session),JSON.stringify(session));saveFailed=false;}
  catch(_){saveFailed=true;}
@@ -84,14 +84,23 @@ function needsPractice(p){
 }
 function isActive(){return !!session&&session.index<session.queue.length;}
 function pause(){stopHintTimer();pausedSession=saveFailed?session:null;session=null;visible=false;} // Keep an unsaved draft in this tab when storage is unavailable.
-function discard(){stopHintTimer();clearSession(session);session=null;pausedSession=null;visible=false;}
+function discard(){stopHintTimer();clearSession(session);session=null;pausedSession=null;pendingReteachSession=null;visible=false;}
 function prepareLeave(){if(!session||!visible)return;if(session.phase==="ask")readForm();else save();}
 function prepareReteach(route){
  if(!session||!visible)return;
  if(session.phase==="ask")readForm();
  session.reteachTo=route;
- supportState().reteach=true;
+ pendingReteachSession=session;
  save();
+}
+function confirmReteach(route,teachingOpened){
+ var item=pendingReteachSession;
+ pendingReteachSession=null;
+ if(!item||!teachingOpened||route.split("?")[0]!==item.reteachTo)return;
+ item.support ||= {};
+ (item.support[item.index] ||= {}).reteach=true;
+ try{localStorage.setItem(sessionKey(item),JSON.stringify(item));}
+ catch(_){pausedSession=item;saveFailed=true;}
 }
 function savedSession(origin){
  var standard=restore();
@@ -597,7 +606,7 @@ function showHelp(){
  var help=main.querySelector('[data-help-content]');if(help)help.focus();
 }
 function questionPrompt(q){
- if(q.unit!=="f170")return '<h1>'+esc(q.stem)+'</h1>';
+ if(q.unit!=="f170")return '<h1 data-word-help-text>'+esc(q.stem)+'</h1>';
  // Keep the authored wording. Give standalone instructions their own line where
  // a question follows a complete context sentence. Decimal points are untouched.
  var stem=q.stem;
@@ -606,7 +615,7 @@ function questionPrompt(q){
  var task=split<0?stem:stem.slice(split).trimStart();
  return '<div id="f170-prompt" class="k-reading-prompt">'+
   (context?'<p class="reading-copy k-reading-context">'+esc(context)+'</p>':'')+
-  '<h1>'+esc(task)+'</h1></div>';
+  '<h1 data-word-help-text>'+esc(task)+'</h1></div>';
 }
 function compareCase(q){
  var comparison=q.comparison;
@@ -699,7 +708,7 @@ function drawQuestion(animateFeedback=false){
  var used=session.hintsUsed&&session.hintsUsed[q.id]||0,state=supportState(),hint=hintFor(q);
  var h='<div class="k-wrap k-question-view"><p data-save-notice role="alert"'+(saveFailed?'':' hidden')+'>Your work could not be saved on this device. Your response may be lost if you leave this activity.</p><p class="crumb"><a href="#'+(session.skillId?'skills/'+q.unit:'challenge/'+q.unit)+'">← Leave this set</a></p>'+skillReturnLink(session.returnTo)+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
  if(session.point){var point=ladders.get(session.point);h+='<p class="k-sequence-note"><strong>'+esc(point.statement)+'</strong><br>'+esc(q.stage==="foundation"?"1 · Activate prior knowledge":q.stage==="diagnostic"?"2 · Check a misconception":q.stage==="challenge"?"4 · Transfer and challenge":"3 · Use the idea")+'</p>';}
- h+='<div class="k-question-paper"><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
+ h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
  if(q.type==="number"||q.calculator)h+='<div class="k-calculator-note">'+icon("calc")+'<span>Calculator may help</span></div>';
  if(q.figure&&!showing)h+=figure(q.figure);
  if(q.graph&&skills)h+=skills.graphHTML(q.graph);
@@ -764,6 +773,10 @@ function drawQuestion(animateFeedback=false){
  else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(session.lastPlannedCheck?'Try a quick check':'Next question')+' →</button></div>';
  h+='</div><p class="k-question-footer">Topic '+q.area+' · '+esc(areaName(q.unit,q.area))+(q.knowledgeOnly?' · Knowledge practice only':q.samAligned?' · Skills reflected in OCR sample material':' · Specification coverage')+' · Original question</p></div>';
  show(h);
+ // Only individually reviewed incidental definitions are available on Hint.
+ // Assessed terms remain restricted, including in the glossary search.
+ var paper=main.querySelector('.k-question-paper');
+ if(paper&&window.SiteVocabulary)window.SiteVocabulary.setAssessment(paper,{incidental:state.openedAt&&q.wordHelp&&Array.isArray(q.wordHelp.incidental)?q.wordHelp.incidental:[]});
  if(!showing&&state.openedAt&&!state.help)startHintTimer();
 }
 function norm(s){return String(s||"").normalize("NFKC").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,"").replace(/\s+/g," ");}
@@ -1040,5 +1053,5 @@ main.addEventListener("click",function(e){
 });
 main.addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest('[data-k-action="hint"]'))return;if(e.key!=="Tab"&&e.key!=="Shift")noteAnswerActivity();});
 window.addEventListener("beforeunload",function(e){if(isActive()){e.preventDefault();e.returnValue="";}});
-window.KeystoneHumanChallenge={route:route,isActive:isActive,discard:discard,pause:pause,prepareLeave:prepareLeave,prepareReteach:prepareReteach,saveFailed:function(){return saveFailed;},stats:unitStats,questionCount:all.length,types:Array.from(new Set(all.map(function(q){return q.type;}))),icon:icon,resumeActivities:resumeActivities,localSessionKeys:localSessionKeys,hasResume:function(){return !!savedSession();},resumeRoute:function(origin){var old=savedSession(origin);return old?old.route:null;}};
+window.KeystoneHumanChallenge={route:route,isActive:isActive,discard:discard,pause:pause,prepareLeave:prepareLeave,prepareReteach:prepareReteach,confirmReteach:confirmReteach,saveFailed:function(){return saveFailed;},stats:unitStats,questionCount:all.length,types:Array.from(new Set(all.map(function(q){return q.type;}))),icon:icon,resumeActivities:resumeActivities,localSessionKeys:localSessionKeys,hasResume:function(){return !!savedSession();},resumeRoute:function(origin){var old=savedSession(origin);return old?old.route:null;}};
 })();
