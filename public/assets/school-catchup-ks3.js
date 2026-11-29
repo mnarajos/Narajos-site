@@ -259,8 +259,8 @@ export function addKS3Journey(model, lesson, year, renderVisual) {
     steps.push(extension.transfer);
   }
   const scaffolded = withKS3Scaffolds(lesson.id, steps, renderVisual);
-  if (["journey-speed", "balanced-moments"].includes(lesson.id)) {
-    mountKS3LearningRoutes(model, lesson, scaffolded);
+  if (["journey-speed", "balanced-moments", "forces", "work-done"].includes(lesson.id)) {
+    mountKS3LearningRoutes(model, lesson, scaffolded, ks3FollowUps[lesson.id]);
     return;
   }
   mountJourney(model, model, {id: lesson.id, year, hook: lesson.title,

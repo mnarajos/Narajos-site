@@ -1,7 +1,31 @@
 import { createHintHelp } from "./school-catchup-revise-support.js";
 
-// The two motion lessons use the same authored teaching and question journey.
-export function mountKS3LearningRoutes(model, lesson, steps) {
+// Each entry corresponds to the authored, scaffolded question at that index.
+const questionHints = {
+  "journey-speed": [
+    "Divide the 15 m distance by the 5 s time to find the distance covered each second.",
+    "The distances are equal. What does taking less time mean for the average speed?",
+    "Calculate 20 ÷ 4 for P and 20 ÷ 5 for Q. Compare the speeds."
+  ],
+  "balanced-moments": [
+    "Compare the force and its distance from the pivot on each side.",
+    "Find the left moment, then calculate the distance that gives the same moment on the right.",
+    "Calculate 40 × 1 and 20 × 2. Compare the moments and their directions."
+  ],
+  forces: [
+    "Compare the opposite forces. What effect would a zero resultant have on a cyclist who is already moving?",
+    "Compare 20 N forwards with 40 N backwards. Which way is the resultant relative to the cyclist’s travel?",
+    "Subtract the 30 N friction from the 70 N pull, then compare the resultant with the crate’s direction of travel."
+  ],
+  "work-done": [
+    "The push is 10 N in the direction of movement. Multiply it by Cart B’s distance and give the energy transferred in joules.",
+    "Both carts are pushed with the same force in the direction of movement. Compare the distances moved.",
+    "The 12 N force acts in the direction of movement. Multiply 12 N by 5 m and give the energy transferred in joules."
+  ]
+};
+
+// The motion and energy lessons use the same authored teaching and question journey.
+export function mountKS3LearningRoutes(model, lesson, steps, followUp) {
   model.id ||= "catchup-evidence";
   const root = model.parentElement;
   const extras = [...root.children].filter(child => child !== model);
@@ -48,15 +72,17 @@ export function mountKS3LearningRoutes(model, lesson, steps) {
   morePractice.append(el("summary", "More practice"));
   // The original scaffolded journey has guided questions of its own. Keep
   // their authored cues, choices and diagrams together in Learn.
-  for (const [index, step] of steps.entries()) {
-    if (!step.guide) continue;
+  function addPracticeCheck(step, index, isFollowUp = false) {
     const guided = el("article", "", "practice-card");
     guided.dataset.catchupCheck = "";
-    guided.dataset.ks3GuidedPractice = "";
+    if (isFollowUp) guided.dataset.ks3FollowUp = "";
+    else guided.dataset.ks3GuidedPractice = "";
     const heading = el("h3", step.prompt);
-    heading.id = "ks3-guided-" + index;
+    heading.id = isFollowUp ? "ks3-follow-up" : "ks3-guided-" + index;
     guided.setAttribute("aria-labelledby", heading.id);
-    guided.append(el("h2", "Guided practice"), heading, el("p", step.guide, "school-guided-prompt"));
+    guided.append(el("h2", isFollowUp ? "Follow-up practice" : "Guided practice"), heading);
+    if (step.guide) guided.append(el("p", step.guide, "school-guided-prompt"));
+    if (!isFollowUp && lesson.id === "work-done" && index === 0) guided.append(el("p", "Each 10 N push acts in the direction the cart moves. Cart A moves 2 m; Cart B moves 4 m."));
     if (step.reference) guided.append(step.reference.render());
     if (step.image) { const img = el("img"); [img.src, img.alt] = step.image; guided.append(img); }
     const choices = el("ul", "", "ks3-choices");
@@ -70,6 +96,10 @@ export function mountKS3LearningRoutes(model, lesson, steps) {
     const feedback = el("p", "", "ks3-feedback"); feedback.setAttribute("role", "status");
     guided.append(choices, check, feedback); morePractice.append(guided);
   }
+  for (const [index, step] of steps.entries()) {
+    if (step.guide) addPracticeCheck(step, index);
+  }
+  if (followUp) addPracticeCheck(followUp, 0, true);
   morePractice.append(...extras);
   continueAfterTeaching.before(morePractice);
   const topic = el("a", "Return to KS3 topics", "school-secondary"); topic.href = "/ks3/";
@@ -130,20 +160,21 @@ export function mountKS3LearningRoutes(model, lesson, steps) {
       return;
     }
     const q = {...steps[task - 1]}, state = states[task] ||= {};
-    if (task === 1) q.hint = lesson.id === "journey-speed"
-      ? (q.guide || "Divide the distance by the time to find the distance travelled each second.")
-      : "Compare the force and its distance from the pivot on each side.";
-    if (task === 2) q.hint = lesson.id === "journey-speed"
-      ? "The distances are equal. What does taking less time mean for the average speed?"
-      : "Find the left moment, then calculate the distance that gives the same moment on the right.";
+    q.hint = questionHints[lesson.id][task - 1];
     const panel = el("section", "", "school-check school-check-inline");
     const heading = el("h2", q.prompt, "school-check-question"); heading.tabIndex = -1; panel.append(el("p", "Revise · Question " + task + " of " + steps.length), heading);
     if (lesson.id === "balanced-moments" && task === 1) {
       panel.append(el("p", "Each weight is 10 N. The left weight is 2 m from the pivot. Both forces act downwards."));
       if (q.worked?.visual) panel.append(q.worked.visual());
     }
+    if (lesson.id === "work-done" && task <= 2) {
+      panel.append(el("p", "Each 10 N push acts in the direction the cart moves. Cart A moves 2 m; Cart B moves 4 m."));
+    }
     if (q.image) { const img = el("img"); [img.src, img.alt] = q.image; panel.append(img); }
     else if (q.reference) panel.append(q.reference.render());
+    // Both cart questions refer to the same force and distances in the first
+    // authored question diagram, including on a direct link to question 2.
+    else if (lesson.id === "work-done" && task === 2) panel.append(steps[0].reference.render());
     const form = el("form"), choices = el("fieldset", "", "school-check-options"); choices.append(el("legend", "Choose your answer", "school-visually-hidden"));
     const options = [...q.options]; options.splice((task - 1) % (options.length + 1), 0, {label:q.answer});
     for (const option of options) {

@@ -1603,7 +1603,7 @@ try{
   // The checks below exercise the complete lesson, including content outside the guided flow.
   lessonURL.searchParams.delete("guided");
   await navPage.goto(lessonURL.href);
-  const routedMotion=["journey-speed","balanced-moments"].includes(lessonURL.searchParams.get("topic"));
+  const routedMotion=["journey-speed","balanced-moments","forces","work-done"].includes(lessonURL.searchParams.get("topic"));
   if(routedMotion) await navPage.getByText("More practice",{exact:true}).click();
   await navPage.getByRole("heading",{name:"Check your understanding",exact:true}).waitFor();
   const originalChecks=navPage.locator(routedMotion ? ".ks3-checks [data-catchup-check]" : "[data-catchup-check]");
