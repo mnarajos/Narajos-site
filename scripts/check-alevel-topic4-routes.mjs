@@ -77,6 +77,17 @@ try {
     assert(await answer.isChecked(),'Back restores response');
     assert.equal(await p.locator('#fb').innerText(),feedback,'Back restores feedback');
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Revise reflows');
+    // A wrong ordinary Topic 4 answer offers one clearly named teaching action.
+    await p.goto(app+'#topic-a4');
+    await p.locator('h3 a[href="#catchup-a4-dnachrom"]').waitFor();
+    await p.goto(app+'#lesson-a4-dnachrom');
+    const wrong=p.getByText('In the cytoplasm only',{exact:true}).locator('..').locator('input');
+    await wrong.focus();await p.keyboard.press('Space');
+    await p.locator('#act').press('Enter');
+    await p.locator('#fb').waitFor({state:'visible'});
+    assert.equal(await p.getByRole('link',{name:'Reteach',exact:true}).count(),1,'one Reteach after an incorrect answer');
+    assert.equal(await p.getByRole('link',{name:/Revisit the catch-up explanation/i}).count(),0,'no duplicate teaching link');
+
     // Practical 6 keeps the originating lesson and checked answer.
     await p.goto(app+'#lesson-a4-aseptic');
     if(await p.locator('#go').count())await p.locator('#go').press('Enter');
@@ -137,6 +148,26 @@ try {
       if(id==='code'||id==='rnas')assert(await p.locator('#p2').isVisible(),`${id}: second part restored`);
     }
 
+    // Frameshift feedback distinguishes regrouping from every triplet changing.
+    await seek('mutation',/single-base deletion in a coding sequence have a greater effect|one base is deleted near the start of a coding sequence/i);
+    const isTwo=await p.getByText('It causes a frameshift',{exact:true}).count()>0;
+    const mutationAnswer=p.getByText(isTwo?'It causes a frameshift':'It causes a frameshift, regrouping later bases into triplets',{exact:true}).locator('..').locator('input');
+    await mutationAnswer.focus();await p.keyboard.press('Space');
+    await p.locator('#act').press('Enter');
+    if(isTwo){
+      await p.locator('#p2').waitFor({state:'visible'});
+      const reason=p.getByText('Later bases are grouped differently into triplets, so the amino acid sequence may change',{exact:true}).locator('..').locator('input');
+      await reason.focus();await p.keyboard.press('Space');await p.locator('#act').press('Enter');
+    }
+    await p.locator('#fb').waitFor({state:'visible'});
+    assert.match(await p.locator('#fb').innerText(),/some triplets (?:may )?(?:remain|can remain) the same by chance/i);
+    assert.doesNotMatch(await p.locator('#fb').innerText(),/every (?:following|later) triplet.*changes/i);
+    await seek('mutation',/A complete coding triplet is deleted/);
+    const codon=p.getByText('One amino acid is lost, but the reading frame is not changed',{exact:true}).locator('..').locator('input');
+    await codon.focus();await p.keyboard.press('Space');await p.locator('#act').press('Enter');
+    await p.locator('#fb').waitFor({state:'visible'});
+    assert.match(await p.locator('#fb').innerText(),/without shifting the later reading frame/i);
+
     // Question-specific teaching can cross topics while retaining the checked answer.
     await p.goto(app+'#lesson-a4-sampling');
     const mean=p.getByText('5 cm',{exact:true}).locator('..').locator('input');
@@ -148,6 +179,10 @@ try {
     await p.waitForURL('**/#catchup-a7-fieldwork');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
     assert.match(await p.locator('main').innerText(),/3 \+ 5 \+ 4 \+ 4 \+ 5.*4\.2/s,'worked mean is available');
+    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.locator('#rp-activity').waitFor();
+    await p.getByRole('link',{name:/Back to Catch up/}).press('Enter');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
     await p.locator('#qf').waitFor();
     assert(await mean.isChecked(),'cross-topic return restores answer');
