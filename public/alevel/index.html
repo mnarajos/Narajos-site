@@ -4820,6 +4820,8 @@ function showPractical(number,focus,pilot){
  L=null;
  var r=RPS[number-1],t=r[2],id=r[3],inline=[8,10,12].indexOf(number)!==-1;
  var from=practicalReturn;
+ var rp4BackTask=number===4&&pilotOptions&&membraneReturnTask(pilotOptions.returnTask);
+ if(rp4BackTask&&/^catchup-a2-membrane(?:-|\?|$)/.test(from))from='catchup-a2-membrane?return=rp4-'+encodeURIComponent(rp4BackTask);
  var back=from.startsWith("theory-a2-osmosis")?["Back to osmosis learning",from]:
   from.startsWith("catchup-")?[number===4&&/^catchup-a2-membrane(?:-|\?|$)/.test(from)?"Back to membrane teaching":"Back to Catch up",from]:
   from==="lesson-"+t+"-"+id?["Back to lesson questions",from]:
@@ -6674,6 +6676,10 @@ function showCatchup(t,c,step,focus,returnRoute){
  var h='<p class="crumb"><a href="#catchup-'+t+'">← Catch-up topics</a></p><h1>'+esc(c.title)+'</h1>';
  var practical=practicalFor(t,c.id);
  var practicalAction=practical?'<p>'+practicalLink(practical[0])+'</p>':"";
+ // RP4 teaching can be opened from a specific Revise question. Keep that
+ // destination when the learner chooses the practical from this teaching.
+ var rp4Return=t==='a2'&&c.id==='membrane'&&/^practical-4\?route=revise&task=(revise-(?:barriers|method|evidence|transfer))$/.exec(returnRoute||'');
+ if(rp4Return)practicalAction='<p><a class="btn" href="'+membranePracticalHref(rp4Return[1])+'">Explore the practical</a></p>';
  if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a> · approximately 20–25 minutes</p>';
  if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
  if(!returnRoute)h+=practicalAction;
@@ -7481,6 +7487,10 @@ function membraneRoutes(current,returnTask){
 }
 function mountMembranePilot(host,options){
  var returnTask=membraneReturnTask(options.returnTask);
+ // This host remains mounted across route changes, so refresh the outer
+ // breadcrumb as well as the route links when a return context changes.
+ var crumb=main.querySelector('.crumb');
+ if(crumb)crumb.innerHTML='<a href="'+membranePracticalHref(returnTask)+'">← Required practical 4</a>';
  if(options.route==="challenge"){
   host.innerHTML='<section class="osmosis-pilot" aria-labelledby="membrane-page-heading"><div class="osm-heading"><p>Apply the beetroot practical in a new context.</p><a href="#topic-a2">Back to topic</a></div>'+membraneRoutes("challenge",returnTask)+membraneReturnLink(returnTask)+'<section class="osm-task" aria-labelledby="osm-task-heading"><h2 id="osm-task-heading" tabindex="-1">Site in development</h2><p>The RP4 Challenge route is not available yet. You can use the existing practical and independent practice while it is developed.</p><p><a href="'+membranePracticalHref(returnTask)+'">Open the practical</a> · <a href="#practical-4-practice">Independent Practice</a></p><p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><p><a href="/support/">Support on Ko-fi</a></p></section></section>';
   return null;

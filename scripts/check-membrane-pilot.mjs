@@ -141,6 +141,56 @@ try {
     assert(await pilot.locator('input[value="both"]').isChecked(), "the updated response survives the longer route");
   } finally { await continuity.close(); }
 
+  // All links within the RP4 journey retain the checked question context.
+  for (const path of ["teaching-practical", "teaching-return-breadcrumb", "reteach-breadcrumb", "challenge-breadcrumb"]) {
+    const journey = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+    try {
+      const pilot = journey.locator("#membrane-pilot");
+      await journey.goto(`${app}#practical-4?route=revise&task=revise-evidence`);
+      await pilot.locator('input[value="tonoplast"]').check();
+      await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
+      const feedback = pilot.locator(".osm-feedback");
+      assert.equal(await feedback.getAttribute("data-outcome"), "retry");
+      const originalFeedback = await feedback.innerText();
+      await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach" }).press("Enter");
+      await pilot.getByRole("heading", { name: "Revisit membrane permeability" }).waitFor();
+      if (path.startsWith("teaching-")) {
+        await journey.locator('.osm-routes').getByRole("link", { name: "Learn", exact: true }).press("Enter");
+        await journey.getByRole("link", { name: "Review membrane structure and permeability", exact: true }).press("Enter");
+        await journey.getByRole("link", { name: "Explore the practical", exact: true }).press("Enter");
+        if (path === "teaching-return-breadcrumb") {
+          await journey.getByRole("link", { name: /Back to membrane teaching/ }).press("Enter");
+          await journey.getByRole("link", { name: "Explore the practical", exact: true }).press("Enter");
+        }
+      } else {
+        if (path === "challenge-breadcrumb") {
+          await journey.locator('.osm-routes').getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+          await journey.getByRole("heading", { name: "Site in development" }).waitFor();
+        }
+        await journey.locator('.crumb').getByRole("link", { name: /Required practical 4/ }).press("Enter");
+      }
+      await journey.locator("#rp-activity").waitFor();
+      await journey.getByRole("link", { name: "Return to question", exact: true }).press("Enter");
+      await pilot.getByRole("heading", { name: "Interpret the reading" }).waitFor();
+      assert.equal(new URL(journey.url()).hash, "#practical-4?route=revise&task=revise-evidence", `${path}: original question`);
+      assert(await pilot.locator('input[value="tonoplast"]').isChecked(), `${path}: response preserved`);
+      assert.equal(await feedback.getAttribute("data-outcome"), "retry", `${path}: feedback state`);
+      assert.equal(await feedback.innerText(), originalFeedback, `${path}: feedback text`);
+    } finally { await journey.close(); }
+  }
+
+  // Direct visits have no original question and retain their established links.
+  const direct = await browser.newPage();
+  try {
+    for (const route of ["#practical-4?route=learn&task=learn-reteach", "#practical-4?route=challenge"]) {
+      await direct.goto(app + route);
+      await direct.locator("#membrane-pilot").waitFor();
+      assert.equal(await direct.locator('.crumb a').getAttribute('href'), '#practical-4');
+    }
+    await direct.goto(app + '#catchup-a2-membrane');
+    assert.equal(await direct.getByRole('link', { name: 'Explore the practical', exact: true }).getAttribute('href'), '#practical-4');
+  } finally { await direct.close(); }
+
   // Routes preserve the existing practical, and an unfinished Challenge has an
   // honest development state even when reached by a direct link.
   const routes = await browser.newPage({ viewport: { width: 390, height: 844 } });
