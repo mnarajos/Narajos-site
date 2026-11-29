@@ -16,17 +16,19 @@ const methodKey=SK+"-mixed-method";
 const reviewedStretchCase="case-visual-cast-comparison";
 function contextualKey(skillId){return SK+"-catchup-"+skillId;}
 function topicKey(unit,scope){return SK+"-topic-"+unit+"/"+scope;}
+function reviseKey(unit,scope){return SK+"-revise-"+unit+"/"+scope;}
 function sessionKey(item){
  if(item&&item.scope==="methods")return methodKey;
+ if(item&&item.route?.startsWith("revise/f170/"))return reviseKey(item.unit,item.scope);
  if(item&&item.topicContext)return topicKey(item.unit,item.scope);
  return item&&item.skillId&&item.returnTo?contextualKey(item.skillId):SK;
 }
 function localSessionKeys(){
  var keys=[CK,methodKey].concat(skills?skills.definitions.map(function(skill){return contextualKey(skill.id);}):[]);
- try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-"))keys.push(key);}}catch(_){}
+ try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-")||key.startsWith(SK+"-revise-"))keys.push(key);}}catch(_){}
  return keys;
 }
-var saveFailed=false,pausedSession=null,pendingReteachSession=null;
+var saveFailed=false,pausedSession=null,pendingReteachSession=null,reteachReturn=null;
 function save(){
  try{if(session)localStorage.setItem(sessionKey(session),JSON.stringify(session));saveFailed=false;}
  catch(_){saveFailed=true;}
@@ -99,10 +101,18 @@ function confirmReteach(route,teachingOpened){
  if(!item||!teachingOpened||route.split("?")[0]!==item.reteachTo)return;
  item.support ||= {};
  (item.support[item.index] ||= {}).reteach=true;
+ reteachReturn={key:sessionKey(item),route:item.reteachTo};
+ try{sessionStorage.setItem(SK+"-reteach-return",JSON.stringify(reteachReturn));}catch(_){}
  try{localStorage.setItem(sessionKey(item),JSON.stringify(item));}
  catch(_){pausedSession=item;saveFailed=true;}
 }
 function savedSession(origin){
+ // Teaching constructs its return link before the router confirms the visit.
+ // Use the pending source for that link; support is recorded only on confirmation.
+ if(origin&&pendingReteachSession?.reteachTo===origin)return pendingReteachSession;
+ var marker=reteachReturn;
+ if(!marker)try{marker=JSON.parse(sessionStorage.getItem(SK+"-reteach-return")||"null");}catch(_){}
+ if(origin&&marker&&marker.route===origin){var recent=restore(marker.key);if(recent&&recent.reteachTo===origin)return recent;}
  var standard=restore();
  if(!origin&&standard)return standard;
  var candidates=[pausedSession,standard].concat(localSessionKeys().map(function(key){return restore(key);}))
@@ -721,12 +731,15 @@ function drawQuestion(animateFeedback=false){
   save();
  }
 
- var sub=session.scope==="methods"?"Choose and apply a method":session.skillId?skills.get(session.skillId).name:title(q.unit),num=session.index+1,max=session.skillId?10:session.queue.length;
+ var tissueSection=/^revise\/f170\/(1\.2\.[123])(?:\?|$)/.exec(session.route||"");
+ var tissue=tissueSection&&ladders?.tissueRoutes?.[tissueSection[1]];
+ var sub=tissue?tissue.title:session.scope==="methods"?"Choose and apply a method":session.skillId?skills.get(session.skillId).name:title(q.unit),num=session.index+1,max=session.skillId?10:session.queue.length;
  var prog=(100*(session.index/max)).toFixed(1),showing=session.phase==="feedback";
  var used=session.hintsUsed&&session.hintsUsed[q.id]||0,state=supportState(),hint=hintFor(q);
- var h='<div class="k-wrap k-question-view"><p data-save-notice role="alert"'+(saveFailed?'':' hidden')+'>Your work could not be saved on this device. Your response may be lost if you leave this activity.</p><p class="crumb"><a href="#'+(session.skillId?'skills/'+q.unit:'challenge/'+q.unit)+'">← Leave this set</a></p>'+skillReturnLink(session.returnTo)+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
- if(session.point){var point=ladders.get(session.point);h+='<p class="k-sequence-note"><strong>'+esc(point.statement)+'</strong><br>'+esc(q.stage==="foundation"?"1 · Activate prior knowledge":q.stage==="diagnostic"?"2 · Check a misconception":q.stage==="challenge"?"4 · Transfer and challenge":"3 · Use the idea")+'</p>';}
- h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
+ var routes=tissue?'<nav class="hb-learning-routes" aria-label="Learning routes"><a href="#'+esc(session.returnTo)+'" data-reteach-to="'+esc(session.returnTo)+'">Learn</a><span aria-current="page">Revise</span></nav>':"";
+ var h='<div class="k-wrap k-question-view"><p data-save-notice role="alert"'+(saveFailed?'':' hidden')+'>Your work could not be saved on this device. Your response may be lost if you leave this activity.</p><p class="crumb"><a href="#'+(session.skillId?'skills/'+q.unit:'challenge/'+q.unit)+'">← Leave this set</a></p>'+routes+(tissue?'':skillReturnLink(session.returnTo))+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
+ if(session.point){var point=ladders.get(session.point);h+='<p class="k-sequence-note"><strong>'+esc(point.statement)+'</strong><br>'+esc(q.stage==="foundation"?"1 · Activate prior knowledge":q.stage==="diagnostic"?"2 · Check a misconception":q.stage==="challenge"?(tissue?"4 · Apply the idea":"4 · Transfer and challenge"):"3 · Use the idea")+'</p>';}
+ h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"||tissue?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
  if(q.type==="number"||q.calculator)h+='<div class="k-calculator-note">'+icon("calc")+'<span>Calculator may help</span></div>';
  if(q.figure&&!showing)h+=figure(q.figure);
  if(q.graph&&skills)h+=skills.graphHTML(q.graph);
@@ -780,7 +793,9 @@ function drawQuestion(animateFeedback=false){
   h+='</div>';
  }
  var catchup=window.KeystoneHumanCatchup?.reteachFor(q,a);
- if(catchup)h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
+ // The grouped Learn link remains available after success. Avoid a second
+ // teaching prompt there, while retaining targeted Reteach during support and retry.
+ if(catchup&&!(tissue&&showing&&session.lastResult===true))h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
  if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Help · reveal and explain the answer</button>':'')+'</div>';
@@ -788,7 +803,7 @@ function drawQuestion(animateFeedback=false){
  else if(session.lastResult===false&&!session.wasSkipped)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button><button class="button secondary" data-k-action="next" type="button">Continue →</button></div>';
  else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button></div>';
  else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button></div>';
- else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(session.lastPlannedCheck?'Try a quick check':'Next question')+' →</button></div>';
+ else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&session.lastResult===true?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button></div>';
  h+='</div><p class="k-question-footer">Topic '+q.area+' · '+esc(areaName(q.unit,q.area))+(q.knowledgeOnly?' · Knowledge practice only':q.samAligned?' · Skills reflected in OCR sample material':' · Specification coverage')+' · Original question</p></div>';
  show(h);
  // Only individually reviewed incidental definitions are available on Hint.
@@ -968,7 +983,7 @@ function showCompletion(old,animate=false){
   var sk=skills.get(old.skillId);
   show('<div class="k-wrap k-done">'+heading+summary+'<p>Highest practice step: '+old.maxSkillLevel+' of 4.</p><div class="actions"><button class="button primary" type="button" data-start-skill="'+sk.id+'">Practise this skill again</button><a class="button secondary" href="#skills/'+sk.unit+'">Choose another skill</a><a class="button secondary" href="#challenge/'+sk.unit+'">Apply to topic questions</a>'+skillReturnLink(old.returnTo)+'</div></div>');return;
  }
- if(old.point){var p=ladders.get(old.point);show('<div class="k-wrap k-done">'+heading+'<p>'+esc(p.statement)+'</p>'+summary+'<div class="actions"><a class="button primary" href="#challenge/'+old.unit+'/build">Choose another idea</a><button class="button secondary" type="button" data-repeat-point="'+p.id+'"'+(old.returnTo?' data-return-to="'+esc(old.returnTo)+'"':'')+'>Repeat this idea</button><a class="button secondary" href="#'+esc(old.returnTo||('catchup/'+old.unit+'/'+p.section))+'">Revisit the explanation</a></div></div>');return;}
+ if(old.point){var p=ladders.get(old.point);show('<div class="k-wrap k-done">'+heading+'<p>'+esc(p.statement)+'</p>'+summary+'<div class="actions"><a class="button primary" href="#challenge/'+old.unit+'/build">Choose another idea</a><button class="button secondary" type="button" data-repeat-point="'+p.id+'"'+(old.returnTo?' data-return-to="'+esc(old.returnTo)+'"':'')+((old.route||'').startsWith('revise/f170/')?' data-revise-route="'+esc(old.route)+'"':'')+'>Repeat this idea</button><a class="button secondary" href="#'+esc(old.returnTo||('catchup/'+old.unit+'/'+p.section))+'">Revisit the explanation</a></div></div>');return;}
  var h='<div class="k-wrap k-done"><p class="crumb"><a href="#challenge/'+old.unit+'">← Unit overview</a></p>'+heading+summary+'<div class="actions">'+
  (old.needsReview?'<a class="button primary" href="#challenge/'+old.unit+'/weak">Practise questions to revisit</a>':'')+
  '<a class="button '+(old.needsReview?'secondary':'primary')+'" href="#challenge/'+old.unit+'">Choose another set</a>'+skillReturnLink(old.returnTo)+'</div></div>';show(h);
@@ -990,11 +1005,14 @@ function route(r,renderer){
   if(completed){visible=false;lastRoute=completed.route;return showCompletion(completed);}
   return landing();
  }
- var m=/^challenge\/(f17[0-7])(?:\/([a-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
+ var revise=/^revise\/f170\/(1\.2\.[123])(?:\?from=(catchup\/f170\/1\.2\.[123](?:\/\d+)?))?$/.exec(r);
+ if(revise&&revise[2]&&revise[2].split("/")[2]!==revise[1])return intro("f170");
+ var entry=revise&&ladders?.tissueRoutes?.[revise[1]];
+ var m=entry?[r,"f170",entry.scope,revise[2]||("catchup/f170/"+revise[1])]:/^challenge\/(f17[0-7])(?:\/([a-z0-9.-]+))?(?:\?from=(catchup\/f17[0-7]\/[a-z0-9.]+(?:\/\d+)?))?$/.exec(r);
  if(!m)return landing();
  var unit=m[1],scope=m[2]||null,origin=m[3];
  if(!scope){visible=false;return intro(unit);}
- if(origin){
+ if(origin&&!entry){
   var source=origin.split("/");
   var topicScope=(source[2]===scope||window.KeystoneHumanCatchup?.topicPracticeScope(unit,source[2])===scope)&&/^(?:a[1-5]|\d+(?:\.\d+)*)$/.test(scope);
   var focusedScope=byId[scope]?.unit===unit&&byId[scope].catchup===source[2]&&window.KeystoneHumanCatchup?.topicPracticeScope(unit,source[2])===scope;
@@ -1003,10 +1021,10 @@ function route(r,renderer){
   var reproductionTransfer=unit==="f175"&&source[2]==="a1"&&scope==="f175-transport";
   if(source[1]!==unit||(!topicScope&&!focusedScope&&!relatedScope&&!buildScope&&!reproductionTransfer)||!filter(unit,scope).length)return intro(unit);
  }
- var key=scope==="methods"?methodKey:origin?topicKey(unit,scope):SK;
+ var key=entry?reviseKey(unit,scope):scope==="methods"?methodKey:origin?topicKey(unit,scope):SK;
  var old=sessionKey(session)===key?session:null;
  old=old||restore(key);
- if(origin&&!old)old=restore();
+ if(origin&&!old&&!entry)old=restore();
  if(old&&old.unit===unit&&old.scope===scope&&(origin||old.route===r||old.returnTo&&!old.topicContext&&!old.skillId)){
   // An unstarted legacy Quick Mix may still open on a random hard question.
   if(scope==="all"&&!old.quickMixVersion&&old.index===0&&old.phase==="ask"&&!Object.keys(old.first||{}).length)return makeSession(unit,scope,r);
@@ -1042,7 +1060,7 @@ main.addEventListener("input",function(e){
 main.addEventListener("click",function(e){
  var help=e.target.closest("[data-k-action]");if(!help||help.dataset.kAction!=="hint")noteAnswerActivity();
  var start=e.target.closest("[data-start-skill]");
- var repeatPoint=e.target.closest("[data-repeat-point]");if(repeatPoint&&ladders){var point=ladders.get(repeatPoint.getAttribute("data-repeat-point"));if(point){var origin=repeatPoint.dataset.returnTo||null,again="challenge/"+point.unit+"/"+point.id+(origin?"?from="+origin:"");if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(again);return makeSession(point.unit,point.id,again,origin);}}
+ var repeatPoint=e.target.closest("[data-repeat-point]");if(repeatPoint&&ladders){var point=ladders.get(repeatPoint.getAttribute("data-repeat-point"));if(point){var origin=repeatPoint.dataset.returnTo||null,again=repeatPoint.dataset.reviseRoute||("challenge/"+point.unit+"/"+point.id+(origin?"?from="+origin:""));if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(again);return makeSession(point.unit,point.id,again,origin);}}
  if(start&&skills){var sk=skills.get(start.getAttribute("data-start-skill"));var path=parseSkillRoute(lastRoute);if(sk&&path&&path.skillId===sk.id&&path.unit===sk.unit){if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(lastRoute);return startSkill(sk,lastRoute);}}
  if(!session||!visible)return;
  var move=e.target.closest("[data-move]");

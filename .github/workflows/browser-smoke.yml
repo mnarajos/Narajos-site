@@ -84,6 +84,8 @@ jobs:
         run: node scripts/check-human-challenge-support.mjs
       - name: Test F170 teaching and practice links
         run: node scripts/check-human-f170-links.mjs
+      - name: Test F170 tissue teaching and practice links
+        run: node scripts/check-human-f170-tissue-links.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
