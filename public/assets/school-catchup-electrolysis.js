@@ -62,6 +62,22 @@ export function mountElectrolysisRevise(host, model, lesson) {
     : Number.isInteger(pilot.active) && pilot.active >= 1 && pilot.active <= questions.length ? pilot.active
     : 1;
   let helpTimer = null;
+  let unsaved = false;
+  let leavingConfirmed = false;
+  function hasWork() {
+    return Object.values(pilot.tasks).some(task => task.selected || task.hintOpened || task.helpViewed || task.teachingViewed);
+  }
+  document.addEventListener("click", event => {
+    const anchor = event.target.closest("a[href]");
+    if (!anchor || !unsaved || !hasWork() || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || anchor.target === "_blank") return;
+    if (!confirm("Your response could not be saved. Leaving this page will lose it. Leave anyway?")) event.preventDefault();
+    else leavingConfirmed = true;
+  });
+  window.addEventListener("beforeunload", event => {
+    if (!unsaved || !hasWork() || leavingConfirmed) return;
+    event.preventDefault();
+    event.returnValue = "";
+  });
 
   const evidence = el("div", "", "school-evidence-panel");
   const opening = el("h2", hook, "school-opening-hook");
@@ -130,11 +146,13 @@ export function mountElectrolysisRevise(host, model, lesson) {
         localStorage.setItem(key, JSON.stringify(latest));
         original = latest;
         volatile.delete(key);
+        unsaved = false;
         storage.textContent = "Responses are saved in this browser on this device.";
         return true;
       } catch (_) { /* Keep the current page's draft without replacing the saved record. */ }
     }
     original.electrolysisRevise = pilot;
+    unsaved = true;
     volatile.set(key, {record: original, readBlocked});
     storage.textContent = "Your response could not be saved. Avoid reloading or closing this page to retain it.";
     return false;
@@ -258,7 +276,7 @@ export function mountElectrolysisRevise(host, model, lesson) {
     const modelAnswer = el("div", "", "school-b4-help");
     modelAnswer.tabIndex = -1;
     modelAnswer.setAttribute("role", "status");
-    if (state.helpViewed) modelAnswer.append(el("p", "Help: " + q.answer + " " + q.reasoning));
+    if (state.helpViewed && !state.correct) modelAnswer.append(el("p", "Help: " + q.answer + " " + q.reasoning));
     const nextActions = el("div", "", "school-journey-actions school-b4-next");
     const tryAgain = action("Try again", () => {
       state.correct = false;
@@ -368,6 +386,7 @@ export function mountElectrolysisRevise(host, model, lesson) {
         hint.hidden = true;
         help.hidden = true;
         teaching.open = false;
+        modelAnswer.replaceChildren();
         tryAgain.hidden = false;
         next.hidden = false;
       } else {

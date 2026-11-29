@@ -294,7 +294,7 @@ body:has(.school-b4-pilot) .vocabulary-lookup-again { display: none; }
   min-width: 24px;
   min-height: 24px;
 }
-html[data-catchup-year="10"] .school-journey.school-b4-pilot {
+:is(html[data-catchup-year="10"], html[data-catchup-year="11"]) .school-journey.school-b4-pilot {
   min-width: 0;
   padding: clamp(1rem, 3vw, 1.5rem);
   background: #fff;
@@ -362,7 +362,7 @@ html[data-catchup-year="10"] .school-journey.school-b4-pilot {
 /* Reclaim nested card padding on phones so the authored SVG labels keep
    their readable size without introducing a clipped or scrolling diagram. */
 @media (max-width: 540px) {
-  html[data-catchup-year="10"] .school-journey.school-b4-pilot {
+  :is(html[data-catchup-year="10"], html[data-catchup-year="11"]) .school-journey.school-b4-pilot {
     padding: .75rem .5rem;
   }
   .school-b4-pilot .school-step-notes { padding-inline: .35rem; }

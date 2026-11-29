@@ -59,9 +59,11 @@ try {
   });
   assert.equal((await praise.innerText()).trim(), expected);
   assert.doesNotMatch(await feedback.innerText(), /correct (with support|after help|after another try)/i);
+  assert.equal(await card.locator('.school-b4-help').innerText(), '', 'Checked success closes the revealed Help explanation');
   await page.reload();
   assert(await card.getByRole('radio', {name: answers[0], exact: true}).isChecked());
   assert.equal(await praise.getAttribute('data-feedback-animate'), null, 'Restored praise does not replay');
+  assert.equal(await card.locator('.school-b4-help').innerText(), '', 'Reloaded success keeps Help closed');
   await card.getByRole('button', {name: 'Continue', exact: true}).press('Enter');
   await card.getByRole('heading', {name: second}).waitFor();
   await page.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
@@ -104,7 +106,55 @@ try {
   await blocked.getByRole('link', {name: second, exact: true}).press('Enter');
   await blocked.locator('.school-current-stage').getByRole('button', {name: 'Back', exact: true}).press('Enter');
   assert(await blocked.locator('.school-check').getByRole('radio', {name: 'It has no ions.', exact: true}).isChecked(), 'In-page draft survives blocked storage');
+  let warning = '';
+  blocked.once('dialog', async dialog => { warning = dialog.message(); await dialog.dismiss(); });
+  await blocked.getByRole('navigation', {name: 'Learning routes'}).getByRole('link', {name: 'Learn', exact: true}).click();
+  assert.match(warning, /could not be saved.*lose/i, 'Leaving an unsaved response warns of actual loss');
+  assert(await blocked.locator('.school-check').getByRole('radio', {name: 'It has no ions.', exact: true}).isChecked(), 'Cancelling navigation retains the draft');
   await blocked.close();
+
+  for (const [n, term, answer] of [[2, 'gcse-ion', 'negative electrode'], [6, 'gcse-reactivity-series', 'copper']]) {
+    const glossary = await browser.newPage();
+    await glossary.goto(url + '&route=revise&task=' + n);
+    const task = glossary.locator('.school-check');
+    assert.equal(await task.locator(`button.context-vocabulary-term[data-vocabulary-term="${term}"]`).count(), 0, 'No glossary link reveals support before Hint');
+    await task.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
+    const entry = task.locator(`button.context-vocabulary-term[data-vocabulary-term="${term}"]`);
+    await entry.press('Enter');
+    const dialog = glossary.locator('dialog.vocabulary-panel[open]');
+    const meaning = dialog.locator('.vocabulary-meaning');
+    await meaning.waitFor();
+    assert(!(await meaning.innerText()).toLowerCase().includes(answer), 'Glossary definition does not reveal the answer');
+    await glossary.keyboard.press('Escape');
+    assert(await entry.evaluate(e => e === document.activeElement), 'Glossary close restores keyboard focus');
+    assert.equal(await task.locator('[data-learning-feedback="correct"]').count(), 0);
+    await glossary.close();
+  }
+
+  // The same stable topic URL works in both year contexts. Learn is the
+  // default; an explicit task link opens the exact Revise question.
+  for (const year of [10, 11]) for (const [width, height] of [[1280, 900], [390, 844]]) {
+    const routePage = await browser.newPage({viewport: {width, height}});
+    const routeUrl = base + '/science-catch-up/lesson/?topic=salt-electrolysis&year=' + year;
+    await routePage.goto(routeUrl);
+    const routes = routePage.getByRole('navigation', {name: 'Learning routes'});
+    assert.equal(await routes.getByRole('link', {name: 'Learn', exact: true}).getAttribute('aria-current'), 'page');
+    assert(await routePage.getByText('Mobile ions', {exact: true}).first().isVisible());
+    const topic = routePage.getByRole('link', {name: 'GCSE Chemistry · C4'}).first();
+    assert.match(await topic.getAttribute('href'), /^\/gcse\/#topic-c4$/);
+    assert(await routePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `Year ${year} Learn reflows`);
+    await routePage.goto(routeUrl + '&task=2');
+    const task = routePage.locator('.school-check');
+    await task.getByRole('heading', {name: second}).waitFor();
+    assert.equal(await routes.getByRole('link', {name: 'Revise', exact: true}).getAttribute('aria-current'), 'page');
+    assert(await routePage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `Year ${year} Revise reflows`);
+    await routes.getByRole('link', {name: 'Challenge (in development)', exact: true}).click();
+    await routePage.getByRole('heading', {name: 'Site in development'}).waitFor();
+    assert.match(await routePage.getByRole('link', {name: 'GCSE Chemistry · C4'}).last().getAttribute('href'), /^\/gcse\/#topic-c4$/);
+    await routePage.getByRole('link', {name: 'Back to Revise'}).click();
+    await routePage.locator('.school-check').getByRole('heading', {name: first}).waitFor();
+    await routePage.close();
+  }
   assert.deepEqual(errors, []);
   console.log('Electrolysis Revise support, feedback, restoration, routes and all seven answers passed.');
 } finally { await browser.close(); server.close(); }

@@ -413,6 +413,8 @@ For any future integration, review return to the RP7 context, preserve the exist
 - **Method and variants:** teach **temperature** with rinsed beetroot pieces and a water-based colorimeter method first. **Ethanol concentration** is a different investigation: keep temperature controlled, name the solvent and review blanks and exposure conditions for that method. The available AQA v2.2 handbook exemplar uses alcohol concentration and visual colour standards, not the site's temperature/colorimeter example. Pigment crosses both tonoplast and cell-surface membrane.
 - **Existing:** [RP4 activity](../public/alevel/practical-methods.js#L219) depicts the pigment path, water-bath choices and volume comparisons; [membrane questions](https://github.com/mnarajos/Narajos-site/blob/b71bc142e25a02fb417eae3fd61b5363a6c14d7b/public/alevel/index.html#L1059) include temperature and a separate ethanol explanation.
 - **Proposal:** Learn traces intact vs damaged membranes → predicts what poor rinsing adds → interprets absorbance. Revise uses a new temperature dataset and controlled variables. Challenge compares temperature and alcohol designs without changing both simultaneously. **Independent check:** explain why unwashed cut cells make later leakage harder to attribute to treatment. **Format/work:** reuse schematic; adapt causal feedback and name each method; review optical assumptions.
+- **RP4 Revise implementation:** Four bounded tasks retrieve the pigment path, controlled temperature comparison and absorbance interpretation, then transfer the method to ethanol. The existing practical remains available; targeted Reteach returns to the response. Responses use tab-local session storage.
+
 
 ### RP5 — Dissection of a gas-exchange or mass-transport system
 

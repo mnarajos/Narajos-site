@@ -14,6 +14,7 @@ export const electrolysisQuestions = [
     reasoning: "Sodium ions are positive, so they move towards the negative electrode (cathode).",
     options: [{label: "To the positive electrode.", feedback: "Sodium ions are positive; opposite charges attract."}, {label: "They cannot move.", feedback: "Melting frees the ions to move."}],
     hint: "Sodium ions have a positive charge. Which electrode attracts them?",
+    hintTerm: {id: "gcse-ion", label: "ions"},
     supportTeaching: "In a molten ionic compound, ions are free to move. Positive ions move to the negative cathode; negative ions move to the positive anode."
   },
   {
@@ -45,7 +46,8 @@ export const electrolysisQuestions = [
     answer: "Copper.",
     reasoning: "Copper is less reactive than hydrogen, so copper ions gain electrons at the cathode to form copper.",
     options: [{label: "Hydrogen.", feedback: "Compare copper with hydrogen in the reactivity series."}, {label: "Oxygen.", feedback: "Oxygen can form at the positive electrode, not the negative electrode."}],
-    hint: "Compare the reactivity of copper with hydrogen.",
+    hint: "Use the reactivity series to compare copper with hydrogen.",
+    hintTerm: {id: "gcse-reactivity-series", label: "reactivity series"},
     supportTeaching: "For an aqueous solution with inert electrodes, a metal less reactive than hydrogen is deposited at the negative electrode. Copper ions gain electrons to form copper."
   },
   {

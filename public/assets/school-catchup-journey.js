@@ -75,7 +75,10 @@ export function mountJourney(host, model, lesson) {
   if (!host || !model || !lesson?.steps?.length || host.dataset.journeyMounted) return;
   if (["respiration-exercise", "salt-electrolysis"].includes(lesson.id)) {
     const electrolysis = lesson.id === "salt-electrolysis";
-    const route = new URLSearchParams(location.search).get("route") || "revise";
+    const routeParams = new URLSearchParams(location.search);
+    // A direct task link remains a revision link; the unqualified lesson
+    // opens its available teaching route.
+    const route = routeParams.get("route") || (electrolysis && !routeParams.has("task") ? "learn" : "revise");
     if (route === "challenge") {
       host.dataset.journeyMounted = "true";
       host.replaceChildren();
@@ -83,7 +86,9 @@ export function mountJourney(host, model, lesson) {
       section.append(element("h2", "Site in development"), element("p", "The Challenge route for " + (electrolysis ? "electrolysis" : "respiration and exercise") + " is in development."), element("p", "These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."));
       section.append(link("Support on Ko-fi", "/support/", "school-secondary"));
       const back = new URL(location.href); back.searchParams.set("route", "revise"); back.searchParams.delete("task");
-      section.append(link("Back to Revise", back.href, "school-primary"), link("Year " + (electrolysis && new URLSearchParams(location.search).get("year") === "11" ? "11" : "10") + " topics", "/science-catch-up/?year=" + (electrolysis && new URLSearchParams(location.search).get("year") === "11" ? "11" : "10"), "school-secondary"));
+      section.append(link("Back to Revise", back.href, "school-primary"), electrolysis
+        ? link("GCSE Chemistry · C4", "/gcse/#topic-c4", "school-secondary")
+        : link("Year 10 topics", "/science-catch-up/?year=10", "school-secondary"));
       host.append(section); return;
     }
     if (route !== "learn") {
