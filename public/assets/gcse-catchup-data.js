@@ -349,7 +349,7 @@ const complementary = {
   "respiration-exercise": lesson(10,"B4","Respiration in muscles and yeast",
     "Why does bread dough make bubbles while sprinting muscles make a different product?",
     "Compare the products in muscle and yeast. Which product is unique to the muscle example?",
-    "Respiration transfers energy. Without enough oxygen, muscles and yeast can both respire anaerobically, but their products differ.",
+    "Respiration transfers energy. During exercise breathing rate rises to bring in more oxygen and remove more carbon dioxide. Without enough oxygen, muscles and yeast can both respire anaerobically, but their products differ.",
     ["pairs","Anaerobic respiration",[
       ["Muscle","Glucose → lactic acid","Less energy is transferred per glucose molecule than in aerobic respiration."],
       ["Yeast","Glucose → ethanol + carbon dioxide","This is fermentation."]]],
@@ -361,7 +361,7 @@ const complementary = {
     ],
     ["Yeast makes bubbles in bread dough without an oxygen supply. What gas is in the bubbles?","Carbon dioxide","Carbon dioxide is a product of fermentation in yeast.","Oxygen","Hydrogen"],
     ["Why is less energy transferred per glucose molecule in anaerobic respiration?","Glucose is only partly broken down.","Anaerobic products retain some of the energy available from glucose.","The glucose disappears.","Muscle cells stop using glucose."],
-    "Higher Tier · Blood transports lactic acid from muscles to the liver, where it is converted back to glucose. The extra oxygen needed after exercise to deal with the lactic acid produced is called the oxygen debt."),
+    "Higher Tier · Oxygen debt is the extra oxygen needed after exercise to support recovery, including processes that deal with lactic acid. Blood carries lactic acid from muscles to the liver, where it can be converted back into glucose."),
 
   "density-and-gas-pressure": lesson(10,"P3","Density and the pressure of a gas",
     "How can a sealed container have higher pressure with the same number of gas particles?",
