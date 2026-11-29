@@ -588,7 +588,9 @@ export async function checkGCSECatchup(browser, base) {
           ? [["Revise: Enzymes (part 1)", "/gcse/#lesson-b2-enzymes"], ["Revise: Enzymes (part 2)", "/gcse/#lesson-b2-enzymes2"]]
           : id === "plant-transport"
             ? [["Revise: Transpiration and translocation", "/gcse/#lesson-b2-transpiration"]]
-            : [["Revise " + lesson.code, "/gcse/#topic-" + lesson.code.toLowerCase()]];
+            : id === "ruler-drop"
+              ? [["Revise: The nervous system and reflexes", "/gcse/#lesson-b5-nervous"]]
+              : [["Revise " + lesson.code, "/gcse/#topic-" + lesson.code.toLowerCase()]];
         const links = journey.locator(".school-completion").getByRole("link", {name: /^Revise/});
         await links.first().waitFor();
         assert.equal(await links.count(), expected.length, `${id}: completion revision choices`);
