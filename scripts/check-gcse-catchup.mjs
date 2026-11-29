@@ -37,6 +37,9 @@ export async function checkGCSECatchup(browser, base) {
   const choose = label => dialog.getByRole("radio", {name: label, exact: true}).click();
   const submit = () => dialog.getByRole("button", {name: "Check", exact: true}).press("Enter");
   const lessonURL = (id, year) => base + "/science-catch-up/lesson/?topic=" + id + "&year=" + year;
+  // These authored figures belong to Learn, so audit them on that route
+  // rather than requiring a teaching visual in each retrieval question.
+  const teachingURL = (id, year) => lessonURL(id, year) + (["respiration-exercise", "salt-electrolysis"].includes(id) ? "&route=learn" : "");
   const checkSvgLabels = async (container, context) => {
     const issues = await container.evaluate(async root => {
       await Promise.all([...document.fonts].filter(face => ["CatchupAuditPoppins", "CatchupAuditDejaVu"].includes(face.family)).map(face => face.load()));
@@ -81,7 +84,7 @@ export async function checkGCSECatchup(browser, base) {
     for (const [id, lesson] of Object.entries(gcseCatchup)) {
       for (const [index, step] of lesson.steps.entries()) {
         if (!step.teach || !step.visual) continue;
-        await page.goto(lessonURL(id, lesson.year));
+        await page.goto(teachingURL(id, lesson.year));
         await page.evaluate(({key, index}) => localStorage.setItem(key, JSON.stringify({step: index})),
           {key: `narajos.catchup.v1.${lesson.year}.${id}`, index});
         // The B4 pilot puts the current task in the address. A taskless entry
@@ -278,7 +281,7 @@ export async function checkGCSECatchup(browser, base) {
     ]) {
       const key = `narajos.catchup.v1.10.${id}`;
       const diagram = `svg[aria-label*="${fragment}"]`;
-      await page.goto(lessonURL(id, 10));
+      await page.goto(teachingURL(id, 10));
       assert.equal(await page.locator(`#catchup-evidence ${diagram}`).count(), inOpening ? 1 : 0, `${id}: incorrect opening figure`);
       for (const index of [1, gcseCatchup[id].steps.length - 1]) {
         await page.evaluate(({key, index}) => localStorage.setItem(key, JSON.stringify({step: index})), {key, index});
@@ -316,7 +319,7 @@ export async function checkGCSECatchup(browser, base) {
     ]) {
       const lesson = gcseCatchup[id], key = `narajos.catchup.v1.${lesson.year}.${id}`;
       const figure = `svg[aria-label*="${fragment}"]`;
-      await page.goto(lessonURL(id, lesson.year));
+      await page.goto(teachingURL(id, lesson.year));
       assert.equal(await page.locator(`#catchup-evidence ${figure}`).count(), 1, `${id}: additional opening figure missing`);
       await page.evaluate(({key, index}) => localStorage.setItem(key, JSON.stringify({step: index})), {key, index: lesson.steps.length - 1});
       await page.reload();
@@ -330,7 +333,7 @@ export async function checkGCSECatchup(browser, base) {
       .filter(([, lesson]) => lesson.visual?.[0] === "custom").map(([id]) => id)]);
     for (const id of openingIds) {
       const lesson = gcseCatchup[id];
-      await page.goto(lessonURL(id, lesson.year));
+      await page.goto(teachingURL(id, lesson.year));
       const evidence = page.locator("#catchup-evidence");
       const opening = evidence.locator(":scope > figure, :scope > div");
       if (Object.hasOwn(gcseOpeningVisuals, id))
@@ -426,7 +429,7 @@ export async function checkGCSECatchup(browser, base) {
     // assessment-stage panel. Worked examples need their own adjacent copy.
     for (const [id, lesson] of Object.entries(gcseCatchup)) {
       if (lesson.higherVisual) {
-        await page.goto(lessonURL(id, lesson.year));
+        await page.goto(teachingURL(id, lesson.year));
         const extension = page.locator("#catchup-evidence details").filter({has: page.locator("summary:text-is('Higher Tier')")});
         await extension.locator(":scope > summary").click();
         const diagrams = extension.locator("svg[role=img]");
@@ -450,7 +453,7 @@ export async function checkGCSECatchup(browser, base) {
         }
       }
       if (lesson.steps[0]?.worked?.visual) {
-        await page.goto(lessonURL(id, lesson.year));
+        await page.goto(teachingURL(id, lesson.year));
         const example = page.locator(".school-current-stage .school-worked-example");
         assert(await example.locator("figure, table").count(), `${id}: missing worked-example figure`);
         await checkSvgLabels(example, `${id} worked example`);

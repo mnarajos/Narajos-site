@@ -780,6 +780,28 @@ scaffold(complementary["respiration-exercise"], "Trace oxygen from the lungs to 
   "At muscle capillaries oxygen leaves the blood and diffuses into cells. During exercise an increased heart rate can increase oxygen delivery for aerobic respiration."
 ], "Compare oxygen delivery with the working muscle’s demand.");
 
+// Keep original prompts and answer labels stable so saved responses can be restored.
+const respirationRevise = complementary["respiration-exercise"];
+const respirationSupport = [
+  ["Compare the inputs of the two types of respiration.", "Aerobic respiration uses glucose and oxygen. Anaerobic respiration does not require oxygen.", ["Glucose is used in both types of respiration.", "Carbon dioxide is a product of aerobic respiration, not an input."]],
+  ["Recall the muscle equation rather than the yeast equation.", "In muscle cells, anaerobic respiration converts glucose to lactic acid. Aerobic respiration can continue alongside it.", ["Ethanol is a product of anaerobic respiration in yeast.", "Oxygen is not a product of anaerobic respiration in muscles."]],
+  ["Recall what happens during anaerobic respiration in yeast.", "Yeast can respire anaerobically: glucose is converted to ethanol and carbon dioxide.", ["Oxygen is not a product of fermentation.", "Hydrogen is not a product of fermentation in yeast."]],
+  ["Compare how completely glucose is broken down during anaerobic respiration.", "Anaerobic respiration breaks glucose down incompletely; its products retain some energy.", ["Glucose is converted into products rather than disappearing.", "Muscle cells still use glucose during anaerobic respiration."]]
+];
+[...respirationRevise.steps, respirationRevise.retry].forEach((q, i) => {
+  const [hint, supportTeaching, feedback] = respirationSupport[i];
+  Object.assign(q, {hint, supportTeaching});
+  // These definitions support the question without exposing its answer. The
+  // aerobic and anaerobic definitions reveal the answers to tasks 1 and 2.
+  if (i === 2 || i === 3) q.hintTerm = {id: "gcse-anaerobic-respiration", label: "anaerobic respiration"};
+  q.options.forEach((option, n) => { option.feedback = feedback[n]; });
+});
+respirationRevise.exerciseApplication = {
+  ...question("During a fast run, why do breathing rate and heart rate increase?", "To deliver more oxygen to working muscles", "More oxygen reaches muscles for aerobic respiration, which transfers energy for contraction.", ["To make muscles produce ethanol", "Ethanol is a product of fermentation in yeast, not muscle respiration."], ["To stop aerobic respiration", "Aerobic respiration continues while oxygen is supplied."]),
+  hint: "Connect oxygen delivery to energy transfer in working muscle cells.",
+  supportTeaching: "Working muscles need more energy for contraction. Faster breathing and an increased heart rate help deliver more oxygen for aerobic respiration. If oxygen supply cannot meet demand, anaerobic respiration also occurs."
+};
+
 // The respiratory worked example is added after the core catalogue above.
 for (const [id, render] of Object.entries(gcseWorkedVisuals)) gcseCatchup[id].steps[0].worked.visual = render;
 for (const [id, renders] of Object.entries(gcseWorkedLineVisuals)) {

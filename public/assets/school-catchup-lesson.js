@@ -15,11 +15,11 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const canonicalLink = document.querySelector('link[rel="canonical"]');
   const canonical = new URL(canonicalLink.href);
   canonical.searchParams.set("topic", id);
-  if (senior) canonical.searchParams.set("year", lesson.year);
+  if (senior && id !== "salt-electrolysis") canonical.searchParams.set("year", lesson.year);
   canonicalLink.href = canonical.href;
   const breadcrumb = document.querySelector(".school-breadcrumb");
-  breadcrumb.href = "/science-catch-up/?year=" + back;
-  breadcrumb.textContent = "← Year " + back + " topics";
+  breadcrumb.href = id === "salt-electrolysis" ? "/gcse/#topic-c4" : "/science-catch-up/?year=" + back;
+  breadcrumb.textContent = id === "salt-electrolysis" ? "← GCSE Chemistry · C4" : "← Year " + back + " topics";
   document.querySelector("[data-lesson-breadcrumb]").textContent = lesson.title;
   identifyCatchupYear(back);
   const host = document.querySelector("[data-catchup-lesson]");

@@ -384,9 +384,22 @@ try{
   for(const url of urls){
    const id=new URL(url).searchParams.get("topic");
    await pilotPage.goto(url);
+   if(id==="respiration-exercise"){
+    const routes=pilotPage.getByRole("navigation",{name:"Learning routes"});
+    assert.equal(await routes.getByRole("link",{name:"Revise",exact:true}).getAttribute("aria-current"),"page","Respiration opens in Revise by default");
+    assert(await pilotPage.locator(".school-check-inline").getByRole("radio").first().isVisible(),"Default respiration entry offers a revision question");
+    const learnURL=new URL(url);
+    learnURL.searchParams.set("route","learn");
+    await pilotPage.goto(learnURL.href);
+   }
    await pilotPage.locator("#catchup-evidence").waitFor({timeout:10000});
    assert(await pilotPage.locator("#catchup-evidence").locator('.catchup-picture,.gcse-catchup-punnett,.school-lesson-table').count()>0,id);
-   assert.equal(await pilotPage.getByRole("link",{name:"← Year "+year+" topics"}).count(),1,id);
+   if(id==="respiration-exercise") assert(await pilotPage.locator("#catchup-evidence").locator('.catchup-picture,.gcse-catchup-punnett,.school-lesson-table').first().isVisible(),"Respiration Learn visual is visible");
+   if(id==="salt-electrolysis"){
+    const chemistry=pilotPage.getByRole("link",{name:"← GCSE Chemistry · C4",exact:true});
+    assert.equal(await chemistry.count(),1,id);
+    assert.equal(await chemistry.getAttribute("href"),"/gcse/#topic-c4",id);
+   } else assert.equal(await pilotPage.getByRole("link",{name:"← Year "+year+" topics"}).count(),1,id);
    assert((await pilotPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,id+" overflows at phone width");
    seniorLessonIds.add(id);
   }
