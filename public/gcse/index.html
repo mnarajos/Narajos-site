@@ -4644,8 +4644,11 @@ function showAnswerHelp(){
  else answer=dkAnswer(q);
  var box=$("#helpbox");box.innerHTML='<h2>Help: answer and explanation</h2>'+answer+(q.why?'<p>'+fmt(q.why)+'</p>':'');
  box.hidden=false;L.cur.hinted=true;L.cur.answerRevealed=true;
+ window.SiteVocabulary?.setAssessment($("#qf"),{completed:true});
  if(!L.rvMode){(L.answerReveals=L.answerReveals||new Set()).add(L.cur.q0);L.run=0;}
- $("#help-answer").hidden=true;$("#continue-help").hidden=false;box.focus({preventScroll:true});
+ $("#help-answer").hidden=true;$("#act").hidden=true;
+ var retry=$("#retry-current");if(retry)retry.hidden=true;
+ $("#continue-help").hidden=false;box.focus({preventScroll:true});
 }
 function teachingForQuestion(q,q0){
  if(!isSk()&&L.c&&L.c.key&&L.c.key.length)return '<details class="question-help"><summary>Reteach: lesson key ideas</summary><ul>'+L.c.key.map(function(k){return '<li>'+rich(k)+'</li>';}).join("")+'</ul></details>';
@@ -6302,17 +6305,25 @@ function showQ(){
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+teachingForQuestion(q,q0):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button><button type="button" class="btn" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Need help?</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Show a hint</button><button type="button" class="dkbtn" id="dk">I don’t know – show me</button></details>')+'</div></form>';
+  '<div class="actions'+(q.graphs||q.dc?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Need help?</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Show a hint</button><button type="button" class="dkbtn" id="dk">I don’t know – show me</button></details>')+'</div></form>';
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
- window.SiteVocabulary?.setAssessment(questionForm,{
+ var vocabPolicy={
   incidental:wordHelp.incidental,targets:wordHelp.targets,
   reveal:function(){
-   if(L!==activity||L.cur!==current||L.phase!=="q"||!questionForm.isConnected)return false;
+   if((L!==activity&&!(L.rvMode&&LIVE===activity))||L.cur!==current||(L.phase!=="q"&&!(current.supportStandard&&L.phase==="fb"&&current.lastIncorrect))||!questionForm.isConnected)return false;
    current.hinted=true;
    return true;
   }
- });
+ };
+ current.vocabPolicy=vocabPolicy;
+ window.SiteVocabulary?.setAssessment(questionForm,vocabPolicy);
+ if(current.supportStandard){
+  var reteach=$("details.question-help",questionForm);
+  if(reteach)reteach.addEventListener("toggle",function(){
+   if(reteach.open&&(L===activity||(L.rvMode&&LIVE===activity))&&L.cur===current&&(L.phase==="q"||current.lastIncorrect))current.hinted=true;
+  });
+ }
  if(q.t==="short")L.cur.compareDraft=NarajosAssessment.bindWrittenDraft(q.q,$("#sa"));
  if(q.t==="order")drawOrder(false);
  var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
@@ -6322,7 +6333,7 @@ function showQ(){
   }
   next();
  };}hintWait(HINT_FIRST);if($(".dgap"))wireDnd($("#qf"));
- $("#qf").onsubmit=function(e){e.preventDefault();if(L.phase==="q")check();else next();};
+ $("#qf").onsubmit=function(e){e.preventDefault();if(current.supportStandard&&!$("#continue-help").hidden){$("#continue-help").click();return;}if(L.phase==="q")check();else next();};
 }
 
 function drawOrder(done){
@@ -6671,7 +6682,7 @@ function check(){
  $("#msg").textContent="";if(ok||L.dk){$("#hint").hidden=true;$("#help-answer").hidden=true;}else{$("#hint").disabled=false;$("#help-answer").disabled=false;}var dkb=$("#dk");if(dkb)dkb.hidden=true;
  $$("input,select,textarea,.wchip,.dgap",f).forEach(function(x){x.disabled=true;});
  if(L.dk){$$("button",f).forEach(function(b){if(b.id!=="act")b.disabled=true;});if(q.t==="mcq"||q.t==="multi"||q.t==="two"){var want=[].concat(q.a);$$("#p1 .opt, .opt",f).forEach(function(l){if(!l.closest("#p2")&&want.indexOf(+l.dataset.i)>-1){l.classList.add("right");var mk=$(".mark",l);if(mk)mk.textContent="✓ Correct answer";}});}if(q.t==="tap"&&q.mode==="spot"){var rt=$('.tgt[data-k="'+q.a+'"]',f);if(rt)rt.classList.add("right");}if(q.t==="match"&&q.tp){$$(".ptile",f).forEach(function(t){t.classList.remove("sel");t.classList.add("done");});pairLines(f);}}
- var firstTime=!L.first.has(q0), written=q.t==="short", helped=Boolean(L.cur.hinted);
+ var firstTime=!L.first.has(q0), written=q.t==="short", helped=Boolean(L.cur.hinted||$("details.question-help[open]",f));
  var outcome=L.dk?"revealed":written?"self-reviewed":!ok?"incorrect":L.cur.answerRevealed&&firstTime?"revealed":
    L.cur.quantityFeedback||(q.t==="match"&&q.tp&&L.cur.miss>0)||(!firstTime&&L.first.get(q0)!=="independent")?"corrected":helped?"supported":"independent";
  var independent=outcome==="independent";
@@ -6697,7 +6708,7 @@ function check(){
  if(L.slop&&!L.cur.accounted){L.n++;if(independent)L.right++;var tl=$("#tally");if(tl&&!L.rvMode)tl.textContent="Score: "+L.right+" of "+L.n;L.lvMsg=L.rvMode?"":lvStep(independent,q0);}
  L.cur.accounted=true;
  L.cur.lastIncorrect=!ok&&!L.dk;L.phase="fb";
- window.SiteVocabulary?.setAssessment(f,{completed:true});
+ window.SiteVocabulary?.setAssessment(f,L.cur.lastIncorrect?L.cur.vocabPolicy:{completed:true});
  if(!L.rvMode&&!L.cur.pastRecorded){(L.past=L.past||[]).push({q:q,q0:q0});L.cur.pastRecorded=true;}
  var fb=$("#fb");fb.className="fb "+(written||L.dk?"dk":ok?"good":"bad");
  var explanation=q.why&&(L.dk||(ok&&!q.answerInWhy))?'<p>'+fmt(q.why)+'</p>':'';
@@ -6755,7 +6766,7 @@ function fastFinish(){var p=fastPlan();
  L.fast={skip:p.skip,hard:p.hard.length,skipped:p.skipped};L.total=L.first.size+p.hard.length;
  next();
 }
-function next(){if(L.rvMode){goForward();return;}if(L.slop){if(L.slop.mix&&L.n>=L.mixN){finishSlop();return;}nextSlop();return;}L.i++;if(L.i<L.queue.length){L.phase="q";showQ();}else finish();}
+function next(){if(L.rvMode){goForward();return;}savePilotHistory();if(L.slop){if(L.slop.mix&&L.n>=L.mixN){finishSlop();return;}nextSlop();return;}L.i++;if(L.i<L.queue.length){L.phase="q";showQ();}else finish();}
 
 /* ---------- Back and forward (20 November 2026, matching the A-level app) ----------
    No custom swipes (pupils drag sideways in matching, sorting, and labelling).
@@ -6767,16 +6778,42 @@ function lclone(src){var o={};for(var k in src){var v=src[k];o[k]=v instanceof M
 function backTarget(){var P=LIVE||L;if(!P||!P.past||!P.past.length)return -1;if(RV)return RV.k-1;return P.phase==="fb"?P.past.length-2:P.past.length-1;}
 function canBack(){return !!L&&backTarget()>=0;}
 function rvAtEnd(){if(!RV)return true;var P=LIVE,last=P.past.length-1;return RV.k>=(RV.saved.phase==="fb"?last-1:last);}
+function savePilotHistory(){
+ if(!L||!L.cur||!L.cur.supportStandard||!L.cur.pastRecorded||!L.past?.length)return;
+ var p=L.past[L.past.length-1];if(p.q0!==L.cur.q0)return;
+ $("#fb [data-feedback-animate]")?.removeAttribute("data-feedback-animate");
+ var nodes=document.createDocumentFragment();while(main.firstChild)nodes.appendChild(main.firstChild);
+ p.snapshot={nodes:nodes,cur:L.cur,phase:L.phase,y:window.scrollY};
+}
+function saveReviewSnapshot(){
+ if(!RV||!RV.activeSnapshot)return;
+ var snap=RV.activeSnapshot;snap.cur=L.cur;snap.phase=L.phase;snap.y=window.scrollY;
+ $("#fb [data-feedback-animate]")?.removeAttribute("data-feedback-animate");
+ while(main.firstChild)snap.nodes.appendChild(main.firstChild);
+ RV.activeSnapshot=null;
+}
 function goBack(){if(!L||L.over)return false;var k=backTarget();if(k<0)return false;
+ if(RV)saveReviewSnapshot();
  if(!RV){
   $("#fb [data-feedback-animate]")?.removeAttribute("data-feedback-animate");
   var nodes=document.createDocumentFragment();while(main.firstChild)nodes.appendChild(main.firstChild);
   RV={saved:{nodes:nodes,cur:L.cur,phase:L.phase,y:window.scrollY}};LIVE=L;
  }
  RV.k=k;showReview();return true;}
-function showReview(){var p=LIVE.past[RV.k];L=lclone(LIVE);L.rvMode=true;var rq=Object.assign({},p.q);delete rq.qc;L.queue=[rq];L.i=0;L.qc=null;L.qcNext=false;L.phase="q";showQ();}
-function goForward(){if(!RV)return false;if(rvAtEnd())restoreLive();else{RV.k++;showReview();}return true;}
-function restoreLive(){var s=RV.saved;L=LIVE;LIVE=null;RV=null;main.innerHTML="";main.appendChild(s.nodes);L.cur=s.cur;L.phase=s.phase;document.body.classList.add("inl");pfade();
+function restoreQuestionVocabulary(){
+ var f=$("#qf");if(!f||!L.cur)return;
+ var completed=L.cur.answerRevealed||(L.phase==="fb"&&!L.cur.lastIncorrect);
+ window.SiteVocabulary?.setAssessment(f,completed?{completed:true}:L.cur.vocabPolicy||{});
+}
+function showReview(){var p=LIVE.past[RV.k];L=lclone(LIVE);L.rvMode=true;
+ if(p.snapshot){
+  var snap=p.snapshot;L.cur=snap.cur;L.phase=snap.phase;RV.activeSnapshot=snap;
+  main.innerHTML="";main.appendChild(snap.nodes);document.body.classList.add("inl");restoreQuestionVocabulary();
+  window.scrollTo(0,snap.y);var heading=$("h1",main);if(heading)heading.focus({preventScroll:true});return;
+ }
+ var rq=Object.assign({},p.q);delete rq.qc;L.queue=[rq];L.i=0;L.qc=null;L.qcNext=false;L.phase="q";showQ();}
+function goForward(){if(!RV)return false;saveReviewSnapshot();if(rvAtEnd())restoreLive();else{RV.k++;showReview();}return true;}
+function restoreLive(){var s=RV.saved;L=LIVE;LIVE=null;RV=null;main.innerHTML="";main.appendChild(s.nodes);L.cur=s.cur;L.phase=s.phase;document.body.classList.add("inl");restoreQuestionVocabulary();pfade();
  var hb=$("#hint");if(hb&&hb.disabled&&hb.classList.contains("wait")){hb.disabled=false;hb.classList.remove("wait","ring");}
  var top=$(".ltop .qback");if(!top&&canBack()){var sb=$(".ltop .snd");if(sb)sb.insertAdjacentHTML("afterend",'<button type="button" class="qback" aria-label="Previous question" title="Previous question">←</button>');}
  window.scrollTo(0,s.y);var f=$("h1",main);if(f)f.focus({preventScroll:true});}

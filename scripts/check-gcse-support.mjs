@@ -20,7 +20,7 @@ try {
   // Use real question objects without altering their fields or content. Keep a next
   // question in the queue so Help-only continuation can be exercised.
   async function load(topic, concept, prompt) {
-    await page.evaluate(({topic, concept, prompt}) => window.__k.ev(`L.t=${JSON.stringify(topic)}; L.c=DATA[L.t].byId[${JSON.stringify(concept)}]; L.queue=[L.c.qs.find(q=>q.q===${JSON.stringify(prompt)}), DATA.b1.byId.cells.qs[0]]; L.i=0; L.total=2; L.first=new Map(); L.retried=new Set(); L.corrections=new Set(); L.answerReveals=new Set(); L.past=[]; L.phase="q"; showQ()`), {topic, concept, prompt});
+    await page.evaluate(({topic, concept, prompt}) => window.__k.ev(`LIVE=null; RV=null; L.over=false; L.rvMode=false; L.t=${JSON.stringify(topic)}; L.c=DATA[L.t].byId[${JSON.stringify(concept)}]; L.queue=[L.c.qs.find(q=>q.q===${JSON.stringify(prompt)}), DATA.b1.byId.cells.qs[0]]; L.i=0; L.total=2; L.first=new Map(); L.retried=new Set(); L.corrections=new Set(); L.answerReveals=new Set(); L.past=[]; L.phase="q"; showQ()`), {topic, concept, prompt});
     assert.equal(await page.locator('#qf').count(), 1);
   }
   const tapGraph = 'A student plotted her osmosis results. Tap the anomalous result.';
@@ -28,6 +28,13 @@ try {
   const rootHair = 'Root hair cells grow underground. Why do they have no chloroplasts?';
   const hint = () => page.getByRole('button', {name:'Hint', exact:true});
   const help = () => page.getByRole('button', {name:'Help (reveals and explains the answer)', exact:true});
+  const checkChloroplastLookup = async allowed => {
+    await page.getByRole('button', {name:'Word help', exact:true}).press('Enter');
+    const panel = page.locator('dialog.vocabulary-panel[open]');
+    await panel.getByRole('searchbox', {name:'Find a science term'}).fill('chloroplast');
+    assert.equal(await panel.getByRole('button', {name:'Chloroplast', exact:true}).count(), allowed ? 1 : 0, 'Answer-bearing word help follows assessment state');
+    await panel.getByRole('button', {name:'Close word help'}).press('Enter');
+  };
   const useHelp = async () => {
     assert(await hint().isVisible());
     await hint().press('Enter');
@@ -39,11 +46,18 @@ try {
     await help().tap();
     assert(await page.locator('#helpbox').isVisible());
   };
+  const onePrimaryContinue = async () => {
+    const buttons = page.getByRole('button', {name:'Continue', exact:true});
+    assert.equal(await buttons.count(), 1, 'There is one Continue action');
+    assert(await buttons.isVisible());
+    assert.match(await buttons.getAttribute('class'), /\bprimary\b/, 'Continue is prominent');
+  };
   for (const draft of ['', '0.']) {
     await load('b1','osmosis2',numeric);
     await page.evaluate(() => window.__k.ev('L.run=4'));
     if (draft) await page.locator('#numin').fill(draft);
     await useHelp();
+    await onePrimaryContinue();
     assert.match(await page.locator('#hintbox').innerText(), /dashed line crosses the 0% line/i);
     assert.equal(await page.locator('#numin').inputValue(), draft, 'Help preserves empty or partial draft');
     assert.equal(await page.evaluate(() => window.__k.L().first.size), 0, 'Help is not a checked answer');
@@ -94,10 +108,48 @@ try {
   assert.match(await page.locator('#fb').innerText(), /mitochondria use glucose in respiration/i, 'Safe option-specific feedback is retained');
   assert.doesNotMatch(await page.locator('#fb').innerText(), /no light underground/i, 'Incorrect check does not reveal the correct option');
   assert.equal(await page.locator('.opt[data-i="0"].right').count(), 0);
+  await checkChloroplastLookup(false);
   await page.getByRole('button', {name:'Try this answer again'}).press('Enter');
+  await checkChloroplastLookup(false);
   await page.locator('input[name=a][value="0"]').press('Space');
   await page.locator('#act').press('Enter');
   assert.equal(await page.locator('#fb [data-learning-feedback="correct"]').count(), 1);
+  await checkChloroplastLookup(true);
+
+  await load('b1','cells',rootHair);
+  await page.getByText('Reteach: lesson key ideas', {exact:true}).press('Enter');
+  await page.waitForFunction(() => window.__k.L().cur.hinted === true);
+  await page.locator('input[name=a][value="0"]').press('Space');
+  await page.locator('#act').press('Enter');
+  assert.equal(await page.evaluate(() => window.__k.L().first.get(window.__k.L().cur.q0)), 'supported', 'Opening Reteach records a supported answer');
+
+  await load('b1','osmosis2',numeric);
+  await page.locator('#numin').fill('0.2');
+  await useHelp();
+  await onePrimaryContinue();
+  await page.getByRole('button', {name:'Continue', exact:true}).press('Enter');
+  await page.getByRole('button', {name:'Previous question'}).press('Enter');
+  assert.equal(await page.locator('#numin').inputValue(), '0.2', 'Back restores the numeric draft');
+  assert(await page.locator('#helpbox').isVisible(), 'Back restores the explanation');
+  assert.match(await page.locator('#helpbox').innerText(), /0\.4/);
+
+  await load('b1','cells',rootHair);
+  await page.locator('input[name=a][value="0"]').press('Space');
+  await page.locator('#act').press('Enter');
+  const praise = page.locator('#fb [data-learning-feedback="correct"]');
+  const praisedText = await praise.innerText();
+  await page.locator('#act').press('Enter');
+  await page.getByRole('button', {name:'Previous question'}).press('Enter');
+  assert(await page.locator('input[name=a][value="0"]').isChecked(), 'Back restores the checked option');
+  assert(await page.locator('#fb').isVisible(), 'Back restores checked feedback');
+  assert.equal(await praise.innerText(), praisedText, 'Back preserves shared praise');
+  assert.equal(await praise.getAttribute('data-feedback-animate'), null, 'Back does not replay praise');
+
+  await load('b1','cells',rootHair);
+  await page.locator('input[name=a][value="2"]').press('Space');
+  await page.locator('#act').press('Enter');
+  await useHelp();
+  await onePrimaryContinue();
 
   // An unreviewed item keeps the earlier support interface and is not falsely
   // counted as hinted when the new interaction is unavailable.
