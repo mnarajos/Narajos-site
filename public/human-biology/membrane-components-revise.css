@@ -1,0 +1,16 @@
+.membrane-revise { max-width: 55rem; margin: 0 auto; }
+.membrane-revise fieldset { border: 0; padding: 0; margin: 1rem 0; }
+.membrane-revise legend { font-weight: 700; line-height: 1.5; }
+.membrane-revise label.option { display: block; padding: .7rem; margin: .5rem 0; border: 1px solid #8c969f; border-radius: .4rem; }
+.membrane-revise textarea { display: block; width: 100%; box-sizing: border-box; font: inherit; margin: .75rem 0; }
+.membrane-revise .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.membrane-revise .feedback { margin: 1rem 0; padding: 1rem; border-left: .3rem solid #426b7e; background: #eef5f6; }
+.membrane-revise table { border-collapse: collapse; margin: 1rem 0; width: 100%; }
+.membrane-revise th, .membrane-revise td { border: 1px solid #82939a; padding: .5rem; text-align: left; }
+.membrane-revise details { margin: 1rem 0; }
+.membrane-revise img { max-width: 100%; height: auto; }
+.membrane-revise :focus-visible { outline: 3px solid #994500; outline-offset: 3px; }
+
+.membrane-revise .membrane-table-scroll { max-width: 100%; overflow-x: auto; }
+.membrane-revise .membrane-table-scroll table { min-width: 30rem; }
+.membrane-revise fieldset { min-width: 0; }
