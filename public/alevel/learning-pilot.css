@@ -54,6 +54,8 @@ body:has(:is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatogra
 .osm-choice { display: flex; gap: .5rem; align-items: center; min-height: 44px; padding: .375rem 0; cursor: pointer; }
 .osm-choice input { width: 1.15rem; height: 1.15rem; flex: none; accent-color: var(--osm-accent); }
 .osm-task input[type="text"], .osm-task textarea { display: block; width: min(100%, 38rem); min-height: 44px; padding: .65rem .75rem; font: inherit; color: var(--osm-ink); background: var(--osm-paper); border: 1px solid var(--muted, #586677); border-radius: .55rem; }
+.osm-task .osm-number-entry { display: flex; align-items: center; gap: .5rem; width: min(100%, 39.5rem); }
+.osm-task .osm-number-entry input[type="text"] { flex: 1 1 auto; min-width: 0; width: 0; }
 .osm-task textarea { resize: vertical; }
 .osm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; }
 .osmosis-pilot button, .osmosis-pilot .osm-next-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--osm-accent); border-radius: .55rem; padding: .55rem 1rem; font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; cursor: pointer; }

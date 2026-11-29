@@ -414,7 +414,10 @@
       if (state.outcome === "selfReview" && comparing && !commonSupport) html = '<p>Self-review saved.</p>';
       if (state.outcome && !comparing) {
         let heading = outcomeLabels[state.outcome];
-        if (state.accepted && state.outcome === "explained") {
+        if (commonSupport && state.accepted) {
+          const feedbackKey = key + "/" + section.dataset.hbStage;
+          heading = window.KeystoneFeedback.markup("correct", { key: feedbackKey, animate });
+        } else if (state.accepted && state.outcome === "explained") {
           heading = "Answer checked after seeing the explanation.";
         } else if (["guided", "independent", "corrected", "followup"].includes(state.outcome)) {
           const kind = state.outcome === "corrected" ? "corrected" : "correct";
@@ -424,7 +427,7 @@
         }
         html = '<p><strong>' + heading + '</strong></p>' + html;
         if (question.points) html += list(question.points);
-        if (!booklet || !state.accepted || state.wrong || state.revealed) {
+        if ((commonSupport && state.accepted) || !booklet || !state.accepted || state.wrong || state.revealed) {
           html += '<p>' + escape(question.explanation) + '</p>';
         } else {
           html += '<details><summary>Why?</summary><p>' + escape(question.explanation) + '</p></details>';

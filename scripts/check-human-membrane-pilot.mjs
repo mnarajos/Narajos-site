@@ -13,6 +13,25 @@ export async function checkHumanMembranePilot(browser, base) {
   const open = suffix => page.goto(`${app}#catchup/f170/1.1.4${suffix}`);
   const stage = name => page.locator(`[data-hb-stage="${name}"]`);
   const record = () => page.evaluate(key => JSON.parse(localStorage.getItem(key) || "{}"), storageKey);
+  const assertCheckedPraise = async (section, stageName, animate) => {
+    const feedback = section.locator(".hb-feedback");
+    const praise = feedback.locator('[data-learning-feedback="correct"]');
+    assert.equal(await praise.count(), 1, "a checked correct response uses shared praise");
+    const expected = await section.page().evaluate(key => {
+      const template = document.createElement("template");
+      template.innerHTML = window.KeystoneFeedback.markup("correct", { key });
+      return template.content.textContent.trim();
+    }, `${lessonKey}/${stageName}`);
+    assert.equal((await praise.innerText()).trim(), expected, "use the shared phrase selection");
+    assert.equal(await praise.getAttribute("data-feedback-animate"), animate ? "" : null,
+      animate ? "a new checked success may animate once" : "restored feedback does not replay");
+    assert.equal(await praise.locator("svg").getAttribute("aria-hidden"), "true", "the motif is decorative");
+    assert.doesNotMatch(await feedback.innerText(), /correct with support|answer checked after seeing the explanation|correct after (?:help|another try)/i,
+      "support and attempt history are not displayed as success qualifications");
+    assert.match(await feedback.innerText(), /electrochemical gradient opposes uptake.*energy-coupled mechanism/i,
+      "the feedback explains the specific science");
+    return expected;
+  };
   try {
     await page.addInitScript(key => {
       if (sessionStorage.getItem("human-pilot-fixture-seeded")) return;
@@ -72,6 +91,8 @@ export async function checkHumanMembranePilot(browser, base) {
     assert(await help.isVisible(), "Help is available after the delay without a countdown");
     await help.press("Enter");
     assert.match(await guided.innerText(), /explanation/i);
+    assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0, "Help alone does not claim a checked success");
+    assert.doesNotMatch(await feedback.innerText(), /answer checked|correct with support/i, "Help-only feedback stays neutral");
     assert.equal(await reteach.innerText(), "Reteach", "the same teaching action remains available after Help");
     assert.equal(await guided.getByText("Reteach", { exact: true }).count(), 1, "Help does not duplicate teaching actions");
     const afterHelp = await record();
@@ -90,7 +111,13 @@ export async function checkHumanMembranePilot(browser, base) {
     assert.equal(await feedback.innerText(), helpFeedback, "Help feedback restores when returning to the task");
     await guided.getByRole("radio").last().check();
     await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    assert.match(await feedback.innerText(), /after seeing the explanation/i, "a checked answer after Help is not called independently correct");
+    const helpPraise = await assertCheckedPraise(guided, "guided", true);
+    assert.equal(await feedback.locator('[data-learning-feedback="correct"] svg').evaluate(icon => icon.getAnimations({ subtree: true }).length), 0,
+      "reduced motion suppresses success animation");
+    const checkedAfterHelp = (await record())[lessonKey].guided;
+    assert.equal(checkedAfterHelp.accepted, true, "the answer was actually checked");
+    assert.equal(checkedAfterHelp.outcome, "explained", "Help history remains stored internally");
+    assert.equal(checkedAfterHelp.revealed, true);
     assert.equal(await reteach.innerText(), "Reteach", "correct feedback does not relabel teaching");
     assert.equal(await guided.getByText("Reteach", { exact: true }).count(), 1, "correct feedback does not duplicate teaching actions");
     await guided.getByRole("button", { name: "Continue: Your turn" }).press("Enter");
@@ -99,7 +126,10 @@ export async function checkHumanMembranePilot(browser, base) {
     await guided.waitFor({ state: "visible" });
     assert.match(new URL(page.url()).hash, /\?continue=guided$/, "Back updates the direct task URL");
     assert(await guided.getByRole("radio").last().isChecked());
-    assert.match(await feedback.innerText(), /after seeing the explanation/i, "Back restores checked feedback");
+    assert.equal(await assertCheckedPraise(guided, "guided", false), helpPraise, "Back restores the same praise without replay");
+    await page.reload();
+    await guided.waitFor({ state: "visible" });
+    assert.equal(await assertCheckedPraise(guided, "guided", false), helpPraise, "reload restores checked feedback without replay");
     await guided.getByRole("button", { name: "Try again", exact: true }).press("Enter");
     assert(await guided.getByRole("radio").last().isChecked(), "Try again keeps the response for editing");
     assert.equal((await feedback.innerText()).trim(), "");
@@ -153,6 +183,50 @@ export async function checkHumanMembranePilot(browser, base) {
     assert.equal(await writtenAnswer.inputValue(), "An original answer without changes.", "an untouched optional improvement keeps the original response");
     assert.equal(errors.length, 0, errors.join("\n"));
   } finally { await page.close(); }
+
+  // Hint alone is not success; a later correct check uses the same praise as
+  // other attempts without displaying the stored support level.
+  const hinted = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await hinted.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
+    const guided = hinted.locator('[data-hb-stage="guided"]');
+    await guided.waitFor({ state: "visible" });
+    await guided.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    assert.equal(await guided.locator('[data-learning-feedback="correct"]').count(), 0, "Hint alone is not a checked success");
+    await guided.getByRole("radio").last().check();
+    await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    const hintPraise = await assertCheckedPraise(guided, "guided", true);
+    const saved = await hinted.evaluate(key => JSON.parse(localStorage.getItem(key) || "{}"), storageKey);
+    assert.equal(saved[lessonKey].guided.accepted, true);
+    assert.equal(saved[lessonKey].guided.outcome, "guided", "the supported outcome remains internal");
+    assert.equal(saved[lessonKey].guided.hint, 1);
+    await hinted.reload();
+    await guided.waitFor({ state: "visible" });
+    assert.equal(await assertCheckedPraise(guided, "guided", false), hintPraise, "supported feedback restores without replay");
+  } finally { await hinted.close(); }
+
+  // A wrong attempt followed by a correct answer gets the same shared praise
+  // and explanation, while the earlier attempt remains recorded internally.
+  const retried = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await retried.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
+    const guided = retried.locator('[data-hb-stage="guided"]');
+    await guided.waitFor({ state: "visible" });
+    const feedback = guided.locator(".hb-feedback");
+    await guided.getByRole("radio").first().check();
+    await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0, "an incorrect answer is not praised as correct");
+    await guided.getByRole("radio").last().check();
+    await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    const retryPraise = await assertCheckedPraise(guided, "guided", true);
+    const saved = await retried.evaluate(key => JSON.parse(localStorage.getItem(key) || "{}"), storageKey);
+    assert.equal(saved[lessonKey].guided.accepted, true);
+    assert.equal(saved[lessonKey].guided.outcome, "corrected", "the retry remains recorded internally");
+    assert.equal(saved[lessonKey].guided.wrong, true);
+    await retried.reload();
+    await guided.waitFor({ state: "visible" });
+    assert.equal(await assertCheckedPraise(guided, "guided", false), retryPraise, "a retry restores without replay");
+  } finally { await retried.close(); }
 
   // An existing hint predating the new timer should not be locked again.
   const legacy = await browser.newPage();

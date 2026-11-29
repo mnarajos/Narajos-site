@@ -39,6 +39,7 @@ export async function checkOsmosisPilot(browser, base) {
       assert(await pilot.locator(".osm-hints p").first().isVisible());
     }
     const interpolation = pilot.getByLabel(/Estimate the sucrose concentration/);
+    assert.equal(await interpolation.getAttribute("inputmode"), "decimal", "Unsigned concentration keeps its existing decimal keyboard");
     await interpolation.fill("0.28%");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await pilot.locator(".osm-feedback").innerText(), /without a % sign or other unit/i);
@@ -358,6 +359,53 @@ export async function checkOsmosisPilot(browser, base) {
     assert(await words.getByRole("button", { name: "Word help", exact: true }).isVisible());
   } finally {
     await words.close();
+  }
+  // Signed answers use the regular mobile keyboard and retain the numerical
+  // checker’s sign and optional-percent behaviour on both Revise tasks.
+  const signed = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  try {
+    const host = signed.locator("#osmosis-pilot");
+    const instruction = "Calculate the percentage change in mass to one decimal place. Include + for a gain in mass or − for a loss.";
+    for (const [taskId, values] of [
+      ["revise-mass", [["4", true], ["+4", true], ["4%", true], ["+4%", true], ["-4", false]]],
+      ["revise-apply", [["5.8", false], ["+5.8", false], ["-5.8", true], ["−5.8", true], ["-5.8%", true], ["−5.8%", true]]]
+    ]) {
+      await signed.goto(app + `#practical-3?route=revise&task=${taskId}`);
+      const input = host.getByRole("textbox");
+      await input.waitFor();
+      assert.equal((await host.locator('label[for="osmosis-answer"]').innerText()).trim(), instruction);
+      assert.equal(await input.getAttribute("type"), "text");
+      assert.equal(await input.getAttribute("inputmode"), "text", "Signed input requests a keyboard with sign keys");
+      const unitId = await input.getAttribute("aria-describedby");
+      assert(unitId, "The adjacent percent unit is associated with the answer field");
+      const unit = host.locator(`#${unitId}`);
+      assert(await unit.isVisible());
+      assert.equal((await unit.innerText()).trim(), "%");
+      await input.fill("");
+      await input.focus();
+      await signed.keyboard.type("+4");
+      assert.equal(await input.inputValue(), "+4", "The field accepts an entered plus sign");
+      await input.fill("");
+      await signed.keyboard.type("-5.8");
+      assert.equal(await input.inputValue(), "-5.8", "The field accepts an entered keyboard minus sign");
+      await input.fill("");
+      await signed.keyboard.insertText("−5.8");
+      assert.equal(await input.inputValue(), "−5.8", "The field accepts the proper minus symbol");
+      await input.fill("abc");
+      await host.getByRole("button", { name: "Check answer" }).press("Enter");
+      const invalid = await host.locator(".osm-feedback").innerText();
+      assert.match(invalid, /include \+ for a gain.*− for a loss/i);
+      assert.doesNotMatch(invalid, /4\.0|5\.8/, "Invalid input must not reveal an answer");
+      for (const [value, correct] of values) {
+        await input.fill(value);
+        await host.getByRole("button", { name: "Check answer" }).press("Enter");
+        const result = host.locator(".osm-feedback");
+        assert.equal(await result.getAttribute("data-outcome"), correct ? "correct" : "retry", `${taskId}: ${value}`);
+        if (correct) assert.match(await result.innerText(), taskId === "revise-mass" ? /\+4\.0%/ : /−5\.8%/, "Feedback displays the sign");
+      }
+    }
+  } finally {
+    await signed.close();
   }
   // CI retains these real browser captures for review at both viewport sizes.
   for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]]) {
