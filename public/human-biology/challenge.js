@@ -684,13 +684,20 @@ function misconceptionFeedback(q,a){
  return messages.length?'<div class="k-misconception"><strong>About your answer</strong>'+
   messages.map(function(message){return '<p>'+esc(message)+'</p>';}).join("")+'</div>':"";
 }
-// Feedback shown before Help is explicitly reviewed: older optionFeedback may
-// explain the correct answer in full. Indices refer to original option order.
+// Feedback shown before Help is explicitly reviewed: older feedback may
+// explain the correct answer in full. Indices refer to the authored arrays.
 function safeRetryFeedback(q,a){
- if(a.priorResponse||!Array.isArray(q.safeOptionFeedback)||!Array.isArray(q.optionFeedback))return "";
+ if(a.priorResponse)return "";
  var chosen=Array.isArray(a.selected)?a.selected:Number.isInteger(a.choice)?[a.choice]:[];
- var messages=chosen.filter(function(i){return q.safeOptionFeedback.includes(i)&&typeof q.optionFeedback[i]==="string"&&q.optionFeedback[i].trim();})
+ var safeOptions=Array.isArray(q.safeOptionFeedback)?q.safeOptionFeedback:[];
+ var options=Array.isArray(q.optionFeedback)?q.optionFeedback:[];
+ var messages=chosen.filter(function(i){return safeOptions.includes(i)&&typeof options[i]==="string"&&options[i].trim();})
   .map(function(i){return q.optionFeedback[i];});
+ if(a.text&&Array.isArray(q.numberFeedback)&&Array.isArray(q.safeNumberFeedback)){
+  var value=NarajosAssessment.parse(a.text,q.answerUnit,q.stem).value;
+  var entry=q.numberFeedback.find(function(item,i){return q.safeNumberFeedback.includes(i)&&Math.abs(value-item[0])<=(item[2]??1e-6);});
+  if(entry&&entry[1])messages.push(entry[1]);
+ }
  return messages.length?'<div class="k-misconception"><strong>About your answer</strong>'+messages.map(function(message){return '<p>'+esc(message)+'</p>';}).join('')+'</div>':'';
 }
 function correctionCue(q,rows){
