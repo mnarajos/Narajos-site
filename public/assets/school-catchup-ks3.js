@@ -1,3 +1,4 @@
+import { mountKS3LearningRoutes } from "./ks3-learning-routes.js";
 import { mountJourney, question } from "./school-catchup-journey.js";
 import { addPracticeAnswer } from "./school-catchup-writing.js";
 import { withKS3Scaffolds, ks3FollowUps } from "./school-catchup-ks3-scaffolds.js";
@@ -257,8 +258,13 @@ export function addKS3Journey(model, lesson, year, renderVisual) {
     steps[1].hint = extension.practiceHint;
     steps.push(extension.transfer);
   }
+  const scaffolded = withKS3Scaffolds(lesson.id, steps, renderVisual);
+  if (["journey-speed", "balanced-moments", "forces", "work-done"].includes(lesson.id)) {
+    mountKS3LearningRoutes(model, lesson, scaffolded, ks3FollowUps[lesson.id]);
+    return;
+  }
   mountJourney(model, model, {id: lesson.id, year, hook: lesson.title,
-    steps: withKS3Scaffolds(lesson.id, steps, renderVisual), retry: ks3FollowUps[lesson.id]});
+    steps: scaffolded, retry: ks3FollowUps[lesson.id]});
 }
 
 function fromCard(card) {

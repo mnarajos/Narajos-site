@@ -6,7 +6,7 @@ const {server,base}=await servePublic();
 let browser;
 const pilotHost = {2:'#mitosis-pilot',3:'#osmosis-pilot',7:'#chromatography-pilot'};
 try {
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
   for(const [width,height,scheme] of [[1280,900,'light'],[390,844,'dark']]) {
     const page=await browser.newPage({viewport:{width,height},colorScheme:scheme,reducedMotion:'reduce'});
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
@@ -97,8 +97,20 @@ try {
       await page.goto(base+`/alevel/#catchup-${topic}`);
       await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
       assert.equal(new URL(page.url()).hash,`#practical-${number}`);
-      await page.getByRole('link',{name:/Back to Catch up/}).click();
+      await page.getByRole('link',{name:number===11?/Back to Learn/:/Back to Catch up/}).click();
       assert.equal(new URL(page.url()).hash,`#catchup-${topic}`);
+    }
+    // Full RP7 and RP9 simulations open separately so the practical stays available.
+    for(const [number,path,label] of [[7,'chromatography','Open the RP7 simulation'],[9,'respiration','Simulation']]) {
+      await page.goto(base+`/alevel/#practical-${number}`);
+      const link=page.getByRole('link',{name:label,exact:true}).first();
+      assert.equal(await link.getAttribute('target'),'_blank');
+      assert.match(await page.locator(`#${await link.getAttribute('aria-describedby')}`).innerText(),/opens in a new tab/i);
+      const [simulation]=await Promise.all([page.waitForEvent('popup'),link.click()]);
+      await simulation.waitForLoadState();
+      assert.match(simulation.url(),new RegExp(`/alevel/${path}/$`));
+      assert.equal(new URL(page.url()).hash,`#practical-${number}`);
+      await simulation.close();
     }
     // Switching destinations within the DCPIP model preserves the investigation and focus.
     await page.goto(base+'/alevel/#practical-8');
@@ -147,11 +159,12 @@ try {
       assert.equal(await evidence.innerText(),initial);
     }
     await page.goto(base+'/teaching/simulations/');
-    for(const [number,heading,destination] of [[7,'Chromatography','/alevel/chromatography/'],[8,'Chloroplast extracts','#practical-8-simulation'],[9,'Respiration','/alevel/respiration/'],[10,'Animal responses','#practical-10-simulation'],[11,'Glucose calibration','/alevel/glucose-calibration/'],[12,'Fieldwork','#practical-12-simulation']]) {
+    for(const [number,title,destination] of [[7,'Chromatography','/alevel/chromatography/'],[8,'Chloroplast extracts','#practical-8-simulation'],[9,'Respiration','/alevel/respiration/'],[10,'Animal responses','#practical-10-simulation'],[11,'Glucose calibration','/alevel/glucose-calibration/'],[12,'Fieldwork','#practical-12-simulation']]) {
       await page.goto(base+'/teaching/simulations/');
-      const link=page.locator('.simulation-list a.sim-card').filter({has:page.getByRole('heading',{name:heading,exact:true})});
-      assert.equal(await link.count(),1);
-      assert.equal(await link.locator('.sim-meta').innerText(),`A-level Biology · AQA required practical ${number}`);
+      const link=page.getByRole('link').filter({has:page.getByRole('heading',{name:new RegExp(`^${title}(?: \\(RP${number}\\))?$`,'i')})});
+      assert.equal(await link.count(),1,`RP${number}: catalogue card`);
+      assert.equal(new URL(await link.getAttribute('href'),base).pathname+new URL(await link.getAttribute('href'),base).hash,
+        destination.startsWith('#')?'/alevel/'+destination:destination,`RP${number}: catalogue link`);
       await link.click();
       assert(page.url().endsWith(destination),`RP${number} simulation destination: ${page.url()}`);
       if(destination.startsWith('#')) await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();

@@ -621,7 +621,7 @@ window.KeystoneHumanData={
           "title": "Organ systems",
           "summary": "A system coordinates the actions of several organs to achieve a common physiological function.",
           "points": [
-            "The circulatory system transports blood and dissolved substances; the respiratory system provides ventilation and gas exchange.",
+            "Specialised cells contribute to tissues, different tissues work together in organs, and organs cooperate in organ systems. The circulatory system transports blood and dissolved substances; the respiratory system provides ventilation and gas exchange.",
             "The gastrointestinal system digests and absorbs; the renal/excretory system removes wastes and regulates water and ions.",
             "Systems depend on one another, especially the circulation that supplies tissues."
           ],

@@ -284,9 +284,14 @@ export async function checkPilotTransfer(browser, base) {
     await host.getByRole("radio", { name: /support a possible match/ }).check();
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await host.locator(".osm-feedback").innerText(), /0\.40.*possible match.*different pigments/i);
-    await page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).press("Enter");
-    await page.locator("#cstart").waitFor();
-    assert.match(new URL(page.url()).pathname, /\/alevel\/chromatography\/$/);
+    const [simulationPage] = await Promise.all([
+      page.waitForEvent("popup"),
+      page.getByRole("link", { name: "Open the RP7 simulation", exact: true }).press("Enter")
+    ]);
+    await simulationPage.locator("#cstart").waitFor();
+    assert.match(new URL(simulationPage.url()).pathname, /\/alevel\/chromatography\/$/);
+    assert.match(await host.locator(".osm-feedback").innerText(), /0\.40.*possible match.*different pigments/i);
+    await simulationPage.close();
 
     // The older water-potential figure offers its plotted evidence and line
     // endpoints without supplying the zero crossing in its accessible name.

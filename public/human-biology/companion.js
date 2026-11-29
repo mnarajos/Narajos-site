@@ -802,6 +802,9 @@ function linkFor(q){
 function reteachFor(q,answer){
  var route=linkFor(q);
  // The focused sequences use the explanation that teaches the question's idea.
+ if(q.id==="p-phys-tissue-order-diagnostic")return {route:"catchup/f170/2.2.1",href:"catchup/f170/2.2.1",label:"Reteach"};
+ if(q.family==="phys-ventilation")return {route:"catchup/f170/2.2.3",href:"catchup/f170/2.2.3?review=2",label:"Reteach"};
+ if(q.point==="p-phys-homeostasis-cross"||q.family==="phys-homeostasis-cross")return {route:"catchup/f170/2.2.2",href:"catchup/f170/2.2.2?review="+(q.stage==="foundation"?2:3),label:"Reteach"};
  var organPoint=q.point||(q.family?"p-"+q.family:"");
  if(organPoint==="p-phys-heart-septum")return {route:"catchup/f170/2.1.2",href:"catchup/f170/2.1.2?explain=septum",label:"Reteach"};
  var organTeaching={"p-f170-physiology-function":"catchup/f170/2.1.1","p-phys-bone-dexa":"catchup/f170/2.1.3/2","p-phys-transplant":"catchup/f170/2.1.4"}[organPoint];
