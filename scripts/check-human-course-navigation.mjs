@@ -24,9 +24,7 @@ try {
     const open = hash => page.goto(root + "#" + hash);
     const fits = async () => assert((await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 2);
     const selected = async name => {
-      const current = routes.locator('[aria-current="page"]');
-      await current.waitFor();
-      assert.match(await current.innerText(), new RegExp("^" + name));
+      await routes.locator('[aria-current="page"]').filter({hasText: new RegExp("^" + name)}).waitFor();
       await fits();
     };
     const snapshot = async name => {
@@ -43,8 +41,9 @@ try {
     await selected("Learn");
     await snapshot("unit");
     const cellTopic = main.locator('a[href="#unit/f170/a1"]');
+    const topic = await cellTopic.locator("strong").innerText();
     await cellTopic.press("Enter");
-    const topic = await heading.innerText();
+    await main.getByRole("heading", {level: 1, name: topic, exact: true}).waitFor();
     await selected("Learn");
     await snapshot("learn");
     await main.getByRole("link", { name: /Human cells and specialisation/ }).press("Enter");
@@ -57,6 +56,7 @@ try {
     await main.getByRole("link", { name: "Start Revise", exact: true }).press("Enter");
     await selected("Revise");
     const question = main.locator(".k-question-paper");
+    await question.waitFor();
     const firstChoice = question.locator('input[type="radio"]').first();
     if (await firstChoice.count()) await firstChoice.check();
     const hint = question.locator('[data-k-action="hint"]');
