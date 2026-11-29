@@ -152,6 +152,12 @@
       r.helpOpen = true; r.needsReteach = true; save(); render(false); area.querySelector('[data-help-text]').focus();
     }
     form.querySelector('[data-action="help"]')?.addEventListener('click', openHelp);
+    const teaching = form.querySelector('[data-reteach]');
+    teaching?.querySelector('summary').addEventListener('click', () => {
+      // Record activation synchronously: a subsequent render can remove the
+      // details element before its queued toggle event is delivered.
+      if (!teaching.open && !r.teachingOpened) { r.teachingOpened = true; save(); }
+    });
     form.querySelector('[data-action="return"]')?.addEventListener('click', () => {
       form.querySelector('[data-reteach]').open = false; input.focus();
     });

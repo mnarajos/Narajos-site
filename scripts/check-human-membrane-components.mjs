@@ -8,6 +8,7 @@ const { server, base } = await servePublic();
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
 const url = base + "/human-biology/membrane-components-revise.html";
 const key = "narajos-human-catchup-v1";
+const reviseKey = "narajos-human-membrane-components-revise-v1";
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
   const errors = [];
@@ -37,6 +38,11 @@ try {
   const teaching = page.locator("[data-reteach]");
   assert.equal(await teaching.locator("summary").innerText(), "Learn: revisit this idea", "targeted teaching is quietly available before an attempt");
   assert.equal(await teaching.evaluate(el => el.open), false, "teaching does not open before an attempt");
+  const teachingOpened = question => page.evaluate(({ reviseKey, question }) => JSON.parse(localStorage.getItem(reviseKey) || "{}")[question]?.teachingOpened === true, { reviseKey, question });
+  assert.equal(await teachingOpened("q1"), false, "showing a closed teaching control does not record access");
+  await teaching.locator("summary").press("Enter");
+  assert.equal(await teachingOpened("q1"), true, "opening Learn by keyboard records teaching access immediately");
+  await page.getByRole("button", { name: "Return to question" }).press("Enter");
   const first = page.getByRole("radio").first();
   await first.check();
   await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
@@ -88,6 +94,7 @@ try {
   await page.reload();
   assert.equal(await teaching.count(), 0, "reload does not restore inline teaching after success");
   assert.equal(await page.locator("[data-help-text], [data-action=help]").count(), 0, "reload does not restore Help after success");
+  assert.equal(await teachingOpened("q1"), true, "teaching access is retained after a correct answer and reload");
   assert.match(await page.locator("[data-result]").innerText(), /changed receptor binding site/i, "success feedback is restored after reload");
   await page.getByRole("link", { name: "Continue", exact: true }).press("Enter");
   await page.getByRole("heading", { name: /cholesterol measurements/i }).waitFor();
@@ -127,8 +134,14 @@ try {
   assert(await page.getByRole("radio").first().isChecked(), "editing success retains the new selection");
   assert(await page.getByRole("radio").first().evaluate(el => document.activeElement === el), "editing success retains focus");
   assert.equal(await teaching.locator("summary").innerText(), "Reteach", "editing a supported success restores teaching support");
+  assert.equal(await teachingOpened("q3"), false, "teaching history is tracked per question");
+  await teaching.locator("summary").press("Enter");
+  assert.equal(await teachingOpened("q3"), true, "opening Reteach records access");
+  await page.getByRole("button", { name: "Return to question" }).press("Enter");
   await page.getByRole("radio").nth(1).check();
   await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
+  await page.reload();
+  assert.equal(await teachingOpened("q3"), true, "Reteach access is retained after a correct answer and reload");
   await page.getByRole("link", { name: "Continue", exact: true }).press("Enter");
   await page.getByRole("heading", { name: /apply the idea to vesicles/i }).waitFor();
   await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
