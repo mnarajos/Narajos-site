@@ -456,3 +456,6 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 .paragraph-practice-page{scroll-behavior:auto}
 
 [data-sentence-selection] label{display:block;padding:.5rem 0}
+
+.ks3-check-button{min-height:44px;margin-top:.7rem;padding:.5rem 1rem;border:1px solid #175e59;border-radius:8px;background:#175e59;color:white;font:inherit;font-weight:700;cursor:pointer}
+.ks3-check-button:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}

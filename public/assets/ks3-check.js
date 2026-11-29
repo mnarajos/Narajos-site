@@ -1,34 +1,53 @@
 (function () {
   "use strict";
 
-  const attempts = new WeakMap();
+  const solved = new WeakSet();
+
+  function addChecks() {
+    for (const question of document.querySelectorAll("[data-catchup-check]")) {
+      const status = question.querySelector("[role=status]");
+      if (!status || !question.querySelector("button[data-feedback]")) continue;
+      const check = document.createElement("button");
+      check.type = "button";
+      check.className = "ks3-check-button";
+      check.textContent = "Check";
+      status.before(check);
+    }
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addChecks);
+  else addChecks();
 
   document.addEventListener("click", (event) => {
     const choice = event.target.closest("button[data-feedback]");
-    const question = choice?.closest("[data-catchup-check]");
+    const check = event.target.closest("button.ks3-check-button");
+    const question = (choice || check)?.closest("[data-catchup-check]");
     if (!question) return;
-
-    let attempt = attempts.get(question);
-    if (!attempt) {
-      attempt = { missed: false, solved: false };
-      attempts.set(question, attempt);
-    }
-    const alreadySelected = choice.getAttribute("aria-pressed") === "true";
-    for (const button of question.querySelectorAll("button[data-feedback]")) {
-      button.setAttribute("aria-pressed", String(button === choice));
-    }
     const status = question.querySelector("[role=status]");
-    if (!choice.hasAttribute("data-correct")) {
-      if (!attempt.solved) attempt.missed = true;
-      status.textContent = choice.dataset.feedback;
+
+    if (choice) {
+      const changed = choice.getAttribute("aria-pressed") !== "true";
+      for (const button of question.querySelectorAll("button[data-feedback]")) {
+        button.setAttribute("aria-pressed", String(button === choice));
+      }
+      if (changed) status.textContent = "";
       return;
     }
-    if (alreadySelected && attempt.solved) return;
-    status.innerHTML = window.KeystoneFeedback?.markup(attempt.missed ? "corrected" : "correct", {
+
+    const selected = question.querySelector('button[data-feedback][aria-pressed="true"]');
+    if (!selected) {
+      status.textContent = "Choose an answer before checking.";
+      return;
+    }
+    if (!selected.hasAttribute("data-correct")) {
+      status.textContent = selected.dataset.feedback;
+      return;
+    }
+    status.innerHTML = window.KeystoneFeedback?.markup("correct", {
       key: question.querySelector("h3").textContent,
-      animate: !attempt.solved
+      animate: !solved.has(question)
     }) ?? "Correct.";
-    status.append(" ", choice.dataset.feedback);
-    attempt.solved = true;
+    status.append(" ", selected.dataset.feedback);
+    solved.add(question);
   });
 })();

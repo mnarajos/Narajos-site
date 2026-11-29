@@ -1583,8 +1583,10 @@ try{
   const firstOption=firstCheck.getByRole("button").first();
   await firstOption.focus();
   await navPage.keyboard.press("Enter");
-  await firstCheck.getByRole("status").filter({hasText:/\S/}).waitFor();
   assert.equal(await firstOption.getAttribute("aria-pressed"),"true");
+  assert.equal((await firstCheck.getByRole("status").innerText()).trim(), "", "Selecting an answer must not check it");
+  await firstCheck.getByRole("button", {name:"Check", exact:true}).press("Enter");
+  await firstCheck.getByRole("status").filter({hasText:/\S/}).waitFor();
   assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"KS3 catch-up lesson overflows at phone width");
  }
  await navPage.goto(base+"/ks3/lesson/?topic=fair-tests");
