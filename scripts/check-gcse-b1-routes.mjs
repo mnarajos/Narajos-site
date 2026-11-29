@@ -20,7 +20,7 @@ try {
   const errors=[];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base+'/');
-  await page.getByRole('link',{name:/GCSE Science.*Explore GCSE/}).tap();
+  await page.locator('main a[href="/gcse/"]').tap();
   const subjects=page.getByRole('navigation',{name:'GCSE Science subjects'});
   for(const [subject,count,lastTopic] of [
     ['Biology',7,'Ecology'],['Chemistry',10,'Using resources'],['Physics',7,'Magnetism and electromagnetism']
