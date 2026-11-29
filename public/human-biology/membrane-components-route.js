@@ -8,7 +8,8 @@
     const nav = document.createElement('nav');
     nav.dataset.membraneRoutes = '';
     nav.setAttribute('aria-label', 'Learning routes');
-    nav.innerHTML = '<p><strong aria-current="page">Learn</strong> · <a href="/human-biology/membrane-components-revise.html">Revise</a> · <a href="#challenge/f170/f170-graft-recognition?from=catchup/f170/1.1.4.surface">Challenge: graft recognition</a> · <a href="#challenge/f170/f170-vesicle-directions?from=catchup/f170/1.1.4.surface">Challenge: vesicle directions</a></p>';
+    nav.className = 'membrane-routes';
+    nav.innerHTML = '<div class="membrane-route-group"><span aria-current="page">Learn</span><a href="/human-biology/membrane-components-revise.html">Revise</a><details><summary>Challenge</summary><div class="membrane-challenge-links"><a href="#challenge/f170/f170-graft-recognition?from=catchup/f170/1.1.4.surface">Graft recognition</a><a href="#challenge/f170/f170-vesicle-directions?from=catchup/f170/1.1.4.surface">Vesicle directions</a></div></details></div>';
     title.after(nav);
   }
   new MutationObserver(addRoutes).observe(main, {childList: true, subtree: true});

@@ -14,3 +14,26 @@
 .membrane-revise .membrane-table-scroll { max-width: 100%; overflow-x: auto; }
 .membrane-revise .membrane-table-scroll table { min-width: 30rem; }
 .membrane-revise fieldset { min-width: 0; }
+
+/* The route controls are shared only by the two membrane-components views. */
+.membrane-routes { margin: 1rem 0; }
+.membrane-route-group { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .5rem; }
+.membrane-route-group > a, .membrane-route-group > span, .membrane-route-group > details > summary {
+  box-sizing: border-box; display: flex; align-items: center; min-height: 44px;
+  padding: .55rem .85rem; border: 1px solid #82939a; border-radius: .4rem;
+  font-weight: 700;
+}
+.membrane-route-group > span[aria-current] { background: #e3eff1; color: #193e4d; }
+.membrane-route-group > details { margin: 0; }
+.membrane-route-group > details > summary { cursor: pointer; list-style: none; }
+.membrane-route-group > details > summary::-webkit-details-marker { display: none; }
+.membrane-route-group > details > summary::after { content: ' ▾'; margin-left: .35rem; }
+.membrane-challenge-links { display: grid; gap: .25rem; padding: .35rem 0; }
+.membrane-challenge-links a { display: flex; align-items: center; min-height: 44px; padding: .35rem .6rem; box-sizing: border-box; }
+.membrane-routes :is(a, summary):focus-visible { outline: 3px solid #994500; outline-offset: 3px; }
+.membrane-revise details[data-reteach] > summary { display: flex; align-items: center; min-height: 44px; padding: .35rem .5rem; width: fit-content; box-sizing: border-box; cursor: pointer; }
+.membrane-revise details[data-reteach] > summary::before { content: '▸'; margin-right: .45rem; }
+.membrane-revise details[data-reteach][open] > summary::before { content: '▾'; }
+.membrane-revise .actions .button, .membrane-revise [data-action="return"] { min-height: 44px; }
+.membrane-revise .word-help button { min-height: 44px; padding: .35rem .4rem; border: 0; background: transparent; color: #07566b; text-decoration: underline; font: inherit; cursor: pointer; }
+.membrane-revise .word-help p { margin: .25rem 0 .75rem; }

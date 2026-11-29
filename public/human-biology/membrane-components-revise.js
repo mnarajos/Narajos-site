@@ -22,7 +22,8 @@
       prompt: 'A signal binds to a site on the outside of an intact cell and an internal response follows. A different protein carries glucose across the membrane. A change prevents the signal binding, but glucose uptake continues. Which conclusion fits?',
       options: ['The signal must pass through the lipid core to cause a response.', 'The signal-binding site may have changed while the glucose carrier still works.', 'All transport proteins have stopped working.'], answer: 1,
       feedback: ['An external signal can bind to an accessible receptor and trigger a response inside without entering the cell.', 'The observations are consistent with a changed receptor binding site and a working, separate carrier. They do not establish that every other membrane function is normal.', 'Glucose uptake continues, so the evidence does not support failure of all transport proteins.'],
-      hint: 'Distinguish binding at the surface from transport across the membrane.',
+      hint: 'Consider the binding site: does binding at the surface require transport across the membrane?',
+      words: [['binding site', 'A region of a molecule where another molecule can attach.']],
       help: 'The second answer fits. A receptor can receive a signal at an accessible outside site and trigger a response; a separate carrier can still move glucose.',
       reteach: 'A receptor has a binding site complementary to its signal and accessible from the side where the signal is found. Some receptors span the membrane; others are surface-associated and can act with a separate spanning partner. A signal can lead to an internal response without crossing the bilayer.',
       image: '/human-biology/f170-receptor-signalling.svg', alt: 'An external signal binds a membrane-spanning receptor and a response occurs inside the cell.'
@@ -31,7 +32,8 @@
       title: '2. Interpret cholesterol measurements', type: 'written',
       prompt: 'Two models of the blood-facing membrane of an endothelial cell have the same proteins and are tested at 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.',
       table: true,
-      hint: 'Describe the direction of each change first. What could leakage and lipid mobility each tell you?',
+      hint: 'Describe each change first. What could tracer leakage and lateral lipid mobility each tell you?',
+      words: [['tracer', 'A detectable substance used to follow movement.'], ['lateral lipid mobility', 'The ability of lipids to move sideways within the plane of the membrane.']],
       help: 'The higher-cholesterol model leaks less tracer, supporting a stronger barrier to this tracer. Its lower lateral mobility indicates greater restriction of lipid movement, which could limit flexibility or rearrangement.',
       reteach: 'Cholesterol lies among phospholipid tails, with its small polar end near the heads. At body temperature it can restrain nearby tail movement and reduce leakage of small polar molecules. At low temperatures it also limits tight packing. The effects depend on conditions.',
       image: '/human-biology/f170-cholesterol-membrane.svg', alt: 'Cholesterol among phospholipid tails, with illustrations of membrane movement and leakage at different temperatures.',
@@ -44,6 +46,7 @@
       options: ['Both sites must face the extracellular fluid.', 'The chain is exposed outside and the second site faces the cytoplasm; the readings alone cannot show whether the second protein spans the bilayer.', 'The outer chain must be buried among the tails.'], answer: 1,
       feedback: ['The second site became accessible only after the cell boundary was opened. Use that observation to distinguish the two faces.', 'Probe access supports an external carbohydrate chain and a cytoplasmic-facing protein site. It does not show whether the whole protein spans the membrane.', 'A site buried among the tails would not be accessible to the external probe on intact cells.'],
       hint: 'Which site can the probe reach before the membrane is opened?',
+      words: [['probe', 'A detectable molecule used to investigate or identify a particular site.']],
       help: 'The second answer fits: the chain is accessible outside, and the other site is exposed on the inner face. Access to a site alone does not establish whether the protein spans the membrane.',
       reteach: 'Glycoprotein carbohydrate chains face the extracellular side. Peripheral proteins attach at a membrane surface; some intrinsic proteins span the bilayer. An accessible site identifies a face but does not necessarily reveal the whole protein’s shape.',
       image: '/human-biology/f170-membrane-labelled.svg', alt: 'A membrane cross-section shows a carbohydrate chain outside and a peripheral protein at the cytoplasmic surface.'
@@ -53,13 +56,21 @@
       prompt: 'A vesicle inside a cell fuses with its surface membrane and releases a protein outside. Which description best explains where the protein travels?',
       options: ['The protein diffuses directly through the hydrophobic lipid tails.', 'The vesicle lumen opens to the outside as the membranes fuse; the protein need not cross the lipid core.', 'The cell membrane encloses the external protein in a vesicle moving inward.'], answer: 1,
       feedback: ['Fusion provides a route for the contents without their diffusing through the hydrophobic core.', 'Fusion opens the vesicle lumen to the outside. The protein is released without passing through the lipid core: this is exocytosis.', 'That describes endocytosis. Here the vesicle fuses with the surface and releases its contents outside.'],
-      hint: 'Follow the cargo and the membrane separately. Does the sac open outwards or pinch inwards?',
+      hint: 'Follow the vesicle and its cargo separately. What happens to the lumen?',
+      words: [['vesicle', 'A small membrane-bound sac.'], ['lumen', 'The interior space of a sac or tube.']],
       help: 'The second answer fits. In exocytosis the vesicle membrane fuses with the surface, opening the lumen to the outside without the protein crossing the lipid core.',
       reteach: 'During endocytosis, the surface membrane encloses material in an inward-moving vesicle. During exocytosis, an internal vesicle fuses with the surface and releases its contents outside. Cargo need not cross the hydrophobic core.',
       image: '/human-biology/f170-vesicle-traffic.svg', alt: 'Endocytosis encloses outside material in a vesicle; exocytosis fuses a vesicle with the surface and releases material outside.'
     }
   ];
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function hintMarkup(q) {
+    let cue = esc(q.hint);
+    q.words.forEach((word, n) => {
+      cue = cue.replace(esc(word[0]), '<button type="button" data-word="' + n + '" aria-expanded="false" aria-controls="word-' + n + '">' + esc(word[0]) + '</button>');
+    });
+    return '<div data-hint-text tabindex="-1" class="word-help"><p><strong>Hint:</strong> ' + cue + '</p>' + q.words.map((word, n) => '<p id="word-' + n + '" hidden><strong>' + esc(word[0]) + ':</strong> ' + esc(word[1]) + '</p>').join('') + '</div>';
+  }
   function index() { const match = /^#q([1-4])$/.exec(location.hash); return match ? Number(match[1]) - 1 : 0; }
   function record(i) { return state['q' + (i + 1)] ||= {}; }
   let timer;
@@ -77,8 +88,8 @@
       feedback = '<div class="feedback" data-result tabindex="-1"><h3>Review your answer</h3><p>Compare your explanation with these points. This is self-review; your writing has not been automatically marked.</p><ul>' + q.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul><p><strong>Example:</strong> ' + esc(q.model) + '</p></div>';
     }
     const canContinue = (q.type === 'choice' && r.checked === q.answer) || r.reviewed || r.helpOpen;
-    const next = canContinue ? (i < 3 ? '<a class="button primary" href="#q' + (i + 2) + '">Continue</a>' : '<p>You have reached the end of this Revise activity. Try the linked Challenge activities for more application.</p>') : '';
-    area.innerHTML = '<h2 id="question-title" tabindex="-1">' + esc(q.title) + '</h2>' + (i ? '<p><a href="#q' + i + '">← Back</a></p>' : '') + '<form novalidate><fieldset><legend>' + esc(q.prompt) + '</legend>' + table + choices + '</fieldset><div class="actions"><button class="button ' + (canContinue ? 'secondary' : 'primary') + '" type="submit">' + (q.type === 'choice' ? 'Check' : 'Review answer') + '</button><button class="button secondary" type="button" data-action="hint">Hint</button>' + (hasHelp ? '<button class="button quiet" type="button" data-action="help">Help (reveals and explains the answer)</button>' : '') + '</div>' + (r.hintAt ? '<p data-hint-text tabindex="-1"><strong>Hint:</strong> ' + esc(q.hint) + '</p>' : '') + (r.helpOpen ? '<div class="feedback" data-help-text tabindex="-1"><strong>Help:</strong> ' + esc(q.help) + '</div>' : '') + '<details data-reteach><summary>Reteach</summary><p>' + esc(q.reteach) + '</p><img src="' + q.image + '" alt="' + esc(q.alt) + '" width="280"><p><button type="button" class="button quiet" data-action="return">Return to question</button></p></details>' + feedback + '<div class="actions" data-next>' + next + '</div></form>';
+    const next = canContinue ? (i < 3 ? '<a class="button primary" href="#q' + (i + 2) + '">Continue</a>' : '<p>You have reached the end of this Revise activity.</p><a class="button primary" href="/human-biology/#challenge/f170/f170-vesicle-directions?from=catchup/f170/1.1.4.surface">Continue to vesicle directions challenge</a>') : '';
+    area.innerHTML = '<h2 id="question-title" tabindex="-1">' + esc(q.title) + '</h2>' + (i ? '<p><a href="#q' + i + '">← Back</a></p>' : '') + '<form novalidate><fieldset><legend>' + esc(q.prompt) + '</legend>' + table + choices + '</fieldset><div class="actions"><button class="button ' + (canContinue ? 'secondary' : 'primary') + '" type="submit">' + (q.type === 'choice' ? 'Check' : 'Review answer') + '</button><button class="button secondary" type="button" data-action="hint">Hint</button>' + (hasHelp ? '<button class="button quiet" type="button" data-action="help">Help (reveals and explains the answer)</button>' : '') + '</div>' + (r.hintAt ? hintMarkup(q) : '') + (r.helpOpen ? '<div class="feedback" data-help-text tabindex="-1"><strong>Help:</strong> ' + esc(q.help) + '</div>' : '') + '<details data-reteach><summary>Reteach</summary><p>' + esc(q.reteach) + '</p><img src="' + q.image + '" alt="' + esc(q.alt) + '" width="280"><p><button type="button" class="button quiet" data-action="return">Return to question</button></p></details>' + feedback + '<div class="actions" data-next>' + next + '</div></form>';
     if (r.hintAt && !hasHelp) timer = setTimeout(() => {
       const button = document.createElement('button');
       button.type = 'button'; button.className = 'button quiet'; button.dataset.action = 'help';
@@ -113,6 +124,12 @@
       save(); render(false);
       area.querySelector('[data-result]')?.focus();
     });
+    form.querySelectorAll('[data-word]').forEach(button => button.addEventListener('click', () => {
+      const definition = form.querySelector('#word-' + button.dataset.word);
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!open));
+      definition.hidden = open;
+    }));
     form.querySelector('[data-action="hint"]').addEventListener('click', () => {
       if (!r.hintAt) r.hintAt = Date.now(); save(); render(false);
       area.querySelector('[data-hint-text]').focus();

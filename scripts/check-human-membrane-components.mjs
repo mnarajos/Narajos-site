@@ -22,6 +22,15 @@ try {
   await page.clock.install();
   await page.goto(base + "/human-biology/#catchup/f170/1.1.4.surface");
   await page.getByRole("heading", { name: "How a membrane's components work together" }).waitFor();
+  const learnRoutes = page.getByRole("navigation", { name: "Learning routes" });
+  await learnRoutes.locator("summary").focus();
+  await page.keyboard.press("Enter");
+  assert(await learnRoutes.getByRole("link", { name: "Graft recognition" }).isVisible(), "Learn Challenge opens by keyboard");
+  assert(await learnRoutes.getByRole("link", { name: "Vesicle directions" }).isVisible(), "Learn offers both real Challenge activities");
+  for (const control of await learnRoutes.locator("a, summary").all()) {
+    const box = await control.boundingBox();
+    assert(box && box.width >= 44 && box.height >= 44, "Learn route control has a usable phone touch target");
+  }
   await page.getByRole("link", { name: /revise/i }).first().click();
   await page.getByRole("heading", { name: /follow a signal/i }).waitFor();
   assert.equal(await page.getByText(/the second answer fits/i).count(), 0, "do not reveal the answer before an attempt");
@@ -30,7 +39,14 @@ try {
   await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
   assert.match(await page.locator("[data-result]").innerText(), /without entering the cell/i);
   await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
-  assert.match(await page.locator("#activity").innerText(), /distinguish binding/i);
+  assert.match(await page.locator("#activity").innerText(), /consider the binding site/i);
+  const word = page.getByRole("button", { name: "binding site", exact: true });
+  assert.equal(await word.getAttribute("aria-expanded"), "false");
+  await word.press("Enter");
+  assert.equal(await word.getAttribute("aria-expanded"), "true");
+  assert(await page.getByText("A region of a molecule where another molecule can attach.").isVisible(), "Hint definition opens by keyboard");
+  await word.press("Enter");
+  assert.equal(await word.getAttribute("aria-expanded"), "false");
   await page.locator("[data-reteach] summary").press("Enter");
   const returnButton = page.getByRole("button", { name: "Return to question" });
   await returnButton.focus();
@@ -70,6 +86,10 @@ try {
   await page.getByRole("radio").nth(1).check();
   await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
   assert.match(await page.locator("[data-result]").innerText(), /exocytosis/i);
+  const nextChallenge = page.getByRole("link", { name: "Continue to vesicle directions challenge" });
+  assert.match(await nextChallenge.getAttribute("href"), /challenge\/f170\/f170-vesicle-directions/);
+  await nextChallenge.focus();
+  assert(await nextChallenge.evaluate(el => document.activeElement === el), "final next action is keyboard reachable");
   assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), oldWork, "existing saved lessons remain intact");
   assert.deepEqual(errors, []);
   await page.close();
@@ -78,6 +98,22 @@ try {
     const capture = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
     await capture.goto(url + "#q1");
     await capture.getByRole("heading", { name: /follow a signal/i }).waitFor();
+    const routes = capture.getByRole("navigation", { name: "Learning routes" });
+    for (const label of ["Learn", "Revise", "Challenge"]) {
+      assert.equal(await routes.getByText(label, { exact: true }).count(), 1, `${name}: one ${label} route`);
+    }
+    for (const id of ["f170-graft-recognition", "f170-vesicle-directions"]) {
+      assert.equal(await capture.locator(`a[href*="${id}"]`).count(), 1, `${name}: ${id} is available`);
+    }
+    const challenge = routes.locator("summary");
+    await challenge.focus();
+    await capture.keyboard.press("Enter");
+    assert(await routes.getByRole("link", { name: "Graft recognition" }).isVisible(), `${name}: keyboard opens Challenge`);
+    assert(await routes.getByRole("link", { name: "Vesicle directions" }).isVisible(), `${name}: Challenge offers both activities`);
+    for (const control of await capture.locator('[data-reteach] summary, nav[aria-label="Learning routes"] a, nav[aria-label="Learning routes"] summary').all()) {
+      const box = await control.boundingBox();
+      assert(box && box.width >= 44 && box.height >= 44, `${name}: route and Reteach controls have a usable touch target`);
+    }
     assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${name} question overflows`);
     await capture.addScriptTag({ content: axe.source });
     const violations = await capture.evaluate(async () => (await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa"] } })).violations.map(v => ({ id: v.id, targets: v.nodes.map(n => n.target) })));
@@ -93,6 +129,11 @@ try {
       await capture.waitForFunction(el => el.scrollLeft > 0, await tableRegion.elementHandle());
     }
     await capture.screenshot({ path: `/tmp/narajos-membrane-components-${name}-written.png`, fullPage: true });
+    await capture.goto(url + "#q4");
+    await capture.getByRole("radio").nth(1).check();
+    await capture.getByRole("button", { name: "Check", exact: true }).click();
+    await capture.getByRole("link", { name: "Continue to vesicle directions challenge" }).waitFor();
+    await capture.screenshot({ path: `/tmp/narajos-membrane-components-${name}-final.png`, fullPage: true });
     await capture.close();
   }
   console.log("Membrane-components Revise: routes, support, feedback, saved work, Back, keyboard, viewport and axe checks passed.");
