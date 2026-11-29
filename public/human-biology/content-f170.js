@@ -316,7 +316,7 @@ window.KeystoneHumanData={
           "title": "Tissue structure and function",
           "summary": "The organisation of epithelia, muscle, connective tissues, and blood explains their different roles.",
           "points": [
-            "Squamous epithelium is thin for exchange; ciliated epithelium moves surface materials; cuboidal epithelium is common in secretion and absorption.",
+            "A thin squamous epithelium gives substances a short path for exchange. Where a surface faces abrasion, multiple epithelial layers can protect underlying tissues as surface cells are lost. Ciliated epithelium moves surface materials; cuboidal epithelium is common in secretion and absorption.",
             "Skeletal muscle is typically voluntary and striated; cardiac muscle is striated and interconnected; smooth muscle occurs in hollow organs.",
             "Bone and cartilage are specialised connective tissues. Blood is a tissue composed of plasma, erythrocytes, leukocytes, and platelets."
           ],

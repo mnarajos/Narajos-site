@@ -282,7 +282,7 @@ function runRoute(){
   }
   return notFound();
  }
- if(r==="knowledge"||r==="challenge"||r.startsWith("challenge/")||r==="skills"||r.startsWith("skills/")){if(window.KeystoneHumanChallenge)return window.KeystoneHumanChallenge.route(r,render);return notFound();}
+ if(r==="knowledge"||r==="challenge"||r.startsWith("challenge/")||r.startsWith("revise/f170/")||r==="skills"||r.startsWith("skills/")){if(window.KeystoneHumanChallenge)return window.KeystoneHumanChallenge.route(r,render);return notFound();}
  if(r==="topics"){showTopics();return;}
  if(r==="flashcards"){showFlashMenu();return;}
  if(r==="flashcards/f171"){showF171FlashMenu();return;}
