@@ -628,7 +628,8 @@ scaffold(year11Catchup["chromatography"], "Set up the paper and measure both dis
 scaffold(year11Catchup["inheritance-cross"], "Build a genetic cross", [
   "A parent with genotype Aa can produce gametes carrying A or a. Put one parent’s gametes across the top and the other parent’s down the side.",
   "Fill each box with one allele from its row and one from its column. The four possible genotypes are AA, Aa, Aa and aa.",
-  "Count phenotypes after filling the boxes. Three outcomes contain at least one dominant allele. Only aa shows the recessive phenotype in this example."
+  "Count phenotypes after filling the boxes. Three outcomes contain at least one dominant allele. Only aa shows the recessive phenotype in this example.",
+  "For Aa × Aa, the expected dominant-to-recessive phenotype ratio is 3:1. For each offspring, the probability of the recessive phenotype is 1/4 = 0.25 = 25%."
 ], "Count how many of the four equally likely boxes show two recessive alleles.");
 
 export const gcseCatchup = {...year10Catchup, ...year11Catchup, ...complementary, ...furtherCatchup, ...priorityCatchup, ...investigations};

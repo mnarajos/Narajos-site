@@ -21,6 +21,21 @@ const questionHints = {
     "The push is 10 N in the direction of movement. Multiply it by Cart B’s distance and give the energy transferred in joules.",
     "Both carts are pushed with the same force in the direction of movement. Compare the distances moved.",
     "The 12 N force acts in the direction of movement. Multiply 12 N by 5 m and give the energy transferred in joules."
+  ],
+  "energy-transfers": [
+    "Look at the light and heating bars. Which transfer helps light the room?",
+    "Both lamps have the same input. Compare the energy transferred by light for each one.",
+    "Think about the effects you can notice besides the fan moving air."
+  ],
+  electricity: [
+    "Trace each loop from one terminal of the cell to the other. Is there a gap at either switch?",
+    "Trace the whole loop. Does the position of a gap change whether there is a complete path?",
+    "Think about what happens to current in the coil when the switch opens."
+  ],
+  "light-and-sound": [
+    "Both signals start at the same strike and travel through air. Compare how quickly they travel.",
+    "Which signal needs vibrating particles to pass it on? A vacuum has no particles to do that.",
+    "Think about what sound needs to travel, and whether light needs the same thing."
   ]
 };
 
