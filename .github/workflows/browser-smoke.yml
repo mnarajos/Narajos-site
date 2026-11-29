@@ -94,6 +94,8 @@ jobs:
         run: node scripts/check-gcse-b5-routes.mjs
       - name: Check GCSE C2 and P2 teaching and return journeys
         run: node scripts/check-gcse-c2-p2-routes.mjs
+      - name: Check GCSE B6 teaching and question returns
+        run: node scripts/check-gcse-b6-routes.mjs
       - name: Test GCSE C1 and P1 Learn and Revise routes
         run: node scripts/check-gcse-c1-p1-routes.mjs
       - name: Test KS3 Speed and Moments learning routes
