@@ -111,6 +111,7 @@ try {
   assert.equal(await written.inputValue(), "Leakage decreases and lipid movement decreases.");
   assert.match(await page.locator("#activity").innerText(), /self-review/i);
   await page.getByRole("link", { name: "Continue", exact: true }).press("Enter");
+  await page.getByRole("heading", { name: /infer membrane sidedness/i }).waitFor();
   assert.equal(await teaching.locator("summary").innerText(), "Learn: revisit this idea", "a fresh question starts with quiet teaching");
   await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
   await page.clock.fastForward(10000);
