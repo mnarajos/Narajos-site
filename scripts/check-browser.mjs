@@ -165,7 +165,7 @@ try{
  assert.equal(conceptLinks.length,12);
  for(const [path,opening] of conceptLinks){
   await pilotPage.goto(path);
-  await pilotPage.getByRole("heading",{name:"Catch-up notes",exact:true}).waitFor();
+  await pilotPage.getByRole("heading",{name:"Lesson notes",exact:true}).waitFor();
   assert.equal(await pilotPage.locator(".school-opening-hook").textContent(),opening,path);
   assert(await pilotPage.locator(".school-evidence-panel").evaluate(el=>!!(el.compareDocumentPosition(document.querySelector(".school-journey"))&Node.DOCUMENT_POSITION_FOLLOWING)));
   const openingEvidence=pilotPage.locator("#catchup-evidence");
@@ -222,7 +222,7 @@ try{
  assert(!(await pilotPage.locator(".school-lesson-table").isVisible()));
  assert(await pilotPage.locator("#catchup-evidence").getByText("Net water movement A → B",{exact:true}).isVisible());
  const osmosisBreadcrumb=pilotPage.getByRole("navigation",{name:"Breadcrumb",exact:true});
- assert.equal(await osmosisBreadcrumb.getByRole("link",{name:"Science Catch-up",exact:true}).getAttribute("href"),"/science-catch-up/");
+ assert.equal(await osmosisBreadcrumb.getByRole("link",{name:"Science by year",exact:true}).getAttribute("href"),"/science-catch-up/");
  assert.equal(await osmosisBreadcrumb.getByRole("link",{name:"← Year 9 topics",exact:true}).getAttribute("href"),"/science-catch-up/?year=9");
  assert.equal(await osmosisBreadcrumb.locator('[aria-current="page"]').textContent(),"Osmosis");
  assert.equal(await pilotPage.locator('.site-nav [aria-current=location]').textContent(),"GCSE Science");
@@ -231,7 +231,7 @@ try{
  await pilotPage.getByText("Read the table",{exact:true}).click();
  assert(await pilotPage.locator(".school-lesson-table").isVisible());
  await guide.getByRole("button",{name:"Check",exact:true}).click();
- assert.equal(await check.getByRole("button",{name:"Catch-up notes",exact:true}).count(),0);
+ assert.equal(await check.getByRole("button",{name:"Lesson notes",exact:true}).count(),0);
  assert.equal(await check.locator(".school-check-options label").first().evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(239, 245, 244)");
  assert(await check.getByRole("heading",{name:"What moves through the membrane by osmosis?",exact:true}).isVisible());
  assert.equal(await check.getByRole("button",{name:"Continue",exact:true}).count(),0);
@@ -260,7 +260,7 @@ try{
  await check.getByRole("radio",{name:"Water molecules",exact:true}).check();
  await check.getByRole("button",{name:"Check answer",exact:true}).click();
  await check.getByRole("button",{name:"Continue",exact:true}).click();
- assert(!(await pilotPage.getByRole("heading",{name:"Catch-up notes",exact:true}).isVisible()));
+ assert(!(await pilotPage.getByRole("heading",{name:"Lesson notes",exact:true}).isVisible()));
  assert(await guide.getByText("Step 2 of 4",{exact:true}).isVisible());
  assert(await guide.getByRole("heading",{name:"Movement in both directions",exact:true}).isVisible());
  await guide.getByRole("button",{name:"Check",exact:true}).click();
@@ -372,7 +372,7 @@ try{
  const seniorLessonIds=new Set();
  for(const [year,count] of [[10,11],[11,11]]){
   await pilotPage.goto(base+"/science-catch-up/?year="+year);
-  assert(await pilotPage.getByText(/if you missed the topic or need it explained again/).isVisible());
+  assert(await pilotPage.getByText("Choose a lesson to study a topic, or select Revise for practice questions.",{exact:true}).isVisible());
   assert(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).isVisible());
   const topicCards=pilotPage.locator(".school-topic-list > li");
   assert.equal(await topicCards.count(),count);
@@ -434,14 +434,14 @@ try{
  await guide.getByRole("heading",{name:"Guided checks complete",exact:true}).waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
  await pilotPage.evaluate(()=>localStorage.setItem("gcse-test-progress","kept"));
- const clearCatchup=pilotPage.getByRole("button",{name:"Clear catch-up progress",exact:true});
- const clearDialog=pilotPage.getByRole("dialog",{name:"Clear catch-up progress?"});
+ const clearCatchup=pilotPage.getByRole("button",{name:"Clear progress for these lessons",exact:true});
+ const clearDialog=pilotPage.getByRole("dialog",{name:"Clear progress for these lessons?"});
  await clearCatchup.click();
  await clearDialog.getByRole("button",{name:"Cancel",exact:true}).click();
  assert(await pilotPage.evaluate(()=>!!localStorage.getItem("narajos.catchup.v1.9.osmosis")));
  await clearCatchup.click();
  await clearDialog.getByRole("button",{name:"Clear progress",exact:true}).click();
- await pilotPage.getByText("Catch-up progress cleared.",{exact:true}).waitFor();
+ await pilotPage.getByText("Saved lesson progress cleared.",{exact:true}).waitFor();
  assert(await clearCatchup.isHidden());
  assert.deepEqual(await pilotPage.evaluate(()=>[Object.keys(localStorage).filter(k=>k.startsWith("narajos.catchup.v1.")),localStorage.getItem("gcse-test-progress")]),[[],"kept"]);
  await pilotPage.goto(base+"/science-catch-up/lesson/?topic=osmosis");
@@ -462,15 +462,16 @@ try{
  assert.equal(await desktop.title(),"Learning & Teaching in Science | Narajos");
  assert(await desktop.getByRole("heading",{name:"Learning & Teaching in Science",exact:true}).isVisible());
  assert(await desktop.getByRole("heading",{name:"Choose your course",exact:true}).isVisible());
- const courseRoutes=[["KS3 Science","/ks3/"],["GCSE Science","/gcse/"],["A-level Biology","/alevel/"],["Human Biology","/human-biology/"]];
+ const courseRoutes=[["KS3 Science","/ks3/"],["AQA GCSE Combined Science","/gcse/"],["AQA A-level Biology","/alevel/"],["Cambridge AAQ Human Biology","/human-biology/"]];
+ assert.equal(await desktop.locator(".home-courses a").count(),courseRoutes.length);
  for(const [name,route] of courseRoutes){
-  const card=desktop.locator(".home-courses a").filter({has:desktop.getByText(name,{exact:true})});
+  const card=desktop.locator(".home-courses").getByRole("link",{name,exact:true});
   assert.equal(await card.count(),1,`Missing ${name} course entrance`);
   assert.equal(await card.getAttribute("href"),route);
   await card.click();
   await desktop.waitForURL(base+route);
   assert(await desktop.locator("main h1").first().isVisible(),`${name} destination did not render`);
-  if(route==="/ks3/") assert.equal(await desktop.getByRole("link",{name:"Years 7–11 Science Catch-up"}).getAttribute("href"),"/science-catch-up/");
+  if(route==="/ks3/") assert.equal(await desktop.getByRole("link",{name:"Science lessons for Years 7–11"}).getAttribute("href"),"/science-catch-up/");
   await desktop.goto(base+"/");
  }
  assert(await desktop.getByRole("heading",{name:"Models and simulations",exact:true}).isVisible());
@@ -514,7 +515,6 @@ try{
  await desktop.keyboard.press("Escape");
  await desktop.waitForFunction(()=>!document.querySelector(".site-nav details").open);
  assert(await menus.nth(0).locator("summary").evaluate(el=>document.activeElement===el),"Escape did not return focus to menu summary");
- assert((await desktop.locator(".home-courses").innerText()).includes("AQA Combined Science"),"Missing AQA on homepage");
  const teacherMenu=desktop.locator(".site-nav .teacher-menu");
  await teacherMenu.locator("summary").click();
  assert(await teacherMenu.getByRole("link",{name:"Focused Writing",exact:true}).isVisible());

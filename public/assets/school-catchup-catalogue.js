@@ -189,10 +189,10 @@ if (yearSelected) {
     if (year === number) target.setAttribute("aria-current", "page");
     yearNav.append(target);
   }
-  document.title = "Year " + year + " Science Catch-up | Narajos";
+  document.title = "Year " + year + " Science | Narajos";
   document.querySelector("h1").textContent = "Year " + year + " Science";
   const headings = element("div", "", "school-section-heading");
-  headings.append(element("h2", "Catch-up topics"));
+  headings.append(element("h2", "Topics"));
   if (Number(year) >= 9) headings.append(link("Open GCSE revision", "/gcse/", "school-secondary"));
   main.append(headings);
   const list = element("ul", "", "school-topic-list");
@@ -206,8 +206,7 @@ if (yearSelected) {
     }
   } else {
     const explanation = element("p");
-    explanation.append(element("strong", "Catch up"), " if you missed the topic or need it explained again. ",
-      element("strong", "Revise and practise"), " if you’ve learnt it and want to test yourself.");
+    explanation.textContent = "Choose a lesson to study a topic, or select Revise for practice questions.";
     main.append(explanation);
     for (const [code, topic, lessonIds] of gcseYears[year]) {
       if (topicYears.includes(year) && code !== selectedCode) continue;
@@ -235,8 +234,7 @@ if (yearSelected) {
   for (const number of years) {
     const item = element("li");
     const card = link("", root + "?year=" + number);
-    card.append(element("strong", "Year " + number), element("span", Number(number) < 9 ? "Catch-up lessons" :
-      "Catch-up lessons and GCSE revision"));
+    card.append(element("strong", "Year " + number));
     item.append(card);
     list.append(item);
   }
@@ -258,7 +256,7 @@ clearDialog.addEventListener("close", () => {
   const cleared = clearCatchupProgress();
   refreshClearButton();
   clearStatus.hidden = false;
-  clearStatus.textContent = cleared ? "Catch-up progress cleared." : "Catch-up progress could not be cleared.";
+  clearStatus.textContent = cleared ? "Saved lesson progress cleared." : "Saved lesson progress could not be cleared.";
   clearStatus.focus();
 });
 window.addEventListener("pageshow", refreshClearButton);

@@ -296,7 +296,7 @@ export function mountJourney(host, model, lesson) {
         }
         stage.append(checkButton(state.open || state.wordHelpAttempt ? "Resume check" : "Check", showCheck));
       }
-      if (state.step > 0 && !inlineCheck) stage.append(button("Catch-up notes", () => showEvidence()));
+      if (state.step > 0 && !inlineCheck) stage.append(button("Lesson notes", () => showEvidence()));
       checkList.append(stage);
     }
     if (state.done) {
@@ -326,7 +326,7 @@ export function mountJourney(host, model, lesson) {
         if (section) section.open = true;
         practice.querySelector("textarea")?.focus();
       }));
-      if (evidence && !inlineCheck) next.append(button("Catch-up notes", () => showEvidence()));
+      if (evidence && !inlineCheck) next.append(button("Lesson notes", () => showEvidence()));
       if (completeCount < steps.length) next.append(button("Try the extra check", () => {
         Object.assign(state, {done: false, step: completeCount});
         write();

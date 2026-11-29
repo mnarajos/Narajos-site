@@ -390,7 +390,7 @@ function renderLesson(lesson, year, index) {
   const canonical = new URL(canonicalLink.href);
   canonical.searchParams.set("topic", lesson.id);
   canonicalLink.href = canonical.href;
-  document.title = lesson.unit + " | KS3 Science Catch-up | Narajos";
+  document.title = lesson.unit + " | KS3 Science | Narajos";
   document.querySelector("h1").textContent = lesson.unit;
   const yearLink = document.querySelector("[data-year-link]");
   yearLink.textContent = "← Year " + year + " topics";
