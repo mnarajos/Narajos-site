@@ -6160,7 +6160,41 @@ function mountStudyFinder(){
 
 /* Reviewed B1 teaching pairs. Existing direct question and Year 9 URLs stay valid. */
 var B1_LEARN={cells:{id:"cell-structures",title:"Cell structures"},mitosis:{id:"mitosis",title:"Mitosis"},osmosis:{id:"osmosis",title:"Osmosis"},active:{id:"active-transport",title:"Active transport"}};
-function b1LearnHref(pair){return '/science-catch-up/lesson/?topic='+pair.id+'&from=gcse';}
+var B2_LEARN={lungs:[{id:"gas-exchange",title:"Gas exchange",label:"Oxygen diffusion and exchange surfaces"}],transpiration:[{id:"plant-transport",title:"Two transport systems in plants",label:"Xylem and phloem pathways and selected rate factors",year:10}],enzymes:[{id:"enzymes",title:"Enzymes and temperature",label:"Active-site shape and denaturation"},{id:"amylase-endpoint",title:"Measuring amylase activity at different pH values",label:"Amylase pH practical and data",year:10}],enzymes2:[{id:"enzymes",title:"Enzymes and temperature",label:"Active-site shape and denaturation"},{id:"amylase-endpoint",title:"Measuring amylase activity at different pH values",label:"Amylase pH practical and data",year:10}]};
+// These sets mix underlying enzyme science and practical/data work. Only
+// explicitly reviewed prompts receive the corresponding question-level link.
+var B2_ENZYME_LEARN={
+ enzymes:{
+  "What is an enzyme?":"enzymes",
+  "Why does each enzyme work on only one type of substrate?":"enzymes",
+  "What happens to an enzyme at a very high temperature?":"enzymes",
+  "Complete the sentences about enzymes.":"enzymes",
+  "Which graph shows how temperature affects the rate of an enzyme-controlled reaction?":"enzymes",
+  "Required practical: a student times how long amylase takes to break down starch at pH 7. Her times are 120 s, 130 s and 360 s. What should she do with the 360 s result?":"amylase-endpoint",
+  "Required practical: the student tests a drop of the mixture with iodine every 30 seconds. How does this limit her results?":"amylase-endpoint",
+  "In the amylase practical, why is a water bath used?":"amylase-endpoint",
+  "In the amylase practical, a sample stays orange when iodine is added. What does this show?":"amylase-endpoint",
+  "Amylase breaks down a starch sample in 60 s at pH 6 and in 300 s at pH 9. Which conclusion is correct?":"amylase-endpoint",
+  "Required practical: why are the amylase and starch put in the water bath separately before they are mixed?":"amylase-endpoint"
+ },
+ enzymes2:{
+  "Explain why an enzyme stops working at a very high temperature.":"enzymes",
+  "Explain how temperature affects the activity of an enzyme.":"enzymes",
+  "A question asks: “Explain why the enzyme stops working at 60 °C.” (2 marks) Which answer would score more marks?":"enzymes",
+  "An exam question asks: ‘Explain why the rate of reaction falls above 40 °C.’ Sort each answer.":"enzymes",
+  "Same idea, new context: a washing powder contains a protease enzyme. Clothes washed at 70 °C come out less clean than at 40 °C. What has happened to the protease at 70 °C?":"enzymes",
+  "A student investigates how pH affects the time amylase takes to break down starch. Sort each variable into the right group.":"amylase-endpoint",
+  "A student investigates how pH affects amylase. Here are four steps from her method. Which step would make her results invalid?":"amylase-endpoint",
+  "Required practical: the student tests a drop every 30 seconds. At every pH from 5 to 7 the starch has gone by the first test. What should she change?":"amylase-endpoint"
+ }
+};
+var B2_REVIEWED_STEMS={
+ lungs:["Which gas diffuses from the alveoli into the blood for use in respiration?","Which three features make the alveoli efficient at gas exchange?","Why are the walls of the alveoli very thin?","Explain how the alveoli are adapted for gas exchange."],
+ transpiration:["In simple words, what is translocation?","Now in exam wording. What is translocation?","What is transpiration?","Complete the sentences about transport in plants.","A plant is moved from still air into moving air. What happens to its rate of transpiration?","Why does transpiration slow down when the air is very humid?"]
+};
+function gcseLearnPairs(t,c){if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];return t==="b2"?(B2_LEARN[c]||[]):[];}
+function gcseLearnHref(pair,c){return '/science-catch-up/lesson/?topic='+pair.id+(pair.year?'&year='+pair.year:'')+'&from=gcse'+(c&&B2_LEARN[c]?'&revise='+c:'');}
+function questionLearnPair(t,c,q){var pairs=gcseLearnPairs(t,c);if(t!=="b2")return pairs[0];if(B2_REVIEWED_STEMS[c])return B2_REVIEWED_STEMS[c].indexOf(q.q)>-1?pairs[0]:undefined;if(!(c==="enzymes"||c==="enzymes2"))return;var id=B2_ENZYME_LEARN[c][q.q];return pairs.find(function(p){return p.id===id;});}
 var learnReturnFocus=null,learnPushed=false,learnClosingPop=false,lastLearn=null,learnObserver=null;
 function closeB1Learn(fromHistory){
  var d=$("#gcse-learn-dialog");if(!d||!d.open)return;
@@ -6175,7 +6209,7 @@ function openB1Learn(pair,trigger,fromHistory){
  $("#fb [data-feedback-animate]")?.removeAttribute("data-feedback-animate");
  learnReturnFocus=trigger;lastLearn={pair:pair,trigger:trigger,cur:L&&L.cur};
  var d=document.createElement("dialog");d.id="gcse-learn-dialog";d.className="gcse-learn-dialog";d.setAttribute("aria-labelledby","gcse-learn-title");
- d.innerHTML='<div class="gcse-learn-head"><h2 id="gcse-learn-title">Learn: '+esc(pair.title)+'</h2><button type="button" class="btn" id="close-gcse-learn">Return to question</button></div><div class="gcse-learn-warning" id="gcse-learn-warning" role="group" aria-label="Leave question" hidden><p>Opening GCSE here will leave the question. Your current response and feedback will not be saved.</p><button type="button" class="btn" id="gcse-learn-stay">Stay in Learn</button><button type="button" class="btn" id="gcse-learn-leave">Leave question and open GCSE</button></div><iframe title="Learn: '+esc(pair.title)+'" src="'+b1LearnHref(pair)+'&amp;returnToQuestion=1"></iframe>';
+ d.innerHTML='<div class="gcse-learn-head"><h2 id="gcse-learn-title">Learn: '+esc(pair.title)+'</h2><button type="button" class="btn" id="close-gcse-learn">Return to question</button></div><div class="gcse-learn-warning" id="gcse-learn-warning" role="group" aria-label="Leave question" hidden><p>Opening GCSE here will leave the question. Your current response and feedback will not be saved.</p><button type="button" class="btn" id="gcse-learn-stay">Stay in Learn</button><button type="button" class="btn" id="gcse-learn-leave">Leave question and open GCSE</button></div><iframe title="Learn: '+esc(pair.title)+'" src="'+esc(gcseLearnHref(pair,L&&L.c&&L.c.id))+'&amp;returnToQuestion=1"></iframe>';
  var frame=$("iframe",d);
  frame.addEventListener("load",function(){
   if(learnObserver){learnObserver.disconnect();learnObserver=null;}
@@ -6225,10 +6259,13 @@ function showTopic(t,focus){
  stages.forEach(function(list,d){if(!list)return;
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+STN[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
-   var pair=t==="b1"&&B1_LEARN[c.id];
-   h+=pair?'<li class="concept ready"><div class="chead"><h3>'+esc(c.title)+'</h3></div>':'<li class="concept ready tapcard"><div class="chead"><h3><a class="cardlink" href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="HT"?'<span class="ht" title="Higher tier content">HT</span>':'')+'</h3><span class="chev" aria-hidden="true">›</span></div>';
+   var pairs=gcseLearnPairs(t,c.id);
+   h+=pairs.length?'<li class="concept ready"><div class="chead"><h3>'+esc(c.title)+'</h3></div>':'<li class="concept ready tapcard"><div class="chead"><h3><a class="cardlink" href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="HT"?'<span class="ht" title="Higher tier content">HT</span>':'')+'</h3><span class="chev" aria-hidden="true">›</span></div>';
    h+='<p class="spec">'+qsFor(c).length+' questions</p>';var lp=linkPaper(t,c.id);if(lp)h+='<p class="rel">'+esc(linkNote(lp))+'</p>';
-   if(pair)h+='<div class="b1-routes"><a class="btn" href="'+b1LearnHref(pair)+'" aria-label="Learn: '+esc(pair.title)+'">Learn</a><a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';
+   if(pairs.length){if(t==="b2"&&(c.id==="enzymes"||c.id==="enzymes2"))h+='<p class="rel">These Learn lessons cover different parts of this mixed question set: enzyme action and temperature, or the amylase pH practical.</p>';
+    if(t==="b2"&&c.id==="lungs")h+='<p class="rel">Learn covers oxygen diffusion and exchange-surface adaptations; Revise also includes airways and carbon dioxide data.</p>';
+    if(t==="b2"&&c.id==="transpiration")h+='<p class="rel">Learn covers transport pathways and selected rate factors; Revise also includes further factors and rate calculations.</p>';
+    h+='<div class="b1-routes">'+pairs.map(function(pair){var label=pair.label||pair.title;return '<a class="btn" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+(t==="b2"?'Learn: '+esc(label):'Learn')+'</a>';}).join("")+'<a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';}
    var nd=c.needs.filter(function(x){return avail(T.byId[x]);}),ul=c.unlocks.filter(function(x){return avail(T.byId[x]);});
    if(nd.length)h+='<p class="rel"><strong>Builds on:</strong> '+esc(names(t,nd).join(", "))+'</p>';
    h+='</li>';
@@ -6357,14 +6394,14 @@ function showQ(){
  var foodLesson=!L.slop&&!L.rvMode&&L.t==="b2"&&L.c.id==="foodtests";
  var foodTeaching=foodLesson&&L.i===0?'<section class="key food-method" aria-labelledby="food-teaching-title"><h2 id="food-teaching-title">Learn the method</h2><table><caption class="sr-only">Food tests and positive results</caption><thead><tr><th scope="col">Food</th><th scope="col">Reagent / method</th><th scope="col">Positive result</th></tr></thead><tbody><tr><th scope="row">Reducing sugar</th><td>Benedict’s; heat in a water bath</td><td>Blue → green, yellow, orange or brick-red</td></tr><tr><th scope="row">Starch</th><td>Iodine</td><td>Orange-brown → blue-black</td></tr><tr><th scope="row">Protein</th><td>Biuret</td><td>Blue → purple</td></tr><tr><th scope="row">Lipid</th><td>Shake with ethanol, then add water; keep away from flames</td><td>Cloudy white emulsion</td></tr></tbody></table><p>Benedict’s detects reducing sugars such as glucose. If the test works, blue means none was detected; non-reducing sugars such as sucrose could still be present.</p><p>Test a known positive and a water negative control in the same way. If the positive control fails, a negative sample is inconclusive.</p></section><h2 class="food-practice-title">Practise the method</h2>':'';
  var foodWorked=foodLesson&&q.q.indexOf("A sample stays blue after a Benedict’s test.")===0?'<section class="food-worked" aria-labelledby="food-worked-title"><h2 id="food-worked-title">Worked example</h2><p>A drink heated with Benedict’s turns green; a glucose control turns orange and a water control stays blue. The controls support the test, so reducing sugar was detected in the drink.</p></section>':'';
- var learnPair=!L.slop&&L.t==="b1"&&L.c&&B1_LEARN[L.c.id];
+ var learnPair=!L.slop&&L.c&&questionLearnPair(L.t,L.c.id,q);
  var h=lessonTop()+foodTeaching+foodWorked+'<form id="qf"'+(foodTeaching?' class="food-start"':'')+' novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.rvMode?'Looking again at question '+(RV.k+1):L.slop?'Question '+(L.n+1):'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(retry?'Have another go ':'')+badge+'</h1>'+resBtn(q)+'</div>'+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.tip?'<p class="tipbox"><strong>How to do it:</strong> '+fmt(q.tip)+'</p>':'')+(q.eqshow?'<p class="eqn">'+q.eqshow.map(function(sd,i){return '<span class="eqside">'+(i?'→ ':'')+sd.map(fmt).join(" + ")+'</span>';}).join(" ")+'</p>':'')+body+'</fieldset>'+
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+teachingForQuestion(q,q0):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Need help?</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Show a hint</button><button type="button" class="dkbtn" id="dk">I don’t know – show me</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="btn" id="question-learn">Learn: '+esc(learnPair.title)+'</button></p>':'');
+  '<div class="actions'+(q.graphs||q.dc?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Need help?</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Show a hint</button><button type="button" class="dkbtn" id="dk">I don’t know – show me</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="btn" id="question-learn">Learn: '+esc(learnPair.label||learnPair.title)+'</button></p>':'');
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  var vocabPolicy={
