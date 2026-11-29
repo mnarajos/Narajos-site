@@ -929,7 +929,7 @@ window.KeystoneHumanData={
           "title": "Brain and spinal cord",
           "summary": "Major brain regions contribute to behaviour, coordination, and physiological regulation.",
           "points": [
-            "The cerebrum supports higher processing and voluntary function; the cerebellum supports movement coordination.",
+            "The central nervous system consists of the brain and spinal cord. The cerebrum supports higher processing and voluntary function; the cerebellum supports movement coordination and balance. The hypothalamus regulates aspects of homeostasis and influences the pituitary; the medulla contains centres important in cardiovascular and respiratory control.",
             "The hypothalamus regulates aspects of homeostasis and influences the pituitary; the medulla contains centres important in cardiovascular and respiratory control.",
             "Meninges protect the CNS; cerebrospinal fluid cushions and circulates within ventricles and surrounding spaces."
           ],
@@ -1072,7 +1072,7 @@ window.KeystoneHumanData={
           "title": "Reproduction and ageing",
           "summary": "Ageing changes endocrine function, fertility and the risk-benefit balance of treatments.",
           "points": [
-            "Menopause follows declining ovarian follicular function; symptoms can include vasomotor changes and urogenital symptoms.",
+            "Menopause follows declining ovarian follicular function. Reduced cyclical ovarian hormone production changes stimulation of the uterine lining, so regular menstrual cycles cease. Symptoms can include vasomotor changes and urogenital symptoms. Altered oestrogen levels can affect thermoregulation, contributing to hot flushes.",
             "Hormone therapy may relieve symptoms but suitability depends on individual benefits, risks, and clinical circumstances.",
             "Benign prostatic enlargement can obstruct the urethra and affect urination; fertility and pregnancy risks change with age."
           ],

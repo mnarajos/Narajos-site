@@ -89,6 +89,8 @@ export async function checkHumanCatchup(browser, base) {
           ? page.getByRole("link", { name: "Explore stem cells and differentiation", exact: true })
           : key === "f170/3.1.2"
           ? page.getByRole("link", { name: "Explore type 1 diabetes and insulin replacement", exact: true })
+          : key === "f170/3.3.1"
+          ? page.getByRole("link", { name: "Practise sperm production and maturation", exact: true })
           : page.getByRole("link", { name: "Build understanding", exact: true });
         const href = await buildLink.getAttribute("href");
         assert(href.endsWith("?from=catchup/" + key), key);

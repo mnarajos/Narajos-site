@@ -1144,7 +1144,7 @@ additions.push(...[
 
 // A small set of independent transfers from the assessment audit.
 additions.push({
- id:"cell-testis-photo-evidence",unit:"f170",area:3,section:"3.3.1",type:"diagram",level:"apply",
+ id:"cell-testis-photo-evidence",unit:"f170",area:3,section:"3.3.1",catchup:"3.3.1",type:"diagram",level:"apply",
  stem:"Which interpretation is best supported by the cell arrangement around the pale space in this field?",
  figure:{src:"/assets/micrographs/hb-testis.webp",width:479,height:590,
   alt:"A pale central space has several layers of cells along its edge. Some profiles project into the space.",

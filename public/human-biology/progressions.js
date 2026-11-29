@@ -365,7 +365,12 @@ var tissueRoutes={
  "2.2.2":{scope:"p-phys-homeostasis-cross",title:"Oxygen delivery to working muscle"},
  "2.2.3":{scope:"focus-ventilation",title:"Calculating pulmonary ventilation"},
  "3.1.1":{scope:"p-endo-insulin-loop",title:"Insulin and blood glucose"},
- "3.1.2":{scope:"focus-glucose-tolerance",title:"Interpreting glucose-tolerance data"}
+ "3.1.2":{scope:"focus-glucose-tolerance",title:"Interpreting glucose-tolerance data"},
+ "3.2.1":{scope:"p-endo-reflex-arc",title:"Sensory and motor reflex pathways"},
+ "3.2.2":{scope:"p-endo-brain",title:"Brain regions and their functions"},
+ "3.3.1":{scope:"cell-testis-photo-evidence",title:"Recognising testicular tissue"},
+ "3.3.2":{scope:"p-endo-repro-hormones",title:"Reproductive hormones and ovulation"},
+ "3.3.3":{scope:"p-endo-menopause",title:"Ovarian ageing and menopause"}
 };
 window.KeystoneHumanProgressions={points:points,tissueRoutes:tissueRoutes,get:function(id){return points.filter(function(p){return p.id===id;})[0]||null;}};
 })();
