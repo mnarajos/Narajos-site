@@ -195,8 +195,11 @@ const support=read("support/index.html");
 requireTrue(home.includes('<a href="/support/">Support this website</a>'),"Footer support link missing");
 requireTrue(support.includes("I am aged 18 or over")&&support.includes("current students"),"Support declaration is incomplete");
 requireTrue(!support.includes('href="https://ko-fi.com/narajos"'),"Ko-fi link must only be enabled after both declarations");
-requireTrue(home.includes("GCSE Combined Science (AQA)"),"Homepage must name AQA after GCSE Combined Science");
-requireTrue((home.match(/class="home-icon"/g)||[]).length===3,"Homepage must give each resource type a distinctive icon");
+for(const [route,label] of [["/ks3/","KS3 Science"],["/gcse/","GCSE Science"],["/alevel/","A-level Biology"],["/human-biology/","Human Biology"]]){
+ requireTrue(home.includes(`href="${route}"`)&&home.includes(label),`Homepage course entrance missing: ${label}`);
+}
+requireTrue(home.includes("AQA Combined Science"),"Homepage must identify the GCSE qualification");
+requireTrue((home.match(/class="home-icon"/g)||[]).length===2,"Homepage tools must have distinctive icons");
 const simulated=read("teaching/simulations/index.html");
 requireTrue((simulated.match(/class="app-card sim-card sim-card--/g)||[]).length===11,"Simulation catalogue should have eleven fully clickable cards");
 requireTrue(existsSync(path.join(root,"assets/site-nav.js")),"Site nav script missing");
