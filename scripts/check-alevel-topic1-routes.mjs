@@ -12,6 +12,8 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base+'/alevel/#topic-a1');
+  const renderedIds = await page.locator('.concept-links a[href^="#catchup-a1-"]').evaluateAll(links => links.filter(a => a.textContent.trim().startsWith('Learn')).map(a => a.getAttribute('href').slice('#catchup-a1-'.length)).sort());
+  assert.deepEqual(renderedIds,[...ids].sort(),'every rendered Learn mapping must be covered');
   for (const id of ids) {
     const learn = '#catchup-a1-'+id, revise = '#lesson-a1-'+id;
     const card = page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
@@ -50,8 +52,7 @@ try {
     await p.goto(base+'/alevel/#topic-a1');
     await p.locator('a[href="#catchup-a1-monopoly"]').first().press('Enter');
     await p.waitForURL('**/#catchup-a1-monopoly');
-    await p.getByRole('heading',{name:/Monomers, polymers/}).waitFor();
-    assert.match(await p.locator('main h1').first().innerText(),/monomers/i);
+    await p.locator('main h1').filter({hasText:/Monomers, polymers/}).waitFor();
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2),`Learn reflows at ${viewport.width}px`);
     await p.getByRole('link',{name:'Revise',exact:true}).first().press('Enter');
     await p.waitForURL('**/#lesson-a1-monopoly');
@@ -91,6 +92,10 @@ try {
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
     assert.match(p.url(),/#catchup-a1-enzfactors2$/);
+    await p.getByRole('link',{name:/Explore the practical/}).first().press('Enter');
+    await p.waitForURL('**/#practical-1');
+    await p.goBack();
+    await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
     await p.locator('#qf').waitFor();
     assert.match(p.url(),/#lesson-a1-enzfactors2$/);
@@ -99,5 +104,73 @@ try {
     assert(await p.locator('#fb').isHidden());
     await p.close();
   }
+  // Controlled time checks the real hint deadline while the question is detached.
+  // Observe the normal assessment recorder to verify support accounting.
+  for (const [returnMethod,elapsed] of [['link',5000],['browser',5000],['link',11000],['browser',11000]]) {
+    const p = await browser.newPage();
+    await p.clock.install();
+    await p.goto(base+'/alevel/#lesson-a1-monopoly');
+    await p.evaluate(() => {
+      window.testOutcomes = [];
+      const original = window.NarajosAssessment.recordLessonAnswer;
+      window.NarajosAssessment.recordLessonAnswer = function(...args) {
+        window.testOutcomes.push(args[2]); return original.apply(this,args);
+      };
+    });
+    await p.getByText('Glucose',{exact:true}).locator('..').locator('input').focus();
+    await p.keyboard.press('Space');
+    await p.getByRole('link',{name:'Learn',exact:true}).click();
+    await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
+    await p.clock.fastForward(elapsed);
+    if (returnMethod === 'link') await p.getByRole('link',{name:'Return to your question',exact:true}).click();
+    else await p.goBack();
+    await p.locator('#qf').waitFor();
+    await p.clock.fastForward(300);
+    await p.locator('#qhelp summary').click();
+    if (elapsed < 10000) {
+      assert(await p.locator('#hint').isDisabled(),`${returnMethod}: Hint stays locked before its deadline`);
+      await p.clock.fastForward(5000);
+    }
+    assert(await p.locator('#hint').isEnabled(),`${returnMethod}: Hint unlocks after elapsed teaching time`);
+    if (returnMethod === 'link') {
+      await p.locator('#hint').click();
+      assert(await p.locator('#hintbox').isVisible(),'the unlocked Hint opens');
+    }
+    assert(await p.getByText('Glucose',{exact:true}).locator('..').locator('input').isChecked());
+    await p.locator('#act').click();
+    assert.deepEqual(await p.evaluate(() => window.testOutcomes),['supported'],`${returnMethod}: teaching counts as support`);
+    await p.close();
+  }
+  // A pending quick-check callback must not touch a detached question.
+  const race = await browser.newPage();
+  const raceErrors = [];
+  race.on('pageerror',e => raceErrors.push(e.message));
+  await race.clock.install();
+  await race.goto(base+'/alevel/#lesson-a1-monopoly');
+  await race.getByText('Glucose',{exact:true}).click();
+  await race.getByRole('link',{name:'Learn',exact:true}).click();
+  await race.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
+  await race.clock.fastForward(300);
+  assert.deepEqual(raceErrors,[],'pending quick check after leaving must not throw');
+  await race.getByRole('link',{name:'Return to your question',exact:true}).click();
+  await race.locator('#qf').waitFor();
+  assert(await race.getByText('Glucose',{exact:true}).locator('..').locator('input').isChecked());
+  assert(await race.locator('#fb').isHidden(),'pending quick check does not mark after leaving');
+  await race.close();
+  const independent = await browser.newPage();
+  await independent.goto(base+'/alevel/#lesson-a1-monopoly');
+  await independent.evaluate(() => {
+    window.testOutcomes=[]; const original=window.NarajosAssessment.recordLessonAnswer;
+    window.NarajosAssessment.recordLessonAnswer=function(...args){window.testOutcomes.push(args[2]);return original.apply(this,args);};
+  });
+  await independent.getByText('Glucose',{exact:true}).locator('..').locator('input').focus();
+  await independent.keyboard.press('Space');
+  await independent.locator('#act').click();
+  assert.deepEqual(await independent.evaluate(() => window.testOutcomes),['independent'],'an answer before teaching stays independent');
+  await independent.getByRole('link',{name:'Learn',exact:true}).click();
+  await independent.getByRole('link',{name:'Return to your question',exact:true}).click();
+  await independent.locator('#fb').getByText(/Starch is made of many glucose molecules/i).waitFor();
+  assert.deepEqual(await independent.evaluate(() => window.testOutcomes),['independent'],'later teaching does not change the earlier result');
+  await independent.close();
   console.log(`Checked ${ids.length} Topic 1 Learn/Revise mappings and desktop/mobile keyboard Back journeys.`);
 } finally { await browser.close(); server.close(); }

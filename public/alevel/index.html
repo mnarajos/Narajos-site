@@ -4719,7 +4719,9 @@ function hintRungs(q){
 /* Hint wait (19 November, teacher): the Hint button is greyed out and fills up for 10 s when a question (or its next part) appears,
    and again for 10 s after each hint. "I don't know – show me" is never delayed. */
 var HINT_WAIT=10;
-function hintWait(){var b=$("#hint");if(!b||!L||!L.cur)return;var me=L.cur,t0=Date.now();clearInterval(me.hwI);
+function hintWait(resume){var b=$("#hint");if(!b||!L||!L.cur)return;var me=L.cur,now=Date.now();
+ if(!resume||!me.hwDeadline)me.hwDeadline=now+HINT_WAIT*1000;
+ var t0=me.hwDeadline-HINT_WAIT*1000;clearInterval(me.hwI);
  b.disabled=true;b.classList.add("wait");b.style.setProperty("--p","0");b.setAttribute("aria-label",b.textContent+": available in "+HINT_WAIT+" seconds");
  me.hwI=setInterval(function(){if(!L||L.cur!==me||!document.body.contains(b)){clearInterval(me.hwI);return;}var f=Math.min(1,(Date.now()-t0)/(HINT_WAIT*1000));b.style.setProperty("--p",f.toFixed(3));
   if(f>=1){clearInterval(me.hwI);b.disabled=false;b.classList.remove("wait");b.removeAttribute("aria-label");}},150);}
@@ -6802,13 +6804,19 @@ function saveTopicOneQuestion(){
 // Used when a student opens the matching teaching page from a question.
 function suspendTopicOneLesson(){
  if(!L||L.slop||L.t!=="a1")return null;
+ // A teaching visit before checking is support for this attempt.
+ if(L.phase==="q"&&L.cur&&$("#qf"))L.cur.teachingViewed=true;
  var nodes=document.createDocumentFragment();while(main.firstChild)nodes.appendChild(main.firstChild);
  return {lesson:L,nodes:nodes};
+}
+function resumeTopicOneHint(){
+ var hint=$("#hint");if(L&&L.phase==="q"&&hint&&!hint.hidden&&hint.disabled&&hint.classList.contains("wait"))hintWait(true);
 }
 function resumeTopicOneLesson(saved){
  if(!saved)return false;L=saved.lesson;main.replaceChildren(saved.nodes);
  document.body.classList.add("inl");document.body.setAttribute("data-tc",L.t);
  window.ALevelVocabulary.setPage({topic:L.t,concept:L.c.id});
+ resumeTopicOneHint();
  main.querySelectorAll("[data-feedback-animate]").forEach(function(el){el.removeAttribute("data-feedback-animate");});
  var heading=$("h1",main);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}window.scrollTo(0,0);
  // Back from teaching may return to the existing guard entry; do not stack another.
@@ -6819,6 +6827,7 @@ function restoreTopicOneQuestion(){
  if(!view||view.q0!==L.queue[L.i])return false;
  delete L.questionViews[L.i];L.cur=view.cur;L.phase=view.phase;L.reteachQ=view.reteachQ;L.reteachHint=view.reteachHint;
  main.replaceChildren(view.nodes);document.body.classList.add("inl");document.body.setAttribute("data-tc",L.t);
+ resumeTopicOneHint();
  main.querySelectorAll("[data-feedback-animate]").forEach(function(el){el.removeAttribute("data-feedback-animate");});
  var heading=$("h1",main);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}window.scrollTo(0,0);
  return true;
@@ -6951,7 +6960,8 @@ function wireQuick(q){
  if(!sel)return;
  f.addEventListener("click",function(e){
   if(!e.detail||!e.target.closest(sel))return;
-  setTimeout(function(){if(L.phase!=="q"||$("#qf")!==f||L.cur.quickMiss||!quickReady(q,f))return;if(quickRight(q,f))check();else L.cur.quickMiss=true;},150);
+  var activity=L,question=L&&L.cur;
+  setTimeout(function(){if(!activity||L!==activity||L.cur!==question||L.phase!=="q"||$("#qf")!==f||L.cur.quickMiss||!quickReady(q,f))return;if(quickRight(q,f))check();else L.cur.quickMiss=true;},150);
  });
 }
 
@@ -7082,7 +7092,7 @@ function check(){
  if(!given){$("#msg").textContent=(q.t==="match"||q.t==="cloze")?"Choose an answer for every gap first.":q.t==="num"?"Type an answer first.":q.t==="multi"?"Select "+q.n+" answers first.":"Choose an answer first.";return;}
  $("#msg").textContent="";$("#hint").hidden=true;var idb=$("#idk");if(idb)idb.hidden=true;$("#qhelp").hidden=true;
  $$("input,select,textarea",f).forEach(function(x){x.disabled=true;});
- var firstTime=!L.first.has(q0), written=q.t==="short", helped=Boolean(L.cur.rung||L.cur.vocabularyHelp);
+ var firstTime=!L.first.has(q0), written=q.t==="short", helped=Boolean(L.cur.rung||L.cur.vocabularyHelp||L.cur.teachingViewed);
  // A unit nudge or a revealed answer alone is insufficient evidence of a corrected mistake.
  if(L.cur.idk)(L.feedbackReveals||(L.feedbackReveals=new Set())).add(q0);
  var corrected=!L.feedbackReveals?.has(q0)&&(L.first.get(q0)==="incorrect"||(q.t==="pairs"&&L.cur.wt>0));
@@ -7581,7 +7591,8 @@ function route(focus){
  if(L&&L.c&&a1LearnAvailable(L.t,L.c)&&viewedRoute==="lesson-a1-"+L.c.id&&nextHash==="catchup-a1-"+L.c.id){
   var snapshot=suspendTopicOneLesson();
   suspendedA1Lesson=snapshot?{lesson:viewedRoute, teaching:nextHash, work:snapshot}:null;
- } else if(suspendedA1Lesson&&nextHash!==suspendedA1Lesson.lesson&&nextHash!==suspendedA1Lesson.teaching){
+ } else if(suspendedA1Lesson&&nextHash!==suspendedA1Lesson.lesson&&nextHash!==suspendedA1Lesson.teaching&&
+   !(/^catchup-a1-enzfactors2?$/.test(suspendedA1Lesson.teaching)&&/^practical-1(?:-(?:simulation|practice))?$/.test(nextHash))){
   suspendedA1Lesson=null;
  }
  if(plantRoute&&previousPlant&&plantHost&&window.PlantTransportPilot){
