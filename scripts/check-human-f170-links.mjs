@@ -77,7 +77,7 @@ try {
       for (const title of ["From light detection to a nerve signal", "How muscle cells produce force together"]) {
         const result = results.find(item => item.title === title);
         assert(result, `${title} remains discoverable`);
-        assert(result.actions.some(([label]) => label === "Catch up"));
+        assert(result.actions.some(([label]) => label === "Learn"));
         assert(!result.actions.some(([label]) => label === "Practise"), `${title} does not imply an exact practice match`);
       }
     } finally { await page.close(); }
@@ -180,7 +180,7 @@ try {
       await page.locator(".k-question-view").waitFor();
       const restarted = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), sessionKey(scope));
       assert.equal(restarted.returnTo, origin(id), "repeating preserves the exact originating step");
-      await page.getByRole("link", { name: "Return to the catch-up lesson", exact: true }).press("Enter");
+      await page.getByRole("link", { name: "Return to lesson", exact: true }).press("Enter");
       await page.locator("#leave-confirm").press("Enter");
       await page.locator(".k-catchup-concept").waitFor();
       assert.match(page.url(), /#catchup\/f170\/1\.1\.3\/1$/);

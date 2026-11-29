@@ -416,7 +416,7 @@ export async function checkHumanCatchup(browser, base) {
     await page.getByRole("button", { name: "Now try one", exact: true }).click();
     const skill = await saved(skillKey);
     assert.equal(skill.returnTo, "catchup/f170/1.1.2");
-    const returnToLesson = page.getByRole("link", { name: "Return to the catch-up lesson" });
+    const returnToLesson = page.getByRole("link", { name: "Return to lesson" });
     await returnToLesson.press("Enter");
     assert(await page.locator("#leave-stay").evaluate(el => el === document.activeElement));
     await page.keyboard.press("Shift+Tab");

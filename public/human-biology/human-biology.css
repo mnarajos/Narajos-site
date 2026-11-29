@@ -346,11 +346,6 @@ main[tabindex="-1"]:focus{outline:none}
  .hb-overview .k-home-units{gap:8px}
 }
 
-.hb-unit-actions{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:.3rem 0 1rem}
-.hb-unit-actions .k-action{min-height:88px;padding:12px;gap:10px}
-.hb-unit-actions .k-action small{font-size:.9rem}
-.hb-unit-actions .k-icon{width:36px;height:36px}
-.hb-unit-actions .k-icon svg{width:20px;height:20px}
 .hb-more-practice{margin:0 0 1rem}
 .hb-more-practice summary{min-height:44px;cursor:pointer;padding:.55rem .45rem;color:var(--brand);font-weight:700}
 .hb-unit-topics{margin-top:1rem}
@@ -387,6 +382,13 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-unit-area-f171 .hb-area-lessons > summary { color: var(--brand); cursor: pointer; font-weight: 650; min-height: 44px; padding: .5rem 1rem; }
 
 .k-question-view [data-k-action="help"][hidden]{display:none}
-.hb-learning-routes { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin: 1rem 0; }
-.hb-learning-routes [aria-current="page"] { font-weight: 700; border-bottom: .18rem solid currentColor; }
-.hb-learning-routes a:focus-visible { outline: 3px solid #994500; outline-offset: 3px; }
+.hb-learning-routes { margin-block: 1rem 1.25rem; }
+.hb-route-start { margin-block: 1rem 1.5rem; }
+.hb-route-start p, .hb-unit-overview .panel p { max-inline-size: 66ch; }
+.hb-route-start p { margin-block: 0 .65rem; }
+.hb-learn-sections .lesson strong {
+  display: block;
+  margin-block-start: .25rem;
+  font: 700 .95rem/1.35 Poppins, system-ui, sans-serif;
+}
+.hb-unit-overview .hb-learn-sections h2 { margin-block: 1rem .5rem; }
