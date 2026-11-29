@@ -109,7 +109,7 @@ function renderParticles(layout) {
   return panel;
 }
 
-function svgCircuit(closed) {
+function svgCircuit(closed, neutralLamp = false) {
   const ns = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(ns, "svg");
   svg.setAttribute("viewBox", "0 0 160 98");
@@ -124,7 +124,7 @@ function svgCircuit(closed) {
   }
   draw("path", { d: "M75 15H24V77H52 M69 77H136V57 M136 35V15H87 M75 1V29 M87 7V23", fill: "none", stroke: "currentColor", "stroke-width": 2 });
   draw("path", { d: closed ? "M52 77H69" : "M52 77L68 63", fill: "none", stroke: "currentColor", "stroke-width": 2 });
-  draw("circle", { cx: 136, cy: 46, r: 11, fill: closed ? "#ffdf82" : "#f7faf8", stroke: "currentColor", "stroke-width": 2 });
+  draw("circle", { cx: 136, cy: 46, r: 11, fill: closed && !neutralLamp ? "#ffdf82" : "#f7faf8", stroke: "currentColor", "stroke-width": 2 });
   draw("path", { d: "M128 38L144 54 M128 54L144 38", fill: "none", stroke: "currentColor", "stroke-width": 2 });
   return svg;
 }
@@ -286,7 +286,7 @@ function renderVisual(visual) {
       const boxes = [["Circuit A", false], ["Circuit B", true]];
       for (const [label, closed] of boxes) {
         const box = element("div", "", "ks3-diagram-box ks3-circuit");
-        box.append(element("strong", label), svgCircuit(closed));
+        box.append(element("strong", label), svgCircuit(closed, Boolean(visual.neutralLamp)));
         panels.append(box);
       }
       if (visual.reference) break;
