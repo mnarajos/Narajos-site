@@ -372,7 +372,7 @@ try{
  const seniorLessonIds=new Set();
  for(const [year,count] of [[10,11],[11,11]]){
   await pilotPage.goto(base+"/science-catch-up/?year="+year);
-  assert(await pilotPage.getByText(/if you missed the topic or need it explained again/).isVisible());
+  assert(await pilotPage.getByText("Choose a lesson to study a topic, or select Revise for practice questions.",{exact:true}).isVisible());
   assert(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).isVisible());
   const topicCards=pilotPage.locator(".school-topic-list > li");
   assert.equal(await topicCards.count(),count);
