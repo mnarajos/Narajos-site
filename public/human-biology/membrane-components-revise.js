@@ -30,7 +30,7 @@
     },
     {
       title: '2. Interpret cholesterol measurements', type: 'written',
-      prompt: 'Two models of the blood-facing membrane of an endothelial cell differ only in cholesterol content. All other model properties and test conditions are the same, including a temperature of 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.',
+      prompt: 'Two models of the blood-facing membrane of an endothelial cell use the same relevant ingredients, with cholesterol content varied. They are tested under the same conditions at 37 °C. The tracer is a small polar molecule. Use both readings to explain one benefit and one possible cost of the higher cholesterol content.',
       table: true,
       hint: 'Describe each change first. What could tracer leakage and lateral lipid mobility each tell you?',
       words: [['tracer', 'A detectable substance used to follow movement.'], ['lateral lipid mobility', 'The ability of lipids to move sideways within the plane of the membrane.']],
