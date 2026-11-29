@@ -50,6 +50,8 @@ jobs:
         run: node scripts/check-alevel-practicals.mjs
       - name: Test RP4 membrane permeability revision
         run: node scripts/check-membrane-pilot.mjs
+      - name: Test A-level course and paper navigation
+        run: node scripts/check-alevel-course-navigation.mjs
       - name: Test GCSE respiration revision
         run: node scripts/check-gcse-respiration-revise.mjs
       - name: Test GCSE electrolysis revision

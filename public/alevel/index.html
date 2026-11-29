@@ -623,6 +623,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/plan-investigation-data.js"></script>
 <script src="/alevel/plan-investigation-progression.js"></script>
 <script src="/alevel/plan-investigation.js"></script>
+<script src="/alevel/course-navigation.js"></script>
 <script src="/alevel/exam-skills.js"></script>
 <script>
 (function(){
@@ -6356,13 +6357,16 @@ function keepRanges(root){if(!root||!document.createTreeWalker)return;var w=docu
 var paperSummaries={p1:"Topics 1–4",p2:"Topics 5–8",p3:"Topics 1–8, data and essay"};
 function showHome(focus){
  L=null;
- var h='<h1>Choose where to start</h1><ul class="course-destinations">'+PAPERS.map(function(p){
-  return '<li><a href="#paper-'+p.id+'"><span class="destination-label">A-level Biology</span><strong>'+esc(p.name)+'</strong><span>'+esc(paperSummaries[p.id])+'</span><span class="destination-arrow" aria-hidden="true">→</span></a></li>';
- }).join("")+'<li><a class="destination-practicals" href="#practicals"><span class="destination-label">A-level Biology</span><span class="destination-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-6 9.5A1.7 1.7 0 0 0 5.5 21h13a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7 16h10"/></svg></span><strong>Required practicals</strong><span>Explore all 12 practicals</span><span class="destination-arrow" aria-hidden="true">→</span></a></li></ul>';
- h+='<p class="course-home-links"><a href="#catchup">Catch up</a><a href="#exam">Exam Skills</a></p>';
- if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
+ var h='<h1>Choose where to start</h1><ul class="course-destinations">'+
+  '<li><a href="#topics"><strong>Topics</strong><span>Learn and revise all eight topics</span><span class="destination-arrow" aria-hidden="true">→</span></a></li>'+
+  '<li><a href="#practicals"><strong>Required practicals</strong><span>Explore all 12 practicals</span><span class="destination-arrow" aria-hidden="true">→</span></a></li></ul>';
  var due=KSReview.progress().due;
- h+='<p class="course-home-links"><a href="#flashcards">Flashcards</a>'+(due?'<a href="#spaced">'+due+' due for review</a>':'')+'</p>';
+ h+='<nav class="course-home-links" aria-label="Study shortcuts"><a href="#exam">Exam Skills</a><a href="#flashcards">Flashcards</a><a href="#quick">Quick questions</a>'+
+  (due?'<a href="#spaced">'+due+' due for review</a>':'')+'</nav>';
+ h+='<section aria-labelledby="browse-papers"><h2 id="browse-papers">Browse by paper</h2><ul class="rows course-papers">'+PAPERS.map(function(p){
+  return rowA("#paper-"+p.id,p.name,paperSummaries[p.id]);
+ }).join("")+'</ul></section>';
+ if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
  render(h,focus);
  mountStudyFinder();
 }
@@ -6374,14 +6378,14 @@ function mountStudyFinder(){
  const byConcept=new Map(skills.filter(e=>e.equivalent).map(e=>[e.equivalent,e]));
  const entries=PAPERS.filter(p=>p.id!=="p3").flatMap(p=>p.topics.filter(t=>DATA[t]).flatMap(t=>{
   const topic=DATA[t];
-  return [{group:p.id,title:topic.title,context:p.name,actions:[["Browse topic","#topic-"+t],["Catch up","#catchup-"+t]]},
+  return [{group:p.id,title:topic.title,context:p.name,actions:[["Browse topic","#topic-"+t],["Learn","#catchup-"+t]]},
    ...topic.concepts.filter(avail).filter(c=>t!=="a8"||c.id!=="transfac").map(c=>{
     const skill=byConcept.get(t+"-"+c.id);
     const questions=isUnlocked(t,c)?[["Practise questions","#lesson-"+t+"-"+c.id]]:[];
     return skill?{...skill,group:p.id,groups:[p.id,"exam"],title:skill.title,context:topic.title+" · Exam Skills",
       keywords:c.title+" "+skill.keywords,actions:[[skill.actions[0][0],"#catchup-"+t+"-"+c.id],...questions,
         ...(c.id==="epigen"?[["Review transcription factors","#catchup-a8-transfac"]]:[])]}:
-      {group:p.id,title:c.title,context:topic.title,concept:true,actions:[["Catch up","#catchup-"+t+"-"+c.id],...questions]};
+      {group:p.id,title:c.title,context:topic.title,concept:true,actions:[["Learn",topicLearnHref(t,c)],...questions]};
    })];
  }));
  entries.push(...skills.filter(skill=>!skill.equivalent));
@@ -6395,7 +6399,8 @@ function rowA(href,title,sub,key){return '<li><a href="'+href+'">'+(key?'<span c
 function showPaper(p,focus){
  L=null;
  var h='<p class="crumb"><a href="#">← Home</a></p><h1>'+esc(p.name)+'</h1><p class="spec">'+esc(p.d)+'</p>';
- h+='<p><a class="btn primary" href="#ptopics-'+p.id+'">Topics</a></p>';
+ h+='<h2>Topics</h2><ul class="topics">'+p.topics.map(topicCard).join("")+
+  (p.id==="p3"?'<li><a class="topic" href="#exam-essaywriting"><span class="code">25 marks</span><span class="tname">Essay skills</span><span class="tprog">Plan and write a synoptic essay</span></a></li>':'')+'</ul>';
  h+='<p class="course-home-links"><a href="#flash-'+p.id+'">Flashcards</a><a href="#prac-'+p.id+'">Practicals</a><a href="#pskills-'+p.id+'">Maths Skills</a><a href="#exam">Exam Skills</a></p>';
  if(p.id==="p3")h+='<ul class="rows">'+
   rowA("/alevel/evidence/","Evaluate unfamiliar data","Practise selecting evidence and qualifying a scientific conclusion.")+'</ul>';
@@ -6413,6 +6418,11 @@ function showPaper(p,focus){
  render(h,focus);
 }
 function paperCrumb(p){return '<p class="crumb"><a href="#paper-'+p.id+'">← '+esc(p.name)+'</a></p>';}
+function showTopics(focus){
+ L=null;
+ var topics=PAPERS.find(function(p){return p.id==="p3";}).topics;
+ render('<p class="crumb"><a href="#">← A-level Biology</a></p><h1>Topics</h1><ul class="topics">'+topics.map(topicCard).join("")+'</ul>',focus);
+}
 function showPTopics(p,focus){L=null;var soon=p.topics.filter(function(t){return !DATA[t];});
  var h=paperCrumb(p)+'<h1>'+esc(p.name)+' topics</h1>';
  if(soon.length)h+='<p class="note">Still to come: '+soon.join(", ")+'.</p>';
@@ -6497,7 +6507,8 @@ function showTopic(t,focus){
  L=null;var T=DATA[t];window._tc=t;
  var AL=availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
- var h='<p class="crumb">'+(pp?(T.code==="Paper 3"?'<a href="#paper-'+pp.id+'">← '+esc(pp.name)+'</a>':'<a href="#ptopics-'+pp.id+'">← '+esc(pp.name)+' topics</a>'):'<a href="#">← Home</a>')+'</p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+n+' concepts</p>';
+ var parent=window.ALevelCourseNavigation.parent()||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
+ var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+n+' concepts</p>';
  if(S.tier==="FH"&&T.note)h+='<p class="note">'+esc(T.note)+'</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
  if(t==="p3e")h+='<p><a class="btn" href="#exam-investigations">Paper 3 investigations</a></p>';
@@ -7732,6 +7743,7 @@ function route(focus){
  stopTimer();cdStop();NAVG.on=false;var dl=$(".lvdlg");if(dl&&dl.parentNode)dl.parentNode.removeChild(dl);
  var h=location.hash.slice(1),m;
  if(h!==viewedRoute){
+  window.ALevelCourseNavigation.remember(h,viewedRoute);
   if(!(pilotRoute&&previousPilot&&pilotRoute.number===previousPilot.number))practicalReturn=viewedRoute;
   viewedRoute=h;
  }
@@ -7768,6 +7780,7 @@ function route(focus){
  if(h==="timed"){FCP=null;S.fcTimed=true;return showTimedMenu();}
  if(h==="flashcards"){FCP=null;return showFlash();}
  if((m=/^flash-(p[123])$/.exec(h))){var fq=PAPERS.filter(function(x){return x.id===m[1];})[0];if(fq)return showFlashP(fq);}
+ if(h==="topics")return showTopics(focus);
  if(h==="practice")return showPractice(focus);
  if(h==="practicals")return showPracticals(focus);
  if(plantRoute)return showPlantTransport(plantRoute,focus);

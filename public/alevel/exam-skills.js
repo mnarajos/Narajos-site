@@ -2026,7 +2026,7 @@
   }
 
   function index(host) {
-    host.append(node("h1", "Exam Skills"));
+    host.append(node("h1", "Exam Skills"), quietLink("Essay skills", "#exam-essaywriting"));
     const saved = read();
     for (const [title, ids] of catalogue) {
       const section = node("section", null, "al-catalogue-group");
@@ -2051,7 +2051,7 @@
     }
     const other = node("p", null, "al-journey-links");
     other.append(quietLink("Evaluate unfamiliar data", "/alevel/evidence/"),
-      quietLink("Maths Skills", "#practice"), quietLink("Paper 3 essay practice", "#topic-p3w"));
+      quietLink("Maths Skills", "#practice"));
     host.append(other);
   }
 
@@ -2182,17 +2182,18 @@
       return Object.hasOwn(families, id);
     },
     route(host, id) {
+      const parent = window.ALevelCourseNavigation.parent();
       host.classList.add("al-exam");
       if (Object.hasOwn(paperRoutes, id)) {
         const paper = paperRoutes[id];
         const family = window.ALevelPaperPractice[id];
         host.classList.add("al-paper-practice");
-        host.append(breadcrumb(...paper.back), node("h1", family.title));
+        host.append(breadcrumb(...(parent || paper.back)), node("h1", family.title));
         journey(host, family, { paper });
         return;
       }
       if (!id || (!Object.hasOwn(families, id) && id !== "drawings" && id !== "plan-investigation")) {
-        host.append(breadcrumb("A-level Biology", "#"));
+        host.append(breadcrumb(...(parent || ["A-level Biology", "#"])));
         index(host);
         return;
       }
