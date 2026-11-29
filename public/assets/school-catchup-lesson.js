@@ -11,6 +11,8 @@ const id = params.get("topic");
 // These reviewed connections reuse existing teaching. Keep the original
 // year-based URLs and progress keys; GCSE context changes navigation only.
 const gcsePairs = {
+  "selection-and-variation": {topic: "b6", revisions: [["evolution", "Evolution by natural selection"], ["breeding", "Selective breeding"], ["traps", "Exam traps: Inheritance, variation, and evolution"], ["resist", "Resistant bacteria"]]},
+  "inheritance-cross": {topic: "b6", revisions: [["alleles", "Genes, alleles, and genetic crosses"], ["disorders", "Inherited disorders and sex determination"], ["traps", "Exam traps: Inheritance, variation, and evolution"]]},
   "ionic-conduction": {topic: "c2", revisions: [["ionic2", "Ionic bonding (part 2)"], ["ioniccmp", "Properties of ionic compounds"], ["traps", "Exam traps: Bonding, structure, and the properties of matter"]]},
   "molecular-melting": {topic: "c2", revisions: [["covalent", "Covalent bonding and small molecules (part 1)"], ["traps", "Exam traps: Bonding, structure, and the properties of matter"]]},
   "parallel-circuits": {topic: "p2", revisions: [["series", "Series and parallel circuits"], ["current", "Circuits, charge, and current"], ["traps", "Exam traps: Electricity"]]},
@@ -35,9 +37,9 @@ const gcsePairs = {
   "energy-stores": {topic: "p1", scope: "This lesson introduces energy stores, transfers and dissipation. The revision sets also cover wider systems, conservation, insulation and lubrication.", revisions: [["stores", "Energy stores and systems"], ["conserve", "Conservation and dissipation of energy"]]},
   "energy-transfer": {topic: "p1", scope: "This lesson introduces power and efficiency using energy transfers. The revision set also includes efficiency calculated using power.", revisions: [["power", "Power"], ["efficiency", "Efficiency"]]},
   "vaccine-memory": {topic: "b3", scope: "This lesson introduces specific antibodies, vaccination and why antibiotics do not treat viruses. The revision sets also cover memory-cell detail, population immunity and other infection topics.", revisions: [["vaccination", "Vaccination"], ["traps", "Exam traps: Infection and response"]]},
-  "prevention-and-medicines": {topic: "b3", scope: "This lesson introduces transmission, symptoms, antibiotic resistance and medicine testing. The revision sets also cover other diseases and aspects of drug development, including placebo and double-blind trials.", revisions: [["viral", "Viral diseases"], ["bacterial", "Bacterial diseases"], ["fungprot", "Fungal and protist diseases"], ["pathogens", "Pathogens and how they spread"], ["drugs", "Antibiotics and painkillers"], ["devel", "Discovering and developing drugs"], ["traps", "Exam traps: Infection and response"]]}
+  "prevention-and-medicines": {topic: "b3", scope: "This lesson introduces transmission, symptoms, antibiotic resistance and medicine testing. The revision sets also cover other diseases and aspects of drug development, including placebo and double-blind trials.", revisions: [["viral", "Viral diseases"], ["bacterial", "Bacterial diseases"], ["fungprot", "Fungal and protist diseases"], ["pathogens", "Pathogens and how they spread"], ["drugs", "Antibiotics and painkillers"], ["devel", "Discovering and developing drugs"], ["traps", "Exam traps: Infection and response"], ["resist", "Resistant bacteria", "b6"]]}
 };
-const gcseTopicTitles = {c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
+const gcseTopicTitles = {b6: "Inheritance, variation, and evolution", c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
 if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
@@ -52,10 +54,11 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   breadcrumb.textContent = id === "salt-electrolysis" ? "← GCSE Chemistry · C4" : "← Year " + back + " topics";
   document.querySelector("[data-lesson-breadcrumb]").textContent = lesson.title;
   const pair = Object.hasOwn(gcsePairs, id) ? gcsePairs[id] : null;
-  const contextTopic = pair?.topic || (["respiration-exercise", "photosynthesis-limits"].includes(id) ? "b4" : null);
+  // A shared lesson can lead back to a revision set in another GCSE topic.
+  const matchingRevision = pair?.revisions.find(([key]) => key === params.get("revise"));
+  const contextTopic = matchingRevision?.[2] || pair?.topic || (["respiration-exercise", "photosynthesis-limits"].includes(id) ? "b4" : null);
   const gcseContext = contextTopic && params.get("from") === "gcse";
   const questionReturn = gcseContext && params.get("returnToQuestion") === "1" && window.parent !== window;
-  const matchingRevision = pair?.revisions.find(([key]) => key === params.get("revise"));
   const completionRevisions = matchingRevision ? [matchingRevision] : pair?.revisions;
   if (gcseContext) {
     const trail = document.querySelector(".resource-breadcrumb");
@@ -90,15 +93,15 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   heading.before(code);
   if (pair) {
     const routes = document.createElement("nav");
-    routes.setAttribute("aria-label", gcseTopicTitles[pair.topic] + " learning routes");
+    routes.setAttribute("aria-label", gcseTopicTitles[contextTopic] + " learning routes");
     routes.className = "school-b1-routes";
     const current = document.createElement("span");
     current.textContent = "Learn: " + lesson.title;
     current.setAttribute("aria-current", "page");
     routes.append(current);
-    if (!questionReturn) for (const [key, name] of pair.revisions) {
+    if (!questionReturn) for (const [key, name, topic = pair.topic] of pair.revisions) {
       const revise = document.createElement("a");
-      revise.href = "/gcse/#lesson-" + pair.topic + "-" + key;
+      revise.href = "/gcse/#lesson-" + topic + "-" + key;
       revise.textContent = "Revise: " + name;
       routes.append(revise);
     }
@@ -229,7 +232,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   }
   let completion = pair ? (questionReturn
     ? [{label: "Return to question", action: () => window.parent.postMessage({type: "gcse-return-to-question"}, location.origin)}]
-    : completionRevisions.map(([key, name]) => ({label: "Revise: " + name, href: "/gcse/#lesson-" + pair.topic + "-" + key}))) : null;
+    : completionRevisions.map(([key, name, topic = pair.topic]) => ({label: "Revise: " + name, href: "/gcse/#lesson-" + topic + "-" + key}))) : null;
   if (id === "respiration-exercise" && params.get("route") === "learn") {
     const revise = new URL(location.href);
     revise.searchParams.set("route", "revise");
