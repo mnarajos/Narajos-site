@@ -169,12 +169,14 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     prerequisite.append(summary, link);
     model.append(prerequisite);
   }
+  let targetedExplanation;
   if (lesson.higher) {
     const extension = document.createElement("details");
     // A targeted question opens the relevant existing Higher Tier note while
     // keeping the lesson heading and orientation at the top of the page.
     const lightDistance = id === "photosynthesis-limits" && params.get("focus") === "light-distance";
     const b5Higher = pair?.topic === "b5" && params.get("focus") === "higher";
+    if (b5Higher) targetedExplanation = extension;
     if (b5Higher || lightDistance || (id === "respiration-exercise" && params.get("focus") === "oxygen-debt")) extension.open = true;
     const summary = document.createElement("summary");
     const detail = document.createElement("p");
@@ -222,4 +224,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     completion = [{label: "Revise: Respiration and exercise", href: revise.pathname + revise.search}];
   }
   mountJourney(model, model, {...lesson, id, completion});
+  // Position the requested explanation inside the lesson while the outer
+  // dialog keeps keyboard focus on Return to question.
+  if (targetedExplanation) targetedExplanation.scrollIntoView({block: "start"});
 }

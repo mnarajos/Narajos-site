@@ -107,6 +107,14 @@ try {
   assert(feedback.trim());
   await learn.press('Enter');
   await frame.getByText(/The pancreas releases glucagon\. Liver cells/).waitFor({state:'visible'});
+  const higherSummary = frame.getByText('Higher Tier', {exact: true});
+  async function assertHigherInView() {
+    assert(await higherSummary.evaluate(el => {
+      const {top, bottom} = el.getBoundingClientRect();
+      return el.parentElement.open && bottom > 0 && top < innerHeight;
+    }), 'The open Higher explanation is in the lesson viewport');
+  }
+  await assertHigherInView();
   await close.press('Enter');
   await dialog.waitFor({state:'detached'});
   assert.equal(await page.locator('#qf legend').innerText(), higherPrompt);
@@ -114,6 +122,12 @@ try {
   assert(await selected.isChecked());
   assert.equal(await page.locator('#fb').innerText(), feedback);
   await page.goto(base + '/gcse/#lesson-b5-fertility');
+  await reach(1);
+  await learn.press('Enter');
+  await frame.getByText(/In fertility treatment, FSH and LH can be used/).waitFor();
+  await assertHigherInView();
+  await close.press('Enter');
+  await dialog.waitFor({state: 'detached'});
   await reach(2);
   assert.match(await page.locator('#qf legend').innerText(), /Put the stages of IVF in order/);
   assert.equal(await learn.count(), 0);
