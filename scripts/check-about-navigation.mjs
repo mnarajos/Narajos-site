@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 
 // Exercise the shared menu with keyboard, pointer and touch at constrained viewports.
 export async function checkAboutNavigation(browser, base) {
- const simRoutes=["/teaching/simulations/","/teaching/simulations/#gcse-and-alevel","/teaching/simulations/#alevel","/alevel/glucose-calibration/","/teaching/enzyme-investigations/"];
  for(const [width,height,touch] of [[320,568,true],[390,844,true],[640,360,true],[1024,600,false],[1280,800,false]]) {
   const page=await browser.newPage({viewport:{width,height},hasTouch:touch,isMobile:touch});
   await page.goto(base+"/");
@@ -16,15 +15,18 @@ export async function checkAboutNavigation(browser, base) {
   if(touch) await summary.tap(); else await summary.click();
   await page.waitForFunction(()=>document.querySelector(".site-nav details[open] .site-dropdown")?.style.getPropertyValue("--dropdown-available"));
   const groups=learning.getByRole("group");
-  assert.deepEqual(await groups.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-labelledby"))),["nav-years","nav-qualifications","nav-simulations"]);
-  const simulations=learning.getByRole("group",{name:"Biology simulations"});
-  assert.deepEqual(await simulations.getByRole("link").evaluateAll(links=>links.map(a=>a.getAttribute("href"))),simRoutes);
-  assert.deepEqual(await simulations.getByRole("link").allTextContents(),["All simulations","GCSE & A-level","A-level Biology","Glucose calibration (RP11)","Guided enzyme investigations"]);
+  assert.deepEqual(await groups.evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-labelledby"))),["nav-courses","nav-years"]);
+  const courses=learning.getByRole("group",{name:"Courses"});
+  assert.deepEqual(await courses.getByRole("link").allTextContents(),["KS3 Science","GCSE Science","A-level Biology","Human Biology"]);
+  assert.deepEqual(await courses.getByRole("link").evaluateAll(links=>links.map(a=>a.getAttribute("href"))),["/ks3/","/gcse/","/alevel/","/human-biology/"]);
+  const models=learning.getByRole("link",{name:"Models and simulations",exact:true});
+  assert.equal(await models.getAttribute("href"),"/teaching/simulations/");
+  const years=learning.getByRole("group",{name:"Browse by year"});
+  assert.deepEqual(await years.getByRole("link").allTextContents(),["Year 7","Year 8","Year 9","Year 10","Year 11"]);
+  const last=years.getByRole("link",{name:"Year 11",exact:true});
   const box=await dropdown.boundingBox();
   assert(box.x>=0 && box.x+box.width<=width+1 && box.y>=0 && box.y+box.height<=height+1,`Menu must fit ${width}x${height}: ${JSON.stringify(box)}`);
-  assert(await dropdown.evaluate(el=>el.scrollHeight>el.clientHeight),"Long menu should scroll in the available space");
-  await simulations.getByRole("link",{name:"Guided enzyme investigations"}).focus();
-  assert(await dropdown.evaluate(el=>el.scrollTop>0),"Keyboard focus must scroll to the final link");
+  await last.focus();
   await page.waitForFunction(()=>{
    const dropdown=document.querySelector(".site-nav details[open] .site-dropdown");
    const focused=document.activeElement.getBoundingClientRect(), bounds=dropdown.getBoundingClientRect();
@@ -34,21 +36,32 @@ export async function checkAboutNavigation(browser, base) {
   assert(!(await learning.evaluate(el=>el.open)) && await summary.evaluate(el=>el===document.activeElement),"Escape must close the menu and restore focus");
   if(!touch){
    await summary.press("Enter");
-   for(let i=0;i<13;i++) await page.keyboard.press("Tab");
-   assert(await simulations.getByRole("link",{name:"Guided enzyme investigations"}).evaluate(el=>el===document.activeElement),"Tab should reach every link in order");
+   for(let i=0;i<10;i++) await page.keyboard.press("Tab");
+   assert(await last.evaluate(el=>el===document.activeElement),"Tab should reach every link in order");
    await page.keyboard.press("Escape");
   }
   if(width===390){
    await summary.tap();
-   await dropdown.evaluate(el=>{el.scrollTop=el.scrollHeight;});
    await page.screenshot({path:"/tmp/narajos-about-menu-mobile.png"});
-   await simulations.getByRole("link",{name:"GCSE & A-level"}).tap();
-   await page.waitForURL(base+simRoutes[1]);
+   await models.tap();
+   await page.waitForURL(base+"/teaching/simulations/");
    assert.equal(await page.locator(".site-nav [aria-current=page]").getAttribute("href"),"/teaching/simulations/");
   }
   await page.close();
  }
  const page=await browser.newPage({viewport:{width:1280,height:800}});
+ // Course highlighting follows the course entrance, including shared GCSE lessons
+ // that were originally filed under Year 9.
+ await page.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
+ assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"KS3 Science");
+ await page.goto(base+"/gcse/#topic-b1");
+ const learn=page.getByRole("link",{name:"Learn: Cell structures",exact:true});
+ assert.equal(await learn.getAttribute("href"),"/science-catch-up/lesson/?topic=cell-structures&from=gcse");
+ await learn.click();
+ await page.waitForURL(base+"/science-catch-up/lesson/?topic=cell-structures&from=gcse");
+ assert.equal(await page.locator('.site-nav [aria-current="location"]').textContent(),"GCSE Science");
+ await page.goto(base+"/science-catch-up/?year=9");
+ assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(),"Year 9");
  await page.goto(base+"/about/");
  assert.deepEqual(await page.locator("main h2").allTextContents(),["Educational philosophy","About me","Influences","Feedback and suggestions"]);
  assert.equal(await page.getByRole("link",{name:"Feedback is not a gift"}).getAttribute("href"),"https://my.chartered.college/impact_article/feedback-is-not-a-gift/");
@@ -64,7 +77,7 @@ export async function checkAboutNavigation(browser, base) {
   assert.equal(await footer.getByRole("link",{name:"Feedback & Suggestions",exact:true}).getAttribute("href"),"/about/#feedback",path);
  }
  await page.goto(base+"/teaching/simulations/");
- assert.equal(await page.locator(".site-nav [aria-current=page]").textContent(),"All simulations");
+ assert.equal(await page.locator(".site-nav [aria-current=page]").textContent(),"Models and simulations");
  assert(await page.locator(".site-nav details").first().evaluate(el=>el.classList.contains("site-section-current")));
  await page.close();
 }
