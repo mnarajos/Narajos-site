@@ -332,6 +332,8 @@ main.pgin{animation:pgin .18s ease-out}@keyframes pgin{from{opacity:0;transform:
 @media (forced-colors:active){.bar>span{background:Highlight}.seg input:checked+span{forced-color-adjust:none;background:Highlight;color:HighlightText}}
 
 #tierfs{display:none}main #tierfs{display:block;border:0;padding:0;margin:.3rem 0 1rem}
+body:has(#membrane-pilot) .vocabulary-toolbar,
+body:has(#membrane-pilot) .vocabulary-lookup-again{display:none}
 main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 .hb-hero h1{font-size:1.8rem;margin:.5rem 0 .1rem;letter-spacing:-.3px}.hb-hero p{margin:0 0 .9rem;color:var(--muted)}
 .aqarule{background:var(--warn-soft);border-radius:12px;padding:.6rem .8rem;margin:.6rem 0}.aqarule p{margin:.2rem 0}.aqarule summary{cursor:pointer;font-weight:600;color:var(--acc)}
@@ -4837,7 +4839,7 @@ function showPractical(number,focus,pilot){
    '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div></details>'+
    '<div class="rp-footer"><a class="btn" href="#catchup-'+t+'-'+id+'">Review key ideas</a><a class="btn" href="#lesson-'+t+'-'+id+'">Open lesson questions</a></div>':
    practicalResources(number)+
-   (number===4?'<p><a class="btn" href="#practical-4?route=revise">Revise membrane permeability</a></p>':'')+
+   (number===4?membraneRoutes("learn"):'')+
    practicalPracticeLink(number)+
    '<section class="rp-work" aria-labelledby="rp-work-title"><h2 id="rp-work-title">Practical activity</h2>'+
    '<p>'+(inline?'Explore the investigation, or apply the ideas to a new context.':'Use the method, worked support and evidence questions to develop and apply your understanding.')+'</p>'+
@@ -7454,10 +7456,26 @@ function osmosisPilotRoute(hash){
  if(["learn","revise","challenge"].indexOf(route)<0)route="learn";
  return {number:theory?0:Number(match[1]),route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"};
 }
+function membraneRoutes(current){
+ return '<nav class="osm-routes" aria-label="Learning routes">'+
+  '<a href="#practical-4"'+(current==="learn"?' aria-current="page"':'')+'>Learn</a>'+
+  '<a href="#practical-4?route=revise"'+(current==="revise"?' aria-current="page"':'')+'>Revise</a>'+
+  '<a href="#practical-4?route=challenge"'+(current==="challenge"?' aria-current="page"':'')+'>Challenge</a></nav>';
+}
+function mountMembranePilot(host,options){
+ if(options.route==="challenge"){
+  host.innerHTML='<section class="osmosis-pilot" aria-labelledby="membrane-page-heading"><div class="osm-heading"><p>Apply the beetroot practical in a new context.</p><a href="#topic-a2">Back to topic</a></div>'+membraneRoutes("challenge")+'<section class="osm-task" aria-labelledby="osm-task-heading"><h2 id="osm-task-heading" tabindex="-1">Site in development</h2><p>The RP4 Challenge route is not available yet. You can use the existing practical and independent practice while it is developed.</p><p><a href="#practical-4">Open the practical</a> · <a href="#practical-4-practice">Independent Practice</a></p><p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><p><a href="/support/">Support the development of these resources</a></p></section></section>';
+  return null;
+ }
+ var leave=window.MembranePilot.mount(host,options);
+ var nav=host.querySelector('.osm-routes');
+ if(nav)nav.outerHTML=membraneRoutes(options.route==="revise"?"revise":null);
+ return leave;
+}
 function showMembranePilot(options,focus){
  L=null; window._tc="a2";
  render('<p class="crumb"><a href="#practical-4">← Required practical 4</a></p><p class="spec">A-level Biology · Required practical 4 · Cells</p><h1 id="membrane-page-heading">Membrane permeability</h1><div id="membrane-pilot"></div>',focus);
- leaveOsmosisPilot=window.MembranePilot.mount($("#membrane-pilot"),options);
+ leaveOsmosisPilot=mountMembranePilot($("#membrane-pilot"),options);
 }
 function plantTransportRoute(hash){
  if(!/^plant-transport(?:\?|$)/.test(hash))return null;
@@ -7487,9 +7505,9 @@ function route(focus){
  var previousAlias=/^practical-([237])-(?:simulation|practice)$/.exec(viewedRoute);
  var previousPilotNumber=previousPilot?previousPilot.number:previousAlias?Number(previousAlias[1]):null;
  var pilotHost=pilotRoute&&$(pilotRoute.number===0?"#osmosis-theory-pilot":pilotRoute.number===4?"#membrane-pilot":pilotRoute.number===3?"#osmosis-pilot":pilotRoute.number===2?"#mitosis-pilot":"#chromatography-pilot");
- var pilotModule=pilotRoute&&(pilotRoute.number===0?window.OsmosisTheoryPilot:pilotRoute.number===4?window.MembranePilot:pilotRoute.number===3?window.OsmosisPilot:pilotRoute.number===2?window.MitosisPilot:window.ChromatographyPilot);
+ var pilotModule=pilotRoute&&(pilotRoute.number===0?window.OsmosisTheoryPilot:pilotRoute.number===4?{mount:mountMembranePilot}:pilotRoute.number===3?window.OsmosisPilot:pilotRoute.number===2?window.MitosisPilot:window.ChromatographyPilot);
  // Preserve the full practical while changing pilot tasks or using the practice link.
- if(pilotRoute&&pilotRoute.number===previousPilotNumber&&pilotHost&&pilotModule){
+ if(pilotRoute&&!(pilotRoute.number===4&&pilotRoute.route==="learn"&&pilotRoute.task!=="learn-reteach")&&pilotRoute.number===previousPilotNumber&&pilotHost&&pilotModule){
   if(nextHash===viewedRoute)return;
   viewedRoute=nextHash;
   if(typeof leaveOsmosisPilot==="function")leaveOsmosisPilot();
@@ -7557,7 +7575,7 @@ function route(focus){
  if(h==="practice")return showPractice(focus);
  if(h==="practicals")return showPracticals(focus);
  if(plantRoute)return showPlantTransport(plantRoute,focus);
- if(pilotRoute)return pilotRoute.number===4?showMembranePilot(pilotRoute,focus):pilotRoute.number===0?showOsmosisTheory(focus,pilotRoute):showPractical(pilotRoute.number,focus,pilotRoute);
+ if(pilotRoute)return pilotRoute.number===4?(pilotRoute.route==="learn"&&pilotRoute.task!=="learn-reteach"?showPractical(4,focus):showMembranePilot(pilotRoute,focus)):pilotRoute.number===0?showOsmosisTheory(focus,pilotRoute):showPractical(pilotRoute.number,focus,pilotRoute);
  if((m=/^practical-(1[0-2]|[1-9])(?:-(simulation|practice))?$/.exec(h)))return showPractical(Number(m[1]),focus,m[2]);
  if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)return showPaper(pp,focus);}
  if((m=/^(ptopics|prac|pskills)-(p[123])$/.exec(h))){var px=PAPERS.filter(function(x){return x.id===m[2];})[0];if(px)return (m[1]==="ptopics"?showPTopics:m[1]==="prac"?showPPrac:showPSkills)(px,focus);}

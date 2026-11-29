@@ -83,6 +83,59 @@ try {
     assert.deepEqual(errors, []);
   } finally { await page.close(); }
 
+  // Routes preserve the existing practical, and an unfinished Challenge has an
+  // honest development state even when reached by a direct link.
+  const routes = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await routes.goto(app + "#practical-4?route=revise");
+    const nav = routes.locator(".osm-routes");
+    assert.deepEqual(await nav.getByRole("link").allTextContents(), ["Learn", "Revise", "Challenge"]);
+    assert.equal((await nav.locator('[aria-current="page"]').innerText()).trim(), "Revise");
+    await nav.getByRole("link", { name: "Learn", exact: true }).press("Enter");
+    await routes.locator("#rp-activity").waitFor();
+    assert.match(new URL(routes.url()).hash, /^#practical-4(?:\?route=learn)?$/);
+    assert(await routes.getByRole("button", { name: "Word help", exact: true }).isVisible(), "existing practical retains its glossary");
+    await routes.goto(app + "#practical-4?route=challenge");
+    await routes.getByRole("heading", { name: "Site in development" }).waitFor();
+    assert.match(await routes.locator("main").innerText(), /challenge/i);
+    assert.match(await routes.locator("main").innerText(), /adult/i);
+    assert(await routes.locator('a[href="/support/"]').isVisible());
+    assert.equal(await routes.locator("#membrane-pilot form").count(), 0, "direct Challenge must not silently show Learn");
+    assert.equal((await routes.locator('.osm-routes [aria-current="page"]').innerText()).trim(), "Challenge");
+    await routes.goto(app + "#practical-4?route=learn");
+    await routes.locator("#rp-activity").waitFor();
+    assert.equal(await routes.locator("#membrane-pilot .osm-task").count(), 0, "Learn opens the existing practical");
+  } finally { await routes.close(); }
+
+  // Hint exposes a relevant safe definition by keyboard; answer-bearing
+  // definitions stay protected and the legacy toolbar remains off the pilot.
+  const words = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    const pilot = words.locator("#membrane-pilot");
+    for (const [task, key, protectedTerm] of [
+      ["revise-barriers", "pigment", "tonoplast"],
+      ["revise-method", "cuvette", null],
+      ["revise-evidence", "colorimeter", "absorbance"],
+      ["revise-transfer", "pigment", "colorimeter-blank"]
+    ]) {
+      await words.goto(`${app}#practical-4?route=revise&task=${task}`);
+      await pilot.locator(".osm-task h2").waitFor();
+      assert.equal(await words.getByRole("button", { name: "Word help", exact: true }).isVisible(), false);
+      assert.equal(await pilot.locator(".osm-hints [data-vocabulary-term]").count(), 0);
+      if (protectedTerm) assert.equal(await pilot.locator(`[data-vocabulary-term="${protectedTerm}"]`).count(), 0, `${task} must not expose an answer-bearing definition`);
+      await pilot.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+      const term = pilot.locator(`.osm-hints button.context-vocabulary-term[data-vocabulary-term="${key}"]`);
+      await term.press("Enter");
+      const panel = words.locator("dialog.vocabulary-panel[open]");
+      await panel.locator(".vocabulary-meaning").waitFor();
+      assert.equal(await panel.getByRole("button", { name: "Look up another word" }).isVisible(), false);
+      if (task === "revise-barriers") assert.doesNotMatch(await panel.innerText(), /tonoplast|cell-surface membrane/i);
+      if (task === "revise-evidence") assert.doesNotMatch(await panel.innerText(), /which membrane|tonoplast/i);
+      await words.keyboard.press("Escape");
+      assert(await term.evaluate(el => el === document.activeElement), "closing a definition returns focus to its trigger");
+    }
+  } finally { await words.close(); }
+
   for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844], ["narrow", 320, 760]]) {
     const capture = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
     try {
