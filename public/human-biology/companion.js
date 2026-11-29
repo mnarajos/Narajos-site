@@ -387,7 +387,8 @@ function topicPracticeScope(unit,id){
 }
 function buildLink(unit,id,origin){
  var scope=practiceScope(unit,id);
- return scope?'<a data-hb-build href="#challenge/'+esc(unit)+'/'+esc(scope)+'?from='+esc(origin)+'">Build understanding</a>':"";
+ var label=unit==="f170"&&id==="3.1.2"?"Explore type 1 diabetes and insulin replacement":"Build understanding";
+ return scope?'<a data-hb-build href="#challenge/'+esc(unit)+'/'+esc(scope)+'?from='+esc(origin)+'">'+esc(label)+'</a>':"";
 }
 function questionReturn(origin){
  var engine=window.KeystoneHumanChallenge;
@@ -763,7 +764,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
    '<div class="k-eyebrow">'+unitKind(unit)+'</div><h1>'+esc(topic)+'</h1>'+routes+
    teaching.render(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(unit==="f170"||unit==="f171"?"":recap)+related})+'</div>');
   teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
-  if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum"))){
+  if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum")||(id==="3.1.2"&&explanationTarget==="diabetes"))){
    var target=document.querySelector('[data-hb-explanation="'+explanationTarget+'"]');
    if(target)target.focus();
   }
@@ -802,6 +803,9 @@ function linkFor(q){
 function reteachFor(q,answer){
  var route=linkFor(q);
  // The focused sequences use the explanation that teaches the question's idea.
+ if(q.point==="p-endo-insulin-loop"||q.family==="endo-insulin-loop")return {route:"catchup/f170/3.1.1",href:"catchup/f170/3.1.1?review="+(q.stage==="foundation"?1:q.stage==="diagnostic"?3:4),label:"Reteach"};
+ if(q.point==="p-endo-type1"||q.family==="endo-type1")return {route:"catchup/f170/3.1.2",href:"catchup/f170/3.1.2?explain=diabetes",label:"Reteach"};
+ if(["learn-glucose-guided","learn-glucose-followup","learn-glucose-apply"].includes(q.id))return {route:"catchup/f170/3.1.2",href:"catchup/f170/3.1.2?review=3",label:"Reteach"};
  if(q.id==="p-phys-tissue-order-diagnostic")return {route:"catchup/f170/2.2.1",href:"catchup/f170/2.2.1",label:"Reteach"};
  if(q.family==="phys-ventilation")return {route:"catchup/f170/2.2.3",href:"catchup/f170/2.2.3?review=2",label:"Reteach"};
  if(q.point==="p-phys-homeostasis-cross"||q.family==="phys-homeostasis-cross")return {route:"catchup/f170/2.2.2",href:"catchup/f170/2.2.2?review="+(q.stage==="foundation"?2:3),label:"Reteach"};
@@ -912,7 +916,7 @@ function resumeActivities(){
 }
 window.KeystoneHumanCatchup={route:function(hash,render){
  if(hash==="catchup")return showHome(render);
- var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation|septum))?$/.exec(hash);
+ var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation|septum|diabetes))?$/.exec(hash);
  if(!m)return showHome(render);
  if(!m[2])return showUnit(m[1],render);
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;
