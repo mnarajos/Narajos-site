@@ -62,7 +62,10 @@ export async function checkPilotTransfer(browser, base) {
     await theory.getByRole("textbox").fill(theoryExplanation);
     await theory.getByRole("button", { name: "Review answer" }).press("Enter");
     assert.match(await theory.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
-    await theory.getByText("Revisit water potential and osmosis", { exact: true }).press("Enter");
+    await theory.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await theory.getByRole("heading", { name: "Predict net movement" }).waitFor();
+    await theory.getByRole("link", { name: "Return to question", exact: true }).press("Enter");
+    await theory.getByRole("heading", { name: "Explain a mass gain" }).waitFor();
     assert.equal(await theory.getByRole("textbox").inputValue(), theoryExplanation, "targeted teaching should preserve a written revision response");
     await go("theory-a2-osmosis?route=challenge&task=challenge-total");
     await theory.getByRole("heading", { name: "Combine water-potential components" }).waitFor();
@@ -196,7 +199,7 @@ export async function checkPilotTransfer(browser, base) {
       await host.getByRole("button", { name: "Check answer" }).press("Enter");
       const originalFeedback = await host.locator(".osm-feedback").innerText();
       assert.match(originalFeedback, /not quite/i);
-      await host.locator(".osm-feedback").getByRole("link", { name: "Reteach" }).press("Enter");
+      await host.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
       await host.getByRole("heading", { name: "Estimate actual cell size" }).waitFor();
       assert.match(new URL(page.url()).hash, /task=learn-size&return=revise-size/);
       await host.getByRole("link", { name: "Challenge", exact: true }).press("Enter");

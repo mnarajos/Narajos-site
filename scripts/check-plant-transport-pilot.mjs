@@ -50,7 +50,7 @@ export async function checkPlantTransportPilot(browser, base) {
       }
       await field.fill(answer);
       await host.getByRole("button", { name: "Check answer" }).press("Enter");
-      assert.match(await host.locator(".osm-feedback").innerText(), /^Correct\./);
+      assert.equal(await host.locator('.osm-feedback [data-learning-feedback="correct"]').count(), 1, "A checked correct answer gets shared praise");
     }
     await go("challenge", "challenge-apoplast-a");
     const written = "The polar groups can interact with water.";

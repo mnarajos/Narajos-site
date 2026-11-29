@@ -65,6 +65,7 @@ body:has(:is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatogra
 .osm-hints p, .osm-feedback p { margin: .25rem 0; }
 .osm-teaching { margin: 1rem 0; }
 .osm-teaching summary { cursor: pointer; min-height: 44px; display: list-item; padding: .625rem 0; color: var(--osm-accent); text-decoration: underline; text-underline-offset: .16em; }
+.osm-reteach { display: inline-flex; align-items: center; min-height: 44px; }
 .osm-next { margin-top: 1rem; }
 @media (max-width: 700px) { .osm-explanation { grid-template-columns: 1fr; } .osm-figure { max-width: 25rem; } }
 /* Keep prose readable when the desktop glossary shares the available width. */

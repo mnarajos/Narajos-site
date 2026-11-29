@@ -40,9 +40,16 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert(!(await page.getByRole("button", { name: "Word help", exact: true }).isVisible()), "The pilot uses contextual Hint vocabulary without an extra toolbar");
     assert.equal(await task.locator('button.context-vocabulary-term[data-vocabulary-term="gcse-photosynthesis"]').count(), 0, "An assessed definition must not reveal the answer");
     assert(await task.getByRole("button", { name: "Hint", exact: true }).isEnabled());
+    assert.equal(await task.getByText("Reteach", { exact: true }).count(), 1, "Targeted teaching is available before an attempt");
+    assert.equal(await task.getByText("Revisit teaching", { exact: true }).count(), 0, "Use the agreed Reteach label");
     const result = task.locator(".school-check-feedback");
     const wrong = task.getByRole("radio", { name: "Carbon dioxide", exact: true });
     await wrong.check();
+    const initialReteach = task.locator("details").filter({ has: page.getByText("Reteach", { exact: true }) });
+    await initialReteach.locator("summary").press("Enter");
+    await initialReteach.getByRole("button", { name: "Return to question" }).press("Enter");
+    assert(await wrong.isChecked(), "Reteach before checking preserves the selected answer");
+    assert(await task.getByRole("heading", { name: "Which gas does photosynthesis produce?" }).evaluate(node => node === document.activeElement), "Returning from teaching focuses the same question");
     await page.clock.fastForward(250);
     assert.equal((await result.innerText()).trim(), "", "Selecting must not check an answer");
     assert(!(await task.getByRole("button", { name: "Help (shows answer explanation)" }).isVisible()));
@@ -71,6 +78,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     await help.press("Enter");
     assert.match(await task.innerText(), /oxygen/i, "Help supplies the prepared explanation");
     assert.equal(await result.locator('[data-learning-feedback="correct"]').count(), 0, "Opening Help cannot claim a checked success");
+    assert.equal(await task.getByText("Reteach", { exact: true }).count(), 1, "Reteach remains available after Help");
     const afterHelp = await stored();
     assert.notEqual(afterHelp.b4Pilot?.tasks?.["1"]?.outcome, "independent", "Help is not independently correct");
     await task.getByRole("radio", { name: "Oxygen", exact: true }).check();
@@ -78,6 +86,13 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     const supportedPraise = await checkedPraise(task, 1, true);
     assert.match(await result.innerText(), /oxygen is a product of photosynthesis/i, "A checked success explains the science");
     assert.equal((await stored()).b4Pilot.tasks["1"].outcome, "after-help", "Support history remains internal");
+    assert.equal(await task.getByText("Reteach", { exact: true }).count(), 1, "Success retains one quiet teaching option");
+    assert.match(await task.getByRole("button", { name: "Continue", exact: true }).getAttribute("class"), /school-primary/, "Continue is prominent after success");
+    const correctAnswer = task.getByRole("radio", { name: "Oxygen", exact: true });
+    await reteach.locator("summary").press("Enter");
+    await reteach.getByRole("button", { name: "Return to question" }).press("Enter");
+    assert(await correctAnswer.isChecked(), "Reteach after success retains the checked answer");
+    assert.match(await result.innerText(), /oxygen is a product of photosynthesis/i, "Reteach after success retains scientific feedback");
     await page.reload();
     await task.getByRole("heading", { name: "Which gas does photosynthesis produce?" }).waitFor();
     assert.equal(await checkedPraise(task, 1, false), supportedPraise, "Reload restores the same praise without replay");

@@ -272,7 +272,7 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
     hintStatus.setAttribute("role", "status");
     hintStatus.setAttribute("aria-live", "polite");
     const teaching = el("details", "", "school-b4-teaching");
-    const summary = el("summary", state.wrong || state.helpViewed ? "Reteach" : "Revisit teaching");
+    const summary = el("summary", "Reteach");
     const supportText = el("p", q.supportTeaching || "Look again at the teaching above and the information in this question.");
     const returnToQuestion = action("Return to question", () => {
       teaching.open = false;
@@ -372,7 +372,6 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
       persist();
       help.hidden = true;
       modelAnswer.replaceChildren(el("p", "Help: " + q.answer + " " + q.reasoning));
-      summary.textContent = "Reteach";
       next.hidden = false;
       check.className = "school-secondary";
       setVocabulary();
@@ -407,7 +406,6 @@ export function mountPhotosynthesisPilot(host, model, lesson) {
         state.helped = true;
         const option = q.options.find(item => item.label === state.selected);
         state.feedback = "Not quite. " + (option?.feedback || "Look again at the information in the question and try again.");
-        summary.textContent = "Reteach";
       }
       drawFeedback(state.correct);
       persist(); setVocabulary();
