@@ -1603,10 +1603,13 @@ try{
   // The checks below exercise the complete lesson, including content outside the guided flow.
   lessonURL.searchParams.delete("guided");
   await navPage.goto(lessonURL.href);
+  const routedMotion=["journey-speed","balanced-moments"].includes(lessonURL.searchParams.get("topic"));
+  if(routedMotion) await navPage.getByText("More practice",{exact:true}).click();
   await navPage.getByRole("heading",{name:"Check your understanding",exact:true}).waitFor();
-  const firstCheck=navPage.locator("[data-catchup-check]").first();
+  const originalChecks=navPage.locator(routedMotion ? ".ks3-checks [data-catchup-check]" : "[data-catchup-check]");
+  const firstCheck=originalChecks.first();
   const expectedChecks=new URL(path).searchParams.get("topic")==="fair-tests" ? 4 : /\/ks3\/(lesson|cells)\//.test(path) ? 3 : 2;
-  assert.equal(await navPage.locator("[data-catchup-check]").count(),expectedChecks);
+  assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
   assert(await navPage.locator(".ks3-lesson .ks3-connection").first().isVisible(),"KS3 lesson is missing a recall cue");
   assert(await navPage.locator(".ks3-lesson .ks3-term").first().isVisible(),"KS3 lesson is missing vocabulary help");
