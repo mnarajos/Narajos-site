@@ -48,12 +48,12 @@ try {
       assert(await page.locator("#rp-activity").evaluate(el => Boolean(el.querySelector("img, svg"))));
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), hash + " overflows at " + width);
       const pilot = index === 1 || index === 2 || index === 6;
-      await page.getByRole("link", { name: pilot ? "Review key ideas" : "Catch up", exact: true }).click();
+      await page.getByRole("link", { name: pilot ? "Review key ideas" : index === 3 ? "Review membrane structure and permeability" : "Catch up", exact: true }).click();
       const returnLink = page.getByRole("link", { name: "Explore the practical", exact: true });
       await returnLink.waitFor();
       assert.equal(new URL(page.url()).hash, "#catchup-" + concept);
       await returnLink.click();
-      await page.getByRole("link", { name: /Back to Catch up/ }).waitFor();
+      await page.getByRole("link", { name: index === 3 ? /Back to membrane teaching/ : /Back to Catch up/ }).waitFor();
       await page.goto(course + "#practicals");
     }
 
