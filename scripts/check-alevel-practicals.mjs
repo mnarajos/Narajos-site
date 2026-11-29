@@ -17,7 +17,7 @@ const catchup = [
 ];
 
 try {
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
   const errors = [];
   for (const [width, height] of [[320, 760], [1200, 960]]) {
     const page = await browser.newPage({ viewport: { width, height }, hasTouch: width < 400, reducedMotion: "reduce" });
@@ -53,7 +53,9 @@ try {
       await returnLink.waitFor();
       assert.equal(new URL(page.url()).hash, "#catchup-" + concept);
       await returnLink.click();
-      await page.getByRole("link", { name: index === 3 ? /Back to membrane teaching/ : /Back to Catch up/ }).waitFor();
+      const back = page.getByRole("link", { name: index === 3 ? /Back to membrane teaching/ : index === 4 ? /Back to Learn/ : /Back to Catch up/ });
+      await back.waitFor();
+      assert.equal(await back.getAttribute("href"), "#catchup-" + concept);
       await page.goto(course + "#practicals");
     }
 
