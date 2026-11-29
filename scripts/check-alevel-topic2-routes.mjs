@@ -97,10 +97,43 @@ try {
     await water.focus(); await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-    assert.match(p.url(),/#catchup-a2-osmosis$/);
+    assert.match(p.url(),/#theory-a2-osmosis$/);
+    await p.locator('#osmosis-theory-pilot').getByRole('link',{name:'Revise',exact:true}).press('Enter');
+    await p.locator('#osmosis-theory-pilot').getByRole('heading',{name:'Retrieve the direction'}).waitFor();
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
     await p.locator('#qf').waitFor();
     assert(await water.isChecked(),'direct osmosis question draft survives teaching');
+
+    // Nested RP4 teaching must preserve both the pilot answer and the original lesson.
+    await p.goto(app+'#lesson-a2-membrane');
+    await p.locator('#go').press('Enter');
+    const outer=p.getByText('Controls what enters and leaves the cell',{exact:true}).locator('..').locator('input');
+    await outer.focus(); await p.keyboard.press('Space');
+    await p.locator('#act').press('Enter');
+    await p.locator('#fb').waitFor({state:'visible'});
+    const outerFeedback=await p.locator('#fb').innerText();
+    await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
+    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.locator('#rp-activity').waitFor();
+    await p.locator('.osm-routes').getByRole('link',{name:'Revise',exact:true}).press('Enter');
+    const nested=p.locator('#membrane-pilot');
+    await nested.locator('input[value="surface"]').check();
+    await nested.getByRole('button',{name:'Check answer'}).press('Enter');
+    await nested.locator('.osm-teaching').getByRole('link',{name:'Reteach'}).press('Enter');
+    await nested.getByRole('heading',{name:'Revisit membrane permeability'}).waitFor();
+    await p.locator('.osm-routes').getByRole('link',{name:'Learn',exact:true}).press('Enter');
+    await p.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).press('Enter');
+    await p.getByRole('link',{name:/Return to your question/}).press('Enter');
+    await nested.getByRole('heading',{name:'Trace the pigment'}).waitFor();
+    assert(await nested.locator('input[value="surface"]').isChecked(),'nested RP4 answer restored');
+    assert.equal(await nested.locator('.osm-feedback').getAttribute('data-outcome'),'retry');
+    for(let i=0;i<12 && new URL(p.url()).hash!=='#catchup-a2-membrane';i++) await p.goBack();
+    assert.equal(new URL(p.url()).hash,'#catchup-a2-membrane','browser Back reaches original teaching');
+    await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
+    await p.locator('#qf').waitFor();
+    assert(await outer.isChecked(),'original checked response restored');
+    assert.equal(await p.locator('#fb').innerText(),outerFeedback,'original feedback restored');
 
     // Existing RP4 teaching return retains the pilot's question and response.
     await p.goto(app+'#practical-4?route=revise&task=revise-evidence');
