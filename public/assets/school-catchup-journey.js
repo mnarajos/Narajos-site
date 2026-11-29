@@ -100,10 +100,16 @@ export function mountJourney(host, model, lesson) {
       else mountRespirationRevise(host, model, lesson);
       return;
     }
-    const nav = element("nav", "", "school-journey-actions school-respiration-routes"); nav.setAttribute("aria-label", "Learning routes");
-    for (const [label, destination] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge (in development)", "challenge"]]) {
+    const nav = element("nav", "", "school-journey-actions school-respiration-routes learning-routes"); nav.setAttribute("aria-label", "Learning routes");
+    for (const [label, destination] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge", "challenge"]]) {
       const url = new URL(location.href); url.searchParams.set("route", destination); url.searchParams.delete("task");
-      const a = link(label, url.href, "school-secondary"); if (destination === "learn") a.setAttribute("aria-current", "page"); nav.append(a);
+      const a = link(label, url.href, "school-secondary");
+      if (destination === "learn") a.setAttribute("aria-current", "page");
+      if (destination === "challenge") {
+        a.setAttribute("aria-label", "Challenge (in development)");
+        a.append(element("small", "In development"));
+      }
+      nav.append(a);
     }
     model.before(nav);
   }

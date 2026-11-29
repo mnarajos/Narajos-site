@@ -25,6 +25,7 @@ body {
 #main .k-home-hero h1,
 #main .k-unit-hero h1,
 #main .k-catchup-concept h1 {
+  font-family: Poppins, 'Avenir Next', system-ui, sans-serif;
   font-size: clamp(1.75rem, 1.45rem + 1.5vw, 2.375rem);
   font-weight: 750;
   line-height: 1.16;
@@ -72,6 +73,12 @@ body {
   text-underline-offset: .18em;
 }
 
+#main .course-home-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+}
+
 @media screen {
   :is(.course-alevel, .course-gcse):not(.inl) {
     min-height: 100vh;
@@ -113,6 +120,35 @@ main .kc-visual-art {
 /* AQA Biology */
 .course-alevel #main > h1:has(+ .paper-selection) {
   margin-block-end: 1rem;
+}
+
+.course-alevel #main .course-destinations a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  gap: .3rem .75rem;
+  min-block-size: 5.25rem;
+  padding: .9rem clamp(.8rem, 3vw, 1.25rem);
+  border-radius: var(--narajos-panel-radius);
+  background: color-mix(in srgb, var(--course-surface) 89%, var(--course-accent));
+  box-shadow: none;
+}
+
+.course-alevel #main .course-destinations a:hover {
+  background: color-mix(in srgb, var(--course-surface) 82%, var(--course-accent));
+}
+
+.course-alevel #main .course-destinations strong { grid-column: 1; }
+.course-alevel #main .course-destinations .destination-arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  margin-block-start: 0;
+}
+
+@media (max-width: 30rem) {
+  .course-alevel #main .course-destinations { grid-template-columns: minmax(0, 1fr); }
 }
 
 .course-alevel .rows {
@@ -278,6 +314,7 @@ main .kc-visual-art {
 
 .course-human-biology .hb-overview .k-home-unit {
   box-shadow: none;
+  border-radius: var(--narajos-panel-radius);
 }
 
 .course-human-biology .hb-overview .k-home-unit :is(small, .k-unit-chev) {
@@ -423,15 +460,19 @@ main .kc-visual-art {
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: .1rem .5rem;
+  min-block-size: 5.25rem;
   padding: .85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--subject) 25%, var(--line));
   border-inline-start: .25rem solid var(--subject);
+  border-radius: var(--narajos-panel-radius);
   text-decoration: none;
   color: var(--ink);
 }
 .course-gcse .subject-choices strong { font-size: 1.2rem; }
+.course-gcse .subject-choices a:hover { background: color-mix(in srgb, var(--subject-tint) 90%, var(--subject)); }
 .course-gcse .subject-choices a:hover strong { text-decoration: underline; }
 .course-gcse .subject-choices strong + span { grid-column: 1; color: var(--muted); }
-.course-gcse .subject-arrow { grid-column: 2; grid-row: 1 / 3; }
+.course-gcse .subject-arrow { grid-column: 2; grid-row: 1 / 3; font-size: 1.2rem; line-height: 1; }
 
 .course-gcse .hsci .two {
   flex-wrap: wrap;
@@ -524,6 +565,27 @@ main .kc-visual-art {
 .course-gcse #qf .opt {
   border-width: 1px;
   border-radius: var(--narajos-control-radius);
+}
+
+.course-gcse #qf .actions .btn {
+  min-block-size: 44px;
+  border-width: 1px;
+  border-radius: var(--narajos-control-radius);
+  box-shadow: none;
+  transform: none;
+}
+
+.course-gcse #qf .actions .btn.primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--acc) 87%, var(--acc-ink));
+}
+
+.course-gcse #qf .actions .btn:active:not(:disabled) {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.course-gcse #qf .actions :is(.btn, .help-hint):focus-visible {
+  outline: 3px solid var(--focus, var(--narajos-focus-ring));
+  outline-offset: 3px;
 }
 
 .course-gcse #qf .fb.good {

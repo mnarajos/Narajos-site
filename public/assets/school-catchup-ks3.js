@@ -269,8 +269,10 @@ export function addKS3Journey(model, lesson, year, renderVisual) {
     mountKS3LearningRoutes(model, lesson, scaffolded, ks3FollowUps[lesson.id]);
     return;
   }
-  mountJourney(model, model, {id: lesson.id, year, hook: lesson.title,
-    steps: scaffolded, retry: ks3FollowUps[lesson.id]});
+  mountKS3LearningRoutes(model, lesson, [scaffolded.at(-1)], undefined, () => {
+    mountJourney(model, model, {id: lesson.id, year, hook: lesson.title,
+      steps: scaffolded, retry: ks3FollowUps[lesson.id]});
+  });
 }
 
 function fromCard(card) {
@@ -298,8 +300,8 @@ for (const host of document.querySelectorAll("[data-school-catchup-topic]")) {
   const lesson = curriculum[year].find(topic => topic.href === "/ks3/" + id + "/");
   if (!lesson) continue;
   addPracticeAnswer(host.querySelector("[data-ks3-transfer]"), year + "." + id);
-  mountJourney(model, model, {
-    id, year, hook: lesson.title,
-    steps: withKS3Scaffolds(id, [{...guided[0], notice: hint}, {...guided[1], hint}, question(...transfer)])
+  const steps = withKS3Scaffolds(id, [{...guided[0], notice: hint}, {...guided[1], hint}, question(...transfer)]);
+  mountKS3LearningRoutes(model, {...lesson, id}, [steps.at(-1)], undefined, () => {
+    mountJourney(model, model, {id, year, hook: lesson.title, steps});
   });
 }

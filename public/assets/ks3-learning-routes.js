@@ -39,11 +39,14 @@ const questionHints = {
   ]
 };
 
-// The motion and energy lessons use the same authored teaching and question journey.
-export function mountKS3LearningRoutes(model, lesson, steps, followUp) {
+// Keep the original guided Learn where an older lesson already has a staged journey.
+export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOriginalLearn) {
   model.id ||= "catchup-evidence";
   const root = model.parentElement;
-  const extras = [...root.children].filter(child => child !== model);
+  const siblings = [...root.children];
+  const extras = mountOriginalLearn
+    ? siblings.slice(siblings.indexOf(model) + 1)
+    : siblings.filter(child => child !== model);
   const params = new URLSearchParams(location.search);
   let route = ["learn", "revise", "challenge"].includes(params.get("route")) ? params.get("route") : "learn";
   const parseTask = value => /^[1-9]\d*$/.test(value || "") && Number(value) <= steps.length ? Number(value) : 1;
@@ -57,66 +60,74 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp) {
   let disposeSupport = () => {};
   const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
   const button = (text, fn, cls = "school-secondary") => { const b = el("button", text, cls); b.type = "button"; b.addEventListener("click", fn); return b; };
-  const shell = el("section", "", "school-journey");
-  const nav = el("nav", "", "school-journey-actions"); nav.setAttribute("aria-label", "Learning routes");
+  const shell = el("section");
+  const nav = el("nav", "", "school-journey-actions learning-routes"); nav.setAttribute("aria-label", "Learning routes");
   const storage = el("p", "", "school-storage-note"); storage.setAttribute("role", "status");
   const content = el("div");
-  model.before(shell); shell.append(nav, storage, content);
-  // Keep the authored worked examples with the original teaching for Learn and Reteach.
-  for (const step of steps) {
-    if (!step.worked) continue;
-    const worked = step.worked, section = el("section", "", "school-worked-example");
-    section.append(el("h3", worked.title));
-    if (worked.visual && !worked.lineVisuals) section.append(worked.visual());
-    const list = el("ol");
-    worked.lines.forEach((line, index) => {
-      const item = el("li");
-      if (worked.lineVisuals?.[index]) item.append(worked.lineVisuals[index]());
-      item.append(el("p", line)); list.append(item);
-    });
-    section.append(list); model.append(section);
+  model.before(shell);
+  shell.append(nav, storage, content);
+  const original = mountOriginalLearn ? el("div") : null;
+  if (original) {
+    model.before(original);
+    original.append(model, ...extras);
+    mountOriginalLearn();
   }
   const returnAfterTeaching = button("Return to question", () => render(true));
   const continueAfterTeaching = button("Continue to Revise", () => navigate("revise", returnTask || 1), "school-primary");
   const teachingActions = el("div", "", "school-journey-actions");
   teachingActions.append(returnAfterTeaching, continueAfterTeaching);
-  model.after(teachingActions);
-  // Keep the original guided checks and written activity, including its existing
-  // draft and model comparison, available alongside the teaching in Learn.
+  (original || model).after(teachingActions);
   const morePractice = el("details", "", "school-lesson-extras");
-  morePractice.append(el("summary", "More practice"));
-  // The original scaffolded journey has guided questions of its own. Keep
-  // their authored cues, choices and diagrams together in Learn.
-  function addPracticeCheck(step, index, isFollowUp = false) {
-    const guided = el("article", "", "practice-card");
-    guided.dataset.catchupCheck = "";
-    if (isFollowUp) guided.dataset.ks3FollowUp = "";
-    else guided.dataset.ks3GuidedPractice = "";
-    const heading = el("h3", step.prompt);
-    heading.id = isFollowUp ? "ks3-follow-up" : "ks3-guided-" + index;
-    guided.setAttribute("aria-labelledby", heading.id);
-    guided.append(el("h2", isFollowUp ? "Follow-up practice" : "Guided practice"), heading);
-    if (step.guide) guided.append(el("p", step.guide, "school-guided-prompt"));
-    if (!isFollowUp && lesson.id === "work-done" && index === 0) guided.append(el("p", "Each 10 N push acts in the direction the cart moves. Cart A moves 2 m; Cart B moves 4 m."));
-    if (step.reference) guided.append(step.reference.render());
-    if (step.image) { const img = el("img"); [img.src, img.alt] = step.image; guided.append(img); }
-    const choices = el("ul", "", "ks3-choices");
-    for (const [label, feedback, correct] of [[step.answer, step.reasoning, true], ...step.options.map(option => [option.label, option.feedback, false])]) {
-      const item = el("li"), choice = el("button", label);
-      choice.type = "button"; choice.dataset.feedback = feedback || step.reasoning;
-      if (correct) choice.dataset.correct = "";
-      choice.setAttribute("aria-pressed", "false"); item.append(choice); choices.append(item);
+  if (!original) populatePractice();
+  function populatePractice() {
+    // Keep the authored worked examples with the original teaching for Learn and Reteach.
+    for (const step of steps) {
+      if (!step.worked) continue;
+      const worked = step.worked, section = el("section", "", "school-worked-example");
+      section.append(el("h3", worked.title));
+      if (worked.visual && !worked.lineVisuals) section.append(worked.visual());
+      const list = el("ol");
+      worked.lines.forEach((line, index) => {
+        const item = el("li");
+        if (worked.lineVisuals?.[index]) item.append(worked.lineVisuals[index]());
+        item.append(el("p", line)); list.append(item);
+      });
+      section.append(list); model.append(section);
     }
-    const check = el("button", "Check", "ks3-check-button"); check.type = "button";
-    const feedback = el("p", "", "ks3-feedback"); feedback.setAttribute("role", "status");
-    guided.append(choices, check, feedback); morePractice.append(guided);
+    morePractice.append(el("summary", "More practice"));
+    // The original scaffolded journey has guided questions of its own. Keep
+    // their authored cues, choices and diagrams together in Learn.
+    function addPracticeCheck(step, index, isFollowUp = false) {
+      const guided = el("article", "", "practice-card");
+      guided.dataset.catchupCheck = "";
+      if (isFollowUp) guided.dataset.ks3FollowUp = "";
+      else guided.dataset.ks3GuidedPractice = "";
+      const heading = el("h3", step.prompt);
+      heading.id = isFollowUp ? "ks3-follow-up" : "ks3-guided-" + index;
+      guided.setAttribute("aria-labelledby", heading.id);
+      guided.append(el("h2", isFollowUp ? "Follow-up practice" : "Guided practice"), heading);
+      if (step.guide) guided.append(el("p", step.guide, "school-guided-prompt"));
+      if (!isFollowUp && lesson.id === "work-done" && index === 0) guided.append(el("p", "Each 10 N push acts in the direction the cart moves. Cart A moves 2 m; Cart B moves 4 m."));
+      if (step.reference) guided.append(step.reference.render());
+      if (step.image) { const img = el("img"); [img.src, img.alt] = step.image; guided.append(img); }
+      const choices = el("ul", "", "ks3-choices");
+      for (const [label, feedback, correct] of [[step.answer, step.reasoning, true], ...step.options.map(option => [option.label, option.feedback, false])]) {
+        const item = el("li"), choice = el("button", label);
+        choice.type = "button"; choice.dataset.feedback = feedback || step.reasoning;
+        if (correct) choice.dataset.correct = "";
+        choice.setAttribute("aria-pressed", "false"); item.append(choice); choices.append(item);
+      }
+      const check = el("button", "Check", "ks3-check-button"); check.type = "button";
+      const feedback = el("p", "", "ks3-feedback"); feedback.setAttribute("role", "status");
+      guided.append(choices, check, feedback); morePractice.append(guided);
+    }
+    for (const [index, step] of steps.entries()) {
+      if (step.guide) addPracticeCheck(step, index);
+    }
+    if (followUp) addPracticeCheck(followUp, 0, true);
+    morePractice.append(...extras);
+    continueAfterTeaching.before(morePractice);
   }
-  for (const [index, step] of steps.entries()) {
-    if (step.guide) addPracticeCheck(step, index);
-  }
-  if (followUp) addPracticeCheck(followUp, 0, true);
-  morePractice.append(...extras);
-  continueAfterTeaching.before(morePractice);
   const topic = el("a", "Return to KS3 topics", "school-secondary"); topic.href = "/ks3/";
   shell.append(topic);
   function persist() {
@@ -149,15 +160,20 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp) {
     for (const [name, value] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge (in development)", "challenge"]]) {
       const destinationTask = value === "revise" ? (route === "learn" ? returnTask || 1 : task) : null;
       const origin = value === "learn" && route !== "learn" ? (route === "revise" ? task : null) : returnTask;
-      const a = el("a", name, "school-secondary"); a.href = urlFor(value, destinationTask, origin).href;
+      const a = el("a", value === "challenge" ? "Challenge" : name, "school-secondary");
+      if (value === "challenge") a.append(document.createTextNode(" "), el("small", "(in development)"));
+      a.href = urlFor(value, destinationTask, origin).href;
       if (value === route) a.setAttribute("aria-current", "page");
       a.addEventListener("click", e => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate(value); }); nav.append(a);
     }
-    model.hidden = route !== "learn" && !reteach;
+    shell.classList.toggle("school-journey", !original || route !== "learn");
+    if (original) original.hidden = route !== "learn" && !reteach;
+    else model.hidden = route !== "learn" && !reteach;
     returnAfterTeaching.hidden = !reteach;
     continueAfterTeaching.hidden = route !== "learn" || reteach;
     continueAfterTeaching.textContent = returnTask ? "Return to question" : "Continue to Revise";
     morePractice.hidden = route !== "learn" || reteach;
+    topic.hidden = Boolean(original && route === "learn");
     storage.hidden = route !== "revise" && !reteach;
     if (route === "challenge") {
       const heading = el("h2", "Site in development"); heading.tabIndex = -1;
@@ -168,14 +184,16 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp) {
       if (reteach) {
         const heading = el("h2", "Reteach"); heading.tabIndex = -1;
         content.append(heading, button("Return to question", () => render(true))); if (focus) heading.focus();
-      } else {
+      } else if (!original) {
         const heading = el("h2", "Learn"); heading.tabIndex = -1;
-        content.append(heading, el("h3", lesson.title, "school-opening-hook"), el("p", "Learn with the model and explanation below.")); if (focus) heading.focus();
+        content.append(heading, el("h3", lesson.title, "school-opening-hook")); if (focus) heading.focus();
+      } else if (focus) {
+        nav.querySelector('[aria-current="page"]')?.focus();
       }
       return;
     }
     const q = {...steps[task - 1]}, state = states[task] ||= {};
-    q.hint = questionHints[lesson.id][task - 1];
+    q.hint = questionHints[lesson.id]?.[task - 1] || q.clue || q.hint || q.guide;
     const panel = el("section", "", "school-check school-check-inline");
     const heading = el("h2", q.prompt, "school-check-question"); heading.tabIndex = -1; panel.append(el("p", "Revise · Question " + task + " of " + steps.length), heading);
     if (lesson.id === "balanced-moments" && task === 1) {

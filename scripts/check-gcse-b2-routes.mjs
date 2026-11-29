@@ -75,7 +75,7 @@ try {
  ];
  for(const [id,prompt,learnTitle,learnId,label] of enzymePrompts){
   await loadQuestion(id,prompt);
-  await page.getByRole('button',{name:`Learn: ${label}`,exact:true}).press('Enter');
+  await page.getByRole('button',{name:`Reteach: ${label}`,exact:true}).press('Enter');
   const frame=page.frameLocator('#gcse-learn-dialog iframe');
   await frame.getByRole('heading',{name:learnTitle,exact:true}).waitFor();
   assert.equal(new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base).searchParams.get('topic'),learnId);
@@ -96,7 +96,7 @@ try {
   await page.evaluate(({learnId,year})=>localStorage.setItem(`narajos.catchup.v1.${year}.${learnId}`,JSON.stringify({step:99,done:true})),{learnId,year});
   await loadQuestion(id,prompt);
   const beforePrompt=await page.locator('#qf legend').innerText();
-  await page.getByRole('button',{name:`Learn: ${label}`,exact:true}).press('Enter');
+  await page.getByRole('button',{name:`Reteach: ${label}`,exact:true}).press('Enter');
   const done=page.frameLocator('#gcse-learn-dialog iframe').locator('.school-completion');await done.waitFor();
   assert.equal(await done.locator('a[href^="/gcse/"]').count(),0,'Embedded completion never nests a GCSE lesson');
   await done.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
@@ -127,7 +127,7 @@ try {
  await loadQuestion('lungs','Which gas diffuses from the alveoli into the blood for use in respiration?');
  const chosen=page.locator('input[name=a][value="1"]');await chosen.press('Space');await page.locator('#act').press('Enter');
  const before=await page.locator('#fb').innerText();const prompt=await page.locator('#qf legend').innerText();
- await page.getByRole('button',{name:'Learn: Oxygen diffusion and exchange surfaces'}).press('Enter');
+ await page.getByRole('button',{name:'Reteach: Oxygen diffusion and exchange surfaces'}).press('Enter');
  const frame=page.frameLocator('#gcse-learn-dialog iframe');
  await frame.getByText('Revisit an earlier idea',{exact:true}).press('Enter');
  await frame.getByRole('link',{name:'How blood carries oxygen to the muscles'}).press('Enter');

@@ -117,12 +117,16 @@ export function mountElectrolysisRevise(host, model, lesson) {
     taskLinks.append(item);
   }
   taskChooser.append(taskLinks);
-  const routes = el("nav", "", "school-journey-actions school-respiration-routes");
+  const routes = el("nav", "", "school-journey-actions school-respiration-routes learning-routes");
   routes.setAttribute("aria-label", "Learning routes");
-  for (const [label, route] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge (in development)", "challenge"]]) {
+  for (const [label, route] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge", "challenge"]]) {
     const a = el("a", label, "school-secondary");
     const url = new URL(location.href); url.searchParams.set("route", route); url.searchParams.delete("task"); a.href = url.href;
     if (route === "revise") a.setAttribute("aria-current", "page");
+    if (route === "challenge") {
+      a.setAttribute("aria-label", "Challenge (in development)");
+      a.append(el("small", "In development"));
+    }
     routes.append(a);
   }
   evidence.hidden = true;

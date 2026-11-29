@@ -92,7 +92,7 @@ try {
  for(const [set,index,type,prompt,target,special] of reviewed){
   await loadSource(set,index,prompt,type);
   const label=special||lessons[target].title;
-  await page.getByRole('button',{name:`Learn: ${label}`,exact:true}).press('Enter');
+  await page.getByRole('button',{name:`Reteach: ${label}`,exact:true}).press('Enter');
   const frame=page.frameLocator('#gcse-learn-dialog iframe');await frame.getByRole('heading',{name:lessons[target].title,exact:true}).waitFor();
   const url=new URL(await page.locator('#gcse-learn-dialog iframe').getAttribute('src'),base);
   assert.equal(url.searchParams.get('topic'),target);assert.equal(url.searchParams.get('revise'),set);assert.equal(url.searchParams.get('year'),'10');
@@ -109,7 +109,7 @@ try {
   assert.match(feedback,value==='1'?/stimulates the immune system/i:/antigens or instructions/i);
   const prompt=await page.locator('#qf legend').innerText();
   const tier=await page.evaluate(()=>window.__k.ev('L.tier'));
-  await page.getByRole('button',{name:'Learn: Vaccination and the immune response',exact:true}).press('Enter');
+  await page.getByRole('button',{name:'Reteach: Vaccination and the immune response',exact:true}).press('Enter');
   await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:lessons['vaccine-memory'].title,exact:true}).waitFor();
   await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
   await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
@@ -125,7 +125,7 @@ try {
  const first=page.locator('#p1 input[name=a]').first();await first.press('Space');await page.locator('#act').press('Enter');
  assert(await page.locator('#p2').isVisible());const second=page.locator('#p2 input[name=b]').first();await second.press('Space');
  const firstValue=await first.inputValue(),secondValue=await second.inputValue(),firstFeedback=await page.locator('#p1').innerText();
- const goLearn=async()=>{await page.getByRole('button',{name:'Learn: Why antibiotics do not treat viruses'}).press('Enter');await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:lessons['vaccine-memory'].title,exact:true}).waitFor();await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});};
+ const goLearn=async()=>{await page.getByRole('button',{name:'Reteach: Why antibiotics do not treat viruses'}).press('Enter');await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:lessons['vaccine-memory'].title,exact:true}).waitFor();await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});};
  await goLearn();assert(await page.locator(`#p1 input[name=a][value="${firstValue}"]`).isChecked());assert(await page.locator(`#p2 input[name=b][value="${secondValue}"]`).isChecked());assert.equal(await page.locator('#p1').innerText(),firstFeedback);assert(await page.locator('#p2').isVisible());
  await page.locator('#act').press('Enter');const checked=await page.locator('#fb').innerText();assert(await page.locator('#fb').isVisible());await goLearn();assert.equal(await page.locator('#fb').innerText(),checked);assert(await page.locator('#fb').isVisible());
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Phone layout fits');assert.deepEqual(errors,[]);await context.close();

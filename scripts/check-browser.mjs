@@ -423,14 +423,13 @@ try{
  await vaccinationRevision.click();
  await pilotPage.waitForURL(base+"/gcse/#lesson-b3-vaccination");
  await pilotPage.locator("#qf legend").waitFor();
- // Continue the existing catalogue-and-progress journey from the topic.
- await pilotPage.goto(base+"/gcse/#topic-b3");
- await pilotPage.getByRole("link",{name:"Catch up on this topic",exact:true}).click();
- await pilotPage.waitForURL(base+"/science-catch-up/?topic=b3");
- const vaccineLesson=pilotPage.getByRole("link",{name:"Vaccination and the immune response",exact:true});
- await vaccineLesson.waitFor();
+ // Open the same teaching from the course topic and retain the old filtered catalogue.
+ await pilotPage.goto(base+"/science-catch-up/?topic=b3");
+ await pilotPage.getByRole("link",{name:"Vaccination and the immune response",exact:true}).waitFor();
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),1);
- await vaccineLesson.click();
+ await pilotPage.goto(base+"/gcse/#topic-b3");
+ await pilotPage.getByRole("region",{name:"Teaching and worked examples"})
+  .getByRole("link",{name:"Vaccination and the immune response",exact:true}).click();
  await guide.getByRole("heading",{name:"Guided checks complete",exact:true}).waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
  await pilotPage.evaluate(()=>localStorage.setItem("gcse-test-progress","kept"));
@@ -598,9 +597,11 @@ try{
  assert.equal(await desktop.locator(".hb-nea-list a").count(),6);
  assert.equal(await desktop.locator("main").evaluate(el=>getComputedStyle(el).outlineStyle),"none","Main-content focus outline should not frame the whole app");
  await desktop.goto(base+"/human-biology/#challenge/f170");
- const firstF170Actions=desktop.getByRole("region",{name:"Learning activities"});
- assert.deepEqual(await firstF170Actions.locator("a").evaluateAll(links=>links.map(a=>a.hash)),
-  ["#catchup/f170","#challenge/f170/core","#flashcards"]);
+ const f170Routes=desktop.getByRole("navigation",{name:"Learning routes"});
+ assert.deepEqual(await f170Routes.locator("a").evaluateAll(links=>links.map(a=>a.hash)),
+  ["#unit/f170","#unit/f170?route=revise","#unit/f170?route=challenge"]);
+ assert.equal(await f170Routes.locator('[aria-current="page"]').textContent(),"Learn");
+ assert(await desktop.getByRole("heading",{name:"Topics",exact:true}).isVisible());
  const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
  assert(await examFocus.isHidden());
  await desktop.getByText("More practice options",{exact:true}).click();
