@@ -67,6 +67,9 @@ export function mountRespirationRevise(host, model, lesson) {
   const validOld = !oldChoice || oldChoice === oldQuestion.answer || oldQuestion.options.some(option => option.label === oldChoice);
 
   const params = new URLSearchParams(location.search);
+  // The same pilot can open directly or inside a suspended GCSE question.
+  // Only the embedded route returns to that exact question.
+  const questionReturn = params.get("from") === "gcse" && params.get("returnToQuestion") === "1" && window.parent !== window;
   const requested = params.get("task");
   const requestedTask = requested && /^[1-9]\d*$/.test(requested) ? Number(requested) : 0;
   let active = requestedTask > 0 && requestedTask <= questions.length ? requestedTask
@@ -118,7 +121,9 @@ export function mountRespirationRevise(host, model, lesson) {
     routes.append(a);
   }
   evidence.hidden = true;
-  journey.append(routes, marker, revisionLink, storage, taskChooser, current);
+  journey.append(routes, marker);
+  if (!questionReturn) journey.append(revisionLink);
+  journey.append(storage, taskChooser, current);
   storage.textContent = "Responses save in this browser on this device when storage is available.";
   if (pilot.legacyDone) journey.insertBefore(el("p", "Your earlier guided checks remain recorded as complete.", "school-b4-earlier-status"), current);
   if ((!matchesOld || !validOld) && typeof original.draft === "string" && original.draft.trim()) {
@@ -291,8 +296,9 @@ export function mountRespirationRevise(host, model, lesson) {
       current.querySelector('input[name="answer"]:checked')?.focus();
     });
     tryAgain.hidden = !state.correct;
-    const next = action(active === questions.length ? "Return to B4 revision" : "Continue", () => {
+    const next = action(active === questions.length ? (questionReturn ? "Return to question" : "Return to B4 revision") : "Continue", () => {
       if (active < questions.length) openTask(active + 1);
+      else if (questionReturn) window.parent.postMessage({type: "gcse-return-to-question"}, location.origin);
       else location.href = "/gcse/#topic-" + code.toLowerCase();
     }, "school-primary");
     next.hidden = !(state.correct || state.helpViewed);

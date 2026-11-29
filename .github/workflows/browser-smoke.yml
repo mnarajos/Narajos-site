@@ -80,6 +80,8 @@ jobs:
         run: node scripts/check-gcse-b2-routes.mjs
       - name: Test GCSE B3 Learn and Revise routes
         run: node scripts/check-gcse-b3-routes.mjs
+      - name: Test GCSE B4 Learn and Revise routes
+        run: node scripts/check-gcse-b4-routes.mjs
       - name: Test GCSE C1 and P1 Learn and Revise routes
         run: node scripts/check-gcse-c1-p1-routes.mjs
       - name: Test KS3 answer selection and checking

@@ -41,7 +41,8 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   breadcrumb.textContent = id === "salt-electrolysis" ? "← GCSE Chemistry · C4" : "← Year " + back + " topics";
   document.querySelector("[data-lesson-breadcrumb]").textContent = lesson.title;
   const pair = Object.hasOwn(gcsePairs, id) ? gcsePairs[id] : null;
-  const gcseContext = pair && params.get("from") === "gcse";
+  const contextTopic = pair?.topic || (["respiration-exercise", "photosynthesis-limits"].includes(id) ? "b4" : null);
+  const gcseContext = contextTopic && params.get("from") === "gcse";
   const questionReturn = gcseContext && params.get("returnToQuestion") === "1" && window.parent !== window;
   const matchingRevision = pair?.revisions.find(([key]) => key === params.get("revise"));
   const completionRevisions = matchingRevision ? [matchingRevision] : pair?.revisions;
@@ -51,8 +52,8 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     if (!questionReturn) course.href = "/gcse/";
     course.textContent = "GCSE Science";
     const topic = document.createElement(questionReturn ? "span" : "a");
-    if (!questionReturn) topic.href = "/gcse/#topic-" + pair.topic;
-    topic.textContent = gcseTopicTitles[pair.topic];
+    if (!questionReturn) topic.href = "/gcse/#topic-" + contextTopic;
+    topic.textContent = contextTopic === "b4" ? "Bioenergetics" : gcseTopicTitles[contextTopic];
     const separator = () => {
       const span = document.createElement("span");
       span.setAttribute("aria-hidden", "true");
@@ -166,6 +167,10 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   }
   if (lesson.higher) {
     const extension = document.createElement("details");
+    // A targeted question opens the relevant existing Higher Tier note while
+    // keeping the lesson heading and orientation at the top of the page.
+    const lightDistance = id === "photosynthesis-limits" && params.get("focus") === "light-distance";
+    if (lightDistance || (id === "respiration-exercise" && params.get("focus") === "oxygen-debt")) extension.open = true;
     const summary = document.createElement("summary");
     const detail = document.createElement("p");
     if (Array.isArray(lesson.higher)) {
@@ -173,6 +178,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
       summary.textContent = label;
       detail.textContent = prompt;
       const worked = document.createElement("details");
+      if (lightDistance) worked.open = true;
       const reveal = document.createElement("summary");
       reveal.textContent = "Check your reasoning";
       const reasoning = document.createElement("p");
@@ -201,8 +207,14 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     extra.append(summary, createWritingPractice("9." + id, year9Writing[id]));
     host.append(extra);
   }
-  const completion = pair ? (questionReturn
+  let completion = pair ? (questionReturn
     ? [{label: "Return to question", action: () => window.parent.postMessage({type: "gcse-return-to-question"}, location.origin)}]
     : completionRevisions.map(([key, name]) => ({label: "Revise: " + name, href: "/gcse/#lesson-" + pair.topic + "-" + key}))) : null;
+  if (id === "respiration-exercise" && params.get("route") === "learn") {
+    const revise = new URL(location.href);
+    revise.searchParams.set("route", "revise");
+    revise.searchParams.delete("task");
+    completion = [{label: "Revise: Respiration and exercise", href: revise.pathname + revise.search}];
+  }
   mountJourney(model, model, {...lesson, id, completion});
 }
