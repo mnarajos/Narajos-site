@@ -6114,14 +6114,13 @@ var KGFC=window.KeystoneGcseFlash.create({render:render,esc:esc,SCI:SCI,PAPERS:P
 
 function showHome(focus){
  L=null;
- var h='<h1>Choose a paper</h1>';
- h+='<section class="study-route-links"><label for="study-tier">Exam tier</label><select id="study-tier"><option value="">Choose your tier</option><option value="F">Foundation</option><option value="FH">Higher</option></select></section>';
- h+='<div class="hm">';
+ var h='<h1>Choose a subject</h1><nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
-  var k=sci.topics[0][0].charAt(0);
-  h+='<section class="hsci '+k+'" aria-labelledby="hs-'+k+'"><h2 id="hs-'+k+'">'+sci.name+'</h2><div class="two">'+PAPERS.filter(function(p){return p.id.charAt(0)===k;}).map(function(p){return '<a href="#paper-'+p.id+'" aria-label="'+esc(p.name)+'">'+esc(p.name.replace(sci.name+" ",""))+'</a>';}).join("")+'</div></section>';
+  var name=esc(sci.name);
+  h+='<a class="hsci '+sci.topics[0][0].charAt(0)+'" href="#subject-'+sci.name.toLowerCase()+'"><strong>'+name+'</strong><span>'+sci.topics.length+' topics</span><span class="subject-arrow" aria-hidden="true">→</span></a>';
  });
- h+='</div>';
+ h+='</nav><p class="course-home-links"><a href="#papers">Browse by paper</a></p>';
+ h+='<section class="study-route-links"><label for="study-tier">Exam tier</label><select id="study-tier"><option value="">Choose your tier</option><option value="F">Foundation</option><option value="FH">Higher</option></select></section>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
  h+='<p class="course-home-links"><a href="#flashcards">Flashcards</a><a href="/gcse/practicals/">Required-practical practice</a></p>';
  render(h,focus);
@@ -6138,6 +6137,25 @@ function showHome(focus){
   });
  }
  mountStudyFinder();
+}
+
+function showSubject(sci,focus){
+ L=null;
+ var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+esc(sci.name)+' topics</h1>';
+ h+='<ul class="topics">'+sci.topics.map(function(topic){return topicCard(topic[0]);}).join("")+'</ul>';
+ render(h,focus);
+}
+
+function showPapers(focus){
+ L=null;
+ var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>Browse by paper</h1>';
+ h+='<div class="hm">';
+ SCI.forEach(function(sci){
+  var k=sci.topics[0][0].charAt(0);
+  h+='<section class="hsci '+k+'" aria-labelledby="hs-'+k+'"><h2 id="hs-'+k+'">'+sci.name+'</h2><div class="two">'+PAPERS.filter(function(p){return p.id.charAt(0)===k;}).map(function(p){return '<a href="#paper-'+p.id+'" aria-label="'+esc(p.name)+'">'+esc(p.name.replace(sci.name+" ",""))+'</a>';}).join("")+'</div></section>';
+ });
+ h+='</div>';
+ render(h,focus);
 }
 
 function mountStudyFinder(){
@@ -6638,7 +6656,7 @@ function showTopic(t,focus){
  L=null;var T=DATA[t];
  var n=availList(t).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1;})[0];
- var h='<p class="crumb"><a href="#">← Home</a>'+(pp?' · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p><h1>'+T.code+' '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+n+' concepts</p>';
+ var h='<p class="crumb"><a href="#">GCSE Science</a>'+(pp?' · <a href="#subject-'+pp.sci.toLowerCase()+'">'+esc(pp.sci)+'</a> · <a href="#paper-'+pp.id+'">'+esc(pp.name)+'</a>':'')+'</p><h1>'+T.code+' '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+n+' concepts</p>';
  h+='<p class="lead">Start anywhere. The stages go from the basics to exam technique.</p>';
  h+='<p>Need an explanation? <a href="/science-catch-up/?topic='+t+'">Catch up on this topic</a> with guided practice.</p>';
  h+='<details class="topic-more-practice"><summary>More ways to revise</summary><div class="kr-actions" style="margin:12px 0 17px"><a class="btn" href="#cards-'+t+'">Flashcards for this topic</a></div>';
@@ -7475,6 +7493,11 @@ function route(focus){
  if(!sm&&sk0){var sk1=SKILLS.filter(function(x){return x.id===sk0[1];})[0];if(sk1&&sk1.t)sm=[0,sk1.t.charAt(0)];}
  if(!/^(lesson|practice|mix)-/.test(h))BACK="#"+h;
  document.body.dataset.sci=sm?sm[1]:"";document.body.dataset.view=/^(lesson|practice)-/.test(h)?"lesson":"page";
+ if(h==="papers")return showPapers(focus);
+ if(h.indexOf("subject-")===0){
+  var subject=SCI.find(function(sci){return "subject-"+sci.name.toLowerCase()===h;});
+  if(subject){document.body.dataset.sci=subject.topics[0][0].charAt(0);return showSubject(subject,focus);}
+ }
  if((m=/^topic-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showTopic(m[1],focus);
  if((m=/^lesson-([a-z0-9]+)-([a-z0-9]+)$/.exec(h))&&DATA[m[1]]){
   var c=DATA[m[1]].byId[m[2]];
