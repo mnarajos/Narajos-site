@@ -78,6 +78,8 @@ jobs:
         run: node scripts/check-gcse-b1-routes.mjs
       - name: Test GCSE B2 Learn and Revise routes
         run: node scripts/check-gcse-b2-routes.mjs
+      - name: Test GCSE C1 and P1 Learn and Revise routes
+        run: node scripts/check-gcse-c1-p1-routes.mjs
       - name: Test KS3 answer selection and checking
         run: node scripts/check-ks3-check.mjs
       - name: Test Human Biology membrane components Revise

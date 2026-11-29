@@ -18,8 +18,13 @@ const gcsePairs = {
   "gas-exchange": {topic: "b2", revisions: [["lungs", "The lungs and gas exchange"]]},
   "plant-transport": {topic: "b2", revisions: [["transpiration", "Transpiration and translocation"]]},
   enzymes: {topic: "b2", scope: "This lesson focuses on active-site shape, temperature and denaturation. The revision sets also cover other enzyme ideas and the amylase practical.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
-  "amylase-endpoint": {topic: "b2", scope: "This lesson focuses on the amylase and pH practical, including method and data. The revision sets also cover other enzyme ideas.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]}
+  "amylase-endpoint": {topic: "b2", scope: "This lesson focuses on the amylase and pH practical, including method and data. The revision sets also cover other enzyme ideas.", revisions: [["enzymes", "Enzymes (part 1)"], ["enzymes2", "Enzymes (part 2)"]]},
+  "atomic-number": {topic: "c1", scope: "This lesson covers protons, electrons, ions and isotope identity. The isotope revision set also includes weighted relative atomic mass calculations.", revisions: [["particles", "Protons, neutrons, and electrons"], ["isotopes", "Isotopes and relative atomic mass"]]},
+  "periodic-table": {topic: "c1", scope: "This lesson focuses on groups and outer-shell electrons. The revision set also covers Mendeleev and the history of the table.", revisions: [["ptable", "The periodic table"]]},
+  "energy-stores": {topic: "p1", scope: "This lesson introduces energy stores, transfers and dissipation. The revision sets also cover wider systems, conservation, insulation and lubrication.", revisions: [["stores", "Energy stores and systems"], ["conserve", "Conservation and dissipation of energy"]]},
+  "energy-transfer": {topic: "p1", scope: "This lesson introduces power and efficiency using energy transfers. The revision set also includes efficiency calculated using power.", revisions: [["power", "Power"], ["efficiency", "Efficiency"]]}
 };
+const gcseTopicTitles = {b1: "Cell biology", b2: "Organisation", c1: "Atomic structure and the periodic table", p1: "Energy"};
 if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
@@ -45,7 +50,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
     course.textContent = "GCSE Science";
     const topic = document.createElement(questionReturn ? "span" : "a");
     if (!questionReturn) topic.href = "/gcse/#topic-" + pair.topic;
-    topic.textContent = pair.topic === "b1" ? "Cell biology" : "Organisation";
+    topic.textContent = gcseTopicTitles[pair.topic];
     const separator = () => {
       const span = document.createElement("span");
       span.setAttribute("aria-hidden", "true");
@@ -71,7 +76,7 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   heading.before(code);
   if (pair) {
     const routes = document.createElement("nav");
-    routes.setAttribute("aria-label", (pair.topic === "b1" ? "Cell biology" : "Organisation") + " learning routes");
+    routes.setAttribute("aria-label", gcseTopicTitles[pair.topic] + " learning routes");
     routes.className = "school-b1-routes";
     const current = document.createElement("span");
     current.textContent = "Learn: " + lesson.title;
