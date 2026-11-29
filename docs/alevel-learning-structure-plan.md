@@ -358,7 +358,7 @@ tissue mass we intend to measure.
 
 The current [full RP7 simulation](../public/alevel/chromatography/index.html) has leaf, solvent, pencil/ink, solvent level, spot loading, bung, paper position and speed controls, plus run, pause, remove, marking and measuring operations. It includes Core, Explore and Apply-type tasks, run evidence and locally saved state. Its apparatus depicts **paper chromatography**; the separately maintained photo activity depicts **TLC**. Both are valid methods but should be named and compared, not visually conflated.
 
-The merged [RP7 pilot](../public/alevel/chromatography-pilot.js) currently offers route-specific teaching and questions with access to the existing full simulation; it does not supply a smaller guided simulation interface. Review this path with students and teachers first. The detailed design below is a testable alternative if its extra interaction solves an observed learning problem, not a required next build or a claim about the current interface. Apply the shared standard if it is ever developed.
+The merged [RP7 pilot](../public/alevel/chromatography-pilot.js) currently offers route-specific teaching and questions with access to the existing full simulation; it does not supply a smaller guided simulation interface. Student and teacher feedback on this path is optional and does not gate further work. The detailed design below is a testable alternative if its extra interaction solves an observed learning problem, not a required next build or a claim about the current interface. Apply the shared standard if it is ever developed.
 
 ### Guided Learn view, using the same scientific model
 
