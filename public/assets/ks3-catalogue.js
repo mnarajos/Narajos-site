@@ -33,15 +33,31 @@ function link(text, href) {
   return node;
 }
 
+// Keep the topic list and the legacy year menus sourced from the same catalogue.
+function topicsForYear(year) {
+  return year === "8" ? [...curriculum[year], ...motionLessons] : curriculum[year];
+}
+
+function topicItem(topic, year, showYear = false) {
+  const item = element("li");
+  const url = new URL(topic.href || "/ks3/lesson/?topic=" + topic.id, location.origin);
+  url.searchParams.set("guided", "1");
+  const lessonLink = link("", url.pathname + url.search);
+  lessonLink.append(element("strong", topic.unit), element("span", (showYear ? "Year " + year + " · " : "") + topic.title));
+  item.append(lessonLink);
+  return item;
+}
+
+const topicList = document.querySelector("[data-ks3-topics]");
+if (topicList) {
+  const topics = Object.keys(curriculum).flatMap(year => topicsForYear(year).map(topic => ({topic, year})));
+  topics.sort((a, b) => a.topic.unit.localeCompare(b.topic.unit) || a.year.localeCompare(b.year));
+  for (const {topic, year} of topics) topicList.append(topicItem(topic, year, true));
+}
+
 for (const list of document.querySelectorAll("[data-ks3-year]")) {
   const year = list.dataset.ks3Year;
-  for (const { id, unit, title, href } of curriculum[year]) {
-    const item = element("li");
-    const lessonLink = link("", href || "/ks3/lesson/?topic=" + id);
-    lessonLink.append(element("strong", unit), element("span", title));
-    item.append(lessonLink);
-    list.append(item);
-  }
+  for (const topic of topicsForYear(year)) list.append(topicItem(topic, year));
   if (location.hash === "#year-" + year) list.closest("details").open = true;
 }
 
