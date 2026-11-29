@@ -2,6 +2,7 @@ import { createHintHelp } from "./school-catchup-revise-support.js";
 
 // The two motion lessons use the same authored teaching and question journey.
 export function mountKS3LearningRoutes(model, lesson, steps) {
+  model.id ||= "catchup-evidence";
   const root = model.parentElement;
   const extras = [...root.children].filter(child => child !== model);
   const params = new URLSearchParams(location.search);
@@ -124,7 +125,7 @@ export function mountKS3LearningRoutes(model, lesson, steps) {
         content.append(heading, button("Return to question", () => render(true))); if (focus) heading.focus();
       } else {
         const heading = el("h2", "Learn"); heading.tabIndex = -1;
-        content.append(heading, el("p", "Learn with the model and explanation below.")); if (focus) heading.focus();
+        content.append(heading, el("h3", lesson.title, "school-opening-hook"), el("p", "Learn with the model and explanation below.")); if (focus) heading.focus();
       }
       return;
     }
