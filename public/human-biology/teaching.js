@@ -415,7 +415,7 @@
       if (state.outcome && !comparing) {
         let heading = outcomeLabels[state.outcome];
         if (commonSupport && state.accepted) {
-          const feedbackKey = key + "/" + section.dataset.hbStage;
+          const feedbackKey = "human-biology/" + key + "/" + section.dataset.hbStage;
           heading = window.KeystoneFeedback.markup("correct", { key: feedbackKey, animate });
         } else if (state.accepted && state.outcome === "explained") {
           heading = "Answer checked after seeing the explanation.";

@@ -21,7 +21,7 @@ export async function checkHumanMembranePilot(browser, base) {
       const template = document.createElement("template");
       template.innerHTML = window.KeystoneFeedback.markup("correct", { key });
       return template.content.textContent.trim();
-    }, `${lessonKey}/${stageName}`);
+    }, `human-biology/${lessonKey}/${stageName}`);
     assert.equal((await praise.innerText()).trim(), expected, "use the shared phrase selection");
     assert.equal(await praise.getAttribute("data-feedback-animate"), animate ? "" : null,
       animate ? "a new checked success may animate once" : "restored feedback does not replay");
