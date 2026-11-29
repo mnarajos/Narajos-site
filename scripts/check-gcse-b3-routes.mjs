@@ -107,6 +107,17 @@ try {
   const feedback=await page.locator('#fb').innerText();
   assert.doesNotMatch(feedback,/vaccines? contains? (?:small amounts of )?(?:a )?dead or inactive/i);
   assert.match(feedback,value==='1'?/stimulates the immune system/i:/antigens or instructions/i);
+  const prompt=await page.locator('#qf legend').innerText();
+  const tier=await page.evaluate(()=>window.__k.ev('L.tier'));
+  await page.getByRole('button',{name:'Learn: Vaccination and the immune response',exact:true}).press('Enter');
+  await page.frameLocator('#gcse-learn-dialog iframe').getByRole('heading',{name:lessons['vaccine-memory'].title,exact:true}).waitFor();
+  await page.getByRole('button',{name:'Return to question',exact:true}).press('Enter');
+  await page.locator('#gcse-learn-dialog').waitFor({state:'detached'});
+  assert(await page.locator(`input[name=a][value="${value}"]`).isChecked(),'Checked MCQ selection survives Learn');
+  assert.equal(await page.locator('#qf legend').innerText(),prompt,'Checked MCQ question survives Learn');
+  assert.equal(await page.locator('#fb').innerText(),feedback,'Checked MCQ feedback survives Learn');
+  assert.equal(await page.evaluate(()=>window.__k.ev('L.tier')),tier,'Checked MCQ tier survives Learn');
+  assert.equal(await page.locator('#fb [data-feedback-animate]').count(),0,'Returning does not replay praise');
  }
  // A real two-part question preserves first-part feedback and the second-part
  // draft through Learn; the fully checked feedback survives a second visit.
