@@ -26,7 +26,12 @@ function localSessionKeys(){
  try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-"))keys.push(key);}}catch(_){}
  return keys;
 }
-function save(){try{if(session)localStorage.setItem(sessionKey(session),JSON.stringify(session));}catch(_){}}
+var saveFailed=false,pausedSession=null,pendingReteachSession=null;
+function save(){
+ try{if(session)localStorage.setItem(sessionKey(session),JSON.stringify(session));saveFailed=false;}
+ catch(_){saveFailed=true;}
+ var notice=main.querySelector("[data-save-notice]");if(notice)notice.hidden=!saveFailed;
+}
 function clearSession(item){try{localStorage.removeItem(sessionKey(item));}catch(_){}}
 function skillReturnLink(route){
  return route?'<a class="button secondary" href="#'+esc(route)+'">Return to the catch-up lesson</a>':"";
@@ -44,7 +49,7 @@ function rotatePool(list){
 }
 function rememberVersions(ids){ids.forEach(function(id){var q=byId[id];if(!q||!q.family)return;var past=rotation[q.family]||[];rotation[q.family]=past.filter(function(x){return x!==id;}).concat(id).slice(-2);});try{localStorage.setItem(RK,JSON.stringify(rotation));}catch(_){}}
 function familyInQueue(q){return session&&session.queue.some(function(id){var x=byId[id];return x&&(x.family||x.id)===(q.family||q.id);});}
-function restore(key=SK){try{var x=JSON.parse(localStorage.getItem(key)||"null");if(x&&x.skillId){if(!skills||x.skillsVersion!==skills.version||!skills.get(x.skillId)||!Array.isArray(x.generated)||x.generated.length>10)return null;x.generated.forEach(function(g){var q=skills.generate(x.skillId,g.level,g.seed);byId[q.id]=q;});}if(x&&Array.isArray(x.queue)&&x.queue.length&&x.queue.every(function(id){return !!byId[id];})&&x.index<x.queue.length&&!x.complete&&x.route&&x.unit){x.hintsUsed=x.hintsUsed||{};x.quickCheckIds=x.quickCheckIds||{};x.quickCheckLinks=x.quickCheckLinks||{};x.guidedFirst=x.guidedFirst||0;x.quickChecksSeen=x.quickChecksSeen||0;x.quickChecksPassed=x.quickChecksPassed||0;initialiseOutcomes(x);return x;}}catch(_){}return null;}
+function restore(key=SK){try{var x=pausedSession&&sessionKey(pausedSession)===key?pausedSession:JSON.parse(localStorage.getItem(key)||"null");if(x&&x.skillId){if(!skills||x.skillsVersion!==skills.version||!skills.get(x.skillId)||!Array.isArray(x.generated)||x.generated.length>10)return null;x.generated.forEach(function(g){var q=skills.generate(x.skillId,g.level,g.seed);byId[q.id]=q;});}if(x&&Array.isArray(x.queue)&&x.queue.length&&x.queue.every(function(id){return !!byId[id];})&&x.index<x.queue.length&&!x.complete&&x.route&&x.unit){x.hintsUsed=x.hintsUsed||{};x.quickCheckIds=x.quickCheckIds||{};x.quickCheckLinks=x.quickCheckLinks||{};x.guidedFirst=x.guidedFirst||0;x.quickChecksSeen=x.quickChecksSeen||0;x.quickChecksPassed=x.quickChecksPassed||0;initialiseOutcomes(x);return x;}}catch(_){}return null;}
 function initialiseOutcomes(item){
  if(item.evidenceVersion===2)return;
  item.evidenceVersion=2;
@@ -78,18 +83,35 @@ function needsPractice(p){
  return !!(p&&(p.needsPractice===true||p.lastCorrect===false||(p.guided||0)>0&&!(p.independent||0)));
 }
 function isActive(){return !!session&&session.index<session.queue.length;}
-function pause(){stopHintTimer();session=null;visible=false;} // Preserve the unfinished set in localStorage.
-function discard(){stopHintTimer();clearSession(session);session=null;visible=false;}
+function pause(){stopHintTimer();pausedSession=saveFailed?session:null;session=null;visible=false;} // Keep an unsaved draft in this tab when storage is unavailable.
+function discard(){stopHintTimer();clearSession(session);session=null;pausedSession=null;pendingReteachSession=null;visible=false;}
+function prepareLeave(){if(!session||!visible)return;if(session.phase==="ask")readForm();else save();}
+function prepareReteach(route){
+ if(!session||!visible)return;
+ if(session.phase==="ask")readForm();
+ session.reteachTo=route;
+ pendingReteachSession=session;
+ save();
+}
+function confirmReteach(route,teachingOpened){
+ var item=pendingReteachSession;
+ pendingReteachSession=null;
+ if(!item||!teachingOpened||route.split("?")[0]!==item.reteachTo)return;
+ item.support ||= {};
+ (item.support[item.index] ||= {}).reteach=true;
+ try{localStorage.setItem(sessionKey(item),JSON.stringify(item));}
+ catch(_){pausedSession=item;saveFailed=true;}
+}
 function savedSession(origin){
  var standard=restore();
  if(!origin&&standard)return standard;
- var candidates=[standard].concat(localSessionKeys().map(function(key){return restore(key);}))
+ var candidates=[pausedSession,standard].concat(localSessionKeys().map(function(key){return restore(key);}))
   .filter(Boolean).sort(function(a,b){return b.started-a.started;});
  if(origin)return candidates.find(function(item){return item.reteachTo===origin;})||candidates.find(function(item){return item.returnTo===origin;})||null;
  return candidates[0]||null;
 }
 function resumeActivities(){
- const keys=[SK,...localSessionKeys().filter(key=>key!==CK).sort()];
+ const keys=[SK,...(pausedSession?[sessionKey(pausedSession)]:[]),...localSessionKeys().filter(key=>key!==CK).sort()];
  const labels={all:"Quick mix",core:"Core questions",sam:"Exam-style questions",stretch:"Challenge",weak:"Fix mistakes",methods:"Choosing a method"};
  return Array.from(new Set(keys)).map(key=>restore(key)).filter(Boolean).map(item=>{
   const question=byId[item.queue[item.index]];
@@ -407,7 +429,7 @@ function skillRoute(r){
  if(!sk||sk.unit!==path.unit)return skillsMenu(path.unit);
  var old=restore(path.returnTo?contextualKey(sk.id):SK);
  if(old&&old.skillId===sk.id){
-  session=old;session.returnTo=path.returnTo;session.route=r;save();return drawQuestion();
+  session=old;if(pausedSession===old)pausedSession=null;session.returnTo=path.returnTo;session.route=r;save();return drawQuestion();
  }
  return skillExample(sk,path.returnTo);
 }
@@ -417,8 +439,7 @@ function formChoice(q,answer){
  if(!answer.optionOrder){answer.optionOrder=shuffle(q.options.map(function(_,i){return i;}));session.answers[q.id]=answer;save();}
  return '<div class="k-options" role="group" aria-label="Answer choices">'+answer.optionOrder.map(function(i,pos){var o=q.options[i];
   var checked=selected.indexOf(i)!==-1;
-  var excluded=session.hintExcluded&&session.hintExcluded[q.id]===i&&(session.hintsUsed[q.id]||0)>=3;
-  return '<label class="k-option'+(checked?" selected":"")+(excluded?" k-option-out":"")+'"><input type="'+(q.type==="multi"?"checkbox":"radio")+'" name="kchoice" value="'+i+'"'+(checked?" checked":"")+(excluded?' disabled':'')+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(o)+'</span>'+(excluded?'<span class="k-ruled-out">Ruled out</span>':'')+'</label>';
+  return '<label class="k-option'+(checked?" selected":"")+'"><input type="'+(q.type==="multi"?"checkbox":"radio")+'" name="kchoice" value="'+i+'"'+(checked?" checked":"")+'><span class="k-option-letter">'+String.fromCharCode(65+pos)+'</span><span>'+esc(o)+'</span></label>';
  }).join("")+'</div>';
 }
 function bestForm(q,answer){
@@ -544,81 +565,50 @@ function answerKey(q){
  return '<div class="k-criteria"><p>'+esc(q.model)+'</p><strong>Key points to look for</strong><ul>'+q.markPoints.map(function(p){return '<li>'+esc(p)+'</li>';}).join("")+'</ul></div>';
 }
 function currentAnswer(){var q=current();return q&&(session.answers[q.id]||{});}
-/* Quiet inactivity delay; optional least-help-first conceptual scaffolds. */
+/* Hint is immediate. Help is available ten seconds after it opens. */
 var HINT_DELAY=10000,hintTimer=null;
 function stopHintTimer(){if(hintTimer!==null&&typeof clearTimeout==="function")clearTimeout(hintTimer);hintTimer=null;}
-function hintStrategy(q){
- var v={
-  number:"Write the calculation and check the units before you use the numbers.",
-  order:"Find the first and final steps, then connect the events between them.",
-  match:"Find the easiest pair first. For the others, think about function.",
-  sort:"Read each statement separately. Which group describes it?",
-  written:"Give a cause, explain how it works, then state the effect.",
-  short:"Recall the exact term, not just a related word.",
-  best:"First decide which statement is true. Then ask which reason explains it.",
-  diagram:"Use the parts you recognise to identify the labelled structure.",
-  multi:"Decide whether each option is true before selecting the two that fit."
- };
- return v[q.type]||(q.subtype==="error"?"Find the biological word or claim that makes the pupil's statement wrong.":"Cover the choices. Recall the idea first, then choose.");
+function supportState(){
+ session.support ||= {};
+ return session.support[session.index] ||= {};
 }
-function excludedOption(q){
- if(!q.options||q.options.length!==4)return null;
- var correct=Array.isArray(q.correct)?q.correct:[q.correct],
- chosen=(session.answers[q.id]||{}).selected||[];
- var wrong=q.options.map(function(_,i){return i;}).filter(function(i){return correct.indexOf(i)<0&&chosen.indexOf(i)<0;});
- return wrong.length?wrong[wrong.length-1]:null;
+function hintFor(q){
+ if(typeof q.hintCue==="string"&&q.hintCue.trim()&&q.hintCue!=="Identify what is given and what is needed. Check the worked example for the same method.")return q.hintCue;
+ if(Array.isArray(q.hints))return q.hints.find(function(h){return typeof h==="string"&&h.trim()&&!/rule out|eliminat|decide which explanation is scientifically accurate before looking at the reasons/i.test(h);})||null;
+ return null;
 }
-function hintsFor(q){
- var items=Array.isArray(q.hints)&&q.hints.length?q.hints.slice(0,2):[hintStrategy(q)];
- if(!q.hints&&typeof q.hintCue==="string"&&q.hintCue.trim())items.push(q.hintCue);
- if(items.length===2&&["single","diagram","multi"].indexOf(q.type)>=0&&q.options&&q.options.length===4){
-  var i=session.hintExcluded&&session.hintExcluded[q.id];
-  if(!Number.isInteger(i))i=excludedOption(q);
-  if(i!==null)items.push("You can rule out: "+q.options[i]+".");
- }
- return items;
-}
-function ensureHintClock(q){
- if(!session||session.phase!=="ask")return;
- var key=q.id+"@"+session.index;
- if(session.hintQuestionId!==key){
-  session.hintQuestionId=key;
-  session.hintReadyAt=Date.now()+HINT_DELAY;
-  save();
- }
-}
-function hintRemaining(){return session?Math.max(0,(session.hintReadyAt||0)-Date.now()):0;}
 function updateHintButton(){
- if(!session||session.phase!=="ask"){stopHintTimer();return;}
- var b=main.querySelector('[data-k-action="hint"]');if(!b){stopHintTimer();return;}
- b.hidden=hintRemaining()>0;b.disabled=false;
- var label=session.hintsUsed&&session.hintsUsed[current().id]?"More help":"Hint";
- b.textContent=label;b.setAttribute("aria-label",label);
+ if(!session||!visible||session.phase!=="ask")return;
+ var b=main.querySelector('[data-k-action="help"]'),state=supportState();
+ if(b){
+  var ready=!!state.openedAt&&Date.now()-state.openedAt>=HINT_DELAY;
+  var wasHidden=b.hidden;b.hidden=!ready;
+  var status=main.querySelector("[data-help-status]");if(status&&ready&&wasHidden)status.textContent="Help is now available.";
+ }
 }
 function startHintTimer(){
  stopHintTimer();updateHintButton();
- var remaining=hintRemaining();
- if(remaining>0&&typeof setTimeout==="function")hintTimer=setTimeout(function(){hintTimer=null;updateHintButton();},remaining+5);
+ var state=supportState(),remaining=state.openedAt?Math.max(0,state.openedAt+HINT_DELAY-Date.now()):0;
+ if(remaining&&typeof setTimeout==="function")hintTimer=setTimeout(function(){hintTimer=null;updateHintButton();},remaining+5);
 }
-function noteAnswerActivity(){
- if(!session||session.phase!=="ask"||!visible)return;
- session.hintReadyAt=Date.now()+HINT_DELAY;save();startHintTimer();
-}
+function noteAnswerActivity(){} // Activity does not postpone support.
 function showNextHint(){
- if(!session||session.phase!=="ask"||hintRemaining()>0)return;
- var q=current(),h=hintsFor(q),n=session.hintsUsed[q.id]||0;
- if(n>=h.length)return;
- readForm();
- if(n===2){
-  var idx=excludedOption(q);
-  if(idx!==null){session.hintExcluded=session.hintExcluded||{};session.hintExcluded[q.id]=idx;}
- }
- session.hintsUsed[q.id]=n+1;
- session.hintReadyAt=Date.now()+HINT_DELAY;
+ if(!session||session.phase!=="ask")return;
+ readForm();var state=supportState();
+ if(!state.openedAt)state.openedAt=Date.now();
+ // A missing-cue notice is not instructional support; it still starts the Help clock.
+ if(hintFor(current()))session.hintsUsed[current().id]=1;
  save();drawQuestion();
+ var hint=main.querySelector('[data-hint-content]');if(hint)hint.focus();
+}
+function showHelp(){
+ if(!session||session.phase!=="ask")return;
+ var state=supportState();if(!state.openedAt||Date.now()-state.openedAt<HINT_DELAY)return;
+ readForm();state.help=true;session.hintsUsed[current().id]=1;save();drawQuestion();
+ var help=main.querySelector('[data-help-content]');if(help)help.focus();
 }
 function questionPrompt(q){
- if(q.unit!=="f170")return '<h1>'+esc(q.stem)+'</h1>';
+ if(q.unit!=="f170")return '<h1 data-word-help-text>'+esc(q.stem)+'</h1>';
  // Keep the authored wording. Give standalone instructions their own line where
  // a question follows a complete context sentence. Decimal points are untouched.
  var stem=q.stem;
@@ -627,7 +617,7 @@ function questionPrompt(q){
  var task=split<0?stem:stem.slice(split).trimStart();
  return '<div id="f170-prompt" class="k-reading-prompt">'+
   (context?'<p class="reading-copy k-reading-context">'+esc(context)+'</p>':'')+
-  '<h1>'+esc(task)+'</h1></div>';
+  '<h1 data-word-help-text>'+esc(task)+'</h1></div>';
 }
 function compareCase(q){
  var comparison=q.comparison;
@@ -694,6 +684,22 @@ function misconceptionFeedback(q,a){
  return messages.length?'<div class="k-misconception"><strong>About your answer</strong>'+
   messages.map(function(message){return '<p>'+esc(message)+'</p>';}).join("")+'</div>':"";
 }
+// Feedback shown before Help is explicitly reviewed: older feedback may
+// explain the correct answer in full. Indices refer to the authored arrays.
+function safeRetryFeedback(q,a){
+ if(a.priorResponse)return "";
+ var chosen=Array.isArray(a.selected)?a.selected:Number.isInteger(a.choice)?[a.choice]:[];
+ var safeOptions=Array.isArray(q.safeOptionFeedback)?q.safeOptionFeedback:[];
+ var options=Array.isArray(q.optionFeedback)?q.optionFeedback:[];
+ var messages=chosen.filter(function(i){return safeOptions.includes(i)&&typeof options[i]==="string"&&options[i].trim();})
+  .map(function(i){return q.optionFeedback[i];});
+ if(a.text&&Array.isArray(q.numberFeedback)&&Array.isArray(q.safeNumberFeedback)){
+  var value=NarajosAssessment.parse(a.text,q.answerUnit,q.stem).value;
+  var entry=q.numberFeedback.find(function(item,i){return q.safeNumberFeedback.includes(i)&&Math.abs(value-item[0])<=(item[2]??1e-6);});
+  if(entry&&entry[1])messages.push(entry[1]);
+ }
+ return messages.length?'<div class="k-misconception"><strong>About your answer</strong>'+messages.map(function(message){return '<p>'+esc(message)+'</p>';}).join('')+'</div>':'';
+}
 function correctionCue(q,rows){
  if(q.correctionHint)return q.correctionHint;
  if(q.type==="order")return "Recheck sequence positions "+rows.flatMap(function(ok,i){return ok?[]:[i+1];}).join(", ")+
@@ -712,29 +718,34 @@ function drawQuestion(animateFeedback=false){
  if(q.assessmentRevision&&a.assessmentRevision!==q.assessmentRevision){
   a={assessmentRevision:q.assessmentRevision,priorResponse:session.phase==="feedback"};
   session.answers[q.id]=a;
-  if(session.hintExcluded)delete session.hintExcluded[q.id];
   save();
  }
- if(session.phase==="ask")ensureHintClock(q);
+
  var sub=session.scope==="methods"?"Choose and apply a method":session.skillId?skills.get(session.skillId).name:title(q.unit),num=session.index+1,max=session.skillId?10:session.queue.length;
  var prog=(100*(session.index/max)).toFixed(1),showing=session.phase==="feedback";
- var used=session.hintsUsed&&session.hintsUsed[q.id]||0,availableHints=hintsFor(q);
- var h='<div class="k-wrap k-question-view"><p class="crumb"><a href="#'+(session.skillId?'skills/'+q.unit:'challenge/'+q.unit)+'">← Leave this set</a></p>'+skillReturnLink(session.returnTo)+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
+ var used=session.hintsUsed&&session.hintsUsed[q.id]||0,state=supportState(),hint=hintFor(q);
+ var h='<div class="k-wrap k-question-view"><p data-save-notice role="alert"'+(saveFailed?'':' hidden')+'>Your work could not be saved on this device. Your response may be lost if you leave this activity.</p><p class="crumb"><a href="#'+(session.skillId?'skills/'+q.unit:'challenge/'+q.unit)+'">← Leave this set</a></p>'+skillReturnLink(session.returnTo)+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
  if(session.point){var point=ladders.get(session.point);h+='<p class="k-sequence-note"><strong>'+esc(point.statement)+'</strong><br>'+esc(q.stage==="foundation"?"1 · Activate prior knowledge":q.stage==="diagnostic"?"2 · Check a misconception":q.stage==="challenge"?"4 · Transfer and challenge":"3 · Use the idea")+'</p>';}
- h+='<div class="k-question-paper"><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
+ h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
  if(q.type==="number"||q.calculator)h+='<div class="k-calculator-note">'+icon("calc")+'<span>Calculator may help</span></div>';
  if(q.figure&&!showing)h+=figure(q.figure);
  if(q.graph&&skills)h+=skills.graphHTML(q.graph);
- if(q.evidenceTable)h+=evidenceTable(q.evidenceTable,showing);
+ if(q.evidenceTable)h+=evidenceTable(q.evidenceTable,showing&&(session.lastResult!==false||session.wasSkipped));
  if(isQuickCheck(q))h+='<p class="k-quick-label"><strong>Quick check:</strong> Apply the same idea independently.</p>';
  if(!showing){if(a.correction)h+='<h2 class="k-correction-title" data-correction-heading tabindex="-1">Review and try again</h2>';
   h+=inputForm(q,a);
-  if(used)h+='<div class="k-hint-box" role="note"><strong>Hint '+used+' of '+availableHints.length+'</strong>'+availableHints.slice(0,used).map(function(t){return '<p>'+esc(t)+'</p>';}).join('')+'</div>';
+  if(state.openedAt)h+='<div class="k-hint-box" role="note" data-hint-content tabindex="-1"><strong>Hint</strong><p>'+esc(hint||"A question-specific hint is not available yet. Review the relevant teaching if you need support.")+'</p></div>';
+  if(state.help)h+='<div class="k-hint-box" role="note" data-help-content tabindex="-1"><strong>Answer and explanation</strong><div>'+answerKey(q)+'</div><p>'+esc(q.explain)+'</p></div>';
  }
  else if(q.type==="written"&&!session.wasSkipped)h+=writtenReview(q,a);
  else if(canCorrect(q,a)){
   var rows=correctionRows(q,a),reviewCount=rows.filter(function(ok){return !ok;}).length;
-  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">Review and improve</h2><p>'+reviewCount+' '+(q.type==="order"?(reviewCount===1?"position needs":"positions need"):(reviewCount===1?"row needs":"rows need"))+' another look. Your choices are saved.</p><p>'+esc(correctionCue(q,rows))+'</p></div>';
+  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">Review and improve</h2><p>'+reviewCount+' '+(q.type==="order"?(reviewCount===1?"position needs":"positions need"):(reviewCount===1?"row needs":"rows need"))+' another look. Your choices are saved.</p><p>'+esc(correctionCue(q,rows))+'</p>'+(hint?'<p>'+esc(hint)+'</p>':'')+'</div>';
+ }
+ else if(session.lastResult===false&&!session.wasSkipped){
+  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+(q.type==="short"?'Answer not recognised':'Not yet')+'</h2>'+
+   (q.type==="short"?'<p>Your wording did not match the accepted terms. Try another term or use support to compare your answer.</p>':'<p>Review your response and try again.</p>')+
+   (safeRetryFeedback(q,a)||(hint?'<p>'+esc(hint)+'</p>':'<p>Review the relevant teaching and reconsider the question.</p>'))+'</div>';
  }
  else{
   var correct=session.lastResult===true,subjective=!session.wasSkipped&&(session.lastResult===null||q.type==="written");
@@ -747,9 +758,9 @@ function drawQuestion(animateFeedback=false){
    // Requeued questions may follow a reveal or self-review. Match only a verified earlier error in the same question version.
    const earlierError=!q.assessmentRevision&&session.outcomes[earlierIndex]==="incorrect";
    const corrected=outcome==="corrected"&&!a.priorResponse&&(Boolean(a.correction)||earlierError);
-   const kind=corrected?"corrected":"correct";
-   const label=outcome==="supported"?"Correct with support.":outcome==="corrected"&&!corrected?"Correct on this attempt.":undefined;
-   const fresh=animateFeedback&&!a.priorResponse&&(outcome==="independent"||outcome==="supported"||corrected);
+   const kind="correct";
+   const label=undefined;
+   const fresh=animateFeedback&&!a.priorResponse;
    header=window.KeystoneFeedback.markup(kind,{key:session.index,animate:fresh,label});
   }
   h+='<div class="k-feedback '+(neutral?"pending":correct?"correct":"incorrect")+'"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+header+'</h2>';
@@ -768,21 +779,23 @@ function drawQuestion(animateFeedback=false){
   }
   h+='</div>';
  }
- if(showing&&(session.lastResult!==true||used||session.wasSkipped)&&
-    (q.type!=="written"||session.outcomes[session.index])){
-  var catchup=window.KeystoneHumanCatchup?.reteachFor(q,a);
-  if(catchup)h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">'+esc(catchup.label)+'</a></p>';
- }
+ var catchup=window.KeystoneHumanCatchup?.reteachFor(q,a);
+ if(catchup)h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
- if(!showing)h+='<div class="k-foot-actions"><button class="button primary k-cta" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Compare with key points →":"Check")+'</button>'+(used<availableHints.length?'<button class="button secondary k-hint-button" type="button" data-k-action="hint"'+(hintRemaining()>0?' hidden':'')+'>'+(used?'More help':'Hint')+'</button>':'')+'<button class="button quiet" type="button" data-k-action="skip">I don’t know · show me</button></div>';
- else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button><button class="button quiet" data-k-action="show-correction" type="button">Show answer</button></div>';
+ if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Help · reveal and explain the answer</button>':'')+'</div>';
+ else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button></div>';
+ else if(session.lastResult===false&&!session.wasSkipped)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button><button class="button secondary" data-k-action="next" type="button">Continue →</button></div>';
  else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button></div>';
  else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button></div>';
  else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(session.lastPlannedCheck?'Try a quick check':'Next question')+' →</button></div>';
  h+='</div><p class="k-question-footer">Topic '+q.area+' · '+esc(areaName(q.unit,q.area))+(q.knowledgeOnly?' · Knowledge practice only':q.samAligned?' · Skills reflected in OCR sample material':' · Specification coverage')+' · Original question</p></div>';
  show(h);
- if(!showing&&used<availableHints.length)startHintTimer();
+ // Only individually reviewed incidental definitions are available on Hint.
+ // Assessed terms remain restricted, including in the glossary search.
+ var paper=main.querySelector('.k-question-paper');
+ if(paper&&window.SiteVocabulary)window.SiteVocabulary.setAssessment(paper,{incidental:state.openedAt&&q.wordHelp&&Array.isArray(q.wordHelp.incidental)?q.wordHelp.incidental:[]});
+ if(!showing&&state.openedAt&&!state.help)startHintTimer();
 }
 function norm(s){return String(s||"").normalize("NFKC").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,"").replace(/\s+/g," ");}
 function validateAnswer(q,a){
@@ -800,8 +813,8 @@ function validateAnswer(q,a){
   if(!Number.isFinite(answer.value))return {ready:false,msg:answer.message,incompatibleUnit:answer.incompatibleUnit};
   return {ready:true,correct:NarajosAssessment.matches(answer.value,q.correct,q.tolerance??1e-9,q.stem,q.answerUnit)};
  }
- if(q.type==="short"){if(!String(a.text||"").trim())return {ready:false,msg:"Enter an answer first, or choose Not sure."};return {ready:true,correct:q.accepted.some(function(x){return norm(x)===norm(a.text);})};}
- return {ready:!!String(a.text||"").trim(),correct:null,msg:"Write an explanation first, or choose I don’t know."};
+ if(q.type==="short"){if(!String(a.text||"").trim())return {ready:false,msg:"Enter an answer first."};return {ready:true,correct:q.accepted.some(function(x){return norm(x)===norm(a.text);})};}
+ return {ready:!!String(a.text||"").trim(),correct:null,msg:"Write an explanation first."};
 }
 function planQuickCheck(q){
  if(session&&(session.skillId||session.point||session.scope==="methods"))return null; // Keep authored point sequences in their intended order.
@@ -838,7 +851,7 @@ function planQuickCheck(q){
 function record(q,outcome){
  initialiseOutcomes(session);
  if(session.outcomes[session.index])return;
- var helped=!!session.hintsUsed[q.id],quick=isQuickCheck(q);
+ var helped=!!session.hintsUsed[q.id]||!!supportState().reteach,quick=isQuickCheck(q);
  var previous=Object.prototype.hasOwnProperty.call(session.first,q.id);
  if(outcome==="correct")outcome=previous || currentAnswer().unitCorrection?"corrected":helped?"supported":"independent";
  var independent=outcome==="independent",got=independent||outcome==="supported"||outcome==="corrected";
@@ -891,7 +904,6 @@ function check(skip){
  if(!skip&&!v.ready){if(v.incompatibleUnit){a.unitCorrection ||= a.text;save();}var msg=main.querySelector(".k-error");if(!msg){msg=document.createElement("p");msg.className="k-error";msg.setAttribute("role","alert");main.querySelector(".k-foot-actions").prepend(msg);}msg.textContent=v.msg||"Choose an answer before checking.";return;}
  session.lastResult=skip?false:v.correct;
  session.wasSkipped=!!skip;
- if(!skip&&q.type==="short"&&session.lastResult===false)session.lastResult=null; // allow scientifically equivalent synonyms to be self-assessed
  session.phase="feedback";
  if(skip)record(q,"revealed");
  else if(session.lastResult!==null)record(q,session.lastResult?"correct":"incorrect");
@@ -996,7 +1008,7 @@ function route(r,renderer){
  if(old&&old.unit===unit&&old.scope===scope&&(origin||old.route===r||old.returnTo&&!old.topicContext&&!old.skillId)){
   // An unstarted legacy Quick Mix may still open on a random hard question.
   if(scope==="all"&&!old.quickMixVersion&&old.index===0&&old.phase==="ask"&&!Object.keys(old.first||{}).length)return makeSession(unit,scope,r);
-  session=old;
+  session=old;if(pausedSession===old)pausedSession=null;
   if(origin){session.returnTo=origin;session.route=r;save();}
   return drawQuestion();
  }
@@ -1031,8 +1043,6 @@ main.addEventListener("click",function(e){
  var repeatPoint=e.target.closest("[data-repeat-point]");if(repeatPoint&&ladders){var point=ladders.get(repeatPoint.getAttribute("data-repeat-point"));if(point){var again="challenge/"+point.unit+"/"+point.id;if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(again);return makeSession(point.unit,point.id,again);}}
  if(start&&skills){var sk=skills.get(start.getAttribute("data-start-skill"));var path=parseSkillRoute(lastRoute);if(sk&&path&&path.skillId===sk.id&&path.unit===sk.unit){if(window.KeystoneHumanApp)window.KeystoneHumanApp.replaceRoute(lastRoute);return startSkill(sk,lastRoute);}}
  if(!session||!visible)return;
- var reteach=e.target.closest("[data-reteach-to]");
- if(reteach){session.reteachTo=reteach.dataset.reteachTo;save();}
  var move=e.target.closest("[data-move]");
  if(move){var q=current();if(!q||q.type!=="order")return;
   var a=session.answers[q.id],i=Number(move.dataset.pos),j=i+(move.dataset.move==="up"?-1:1);
@@ -1044,11 +1054,16 @@ main.addEventListener("click",function(e){
  }
  var btn=e.target.closest("[data-k-action]");if(!btn)return;
  if(btn.dataset.kAction==="hint")showNextHint();
+ if(btn.dataset.kAction==="help")showHelp();
+ if(btn.dataset.kAction==="continue-help"&&supportState().help&&session.phase==="ask"){
+  session.phase="feedback";session.lastResult=false;session.wasSkipped=true;record(current(),"revealed");next();return;
+ }
+ if(btn.dataset.kAction==="retry"){delete session.outcomes[session.index];session.phase="ask";save();drawQuestion();}
  if(btn.dataset.kAction==="check")check(false);
  if(btn.dataset.kAction==="reveal")check(false);
- if(btn.dataset.kAction==="skip")check(true);
+
  if(btn.dataset.kAction==="correct")correctOrReveal(false);
- if(btn.dataset.kAction==="show-correction")correctOrReveal(true);
+
  if(btn.dataset.kAction==="next")next();
  if(btn.dataset.kAction==="finish-review")finishWrittenReview();
  if(btn.dataset.kAction==="self-good")gradeSelf(true);
@@ -1056,5 +1071,5 @@ main.addEventListener("click",function(e){
 });
 main.addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest('[data-k-action="hint"]'))return;if(e.key!=="Tab"&&e.key!=="Shift")noteAnswerActivity();});
 window.addEventListener("beforeunload",function(e){if(isActive()){e.preventDefault();e.returnValue="";}});
-window.KeystoneHumanChallenge={route:route,isActive:isActive,discard:discard,pause:pause,stats:unitStats,questionCount:all.length,types:Array.from(new Set(all.map(function(q){return q.type;}))),icon:icon,resumeActivities:resumeActivities,localSessionKeys:localSessionKeys,hasResume:function(){return !!savedSession();},resumeRoute:function(origin){var old=savedSession(origin);return old?old.route:null;}};
+window.KeystoneHumanChallenge={route:route,isActive:isActive,discard:discard,pause:pause,prepareLeave:prepareLeave,prepareReteach:prepareReteach,confirmReteach:confirmReteach,saveFailed:function(){return saveFailed;},stats:unitStats,questionCount:all.length,types:Array.from(new Set(all.map(function(q){return q.type;}))),icon:icon,resumeActivities:resumeActivities,localSessionKeys:localSessionKeys,hasResume:function(){return !!savedSession();},resumeRoute:function(origin){var old=savedSession(origin);return old?old.route:null;}};
 })();

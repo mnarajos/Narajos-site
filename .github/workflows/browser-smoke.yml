@@ -74,6 +74,8 @@ jobs:
         run: node scripts/check-ks3-check.mjs
       - name: Test Human Biology membrane components Revise
         run: node scripts/check-human-membrane-components.mjs
+      - name: Test Human Biology challenge support
+        run: node scripts/check-human-challenge-support.mjs
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
       - name: Retain viewport screenshots for visual review

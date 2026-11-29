@@ -41,6 +41,7 @@ function generate(id,level,seed){
   var pairs=level<3?[["mm","µm",1000],["µm","nm",1000]]:[["µm","mm",.001],["nm","µm",.001],["nm","mm",.000001]];
   var p=pick(pairs);a=level<3?int(1,90)/10:int(10,900)*10;out=a*p[2];
   q=number("Convert "+fmt(a)+" "+p[0]+" to "+p[1]+".",out,p[1],"1 mm = 1000 µm; 1 µm = 1000 nm. "+fmt(a)+" × "+p[2]+" = "+fmt(out)+" "+p[1]+".",[a/p[2],a*100,a/100]);
+  q.hintCue="There are 1000 µm in a mm and 1000 nm in a µm. Decide whether converting to smaller units needs a larger number.";
   q.misconception="Check whether the answer needs more smaller units or fewer larger units.";
  }else if(id==="magnification"){
   a=int(2,35)*2;b=pick([100,200,400,500,1000]);n=a*b/1000;
@@ -50,12 +51,14 @@ function generate(id,level,seed){
  }else if(id==="division"){
   a=pick([100,200,400,500]);b=int(2,16)*5;n=a*b/100;
   q=level<3?number(n+" of "+a+" cells are in mitosis. What percentage are dividing?",b,"%","Dividing ÷ total × 100 = "+n+" ÷ "+a+" × 100 = "+b+"%.",[n/(a-n)*100,n/a,n]):number(b+"% of "+a+" cells are in mitosis. How many "+(level===4?"are not":"are")+" in mitosis?",level===4?a-n:n,"cells",b+" ÷ 100 × "+a+" = "+n+" dividing cells."+(level===4?" Not dividing = "+a+" − "+n+" = "+(a-n)+".":""),[b,a,n]);
+  q.hintCue=level<3?"A percentage compares the number dividing with the total, multiplied by 100.":"Convert the percentage to a fraction of the total; if asked for cells not dividing, subtract from the total.";
  }else if(id==="ventilation"||id==="cardiac"){
   var vent=id==="ventilation";a=vent?int(10,25):pick([60,70,80,90,100,120]);b=vent?int(4,10)*100:pick([50,60,70,80,90]);out=a*b;
   var equation=vent?"Ventilation = breathing rate × tidal volume.":"Cardiac output = heart rate × stroke volume.";
   var given=vent?"Breathing rate is "+a+" breaths/min; tidal volume is "+b+" cm³.":"Heart rate is "+a+" beats/min; stroke volume is "+b+" cm³/beat.";
   if(level<3)q=number(given+" Calculate "+(vent?"ventilation":"cardiac output")+" in "+(level===1?"cm³/min":"L/min")+". "+equation,level===1?out:out/1000,level===1?"cm³/min":"L/min",equation+" "+a+" × "+b+" = "+out+" cm³/min = "+fmt(out/1000)+" L/min.",[a+b,out/100,out*1000]);
   else q=number((vent?"Ventilation":"Cardiac output")+" is "+fmt(out/1000)+" L/min. "+(vent?"Breathing":"Heart")+" rate is "+a+(vent?" breaths/min.":" beats/min.")+" Find "+(vent?"tidal":"stroke")+" volume in cm³. "+equation,b,"cm³",fmt(out/1000)+" L/min = "+out+" cm³/min. Volume = "+out+" ÷ "+a+" = "+b+" cm³.",[out*a,out/1000/a,out]);
+  q.hintCue=level<3?"Multiply the rate by the volume per breath or beat. For litres, convert from cm³ using 1000 cm³ per litre.":"Convert litres to cm³, then rearrange the supplied equation to divide output per minute by rate.";
  }else if(id==="growth"){
   a=pick([20,40,50,100,200]);b=int(2,level<3?5:8);n=pick([15,20,30,40]);out=a*Math.pow(2,b);
   q=level<3?number("A culture starts with "+a+" bacteria and doubles every generation. How many after "+b+" generations?",out,"bacteria","Final number = initial number × 2ⁿ = "+a+" × 2^"+b+" = "+out+".",[a*2*b,a+b,a*Math.pow(2,b-1)]):number("A culture starts with "+a+" bacteria and doubles every "+n+" minutes. How many after "+b*n+" minutes? Assume uninterrupted exponential growth.",out,"bacteria","Generations = "+b*n+" ÷ "+n+" = "+b+". Final number = "+a+" × 2^"+b+" = "+out+".",[a*2*b,a*b,a*Math.pow(2,b-1)]);
@@ -78,6 +81,7 @@ function generate(id,level,seed){
   a=int(10,30);b=int(2,6);var values=[a-b,a,a+b];
   if(level===4){values=[a-b,a,a,a+b,a+5*b];q=number("Study measurements are "+values.join(", ")+" arbitrary units. Find the median.",a,"arbitrary units","Put the values in order. The middle of five readings is the third reading: "+a+". A median is not the sum divided by five.",[values.reduce(function(x,y){return x+y;},0)/5,5,a+5*b]);}
   else q=number("Three separate samples give measurements of "+values.join(", ")+" arbitrary units. Calculate the mean.",a,"arbitrary units","Mean = ("+values.join(" + ")+") ÷ 3 = "+a+". Averaging describes these readings; it does not remove systematic error.",[a*3,a/3,b]);
+  q.hintCue=level===4?"Order the measurements and locate the middle value.":"Add the separate measurements, then divide by how many measurements there are.";
  }else if(id==="graph"||id==="rate"){
   a=int(2,8)*10;b=int(1,4)*10;n=pick([2,4,5,10]);var vals=[a,a+b,a+3*b],times=[0,n,2*n];
   q=number(id==="rate"?"Use the graph: calculate mean rate of increase from "+n+" to "+2*n+" days.":level<3?"Use the graph: what is the response at "+n+" days?":"Use the graph: how much does the response increase between "+n+" and "+2*n+" days?",id==="rate"?2*b/n:level<3?a+b:2*b,id==="rate"?"arbitrary units/day":"arbitrary units",id==="rate"?"Mean rate = change in response ÷ change in time = ("+(a+3*b)+" − "+(a+b)+") ÷ ("+2*n+" − "+n+") = "+fmt(2*b/n)+" arbitrary units/day.":level<3?"Read the response on the vertical axis at "+n+" days: "+(a+b)+" arbitrary units.":"Final − initial = "+(a+3*b)+" − "+(a+b)+" = "+2*b+" arbitrary units.",[a+3*b,2*b,3*b]);
@@ -89,6 +93,7 @@ function generate(id,level,seed){
   else if(mode===1)q=choice(p.context+" Which is the dependent variable?",[p.dv,p.iv,p.control,"The hypothesis"],"The dependent variable is the measured result: "+p.dv+".","What is changed and what is measured are different roles.");
   else if(mode===2)q=choice(p.context+" Which should be controlled for a fair comparison?",[p.control,p.iv,p.dv,"The conclusion"],p.why,"Do not keep the independent variable constant across the different conditions.");
   else q=choice(p.context+" Which change best tests reproducibility?",["An independent team repeats the study using an appropriate comparable method","The same person rereads the same recorded value","The original results are copied into a new table","The original team removes results that disagree"],"Reproducibility concerns consistent findings with a different investigator or method. Repeated measurements by the same team assess repeatability.","Copying data or selectively deleting results is not replication.");
+  q.hintCue=["Identify what the investigator deliberately changes.","Identify the outcome measured in response to the change.","Consider another factor that could affect the outcome and should be kept consistent.","Who carries out the comparison, and is it a new investigation or just the same data?"][mode];
  }else if(id==="evidence"){
   a=int(20,70);b=int(5,15);n=int(40,150)*10;
   var contexts=["exercise frequency and heart health","smoking exposure and lung disease","sleep duration and self-reported tiredness","dietary fibre intake and bowel health","age and vaccine antibody response","air pollution exposure and respiratory symptoms"];
@@ -96,6 +101,7 @@ function generate(id,level,seed){
   if(level<3)q=choice("An observational study of "+n+" adults finds an association between "+context+". Which conclusion is justified?",["The measured variables are associated; this alone does not establish causation","The first variable definitely causes the second","Confounding variables cannot explain the association","Every individual follows the same pattern"],"Observational associations may reflect confounding or other explanations. A larger sample alone does not establish cause.","Association and causation are different claims.");
   else if(level===3)q=choice("A study of "+context+" recruits "+n+" volunteers from one sports club. What limits generalisation?",["The sample may not represent the wider population","The sample guarantees a causal conclusion","Volunteering removes all selection bias","A large sample always represents everyone"],"Recruiting from one club may select people with shared characteristics. Sample size does not fix a biased sampling method.","A representative sample matters as well as the number of participants.");
   else q=choice("A trial reports recovery in "+a+"% of a treatment group and "+(a-b)+"% of a control group. Which extra information best helps judge the difference?",["Group sizes and uncertainty around each estimate","Only the name of the treatment","Only the colours used on the chart","Only the order of the results in the report"],"Sample size and uncertainty help judge how consistent the data are with a real difference. Percentages alone do not establish statistical significance.","A numerical difference does not by itself demonstrate a reliable treatment effect.");
+  q.hintCue=level<3?"Could another factor explain an observed association without a direct causal link?":level===3?"What might people in one sports club have in common that differs from other people?":"What information would help you judge how precisely the percentages estimate each group?";
  }
  if(!q)throw new Error("Missing generator");
  q.id="skill-"+id+"-"+level+"-"+(seed>>>0);q.skillId=id;q.unit=sk.unit;q.area=sk.area;q.section=sk.section;
