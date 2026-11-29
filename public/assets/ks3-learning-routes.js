@@ -8,6 +8,8 @@ export function mountKS3LearningRoutes(model, lesson, steps) {
   let route = ["learn", "revise", "challenge"].includes(params.get("route")) ? params.get("route") : "learn";
   const parseTask = value => /^[1-9]\d*$/.test(value || "") && Number(value) <= steps.length ? Number(value) : 1;
   let task = parseTask(params.get("task"));
+  const parseReturnTask = value => /^[1-9]\d*$/.test(value || "") && Number(value) <= steps.length ? Number(value) : null;
+  let returnTask = parseReturnTask(params.get("returnTask"));
   const key = "narajos.ks3.routes." + lesson.id;
   let states = {}, storageAvailable = true;
   try { states = JSON.parse(sessionStorage.getItem(key) || "{}"); } catch (_) { storageAvailable = false; }
@@ -35,8 +37,40 @@ export function mountKS3LearningRoutes(model, lesson, steps) {
     section.append(list); model.append(section);
   }
   const returnAfterTeaching = button("Return to question", () => render(true));
-  const continueAfterTeaching = button("Continue to Revise", () => navigate("revise", 1), "school-primary");
-  model.after(returnAfterTeaching, continueAfterTeaching);
+  const continueAfterTeaching = button("Continue to Revise", () => navigate("revise", returnTask || 1), "school-primary");
+  const teachingActions = el("div", "", "school-journey-actions");
+  teachingActions.append(returnAfterTeaching, continueAfterTeaching);
+  model.after(teachingActions);
+  // Keep the original guided checks and written activity, including its existing
+  // draft and model comparison, available alongside the teaching in Learn.
+  const morePractice = el("details", "", "school-lesson-extras");
+  morePractice.append(el("summary", "More practice"));
+  // The original scaffolded journey has guided questions of its own. Keep
+  // their authored cues, choices and diagrams together in Learn.
+  for (const [index, step] of steps.entries()) {
+    if (!step.guide) continue;
+    const guided = el("article", "", "practice-card");
+    guided.dataset.catchupCheck = "";
+    guided.dataset.ks3GuidedPractice = "";
+    const heading = el("h3", step.prompt);
+    heading.id = "ks3-guided-" + index;
+    guided.setAttribute("aria-labelledby", heading.id);
+    guided.append(el("h2", "Guided practice"), heading, el("p", step.guide, "school-guided-prompt"));
+    if (step.reference) guided.append(step.reference.render());
+    if (step.image) { const img = el("img"); [img.src, img.alt] = step.image; guided.append(img); }
+    const choices = el("ul", "", "ks3-choices");
+    for (const [label, feedback, correct] of [[step.answer, step.reasoning, true], ...step.options.map(option => [option.label, option.feedback, false])]) {
+      const item = el("li"), choice = el("button", label);
+      choice.type = "button"; choice.dataset.feedback = feedback || step.reasoning;
+      if (correct) choice.dataset.correct = "";
+      choice.setAttribute("aria-pressed", "false"); item.append(choice); choices.append(item);
+    }
+    const check = el("button", "Check", "ks3-check-button"); check.type = "button";
+    const feedback = el("p", "", "ks3-feedback"); feedback.setAttribute("role", "status");
+    guided.append(choices, check, feedback); morePractice.append(guided);
+  }
+  morePractice.append(...extras);
+  continueAfterTeaching.before(morePractice);
   const topic = el("a", "Return to KS3 topics", "school-secondary"); topic.href = "/ks3/";
   shell.append(topic);
   function persist() {
@@ -44,12 +78,16 @@ export function mountKS3LearningRoutes(model, lesson, steps) {
     catch (_) { storageAvailable = false; }
     storage.textContent = storageAvailable ? "Responses are kept in this tab during this session." : "Your response could not be saved. Avoid reloading or closing this page to retain it.";
   }
-  function urlFor(nextRoute, number) {
+  function urlFor(nextRoute, number, origin = returnTask) {
     const u = new URL(location.href); u.searchParams.set("route", nextRoute);
     if (number) u.searchParams.set("task", String(number)); else u.searchParams.delete("task");
+    if (nextRoute === "learn" && origin) u.searchParams.set("returnTask", String(origin));
+    else u.searchParams.delete("returnTask");
     return u;
   }
-  function navigate(nextRoute, number = task) {
+  function navigate(nextRoute, number) {
+    if (nextRoute === "learn" && route !== "learn") returnTask = route === "revise" ? task : null;
+    if (number === undefined) number = nextRoute === "revise" && route === "learn" ? returnTask || 1 : task;
     route = nextRoute; task = number;
     try { history.pushState({}, "", urlFor(route, route === "revise" ? task : null)); } catch (_) {}
     render(true);
@@ -57,20 +95,23 @@ export function mountKS3LearningRoutes(model, lesson, steps) {
   window.addEventListener("popstate", () => {
     const p = new URLSearchParams(location.search);
     route = ["learn", "revise", "challenge"].includes(p.get("route")) ? p.get("route") : "learn";
-    task = parseTask(p.get("task")); render(true);
+    task = parseTask(p.get("task")); returnTask = parseReturnTask(p.get("returnTask")); render(true);
   });
   function render(focus = false, reteach = false) {
     disposeSupport(); disposeSupport = () => {};
     nav.replaceChildren(); content.replaceChildren();
     for (const [name, value] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge (in development)", "challenge"]]) {
-      const a = el("a", name, "school-secondary"); a.href = urlFor(value, value === "revise" ? task : null).href;
+      const destinationTask = value === "revise" ? (route === "learn" ? returnTask || 1 : task) : null;
+      const origin = value === "learn" && route !== "learn" ? (route === "revise" ? task : null) : returnTask;
+      const a = el("a", name, "school-secondary"); a.href = urlFor(value, destinationTask, origin).href;
       if (value === route) a.setAttribute("aria-current", "page");
       a.addEventListener("click", e => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate(value); }); nav.append(a);
     }
     model.hidden = route !== "learn" && !reteach;
     returnAfterTeaching.hidden = !reteach;
     continueAfterTeaching.hidden = route !== "learn" || reteach;
-    extras.forEach(node => { node.hidden = true; });
+    continueAfterTeaching.textContent = returnTask ? "Return to question" : "Continue to Revise";
+    morePractice.hidden = route !== "learn" || reteach;
     storage.hidden = route !== "revise" && !reteach;
     if (route === "challenge") {
       const heading = el("h2", "Site in development"); heading.tabIndex = -1;
@@ -108,7 +149,7 @@ export function mountKS3LearningRoutes(model, lesson, steps) {
       const label = el("label"), input = el("input"); input.type = "radio"; input.name = "answer"; input.value = option.label; input.checked = state.selected === option.label; input.disabled = !!state.correct;
       label.append(input, document.createTextNode(option.label)); choices.append(label);
     }
-    const controls = el("div", "", "school-journey-actions"), check = el("button", "Check", "school-primary"); check.type = "submit"; check.hidden = !!state.correct;
+    const controls = el("div", "", "school-journey-actions"), check = el("button", "Check", state.helpViewed ? "school-secondary" : "school-primary"); check.type = "submit"; check.hidden = !!state.correct;
     const hint = button("Hint", () => support.showHint()); hint.disabled = !!state.hintOpened; hint.hidden = !!state.correct;
     const help = button("Help (shows answer explanation)", () => support.showHelp()); help.hidden = true;
     controls.append(check, hint, help, button("Reteach", () => render(true, true)));
