@@ -40,7 +40,7 @@
     },
     "learn-transfer": {
       route: "learn", title: "Apply the evidence to a different tissue", intro: `<p>A different plant tissue is tested in sucrose solutions for the same time. Its simulated mean mass change is +1% at 0.20 mol dm⁻³ and −3% at 0.30 mol dm⁻³. Assume the relationship is straight between these points and equilibrium was reached.</p><div class="osm-table-wrap"><table style="min-width:0;width:100%"><caption>Illustrative calibration for these sucrose solutions at the same temperature</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Solution water potential / kPa</th></tr></thead><tbody><tr><td>0.20</td><td>−480</td></tr><tr><td>0.225</td><td>−540</td></tr><tr><td>0.30</td><td>−720</td></tr></tbody></table></div>`,
-      prompt: "Estimate the tissue's water potential. Enter a signed number in kPa.", kind: "number", answer: -540, tolerance: 10,
+      prompt: "Estimate the tissue's water potential in kPa. Include − if the value is below zero or + if it is above zero.", kind: "number", signed: true, answer: -540, tolerance: 10,
       hints: ["First estimate the concentration where the mean is zero; then look up that solution in the calibration."],
       correct: "Correct. Zero is one-quarter of the way from 0.20 to 0.30, at 0.225 mol dm⁻³. The calibration gives −540 kPa, an estimate of the tissue's water potential if equilibrium was reached.",
       retry: "Find the zero-change concentration first, then use that row of the calibration. Keep the negative sign.",
@@ -48,12 +48,12 @@
     },
     "revise-mass": {
       route: "revise", title: "Calculate percentage change", intro: `<p>In simulated practical results, a potato cylinder starts at 2.50 g and ends at 2.60 g after soaking and blotting.</p>`,
-      prompt: "Calculate the percentage change in mass. Enter a signed number, to one decimal place; the unit is %.", kind: "number", answer: 4, tolerance: 0.000001,
+      prompt: "Calculate the percentage change in mass to one decimal place. Include + for a gain in mass or − for a loss.", kind: "number", signed: true, unitLabel: "%", answer: 4, tolerance: 0.000001,
       hints: ["Subtract the initial mass from the final mass.", "Divide the change by the initial mass, then multiply by 100."], correct: "Correct. (2.60 − 2.50) ÷ 2.50 × 100 = +4.0%. The positive sign indicates a gain in mass.", retry: "Use the initial mass as the denominator and keep the sign. Try again.", model: "+4.0%: (2.60 − 2.50) ÷ 2.50 × 100. The cylinder gained mass.", next: "revise-apply"
     },
     "revise-apply": {
       route: "revise", title: "Apply the calculation again", intro: `<p>A second simulated potato cylinder starts at 2.40 g and ends at 2.26 g after soaking and blotting.</p>`,
-      prompt: "Calculate the percentage change in mass. Enter a signed number, to one decimal place; the unit is %.", kind: "number", answer: -5.8, tolerance: 0.000001,
+      prompt: "Calculate the percentage change in mass to one decimal place. Include + for a gain in mass or − for a loss.", kind: "number", signed: true, unitLabel: "%", answer: -5.8, tolerance: 0.000001,
       hints: ["Find the final mass minus the initial mass; keep the sign.", "Divide −0.14 g by 2.40 g and multiply by 100."], correct: "Correct. (2.26 − 2.40) ÷ 2.40 × 100 ≈ −5.8%. The cylinder lost mass.", retry: "A fall in mass gives a negative change. Divide by the initial mass and try again.", model: "Approximately −5.8%: (2.26 − 2.40) ÷ 2.40 × 100. The cylinder lost mass.", next: "challenge-loss"
     },
     "challenge-loss": {
@@ -96,7 +96,7 @@
     targetedTeachingTitle: (route, id) => id === "learn-method" ? "Revisit the practical method" : id === "learn-graph" || id === "learn-transfer" ? "Revisit zero change and calibration" : route === "revise" ? "Revisit percentage change and water potential" : "Revisit water potential",
     reteachTarget: (id, route) => id === "learn-transfer" ? "learn-graph" : route === "revise" || id === "learn-method" || id === "learn-graph" || id === "challenge-interpret" || id === "challenge-explain" ? "learn-results" : "learn-water",
     acceptsPercent: (id, route) => route === "revise",
-    invalidNumberMessage: (id, route) => id === "learn-transfer" ? "Enter a signed number in kPa, without a unit or % sign." : route === "revise" ? "Enter a number for the percentage change; the % sign is optional." : "Enter a number in mol dm⁻³ without a % sign or other unit.",
+    invalidNumberMessage: (id, route) => id === "learn-transfer" ? "Enter the water potential as a number in kPa. Include − for a value below zero or + for a value above zero; do not include a unit or % sign." : route === "revise" ? "Enter the percentage change as a number. Include + for a gain or − for a loss; the % sign is optional." : "Enter a number in mol dm⁻³ without a % sign or other unit.",
     extraIntro: (id, returnTask) => id === "learn-results" && (returnTask === "challenge-interpret" || returnTask === "challenge-explain") ? `<p><strong>Worked example: estimate a zero-change concentration.</strong> In a different illustrative dataset, +6% at 0.10 mol dm⁻³ and −2% at 0.20 mol dm⁻³ bracket zero. Assuming a straight line between these points, zero is three-quarters of the way from +6 to −2: 0.10 + (3/4 × 0.10) = 0.175 mol dm⁻³. This is a concentration, not a numerical water potential. If equilibrium was reached, the water potential of the solution at this concentration estimates the tissue’s water potential.</p>` : ""
   });
   window.OsmosisPilot = pilot;

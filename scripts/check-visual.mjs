@@ -6,6 +6,7 @@ import {checkHumanCatchup} from "./check-human-catchup.mjs";
 import {checkHumanMembranePilot} from "./check-human-membrane-pilot.mjs";
 import {checkALevelExam} from "./check-alevel-exam.mjs";
 import {checkGCSECatchup} from "./check-gcse-catchup.mjs";
+import {checkGCSEPhotosynthesisPilot} from "./check-gcse-photosynthesis-pilot.mjs";
 import {checkCompactCatchupFigures} from "./check-catchup-compact-figures.mjs";
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
@@ -24,6 +25,7 @@ const pages = [
 ];
 
 try {
+  await checkGCSEPhotosynthesisPilot(browser,base);
   await checkHumanMembranePilot(browser,base);
   await checkTeachingArticle(browser,base,{audit:axe.source});
   await checkCompactCatchupFigures(browser,base);

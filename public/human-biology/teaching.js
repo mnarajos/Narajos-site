@@ -164,7 +164,7 @@
       '<button type="button" class="button quiet" data-hb-action="explain">Show explanation</button>';
     const commonHelp = '<button type="button" class="button secondary" data-hb-action="hint"><span>Hint</span></button>' +
       '<button type="button" class="button quiet" data-hb-action="explain" hidden>Help (shows answer explanation)</button>';
-    const teaching = commonSupport ? '<details class="hb-targeted-teaching"><summary data-hb-reteach>Revisit teaching</summary><p>' +
+    const teaching = commonSupport ? '<details class="hb-targeted-teaching"><summary data-hb-reteach>Reteach</summary><p>' +
       escape(question.supportTeaching || "") + '</p><button type="button" class="button quiet" data-hb-return-question>Return to question</button></details>' : '';
     return '<' + tag + ' class="paper panel hb-teach-stage" data-hb-stage="' + stage + '"' + (booklet ? ' hidden' : '') + '>' +
       stageSummary(stage === "guided" ? "steps" : choice ? "target" : "pen", title, null, booklet) +
@@ -393,7 +393,6 @@
             }
           }, remaining));
         }
-        section.querySelector("[data-hb-reteach]").textContent = state.revealed || state.wrong ? "Reteach" : "Revisit teaching";
         section.querySelector("[data-hb-retry]").hidden = !(state.accepted || state.outcome === "selfReview");
         window.SiteVocabulary?.update();
       }
@@ -415,7 +414,10 @@
       if (state.outcome === "selfReview" && comparing && !commonSupport) html = '<p>Self-review saved.</p>';
       if (state.outcome && !comparing) {
         let heading = outcomeLabels[state.outcome];
-        if (state.accepted && state.outcome === "explained") {
+        if (commonSupport && state.accepted) {
+          const feedbackKey = "human-biology/" + key + "/" + section.dataset.hbStage;
+          heading = window.KeystoneFeedback.markup("correct", { key: feedbackKey, animate });
+        } else if (state.accepted && state.outcome === "explained") {
           heading = "Answer checked after seeing the explanation.";
         } else if (["guided", "independent", "corrected", "followup"].includes(state.outcome)) {
           const kind = state.outcome === "corrected" ? "corrected" : "correct";
@@ -425,7 +427,7 @@
         }
         html = '<p><strong>' + heading + '</strong></p>' + html;
         if (question.points) html += list(question.points);
-        if (!booklet || !state.accepted || state.wrong || state.revealed) {
+        if ((commonSupport && state.accepted) || !booklet || !state.accepted || state.wrong || state.revealed) {
           html += '<p>' + escape(question.explanation) + '</p>';
         } else {
           html += '<details><summary>Why?</summary><p>' + escape(question.explanation) + '</p></details>';
@@ -499,7 +501,7 @@
         if (textarea) {
           if (detailedReview && textarea.value.trim()) state.original = textarea.value.trim();
           else if (textarea.value.trim()) state.outcome = "selfReview";
-          else state.note = commonSupport ? "Write an explanation first. You can use Hint or revisit teaching." : "Write an explanation first, or show the model for help.";
+          else state.note = commonSupport ? "Write an explanation first. You can use Hint or Reteach." : "Write an explanation first, or show the model for help.";
         } else {
           const selected = form.querySelector("input:checked");
           if (!selected) state.note = "Choose one answer.";
@@ -615,6 +617,11 @@
       };
       const next = stages[id];
       if (!next || (id === "followup" && root.querySelector("[data-hb-followup]").hidden)) return;
+      // Hidden stages keep their DOM. Remove the one-shot animation marker
+      // before switching so returning to feedback cannot replay its success.
+      if (commonSupport) root.querySelectorAll("[data-feedback-animate]").forEach(feedback => {
+        feedback.removeAttribute("data-feedback-animate");
+      });
       Object.entries(stages).forEach(([name, stage]) => { if (stage) stage.hidden = name !== id; });
       // Some teaching figures answer a later independent question directly.
       // Restore them when a learner returns to a teaching or guided stage.

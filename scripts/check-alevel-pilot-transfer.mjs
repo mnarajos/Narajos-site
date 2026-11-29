@@ -62,7 +62,10 @@ export async function checkPilotTransfer(browser, base) {
     await theory.getByRole("textbox").fill(theoryExplanation);
     await theory.getByRole("button", { name: "Review answer" }).press("Enter");
     assert.match(await theory.locator(".osm-feedback").innerText(), /site has not marked your writing/i);
-    await theory.getByText("Revisit water potential and osmosis", { exact: true }).press("Enter");
+    await theory.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await theory.getByRole("heading", { name: "Predict net movement" }).waitFor();
+    await theory.getByRole("link", { name: "Return to question", exact: true }).press("Enter");
+    await theory.getByRole("heading", { name: "Explain a mass gain" }).waitFor();
     assert.equal(await theory.getByRole("textbox").inputValue(), theoryExplanation, "targeted teaching should preserve a written revision response");
     await go("theory-a2-osmosis?route=challenge&task=challenge-total");
     await theory.getByRole("heading", { name: "Combine water-potential components" }).waitFor();
@@ -148,11 +151,32 @@ export async function checkPilotTransfer(browser, base) {
     await host.getByRole("heading", { name: "Apply the evidence to a different tissue" }).waitFor();
     assert(await host.locator(".osm-table-wrap").evaluate(el => el.scrollWidth <= el.clientWidth + 2), "the calibration must fit without clipping at 320px");
     const tissueAnswer = host.getByRole("textbox");
+    assert.equal((await host.locator('label[for="osmosis-answer"]').innerText()).trim(),
+      "Estimate the tissue's water potential in kPa. Include − if the value is below zero or + if it is above zero.");
+    assert.equal(await tissueAnswer.getAttribute("type"), "text");
+    assert.equal(await tissueAnswer.getAttribute("inputmode"), "text", "A signed water potential uses a keyboard with sign keys");
+    await tissueAnswer.fill("abc");
+    await host.getByRole("button", { name: "Check answer" }).press("Enter");
+    const invalidWaterPotential = await host.locator(".osm-feedback").innerText();
+    assert.match(invalidWaterPotential, /water potential.*include − for a value below zero.*\+ for a value above zero/i);
+    assert.doesNotMatch(invalidWaterPotential, /gain|loss|540/i, "Water potential validation describes its sign without revealing the answer");
     await tissueAnswer.fill("0.225");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await host.locator(".osm-feedback").innerText(), /not quite/i, "concentration alone is not a water potential");
+    for (const value of ["540", "+540"]) {
+      await tissueAnswer.fill(value);
+      await host.getByRole("button", { name: "Check answer" }).press("Enter");
+      assert.equal(await host.locator(".osm-feedback").getAttribute("data-outcome"), "retry", "A missing or incorrect negative sign is wrong");
+    }
+    await tissueAnswer.fill("-540%");
+    await host.getByRole("button", { name: "Check answer" }).press("Enter");
+    assert.match(await host.locator(".osm-feedback").innerText(), /without a unit or % sign|do not include a unit or % sign/i);
+    await tissueAnswer.fill("−540");
+    await host.getByRole("button", { name: "Check answer" }).press("Enter");
+    assert.equal(await host.locator(".osm-feedback").getAttribute("data-outcome"), "correct", "The proper minus symbol is accepted");
     await tissueAnswer.fill("-540");
     await host.getByRole("button", { name: "Check answer" }).press("Enter");
+    assert.equal(await host.locator(".osm-feedback").getAttribute("data-outcome"), "correct", "Keyboard hyphen-minus is accepted");
     assert.match(await host.locator(".osm-feedback").innerText(), /0\.225.*−540.*equilibrium/i);
     await host.getByRole("link", { name: "Back: Interpret a mass-change graph" }).press("Enter");
     await host.getByRole("heading", { name: "Interpret a mass-change graph" }).waitFor();
@@ -196,7 +220,7 @@ export async function checkPilotTransfer(browser, base) {
       await host.getByRole("button", { name: "Check answer" }).press("Enter");
       const originalFeedback = await host.locator(".osm-feedback").innerText();
       assert.match(originalFeedback, /not quite/i);
-      await host.locator(".osm-feedback").getByRole("link", { name: "Reteach" }).press("Enter");
+      await host.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
       await host.getByRole("heading", { name: "Estimate actual cell size" }).waitFor();
       assert.match(new URL(page.url()).hash, /task=learn-size&return=revise-size/);
       await host.getByRole("link", { name: "Challenge", exact: true }).press("Enter");

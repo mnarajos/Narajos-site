@@ -39,6 +39,7 @@ export async function checkOsmosisPilot(browser, base) {
       assert(await pilot.locator(".osm-hints p").first().isVisible());
     }
     const interpolation = pilot.getByLabel(/Estimate the sucrose concentration/);
+    assert.equal(await interpolation.getAttribute("inputmode"), "decimal", "Unsigned concentration keeps its existing decimal keyboard");
     await interpolation.fill("0.28%");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     assert.match(await pilot.locator(".osm-feedback").innerText(), /without a % sign or other unit/i);
@@ -82,7 +83,8 @@ export async function checkOsmosisPilot(browser, base) {
     await go("practical-3?route=challenge&task=challenge-loss");
     await pilot.getByRole("radio", { name: /−1% at 0.30/ }).check();
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await pilot.locator(".osm-feedback").innerText(), /Correct.*water loss/i);
+    assert.match(await pilot.locator(".osm-feedback").innerText(), /water loss/i);
+    assert.equal(await pilot.locator('.osm-feedback [data-learning-feedback="correct"]').count(), 1);
     await pilot.getByRole("link", { name: /Continue: Estimate the matching concentration/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Estimate the matching concentration" }).waitFor();
     await pilot.getByRole("link", { name: "Back: Identify water loss" }).press("Enter");
@@ -96,13 +98,17 @@ export async function checkOsmosisPilot(browser, base) {
     await answer.fill("5");
     assert.equal(await pilot.getByRole("button", { name: "Check answer" }).innerText(), "Check");
     assert.equal(await pilot.getByRole("button", { name: "Show answer" }).count(), 0);
-    assert(await pilot.getByText("Revisit percentage change and water potential", { exact: true }).isVisible());
     const targetedTeaching = pilot.locator(".osm-teaching");
-    await targetedTeaching.locator("summary").press("Enter");
-    assert.match(await targetedTeaching.innerText(), /final mass.*initial mass/i);
-    assert.match(await targetedTeaching.innerText(), /\+5\.0\s*%/);
-    assert.doesNotMatch(await targetedTeaching.innerText(), /\+?4\.0\s*%/, "immediate teaching must not disclose the current answer");
-    await targetedTeaching.locator("summary").press("Enter");
+    const quietReteach = targetedTeaching.getByRole("link", { name: "Reteach", exact: true });
+    assert.equal(await quietReteach.count(), 1, "Reteach is available before checking");
+    const touchTarget = await quietReteach.boundingBox();
+    assert(touchTarget && touchTarget.height >= 44 && touchTarget.width >= 44, "Reteach has a usable mobile touch target");
+    await quietReteach.press("Enter");
+    await pilot.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
+    assert.doesNotMatch(await pilot.innerText(), /\+?4\.0\s*%/, "immediate teaching must not disclose the current answer");
+    await pilot.getByRole("link", { name: "Return to question" }).press("Enter");
+    await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
+    assert.equal(await answer.inputValue(), "5", "Reteach before a check preserves the response");
     await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
     assert.equal(await pilot.getByRole("button", { name: "Help (shows answer explanation)", exact: true }).count(), 0);
     await pilot.getByRole("button", { name: "Hint", exact: true }).press("Enter");
@@ -152,21 +158,23 @@ export async function checkOsmosisPilot(browser, base) {
     await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
     assert.equal(await answer.inputValue(), "5");
     assert.match(await feedback.innerText(), /initial mass.*try again/i, "Back restores incorrect feedback");
-    await feedback.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
+    await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await pilot.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
     await pilot.getByRole("link", { name: "Return to question" }).press("Enter");
     await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
     assert.match(new URL(page.url()).hash, /route=revise&task=revise-mass/);
     assert.equal(await answer.inputValue(), "5", "feedback reteaching must retain the attempted response");
-    // Revisit teaching and return without discarding the attempted response.
-    await pilot.getByText("Revisit percentage change and water potential", { exact: true }).press("Enter");
-    assert(await pilot.getByText(/Water moves by osmosis/).isVisible());
-    assert.equal(await answer.inputValue(), "5");
-    await pilot.getByText("Revisit percentage change and water potential", { exact: true }).press("Enter");
-    assert.equal(await answer.inputValue(), "5");
     await answer.fill("+4%");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await feedback.innerText(), /Correct.*4\.0%/i);
+    assert.match(await feedback.innerText(), /4\.0%/i);
+    assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 1, "A correct answer uses shared encouraging praise");
+    assert.equal(await feedback.getByText(/Reteach|another explanation/i).count(), 0, "Success does not repeat teaching prompts in feedback");
+    assert.equal(await pilot.locator(".osm-hints").getByRole("link", { name: "Reteach", exact: true }).count(), 0, "Help must not leave a duplicate Reteach prompt after success");
+    assert.equal(await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).count(), 1, "Optional Reteach remains available quietly");
+    assert.match(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).getAttribute("class") || "", /osm-primary/, "Continue is prominent after success");
+    await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
+    assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute("data-feedback-animate"), null,
+      "Checking the same correct answer again does not replay the celebration");
     assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1, "a correct check replaces rather than duplicates the Help continuation");
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
@@ -174,7 +182,8 @@ export async function checkOsmosisPilot(browser, base) {
     await pilot.getByRole("link", { name: "Back: Calculate percentage change" }).press("Enter");
     await pilot.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
     assert.equal(await answer.inputValue(), "+4%");
-    assert.match(await feedback.innerText(), /Correct.*4\.0%/i, "Back restores correct feedback");
+    assert.match(await feedback.innerText(), /4\.0%/i, "Back restores scientific feedback");
+    assert.equal(await feedback.locator('[data-learning-feedback="correct"]').getAttribute("data-feedback-animate"), null, "Returning does not replay the celebration");
     assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1, "restoring feedback retains a single continuation");
     await pilot.getByRole("button", { name: "Try again", exact: true }).press("Enter");
     assert.equal(await answer.inputValue(), "+4%", "Try again preserves the response");
@@ -193,7 +202,7 @@ export async function checkOsmosisPilot(browser, base) {
     assert.match(await feedback.innerText(), /Not quite/);
     await secondAnswer.fill("-5.8");
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
-    assert.match(await feedback.innerText(), /Correct/);
+    assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 1);
     await go("practical-3?route=learn&task=learn-results");
     assert.equal(await pilot.getByText(/Worked example: estimate a zero-change concentration/).count(), 0);
     assert.match(await pilot.getByLabel(/For the cylinder that loses mass/).getAttribute("id"), /osmosis-answer/);
@@ -233,7 +242,7 @@ export async function checkOsmosisPilot(browser, base) {
       assert(await check.evaluate(el => el === document.activeElement));
       await pilot.getByRole("radio", { name: "Out of the tissue into the solution" }).check();
       await check.press("Enter");
-      assert.match(await feedback.innerText(), /Correct/);
+      assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 1);
     }
     // An unrelated practical retains its original route and activity.
     await go("practical-10");
@@ -273,15 +282,52 @@ export async function checkOsmosisPilot(browser, base) {
     assert.equal(await text.inputValue(), "A response kept in memory.");
     assert.equal((await host.locator(".osm-feedback").innerText()).trim(), "");
     await blocked.clock.resume();
-    await host.getByText("Revisit water potential", { exact: true }).press("Enter");
+    await host.locator(".osm-teaching summary").press("Enter");
     assert.equal(await text.inputValue(), "A response kept in memory.");
     await host.locator('.osm-routes a').getByText("Revise", { exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Calculate percentage change" }).waitFor();
+    const reviseAnswer = host.getByLabel(/Calculate the percentage change in mass/);
+    await reviseAnswer.fill("3.7");
+    const blockedTeaching = host.locator(".osm-teaching");
+    await blockedTeaching.getByText("Reteach", { exact: true }).press("Enter");
+    assert.equal(await reviseAnswer.inputValue(), "3.7", "Blocked storage must not discard the draft when opening Reteach");
+    await blockedTeaching.getByRole("button", { name: "Return to question", exact: true }).press("Enter");
+    assert.equal(await reviseAnswer.inputValue(), "3.7", "Blocked storage preserves the response on return");
+    assert(await reviseAnswer.evaluate(el => document.activeElement === el), "Returning restores focus to the response");
+    assert.match(new URL(blocked.url()).hash, /route=revise&task=revise-mass/, "In-place teaching preserves question context");
     await host.locator('.osm-routes a').getByText("Learn", { exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Explain a change in mass" }).waitFor();
     assert.equal(await text.inputValue(), "A response kept in memory.");
   } finally {
     await blocked.close();
+  }
+  // Storage can also fail after its initial availability probe succeeds.
+  const failsLater = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    await failsLater.addInitScript(() => {
+      const originalSetItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key, value) {
+        if (this === window.sessionStorage && window.blockSessionWrites) throw new DOMException("Blocked", "SecurityError");
+        return originalSetItem.call(this, key, value);
+      };
+    });
+    await failsLater.goto(app + "#practical-3?route=revise&task=revise-mass");
+    const host = failsLater.locator("#osmosis-pilot");
+    const input = host.getByLabel(/Calculate the percentage change in mass/);
+    await input.fill("2.1");
+    assert.equal(await host.locator(".osm-teaching").getByRole("link", { name: "Reteach", exact: true }).count(), 1);
+    await failsLater.evaluate(() => { window.blockSessionWrites = true; });
+    await input.fill("2.3");
+    assert.match(await host.locator(".osm-storage").innerText(), /could not be saved/i);
+    const teaching = host.locator(".osm-teaching");
+    await teaching.getByText("Reteach", { exact: true }).press("Enter");
+    assert.equal(await input.inputValue(), "2.3", "A write failure must not discard the latest response");
+    await teaching.getByRole("button", { name: "Return to question", exact: true }).press("Enter");
+    assert.equal(await input.inputValue(), "2.3", "Return after a write failure preserves the response");
+    assert(await input.evaluate(el => document.activeElement === el), "Return restores focus after a write failure");
+    assert.match(new URL(failsLater.url()).hash, /route=revise&task=revise-mass/);
+  } finally {
+    await failsLater.close();
   }
   // Hints offer contextual glossary support without a separate toolbar or
   // answer-bearing definitions. Other activities keep the existing toolbar.
@@ -313,6 +359,53 @@ export async function checkOsmosisPilot(browser, base) {
     assert(await words.getByRole("button", { name: "Word help", exact: true }).isVisible());
   } finally {
     await words.close();
+  }
+  // Signed answers use the regular mobile keyboard and retain the numerical
+  // checker’s sign and optional-percent behaviour on both Revise tasks.
+  const signed = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  try {
+    const host = signed.locator("#osmosis-pilot");
+    const instruction = "Calculate the percentage change in mass to one decimal place. Include + for a gain in mass or − for a loss.";
+    for (const [taskId, values] of [
+      ["revise-mass", [["4", true], ["+4", true], ["4%", true], ["+4%", true], ["-4", false]]],
+      ["revise-apply", [["5.8", false], ["+5.8", false], ["-5.8", true], ["−5.8", true], ["-5.8%", true], ["−5.8%", true]]]
+    ]) {
+      await signed.goto(app + `#practical-3?route=revise&task=${taskId}`);
+      const input = host.getByRole("textbox");
+      await input.waitFor();
+      assert.equal((await host.locator('label[for="osmosis-answer"]').innerText()).trim(), instruction);
+      assert.equal(await input.getAttribute("type"), "text");
+      assert.equal(await input.getAttribute("inputmode"), "text", "Signed input requests a keyboard with sign keys");
+      const unitId = await input.getAttribute("aria-describedby");
+      assert(unitId, "The adjacent percent unit is associated with the answer field");
+      const unit = host.locator(`#${unitId}`);
+      assert(await unit.isVisible());
+      assert.equal((await unit.innerText()).trim(), "%");
+      await input.fill("");
+      await input.focus();
+      await signed.keyboard.type("+4");
+      assert.equal(await input.inputValue(), "+4", "The field accepts an entered plus sign");
+      await input.fill("");
+      await signed.keyboard.type("-5.8");
+      assert.equal(await input.inputValue(), "-5.8", "The field accepts an entered keyboard minus sign");
+      await input.fill("");
+      await signed.keyboard.insertText("−5.8");
+      assert.equal(await input.inputValue(), "−5.8", "The field accepts the proper minus symbol");
+      await input.fill("abc");
+      await host.getByRole("button", { name: "Check answer" }).press("Enter");
+      const invalid = await host.locator(".osm-feedback").innerText();
+      assert.match(invalid, /include \+ for a gain.*− for a loss/i);
+      assert.doesNotMatch(invalid, /4\.0|5\.8/, "Invalid input must not reveal an answer");
+      for (const [value, correct] of values) {
+        await input.fill(value);
+        await host.getByRole("button", { name: "Check answer" }).press("Enter");
+        const result = host.locator(".osm-feedback");
+        assert.equal(await result.getAttribute("data-outcome"), correct ? "correct" : "retry", `${taskId}: ${value}`);
+        if (correct) assert.match(await result.innerText(), taskId === "revise-mass" ? /\+4\.0%/ : /−5\.8%/, "Feedback displays the sign");
+      }
+    }
+  } finally {
+    await signed.close();
   }
   // CI retains these real browser captures for review at both viewport sizes.
   for (const [name, width, height] of [["desktop", 1280, 900], ["phone", 390, 844]]) {

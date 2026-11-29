@@ -555,6 +555,64 @@ scaffold(year10Catchup["photosynthesis-limits"], "Compare oxygen production fair
   "Keep the water temperature steady. If the lamp warms the plant, a faster rate could be due to the higher temperature as well as the light."
 ], "Compare the oxygen collected per minute at medium and high light before deciding whether the rate changed.");
 
+// Opt this existing activity into the shared support pattern. Keep the
+// question order, prompts and option labels stable for saved responses.
+// Collected oxygen is an indirect indicator: respiration and incomplete
+// collection can affect it, so these comparisons are illustrative evidence.
+const photosynthesisPilot = year10Catchup["photosynthesis-limits"];
+photosynthesisPilot.commonSupportPilot = true;
+const photosynthesisSupport = [
+  {
+    hint: "Recall which gases are used and produced in the word equation.",
+    supportTeaching: "Photosynthesis uses carbon dioxide and water to make glucose. Chlorophyll absorbs the light needed for the reaction.",
+    reasoning: "Oxygen is a product of photosynthesis; carbon dioxide and water are reactants.",
+    feedback: [
+      "Carbon dioxide is used in the reaction rather than being its gas product.",
+      "Nitrogen is not one of the substances in the word equation for photosynthesis."
+    ]
+  },
+  {
+    hint: "Compare the two bar values, including whether either value is zero.",
+    supportTeaching: "A plateau means a measured rate has stopped increasing. Check its value: a flat section above zero is different from a rate of zero.",
+    reasoning: "Both bars show 5 cm³ of oxygen collected per minute. The positive measured rate stays the same; it does not fall to zero.",
+    feedback: [
+      "Both bars are above zero. Compare their heights again.",
+      "If the rate doubled, the second bar would be twice as high as the first."
+    ]
+  },
+  {
+    hint: "Think about a limiting factor: compare the measured rates when carbon dioxide changes and the other conditions stay the same.",
+    hintTerm: {id: "gcse-limiting-factor", label: "limiting factor"},
+    supportTeaching: "To investigate one possible limiting factor, change it while keeping the other conditions as similar as possible. Compare the measured rate per minute.",
+    reasoning: "A higher collection rate after increasing carbon dioxide, with light and temperature controlled, is evidence consistent with carbon dioxide limiting the first trial. Repeat measurements strengthen the conclusion.",
+    feedback: [
+      "If the same volume is collected in twice the time, compare the volume collected each minute.",
+      "Changing light and carbon dioxide together makes it harder to tell which change affected the result."
+    ]
+  },
+  {
+    hint: "Identify the condition that changed while the two other named conditions stayed the same.",
+    supportTeaching: "A limiting factor restricts a process under particular conditions. Compare an outcome after changing one condition while keeping the others the same.",
+    reasoning: "Temperature could have limited the first trial because warming was followed by a higher oxygen production rate while light and carbon dioxide stayed the same. In a practical, oxygen collected is an indirect indicator; changes in gas solubility or collection and natural variation also matter.",
+    feedback: [
+      "The information does not establish that water was unavailable.",
+      "Plants continue to respire as well as photosynthesise; the information does not show that respiration stopped."
+    ]
+  }
+];
+photosynthesisPilot.steps.forEach((step, index) => {
+  const {feedback, ...support} = photosynthesisSupport[index];
+  Object.assign(step, support);
+  step.options.forEach((option, optionIndex) => { option.feedback = feedback[optionIndex]; });
+});
+Object.assign(photosynthesisPilot.retry, {
+  hint: "Think of one other condition that can affect photosynthesis when light no longer increases the measured rate.",
+  supportTeaching: "A positive plateau is a steady measured rate, not a stopped process. To investigate another possible limit, change one condition and keep the others similar.",
+  reasoning: "A positive rate means photosynthesis continues. Changing one other potential limiting factor helps investigate why the measured rate no longer rises with light."
+});
+photosynthesisPilot.retry.options[0].feedback = "A positive measured rate is not zero.";
+photosynthesisPilot.retry.options[1].feedback = "Changing several factors together makes their individual effects difficult to distinguish.";
+
 year10Catchup["photosynthesis-limits"].higher = [
   "Higher Tier",
   "A lamp moves from 10 cm to 20 cm away from pondweed. Estimate the new light intensity as a fraction of the old intensity. Why might the oxygen production rate change by a different factor?",

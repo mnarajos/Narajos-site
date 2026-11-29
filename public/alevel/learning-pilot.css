@@ -54,6 +54,8 @@ body:has(:is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatogra
 .osm-choice { display: flex; gap: .5rem; align-items: center; min-height: 44px; padding: .375rem 0; cursor: pointer; }
 .osm-choice input { width: 1.15rem; height: 1.15rem; flex: none; accent-color: var(--osm-accent); }
 .osm-task input[type="text"], .osm-task textarea { display: block; width: min(100%, 38rem); min-height: 44px; padding: .65rem .75rem; font: inherit; color: var(--osm-ink); background: var(--osm-paper); border: 1px solid var(--muted, #586677); border-radius: .55rem; }
+.osm-task .osm-number-entry { display: flex; align-items: center; gap: .5rem; width: min(100%, 39.5rem); }
+.osm-task .osm-number-entry input[type="text"] { flex: 1 1 auto; min-width: 0; width: 0; }
 .osm-task textarea { resize: vertical; }
 .osm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: 1rem; }
 .osmosis-pilot button, .osmosis-pilot .osm-next-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--osm-accent); border-radius: .55rem; padding: .55rem 1rem; font-family: inherit; font-size: 1rem; font-weight: 600; line-height: 1.4; cursor: pointer; }
@@ -63,8 +65,10 @@ body:has(:is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatogra
 .osmosis-pilot button.context-vocabulary-term { display: inline; min-height: 0; padding: 0; border: 0; border-radius: .125em; background: transparent; color: inherit; font: inherit; text-align: start; text-decoration: underline dotted; text-underline-offset: .2em; }
 .osm-hints:not(:empty), .osm-feedback:not(:empty) { margin-top: 1rem; padding: .75rem 1rem; border-left: 4px solid var(--osm-accent); background: var(--acc-soft, #e7f1f0); border-radius: 0 .55rem .55rem 0; }
 .osm-hints p, .osm-feedback p { margin: .25rem 0; }
+.osm-feedback .osm-try-again { display: flex; width: fit-content; margin-top: .75rem; }
 .osm-teaching { margin: 1rem 0; }
 .osm-teaching summary { cursor: pointer; min-height: 44px; display: list-item; padding: .625rem 0; color: var(--osm-accent); text-decoration: underline; text-underline-offset: .16em; }
+.osm-reteach { display: inline-flex; align-items: center; min-height: 44px; }
 .osm-next { margin-top: 1rem; }
 @media (max-width: 700px) { .osm-explanation { grid-template-columns: 1fr; } .osm-figure { max-width: 25rem; } }
 /* Keep prose readable when the desktop glossary shares the available width. */

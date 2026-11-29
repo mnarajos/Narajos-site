@@ -342,84 +342,57 @@ async function checkAssessment(page) {
   const humanRecord = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-catchup-v1"))["f170/1.2.1"]);
   assert.equal(humanRecord.guided.vocabularyHelp, true);
 
-  const legacyKey = "narajos.catchup.v1.10.photosynthesis-limits";
-  await page.goto(base + "/science-catch-up/lesson/?topic=photosynthesis-limits&year=10");
-  for (const legacy of [
-    {step:0, open:true},
-    {step:0, open:false, selected:"Carbon dioxide"}
-  ]) {
-    await page.evaluate(({key, legacy}) => localStorage.setItem(key, JSON.stringify(legacy)), {key:legacyKey, legacy});
-    await page.reload();
-    await toolbar(page).click();
-    await search(page).fill("photosynthesis");
-    assert.equal(await panel(page).getByRole("button", {name:"Photosynthesis",exact:true}).count(), 0,
-      "An open or answered-in-progress legacy record retains assessment restrictions");
-    await close(page).click();
-    await page.getByRole("button", {name:"Resume check",exact:true}).click();
-    if (legacy.selected) assert(await page.getByRole("radio", {name:legacy.selected,exact:true}).isChecked());
-  }
-  await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
-    step:0, open:true, selected:"Oxygen", correct:true,
-    prompt:"Which gas does photosynthesis produce?", feedback:"Correct!"
-  })), legacyKey);
+  // The B4 pilot uses one Hint instead of the legacy toolbar. Its first
+  // answer-sensitive definition stays unavailable before and after Hint.
+  const pilotKey = "narajos.catchup.v1.10.photosynthesis-limits";
+  await page.goto(base + "/science-catch-up/lesson/?topic=photosynthesis-limits&year=10&task=1");
+  await page.evaluate(key => localStorage.removeItem(key), pilotKey);
   await page.reload();
-  assert.match(await lookup(page, "photosynthesis", "Photosynthesis"), /plants and algae/i,
-    "A completed legacy check does not restrict teaching lookup");
+  const pilotCheck = page.locator(".school-check");
+  await pilotCheck.getByRole("heading", {name:"Which gas does photosynthesis produce?"}).waitFor();
+  assert.equal(await toolbar(page).isVisible(), false, "The pilot uses contextual Hint rather than a second toolbar");
+  assert.equal(await pilotCheck.locator('button.context-vocabulary-term[data-vocabulary-term="gcse-photosynthesis"]').count(), 0,
+    "The assessed definition must not expose the gas-product answer");
+  await pilotCheck.getByRole("button", {name:"Hint",exact:true}).click();
+  assert.equal(await pilotCheck.locator('button.context-vocabulary-term[data-vocabulary-term="gcse-photosynthesis"]').count(), 0,
+    "Hint must not expose an answer-bearing definition");
+  await page.goto(base + "/science-catch-up/lesson/?topic=photosynthesis-limits&year=10&task=3");
+  await page.locator(".school-check").getByRole("button", {name:"Hint",exact:true}).click();
+  await page.locator('.school-check button.context-vocabulary-term[data-vocabulary-term="gcse-limiting-factor"]').press("Enter");
+  assert.match(await panel(page).locator(".vocabulary-meaning").innerText(), /restricts the rate/i);
   await close(page).click();
+  const savedPilot = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), pilotKey);
+  assert.equal(savedPilot.b4Pilot.tasks["3"].helped, true, "Hint use is recorded as support");
+  await page.evaluate(key => localStorage.removeItem(key), pilotKey);
+
+  // An unaffected GCSE catch-up lesson retains its original vocabulary
+  // controls and continues to protect answer-revealing definitions.
+  const legacyKey = "narajos.catchup.v1.10.vaccine-memory";
+  await page.goto(base + "/science-catch-up/lesson/?topic=vaccine-memory&year=10");
   await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
-    step: 0, open: true, prompt: "Which gas does photosynthesis produce?",
-    selected: "Carbon dioxide", correct: false, feedback: "", helped: false,
-    notes: {previous: ["Keep this note"]}
+    step:0, open:true, selected:"Any body cell", correct:false,
+    prompt:"What do antibodies recognise?", notes:{previous:["Keep this note"]}
   })), legacyKey);
   await page.reload();
   await toolbar(page).click();
-  await search(page).fill("photosynthesis");
-  assert.equal(await panel(page).getByRole("button", {name:"Photosynthesis",exact:true}).count(), 0,
-    "An unfinished legacy attempt cannot look up its assessed answer before resuming");
+  await search(page).fill("antibody");
+  assert.equal(await panel(page).getByRole("button", {name:"Antibody",exact:true}).count(), 0,
+    "An unfinished legacy attempt protects its answer-bearing definition");
   await close(page).click();
+  await page.getByRole("button", {name:"Resume check",exact:true}).click();
+  assert(await page.getByRole("radio", {name:"Any body cell",exact:true}).isChecked(), "The legacy response survives");
+  assert.deepEqual((await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey)).notes.previous, ["Keep this note"]);
+  await page.getByRole("button", {name:"Pause check",exact:true}).click();
   await page.reload();
-  await page.getByRole("button", {name:"Resume check"}).click();
-  assert(await page.getByRole("radio", {name:"Carbon dioxide",exact:true}).isChecked(), "The legacy response survives");
-  await term(page, "gcse-photosynthesis").last().press("Enter");
-  assert.match(await panel(page).innerText(), /count as help/i);
+  await toolbar(page).click();
+  await search(page).fill("antibody");
+  assert.equal(await panel(page).getByRole("button", {name:"Antibody",exact:true}).count(), 0,
+    "Pausing and reloading a legacy attempt cannot expose its answer-bearing definition");
   await close(page).click();
-  assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).helped, legacyKey), false,
-    "Dismissing the reveal does not mark the legacy attempt as helped");
-  await page.getByRole("radio", {name:"Oxygen",exact:true}).check();
-  await page.locator(".school-check-inline").getByRole("button", {name:"Check",exact:true}).click();
-  await page.locator(".school-check-inline").getByRole("button", {name:"Continue",exact:true}).click();
-  const legacyResult = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey);
-  assert.equal(legacyResult.step, 1);
-  assert.equal(legacyResult.outcomes[0], "supported", "The existing worked-example outcome is preserved");
-  assert.deepEqual(legacyResult.notes.previous, ["Keep this note"]);
+  await page.getByRole("button", {name:"Resume check",exact:true}).click();
+  assert(await page.getByRole("radio", {name:"Any body cell",exact:true}).isChecked(), "A legacy paused response survives reload");
   await page.evaluate(key => localStorage.removeItem(key), legacyKey);
-  await page.goto(base + "/science-catch-up/lesson/?topic=photosynthesis-limits&year=10");
-  await term(page, "gcse-photosynthesis").first().press("Enter");
-  assert.match(await panel(page).locator(".vocabulary-meaning").innerText(), /plants and algae/i);
-  await close(page).click();
-  assert.match(await lookup(page, "limiting factor", "Limiting factor"), /restricts the rate/i);
-  await close(page).click();
-  await page.locator(".school-current-stage").getByRole("button", {name:/^(Check|Resume check)$/}).click();
-  await term(page, "gcse-photosynthesis").last().press("Enter");
-  assert.match(await panel(page).innerText(), /count as help/i);
-  await close(page).click();
-  await page.getByRole("button", {name:"Pause check"}).click();
-  await page.reload();
-  await toolbar(page).click();
-  await search(page).fill("photosynthesis");
-  assert.equal(await panel(page).getByRole("button", {name:"Photosynthesis",exact:true}).count(), 0,
-    "Pausing an unfinished attempt cannot bypass its assessment policy");
-  await close(page).click();
-  await page.getByRole("button", {name:"Resume check"}).click();
-  await toolbar(page).click();
-  await search(page).fill("photosynthesis");
-  await panel(page).getByRole("button", {name:"Photosynthesis",exact:true}).click();
-  assert.match(await panel(page).innerText(), /count as help/i, "Search uses the same target rule");
-  await panel(page).getByRole("button", {name:"Show definition with help"}).click();
-  await close(page).click();
-  await page.reload();
-  const stored = await page.evaluate(() => Object.keys(localStorage).filter(key => key.includes("catchup")).map(key => localStorage.getItem(key)).join(" "));
-  assert.match(stored, /"helped":true/, "Catch-up assistance persists");
+
 }
 
 async function checkMobile(page) {

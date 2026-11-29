@@ -1,5 +1,6 @@
 import {appendTransfer} from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
+import { mountPhotosynthesisPilot } from "./school-catchup-photosynthesis-pilot.js";
 
 const lessonStages = ["Notice", "Practise", "Apply it", "Try it on your own"];
 
@@ -70,6 +71,12 @@ export function identifyCatchupYear(year) {
 
 export function mountJourney(host, model, lesson) {
   if (!host || !model || !lesson?.steps?.length || host.dataset.journeyMounted) return;
+  if (lesson.commonSupportPilot && lesson.id === "photosynthesis-limits") {
+    if (!document.documentElement.dataset.catchupYear) identifyCatchupYear(lesson.year);
+    host.dataset.journeyMounted = "true";
+    mountPhotosynthesisPilot(host, model, lesson);
+    return;
+  }
   host.dataset.journeyMounted = "true";
   const {id, year, hook, steps, retry, code} = lesson;
   if (!document.documentElement.dataset.catchupYear) identifyCatchupYear(year);

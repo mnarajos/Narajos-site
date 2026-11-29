@@ -87,7 +87,7 @@ try {
     await method.getByRole("button", { name: "Check answer" }).click();
     const correct = method.getByRole("status");
     assert.equal(await correct.getAttribute("data-outcome"), "independent");
-    assert.match(await correct.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!)$/);
+    assert.match(await correct.locator('[data-learning-feedback="correct"]').textContent(), /^(Correct!|Well done!|Nicely done!|That’s right!|Spot on!|Nailed it!|Lovely stuff!|That’s the one!)$/);
     assert.match(await correct.textContent(), /Mixing starts the reaction/);
 
     await page.reload();
