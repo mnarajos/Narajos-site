@@ -4788,6 +4788,9 @@ function practicalLink(number,title){
  return '<a class="btn" href="#practical-'+number+'">Explore the practical'+(title?'<span class="sr-only">: '+esc(title)+'</span>':'')+'</a>';
 }
 var leavePractical=null,leaveOsmosisPilot=null,leavePlantTransport=null,viewedRoute="",practicalReturn="";
+// RP11's existing activity has in-memory feedback and answer state. Keep the
+// same activity only for its Catch up round trip; no browser storage is needed.
+var rp11CatchupWork=null,rp11LastFocus=null;
 function practicalPracticeLink(number){
  return '<p class="rp-independent"><a href="#practical-'+number+'-practice">Independent Practice: work with practical evidence</a></p>';
 }
@@ -4836,6 +4839,7 @@ function showPractical(number,focus,pilot){
    practicalPracticeLink(number)+
    '<section class="rp-work" aria-labelledby="rp-work-title"><h2 id="rp-work-title">Practical activity</h2>'+
    '<p>'+(inline?'Explore the investigation, or apply the ideas to a new context.':'Use the method, worked support and evidence questions to develop and apply your understanding.')+'</p>'+
+   (number===11?'<p class="small">Your answers stay in this tab when you open Catch up and return. Refreshing or going elsewhere can clear them.</p>':'')+
    '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div></section>'+
    (isUnlocked(t,DATA[t].byId[id])?'<p class="rp-more"><a href="#lesson-'+t+'-'+id+'">More topic questions</a></p>':''));
  render(h,focus);
@@ -4843,8 +4847,11 @@ function showPractical(number,focus,pilot){
  if(number===2 && window.MitosisPilot)leaveOsmosisPilot=window.MitosisPilot.mount($("#mitosis-pilot"),pilotOptions || {route:"learn",task:null,returnTask:null});
  if(number===7 && window.ChromatographyPilot)leaveOsmosisPilot=window.ChromatographyPilot.mount($("#chromatography-pilot"),pilotOptions || {route:"learn",task:null,returnTask:null});
  if(isPilot)addPilotPracticeLink($(number===3?"#osmosis-pilot":number===2?"#mitosis-pilot":"#chromatography-pilot"),number);
- var host=$("#rp-activity");
- window.ALevelPracticals.mount(number,host).then(function(teardown){
+ var host=$("#rp-activity"),restored=number===11&&rp11CatchupWork;
+ if(restored){host.replaceWith(restored);host=restored;rp11CatchupWork=null;}
+ else if(number===11){rp11LastFocus=null;host.addEventListener("focusin",function(e){rp11LastFocus=e.target;});}
+ function practicalReady(teardown){
+  var returnFocus=restored?rp11LastFocus:null;
   if(typeof teardown==="function"){if(host.isConnected)leavePractical=teardown;else teardown();}
   if(!host.isConnected)return;
   // Keep the data and context needed for independent questions beside their destination.
@@ -4855,7 +4862,12 @@ function showPractical(number,focus,pilot){
   if(target)target.setAttribute('data-rp-practice','');
   var current=/^practical-\d+-(simulation|practice)$/.exec(location.hash.slice(1));
   if(current)practicalJump(number,current[1]);
- });
+  if(returnFocus&&focus!==false&&returnFocus.isConnected&&!returnFocus.disabled){
+   returnFocus.focus({preventScroll:true});returnFocus.scrollIntoView({block:"center"});
+  }
+ }
+ if(restored)practicalReady();
+ else window.ALevelPracticals.mount(number,host).then(practicalReady);
 }
 function showOsmosisTheory(focus,pilot){
  L=null;
@@ -7492,6 +7504,16 @@ function route(focus){
  leaveOsmosisPilot=null;
  if(typeof leavePlantTransport==="function")leavePlantTransport();
  leavePlantTransport=null;
+ var rp11Catchup=/^catchup-a6-glucal(?:-\d+)?(?:\?|$)/.test(nextHash);
+ if(currentPracticalNumber===11&&rp11Catchup){
+  var rp11Host=main.querySelector("#rp-activity");
+  if(rp11Host&&!rp11Host.hasAttribute("aria-busy")&&rp11Host.querySelector(".rp-question")){
+   rp11Host.querySelectorAll("[data-feedback-animate]").forEach(function(el){el.removeAttribute("data-feedback-animate");});
+   rp11Host.remove();rp11CatchupWork=rp11Host;
+  }
+ }else if(!rp11Catchup&&!/^practical-11(?:-(?:simulation|practice))?$/.test(nextHash)){
+  rp11CatchupWork=null;rp11LastFocus=null;
+ }
  if(leavePractical){leavePractical();leavePractical=null;}
  siteLeaveAllowed=false;
  stopTimer();cdStop();NAVG.on=false;var dl=$(".lvdlg");if(dl&&dl.parentNode)dl.parentNode.removeChild(dl);
