@@ -4821,7 +4821,7 @@ function showPractical(number,focus,pilot){
  var r=RPS[number-1],t=r[2],id=r[3],inline=[8,10,12].indexOf(number)!==-1;
  var from=practicalReturn;
  var back=from.startsWith("theory-a2-osmosis")?["Back to osmosis learning",from]:
-  from.startsWith("catchup-")?["Back to Catch up",from]:
+  from.startsWith("catchup-")?[number===4&&/^catchup-a2-membrane(?:-|\?|$)/.test(from)?"Back to membrane teaching":"Back to Catch up",from]:
   from==="lesson-"+t+"-"+id?["Back to lesson questions",from]:
   from.startsWith("topic-")?["Back to topic",from]:
   /^prac-p[123]$/.test(from)?["Back to paper practicals",from]:["All required practicals","practicals"];

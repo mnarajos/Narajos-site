@@ -69,6 +69,9 @@ try {
     await page.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).click();
     assert.equal(new URL(page.url()).hash,'#catchup-a2-membrane');
     await page.getByRole('heading',{name:/fluid-mosaic model and membrane permeability/i}).waitFor();
+    await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
+    await page.getByRole('link',{name:/Back to membrane teaching/}).waitFor();
+    assert.equal(await page.getByRole('link',{name:/Back to Catch up/}).count(),0);
     await page.goto(base+'/alevel/#catchup-a2-membrane-1');
     await page.getByRole('heading',{name:/fluid-mosaic model and membrane permeability/i}).waitFor();
     await page.goto(base+'/alevel/#practical-4?route=revise&task=revise-method');
