@@ -461,6 +461,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <link rel="stylesheet" href="/gcse/course-navigation.css">
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
 <link rel="stylesheet" href="/assets/vocabulary-panel.css">
+<script defer src="/assets/lesson-media.js"></script>
 </head>
 <body class="course-gcse">
 <a class="skip" href="#main">Skip to content</a>
@@ -6772,12 +6773,19 @@ function foodTestMethod(headingId="food-teaching-title"){
   '<p>Benedict’s detects reducing sugars such as glucose. If the test works, blue means none was detected; non-reducing sugars such as sucrose could still be present.</p>'+
   '<p>Test a known positive and a water negative control in the same way. If the positive control fails, a negative sample is inconclusive.</p></section>';
 }
-function foodTestsLearn(topic,concept){
- return topic==="b2"&&concept.id==="foodtests"?{title:concept.title,inline:()=>foodTestMethod("food-dialog-method-title")}:null;
+function inlineGcseLearn(topic,concept,inDialog=false){
+ if(topic!=="b2")return null;
+ if(concept.id==="foodtests")return {title:concept.title,inline:()=>foodTestMethod(inDialog?"food-dialog-method-title":"food-teaching-title")};
+ if(concept.id==="digestion")return {title:concept.title,inline:()=>
+  '<section class="key"><h2>How digestion supplies small molecules</h2><ul>'+
+  concept.key.map(k=>'<li>'+rich(k)+'</li>').join("")+'</ul>'+
+  '<p><strong>Worked example.</strong> A large fat droplet splits into many smaller droplets. The amount of fat stays the same, but more of it is exposed at the surface. Lipase can act on more fat molecules at once.</p>'+
+  '<lesson-media resource="bile-route"></lesson-media></section>'};
+ return null;
 }
 function subtopicRoutes(topic,concept,current){
  var path="#subtopic-"+topic+"-"+concept.id;
- var available=(foodTestsLearn(topic,concept)||gcseLearnPairs(topic,concept.id).length)?["learn","revise"]:["revise"];
+ var available=(inlineGcseLearn(topic,concept)||gcseLearnPairs(topic,concept.id).length)?["learn","revise"]:["revise"];
  return gcseRouteNav(path,current,available,"#lesson-"+topic+"-"+concept.id);
 }
 function showGcseSubtopic(topic,concept,mode,focus){
@@ -6785,8 +6793,9 @@ function showGcseSubtopic(topic,concept,mode,focus){
  var teaching=gcseLearnPairs(topic,concept.id),revise="#lesson-"+topic+"-"+concept.id;
  var h='<p class="crumb"><a href="#topic-'+topic+'">← '+esc(DATA[topic].title)+'</a></p>'+
   '<h1>'+esc(concept.title)+(concept.tier==="HT"?htBadge():"")+'</h1>'+subtopicRoutes(topic,concept,mode);
- if(mode==="learn"&&foodTestsLearn(topic,concept)){
-  h+=foodTestMethod();
+ var inline=inlineGcseLearn(topic,concept);
+ if(mode==="learn"&&inline){
+  h+=inline.inline();
  }else if(mode==="learn"&&teaching.length){
   h+='<section class="gcse-teaching" aria-labelledby="gcse-teaching-heading"><h2 id="gcse-teaching-heading">Teaching and worked examples</h2><ul class="gcse-teaching-links">'+
    teaching.map(function(pair){
@@ -6860,7 +6869,7 @@ function showTopic(t,focus,route="learn"){
        list.parentElement.innerHTML=gcseDevelopment(T.title,"Learn",path+"?route=revise");
        return;
      }
-     list.innerHTML=(t==="b2"?'<li><a href="#subtopic-b2-foodtests?route=learn">Food tests</a></li>':"")+lessons.map(function([id,title,year]){
+     list.innerHTML=(t==="b2"?'<li><a href="#subtopic-b2-digestion?route=learn">Digestive enzymes and bile</a></li><li><a href="#subtopic-b2-foodtests?route=learn">Food tests</a></li>':"")+lessons.map(function([id,title,year]){
        var higher=/ · Higher Tier$/i.test(title);
        return '<li><a href="'+esc(gcseLearnHref({id:id,year:year,route:"learn"}))+'">'+
         esc(title.replace(/ · Higher Tier$/i,""))+(higher?htBadge():"")+'</a></li>';
@@ -7013,12 +7022,13 @@ function showQ(){
  current.vocabPolicy=vocabPolicy;
  window.SiteVocabulary?.setAssessment(questionForm,vocabPolicy);
  var learnButton=$("#question-learn");if(learnButton)learnButton.onclick=function(){openB1Learn(learnPair,learnButton);};
- if(foodLesson){
-  var foodLearn=$('.learning-routes a[href$="route=learn"]',main);
-  foodLearn.dataset.gcseInlineLearn="";
-  foodLearn.onclick=function(event){
+ var inlineLearn=standardLesson&&inlineGcseLearn(L.t,L.c,true);
+ if(inlineLearn){
+  var learnLink=$('.learning-routes a[href$="route=learn"]',main);
+  learnLink.dataset.gcseInlineLearn="";
+  learnLink.onclick=function(event){
    if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-   event.preventDefault();openB1Learn(foodTestsLearn(L.t,L.c),foodLearn);
+   event.preventDefault();openB1Learn(inlineLearn,learnLink);
   };
  }
  if(current.supportStandard){
