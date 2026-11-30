@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Membrane permeability in beetroot (RP4) – Narajos Keystone</title>
+<meta name="description" content="Explore beetroot membrane permeability and colorimetry in an A-level Biology practical simulation.">
+<link rel="canonical" href="https://narajos.com/alevel/beetroot/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<style>
+/* Keystone site tokens and components, copied from the AQA A-level Biology site so this page matches it. */
+:root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
+--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:#2e7a33;
+--o2:#2f6fb5;--co2:#b8691c;--cc:#4a5565;--water:#d6eaf8;--susp:#f7f1d6;--oil:#f0cf5e;--yeast:#c9a86a;--yeast-b:#a49d90;--yeast-s:#7d6536;--pellet:#f4f1ea;--dye:#c2513b;--bung:#5a6372;--glass:#fbfdff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}}
+:root[data-theme=dark]{color-scheme:dark;--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-arch{fill:var(--ink);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+main{padding-top:1.25rem;padding-bottom:2rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.25rem 0 .5rem;font-weight:800;letter-spacing:-.01em;border-bottom:4px solid var(--tc);padding-bottom:.35rem;display:inline-block}
+h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{color:var(--muted)}
+.spec{color:var(--muted);font-size:.86rem;margin:.15rem 0 .3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(28,28,30,.18);transition:transform .08s,box-shadow .08s}
+.btn.primary{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(28,28,30,.18)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:40px;padding:.3rem .9rem;font-weight:700;font-size:.92rem;color:var(--acc)}
+.seg input:checked+span{background:var(--acc);color:var(--acc-ink)}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:-5px}
+.seg input:disabled+span{opacity:.55;cursor:default}
+.note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
+.gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
+.badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--tc)}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt .otext{flex:1}
+.mark{font-weight:700;font-size:.9rem;white-space:nowrap}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.right .mark{color:var(--good)}.wrong .mark{color:var(--bad)}
+.opt.out{opacity:.6;cursor:default}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;padding:0}
+.fb{border-radius:14px;padding:.2rem 1rem .7rem;margin:.6rem 0;border:2px solid}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.good.new{animation:pop .4s ease-out}.fb.bad.new{animation:nudge .3s ease-in-out}
+.fb.idk{background:var(--acc-soft);border-color:var(--acc)}
+.fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+.numlab{font-weight:700;display:block;margin:.3rem 0}
+.numrow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.numrow input{max-width:12rem}
+.unit{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.chip{font:inherit;min-height:44px;padding:.45rem .85rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line);font-weight:600}
+.chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.chip .tick{color:var(--good);font-weight:800}.chip.sel .tick{color:inherit}
+.fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
+.fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
+.fig td.n{text-align:right;font-variant-numeric:tabular-nums}
+.f-ink{stroke:var(--ink);fill:none;stroke-width:2}
+.f-thin{stroke:var(--ink);fill:none;stroke-width:1.3}
+.f-txt{fill:var(--ink);font:600 15px system-ui,sans-serif}
+.f-sm{fill:var(--muted);font:500 12px system-ui,sans-serif}
+.f-grid{stroke:var(--line);stroke-width:1}
+.f-axis{stroke:var(--ink);stroke-width:1.6}
+.f-line{fill:none;stroke:var(--acc);stroke-width:2.5}
+.f-line2{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 4}
+.f-zero{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.f-dot{fill:var(--acc)}.f-dot2{fill:var(--ink)}
+/* Page-specific: task cards, apparatus, controls */
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow)}
+.task.done{border-left-color:var(--good)}
+.task p{margin:.3rem 0}
+.task .need{font-size:.93rem;margin:.5rem 0}
+.task .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.msg{color:var(--bad);font-weight:700;margin:.4rem 0 0}.msg:empty{display:none}
+.ok{color:var(--good);font-weight:700}.notyet{color:var(--muted);font-weight:600}
+.readout{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;padding:.1rem .2rem .4rem}
+.readout b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.readout .st{margin-left:auto;font-size:.9rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:var(--acc-soft)}
+.app svg{display:block;width:100%;height:auto;max-width:34rem;margin:0 auto}
+.runbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 .2rem}
+.runbar .btn{flex:1 1 7rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;margin:.3rem .2rem}
+.legend svg{width:2.2rem;height:1rem;vertical-align:-.2em}
+.tally{font-size:.9rem;color:var(--muted);margin:.2rem .2rem 0}
+.ctrls{display:grid;gap:.7rem;margin:.3rem 0}
+.ctrls .cl{font-weight:700;font-size:.93rem;margin:0 0 .25rem}
+.ctrls fieldset{border:0;margin:0;padding:0;min-width:0}
+.ctrls .seg{border-radius:14px}
+.gsvg svg{display:block;width:100%;height:auto;max-width:28rem;margin:0 auto}
+.gsvg .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+.a-water{fill:var(--water)}.a-susp{fill:var(--susp)}.a-oil{fill:var(--oil);opacity:.9}
+.a-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1}.boiled .a-cell{fill:var(--yeast-b)}
+.a-pel{fill:var(--pellet);stroke:var(--ink);stroke-width:1}
+.a-gauze{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.a-glass{fill:var(--glass);stroke:var(--ink);stroke-width:2}
+.a-bung{fill:var(--bung)}
+.a-cap{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.a-bore{fill:none;stroke:var(--glass);stroke-width:4;stroke-linecap:round}
+.a-dye{stroke:var(--dye);stroke-width:4.5;stroke-linecap:butt}
+.m-o2{fill:var(--o2)}.m-co2{fill:var(--co2)}.m-c{fill:var(--cc)}
+.a-note{fill:var(--ink);font:700 12px system-ui,sans-serif}
+
+/* Wide screens: tasks beside the apparatus, results side by side */
+@media (min-width:68rem){.wrap{max-width:78rem}
+ .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:start}
+ .col-app{position:sticky;top:.75rem;max-height:calc(100vh - 1.5rem);overflow-y:auto;padding:0 .3rem .3rem}
+ .col-app>h2:first-child,.col-tasks>.chips:first-child{margin-top:0}
+ .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+ .lead{max-width:60rem}
+ .col-app .app svg{max-width:27rem}}
+/* RP9 v2: sections, panels, paired examples, worked examples, written answers */
+.phases{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.phases .ph{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-right:.25rem}
+.ptabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .5rem}
+.sechead{margin-bottom:.4rem}.sechead h2{margin:.1rem 0 .2rem}.sechead .phase{margin:0;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.prog{margin:.2rem 0;font-size:.88rem;color:var(--muted)}.pbar{height:6px;border-radius:9px;background:var(--grey-soft);overflow:hidden}.pbar span{display:block;height:100%;background:var(--tc)}
+.task h3{margin:.1rem 0 .5rem;font-size:1.08rem}
+.steps{margin:.3rem 0 .6rem;padding-left:1.3rem}.steps li{margin:.35rem 0}
+.worked{background:var(--acc-soft);border-radius:10px;padding:.55rem .85rem;margin:.6rem 0}.worked p{margin:.25rem 0}.wlab{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.fresh{font-weight:800;color:var(--acc);margin:.2rem 0}
+.help{margin:.4rem 0 0}.hint{background:var(--warn-soft);border-radius:10px;padding:.5rem .8rem}
+fieldset.q legend.sub{font-size:1rem;margin-top:.6rem}
+.donelist{margin:.8rem 0;font-size:.93rem}.donelist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.donelist li{margin:.25rem 0}
+.badge.b-ind{background:var(--good-soft);border-color:var(--good)}.badge.b-sup{background:var(--amb-soft);border-color:var(--amb)}.badge.b-self{background:var(--acc-soft);border-color:var(--acc)}
+.btn.small{min-height:40px;padding:.35rem .8rem;font-size:.92rem}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;resize:vertical}
+textarea:disabled{opacity:.85}
+.crit{margin:.7rem 0}.copt{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .7rem;margin:.35rem 0;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.copt input{width:1.25rem;height:1.25rem;flex:none;margin-top:.15rem;accent-color:var(--acc)}.copt em{display:block;font-style:normal;font-size:.85rem;font-weight:700}
+.pair{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:34rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.6rem;display:flex;flex-direction:column;gap:.4rem}
+.pcard h4{margin:0;font-size:1rem;color:var(--tc)}.pcard svg{width:100%;height:auto;display:block}.pres{margin:0;font-size:.93rem}
+.info{background:var(--warn-soft);border-radius:10px;padding:.6rem .85rem;font-size:.95rem}
+#p-task svg{width:100%;height:auto;display:block;max-width:34rem;margin:0 auto}
+.figh{margin:.2rem .2rem .4rem;font-size:1rem}.sumh{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#assume ul{margin:.4rem 0 .2rem;padding-left:1.2rem}#assume li{margin:.3rem 0}
+.f-open{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.a-tube{fill:none;stroke:var(--ink);stroke-width:2}.a-therm{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.a-thermb{fill:var(--dye);stroke:var(--ink);stroke-width:1.2}
+.a-bubble{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.65}
+.m-sol{fill:var(--susp);opacity:.55}.m-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1.2}
+.k-mbb{fill:#2858be;stroke:var(--ink);stroke-width:.8}.k-mbr{fill:var(--card);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.k-o2{fill:var(--o2)}.k-co2{fill:var(--co2)}.k-c{fill:var(--cc)}.k-fl{fill:none;stroke:var(--amb);stroke-width:1.5}
+.a-koh{fill:#cfe3ef;stroke:var(--ink);stroke-width:.8}.a-chemx{fill:#e7d9f2;stroke:var(--ink);stroke-width:.8}
+.a-seed{fill:#c9a86a;stroke:var(--ink);stroke-width:.8}.a-bead{fill:var(--card);stroke:var(--ink);stroke-width:1}.a-louse{fill:#7a7f87;stroke:var(--ink);stroke-width:.8}
+.a-plunger{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1}.a-dyeline{fill:none;stroke:var(--dye);stroke-width:4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-koh{fill:#2a4352}:root:not([data-theme=light]) .a-chemx{fill:#3f3150}}
+:root[data-theme=dark] .a-koh{fill:#2a4352}:root[data-theme=dark] .a-chemx{fill:#3f3150}
+/* RP11 glucose calibration */
+.t-glass{fill:none;stroke:var(--ink);stroke-width:1.4}.t-lab{font-size:10px}.t-rack{fill:var(--bung)}
+.t-bath{fill:var(--card);stroke:var(--ink);stroke-width:1.4}.t-bathw{fill:var(--water);opacity:.7}
+.t-bottle{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.t-barrel{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}
+.t-cuv{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}.t-fp{fill:rgba(120,110,100,.35);stroke:none}
+.t-colo{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1.4}.t-slot{fill:var(--ink)}.t-disp{fill:#1d2b24;stroke:var(--ink)}.t-dtxt{fill:#7df0a4;font:700 14px ui-monospace,Menlo,monospace}
+.g-maj{stroke:var(--line);stroke-width:.9}.g-min{stroke:var(--line);stroke-width:.45;opacity:.7}.g-line{fill:none;stroke:var(--acc);stroke-width:2.2}
+.g-pt{fill:none;stroke:var(--ink);stroke-width:1.8}.g-umark{fill:var(--amb);stroke:var(--ink);stroke-width:.6}.g-guide{fill:none;stroke:var(--amb);stroke-width:1.4;stroke-dasharray:4 3}.g-gtxt{fill:var(--ink);font-weight:700}
+.z-box{fill:var(--card);stroke:var(--line);stroke-width:1.4}.z-cu2{fill:#3a70ce;stroke:var(--ink);stroke-width:.7}.z-cu1{fill:#a5432a;stroke:var(--ink);stroke-width:.5}.z-cu1q{fill:#f6f6f4;stroke:var(--ink);stroke-width:.8}
+.z-glu{fill:#f4d35e;stroke:var(--ink);stroke-width:.9}.z-used{fill:#bfbfbf;stroke:var(--ink);stroke-width:.9}.z-suc{fill:#e8c7e8;stroke:var(--ink);stroke-width:.9}
+.z-flok{fill:none;stroke:#e0592a;stroke-width:2}.z-flno{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.l-lamp{fill:#ffe27a;stroke:var(--ink)}.l-cuv{fill:none;stroke:var(--ink);stroke-width:1.4}.l-det{fill:var(--grey-soft);stroke:var(--ink)}
+#p-lab .runbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem;align-items:stretch}
+#p-lab .runbar .btn{width:100%;margin:0;line-height:1.25;padding:.55rem .6rem}
+.pfig svg{width:100%;height:auto;display:block;max-width:24rem;margin:0 auto}.dfig svg{max-width:30rem}
+.meth{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem .6rem 2rem}
+#p-rx .tsel{margin:.2rem 0 .5rem}#zsvg,#lsvg,#gsvg{display:block;width:100%;height:auto;max-width:30rem;margin:0 auto}
+#gfig .ctrls{margin-top:.4rem}
+
+.app .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+
+/* RP11 v2: areas, hub, method comparison, visual strip */
+.phases .cnt{font-size:.8rem;font-weight:700;opacity:.8;margin-left:.2rem}
+.hub{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}@media (min-width:40rem){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem}.vcard.key{border-color:var(--tc)}
+.vcard h3{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.vcard p{margin:0}.vcard .btn{align-self:flex-start;margin-top:auto}
+.strip{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.5rem;padding:0;margin:.3rem 0 .6rem}
+.strip li{background:var(--acc-soft);border-radius:10px;padding:.4rem;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.86rem;gap:.2rem}
+.strip svg{width:3.4rem;height:auto}.ic{fill:none;stroke:var(--ink);stroke-width:1.6}.icl{fill:var(--acc);stroke:none}.icb{fill:#3a70ce;stroke:none}.icc{stroke:var(--acc);stroke-width:2.4}.ict{fill:var(--ink);stroke:none;font:700 9px system-ui,sans-serif}
+.mcomp{display:grid;gap:.6rem;grid-template-columns:minmax(0,1fr)}@media (min-width:30rem){.mcomp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mcol{border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem}.mcol h4{margin:.1rem 0 .3rem;color:var(--tc)}
+.mcol dl{margin:0}.mcol dt{font-weight:800;font-size:.82rem;margin-top:.4rem}.mcol dd{margin:0;font-size:.9rem}
+.mvis svg{width:100%;max-width:14rem;height:auto;display:block}.mv-g{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.mv-d{fill:#7a2a18}.mv-a{fill:none;stroke:var(--ink);stroke-width:1.2}.mv-c{fill:none;stroke:var(--acc);stroke-width:2.4}.mv-t{fill:var(--ink);font:700 10px system-ui,sans-serif}
+.mline{font-size:.9rem;margin:.3rem 0}.chg{color:var(--bad);font-weight:700}
+.obs{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem}
+#cadvw{margin-top:.4rem}#cadvw .ctrls{margin-top:.3rem}
+.strip .sn{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:.8rem}
+
+/* v3: hide the lab on the optional-methods hub */
+.hubmode .col-app,.hubmode #resh,.hubmode #results,.hubmode #assume{display:none}
+@media (min-width:68rem){.hubmode .lab{display:block}}
+.opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
+/* RP4 beetroot membranes */
+.t-tile{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.t-towel{fill:#f2efe6;stroke:var(--ink);stroke-width:1}.t-forc{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}.t-bulb{fill:#d65f5f;stroke:var(--ink);stroke-width:.8}
+.g-join{fill:none;stroke:var(--acc);stroke-width:1.8}
+.z-in{fill:var(--card);stroke:var(--line);stroke-width:1.2}.z-out{fill:var(--acc-soft);stroke:var(--line);stroke-width:1.2}
+.z-head{fill:#e8b04a;stroke:var(--ink);stroke-width:.6}.z-tail{fill:none;stroke:var(--ink);stroke-width:1}.z-prot{fill:#6aa8d8;stroke:var(--ink);stroke-width:.9}.z-den{fill:none;stroke:#6aa8d8;stroke-width:3;stroke-linecap:round}
+.z-eth{fill:#9aa1a9;stroke:var(--ink);stroke-width:.5}.z-detm{stroke:var(--ink);stroke-width:1.6}.z-deth{fill:#7bc47f;stroke:var(--ink);stroke-width:.5}.z-pig{fill:#8e1450;stroke:var(--ink);stroke-width:.6}
+.icp{fill:#8e1450;stroke:none}
+.swatches{display:flex;flex-wrap:wrap;gap:.45rem;margin:.3rem 0 .6rem;align-items:flex-end}.sw{display:flex;flex-direction:column;align-items:center;font-weight:700;font-size:.85rem;gap:.2rem}
+.swc{width:2.2rem;height:3.4rem;border:2px solid var(--ink);border-radius:0 0 1.1rem 1.1rem;display:block}.sw.tgt{margin-left:.8rem}
+.tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
+select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+</style>
+<link rel="stylesheet" href="/alevel/practical-route-shell.css">
+</head>
+<body data-tc="a2"><a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/alevel/" aria-label="AQA A-level Biology, Narajos Keystone"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos Keystone</span>AQA A-level&nbsp;Biology</span></a>
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <p class="crumb"><a href="/alevel/#practical-4">← Back to required practical 4</a></p>
+  <p class="spec">3.2.3 · Required practical 4</p>
+  <h1>Membrane permeability in beetroot</h1>
+  <p class="lead">Find how temperature affects the leakage of red-purple pigment from beetroot cells, measured with a colorimeter. Start with the core investigation; the method variations in Explore are optional.</p>
+
+  <p class="spec">Readings are simulated. The model illustrates one possible response; real results and temperatures will vary.</p>
+  <p class="rp-shared-resources"><a href="/alevel/#catchup-a2-membrane">Review membrane structure and permeability</a></p>
+  <p class="rp-independent-link"><a href="/alevel/#practical-4-practice">Independent Practice: work with practical evidence</a></p>
+  <nav class="phases" id="nav" aria-label="Sections"></nav>
+  <p id="save-warning" class="note" role="status" hidden>Progress could not be saved in this browser. Check browser storage before leaving this page.</p>
+
+  <div class="lab">
+  <div class="col-tasks">
+    <section id="tasks" aria-label="Current task" tabindex="-1"></section>
+  </div>
+  <div class="col-app">
+    <div class="ptabs" id="ptabs" aria-label="Model"></div>
+
+    <div id="p-lab" class="panel">
+      <div class="fig app">
+        <div class="readout"><span class="st" id="cstate">Ready</span></div>
+        <svg id="csvg" viewBox="0 0 420 330" role="img" aria-label="Lab bench: a beetroot cylinder on a tile, a beaker of rinse water, a paper towel, six water baths each holding a tube, a rack of colour standards, a water bottle, a beaker for used discs, forceps or a pipette, a cuvette and a colorimeter."></svg>
+        <p class="tally" id="cnote"></p>
+        <div class="runbar">
+          <button class="btn" id="cprep" type="button">1. Prepare the discs</button>
+          <button class="btn" id="cinc" type="button" disabled>2. Discs into the tubes</button>
+          <button class="btn" id="cmeas" type="button" disabled>3. Measure absorbance</button>
+          <button class="btn primary" id="call" type="button">Run every step</button>
+          <button class="btn" id="cnew" type="button">New run</button>
+        </div>
+      </div>
+      <div class="fig app" id="gfig">
+        <h3 class="figh" id="gtitle">Graphs</h3>
+        <svg id="gsvg" viewBox="0 0 360 290" role="img" aria-label="Graph"></svg>
+        <div class="ctrls" id="gctrls"></div>
+        <div class="row"><button class="btn small" id="gguide" type="button" aria-pressed="false">Show construction lines</button></div>
+        <p class="spec" id="gnote"></p>
+      </div>
+      <div class="fig" id="csetup">
+        <h3 class="figh">Set-up</h3>
+        <div class="ctrls" id="cctrls"></div>
+        <details id="cadvw"><summary class="sumh">Advanced settings: filter, discs, timing, temperatures</summary><div class="ctrls" id="cadv"></div></details>
+        <p class="spec" id="clock" hidden>Start a new run to change the set-up.</p>
+      </div>
+    </div>
+
+    <div id="p-rx" class="panel" hidden>
+      <div class="fig app">
+        <h3 class="figh">Membrane close-up (schematic, not to scale)</h3>
+        <div class="tsel" id="zsel"></div>
+        <svg id="zsvg" viewBox="0 0 360 245" role="img" aria-label="Two lanes, each with a cell-surface membrane across the middle. Purple pigment molecules inside the cell bounce off the intact phospholipid bilayer; heat, ethanol or detergent open gaps, and pigment leaves only through a gap."></svg>
+        <div class="legend">
+          <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><circle r="4" class="z-pig"/></svg>Pigment</span>
+          <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><circle r="3.6" class="z-head"/><path class="z-tail" d="M-1.5 3 v6 M1.5 3 v6"/></svg>Phospholipid</span>
+          <span><svg viewBox="-12 -9 24 18" aria-hidden="true"><rect x="-6" y="-8" width="12" height="16" rx="4" class="z-prot"/></svg>Membrane protein</span>
+          <span><svg viewBox="-12 -9 24 18" aria-hidden="true"><path class="z-den" d="M-4 -8 q6 6 0 8 q-6 4 2 8"/></svg>Denatured protein</span>
+          <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><circle r="2.6" class="z-eth"/></svg>Ethanol</span>
+        </div>
+        <p class="tally" id="ztally"></p>
+        <div class="row"><button class="btn small" id="zreset" type="button">Restart</button></div>
+        <p class="spec"><b>Schematic.</b> Sizes and numbers are not to scale. In beetroot the pigment is in the vacuole, so it must also cross the tonoplast (the membrane around the vacuole), which can also be damaged. The diagram represents a simplified model of the barriers. What it shows: pigment bounces off an intact bilayer; heat makes the phospholipids move more and denatures proteins; ethanol and detergent disrupt the bilayer where they touch it; pigment leaves only through a gap.</p>
+      </div>
+    </div>
+
+    <div id="p-light" class="panel" hidden>
+      <div class="fig app">
+        <h3 class="figh">Light close-up: inside the colorimeter</h3>
+        <div class="ctrls" id="lsel"></div>
+        <svg id="lsvg" viewBox="0 0 360 185" role="img" aria-label="Light waves from a lamp: red, orange, green and blue reach a coloured filter, and only one colour passes. The beam dims as it crosses a cuvette of pigment solution, and less reaches the detector."></svg>
+        <p class="tally" id="ltally"></p>
+        <p class="spec">The red-purple pigment absorbs green light most, blue less and red least. The percentages come from the same absorbance model as the lab; the blue and red filter values are illustrative.</p>
+      </div>
+    </div>
+
+    <div id="p-task" class="panel" hidden></div>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </div>
+  </div>
+
+  <h2 id="resh">Results</h2>
+  <div id="results"></div>
+  <details class="note" id="assume">
+    <summary class="sumh">These results are simulated: the model's assumptions</summary>
+    <ul>
+      <li><b>Published and simulated data.</b> Only values labelled "Published AQA example" come from the <a href="https://filestore.aqa.org.uk/resources/biology/AQA-7401-7402-PHBK.PDF">AQA practical handbook</a>. All lab readings are simulated, and the Apply data are illustrative, made up for the questions.</li>
+      <li>Method as the AQA handbook: two rinsed, blotted discs (6 mm cork borer, about 2 mm thick) in 2 cm³ for 5 minutes, shaken once a minute; the solution then read in a colorimeter at 520 nm, zeroed with distilled water. Temperature as the variable follows the handbook's note that temperature can be used, with water in place of ethanol.</li>
+      <li>Ethanol readings are fitted to the handbook's sample results at 30 °C (absorbance 0.37 at 20% to 1.31 at 100%). The calibration (absorbance against % extract) is fitted to the handbook's standards (0.32 at 20% to 1.47 at 100%).</li>
+      <li>Temperature and detergent readings, and the 470 nm and 620 nm filters, are illustrative. Unrinsed discs add about 9% extract; uneven discs vary by up to ±40%; water not warmed first lowers the effective temperature.</li>
+      <li>Each reading varies randomly by up to about ±0.01. The membrane close-up is schematic.</li>
+    </ul>
+  </details>
+</main>
+<footer class="wrap"><p>Progress and completed experiment evidence are saved in this browser on this device. An interrupted experiment must be started again. This is an unofficial revision tool and is not produced or endorsed by AQA.</p><div class="resource-footer-row"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav class="resource-footer-links" aria-label="Footer navigation"><a href="/privacy/">Privacy</a> <a href="/terms/">Terms of Use</a> <a href="/about/">About</a> <a href="/about/#feedback">Feedback &amp; Suggestions</a></nav></div></footer>
+
+<script>
+{
+const NS="http://www.w3.org/2000/svg";
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mr=Math.random,RM=matchMedia("(prefers-reduced-motion: reduce)");
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
+function shuffled(n,seed){const r=rng(seed),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const SUP={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+const supn=n=>String(n).split("").map(c=>SUP[c]||c).join("");
+/* standard form to sf significant figures, e.g. 7.8 × 10⁻³ */
+function sf(v,n=2){if(!isFinite(v))return"—";if(v===0)return"0";let e=Math.floor(Math.log10(Math.abs(v))),m=+(v/10**e).toPrecision(n);if(Math.abs(m)>=10){m/=10;e++;}
+ const ms=m.toFixed(n-1);return e===0?ms:`${ms} × 10${supn(e)}`;}
+/* reads 0.0078, 7.8e-3, 7.8 x 10^-3, 7.8×10⁻³ */
+function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"");
+ const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
+ const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
+const r2=v=>Math.round(v*100)/100;
+function mix(a,b,f){return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(",")})`;}
+function say(h){const d=document.createElement("div");d.innerHTML=h;$("#announce").textContent=d.textContent;}
+let speed="normal";
+
+/* ================= RP4: membrane permeability (beetroot) model =================
+ Betalain pigment is stored in the vacuoles and cannot cross undamaged membranes (to leave a cell it must cross the
+ tonoplast and the cell-surface membrane). Leakage is expressed as % extract: the strength of the solution compared
+ with a stock extract (100%), which is what the colour standards and the calibration measure.
+ Ethanol at 30 °C: the AQA handbook's sample results (absorbance at 520 nm; two discs, 2 cm³, 5 min), converted to
+ % extract with the handbook's calibration (0.32 at 20%, 1.47 at 100%). Temperature and detergent: illustrative.
+ Absorbance at 520 nm (zeroed with water): A = 0.0162E − 0.000015E², fitted to the handbook calibration. */
+const IV={temp:{n:"Temperature",ax:"Temperature / °C",lab:x=>x+" °C"},eth:{n:"Ethanol concentration",ax:"Ethanol concentration / %",lab:x=>x+"%"},det:{n:"Detergent concentration",ax:"Detergent / % of stock",lab:x=>x+"%"}};
+const XS={std:[20,30,40,50,60,70],fine:[40,44,48,52,56,60],conc:[0,20,40,60,80,100]};
+const CSTD={iv:"temp",range:"std",filt:"520",rinse:"yes",size:"same",discs:"2",time:"5",warm:"yes"};
+const cmatch=(s,n)=>Object.keys(n).every(k=>s[k]===n[k]);
+const xsOf=s=>s.iv==="temp"?XS[s.range]:XS.conc;
+const ETH={0:0,20:23.4,40:42.6,60:58.7,80:68.5,100:88.0};
+const STDE=[0,20,40,60,80,100];
+const FILT={"470":{n:"470 nm (blue)",f:.55},"520":{n:"520 nm (green)",f:1},"620":{n:"620 nm (red)",f:.15}};
+const ease=p=>p*p*(3-2*p),lerp=(a,b,p)=>a+(b-a)*p;
+const mixA=(a,b,f)=>a.map((v,i)=>Math.round(v+(b[i]-v)*Math.max(0,Math.min(1,f))));
+const rgb=c=>`rgb(${c.join(",")})`;
+const C_WATER=[224,236,246],C_PIG=[128,14,74],C_ETH=[236,240,246],C_DET=[232,240,232];
+const liq=E=>mixA(C_WATER,C_PIG,Math.min(1,E/100*1.05));
+/* leakage (% extract) for two rinsed 2 mm discs in 2 cm³ after 5 min */
+const tempE=T=>85/(1+Math.exp(-(T-54)/4))+.1*Math.max(0,T-30);
+const tf=t=>1-Math.exp(-t/4);
+function leak(s,x){let E;if(s.iv==="temp"){const T=s.warm==="yes"?x:x-.35*(x-20);E=tempE(T);}else if(s.iv==="eth")E=ETH[x];else E=92*(1-Math.exp(-x/30));return E;}
+function trueE(s,x,k){let E=leak(s,x)*(+s.discs/2)*(k||1)*tf(+s.time)/tf(5);if(s.rinse==="no")E+=9;return Math.min(100,E);}
+const calA=E=>.0162*E-.000015*E*E;
+const absOf=(s,E,rand)=>r2(calA(E)*FILT[s.filt].f+(rand()-.5)*.024);
+function cdesc(s){return `${IV[s.iv].n.toLowerCase()} as the variable (${xsOf(s).map(IV[s.iv].lab).join(", ")}${s.iv!=="temp"?", at 30 °C":""}), ${s.discs} discs per tube, ${s.size==="same"?"all 2 mm thick":"uneven thicknesses"}, ${s.rinse==="yes"?"rinsed and blotted":"not rinsed"}, ${s.time} minutes${s.iv==="temp"?(s.warm==="yes"?", water warmed first":", water not warmed first"):""}, colorimeter at ${FILT[s.filt].n}, zeroed with water`;}
+function cshort(s){return IV[s.iv].n+(s.range==="fine"?" 40–60 °C":"")+(s.filt!=="520"?", "+s.filt+" nm":"")+(s.rinse==="no"?", not rinsed":"")+(s.size!=="same"?", uneven discs":"")+(s.discs!=="2"?", "+s.discs+" discs":"")+(s.time!=="5"?", "+s.time+" min":"")+(s.warm==="no"&&s.iv==="temp"?", not pre-warmed":"");}
+/* a whole run without animation (paired examples and checks) */
+function simRun(s,seed){const rand=rng(seed),xs=xsOf(s);const k=xs.map(()=>s.size==="same"?1:.6+.8*rand());
+ return{s:{...s},std:STDE.map(E=>({c:E,A:absOf(s,E,rand)})),samp:xs.map((x,i)=>{const E=trueE(s,x,k[i]);return{x,E,A:absOf(s,E,rand)};})};}
+
+/* ---------- live lab: action queue (as RP11) ---------- */
+let CS={...CSTD},cr=null,cRuns=[],cId=0,Q=[],cRand=rng(Math.floor(mr()*1e9));
+const TL={x:300,y:120,vis:true,kind:"forceps",load:0,col:C_WATER},CU={x:440,y:150,fill:0,col:null};
+let disp="",dispNote="";
+function act(d,f,start,end){Q.push({d,f,start,end,p:0,st:false});}
+const SPD=()=>(speed==="fast"?4.5:1.6)*(RM.matches?1.3:1);
+function stepQ(dt){let k=SPD()*dt;const k0=k;while(Q.length&&k>1e-9){const a=Q[0];if(!a.st){a.st=true;a.start&&a.start();}const use=Math.min((1-a.p)*a.d,k);a.p=a.d?Math.min(1,a.p+use/a.d):1;a.f&&a.f(a.p,use);k-=use;if(a.p>=1){Q.shift();a.end&&a.end();}else break;}if(!Q.length)k=0;return k0-k;}
+/* geometry */
+const BX=i=>12+i*51,BY=150,TOPT=BY+8,SX=i=>20+i*26,SY=284;
+const BEAK={x:196,y:44},TOWEL={x:250,y:96},WASTE={x:372,y:96},WATER={x:372,y:30};
+function mvTo(gx,gy,d=.35){let x0,y0;act(d,p=>{const H=26,a=.3,b=.7;const[x,y]=typeof gx==="function"?gx():[gx,gy];
+  if(p<a){TL.x=x0;TL.y=lerp(y0,H,ease(p/a));}else if(p<b){TL.x=lerp(x0,x,ease((p-a)/(b-a)));TL.y=H;}else{TL.x=x;TL.y=lerp(H,y,ease((p-b)/(1-b)));}},()=>{x0=TL.x;y0=TL.y;TL.vis=true;});}
+function cNew(){Q=[];const rand=rng(Math.floor(cRand()*1e9)),s={...CS},xs=xsOf(s);
+ cr={s,status:"ready",rand,discs:0,cut:0,rinse:0,beakE:0,onTowel:false,inBeaker:false,tubes:xs.map((x,i)=>({x,k:s.size==="same"?1:.6+.8*rand(),E:0,d:0,wig:0,cl:false})),t:0,read:{},std:{},note:cr&&cr.note||""};
+ TL.x=300;TL.y=120;TL.kind="forceps";TL.load=0;CU.x=440;CU.fill=0;disp="";dispNote="";cUpdate();renderResults();}
+function sPrep(){if(cr.status!=="ready")return;ST.live={t:Date.now()};save();cr.note="";cr.status="prep";cUpdate();say("Cutting discs with a cork borer and scalpel.");
+ const n=+cr.s.discs*cr.tubes.length;act(1.6,p=>{cr.cut=Math.floor(n*p);});
+ mvTo(()=>[92,96],.3);act(.2,p=>{TL.load=p;},null,()=>{cr.cut=0;});mvTo(()=>[BEAK.x,BEAK.y+40],.4);act(.2,p=>{TL.load=1-p;},null,()=>{cr.inBeaker=true;cr.beakE=cr.s.rinse==="yes"?30:0;});
+ if(cr.s.rinse==="yes")for(let r=0;r<3;r++)act(.55,p=>{cr.rinse=r+p;cr.beakE=30*Math.pow(.25,r)*(p<.5?1:.25+.75*(1-ease((p-.5)*2)));},()=>{if(r===0)say("Rinsing in several changes of water removes pigment from the cells that were cut open.");});
+ act(.2,p=>{TL.load=p;},null,()=>{cr.inBeaker=false;});mvTo(()=>[TOWEL.x,TOWEL.y],.4);act(.3,p=>{TL.load=1-p;},null,()=>{cr.onTowel=true;});
+ mvTo(300,120,.3);act(0,null,null,()=>{cr.status="prepped";cUpdate();say(cr.s.rinse==="yes"?"Discs rinsed and blotted.":"Discs blotted without rinsing: pigment from cut cells is still on their surfaces.");});}
+function sInc(){if(cr.status!=="prepped")return;cr.status="adding";cUpdate();const s=cr.s;
+ say(s.iv==="temp"?(s.warm==="yes"?"Each tube of water has reached its bath temperature. Adding the discs.":"The water was not warmed first: the tubes start cool and warm up during the test."):"Adding the discs to the solutions at 30 °C.");
+ cr.tubes.forEach((t,i)=>{mvTo(()=>[TOWEL.x,TOWEL.y],.25);act(.12,p=>{TL.load=p;});mvTo(()=>[BX(i)+24,TOPT+10],.3);act(.12,p=>{TL.load=1-p;},null,()=>{t.d=+s.discs;});});
+ mvTo(300,120,.25);
+ act(0,null,()=>{cr.status="incubating";cr.onTowel=false;cUpdate();});
+ const D=6;act(D,(p)=>{cr.t=+s.time*p;const mnt=Math.floor(cr.t);cr.tubes.forEach(t=>{t.E=trueE(s,t.x,t.k)*tf(cr.t)/tf(+s.time);t.wig=(cr.t-mnt<.08&&mnt>0)?1:0;});},null,()=>{cr.tubes.forEach(t=>t.wig=0);});
+ act(0,null,null,()=>{cr.status="incubated";cUpdate();say(`${s.time} minutes. Remove the discs now so no more pigment leaks out.`);});}
+function sMeas(){if(cr.status!=="incubated")return;cr.status="measuring";cUpdate();
+ cr.tubes.forEach((t,i)=>{mvTo(()=>[BX(i)+24,TOPT+10],.25);act(.12,p=>{TL.load=p;},null,()=>{t.d=0;});mvTo(()=>[WASTE.x,WASTE.y],.3);act(.1,p=>{TL.load=1-p;});});
+ act(0,null,null,()=>{TL.kind="pipette";say("Discs discarded. Zero the colorimeter with distilled water, then read the standards and the samples.");});
+ qSample("water",true);STDE.forEach((E,i)=>qSample("s"+i,false));cr.tubes.forEach((t,i)=>qSample(i,false));
+ mvTo(300,120,.25);act(0,null,null,()=>{TL.kind="forceps";cFinish();});}
+function srcPos(k){if(k==="water")return[WATER.x,WATER.y+20];if(typeof k==="string")return[SX(+k.slice(1)),SY+8];return[BX(k)+24,TOPT+30];}
+function srcCol(k){if(k==="water")return C_WATER;if(typeof k==="string")return liq(STDE[+k.slice(1)]);return liq(cr.tubes[k].E);}
+function qSample(k,isBlank){act(.25,p=>{CU.x=lerp(440,374,ease(p));CU.y=170;},()=>{CU.fill=0;CU.col=null;});
+ mvTo(()=>srcPos(k),.3);act(.1,p=>{TL.load=p;},()=>{TL.col=srcCol(k);});mvTo(374,174,.3);act(.1,p=>{TL.load=1-p;CU.fill=p;},()=>{CU.col=TL.col;});
+ mvTo(300,120,.2);act(.25,p=>{CU.y=lerp(170,214,ease(p));});
+ let A;act(.3,p=>{disp=p<.5?"…":A.toFixed(2).replace("-","−");},()=>{const s=cr.s;
+   if(isBlank){A=0;dispNote="Zero set";}else if(typeof k==="string"){const i=+k.slice(1);A=absOf(s,STDE[i],cr.rand);dispNote=STDE[i]+"% extract";}else{A=absOf(s,cr.tubes[k].E,cr.rand);dispNote=IV[s.iv].lab(cr.tubes[k].x);}},
+  ()=>{if(!isBlank){if(typeof k==="string")cr.std[+k.slice(1)]=A;else cr.read[k]=A;renderResults();gDraw();}});
+ act(.35,p=>{if(p<.5)CU.y=lerp(214,170,ease(p*2));else CU.x=lerp(374,440,ease((p-.5)*2));});}
+function trimRuns(){const keep=new Set(Object.values(ST.bind));while(cRuns.length>30){const i=cRuns.findIndex(r=>!keep.has(r.id));if(i<0)break;cRuns.splice(i,1);}}
+function cFinish(){cr.status="done";cr.id=++cId;const s=cr.s;
+ const r={id:cr.id,s:{...s},std:STDE.map((E,i)=>({c:E,A:cr.std[i]})),samp:cr.tubes.map((t,i)=>({x:t.x,E:t.E,A:cr.read[i]}))};
+ cRuns.push(r);trimRuns();delete ST.live;showRun=null;save();cUpdate();renderResults();onRun("lab",r);}
+function chain(){if(!cr.auto||Q.length)return;const st=cr.status;if(st==="prepped")sInc();else if(st==="incubated")sMeas();else if(st==="done"){cr.auto=false;cUpdate();}}
+function cStep(dt){if(Q.length)stepQ(dt);if(cr){chain();cDraw();}}
+
+/* ---------- drawing ---------- */
+function discSVG(x,y,n,col){let g="";for(let j=0;j<n;j++)g+=`<ellipse cx="${(x+(j%3)*6-6).toFixed(1)}" cy="${(y-Math.floor(j/3)*3).toFixed(1)}" rx="4.5" ry="2" fill="${col||"#7d1747"}" stroke="var(--ink)" stroke-width=".5"/>`;return g;}
+function cDraw(){if(!cr)return;const s=cr.s;let g="";
+ // tile, beetroot, cork borer, discs being cut
+ g+=`<rect class="t-tile" x="8" y="70" width="104" height="38" rx="3"/><text class="f-sm" x="60" y="122" text-anchor="middle">Tile</text>`;
+ g+=`<rect x="20" y="78" width="${Math.max(6,60-cr.cut*2)}" height="14" rx="7" fill="#7d1747" stroke="var(--ink)" stroke-width=".8"/>`;
+ if(cr.status==="prep"&&cr.cut>0)g+=`<line class="f-thin" x1="${84-cr.cut*2+8}" y1="70" x2="${84-cr.cut*2+8}" y2="98"/>`;
+ if(cr.cut>0)g+=discSVG(92,100,Math.min(12,cr.cut));
+ g+=`<text class="f-sm" x="60" y="64" text-anchor="middle">Beetroot cylinder</text>`;
+ // rinse beaker, towel, waste, water bottle
+ g+=`<path class="t-glass" d="M${BEAK.x-26} ${BEAK.y} V${BEAK.y+52} H${BEAK.x+26} V${BEAK.y}"/><rect x="${BEAK.x-25}" y="${BEAK.y+18}" width="50" height="33" fill="${rgb(liq(cr.beakE))}" opacity=".85"/>`;
+ if(cr.inBeaker)g+=discSVG(BEAK.x,BEAK.y+46,Math.min(12,+s.discs*cr.tubes.length));
+ g+=`<text class="f-sm" x="${BEAK.x}" y="${BEAK.y-6}" text-anchor="middle">Rinse water${cr.rinse>0?` (${Math.min(3,Math.ceil(cr.rinse))} of 3)`:""}</text>`;
+ g+=`<rect class="t-towel" x="${TOWEL.x-26}" y="${TOWEL.y}" width="52" height="8" rx="2"/><text class="f-sm" x="${TOWEL.x}" y="${TOWEL.y+20}" text-anchor="middle">Paper towel</text>`;
+ if(cr.onTowel)g+=discSVG(TOWEL.x,TOWEL.y-2,Math.min(12,+s.discs*cr.tubes.length),s.rinse==="no"?"#a3215f":"#7d1747");
+ g+=`<path class="t-glass" d="M${WASTE.x-16} ${WASTE.y-18} V${WASTE.y+12} H${WASTE.x+16} V${WASTE.y-18}"/><text class="f-sm" style="font-size:10px" x="${WASTE.x}" y="${WASTE.y+24}" text-anchor="middle">Used discs</text>`;
+ g+=`<rect class="t-bottle" x="${WATER.x-14}" y="${WATER.y}" width="28" height="36" rx="4"/><rect x="${WATER.x-12}" y="${WATER.y+12}" width="24" height="22" rx="3" fill="${rgb(C_WATER)}"/><text class="f-sm" style="font-size:10px" x="${WATER.x}" y="${WATER.y+46}" text-anchor="middle">Water</text>`;
+ // water baths with one tube each
+ cr.tubes.forEach((t,i)=>{const x=BX(i),wig=t.wig?Math.sin(performance.now()/25)*2:0,T=s.iv==="temp"?t.x:30;
+  g+=`<rect class="t-bath" x="${x}" y="${BY}" width="48" height="82" rx="5"/><rect class="t-bathw" x="${x+2}" y="${BY+14}" width="44" height="66" rx="3" opacity="${.35+.5*Math.min(1,(T-15)/60)}"/>`;
+  g+=`<text class="f-sm" style="font-size:10px" x="${x+24}" y="${BY-4}" text-anchor="middle">${IV[s.iv].lab(t.x)}</text>`;
+  const tx=x+24+wig,lc=s.iv==="eth"?mixA(C_ETH,C_PIG,t.E/100):s.iv==="det"?mixA(C_DET,C_PIG,t.E/100):liq(t.E);
+  g+=`<path d="M${tx-7} ${TOPT+24} H${tx+7} V${TOPT+60} A7 7 0 0 1 ${tx-7} ${TOPT+60} Z" fill="${rgb(lc)}" opacity=".92"/>`;
+  if(t.d)g+=discSVG(tx,TOPT+62,t.d);
+  g+=`<path class="t-glass" d="M${tx-8} ${TOPT} V${TOPT+60} A8 8 0 0 0 ${tx+8} ${TOPT+60} V${TOPT}"/>`;});
+ g+=`<text class="f-sm" x="12" y="${BY+96}">${s.iv==="temp"?"Water baths":"Water baths, all 30 °C"}${cr.status==="incubating"?` · ${cr.t.toFixed(1)} of ${s.time} min`:""}</text>`;
+ // colour standards
+ g+=`<text class="f-sm" x="12" y="${SY-16}">Standards: % extract</text>`;
+ STDE.forEach((E,i)=>{const x=SX(i);g+=`<path d="M${x-6} ${SY+4} H${x+6} V${SY+34} A6 6 0 0 1 ${x-6} ${SY+34} Z" fill="${rgb(liq(E))}"/><path class="t-glass" d="M${x-7} ${SY} V${SY+34} A7 7 0 0 0 ${x+7} ${SY+34} V${SY}"/><text class="f-sm" style="font-size:9.5px" x="${x}" y="${SY-4}" text-anchor="middle">${E}</text>`;});
+ // colorimeter (cuvette drawn first so it slides into the slot)
+ if(CU.x<430){g+=`<rect class="t-cuv" x="${CU.x-7}" y="${CU.y}" width="14" height="22" rx="1.5"/>`;if(CU.fill>0&&CU.col)g+=`<rect x="${CU.x-6}" y="${CU.y+22-19*CU.fill}" width="12" height="${19*CU.fill}" fill="${rgb(CU.col)}"/>`;}
+ g+=`<rect class="t-colo" x="330" y="206" width="86" height="96" rx="8"/><rect class="t-slot" x="365" y="204" width="18" height="8" rx="2"/>`;
+ g+=`<rect class="t-disp" x="340" y="222" width="66" height="28" rx="4"/><text class="t-dtxt" x="373" y="242" text-anchor="middle">${disp||"—"}</text><text class="f-sm" style="font-size:10px" x="373" y="262" text-anchor="middle">${dispNote||"absorbance"}</text>`;
+ g+=`<text class="f-sm" style="font-size:10px" x="373" y="280" text-anchor="middle">Filter ${s.filt} nm</text><text class="f-sm" style="font-size:10px" x="373" y="295" text-anchor="middle">Colorimeter</text>`;
+ // tool: forceps or pipette
+ if(TL.vis){const x=TL.x,y=TL.y;if(TL.kind==="forceps"){g+=`<path class="t-forc" d="M${x-1.5} ${y} L${x-5} ${y-34} M${x+1.5} ${y} L${x+5} ${y-34}"/>`;if(TL.load>.5)g+=discSVG(x,y+2,1);}
+  else{const h=TL.load*20;g+=`<rect class="t-barrel" x="${x-3.5}" y="${y-36}" width="7" height="26" rx="1.5"/>`;if(h>0)g+=`<rect x="${x-2.5}" y="${y-11-h}" width="5" height="${h}" fill="${rgb(TL.col)}"/>`;g+=`<line class="f-thin" x1="${x}" y1="${y-10}" x2="${x}" y2="${y}"/><ellipse cx="${x}" cy="${y-40}" rx="4.5" ry="5" class="t-bulb"/>`;}}
+ $("#csvg").innerHTML=g;}
+function cText(){const st=cr.status,s=cr.s;if(cr.note&&st==="ready"){$("#cnote").textContent=cr.note;return;}
+ $("#cnote").textContent={ready:"Step 1: cut the beetroot into discs, then rinse and blot them.",prep:"Cutting, rinsing and blotting the discs.",prepped:`Step 2: add ${s.discs} discs to each tube of ${s.iv==="temp"?"water in its water bath":"solution at 30 °C"}.`,adding:"Adding the discs to each tube.",
+  incubating:`Leave for ${s.time} minutes, shaking gently once a minute.`,incubated:"Step 3: remove the discs, then measure each solution with the colorimeter.",measuring:"Measuring. Each reading is added to the graphs.",done:"Done. Read each sample's % extract from the calibration graph."}[st]||"";}
+function cUpdate(){const st=cr.status,busy=Q.length>0||cr.auto;
+ $("#cprep").disabled=st!=="ready"||busy;$("#cinc").disabled=st!=="prepped"||busy;$("#cmeas").disabled=st!=="incubated"||busy;
+ $("#call").disabled=busy;$("#call").textContent=st==="done"?"New run: every step":"Run every step";$("#cnew").disabled=busy;
+ $("#cstate").textContent={ready:"Ready",prep:"Preparing discs",prepped:"Discs ready",adding:"Adding discs",incubating:"In the water baths",incubated:"Time up",measuring:"Measuring",done:"Finished"}[st];
+ $$("#cctrls input, #cadv input, #cstd").forEach(i=>i.disabled=!(st==="ready"||st==="done")&&i.name!=="speed");$("#clock").hidden=st==="ready"||st==="done";
+ cText();cDraw();gDraw();renderNav();renderTasks();}
+$("#cprep").onclick=sPrep;$("#cinc").onclick=sInc;$("#cmeas").onclick=sMeas;
+$("#call").onclick=()=>{if(cr.status==="done")cNew();cr.auto=true;if(cr.status==="ready")sPrep();else chain();cUpdate();};
+$("#cnew").onclick=()=>cNew();
+
+/* ---------- set-up controls: the variable first, standard conditions preselected, advanced settings optional ---------- */
+const CESS=[["iv","Independent variable",[["temp","Temperature"],["eth","Ethanol"],["det","Detergent"]]],["speed","Speed",[["normal","Normal"],["fast","Fast"]]]];
+const CADV=[["filt","Colorimeter filter",[["520","520 nm (green)"],["470","470 nm (blue)"],["620","620 nm (red)"]]],["rinse","Discs",[["yes","Rinsed and blotted"],["no","Not rinsed"]]],
+ ["size","Disc thickness",[["same","All 2 mm"],["uneven","Uneven"]]],["discs","Discs per tube",[["2","2"],["4","4"]]],["time","Time in the tubes",[["5","5 min"],["10","10 min"]]],
+ ["warm","Water warmed before adding discs (temperature only)",[["yes","Yes"],["no","No"]]],["range","Temperatures (temperature only)",[["std","20 to 70 °C"],["fine","40 to 60 °C, every 4 °C"]]]];
+const CCTRL=[...CESS,...CADV];
+const segHTML=([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`;
+$("#cctrls").innerHTML=CESS.map(segHTML).join("")+`<p class="mline" id="mline"></p><div class="row"><button type="button" class="btn small" id="cstd">Reset to standard conditions</button></div>`;
+$("#cadv").innerHTML=CADV.map(segHTML).join("");
+function changed(s){const L=[];for(const[k,l,o]of CADV)if(s[k]!==CSTD[k])L.push(l.replace(/ \(.*\)/,"").toLowerCase()+": "+o.find(x=>x[0]===s[k])[1].toLowerCase());return L;}
+function cSync(){CCTRL.forEach(([k])=>{const v=k==="speed"?speed:CS[k];$$(`#p-lab input[name=${k}]`).forEach(i=>i.checked=String(v)===i.value);});
+ const ch=changed(CS);$("#mline").innerHTML=`<b>Standard conditions:</b> 2 rinsed, blotted discs (2 mm) in 2 cm³ for 5 minutes${CS.iv==="temp"?", water warmed to each temperature first":", all at 30 °C"} · colorimeter at 520 nm, zeroed with distilled water.`+(ch.length?`<br><span class="chg">Changed: ${ch.join("; ")}.</span>`:"");if(ch.length)$("#cadvw").open=true;}
+function setCS(k,v){CS[k]=v;if(k==="iv"&&v!=="temp")CS.range="std";cSync();if(cr.status==="ready"||cr.status==="done")cNew();lReset();zReset();}
+$("#p-lab").addEventListener("change",e=>{const i=e.target,k=i.name;if(!k||!CCTRL.some(c=>c[0]===k))return;if(k==="speed"){speed=i.value;return;}setCS(k,i.value);});
+$("#cstd").onclick=()=>{CS={...CSTD,iv:CS.iv};cSync();if(cr.status==="ready"||cr.status==="done")cNew();};
+function cApply(n){CS={...CSTD,...n};cSync();cNew();zReset();lReset();lSync();}
+
+/* ================= Graphs: calibration and results ================= */
+let gLine="curve",gY="cal",gR="E",guides=false,showRun=null;
+function guidesLocked(){const t=typeof activeTask==="function"?activeTask():null;return!!(t&&t.noGuides);}
+function fitCurve(P){let best=null;for(let k=0;k<=72;k++){const b=.2*Math.pow(10,k/18),X=P.map(p=>p[0]/(b+p[0])),Y=P.map(p=>p[1]),n=P.length,mx=X.reduce((a,v)=>a+v,0)/n,my=Y.reduce((a,v)=>a+v,0)/n;
+  let sxx=0,sxy=0;X.forEach((x,i)=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(Y[i]-my);});const q=sxx?sxy/sxx:0,p0=my-q*mx,sse=X.reduce((a,x,i)=>a+(p0+q*x-Y[i])**2,0);if(!best||sse<best.sse)best={b,q,p:p0,sse};}
+ return x=>best.p+best.q*x/(best.b+x);}
+function fitLine(P){const n=P.length,mx=P.reduce((a,p)=>a+p[0],0)/n,my=P.reduce((a,p)=>a+p[1],0)/n;let sxx=0,sxy=0;P.forEach(([x,y])=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(y-my);});const m=sxy/sxx;return x=>my+m*(x-mx);}
+function calFn(r,type){const P=r.std.map(o=>[o.c,o.A]);return(type||"curve")==="straight"?fitLine(P):fitCurve(P);}
+/* % extract read off the calibration line (null if outside the standards) */
+function readE(r,A,type){const f=calFn(r,type);let pv=f(0)-A;if(pv>=0)return 0;for(let i=1;i<=600;i++){const x=100*i/600,v=f(x)-A;if(pv*v<=0)return x-(100/600)*v/(v-pv||1);pv=v;}return null;}
+const curRun=()=>{if(cr&&cr.status==="measuring")return{live:true,id:"",s:cr.s,std:STDE.map((E,i)=>({c:E,A:cr.std[i]})).filter(p=>p.A!=null),samp:cr.tubes.map((t,i)=>({x:t.x,A:cr.read[i]})).filter(p=>p.A!=null)};return showRun||cRuns[cRuns.length-1];};
+let gN=0;
+function axes(o){const{x0,x1,y0,y1,xl,xh,xs,yl,yh,ys,xlab,ylab,mini}=o,X=v=>x0+(x1-x0)*(v-xl)/(xh-xl),Y=v=>y1-(y1-y0)*(v-yl)/(yh-yl);let g="";
+ for(let k=0;k<=Math.round((xh-xl)/(xs/4));k++){const v=xl+k*xs/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y1}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:${mini?9:10}px" x="${X(v)}" y="${y1+13}" text-anchor="middle">${+v.toFixed(1)}</text>`;}
+ for(let k=0;k<=Math.round((yh-yl)/(ys/4));k++){const v=yl+k*ys/4,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:${mini?9:10}px" x="${x0-4}" y="${Y(v)+3}" text-anchor="end">${ys<1?v.toFixed(1):Math.round(v)}</text>`;}
+ g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/>`;
+ g+=`<text class="f-sm" style="font-size:${mini?9:11}px" x="${(x0+x1)/2}" y="${y1+(mini?26:30)}" text-anchor="middle">${xlab}</text><text class="f-sm" style="font-size:${mini?9:11}px" transform="translate(${mini?10:14} ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${ylab}</text>`;return{g,X,Y};}
+const cross=(x,y)=>`<path class="g-pt" d="M${x-4} ${y-4} L${x+4} ${y+4} M${x-4} ${y+4} L${x+4} ${y-4}"/>`;
+/* calibration graph: absorbance (y) against % extract (x); samples marked on the right with optional construction lines */
+function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?40:52,x1=W-(mini?16:64),y0=14,y1=H-(mini?36:44);
+ const yh=Math.max(1.6,Math.ceil((Math.max(...r.std.map(p=>p.A),...(r.samp||[]).map(p=>p.A||0))+.05)/.4)*.4),A=axes({x0,x1,y0,y1,xl:0,xh:100,xs:20,yl:0,yh,ys:.4,xlab:"Extract / %",ylab:"Absorbance",mini});
+ const cid="rc"+(++gN);let g=A.g+`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
+ const line=o.line||"curve",f=r.std.length>=3&&line!=="none"?calFn(r,line):null;
+ if(f){let d="";for(let i=0;i<=80;i++){const c=100*i/80;d+=(i?" L":"M")+A.X(c).toFixed(1)+" "+A.Y(f(c)).toFixed(1);}g+=`<path class="g-line" clip-path="url(#${cid})" d="${d}"/>`;}
+ r.std.forEach(p=>g+=cross(A.X(p.c),A.Y(p.A)));
+ if(!mini&&r.samp){let lift=0,last=-99;r.samp.filter(p=>p.A!=null).forEach((p,i)=>{const y=A.Y(p.A);g+=`<path class="g-umark" d="M${x1} ${y} l6 -4 v8 z"/>`;
+   if(o.guides&&f){const e=readE(r,p.A,line);if(e!=null){lift=Math.abs(A.X(e)-last)<18?(lift?0:12):0;last=A.X(e);g+=`<path class="g-guide" d="M${x1} ${y} H${A.X(e)} V${y1}"/><text class="f-sm g-gtxt" data-n="${p.x}" x="${A.X(e)+3}" y="${y1-4-lift}">${e.toFixed(0)}</text>`;}}});
+  spread(r.samp.filter(p=>p.A!=null).map(p=>({y:A.Y(p.A),t:IV[r.s.iv].lab(p.x)})),11,y1-3).forEach(l=>g+=`<text class="f-sm" style="font-size:9.5px" x="${x1+9}" y="${l.ly+3}">${esc(l.t)}</text>`);}
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Calibration graph: absorbance against % extract for the colour standards, with each sample's absorbance marked on the right")}">${g}</svg>`;}
+function spread(items,gap,max){const a=items.map(o=>({...o,ly:o.y})).sort((p,q)=>p.y-q.y);for(let i=1;i<a.length;i++)if(a[i].ly-a[i-1].ly<gap)a[i].ly=a[i-1].ly+gap;
+ if(max!=null&&a.length&&a[a.length-1].ly>max){a[a.length-1].ly=max;for(let i=a.length-2;i>=0;i--)if(a[i+1].ly-a[i].ly<gap)a[i].ly=a[i+1].ly-gap;}return a;}
+/* results graph: absorbance or % extract (read from the calibration) against the independent variable, points joined */
+function resSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,mini=o.mini,x0=mini?40:52,x1=W-(mini?14:24),y0=14,y1=H-(mini?36:44),iv=r.s.iv,xs=xsOf(r.s),Y=o.Y||"E";
+ const xl=iv==="temp"?(r.s.range==="fine"?40:10):0,xh=iv==="temp"?(r.s.range==="fine"?60:80):100,xst=iv==="temp"?(r.s.range==="fine"?4:10):20;
+ const val=p=>Y==="A"?p.A:readE(r,p.A),vs=r.samp.filter(p=>p.A!=null).map(p=>[p.x,val(p)]);
+ const yh=Y==="A"?Math.max(1.6,Math.ceil((Math.max(0,...vs.map(v=>v[1]||0))+.05)/.4)*.4):100,A=axes({x0,x1,y0,y1,xl,xh,xs:xst,yl:0,yh,ys:Y==="A"?.4:20,xlab:IV[iv].ax,ylab:Y==="A"?"Absorbance":"Extract / %",mini});
+ let g=A.g,d="";vs.forEach(([x,v],i)=>{if(v==null)return;d+=(d?" L":"M")+A.X(x).toFixed(1)+" "+A.Y(v).toFixed(1);});
+ if(vs.length>1)g+=`<path class="g-join" d="${d}"/>`;vs.forEach(([x,v])=>{if(v!=null)g+=cross(A.X(x),A.Y(v));else g+=`<text class="f-sm" x="${A.X(x)}" y="${y0+10}" text-anchor="middle">?</text>`;});
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Results graph: "+(Y==="A"?"absorbance":"% extract")+" against "+IV[iv].n.toLowerCase())}">${g}</svg>`;}
+function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm" x="180" y="140" text-anchor="middle">Measure the standards and samples to plot the graphs.</text>`;$("#gnote").textContent="";$("#gtitle").textContent="Graphs";return;}
+ const gl=guidesLocked(),cal=gY==="cal";$("#gtitle").textContent=cal?"Calibration graph":"Results graph";
+ $("#gsvg").innerHTML=(cal?calSVG(r,{line:gLine,guides:guides&&!gl}):resSVG(r,{Y:gR})).replace(/^<svg[^>]*>|<\/svg>$/g,"");
+ $("#gsvg").setAttribute("aria-label",cal?"Calibration graph: absorbance against % extract for the colour standards, with each sample's absorbance marked on the right.":"Results graph: "+(gR==="A"?"absorbance":"% extract")+" against "+IV[r.s.iv].n.toLowerCase()+".");
+ $("#gline").hidden=!cal;$("#gres").hidden=cal;$("#gguide").hidden=!cal;
+ $("#gnote").textContent=(r.live?"Plotting as each reading comes in. ":`Showing run ${r.id}: ${cshort(r.s)}. `)+(cal?(gl?"Construction lines are off for this task: read the graph yourself.":guides?"Construction lines go across from each sample's absorbance to the curve, then down to % extract.":"Turn on construction lines to read each sample's % extract."):(gR==="E"?"% extract read from the calibration curve of best fit.":"Absorbance plotted directly."));}
+const GCTRL=[["gy","Show",[["cal","Calibration graph"],["res","Results graph"]]]];
+$("#gctrls").innerHTML=GCTRL.map(segHTML).join("")+`<div id="gline">${segHTML(["gline","Calibration line",[["curve","Curve of best fit"],["straight","Straight line"]]])}</div><div id="gres">${segHTML(["gres","Results: plot",[["E","% extract"],["A","Absorbance"]]])}</div>`;
+function gSync(){$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);$$("#gctrls input[name=gres]").forEach(i=>i.checked=i.value===gR);}
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gy")gY=i.value;if(i.name==="gline")gLine=i.value;if(i.name==="gres")gR=i.value;gDraw();renderResults();});
+$("#gguide").onclick=()=>{guides=!guides;renderTasks();};
+
+/* ---------- results table ---------- */
+function renderResults(){if(!cr)return;const r=curRun();if(!r){$("#results").innerHTML='<p class="spec">No runs yet. Readings appear here as you measure them.</p>';return;}
+ const showE=guides&&!guidesLocked()&&gY==="cal"&&!r.live,iv=r.s.iv;
+ const opts=(r&&!r.live&&!cRuns.some(x=>x.id===r.id)?[r]:[]).concat(cRuns).map(x=>`<option value="${x.id}"${!r.live&&x.id===r.id?" selected":""}>Run ${x.id}: ${esc(cshort(x.s))}</option>`).join("");
+ $("#results").innerHTML=`${cRuns.length>1?`<div class="tsel"><label for="runsel">Show</label><select id="runsel">${opts}</select></div>`:""}<div class="res">
+ <div class="fig"><div class="scroll"><table><caption>${r.live?"Measuring now: colour standards":"Run "+r.id+": colour standards"}. Simulated readings.</caption><thead><tr><th scope="col">Extract / %</th><th scope="col">Absorbance</th></tr></thead>
+ <tbody>${r.std.map(p=>`<tr><td class="n">${p.c}</td><td class="n">${p.A.toFixed(2).replace("-","−")}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="fig"><div class="scroll"><table><caption>${r.live?"Measuring now":"Run "+r.id}: ${esc(cshort(r.s))} (simulated).${showE?" Extract read from the calibration curve, as the construction lines show.":""}</caption><thead><tr><th scope="col">${IV[iv].ax}</th><th scope="col">Absorbance</th>${showE?'<th scope="col">Extract / %</th>':""}</tr></thead>
+ <tbody>${r.samp.map(p=>{const e=showE?readE(r,p.A,gLine):null;return`<tr><td class="n">${p.x}</td><td class="n">${p.A.toFixed(2).replace("-","−")}</td>${showE?`<td class="n">${e==null?"off the curve":e.toFixed(0)}</td>`:""}</tr>`;}).join("")||'<tr><td colspan="2">Not measured yet.</td></tr>'}</tbody></table></div></div></div>`;
+ const sel=$("#runsel");if(sel)sel.onchange=()=>{showRun=cRuns.find(x=>x.id===+sel.value)||null;gDraw();renderResults();};}
+/* read-only hook for automated checks of the model */
+window.__rp4={simRun,trueE,leak,tempE,calA,absOf,readE,calFn,ETH,CSTD,xsOf,FILT,tf};
+
+/* ================= Membrane close-up (schematic) =================
+ Pigment molecules start inside the cell. On contact with an intact membrane they bounce off. Heat makes the
+ phospholipids move more (more fluid: brief gaps open) and denatures membrane proteins, which leaves gaps.
+ Ethanol and detergent molecules disrupt the bilayer where they touch it. Pigment only leaves through a gap.
+ Schematic: not to scale; in beetroot the pigment also has to cross the tonoplast, which can also be damaged. The diagram represents a simplified model of the barriers. */
+const ZOPT={t20:{n:"20 °C",T:20},t45:{n:"45 °C",T:45},t70:{n:"70 °C",T:70},eth:{n:"Ethanol at 30 °C",T:30,sol:"eth"},det:{n:"Detergent at 30 °C",T:30,sol:"det"}};
+const ZW=165,ZTOP=30,ZM1=112,ZM2=140,ZBOT=236,NPIG=16;let zLane=["t20","t70"],ZL=[];
+function zMk(key,li){const o=ZOPT[key],r=rng(hash(key+li+Date.now())),x0=10+li*175,L={key,o,x0,r,pig:[],sol:[],gaps:[],prot:[],flash:[],lip:[]};
+ for(let x=x0+5;x<x0+ZW-3;x+=9)L.lip.push({x,ph:r()*6.3});
+ [40,85,130].forEach(dx=>L.prot.push({x:x0+dx,den:0}));
+ for(let i=0;i<NPIG;i++)L.pig.push({x:x0+8+r()*(ZW-16),y:ZTOP+8+r()*(ZM1-ZTOP-16),vx:(r()-.5)*30,vy:(r()-.5)*30,out:false,cross:0});
+ if(o.sol)for(let i=0;i<(o.sol==="eth"?20:12);i++)L.sol.push({x:x0+6+r()*(ZW-12),y:ZM2+8+r()*(ZBOT-ZM2-14),vx:(r()-.5)*30,vy:(r()-.5)*30,used:false});
+ return L;}
+function zReset(){ZL=zLane.map((k,i)=>zMk(k,i));zDraw();}
+const inGap=(L,x)=>L.gaps.some(g=>Math.abs(x-g.x)<g.w/2)||L.prot.some(p=>p.den>=1&&Math.abs(x-p.x)<10);
+function zStep(dt){for(const L of ZL){const T=L.o.T,sp=.7+(T-20)*.012,r=L.r,xa=L.x0,xb=L.x0+ZW;
+ // proteins denature above about 45 °C
+ if(T>=45)L.prot.forEach(p=>{if(p.den<1&&r()<dt*(T-44)*(T-44)*.004)p.den=.01;if(p.den>0&&p.den<1)p.den=Math.min(1,p.den+dt*1.5);});
+ // a more fluid bilayer: brief gaps between phospholipids when hot
+ if(T>42&&r()<dt*(T-42)*(T-42)*.0025)L.gaps.push({x:xa+8+r()*(ZW-16),w:12,t:1.6,tmp:1});
+ L.gaps.forEach(g=>{if(g.tmp)g.t-=dt;});L.gaps=L.gaps.filter(g=>!g.tmp||g.t>0);
+ // solvent / detergent molecules disrupt the bilayer where they touch it
+ for(const m of L.sol){if(m.used)continue;m.vx+=(r()-.5)*120*dt;m.vy+=(r()-.5)*120*dt;const v=Math.hypot(m.vx,m.vy);if(v>40){m.vx*=40/v;m.vy*=40/v;}m.x+=m.vx*dt;m.y+=m.vy*dt;
+  if(m.x<xa+4){m.x=xa+4;m.vx=Math.abs(m.vx);}if(m.x>xb-4){m.x=xb-4;m.vx=-Math.abs(m.vx);}if(m.y>ZBOT-4){m.y=ZBOT-4;m.vy=-Math.abs(m.vy);}
+  if(m.y<ZM2+3){if(r()<.5){m.used=true;L.gaps.push({x:m.x,w:L.o.sol==="det"?18:14});L.flash.push({x:m.x,y:ZM2,t:.5,ok:1});}else{m.y=ZM2+3;m.vy=Math.abs(m.vy);}}}
+ // pigment: bounces off intact membrane, leaves only through a gap
+ for(const p of L.pig){if(p.cross){p.y+=40*dt;if(p.y>ZM2+6){p.cross=0;p.out=true;p.vy=Math.abs(p.vy)+10;}continue;}
+  p.vx+=(r()-.5)*140*dt*sp;p.vy+=(r()-.5)*140*dt*sp;const v=Math.hypot(p.vx,p.vy),vm=46*sp;if(v>vm){p.vx*=vm/v;p.vy*=vm/v;}p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(p.x<xa+5){p.x=xa+5;p.vx=Math.abs(p.vx);}if(p.x>xb-5){p.x=xb-5;p.vx=-Math.abs(p.vx);}
+  if(!p.out){if(p.y<ZTOP+5){p.y=ZTOP+5;p.vy=Math.abs(p.vy);}
+   if(p.y>ZM1-5){if(inGap(L,p.x)){p.cross=1;p.x=Math.round(p.x);}else{p.y=ZM1-5;p.vy=-Math.abs(p.vy);if(!L.flash.some(f=>Math.abs(f.x-p.x)<10&&f.t>.2))L.flash.push({x:p.x,y:ZM1-2,t:.35,ok:0});}}}
+  else{if(p.y>ZBOT-5){p.y=ZBOT-5;p.vy=-Math.abs(p.vy);}if(p.y<ZM2+5){p.y=ZM2+5;p.vy=Math.abs(p.vy);}}}
+ L.flash.forEach(f=>f.t-=dt);L.flash=L.flash.filter(f=>f.t>0);}}
+function zDraw(){let g="";const now=performance.now()/1000;
+ ZL.forEach((L,li)=>{const x0=L.x0,T=L.o.T,amp=.3+(T-20)*.045;
+  g+=`<rect class="z-in" x="${x0}" y="${ZTOP}" width="${ZW}" height="${ZM1-ZTOP}" rx="6"/><rect class="z-out" x="${x0}" y="${ZM2}" width="${ZW}" height="${ZBOT-ZM2}" rx="6"/>`;
+  g+=`<text class="f-sm" x="${x0+ZW/2}" y="${ZTOP-8}" text-anchor="middle">Lane ${li+1}: ${L.o.n}</text><text class="f-sm" style="font-size:9.5px" x="${x0+4}" y="${ZTOP+11}">Inside the cell</text><text class="f-sm" style="font-size:9.5px" x="${x0+4}" y="${ZBOT-4}">Solution outside</text>`;
+  // phospholipid bilayer
+  for(const l of L.lip){if(L.prot.some(p=>Math.abs(p.x-l.x)<8))continue;if(L.gaps.some(gp=>Math.abs(l.x-gp.x)<gp.w/2))continue;const j=amp*Math.sin(now*6+l.ph),k=amp*Math.cos(now*5+l.ph*1.3);
+   g+=`<path class="z-tail" d="M${(l.x+j-1.5).toFixed(1)} ${ZM1+8} v8 M${(l.x+j+1.5).toFixed(1)} ${ZM1+8} v8 M${(l.x+k-1.5).toFixed(1)} ${ZM2-8} v-8 M${(l.x+k+1.5).toFixed(1)} ${ZM2-8} v-8"/><circle class="z-head" cx="${(l.x+j).toFixed(1)}" cy="${ZM1+4}" r="3.6"/><circle class="z-head" cx="${(l.x+k).toFixed(1)}" cy="${ZM2-4}" r="3.6"/>`;}
+  // proteins: intact or denatured (unfolded, leaving a gap)
+  for(const p of L.prot){if(p.den<1)g+=`<rect class="z-prot" x="${p.x-7}" y="${ZM1-3}" width="14" height="${ZM2-ZM1+6}" rx="5"/>`;
+   if(p.den>0)g+=`<path class="z-den" d="M${p.x-9} ${ZM1-6} q6 6 0 10 q-6 6 2 12 q8 4 2 10" opacity="${Math.min(1,p.den)}"/>`;}
+  for(const m of L.sol)if(!m.used)g+=L.o.sol==="eth"?`<circle class="z-eth" cx="${m.x.toFixed(1)}" cy="${m.y.toFixed(1)}" r="2.6"/>`:`<path class="z-detm" d="M${(m.x-5).toFixed(1)} ${m.y.toFixed(1)} h7" /><circle class="z-deth" cx="${(m.x+3).toFixed(1)}" cy="${m.y.toFixed(1)}" r="2.8"/>`;
+  for(const p of L.pig)g+=`<circle class="z-pig" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4"/>`;
+  for(const f of L.flash)g+=`<circle class="${f.ok?"z-flok":"z-flno"}" cx="${f.x.toFixed(1)}" cy="${f.y.toFixed(1)}" r="${(9-f.t*8).toFixed(1)}"/>`;});
+ $("#zsvg").innerHTML=g;
+ $("#ztally").innerHTML=ZL.map((L,i)=>{const out=L.pig.filter(p=>p.out).length,den=L.prot.filter(p=>p.den>=1).length,gp=L.gaps.filter(x=>!x.tmp).length;
+  return`<b>Lane ${i+1}:</b> pigment leaked out: ${out} of ${NPIG}.${L.o.T>=45?` Proteins denatured: ${den} of 3.`:""}${L.o.sol?` Gaps made by ${L.o.sol==="eth"?"ethanol":"detergent"}: ${gp}.`:""}${L.o.T<45&&!L.o.sol?" Intact membrane: pigment bounces off.":""}`;}).join("<br>");}
+function zSync(){$("#zsel").innerHTML=[0,1].map(i=>`<label for="zl${i}">Lane ${i+1}</label><select id="zl${i}">${Object.entries(ZOPT).map(([k,o])=>`<option value="${k}"${zLane[i]===k?" selected":""}>${o.n}</option>`).join("")}</select>`).join("");
+ [0,1].forEach(i=>$("#zl"+i).onchange=e=>{zLane[i]=e.target.value;zReset();});}
+$("#zreset").onclick=()=>zReset();
+
+/* ================= Light close-up =================
+ Light is drawn as waves. White light reaches the filter; only the filter's colour passes. The red-purple pigment
+ absorbs green light most, blue less and red least, so the beam dims as it crosses the cuvette. The percentage
+ reaching the detector comes from the same absorbance model as the lab (relative to distilled water). */
+const LCOL={r:"#d8403a",o:"#f08c28",g:"#3aa655",b:"#3a6fd8"},LLAM={r:15,o:13,g:11.2,b:10},LPASS={"470":"b","520":"g","620":"r"},LRAY=[86,105,124];
+let lS={samp:"e60",filt:"520"},lI=[],lT=0,lRand=rng(7);
+const LSAMP={water:"Distilled water",e20:"20% extract",e60:"60% extract",e100:"100% extract"},LE={water:0,e20:20,e60:60,e100:100};
+function lReset(){lS.filt=lS.filt||CS.filt;const E=LE[lS.samp];lI=[];for(let i=0;i<Math.round(E/100*22);i++)for(let t=0;t<40;t++){const x=168+lRand()*64,y=58+lRand()*94;if(lI.every(q=>Math.hypot(q.x-x,q.y-y)>9)){lI.push({x,y,vx:0,vy:0});break;}}lSync();lDraw();}
+function lStep(dt){lT+=dt;for(const q of lI){q.vx+=(lRand()-.5)*30*dt;q.vy+=(lRand()-.5)*30*dt;q.vx*=.97;q.vy*=.97;q.x=Math.max(166,Math.min(234,q.x+q.vx*dt*8));q.y=Math.max(56,Math.min(154,q.y+q.vy*dt*8));}}
+function lWave(x0,x1,yc,lam,amp,ph){let d="";for(let x=x0;x<=x1+.01;x+=1.5)d+=(d?" L":"M")+x.toFixed(1)+" "+(yc+amp*Math.sin(2*Math.PI*(x-ph)/lam)).toFixed(1);return d;}
+function lDraw(){const E=LE[lS.samp],pass=LPASS[lS.filt],col=LCOL[pass],lam=LLAM[pass],At=calA(E)*FILT[lS.filt].f,ph=RM.matches?0:lT*38;
+ const I=x=>x<160?1:x<240?Math.pow(10,-At*(x-160)/80):Math.pow(10,-At),Iout=I(300);let g="";
+ g+=`<circle class="l-lamp" cx="18" cy="105" r="11"/><text class="f-sm" x="18" y="174" text-anchor="middle">Lamp</text>`;
+ LRAY.forEach(yc=>["r","o","g","b"].forEach((k,j)=>g+=`<path d="${lWave(30,78,yc+(j-1.5)*3,LLAM[k],2.2,ph)}" fill="none" stroke="${LCOL[k]}" stroke-width="1.3" opacity=".9"/>`));
+ g+=`<rect x="72" y="58" width="12" height="94" rx="2" fill="${col}" opacity=".55" stroke="var(--ink)"/><text class="f-sm" x="80" y="174" text-anchor="middle">Filter ${lS.filt} nm</text>`;
+ g+=`<rect x="161" y="52" width="78" height="106" rx="3" fill="${rgb(liq(E))}" opacity="${E?.5:.35}"/>`;
+ for(const q of lI)g+=`<circle class="z-pig" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="4"/>`;
+ LRAY.forEach(yc=>{g+=`<path d="${lWave(84,160,yc,lam,4,ph)}" fill="none" stroke="${col}" stroke-width="2"/>`;for(let x=160;x<240;x+=8)g+=`<path d="${lWave(x,x+8,yc,lam,4,ph)}" fill="none" stroke="${col}" stroke-width="2" opacity="${Math.max(.05,I(x+4)).toFixed(3)}"/>`;
+  g+=`<path d="${lWave(240,330,yc,lam,4,ph)}" fill="none" stroke="${col}" stroke-width="2" opacity="${Math.max(.04,Iout).toFixed(3)}"/>`;});
+ g+=`<rect class="l-cuv" x="160" y="50" width="80" height="110" rx="3"/><text class="f-sm" x="200" y="174" text-anchor="middle">Cuvette</text>`;
+ g+=`<rect class="l-det" x="330" y="60" width="14" height="90" rx="2"/><rect x="331.5" y="61.5" width="11" height="87" rx="1.5" fill="${col}" opacity="${(.85*Iout).toFixed(3)}"/><text class="f-sm" x="356" y="174" text-anchor="end">Detector</text>`;
+ $("#lsvg").innerHTML=g;$("#ltally").textContent=`Light reaching the detector: ${Math.round(100*Iout)}% of the light that left the filter (distilled water lets 100% through).`;}
+function lSync(){$("#lsel").innerHTML=`<fieldset><legend class="cl">Cuvette contains</legend><div class="seg">${Object.entries(LSAMP).map(([k,t])=>`<label><input type="radio" name="lsamp" value="${k}"${lS.samp===k?" checked":""}><span>${t}</span></label>`).join("")}</div></fieldset>
+ <fieldset><legend class="cl">Filter</legend><div class="seg">${Object.keys(FILT).map(f=>`<label><input type="radio" name="lfilt" value="${f}"${lS.filt===f?" checked":""}><span>${FILT[f].n}</span></label>`).join("")}</div></fieldset>`;}
+$("#lsel").addEventListener("change",e=>{const i=e.target;if(i.name==="lsamp"){lS.samp=i.value;lReset();}if(i.name==="lfilt")lS.filt=i.value;lSync();lDraw();});
+function lSet(o){Object.assign(lS,o);lReset();}
+
+/* ================= Paired examples (Explore) and fresh diagrams (Apply) =================
+ Paired graphs come from the same model as the lab (fixed random seeds), except the published AQA example. */
+const N0=o=>({...CSTD,...o});
+const PUB={s:N0({iv:"eth"}),std:[0,20,40,60,80,100].map((c,i)=>({c,A:[0,.32,.61,.95,1.23,1.47][i]})),samp:[0,20,40,60,80,100].map((x,i)=>({x,A:[0,.37,.65,.90,1.04,1.31][i]}))};
+const PAIRS={
+ rinse:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:3,txt:"Rinsed in several changes of water: almost no pigment at 20 and 30 °C."},b:{s:N0({rinse:"no"}),seed:3,txt:"Not rinsed: every reading is about 9% extract higher, from pigment released by the cells cut open when the discs were made."}},
+ size:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:7,txt:"All discs 2 mm thick: the points follow a smooth trend."},b:{s:N0({size:"uneven"}),seed:7,txt:"Uneven thicknesses: thicker discs contain more cells, so the points scatter about the trend."}},
+ time:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:5,txt:"5 minutes in the tubes."},b:{s:N0({time:"10"}),seed:5,txt:"10 minutes: more pigment leaks wherever membranes are damaged, so the high-temperature readings are higher."}},
+ warm:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:9,txt:"Water warmed to each temperature before the discs went in."},b:{s:N0({warm:"no"}),seed:9,txt:"Water not warmed first: the discs spend part of the time below the stated temperature, so less pigment leaks at 50 to 70 °C."}},
+ filt:{same:"The same colour standards, read with two filters.",g:"cal",a:{s:N0({}),seed:2,txt:"520 nm (green): absorbance rises from 0 to about 1.5 across the standards."},b:{s:N0({filt:"470"}),seed:2,txt:"470 nm (blue): about half the absorbance for the same extract, so the calibration is less steep."}},
+ eth:{same:"Ethanol at 30 °C, two discs, 5 minutes.",g:"res",Y:"A",a:{pub:true,txt:"<b>Published AQA example</b> (handbook sample results, absorbance at 520 nm)."},b:{s:N0({iv:"eth"}),seed:4,txt:"Simulated: this page's model, fitted to the published results, with random reading error."}}};
+let curPair=null;
+const pairRun=x=>x.pub?PUB:simRun(x.s,x.seed);
+function pairCard(P,x,L){const r=pairRun(x),o={mini:true,w:230,h:200,Y:P.Y||"E",aria:"Example "+L+": "+(P.g==="cal"?"calibration graph":"results graph")+(x.pub?", published AQA example":", "+cdesc(x.s))};
+ return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${P.g==="cal"?calSVG(r,o):resSVG(r,o)}</div><p class="pres">${x.txt}</p>${x.pub?"":`<button type="button" class="btn small" data-load="${L}">Make this in the model</button>`}</article>`;}
+function pairHTML(id){const P=PAIRS[id];return`<p class="spec">${P.same} ${P.a.pub?"":"Simulated."}</p><div class="pair">${pairCard(P,P.a,"A")}${pairCard(P,P.b,"B")}</div>`;}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;const x=b.dataset.load==="A"?P.a:P.b;cApply(x.s);gY=P.g==="cal"?"cal":"res";gSync();setPanel("lab");});
+const TDATA=[[-20,.62],[0,.08],[20,.06],[40,.15],[60,.85],[80,1.12]];
+const DIAG={
+ tdata:()=>`<div class="scroll"><table><caption>Beetroot discs, 5 minutes at each temperature (the −20 °C discs were frozen, then thawed). Absorbance at 520 nm.</caption><thead><tr><th scope="col">Temperature / °C</th>${TDATA.map(d=>`<th scope="col" class="n">${String(d[0]).replace("-","−")}</th>`).join("")}</tr></thead><tbody><tr><th scope="row">Absorbance</th>${TDATA.map(d=>`<td class="n">${d[1].toFixed(2)}</td>`).join("")}</tr></tbody></table></div>`,
+ flawed:()=>`<ol class="steps meth"><li>Cut discs from a beetroot with a cork borer, slicing by eye.</li><li>Put the discs straight into tubes of water in water baths at 20, 40, 60 and 80 °C.</li><li>Added discs to the 20 °C tube first, and to the 80 °C tube 6 minutes later.</li><li>Removed all the discs together after 15 minutes.</li><li>Zeroed the colorimeter (520 nm) with distilled water.</li><li>Shook each tube gently once a minute.</li></ol>`};
+const DINFO={tdata:"Illustrative data, made up for this question.",flawed:"A student's method for the effect of temperature on beetroot membranes."};
+function diagHTML(id){return`<div class="pfig dfig">${DIAG[id]()}</div><p class="info"><b>Information:</b> ${DINFO[id]}</p>`;}
+
+/* ================= Panel switching ================= */
+let panel="lab",curTaskPanel=null,taskShown=null;
+function setPanel(p){panel=p;["lab","rx","light","task"].forEach(k=>$("#p-"+k).hidden=p!==k);const at=typeof activeTask==="function"?activeTask():null;
+ if(p==="rx"){if(at&&at.zl){zLane=at.zl.slice();zSync();}zReset();}if(p==="light"){if(at&&at.ls)lSet(at.ls);else lReset();}renderTabs();}
+function renderTabs(){const tabs=[["lab","Lab"],["rx","Membrane close-up"],["light","Light close-up"]];if(curTaskPanel)tabs.push(["task",curTaskPanel.pair?"Paired examples":"Task diagram"]);
+ $("#ptabs").innerHTML=tabs.map(([k,l])=>`<button type="button" class="chip${panel===k?" sel":""}" aria-pressed="${panel===k}" data-p="${k}">${l}</button>`).join("");}
+$("#ptabs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)setPanel(b.dataset.p);});
+function showTaskPanel(tp){curTaskPanel=tp||null;curPair=tp&&tp.pair||null;if(tp)$("#p-task").innerHTML=tp.pair?pairHTML(tp.pair):diagHTML(tp.diag);}
+
+/* ================= Task engine (RP11 v3, shared with RP4) =================
+ Areas: Core investigation (one short sequence), Explore methods (independent cards, any order), Apply.
+ Task types: info, predict (outcome + reason, locked, observed in a run; a wrong prediction must be corrected before
+ it counts as "right after support"), mcq (variants: a fresh question after feedback), num (bound to one saved run),
+ multi, control (set something in the model, then check), write (self-checked against criteria: never automatic).
+ Results: "ind" right first time with no help; "sup" right after feedback, a hint, a fresh question, a correction or
+ a revealed answer (construction lines or the results table); "self:n/m"; "seen" for information.
+ Runs are saved with progress, so evidence survives reloads and later experiments. */
+let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},bind:{},peek:{},rt:{},tried:{},lost:{}},fresh=null;
+const SKEY="kst-rp4-v1";
+try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);}}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns,cid:cId}));}catch(e){$("#save-warning").hidden=false;}}
+function setOK(m,n){return cmatch(cr.s,n);}
+function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
+const ALL=()=>SECTIONS.flatMap(s=>s.tasks);
+const find=id=>ALL().find(t=>t.id===id);
+const secIdx=id=>SECTIONS.findIndex(s=>s.id===id);
+const secDone=i=>SECTIONS[i].tasks.every(t=>ST.adv[t.id]);
+const secStarted=i=>SECTIONS[i].tasks.some(t=>ST.adv[t.id]||ST.res[t.id]);
+const AREAS=[["core","Core investigation"],["explore","Explore methods"],["apply","Apply"]];
+const inArea=a=>SECTIONS.map((s,i)=>i).filter(i=>SECTIONS[i].area===a);
+/* the run a task uses: once a numerical task has used a run, it keeps it */
+function taskRun(t){if(!t||!t.m)return null;if(t.type==="predict")return ST.seen[t.id]||null;const b=ST.bind[t.id];if(b!=null){const r=cRuns.find(x=>x.id===b);if(r)return r;loseEvidence(t,b);}
+ const r=latestRun(t.m,t.need,t.filt);if(r&&t.type==="num"){ST.bind[t.id]=r.id;save();}return r;}
+/* saved evidence that can no longer be found: say so, and withdraw any completion that relied on it */
+function loseEvidence(t,id){ST.lost[t.id]=id;delete ST.bind[t.id];delete ST.res[t.id];delete ST.adv[t.id];delete ST.seen[t.id];delete ST.lock[t.id];delete ST.peek[t.id];save();}
+function validateEvidence(){for(const t of ALL()){if(!t.m)continue;
+  if(t.type==="num"&&ST.bind[t.id]!=null&&!cRuns.some(r=>r.id===ST.bind[t.id]))loseEvidence(t,ST.bind[t.id]);
+  else if(t.type==="num"&&ST.res[t.id]&&ST.bind[t.id]==null)loseEvidence(t,"?");
+  if((t.type==="predict"||t.type==="run")&&(ST.res[t.id]||ST.adv[t.id])&&!(ST.seen[t.id]&&ST.seen[t.id].std))loseEvidence(t,"?");}}
+const lostNote=t=>ST.lost[t.id]!=null?`<p class="note">The saved run${ST.lost[t.id]==="?"?"":" "+ST.lost[t.id]} for this task could not be found, so this task has been reset. Run the method again to complete it.</p>`:"";
+function newerRun(t){const b=ST.bind[t.id],r=latestRun(t.m,t.need,t.filt);return r&&b!=null&&r.id!==b?r:null;}
+
+function renderNav(){$("#nav").innerHTML=AREAS.map(([a,l])=>{const ix=inArea(a),done=ix.filter(secDone).length,sel=ST.area===a;
+  const st=a==="explore"?` <span class="cnt">optional${done?` · ${done} explored`:""}</span>`:done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
+  return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
+function goArea(a){ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
+
+function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
+ return`<p class="need">${help?`Set-up needed: ${esc(d)}. `:""}${ok?`<span class="ok">Your set-up matches. Run the method: step by step, or with Run every step.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
+function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.length,hash(seed));
+ return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
+  return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
+const nw=id=>fresh===id?" new":"";
+const resultBadge=id=>{const r=ST.res[id];return r==="ind"?'<span class="badge b-ind">Right first time</span>':r==="sup"?'<span class="badge b-sup">Right after support</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} points</span>`:r==="seen"?'<span class="badge">Viewed</span>':"";};
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
+const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Show a hint (counts as help)</button></div>`):"";
+const okIdx=opts=>opts.findIndex(o=>o.ok);
+
+function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}</h3>`;h+=lostNote(t);
+ if(t.type==="info"){h+=(t.html||"")+(t.steps?`<ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+(t.text?`<p>${t.text}</p>`:"");
+  if(t.need)h+=`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">${t.btn||"Use this set-up"}</button></div>`;return h+nextBtn(t)+"</div>";}
+ if(t.type==="run"){const r=latestRun(t.m,t.need,t.filt);if(r&&!ST.res[t.id]){ST.res[t.id]="seen";ST.seen[t.id]=r;delete ST.lost[t.id];save();}const R=ST.seen[t.id]||r;
+  return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
+ if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
+  if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
+   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
+  h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
+  h+=`<p class="spec">Your prediction: ${oo.t}. Your reason: ${rr.t}.</p>`;
+  if(oo.ok&&rr.ok)return h+`<div class="fb good${nw(t.id)}"><h3>Your prediction and reason were right.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  // correction needed before it can count as right after support
+  const wo=[ST.pick[t.id+"o"]],wr=[ST.pick[t.id+"r"]];
+  h+=`<div class="fb bad${nw(t.id)}"><h3>${oo.ok?"Your prediction was right, but your reason has a missing link.":"That is not what happened."}</h3>${oo.ok?"":`<p>${oo.fb||""}</p>`}${rr.ok?"":`<p>${rr.fb||""}</p>`}</div>`;
+  if(res)return h+`<div class="fb good"><h3>Corrected.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
+  if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
+  if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  if(t.html)h+=t.html;h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
+  h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  h+=`<p><b>${t.q}</b></p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+ if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
+  if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
+  if(r){h+=`<p class="spec">Using run ${r.id} (${esc(cshort(r.s))}), shown on the graph.</p>`;const nr=!res&&newerRun(t);if(nr)h+=`<div class="row"><button type="button" class="btn small" data-act="rebind" data-id="${t.id}">Use my newer run ${nr.id} instead</button></div>`;}
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
+  h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p>${ST.peek[t.id]&&res==="sup"?'<p class="spec">Counted as right after support: the construction lines showed the value.</p>':""}</div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
+  return h+hintBtn(t)+"</div>";}
+ if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
+  h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
+  const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
+  if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="selfdone" data-id="${t.id}">Save my self-check</button>${rv}</div></div>`;}
+ return h+"</div>";}
+
+function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res[t.id]==="ind"),sup=T.filter(t=>t.skill&&ST.res[t.id]==="sup"),wr=T.filter(t=>t.type==="write");
+ let h=`<div class="task done"><h3>${sec.name}: complete</h3>`;
+ if(ind.length)h+=`<p><b>Right first time, without help:</b></p><ul>${ind.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ if(sup.length)h+=`<p><b>Right after support (worth revisiting):</b></p><ul>${sup.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ wr.forEach(t=>{const r=ST.res[t.id]||"";h+=`<p><b>Written answer:</b> self-checked, ${r.slice(5)} points.</p>`;});
+ h+=sec.outro||"";
+ if(sec.area==="explore")h+=`<p class="spec">The other cards are optional.</p><div class="row"><button type="button" class="btn primary" data-act="hub">Back to the optional methods</button><button type="button" class="btn" data-act="goarea" data-a="apply">Go to Apply</button></div>`;
+ else if(sec.area==="core")h+=`<div class="row"><button type="button" class="btn primary" data-act="goarea" data-a="apply">Go to Apply</button><button type="button" class="btn" data-act="goarea" data-a="explore">Optional: explore other methods</button></div>`;
+ return h+"</div>";}
+function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
+function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Explore methods (optional)</p><h2>Pick any that interest you</h2><p class="opt-note">These cards are optional extras. You do not need to do them all: open any one, in any order. Each sets up its own starting conditions and opens the lab.</p></div><div class="hub">`;
+ ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Optional</span>';
+  h+=`<article class="vcard${s.key?" key":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p><p class="spec">Starts with: ${esc(cshort(s.start||CSTD))}. ${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
+ return h+"</div>";}
+let shownFor=null;
+function syncTaskView(at){// graph shows the run the task uses; reading tasks use the curve of best fit; construction lines count as help
+ const tr=at&&at.m&&(at.type==="num"||at.type==="predict")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
+ if(at&&at.line&&at.id!==shownFor&&gLine!==at.line){gLine=at.line;$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
+ const wantY=at&&(at.gy||(at.read?"cal":null));if(wantY&&at.id!==shownFor&&gY!==wantY){gY=wantY;$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);}
+ shownFor=at&&at.id;const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
+ if(at&&at.read&&tr&&guides&&!gl&&gLine!=="none"&&!ST.res[at.id])ST.peek[at.id]=1;
+ gDraw();renderResults();}
+function renderTasks(scroll){if(!cr)return;const hub=ST.area==="explore"&&ST.sec==null;document.body.classList.toggle("hubmode",hub);if(!hub&&ST.sec==null)ST.sec=inArea(ST.area)[0];
+ const at=activeTask();syncTaskView(at);let h="";
+ if(hub)h=hubHTML();else{const sec=SECTIONS[ST.sec],i=at?sec.tasks.indexOf(at):sec.tasks.length,help=sec.help;
+  h=`<div class="sechead">${sec.area==="explore"?`<div class="row"><button type="button" class="btn small" data-act="hub">← Optional methods</button></div>`:""}<p class="phase">${AREAS.find(a=>a[0]===sec.area)[1]}${sec.area==="explore"?" (optional)":""}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p>`;
+  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Set up the starting conditions</button></div>`;
+  h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
+  h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
+  const doneT=sec.tasks.filter(t=>ST.adv[t.id]);
+  if(doneT.length)h+=`<details class="donelist"><summary>Completed here (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title} ${resultBadge(t.id)}</li>`).join("")}</ul></details>`;}
+ fresh=null;const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
+ $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
+ const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"lab");
+ const key=hub?"hub":at?at.id:"sum"+ST.sec;if(key!==taskShown){taskShown=key;showTaskPanel(tp);setPanel(want);}else renderTabs();
+ renderNav();save();if(scroll)$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});}
+
+function resolveCheck(t,usedSupport){delete ST.lost[t.id];ST.res[t.id]=usedSupport||ST.hint[t.id]||ST.peek[t.id]?"sup":"ind";}
+$("#tasks").addEventListener("change",e=>{const i=e.target;
+ if(i.type==="radio")ST.pick[i.name]=+i.value;
+ if(i.dataset.multi){const a=ST.pick[i.dataset.multi]=(ST.pick[i.dataset.multi]||[]).filter(x=>x!==+i.value);if(i.checked)a.push(+i.value);}
+ if(i.dataset.self){const s=ST.self[i.dataset.self];s.ticks=(s.ticks||[]).filter(x=>x!==+i.value);if(i.checked)s.ticks.push(+i.value);}
+ save();});
+let saveT=null;$("#tasks").addEventListener("input",e=>{const i=e.target;if(i.id&&i.id.startsWith("in-")){const t=find(i.id.slice(3));ST.txt[t.id+":"+(ST.vr[t.id]||0)]=i.value;}if(i.id&&i.id.startsWith("wr-"))ST.txt[i.id.slice(3)]=i.value;clearTimeout(saveT);saveT=setTimeout(save,300);});
+addEventListener("pagehide",save);
+$("#tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("in-")){const b=e.target.parentNode.querySelector("button");if(b)b.click();}});
+function toLab(){setPanel("lab");const col=$(".col-app");if(col&&getComputedStyle(col).position==="sticky")col.scrollTo({top:0,behavior:"smooth"});else col.scrollIntoView({behavior:"smooth",block:"start"});}
+$("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const act=b.dataset.act,t=b.dataset.id?find(b.dataset.id):null;
+ if(act==="hub"){ST.area="explore";ST.sec=null;renderTasks(true);return;}
+ if(act==="goarea"){goArea(b.dataset.a);return;}
+ if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
+ if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
+ if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
+ if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
+ if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
+ if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
+  ST.lock[t.id]=cId;renderTasks();return;}
+ if(act==="corr"){const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]],co=oo.ok?null:ST.pick[t.id+"co"],cw=rr.ok?null:ST.pick[t.id+"cr"];
+  if((!oo.ok&&co==null)||(!rr.ok&&cw==null)){$("#m-"+t.id).textContent="Choose your corrected answer first.";return;}
+  const bad=[];if(!oo.ok&&!t.out[co].ok)bad.push(t.out[co].fb||"That outcome does not match what you observed.");if(!rr.ok&&!t.why[cw].ok)bad.push(t.why[cw].fb||"That reason does not explain it.");
+  if(bad.length){$("#m-"+t.id).textContent="Not yet. "+bad.join(" ");return;}
+  ST.res[t.id]="sup";fresh=t.id;renderTasks();say("Corrected.");return;}
+ if(act==="check"){const vi=ST.vr[t.id]||0,key=t.id+":"+vi,p=ST.pick[key],w=ST.wr[key]||[];if(p==null||w.includes(p)){$("#m-"+t.id).textContent="Choose an answer first.";return;}
+  fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
+  if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
+  renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
+ if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
+  const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+  if(issues.length){ST.wr[t.id]=issues;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
+  renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
+ if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
+ if(act==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,v=parseNum(ST.txt[t.id+":"+vi]),key=t.id+":"+vi;fresh=t.id;
+  if(isNaN(v)){ST.wr[key]="Type a number. Standard form such as 7.8 × 10^-3 or 7.8e-3 is fine.";renderTasks();return;}
+  const a=V.ans(r),tol=t.rel?Math.abs(a)*t.rel:t.tol;
+  if(a!=null&&Math.abs(v-a)<=tol+1e-12){const anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":"));resolveCheck(t,anyWrong||vi>0);}
+  else{const hit=(V.errs?V.errs(r):[]).find(([x])=>x!=null&&Math.abs(v-x)<=Math.max(tol,Math.abs(x)*.02)+1e-12);ST.wr[key]=hit?hit[1]:t.generic||"Check your working, one step at a time.";}
+  renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[key]);return;}
+ if(act==="write"){const txt=(ST.txt[t.id]||"").trim();if(txt.length<20){$("#m-"+t.id).textContent="Write a little more first: at least one full sentence.";return;}
+  ST.self[t.id]={ticks:(ST.self[t.id]&&ST.self[t.id].ticks)||[]};delete ST.res[t.id];renderTasks();return;}
+ if(act==="revise"){ST.self[t.id]={...(ST.self[t.id]||{}),rev:true};delete ST.res[t.id];renderTasks();return;}
+ if(act==="selfdone"){const n=(ST.self[t.id].ticks||[]).length;ST.res[t.id]=`self:${n}/${t.crit.length}`;fresh=t.id;renderTasks();return;}});
+function applyStart(s){cApply(s.start);if(s.graph){if(s.graph.line)gLine=s.graph.line;if(s.graph.Y)gY=s.graph.Y;gSync();gDraw();}}
+function onRun(m,r){for(const t of ALL()){if(t.type==="predict"&&t.m===m&&t.id in ST.lock&&!ST.seen[t.id]&&r.id>ST.lock[t.id]&&cmatch(r.s,t.need)&&(!t.filt||t.filt(r))){
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];ST.seen[t.id]=r;delete ST.lost[t.id];if(oo.ok&&rr.ok)ST.res[t.id]=ST.hint[t.id]?"sup":"ind";fresh=t.id;}}renderTasks();}
+
+/* ================= Content: Core investigation, Explore methods (optional), Apply ================= */
+const O=(t,fb)=>({t,ok:false,fb}),K=t=>({t,ok:true});
+const N=o=>({...CSTD,...o});
+const aAt=(r,x)=>{const p=r.samp.find(o=>o.x===x);return p?p.A:null;};
+const eAt=(r,x,t)=>{const a=aAt(r,x);if(a==null)return null;const v=readE(r,a,t);return v==null?null:Math.round(v);};
+const f2=v=>v==null?"—":v.toFixed(2).replace("-","−"),f0=v=>v==null?"off the curve":v.toFixed(0);
+const full=r=>r.samp.length>=6&&r.std.length>=6;
+const BASE=simRun(N({}),1);
+const ICON={
+ cut:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="6" y="16" width="34" height="14" rx="7" class="icp"/><path d="M44 8 V38"/><ellipse cx="50" cy="34" rx="5" ry="2" class="icp"/></g></svg>',
+ rinse:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><path d="M14 6 V38 H46 V6"/><path d="M15 20 H45" stroke-dasharray="3 2"/><ellipse cx="26" cy="33" rx="5" ry="2" class="icp"/><ellipse cx="36" cy="34" rx="5" ry="2" class="icp"/></g></svg>',
+ bath:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="6" y="14" width="48" height="26" rx="3"/><path d="M30 4 V34 a4 4 0 0 0 8 0 V4" transform="translate(-4 0)"/><text x="46" y="10" class="ict" text-anchor="middle">°C</text></g></svg>',
+ time:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><circle cx="30" cy="24" r="15"/><path d="M30 24 V13 M30 24 L38 28"/><text x="30" y="8" class="ict" text-anchor="middle">5 min</text></g></svg>',
+ col:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="8" y="10" width="44" height="30" rx="4"/><rect x="16" y="4" width="8" height="12" class="icp"/><rect x="30" y="18" width="16" height="10" rx="2"/></g></svg>'};
+const STRIP=`<ol class="strip">${[["cut","Cut equal discs with a cork borer"],["rinse","Rinse in several changes of water, then blot"],["bath","Water in each tube warmed to its temperature first"],["time","2 discs per tube, 5 min, shake once a minute"],["col","Remove discs; read at 520 nm; use the calibration"]].map(([k,t],i)=>`<li><span class="sn">${i+1}</span>${ICON[k]}<span>${t}</span></li>`).join("")}</ol>`;
+const SECTIONS=[
+/* ---------------- Core investigation: temperature, colorimeter ---------------- */
+{id:"core",area:"core",name:"Temperature and membrane permeability",model:"lab",help:true,intro:"Find how temperature affects the leakage of pigment from beetroot cells, measured with a colorimeter.",
+ outro:'<p class="note">Next: Apply. The Explore cards (ethanol, detergent, colour standards by eye and more) are optional.</p>',tasks:[
+ {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the standard set-up",html:STRIP+'<p class="spec">Based on the AQA handbook method, with temperature as the variable. Take care with the cork borer and scalpel; wear eye protection. Run it in the Lab step by step, or with Run every step.</p>'},
+ {id:"c2",type:"mcq",title:"Rinsing the discs",skill:"Explain why the discs are rinsed before the test",help:"Think about what the cork borer and scalpel do to the cells at the cut surfaces.",
+  v:[{q:"Why are the discs rinsed in several changes of water before the test?",opts:[K("To remove pigment from cells cut open by the borer"),O("To cool every disc down to the same temperature","The discs are warmed in the water baths anyway."),O("To soften the cell walls so pigment can escape","Cell walls let pigment through already; membranes are the barrier."),O("To wash any air bubbles off the cut surfaces","Bubbles are not what would spoil the readings.")],
+    why:"Cutting bursts cells at the surfaces. Their pigment would colour the water whatever the temperature, so rinsing reduces this source of pigment before the test. It may not remove it completely."}]},
+ {id:"c3",type:"predict",m:"lab",need:N({}),title:"Predict, then observe",skill:"Predict and explain the effect of temperature on pigment leakage",
+  q:"Run the method from 20 to 70 °C. Predict how the absorbance changes with temperature.",
+  out:[K("Low up to about 40 °C, then rising steeply"),O("Rising steadily in a straight line from 20 °C","Compare the change from 20 to 40 °C with the change from 50 to 60 °C."),O("Highest at 40 °C, then falling again","That is the shape for enzyme activity. Does pigment go back into the cells?")],
+  why:[K("Heat makes the bilayer more fluid and denatures membrane proteins"),O("The pigment molecules expand and push through the membrane","Molecules do not expand like that. What happens to the membrane itself?"),O("Heat dissolves the cellulose cell walls around each beetroot cell","Cell walls let pigment through anyway; the membranes are the barrier.")],
+  res:r=>`absorbance was ${f2(aAt(r,20))} at 20 °C and ${f2(aAt(r,40))} at 40 °C, then ${f2(aAt(r,50))} at 50 °C and ${f2(aAt(r,70))} at 70 °C.`,
+  because:"In this model little pigment leaks up to about 40 °C. Higher temperatures can increase bilayer fluidity and denature membrane proteins, increasing permeability. Absorbance alone cannot establish which change occurred, and real results vary."},
+ {id:"c4",type:"multi",title:"Keep it the same",skill:"Identify the variables to control",
+  q:"Which must be the same in every tube? Select all that apply.",
+  opts:[{t:"Number of discs",ok:true,fb:"More discs, more cells to leak pigment."},{t:"Size and thickness of the discs",ok:true,fb:"Bigger discs contain more cells."},{t:"Volume of water",ok:true,fb:"The same pigment in more water gives a paler solution."},{t:"Time in the water",ok:true,fb:"Longer times let more pigment leak."},{t:"Rinsing and blotting",ok:true,fb:"Unrinsed discs add pigment from cut cells."},{t:"Beetroot (from the same root)",ok:true,fb:"Roots differ in pigment content."},{t:"Temperature of the water",ok:false,fb:"That is the independent variable: it must differ."},{t:"Absorbance of the solution",ok:false,fb:"That is what you are measuring."}],
+  why:"Controlling these variables makes temperature a more plausible explanation for a difference in absorbance, though other sources of variation may remain."},
+ {id:"c5",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the calibration graph",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
+  worked:"<p>The colour standards (0 to 100% extract) give the calibration graph. Find the sample's absorbance on the y-axis, go across to the curve, then down to % extract.</p>",
+  q:r=>`The 60 °C sample's absorbance was ${f2(aAt(r,60))}. Read its % extract from the calibration curve of best fit. Give a whole number.`,
+  ans:r=>eAt(r,60),errs:r=>[[eAt(r,60,"straight"),"That is from a straight line. Use the curve of best fit."],[eAt(r,50),"That is the 50 °C sample."],[aAt(r,60)*100,"That is the absorbance × 100. Read across to the curve, then down."]],
+  help:"Across from the 60 °C mark on the right-hand side to the curve, then down.",why:r=>`The 60 °C sample was about ${f0(eAt(r,60))}% extract.`},
+ {id:"c6",type:"mcq",title:"Warming the water first",skill:"Explain why the water is warmed before the discs are added",
+  v:[{q:"Why is each tube of water warmed to its temperature before the discs go in?",opts:[K("So the discs are at that temperature for all 5 minutes"),O("So the pigment dissolves more quickly in warm water","Pigment can only dissolve once it has left the cells."),O("To kill any microorganisms that are living in the water","Microorganisms are not the issue in 5 minutes."),O("So that the colorimeter readings are more stable","The colorimeter reads after the discs are removed.")],
+    why:"If the water started cool, the discs would spend part of the 5 minutes below the stated temperature, so the leakage would be too low."}]},
+ {id:"c7",type:"mcq",title:"The membrane at high temperature",skill:"Explain increased permeability in terms of membrane structure",help:"Which parts of the membrane are proteins, and which are lipids?",
+  v:[{q:"In this model, why does more pigment leak out at higher temperatures?",opts:[K("Membrane proteins denature and the bilayer becomes more fluid"),O("The phospholipids denature, so the bilayer falls apart","Phospholipids are not proteins: they do not denature. They move more."),O("The cellulose cell walls break, releasing the pigment","Cell walls let pigment through anyway."),O("The pigment molecules gain enough energy to pass straight through","Energy alone does not get them across an intact bilayer.")],
+    why:"Heating can denature membrane proteins and increase bilayer fluidity, making membranes more permeable. The absorbance results do not identify the precise structural change."},
+   {q:"Fresh question: why can't the pigment leave an undamaged cell?",opts:[K("It cannot cross the bilayer and has no carrier or channel"),O("It is far too large to fit through the cellulose cell wall","The wall is freely permeable; the membranes stop it."),O("It is held inside the cell by the nucleus","The pigment is in the vacuole, not held by the nucleus."),O("It only dissolves in cold water, not warm water","It dissolves in water at any of these temperatures.")],
+    why:"The pigment is a water-soluble molecule that cannot diffuse through the hydrophobic core of the bilayer, and there is no carrier or channel protein for it."}]},
+ {id:"c8",type:"num",m:"lab",need:N({}),filt:full,title:"Percentage increase",skill:"Calculate a percentage change",missing:"You need a run with the standard set-up.",unit:"%",rel:.03,
+  worked:"<p>Percentage increase = (new − original) ÷ original × 100.</p>",
+  q:r=>`Absorbance was ${f2(aAt(r,40))} at 40 °C and ${f2(aAt(r,60))} at 60 °C. Calculate the percentage increase. Give a whole number.`,
+  ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Divide by the original value, the 40 °C reading."],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
+  help:"(60 °C reading − 40 °C reading) ÷ 40 °C reading × 100.",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}]},
+
+/* ---------------- Explore methods: optional, independent cards ---------------- */
+{id:"eth",area:"explore",key:true,name:"Ethanol: the AQA example",card:"The handbook's own example: how ethanol concentration affects leakage, with the published results.",start:N({iv:"eth"}),model:"lab",help:true,intro:"Ethanol concentrations from 0 to 100%, all at 30 °C.",tasks:[
+ {id:"x1",type:"predict",m:"lab",need:N({iv:"eth"}),title:"Predict, then observe",skill:"Predict and explain the effect of ethanol on pigment leakage",
+  q:"Run the method with ethanol from 0 to 100% at 30 °C. Predict how absorbance changes.",
+  out:[K("It rises as ethanol concentration rises"),O("It stays low until 60%, then jumps","Look at the 20% and 40% readings."),O("It falls as ethanol concentration rises","More ethanol damages more membrane.")],
+  why:[K("Ethanol dissolves lipids in the membrane bilayer"),O("Ethanol breaks down the cellulose cell walls","Cell walls are not the barrier to the pigment."),O("Ethanol reacts with the pigment to turn it red","The pigment is already red-purple; ethanol damages membranes.")],
+  res:r=>`absorbance rose from ${f2(aAt(r,0))} with no ethanol to ${f2(aAt(r,100))} with 100% ethanol.`,
+  because:"Ethanol is a solvent: it dissolves lipids in the bilayer, so membranes become more permeable and pigment leaks out. More ethanol, more damage."},
+ {id:"x2",type:"mcq",panel:{pair:"eth"},title:"Published or simulated?",skill:"Distinguish published data from simulated data",
+  v:[{q:"Which statement about examples A and B is correct?",opts:[K("A is published AQA data; B is this page's simulation"),O("A and B were both measured in a real school laboratory","Only A was measured: B is generated by the model."),O("B is published data and A is the simulation","Check the labels under each graph."),O("Both are simulated with different random errors","A is the handbook's published sample results.")],
+    why:"The model is fitted to the published results, but its readings are simulated, with random reading error added."}]},
+ {id:"x3",type:"mcq",panel:"rx",zl:["eth","t20"],title:"What ethanol does",skill:"Explain how a solvent increases membrane permeability",help:"In the close-up, watch what happens where ethanol molecules touch the membrane.",
+  v:[{q:"Compare lane 1 (ethanol) with lane 2 (20 °C water). How does ethanol let pigment out?",opts:[K("Ethanol disrupts the bilayer where it touches, opening gaps"),O("Ethanol carries the pigment out through the proteins","Ethanol is not a carrier."),O("Ethanol makes the pigment small enough to pass","The pigment is unchanged; the membrane is damaged."),O("Ethanol pulls water out of the cell, taking the pigment with it","Pigment cannot cross an intact membrane with water.")],
+    why:"Ethanol dissolves the lipids where it meets the bilayer, leaving gaps that the pigment can pass through."}]},
+ {id:"x4",type:"mcq",title:"Why 30 °C for every tube?",skill:"Explain the need to control temperature",
+  v:[{q:"Why are all the ethanol tubes kept at 30 °C?",opts:[K("Temperature also changes permeability, so it is kept equal"),O("Ethanol only mixes completely with water when it is at 30 °C","Ethanol mixes with water at any temperature."),O("Beetroot pigment is only red-purple at 30 °C","The pigment's colour is not the reason."),O("At 30 °C the colorimeter gives its most accurate readings","The readings are taken after the test.")],
+    why:"Temperature is a variable that changes permeability itself, so it is controlled while ethanol concentration changes."}]}]},
+
+{id:"det",area:"explore",name:"Detergent",card:"Detergent in place of ethanol, and why only clear detergent can be used.",start:N({iv:"det"}),model:"lab",help:true,intro:"Clear washing-up liquid, diluted 50:50 with water as the '100%' stock, all at 30 °C.",tasks:[
+ {id:"y1",type:"predict",m:"lab",need:N({iv:"det"}),title:"Predict, then observe",skill:"Predict the effect of detergent on pigment leakage",
+  q:"Run the method with detergent from 0 to 100% of the stock. Predict the readings.",
+  out:[K("They rise steeply, then level off"),O("They stay close to zero throughout","Detergents break up fats and oils."),O("They fall as detergent increases","More detergent, more damage.")],
+  why:[K("Detergent breaks up the lipids in the bilayer"),O("Detergent dissolves the cellulose cell wall","Cell walls are not the barrier."),O("Detergent reacts with the purple pigment","Detergent damages membranes; it does not react with pigment.")],
+  res:r=>`absorbance rose from ${f2(aAt(r,0))} to ${f2(aAt(r,40))} at 40% and ${f2(aAt(r,100))} at 100%.`,
+  because:"Detergent breaks up the lipid bilayer, so pigment leaks out. Once most membranes are badly damaged, extra detergent adds little: the curve levels off. These detergent readings are illustrative."},
+ {id:"y2",type:"mcq",title:"Clear detergent only",skill:"Explain a precaution with a colorimeter",
+  v:[{q:"Why must the detergent be clear, not coloured?",opts:[K("Coloured detergent would add to the absorbance"),O("Coloured detergent damages the colorimeter","It is the readings, not the instrument, that would suffer."),O("Coloured detergent cannot break up lipids","The colour does not change how detergent acts."),O("Clear detergent is the only kind that dissolves","Coloured detergents dissolve too.")],
+    why:"The colorimeter would measure the detergent's colour as well as the pigment's, so readings would be too high."}]}]},
+
+{id:"eye",area:"explore",name:"Colour standards by eye",card:"The handbook's main method: matching each solution to colour standards by eye.",start:N({}),model:"lab",help:true,intro:"Standards of 0 to 100% extract, labelled 0, 2, 4, 6, 8 and 10. A colour between two standards is given the value in between.",tasks:[
+ {id:"m1",type:"mcq",title:"Match by eye",skill:"Match a solution to colour standards",
+  html:`<div class="swatches">${[0,20,40,60,80,100].map((E,i)=>`<span class="sw"><span class="swc" style="background:${rgb(liq(E))}"></span>${i*2}</span>`).join("")}<span class="sw tgt"><span class="swc" style="background:${rgb(liq(70))}"></span>Sample</span></div>`,
+  v:[{q:"Which value should be recorded for the sample?",opts:[K("7: between the 6 and 8 standards"),O("6: the nearest standard below it","It is darker than the 6 standard."),O("8: the nearest standard above it","It is paler than the 8 standard."),O("70: the % extract of the sample","The handbook's labels run from 0 to 10.")],
+    why:"A colour between two standards is recorded as the value in between: here 7, about 70% extract."}]},
+ {id:"m2",type:"mcq",title:"By eye or by colorimeter?",skill:"Compare the colorimeter with colour standards",
+  v:[{q:"Why is the colorimeter method better than matching by eye?",opts:[K("It gives a number without judging the colour"),O("It can only be used with red-purple pigments","Colorimeters work with many coloured solutions."),O("It removes the need for any colour standards","The standards are still needed for the calibration."),O("It does not need the discs to be rinsed first","Rinsing is needed with either method.")],
+    why:"Judging colour is subjective and only resolves values halfway between standards; a colorimeter gives a continuous, objective reading."},
+   {q:"Fresh question: with standards every 20% extract, what is the resolution when matching by eye?",opts:[K("About 10% extract (halfway between)"),O("About 1% extract (the nearest whole number)","The eye cannot judge colour that finely."),O("About 20% extract (one standard apart)","You can record the value halfway between."),O("About 50% extract (half the range)","Much finer than that is possible.")],
+    why:"The smallest step you can record is halfway between two standards: about 10% extract."}]}]},
+
+{id:"filt",area:"explore",name:"Choosing a filter",card:"Why a green filter is used for a red-purple pigment, and what other filters do.",start:N({}),model:"lab",help:true,intro:"The filter chooses the colour of light passed through the sample.",tasks:[
+ {id:"f1",type:"mcq",panel:"light",ls:{samp:"e60",filt:"520"},title:"What the pigment absorbs",skill:"Explain the choice of filter",help:"In the light close-up, compare how much the beam dims with each filter.",
+  v:[{q:"Why is a green (520 nm) filter used for the red-purple pigment?",opts:[K("The pigment absorbs green light the most"),O("The pigment absorbs red light the most","A red-purple solution looks that colour because red light passes through it."),O("Green light passes through glass most easily","The cuvette lets all these colours through."),O("The green filter makes the solution look green","The filter only chooses which light is used.")],
+    why:"A coloured solution absorbs the colours it does not show. Using the light it absorbs most gives the biggest change in reading."}]},
+ {id:"f2",type:"mcq",panel:{pair:"filt"},title:"Sensitivity",skill:"Explain how filter choice affects sensitivity",
+  v:[{q:"Which filter gives the more sensitive calibration?",opts:[K("520 nm: absorbance changes more per % extract"),O("470 nm: lower readings have smaller errors","Smaller changes are harder to tell apart."),O("Neither: both graphs have the same shape","Compare the scales."),O("470 nm: its points lie closer to the line","Both are close to their lines; compare how steep they are.")],
+    why:"A steeper calibration separates small differences in pigment concentration better."}]}]},
+
+{id:"prep",area:"explore",name:"Preparing the discs",card:"Rinsing, disc size and number of discs: what each does to the readings.",start:N({rinse:"no"}),model:"lab",help:true,intro:"Each task sets up one change.",tasks:[
+ {id:"p1",type:"predict",m:"lab",need:N({rinse:"no"}),title:"Discs not rinsed",skill:"Predict the effect of not rinsing the discs",
+  q:"Skip the rinsing. Predict the readings compared with rinsed discs.",
+  out:[K("Higher at every temperature, even 20 °C"),O("Higher only at the highest temperatures","Where does the extra pigment come from?"),O("No different from rinsed discs","Cut cells release pigment straight away.")],
+  why:[K("Pigment from cells cut open is still on the discs"),O("Unrinsed discs stay warmer, so their cells leak more","Rinsing does not change their temperature for long."),O("Rinsing water makes the membranes less permeable","Rinsing removes pigment; it does not change membranes.")],
+  res:r=>`the 20 °C tube read ${f2(aAt(r,20))}; with rinsed discs it reads about ${f2(aAt(BASE,20))}.`,
+  because:"The extra pigment comes from cells burst by cutting, not from leaky membranes, so it raises every reading."},
+ {id:"p2",type:"mcq",panel:{pair:"size"},title:"Uneven discs",skill:"Explain why the discs must be the same size",
+  v:[{q:"Why do B's points scatter about the trend?",opts:[K("Thicker discs contain more cells to leak pigment"),O("Thinner discs absorb more of the colorimeter's light beam","The discs are removed before reading."),O("Uneven discs change the water temperature","The water baths keep the temperature."),O("Thick discs contain less pigment per cell","The cells are the same: the number differs.")],
+    why:"Disc size sets how many cells can leak, so it must be controlled: cut with the same cork borer to the same thickness."}]},
+ {id:"p3",type:"mcq",title:"Number of discs",skill:"Explain why the number of discs is controlled",
+  v:[{q:"A student puts 4 discs in some tubes and 2 in others. What happens?",opts:[K("Tubes with 4 discs read higher at the same temperature"),O("Tubes with 4 discs read lower at the same temperature","More cells, more pigment."),O("No change: only temperature affects leakage","The number of cells affects how much pigment there is."),O("The colorimeter cannot read tubes that held 4 discs at all","The discs are removed before reading.")],
+    why:"Twice as many discs release about twice as much pigment, so the number of discs must be the same in every tube."}]}]},
+
+{id:"time",area:"explore",name:"Timing and warming",card:"Why the time is fixed, the discs removed, and the water warmed first.",start:N({time:"10"}),model:"lab",help:true,intro:"Leakage continues as long as damaged cells are in the water.",tasks:[
+ {id:"t1",type:"predict",m:"lab",need:N({time:"10"}),title:"10 minutes instead of 5",skill:"Predict the effect of a longer time",
+  q:"Leave the discs for 10 minutes. Predict the readings compared with 5 minutes.",
+  out:[K("Higher where membranes are damaged"),O("Lower at every temperature","More time, more leakage."),O("No different from the 5-minute readings","Pigment keeps leaking while the discs are in the water.")],
+  why:[K("Pigment keeps leaking for as long as the discs are in"),O("Longer times let the membranes repair themselves","Damaged membranes do not repair in minutes."),O("The water evaporates, making the pigment more concentrated","In 5 extra minutes, evaporation is tiny.")],
+  res:r=>`the 70 °C tube read ${f2(aAt(r,70))}; after 5 minutes it reads about ${f2(aAt(BASE,70))}.`,
+  because:"Leakage goes on while damaged cells are in the water, so the time must be the same for every tube and the discs must be removed at the end."},
+ {id:"t2",type:"mcq",panel:{pair:"warm"},title:"Not warming the water first",skill:"Explain the effect of not pre-warming the water",
+  v:[{q:"Why does B have less leakage at 50 to 70 °C?",opts:[K("The discs spent part of the time below that temperature"),O("The pigment dissolves more slowly in water that started cold","Pigment dissolves readily once it has leaked out."),O("The water baths in B were set to lower temperatures","The baths were set the same; the tubes started cool."),O("Warming the water first damages the membranes","The water, not the warming, is what matters.")],
+    why:"Tubes added cool take time to reach the bath temperature, so the discs are not at the stated temperature for the whole time."}]},
+ {id:"t3",type:"mcq",title:"Removing the discs",skill:"Explain why the discs are removed at the end",
+  v:[{q:"Why are the discs removed as soon as the time is up?",opts:[K("So no more pigment leaks after the time is up"),O("So the discs do not block the colorimeter light","The solution is poured into a cuvette anyway."),O("So the discs can be reused for another test","The handbook says to discard them."),O("So that the water cools down more quickly","Cooling is not the purpose.")],
+    why:"Every tube must have the same time for leakage. Leaving discs in would let more pigment leak before the reading."}]}]},
+
+{id:"cal",area:"explore",name:"Calibration or absorbance?",card:"Why readings are converted into % extract using the colour standards.",start:N({}),graph:{Y:"res"},model:"lab",help:true,intro:"The calibration converts each absorbance into the strength of the solution compared with the stock extract.",tasks:[
+ {id:"k1",type:"mcq",title:"Why calibrate?",skill:"Explain the purpose of a calibration curve",
+  v:[{q:"Why convert absorbance into % extract using the standards?",opts:[K("It links readings to pigment amount, for any colorimeter"),O("It makes every absorbance reading more precise and accurate","Precision comes from the colorimeter, not the conversion."),O("It removes the need to control the temperature","Temperature is still the variable being tested."),O("It means the discs no longer need rinsing first","Rinsing is still needed.")],
+    why:"Absorbance depends on the colorimeter and filter. The standards link it to the strength of the solution, which can be compared between instruments."}]},
+ {id:"k2",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the 50 °C sample",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
+  q:r=>`Read the 50 °C sample's % extract from the calibration curve (absorbance ${f2(aAt(r,50))}). Whole number.`,
+  ans:r=>eAt(r,50),errs:r=>[[eAt(r,50,"straight"),"That is from a straight line. Use the curve of best fit."],[eAt(r,60),"That is the 60 °C sample."]],
+  help:"Across from the 50 °C mark to the curve, then down.",why:r=>`About ${f0(eAt(r,50))}% extract.`}]},
+
+{id:"chal",area:"explore",name:"Challenge: choose and justify a design",card:"Choose where to add extra temperatures to find where leakage starts to rise steeply, then justify the design.",start:N({}),model:"lab",help:false,intro:"Less help here: you choose between given designs, each choice gets feedback, and the runs you make are saved as your evidence.",tasks:[
+ {id:"h1",type:"run",m:"lab",need:N({}),title:"First look",text:"Run the standard method from 20 to 70 °C.",
+  res:r=>`The biggest rise in absorbance was between ${(()=>{let b=0;for(let i=1;i<r.samp.length;i++)if(r.samp[i].A-r.samp[i-1].A>r.samp[b+1].A-r.samp[b].A)b=i-1;return r.samp[b].x+" and "+r.samp[b+1].x;})()} °C. With 10 °C steps, it is hard to say where the rise starts.`},
+ {id:"h2",type:"mcq",title:"Where to add temperatures",skill:"Choose a suitable range and interval for an independent variable",
+  v:[{q:"Which design would best show where leakage starts to rise steeply?",opts:[K("Every 4 °C from 40 to 60 °C"),O("Every 10 °C from 0 to 100 °C","Wider, but just as coarse where the change happens."),O("Every 1 °C from 20 to 25 °C","Fine steps, but where nothing changes."),O("Only 20 and 70 °C, repeated","Two points cannot show where a change starts.")],
+    why:"Closely spaced temperatures where the change happens show its shape. Your next run uses them."}]},
+ {id:"h3",type:"num",m:"lab",need:N({range:"fine"}),filt:r=>r.samp.length>=6,title:"Find the steepest rise",skill:"Interpret data from a refined range",missing:"Run the method with temperatures 40 to 60 °C, every 4 °C.",unit:"°C",tol:.1,
+  q:r=>`From your 40 to 60 °C run, absorbance rose most between two neighbouring temperatures. Give the lower of the two.`,
+  ans:r=>{let b=0;for(let i=1;i<r.samp.length-1;i++)if(r.samp[i+1].A-r.samp[i].A>r.samp[b+1].A-r.samp[b].A)b=i;return r.samp[b].x;},
+  errs:r=>{let b=0;for(let i=1;i<r.samp.length-1;i++)if(r.samp[i+1].A-r.samp[i].A>r.samp[b+1].A-r.samp[b].A)b=i;return[[r.samp[b+1].x,"That is the upper of the two temperatures."]];},
+  help:"Subtract each reading from the next one, and find the biggest difference.",why:r=>{let b=0;for(let i=1;i<r.samp.length-1;i++)if(r.samp[i+1].A-r.samp[i].A>r.samp[b+1].A-r.samp[b].A)b=i;return`The biggest rise was from ${r.samp[b].x} to ${r.samp[b+1].x} °C (${f2(r.samp[b].A)} to ${f2(r.samp[b+1].A)}).`;}},
+ {id:"h4",type:"mcq",title:"More reliable",skill:"Suggest how to make results more reliable",
+  v:[{q:"How could you make the 40 to 60 °C results more reliable?",opts:[K("Repeat each temperature and calculate a mean"),O("Use a different beetroot for each temperature","That adds variation between roots."),O("Use ten discs in some of the tubes","Every tube needs the same number."),O("Read only the 60 °C tube very carefully","Every temperature needs repeats.")],
+    why:"Repeats let you spot anomalies and reduce the effect of random error."}]},
+ {id:"h5",type:"write",title:"Justify the design",skill:"Justify the choice of range and interval",
+  q:"Explain why you chose temperatures every 4 °C from 40 to 60 °C, and what else you would do.",
+  crit:[{t:"The first run showed the steep rise lies between about 40 and 60 °C"},{t:"Small intervals there show where the rise starts"},{t:"Temperatures outside that range add little"},{t:"Repeats and means; the same discs, volumes and time"}],
+  model:"The 20 to 70 °C run showed little change below 40 °C and a steep rise between about 40 and 60 °C, so I chose temperatures every 4 °C in that range to show where the rise starts. Readings outside it add little. I would repeat each temperature and use a mean, with the same number and size of rinsed discs, the same volume and the same time."}]},
+
+/* ---------------- Apply: no runs needed ---------------- */
+{id:"apply",area:"apply",name:"Unfamiliar data and methods",model:"lab",help:false,intro:"New data, methods and plans, with less support. No simulation runs are needed.",tasks:[
+ {id:"a1",type:"mcq",panel:{diag:"tdata"},title:"Describe the data",skill:"Describe a trend from a table",
+  v:[{q:"Describe how absorbance changes from 0 to 80 °C.",opts:[K("Little change up to 40 °C, then a steep rise"),O("A steady rise in a straight line throughout","The change from 20 to 40 °C is much smaller than from 40 to 60 °C."),O("A rise to a peak at 60 °C, then a fall","The value keeps rising to 80 °C."),O("No clear pattern across the temperatures","There is a clear rise above 40 °C.")],
+    why:"Absorbance stays low (0.06 to 0.15) up to 40 °C, then rises steeply to 0.85 at 60 °C and 1.12 at 80 °C."}]},
+ {id:"a2",type:"num",panel:{diag:"tdata"},title:"Percentage increase",skill:"Calculate a percentage change from given data",unit:"%",rel:.01,
+  v:[{q:"Calculate the percentage increase in absorbance from 40 °C to 60 °C. Whole number.",ans:()=>(.85-.15)/.15*100,errs:()=>[[(.85-.15)/.85*100,"Divide by the original value, 0.15."],[(.85-.15)/.15,"Multiply by 100."]],why:()=>"(0.85 − 0.15) ÷ 0.15 × 100 = 467%."}]},
+ {id:"a3",type:"mcq",panel:{diag:"tdata"},title:"The frozen discs",skill:"Explain an unexpected result",
+  v:[{q:"Why is the absorbance high at −20 °C?",opts:[K("Ice crystals formed and damaged the membranes"),O("Membrane proteins denatured in the cold","Cold does not denature them in this way."),O("The pigment became darker in the freezer","The colour of the pigment did not change."),O("Cold made the bilayer more fluid than heat does","Cold makes the bilayer less fluid.")],
+    why:"Freezing forms ice crystals that pierce membranes, so pigment leaks out when the discs thaw."}],
+  extra:'<p class="note"><span class="badge">Beyond the spec</span> Damage by ice crystals is not in the AQA specification, but questions may give you the information.</p>'},
+ {id:"a4",type:"multi",panel:{diag:"flawed"},title:"Diagnose a method",skill:"Identify errors in an unfamiliar method",
+  q:"Which steps would make the results unreliable? Select all that apply.",
+  opts:[{t:"Slicing the discs by eye",ok:true,fb:"Discs of different thickness contain different numbers of cells."},{t:"Putting the discs straight into the tubes",ok:true,fb:"Without rinsing, pigment from cut cells adds to every reading."},{t:"Adding discs at different times but removing them together",ok:true,fb:"The tubes had different times for leakage."},{t:"Leaving the discs in for 15 minutes",ok:false,fb:"Any fixed time works if it is the same for every tube."},{t:"Zeroing with distilled water",ok:false,fb:"That is the handbook's method."},{t:"Shaking gently once a minute",ok:false,fb:"That is the handbook's method."}],
+  why:"Three steps let the discs, or the time they spent in the water, differ between tubes."},
+ {id:"a5",type:"mcq",title:"The barrier",skill:"Link the practical to membrane structure",
+  v:[{q:"Which part of the cell-surface membrane stops the pigment leaving an undamaged cell?",opts:[K("The hydrophobic core of the phospholipid bilayer"),O("The cellulose cell wall outside the membrane","The cell wall is freely permeable."),O("The glycoproteins on the outer surface of the membrane","They are involved in recognition, not this barrier."),O("The cholesterol in the bilayer","Cholesterol affects fluidity, but the bilayer core is the barrier.")],
+    why:"The pigment is water-soluble and cannot diffuse through the hydrophobic core of the bilayer, and there is no protein to carry it."}]},
+ {id:"a6",type:"multi",title:"Plan an investigation",skill:"Plan a valid investigation into a new variable",
+  q:"Plan to test whether pH affects the permeability of beetroot membranes. Which steps belong in a valid plan? Select all that apply.",
+  opts:[{t:"Use buffer solutions over a range of pH values",ok:true,fb:"Buffers keep each pH constant."},{t:"Use the same number of rinsed discs of the same size",ok:true,fb:"Controls the amount of tissue."},{t:"Keep every tube in a water bath at the same temperature",ok:true,fb:"Temperature also affects permeability."},{t:"Use colour standards or a calibrated colorimeter",ok:true,fb:"Gives a measure of the pigment that leaked."},{t:"Use a different beetroot for each pH",ok:false,fb:"Roots differ; use one root, or mix discs from several."},{t:"Leave each tube for a different time",ok:false,fb:"The time must be the same."}],
+  why:"Change only pH; keep the tissue, temperature and time the same; measure the pigment in a calibrated way."},
+ {id:"a7",type:"write",title:"Evaluate a conclusion",skill:"Evaluate a conclusion about membrane damage",
+  q:"A student says their results prove that membrane proteins denature at exactly 50 °C. Evaluate this conclusion.",
+  crit:[{t:"The data show increased leakage above about 40 to 50 °C, consistent with denaturing proteins"},{t:"Leakage cannot show which part of the membrane changed (bilayer fluidity also increases)"},{t:"10 °C intervals cannot identify an exact temperature"},{t:"One run: repeats and smaller intervals would be needed"}],
+  model:"The results are consistent with membrane proteins denaturing, because leakage rises steeply above about 40 to 50 °C. But leakage only shows that the membrane became more permeable: the bilayer also becomes more fluid, so it cannot prove which part changed. With 10 °C intervals, no exact temperature can be identified, and one run is not enough: repeats and smaller intervals would be needed."}]}];
+window.__rp4.SECTIONS=SECTIONS;
+
+/* ================= Animation loop and start-up ================= */
+let lastT=performance.now();
+function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);
+ if(panel==="rx"){if(!RM.matches)zStep(dt);zDraw();}if(panel==="light"){if(!RM.matches)lStep(dt);lDraw();}requestAnimationFrame(frame);}
+validateEvidence();cSync();gSync();zSync();lSync();cNew();zReset();lReset();
+if(ST.live){cr.note="Your last experiment was interrupted (the page was closed or reloaded) before it finished, so nothing from it was saved. Start a new run.";delete ST.live;save();cText();}
+renderTasks();requestAnimationFrame(frame);
+
+}
+</script>
+</body>
+</html>

@@ -4758,7 +4758,7 @@ var RP_DETAILS=[
  ["Glucose calibration","Use glucose standards and a calibration curve to estimate an unknown concentration."],
  ["Fieldwork","Investigate how an environmental factor affects the distribution of a species."]
 ];
-var RP_SIMULATIONS={7:"/alevel/chromatography/",8:"#practical-8-simulation",9:"/alevel/respiration/",10:"#practical-10-simulation",11:"/alevel/glucose-calibration/",12:"#practical-12-simulation"};
+var RP_SIMULATIONS={4:"/alevel/beetroot/",7:"/alevel/chromatography/",8:"#practical-8-simulation",9:"/alevel/respiration/",10:"#practical-10-simulation",11:"/alevel/glucose-calibration/",12:"#practical-12-simulation"};
 function rpItem(r){
  return '<li><a class="rp-entry" href="#practical-'+r[0]+'"><span class="rp-entry-number">RP'+r[0]+'</span><span class="rp-entry-copy"><strong>'+esc(RP_DETAILS[r[0]-1][0])+'</strong><span>'+esc(DATA[r[2]].code)+(RP_SIMULATIONS[r[0]]?' · Simulation':'')+'</span></span><span class="rp-entry-arrow" aria-hidden="true">→</span></a></li>';
 }
@@ -4808,7 +4808,7 @@ function addPilotPracticeLink(host,number){
 function practicalResources(number){
  var r=RPS[number-1],sim=RP_SIMULATIONS[number];
  var concept=DATA[r[2]].byId[r[3]];
- var newTab=number===7||number===9;
+ var newTab=number===4||number===7||number===9;
  var secondary=number===3?"Osmosis theory":"Review key ideas";
  return '<div class="rp-resources">'+
   (sim?'<a href="'+sim+'"'+(newTab?' target="_blank" rel="noopener noreferrer" aria-describedby="rp-simulation-new-tab"':'')+'>Open simulation</a>'+
@@ -4878,7 +4878,7 @@ function showPractical(number,focus,pilot){
    '<details class="rp-full-practical"><summary>Explore the full practical and worked answers</summary><p class="lead">'+esc(r[1])+'. Online preparation and practice for teacher-assessed practical work.</p>'+
    '<div class="rp-activity" id="rp-activity"><p role="status">Loading the activity…</p></div></details>'+
    '<div class="rp-footer"><a class="btn" href="#lesson-'+t+'-'+id+'">More topic questions</a></div>':
-   (number===4?membraneRoutes("learn",pilotOptions&&pilotOptions.returnTask)+membraneReturnLink(pilotOptions&&pilotOptions.returnTask)+membraneTeachingLink(pilotOptions&&pilotOptions.returnTask):practicalLearningRoutes(number,mode)+practicalResources(number))+
+   (number===4?membraneRoutes("learn",pilotOptions&&pilotOptions.returnTask)+membraneReturnLink(pilotOptions&&pilotOptions.returnTask)+membraneTeachingLink(pilotOptions&&pilotOptions.returnTask)+membraneSimulationLink():practicalLearningRoutes(number,mode)+practicalResources(number))+
    practicalPracticeLink(number)+
    '<div id="rp-route-work"></div><section id="rp-learn" class="rp-work" aria-labelledby="rp-work-title"><h2 id="rp-work-title">Practical activity</h2>'+
    '<p>'+(inline?'Explore the investigation, or apply the ideas to a new context.':'Use the method, worked support and evidence questions to develop and apply your understanding.')+'</p>'+
@@ -7729,6 +7729,9 @@ function membranePracticalHref(returnTask){
  var task=membraneReturnTask(returnTask);
  return task?'#practical-4?route=learn&amp;return='+encodeURIComponent(task):'#practical-4';
 }
+function membraneSimulationLink(){
+ return '<p class="rp-resources"><a href="/alevel/beetroot/" target="_blank" rel="noopener noreferrer">Open simulation</a> <span>(opens in a new tab)</span></p>';
+}
 function membraneTeachingLink(returnTask){
  var task=membraneReturnTask(returnTask);
  return '<p><a class="al-quiet-link" href="#catchup-a2-membrane'+(task?'?return=rp4-'+encodeURIComponent(task):'')+'">Review membrane structure and permeability</a></p>';
@@ -7751,6 +7754,7 @@ function mountMembranePilot(host,options){
   return null;
  }
  var leave=window.MembranePilot.mount(host,Object.assign({},options,{returnTask:returnTask}));
+ host.insertAdjacentHTML("beforeend",membraneSimulationLink());
  var nav=host.querySelector('.osm-routes');
  if(nav){
   nav.outerHTML=membraneRoutes(options.route==="revise"?"revise":null,returnTask);

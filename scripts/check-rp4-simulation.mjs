@@ -1,0 +1,51 @@
+import { chromium } from 'playwright';
+import { existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import axe from 'axe-core';
+import { servePublic } from './browser-test-site.mjs';
+
+const { server, base } = await servePublic();
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+const browser = await chromium.launch({ headless: true, executablePath });
+try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(base + '/alevel/#practical-4');
+  const link = page.getByRole('link', { name: 'Open simulation' });
+  await link.waitFor();
+  assert.equal(await link.getAttribute('href'), '/alevel/beetroot/');
+  assert.equal(await link.getAttribute('target'), '_blank');
+  await page.goto(base + '/teaching/simulations/');
+  assert.equal(await page.getByRole('link', { name: /Beetroot membrane permeability/ }).getAttribute('href'), '/alevel/beetroot/');
+  await page.goto(base + '/alevel/beetroot/');
+  await page.getByRole('heading', { name: 'Membrane permeability in beetroot' }).waitFor();
+  assert.equal(await page.getByRole('link', { name: /Back to required practical 4/ }).getAttribute('href'), '/alevel/#practical-4');
+  await page.locator('input[name="speed"][value="fast"]').locator('..').click();
+  await page.locator('#call').click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('kst-rp4-v1') || '{}').runs?.length === 1, null, { timeout: 30000 });
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[0]);
+  assert.equal(saved.samp.length, 6);
+  assert.equal(saved.std.length, 6);
+  assert(saved.samp.every(x => Number.isFinite(x.A)));
+  await page.reload();
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[0]), saved);
+  await page.locator('#ptabs button[data-p="rx"]').click();
+  assert.equal(await page.locator('#ptabs button[data-p="rx"]').getAttribute('aria-pressed'), 'true');
+  await page.locator('#ptabs button[data-p="light"]').click();
+  await page.setViewportSize({ width: 320, height: 800 });
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.addScriptTag({ content: axe.source });
+  const audit = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => v.id));
+  assert.deepEqual(audit, []);
+  assert.deepEqual(errors, []);
+  const blocked = await browser.newPage();
+  await blocked.addInitScript(() => { Storage.prototype.setItem = function () { throw new Error('blocked'); }; });
+  await blocked.goto(base + '/alevel/beetroot/');
+  assert(await blocked.locator('#save-warning').isVisible());
+  await blocked.close();
+  console.log('RP4 links, run, persistence, reduced motion, mobile, accessibility and storage warning passed.');
+} finally {
+  await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
