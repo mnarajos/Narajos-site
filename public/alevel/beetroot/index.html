@@ -889,7 +889,7 @@ const taskHints={
  a3:"The reading was taken after thawing.",a4:"Compare tissue preparation and exposure across tubes.",a6:"Which effects of the buffers could alter the reading even without discs?",a7:"Distinguish what the instrument measured from the proposed mechanism."
 };
 function supportFor(t){
- if(ST.res[t.id]||t.type==="run"||(t.type==="num"&&t.m&&!taskRun(t)))return "";
+ if(ST.res[t.id]||t.type==="run"|| (t.type==="write"&&ST.self[t.id]&&!ST.self[t.id].rev) ||(t.type==="num"&&t.m&&!taskRun(t)))return "";
  const since=ST.hint[t.id];
  const cue=taskHints[t.id]||t.help||t.hint;
  if(!cue)return "";
@@ -1000,7 +1000,11 @@ function activeTask(){
 }
 let shownFor=null;
 function syncTaskView(at){// graph shows the run the task uses; reading tasks use the curve of best fit; construction lines count as help
- const tr=at&&at.m&&(at.type==="num"||at.type==="predict")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
+ let tr=at&&at.m&&(at.type==="num"||at.type==="predict")?taskRun(at):null;
+ if(at?.id==="h1")tr=ST.seen.h1||latestRun("lab",at.need);
+ if(at?.id==="h2")tr=ST.seen.h1;
+ if(at?.id==="h4"||at?.id==="h5")tr=cRuns.find(r=>r.id===ST.bind.h3);
+ if(tr)showRun=tr;
  if(at&&at.line&&at.id!==shownFor&&gLine!==at.line){gLine=at.line;$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
  const wantY=at&&(at.gy||(at.read?"cal":null));if(wantY&&at.id!==shownFor&&gY!==wantY){gY=wantY;$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);}
  shownFor=at&&at.id;const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
@@ -1089,7 +1093,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,v=parseNum(ST.txt[t.id+":"+vi]),key=t.id+":"+vi;fresh=t.id;
   if(isNaN(v)){ST.wr[key]="Type a number. Standard form such as 7.8 × 10^-3 or 7.8e-3 is fine.";renderTasks();return;}
   const a=V.ans(r),tol=t.rel?Math.abs(a)*t.rel:t.tol;
-  if(a!=null&&Math.abs(v-a)<=tol+1e-12){const anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":"));resolveCheck(t,anyWrong||vi>0||ST.tried[t.id]);}
+  if(a!=null&&Math.abs(v-a)<=tol+1e-12){if(t.read){ST.readFits??={};ST.readFits[t.id]=gLine;}const anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":"));resolveCheck(t,anyWrong||vi>0||ST.tried[t.id]);}
   else{const hit=(V.errs?V.errs(r):[]).find(([x])=>x!=null&&Math.abs(v-x)<=Math.max(tol,Math.abs(x)*.02)+1e-12);ST.wr[key]=hit?hit[1]:t.generic||"Check your working, one step at a time.";}
   renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[key]);return;}
  if(act==="write"){const txt=(ST.txt[t.id]||"").trim();if(!txt.length){$("#m-"+t.id).textContent="Enter your response to review it.";return;}
@@ -1103,7 +1107,11 @@ function onRun(m,r){if(!currentExtension)return;for(const t of currentExtension.
 const O=(t,fb)=>({t,ok:false,fb}),K=t=>({t,ok:true});
 const N=o=>({...CSTD,...o});
 const aAt=(r,x)=>{const p=r.samp.find(o=>o.x===x);return p?p.A:null;};
-const eAt=(r,x,t)=>{const a=aAt(r,x);if(a==null)return null;const v=readE(r,a,t);return v==null?null:Math.round(v);};
+const eAt=(r,x,fit=gLine)=>{const a=aAt(r,x);if(a==null)return null;const v=readE(r,a,fit);return v==null?null:Math.round(v);};
+function estimateFeedback(id,r,x){
+ const fit=ST.readFits?.[id]||gLine;
+ return "Using the "+(fit==="straight"?"straight":"curved")+" fit, the "+x+" °C sample was about "+f0(eAt(r,x,fit))+"% of stock extract.";
+}
 const f2=v=>v==null?"—":v.toFixed(2).replace("-","−"),f0=v=>v==null?"off the curve":v.toFixed(0);
 const full=r=>r.samp.length>=6&&r.std.length>=6;
 const BASE=simRun(N({}),1);
@@ -1160,14 +1168,14 @@ const SECTIONS=[
   v:[{q:"Why convert absorbance into % extract using the standards?",opts:[K("It relates readings to the concentration of the reference extract"),O("It makes every absorbance reading more precise and accurate","Precision comes from the colorimeter, not the conversion."),O("It removes the need to control the temperature","Temperature is still the variable being tested."),O("It means the discs no longer need rinsing first","Rinsing is still needed.")],
     why:"Absorbance depends on the colorimeter and filter. The standards calibrate this instrument under the selected optical conditions. Use matching conditions when estimating an unknown."}]},
   {id:"k2",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the 50 °C sample",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
-  q:r=>`Read the 50 °C sample's % extract from the calibration curve (absorbance ${f2(aAt(r,50))}). Whole number.`,
-  ans:r=>eAt(r,50),errs:r=>[[eAt(r,50,"straight"),"That is from a straight line. Use the selected curved calibration for this question."],[eAt(r,60),"That is the 60 °C sample."]],
-  help:"Across from the 50 °C mark to the curve, then down.",why:r=>`About ${f0(eAt(r,50))}% extract.`},
+  q:r=>`Read the 50 °C sample's % extract using your selected calibration fit (absorbance ${f2(aAt(r,50))}). Whole number.`,
+  ans:r=>eAt(r,50),errs:r=>[[eAt(r,60),"That is the 60 °C sample."]],
+  help:"Across from the 50 °C mark to the curve, then down.",why:r=>estimateFeedback("k2",r,50)},
   {id:"c5",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the calibration graph",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
   worked:"<p>The colour standards (0 to 100% extract) give the calibration graph. Find the sample's absorbance on the y-axis, go across to the curve, then down to % extract.</p>",
-  q:r=>`The 60 °C sample's absorbance was ${f2(aAt(r,60))}. Read its % extract from the calibration curve of best fit. Give a whole number.`,
-  ans:r=>eAt(r,60),errs:r=>[[eAt(r,60,"straight"),"That is from a straight line. Use the selected curved calibration for this question."],[eAt(r,50),"That is the 50 °C sample."],[aAt(r,60)*100,"That is the absorbance × 100. Read across to the curve, then down."]],
-  help:"Across from the 60 °C mark on the right-hand side to the curve, then down.",why:r=>`The 60 °C sample was about ${f0(eAt(r,60))}% extract.`}
+  q:r=>`The 60 °C sample's absorbance was ${f2(aAt(r,60))}. Read its % extract using your selected calibration fit. Give a whole number.`,
+  ans:r=>eAt(r,60),errs:r=>[[eAt(r,50),"That is the 50 °C sample."],[aAt(r,60)*100,"That is the absorbance × 100. Read across to the curve, then down."]],
+  help:"Across from the 60 °C mark on the right-hand side to the curve, then down.",why:r=>estimateFeedback("c5",r,60)}
  ]},
  {id:"published",name:"Compare published and simulated results",area:"Measurement",intro:"Compare the handbook’s ethanol example with model output.",start:N({iv:"eth"}),model:"lab",tasks:[
   {id:"x2",type:"mcq",panel:{pair:"eth"},title:"Published or simulated?",skill:"Distinguish published data from simulated data",
