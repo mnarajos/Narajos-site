@@ -11,6 +11,19 @@ await checkTopic({
     ['#practical-12',/fieldwork|sampling|investigation/i], ['#practical-12-simulation',/fieldwork|sampling|investigation/i]
   ]
 }, async (p, course, width) => {
+  await p.goto(course + '#topic-a7');
+  const sections = p.locator('section.stage');
+  for (const [heading, count] of [
+    ['3.7.1 Inheritance',8], ['3.7.2 Populations',1],
+    ['3.7.3 Evolution may lead to speciation',2], ['3.7.4 Populations in ecosystems',6]
+  ]) {
+    const section = sections.filter({has:p.getByRole('heading',{name:heading,exact:true})});
+    assert.equal(await section.locator('.concept').count(),count,heading);
+  }
+  const inheritance = sections.filter({has:p.getByRole('heading',{name:'3.7.1 Inheritance',exact:true})});
+  await inheritance.locator('a[href="#lesson-a7-pedigree"]').waitFor();
+  const ecology = sections.filter({has:p.getByRole('heading',{name:'3.7.4 Populations in ecosystems',exact:true})});
+  await ecology.locator('a[href="#practical-12"]').first().waitFor();
   const numerical = p.locator('#numin');
   const quietLearn = p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true});
   const goBack = () => p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
@@ -43,12 +56,16 @@ await checkTopic({
     });
     await checkQuestionReturns(p,{answer:()=>numerical.fill('37'),readAnswer:()=>numerical.inputValue(),detours});
   }
-  const uncertain = p.locator('#qf legend').filter({hasText:/Two pink plants/});
-  await findQuestion(p,course + '#lesson-a7-codom',uncertain);
+  const bloodGroups = p.locator('#qf legend').filter({hasText:/Two people with blood group AB/});
+  await findQuestion(p,course + '#lesson-a7-codom',bloodGroups);
   await p.locator('#qhelp summary').press('Enter');
   await p.locator('#idk').press('Enter');
   await p.locator('#fb').waitFor({state:'visible'});
-  assert.equal(await p.locator('#qf a[href^="#catchup-"]').count(),0);
+  assert.match(await p.locator('#fb').innerText(), /1 A : 2 AB : 1 B/);
+  await p.locator('#qf a[href="#catchup-a7-codom"]').first().press('Enter');
+  await p.getByRole('heading', {name:'Codominance and multiple alleles',exact:true,level:1}).waitFor();
+  await goBack();
+  await bloodGroups.waitFor();
   assert.equal(await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a7-codom');
 
 });

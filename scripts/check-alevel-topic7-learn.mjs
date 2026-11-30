@@ -31,6 +31,11 @@ try {
       const host = page.locator('.al-catchup-journey');
       await host.getByRole('heading',{name:'Key idea'}).waitFor();
       assert(await host.getByRole('img').count(), `${route}: teaching figure`);
+      if (route === 'varsel') {
+        const figure = host.locator('figure').filter({hasText:'From parental genotypes to offspring'}).first();
+        assert(await figure.isVisible(), 'the maintained sperm-and-egg illustration is visible in Learn');
+        assert.match(await figure.innerText(), /one sperm fuses with one egg/i);
+      }
       await host.getByRole('button',{name:'See worked example'}).click();
       while (await host.getByRole('button',{name:'Next step'}).count())
         await host.getByRole('button',{name:'Next step'}).click();

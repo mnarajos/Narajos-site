@@ -91,7 +91,7 @@ export function mountElectrolysisRevise(host, model, lesson) {
   const storage = el("p", "", "school-storage-note");
   storage.setAttribute("role", "status");
   const revisionLink = el("a", "C4 revision questions", "school-b4-revision-link");
-  revisionLink.href = "/gcse/#topic-" + code.toLowerCase();
+  revisionLink.href = window.GcseTierJourney.courseHref("#topic-" + code.toLowerCase());
   const current = el("div", "", "school-stages");
   const taskChooser = el("details", "", "school-b4-task-chooser");
   taskChooser.append(el("summary", "Choose a task"));
@@ -295,7 +295,7 @@ export function mountElectrolysisRevise(host, model, lesson) {
     tryAgain.hidden = !state.correct;
     const next = action(active === questions.length ? "Return to C4 revision" : "Continue", () => {
       if (active < questions.length) openTask(active + 1);
-      else location.href = "/gcse/#topic-" + code.toLowerCase();
+      else location.href = window.GcseTierJourney.courseHref("#topic-" + code.toLowerCase());
     }, "school-primary");
     next.hidden = !(state.correct || state.helpViewed);
     nextActions.append(tryAgain, next);

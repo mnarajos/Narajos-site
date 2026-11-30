@@ -515,6 +515,13 @@
         } else if (["osmosis", "hardy", "dihybrid", "pressures", "a7pedigree", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
           const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : 0);
           if (example) panel.append(example);
+          if (family.id === "a7selection" && window.ALevelVariationPool) {
+            const inheritance = node("div", null, "al-guided-visual");
+            inheritance.innerHTML = window.ALevelVariationPool.render("a7", "varsel", 0);
+            const fertilisation = Array.from(inheritance.querySelectorAll("figure"))
+              .find(figure => figure.querySelector("strong")?.textContent === "From parental genotypes to offspring");
+            if (fertilisation) panel.append(fertilisation);
+          }
           if (family.id === "osmosis") {
             const membrane = workedStepVisual(family, 1);
             if (membrane) panel.append(membrane);

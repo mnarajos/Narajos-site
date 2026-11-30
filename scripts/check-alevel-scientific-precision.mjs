@@ -65,6 +65,28 @@ export function checkALevelScientificPrecision() {
   assert.match(repeatability.q, /same method and equipment/i);
   assert.equal(repeatability.opts[repeatability.a], "Repeatable");
   assert.match(repeatability.opts2[repeatability.a2], /same person/i);
+  const abo = topicQuestion("Two people with blood group AB");
+  assert.equal(abo.opts[abo.a], "1 A : 2 AB : 1 B");
+  assert.match(abo.why, /both heterozygous combinations produce A and B antigens/i);
+  const snapdragon = topicQuestion("In snapdragons");
+  assert.equal(snapdragon.opts[snapdragon.a], "1 red : 2 pink : 1 white");
+  assert.match(snapdragon.why, /incomplete dominance/i);
+  const mouse = topicQuestion("201 were yellow and 99 were grey");
+  assert.match(mouse.opts2[mouse.a2], /2 : 1.*lethal YY genotype predicts/);
+  assert.match(mouse.why, /counts at birth alone cannot establish/i);
+  // The ecological interpretation depends on the conditions in the stem.
+  const competition = topicQuestion("same limiting food");
+  assert.match(competition.opts[competition.a], /exclude the other from this habitat/);
+  assert.match(competition.why, /overlap.*coexistence/i);
+  const predator = topicQuestion("Which graph fits the predator counts?");
+  assert.match(predator.q, /repeated prey peaks/i);
+  assert.equal(predator.graphs[predator.a], "osc");
+  const beetles = topicQuestion("edge of an open quadrat");
+  assert.match(beetles.opts[beetles.a], /missed or counted twice/);
+  assert.match(beetles.why, /slow-moving animals/i);
+  const margins = topicQuestion("Farmers were paid to leave field margins uncut");
+  assert.equal(margins.opts[margins.a], "Answer B");
+  assert.match(margins.cards[1], /one percentage point.*variation among fields/i);
   const boiledEnzyme = topicQuestion("Why include the mixture with boiled enzyme");
   assert.match(boiledEnzyme.q, /otherwise identical/i);
   assert.match(boiledEnzyme.q, /boiled and cooled/i);
@@ -75,5 +97,13 @@ export function checkALevelScientificPrecision() {
   assert.match(heterozygotes.q, /homozygous recessive/i);
   assert.equal(heterozygotes.opts[heterozygotes.a], "0.48");
 
+  const rabbits = topicQuestion("Line 7 gives a resistant phenotype frequency");
+  assert.match(rabbits.q, /model a two-allele population at Hardy–Weinberg equilibrium/);
+  assert.equal(rabbits.a, Number(Math.sqrt(0.30).toFixed(2)));
+  assert.match(rabbits.why, /Selection.*phenotype count alone cannot establish equilibrium/);
+  const otherRabbits = topicQuestion("16 resistant rabbits in every 100");
+  assert.equal(otherRabbits.alt, rabbits.alt);
+  assert.match(otherRabbits.q, /Hardy–Weinberg equilibrium/);
+  assert.equal(otherRabbits.a, Math.sqrt(0.16));
   console.log("A-level scientific precision: measurement, inference and gradient safeguards verified.");
 }
