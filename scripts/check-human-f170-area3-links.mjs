@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { returnToHumanQuestion } from "./human-learning-route-checks.mjs";
 
 const {server,base}=await servePublic();
 const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
@@ -20,7 +21,9 @@ async function openPair(page,item){
   await page.goto(`${root}#${item.origin}`); await page.locator('.k-catchup-concept').waitFor();
   const routes=page.getByRole('navigation',{name:'Learning routes'});
   assert.equal(await routes.getByText('Learn',{exact:true}).getAttribute('aria-current'),'page');
-  const revise=routes.getByRole('link',{name:/Revise/i});assert.match(await revise.innerText(),item.label);
+  const revise=routes.getByRole('link',{name:/Revise/i});
+  assert.equal(await revise.innerText(),'Revise');
+  assert.match(await revise.getAttribute('aria-label'),item.label);
   await revise.focus();await page.keyboard.press('Enter');await page.locator('.k-question-view').waitFor();
   const state=await saved(page,item.scope);assert.equal(state.scope,item.scope);assert.equal(state.returnTo,item.origin);
   assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByText('Revise',{exact:true}).getAttribute('aria-current'),'page');
@@ -51,9 +54,8 @@ try{
           await figure.locator('img[src="/assets/micrographs/hb-testis.webp"]').waitFor({state:'visible'});
           assert.equal(await figure.locator('img[src="/assets/micrographs/hb-endometrium.webp"]').count(),0);
         }
-        const nav=page.getByRole('navigation',{name:'Learning routes'}),grouped=nav.getByRole('link',{name:/Revise/i}),dedicated=page.locator('[data-hb-resume]');
-        await dedicated.waitFor({state:'visible'});assert.equal(await grouped.getAttribute('href'),await dedicated.getAttribute('href'));
-        await (returnPath==='grouped'?grouped:dedicated).press('Enter');await page.locator('.k-feedback.incorrect').waitFor();
+        await returnToHumanQuestion(page,returnPath);
+        await page.locator('.k-feedback.incorrect').waitFor();
         const after=await saved(page,item.scope);assert.equal(after.index,state.index);assert.equal(after.phase,'feedback');assert.equal(after.returnTo,item.origin);assert.deepEqual(after.answers[id],before.answers[id]);
         assert.equal(await page.locator('.k-question-paper h1').innerText(),prompt);assert.equal(await page.locator('.k-feedback').innerText(),feedback);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'phone width has no horizontal overflow');

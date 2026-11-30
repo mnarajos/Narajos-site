@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { returnToHumanQuestion } from "./human-learning-route-checks.mjs";
 
 const {server,base}=await servePublic();
 const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
@@ -15,7 +16,8 @@ async function openPair(page,section,scope,origin,label){
   const routes=page.getByRole('navigation',{name:'Learning routes'});
   assert.equal(await routes.getByText('Learn',{exact:true}).getAttribute('aria-current'),'page');
   const revise=routes.getByRole('link',{name:/Revise/i});
-  assert.match(await revise.innerText(),label,`${section} identifies its objective`);
+  assert.equal(await revise.innerText(),'Revise');
+  assert.match(await revise.getAttribute('aria-label'),label,`${section} identifies its objective accessibly`);
   await revise.focus(); await page.keyboard.press('Enter');
   await page.locator('.k-question-view').waitFor();
   const state=await saved(page,scope);
@@ -30,11 +32,7 @@ async function showTeachingAndReturn(page,origin,target,teaching,returnPath){
   await page.locator('.k-catchup-concept').waitFor();
   assert.equal(new URL(page.url()).hash,`#${target}`,'Reteach opens the question-specific explanation');
   await page.getByText(teaching).first().waitFor({state:'visible'});
-  const grouped=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:/Revise/i});
-  const dedicated=page.locator('[data-hb-resume]');
-  await dedicated.waitFor({state:'visible'});
-  assert.equal(await grouped.getAttribute('href'),await dedicated.getAttribute('href'),'both links return to the same session');
-  await (returnPath==='grouped'?grouped:dedicated).press('Enter');
+  await returnToHumanQuestion(page,returnPath);
   await page.locator('.k-question-view').waitFor();
   const learn=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true});
   assert.equal(await learn.getAttribute('href'),`#${origin}`,'return retains the original Learn step');
