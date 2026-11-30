@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 
 const {server,base}=await servePublic();
-const browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+const systemChromium = !existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium');
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (systemChromium ? '/usr/bin/chromium' : undefined);
+const browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox']});
 const url=base+'/alevel/inheritance-carrier/';
 // Independent expected cases, with reversed alleles and scaled ratios where relevant.
 const cases={
