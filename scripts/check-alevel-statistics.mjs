@@ -20,6 +20,19 @@ export function checkALevelStatistics() {
     r6: x => Number(x.toFixed(6)),
     numQ: (q, a, unit, why) => ({ t: "num", q, a, unit, why }),
   });
+  // The two middle classes of a dihybrid cross each account for 3/16.
+  // Check the phenotype actually named in the generated question.
+  const ratioSource = html.slice(html.indexOf("GEN.gratio0=function"), html.indexOf("/* Genetic ratios and probabilities"));
+  for (const [index, trait, count] of [
+    [0, "both dominant characteristics", 9],
+    [1, "the dominant A characteristic and the recessive B characteristic", 3],
+    [2, "both recessive characteristics", 1]
+  ]) {
+    runInNewContext(ratioSource, {GEN, ri: () => 10, pick: rows => rows[index], numQ: (q,a) => ({q,a})});
+    const question = GEN.gratio0(true);
+    assert(question.q.endsWith("show " + trait + "?"));
+    assert.equal(question.a, 160 * count / 16);
+  }
   const seen = new Set();
   for (let i = 0; i < 500; i++) {
     const test = GEN.pval(i % 2 === 0);

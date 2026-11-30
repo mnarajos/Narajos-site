@@ -5522,7 +5522,7 @@ GEN.mrr=function(h){
 GEN.gratio0=function(h){
  if(!h){var T=4*ri(5,60),w=pick([0,1]);return numQ("Two heterozygous plants are crossed (Tt × Tt). T, tall, is dominant to t, dwarf. "+T+" offspring are produced. How many would you expect to be "+(w?"dwarf":"tall")+"?",w?T/4:3*T/4,"plants","The expected ratio is 3 tall : 1 dwarf. "+(w?"Dwarf = ¼ × ":"Tall = ¾ × ")+T+" = "+(w?T/4:3*T/4)+".");}
  var T2=16*ri(2,20),k=pick([[9,"both dominant characteristics"],[3,"the dominant A characteristic and the recessive B characteristic"],[1,"both recessive characteristics"]]);
- return numQ("Two plants are crossed (AaBb × AaBb). The loci assort independently, each shows complete dominance for a separate trait, and offspring survive equally. "+T2+" offspring are produced. How many would you expect to show "+k[1]+"?",T2*k[0]/16,"plants","The expected ratio is 9 : 3 : 3 : 1, so this class is "+k[0]+"/16 of the total: "+k[0]+" ÷ 16 × "+T2+" = "+(T2*k[0]/16)+". This only holds if the genes are not linked.");
+ return numQ("Two plants are crossed (AaBb × AaBb). The loci assort independently, each shows complete dominance for a separate trait, and offspring survive equally. "+T2+" offspring are produced. How many would you expect to show "+k[1]+"?",T2*k[0]/16,"plants","The expected ratio is 9 : 3 : 3 : 1, so this class is "+k[0]+"/16 of the total: "+k[0]+" ÷ 16 × "+T2+" = "+(T2*k[0]/16)+". The expected proportions follow from the stated cross and independent assortment.");
 };
 /* Genetic ratios and probabilities (20 November, teacher): one condition is added at each level.
    Levels 1–2 expected numbers and simple probabilities; 3 probability including the sex; 4 two genes (and the sex);
@@ -6602,7 +6602,7 @@ function showTopic(t,focus){
  var AL=availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
  var parent=window.ALevelCourseNavigation.parent()||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
- var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+n+' concepts</p>';
+ var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
  if(S.tier==="FH"&&T.note)h+='<p class="note">'+esc(T.note)+'</p>';
  if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
