@@ -166,6 +166,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Test actual browser interactions and mobile layout
         run: node scripts/check-browser.mjs
+      - name: Test genetic crosses practice
+        run: node scripts/check-genetic-crosses.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4
