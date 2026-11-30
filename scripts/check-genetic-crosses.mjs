@@ -92,6 +92,42 @@ try {
   });assert.deepEqual(checks,[false,true,false,false,false,false,false,false]);
   await page.close();console.log(`${width}px: all 19 steps, answer cases, review, feedback, navigation and reflow passed`);
  }
+ // Direct Learn entrances preserve their source and practice work across steps and return.
+ const entries = {genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
+ for (const width of [1280,375]) {
+  const p=await browser.newPage({viewport:{width,height:900}});
+  for (const [concept,step] of Object.entries(entries)) {
+   await p.goto(base+'/alevel/#catchup-a7-'+concept);
+   const practice=p.getByRole('link',{name:'Independent Practice: genetic crosses',exact:true});
+   assert.equal(await practice.count(),1,concept+': Learn link');
+   await practice.click();
+   assert.equal(new URL(p.url()).searchParams.get('return'),concept);
+   assert.equal(new URL(p.url()).hash,'#'+step);
+   await p.locator('#step-title').waitFor();
+   const field=p.locator('#activity input[data-field], #draft').first();
+   await field.fill('my practice draft');
+   await p.locator('#task-menu').evaluate(el=>el.closest('details').open=true);
+   await p.locator('#task-menu a[href="#mono"]').click();
+   assert.equal(new URL(p.url()).searchParams.get('return'),concept,concept+': source survives step navigation');
+   const back=p.getByRole('link',{name:/Return to .* Learn/});
+   await back.click();
+   assert.equal(new URL(p.url()).hash,'#catchup-a7-'+concept);
+   await p.getByRole('link',{name:'Independent Practice: genetic crosses',exact:true}).click();
+   assert.equal(await p.locator('#activity input[data-field], #draft').first().inputValue(),'my practice draft',concept+': practice draft restored');
+  }
+  await p.goto(url+'?return=https%3A%2F%2Fexample.com%2F#mono');
+  assert.equal(await p.locator('#learn-return').isVisible(),false,'unrecognised origins do not create links');
+  await p.goto(url+'#mono');assert.equal(await p.locator('#learn-return').isVisible(),false,'standalone entry keeps Topic 7 navigation');
+  await p.close();
+ }
+ const noStorage=await browser.newPage();
+ await noStorage.addInitScript(()=>{Storage.prototype.setItem=function(){throw new Error('blocked');};});
+ await noStorage.goto(url+'?return=genterms#mono');await noStorage.locator('#field-key').fill('P');
+ noStorage.once('dialog',dialog=>dialog.dismiss());
+ await noStorage.getByRole('link',{name:/Return to .* Learn/}).click();
+ assert.equal(new URL(noStorage.url()).pathname,'/alevel/inheritance-carrier/','cancel preserves work when storage is unavailable');
+ assert.equal(await noStorage.locator('#field-key').inputValue(),'P');await noStorage.close();
+ console.log('Learn-to-practice round trips, retained drafts, safe origin validation and blocked storage passed');
  const context=await browser.newContext();const page=await context.newPage();await page.clock.install();await page.goto(url+'#probability');
  await page.evaluate(()=>localStorage.clear());await page.reload();
  await page.locator('#hint summary').focus();await page.keyboard.press('Enter');

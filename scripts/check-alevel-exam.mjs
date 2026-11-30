@@ -69,14 +69,21 @@ export async function checkALevelExam(browser, base) {
     await page
       .getByRole("heading", { name: "Exam Skills", exact: true })
       .waitFor();
-    const families = await page.evaluate(() =>
-      Object.values(window.ALevelTeachingFamilies),
-    );
+    const families = await page.evaluate(() => {
+      // Learn-only families share the teaching engine but are not Exam Skills.
+      const ids = new Set(window.ALevelExamSkills.searchActivities().flatMap(activity =>
+        activity.actions.map(([, href]) => href.slice("#exam-".length))));
+      return Object.values(window.ALevelTeachingFamilies).filter(family => ids.has(family.id));
+    });
     assert.equal(families.length, 15);
+    const topic7ExamLinks = await page.evaluate(() => window.ALevelExamSkills.links("a7"));
+    assert.match(topic7ExamLinks, /#exam-dihybrid/);
+    assert.match(topic7ExamLinks, /#exam-hardy/);
+    assert.doesNotMatch(topic7ExamLinks, /#exam-a7/);
     const practiceFamilies = families.filter(family => family.id !== "interpret");
     const relatedFamilies = ["practical", "precision", "evidence", "extended"];
     assert.equal(practiceFamilies.filter(family => !relatedFamilies.includes(family.id))
-      .reduce((total, family) => total + family.tasks.length, 0), 52);
+      .reduce((total, family) => total + family.tasks.length, 0), 53);
     assert.equal(practiceFamilies.filter(family => relatedFamilies.includes(family.id))
       .reduce((total, family) => total + family.tasks.length, 0), 14);
     const bank = await page.evaluate(() =>

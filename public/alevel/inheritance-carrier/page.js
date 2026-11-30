@@ -13,6 +13,25 @@ catch(e) { storageOK=false; }
 function storageMessage(){ storageStatus.textContent=storageOK?'Responses and work history save on this device only. No account is needed.':'Device storage is unavailable. Your work stays on this page while it remains open, but will not be restored after leaving or reloading.'; }
 function save(){ try { localStorage.setItem(key,JSON.stringify(data)); storageOK=true; } catch(e){storageOK=false;} storageMessage(); }
 storageMessage();
+// Only known course routes are accepted; arbitrary URLs cannot become return links.
+const learnOrigins = {
+ genterms:'Genetic terms and monohybrid crosses', codom:'Codominance and multiple alleles',
+ sexlink:'Sex linkage', dihybrid:'Dihybrid crosses', linkage:'Autosomal linkage',
+ epistasis:'Epistasis', pedigree:'Family trees', chisq:'The chi-squared test'
+};
+const origin = new URLSearchParams(location.search).get('return');
+if (Object.hasOwn(learnOrigins, origin)) {
+ const container = document.getElementById('learn-return');
+ const link = document.createElement('a');
+ link.href = '/alevel/#catchup-a7-' + origin;
+ link.textContent = '← Return to ' + learnOrigins[origin] + ' Learn';
+ link.addEventListener('click', event => {
+  const hasWork = Object.values(data.tasks).some(task => Object.values(task.values || {}).some(value => String(value).trim()));
+  if (!storageOK && hasWork && !window.confirm('Device storage is unavailable. Your practice work will be lost if you leave. Leave practice?')) event.preventDefault();
+ });
+ container.append(link);
+ container.hidden = false;
+}
 function state(task){ return data.tasks[task.id] ||= {values:{},attempts:0,hinted:false,helped:false,reviewed:false,feedback:{}}; }
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 // Superscript symbols and caret notation are equivalent to the plain entry examples.

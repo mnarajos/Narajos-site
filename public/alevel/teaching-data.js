@@ -239,17 +239,17 @@ window.ALevelTeachingFamilies = {
       {
         kind: "choice",
         ...withStimulus(
-          "Two heterozygous parents have linked loci.",
-          "Can you immediately apply 9:3:3:1?",
+          "A test cross AB/ab × ab/ab produces 82 AB/ab, 78 ab/ab, 21 Ab/ab and 19 aB/ab offspring. The alleles shown together are on the same chromosome.",
+          "Which interpretation best explains the results?",
         ),
         options: [
-          "No, independent assortment cannot be assumed",
-          "Yes, it applies to every two-gene cross",
-          "Yes, linkage only changes sex ratios",
+          "The loci may be linked: parental combinations are more frequent than recombinants",
+          "The loci must be unlinked because all four combinations occur",
+          "The loci are linked because recombination never occurs",
         ],
         answer: 0,
-        why: "Linkage affects gamete frequencies. The expected phenotype ratio also depends on dominance and gene interaction.",
-        hints: ["Can linked loci always assort independently?", "Linkage affects gamete frequencies. The expected phenotype ratio also depends on dominance and gene interaction."],
+        why: "The recessive parent supplies ab, so offspring reveal the other parent's gametes. AB and ab are parental combinations; Ab and aB can arise through crossing over. The unequal counts support linkage, but a statistical test would assess the evidence against independent assortment.",
+        hints: ["Which two allele combinations were together on chromosomes in the heterozygous parent?", "Compare the two parental counts with the two recombinant counts; crossing over can produce recombinants."],
       },
     ],
     visual: "punnett",
@@ -306,6 +306,16 @@ window.ALevelTeachingFamilies = {
         why: "q = 0.5, p = 0.5, 2pq = 0.5, and 0.5 × 500 = 250.",
         hints: ["Write q² for the recessive genotype and compare it with 2pq.", "q = 0.5, p = 0.5, 2pq = 0.5, and 0.5 × 500 = 250."],
         unit: "individuals",
+      },
+      {
+        kind: "writing",
+        hints: ["Which Hardy–Weinberg assumption is affected by a difference in reproductive success?"],
+        prompt: "A different population has a recessive phenotype frequency of 0.04. A student uses 2pq = 0.32 to predict carriers. Explain why this estimate may be unreliable if individuals with the recessive phenotype leave fewer offspring.",
+        points: [
+          "The calculation assumes Hardy–Weinberg equilibrium and complete dominance at a two-allele locus.",
+          "Differential reproductive success is selection, so the no-selection assumption is violated.",
+          "Genotype and allele frequencies may change over generations; the observed recessive frequency alone does not guarantee the predicted heterozygote frequency.",
+        ],
       },
     ],
     catchup: "a7-hardy",
@@ -1287,5 +1297,191 @@ window.ALevelTeachingFamilies.extended = {
   specification: "AO2 and AO3, 3.3.2, 3.3.4, 3.5.1–3.5.2 and Paper 3 extended responses",
   schemaVersion: 1,
 };
+
+// Topic 7 Learn journeys use the existing teaching and self-review controls.
+Object.assign(window.ALevelTeachingFamilies, {
+  a7pedigree: {
+    id: "a7pedigree", title: "Inheritance probabilities", topics: ["a7"], papers: ["p2", "p3"],
+    principle: "Write the parental genotypes and gametes, then distinguish a joint probability from one conditional on the child's sex.",
+    model: [
+      "For an X-linked recessive condition, let Xᴴ be the unaffected allele and Xʰ the recessive allele. A carrier mother is XᴴXʰ; an unaffected father is XᴴY.",
+      "The mother produces Xᴴ and Xʰ gametes; the father produces Xᴴ and Y gametes. With equal gamete probabilities, the four combinations are XᴴXᴴ, XᴴXʰ, XᴴY and XʰY.",
+      "One of the four is an affected son: P(affected son) = 1/4. If the child is already known to be a son, consider only XᴴY and XʰY: P(affected | son) = 1/2.",
+      "For separate births under this model, multiply the probabilities of the specified outcomes. A previous child's genotype does not change the gametes produced for the next birth."
+    ],
+    tasks: [
+      {kind:"number", guided:true, prompt:"A carrier mother XᴴXʰ and unaffected father XᴴY have a daughter. What is the probability that this daughter is a carrier? Give a decimal.", answer:0.5, unit:"probability", hints:["A daughter receives her father's Xᴴ. Which X can she receive from her mother?"], why:"Among daughters, half receive Xʰ from the mother and are XᴴXʰ."},
+      {kind:"number", prompt:"The same parents have another child, whose sex is not yet known. What is the probability that this child is a carrier daughter? Give a decimal.", answer:0.25, unit:"probability", hints:["A carrier daughter must receive both Xᴴ from her father and Xʰ from her mother."], why:"P(daughter) × P(Xʰ from mother) = ½ × ½ = ¼."},
+      {kind:"number", prompt:"Two heterozygous parents (Aa × Aa) have a child with an autosomal recessive condition. Assuming independent births, what is the probability their next two children both have the condition? Give a decimal.", answer:0.0625, unit:"probability", hints:["Find the probability of aa for one child, then consider both births."], why:"Each child has probability ¼ of aa, so the probability for both is ¼ × ¼ = 1/16 = 0.0625. The earlier child's outcome does not alter this."}
+    ], catchup:"a7-pedigree", specification:"3.7.1", schemaVersion:1
+  },
+  a7selection: {
+    id:"a7selection", title:"Selection and allele frequencies", topics:["a7"], papers:["p2", "p3"],
+    principle:"Selection acts on heritable differences in reproductive success; allele frequencies can change across generations.",
+    model:[
+      "Before an antibiotic is used, a bacterial population contains a resistant variant as well as susceptible bacteria. A mutation can have produced the resistance allele before exposure.",
+      "The antibiotic is a selection pressure. Resistant bacteria are more likely to survive and reproduce in its presence, passing the resistance allele to their offspring.",
+      "Over generations the resistance allele may form a larger proportion of the population's alleles. The antibiotic does not cause a directed mutation because the bacteria need resistance.",
+      "This is a prediction about populations, not a guarantee for every individual: survival and reproduction also depend on conditions and chance."
+    ],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"After an insecticide is used, resistant insects leave more offspring than susceptible insects. What is the most direct prediction over generations?", options:["The resistance allele may increase in frequency", "Each susceptible insect acquires the resistance allele", "All mutations cease in the population"], answer:0, hints:["Which insects contribute more alleles to the next generation?"], why:"Resistant insects pass the allele to more offspring, so its frequency may increase."},
+      {kind:"writing", hints:["Connect heritable beak differences to feeding and reproductive success."], prompt:"A drought makes hard seeds more common. Birds with deeper beaks leave more offspring, and beak depth is heritable. Explain how the distribution of beak depth could change over generations.", points:["There is heritable variation in beak depth before selection.","Deeper-beaked birds can use the available hard seeds and leave more offspring.","They pass on alleles associated with deeper beaks; these alleles can increase in frequency.","The population distribution may shift towards deeper beaks: directional selection."]},
+      {kind:"choice", prompt:"A population's mean beak depth increases after a drought. Which additional evidence most helps establish that natural selection contributed?", options:["Before the drought, beak depth was heritable and deeper-beaked birds subsequently left more offspring", "Every bird increased its beak depth during the drought", "The drought occurred before the population was measured"], answer:0, hints:["What two ingredients link a phenotype to an evolutionary change?"], why:"Heritable variation and differences in reproductive success provide evidence for selection; a change in the mean alone does not establish its cause."}
+    ], catchup:"a7-varsel", specification:"3.7.3", schemaVersion:1
+  },
+  a7fieldwork: {
+    id:"a7fieldwork", title:"Estimate from quadrat samples", topics:["a7"], papers:["p2", "p3"],
+    principle:"Use a representative sample to estimate density, then scale to the habitat area; explain the uncertainty.",
+    model:[
+      "A field has an area of 100 m². In randomly located 0.25 m² quadrats, the mean count is 5 plants per quadrat.",
+      "First convert to density: 5 ÷ 0.25 = 20 plants per m². The quadrat area matters; five per quadrat is not five per m².",
+      "Scale to the field: 20 × 100 = 2000 plants. Equivalently, multiply the mean by 100 ÷ 0.25 quadrat areas.",
+      "The result is an estimate. Random coordinates reduce selection bias, but a small or unrepresentative sample can still miss clustered plants. More independent samples can improve precision."
+    ],
+    tasks:[
+      {kind:"number", guided:true, prompt:"A 0.5 m² quadrat contains a mean of 3 plants. Calculate the estimated density in plants per m².", answer:6, unit:"plants per m²", hints:["Divide the mean count by the area of one quadrat."], why:"3 ÷ 0.5 = 6 plants per m²."},
+      {kind:"number", prompt:"In a 400 m² field, randomly placed 0.5 m² quadrats contain a mean of 3 plants. Estimate the population size.", answer:2400, unit:"plants", hints:["Calculate plants per m², then scale to 400 m²."], why:"3 ÷ 0.5 = 6 plants per m²; 6 × 400 = 2400 plants."},
+      {kind:"writing", hints:["Consider how coordinates are chosen and how patches affect a finite sample."], prompt:"The plants occur in patches. Suggest how to select quadrat positions and explain one limitation of the population estimate.", points:["Use random coordinates generated along two axes covering the whole field and place a quadrat at each position.","Random selection reduces the investigator's selection bias.","A finite sample can contain too many or too few patches by chance, so the estimate is uncertain; more independent quadrats can reduce sampling error."]}
+    ], catchup:"a7-fieldwork", specification:"3.7.4", schemaVersion:1
+  },
+  a7recapture: {
+    id:"a7recapture", title:"Mark–release–recapture", topics:["a7"], papers:["p2", "p3"],
+    principle:"Use the marked fraction in the second sample to estimate the marked fraction in the whole population.",
+    model:[
+      "Suppose 40 animals are marked and released. After mixing, 50 are caught, including 10 marked animals.",
+      "The marked fraction in the second sample is 10/50 = 0.2. If it represents the population, 40/N ≈ 0.2, where N is the population size.",
+      "Rearrange: N ≈ 40 ÷ 0.2 = 200, or (40 × 50) ÷ 10 = 200 animals.",
+      "This estimate needs mixing and equal catchability, retained marks, and little population change between samples. If marks are lost, fewer animals are recorded as marked and the estimate is inflated."
+    ],
+    tasks:[
+      {kind:"number", guided:true, prompt:"A second sample contains 12 marked animals among 60 caught. What fraction of the sample is marked? Give a decimal.", answer:0.2, unit:"fraction", hints:["Divide the number marked by the total caught in the second sample."], why:"12 ÷ 60 = 0.2."},
+      {kind:"number", prompt:"Researchers mark and release 80 animals. Later they catch 60, of which 12 are marked. Estimate the population size.", answer:400, unit:"animals", hints:["Use the marked fraction in the second sample to estimate the population fraction."], why:"N ≈ 80 × 60 ÷ 12 = 400 animals, assuming the sample's marked fraction represents the population."},
+      {kind:"choice", prompt:"Some marks fall off before the second sample, but the animals are otherwise equally likely to be caught. What effect does this have on the estimate?", options:["It tends to be too high because fewer recaptured animals are recognised as marked", "It tends to be too low because the first sample becomes smaller", "It is unchanged because the second sample size is unchanged"], answer:0, hints:["What happens to the divisor when some marked animals are recorded as unmarked?"], why:"The number recognised as marked is too low, so dividing by it inflates the estimated population."}
+    ], catchup:"a7-mrrc", specification:"3.7.4", schemaVersion:1
+  }
+});
+
+Object.assign(window.ALevelTeachingFamilies, {
+  a7codom: {
+    id:"a7codom", title:"Codominance and multiple alleles", topics:["a7"], papers:["p2","p3"],
+    principle:"Use the given genotype-to-phenotype relationship before combining gametes; codominance and multiple alleles describe different features.",
+    model:[
+      "For ABO blood groups, Iᴬ and Iᴮ are codominant, while Iᴼ is recessive to each. A diploid person has two alleles even though three exist in the population.",
+      "Cross IᴬIᴼ with IᴮIᴼ. The first parent produces Iᴬ or Iᴼ gametes; the second produces Iᴮ or Iᴼ.",
+      "Combine one gamete from each: IᴬIᴮ is AB, IᴬIᴼ is A, IᴮIᴼ is B and IᴼIᴼ is O. Assuming equally likely gametes, each is expected with probability ¼."
+    ],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"A parent is IᴬIᴼ. Which gametes can this parent produce?", options:["Iᴬ or Iᴼ", "IᴬIᴼ only", "Iᴬ or Iᴮ"], answer:0, hints:["Each gamete receives one allele at this locus."], why:"Each gamete receives either Iᴬ or Iᴼ."},
+      {kind:"number", prompt:"A parent with blood group AB (IᴬIᴮ) has a child with a parent of group O (IᴼIᴼ). What is the probability of a group B child? Give a decimal.", answer:0.5, unit:"probability", hints:["The group O parent always supplies Iᴼ. What can the AB parent supply?"], why:"Half the offspring are IᴮIᴼ (group B) and half are IᴬIᴼ (group A)."},
+      {kind:"writing", hints:["Write the parental genotypes and possible gametes first."], prompt:"In cattle, CᴿCᴿ is red, CᵂCᵂ is white and CᴿCᵂ is roan. Explain the expected phenotypes from roan × white cattle.", points:["The parents are CᴿCᵂ and CᵂCᵂ.","The roan parent produces Cᴿ and Cᵂ gametes; the white parent produces Cᵂ gametes.","The expected offspring are half CᴿCᵂ roan and half CᵂCᵂ white."]}
+    ], catchup:"a7-codom", specification:"3.7.1", schemaVersion:1
+  },
+  a7linkage: {
+    id:"a7linkage", title:"Linkage and recombination", topics:["a7"], papers:["p2","p3"],
+    principle:"Linked loci lie on the same chromosome; identify parental allele combinations before looking for recombinants.",
+    model:[
+      "A heterozygote has AB on one homologue and ab on the other, written AB/ab. AB and ab are the parental allele combinations.",
+      "Crossing over between these loci can produce Ab and aB recombinant gametes. For closely linked loci these are usually less frequent than the parental gametes.",
+      "In a test cross with ab/ab, the second parent always supplies ab. The offspring's combinations therefore reveal the gametes from the heterozygote; compare counts, not just the presence of four classes."
+    ],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"For a parent AB/ab, which gametes have recombinant allele combinations?", options:["Ab and aB", "AB and ab", "AB and Ab"], answer:0, hints:["Compare each pair of alleles with the two original homologues."], why:"Ab and aB combine alleles that were on different homologues in this parent."},
+      {kind:"number", prompt:"An AB/ab × ab/ab test cross gives 45 AB/ab, 43 ab/ab, 7 Ab/ab and 5 aB/ab offspring. Calculate the percentage of recombinant offspring.", answer:12, unit:"%", hints:["Add the recombinant classes and divide by the total."], why:"There are 7 + 5 = 12 recombinants out of 100 offspring, so 12%."},
+      {kind:"writing", hints:["Compare the parental and recombinant classes and consider crossing over."], prompt:"Explain why observing all four offspring classes in that test cross does not rule out linkage.", points:["Crossing over between linked loci can produce recombinant gametes.","The two parental classes are much more frequent than the two recombinant classes, consistent with linkage.","Counts are subject to chance; a statistical comparison can assess evidence against independent assortment."]}
+    ], catchup:"a7-linkage", specification:"3.7.1", schemaVersion:1
+  },
+  a7speciation: {
+    id:"a7speciation", title:"Speciation and genetic drift", topics:["a7"], papers:["p2","p3"],
+    principle:"Reduced gene flow allows populations to diverge; reproductive isolation may eventually arise, but separation alone does not guarantee speciation.",
+    model:[
+      "A river divides a population, reducing gene flow between the two sides. This is geographical isolation, an allopatric route.",
+      "Mutation, selection under different conditions and genetic drift can change allele frequencies differently in the separated populations. Drift is a chance change and has a larger effect in small populations.",
+      "If reproductive isolation evolves, the populations may no longer interbreed to produce fertile offspring even if they meet again. This supports their recognition as separate species under the biological species concept."
+    ],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"After a river separates a population, which process is directly reduced?", options:["Gene flow between the two populations", "Mutation within each population", "Reproduction within each population"], answer:0, hints:["Consider movement of alleles between the two sides."], why:"A barrier can prevent interbreeding between sides, reducing gene flow; mutation and reproduction can continue within each side."},
+      {kind:"choice", prompt:"A few birds colonise an island. A neutral allele rare on the mainland is common among the founders. Which process best explains this initial difference?", options:["Founder effect: the small sample carried a different allele frequency by chance", "Directional selection must have favoured the allele", "The island caused the birds to mutate because they needed the allele"], answer:0, hints:["The allele is neutral and the founders are a small sample."], why:"By chance, the founders can carry a different allele frequency from the source population; this is a form of genetic drift."},
+      {kind:"writing", hints:["Consider gene flow, divergence and the development of reproductive isolation."], prompt:"Two insect populations in the same woodland begin mating on different host plants. Explain how this could eventually lead to speciation.", points:["Mating on different hosts can reduce gene flow despite the shared geographical area.","Mutation, selection and/or drift can cause allele frequencies to diverge.","Reproductive isolation may develop so that they cannot interbreed to produce fertile offspring; this outcome is not inevitable."]}
+    ], catchup:"a7-speciation", specification:"3.7.3", schemaVersion:1
+  },
+  a7succession: {
+    id:"a7succession", title:"Succession", topics:["a7"], papers:["p2","p3"],
+    principle:"During succession, organisms change conditions, allowing a changing community to establish over time.",
+    model:[
+      "On newly exposed rock, pioneer species tolerate conditions such as little soil and low water availability.",
+      "Weathering and decomposed organic material contribute to soil formation. As soil develops, water and mineral ion availability can increase.",
+      "Other species can establish; competition may reduce earlier populations. The community changes over time, and later stages depend on local conditions and disturbance."
+    ],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"Which change could allow larger plants to establish on previously bare rock?", options:["Developing soil retains more water and mineral ions", "Pioneers remove all water from the rock", "Every pioneer evolves directly into a larger plant"], answer:0, hints:["What resources do roots need from the substrate?"], why:"Developing soil can retain water and mineral ions, making the habitat suitable for additional species."},
+      {kind:"writing", hints:["Consider which resources shrubs and grasses both use."], prompt:"After grazing stops on a grassland, shrubs become more common. Explain how changes in competition could reduce some grass species.", points:["Shrubs grow and can shade grasses.","Less light can reduce photosynthesis and growth in shade-intolerant grasses.","Shrubs and grasses may also compete for water or mineral ions; the community composition changes over time."]},
+      {kind:"choice", prompt:"A manager cuts and removes shrubs from a grassland each year. What is the most likely intended effect?", options:["Maintain the open habitat by limiting progression towards scrub", "Prevent all change in every population", "Turn succession into genetic drift"], answer:0, hints:["Consider which conditions the shrub removal maintains."], why:"Removing shrubs can maintain an open habitat and the species that depend on it, though populations still change."}
+    ], catchup:"a7-succession", specification:"3.7.4", schemaVersion:1
+  }
+});
+
+Object.assign(window.ALevelTeachingFamilies, {
+  a7mono: {
+    id:"a7mono", title:"Monohybrid crosses", topics:["a7"], papers:["p2","p3"],
+    principle:"Translate phenotype into possible genotypes, derive gametes and combine them before predicting offspring phenotypes.",
+    model:["Let T give tall plants and be completely dominant to t, which gives dwarf plants when homozygous. A tall plant can be TT or Tt; a dwarf plant is tt.","For Tt × Tt, each parent makes T and t gametes. Combining them gives TT, Tt, Tt and tt with equal probabilities.","Three of the four genotypes produce tall plants and one is dwarf: an expected phenotype ratio of 3:1. A small observed sample can differ by chance."],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"A dwarf plant (tt) is crossed with a tall plant. Some offspring are dwarf. What is the tall parent's genotype?", options:["Tt", "TT", "tt"], answer:0, hints:["A dwarf offspring needs t from each parent."], why:"The tall parent must pass on t, so it is Tt."},
+      {kind:"number", prompt:"For Tt × tt, what is the probability that the next offspring is dwarf? Give a decimal.", answer:0.5, unit:"probability", hints:["List the gametes from Tt and from tt."], why:"The offspring are expected to be half Tt and half tt; P(dwarf) = ½."},
+      {kind:"writing", hints:["What allele must each parent pass to an affected child?"], prompt:"Two unaffected parents have a child with an autosomal recessive condition. In a fully penetrant single-gene model without new mutations, explain the inheritance.", points:["Both parents are heterozygous carriers.","Each passes the recessive allele to the child.","The child is homozygous recessive and expresses the condition."]}
+    ], catchup:"a7-genterms", specification:"3.7.1", schemaVersion:1
+  },
+  a7epistasis: {
+    id:"a7epistasis", title:"Epistasis", topics:["a7"], papers:["p2","p3"],
+    principle:"When one gene affects the expression of another, work from the stated pathway to the phenotype of each genotype class.",
+    model:["Suppose pigment requires enzyme E. Genotype ee makes no pigment; E_ makes pigment. At a second locus, B_ makes black pigment and bb makes brown pigment when pigment is present.","In an unlinked EeBb × EeBb cross, the genotype classes have proportions 9 E_B_, 3 E_bb, 3 eeB_ and 1 eebb.","Both ee classes lack pigment regardless of B, so combine 3 + 1. The expected phenotype ratio is 9 black : 3 brown : 4 no pigment, under the stated assumptions."],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"In this model ee prevents pigment production. What is the phenotype of eeBb?", options:["No pigment", "Black", "Brown"], answer:0, hints:["Does the B locus have an effect if no pigment is made?"], why:"Without enzyme E, no pigment is made, so B does not affect the visible colour."},
+      {kind:"number", prompt:"With the same model, unlinked EeBb × EeBb produces 160 offspring. How many are expected to have no pigment?", answer:40, unit:"offspring", hints:["The no-pigment classes together occupy 4/16 of the expected offspring."], why:"4/16 × 160 = 40 expected offspring."},
+      {kind:"writing", hints:["Compare the phenotypes of the two ee genotype classes."], prompt:"Explain why the expected ratio is 9:3:4 rather than 9:3:3:1 in this example.", points:["ee prevents pigment production regardless of the genotype at B.","The eeB_ and eebb genotype classes therefore have the same no-pigment phenotype.","Their expected proportions 3/16 and 1/16 combine to 4/16."]}
+    ], catchup:"a7-epistasis", specification:"3.7.1", schemaVersion:1
+  },
+  a7chisq: {
+    id:"a7chisq", title:"Chi-squared and expected counts", topics:["a7"], papers:["p2","p3"],
+    principle:"Compare observed counts with a stated model using expected counts, then interpret the result in relation to the null hypothesis.",
+    model:["Suppose the null hypothesis predicts a 3:1 ratio in 40 offspring. Expected counts are 30 and 10, calculated from the total and predicted proportions.","For observed counts 28 and 12, χ² = (28 − 30)²/30 + (12 − 10)²/10 ≈ 0.53.","With two categories and no parameters estimated from these data, degrees of freedom = 1. At the 5% level the critical value is 3.84. Since 0.53 is lower, do not reject the null hypothesis; this does not prove it true."],
+    tasks:[
+      {kind:"number", guided:true, prompt:"A 3:1 model predicts counts in a sample of 120. How many are expected in the smaller class?", answer:30, unit:"offspring", hints:["The smaller class is one quarter of the total."], why:"¼ × 120 = 30."},
+      {kind:"choice", prompt:"A test gives χ² = 5.1 with 1 degree of freedom. The 5% critical value is 3.84. What is the appropriate conclusion?", options:["Reject the stated null hypothesis at the 5% level", "Accept the null hypothesis as proved", "Do not reject the null because 5.1 is greater than 3.84"], answer:0, hints:["Compare the statistic with the upper-tail critical value."], why:"5.1 exceeds 3.84, so the result is in the rejection region at the 5% level."},
+      {kind:"writing", hints:["Compare the statistic with the critical value, then consider what a non-significant result means."], prompt:"A test gives χ² = 1.2, below the 5% critical value. Explain what can and cannot be concluded about the proposed genetic ratio.", points:["Do not reject the null hypothesis at the 5% level.","The difference between observed and expected counts is not statistically significant at this threshold.","The result does not prove that the proposed ratio is correct."]}
+    ], catchup:"a7-chisq", specification:"3.7.1", schemaVersion:1
+  },
+  a7ecosystem: {
+    id:"a7ecosystem", title:"Populations and niches", topics:["a7"], papers:["p2","p3"],
+    principle:"A species' population depends on both the physical conditions and interactions that make up its niche.",
+    model:["A pond contains populations of several species. Together these populations form a community; the community and its non-living environment form an ecosystem.","A niche includes the resources a species uses, its environmental requirements and interactions. Two species in the pond may eat different prey or feed at different depths.","If a shared resource becomes scarce, competition can limit survival or reproduction. The population size the environment can sustain can change with resource availability."],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"Which describes the community in a pond?", options:["All populations of different species in the pond", "Only the water, light and temperature", "All individuals of one fish species"], answer:0, hints:["A community includes living populations of more than one species."], why:"The community comprises the populations of different species; adding the non-living environment describes the ecosystem."},
+      {kind:"writing", hints:["Compare where the species feed and the resources they use."], prompt:"Two bird species use the same woodland. One feeds on insects high in the canopy and the other feeds mostly on seeds on the ground. Explain how they may coexist.", points:["The species use different food and feeding locations, so their niches differ.","Reduced overlap can reduce interspecific competition for limiting resources.","Coexistence also depends on other conditions and interactions."]},
+      {kind:"choice", prompt:"A prolonged drought reduces the food available to a herbivore population. Which prediction is best supported?", options:["The carrying capacity may fall as resources become limiting", "The carrying capacity must remain constant", "Every individual immediately changes its genotype"], answer:0, hints:["Can the environment sustain as many herbivores with less food?"], why:"Reduced food can lower the population size that can be sustained; the outcome depends on the wider environment."}
+    ], catchup:"a7-ecosys", specification:"3.7.4", schemaVersion:1
+  },
+  a7interact: {
+    id:"a7interact", title:"Competition and predation", topics:["a7"], papers:["p2","p3"],
+    principle:"Link an interaction to resource availability, survival or reproduction, and then to population change.",
+    model:["In a simplified predator–prey system, an increase in prey provides more food for predators. Predator survival and reproduction may increase after a delay.","A larger predator population can increase predation, reducing prey numbers. With less food, predator numbers may then fall; prey may subsequently recover.","Real populations need not show regular cycles. Other food sources, disease, migration and changing abiotic conditions can also affect the patterns."],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"In this simplified model, why can predator numbers peak after prey numbers?", options:["Predator survival and reproduction respond to increased food with a delay", "The prey population cannot reproduce until predators arrive", "The two populations must have the same size"], answer:0, hints:["Consider the time needed for predators to survive and reproduce."], why:"Predators respond to increased food availability over time, so their peak can lag behind the prey peak."},
+      {kind:"writing", hints:["Consider the interaction suggested by the removal and what the experiment does not identify."], prompt:"In an experiment, removing plant species A allows plant species B to spread into the vacated area. Explain what the result suggests and give one limitation.", points:["Species A may have restricted B through interspecific competition for a limiting resource such as light or water.","The removal is consistent with competition but does not identify the limiting resource on its own.","Replicates and controls would help distinguish the effect of removal from other changes."]},
+      {kind:"choice", prompt:"A crop and weeds both absorb nitrate ions from the same soil. Why can the weeds reduce crop growth?", options:["Less nitrate is available for amino acid and protein synthesis", "Nitrate is a source of light for photosynthesis", "Weeds necessarily stop all respiration in crop cells"], answer:0, hints:["Which biological molecules require nitrogen?"], why:"Less nitrate can restrict amino acid and protein synthesis, limiting growth."}
+    ], catchup:"a7-interact", specification:"3.7.4", schemaVersion:1
+  },
+  a7conserve: {
+    id:"a7conserve", title:"Conservation and management", topics:["a7"], papers:["p2","p3"],
+    principle:"Evaluate a management action against its ecological effects, human costs and the quality of the evidence.",
+    model:["Some grassland species need short, open vegetation. Without grazing or cutting, shrubs may establish and increase shade.","Grazing or cutting can limit shrub growth and maintain habitat for these species. The timing and intensity matter: too much grazing may damage plants or soil.","A management decision should weigh measured effects on target species and other biodiversity against costs and land use, and monitor outcomes over time."],
+    tasks:[
+      {kind:"choice", guided:true, prompt:"Why might a reserve manager remove young shrubs from species-rich grassland?", options:["To maintain open conditions for grassland species", "To stop all ecological change", "To make every species use the same niche"], answer:0, hints:["Consider how shrubs affect light at ground level."], why:"Removing shrubs can maintain open, well-lit conditions required by some grassland species."},
+      {kind:"writing", hints:["Consider both effects on habitat and how a comparison could test them."], prompt:"A reserve can graze a meadow or leave it unmanaged. Suggest one benefit and one possible cost of grazing, and explain what evidence would improve the decision.", points:["Grazing can limit shrubs and maintain open habitat for target species.","Excessive grazing can reduce plant cover, damage soil or disadvantage other species; grazing also has management costs.","Compare replicated monitored areas and record target species and other biodiversity over time, alongside costs."]},
+      {kind:"choice", prompt:"After grazing begins, a rare plant increases at one site. Which conclusion is justified?", options:["The increase is consistent with a benefit, but comparison sites are needed to assess causation", "Grazing has been proved beneficial to all species", "The plant increased because its alleles necessarily changed"], answer:0, hints:["What other changes might have happened at the site?"], why:"A before-and-after observation at one site does not isolate grazing from other changes."}
+    ], catchup:"a7-conserve", specification:"3.7.4", schemaVersion:1
+  }
+});
 
 })();
