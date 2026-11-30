@@ -1,0 +1,50 @@
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {chromium} from 'playwright';
+import {servePublic} from './browser-test-site.mjs';
+const {server,base}=await servePublic();
+const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
+try {
+ for(const width of [375,1280]) {
+  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'/alevel/#catchup-a7-pedigree');
+  const host=page.locator('.al-catchup-journey');
+  await host.getByRole('heading',{name:'Key idea'}).waitFor();
+  await host.getByRole('img',{name:/unaffected male square and unaffected female circle/}).waitFor();
+  await host.getByRole('button',{name:'See worked example'}).press('Enter');
+  for(let i=0;i<3;i++) await host.getByRole('button',{name:'Next step'}).press('Enter');
+  assert.match(await host.innerText(),/X-linked recessive model is ruled out/);
+  await host.getByRole('button',{name:'Try with support'}).press('Enter');
+  await host.getByRole('radio',{name:'Aa',exact:true}).check();
+  await host.getByRole('button',{name:'Check',exact:true}).press('Enter');
+  assert.match(await host.innerText(),/both are Aa/);
+  await host.getByRole('button',{name:'Next task'}).press('Enter');
+  const draft='Both parents can pass a; the unaffected father passes an unaffected X to his daughter.';
+  await host.getByRole('textbox').fill(draft);
+  await page.goto(base+'/alevel/#catchup-a7-sexlink');
+  await host.getByRole('heading',{name:'Key idea'}).waitFor();
+  await host.getByRole('button',{name:'See worked example'}).press('Enter');
+  await host.getByRole('button',{name:'Next step'}).press('Enter');
+  const sexStep=await host.locator('.al-model-steps [aria-current=step]').innerText();
+  await page.goto(base+'/alevel/#catchup-a7-pedigree');
+  assert.equal(await host.getByRole('textbox').inputValue(),draft);
+  await page.goto(base+'/alevel/#catchup-a7-sexlink');
+  assert.equal(await host.locator('.al-model-steps [aria-current=step]').innerText(),sexStep);
+  await page.goto(base+'/alevel/#catchup-a7-pedigree');
+  await page.reload();
+  assert.equal(await host.getByRole('textbox').inputValue(),draft);
+  await host.getByRole('button',{name:'Review answer'}).press('Enter');
+  for(let i=0;i<3;i++) await host.locator(`input[name="criterion-${i}"][value="included"]`).check();
+  await host.getByRole('button',{name:'Finish review'}).press('Enter');
+  await host.getByRole('button',{name:'Review progress'}).press('Enter');
+  const transfer=host.getByRole('link',{name:/Continue: conditional carrier probability/});
+  assert.equal(await transfer.getAttribute('href'),'/alevel/inheritance-carrier/?return=pedigree#probability');
+  const [practice]=await Promise.all([page.waitForEvent('popup'),transfer.click()]);
+  await practice.getByRole('heading',{name:'Condition on an unaffected child'}).waitFor();
+  assert.match(await practice.locator('#activity').innerText(),/probability.*carrier.*unaffected/i);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  assert.deepEqual(errors,[]);await page.close();
+ }
+ console.log('Family trees: pedigree reasoning, independent response, separate saved places and conditional transfer passed at desktop and 375px.');
+} finally {await browser.close();server.close();}
