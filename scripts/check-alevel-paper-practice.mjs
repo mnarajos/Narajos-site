@@ -6,9 +6,9 @@ import { servePublic } from "./browser-test-site.mjs";
 
 const storageKey = "keystone.alevel.exam-skills.v1";
 const entries = {
-  passages: "/alevel/#paper-p2",
-  investigations: "/alevel/evidence/",
-  essaywriting: "/alevel/#topic-p3w",
+  passages: ["/alevel/#paper-p2", "#exam-p2-passages"],
+  investigations: ["/alevel/evidence/", "#exam-investigations"],
+  essaywriting: ["/alevel/#topic-p3w", "#exam-essaywriting"],
 };
 
 function checkInvestigationData({ evidence, model, tasks }) {
@@ -173,7 +173,7 @@ async function checkLargeTextSelection(form, fields, revision, revisionSummary) 
   await revisionSummary.press("Enter");
 }
 
-async function review(page, task, { revise = false, zoomRepair = false } = {}) {
+async function review(page, task, { revise = false, zoomRepair = false, readState } = {}) {
   const form = page.locator(".al-practice form");
   const original = revise ? [
     "The observations suggest an explanation. I need to check whether both parts of the question follow from the biological process I have described.",
@@ -219,12 +219,11 @@ async function review(page, task, { revise = false, zoomRepair = false } = {}) {
   if (revise) {
     await compareLowerCriterion(form, fields, original);
     await audit(page, "mobile first draft and criteria");
-    const pending = await page.evaluate(key => {
-      const record = JSON.parse(localStorage.getItem(key))[location.hash.slice("#exam-".length)];
-      return { original: record.reviews[record.index].original, outcome: record.outcomes[record.index],
-        attempts: record.attempts[record.index], modelRead: record.reviews[record.index].modelRead };
-    }, storageKey);
-    assert.deepEqual(pending, { original, outcome: undefined, attempts: 1, modelRead: undefined });
+    const record = await readState();
+    assert.deepEqual({
+      original: record.reviews[record.index].original, outcome: record.outcomes[record.index],
+      attempts: record.attempts[record.index], modelRead: record.reviews[record.index].modelRead,
+    }, { original, outcome: undefined, attempts: 1, modelRead: undefined });
     const question = page.getByText("Reread the question", { exact: true });
     assert.equal(await page.locator(".al-task-prompt").isVisible(), false);
     await question.press("Enter");
@@ -269,7 +268,7 @@ async function review(page, task, { revise = false, zoomRepair = false } = {}) {
 }
 
 export async function checkALevelPaperPractice(browser, base) {
-  for (const [family, entry] of Object.entries(entries)) {
+  for (const [family, [entry, target]] of Object.entries(entries)) {
     const page = await browser.newPage({ viewport: { width: 320, height: 780 }, reducedMotion: "reduce" });
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
@@ -278,8 +277,12 @@ export async function checkALevelPaperPractice(browser, base) {
     const state = () => page.evaluate(([key, family]) => JSON.parse(localStorage.getItem(key))[family], [storageKey, family]);
     try {
       await page.goto(base + entry);
-      await page.locator('main a[href$="#exam-' + family + '"]').first().press("Enter");
+      if (family === "passages") {
+        await page.getByRole("link", { name: "Questions", exact: true }).press("Enter");
+      }
+      await page.locator('main a[href$="' + target + '"]').first().press("Enter");
       await button("Try an independent question").waitFor();
+      assert.equal(new URL(page.url()).hash, target);
       const data = await page.evaluate(id => window.ALevelPaperPractice[id], family);
       assert.deepEqual(data.tasks.map(task => Boolean(task.guided)), [true, true, false, false]);
       assert.equal(new Set(data.tasks.map(task => JSON.stringify([task.essayTitle, task.prompt]))).size, 4);
@@ -311,7 +314,7 @@ export async function checkALevelPaperPractice(browser, base) {
       assert.equal(await practice.locator(".al-criteria").count(), 0);
       assert.equal((await state()).outcomes[2], undefined);
       const zoomRepair = family === "investigations";
-      const { original, revised } = await review(page, first, { revise: true, zoomRepair });
+      const { original, revised } = await review(page, first, { revise: true, zoomRepair, readState: state });
       const saved = await state();
       assert.equal(saved.outcomes[2], "self-reviewed");
       assert.equal(saved.reviews[2].original, original);

@@ -1226,8 +1226,9 @@ try{
  await screen(navPage,"human-progressive-mobile");
  // Start from the new student entry points at phone width.
  await navPage.goto(base+"/gcse/");
- const tier=navPage.getByLabel("Exam tier",{exact:true});
- await tier.selectOption("F");
+ const tier=navPage.locator("#gcse-tier-summary");
+ await navPage.locator("#gear > summary").click();
+ await navPage.getByRole("radio",{name:"Foundation only",exact:true}).check();
  const query=navPage.getByRole("searchbox",{name:"Topic or keyword"});
  await query.fill("osmosis");
  const exactOsmosis=navPage.getByRole("link",{name:"Practise questions: Osmosis (part 1)",exact:true});
@@ -1240,7 +1241,7 @@ try{
  await biologyResult.click();
  await navPage.getByRole("heading",{name:/Organisation/,level:1}).waitFor();
  await navPage.goto(base+"/gcse/");
- assert.equal(await tier.inputValue(),"F","GCSE tier choice did not persist");
+ assert.equal(await tier.innerText(),"Foundation","GCSE tier choice did not persist");
  await query.fill("this topic does not exist");
  await navPage.getByRole("status").filter({hasText:"No matching topics"}).waitFor();
  await navPage.goto(base+"/alevel/");

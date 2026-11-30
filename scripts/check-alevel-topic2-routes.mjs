@@ -18,8 +18,8 @@ try {
     const learn='#catchup-a2-'+id, revise='#lesson-a2-'+id;
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
     assert.equal(await card.count(),1,`${id}: concept card`);
-    await card.locator('h3 a').waitFor();
-    const title=(await card.locator('h3 a').innerText()).trim();
+    await card.locator('h3 a').waitFor({state:'attached'});
+    const title=(await card.locator('h3 a').textContent()).trim();
     assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
     assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
     await page.goto(app+learn);

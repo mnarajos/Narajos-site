@@ -176,6 +176,18 @@ try {
     await activate(cells);
     await heading('Topic 2: Cells');
     assert.equal(await crumb().getAttribute('href'),'#ptopics-p1');
+
+    await go('#lesson-a1-monopoly');
+    const answer=main.getByText('Glucose',{exact:true}).locator('..').locator('input');
+    await answer.check();
+    const learningRoutes=main.getByRole('navigation',{name:'Learning routes'});
+    await activate(learningRoutes.getByRole('link',{name:/Challenge/}));
+    await main.getByRole('heading',{name:'Site in development',exact:true}).waitFor();
+    assert.equal(await link('Support on Ko-fi').getAttribute('href'),'/support/');
+    await activate(link('Return to your question'));
+    await answer.waitFor();
+    assert(await answer.isChecked(),'returning from the development screen preserves the response');
+
     const bookmarked=await browser.newPage({viewport:{width,height}});
     await bookmarked.goto(base+'/alevel/#cards-p1');
     await bookmarked.locator('#fcin').waitFor();

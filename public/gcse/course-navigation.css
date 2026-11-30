@@ -95,3 +95,9 @@
   opacity: 1;
   text-decoration: none;
 }
+
+.course-gcse main .gcse-question-context + .learning-routes {
+  margin-block: .375rem .5rem;
+  padding-block-end: 0;
+  border-block-end: 0;
+}
