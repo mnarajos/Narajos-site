@@ -9,6 +9,7 @@ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (!exis
 const browser = await chromium.launch({ headless: true, executablePath });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  await page.addInitScript(() => { const seed=sessionStorage.getItem('rp4-test-seed'); if(seed){ localStorage.setItem('kst-rp4-v1',seed); sessionStorage.removeItem('rp4-test-seed'); } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base + '/alevel/#practical-4');
@@ -21,15 +22,44 @@ try {
   await page.goto(base + '/alevel/beetroot/');
   await page.getByRole('heading', { name: 'Membrane permeability in beetroot' }).waitFor();
   assert.equal(await page.getByRole('link', { name: /Back to required practical 4/ }).getAttribute('href'), '/alevel/#practical-4');
+  assert(await page.locator('input[name="iv"][value="eth"]').isChecked(), 'Ethanol is selected on first entry');
+  await page.getByRole('heading', { name: 'Ethanol and membrane permeability' }).waitFor();
   await page.locator('input[name="speed"][value="fast"]').locator('..').click();
   await page.locator('#call').click();
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('kst-rp4-v1') || '{}').runs?.length === 1, null, { timeout: 30000 });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[0]);
+  assert.equal(saved.s.iv, 'eth');
+  assert.deepEqual(saved.samp.map(x => x.x), [0, 20, 40, 60, 80, 100]);
   assert.equal(saved.samp.length, 6);
   assert.equal(saved.std.length, 6);
   assert(saved.samp.every(x => Number.isFinite(x.A)));
   await page.reload();
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[0]), saved);
+  await page.locator('#nav [data-area="explore"]').click();
+  const tempCard = page.locator('.vcard').filter({ has: page.getByRole('heading', { name: /Temperature and membrane permeability/ }) });
+  await tempCard.getByRole('button', { name: 'Open' }).click();
+  assert(await page.locator('input[name="iv"][value="temp"]').isChecked(), 'Temperature alternative selects its own set-up');
+  await page.locator('input[name="speed"][value="fast"]').locator('..').click();
+  await page.locator('#call').click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('kst-rp4-v1') || '{}').runs?.length === 2, null, { timeout: 30000 });
+  const temp = await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[1]);
+  assert.equal(temp.s.iv, 'temp');
+  assert.deepEqual(temp.samp.map(x => x.x), [20, 30, 40, 50, 60, 70]);
+  await page.locator('#nav [data-area="core"]').click();
+  assert(await page.locator('input[name="iv"][value="eth"]').isChecked());
+  // An old temperature learner stays on their existing task and keeps saved runs.
+  await page.evaluate(() => { const d=JSON.parse(localStorage.getItem('kst-rp4-v1')); delete d.ethanolCore; d.st.area='core'; d.st.sec=0; d.st.adv.c1=true; sessionStorage.setItem('rp4-test-seed', JSON.stringify(d)); });
+  await page.reload();
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).st.area), 'explore');
+  await page.getByRole('heading', { name: 'Rinsing the discs' }).waitFor();
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs.length), 2);
+  assert(await page.locator('input[name="iv"][value="temp"]').isChecked());
+  // Existing ethanol progress follows that section to the core investigation.
+  await page.evaluate(() => { const d=JSON.parse(localStorage.getItem('kst-rp4-v1')); delete d.ethanolCore; d.st.area='explore'; d.st.sec=1; d.st.adv.x0=true; sessionStorage.setItem('rp4-test-seed', JSON.stringify(d)); });
+  await page.reload();
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).st.area), 'core');
+  await page.getByRole('heading', { name: 'Predict, then observe' }).waitFor();
+  assert(await page.locator('input[name="iv"][value="eth"]').isChecked());
   await page.locator('#ptabs button[data-p="rx"]').click();
   assert.equal(await page.locator('#ptabs button[data-p="rx"]').getAttribute('aria-pressed'), 'true');
   await page.locator('#ptabs button[data-p="light"]').click();

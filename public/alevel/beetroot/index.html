@@ -245,7 +245,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   <p class="crumb"><a href="/alevel/#practical-4">← Back to required practical 4</a></p>
   <p class="spec">3.2.3 · Required practical 4</p>
   <h1>Membrane permeability in beetroot</h1>
-  <p class="lead">Find how temperature affects the leakage of red-purple pigment from beetroot cells, measured with a colorimeter. Start with the core investigation; the method variations in Explore are optional.</p>
+  <p class="lead">Find how ethanol concentration affects the leakage of red-purple pigment from beetroot cells, measured with a colorimeter. Temperature and other investigations are available in Explore methods.</p>
 
   <p class="spec">Readings are simulated. The model illustrates one possible response; real results and temperatures will vary.</p>
   <p class="rp-shared-resources"><a href="/alevel/#catchup-a2-membrane">Review membrane structure and permeability</a></p>
@@ -393,7 +393,7 @@ function simRun(s,seed){const rand=rng(seed),xs=xsOf(s);const k=xs.map(()=>s.siz
  return{s:{...s},std:STDE.map(E=>({c:E,A:absOf(s,E,rand)})),samp:xs.map((x,i)=>{const E=trueE(s,x,k[i]);return{x,E,A:absOf(s,E,rand)};})};}
 
 /* ---------- live lab: action queue (as RP11) ---------- */
-let CS={...CSTD},cr=null,cRuns=[],cId=0,Q=[],cRand=rng(Math.floor(mr()*1e9));
+let CS={...CSTD,iv:"eth"},cr=null,cRuns=[],cId=0,Q=[],cRand=rng(Math.floor(mr()*1e9));
 const TL={x:300,y:120,vis:true,kind:"forceps",load:0,col:C_WATER},CU={x:440,y:150,fill:0,col:null};
 let disp="",dispNote="";
 function act(d,f,start,end){Q.push({d,f,start,end,p:0,st:false});}
@@ -696,8 +696,12 @@ function showTaskPanel(tp){curTaskPanel=tp||null;curPair=tp&&tp.pair||null;if(tp
  Runs are saved with progress, so evidence survives reloads and later experiments. */
 let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},bind:{},peek:{},rt:{},tried:{},lost:{}},fresh=null;
 const SKEY="kst-rp4-v1";
-try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);}}catch(e){}
-function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns,cid:cId}));}catch(e){$("#save-warning").hidden=false;}}
+try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);
+ // Section indices remain stable. Move existing work with its investigation when its area changes.
+ if(!d.ethanolCore){if(ST.sec===0){ST.area="explore";}else if(ST.sec===1){ST.area="core";}}
+ if(ST.sec===0)CS={...CSTD};
+}}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns,cid:cId,ethanolCore:true}));}catch(e){$("#save-warning").hidden=false;}}
 function setOK(m,n){return cmatch(cr.s,n);}
 function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
 const ALL=()=>SECTIONS.flatMap(s=>s.tasks);
@@ -723,7 +727,7 @@ function renderNav(){$("#nav").innerHTML=AREAS.map(([a,l])=>{const ix=inArea(a),
   const st=a==="explore"?` <span class="cnt">optional${done?` · ${done} explored`:""}</span>`:done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
   return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
-function goArea(a){ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
+function goArea(a){ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];if(a==="core"&&(cr.status==="ready"||cr.status==="done"))cApply(N({iv:"eth"}));save();renderTasks(true);}
 
 function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
  return`<p class="need">${help?`Set-up needed: ${esc(d)}. `:""}${ok?`<span class="ok">Your set-up matches. Run the method: step by step, or with Run every step.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
@@ -845,7 +849,7 @@ function toLab(){setPanel("lab");const col=$(".col-app");if(col&&getComputedStyl
 $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const act=b.dataset.act,t=b.dataset.id?find(b.dataset.id):null;
  if(act==="hub"){ST.area="explore";ST.sec=null;renderTasks(true);return;}
  if(act==="goarea"){goArea(b.dataset.a);return;}
- if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
+ if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&(s.id==="core"?(cr.status==="ready"||cr.status==="done"):!secStarted(ST.sec)))applyStart(s);renderTasks(true);return;}
  if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
  if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
  if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
@@ -899,9 +903,9 @@ const ICON={
  col:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="8" y="10" width="44" height="30" rx="4"/><rect x="16" y="4" width="8" height="12" class="icp"/><rect x="30" y="18" width="16" height="10" rx="2"/></g></svg>'};
 const STRIP=`<ol class="strip">${[["cut","Cut equal discs with a cork borer"],["rinse","Rinse in several changes of water, then blot"],["bath","Water in each tube warmed to its temperature first"],["time","2 discs per tube, 5 min, shake once a minute"],["col","Remove discs; read at 520 nm; use the calibration"]].map(([k,t],i)=>`<li><span class="sn">${i+1}</span>${ICON[k]}<span>${t}</span></li>`).join("")}</ol>`;
 const SECTIONS=[
-/* ---------------- Core investigation: temperature, colorimeter ---------------- */
-{id:"core",area:"core",name:"Temperature and membrane permeability",model:"lab",help:true,intro:"Find how temperature affects the leakage of pigment from beetroot cells, measured with a colorimeter.",
- outro:'<p class="note">Next: Apply. The Explore cards (ethanol, detergent, colour standards by eye and more) are optional.</p>',tasks:[
+/* ---------------- Optional investigation: temperature ---------------- */
+{id:"core",area:"explore",name:"Temperature and membrane permeability",card:"Investigate how temperature affects pigment leakage.",start:N({}),model:"lab",help:true,intro:"Find how temperature affects the leakage of pigment from beetroot cells, measured with a colorimeter.",
+ outro:'<p class="note">The other Explore methods and Apply questions are available whenever you are ready.</p>',tasks:[
  {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the standard set-up",html:STRIP+'<p class="spec">Based on the AQA handbook method, with temperature as the variable. Take care with the cork borer and scalpel; wear eye protection. Run it in the Lab step by step, or with Run every step.</p>'},
  {id:"c2",type:"mcq",title:"Rinsing the discs",skill:"Explain why the discs are rinsed before the test",help:"Think about what the cork borer and scalpel do to the cells at the cut surfaces.",
   v:[{q:"Why are the discs rinsed in several changes of water before the test?",opts:[K("To remove pigment from cells cut open by the borer"),O("To cool every disc down to the same temperature","The discs are warmed in the water baths anyway."),O("To soften the cell walls so pigment can escape","Cell walls let pigment through already; membranes are the barrier."),O("To wash any air bubbles off the cut surfaces","Bubbles are not what would spoil the readings.")],
@@ -935,8 +939,9 @@ const SECTIONS=[
   ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Divide by the original value, the 40 °C reading."],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
   help:"(60 °C reading − 40 °C reading) ÷ 40 °C reading × 100.",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}]},
 
-/* ---------------- Explore methods: optional, independent cards ---------------- */
-{id:"eth",area:"explore",key:true,name:"Ethanol: the AQA example",card:"The handbook's own example: how ethanol concentration affects leakage, with the published results.",start:N({iv:"eth"}),model:"lab",help:true,intro:"Ethanol concentrations from 0 to 100%, all at 30 °C.",tasks:[
+/* ---------------- Core investigation: ethanol, colorimeter ---------------- */
+{id:"eth",area:"core",name:"Ethanol and membrane permeability",start:N({iv:"eth"}),model:"lab",help:true,intro:"Investigate ethanol concentrations from 0 to 100% at 30 °C, following the AQA handbook example.",tasks:[
+ {id:"x0",type:"info",m:"lab",need:N({iv:"eth"}),title:"The method at a glance",btn:"Use the ethanol set-up",html:'<p>Cut equal beetroot discs, rinse them in several changes of water and blot them. Place two discs in 2 cm³ of each ethanol concentration at 30 °C for 5 minutes, shaking once a minute. Remove the discs and read each solution with a colorimeter at 520 nm, zeroed with distilled water.</p><p class="spec">Ethanol is flammable; follow your laboratory risk assessment, avoid flames and wear eye protection. Use the Lab to run the method step by step or with Run every step.</p>'},
  {id:"x1",type:"predict",m:"lab",need:N({iv:"eth"}),title:"Predict, then observe",skill:"Predict and explain the effect of ethanol on pigment leakage",
   q:"Run the method with ethanol from 0 to 100% at 30 °C. Predict how absorbance changes.",
   out:[K("It rises as ethanol concentration rises"),O("It stays low until 60%, then jumps","Look at the 20% and 40% readings."),O("It falls as ethanol concentration rises","More ethanol damages more membrane.")],
@@ -953,6 +958,7 @@ const SECTIONS=[
   v:[{q:"Why are all the ethanol tubes kept at 30 °C?",opts:[K("Temperature also changes permeability, so it is kept equal"),O("Ethanol only mixes completely with water when it is at 30 °C","Ethanol mixes with water at any temperature."),O("Beetroot pigment is only red-purple at 30 °C","The pigment's colour is not the reason."),O("At 30 °C the colorimeter gives its most accurate readings","The readings are taken after the test.")],
     why:"Temperature is a variable that changes permeability itself, so it is controlled while ethanol concentration changes."}]}]},
 
+/* ---------------- Explore methods: optional, independent cards ---------------- */
 {id:"det",area:"explore",name:"Detergent",card:"Detergent in place of ethanol, and why only clear detergent can be used.",start:N({iv:"det"}),model:"lab",help:true,intro:"Clear washing-up liquid, diluted 50:50 with water as the '100%' stock, all at 30 °C.",tasks:[
  {id:"y1",type:"predict",m:"lab",need:N({iv:"det"}),title:"Predict, then observe",skill:"Predict the effect of detergent on pigment leakage",
   q:"Run the method with detergent from 0 to 100% of the stock. Predict the readings.",
