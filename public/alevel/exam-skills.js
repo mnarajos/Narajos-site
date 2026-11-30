@@ -342,6 +342,32 @@
       box.innerHTML = window.ALevelGuidedFigures?.render(family.id, index) || "";
       return box.firstElementChild ? box : null;
     }
+    if (family.id === "a7epistasis") {
+      const box = node("div", null, "al-guided-visual");
+      box.innerHTML = '<figure class="kc-visual"><div class="kc-visual-heading"><strong>How E masks B</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 190" role="img" aria-label="In this model, E underscore permits pigment and B underscore gives black, while bb gives brown. Genotype ee prevents pigment, whatever the B genotype." xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c"><text x="20" y="35">E_ → pigment made</text><text x="40" y="75">B_ → black</text><text x="40" y="110">bb → brown</text><path d="M20 125h260" stroke="#a6b8b2"/><text x="20" y="160">ee → no pigment, regardless of B</text></svg></div><figcaption>First check E. When pigment is absent, the B genotype cannot affect its colour.</figcaption></figure>';
+      return box;
+    }
+    const topic7Figures = {
+      a7pedigree: [window.ALevelPedigreeFigures, "pedigree", 2],
+      a7selection: [window.ALevelSelectionFrequency, "varsel", 2],
+      a7fieldwork: [window.ALevelPopulationFigures, "fieldwork", 0],
+      a7recapture: [window.ALevelPopulationProcesses, "mrrc", 1],
+      a7codom: [window.ALevelInheritanceDetails, "codom", 0],
+      a7linkage: [window.ALevelPopulationProcesses, "linkage", 1],
+      a7speciation: [window.ALevelPopulationProcesses, "speciation", 0],
+      a7succession: [window.ALevelEnergyNeuralFigures, "succession", 0],
+      a7mono: [window.ALevelPopulationFigures, "genterms", 1],
+      a7chisq: [window.ALevelChiSquaredFigures, "chisq", 0],
+      a7ecosystem: [window.ALevelPopulationProcesses, "ecosys", 0],
+      a7interact: [window.ALevelPopulationFigures, "interact", 1],
+      a7conserve: [window.ALevelConservationDetails, "conserve", 0],
+    };
+    const topic7 = topic7Figures[family.id];
+    if (topic7?.[0]) {
+      const box = node("div", null, "al-guided-visual");
+      box.innerHTML = topic7[0].render("a7", topic7[1], topic7[2]);
+      return box.firstElementChild ? box : null;
+    }
     const maps = {
       regulation: [[window.ALevelTranscriptionAccess, "a8", "transfac", 0], [control, "a8", "epigen", 0],
         [control, "a8", "epigen", 1], [control, "a8", "transfac", 2]],
@@ -486,7 +512,7 @@
           panel.append(visual("countercurrent", 2));
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
-        } else if (["osmosis", "hardy", "dihybrid", "pressures"].includes(family.id)) {
+        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a7pedigree", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
           const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : 0);
           if (example) panel.append(example);
           if (family.id === "osmosis") {
@@ -816,6 +842,8 @@
     const block = node("section", null, "al-teaching al-practice");
     host.append(block);
     const persist = flow.persist || (() => saveFamily(family, state));
+    const topic7Learn = family.topics?.includes("a7") && Boolean(flow.context);
+    state.hintOpenedAt ||= {};
     const hintsFor = q => q.hints || ["Identify what changes, then connect it to the effect named in the question."];
     const isAccepted = i => Boolean(state.outcomes[i] && state.outcomes[i] !== "needs-practice");
     const hasCompletedTask = i => isAccepted(i) || state.results[i]?.kind === "revealed";
@@ -825,6 +853,7 @@
         for (const field of ["outcomes", "attempts", "hints", "responses", "results", "reviews", "modelAssists"])
           delete state[field][i];
         delete state.vocabularyHints?.[i];
+        delete state.hintOpenedAt[i];
       }
       state.queue = queue;
       state.index = queue[0];
@@ -1055,7 +1084,7 @@
         const label = flow.interpretation && kind === "correct" ? "Correct." : undefined;
         const message = node("span");
         message.innerHTML = KeystoneFeedback.markup(kind, { key: i, animate, label });
-        if (flow.interpretation) message.append(" " + q.why);
+        if (q.why) message.append(" " + q.why);
         status.dataset.kind = "correct";
         status.append(message);
       } else if (revealed) announce("Explanation revealed. " + q.why, "explained");
@@ -1174,7 +1203,7 @@
       }
 
       const submit = node("button", accepted || revealed ? "" : review.open ? "Finish review" :
-        writing ? "Compare with the checklist" : result?.kind === "incorrect" ? "Try again" : "Check", "btn primary");
+        writing ? (topic7Learn ? "Review answer" : "Compare with the checklist") : result?.kind === "incorrect" ? "Try again" : "Check", "btn primary");
       submit.type = "submit";
       if (accepted || revealed) {
         const last = at === state.queue.length - 1;
@@ -1204,18 +1233,22 @@
           if (previous >= hints.length) return;
           const count = previous + 1;
           state.hints[i] = count;
+          if (topic7Learn && !state.hintOpenedAt[i]) state.hintOpenedAt[i] = Date.now();
           state.results[i] = { ...state.results[i], clue: true };
           announce("Clue · " + hints[count - 1], "hint");
           focus(status);
           labelHint(count < hints.length ? "Another clue" : "Clues shown");
           hint.setAttribute("aria-disabled", String(count >= hints.length));
           persist();
+          if (topic7Learn) render();
         });
-        labelHint(state.hints[i] ? "Another clue" : "Need a clue?");
+        labelHint(topic7Learn ? (state.hints[i] ? "Hint shown" : "Hint") : (state.hints[i] ? "Another clue" : "Need a clue?"));
         hint.classList.add("al-secondary");
-        if ((!flow.interpretation || q.hints) && (!writing || (q.hints && !review.open)) && (state.hints[i] || 0) < hints.length) help.append(hint);
+        if (topic7Learn) {
+          if (!review.open && !state.hints[i]) controls.append(hint);
+        } else if ((!flow.interpretation || q.hints) && (!writing || (q.hints && !review.open)) && (state.hints[i] || 0) < hints.length) help.append(hint);
         if (!writing) {
-          const reveal = button("Show explanation", () => {
+          const reveal = button(topic7Learn ? "Help: reveal and explain the answer" : "Show explanation", () => {
             state.results[i] = { kind: "revealed" };
             state.outcomes[i] = "needs-practice";
             persist();
@@ -1223,7 +1256,22 @@
             focus(block.querySelector('[role="status"]'));
           });
           reveal.classList.add("al-secondary");
-          if (!flow.interpretation || state.attempts[i]) help.append(reveal);
+          if (topic7Learn && state.hintOpenedAt[i]) {
+            const remaining = Math.max(0, 10000 - (Date.now() - state.hintOpenedAt[i]));
+            reveal.hidden = remaining > 0;
+            controls.append(reveal);
+            if (remaining) setTimeout(() => { if (block.isConnected && state.index === i) reveal.hidden = false; }, remaining);
+          } else if (!topic7Learn && (!flow.interpretation || state.attempts[i])) help.append(reveal);
+        } else if (topic7Learn && state.hintOpenedAt[i] && !review.open) {
+          const reveal = button("Help: reveal and explain the answer", () => {
+            announce("Model points: " + q.points.join(" "), "explained");
+            focus(status);
+          });
+          reveal.classList.add("al-secondary");
+          const remaining = Math.max(0, 10000 - (Date.now() - state.hintOpenedAt[i]));
+          reveal.hidden = remaining > 0;
+          controls.append(reveal);
+          if (remaining) setTimeout(() => { if (block.isConnected && state.index === i) reveal.hidden = false; }, remaining);
         }
       }
       form.append(controls);
@@ -1241,7 +1289,8 @@
         }
       }
       const catchup = flow.context ? flow.context(q) : (family.catchup ? ["Revisit catch-up teaching", "#catchup-" + family.catchup] : null);
-      if (catchup) help.append(quietLink(...catchup));
+      if (catchup && topic7Learn) block.append(quietLink("Reteach", catchup[1]));
+      else if (catchup) help.append(quietLink(...catchup));
       if (flow.review) help.append(flow.review);
       if (flow.extra && (!flow.interpretation || q.guided)) help.append(flow.extra);
       if (help.children.length > 1) block.append(help);
@@ -2115,6 +2164,20 @@
     "a6-homeo": "Review feedback in homeostasis",
     "a7-dihybrid": "Review dihybrid crosses",
     "a7-hardy": "Review Hardy–Weinberg",
+    "a7-pedigree": "Review inheritance probabilities",
+    "a7-varsel": "Review natural selection",
+    "a7-fieldwork": "Review quadrat sampling",
+    "a7-mrrc": "Review mark–release–recapture",
+    "a7-codom": "Review codominance",
+    "a7-linkage": "Review linkage",
+    "a7-speciation": "Review speciation",
+    "a7-succession": "Review succession",
+    "a7-genterms": "Review monohybrid crosses",
+    "a7-epistasis": "Review epistasis",
+    "a7-chisq": "Review chi-squared",
+    "a7-ecosys": "Review populations and niches",
+    "a7-interact": "Review competition and predation",
+    "a7-conserve": "Review conservation",
     "a8-epigen": "Review epigenetic control",
     "a8-transfac": "Review transcription factors",
     "a1-enzfactors": "Review enzyme inhibition",
@@ -2140,6 +2203,21 @@
     "a5-calvin": "calvin",
     "a7-dihybrid": "dihybrid",
     "a7-hardy": "hardy",
+    "a7-pedigree": "a7pedigree",
+    "a7-sexlink": "a7pedigree",
+    "a7-varsel": "a7selection",
+    "a7-fieldwork": "a7fieldwork",
+    "a7-mrrc": "a7recapture",
+    "a7-codom": "a7codom",
+    "a7-linkage": "a7linkage",
+    "a7-speciation": "a7speciation",
+    "a7-succession": "a7succession",
+    "a7-genterms": "a7mono",
+    "a7-epistasis": "a7epistasis",
+    "a7-chisq": "a7chisq",
+    "a7-ecosys": "a7ecosystem",
+    "a7-interact": "a7interact",
+    "a7-conserve": "a7conserve",
     "a8-epigen": "regulation",
     "a8-transfac": "regulation",
     "a3-heart": "pressures",
