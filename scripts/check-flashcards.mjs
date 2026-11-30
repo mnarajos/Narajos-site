@@ -7,6 +7,7 @@ const data=new Map();
 const elements={};
 function el(id){return elements[id]||(elements[id]={checked:false,hidden:false,value:"",readOnly:false,focus(){},click(){if(this.onclick)this.onclick();}});}
 const box={
+ history:{state:null,replaceState(state){this.state=state;}},
  window:{},localStorage:{
   getItem(k){return data.get(k)||null;},setItem(k,v){data.set(k,v);},removeItem(k){data.delete(k);}
  },
@@ -69,13 +70,14 @@ let last="",guards=0;
 const display=(html)=>{last=html;};
 const GCSE=box.window.KeystoneGcseFlash.create({
  SCI,PAPERS,render:display,esc:s=>String(s).replaceAll("&","&amp;").replaceAll("<","&lt;"),
- getTier:()=>"FH",pushGuard:()=>{guards++;}
+ getTier:()=>"FH"
 });
 assert.equal(GCSE.count(),count);
 GCSE.route("flashcards");
 assert(last.includes("Review for today")&&last.includes("paperflash-b1"));
-GCSE.route("cards-b1");
-assert(GCSE.isActive()&&last.includes("Reveal answer")&&guards>0);
+GCSE.route("cards-b1","#topic-b1");
+assert(GCSE.isActive()&&last.includes("Reveal answer"));
+assert.equal(box.history.state.deckReturn,"#topic-b1");
 el("kr-reveal").click();
 assert.equal(el("kr-result").hidden,false);
 el("kr-good").click();
@@ -84,6 +86,10 @@ assert(box.window.KeystoneReview.open("gcse-trilogy-8464").stats(Array.from({len
 GCSE.route("flashcards");el("kr-reverse").checked=true;el("kr-reverse").onchange();
 GCSE.route("cards-b1");
 assert(last.includes("Flashcard review")&&GCSE.isActive());
+for(let i=0;i<decks.b1.length && GCSE.isActive();i++){
+ el("kr-reveal").click();el("kr-good").click();
+}
+assert(last.includes("Review complete")&&last.includes('href="#topic-b1">Choose another set'));
 // A-level: previously existing deck references contribute to the same engine.
 const a1=[["Definition of mitochondrion","mitochondrion",[],1],["Definition of allele","allele",[],1]];
 const A=box.window.KeystoneAlevelReview.create({CARDS:{a1},render:display,esc:s=>s,fmt:s=>s,guardOn:()=>{guards++;}});

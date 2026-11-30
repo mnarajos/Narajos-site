@@ -52,10 +52,7 @@ try {
     await main.getByRole("heading", { level: 1, name: topic, exact: true }).waitFor();
     await routes.getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await selected("Revise");
-    assert.equal(await heading.innerText(), topic);
     await snapshot("revise");
-    await main.getByRole("link", { name: "Start Revise", exact: true }).press("Enter");
-    await selected("Revise");
     const question = main.locator(".k-question-paper");
     await question.waitFor();
     const firstChoice = question.locator('input[type="radio"]').first();
@@ -85,7 +82,7 @@ try {
 
     // Open Challenge as an assigned link in a fresh tab, with no prerequisite or saved position.
     const direct = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
-    await direct.goto(root + "#challenge/f170/a1-challenge");
+    await direct.goto(root + "#unit/f170/a1?route=challenge");
     await direct.getByRole("navigation", { name: "Learning routes" }).getByText("Challenge", { exact: true }).waitFor();
     const challengeIsScoped = await direct.evaluate(() => {
       const saved = JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session-topic-f170/a1-challenge"));
@@ -111,7 +108,7 @@ try {
       await nea.goto(root + "#unit/" + noStretch[0] + "/" + noStretch[1] + "?route=challenge");
       await nea.getByRole("heading", { name: "Site in development", exact: true }).waitFor();
       await nea.getByRole("link", { name: "Back to Revise", exact: true }).press("Enter");
-      await nea.getByRole("link", { name: "Start Revise", exact: true }).waitFor();
+      await nea.locator(".k-question-paper").waitFor();
     }
     await nea.close();
     assert.deepEqual(errors, []);

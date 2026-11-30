@@ -87,7 +87,7 @@ export function mountRespirationRevise(host, model, lesson) {
   const storage = el("p", "", "school-storage-note");
   storage.setAttribute("role", "status");
   const revisionLink = el("a", "B4 revision questions", "school-b4-revision-link");
-  revisionLink.href = "/gcse/#topic-" + code.toLowerCase();
+  revisionLink.href = window.GcseTierJourney.courseHref("#topic-" + code.toLowerCase());
   const current = el("div", "", "school-stages");
   const taskChooser = el("details", "", "school-b4-task-chooser");
   taskChooser.append(el("summary", "Choose a task"));
@@ -301,7 +301,7 @@ export function mountRespirationRevise(host, model, lesson) {
     const next = action(active === questions.length ? (questionReturn ? "Return to question" : "Return to B4 revision") : "Continue", () => {
       if (active < questions.length) openTask(active + 1);
       else if (questionReturn) window.parent.postMessage({type: "gcse-return-to-question"}, location.origin);
-      else location.href = "/gcse/#topic-" + code.toLowerCase();
+      else location.href = window.GcseTierJourney.courseHref("#topic-" + code.toLowerCase());
     }, "school-primary");
     next.hidden = !(state.correct || state.helpViewed);
     nextActions.append(tryAgain, next);
