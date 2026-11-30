@@ -239,7 +239,15 @@ try {
     await routes.locator("#back-lab").click();
     await routes.getByRole("heading",{name:"Challenge investigations"}).waitFor();
     await routes.getByRole("link",{name:"Evaluate a conclusion about membrane damage"}).click();
-    await challenge.getByRole("table").waitFor();
+    async function checkEvidenceTable() {
+      await routes.setViewportSize({ width: 320, height: 800 });
+      const table = challenge.getByRole("table");
+      await table.waitFor();
+      assert.equal(await table.getByRole("rowheader").count(), 6);
+      assert.match(await table.getByRole("row").filter({ hasText: "−20" }).innerText(), /0\.62/);
+      assert(await routes.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    await checkEvidenceTable();
     assert(await routes.locator(".col-app").isHidden(),"data and written evaluation are together without the unrelated bench");
     await challenge.getByLabel("Your answer").fill("The absorbance changed but the readings cannot identify a specific molecular mechanism.");
     await challenge.getByRole("button",{name:"Review answer"}).click();
@@ -249,7 +257,7 @@ try {
     await challenge.getByRole("link",{name:"Back to RP4 Challenge"}).click();
     await routes.getByRole("link",{name:"Independent Practice",exact:true}).click();
     await routes.getByRole("link",{name:"Interpret unfamiliar beetroot data"}).click();
-    await challenge.getByRole("table").waitFor();
+    await checkEvidenceTable();
     assert.match(await challenge.innerText(),/Describe how absorbance changes/);
     await routes.locator("#back-lab").click();
     await routes.locator("[data-rp-practice] h2").first().waitFor();

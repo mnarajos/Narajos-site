@@ -828,7 +828,9 @@ function pairHTML(id){const P=PAIRS[id];return`<p class="spec">${P.same} ${P.a.p
 document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;const x=b.dataset.load==="A"?P.a:P.b;cApply(x.s);gY=P.g==="cal"?"cal":"res";gSync();setPanel("lab");});
 const TDATA=[[-20,.62],[0,.08],[20,.06],[40,.15],[60,.85],[80,1.12]];
 const DIAG={
- tdata:()=>`<div class="scroll"><table><caption>Beetroot discs, 5 minutes at each temperature (the −20 °C discs were frozen, then thawed). Absorbance at 520 nm.</caption><thead><tr><th scope="col">Temperature / °C</th>${TDATA.map(d=>`<th scope="col" class="n">${String(d[0]).replace("-","−")}</th>`).join("")}</tr></thead><tbody><tr><th scope="row">Absorbance</th>${TDATA.map(d=>`<td class="n">${d[1].toFixed(2)}</td>`).join("")}</tr></tbody></table></div>`,
+ tdata:()=>`<table><caption>Beetroot discs, 5 minutes at each temperature. The −20 °C discs were frozen, then thawed.</caption>
+  <thead><tr><th scope="col">Temperature / °C</th><th scope="col">Absorbance at 520 nm</th></tr></thead>
+  <tbody>${TDATA.map(([temp,absorbance])=>`<tr><th scope="row">${String(temp).replace("-","−")}</th><td class="n">${absorbance.toFixed(2)}</td></tr>`).join("")}</tbody></table>`,
  flawed:()=>`<ol class="steps meth"><li>Cut discs from a beetroot with a cork borer, slicing by eye.</li><li>Put the discs straight into tubes of water in water baths at 20, 40, 60 and 80 °C.</li><li>Added discs to the 20 °C tube first, and to the 80 °C tube 6 minutes later.</li><li>Removed all the discs together after 15 minutes.</li><li>Zeroed the colorimeter (520 nm) with distilled water.</li><li>Shook each tube gently once a minute.</li></ol>`};
 const DINFO={tdata:"Illustrative data, made up for this question.",flawed:"A student's method for the effect of temperature on beetroot membranes."};
 function diagHTML(id){return`<div class="pfig dfig">${DIAG[id]()}</div><p class="info"><b>Information:</b> ${DINFO[id]}</p>`;}
