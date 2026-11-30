@@ -81,7 +81,9 @@ Where a question needs contextual glossary support, Hint reveals links on releva
 
 Longer Learn and Challenge activities may use multiple screens to keep each stage manageable, especially on mobile. Give each stage a purposeful teaching or thinking task; do not add compulsory stages for their own sake. Make stages directly linkable with course and topic context. Back and next navigation preserve drafts and relevant context; optional immediate support remains available as described above. If progress is shown, describe steps visited or completed as such, not as mastery.
 
-When a question uses video, identify the source and its learning purpose, and provide clear context and relevant timestamps. Link to YouTube as an external destination where captions or a transcript are available. Place questions alongside the video or in a subsequent stage; preserve the learner's draft on return. Do not claim that a learner watched the video or collect viewing data. This pattern does not require video implementation in the pilot.
+Place a reviewed video that directly teaches the course objective beside its explanation or worked example. Show the responsive YouTube player in the lesson with its normal Play control. Identify the creator, purpose and useful time window. A qualification-specific teacher video is a good candidate when the reviewed section matches the objective and level. Put broader enrichment after the core teaching in a concise, initially closed **Optional video** disclosure. Load its player on opening and stop it on closing.
+
+Use YouTube’s privacy-enhanced player, inline phone playback, fullscreen controls and a timestamped external link. Keep autoplay off, check captions, and keep the essential explanation and questions usable when YouTube is blocked. Preserve drafts and progress independently of playback; Narajos does not track viewing or mark a video as completed. Review new selections against the course objective and document evidence of positive reception for the specific video.
 
 ### Progress, simulations and accessibility
 

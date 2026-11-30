@@ -1,6 +1,6 @@
 # Watch & Explore
 
-Reviewed 30 November 2026 against main `079adc4`. Each link opens a separate tab on request. The lesson, its diagrams, its questions and its current response remain available in the original tab. No player, thumbnail, cookie, tracking code or account is added to Narajos.
+Reviewed 30 November 2026 against main `079adc4`. The translation segment directly illustrates the AQA objective and has an inline player after its diagram. The three TED-Ed placements extend the lesson and open in compact optional disclosures after the relevant teaching. Each player requests the reviewed start and end times, has an external watch link and supports fullscreen. PhET opens in a separate tab.
 
 ## Choosing a video
 
@@ -32,8 +32,10 @@ The [AQA Trilogy 5.1.1.5](https://www.aqa.org.uk/subjects/science/gcse/science-8
 
 ## Review checks
 
-Chromium at 1280 × 800 and 375 × 812 exposed all five links to the keyboard. Opening and closing an unavailable provider left the same URL and disclosure in the original tab. Provider requests began only after activation. The GCSE Learn overlay preserved the selected revision answer and returned focus to Learn. Both standalone and in-question food-test teaching still opened. The production PhET Symbol screen accepted Enter to grab and Space to drop all three particle types at both widths, and exposed the updated values as text.
+Chromium at 1280 × 800 and 375 × 812 exposed all five links to the keyboard. Opening and closing an unavailable provider left the same URL and disclosure in the original tab. These checks covered the initial link-only revision. Embedded-player checks are recorded separately below. The GCSE Learn overlay preserved the selected revision answer and returned focus to Learn. Both standalone and in-question food-test teaching still opened. The production PhET Symbol screen accepted Enter to grab and Space to drop all three particle types at both widths, and exposed the updated values as text.
 
 Direct YouTube playback was blocked by the review workspace’s network tunnel. The timestamped links were activated in the blocked-provider checks. Film review used the TED publisher’s footage and matched captions, and the exact archived yourgenome upload and English UK captions. Playback from a school’s network remains unverified.
+
+The embedded revision was exercised at 1280, 375 and 320 px. The A-level player is visible beside the translation diagram. Each enrichment disclosure starts closed, creates a privacy-enhanced iframe on keyboard activation and removes it on closing. Fullscreen permission, inline mobile playback settings, the reviewed time window and the fallback watch link were checked. With provider requests blocked, the local activities still worked, including return to the selected GCSE answer. The YouTube embed interface loaded in Chromium; actual video playback was not confirmed in this environment.
 
 [GCSE isotope lesson on desktop](gcse-atom-desktop.webp) · [OCR liver example on a phone](f170-liver-phone.webp)
