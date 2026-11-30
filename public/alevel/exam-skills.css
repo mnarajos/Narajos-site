@@ -71,6 +71,10 @@
 .al-table {
   overflow: auto;
 }
+.al-fractionation .al-table th:first-child {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
 al-paper-scroll {
   display: block;
 }

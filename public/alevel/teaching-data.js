@@ -1298,6 +1298,23 @@ window.ALevelTeachingFamilies.extended = {
   schemaVersion: 1,
 };
 
+// The fractionation Learn sequence keeps the existing Revise questions separate.
+window.ALevelTeachingFamilies.a2fractionation = {
+  id:"a2fractionation", title:"Cell fractionation and ultracentrifugation", topics:["a2"], papers:["p1", "p3"],
+  principle:"Prepare cells to protect organelles, then follow the supernatant through successive spins. Compare marker activities to judge enrichment; enrichment does not establish purity.",
+  model:[
+    "Homogenise tissue in a cold, isotonic, buffered solution and filter. Spin the filtrate: retain the pellet separately and transfer the supernatant (the liquid above it) to the next, faster spin. Water crosses membranes in both directions in an isotonic solution, with no net movement when water potentials are equal.",
+    "The table compares two fractions. Marker activity is measured per mg of total protein; one unit (U) converts 1 µmol of substrate per minute under the assay conditions. The mitochondrial marker is an enzyme associated with mitochondria; the lysosomal marker is associated with lysosomes.",
+    "Fraction B has a higher mitochondrial marker activity per mg protein than A (8 versus 2 U mg⁻¹), which supports mitochondrial enrichment in B relative to A. B also has lysosomal marker activity (1 U mg⁻¹): these measurements do not establish that it contains only mitochondria."
+  ],
+  evidence:["Worked comparison: pellet marker activity per mg total protein",["Pellet","Mitochondrial marker (U mg⁻¹)","Lysosomal marker (U mg⁻¹)"],[["A","2","6"],["B","8","1"]]],
+  tasks:[
+    {kind:"choice",guided:true,prompt:"What is the supernatant?",options:["The liquid above the pellet after spinning","The solid pellet at the bottom of the tube","The debris removed by filtering","The solution the tissue is first placed in"],answer:0,hints:["Look for the liquid transferred after a spin."],why:"After each spin, the supernatant is the liquid above the pellet. Transfer it for the next, faster spin."},
+    {kind:"choice",stimulus:"A new preparation produces three pellet fractions. Each marker enzyme is assayed using the same conditions across all fractions. Compare fractions within each marker. One unit (U) converts 1 µmol of substrate per minute; activities are per mg of total protein. The mitochondrial marker is associated with mitochondria and the lysosomal marker with lysosomes.",evidence:["Fresh preparation: pellet marker enzyme activities",["Pellet","Mitochondrial marker (U mg⁻¹)","Lysosomal marker (U mg⁻¹)"],[["P","2","7"],["Q","9","2"],["R","4","5"]]],instruction:"Which fraction is most likely enriched in mitochondria relative to the other fractions?",options:["P","Q","R"],answer:1,hints:["Compare mitochondrial marker activity per mg protein across the three fractions."],why:"Q has the highest mitochondrial marker activity: 9 U mg⁻¹, compared with 2 in P and 4 in R. This supports mitochondrial enrichment, not purity."},
+    {kind:"writing",stimulus:"The same fresh preparation was tested for mitochondrial and lysosomal marker enzymes. One unit (U) converts 1 µmol of substrate per minute under the assay conditions; activity is per mg of total protein.",evidence:["Fresh preparation: pellet marker enzyme activities",["Pellet","Mitochondrial marker (U mg⁻¹)","Lysosomal marker (U mg⁻¹)"],[["P","2","7"],["Q","9","2"],["R","4","5"]]],instruction:"Explain which fraction is most likely enriched in mitochondria, cite the evidence, and state whether the results establish purity.",hints:["Compare the mitochondrial values, then consider the lysosomal marker in the same fraction."],points:["Q has the highest mitochondrial marker activity per mg protein (9 U mg⁻¹, versus 2 and 4 in P and R).","This supports mitochondrial enrichment relative to the other fractions.","Purity is not established: Q also has lysosomal marker activity (2 U mg⁻¹), and the measurements do not identify every component."]}
+  ], catchup:"a2-fract", specification:"3.2.1.3", schemaVersion:1
+};
+
 // Topic 7 Learn journeys use the existing teaching and self-review controls.
 Object.assign(window.ALevelTeachingFamilies, {
   a7pedigree: {
