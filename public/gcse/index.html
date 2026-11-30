@@ -6707,9 +6707,10 @@ function openB1Learn(pair,trigger,fromHistory){
  $("#fb [data-feedback-animate]")?.removeAttribute("data-feedback-animate");
  learnReturnFocus=trigger;lastLearn={pair:pair,trigger:trigger,cur:L&&L.cur};
  var d=document.createElement("dialog");d.id="gcse-learn-dialog";d.className="gcse-learn-dialog";d.setAttribute("aria-labelledby","gcse-learn-title");
- d.innerHTML='<div class="gcse-learn-head"><h2 id="gcse-learn-title">Learn: '+esc(pair.title)+'</h2><button type="button" class="btn" id="close-gcse-learn">Return to question</button></div><div class="gcse-learn-warning" id="gcse-learn-warning" role="group" aria-label="Leave question" hidden><p>Opening GCSE here will leave the question. Your current response and feedback will not be saved.</p><button type="button" class="btn" id="gcse-learn-stay">Stay in Learn</button><button type="button" class="btn" id="gcse-learn-leave">Leave question and open GCSE</button></div><iframe title="Learn: '+esc(pair.title)+'" src="'+esc(gcseLearnHref(pair,L&&L.c&&L.c.id))+'&amp;returnToQuestion=1"></iframe>';
+ d.innerHTML='<div class="gcse-learn-head"><h2 id="gcse-learn-title">Learn: '+esc(pair.title)+'</h2><button type="button" class="btn" id="close-gcse-learn">Return to question</button></div>'+
+  (pair.inline?'<div class="gcse-learn-inline">'+pair.inline()+'</div>':'<div class="gcse-learn-warning" id="gcse-learn-warning" role="group" aria-label="Leave question" hidden><p>Opening GCSE here will leave the question. Your current response and feedback will not be saved.</p><button type="button" class="btn" id="gcse-learn-stay">Stay in Learn</button><button type="button" class="btn" id="gcse-learn-leave">Leave question and open GCSE</button></div><iframe title="Learn: '+esc(pair.title)+'" src="'+esc(gcseLearnHref(pair,L&&L.c&&L.c.id))+'&amp;returnToQuestion=1"></iframe>');
  var frame=$("iframe",d);
- frame.addEventListener("load",function(){
+ frame?.addEventListener("load",function(){
   if(learnObserver){learnObserver.disconnect();learnObserver=null;}
   $("#gcse-learn-warning",d).hidden=true;
   try{
@@ -6760,9 +6761,21 @@ function showHigherTierOnly(topic,concept,focus){
   '<section class="gcse-teaching" aria-labelledby="higher-tier-heading">'+
   '<h2 id="higher-tier-heading">Higher tier</h2><p>Choose Higher in Settings to open this material.</p></section>',focus);
 }
+function foodTestMethod(headingId="food-teaching-title"){
+ return '<section class="key food-method" aria-labelledby="'+headingId+'"><h2 id="'+headingId+'">Learn the method</h2><table><caption class="sr-only">Food tests and positive results</caption><thead><tr><th scope="col">Food</th><th scope="col">Reagent / method</th><th scope="col">Positive result</th></tr></thead><tbody>'+
+  '<tr><th scope="row">Reducing sugar</th><td>Benedict’s; heat in a water bath</td><td>Blue → green, yellow, orange or brick-red</td></tr>'+
+  '<tr><th scope="row">Starch</th><td>Iodine</td><td>Orange-brown → blue-black</td></tr>'+
+  '<tr><th scope="row">Protein</th><td>Biuret</td><td>Blue → purple</td></tr>'+
+  '<tr><th scope="row">Lipid</th><td>Shake with ethanol, then add water; keep away from flames</td><td>Cloudy white emulsion</td></tr></tbody></table>'+
+  '<p>Benedict’s detects reducing sugars such as glucose. If the test works, blue means none was detected; non-reducing sugars such as sucrose could still be present.</p>'+
+  '<p>Test a known positive and a water negative control in the same way. If the positive control fails, a negative sample is inconclusive.</p></section>';
+}
+function foodTestsLearn(topic,concept){
+ return topic==="b2"&&concept.id==="foodtests"?{title:concept.title,inline:()=>foodTestMethod("food-dialog-method-title")}:null;
+}
 function subtopicRoutes(topic,concept,current){
  var path="#subtopic-"+topic+"-"+concept.id;
- var available=gcseLearnPairs(topic,concept.id).length?["learn","revise"]:["revise"];
+ var available=(foodTestsLearn(topic,concept)||gcseLearnPairs(topic,concept.id).length)?["learn","revise"]:["revise"];
  return gcseRouteNav(path,current,available,"#lesson-"+topic+"-"+concept.id);
 }
 function showGcseSubtopic(topic,concept,mode,focus){
@@ -6770,7 +6783,9 @@ function showGcseSubtopic(topic,concept,mode,focus){
  var teaching=gcseLearnPairs(topic,concept.id),revise="#lesson-"+topic+"-"+concept.id;
  var h='<p class="crumb"><a href="#topic-'+topic+'">← '+esc(DATA[topic].title)+'</a></p>'+
   '<h1>'+esc(concept.title)+(concept.tier==="HT"?htBadge():"")+'</h1>'+subtopicRoutes(topic,concept,mode);
- if(mode==="learn"&&teaching.length){
+ if(mode==="learn"&&foodTestsLearn(topic,concept)){
+  h+=foodTestMethod();
+ }else if(mode==="learn"&&teaching.length){
   h+='<section class="gcse-teaching" aria-labelledby="gcse-teaching-heading"><h2 id="gcse-teaching-heading">Teaching and worked examples</h2><ul class="gcse-teaching-links">'+
    teaching.map(function(pair){
     return '<li><a href="'+esc(gcseLearnHref(pair,concept.id))+'">'+esc(pair.label||pair.title)+'</a></li>';
@@ -6843,7 +6858,7 @@ function showTopic(t,focus,route="learn"){
        list.parentElement.innerHTML=gcseDevelopment(T.title,"Learn",path+"?route=revise");
        return;
      }
-     list.innerHTML=lessons.map(function([id,title,year]){
+     list.innerHTML=(t==="b2"?'<li><a href="#subtopic-b2-foodtests?route=learn">Food tests</a></li>':"")+lessons.map(function([id,title,year]){
        var higher=/ · Higher Tier$/i.test(title);
        return '<li><a href="'+esc(gcseLearnHref({id:id,year:year,route:"learn"}))+'">'+
         esc(title.replace(/ · Higher Tier$/i,""))+(higher?htBadge():"")+'</a></li>';
@@ -6970,7 +6985,7 @@ function showQ(){
  }else{body=renderExtra(q);}
  var badge=(q.qc||(!L.slop&&L.qc===q0)?'<span class="qcb">Quick check</span> ':'')+(q.tier==="HT"?'<span class="ht" title="Higher tier content">HT</span>':'');
  var foodLesson=!L.slop&&!L.rvMode&&L.t==="b2"&&L.c.id==="foodtests";
- var foodTeaching=foodLesson&&L.i===0?'<section class="key food-method" aria-labelledby="food-teaching-title"><h2 id="food-teaching-title">Learn the method</h2><table><caption class="sr-only">Food tests and positive results</caption><thead><tr><th scope="col">Food</th><th scope="col">Reagent / method</th><th scope="col">Positive result</th></tr></thead><tbody><tr><th scope="row">Reducing sugar</th><td>Benedict’s; heat in a water bath</td><td>Blue → green, yellow, orange or brick-red</td></tr><tr><th scope="row">Starch</th><td>Iodine</td><td>Orange-brown → blue-black</td></tr><tr><th scope="row">Protein</th><td>Biuret</td><td>Blue → purple</td></tr><tr><th scope="row">Lipid</th><td>Shake with ethanol, then add water; keep away from flames</td><td>Cloudy white emulsion</td></tr></tbody></table><p>Benedict’s detects reducing sugars such as glucose. If the test works, blue means none was detected; non-reducing sugars such as sucrose could still be present.</p><p>Test a known positive and a water negative control in the same way. If the positive control fails, a negative sample is inconclusive.</p></section><h2 class="food-practice-title">Practise the method</h2>':'';
+ var foodTeaching=foodLesson&&L.i===0?foodTestMethod()+'<h2 class="food-practice-title">Practise the method</h2>':'';
  var foodWorked=foodLesson&&q.q.indexOf("A sample stays blue after a Benedict’s test.")===0?'<section class="food-worked" aria-labelledby="food-worked-title"><h2 id="food-worked-title">Worked example</h2><p>A drink heated with Benedict’s turns green; a glucose control turns orange and a water control stays blue. The controls support the test, so reducing sugar was detected in the drink.</p></section>':'';
  var learnPair=!L.slop&&L.c&&questionLearnPair(L.t,L.c.id,q,q0);
  var standardLesson=!L.slop&&!L.rvMode&&L.c&&!examTechnique(L.c);
@@ -6996,6 +7011,14 @@ function showQ(){
  current.vocabPolicy=vocabPolicy;
  window.SiteVocabulary?.setAssessment(questionForm,vocabPolicy);
  var learnButton=$("#question-learn");if(learnButton)learnButton.onclick=function(){openB1Learn(learnPair,learnButton);};
+ if(foodLesson){
+  var foodLearn=$('.learning-routes a[href$="route=learn"]',main);
+  foodLearn.dataset.gcseInlineLearn="";
+  foodLearn.onclick=function(event){
+   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+   event.preventDefault();openB1Learn(foodTestsLearn(L.t,L.c),foodLearn);
+  };
+ }
  if(current.supportStandard){
   var reteach=$("details.question-help",questionForm);
   if(reteach)reteach.addEventListener("toggle",function(){
@@ -7754,7 +7777,7 @@ function siteLeavePrompt(onLeave){
 document.addEventListener("click",function(e){
  if(siteLeaveAllowed||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
  var a=e.target.closest&&e.target.closest("a[href]");
- if(!a||a.target==="_blank"||a.hasAttribute("download")||!siteWorkActive())return;
+ if(!a||a.target==="_blank"||a.hasAttribute("download")||a.hasAttribute("data-gcse-inline-learn")||!siteWorkActive())return;
  var href=a.getAttribute("href"),url;
  if(!href)return;
  try{url=new URL(href,location.href);}catch(_){return;}

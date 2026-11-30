@@ -101,3 +101,8 @@
   padding-block-end: 0;
   border-block-end: 0;
 }
+
+.course-gcse .gcse-learn-inline {
+  padding-inline: .75rem;
+  overflow-y: auto;
+}

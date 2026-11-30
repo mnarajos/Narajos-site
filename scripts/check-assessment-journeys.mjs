@@ -22,9 +22,16 @@ export async function checkAssessmentJourneys(browser,base) {
       await food.locator("#act").press("Enter");
     };
     await food.addInitScript(()=>{window.name="kstest";});
-    await food.goto(base+"/gcse/#lesson-b2-foodtests",{waitUntil:"domcontentloaded"});
+    await food.goto(base+"/gcse/#topic-b2",{waitUntil:"domcontentloaded"});
     const teaching=food.getByRole("heading",{name:"Learn the method",exact:true});
+    const routes=food.getByRole("navigation",{name:"Learning routes"});
+    await food.getByRole("region",{name:"Teaching and worked examples"}).getByRole("link",{name:"Food tests",exact:true}).press("Enter");
+    await teaching.waitFor();
+    assert.equal(await routes.getByRole("link",{name:"Learn",exact:true}).getAttribute("aria-current"),"page");
+    await routes.getByRole("link",{name:"Revise",exact:true}).press("Enter");
+    await food.waitForURL("**/#lesson-b2-foodtests");
     const practice=food.getByRole("heading",{name:"Practise the method",exact:true});
+    await practice.waitFor();
     assert(await teaching.isVisible());
     assert(await practice.isVisible());
     const table=food.locator("table");
@@ -68,6 +75,21 @@ export async function checkAssessmentJourneys(browser,base) {
     // Use the manual keyboard flow so the pointer auto-check timer cannot advance this test.
     await checkFoodAnswer("To compare colours with a test that has no reducing sugar in it");
     assert(await food.locator('#fb [data-learning-feedback="correct"][data-feedback-animate]').isVisible());
+    const foodFeedback=await food.locator("#fb").innerText();
+    const learnMethod=routes.getByRole("link",{name:"Learn",exact:true});
+    await learnMethod.press("Enter");
+    const methodDialog=food.getByRole("dialog",{name:"Learn: Food tests"});
+    await methodDialog.getByRole("heading",{name:"Learn the method",exact:true}).waitFor();
+    await methodDialog.getByRole("button",{name:"Return to question",exact:true}).press("Enter");
+    await methodDialog.waitFor({state:"hidden"});
+    await food.waitForFunction(()=>!history.state?.gcseLearn);
+    assert.equal(await food.locator("#fb").innerText(),foodFeedback);
+    assert.equal(await food.locator('#fb [data-feedback-animate]').count(),0);
+    await learnMethod.press("Enter");
+    await methodDialog.waitFor();
+    await food.goBack();
+    await methodDialog.waitFor({state:"hidden"});
+    assert.equal(await food.locator("#fb").innerText(),foodFeedback);
     await food.locator("#act").click();
     assert.equal(await food.getByRole("heading",{name:"Worked example",exact:true}).count(),0);
 
