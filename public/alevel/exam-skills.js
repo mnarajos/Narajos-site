@@ -568,6 +568,7 @@
         const review = node("details", null, "al-review-example");
         const content = practise(active, family, state, {
           context: options.context,
+          topic7Learn: options.topic7Learn,
           back: options.back,
           catalogueHref: options.catalogueHref,
           review,
@@ -849,7 +850,7 @@
     const block = node("section", null, "al-teaching al-practice");
     host.append(block);
     const persist = flow.persist || (() => saveFamily(family, state));
-    const topic7Learn = family.topics?.includes("a7") && Boolean(flow.context);
+    const topic7Learn = Boolean(flow.topic7Learn);
     state.hintOpenedAt ||= {};
     const hintsFor = q => q.hints || ["Identify what changes, then connect it to the effect named in the question."];
     const isAccepted = i => Boolean(state.outcomes[i] && state.outcomes[i] !== "needs-practice");
@@ -2295,7 +2296,7 @@
     catchup(host, topic, concept, options) {
       const source = topic + "-" + concept;
       const family = families[catchupMap[source]];
-      if (family) journey(host, family, { ...options, context: contextualLink(family, "catchup-" + source) });
+      if (family) journey(host, family, { ...options, topic7Learn: topic === "a7", context: contextualLink(family, "catchup-" + source) });
     },
     searchActivities,
     validFamily(route) {
@@ -2360,7 +2361,7 @@
     },
     links(topic) {
       const ids = Object.values(families)
-        .filter((f) => f.topics.includes(topic))
+        .filter((f) => Object.hasOwn(skillDetails, f.id) && f.topics.includes(topic))
         .map((f) => f.id);
       return ids
         .map(

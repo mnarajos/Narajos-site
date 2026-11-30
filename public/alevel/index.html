@@ -6856,6 +6856,9 @@ function showCatchup(t,c,step,focus,returnRoute){
  if(t==="a6"&&c.id==="heartrate")practicalAction+='<p><a href="/teaching/simulations/cardiac-cycle/" target="_blank" rel="noopener noreferrer">Cardiac model (opens in a new tab)</a> · Select Electrical conduction.</p>';
  if(t==="a6"&&c.id==="kidney")practicalAction+='<p><a href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a></p>';
  if(!returnRoute)h+=practicalAction;
+ // The Topic 4 mean question opens this page for its worked running-mean example.
+ if(!returnRoute&&t==='a7'&&c.id==='fieldwork'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a4-sampling'&&window.ALevelRunningMean)
+  h+=window.ALevelRunningMean.render('a7','fieldwork',0);
  if(returnRoute){
   h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← Return to your question</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
    catchupChunks(notes,synapse,t,c.id)+'</section>';
