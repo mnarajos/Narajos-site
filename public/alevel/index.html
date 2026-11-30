@@ -6931,7 +6931,7 @@ function startLesson(t,c){
  if(!L.fromRP12&&(t.charAt(0)==="p"||/\(RP\d/.test(c.title)||c.passage))showIntro();else{L.phase="q";showQ();}
 }
 
-function lessonTop(){return (L.fromRP12?'<p><a href="#practical-12">← Return to the practical</a></p>':'')+(L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+backTo(L.t).h+'">✕ Leave<span class="xt"> lesson</span></a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+(S.sound?BELL:BELLOFF)+'<span class="sndt">'+(S.sound?' Sound on':' Sound off')+'</span></button></div>';}
+function lessonTop(){return (L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+(L.fromRP12?'practical-12':backTo(L.t).h)+'">✕ '+(L.fromRP12?'Return to the practical':'Leave<span class="xt"> lesson</span>')+'</a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+(S.sound?BELL:BELLOFF)+'<span class="sndt">'+(S.sound?' Sound on':' Sound off')+'</span></button></div>';}
 function wireTop(){var sx=$("#slopx");if(sx)sx.onclick=slopFinish;var b=$(".snd");if(b)b.onclick=function(){setSound(!S.sound);say(S.sound?"Sound on":"Sound off");};
  var bk=$("#qback");if(bk){if(L.i<=0&&L.slop)bk.disabled=true;bk.onclick=goBack;}
  var ex=$("a.exit");if(ex&&!L.slop)ex.onclick=function(e){if(L&&!L.fin&&L.first.size>0){e.preventDefault();askLeave({leave:function(){location.hash=ex.getAttribute("href");}});}};
@@ -7430,7 +7430,7 @@ function finish(){
  if(back)h+='<a class="btn primary big" href="#lesson-'+t+'-'+back.id+'">Go to: '+esc(back.title)+'</a>';
  if(!ms)h+='<button type="button" class="btn '+(back?'':'primary ')+'big" id="again">Try again</button>';
  if(nextC)h+='<a class="btn '+(ms?'primary ':'')+'big" href="#lesson-'+t+'-'+nextC.id+'">Next: '+esc(nextC.title)+'</a>';
- var bk=backTo(t);h+='<a class="btn big" href="#'+bk.h+'">'+esc(bk.label)+'</a></div>';
+ var bk=L.fromRP12?{h:'practical-12',label:'Return to the practical'}:backTo(t);h+='<a class="btn big" href="#'+bk.h+'">'+esc(bk.label)+'</a></div>';
  render(h);
 
  var ag=$("#again");if(ag)ag.onclick=function(){startLesson(t,c);};
@@ -7880,6 +7880,7 @@ function route(focus){
   return;
  }
  var nextPractical=legacyPracticalRoute(nextHash);
+ if(nextPractical&&nextPractical.number===12&&nextPractical.mode==="revise"){viewedRoute=nextHash;location.replace("#lesson-a7-fieldwork");return;}
  var currentPractical=legacyPracticalRoute(viewedRoute);
  var currentPracticalNumber=currentPractical?currentPractical.number:previousPilotNumber;
  if(!pilotRoute&&nextPractical&&nextPractical.number===currentPracticalNumber&&main.querySelector('#rp-activity')){
@@ -7967,7 +7968,6 @@ function route(focus){
  if(h==="practicals")return showPracticals(focus);
  if(plantRoute)return showPlantTransport(plantRoute,focus);
  if(pilotRoute)return pilotRoute.number===4?(pilotRoute.route==="learn"&&pilotRoute.task!=="learn-reteach"?showPractical(4,focus,pilotRoute):showMembranePilot(pilotRoute,focus)):pilotRoute.number===0?showOsmosisTheory(focus,pilotRoute):showPractical(pilotRoute.number,focus,pilotRoute);
- if(nextPractical&&nextPractical.number===12&&nextPractical.mode==="revise"){location.replace("#lesson-a7-fieldwork");return;}
  if(nextPractical)return showPractical(nextPractical.number,focus,nextPractical.jump);
  if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)return showPaper(pp,focus);}
  if((m=/^(ptopics|prac|pskills)-(p[123])$/.exec(h))){var px=PAPERS.filter(function(x){return x.id===m[2];})[0];if(px)return (m[1]==="ptopics"?showPTopics:m[1]==="prac"?showPPrac:showPSkills)(px,focus);}

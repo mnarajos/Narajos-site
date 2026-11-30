@@ -593,7 +593,7 @@
         if (moveFocus) focus(content.querySelector(".al-stimulus-heading, .al-task-prompt") || content.querySelector("h2"));
       }
       if (state.phase !== "practice" && (!options.paper || pendingIndependent().length)) {
-        const skip = button(options.paper ? skipLabel() : options.topic7Learn ? "Skip worked example: try a Learn question" : "Go straight to questions", () => practiseNow(true, true));
+        const skip = button(options.paper ? skipLabel() : options.topic7Learn ? "Try without support" : "Go straight to questions", () => practiseNow(true, true));
         skip.classList.add("al-secondary");
         secondary.append(skip);
       }
