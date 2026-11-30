@@ -91,6 +91,14 @@ try {
   assert.match(await page.locator('#review-text').innerText(),/Compare your reasoning/);
   assert.equal((await readRuns(page)).at(-1).review.finished,undefined);
   await page.setViewportSize({width:320,height:800});
+  const choicesFit = await page.locator('#cctrls').evaluate(controls => {
+    const bounds = controls.getBoundingClientRect();
+    return [...controls.querySelectorAll('label')].every(label => {
+      const choice = label.getBoundingClientRect();
+      return choice.left >= bounds.left && choice.right <= bounds.right + 1;
+    });
+  });
+  assert(choicesFit, 'All three variable choices must fit inside the workbench at 320 px.');
   await page.locator('#closeups summary').press('Enter');
   await page.getByRole('button',{name:'Membrane close-up'}).press('Enter');
   assert(await page.locator('#zsvg').isVisible());

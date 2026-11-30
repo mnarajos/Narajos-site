@@ -11,10 +11,11 @@ main > .spec { margin: 0; font-weight: 650; }
 .workbench, #outcome { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 2rem); }
 .workbench:has(#bench[hidden]) { grid-template-columns: 1fr; }
 .experiment-controls { min-width: 0; }
-#cctrls fieldset { padding: 0; margin: 0; border: 0; }
+#cctrls fieldset { min-inline-size: 0; padding: 0; margin: 0; border: 0; }
 #cctrls legend, #interpret label, #prediction label { font-weight: 700; display: block; margin: 0 0 .55rem; color: var(--ink); }
 #cctrls legend { font-size: 1.15rem; }
-#cctrls .seg { display: inline-flex; border: 1px solid var(--acc); border-radius: .65rem; flex-wrap: nowrap; }
+#cctrls .seg { display: inline-flex; border: 1px solid var(--acc); border-radius: .65rem; max-inline-size: 100%; flex-wrap: wrap; }
+#cctrls .seg label { flex: 1 0 auto; }
 #cctrls .seg span { min-height: 44px; justify-content: center; }
 #cctrls input:checked+span { text-decoration: underline; text-underline-offset: .28em; }
 .conditions, .resource-links { font-size: .92rem; color: var(--muted); }
