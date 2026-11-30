@@ -19,7 +19,7 @@ async function back(page) {
 }
 
 try {
-  browser = await engine.launch({ headless: true });
+  browser = await engine.launch({ headless: true, executablePath: engineName === "chromium" ? process.env.RP11_CHROMIUM_EXECUTABLE : undefined });
   const errors = [];
   for (const [width, height] of [[390, 844], [1280, 900]]) {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
@@ -108,6 +108,8 @@ try {
   simulation.on("pageerror", error => errors.push(error.message));
   try {
     await simulation.goto(base + "/alevel/glucose-calibration/");
+    await simulation.locator("#activities summary").click();
+    await simulation.getByRole("link", { name: "Rehearse the handbook method" }).click();
     await simulation.locator('#tasks [data-act="adv"]').click();
     await simulation.locator("#in-c2").fill("0.8");
     await simulation.waitForFunction(() => JSON.parse(localStorage.getItem("kst-rp11-v3") || "{}").st?.txt?.["c2:0"] === "0.8");
@@ -117,6 +119,7 @@ try {
     await back(simulation);
     assert.equal(await simulation.locator("#rp-activity input[type=text]").first().inputValue(), "4");
     await simulation.getByRole("link", { name: "Open simulation", exact: true }).click();
+    await simulation.getByRole("link", { name: "Resume method practice" }).click();
     await simulation.locator("#in-c2").waitFor();
     assert.equal(await simulation.locator("#in-c2").inputValue(), "0.8");
   } finally { await simulation.close(); }
