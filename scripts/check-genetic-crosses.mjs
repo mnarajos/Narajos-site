@@ -93,27 +93,30 @@ try {
   await page.close();console.log(`${width}px: all 19 steps, answer cases, review, feedback, navigation and reflow passed`);
  }
  // Direct Learn entrances preserve their source and practice work across steps and return.
- const entries = {genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
+ const entries = {genterms:['mono','Build a cross from evidence'],codom:['codominance','Map alleles to a phenotype'],sexlink:['sex-linkage','Keep sex and phenotype together'],dihybrid:['dihybrid','Combine independent gametes'],linkage:['linkage','Predict linked gamete frequencies'],epistasis:['epistasis','Map genotype classes before ratios'],pedigree:['diagram','Construct a complete diagram'],chisq:['evaluate','Evaluate an inheritance claim']};
  for (const width of [1280,375]) {
-  const p=await browser.newPage({viewport:{width,height:900}});
-  for (const [concept,step] of Object.entries(entries)) {
+  const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  for (const [concept,[step,title]] of Object.entries(entries)) {
    await p.goto(base+'/alevel/#catchup-a7-'+concept);
-   const practice=p.getByRole('link',{name:'Independent Practice: genetic crosses',exact:true});
+   const practice=p.getByRole('link',{name:'Independent Practice: genetic crosses — '+title+' (opens in a new tab)',exact:true});
    assert.equal(await practice.count(),1,concept+': Learn link');
-   await practice.click();
-   assert.equal(new URL(p.url()).searchParams.get('return'),concept);
-   assert.equal(new URL(p.url()).hash,'#'+step);
-   await p.locator('#step-title').waitFor();
-   const field=p.locator('#activity input[data-field], #draft').first();
+   assert.equal(await practice.getAttribute('target'),'_blank');
+   const [activity]=await Promise.all([p.waitForEvent('popup'),practice.click()]);
+   await activity.locator('#step-title').waitFor();
+   assert.equal(new URL(activity.url()).searchParams.get('return'),concept);
+   assert.equal(new URL(activity.url()).hash,'#'+step);
+   assert.equal(await activity.locator('#step-title').innerText(),title);
+   const field=activity.locator('#activity input[data-field], #draft').first();
    await field.fill('my practice draft');
-   await p.locator('#task-menu').evaluate(el=>el.closest('details').open=true);
-   await p.locator('#task-menu a[href="#mono"]').click();
-   assert.equal(new URL(p.url()).searchParams.get('return'),concept,concept+': source survives step navigation');
-   const back=p.getByRole('link',{name:/Return to .* Learn/});
-   await back.click();
+   await activity.locator('#task-menu').evaluate(el=>el.closest('details').open=true);
+   await activity.locator('#task-menu a[href="#mono"]').click();
+   assert.equal(new URL(activity.url()).searchParams.get('return'),concept,concept+': source survives step navigation');
+   await activity.getByRole('link',{name:/Return to .* Learn/}).focus();
+   await Promise.all([activity.waitForEvent('close'),activity.keyboard.press('Enter').catch(error=>{if(!activity.isClosed())throw error;})]);
    assert.equal(new URL(p.url()).hash,'#catchup-a7-'+concept);
-   await p.getByRole('link',{name:'Independent Practice: genetic crosses',exact:true}).click();
-   assert.equal(await p.locator('#activity input[data-field], #draft').first().inputValue(),'my practice draft',concept+': practice draft restored');
+   const [again]=await Promise.all([p.waitForEvent('popup'),practice.click()]);
+   assert.equal(await again.locator('#activity input[data-field], #draft').first().inputValue(),'my practice draft',concept+': practice draft restored');
+   await again.close();
   }
   await p.goto(url+'?return=https%3A%2F%2Fexample.com%2F#mono');
   assert.equal(await p.locator('#learn-return').isVisible(),false,'unrecognised origins do not create links');
