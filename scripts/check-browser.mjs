@@ -536,7 +536,15 @@ try{
  await screen(desktop,"teaching-overview");
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
- assert.equal(await simulationCards.count(),11,"Simulation catalogue does not contain eleven clickable cards");
+ assert.equal(await simulationCards.count(),12,"Simulation catalogue does not contain twelve clickable cards");
+ const beetrootCard=simulationCards.filter({has:desktop.getByRole("heading",{name:"Membrane permeability in beetroot",exact:true})});
+ assert.equal(await beetrootCard.count(),1);
+ assert.equal(await beetrootCard.locator(".sim-meta").innerText(),"A-level Biology · AQA required practical 4");
+ assert.equal(await beetrootCard.getAttribute("href"),"/alevel/beetroot/");
+ await beetrootCard.click();
+ await desktop.waitForURL("**/alevel/beetroot/");
+ await desktop.getByRole("heading",{name:"Membrane permeability in beetroot",exact:true}).waitFor();
+ await desktop.goBack();
  const glucoseCard=simulationCards.filter({has:desktop.getByRole("heading",{name:"Glucose calibration",exact:true})});
  assert.equal(await glucoseCard.count(),1);
  assert.equal(await glucoseCard.locator(".sim-meta").innerText(),"A-level Biology · AQA required practical 11");
