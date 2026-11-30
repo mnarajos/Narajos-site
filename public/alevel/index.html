@@ -4824,7 +4824,7 @@ function legacyPracticalRoute(hash){
 }
 function practicalLearningRoutes(number,current){
  return courseLearningRoutes({
-  learn:practicalRoute(number,"learn"),revise:practicalRoute(number,"revise"),challenge:practicalRoute(number,"challenge")
+  learn:practicalRoute(number,"learn"),revise:number===12?"#lesson-a7-fieldwork":practicalRoute(number,"revise"),challenge:practicalRoute(number,"challenge")
  },current,"challenge");
 }
 function practicalReviseIntro(r){
@@ -6599,10 +6599,11 @@ function showTopicDevelopment(t,c,mode,focus){
 function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
 function showTopic(t,focus){
  L=null;var T=DATA[t];window._tc=t;
- var AL=availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
+ var AL=t==="a7"?DATA[t].concepts.filter(function(c){return avail(c)||c.id==="linkage"||c.id==="epistasis";}):availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
  var pp=PAPERS.filter(function(p){return p.topics.indexOf(t)>-1||(p.skills3&&p.skills3.some(function(x){return x[0]===t;}));})[0];
  var parent=window.ALevelCourseNavigation.parent()||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
  var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
+ if(t==='a7')h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView();document.getElementById(this.hash.slice(1)).focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
  if(S.tier==="FH"&&T.note)h+='<p class="note">'+esc(T.note)+'</p>';
  if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
@@ -6621,7 +6622,7 @@ function showTopic(t,focus){
  });
  stages.forEach(function(list,d){  if(!list)return;
   if(d===4)h+='<details class="al-teaching topic-revision-options"><summary>Other ways to revise this topic</summary>';
-  h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+headings[d]+'</h2><ul class="concepts">';
+  h+='<section class="stage" aria-labelledby="st'+d+'"><h2 tabindex="-1" id="st'+d+'">'+headings[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
    var ms=isMastered(t,c),best=bestFor(t,c),cls=ms?"mastered":"ready";
    var historical=best!=null && S.best[bkey(t,c)]?.checkedIndependent?.[S.tier]==null;
@@ -6639,7 +6640,8 @@ function showTopic(t,focus){
    if(t==='a2'&&c.id==='osmosis'||isPlantConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(t==='a2'&&c.id==='active')h+='<a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice<span class="sr-only">: co-transport, same direction, different gradients</span></a>';
    var crossStep={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
-   if(t==='a7'&&crossStep[c.id])h+='<a class="al-quiet-link" href="/alevel/inheritance-carrier/#'+crossStep[c.id]+'">Independent Practice: genetic crosses</a>';
+ var crossTitle={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
+   if(t==='a7'&&crossStep[c.id])h+='<a class="al-quiet-link" href="/alevel/inheritance-carrier/#'+crossStep[c.id]+'">Independent Practice: genetic crosses — '+esc(crossTitle[c.id])+'</a>';
    if(isPlantConcept(t,c))h+='<a class="al-quiet-link" href="#plant-transport?route=learn">Plant transport activities</a>';
    h+='</div>';
    var practical=practicalFor(t,c.id);
@@ -6850,7 +6852,8 @@ function showCatchup(t,c,step,focus,returnRoute){
  if(rp4Return)practicalAction='<p><a class="btn" href="'+membranePracticalHref(rp4Return[1])+'">Explore the practical</a></p>';
  if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a> · approximately 20–25 minutes</p>';
  var crossStep={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
- if(t==='a7'&&crossStep[c.id])practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/?return='+encodeURIComponent(c.id)+'#'+crossStep[c.id]+'">Independent Practice: genetic crosses</a></p>';
+ var crossTitle={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
+ if(t==='a7'&&crossStep[c.id])practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/?return='+encodeURIComponent(c.id)+'#'+crossStep[c.id]+'" target="_blank" rel="opener">Independent Practice: genetic crosses — '+esc(crossTitle[c.id])+' (opens in a new tab)</a></p>';
  if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
  if(t==="p3s"&&c.id==="dilutions"&&suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a6-glucal")practicalAction='<p>'+practicalLink(11,'glucose calibration')+'</p>';
  if(t==="a6"&&c.id==="heartrate")practicalAction+='<p><a href="/teaching/simulations/cardiac-cycle/" target="_blank" rel="noopener noreferrer">Cardiac model (opens in a new tab)</a> · Select Electrical conduction.</p>';
@@ -6877,7 +6880,9 @@ function showCatchup(t,c,step,focus,returnRoute){
   var visuals=window.KeystoneCatchupVisuals&&window.KeystoneCatchupVisuals.render(t,c.id);
   if(visuals)extra.innerHTML='<details class="al-key-notes"><summary>Related diagrams and simulations</summary>'+visuals+'</details>';
   if(ready)extra.insertAdjacentHTML('beforeend','<a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">More topic questions</a>');
-  exam.catchup(main.querySelector('.al-catchup-journey'),t,c.id,{notes:recap,extra:extra});
+  var nextTopic7=t==='a7'?DATA.a7.concepts.slice(DATA.a7.concepts.indexOf(c)+1).find(function(item){return !item.practiceLabel&&subtopicHasLearn('a7',item);}):null;
+  var returningTopic7=t==='a7'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a7-'+c.id;
+  exam.catchup(main.querySelector('.al-catchup-journey'),t,c.id,{notes:recap,extra:extra,topic7Actions:t==='a7'?{primaryLabel:returningTopic7?'Return to your question':'Revise this subtopic',primaryHref:'#lesson-a7-'+c.id,nextLabel:nextTopic7?'Next subtopic: '+nextTopic7.title:'',nextHref:nextTopic7?topicLearnHref('a7',nextTopic7):''}:null});
   return;
  }
  h+='<p class="spec">'+esc(DATA[t].code)+'</p>';
@@ -6922,11 +6927,11 @@ function startLesson(t,c){
  var qs=qsFor(c);var before={};
  DATA[t].concepts.forEach(function(x){if(isUnlocked(t,x))before[x.id]=1;});
  var qq=orderLesson(qs);
- L={t:t,c:c,queue:qq,total:qs.length,i:0,first:new Map(),retried:new Set(),phase:"intro",before:before,tier:S.tier};
- if(t.charAt(0)==="p"||/\(RP\d/.test(c.title)||c.passage)showIntro();else{L.phase="q";showQ();}
+ L={fromRP12:t==="a7"&&c.id==="fieldwork"&&/^practical-12(?:\?|$)/.test(practicalReturn),t:t,c:c,queue:qq,total:qs.length,i:0,first:new Map(),retried:new Set(),phase:"intro",before:before,tier:S.tier};
+ if(!L.fromRP12&&(t.charAt(0)==="p"||/\(RP\d/.test(c.title)||c.passage))showIntro();else{L.phase="q";showQ();}
 }
 
-function lessonTop(){return (L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+backTo(L.t).h+'">✕ Leave<span class="xt"> lesson</span></a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+(S.sound?BELL:BELLOFF)+'<span class="sndt">'+(S.sound?' Sound on':' Sound off')+'</span></button></div>';}
+function lessonTop(){return (L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+(L.fromRP12?'practical-12':backTo(L.t).h)+'">✕ '+(L.fromRP12?'Return to the practical':'Leave<span class="xt"> lesson</span>')+'</a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+(S.sound?BELL:BELLOFF)+'<span class="sndt">'+(S.sound?' Sound on':' Sound off')+'</span></button></div>';}
 function wireTop(){var sx=$("#slopx");if(sx)sx.onclick=slopFinish;var b=$(".snd");if(b)b.onclick=function(){setSound(!S.sound);say(S.sound?"Sound on":"Sound off");};
  var bk=$("#qback");if(bk){if(L.i<=0&&L.slop)bk.disabled=true;bk.onclick=goBack;}
  var ex=$("a.exit");if(ex&&!L.slop)ex.onclick=function(e){if(L&&!L.fin&&L.first.size>0){e.preventDefault();askLeave({leave:function(){location.hash=ex.getAttribute("href");}});}};
@@ -7425,7 +7430,7 @@ function finish(){
  if(back)h+='<a class="btn primary big" href="#lesson-'+t+'-'+back.id+'">Go to: '+esc(back.title)+'</a>';
  if(!ms)h+='<button type="button" class="btn '+(back?'':'primary ')+'big" id="again">Try again</button>';
  if(nextC)h+='<a class="btn '+(ms?'primary ':'')+'big" href="#lesson-'+t+'-'+nextC.id+'">Next: '+esc(nextC.title)+'</a>';
- var bk=backTo(t);h+='<a class="btn big" href="#'+bk.h+'">'+esc(bk.label)+'</a></div>';
+ var bk=L.fromRP12?{h:'practical-12',label:'Return to the practical'}:backTo(t);h+='<a class="btn big" href="#'+bk.h+'">'+esc(bk.label)+'</a></div>';
  render(h);
 
  var ag=$("#again");if(ag)ag.onclick=function(){startLesson(t,c);};
@@ -7875,6 +7880,7 @@ function route(focus){
   return;
  }
  var nextPractical=legacyPracticalRoute(nextHash);
+ if(nextPractical&&nextPractical.number===12&&nextPractical.mode==="revise"){viewedRoute=nextHash;location.replace("#lesson-a7-fieldwork");return;}
  var currentPractical=legacyPracticalRoute(viewedRoute);
  var currentPracticalNumber=currentPractical?currentPractical.number:previousPilotNumber;
  if(!pilotRoute&&nextPractical&&nextPractical.number===currentPracticalNumber&&main.querySelector('#rp-activity')){
