@@ -200,7 +200,17 @@ for(const [route,label] of [["/ks3/","KS3 Science"],["/gcse/","AQA GCSE Combined
 }
 requireTrue((home.match(/class="home-icon"/g)||[]).length===2,"Homepage tools must have distinctive icons");
 const simulated=read("teaching/simulations/index.html");
-requireTrue((simulated.match(/class="app-card sim-card sim-card--/g)||[]).length===11,"Simulation catalogue should have eleven fully clickable cards");
+const simulationCards=htmlTags(simulated,"a").filter(tag=>tag.class?.split(/\s+/).includes("sim-card"));
+const simulationDestinations=[
+ "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
+ "/teaching/simulations/cardiac-cycle/", "/alevel/beetroot/", "/alevel/chromatography/",
+ "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
+ "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/",
+ "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
+];
+requireTrue(simulationCards.length===simulationDestinations.length,"Simulation catalogue should have twelve fully clickable cards");
+for(const href of simulationDestinations)requireTrue(simulationCards.filter(card=>card.href===href).length===1,"Missing or duplicate simulation card: "+href);
+requireTrue(/<a\b[^>]*href="\/alevel\/beetroot\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<h3>Membrane permeability in beetroot<\/h3>(?:(?!<\/a>)[\s\S])*?<\/a>/.test(simulated),"Beetroot simulation card title or destination is incorrect");
 requireTrue(existsSync(path.join(root,"assets/site-nav.js")),"Site nav script missing");
 requireTrue(existsSync(path.join(root,"assets/catchup-visuals.css")),"Catch-up diagram styles missing");
 requireTrue(alevel.includes('src="/assets/catchup-visuals.js"')&&alevel.includes("KeystoneCatchupVisuals.render(t,c.id)"),"A-level catch-up visuals not wired");
