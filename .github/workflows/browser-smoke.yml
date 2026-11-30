@@ -55,7 +55,9 @@ jobs:
       - name: Test A-level practical activities
         run: node scripts/check-alevel-practicals.mjs
       - name: Test RP4 membrane permeability revision
-        run: node scripts/check-membrane-pilot.mjs
+        run: |
+          node scripts/check-membrane-pilot.mjs
+          node scripts/check-rp4-simulation.mjs
       - name: Test A-level course and paper navigation
         run: node scripts/check-alevel-course-navigation.mjs
       - name: Test paper-scoped A-level exam and maths skills

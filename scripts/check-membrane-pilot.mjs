@@ -98,8 +98,8 @@ try {
     await continuity.locator('.osm-routes').getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await pilot.locator('.osm-task h2').waitFor();
     assert(await continuity.getByRole("link", { name: "Return to question" }).isVisible());
-    await continuity.locator('.osm-routes').getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
-    await continuity.getByRole("heading", { name: "Site in development" }).waitFor();
+    await continuity.locator('.osm-routes').getByRole("link", { name: "Challenge" }).press("Enter");
+    await continuity.getByRole("heading", { name: "Challenge investigations" }).waitFor();
     await continuity.getByRole("link", { name: "Return to question" }).press("Enter");
     await pilot.getByRole("heading", { name: "Compare temperature treatments" }).waitFor();
     assert(await pilot.locator('input[value="pq"]').isChecked(), "the original response survives route changes");
@@ -109,8 +109,8 @@ try {
     // question just like its Learn route, including the draft and feedback.
     await pilot.locator(".osm-teaching").getByRole("link", { name: "Reteach" }).press("Enter");
     await pilot.getByRole("heading", { name: "Revisit membrane permeability" }).waitFor();
-    await continuity.locator('.osm-routes').getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
-    await continuity.getByRole("heading", { name: "Site in development" }).waitFor();
+    await continuity.locator('.osm-routes').getByRole("link", { name: "Challenge" }).press("Enter");
+    await continuity.getByRole("heading", { name: "Challenge investigations" }).waitFor();
     await continuity.getByRole("link", { name: "Open the practical", exact: true }).press("Enter");
     await continuity.locator('#rp-activity').waitFor();
     assert.match(new URL(continuity.url()).hash, /route=learn&return=revise-method/);
@@ -132,8 +132,8 @@ try {
     await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
     await pilot.getByRole("link", { name: /Continue: Compare temperature treatments/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Compare temperature treatments" }).waitFor();
-    await continuity.locator('.osm-routes').getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
-    await continuity.getByRole("heading", { name: "Site in development" }).waitFor();
+    await continuity.locator('.osm-routes').getByRole("link", { name: "Challenge" }).press("Enter");
+    await continuity.getByRole("heading", { name: "Challenge investigations" }).waitFor();
     await continuity.locator('.osm-routes').getByRole("link", { name: "Learn", exact: true }).press("Enter");
     await continuity.locator('#rp-activity').waitFor();
     await continuity.getByRole("link", { name: "Return to question" }).press("Enter");
@@ -164,8 +164,8 @@ try {
         }
       } else {
         if (path === "challenge-breadcrumb") {
-          await journey.locator('.osm-routes').getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
-          await journey.getByRole("heading", { name: "Site in development" }).waitFor();
+          await journey.locator('.osm-routes').getByRole("link", { name: "Challenge" }).press("Enter");
+          await journey.getByRole("heading", { name: "Challenge investigations" }).waitFor();
         }
         await journey.locator('.crumb').getByRole("link", { name: /Required practical 4/ }).press("Enter");
       }
@@ -197,10 +197,10 @@ try {
   try {
     await routes.goto(app + "#practical-4?route=revise");
     const nav = routes.locator(".osm-routes");
-    assert.deepEqual(await nav.getByRole("link").allTextContents(), ["Learn", "Revise", "ChallengeIn development"]);
+    assert.deepEqual(await nav.getByRole("link").allTextContents(), ["Learn", "Revise", "Challenge"]);
     assert.equal((await nav.locator('[aria-current="page"]').innerText()).trim(), "Revise");
-    await nav.getByRole("link", { name: /^Challenge.*In development/i }).press("Enter");
-    await routes.getByRole("heading", { name: "Site in development" }).waitFor();
+    await nav.getByRole("link", { name: "Challenge" }).press("Enter");
+    await routes.getByRole("heading", { name: "Challenge investigations" }).waitFor();
     assert.match((await nav.locator('[aria-current="page"]').innerText()).trim(), /^Challenge/);
     await nav.getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await routes.locator("#membrane-pilot form").waitFor();
@@ -209,14 +209,50 @@ try {
     assert.match(new URL(routes.url()).hash, /^#practical-4(?:\?route=learn)?$/);
     assert(await routes.getByRole("button", { name: "Word help", exact: true }).isVisible(), "existing practical retains its glossary");
     await routes.goto(app + "#practical-4?route=challenge");
-    await routes.getByRole("heading", { name: "Site in development" }).waitFor();
+    await routes.getByRole("heading", { name: "Challenge investigations" }).waitFor();
     assert.match(await routes.locator("main").innerText(), /challenge/i);
-    assert.match(await routes.locator("main").innerText(), /adult/i);
+    for(const activity of ['chal','design','evaluate']) {
+      assert(await routes.locator('#membrane-pilot a[href="/alevel/beetroot/?activity='+activity+'"]').isVisible());
+    }
     assert.equal(await routes.getByRole("link", { name: "Open the practical", exact: true }).getAttribute("href"), "#practical-4", "the shortcut without return context keeps its existing destination");
-    assert(await routes.getByRole("link", { name: "Support on Ko-fi", exact: true }).isVisible());
-    assert.equal(await routes.getByRole("link", { name: "Support on Ko-fi", exact: true }).getAttribute("href"), "/support/");
     assert.equal(await routes.locator("#membrane-pilot form").count(), 0, "direct Challenge must not silently show Learn");
     assert.match((await routes.locator('.osm-routes [aria-current="page"]').innerText()).trim(), /^Challenge/);
+    await routes.emulateMedia({reducedMotion:"reduce"});
+    await routes.getByRole("link",{name:"Refine the temperature range"}).click();
+    const challenge=routes.locator("#tasks");
+    await routes.getByRole("button",{name:"Run experiment",exact:true}).click();
+    await challenge.getByRole("button",{name:"Continue",exact:true}).click();
+    await challenge.getByRole("radio",{name:"Every 4 °C from 40 to 60 °C",exact:true}).check();
+    await challenge.getByRole("button",{name:"Check",exact:true}).click();
+    await challenge.getByRole("button",{name:"Continue",exact:true}).click();
+    await challenge.getByRole("button",{name:"Use these conditions"}).click();
+    await routes.getByRole("button",{name:"Run experiment",exact:true}).click();
+    const fine=await routes.evaluate(()=>JSON.parse(localStorage.getItem("kst-rp4-v1")).runs.at(-1).samp);
+    assert.deepEqual(fine.map(p=>p.x),[40,44,48,52,56,60]);
+    let steepest=0;
+    for(let i=1;i<fine.length-1;i++)if(fine[i+1].A-fine[i].A>fine[steepest+1].A-fine[steepest].A)steepest=i;
+    await challenge.getByLabel("Your answer").fill(String(fine[steepest].x));
+    await challenge.getByRole("button",{name:"Check",exact:true}).click();
+    assert.match(await challenge.innerText(),/biggest rise was from/i);
+    await challenge.getByRole("button",{name:"Back",exact:true}).click();
+    assert(await challenge.getByRole("radio",{name:"Every 4 °C from 40 to 60 °C",exact:true}).isChecked());
+    await routes.locator("#back-lab").click();
+    await routes.getByRole("heading",{name:"Challenge investigations"}).waitFor();
+    await routes.getByRole("link",{name:"Evaluate a conclusion about membrane damage"}).click();
+    await challenge.getByRole("table").waitFor();
+    assert(await routes.locator(".col-app").isHidden(),"data and written evaluation are together without the unrelated bench");
+    await challenge.getByLabel("Your answer").fill("The absorbance changed but the readings cannot identify a specific molecular mechanism.");
+    await challenge.getByRole("button",{name:"Review answer"}).click();
+    await challenge.getByRole("button",{name:"Finish review"}).click();
+    assert.match(await challenge.innerText(),/Review complete/);
+    await challenge.getByRole("button",{name:"Continue"}).click();
+    await challenge.getByRole("link",{name:"Back to RP4 Challenge"}).click();
+    await routes.getByRole("link",{name:"Independent Practice",exact:true}).click();
+    await routes.getByRole("link",{name:"Interpret unfamiliar beetroot data"}).click();
+    await challenge.getByRole("table").waitFor();
+    assert.match(await challenge.innerText(),/Describe how absorbance changes/);
+    await routes.locator("#back-lab").click();
+    await routes.locator("[data-rp-practice] h2").first().waitFor();
     await routes.goto(app + "#practical-4?route=learn");
     await routes.locator("#rp-activity").waitFor();
     assert.equal(await routes.locator("#membrane-pilot .osm-task").count(), 0, "Learn opens the existing practical");
