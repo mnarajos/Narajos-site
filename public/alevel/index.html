@@ -6850,7 +6850,7 @@ function showCatchup(t,c,step,focus,returnRoute){
  if(rp4Return)practicalAction='<p><a class="btn" href="'+membranePracticalHref(rp4Return[1])+'">Explore the practical</a></p>';
  if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a> · approximately 20–25 minutes</p>';
  var crossStep={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
- if(t==='a7'&&crossStep[c.id])practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/#'+crossStep[c.id]+'">Independent Practice: genetic crosses</a></p>';
+ if(t==='a7'&&crossStep[c.id])practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/?return='+encodeURIComponent(c.id)+'#'+crossStep[c.id]+'">Independent Practice: genetic crosses</a></p>';
  if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
  if(t==="p3s"&&c.id==="dilutions"&&suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a6-glucal")practicalAction='<p>'+practicalLink(11,'glucose calibration')+'</p>';
  if(t==="a6"&&c.id==="heartrate")practicalAction+='<p><a href="/teaching/simulations/cardiac-cycle/" target="_blank" rel="noopener noreferrer">Cardiac model (opens in a new tab)</a> · Select Electrical conduction.</p>';
