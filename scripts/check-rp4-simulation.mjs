@@ -17,11 +17,28 @@ try {
   await link.waitFor();
   assert.equal(await link.getAttribute('href'), '/alevel/beetroot/');
   assert.equal(await link.getAttribute('target'), '_blank');
+  assert.equal(await link.getAttribute('aria-describedby'), 'rp4-simulation-new-tab');
+  for (const route of ['revise', 'challenge']) {
+    await page.goto(base + '/alevel/#practical-4?route=' + route);
+    const routeLink = page.getByRole('link', { name: 'Open simulation' });
+    await routeLink.waitFor();
+    assert.equal(await routeLink.getAttribute('href'), '/alevel/beetroot/');
+    assert.equal(await routeLink.getAttribute('aria-describedby'), 'rp4-simulation-new-tab');
+  }
   await page.goto(base + '/teaching/simulations/');
-  assert.equal(await page.getByRole('link', { name: /Beetroot membrane permeability/ }).getAttribute('href'), '/alevel/beetroot/');
+  assert.equal(await page.getByRole('link', { name: /Membrane permeability in beetroot/ }).getAttribute('href'), '/alevel/beetroot/');
   await page.goto(base + '/alevel/beetroot/');
   await page.getByRole('heading', { name: 'Membrane permeability in beetroot' }).waitFor();
   assert.equal(await page.getByRole('link', { name: /Back to required practical 4/ }).getAttribute('href'), '/alevel/#practical-4');
+  assert.equal(await page.getByRole('link', { name: 'Models and simulations' }).getAttribute('href'), '/teaching/simulations/');
+  assert.equal(await page.getByRole('link', { name: 'Review membrane structure and permeability' }).getAttribute('href'), '/alevel/#catchup-a2-membrane');
+  assert.equal(await page.getByRole('link', { name: 'Independent Practice: work with practical evidence' }).getAttribute('href'), '/alevel/#practical-4-practice');
+  const destinations = await browser.newPage();
+  await destinations.goto(base + '/alevel/#catchup-a2-membrane');
+  await destinations.getByRole('heading', { name: /fluid-mosaic model and membrane permeability/i }).waitFor();
+  await destinations.goto(base + '/alevel/#practical-4-practice');
+  await destinations.locator('[data-rp-practice] h2').first().waitFor();
+  await destinations.close();
   assert(await page.locator('input[name="iv"][value="eth"]').isChecked(), 'Ethanol is selected on first entry');
   await page.getByRole('heading', { name: 'Ethanol and membrane permeability' }).waitFor();
   await page.locator('input[name="speed"][value="fast"]').locator('..').click();
