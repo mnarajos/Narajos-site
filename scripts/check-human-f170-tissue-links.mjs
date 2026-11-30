@@ -108,7 +108,7 @@ try {
     } finally { await page.close(); }
   }
 
-  // Either teaching return link resumes the same draft and keeps the original Learn step.
+  // Keep one exact return on Learn. The route group opens a Revise overview.
   for (const returnPath of ["grouped", "dedicated"]) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const item = cases[1];
@@ -123,8 +123,19 @@ try {
       const grouped = page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: /Revise/i });
       const dedicated = page.locator("[data-hb-resume]");
       await dedicated.waitFor({ state: "visible" });
-      assert.equal(await grouped.getAttribute("href"), await dedicated.getAttribute("href"), "both links return to the same Revise session and original Learn step");
-      await (returnPath === "grouped" ? grouped : dedicated).press("Enter");
+      const returnHref = await dedicated.getAttribute("href");
+      assert.equal(await page.locator(`a[href="${returnHref}"]`).count(), 1, "Learn has just one direct return to the unfinished question");
+      const returnLabel = "Return to your unfinished question set";
+      if (returnPath === "grouped") {
+        assert.match(await grouped.getAttribute("href"), /\?route=revise$/);
+        await grouped.press("Enter");
+        const overview = page.getByRole("link", {name: returnLabel, exact: true});
+        await overview.waitFor();
+        assert.equal(await overview.getAttribute("href"), returnHref);
+        await overview.press("Enter");
+      } else {
+        await dedicated.press("Enter");
+      }
       await page.locator(".k-question-view").waitFor();
       const restored = await saved(page, item.scope);
       assert.deepEqual(restored.answers[state.queue[0]].selected, selected, `${returnPath} return preserves selection`);

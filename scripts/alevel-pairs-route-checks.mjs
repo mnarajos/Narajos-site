@@ -13,6 +13,14 @@ export async function checkTopic({topic, concepts, mixed, passages, targets}, jo
   try {
     const page = await browser.newPage();
     page.on('pageerror', error => errors.push(error.message));
+    const revealCard = async card => {
+      await card.waitFor({state:'attached'});
+      const group = page.locator('details.topic-revision-options').filter({has:card});
+      if (await group.count() && (await group.getAttribute('open')) === null) {
+        await group.locator(':scope > summary').press('Enter');
+      }
+      await card.waitFor();
+    };
     await page.goto(overview);
     const learnCards = page.locator('.concept-links a').filter({hasText:/^Learn/});
     const hashes = await learnCards.evaluateAll(links => links.map(link => link.hash).sort());
@@ -20,6 +28,7 @@ export async function checkTopic({topic, concepts, mixed, passages, targets}, jo
     for (const id of [...concepts, ...mixed, ...passages]) {
       const learn = '#catchup-' + topic + '-' + id, revise = '#lesson-' + topic + '-' + id;
       const card = page.locator('.concept').filter({has:page.locator('.concept-links a[href="' + learn + '"]')});
+      await revealCard(card);
       const title = await card.locator('h3 a').innerText();
       const paired = concepts.includes(id);
       const practice = card.locator('.concept-links a[href="' + revise + '"]');
@@ -33,6 +42,7 @@ export async function checkTopic({topic, concepts, mixed, passages, targets}, jo
         await nav.getByRole('link',{name:'Revise',exact:true}).click();
       } else {
         await page.goto(overview);
+        await revealCard(card);
         await practice.press('Enter');
       }
       await page.locator('#qf, #go').first().waitFor();
