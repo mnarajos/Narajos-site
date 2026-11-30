@@ -984,7 +984,7 @@
       block.append(heading);
       if (flow.paper) heading.append(node("span", count, "al-task-count"));
       else if (!flow.interpretation) block.append(node("p", count, "al-task-count"));
-      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence;
+      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence || q.pedigreeFigure;
       let question = block;
       if (flow.paper && review.open) {
         question = node("details", null, "al-question-review");
@@ -1002,6 +1002,11 @@
         if (q.stimulus) stimulus.append(q.vocabulary ? vocabularyParagraph(q.stimulus) : node("p", q.stimulus));
         for (const paragraph of q.passage || []) stimulus.append(node("p", paragraph));
         if (q.visual) stimulus.append(visual(q.visual));
+        if (q.pedigreeFigure && window.ALevelPedigreeFigures) {
+          const figure = node("div", null, "al-guided-visual");
+          figure.innerHTML = window.ALevelPedigreeFigures.evidence();
+          stimulus.append(figure);
+        }
         if (q.evidence) stimulus.append(table(...q.evidence, [], flow.paper, family.id === "geneExpression", q.compactEvidence));
         if (q.examPrompt) stimulus.append(node("p", q.examPrompt, "al-interpretation-exam-question"));
         question.append(stimulus);

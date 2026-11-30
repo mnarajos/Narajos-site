@@ -27,7 +27,10 @@
    art:`<text x="150" y="25" text-anchor="middle">Mother Xᴴ Xʰ × father Xᴴ Y</text><text x="126" y="69" text-anchor="middle">Xᴴ</text><text x="215" y="69" text-anchor="middle">Xʰ</text><text x="50" y="118" text-anchor="middle">Xᴴ</text><text x="50" y="195" text-anchor="middle">Y</text><rect x="80" y="78" width="178" height="154" fill="#f2f7f6" stroke="#537a94" stroke-width="2"/><rect x="169" y="155" width="89" height="77" fill="#e8c4bd" stroke="#a76125" stroke-width="3"/><path d="M169 78v154M80 155h178" stroke="#537a94" stroke-width="2"/><text x="125" y="121" text-anchor="middle">Xᴴ Xᴴ</text><text x="214" y="121" text-anchor="middle">Xᴴ Xʰ</text><text x="125" y="198" text-anchor="middle">Xᴴ Y</text><text x="214" y="198" text-anchor="middle">Xʰ Y</text><text x="150" y="267" text-anchor="middle">Affected son: ½ × ½ = ¼</text>`
   }]
  };
- window.ALevelPedigreeFigures={render(topic,id,group){
+ window.ALevelPedigreeFigures={evidence(){
+  const art=figures["a7/pedigree/0"][0].art.replace(/<text\b[^>]*>.*?<\/text>/g,"");
+  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>Family pedigree</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 200" role="img" aria-label="An unshaded square and an unshaded circle are connected as parents. A line leads to a shaded circle, their daughter." xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c">${art}</svg></div><figcaption>Square = male; circle = female; shaded = affected. The lines show the parents and their child.</figcaption></figure>`;
+ },render(topic,id,group){
   const list=figures[topic+"/"+id+"/"+group];if(!list)return "";
   return list.map(f=>`<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 ${f.height||290}" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c">${f.art}</svg></div><figcaption>${f.caption}</figcaption></figure>`).join("");
  }};
