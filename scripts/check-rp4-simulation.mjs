@@ -1,0 +1,98 @@
+import { chromium } from 'playwright';
+import { existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import axe from 'axe-core';
+import { servePublic } from './browser-test-site.mjs';
+
+const { server, base } = await servePublic();
+const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+const browser = await chromium.launch({ headless: true, executablePath });
+try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  await page.addInitScript(() => { const seed=sessionStorage.getItem('rp4-test-seed'); if(seed){ localStorage.setItem('kst-rp4-v1',seed); sessionStorage.removeItem('rp4-test-seed'); } });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(base + '/alevel/#practical-4');
+  const link = page.getByRole('link', { name: 'Open simulation' });
+  await link.waitFor();
+  assert.equal(await link.getAttribute('href'), '/alevel/beetroot/');
+  assert.equal(await link.getAttribute('target'), '_blank');
+  assert.equal(await link.getAttribute('aria-describedby'), 'rp4-simulation-new-tab');
+  for (const route of ['revise', 'challenge']) {
+    await page.goto(base + '/alevel/#practical-4?route=' + route);
+    const routeLink = page.getByRole('link', { name: 'Open simulation' });
+    await routeLink.waitFor();
+    assert.equal(await routeLink.getAttribute('href'), '/alevel/beetroot/');
+    assert.equal(await routeLink.getAttribute('aria-describedby'), 'rp4-simulation-new-tab');
+  }
+  await page.goto(base + '/teaching/simulations/');
+  assert.equal(await page.getByRole('link', { name: /Membrane permeability in beetroot/ }).getAttribute('href'), '/alevel/beetroot/');
+  await page.goto(base + '/alevel/beetroot/');
+  await page.getByRole('heading', { name: 'Membrane permeability in beetroot' }).waitFor();
+  assert.equal(await page.getByRole('link', { name: /Back to required practical 4/ }).getAttribute('href'), '/alevel/#practical-4');
+  assert.equal(await page.getByRole('link', { name: 'Models and simulations' }).getAttribute('href'), '/teaching/simulations/');
+  assert.equal(await page.getByRole('link', { name: 'Review membrane structure and permeability' }).getAttribute('href'), '/alevel/#catchup-a2-membrane');
+  assert.equal(await page.getByRole('link', { name: 'Independent Practice: work with practical evidence' }).getAttribute('href'), '/alevel/#practical-4-practice');
+  const destinations = await browser.newPage();
+  await destinations.goto(base + '/alevel/#catchup-a2-membrane');
+  await destinations.getByRole('heading', { name: /fluid-mosaic model and membrane permeability/i }).waitFor();
+  await destinations.goto(base + '/alevel/#practical-4-practice');
+  await destinations.locator('[data-rp-practice] h2').first().waitFor();
+  await destinations.close();
+  assert(await page.locator('input[name="iv"][value="eth"]').isChecked(), 'Ethanol is selected on first entry');
+  await page.getByRole('heading', { name: 'Ethanol and membrane permeability' }).waitFor();
+  await page.locator('input[name="speed"][value="fast"]').locator('..').click();
+  await page.locator('#call').click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('kst-rp4-v1') || '{}').runs?.length === 1, null, { timeout: 30000 });
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[0]);
+  assert.equal(saved.s.iv, 'eth');
+  assert.deepEqual(saved.samp.map(x => x.x), [0, 20, 40, 60, 80, 100]);
+  assert.equal(saved.samp.length, 6);
+  assert.equal(saved.std.length, 6);
+  assert(saved.samp.every(x => Number.isFinite(x.A)));
+  await page.reload();
+  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[0]), saved);
+  await page.locator('#nav [data-area="explore"]').click();
+  const tempCard = page.locator('.vcard').filter({ has: page.getByRole('heading', { name: /Temperature and membrane permeability/ }) });
+  await tempCard.getByRole('button', { name: 'Open' }).click();
+  assert(await page.locator('input[name="iv"][value="temp"]').isChecked(), 'Temperature alternative selects its own set-up');
+  await page.locator('input[name="speed"][value="fast"]').locator('..').click();
+  await page.locator('#call').click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('kst-rp4-v1') || '{}').runs?.length === 2, null, { timeout: 30000 });
+  const temp = await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[1]);
+  assert.equal(temp.s.iv, 'temp');
+  assert.deepEqual(temp.samp.map(x => x.x), [20, 30, 40, 50, 60, 70]);
+  await page.locator('#nav [data-area="core"]').click();
+  assert(await page.locator('input[name="iv"][value="eth"]').isChecked());
+  // An old temperature learner stays on their existing task and keeps saved runs.
+  await page.evaluate(() => { const d=JSON.parse(localStorage.getItem('kst-rp4-v1')); delete d.ethanolCore; d.st.area='core'; d.st.sec=0; d.st.adv.c1=true; sessionStorage.setItem('rp4-test-seed', JSON.stringify(d)); });
+  await page.reload();
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).st.area), 'explore');
+  await page.getByRole('heading', { name: 'Rinsing the discs' }).waitFor();
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs.length), 2);
+  assert(await page.locator('input[name="iv"][value="temp"]').isChecked());
+  // Existing ethanol progress follows that section to the core investigation.
+  await page.evaluate(() => { const d=JSON.parse(localStorage.getItem('kst-rp4-v1')); delete d.ethanolCore; d.st.area='explore'; d.st.sec=1; d.st.adv.x0=true; sessionStorage.setItem('rp4-test-seed', JSON.stringify(d)); });
+  await page.reload();
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).st.area), 'core');
+  await page.getByRole('heading', { name: 'Predict, then observe' }).waitFor();
+  assert(await page.locator('input[name="iv"][value="eth"]').isChecked());
+  await page.locator('#ptabs button[data-p="rx"]').click();
+  assert.equal(await page.locator('#ptabs button[data-p="rx"]').getAttribute('aria-pressed'), 'true');
+  await page.locator('#ptabs button[data-p="light"]').click();
+  await page.setViewportSize({ width: 320, height: 800 });
+  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await page.addScriptTag({ content: axe.source });
+  const audit = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => v.id));
+  assert.deepEqual(audit, []);
+  assert.deepEqual(errors, []);
+  const blocked = await browser.newPage();
+  await blocked.addInitScript(() => { Storage.prototype.setItem = function () { throw new Error('blocked'); }; });
+  await blocked.goto(base + '/alevel/beetroot/');
+  assert(await blocked.locator('#save-warning').isVisible());
+  await blocked.close();
+  console.log('RP4 links, run, persistence, reduced motion, mobile, accessibility and storage warning passed.');
+} finally {
+  await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}
