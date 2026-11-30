@@ -51,6 +51,7 @@ try {
  for(const [id,lesson] of Object.entries(lessons)){
   await page.evaluate(id=>localStorage.setItem(`narajos.catchup.v1.10.${id}`,JSON.stringify({step:99,done:true})),id);
   await page.goto(base+`/science-catch-up/lesson/?topic=${id}&year=10`);
+  await page.locator('.school-breadcrumb[href="/science-catch-up/?year=10"]').waitFor();
   assert.equal(await page.locator('.school-breadcrumb').getAttribute('href'),'/science-catch-up/?year=10');
   await page.locator('.school-completion').waitFor();
   for(const [set,title] of lesson.sets){
@@ -58,6 +59,14 @@ try {
    await page.locator('.school-completion').waitFor();
    assert.equal(await page.locator('.school-completion').getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b3-${set}`);
    await page.goto(base+'/gcse/#topic-b3');
+   if(set==='traps'){
+    await page.getByText('Other ways to revise this topic',{exact:true}).press('Enter');
+    const extra=page.locator('.topic-more-practice[open]').filter({hasText:'Other ways to revise this topic'});
+    await extra.getByRole('link',{name:title,exact:true}).waitFor();
+    assert.equal(await extra.getByRole('link',{name:title,exact:true}).getAttribute('href'),'#lesson-b3-traps');
+    assert.equal(await page.locator('.stage a[href="#lesson-b3-traps"]').count(),0);
+    continue;
+   }
    const card=page.locator('.concept').filter({has:page.getByRole('heading',{name:title,exact:true})});
    assert.equal(await card.count(),1,`${set}: topic card`);
    const learn=card.getByRole('link',{name:`Learn: ${lesson.title}`,exact:true});
@@ -65,7 +74,7 @@ try {
    assert.equal(url.searchParams.get('topic'),id);assert.equal(url.searchParams.get('year'),'10');assert.equal(url.searchParams.get('revise'),set);
    assert.equal(await card.getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`#lesson-b3-${set}`);
    await learn.press('Enter');await page.getByRole('heading',{name:lesson.title,exact:true}).waitFor();
-   assert.equal(await page.locator('.school-b1-routes').getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b3-${set}`);
+   if(set!=='traps') assert.equal(await page.getByRole('navigation',{name:'Learning routes',exact:true}).getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b3-${set}`);
    const completion=page.locator('.school-completion');await completion.waitFor();
    assert.equal(await completion.getByRole('link',{name:/^Revise:/}).count(),1,'Completion retains originating Revise set');
    assert.equal(await completion.getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b3-${set}`);

@@ -41,6 +41,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(a){retur
 function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=b[i];b[i]=b[j];b[j]=t;}return b;}
 const methodKey=SK+"-mixed-method";
 function scopedLearning(scope){return /^(a[1-5])-(revise|challenge)$/.exec(scope);}
+function challengeLessonId(scope){return /^lesson-([a-z0-9.]+)-challenge$/.exec(scope)?.[1];}
 function learningLocation(unit,mode,area){
  return "unit/"+unit+(area?"/"+area:"")+(mode==="learn"?"":"?route="+mode);
 }
@@ -200,7 +201,9 @@ function filter(unit,scope){
  if(scope==="focus-glucose-tolerance")return unit==="f170"?ensureGlucoseQuestions():[];
  var list=all.filter(function(q){return q.unit===unit;});
  var learning=scopedLearning(scope);
- if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
+ const lesson=challengeLessonId(scope);
+ if(lesson)list=list.filter(q=>q.level==="stretch"&&(q.catchup||q.section)===lesson);
+ else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return q.section===scope;});
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
@@ -212,6 +215,17 @@ function filter(unit,scope){
  else if(scope==="sam")list=list.filter(function(q){return q.samAligned;});
  else if(scope==="weak")list=list.filter(function(q){return needsPractice(progress[q.id]);});
  return list;
+}
+function canReviseLesson(unit,id,scope){
+ if(!scope)return false;
+ const paired=window.KeystoneHumanCatchup?.topicPracticeScope(unit,id)===scope;
+ const topicScope=(id===scope||paired)&&/^(?:a[1-5]|\d+(?:\.\d+)*)$/.test(scope);
+ const exactQuestion=paired&&byId[scope]?.unit===unit&&byId[scope].catchup===id;
+ return (topicScope||exactQuestion)&&filter(unit,scope).length>0;
+}
+function lessonChallengeRoute(unit,id,origin){
+ const scope="lesson-"+id+"-challenge";
+ return filter(unit,scope).length?"challenge/"+unit+"/"+scope+"?from="+origin:null;
 }
 function unitStats(u){var qs=filter(u,"all"),seen=0,weak=0;
  qs.forEach(function(q){var p=progress[q.id];if(p&&p.seen){seen++;if(needsPractice(p))weak++;}});
@@ -244,10 +258,10 @@ function routeNav(unit,current,area,choices={}){
     (development?'<small>In development</small>':"")+'</a>';
   }).join("")+'</nav>';
 }
-function development(unit,area){
+function learningDevelopment(title,mode,back,backLabel){
  return '<section class="paper panel"><h2>Site in development</h2>'+
-  '<p>The Challenge route for '+esc(area?.title||unit.title)+' is in development.</p>'+
-  '<a class="button primary learning-primary" href="#'+esc(learningLocation(unit.id,"revise",area?.code))+'">Back to Revise</a>'+
+  '<p>The '+esc(mode)+' route for '+esc(title)+' is in development.</p>'+
+  '<a class="button primary learning-primary" href="#'+esc(back)+'">'+esc(backLabel)+'</a>'+
   '<p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p>'+
   '<a href="/support/">Support on Ko-fi</a></section>';
 }
@@ -276,7 +290,7 @@ function intro(unit,mode="learn",areaCode){
  if(mode==="learn"&&area)h+='<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"core"):"stretch";
-  if(!filter(unit,scope).length&&mode==="challenge")h+=development(meta,area);
+  if(!filter(unit,scope).length&&mode==="challenge")h+=learningDevelopment(area?.title||meta.title,"Challenge",learningLocation(unit,"revise",area?.code),"Back to Revise");
   else{
    const action=mode==="revise"?"Start Revise":"Start Challenge";
    const purpose=mode==="revise"?"Retrieve key ideas and apply them in questions.":"Apply your understanding in more demanding questions and unfamiliar contexts.";
@@ -423,7 +437,7 @@ function makeSession(unit,scope,route,origin){
  else if(scope==="methods"){ids=selected.sort(function(a,b){return a.methodOrder-b.methodOrder;}).map(function(q){return q.id;});}
  else if(scope==="focus-glucose-tolerance"){ids=ensureGlucoseQuestions().map(function(q){return q.id;});}
  else if(scope==="all"){ids=quickMixQueue(unit,size);}
- else if(scope==="stretch"||learning?.[2]==="challenge"){
+ else if(scope==="stretch"||learning?.[2]==="challenge"||challengeLessonId(scope)){
   // Use more accessible response formats first, followed by longer explanations.
   const formatOrder={single:0,multi:1,diagram:1,sort:2,match:2,order:2,number:2,short:3,best:4,written:5};
   ids=chosen.sort((a,b)=>(a.marks||1)-(b.marks||1)||(formatOrder[a.type]||0)-(formatOrder[b.type]||0)).map(q=>q.id);
@@ -805,10 +819,14 @@ function drawQuestion(animateFeedback=false){
  var sub=learning?title(q.unit)+" · "+(studyArea(q.unit,learning[1])?.title||areaName(q.unit,Number(learning[1].slice(1)))):tissue?tissue.title:session.scope==="methods"?"Choose and apply a method":session.skillId?skills.get(session.skillId).name:title(q.unit),num=session.index+1,max=session.skillId?10:session.queue.length;
  var prog=(100*(session.index/max)).toFixed(1),showing=session.phase==="feedback";
  var used=session.hintsUsed&&session.hintsUsed[q.id]||0,state=supportState(),hint=hintFor(q);
+ var lessonSource=/^catchup\/(f17[0-7])\/([a-z0-9.]+)(?:\/\d+)?$/.exec(session.returnTo||"");
+ var lessonContext=lessonSource&&lessonSource[1]===q.unit&&canReviseLesson(q.unit,lessonSource[2],session.scope);
+ var lessonChallenge=lessonSource&&challengeLessonId(session.scope)===lessonSource[2];
  var routes=learning?routeNav(q.unit,learning[2],learning[1],{
   [learning[2]]:{route:session.route}
- }):tissue?'<nav class="hb-learning-routes learning-routes" aria-label="Learning routes"><a href="#'+esc(session.returnTo)+'" data-reteach-to="'+esc(session.returnTo)+'">Learn</a><span aria-current="page">Revise</span></nav>':"";
- var exit=learning?learningLocation(q.unit,learning[2],learning[1]):session.skillId?"skills/"+q.unit:"challenge/"+q.unit;
+ }):lessonChallenge?window.KeystoneHumanCatchup?.lessonRoutes(session.returnTo,null,"challenge"):
+   tissue||lessonContext?window.KeystoneHumanCatchup?.lessonRoutes(session.returnTo,session.route,"revise",tissue?.title):"";
+ var exit=learning?learningLocation(q.unit,learning[2],learning[1]):lessonChallenge?session.returnTo+"?route=challenge":session.skillId?"skills/"+q.unit:"challenge/"+q.unit;
  var h='<div class="k-wrap k-question-view"><p data-save-notice role="alert"'+(saveFailed?'':' hidden')+'>Your work could not be saved on this device. Your response may be lost if you leave this activity.</p><p class="crumb"><a href="#'+exit+'">← Leave this set</a></p>'+routes+(tissue?'':skillReturnLink(session.returnTo))+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
  if(session.point){var point=ladders.get(session.point);h+='<p class="k-sequence-note"><strong>'+esc(point.statement)+'</strong><br>'+esc(q.stage==="foundation"?"1 · Activate prior knowledge":q.stage==="diagnostic"?"2 · Check a misconception":q.stage==="challenge"?(tissue?"4 · Apply the idea":"4 · Transfer and challenge"):"3 · Use the idea")+'</p>';}
  h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"||tissue?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
@@ -1095,14 +1113,18 @@ function route(r,renderer){
  if(!m)return landing();
  var unit=m[1],scope=m[2]||null,origin=m[3];
  if(!scope){visible=false;return intro(unit);}
+ const challengeLesson=challengeLessonId(scope);
+ if(challengeLesson&&!origin){
+  visible=false;
+  return window.KeystoneHumanCatchup?.route("catchup/"+unit+"/"+challengeLesson+"?route=challenge",renderer);
+ }
  if(origin&&!entry){
   var source=origin.split("/");
-  var topicScope=(source[2]===scope||window.KeystoneHumanCatchup?.topicPracticeScope(unit,source[2])===scope)&&/^(?:a[1-5]|\d+(?:\.\d+)*)$/.test(scope);
-  var focusedScope=byId[scope]?.unit===unit&&byId[scope].catchup===source[2]&&window.KeystoneHumanCatchup?.topicPracticeScope(unit,source[2])===scope;
+  var lessonScope=challengeLesson===source[2]||canReviseLesson(unit,source[2],scope);
   var relatedScope=(byId[scope]?.unit===unit||ladders?.get(scope)?.unit===unit)&&(window.KeystoneHumanLessons?.[unit+"/"+source[2]]?.further||[]).some(function(item){return item[0]==="challenge/"+unit+"/"+scope;});
   var buildScope=window.KeystoneHumanCatchup?.practiceScope(unit,source[2])===scope;
   var reproductionTransfer=unit==="f175"&&source[2]==="a1"&&scope==="f175-transport";
-  if(source[1]!==unit||(!topicScope&&!focusedScope&&!relatedScope&&!buildScope&&!reproductionTransfer)||!filter(unit,scope).length)return intro(unit);
+  if(source[1]!==unit||(!lessonScope&&!relatedScope&&!buildScope&&!reproductionTransfer)||!filter(unit,scope).length)return intro(unit);
  }
  var learning=scopedLearning(scope);
  if(learning&&(!studyArea(unit,learning[1])||!filter(unit,scope).length)){
@@ -1178,5 +1200,5 @@ main.addEventListener("click",function(e){
 });
 main.addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest('[data-k-action="hint"]'))return;if(e.key!=="Tab"&&e.key!=="Shift")noteAnswerActivity();});
 window.addEventListener("beforeunload",function(e){if(isActive()){e.preventDefault();e.returnValue="";}});
-window.KeystoneHumanChallenge={route:route,isActive:isActive,discard:discard,pause:pause,prepareLeave:prepareLeave,prepareReteach:prepareReteach,confirmReteach:confirmReteach,saveFailed:function(){return saveFailed;},stats:unitStats,questionCount:all.length,types:Array.from(new Set(all.map(function(q){return q.type;}))),icon:icon,resumeActivities:resumeActivities,localSessionKeys:localSessionKeys,hasResume:function(){return !!savedSession();},resumeRoute:function(origin){var old=savedSession(origin);return old?old.route:null;}};
+window.KeystoneHumanChallenge={route:route,isActive:isActive,discard:discard,pause:pause,prepareLeave:prepareLeave,prepareReteach:prepareReteach,confirmReteach:confirmReteach,saveFailed:function(){return saveFailed;},stats:unitStats,questionCount:all.length,types:Array.from(new Set(all.map(function(q){return q.type;}))),icon:icon,resumeActivities:resumeActivities,localSessionKeys:localSessionKeys,hasResume:function(){return !!savedSession();},resumeRoute:function(origin){var old=savedSession(origin);return old?old.route:null;},canReviseLesson,lessonChallengeRoute,learningDevelopment};
 })();

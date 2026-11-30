@@ -79,13 +79,13 @@ try {
   const support = page.getByRole("region", { name: "Support the development of these resources" });
   assert.equal(await support.getByRole("link", { name: "Support on Ko-fi" }).getAttribute("href"), "/support/");
   assert.match(await support.locator("p").textContent(), /Contributions are neither requested nor accepted from students\.$/);
-  for (const [name, route] of [["KS3 Science", "/ks3/"], ["AQA GCSE Combined Science", "/gcse/"], ["AQA A-level Biology", "/alevel/"], ["Cambridge AAQ Human Biology", "/human-biology/"]]) {
+  for (const [name, route] of [["KS3 Science", "/ks3/"], ["AQA GCSE Combined Science", "/gcse/"], ["AQA A-level Biology", "/alevel/"], ["Cambridge OCR AAQ Human Biology", "/human-biology/"]]) {
     const card = page.locator(".home-courses").getByRole("link", { name, exact: true });
     assert.equal(await card.getAttribute("href"), route);
     assert(await card.isVisible(), name + " course entrance is not visible");
   }
   assert.equal(await page.getByRole("heading", { name: "Models and simulations", exact: true }).count(), 1);
-  assert.equal(await page.getByRole("heading", { name: "Teacher tools", exact: true }).count(), 1);
+  assert.equal(await page.getByRole("heading", { name: "Teaching tools", exact: true }).count(), 1);
   assert.deepEqual(await page.locator(".home-option--sim .home-links a").evaluateAll(links => links.map(a => a.pathname)), ["/teaching/simulations/", "/teaching/enzyme-investigations/"]);
   assert.deepEqual(await page.locator(".home-option--questions .home-links a").evaluateAll(links => links.map(a => a.pathname)), ["/teacher/", "/teaching/focused-writing/"]);
   assert.equal(await page.getByRole("link", { name: /Put digestive enzymes to the test/ }).count(), 1);

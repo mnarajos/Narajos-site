@@ -48,6 +48,7 @@ try {
   const suffix=lesson.year===10?'&year=10':'';
   await page.evaluate(({id,year})=>localStorage.setItem(`narajos.catchup.v1.${year}.${id}`,JSON.stringify({step:99,done:true})),lesson);
   await page.goto(base+`/science-catch-up/lesson/?topic=${lesson.id}${suffix}`);
+  await page.locator(`.school-breadcrumb[href="/science-catch-up/?year=${lesson.year}"]`).waitFor();
   assert.equal(await page.locator('.school-breadcrumb').getAttribute('href'),`/science-catch-up/?year=${lesson.year}`);
   assert.match(await page.locator('.school-breadcrumb').innerText(),new RegExp(`Year ${lesson.year}`));
   const completion=page.locator('.school-completion');await completion.waitFor();

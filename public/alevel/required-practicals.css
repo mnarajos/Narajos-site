@@ -50,35 +50,40 @@
 .rp-stretch summary .stretch-icon { margin-inline-end: .35rem; }
 .rp-footer { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: .75rem; }
 
-/* Primary course choices use the blue and green of the public course links. */
-.course-destinations {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem;
-  list-style: none; margin: 1rem 0 .75rem; padding: 0;
+.course-content-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+  margin: .75rem 0 1.2rem;
+  max-width: 32rem;
 }
-.destination-topics { --destination-colour: #3563a4; }
-.destination-practicals { --destination-colour: #22745a; }
-.course-destinations a {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: center;
-  gap: .3rem .85rem; height: 100%; min-height: 6.5rem; padding: 1rem 1.15rem;
-  border: 1px solid transparent; border-radius: 14px;
-  background: var(--destination-colour); color: #fff; text-decoration: none;
+
+.course-content-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: .55rem .6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--narajos-control-radius);
+  background: var(--card);
+  color: var(--ink);
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
 }
-.course-destinations strong { font-size: 1.35rem; line-height: 1.15; }
-.course-destinations a > span:not(.destination-arrow) {
-  grid-column: 1; font-size: .9rem; line-height: 1.4;
+
+.course-content-tabs a[aria-current="page"] {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: var(--acc-ink);
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
-.destination-arrow {
-  grid-area: 1 / 2 / span 2; align-self: center;
-  display: grid; place-items: center; width: 1.9rem; height: 1.9rem;
-  border-radius: 50%; background: rgb(255 255 255 / 16%); font-size: 1.2rem;
-}
-.course-destinations a:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--destination-colour) 88%, black); color: white;
-}
-.course-destinations a:is(:hover, :focus-visible) strong,
-.study-shortcuts a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .18em; }
-.course-destinations a:focus-visible, .study-shortcuts a:focus-visible {
-  outline: 3px solid var(--focus); outline-offset: 3px;
+
+.course-content-tabs a:hover { text-decoration: underline; }
+.course-content-tabs a:focus-visible, .study-shortcuts a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
 }
 
 .study-shortcuts {
@@ -87,8 +92,7 @@
 }
 .shortcut-exam { --shortcut-colour: #9268ce; }
 .shortcut-flashcards { --shortcut-colour: #e09734; }
-.shortcut-practicals { --shortcut-colour: #35a581; }
-.shortcut-maths { --shortcut-colour: #588ad0; }
+.shortcut-papers { --shortcut-colour: #588ad0; }
 .study-shortcuts a {
   display: flex; justify-content: space-between; align-items: center; gap: .4rem;
   min-height: 3.1rem; padding: .65rem .9rem; border-radius: .7rem;
@@ -101,9 +105,15 @@
 }
 .study-shortcuts svg { flex: none; }
 .rp-entry:hover { border-color: var(--acc); background: var(--acc-soft); }
+.course-overview-shortcuts, .paper-shortcuts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 36rem;
+}
+.course-overview-shortcuts a, .paper-shortcuts a { min-height: 44px; }
 @media (max-width: 30rem) {
-  .course-destinations { grid-template-columns: 1fr; }
-  .course-destinations a { min-height: 5rem; }
+  .course-overview-shortcuts, .paper-shortcuts { gap: .35rem; }
+  .course-overview-shortcuts a, .paper-shortcuts a { padding-inline: .3rem; font-size: .875rem; justify-content: center; white-space: nowrap; }
+  .course-overview-shortcuts a svg, .paper-shortcuts a svg { display: none; }
 }
 @media (min-width: 40rem) {
   .course-papers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -27,7 +27,7 @@ try {
     });
     await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
     await page.goto(course);
-    await page.locator('.course-destinations a[href="#practicals"]').click();
+    await page.locator('.course-content-tabs a[href="#practicals"]').click();
     const activities = page.locator('main a[href^="#practical-"]');
     await activities.last().waitFor();
     assert.equal(await activities.count(), 12);

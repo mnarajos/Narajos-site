@@ -394,6 +394,9 @@ function questionReturn(origin){
  var engine=window.KeystoneHumanChallenge;
  return engine&&(engine.resumeRoute(origin)||engine.resumeRoute(origin.replace(/\/\d+$/,"")));
 }
+function sameQuestionSet(href,other){
+ return Boolean(href&&other&&href.split("?")[0]===other.split("?")[0]);
+}
 function skillLinks(unit,id,lesson){
  var library=window.KeystoneHumanSkills;
  if(!library||!lesson.skills)return "";
@@ -410,11 +413,10 @@ function practiceLabel(unit,id,topic){
  if(unit==="f170"&&id==="1.1.5.meiosis")return "Practise crossing over";
  return (unit==="f171"&&labels[id])||"Practise "+topic.toLowerCase();
 }
-function relatedLinks(unit,id,origin,practice,label){
- const back=questionReturn(origin);
+function relatedLinks(unit,id,origin,practice,label,back){
  const build=buildLink(unit,id,origin);
  const resume=back?'<a data-hb-resume href="#'+esc(back)+'">Return to your unfinished question set</a>':"";
- const practiceLink=!practice||back===practice?"":'<a data-hb-practice href="#'+esc(practice)+'">'+esc(label)+'</a>';
+ const practiceLink=!practice||sameQuestionSet(practice,back)?"":'<a data-hb-practice href="#'+esc(practice)+'">'+esc(label)+'</a>';
  const exactLessonPractice=unit==="f170"&&lessonFor(unit,id)?.practice;
  const transplantTopic=unit==="f170"&&id==="2.1.4";
  const activities=transplantTopic?["kidney-evidence","dialysis-judgement"].map(key=>window.KeystoneTransplantActivities?.get(key)).filter(Boolean).map(activity=>
@@ -727,7 +729,39 @@ function recapBody(unit,id,step,point) {
   return '<div class="k-recap-group"><h3>'+esc(group.heading)+'</h3><p class="k-catchup-text">'+esc(group.text)+'</p>'+recapFigures(unit,id,step,group.figures)+'</div>';
  }).join("");
 }
-function showConcept(unit,id,step,render,review,simulationStage,resumeStage,explanationTarget){
+function lessonRevision(unit,id,origin,scope){
+ const tissue=unit==="f170"&&window.KeystoneHumanProgressions?.tissueRoutes?.[id];
+ if(tissue){
+  // Both Learn return links keep the original step of an unfinished set.
+  const base="revise/f170/"+id,back=questionReturn(origin);
+  return {href:back?.split("?")[0]===base?back:base+"?from="+origin,title:tissue.title};
+ }
+ if(window.KeystoneHumanChallenge?.canReviseLesson(unit,id,scope))return {href:"challenge/"+unit+"/"+scope+"?from="+origin};
+ return {};
+}
+function lessonRoutes(origin,revision,mode,revisionTitle,resume){
+ const [,unit,id]=origin.split("/");
+ const challenge=window.KeystoneHumanChallenge?.lessonChallengeRoute(unit,id,origin);
+ if(mode==="challenge"&&!revision){
+  const available=lessonRevision(unit,id,origin,topicPracticeScope(unit,id));
+  revision=available.href;
+  revisionTitle=available.title;
+ }
+ const links=[
+  ["Learn",origin,false],
+  ["Revise",revision||origin+"?route=revise",!revision],
+  ["Challenge",challenge||origin+"?route=challenge",!challenge]
+ ];
+ return '<nav class="hb-learning-routes learning-routes" aria-label="Learning routes">'+links.map(([label,href,missing])=>{
+  const current=label.toLowerCase()===mode;
+  const learnReturn=label==="Learn"&&mode!=="learn";
+  const name=label==="Revise"&&revisionTitle&&!current?' aria-label="Revise: '+esc(revisionTitle)+'"':"";
+  if(sameQuestionSet(href,resume))href=origin+"?route="+label.toLowerCase();
+  return '<a href="#'+esc(href)+'"'+(current?' aria-current="page"':"")+(learnReturn?' data-reteach-to="'+esc(origin)+'"':"")+name+'>'+label+
+   (missing?'<small>In development</small>':"")+'</a>';
+ }).join("")+'</nav>';
+}
+function showConcept(unit,id,step,render,review,simulationStage,resumeStage,explanationTarget,mode="learn"){
  var u=units.find(item=>item.id===unit);
  if(!u)return showHome(render);
  indexComparisons();
@@ -746,16 +780,23 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
  if(!Array.isArray(points)||!points.length)return showUnit(unit,render);
  step=Math.max(0,Math.min(points.length-1,Number(step)||0));
  var origin="catchup/"+unit+"/"+id+(step?"/"+step:""),key="#catchup/"+unit+"/"+id;
- var tissueRoute=unit==="f170"&&window.KeystoneHumanProgressions?.tissueRoutes?.[id];
- // A teaching visit can come from a different step in an unfinished Revise
- // session. Both return links must retain that session's original route.
- var reviseBase="revise/f170/"+id,back=tissueRoute&&questionReturn(origin);
- var reviseHref=back&&back.split("?")[0]===reviseBase?back:reviseBase+"?from="+origin;
- var routes=tissueRoute?'<nav class="hb-learning-routes learning-routes" aria-label="Learning routes"><span aria-current="page">Learn</span><a href="#'+esc(reviseHref)+'">Revise · '+esc(tissueRoute.title)+'</a></nav>':"";
  var scope=topicPracticeScope(unit,id);
  var practice=scope?"challenge/"+unit+"/"+scope+"?from="+origin:null,label=practiceLabel(unit,id,topic);
+ const engine=window.KeystoneHumanChallenge;
+ const revision=lessonRevision(unit,id,origin,scope);
+ const resume=questionReturn(origin);
+ const routes=id==="1.1.4.surface"&&unit==="f170"&&mode==="learn"?"":lessonRoutes(origin,revision.href,mode,revision.title,resume);
+ if(mode!=="learn"){
+  const destination=mode==="revise"?revision.href:engine.lessonChallengeRoute(unit,id,origin);
+  const label=mode==="revise"?"Revise":"Challenge";
+  const returning=sameQuestionSet(destination,resume);
+  const holding=destination?'<p><a class="button primary learning-primary" href="#'+esc(returning?resume:destination)+'">'+(returning?'Return to your unfinished question set':'Start '+label)+'</a></p>':
+   engine.learningDevelopment(topic,label,origin,"Back to Learn");
+  render('<div class="k-wrap k-catchup-concept" data-unit="'+esc(unit)+'">'+breadcrumb+'<h1>'+esc(topic)+'</h1>'+routes+holding+'</div>');
+  return;
+ }
  if(scope!==id&&!focus&&unit!=="f170")label=unit==="f173"?"Practise chromatogram interpretation":"Practise medicine safety surveillance";
- var related=relatedLinks(unit,id,origin,practice,label);
+ var related=relatedLinks(unit,id,origin,practice,label,resume);
  var lesson=lessonFor(unit,id),teaching=window.KeystoneHumanTeaching;
  var learningContext=unit.toUpperCase()+" · Learn";
  if(unit!=="f170"&&unit!=="f171")learningContext+=" · "+unitKind(unit);
@@ -790,7 +831,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
  h+='<section class="paper panel"><h2>Key idea '+(step+1)+'</h2>'+recapBody(unit,id,step,points[step])+'</section>';
  if(step===0&&window.KeystoneCatchupVisuals)h+=window.KeystoneCatchupVisuals.render(unit,id);
  h+='<div class="k-catchup-controls">'+(step>0?'<a class="button secondary" href="'+key+'/'+(step-1)+'">Previous</a>':'')+
- (step<points.length-1?'<a class="button primary" href="'+key+'/'+(step+1)+'">Next key idea →</a>':practice?'<a class="button primary" href="#'+esc(practice)+'">'+esc(label)+' →</a>':'<a class="button primary" href="#catchup/'+esc(unit)+'">Choose another topic</a>')+'</div>';
+ (step<points.length-1?'<a class="button primary" href="'+key+'/'+(step+1)+'">Next key idea →</a>':sameQuestionSet(practice,resume)?'':practice?'<a class="button primary" href="#'+esc(practice)+'">'+esc(label)+' →</a>':'<a class="button primary" href="#catchup/'+esc(unit)+'">Choose another topic</a>')+'</div>';
  h+='<p class="k-small-note">Short recap of selected key ideas.</p>'+related;
  if(unit==="f175"&&id==="a1"&&step===points.length-1&&window.KeystoneReproductionSimulation){
   h+=window.KeystoneReproductionSimulation.render();
@@ -939,12 +980,12 @@ function resumeActivities(){
 }
 window.KeystoneHumanCatchup={route:function(hash,render){
  if(hash==="catchup")return showHome(render);
- var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation|septum|diabetes|reflex|myelin|gamete-contributions|reproductive-hormones|testis))?$/.exec(hash);
+ var m=/^catchup\/(f17[0-7])(?:\/([a-z0-9.]+))?(?:\/(\d+))?(?:\?review=(\d+)|\?stage=(follicle|ovulation|transport|fertilisation|development|implantation)|\?continue=(guided|independent|followup)|\?explain=(comparison|fractionation|septum|diabetes|reflex|myelin|gamete-contributions|reproductive-hormones|testis)|\?route=(learn|revise|challenge))?$/.exec(hash);
  if(!m)return showHome(render);
  if(!m[2])return showUnit(m[1],render);
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;
- return showConcept(m[1],m[2],m[3],render,Number(m[4])||0,simulationStage,m[6],m[7]);
-},unitList:units,areaLessons:areaLessons,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,searchTopics:function(){
+ return showConcept(m[1],m[2],m[3],render,Number(m[4])||0,simulationStage,m[6],m[7],m[8]);
+},unitList:units,areaLessons:areaLessons,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,lessonRoutes,searchTopics:function(){
  const aliases={
   "f170/1.1.2.counting":"haemocytometer coulter electronic impedance cell count",
   "f171/1.2.1.hiatus":"sliding hiatal hernia heartburn gastro oesophageal reflux",

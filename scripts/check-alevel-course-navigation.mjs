@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {mkdir, readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {createRequire} from 'node:module';
 import {chromium} from 'playwright';
@@ -8,26 +8,33 @@ import {servePublic} from './browser-test-site.mjs';
 const {server,base}=await servePublic();
 const screenshots=process.env.ALEVEL_NAV_SCREENSHOTS;
 const axeScript=createRequire(import.meta.url).resolve('axe-core/axe.min.js');
+const source=await readFile(new URL('../public/alevel/index.html',import.meta.url),'utf8');
+const cards=JSON.parse(/^var CARDS=(.+);$/m.exec(source)[1]);
 let browser;
 try {
   if(screenshots) await mkdir(screenshots,{recursive:true});
   browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH});
-  for(const [device,width,height] of [['desktop',1280,900],['phone',375,812]]) {
+  for(const [device,width,height] of [['desktop',1280,900],['phone',320,850]]) {
     const touch=device==='phone';
     const page=await browser.newPage({viewport:{width,height},isMobile:touch,hasTouch:touch,reducedMotion:'reduce'});
+    await page.addInitScript(() => { window.name='kstest'; });
     await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//,route=>route.abort());
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     const main=page.getByRole('main');
     const link=(name)=>main.getByRole('link',{name,exact:typeof name==='string'});
-    const heading=(name)=>main.getByRole('heading',{name,exact:true,level:1}).waitFor();
+    const heading=(name)=>main.getByRole('heading',{name,exact:typeof name==='string',level:1}).waitFor();
     const activate=async locator=>{
       if(touch) await locator.tap();
-      else {await locator.focus();await locator.press('Enter');}
+      else await locator.press('Enter');
     };
     const hashes=locator=>locator.evaluateAll(links=>links.map(a=>a.hash));
     const crumb=()=>main.locator('.crumb a');
-    const home=async()=>{await activate(crumb());await heading('Choose where to start');};
+    const go=hash=>page.goto(base+'/alevel/'+hash);
+    const home=async()=>{await go('');await heading('A-level Biology');};
+    const shortcuts=main.getByRole('navigation',{name:'Study shortcuts',exact:true});
+    const courseTabs=main.getByRole('navigation',{name:'Course content',exact:true});
+    const ranges=[[1,2,3,4],[5,6,7,8],[1,2,3,4,5,6,7,8]];
     async function checkAccessibility() {
       if(!await page.evaluate(()=>Boolean(window.axe))) await page.addScriptTag({path:axeScript});
       const violations=await page.evaluate(async()=>(await window.axe.run('main',{
@@ -39,45 +46,95 @@ try {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),device+' '+screen+' overflow');
       if(screenshots) await page.screenshot({path:join(screenshots,screen+'-'+device+'.png'),fullPage:true});
     }
+    async function checkPaperCards(number) {
+      await page.waitForURL('**/#cards-p'+number);
+      await main.locator('#fcin').waitFor();
+      assert.equal(await main.getByRole('button',{name:'Tap to start'}).count(),0);
+      const see=new Set(ranges[number-1].flatMap(t=>cards['a'+t]).map(card=>card[0]+'|'+card[1]));
+      const card=await page.evaluate(()=>window.__k.fcc());
+      assert(see.has(card[0]+'|'+card[1]),'The first card comes from this paper');
+      assert.match(await main.locator('.spec').innerText(),new RegExp('Paper '+number+' flashcards · 0 of '+see.size+' done'));
+    }
+    async function leaveCards() {
+      await activate(link(/Leave flashcards/));
+      await page.locator('#site-leave-confirm').press('Enter');
+    }
     await page.goto(base+'/');
     await activate(page.locator('main a[href="/alevel/"]'));
-    await heading('Choose where to start');
+    await heading('A-level Biology');
     await capture('course');
     await checkAccessibility();
-    const shortcuts=main.getByRole('navigation',{name:'Study shortcuts'});
-    assert.deepEqual(await hashes(shortcuts.getByRole('link')),['#exam','#flashcards']);
-    assert.equal(await main.locator('a[href="#quick"]').count(),0);
+    assert.deepEqual(await hashes(shortcuts.getByRole('link')),['#flashcards','#exam','#papers']);
+    assert.deepEqual(await hashes(courseTabs.getByRole('link')),['#topics','#practicals']);
+    await courseTabs.locator('[aria-current="page"]').getByText('Topics',{exact:true}).waitFor();
+    assert.equal(await main.locator('.topics a').count(),8);
     for(const action of await shortcuts.getByRole('link').all()) {
       const box=await action.boundingBox();
-      assert(box && box.width>=44 && box.height>=44,device+' shortcut touch target');
+      assert(box && box.width>=44 && box.height>=44 && box.y+box.height<height,device+' shortcuts near the heading');
     }
-    assert.deepEqual(await hashes(main.locator('.course-destinations a')),['#topics','#practicals']);
-    const examBounds=await link('Exam Skills').boundingBox();
-    assert(examBounds.y+examBounds.height<height,device+' Exam Skills visible on arrival');
-    assert.equal(await link('Catch up').count(),0);
-    await activate(link(/^Topics\b/));
-    await heading('Topics');
-    assert.equal(await main.locator('.topics a').count(),8);
     const cells=link(/Topic 2\s*Cells/);
     await activate(cells);
     await heading('Topic 2: Cells');
+    assert.equal(await crumb().getAttribute('href'),'#topics');
+    const other=main.locator('.topic-revision-options');
+    await activate(other.locator('summary'));
+    assert(await other.getByRole('heading',{name:'Flashcards'}).isVisible());
+    assert(await other.getByRole('heading',{name:/Exam traps/}).isVisible());
+    assert(await other.locator('a[href="#lesson-a2-traps2"]').first().isVisible());
+    assert(await other.locator('a[href="#catchup-a2-traps2"]').last().isVisible());
     await activate(crumb());
-    await heading('Topics');
+    await heading('A-level Biology');
+    await activate(shortcuts.getByRole('link',{name:'Flashcards',exact:true}));
+    await heading('Flashcards');
+    await capture('flashcards');
+    assert.deepEqual(await hashes(main.locator('.resource-choices a')),['#cards-p1','#cards-p2','#cards-p3','#flash-topics']);
+    await activate(link(/^Paper 1\b/));
+    await checkPaperCards(1);
+    await capture('paper-1-cards');
+    await page.reload();
+    await checkPaperCards(1);
+    await leaveCards();
+    await heading('Flashcards');
+    await activate(link('By topic'));
+    await heading('Flashcards by topic');
+    assert.equal(await main.locator('a[href*="?direct=1"]').count(),8);
+    await activate(link(/^Biological molecules/));
+    await main.locator('#fcin').waitFor();
+    assert.equal(await main.getByRole('button',{name:'Tap to start'}).count(),0);
+    await leaveCards();
+    await heading('Flashcards by topic');
+    await activate(crumb());
+    await heading('Flashcards');
+    await activate(link(/^Two-minute round/));
+    await page.waitForURL('**/#quick');
+    await activate(main.getByRole('button',{name:'Tap to start'}));
+    await main.locator('#gf #gq').waitFor();
+    await activate(main.getByRole('button',{name:/Stop/}));
+    await heading('Flashcards');
     await home();
 
-    const paperRegion=page.getByRole('region',{name:'Browse by paper'});
-    const paper=id=>paperRegion.getByRole('link',{name:new RegExp('^Paper '+id+'\\b')});
-    const ranges=[[1,2,3,4],[5,6,7,8],[1,2,3,4,5,6,7,8]];
+    await activate(shortcuts.getByRole('link',{name:'By paper',exact:true}));
+    await heading('By paper');
     for(const [index,topics] of ranges.entries()) {
       const number=index+1;
-      await activate(paper(number));
+      await activate(link(new RegExp('^Paper '+number+'\\b')));
       await heading('Paper '+number);
       assert.deepEqual(await hashes(main.locator('.topics a[href^="#topic-a"]')),topics.map(t=>'#topic-a'+t));
-      assert.equal(await link('Catch up').count(),0);
-      assert.equal(await link('Practicals').getAttribute('href'),'#prac-p'+number);
-      assert.equal(await link('Exam Skills').getAttribute('href'),'#exam');
+      assert.equal(await link('Exam Skills').getAttribute('href'),'#exam-p'+number);
+      assert.equal(await link('Required practicals').getAttribute('href'),'#prac-p'+number);
+      assert.equal(await link('Maths Skills').count(),0);
       if(number===1) {
         await capture('paper-1');
+        await activate(link('Flashcards'));
+        await checkPaperCards(1);
+        await leaveCards();
+        await heading('Paper 1');
+        await activate(link('Questions'));
+        await heading('Paper 1 questions');
+        await activate(link(/^Biological molecules/));
+        await heading('Biological molecules questions');
+        assert(await link(/Monomers, polymers/).isVisible());
+        await go('#paper-p1');
         await activate(cells);
         await heading('Topic 2: Cells');
         assert.equal(await crumb().getAttribute('href'),'#paper-p1');
@@ -91,63 +148,53 @@ try {
         await activate(link(/Essay skills/));
         await page.waitForURL('**/#exam-essaywriting');
         await main.locator('.al-paper-practice h1').waitFor();
-        assert.match(await main.locator('h1').innerText(),/essay/i);
         assert.equal(await crumb().getAttribute('href'),'#paper-p3');
         await activate(crumb());
         await heading('Paper 3');
       }
-      await home();
+      await activate(crumb());
+      await heading('By paper');
     }
-    await activate(link('Exam Skills'));
-    await heading('Exam Skills');
-    await activate(link('Essay skills'));
-    await page.waitForURL('**/#exam-essaywriting');
-    await main.locator('.al-paper-practice h1').waitFor();
-    assert.equal(await crumb().getAttribute('href'),'#exam');
-    await activate(crumb());
-    await heading('Exam Skills');
     await home();
-
-    await activate(link(/^Required practicals/));
+    await activate(courseTabs.getByRole('link',{name:'Required practicals',exact:true}));
+    await courseTabs.locator('[aria-current="page"]').getByText('Required practicals',{exact:true}).waitFor();
+    assert.equal(await main.locator('.rp-entry').count(),12);
+    await capture('practicals');
     await activate(link(/Glucose calibration/));
-    await page.waitForURL('**/#practical-11');
-    await main.getByRole('heading',{name:/Glucose calibration/i,level:1}).waitFor();
+    await heading(/Glucose calibration/);
     await page.goBack();
     await main.locator('.rp-entry').first().waitFor();
-    await home();
-
-    await activate(link('Flashcards'));
-    await heading('Flashcards');
-    const round=link(/^Two-minute round/);
-    assert.equal(await round.getAttribute('href'),'#quick');
-    await activate(round);
-    await page.waitForURL('**/#quick');
-    await activate(main.getByRole('button',{name:'Tap to start'}));
-    await main.locator('#gf #gq').waitFor();
-    assert.match(await main.locator('#tm').innerText(),/^(2 min|1 min \d+ s)$/);
-    await activate(main.getByRole('button',{name:/Stop/}));
-    await heading('Flashcards');
-    assert.equal(await round.getAttribute('href'),'#quick');
     await home();
     const search=main.getByRole('searchbox');
     await search.fill('water potential');
     const theory=main.locator('a[href="#theory-a2-osmosis"]');
     assert.match(await theory.innerText(),/Learn/);
-    assert.equal(await main.locator('a[href="#catchup-a2-osmosis"]').count(),1);
     await activate(theory);
     await heading('Osmosis and water potential');
-    await page.goBack();
-    await heading('Choose where to start');
-    await search.fill('Monomers');
-    await activate(main.locator('a[href="#catchup-a1-monopoly"]'));
-    await main.locator('h1').filter({hasText:/monomers/i}).waitFor();
-    await page.goto(base+'/alevel/#ptopics-p1');
+    await go('#ptopics-p1');
     await heading('Paper 1 topics');
     await activate(cells);
     await heading('Topic 2: Cells');
     assert.equal(await crumb().getAttribute('href'),'#ptopics-p1');
+
+    await go('#lesson-a1-monopoly');
+    const answer=main.getByText('Glucose',{exact:true}).locator('..').locator('input');
+    await answer.check();
+    const learningRoutes=main.getByRole('navigation',{name:'Learning routes'});
+    await activate(learningRoutes.getByRole('link',{name:/Challenge/}));
+    await main.getByRole('heading',{name:'Site in development',exact:true}).waitFor();
+    assert.equal(await link('Support on Ko-fi').getAttribute('href'),'/support/');
+    await activate(link('Return to your question'));
+    await answer.waitFor();
+    assert(await answer.isChecked(),'returning from the development screen preserves the response');
+
+    const bookmarked=await browser.newPage({viewport:{width,height}});
+    await bookmarked.goto(base+'/alevel/#cards-p1');
+    await bookmarked.locator('#fcin').waitFor();
+    assert.match(await bookmarked.locator('main .spec').innerText(),/^Paper 1 flashcards/);
+    await bookmarked.close();
     assert.deepEqual(errors,[]);
-    console.log(device+' passed public home, Cells, all three papers, named RP11, both essay entrances, timed flashcards and legacy teaching');
+    console.log(device+' passed default topics, practicals, direct paper cards, questions, Paper 3 essay, and bookmarked routes');
     await page.close();
   }
 } finally {

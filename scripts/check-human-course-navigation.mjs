@@ -49,6 +49,7 @@ try {
     await main.getByRole("link", { name: /Human cells and specialisation/ }).press("Enter");
     await heading.filter({ hasText: "Human cells and specialisation" }).waitFor();
     await main.locator('.crumb a[href="#unit/f170/a1"]').press("Enter");
+    await main.getByRole("heading", { level: 1, name: topic, exact: true }).waitFor();
     await routes.getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await selected("Revise");
     assert.equal(await heading.innerText(), topic);

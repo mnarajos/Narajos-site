@@ -47,6 +47,7 @@ try{
   assert.match(page.url(),new RegExp(`[?&]task=${i+1}(?:&|$)`));
   assert(await task.getByRole('button',{name:'Hint',exact:true}).isEnabled());
   assert.equal(await task.getByText('Reteach',{exact:true}).count(),1);
+  await page.locator('.school-breadcrumb[href="/science-catch-up/?year=10"]').waitFor();
   assert.equal(await page.locator('.school-breadcrumb').getAttribute('href'),'/science-catch-up/?year=10');
  }
  await page.goto(base+respiration+'&task=1');

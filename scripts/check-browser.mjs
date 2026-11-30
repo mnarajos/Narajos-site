@@ -461,7 +461,7 @@ try{
  assert.equal(await desktop.title(),"Learning & Teaching in Science | Narajos");
  assert(await desktop.getByRole("heading",{name:"Learning & Teaching in Science",exact:true}).isVisible());
  assert(await desktop.getByRole("heading",{name:"Choose your course",exact:true}).isVisible());
- const courseRoutes=[["KS3 Science","/ks3/"],["AQA GCSE Combined Science","/gcse/"],["AQA A-level Biology","/alevel/"],["Cambridge AAQ Human Biology","/human-biology/"]];
+ const courseRoutes=[["KS3 Science","/ks3/"],["AQA GCSE Combined Science","/gcse/"],["AQA A-level Biology","/alevel/"],["Cambridge OCR AAQ Human Biology","/human-biology/"]];
  assert.equal(await desktop.locator(".home-courses a").count(),courseRoutes.length);
  for(const [name,route] of courseRoutes){
   const card=desktop.locator(".home-courses").getByRole("link",{name,exact:true});
@@ -474,7 +474,7 @@ try{
   await desktop.goto(base+"/");
  }
  assert(await desktop.getByRole("heading",{name:"Models and simulations",exact:true}).isVisible());
- assert(await desktop.getByRole("heading",{name:"Teacher tools",exact:true}).isVisible());
+ assert(await desktop.getByRole("heading",{name:"Teaching tools",exact:true}).isVisible());
  assert.deepEqual(await desktop.locator(".home-option--sim .home-links a").evaluateAll(links=>links.map(a=>a.pathname)),["/teaching/simulations/","/teaching/enzyme-investigations/"]);
  assert((await desktop.locator(".home-philosophy").innerText()).includes("complement classroom teaching"),"Public purpose statement missing");
  assert.deepEqual(await desktop.locator(".home-option--questions .home-links a").evaluateAll(links=>links.map(a=>a.pathname)),["/teacher/","/teaching/focused-writing/"]);
@@ -483,7 +483,7 @@ try{
  assert(await homeMenu.locator('a[href="/human-biology/"]').isVisible(),"Human Biology missing from homepage dropdown");
  assert.equal(await homeMenu.getByRole("link",{name:/^Year (7|8|9|10|11)$/}).count(),5);
  for(const [label, route, heading] of [
-  ["A-level Biology", "/alevel/", "Choose where to start"],
+  ["A-level Biology", "/alevel/", "A-level Biology"],
   ["Human Biology", "/human-biology/", "Human Biology"]
  ]){
   await homeMenu.getByRole("link",{name:label,exact:true}).press("Enter");
@@ -1226,8 +1226,9 @@ try{
  await screen(navPage,"human-progressive-mobile");
  // Start from the new student entry points at phone width.
  await navPage.goto(base+"/gcse/");
- const tier=navPage.getByLabel("Exam tier",{exact:true});
- await tier.selectOption("F");
+ const tier=navPage.locator("#gcse-tier-summary");
+ await navPage.locator("#gear > summary").click();
+ await navPage.getByRole("radio",{name:"Foundation only",exact:true}).check();
  const query=navPage.getByRole("searchbox",{name:"Topic or keyword"});
  await query.fill("osmosis");
  const exactOsmosis=navPage.getByRole("link",{name:"Practise questions: Osmosis (part 1)",exact:true});
@@ -1240,7 +1241,7 @@ try{
  await biologyResult.click();
  await navPage.getByRole("heading",{name:/Organisation/,level:1}).waitFor();
  await navPage.goto(base+"/gcse/");
- assert.equal(await tier.inputValue(),"F","GCSE tier choice did not persist");
+ assert.equal(await tier.innerText(),"Foundation","GCSE tier choice did not persist");
  await query.fill("this topic does not exist");
  await navPage.getByRole("status").filter({hasText:"No matching topics"}).waitFor();
  await navPage.goto(base+"/alevel/");

@@ -157,11 +157,14 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
   function render(focus = false, reteach = false) {
     disposeSupport(); disposeSupport = () => {};
     nav.replaceChildren(); content.replaceChildren();
-    for (const [name, value] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge (in development)", "challenge"]]) {
+    for (const [name, value] of [["Learn", "learn"], ["Revise", "revise"], ["Challenge", "challenge"]]) {
       const destinationTask = value === "revise" ? (route === "learn" ? returnTask || 1 : task) : null;
       const origin = value === "learn" && route !== "learn" ? (route === "revise" ? task : null) : returnTask;
-      const a = el("a", value === "challenge" ? "Challenge" : name, "school-secondary");
-      if (value === "challenge") a.append(document.createTextNode(" "), el("small", "(in development)"));
+      const a = el("a", name, "school-secondary");
+      if (value === "challenge") {
+        a.setAttribute("aria-label", "Challenge (in development)");
+        a.append(el("small", "In development"));
+      }
       a.href = urlFor(value, destinationTask, origin).href;
       if (value === route) a.setAttribute("aria-current", "page");
       a.addEventListener("click", e => { if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return; e.preventDefault(); navigate(value); }); nav.append(a);

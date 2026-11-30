@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { returnToHumanQuestion } from "./human-learning-route-checks.mjs";
 
 const { server, base } = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? { executablePath: '/usr/bin/chromium' } : {});
@@ -20,7 +21,8 @@ async function openPair(page, item) {
   const nav = page.getByRole('navigation', {name:'Learning routes'});
   assert.equal(await nav.getByText('Learn', {exact:true}).getAttribute('aria-current'), 'page');
   const link = nav.getByRole('link', {name:/Revise/i});
-  assert.match(await link.innerText(), item.label, `${item.section} names the selected objective`);
+  assert.equal(await link.innerText(), 'Revise');
+  assert.match(await link.getAttribute('aria-label'), item.label, `${item.section} names the selected objective accessibly`);
   await link.focus(); await page.keyboard.press('Enter');
   await page.locator('.k-question-view').waitFor();
   const state = await saved(page,item.scope);
@@ -66,9 +68,8 @@ try {
         await page.locator('.k-catchup-concept').waitFor();
         assert.equal(new URL(page.url()).hash,`#${item.target}`,`${item.section} opens targeted teaching`);
         await page.getByText(item.teaching).first().waitFor({state:'visible'});
-        const nav=page.getByRole('navigation',{name:'Learning routes'}), grouped=nav.getByRole('link',{name:/Revise/i}), dedicated=page.locator('[data-hb-resume]');
-        await dedicated.waitFor({state:'visible'}); assert.equal(await grouped.getAttribute('href'),await dedicated.getAttribute('href'),'both returns use the same session');
-        await (returnPath==='grouped'?grouped:dedicated).press('Enter'); await page.locator('.k-feedback.incorrect').waitFor();
+        await returnToHumanQuestion(page,returnPath);
+        await page.locator('.k-feedback.incorrect').waitFor();
         const after=await saved(page,item.scope);
         assert.equal(after.returnTo,item.origin); assert.equal(after.index,state.index); assert.equal(after.phase,'feedback');
         assert.deepEqual(after.answers[id],before.answers[id],'response survives teaching');

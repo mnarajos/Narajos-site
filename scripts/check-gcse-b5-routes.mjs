@@ -51,17 +51,23 @@ try {
     await page.goto(base + '/science-catch-up/?year=10&topic=B5');
     const yearLink = page.locator(`a[href="/science-catch-up/lesson/?topic=${id}&year=10"]`).first();
     await yearLink.click();
-    await page.locator(".school-b1-routes").waitFor();
+    await page.locator('.school-breadcrumb[href="/science-catch-up/?year=10"]').waitFor();
     assert.equal(await page.locator('.school-breadcrumb').getAttribute('href'), '/science-catch-up/?year=10');
+    const revise = new URL(page.url());
+    revise.searchParams.set('route','revise');
+    await page.goto(revise.href);
+    await page.locator(".school-b1-routes").waitFor();
     const destinations = await page.locator('.school-b1-routes a').evaluateAll(links => links.map(a => a.getAttribute('href')));
-    assert.deepEqual(destinations.sort(), Object.keys(sets).map(set => '/gcse/#lesson-b5-' + set).sort());
+    assert.deepEqual(destinations.sort(), Object.keys(sets).filter(set=>set!=='traps').map(set => '/gcse/#lesson-b5-' + set).sort());
   }
 
   const prompt = 'Required practical: some catchers watch the dropper’s hand and guess when the ruler will fall. How can this be improved?';
   for (const mode of ['touch', 'keyboard']) {
     const chosenTier = mode === 'touch' ? 'F' : 'FH';
     await page.goto(base + '/gcse/');
-    await page.getByLabel('Exam tier', {exact: true}).selectOption(chosenTier);
+    await page.locator('#gear > summary').press('Enter');
+    await page.getByRole('radio',{name:chosenTier==='F'?'Foundation only':'Higher',exact:true}).check();
+    await page.keyboard.press('Escape');
     await page.goto(base + '/gcse/#lesson-b5-repro');
     await reach(5);
     assert.equal(await learn.getAttribute('aria-label'), 'Reteach: Hormones and the menstrual cycle');

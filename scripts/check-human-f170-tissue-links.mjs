@@ -24,7 +24,7 @@ async function openPair(page, item) {
   await routes.waitFor();
   assert.equal(await routes.getByText("Learn", { exact: true }).getAttribute("aria-current"), "page");
   const revise = routes.getByRole("link", { name: /Revise/i });
-  if (item.section === "1.2.2") assert.match(await revise.innerText(), /Epithelial structure and function/i);
+  if (item.section === "1.2.2") assert.equal(await revise.getAttribute("aria-label"), "Revise: Epithelial structure and function");
   await revise.focus();
   await page.keyboard.press("Enter");
   await page.locator(".k-question-view").waitFor();
@@ -40,6 +40,43 @@ async function openPair(page, item) {
 }
 
 try {
+  {
+    const page = await browser.newPage({ viewport: { width: 320, height: 820 } });
+    try {
+      const origin = cases[1].origin;
+      await page.goto(root + "#" + origin);
+      const routes = page.getByRole("navigation", { name: "Learning routes" });
+      await routes.getByRole("link", { name: "Learn", exact: true }).and(routes.locator('[aria-current="page"]')).waitFor();
+      const boxes = await routes.getByRole("link").evaluateAll(links => links.map(link => {
+        const {width, height} = link.getBoundingClientRect();
+        return [width, height];
+      }));
+      assert.equal(boxes.length, 3);
+      assert(boxes.every(([width, height]) => Math.abs(width - boxes[0][0]) < 1 && height === boxes[0][1] && height >= 44));
+      await routes.getByRole("link", { name: "Challenge", exact: true }).press("Enter");
+      await page.locator(".k-question-paper").waitFor();
+      await routes.getByRole("link", { name: "Challenge", exact: true }).and(routes.locator('[aria-current="page"]')).waitFor();
+      assert.equal(await routes.getByRole("link", {name: "Learn", exact: true}).getAttribute("href"), "#" + origin);
+      const scope = await page.evaluate(() => {
+        const saved = JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session-topic-f170/lesson-1.2.2-challenge"));
+        return saved.queue.map(id => window.KeystoneHumanChallenges.questions.find(q => q.id === id))
+          .map(question => [question.level, question.catchup || question.section]);
+      });
+      assert(scope.length && scope.every(([level, lesson]) => level === "stretch" && lesson === "1.2.2"));
+    } finally { await page.close(); }
+  }
+  {
+    const page = await browser.newPage({ viewport: { width: 320, height: 820 } });
+    try {
+      const unavailable = "catchup/f170/1.1.2.counting";
+      await page.goto(root + "#" + unavailable + "?route=challenge");
+      await page.getByRole("heading", { name: "Site in development" }).waitFor();
+      assert.equal(await page.getByRole("link", { name: "Support on Ko-fi" }).getAttribute("href"), "/support/");
+      await page.getByRole("link", { name: "Back to Learn" }).press("Enter");
+      await page.getByRole("navigation", { name: "Learning routes" }).locator('[aria-current="page"]').filter({hasText: "Learn"}).waitFor();
+      assert.equal(new URL(page.url()).hash, "#" + unavailable);
+    } finally { await page.close(); }
+  }
   for (const item of cases) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     try {
@@ -71,7 +108,7 @@ try {
     } finally { await page.close(); }
   }
 
-  // Either teaching return link resumes the same draft and keeps the original Learn step.
+  // Keep one exact return on Learn. The route group opens a Revise overview.
   for (const returnPath of ["grouped", "dedicated"]) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     const item = cases[1];
@@ -86,8 +123,19 @@ try {
       const grouped = page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: /Revise/i });
       const dedicated = page.locator("[data-hb-resume]");
       await dedicated.waitFor({ state: "visible" });
-      assert.equal(await grouped.getAttribute("href"), await dedicated.getAttribute("href"), "both links return to the same Revise session and original Learn step");
-      await (returnPath === "grouped" ? grouped : dedicated).press("Enter");
+      const returnHref = await dedicated.getAttribute("href");
+      assert.equal(await page.locator(`a[href="${returnHref}"]`).count(), 1, "Learn has just one direct return to the unfinished question");
+      const returnLabel = "Return to your unfinished question set";
+      if (returnPath === "grouped") {
+        assert.match(await grouped.getAttribute("href"), /\?route=revise$/);
+        await grouped.press("Enter");
+        const overview = page.getByRole("link", {name: returnLabel, exact: true});
+        await overview.waitFor();
+        assert.equal(await overview.getAttribute("href"), returnHref);
+        await overview.press("Enter");
+      } else {
+        await dedicated.press("Enter");
+      }
       await page.locator(".k-question-view").waitFor();
       const restored = await saved(page, item.scope);
       assert.deepEqual(restored.answers[state.queue[0]].selected, selected, `${returnPath} return preserves selection`);

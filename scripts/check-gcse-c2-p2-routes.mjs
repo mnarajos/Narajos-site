@@ -44,17 +44,24 @@ try {
       const lessonPath = '/science-catch-up/lesson/?topic=' + lesson + (topic === 'p2' ? '&year=10' : '');
       for (const [set, positions] of Object.entries(sets)) {
         expected.push(...positions.map(i => [lesson,set,i]));
-        assert.equal(await page.locator(`a[href="${lessonPath}&from=gcse&revise=${set}"]`).count(), 1);
+        if (set !== 'traps') {
+          assert.equal(await page.locator(`a[href="${lessonPath}&from=gcse&revise=${set}"]`).count(), 1);
+        } else {
+          const extra = page.locator('.topic-more-practice').filter({hasText: 'Other ways to revise this topic'});
+          assert.equal(await extra.locator(`a[href="#lesson-${topic}-traps"]`).count(), 1);
+          assert.equal(await page.locator(`a[href="${lessonPath}&from=gcse&revise=traps"]`).count(), 0);
+        }
       }
       const tab = await context.newPage();
-      await tab.goto(base + lessonPath);
+      await tab.goto(base + lessonPath + '&route=revise');
       await tab.locator('.school-b1-routes').waitFor();
       assert.equal(await tab.locator('.school-breadcrumb').getAttribute('href'), '/science-catch-up/?year='+(topic==='p2'?'10':'9'));
       assert.deepEqual(await tab.locator('.school-b1-routes a').evaluateAll(nodes=>nodes.map(a=>a.hash).sort()),
-        Object.keys(sets).map(set=>'#lesson-'+topic+'-'+set).sort());
+        Object.keys(sets).filter(set=>set!=='traps').map(set=>'#lesson-'+topic+'-'+set).sort());
       if (lesson === 'current-potential-difference') {
-        await tab.getByRole('link',{name:/Additional reasoning practice/}).click();
-        assert.equal(new URL(tab.url()).hash,'#current-potential-difference');
+        await tab.getByRole('navigation',{name:'Learning routes',exact:true}).getByRole('link',{name:'Challenge',exact:true}).click();
+        await tab.waitForURL('**/gcse/#practical-16?route=challenge');
+        await tab.locator('a[href="/gcse/practicals/#current-potential-difference"]').click();
         await tab.locator('h2#current-potential-difference').waitFor();
       }
       await tab.close();
@@ -71,7 +78,9 @@ try {
     const activate = el => mode === 'touch' ? el.tap() : el.press('Enter');
     const tier = mode === 'touch' ? 'F' : 'FH';
     await page.goto(base+'/gcse/');
-    await page.getByLabel('Exam tier',{exact:true}).selectOption(tier);
+    await page.locator('#gear > summary').press('Enter');
+    await page.getByRole('radio',{name:tier==='F'?'Foundation only':'Higher',exact:true}).check();
+    await page.keyboard.press('Escape');
     for (const [topic,set,position,prompt,lesson,input,value] of [
       ['c2','ioniccmp',7,'Explain why sodium chloride conducts electricity when molten but not when solid.','Ionic compounds and conductivity','#sa','Molten sodium chloride contains ions that can move.'],
       ['p2','resistance',8,'Use the table. Calculate the resistance of the resistor.','The current–potential difference practical','#numin','20']

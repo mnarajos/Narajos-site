@@ -65,7 +65,10 @@ try {
   ['p1','efficiency','A 60 W lamp has an efficiency of 0.25. Calculate its useful power output.']
  ]){await loadQuestion(topic,id,prompt);assert.equal(await page.locator('#question-learn').count(),0,`${id}: unsupported question has no misleading Learn link`);}
  // Preserve an unchecked C1 answer and checked P1 feedback across Learn.
- await page.goto(base+'/gcse/');await page.locator('#study-tier').selectOption('FH');
+ await page.goto(base+'/gcse/');
+ await page.locator('#gear > summary').press('Enter');
+ await page.getByRole('radio',{name:'Higher',exact:true}).check();
+ await page.keyboard.press('Escape');
  await loadQuestion('c1','particles','What is the atomic number of the atom in the diagram?');
  const tier=await page.evaluate(()=>window.__k.ev('L.tier'));const cPrompt=await page.locator('#qf legend').innerText();
  const cInput=page.locator('input[name=a][value="1"]');await cInput.press('Space');await page.getByRole('button',{name:'Reteach: Atomic number and charge'}).press('Enter');

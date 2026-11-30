@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { chromium } from "playwright";
 import { servePublic } from "./browser-test-site.mjs";
+import { returnToHumanQuestion } from "./human-learning-route-checks.mjs";
 
 const { server, base } = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync("/usr/bin/chromium") ? { executablePath: "/usr/bin/chromium" } : {});
@@ -21,7 +22,8 @@ async function openPair(page, item) {
   const nav = page.getByRole('navigation',{name:'Learning routes'});
   assert.equal(await nav.getByText('Learn',{exact:true}).getAttribute('aria-current'),'page');
   const link = nav.getByRole('link',{name:/Revise/i});
-  assert.match(await link.innerText(),item.label,`Revise label names the focused objective in ${item.section}`);
+  assert.equal(await link.innerText(),'Revise');
+  assert.match(await link.getAttribute('aria-label'),item.label,`Accessible Revise label names the focused objective in ${item.section}`);
   await link.focus(); await page.keyboard.press('Enter');
   await page.locator('.k-question-view').waitFor();
   const state = await saved(page,item.scope);
@@ -59,9 +61,8 @@ try {
           const septum=page.locator('[data-hb-explanation="septum"]'); await septum.waitFor({state:'visible'}); assert(await septum.evaluate(el=>document.activeElement===el),'Reteach focuses the septum explanation');
           const text=await septum.innerText(); assert.match(text,/septum/i); assert.match(text,/higher.pressure|pressure.*higher/i); assert.match(text,/left.*right/i);
         }
-        const routes=page.getByRole('navigation',{name:'Learning routes'}), grouped=routes.getByRole('link',{name:/Revise/i}), dedicated=page.locator('[data-hb-resume]');
-        await dedicated.waitFor({state:'visible'}); assert.equal(await grouped.getAttribute('href'),await dedicated.getAttribute('href'),'both links return to the same session');
-        await (returnPath==='grouped'?grouped:dedicated).press('Enter'); await page.locator('.k-feedback.incorrect').waitFor();
+        await returnToHumanQuestion(page,returnPath);
+        await page.locator('.k-feedback.incorrect').waitFor();
         const after=await saved(page,item.scope);
         assert.equal(after.returnTo,item.origin,'return retains original Learn step'); assert.equal(after.index,1); assert.equal(after.phase,'feedback');
         assert.deepEqual(after.answers[id].selected,[wrong]);
@@ -122,5 +123,5 @@ try {
       if(scope.startsWith('2.1.'))assert(state.queue.length>1,'broader section queue remains available');
     } finally {await page.close();}
   }
-  console.log('F170 organ-system Learn/Revise pairs, targeted Reteach, both return links, direct routes and phone keyboard passed.');
+  console.log('F170 organ-system Learn/Revise pairs, targeted Reteach, direct and overview returns, direct routes and phone keyboard passed.');
 } finally {await browser.close();server.close();}
