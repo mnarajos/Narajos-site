@@ -195,7 +195,7 @@ const support=read("support/index.html");
 requireTrue(home.includes('<a href="/support/">Support this website</a>'),"Footer support link missing");
 requireTrue(support.includes("I am aged 18 or over")&&support.includes("current students"),"Support declaration is incomplete");
 requireTrue(!support.includes('href="https://ko-fi.com/narajos"'),"Ko-fi link must only be enabled after both declarations");
-for(const [route,label] of [["/ks3/","KS3 Science"],["/gcse/","AQA GCSE Combined Science"],["/alevel/","AQA A-level Biology"],["/human-biology/","Cambridge AAQ Human Biology"]]){
+for(const [route,label] of [["/ks3/","KS3 Science"],["/gcse/","AQA GCSE Combined Science"],["/alevel/","AQA A-level Biology"],["/human-biology/","Cambridge OCR AAQ Human Biology"]]){
  requireTrue(home.includes(`href="${route}">${label}</a>`),`Homepage course entrance missing: ${label}`);
 }
 requireTrue((home.match(/class="home-icon"/g)||[]).length===2,"Homepage tools must have distinctive icons");

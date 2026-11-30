@@ -468,7 +468,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
     <a class="brand" href="#" aria-label="GCSE revision home"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="hdtxt"><span class="eyebrow">Narajos Keystone</span>GCSE Combined Science</span></a>
     <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
   <details class="settings gear" id="gear">
-      <summary aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.42 10.34 L22.11 10.68 L22.11 13.32 L19.42 13.66 L18.42 16.07 L20.09 18.22 L18.22 20.09 L16.07 18.42 L13.66 19.42 L13.32 22.11 L10.68 22.11 L10.34 19.42 L7.93 18.42 L5.78 20.09 L3.91 18.22 L5.58 16.07 L4.58 13.66 L1.89 13.32 L1.89 10.68 L4.58 10.34 L5.58 7.93 L3.91 5.78 L5.78 3.91 L7.93 5.58 L10.34 4.58 L10.68 1.89 L13.32 1.89 L13.66 4.58 L16.07 5.58 L18.22 3.91 L20.09 5.78 L18.42 7.93Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></summary><div class="gearpanel"><h2 class="gearh">Settings</h2>
+      <summary aria-label="Settings" aria-describedby="gcse-tier-summary" title="Settings"><span id="gcse-tier-summary">Higher</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.42 10.34 L22.11 10.68 L22.11 13.32 L19.42 13.66 L18.42 16.07 L20.09 18.22 L18.22 20.09 L16.07 18.42 L13.66 19.42 L13.32 22.11 L10.68 22.11 L10.34 19.42 L7.93 18.42 L5.78 20.09 L3.91 18.22 L5.58 16.07 L4.58 13.66 L1.89 13.32 L1.89 10.68 L4.58 10.34 L5.58 7.93 L3.91 5.78 L5.78 3.91 L7.93 5.58 L10.34 4.58 L10.68 1.89 L13.32 1.89 L13.66 4.58 L16.07 5.58 L18.22 3.91 L20.09 5.78 L18.42 7.93Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></summary><div class="gearpanel"><h2 class="gearh">Settings</h2>
     <fieldset class="tier">
       <legend class="tierlg">Exam tier</legend>
       <div class="seg">
@@ -4689,10 +4689,11 @@ var GCSE_PRACTICAL_LEARNING = {
   20: {learn: ["wave-measurement", 11]},
   21: {learn: ["infrared-evidence", 11]}
 };
-function gcseRouteNav(path, current, available) {
+function gcseRouteNav(path, current, available, reviseHref) {
   return '<nav class="learning-routes" aria-label="Learning routes">'+
     [["learn","Learn"],["revise","Revise"],["challenge","Challenge"]].map(function([route,label]){
-      return '<a href="'+path+'?route='+route+'"'+(route===current?' aria-current="page"':'')+'>'+label+
+      var href=route==="revise"&&reviseHref?reviseHref:path+'?route='+route;
+      return '<a href="'+href+'"'+(route===current?' aria-current="page"':'')+'>'+label+
         (available.includes(route)?'':'<small>In development</small>')+'</a>';
     }).join("")+'</nav>';
 }
@@ -4722,7 +4723,7 @@ function showGcsePractical(r,route,focus) {
   var available=["revise"];
   if(learn)available.push("learn");
   if(practical.challenge)available.push("challenge");
-  var h='<p class="crumb"><a href="#">GCSE Science</a> · <a href="#practicals">Required practicals</a></p>'+
+  var h='<p class="crumb"><a href="#">GCSE Science</a> · <a href="#practicals-'+topic.charAt(0)+'">Required practicals</a></p>'+
     '<h1>'+esc(title)+'</h1><p class="spec">AQA Combined Science: Trilogy · Practical '+number+'</p>'+
     gcseRouteNav(path,route,available);
   if(!available.includes(route)) {
@@ -4746,9 +4747,9 @@ function showGcsePractical(r,route,focus) {
 }
 function showPaper(p,focus){
  L=null;
- var h='<p class="crumb"><a href="#">← Home</a></p><h1>'+esc(p.name)+'</h1>';
+ var code=p.id.charAt(0);
+ var h='<p class="crumb"><a href="#papers-'+code+'">← By paper</a></p><h1>'+esc(p.name)+'</h1>'+subjectShortcuts(code,"papers",p.id);
  h+='<section aria-labelledby="pp-t"><h2 id="pp-t">Topics</h2><ul class="topics">'+p.topics.map(topicCard).join("")+'</ul></section>';
- h+='<p class="course-home-links"><a href="#paperflash-'+p.id+'">Flashcards for this paper</a></p>';
  var sk=SKILLS.filter(function(x){return (x.all||p.topics.indexOf(x.t)>-1)&&!(x.ht&&S.tier==="F");});
  if(sk.length)h+='<section aria-labelledby="pp-s"><h2 id="pp-s">Skills practice</h2><p class="sklinks">'+sk.map(function(x){return '<a class="study-skill-link" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></section>';
  h+='<section aria-labelledby="pp-m"><h2 id="pp-m">Mixed practice</h2><p class="lead">Questions from the topics you choose on this paper, all mixed up. They start easy and get harder as you get them right.</p><p><a class="btn primary" href="#mix-'+p.id+'">Mixed practice</a></p></section>';
@@ -4762,10 +4763,13 @@ function showPaper(p,focus){
  if(cc)h+='<section aria-labelledby="pp-c"><h2 id="pp-c">New contexts</h2><p class="lead">Ideas from this paper in situations you have not met before. For each question, ask: which idea is this really about?</p><p><a class="btn primary" href="#lesson-'+p.ctx[0]+'-'+p.ctx[1]+'">Start new-context questions</a></p></section>';
  render(h,focus);
 }
-function showPracticals(focus){
+function showPracticals(focus,code){
  L=null;
- var h='<p class="crumb"><a href="#">← Home</a></p><h1>Required practicals</h1><p class="lead">All 21 AQA Combined Science: Trilogy required practicals.</p>';
- [["Biology","b"],["Chemistry","c"],["Physics","p"]].forEach(function(sc){
+ var sci=subjectByCode(code);
+ var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+(sci?esc(sci.name)+' required practicals':'Required practicals')+'</h1>'+
+  subjectShortcuts(code,"practicals")+
+  (sci?'':'<p class="spec">All 21 AQA Combined Science: Trilogy required practicals.</p>'+toolSubjects("practicals"));
+ (sci?[[sci.name,code]]:[["Biology","b"],["Chemistry","c"],["Physics","p"]]).forEach(function(sc){
   h+='<section class="stage" aria-labelledby="rp-'+sc[1]+'"><h2 id="rp-'+sc[1]+'">'+sc[0]+'</h2><ul class="concepts">'+RPS.filter(function(r){return r[2].charAt(0)===sc[1];}).map(function(r){return rpItem(r,true);}).join("")+'</ul></section>';
  });
  render(h,focus);
@@ -5042,6 +5046,9 @@ if(!S.tierSet||(S.tier!=="F"&&S.tier!=="FH"))S.tier="FH";
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify({tier:S.tier,tierSet:S.tierSet,big:S.big,sound:S.sound}));}catch(e){}}
 save(); /* rewrites storage with settings only, removing any progress saved by older versions */
+var requestedTier=new URLSearchParams(location.search).get("tier")?.toLowerCase();
+if(requestedTier==="foundation"||requestedTier==="f")S.tier="F";
+if(requestedTier==="higher"||requestedTier==="h"||requestedTier==="fh")S.tier="FH";
 
 /* ---------- Helpers ---------- */
 function $(s,r){return (r||document).querySelector(s);}
@@ -6181,51 +6188,66 @@ function render(h,focus){
  if(focus!==false){var f=$("h1",main);if(f){f.setAttribute("tabindex","-1");f.focus({preventScroll:true});}}
 }
 
-var KGFC=window.KeystoneGcseFlash.create({render:render,esc:esc,SCI:SCI,PAPERS:PAPERS,getTier:function(){return S.tier;},pushGuard:pushGuard});
+var KGFC=window.KeystoneGcseFlash.create({
+ render:render,esc:esc,SCI:SCI,PAPERS:PAPERS,getTier:function(){return S.tier;},pushGuard:pushGuard,
+ subjectShortcuts:subjectShortcuts,toolSubjects:toolSubjects
+});
 
 /* ---------- Views ---------- */
 
+function subjectByCode(code){
+ return SCI.find(function(sci){return sci.topics[0][0].charAt(0)===code;});
+}
+function subjectShortcuts(code,current,paper){
+ var sci=subjectByCode(code),suffix=sci?"-"+code:"";
+ var links=[
+  [sci?"#subject-"+sci.name.toLowerCase():"#","Topics","topics"],
+  ["#practicals"+suffix,"Required practicals","practicals"],
+  [paper?"#paperflash-"+paper:"#flashcards"+suffix,"Flashcards","flashcards"],
+  ["#papers"+suffix,"By paper","papers"]
+ ];
+ return '<nav class="gcse-study-shortcuts" aria-label="Study resources">'+links.map(function(item){
+  return '<a href="'+item[0]+'"'+(current===item[2]?' aria-current="page"':'')+'>'+item[1]+'</a>';
+ }).join("")+'</nav>';
+}
+function toolSubjects(tool){
+ return '<nav class="gcse-study-shortcuts" aria-label="Choose a subject">'+SCI.map(function(sci){
+  return '<a href="#'+tool+'-'+sci.topics[0][0].charAt(0)+'">'+sci.name+'</a>';
+ }).join("")+'</nav>';
+}
 function showHome(focus){
  L=null;
- var h='<h1>Choose a subject</h1><nav class="subject-choices" aria-label="GCSE Science subjects">';
+ var h='<h1>Choose a subject</h1>'+subjectShortcuts(null,"topics")+
+  '<nav class="subject-choices" aria-label="GCSE Science subjects">';
  SCI.forEach(function(sci){
   var name=esc(sci.name);
   h+='<a class="hsci '+sci.topics[0][0].charAt(0)+'" href="#subject-'+sci.name.toLowerCase()+'"><strong>'+name+'</strong><span>'+sci.topics.length+' topics</span><span class="subject-arrow" aria-hidden="true">→</span></a>';
  });
- h+='</nav><p class="course-home-links"><a href="#papers">Browse by paper</a></p>';
- h+='<section class="study-route-links"><label for="study-tier">Exam tier</label><select id="study-tier"><option value="">Choose your tier</option><option value="F">Foundation</option><option value="FH">Higher</option></select></section>';
+ h+='</nav>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
- h+='<p class="course-home-links"><a href="#flashcards">Flashcards</a><a href="/gcse/#practicals">Required practicals</a></p>';
  render(h,focus);
- const tierSelect=main.querySelector("#study-tier");
- if(tierSelect){
-  tierSelect.value=S.tierSet?S.tier:"";
-  tierSelect.addEventListener("change",function(){
-   if(!tierSelect.value)return;
-   S.tier=tierSelect.value;S.tierSet=true;save();
-   $$('input[name="tier"]').forEach(function(r){r.checked=r.value===S.tier;});
-   say(S.tier==="F"?"Foundation tier selected.":"Higher tier selected.");
-   const finder=main.querySelector("[data-topic-finder]");
-   if(finder)finder.dispatchEvent(new Event("study-tier-change"));
-  });
- }
  mountStudyFinder();
 }
 
 function showSubject(sci,focus){
  L=null;
- var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+esc(sci.name)+' topics</h1>';
- h+='<ul class="topics">'+sci.topics.map(function(topic){return topicCard(topic[0]);}).join("")+'</ul>';
+ var code=sci.topics[0][0].charAt(0);
+ var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+esc(sci.name)+' topics</h1>'+
+  subjectShortcuts(code,"topics")+
+  '<ul class="topics">'+sci.topics.map(function(topic){return topicCard(topic[0]);}).join("")+'</ul>';
  render(h,focus);
 }
 
-function showPapers(focus){
+function showPapers(focus,code){
  L=null;
- var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>Browse by paper</h1>';
- h+='<div class="hm">';
- SCI.forEach(function(sci){
-  var k=sci.topics[0][0].charAt(0);
-  h+='<section class="hsci '+k+'" aria-labelledby="hs-'+k+'"><h2 id="hs-'+k+'">'+sci.name+'</h2><div class="two">'+PAPERS.filter(function(p){return p.id.charAt(0)===k;}).map(function(p){return '<a href="#paper-'+p.id+'" aria-label="'+esc(p.name)+'">'+esc(p.name.replace(sci.name+" ",""))+'</a>';}).join("")+'</div></section>';
+ var sci=subjectByCode(code);
+ var h='<p class="crumb"><a href="#">← GCSE Science</a></p><h1>'+(sci?esc(sci.name)+' papers':'Browse by paper')+'</h1>'+
+  subjectShortcuts(code,"papers")+'<div class="hm">';
+ (sci?[sci]:SCI).forEach(function(subject){
+  var k=subject.topics[0][0].charAt(0);
+  h+='<section class="hsci '+k+'" aria-labelledby="hs-'+k+'"><h2 id="hs-'+k+'">'+subject.name+'</h2><div class="two">'+PAPERS.filter(function(p){return p.id.charAt(0)===k;}).map(function(p){
+   return '<a href="#paper-'+p.id+'" aria-label="'+esc(p.name)+'">'+esc(p.name.replace(subject.name+" ",""))+'</a>';
+  }).join("")+'</div></section>';
  });
  h+='</div>';
  render(h,focus);
@@ -6725,6 +6747,39 @@ function openB1Learn(pair,trigger,fromHistory){
  d.showModal();$("#close-gcse-learn",d).focus();
 }
 window.addEventListener("message",function(e){var d=$("#gcse-learn-dialog"),frame=d&&$("iframe",d);if(d&&d.open&&frame&&e.origin===location.origin&&e.source===frame.contentWindow&&e.data&&e.data.type==="gcse-return-to-question")closeB1Learn(false);});
+function examTechnique(concept){
+ return concept.st===5||/^(?:ctxp|fitp|linkp)/.test(concept.id);
+}
+function htBadge(){
+ return ' <abbr class="ht" title="Higher tier">HT</abbr>';
+}
+function showHigherTierOnly(topic,concept,focus){
+ L=null;
+ render('<p class="crumb"><a href="#topic-'+topic+'">← '+esc(DATA[topic].title)+'</a></p>'+
+  '<h1>'+esc(concept.title)+htBadge()+'</h1>'+
+  '<section class="gcse-teaching" aria-labelledby="higher-tier-heading">'+
+  '<h2 id="higher-tier-heading">Higher tier</h2><p>Choose Higher in Settings to open this material.</p></section>',focus);
+}
+function subtopicRoutes(topic,concept,current){
+ var path="#subtopic-"+topic+"-"+concept.id;
+ var available=gcseLearnPairs(topic,concept.id).length?["learn","revise"]:["revise"];
+ return gcseRouteNav(path,current,available,"#lesson-"+topic+"-"+concept.id);
+}
+function showGcseSubtopic(topic,concept,mode,focus){
+ L=null;
+ var teaching=gcseLearnPairs(topic,concept.id),revise="#lesson-"+topic+"-"+concept.id;
+ var h='<p class="crumb"><a href="#topic-'+topic+'">← '+esc(DATA[topic].title)+'</a></p>'+
+  '<h1>'+esc(concept.title)+(concept.tier==="HT"?htBadge():"")+'</h1>'+subtopicRoutes(topic,concept,mode);
+ if(mode==="learn"&&teaching.length){
+  h+='<section class="gcse-teaching" aria-labelledby="gcse-teaching-heading"><h2 id="gcse-teaching-heading">Teaching and worked examples</h2><ul class="gcse-teaching-links">'+
+   teaching.map(function(pair){
+    return '<li><a href="'+esc(gcseLearnHref(pair,concept.id))+'">'+esc(pair.label||pair.title)+'</a></li>';
+   }).join("")+'</ul></section>';
+ }else{
+  h+=gcseDevelopment(concept.title,mode==="learn"?"Learn":"Challenge",revise);
+ }
+ render(h,focus);
+}
 function showTopic(t,focus,route="learn"){
  L=null;var T=DATA[t];
  var n=availList(t).length;
@@ -6741,18 +6796,16 @@ function showTopic(t,focus,route="learn"){
  var relatedPracticals=RPS.filter(function(r){return r[2]===t;});
  if(relatedPracticals.length)h+='<details class="topic-more-practice"><summary>Required practicals</summary><ul class="concepts">'+relatedPracticals.map(function(r){return rpItem(r);}).join("")+'</ul></details>';
  if(route==="revise")h+='<h2>Choose a question set</h2>';
- h+='<details class="topic-more-practice"><summary>More ways to revise</summary><div class="kr-actions" style="margin:12px 0 17px"><a class="btn" href="#cards-'+t+'">Flashcards for this topic</a></div>';
- if(pp)h+='<div class="modebar"><p><strong>Mixed practice:</strong> questions from across this topic, all mixed up. They start easy and get harder.</p><p class="sklinks"><a class="btn" href="#mix-'+pp.id+'-'+t+'">Mixed practice: this topic</a></p></div>';
- var sks=SKILLS.filter(function(x){return x.t===t&&!(x.ht&&S.tier==="F");});
- if(sks.length)h+='<div class="modebar"><p><strong>Skills practice:</strong> unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="study-skill-link" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></div>';
- h+='</details>';
- var STN=["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique"],stages=[];
- T.concepts.forEach(function(c){if(!avail(c))return;var k=(c.st||1)-1;(stages[k]=stages[k]||[]).push(c);});
+ var concepts=availList(t),secondary=concepts.filter(examTechnique);
+ var STN=["The Basics","Core Knowledge","Deeper Understanding","Application"],stages=[];
+ concepts.filter(function(concept){return !examTechnique(concept);}).forEach(function(c){
+  var k=(c.st||1)-1;(stages[k]=stages[k]||[]).push(c);
+ });
  stages.forEach(function(list,d){if(!list)return;
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+STN[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
    var pairs=route==="learn"?gcseLearnPairs(t,c.id):[];
-   h+=pairs.length?'<li class="concept ready"><div class="chead"><h3>'+esc(c.title)+(c.tier==="HT"?'<span class="ht" title="Higher tier content">HT</span>':'')+'</h3></div>':'<li class="concept ready tapcard"><div class="chead"><h3><a class="cardlink" href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="HT"?'<span class="ht" title="Higher tier content">HT</span>':'')+'</h3><span class="chev" aria-hidden="true">›</span></div>';
+   h+=pairs.length?'<li class="concept ready"><div class="chead"><h3>'+esc(c.title)+(c.tier==="HT"?htBadge():"")+'</h3></div>':'<li class="concept ready tapcard"><div class="chead"><h3><a class="cardlink" href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="HT"?htBadge():"")+'</h3><span class="chev" aria-hidden="true">›</span></div>';
    h+='<p class="spec">'+qsFor(c).length+' questions</p>';var lp=linkPaper(t,c.id);if(lp)h+='<p class="rel">'+esc(linkNote(lp))+'</p>';
    if(pairs.length){if(t==="b2"&&(c.id==="enzymes"||c.id==="enzymes2"))h+='<p class="rel">These Learn lessons cover different parts of this mixed question set: enzyme action and temperature, or the amylase pH practical.</p>';
     if(t==="b2"&&c.id==="lungs")h+='<p class="rel">Learn covers oxygen diffusion and exchange-surface adaptations; Revise also includes airways and carbon dioxide data.</p>';
@@ -6766,7 +6819,20 @@ function showTopic(t,focus,route="learn"){
   });
   h+='</ul></section>';
  });
-  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t, false);
+
+ h+='<details class="topic-more-practice"><summary>Other ways to revise this topic</summary>'+
+  '<ul class="gcse-teaching-links">'+
+  '<li><a href="#cards-'+t+'">Flashcards</a></li>'+
+  (pp?'<li><a href="#mix-'+pp.id+'-'+t+'">Mixed practice</a></li>':'')+
+  secondary.map(function(c){
+   return '<li><a href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+(c.tier==="HT"?htBadge():"")+'</a></li>';
+  }).join("")+'</ul>';
+ var sks=SKILLS.filter(function(x){return x.t===t&&!(x.ht&&S.tier==="F");});
+ if(sks.length)h+='<h3>Skills practice</h3><ul class="gcse-teaching-links">'+sks.map(function(x){
+  return '<li><a href="#practice-'+x.id+'">'+esc(x.name)+(x.ht?htBadge():"")+'</a></li>';
+ }).join("")+'</ul>';
+ h+='</details>';
+ if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t, false);
  render(h,focus);
  if(route==="learn"){
    var list=main.querySelector("[data-topic-teaching]");
@@ -6778,7 +6844,9 @@ function showTopic(t,focus,route="learn"){
        return;
      }
      list.innerHTML=lessons.map(function([id,title,year]){
-       return '<li><a href="'+esc(gcseLearnHref({id:id,year:year,route:"learn"}))+'">'+esc(title)+'</a></li>';
+       var higher=/ · Higher Tier$/i.test(title);
+       return '<li><a href="'+esc(gcseLearnHref({id:id,year:year,route:"learn"}))+'">'+
+        esc(title.replace(/ · Higher Tier$/i,""))+(higher?htBadge():"")+'</a></li>';
      }).join("");
    }).catch(function(){
      if(list.isConnected)list.parentElement.innerHTML='<p><a href="/science-catch-up/?topic='+t+'">Browse teaching</a></p>';
@@ -6905,8 +6973,10 @@ function showQ(){
  var foodTeaching=foodLesson&&L.i===0?'<section class="key food-method" aria-labelledby="food-teaching-title"><h2 id="food-teaching-title">Learn the method</h2><table><caption class="sr-only">Food tests and positive results</caption><thead><tr><th scope="col">Food</th><th scope="col">Reagent / method</th><th scope="col">Positive result</th></tr></thead><tbody><tr><th scope="row">Reducing sugar</th><td>Benedict’s; heat in a water bath</td><td>Blue → green, yellow, orange or brick-red</td></tr><tr><th scope="row">Starch</th><td>Iodine</td><td>Orange-brown → blue-black</td></tr><tr><th scope="row">Protein</th><td>Biuret</td><td>Blue → purple</td></tr><tr><th scope="row">Lipid</th><td>Shake with ethanol, then add water; keep away from flames</td><td>Cloudy white emulsion</td></tr></tbody></table><p>Benedict’s detects reducing sugars such as glucose. If the test works, blue means none was detected; non-reducing sugars such as sucrose could still be present.</p><p>Test a known positive and a water negative control in the same way. If the positive control fails, a negative sample is inconclusive.</p></section><h2 class="food-practice-title">Practise the method</h2>':'';
  var foodWorked=foodLesson&&q.q.indexOf("A sample stays blue after a Benedict’s test.")===0?'<section class="food-worked" aria-labelledby="food-worked-title"><h2 id="food-worked-title">Worked example</h2><p>A drink heated with Benedict’s turns green; a glucose control turns orange and a water control stays blue. The controls support the test, so reducing sugar was detected in the drink.</p></section>':'';
  var learnPair=!L.slop&&L.c&&questionLearnPair(L.t,L.c.id,q,q0);
- var context=!L.slop&&!L.rvMode&&L.c?'<p class="spec gcse-question-context">'+esc(DATA[L.t].title)+' · '+esc(L.c.title)+' · '+(/^ctxp/.test(L.c.id)?'Unfamiliar application':'Revise')+'</p>':"";
- var h=lessonTop()+context+foodTeaching+foodWorked+'<form id="qf"'+(foodTeaching?' class="food-start"':'')+' novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.rvMode?'Looking again at question '+(RV.k+1):L.slop?'Question '+(L.n+1):'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(retry?'Have another go ':'')+badge+'</h1>'+resBtn(q)+'</div>'+
+ var standardLesson=!L.slop&&!L.rvMode&&L.c&&!examTechnique(L.c);
+ var context=!L.slop&&!L.rvMode&&L.c?'<p class="spec gcse-question-context">'+esc(DATA[L.t].title)+' · '+esc(L.c.title)+(L.c.tier==="HT"?htBadge():"")+
+  (standardLesson?"":" · "+(/^ctxp/.test(L.c.id)?"Unfamiliar application":"Exam technique"))+' · '+(L.tier==="F"?"Foundation tier":"Higher tier")+'</p>':"";
+ var h=lessonTop()+context+(standardLesson?subtopicRoutes(L.t,L.c,"revise"):"")+foodTeaching+foodWorked+'<form id="qf"'+(foodTeaching?' class="food-start"':'')+' novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.rvMode?'Looking again at question '+(RV.k+1):L.slop?'Question '+(L.n+1):'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(retry?'Have another go ':'')+badge+'</h1>'+resBtn(q)+'</div>'+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.tip?'<p class="tipbox"><strong>How to do it:</strong> '+fmt(q.tip)+'</p>':'')+(q.eqshow?'<p class="eqn">'+q.eqshow.map(function(sd,i){return '<span class="eqside">'+(i?'→ ':'')+sd.map(fmt).join(" + ")+'</span>';}).join(" ")+'</p>':'')+body+'</fieldset>'+
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+(!learnPair?teachingForQuestion(q,q0):''):'')+
@@ -7575,24 +7645,24 @@ document.addEventListener("keydown",function(e){var g=document.getElementById("g
 function skBack(){var t=L&&L.slop&&L.slop.t,p=t&&PAPERS.filter(function(x){return x.topics.indexOf(t)>-1;})[0];return p?"#paper-"+p.id:"#";}
 function backTo(dflt){var h=BACK||dflt,lab="Back";
  if(h==="#"||h==="")lab="Back to home";else if(/^#topic-/.test(h))lab="Back to the topic";else if(/^#paper-/.test(h)){var pp=PAPERS.filter(function(x){return "#paper-"+x.id===h;})[0];lab="Back to "+(pp?pp.name:"the paper");}
- else if(h==="#practice")lab="Back to Skills practice";else if(h==="#practicals")lab="Back to Required practicals";
+ else if(h==="#practice")lab="Back to Skills practice";else if(/^#practicals(?:-[bcp])?$/.test(h))lab="Back to Required practicals";
  return {href:h||"#",label:lab};}
 function route(focus){
  siteLeaveAllowed=false;
  LIVE=null;RV=null;closeLeave();
  var gr=document.getElementById("gear");if(gr)gr.open=false;
  var h=location.hash.slice(1),m;
- if(h==="flashcards"||/^flash(?:review|weak|mixed|resume)$/.test(h)||/^cards-[bcp]\d+$/.test(h)||/^paperflash-[bcp]\d$/.test(h)){
+ if(/^flash(?:cards|review|weak|mixed|resume)(?:-[bcp])?$/.test(h)||/^cards-[bcp]\d+$/.test(h)||/^paperflash-[bcp]\d$/.test(h)){
   L=null;LIVE=null;RV=null;
-  document.body.dataset.view=h==="flashcards"?"page":"lesson";
-  document.body.dataset.sci=/^cards-([bcp])/.test(h)?h.charAt(6):"";
+  document.body.dataset.view=/^flashcards(?:-[bcp])?$/.test(h)?"page":"lesson";
+  document.body.dataset.sci=(/-(\w)/.exec(h)||[])[1]||"";
   return KGFC.route(h);
  }
- var sm=/^(?:topic|lesson|paper|mix)-([bcp])/.exec(h),sk0=/^practice-([a-z]+)$/.exec(h);
+ var sm=/^(?:topic|subtopic|lesson|papers?|mix|practicals)-([bcp])/.exec(h),sk0=/^practice-([a-z]+)$/.exec(h);
  if(!sm&&sk0){var sk1=SKILLS.filter(function(x){return x.id===sk0[1];})[0];if(sk1&&sk1.t)sm=[0,sk1.t.charAt(0)];}
  if(!/^(lesson|practice|mix)-/.test(h))BACK="#"+h;
  document.body.dataset.sci=sm?sm[1]:"";document.body.dataset.view=/^(lesson|practice)-/.test(h)?"lesson":"page";
- if(h==="papers")return showPapers(focus);
+ if((m=/^papers(?:-([bcp]))?$/.exec(h)))return showPapers(focus,m[1]);
  if(h.indexOf("subject-")===0){
   var subject=SCI.find(function(sci){return "subject-"+sci.name.toLowerCase()===h;});
   if(subject){document.body.dataset.sci=subject.topics[0][0].charAt(0);return showSubject(subject,focus);}
@@ -7605,14 +7675,25 @@ function route(focus){
    return showGcsePractical(practical,m[2],focus);
   }
  }
+ if((m=/^subtopic-([bcp][0-9]+)-([a-z0-9]+)\?route=(learn|challenge)$/.exec(h))&&DATA[m[1]]){
+  var subtopic=DATA[m[1]].byId[m[2]];
+  if(subtopic&&!examTechnique(subtopic)){
+   if(!avail(subtopic))return showHigherTierOnly(m[1],subtopic,focus);
+   return showGcseSubtopic(m[1],subtopic,m[3],focus);
+  }
+  return showTopic(m[1],focus);
+ }
  if((m=/^lesson-([a-z0-9]+)-([a-z0-9]+)$/.exec(h))&&DATA[m[1]]){
   var c=DATA[m[1]].byId[m[2]];
-  if(c&&isUnlocked(m[1],c))return startLesson(m[1],c);
+  if(c){
+   if(!isUnlocked(m[1],c))return showHigherTierOnly(m[1],c,focus);
+   return startLesson(m[1],c);
+  }
   return showTopic(m[1],focus);
  }
  if((m=/^mix-([a-z0-9]+)(?:-([a-z0-9]+))?$/.exec(h))){var mp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(mp)return showMix(mp,m[2],focus);}
  if(h==="practice")return showPractice(focus);
- if(h==="practicals")return showPracticals(focus);
+ if((m=/^practicals(?:-([bcp]))?$/.exec(h)))return showPracticals(focus,m[1]);
  if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)return showPaper(pp,focus);}
  if((m=/^practice-([a-z]+)$/.exec(h))){var sk=SKILLS.filter(function(x){return x.id===m[1];})[0];if(sk&&!(sk.ht&&S.tier==="F"))return startSlop(sk);return showPractice(focus);}
  showHome(focus);
@@ -7627,12 +7708,21 @@ if(window.name==="kstest"&&window.__k)window.__k.ordAll=function(t,c){var cc=DAT
 if(window.name==="kstest"&&window.__k)window.__k.jump=function(i){L.i=i;L.phase="q";showQ();};
 
 /* ---------- Controls ---------- */
+function showTier(){
+ $("#gcse-tier-summary").textContent=S.tier==="F"?"Foundation":"Higher";
+}
+showTier();
 $$('input[name="tier"]').forEach(function(r){
  r.checked=r.value===S.tier;
- r.onchange=function(){if(!r.checked)return;S.tier=r.value;S.tierSet=true;save();
+ r.onchange=function(){if(!r.checked)return;S.tier=r.value;S.tierSet=true;save();showTier();
+  var address=new URL(location.href);
+  if(address.searchParams.has("tier")){
+   address.searchParams.delete("tier");
+   history.replaceState(history.state,"",address);
+  }
   var label=S.tier==="F"?"Foundation only. Higher tier content is hidden":"Higher. All content is shown";
   if(L){say("Tier set to "+label+". This applies from your next lesson.");}
-  else{say("Tier set to "+label+".");route(false);}};
+  else{say("Tier set to "+label+".");route(false);$("#gear > summary").focus();}};
 });
 var big=$("#opt-big"),snd=$("#opt-sound");
 big.checked=!!S.big;snd.checked=!!S.sound;

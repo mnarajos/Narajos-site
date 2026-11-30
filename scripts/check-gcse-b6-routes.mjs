@@ -43,7 +43,13 @@ try {
         expected.push([id,set,i,ht ? 'HT' : 'F']);
       }
       const path = '/science-catch-up/lesson/?topic=' + id + '&year=' + year;
-      assert.equal(await page.locator(`a[href="${path}&from=gcse&revise=${set}"]`).count(),1);
+      if (set !== 'traps') {
+        assert.equal(await page.locator(`a[href="${path}&from=gcse&revise=${set}"]`).count(),1);
+      } else {
+        const extra=page.locator('.topic-more-practice').filter({hasText:'Other ways to revise this topic'});
+        assert.equal(await extra.locator('a[href="#lesson-b6-traps"]').count(),1);
+        assert.equal(await page.locator(`a[href="${path}&from=gcse&revise=traps"]`).count(),0);
+      }
     }
   }
   assert.deepEqual(actual.sort(),expected.sort());
@@ -55,10 +61,11 @@ try {
   }
 
   for (const [id,{year,sets}] of Object.entries(lessons)) {
-    await page.goto(base + '/science-catch-up/lesson/?topic=' + id + '&year=' + year);
+    await page.goto(base + '/science-catch-up/lesson/?topic=' + id + '&year=' + year + '&route=revise');
     await page.locator('.school-b1-routes').waitFor();
+    await page.locator(`.school-breadcrumb[href="/science-catch-up/?year=${year}"]`).waitFor();
     assert.equal(await page.locator('.school-breadcrumb').getAttribute('href'), '/science-catch-up/?year='+year);
-    for (const set of Object.keys(sets)) {
+    for (const set of Object.keys(sets).filter(set=>set!=='traps')) {
       assert.equal(await page.locator(`.school-b1-routes a[href="/gcse/#lesson-b6-${set}"]`).count(),1);
     }
   }
@@ -72,7 +79,8 @@ try {
   await page.waitForURL('**/gcse/#lesson-b6-resist');
 
   await page.goto(base+'/gcse/');
-  await page.getByLabel('Exam tier',{exact:true}).selectOption('F');
+  await page.locator('#gear > summary').press('Enter');
+  await page.getByRole('radio',{name:'Foundation only',exact:true}).check();
   await reach('alleles',3);
   const legend = page.locator('#qf legend'), input = page.locator('#numin'), feedback = page.locator('#fb');
   const prompt = await legend.innerText();

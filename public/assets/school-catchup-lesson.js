@@ -40,7 +40,86 @@ const gcsePairs = {
   "prevention-and-medicines": {topic: "b3", scope: "This lesson introduces transmission, symptoms, antibiotic resistance and medicine testing. The revision sets also cover other diseases and aspects of drug development, including placebo and double-blind trials.", revisions: [["viral", "Viral diseases"], ["bacterial", "Bacterial diseases"], ["fungprot", "Fungal and protist diseases"], ["pathogens", "Pathogens and how they spread"], ["drugs", "Antibiotics and painkillers"], ["devel", "Discovering and developing drugs"], ["traps", "Exam traps: Infection and response"], ["resist", "Resistant bacteria", "b6"]]}
 };
 const gcseTopicTitles = {b6: "Inheritance, variation, and evolution", c2: "Bonding, structure, and the properties of matter", p2: "Electricity", b5: "Homeostasis and response", b1: "Cell biology", b2: "Organisation", b3: "Infection and response", c1: "Atomic structure and the periodic table", p1: "Energy"};
-if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
+
+function routeHref(mode) {
+  const target = new URL(location.href);
+  target.searchParams.set("route", mode);
+  target.searchParams.delete("task");
+  return target.pathname + target.search;
+}
+
+function textElement(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  return node;
+}
+
+function routeLink(label, href) {
+  const node = textElement("a", label);
+  node.href = href;
+  return node;
+}
+
+function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
+  const mode = ["revise", "challenge"].includes(params.get("route")) ? params.get("route") : "learn";
+  const revisions = (matchingRevision && matchingRevision[0] !== "traps" ? [matchingRevision] : pair?.revisions || [])
+    .filter(([key]) => key !== "traps");
+  const revisionHref = ([key, , topic = pair.topic]) => "/gcse/#lesson-" + topic + "-" + key;
+  const practical = params.get("practical");
+  const practicalRevision = /^(?:[1-9]|1[0-9]|2[01])$/.test(practical || "") ? "/gcse/#practical-" + practical + "?route=revise" : null;
+  const practicalChallenge = {"amylase-endpoint": 4, chromatography: 12, "current-potential-difference": 16}[id];
+  const revise = revisions.length === 1 ? revisionHref(revisions[0]) : !revisions.length && practicalRevision ? practicalRevision : routeHref("revise");
+  const routes = document.createElement("nav");
+  routes.className = "learning-routes";
+  routes.setAttribute("aria-label", "Learning routes");
+  for (const [label, href, available] of [
+    ["Learn", routeHref("learn"), true],
+    ["Revise", revise, revisions.length > 0 || !!practicalRevision],
+    ["Challenge", practicalChallenge ? "/gcse/#practical-" + practicalChallenge + "?route=challenge" : routeHref("challenge"), !!practicalChallenge]
+  ]) {
+    const link = routeLink(label, href);
+    if (label === "Revise" && revisions.length === 1) link.setAttribute("aria-label", "Revise: " + revisions[0][1]);
+    if (label.toLowerCase() === mode) link.setAttribute("aria-current", "page");
+    if (!available) link.append(" ", textElement("small", "In development"));
+    routes.append(link);
+  }
+  heading.after(routes);
+  if (mode === "learn") {
+    if (pair?.scope) routes.after(textElement("p", pair.scope));
+    return true;
+  }
+
+  const panel = document.createElement("section");
+  panel.className = "practice-card";
+  const back = routeLink("Back to Learn", routeHref("learn"));
+  back.className = "learning-secondary";
+  if (mode === "revise" && revisions.length) {
+    const choices = document.createElement("div");
+    choices.className = "school-b1-routes";
+    for (const revision of revisions) {
+      choices.append(routeLink("Revise: " + revision[1], revisionHref(revision)));
+    }
+    panel.append(textElement("h2", "Choose a question set"), choices, back);
+  } else if (mode === "revise" && practicalRevision) {
+    panel.append(textElement("h2", "Revise the practical"), routeLink("Open Revise", practicalRevision), back);
+  } else if (mode === "challenge" && practicalChallenge) {
+    panel.append(textElement("h2", "Practical reasoning"), routeLink("Open Challenge", "/gcse/#practical-" + practicalChallenge + "?route=challenge"), back);
+  } else {
+    back.className = "learning-primary";
+    panel.append(
+      textElement("h2", "Site in development"),
+      textElement("p", "The " + (mode === "revise" ? "Revise" : "Challenge") + " route for " + lesson.title + " is in development."),
+      back,
+      textElement("p", "These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."),
+      routeLink("Support on Ko-fi", "/support/")
+    );
+  }
+  host.replaceChildren(panel);
+  return false;
+}
+
+function loadLesson() {
+  if (!Object.hasOwn(year9, id) && !Object.hasOwn(gcseCatchup, id)) return;
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
   const back = senior && params.get("year") === "11" && [ "B5", "C4" ].includes(lesson.code) ? 11 : lesson.year;
@@ -98,33 +177,8 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   code.className = "school-code";
   code.textContent = lesson.code;
   heading.before(code);
-  if (pair) {
-    const routes = document.createElement("nav");
-    routes.setAttribute("aria-label", gcseTopicTitles[contextTopic] + " learning routes");
-    routes.className = "school-b1-routes";
-    const current = document.createElement("span");
-    current.textContent = "Learn: " + lesson.title;
-    current.setAttribute("aria-current", "page");
-    routes.append(current);
-    if (!questionReturn) for (const [key, name, topic = pair.topic] of pair.revisions) {
-      const revise = document.createElement("a");
-      revise.href = "/gcse/#lesson-" + topic + "-" + key;
-      revise.textContent = "Revise: " + name;
-      routes.append(revise);
-    }
-    heading.after(routes);
-    if (id === "current-potential-difference" && !questionReturn) {
-      const practice = document.createElement("a");
-      practice.href = "/gcse/practicals/#current-potential-difference";
-      practice.textContent = "Additional reasoning practice: current and potential difference";
-      routes.after(practice);
-    }
-    if (pair.scope) {
-      const scope = document.createElement("p");
-      scope.textContent = pair.scope;
-      routes.after(scope);
-    }
-  }
+  const nativeModes = id === "respiration-exercise" || id === "salt-electrolysis";
+  if (!(nativeModes || questionReturn || mountLessonRoutes(heading, host, lesson, pair, matchingRevision))) return;
   const title = document.createElement("h2");
   title.textContent = "Lesson notes";
   const notice = document.createElement("p");
@@ -251,3 +305,5 @@ if (Object.hasOwn(year9, id) || Object.hasOwn(gcseCatchup, id)) {
   // dialog keeps keyboard focus on Return to question.
   if (targetedExplanation) targetedExplanation.scrollIntoView({block: "start"});
 }
+
+loadLesson();

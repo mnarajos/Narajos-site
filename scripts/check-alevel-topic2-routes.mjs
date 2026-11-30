@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','traps2','ctx2','osmchain'];
+const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','ctx2','osmchain'];
 const {server,base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 const app = base+'/alevel/';
@@ -18,10 +18,12 @@ try {
     const learn='#catchup-a2-'+id, revise='#lesson-a2-'+id;
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
     assert.equal(await card.count(),1,`${id}: concept card`);
+    await card.locator('h3 a').waitFor();
     const title=(await card.locator('h3 a').innerText()).trim();
     assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
     assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
     await page.goto(app+learn);
+    await page.getByRole('heading',{name:title,level:1,exact:true}).waitFor();
     assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
     assert((await page.locator('main').innerText()).length > 120,`${id}: teaching content`);
     await page.goto(app+revise);

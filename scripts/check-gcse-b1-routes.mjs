@@ -35,7 +35,7 @@ try {
     await page.getByRole('heading',{name:subject+' topics',level:1}).waitFor();
     await page.getByRole('link',{name:'← GCSE Science',exact:true}).press('Enter');
   }
-  await page.getByRole('link',{name:'Browse by paper'}).press('Enter');
+  await page.getByRole('link',{name:'By paper',exact:true}).press('Enter');
   await page.getByRole('heading',{name:'Browse by paper',level:1}).waitFor();
   assert.equal(await page.locator('.hsci a').count(),6);
   await page.getByRole('link',{name:'Biology Paper 1',exact:true}).press('Enter');
@@ -93,7 +93,9 @@ try {
   // Check the same selected answer, question, tier and feedback after leaving
   // for teaching, both before and after checking; use phone-width keyboard input.
   await page.goto(base+'/gcse/');
-  await page.locator('#study-tier').selectOption('FH');
+  await page.locator('#gear > summary').press('Enter');
+  await page.getByRole('radio',{name:'Higher',exact:true}).check();
+  await page.keyboard.press('Escape');
   await page.goto(base+'/gcse/#lesson-b1-cells');
   const response=page.locator('input[name=a]').first();
   await response.focus();
@@ -205,7 +207,7 @@ try {
   assert(await page.locator(`input[name=a][value="${activeValue}"]`).isChecked(),'Earlier idea preserves checked selection');
   assert.equal(await page.locator('#fb').innerText(),activeFeedback,'Earlier idea preserves checked feedback');
   await page.goto(base+'/gcse/');
-  assert.equal(await page.locator('#study-tier').inputValue(),'FH','Higher tier is preserved');
+  assert.equal(await page.locator('#gcse-tier-summary').innerText(),'Higher','Higher tier is preserved');
   assert.deepEqual(errors,[]);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Phone page does not overflow');
   await context.close();

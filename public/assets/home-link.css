@@ -191,6 +191,18 @@ main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
   }
 }
 
+/* Give the three learning modes equal space, including an unavailable mode. */
+main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+  .membrane-route-group, nav.school-journey-actions):has(> :nth-child(3):last-child) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  inline-size: min(100%, 27rem);
+}
+
+main .membrane-route-group:has(> details) { align-items: start; }
+main .membrane-route-group > details > summary { inline-size: 100%; }
+
 /* The revision apps retain their own subject colours and marked-answer states. */
 main .opt:has(input:enabled):not(:has(input:checked)),
 main .k-option:has(input:enabled):not(.selected):not(:has(input:checked)) {

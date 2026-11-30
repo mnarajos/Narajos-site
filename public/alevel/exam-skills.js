@@ -419,7 +419,7 @@
 
   function journey(host, family, options = {}) {
     if (family.id === "interpret") {
-      interpretationJourney(host, options.back);
+      interpretationJourney(host, options.back, options.catalogueHref);
       return;
     }
     const state = loadFamily(family);
@@ -536,6 +536,7 @@
         const content = practise(active, family, state, {
           context: options.context,
           back: options.back,
+          catalogueHref: options.catalogueHref,
           review,
           extra: options.extra,
           moved: () => { review.open = false; },
@@ -611,7 +612,7 @@
     return paragraph;
   }
 
-  function interpretationJourney(host, back) {
+  function interpretationJourney(host, back, catalogueHref = "#exam") {
     const { principle, lessons } = window.ALevelQuestionInterpretation;
     const legacy = read().interpret || {};
     const course = legacy.sequences || { units: {} };
@@ -772,7 +773,7 @@
           show(next, true);
         }));
         else if (back) controls.append(primary("Back to your question", back));
-        else controls.append(link("Choose another exam skill", "#exam"));
+        else controls.append(link("Choose another exam skill", catalogueHref));
         const revisit = button("Revisit the worked example", () => setStage("worked"));
         revisit.classList.add("al-secondary");
         controls.append(revisit);
@@ -849,13 +850,13 @@
       const actions = node("div", null, "al-controls");
       const recommendation = flow.paper ? link("Back to " + flow.paper.back[0], flow.paper.back[1]) : revisit.length
         ? button("Retry questions I needed help with", () => begin(revisit))
-        : flow.back ? button("Back to your question", flow.back) : link("Choose another skill", "#exam");
+        : flow.back ? button("Back to your question", flow.back) : link("Choose another skill", flow.catalogueHref || "#exam");
       recommendation.classList.add("primary");
       actions.append(recommendation);
       if (flow.paper) {
         actions.append(button("Review the worked example", flow.openModel));
         for (const related of flow.paper.related) actions.append(quietLink(...related));
-      } else if (revisit.length && !flow.back) actions.append(quietLink("Exam Skills catalogue", "#exam"));
+      } else if (revisit.length && !flow.back) actions.append(quietLink("Exam Skills catalogue", flow.catalogueHref || "#exam"));
       const details = node("details");
       details.append(node("summary", flow.paper ? "Read or revise your responses" : "Review the completed questions"));
       const completed = node("ol");
@@ -2025,10 +2026,43 @@
     return ["Start", ""];
   }
 
-  function index(host) {
-    host.append(node("h1", "Exam Skills"), quietLink("Essay skills", "#exam-essaywriting"));
+  const paperActivities = {
+    passages: ["p2"],
+    investigations: ["p3"],
+    essaywriting: ["p3"],
+    extended: ["p3"],
+  };
+
+  function skillRoute(id, paper) {
+    return "exam" + (paper ? "-" + paper : "") + (id ? "-" + id : "");
+  }
+
+  function skillScope(route) {
+    const match = /^(p[123])(?:-([a-z0-9-]+))?$/.exec(route);
+    return match ? { paper: match[1], id: match[2] || "" } : { paper: null, id: route };
+  }
+
+  function availableOnPaper(id, paper) {
+    if (!paper) return true;
+    const papers = Object.hasOwn(paperActivities, id) ? paperActivities[id]
+      : Object.hasOwn(families, id) ? families[id].papers : null;
+    return !papers || papers.includes(paper);
+  }
+
+  function index(host, paper) {
+    host.append(node("h1", paper ? "Paper " + paper[1] + " Exam Skills" : "Exam Skills"));
+    const shortcuts = node("nav", null, "al-journey-links");
+    shortcuts.setAttribute("aria-label", "Exam Skills resources");
+    const maths = quietLink(null, paper ? "#pskills-" + paper : "#practice");
+    maths.append(icon("calculator"), "\u00a0Maths skills");
+    shortcuts.append(maths);
+    if (availableOnPaper("essaywriting", paper)) shortcuts.append(quietLink("Essay skills", "#" + skillRoute("essaywriting", paper)));
+    host.append(shortcuts);
+
     const saved = read();
-    for (const [title, ids] of catalogue) {
+    for (const [title, group] of catalogue) {
+      const ids = group.filter(id => availableOnPaper(id, paper));
+      if (!ids.length) continue;
       const section = node("section", null, "al-catalogue-group");
       const rows = node("ul", null, "al-catalogue");
       section.append(node("h2", title));
@@ -2037,7 +2071,7 @@
         const [action, progress] = activityStatus(id, saved);
         const row = node("li");
         const entry = node("a", null, "al-catalogue-row");
-        entry.href = "#exam-" + id;
+        entry.href = "#" + skillRoute(id, paper);
         const copy = node("span", null, "al-catalogue-copy");
         copy.append(node("strong", name), node("span", description));
         if (progress) copy.append(node("small", progress));
@@ -2049,10 +2083,11 @@
       section.append(rows);
       host.append(section);
     }
-    const other = node("p", null, "al-journey-links");
-    other.append(quietLink("Evaluate unfamiliar data", "/alevel/evidence/"),
-      quietLink("Maths Skills", "#practice"));
-    host.append(other);
+    if (availableOnPaper("investigations", paper)) {
+      const other = node("p", null, "al-journey-links");
+      other.append(quietLink("Evaluate unfamiliar data", "/alevel/evidence/"));
+      host.append(other);
+    }
   }
 
   function searchActivities() {
@@ -2178,26 +2213,37 @@
       if (family) journey(host, family, { ...options, context: contextualLink(family, "catchup-" + source) });
     },
     searchActivities,
-    validFamily(id) {
-      return Object.hasOwn(families, id);
+    validFamily(route) {
+      const { id, paper } = skillScope(route);
+      return Object.hasOwn(families, id) && availableOnPaper(id, paper);
     },
-    route(host, id) {
+    route(host, route) {
+      const { id, paper } = skillScope(route);
       const parent = window.ALevelCourseNavigation.parent();
+      const catalogueHref = "#" + skillRoute("", paper);
+      const catalogueLabel = paper ? "Paper " + paper[1] + " Exam Skills" : "Exam Skills";
       host.classList.add("al-exam");
-      if (Object.hasOwn(paperRoutes, id)) {
-        const paper = paperRoutes[id];
+      if (Object.hasOwn(paperRoutes, id) && availableOnPaper(id, paper)) {
+        const config = paperRoutes[id];
         const family = window.ALevelPaperPractice[id];
+        const activity = paper ? {
+          ...config,
+          back: [catalogueLabel, catalogueHref],
+          related: config.related.map(([label, href]) => [label, href.startsWith("#exam-")
+            ? "#" + skillRoute(href.slice(6), paper) : href]),
+        } : config;
         host.classList.add("al-paper-practice");
-        host.append(breadcrumb(...(parent || paper.back)), node("h1", family.title));
-        journey(host, family, { paper });
+        host.append(breadcrumb(...(paper ? activity.back : parent || activity.back)), node("h1", family.title));
+        journey(host, family, { paper: activity });
         return;
       }
-      if (!id || (!Object.hasOwn(families, id) && id !== "drawings" && id !== "plan-investigation")) {
-        host.append(breadcrumb(...(parent || ["A-level Biology", "#"])));
-        index(host);
+      if (!availableOnPaper(id, paper) || (!Object.hasOwn(families, id) && id !== "drawings" && id !== "plan-investigation")) {
+        const source = paper ? ["Paper " + paper[1], "#paper-" + paper] : parent || ["A-level Biology", "#"];
+        host.append(breadcrumb(...source));
+        index(host, paper);
         return;
       }
-      host.append(breadcrumb("Exam Skills", "#exam"));
+      host.append(breadcrumb(catalogueLabel, catalogueHref));
       if (id === "plan-investigation") {
         if (window.ALevelPlanInvestigation?.mount) window.ALevelPlanInvestigation.mount(host);
         else host.append(node("h1", "Plan an investigation"), node("p", "This activity could not be loaded. Please reload the page and try again."));
@@ -2212,16 +2258,20 @@
       host.append(node("h1", family.title));
       const original = id === "regulation" ? node("div", null, "al-regulation-original") : host;
       if (original !== host) host.append(original);
-      journey(original, family, { context: contextualLink(family, "exam-" + id) });
+      journey(original, family, { context: contextualLink(family, skillRoute(id, paper)), catalogueHref });
       if (id === "regulation") {
         const investigation = node("section", null, "al-paper-practice al-gene-expression");
         investigation.append(node("h2", "Gene expression investigations"));
         host.append(investigation);
-        journey(investigation, window.ALevelPaperPractice.geneExpression, { paper: { stimulus: "Investigation", back: ["Exam Skills", "#exam"], related: [] } });
+        journey(investigation, window.ALevelPaperPractice.geneExpression, { paper: { stimulus: "Investigation", back: [catalogueLabel, catalogueHref], related: [] } });
       }
       const followOn = { interpret: "passages", practical: "investigations", evidence: "investigations", extended: "essaywriting" }[id];
-      if (followOn) host.append(quietLink(window.ALevelPaperPractice[followOn].title, "#exam-" + followOn));
-      if (id === "interpret" || id === "practical") host.append(quietLink("Plan an investigation", "#exam-plan-investigation"));
+      if (followOn && availableOnPaper(followOn, paper)) {
+        host.append(quietLink(window.ALevelPaperPractice[followOn].title, "#" + skillRoute(followOn, paper)));
+      }
+      if (id === "interpret" || id === "practical") {
+        host.append(quietLink("Plan an investigation", "#" + skillRoute("plan-investigation", paper)));
+      }
     },
     links(topic) {
       const ids = Object.values(families)

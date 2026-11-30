@@ -54,6 +54,8 @@ jobs:
         run: node scripts/check-membrane-pilot.mjs
       - name: Test A-level course and paper navigation
         run: node scripts/check-alevel-course-navigation.mjs
+      - name: Test paper-scoped A-level exam and maths skills
+        run: node scripts/check-alevel-paper-exam-skills.mjs
       - name: Test GCSE respiration revision
         run: node scripts/check-gcse-respiration-revise.mjs
       - name: Test GCSE electrolysis revision
@@ -120,6 +122,8 @@ jobs:
         run: node scripts/check-ks3-check.mjs
       - name: Test GCSE and KS3 course and practical navigation
         run: node scripts/check-school-learning-navigation.mjs
+      - name: Test GCSE subject and tier across study resources
+        run: node scripts/check-gcse-resource-navigation.mjs
       - name: Test Human Biology course, topic and route navigation
         run: node scripts/check-human-course-navigation.mjs
       - name: Test Human Biology membrane components Revise

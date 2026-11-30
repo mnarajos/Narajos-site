@@ -29,7 +29,7 @@ export async function checkExistingRoutes(browser, base) {
       await main.getByRole("heading", { name: /Biological molecules/, level: 1 }).waitFor();
     }
     for (const n of [1, 2, 3]) {
-      await route("");
+      await route("papers");
       await main.locator('a[href="#paper-p' + n + '"]').tap();
       await main.getByRole("heading", { name: "Paper " + n, exact: true }).waitFor();
       await main.locator('a[href="#prac-p' + n + '"]').click();

@@ -683,7 +683,8 @@ export async function checkGCSECatchup(browser, base) {
     // Revision help keeps the timed hint and show-me path available from one disclosure.
     await page.clock.install();
     await page.goto(base + "/gcse/");
-    await page.locator("#study-tier").selectOption("F");
+    await page.locator("#gear > summary").press("Enter");
+    await page.getByRole("radio", {name: "Foundation only", exact: true}).check();
     await page.goto(base + "/gcse/#lesson-b1-cells");
     const revisionHelp = page.locator("#question-help");
     assert(!(await page.locator("#dk").isVisible()));

@@ -4923,9 +4923,7 @@ function showOsmosisTheory(focus,pilot){
 }
 function showPracticals(focus){
  L=null;
- var h='<p class="crumb"><a href="#">← Home</a></p><h1>Required practicals</h1><p class="lead">Choose any of the 12 AQA practicals by name.</p>';
- h+=rpGroups(RPS);
- render(h,focus);
+ render(courseOverview("practicals")+'<h2>Required practicals</h2>'+rpGroups(RPS),focus);
 }
 
 /* Extra figures */
@@ -5974,8 +5972,7 @@ function nextSlop(){var sk=L.slop,mx=slopMax(sk),lv=Math.min(L.lv,mx),st=LADDER[
  q.tier=sk.ht?"HT":st.h?"H":"F";q.lv=lv;L.queue.push(q);L.i++;L.phase="q";showQ();}
 function showPractice(focus){
  L=null;
- var h='<p class="crumb"><a href="#">← Home</a></p><h1>Skills practice</h1><p class="lead">Each skill starts with a worked example, then the easiest question. The questions get harder one step at a time. If one goes wrong, the next one is a step easier. New values every time.</p>';
- h+='<p><a class="btn" href="#exam">Exam Skills · drawings, marking points, and causal reasoning</a></p>';
+ var h='<p class="crumb"><a href="#exam">← Exam Skills</a></p><h1>Maths skills</h1><p class="lead">Use a worked example, then practise with new values.</p>';
  SKILLS.map(function(x){return x.sci;}).filter(function(v,i,a){return a.indexOf(v)===i;}).forEach(function(sc,si){
   h+='<section class="stage" aria-labelledby="ps-'+si+'"><h2 id="ps-'+si+'">'+esc(sc)+'</h2><ul class="concepts">';
   SKILLS.filter(function(x){return x.sci===sc;}).forEach(function(x){
@@ -6390,21 +6387,27 @@ function navMark(){
 function keepRanges(root){if(!root||!document.createTreeWalker)return;var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null),n,list=[];while((n=w.nextNode()))if(/\d\s*(–|—|to)\s*\d/.test(n.nodeValue))list.push(n);
  list.forEach(function(t){var v=t.nodeValue.replace(/(\d)\s*([–—])\s*(?=\d)/g,"$1⁠$2⁠").replace(/(\d) to (?=\d)/g,"$1 to ").replace(/([A-Za-z]) (\d+(?:\.\d+)?(?:⁠[–—]⁠| to )\d)/g,"$1 $2");if(v!==t.nodeValue)t.nodeValue=v;});}
 var paperSummaries={p1:"Topics 1–4",p2:"Topics 5–8",p3:"Topics 1–8, data and essay"};
+function courseOverview(current){
+ return '<h1>A-level Biology</h1><nav class="study-shortcuts course-overview-shortcuts" aria-label="Study shortcuts">'+
+  studyShortcut("#flashcards","Flashcards","flashcards")+studyShortcut("#exam","Exam Skills","exam")+
+  studyShortcut("#papers","By paper","papers")+'</nav><nav class="course-content-tabs" aria-label="Course content">'+
+  [["topics","Topics"],["practicals","Required practicals"]].map(function(item){
+   return '<a href="#'+item[0]+'"'+(item[0]===current?' aria-current="page"':'')+'>'+item[1]+'</a>';
+  }).join("")+'</nav>';
+}
 function showHome(focus){
  L=null;
- var h='<h1>Choose where to start</h1><ul class="course-destinations">'+
-  '<li><a class="destination-topics" href="#topics"><strong>Topics</strong><span>Learn and revise all eight topics</span><span class="destination-arrow" aria-hidden="true">→</span></a></li>'+
-  '<li><a class="destination-practicals" href="#practicals"><strong>Required practicals</strong><span>Explore all 12 practicals</span><span class="destination-arrow" aria-hidden="true">→</span></a></li></ul>';
- var due=KSReview.progress().due;
- h+='<nav class="study-shortcuts" aria-label="Study shortcuts">'+
-  studyShortcut("#exam","Exam Skills","exam")+studyShortcut("#flashcards","Flashcards","flashcards")+
-  (due?studyShortcut("#spaced",due+" due for review","flashcards"):"")+'</nav>';
- h+='<section aria-labelledby="browse-papers"><h2 id="browse-papers">Browse by paper</h2><ul class="rows course-papers paper-selection">'+PAPERS.map(function(p){
-  return rowA("#paper-"+p.id,p.name,paperSummaries[p.id]);
- }).join("")+'</ul></section>';
+ var topics=PAPERS.find(function(p){return p.id==="p3";}).topics;
+ var h=courseOverview("topics")+'<h2>Topics</h2><ul class="topics">'+topics.map(topicCard).join("")+'</ul>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
  render(h,focus);
  mountStudyFinder();
+}
+function showPapers(focus){
+ L=null;
+ render('<p class="crumb"><a href="#">← A-level Biology</a></p><h1>By paper</h1><ul class="rows course-papers">'+PAPERS.map(function(p){
+  return rowA("#paper-"+p.id,p.name,paperSummaries[p.id]);
+ }).join("")+'</ul>',focus);
 }
 function mountStudyFinder(){
  const finder=window.NarajosTopicFinder;
@@ -6438,33 +6441,43 @@ function studyShortcut(href,label,kind){
 }
 function showPaper(p,focus){
  L=null;
- var h='<p class="crumb"><a href="#">← Home</a></p><h1>'+esc(p.name)+'</h1><p class="spec">'+esc(p.d)+'</p>';
+ var h='<p class="crumb"><a href="#papers">← By paper</a></p><h1>'+esc(p.name)+'</h1><p class="spec">'+esc(p.d)+'</p>';
+ h+='<nav class="study-shortcuts paper-shortcuts" aria-label="Paper study shortcuts">'+
+  studyShortcut("#cards-"+p.id,"Flashcards","flashcards")+studyShortcut("#questions-"+p.id,"Questions","papers")+
+  studyShortcut("#exam-"+p.id,"Exam Skills","exam")+'</nav>';
  h+='<h2>Topics</h2><ul class="topics">'+p.topics.map(topicCard).join("")+
   (p.id==="p3"?'<li><a class="topic" href="#exam-essaywriting"><span class="code">25 marks</span><span class="tname">Essay skills</span><span class="tprog">Plan and write a synoptic essay</span></a></li>':'')+'</ul>';
- h+='<nav class="study-shortcuts" aria-label="Paper study shortcuts">'+
-  studyShortcut("#flash-"+p.id,"Flashcards","flashcards")+studyShortcut("#prac-"+p.id,"Practicals","practicals")+
-  studyShortcut("#pskills-"+p.id,"Maths Skills","maths")+studyShortcut("#exam","Exam Skills","exam")+'</nav>';
- if(p.id==="p3")h+='<ul class="rows">'+
-  rowA("/alevel/evidence/","Evaluate unfamiliar data","Practise selecting evidence and qualifying a scientific conclusion.")+'</ul>';
- var rows="";
- if(p.id==="p2")rows+=rowA("#exam-passages","Paper 2 comprehension","Read an unfamiliar passage and write your response.");
- /* Paper 3 (20 November, teacher): the three real sections, marks as small text; extra practice in its own group */
- var sect="";if(p.skills3)p.skills3.forEach(function(x){var T=DATA[x[0]];if(T)sect+=rowA("#topic-"+x[0],T.title,(x[0]==="p3w"?"25 marks":x[0]==="p3e"?"15 marks":"38 marks")+" · "+x[1]);});
- if(sect)h+='<h2>Paper 3 sections</h2><ul class="rows">'+sect+'</ul>';
- if(p.skills3&&DATA.p3e&&DATA.p3e.byId&&DATA.p3e.byId.fitmix)rows+=rowA("#lesson-p3e-fitmix","Which explanation fits?","Two explanations that both sound right – pick the one that fits. Mixed from Topics 1–8.");
- var lc=p.link&&DATA[p.link[0]]&&DATA[p.link[0]].byId[p.link[1]];if(lc&&!avail(lc))lc=null;
- if(lc)rows+=rowA("#lesson-"+p.link[0]+"-"+p.link[1],"Linking ideas","Questions that join ideas from different topics on this paper.");
- var wc=p.word&&DATA[p.word[0]]&&DATA[p.word[0]].byId[p.word[1]];if(wc&&!avail(wc))wc=null;
- if(wc)rows+=rowA("#lesson-"+p.word[0]+"-"+p.word[1],"Exam wording","One word can change the biology. Choose the wording mark schemes credit.");
- if(rows)h+='<h2>'+"Exam technique"+'</h2><ul class="rows">'+rows+'</ul>';
+ h+='<p><a class="learning-secondary" href="#prac-'+p.id+'">Required practicals</a></p>';
  render(h,focus);
 }
-function paperCrumb(p){return '<p class="crumb"><a href="#paper-'+p.id+'">← '+esc(p.name)+'</a></p>';}
-function showTopics(focus){
+function showPaperQuestions(p,focus,topicId){
  L=null;
- var topics=PAPERS.find(function(p){return p.id==="p3";}).topics;
- render('<p class="crumb"><a href="#">← A-level Biology</a></p><h1>Topics</h1><ul class="topics">'+topics.map(topicCard).join("")+'</ul>',focus);
+ if(topicId){
+  var topic=DATA[topicId];
+  render('<p class="crumb"><a href="#questions-'+p.id+'">← '+esc(p.name)+' questions</a></p><h1>'+esc(topic.title)+' questions</h1><ul class="rows">'+availList(topicId).map(function(c){
+   return rowA("#lesson-"+topicId+"-"+c.id,c.title);
+  }).join("")+'</ul>',focus);
+  return;
+ }
+ var rows="";
+ if(p.id==="p2")rows+=rowA("#exam-p2-passages","Paper 2 comprehension","Read an unfamiliar passage and write your response.");
+ if(p.id==="p3")rows+=rowA("/alevel/evidence/","Evaluate unfamiliar data","Practise selecting evidence and qualifying a scientific conclusion.");
+ if(p.skills3)p.skills3.forEach(function(section){
+  var topic=DATA[section[0]];
+  if(topic)rows+=rowA("#topic-"+section[0],topic.title,section[1]);
+ });
+ if(p.id==="p3"&&DATA.p3e.byId.fitmix)rows+=rowA("#lesson-p3e-fitmix","Which explanation fits?","Choose between plausible explanations from Topics 1–8.");
+ var practice=[[p.link,"Linking ideas","Connect ideas across this paper."],[p.word,"Exam wording","Choose wording that mark schemes credit."]];
+ practice.forEach(function(item){
+  var ref=item[0],concept=ref&&DATA[ref[0]]?.byId[ref[1]];
+  if(concept&&avail(concept))rows+=rowA("#lesson-"+ref.join("-"),item[1],item[2]);
+ });
+ render(paperCrumb(p)+'<h1>'+esc(p.name)+' questions</h1><ul class="rows">'+rows+'</ul>'+
+  '<h2>Questions by topic</h2><ul class="rows">'+p.topics.map(function(t){
+   return rowA("#questions-"+p.id+"-"+t,DATA[t].title,DATA[t].code);
+  }).join("")+'</ul>',focus);
 }
+function paperCrumb(p){return '<p class="crumb"><a href="#paper-'+p.id+'">← '+esc(p.name)+'</a></p>';}
 function showPTopics(p,focus){L=null;var soon=p.topics.filter(function(t){return !DATA[t];});
  var h=paperCrumb(p)+'<h1>'+esc(p.name)+' topics</h1>';
  if(soon.length)h+='<p class="note">Still to come: '+soon.join(", ")+'.</p>';
@@ -6475,7 +6488,7 @@ function showPPrac(p,focus){L=null;var rp=pRPs(p);
 function showPSkills(p,focus){L=null;var sk=pSkills(p);
  /* Paper 3 in a logical order (20 November, teacher): measure → dilute → count and logs; describe spread → choose and use a test → calculate */
  if(p.id==="p3"){var P3O=["perr","dil","dilb","logs","sdbar","stats","chi"];sk=sk.slice().sort(function(a,b){var i=P3O.indexOf(a.id),j=P3O.indexOf(b.id);return (i<0?99:i)-(j<0?99:j);});}
- var h=paperCrumb(p)+'<h1>'+esc(p.name)+' Maths Skills</h1><p class="lead">Each skill starts with a worked example, then gets harder one step at a time, with new numbers every time.</p>';
+ var h='<p class="crumb"><a href="#exam-'+p.id+'">← '+esc(p.name)+' Exam Skills</a></p><h1>'+esc(p.name)+' Maths Skills</h1><p class="lead">Each skill starts with a worked example, then gets harder one step at a time, with new numbers every time.</p>';
  /* grouped by topic (Papers 1 and 2) or into practical skills and statistics (Paper 3), 20 November */
  var sciOf={};SKILLS.forEach(function(x){if(/^Topic/.test(x.sci)&&!sciOf[x.t])sciOf[x.t]=x.sci;});
  var grp=function(x){if(p.id==="p3")return x.sci==="Statistics"||x.id==="chi"?"Statistics":"Practical skills and logarithms";if(x.sci==="Statistics")return x.sci;var tt=(x.ts||[x.t]).filter(function(t){return p.topics.indexOf(t)>-1;})[0]||x.t;return sciOf[tt]||x.sci;},gs=[];
@@ -6542,7 +6555,7 @@ function courseLearningRoutes(links,current,unavailable){
   [["learn","Learn"],["revise","Revise"],["challenge","Challenge"]].map(function(pair){
    var mode=pair[0];
    return '<a href="'+esc(links[mode])+'"'+(mode===current?' aria-current="page"':'')+'>'+pair[1]+
-    (mode===unavailable?'<small>In development</small>':'')+'</a>';
+    ([].concat(unavailable).includes(mode)?'<small>In development</small>':'')+'</a>';
   }).join("")+'</nav>';
 }
 function routeInDevelopment(message,returnHref,returnLabel){
@@ -6556,22 +6569,34 @@ function topicChallengeHref(t,c){
  if(isPlantConcept(t,c))return "#plant-transport?route=challenge";
  return "#challenge-"+t+"-"+c.id;
 }
+function examTechniqueSet(c){
+ return /^(traps[1-8]|linkp[12]|wordp[1-3])$/.test(c.id);
+}
+function subtopicHasRoutes(t,c){
+ return /^a[1-8]$/.test(t)&&c&&!c.passage&&!c.practiceLabel&&!examTechniqueSet(c)&&(!/^ctx[1-8]$/.test(c.id)||topicLearnAvailable(t,c));
+}
+function subtopicHasLearn(t,c){
+ return topicLearnAvailable(t,c)||Boolean(subtopicHasRoutes(t,c)&&c.key?.length);
+}
 function topicRouteNav(t,c,current){
  var osmosis=t==="a2"&&c.id==="osmosis";
  var challenge=topicChallengeHref(t,c);
+ var hasLearn=subtopicHasLearn(t,c), unavailable=[];
+ if(!hasLearn)unavailable.push("learn");
+ if(challenge.startsWith("#challenge-"))unavailable.push("challenge");
  return courseLearningRoutes({
-  learn:topicLearnHref(t,c),revise:"#lesson-"+t+"-"+c.id,challenge:challenge
- },current,challenge.startsWith("#challenge-")?"challenge":null)+
+  learn:hasLearn?topicLearnHref(t,c):"#learn-"+t+"-"+c.id,revise:"#lesson-"+t+"-"+c.id,challenge:challenge
+ },current,unavailable)+
  ((osmosis||isPlantConcept(t,c))&&current==="revise"?'<p><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Reteach</a></p>':'');
 }
-function showTopicChallenge(t,c,focus){
+function showTopicDevelopment(t,c,mode,focus){
  L=null;window._tc=t;
  var revise="#lesson-"+t+"-"+c.id;
  var returning=suspendedA1Lesson&&"#"+suspendedA1Lesson.lesson===revise;
  render('<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code+': '+DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1><p class="spec">AQA A-level Biology · '+esc(DATA[t].code)+'</p>'+
-  topicRouteNav(t,c,"challenge")+routeInDevelopment("Challenge activities for this subtopic are in development.",revise,returning?"Return to your question":"Open Revise"),focus);
+  topicRouteNav(t,c,mode)+routeInDevelopment((mode==="learn"?"Learn":"Challenge")+" activities for this subtopic are in development.",revise,returning?"Return to your question":"Open Revise"),focus);
 }
-function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
+function topicLessonRestorable(L){return !!L&&!L.slop&&(L.t==="a1"||subtopicHasRoutes(L.t,L.c)||topicLearnAvailable(L.t,L.c)||(L.c&&L.c.practiceLabel)||(L.t==="a6"&&L.c&&(L.c.id==="ctx6"||L.c.id==="traps6")));}
 function showTopic(t,focus){
  L=null;var T=DATA[t];window._tc=t;
  var AL=availList(t),n=AL.length,m=AL.filter(function(c){return isMastered(t,c);}).length;
@@ -6584,23 +6609,24 @@ function showTopic(t,focus){
  if(t==="p3e")h+='<p><a class="btn" href="#exam-investigations">Paper 3 investigations</a></p>';
  var sks=SKILLS.filter(function(x){return (x.t===t||(x.ts&&x.ts.indexOf(t)>-1)||(t==="p3s"&&x.p3))&&!(x.ht&&S.tier==="F");});
  if(sks.length)h+='<div class="modebar"><p><strong>Skills practice:</strong> unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="btn" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></div>';
- var STN=["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique"],stages=[];T.concepts.forEach(function(c){if(!avail(c))return;var k=(c.st||1)-1;(stages[k]=stages[k]||[]).push(c);});
- stages.forEach(function(list,d){if(!list)return;
+ var STN=["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique"],stages=[];T.concepts.forEach(function(c){if(!avail(c))return;var k=examTechniqueSet(c)?4:(c.st||1)-1;(stages[k]=stages[k]||[]).push(c);});
+ stages.forEach(function(list,d){  if(!list)return;
+  if(d===4)h+='<details class="al-teaching topic-revision-options"><summary>Other ways to revise this topic</summary>';
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+STN[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
    var ms=isMastered(t,c),best=bestFor(t,c),cls=ms?"mastered":"ready";
    var historical=best!=null && S.best[bkey(t,c)]?.checkedIndependent?.[S.tier]==null;
    var st=ms?"✓ Independent pass":historical?"Earlier practice":best!=null?"In progress":"";
-   var conceptHref=topicLearnAvailable(t,c)?topicLearnHref(t,c):'#lesson-'+t+'-'+c.id;
+   var conceptHref=subtopicHasLearn(t,c)?topicLearnHref(t,c):'#lesson-'+t+'-'+c.id;
    h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="'+conceptHref+'">'+esc(c.title)+'</a>'+(c.tier==="H"?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';
    h+='<p class="spec">'+qsFor(c).length+' questions'+(best!=null?' · Recorded best '+best+'%':'')+'</p>';
    var pr=c.needs.filter(function(nid){return avail(T.byId[nid]);});
    if(pr.length)h+='<p class="rel">Prior understanding of '+names(t,pr).map(function(x){return '<strong>'+esc(x)+'</strong>';}).join(" and ")+' recommended.</p>';
    if(/^\d/.test(c.spec))h+='<p class="specref"><em>AQA spec '+esc(c.spec)+'</em></p>';
-   if(c.practiceLabel){
+   if(c.practiceLabel||examTechniqueSet(c)){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
-    h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel)+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
-   }else h+='<div class="concept-links">'+(topicLearnAvailable(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
+    h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(examTechniqueSet(c)?'Questions':c.practiceLabel)+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
+   }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
    if(t==='a2'&&c.id==='osmosis'||isPlantConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(t==='a2'&&c.id==='active')h+='<a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice<span class="sr-only">: co-transport, same direction, different gradients</span></a>';
    if(isPlantConcept(t,c))h+='<a class="al-quiet-link" href="#plant-transport?route=learn">Plant transport activities</a>';
@@ -6612,7 +6638,9 @@ function showTopic(t,focus){
   if(t==="p3w"&&d===2)h+='<li class="concept ready"><div class="chead"><h3>Brainstorm: a warm-up for planning</h3></div><p class="spec">Name as many enzymes, proteins, hormones or ions as you can against the clock, then use them to plan an essay.</p><a class="btn primary" href="#brain">Start<span class="sr-only">: Brainstorm</span></a></li>';
   h+='</ul></section>';
  });
+ if(CARDS[t]&&!stages[4])h+='<details class="al-teaching topic-revision-options"><summary>Other ways to revise this topic</summary>';
  if(CARDS[t])h+='<section class="stage" aria-labelledby="stfc"><h2 id="stfc">Flashcards</h2><p class="lead">Key words from the whole topic: read the definition and type the word. Cards you miss or pass come back at the end, until you have them all.</p><p><a class="btn primary" href="#cards-'+t+'">Start flashcards ('+CARDS[t].length+')</a></p>'+qcardHTML('#quick-'+t,'10 key words from this topic, against the clock')+'</section>';
+ if(stages[4]||CARDS[t])h+='</details>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t);
  if(window.ALevelExamSkills){h+='<details class="al-teaching"><summary>Exam Skills for this topic</summary><div class="actions">'+window.ALevelExamSkills.links(t)+'</div><a class="btn" href="#exam-drawings">Biological drawings</a></details>';}
  render(h,focus);
@@ -6794,7 +6822,7 @@ function showCatchup(t,c,step,focus,returnRoute){
  var notes=Array.isArray(c.key)?c.key:[];
  var synapse=t==="a6"&&c.id==="synapse";
  var ready=!!c.practiceLabel||isUnlocked(t,c),exam=window.ALevelExamSkills;
- var mapped=topicLearnAvailable(t,c)&&!(t==='a2'&&(returnRoute||c.id==='osmosis'))&&!isPlantConcept(t,c);
+ var mapped=subtopicHasRoutes(t,c)&&subtopicHasLearn(t,c)&&!(t==='a2'&&(returnRoute||c.id==='osmosis'))&&!isPlantConcept(t,c);
  var h=mapped?'<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code)+': '+esc(DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1><p class="spec">A-level Biology · '+esc(DATA[t].code)+' · Learn</p>'+topicRouteNav(t,c,'learn'):'<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code+': '+DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1>';
  if(mapped){
   ready=true;
@@ -6892,7 +6920,7 @@ function wireTop(){var sx=$("#slopx");if(sx)sx.onclick=slopFinish;var b=$(".snd"
    same address is pushed; when it is popped, we step back one question and push it again. At the first question,
    Back leaves – after "Leave this lesson?" if any answers would be lost. */
 var NAVG={on:false,h:""};
-function guardOn(){if(NAVG.on)return;try{history.pushState({kg:1},"",location.href);NAVG.on=true;NAVG.h=location.hash;}catch(e){}}
+function guardOn(){if(NAVG.on)return;try{history.pushState({...history.state,kg:1},"",location.href);NAVG.on=true;NAVG.h=location.hash;}catch(e){}}
 window.addEventListener("popstate",function(e){
  if(e.state&&e.state.kg){NAVG.on=true;return;}
  if(!NAVG.on||location.hash!==NAVG.h)return;NAVG.on=false;
@@ -6962,7 +6990,7 @@ function introCues(c){if(typeof MNEM==="undefined"||c.passage)return "";var txt=
  return seen.length?'<h3 class="mnemh"><span aria-hidden="true">🧠</span> Memory cues</h3><ul class="mnemlist">'+seen.map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>':"";}
 function showIntro(){
  var c=L.c,practical=practicalFor(L.t,c.id);
- var h=lessonTop()+'<h1>'+esc(c.title)+'</h1><p class="spec">'+(/^\d/.test(c.spec)?'AQA spec ref ':'')+esc(c.spec)+' · '+L.total+' questions</p>'+
+ var h=lessonTop()+'<h1>'+esc(c.title)+'</h1><p class="spec">'+(/^\d/.test(c.spec)?'AQA spec ref ':'')+esc(c.spec)+' · '+L.total+' questions</p>'+(subtopicHasRoutes(L.t,c)?topicRouteNav(L.t,c,'revise'):'')+
  '<section class="key" aria-labelledby="kh"><h2 id="kh">Key idea</h2><ul>'+c.key.map(function(k){return '<li>'+rich(k)+'</li>';}).join("")+'</ul>'+
  (c.gate?'<p class="gate"><strong>Why it matters:</strong> '+fmt(c.gate)+'</p>':'')+introCues(c)+'</section>'+(c.passage?passageHTML(c.passage,true):'')+
  '<div class="actions"><button type="button" class="btn primary big" id="go">Start questions</button>'+(practical?practicalLink(practical[0]):"")+'</div>'+(L.t==='a2'&&c.id==='active'?'<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a> · approximately 20–25 minutes</p>':'');
@@ -7036,7 +7064,7 @@ function showQ(){
   body+='</p>';
  }else{body=renderExtra(q);}
  var badge=!L.slop&&L.qc===q0&&!L.first.has(q0)?'<span class="badge">Quick check</span>':L.slop&&q.lv?'<span class="badge">Level '+q.lv+' of '+slopMax(L.slop)+': '+LADDER[q.lv].n+'</span>':q.warm?'<span class="badge">Warm-up</span>':q.tier==="H"?'<span class="badge">Stretch</span>':q.tier==="HT"?'<span class="badge">HT only</span>':'';
- var h=lessonTop()+(topicLearnAvailable(L.t,L.c)?'<p class="crumb"><a href="#topic-'+L.t+'">← '+esc(DATA[L.t].code)+': '+esc(DATA[L.t].title)+'</a></p><p class="spec">AQA A-level Biology · '+esc(DATA[L.t].code)+' · '+esc(L.c.title)+'</p>'+topicRouteNav(L.t,L.c,'revise'):'')+'<form id="qf" novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.slop?'Question '+(L.n+1):L.rev===L.i&&L.first.has(q0)?'An earlier question':'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(L.rev===L.i&&L.first.has(q0)?'<span class="badge">Looking again</span> ':retry?'Have another go ':'')+badge+'</h1></div>'+
+ var h=lessonTop()+(subtopicHasRoutes(L.t,L.c)?'<p class="crumb"><a href="#topic-'+L.t+'">← '+esc(DATA[L.t].code)+': '+esc(DATA[L.t].title)+'</a></p><p class="spec">AQA A-level Biology · '+esc(DATA[L.t].code)+' · '+esc(L.c.title)+'</p>'+topicRouteNav(L.t,L.c,'revise'):'')+'<form id="qf" novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.slop?'Question '+(L.n+1):L.rev===L.i&&L.first.has(q0)?'An earlier question':'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(L.rev===L.i&&L.first.has(q0)?'<span class="badge">Looking again</span> ':retry?'Have another go ':'')+badge+'</h1></div>'+
   (L.c&&L.c.passage&&!q.warm?passageHTML(L.c.passage,L.psgOpen!==false):'')+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   (L.slop&&q.lv?slopEx(q,q.lv===1):'')+
@@ -7423,20 +7451,37 @@ function fmatch(typed,answers){FNOTE="";var g=fnorm(typed);if(!g)return "";var A
  if(STRICT.indexOf(a)>=0||STRICT.indexOf(g)>=0)return "";
  var bank=termBank();for(var k=0;k<bank.length;k++){var w=bank[k];if(A.indexOf(w)>=0)continue;if(w===g)return "";if(lev(g,w)<=best)return "";}
  return "near";}
-function deckName(k){if(DATA[k])return DATA[k].code+": "+DATA[k].title;return {where:"Where does it happen?",ions:"Ions and their roles",confused:"Commonly confused pairs",msw:"Mark-scheme words: not printed in the spec, but used by AQA",proteins:"Proteins: name it from its function",enzymes:"Enzymes: name it from its function",hormones:"Hormones and signalling molecules",mix:"Your mix"}[k]||k;}
-function backHref(k){if(ORIGIN&&/^(paper|flash)-/.test(ORIGIN.h))return "#"+ORIGIN.h;if(ORIGIN&&(ORIGIN.h==="flashcards"||ORIGIN.h==="timed"))return "#flashcards";if(k==="mix"&&FCP)return "#flash-"+FCP.id;return DATA[k]?"#topic-"+k:"#flashcards";}
+function deckName(k){if(DATA[k])return DATA[k].code+": "+DATA[k].title;var paper=PAPERS.find(function(p){return p.id===k;});if(paper)return paper.name+" flashcards";return {where:"Where does it happen?",ions:"Ions and their roles",confused:"Commonly confused pairs",msw:"Mark-scheme words: not printed in the spec, but used by AQA",proteins:"Proteins: name it from its function",enzymes:"Enzymes: name it from its function",hormones:"Hormones and signalling molecules",mix:"Your mix"}[k]||k;}
+function backHref(k){if(/^p[123]$/.test(k))return window.ALevelCourseNavigation.parent()?.[1]||"#flashcards";if(location.hash.endsWith("?direct=1"))return "#flash-topics";if(ORIGIN&&/^(paper|flash)-/.test(ORIGIN.h))return "#"+ORIGIN.h;if(ORIGIN&&(ORIGIN.h==="flashcards"||ORIGIN.h==="timed"))return "#flashcards";if(k==="mix"&&FCP)return "#flash-"+FCP.id;return DATA[k]?"#topic-"+k:"#flashcards";}
 /* One Flashcards hub: every deck, grouped, with Timed off / on. */
 var FC_GROUPS=[["Topic key words","Read the definition and type the key word.",null],["Across the specification","Where each process happens; ions and their roles; pairs of words that are easy to mix up.",["where","ions","confused"]],["Name it from its function","Proteins, enzymes, and hormones from across the specification.",["proteins","enzymes","hormones"]],["Mark-scheme words","Terms AQA uses in questions and mark schemes that the specification does not print.",["msw"]]];
 function fcToggle(on){return '<fieldset class="tier fctog"><legend class="sr-only">Timed</legend><div class="seg"><label><input type="radio" name="fct" value="0"'+(on?'':' checked')+'><span>Untimed</span></label><label><input type="radio" name="fct" value="1"'+(on?' checked':'')+'><span>Timed</span></label></div></fieldset>';}
-function wireFcToggle(){$$("input[name=fct]").forEach(function(x){x.onchange=function(){S.fcTimed=x.value==="1";save();if(S.fcTimed)showTimedMenu();else showFlash();};});}
+function wireFcToggle(){$$("input[name=fct]").forEach(function(x){x.onchange=function(){S.fcTimed=x.value==="1";save();if(S.fcTimed)showTimedMenu();else if(location.hash==="#timed")location.hash="#flash-decks";else showFlashDecks();};});}
 function topicDecks(){return SCI[0].topics.filter(function(x){return DATA[x[0]]&&CARDS[x[0]];}).map(function(x){return x[0];});}
 function flashcardsHeader(timed){
- return '<p class="crumb"><a href="#">← Home</a></p><h1>Flashcards</h1>'+
+ return '<p class="crumb"><a href="#flashcards">← Flashcards</a></p><h1>Card options</h1>'+
   qcardHTML('#quick','10 key words from the whole course')+fcToggle(timed);
 }
-function showFlash(){stopTimer();if(G)G.over=true;L=null;
+function showFlash(focus){
+ stopTimer();if(G)G.over=true;L=null;
+ var h='<p class="crumb"><a href="#">← A-level Biology</a></p><h1>Flashcards</h1><ul class="rows resource-choices">'+
+  PAPERS.map(function(p){return rowA("#cards-"+p.id,p.name,"Topics "+pRange(p.topics.map(function(t){return +t.slice(1);})));}).join("")+
+  rowA("#flash-topics","By topic")+'</ul><div class="course-home-links"><a href="#spaced">Spaced review</a> · <a href="#flash-decks">More card options</a></div>'+
+  qcardHTML("#quick","10 key words from the whole course");
+ render(h,focus);
+}
+function showFlashTopics(focus){
+ L=null;
+ render('<p class="crumb"><a href="#flashcards">← Flashcards</a></p><h1>Flashcards by topic</h1><ul class="rows">'+topicDecks().map(function(t){
+  return rowA("#cards-"+t+"?direct=1",DATA[t].title,DATA[t].code);
+ }).join("")+'</ul>',focus);
+}
+function showFlashDecks(){stopTimer();if(G)G.over=true;L=null;
  if(S.fcTimed)return showTimedMenu();
- var h=flashcardsHeader(false)+'<p class="lead">Cards you miss or pass come back at the end, until you have them all.</p>';
+ var h=flashcardsHeader(false)+'<p class="lead">Cards you miss or pass come back at the end.</p>'+
+  '<section class="fcg"><h2>Customise by paper</h2><ul class="rows">'+PAPERS.map(function(p){
+   return rowA("#flash-"+p.id,p.name+" card options");
+  }).join("")+'</ul></section>';
  h+='<section class="kr-entry"><h2>Spaced review</h2><p>Review terms you previously missed and revisit successful cards after a delay.</p><a class="btn primary" href="#spaced">Open review dashboard</a></section>';
  FC_GROUPS.forEach(function(g){var ks=g[2]||topicDecks();h+='<section class="fcg"><h2>'+esc(g[0])+'</h2><p class="lead">'+esc(g[1])+'</p><p class="sklinks">'+ks.map(function(k){return '<a class="btn" href="#cards-'+k+'">'+esc(DATA[k]?DATA[k].code:deckName(k).split(":")[0])+' <span class="small">('+CARDS[k].length+')</span></a>';}).join("")+'</p></section>';});
  h+='<section class="fcg"><h2>Reverse cards</h2><p class="lead">See the key word and give the definition – say it or write it, then check it and mark yourself honestly. Cards you have not got yet come back at the end.</p><p class="sklinks">'+topicDecks().map(function(k){return '<a class="btn" href="#rev-'+k+'">'+esc(DATA[k].code)+' <span class="small">('+CARDS[k].length+')</span></a>';}).join("")+'</p></section>';
@@ -7464,7 +7509,15 @@ function countdown(back,go,noKb,ex){cdStop();var n=3,h0=location.hash;ex=ex||{};
    input, so the keyboard is already open when the first card's answer box takes the focus. */
 function kbProxyOn(){if(!window.matchMedia||!matchMedia("(pointer:coarse)").matches)return;var k=$("#kbproxy");if(!k){k=document.createElement("input");k.id="kbproxy";k.type="text";k.setAttribute("aria-hidden","true");k.tabIndex=-1;k.autocomplete="off";k.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;border:0;padding:0";document.body.appendChild(k);}k.focus();}
 function kbProxyOff(){var k=$("#kbproxy");if(k&&k.parentNode)k.parentNode.removeChild(k);}
-function startCards(k){stopTimer();L=null;var d=CARDS[k].map(function(c){return c;});F={k:k,q:shuffle(d),n:d.length,done:0,cur:null,phase:"q",hist:[],missed:new Set(),accepted:new Set()};guardOn();countdown(backHref(k),showCard);}
+function startCards(k,direct){
+ stopTimer();L=null;
+ var paper=PAPERS.find(function(p){return p.id===k;});
+ var deck=paper?mixDeck(paperDecks(paper)):CARDS[k];
+ F={k:k,q:shuffle(deck),n:deck.length,done:0,cur:null,phase:"q",hist:[],missed:new Set(),accepted:new Set(),direct:!!paper||direct===true};
+ guardOn();
+ if(F.direct)showCard();
+ else countdown(backHref(k),showCard);
+}
 function cardBack(){if(!F.hist.length||F.phase!=="q")return;var p=F.hist.pop();if(p.ok)F.done--;else{var k=F.q.lastIndexOf(p.card);if(k>=0)F.q.splice(k,1);}F.q.unshift(F.cur);F.q.unshift(p.card);showCard();}
 var F=null;
 
@@ -7488,12 +7541,12 @@ function showRev(){
  $("#revshow").focus();
 }
 function showCard(){
- if(!F.q.length){render('<p class="crumb"><a href="'+backHref(F.k)+'">← Back</a></p><div class="fb good"><h1>'+KeystoneFeedback.markup("complete",{label:"Set complete",animate:true})+'</h1><p>You got all '+F.n+' cards right. Cards you passed or missed came back until you knew them.</p></div><p><button type="button" class="btn primary big" id="again">Do the set again</button></p><p><a class="btn big" href="'+backHref(F.k)+'">Back</a></p>');$("#again").onclick=function(){startCards(F.k);};return;}
+ if(!F.q.length){render('<p class="crumb"><a href="'+backHref(F.k)+'">← Back</a></p><div class="fb good"><h1>'+KeystoneFeedback.markup("complete",{label:"Set complete",animate:true})+'</h1><p>You got all '+F.n+' cards right. Cards you passed or missed came back until you knew them.</p></div><p><button type="button" class="btn primary big" id="again">Do the set again</button></p><p><a class="btn big" href="'+backHref(F.k)+'">Back</a></p>');$("#again").onclick=function(){startCards(F.k,F.direct);};return;}
  F.cur=F.q.shift();F.phase="q";
  var h='<p class="crumb">'+(F.hist.length?'<button type="button" class="qback" id="cback" aria-label="Back to the previous card">←</button> ':'')+'<a href="'+backHref(F.k)+'">✕ Leave flashcards</a></p><p class="spec">'+esc(deckName(F.k))+' · '+F.done+' of '+F.n+' done · '+(F.q.length+1)+' left in the queue</p>'+
   '<form id="fcf" novalidate><h1 class="fcq">'+fmt(F.cur[0])+'</h1>'+fcInput(F.cur)+'<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
   '<div class="actions"><button class="btn primary big" id="act" type="submit">Check</button><button class="btn big" id="pass" type="button">Pass</button></div></form>';
- render(h,false);var inp=$("#fcin");inp.focus();var cb=$("#cback");if(cb)cb.onclick=cardBack;
+ render(h,false);var inp=$("#fcin");inp.focus({preventScroll:F.direct});var cb=$("#cback");if(cb)cb.onclick=cardBack;
  $("#pass").onclick=function(){if(F.phase!=="q")return;FNOTE="";cardResult("pass");};
  $("#fcf").onsubmit=function(e){e.preventDefault();if(F.phase!=="q"){showCard();return;}var v=inp.value.trim();if(!v){$("#msg").textContent="Type an answer, or press Pass.";return;}cardResult(fmatch(v,cardAns(F.cur))||"wrong");};
 }
@@ -7538,7 +7591,7 @@ var LEVELS=[{n:"Easy",s:150},{n:"Medium",s:120},{n:"Hard",s:90},{n:"Harder",s:60
 function tfState(){if(!S.tf||typeof S.tf!=="object")S.tf={skill:2,lv:0,recent:[],best:{}};if(!S.tf.recent)S.tf.recent=[];if(!S.tf.best)S.tf.best={};if(typeof S.tf.skill!=="number")S.tf.skill=2;return S.tf;}
 function secs(s){var m=Math.floor(s/60),r=s%60;return m?(m+" min"+(r?" "+r+" s":"")):(s+" s");}
 function cardDiff(c){return typeof c[3]==="number"?c[3]:3;}
-function goTimedMenu(){stopTimer();if(G)G.over=true;if(FCP){S.fcMode="t";save();if(location.hash==="#flash-"+FCP.id)showFlashP(FCP);else location.hash="#flash-"+FCP.id;return;}S.fcTimed=true;if(location.hash==="#flashcards"||location.hash==="#timed")showTimedMenu(true);else location.hash="#flashcards";}
+function goTimedMenu(){stopTimer();if(G)G.over=true;if(FCP){S.fcMode="t";save();if(location.hash==="#flash-"+FCP.id)showFlashP(FCP);else location.hash="#flash-"+FCP.id;return;}S.fcTimed=true;if(location.hash.startsWith("#quick")){location.hash="#flashcards";return;}if(location.hash==="#flash-decks"||location.hash==="#timed")showTimedMenu(true);else location.hash="#timed";}
 /* Flashcards by paper (pupil feedback, 19 November): each paper page opens with its flashcards.
    Papers 1 and 2: that paper's topic decks. Paper 3: a mix the pupil chooses from all eight topics and the specification-wide decks. */
 var FC_EXTRA=[["where","Where does it happen?"],["ions","Ions and their roles"],["confused","Commonly confused pairs"],["proteins","Proteins: name it from its function"],["enzymes","Enzymes: name it from its function"],["hormones","Hormones and signalling molecules"],["msw","Mark-scheme words"]];
@@ -7630,7 +7683,8 @@ var ORIGIN=null;
 function setOrigin(h){var m;
  if((m=/^topic-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])ORIGIN={h:h,t:m[1],label:"Back to "+DATA[m[1]].code};
  else if((m=/^paper-([a-z0-9]+)$/.exec(h))){var pp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(pp)ORIGIN={h:h,label:"Back to "+pp.name};}
- else if(h==="practice")ORIGIN={h:h,label:"Back to Skills practice"};
+ else if((m=/^questions-p([123])(?:-(a[1-8]))?$/.exec(h)))ORIGIN={h:h,label:m[2]?"Back to "+DATA[m[2]].title+" questions":"Back to Paper "+m[1]+" questions"};
+ else if(h==="practice")ORIGIN={h:h,label:"Back to Maths skills"};
  else if(h==="practicals")ORIGIN={h:h,label:"Back to Required practicals"};
  else if(h==="flashcards"||h==="timed")ORIGIN={h:"flashcards",label:"Back to Flashcards"};
  else if((m=/^flash-(p[123])$/.exec(h))){var fp=PAPERS.filter(function(x){return x.id===m[1];})[0];if(fp)ORIGIN={h:h,label:"Back to "+fp.name+" flashcards"};}
@@ -7730,8 +7784,10 @@ function resumeNestedPractice(work){
 function isLessonTeachingRoute(lesson,hash){
  if(!lesson||lesson.slop||!lesson.c)return false;
  if((lesson.t==="a6"||lesson.c.learnRoutes||lesson.c.practiceLabel)&&lesson.cur&&lesson.cur.q.teaching==="#"+hash)return true;
+ var concept=lesson.t+"-"+lesson.c.id;
+ if(subtopicHasRoutes(lesson.t,lesson.c)&&(hash==="challenge-"+concept||hash==="learn-"+concept))return true;
+ if(hash==="catchup-"+concept&&subtopicHasLearn(lesson.t,lesson.c))return true;
  if(!topicLearnAvailable(lesson.t,lesson.c))return false;
- if(hash==="catchup-"+lesson.t+"-"+lesson.c.id||hash==="challenge-"+lesson.t+"-"+lesson.c.id)return true;
  if(lesson.t==="a2"&&lesson.c.id==="osmosis"&&/^theory-a2-osmosis(?:\?|$)/.test(hash))return true;
  if(isPlantConcept(lesson.t,lesson.c)&&/^plant-transport(?:\?|$)/.test(hash))return true;
  if(lesson.t!=="a4"&&lesson.t!=="a5")return false;
@@ -7742,7 +7798,7 @@ function isLessonTeachingRoute(lesson,hash){
 function suspendedPracticalMatches(saved,hash){
  if(!saved)return false;
  var concept=saved.lesson.replace(/^lesson-/,"");
- if(hash==="challenge-"+concept||hash==="catchup-"+concept)return true;
+ if(hash==="challenge-"+concept||hash==="learn-"+concept||hash==="catchup-"+concept)return true;
  // An Exam Skills question can open its own recap while the Topic 7 answer is paused.
  if((saved.teaching==="exam-hardy"||saved.teaching==="exam-dihybrid")&&
     hash==="catchup-a7-"+saved.teaching.slice(5)+"?return="+saved.teaching)return true;
@@ -7846,19 +7902,23 @@ function route(focus){
  if(h==="catchup")return showCatchupIndex(focus);
  if((m=/^catchup-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showCatchupTopic(m[1],focus);
  if((m=/^catchup-a2-membrane\?return=rp4-(revise-(?:barriers|method|evidence|transfer))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.membrane,null,focus,"practical-4?route=revise&task="+m[1]);
- if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-(\d+))?(?:\?return=(exam-[a-z0-9]+|catchup-[a-z0-9]+-[a-z0-9]+))?$/.exec(h))&&DATA[m[1]]){
+ if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-(\d+))?(?:\?return=(exam-[a-z0-9-]+|catchup-[a-z0-9]+-[a-z0-9]+))?$/.exec(h))&&DATA[m[1]]){
   var cc=DATA[m[1]].byId[m[2]],back=m[4],parts=back&&back.split("-");
   if(parts){
-   var valid=parts[0]==="exam"?window.ALevelExamSkills.validFamily(parts[1]):DATA[parts[1]]&&DATA[parts[1]].byId[parts[2]];
+   var valid=parts[0]==="exam"?window.ALevelExamSkills.validFamily(parts.slice(1).join('-')):DATA[parts[1]]&&DATA[parts[1]].byId[parts[2]];
    if(!valid)back=null;
   }
   if(cc)return showCatchup(m[1],cc,m[3],focus,back);
  }
  if((m=/^topic-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showTopic(m[1],focus);
- if((m=/^challenge-(a[1-8])-([a-z0-9]+)$/.exec(h))&&DATA[m[1]]&&DATA[m[1]].byId[m[2]])return showTopicChallenge(m[1],DATA[m[1]].byId[m[2]],focus);
+ if((m=/^(challenge|learn)-(a[1-8])-([a-z0-9]+)$/.exec(h))&&DATA[m[2]]?.byId[m[3]]){
+  var subtopic=DATA[m[2]].byId[m[3]];
+  if(m[1]==="learn"&&subtopicHasLearn(m[2],subtopic))return showCatchup(m[2],subtopic,null,focus);
+  return showTopicDevelopment(m[2],subtopic,m[1],focus);
+ }
  if((m=/^lesson-([a-z0-9]+)-([a-z0-9]+)$/.exec(h))&&DATA[m[1]]){
   var c=DATA[m[1]].byId[m[2]];
-  if(c&&(m[1]==="a1"||topicLearnAvailable(m[1],c)||c.practiceLabel||(m[1]==="a6"&&["ctx6","traps6","pass6","pass6b"].includes(c.id))||isUnlocked(m[1],c)))return startLesson(m[1],c);
+  if(c&&(m[1]==="a1"||topicLearnAvailable(m[1],c)||(subtopicHasRoutes(m[1],c)&&avail(c))||c.practiceLabel||(m[1]==="a6"&&["ctx6","traps6","pass6","pass6b"].includes(c.id))||isUnlocked(m[1],c)))return startLesson(m[1],c);
   return showTopic(m[1],focus);
  }
  if(h==="spaced"||/^spaced-(?:due|new|weak|reverse|resume)$/.test(h)){L=null;stopTimer();return KSReview.route(h);}
@@ -7866,9 +7926,18 @@ function route(focus){
  if((m=/^rev-([a-z0-9]+)$/.exec(h))&&CARDS[m[1]]&&DATA[m[1]])return startRev(m[1]);
  if(h==="brain")return showBrainMenu();
  if(h==="timed"){FCP=null;S.fcTimed=true;return showTimedMenu();}
- if(h==="flashcards"){FCP=null;return showFlash();}
+ if(h==="flashcards"){FCP=null;return showFlash(focus);}
+ if(h==="flash-decks"){FCP=null;return showFlashDecks();}
+ if(h==="flash-topics"){FCP=null;return showFlashTopics(focus);}
+ if((m=/^cards-(p[123])$/.exec(h)))return startCards(m[1],true);
+ if((m=/^cards-(a[1-8])\?direct=1$/.exec(h))&&CARDS[m[1]])return startCards(m[1],true);
  if((m=/^flash-(p[123])$/.exec(h))){var fq=PAPERS.filter(function(x){return x.id===m[1];})[0];if(fq)return showFlashP(fq);}
- if(h==="topics")return showTopics(focus);
+ if(h==="topics")return showHome(focus);
+ if(h==="papers")return showPapers(focus);
+ if((m=/^questions-(p[123])(?:-(a[1-8]))?$/.exec(h))){
+  var questionPaper=PAPERS.find(function(p){return p.id===m[1];});
+  return showPaperQuestions(questionPaper,focus,questionPaper.topics.includes(m[2])?m[2]:null);
+ }
  if(h==="practice")return showPractice(focus);
  if(h==="practicals")return showPracticals(focus);
  if(plantRoute)return showPlantTransport(plantRoute,focus);
