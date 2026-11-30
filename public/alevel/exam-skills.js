@@ -569,6 +569,7 @@
         const content = practise(active, family, state, {
           context: options.context,
           topic7Learn: options.topic7Learn,
+          topic7Actions: options.topic7Actions,
           back: options.back,
           catalogueHref: options.catalogueHref,
           review,
@@ -592,7 +593,7 @@
         if (moveFocus) focus(content.querySelector(".al-stimulus-heading, .al-task-prompt") || content.querySelector("h2"));
       }
       if (state.phase !== "practice" && (!options.paper || pendingIndependent().length)) {
-        const skip = button(options.paper ? skipLabel() : "Go straight to questions", () => practiseNow(true, true));
+        const skip = button(options.paper ? skipLabel() : options.topic7Learn ? "Skip worked example: try a Learn question" : "Go straight to questions", () => practiseNow(true, true));
         skip.classList.add("al-secondary");
         secondary.append(skip);
       }
@@ -885,11 +886,12 @@
       const revisit = state.queue.filter(i => outcomes[i] !== "independent" &&
         (outcomes[i] !== "self-reviewed" || Object.values(state.reviews[i]?.choices || {}).includes("revise")));
       const actions = node("div", null, "al-controls");
-      const recommendation = flow.paper ? link("Back to " + flow.paper.back[0], flow.paper.back[1]) : revisit.length
+      const recommendation = flow.topic7Actions ? link(flow.topic7Actions.primaryLabel, flow.topic7Actions.primaryHref) : flow.paper ? link("Back to " + flow.paper.back[0], flow.paper.back[1]) : revisit.length
         ? button("Retry questions I needed help with", () => begin(revisit))
         : flow.back ? button("Back to your question", flow.back) : link("Choose another skill", flow.catalogueHref || "#exam");
       recommendation.classList.add("primary");
       actions.append(recommendation);
+      if (flow.topic7Actions && flow.topic7Actions.nextHref) actions.append(quietLink(flow.topic7Actions.nextLabel, flow.topic7Actions.nextHref));
       if (flow.paper) {
         actions.append(button("Review the worked example", flow.openModel));
         for (const related of flow.paper.related) actions.append(quietLink(...related));
