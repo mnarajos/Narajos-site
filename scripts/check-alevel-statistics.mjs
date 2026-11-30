@@ -5,7 +5,7 @@ import { runInNewContext } from "node:vm";
 export function checkALevelStatistics() {
   const html = readFileSync(new URL("../public/alevel/index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /accept the null hypothesis|null hypothesis is accepted|overlap means the difference is not significant/i);
-  const generators = html.slice(html.indexOf("GEN.pval=function"), html.indexOf("GEN.hw=function"));
+  const generators = html.slice(html.indexOf("GEN.pval=function"), html.indexOf("GEN.chi=function"));
   assert(generators.includes("GEN.sdbar=function"));
   let seed = 18;
   const random = () => {
@@ -51,6 +51,28 @@ export function checkALevelStatistics() {
     }
   }
   assert.equal(seen.size, 8);
+  // Exercise every authored Hardy–Weinberg value and both question types at each level.
+  const hwVariants = new Set();
+  for (let i = 0; i < 500; i++) {
+    const question = GEN.hw(i % 2 === 0);
+    assert.match(question.q, /two-allele locus.*Hardy–Weinberg equilibrium/i);
+    const allele = question.q.match(/allele \(([pq])\) is ([\d.]+)\. Calculate/);
+    const phenotype = question.q.match(/(\d+)% showing the recessive phenotype are the aa homozygotes/);
+    assert(allele || phenotype, "Identify the numerical datum and what was counted");
+    const q = allele ? (allele[1] === "q" ? Number(allele[2]) : 1 - Number(allele[2])) : Math.sqrt(Number(phenotype[1]) / 100);
+    const p = 1 - q;
+    let expected;
+    if (question.q.includes("percentage of the population")) expected = 100 * 2 * p * q;
+    else if (question.q.includes("frequency of heterozygotes")) expected = 2 * p * q;
+    else if (question.q.includes("frequency of homozygous recessive individuals")) expected = q * q;
+    else {
+      assert.match(question.q, /Calculate the frequency of the dominant allele/);
+      expected = p;
+    }
+    assert.equal(question.a, Number(expected.toFixed(6)));
+    hwVariants.add(question.q);
+  }
+  assert.equal(hwVariants.size, 24);
   for (const line of html.split("\n").filter(line => /"aqa":"(?:sd|p)"/.test(line) && /^\s+\{"t"/.test(line))) {
     const q = JSON.parse(line.trim().replace(/,$/, ""));
     if (q.opts) assert(q.opts[q.a], q.q);
@@ -58,5 +80,5 @@ export function checkALevelStatistics() {
     if (q.t === "two") assert(q.opts2[q.a2], q.q);
     if (q.fb) assert.equal(q.opts.length, q.fb.length, q.q);
   }
-  console.log("A-level statistics: 1000 generated questions and fixed inference keys verified.");
+  console.log("A-level statistics: generated inference questions, all 24 Hardy–Weinberg variants and fixed keys verified.");
 }
