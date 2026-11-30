@@ -30,7 +30,7 @@ export async function checkCompactCatchupFigures(browser, base) {
       // These figures explain different directions of movement. Keep each
       // within its matching teaching block, with its labels visible on phones.
       for (const {route, title, teaching, alternative} of [
-        {route: 'a2-active', title: 'Glucose absorption by an ileum cell', teaching: /sodium ions.*diffuse into the cell/is, alternative: /sodium.*gradient.*glucose.*potassium/i},
+        {route: 'a2-active', title: 'Glucose absorption by an ileum cell', teaching: /sodium ions move into the cell down their electrochemical gradient.*co-transporter/is, alternative: /sodium.*gradient.*glucose.*potassium/i},
         {route: 'a3-absorption', title: 'Sodium–glucose co-transport', teaching: /co-transport with sodium ions.*sodium concentration in the cells low/is, alternative: /sodium.*pumped.*sodium.*gradient/i},
         {route: 'a5-chemios', title: 'Electron transfer builds a proton gradient', teaching: /electrons.*energy.*proton pumps/is, alternative: /electrons.*protons.*low-proton.*high-proton/i},
         {route: 'a5-oxphos', title: 'Electron transfer in a mitochondrion', teaching: /reduced NAD.*electrons.*energy.*protons/is, alternative: /reduced NAD.*electrons.*proton.*matrix.*intermembrane/i},
