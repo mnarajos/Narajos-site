@@ -158,6 +158,7 @@ try {
         await page.getByRole("radio", {name: label === "Higher" ? "Higher" : "Foundation only", exact: true}).check();
       };
       await page.goto(course);
+      await h1("Choose a subject").waitFor();
       await chooseTier(opposite);
       await page.goto(course + "?tier=" + tier.toLowerCase() + "#topic-b1");
       await activate(main.getByRole("link", {name: "Learn: Cell structures", exact: true}));
@@ -175,6 +176,7 @@ try {
       await page.goto(course + "?tier=" + tier.toLowerCase() + "#topic-b1");
       await activate(main.getByRole("link", {name: "Learn: Cell structures", exact: true}));
       await activate(page.getByRole("link", {name: "Cell biology", exact: true}));
+      await main.getByRole("heading", {name: /Cell biology/i, level: 1}).waitFor();
       await chooseTier(opposite);
       assert.equal(await activeTier.innerText(), opposite);
       await page.goBack();
