@@ -6629,6 +6629,7 @@ function showTopic(t,focus){
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
    if(t==='a2'&&c.id==='osmosis'||isPlantConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(t==='a2'&&c.id==='active')h+='<a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice<span class="sr-only">: co-transport, same direction, different gradients</span></a>';
+   if(t==='a7'&&c.id==='genterms')h+='<a class="al-quiet-link" href="/alevel/inheritance-carrier/">Activity: carrier probability</a>';
    if(isPlantConcept(t,c))h+='<a class="al-quiet-link" href="#plant-transport?route=learn">Plant transport activities</a>';
    h+='</div>';
    var practical=practicalFor(t,c.id);
@@ -6838,6 +6839,7 @@ function showCatchup(t,c,step,focus,returnRoute){
  var rp4Return=t==='a2'&&c.id==='membrane'&&/^practical-4\?route=revise&task=(revise-(?:barriers|method|evidence|transfer))$/.exec(returnRoute||'');
  if(rp4Return)practicalAction='<p><a class="btn" href="'+membranePracticalHref(rp4Return[1])+'">Explore the practical</a></p>';
  if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a> · approximately 20–25 minutes</p>';
+ if(t==='a7'&&c.id==='genterms')practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/">Activity: genetic diagram and carrier probability</a></p>';
  if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
  if(t==="p3s"&&c.id==="dilutions"&&suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a6-glucal")practicalAction='<p>'+practicalLink(11,'glucose calibration')+'</p>';
  if(t==="a6"&&c.id==="heartrate")practicalAction+='<p><a href="/teaching/simulations/cardiac-cycle/" target="_blank" rel="noopener noreferrer">Cardiac model (opens in a new tab)</a> · Select Electrical conduction.</p>';
