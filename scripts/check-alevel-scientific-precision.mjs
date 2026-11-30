@@ -44,6 +44,22 @@ export function checkALevelScientificPrecision() {
     return JSON.parse(line.trim().replace(/,$/, ""));
   }
 
+  // Topic 2: preserve the premises and feedback of the corrected questions.
+  const fraction = topicQuestion("pellet would be enriched in mitochondria");
+  assert.match(fraction.why, /may contain other components/i);
+  const antibiotic = topicQuestion("inhibit bacterial protein synthesis more");
+  assert.match(antibiotic.why, /mitochondrial ribosomes/i);
+  const antigen = topicQuestion("What is an antigen?");
+  assert.match(antigen.opts[antigen.a], /recognised by the immune system/i);
+  assert.match(antigen.why, /polysaccharides.*soluble/i);
+  const elisa = topicQuestion("indirect ELISA for antibodies in a patient");
+  assert.match(elisa.why, /antigen is fixed.*patient antibodies bind.*second antibody/i);
+  const cyanide = topicQuestion("As ATP supply falls");
+  assert.match(cyanide.why, /progressively weakens/i);
+  assert.match(cyanide.why, /do not disappear instantly/i);
+  const humoral = lines.find(line => line.includes('id:"humoral"'));
+  assert.match(humoral, /one clone.*polyclonal response/i);
+
   // RP3 once reused one figure name for two independently scaled graphs.
   const concentration = topicQuestion("concentration of sucrose that has the same water potential as the potato tissue");
   const waterPotential = topicQuestion("Which plotted point shows a loss of 10%");
