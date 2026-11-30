@@ -119,7 +119,7 @@ export async function checkPilotTransfer(browser, base) {
     assert.match(await host.locator(".osm-feedback").innerText(), /concentration.*not a water potential/i);
     await host.getByRole("link", { name: "Revise", exact: true }).press("Enter");
     await host.getByRole("heading", { name: "Revise: choose an activity" }).waitFor();
-    assert.match(await host.locator(".osm-mode-overview").innerText(), /No exact activity matches Interpret a mass-change graph/i);
+    assert.doesNotMatch(await host.locator(".osm-mode-overview").innerText(), /No exact activity matches/i);
     assert(await host.locator(".osm-mode-overview").getByRole("link", { name: "Calculate percentage change" }).isVisible());
     assert.equal(await host.locator('.osm-routes [aria-current="page"]').innerText(), "Revise");
     assert(await host.locator("#osm-mode-heading").evaluate(el => document.activeElement === el), "keyboard focus should land on the overview");

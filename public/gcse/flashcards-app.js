@@ -101,27 +101,32 @@ function create(env){
   session.complete=Math.min(session.complete,session.original.length);
   return session;
  }
- function session(route){
+ var deckReturn;
+ function session(route,previousHash){
+  var subjectCode=subjectForRoute(route);
+  var fallback=route.startsWith("paperflash-")?"#paper-"+route.slice(11):menuLink(subjectCode);
+  var previousIsOrigin=previousHash===menuLink(subjectCode)||previousHash==="#flashcards"||
+   previousHash===fallback||route.startsWith("cards-")&&previousHash?.split("?")[0]==="#topic-"+route.slice(6);
+  deckReturn=history.state?.deckReturn||(previousIsOrigin?previousHash:fallback);
+  history.replaceState({...history.state,deckReturn:deckReturn},"");
   var prior=applyTier(restored()),subject=subjectForRoute(route);
   if(/^flashresume(?:-[bcp])?$/.test(route)){
    if(!prior||!prior.queue.length||subject&&subjectForRoute(prior.route)!==subject)return empty("There is no unfinished flashcard session for this subject and tier.",subject);
    active=prior;
-   if(E.pushGuard)E.pushGuard();
    return show();
   }
-  if(prior&&prior.route===route&&prior.queue.length){active=prior;if(E.pushGuard)E.pushGuard();return show();}
+  if(prior&&prior.route===route&&prior.queue.length){active=prior;return show();}
   var ids=select(route);
   if(!ids.length)return empty(route.startsWith("flashreview")?"No reviews are due yet. Choose a topic to learn new cards.":route.startsWith("flashweak")?"No weak cards recorded yet. Practise some flashcards first.":"No cards are available for this selection.",subject);
   active={route:route,original:ids.slice(),queue:ids.slice(),first:{},attempts:{},complete:0,started:Date.now(),over:false,
    typed:!!pref.typed,reverse:!!pref.reverse,phase:"front"};
   saveActive();
-  if(E.pushGuard)E.pushGuard();
   show();
  }
  function empty(message,subject){
   active=null;
   var back=menuLink(subject);
-  E.render('<p class="crumb"><a href="'+back+'">← Flashcards</a></p><h1>Flashcards</h1><div class="kr-empty"><p>'+E.esc(message)+'</p><a class="btn primary" href="'+back+'">Choose cards</a></div>');
+  E.render('<p class="crumb"><a href="'+E.esc(back)+'">← Flashcards</a></p><h1>Flashcards</h1><div class="kr-empty"><p>'+E.esc(message)+'</p><a class="btn primary" href="'+E.esc(back)+'">Choose cards</a></div>');
  }
  function show(){
   if(!active||!active.queue.length)return finished();
@@ -129,7 +134,7 @@ function create(env){
   var s=active,completed=s.complete,total=s.original.length;
   var paper=E.PAPERS.find(function(p){return s.route==="paperflash-"+p.id;});
   var context=[paper?.name,(topicInfo[c.topic]||{}).name||"Mixed science"].filter(Boolean).join(" · ");
-  var h='<p class="crumb"><a href="'+menuLink(subjectForRoute(s.route))+'">✕ Leave flashcards</a></p>'+
+  var h='<p class="crumb"><a href="'+E.esc(deckReturn)+'">✕ Leave flashcards</a></p>'+
    '<h1>Flashcard review</h1><p class="kr-subtle">'+E.esc(context)+' · '+completed+' of '+total+' cards completed · '+s.queue.length+' remaining in queue</p>'+
    '<div class="kr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+Math.min(completed,total)+'" aria-label="Cards completed"><div style="width:'+(100*Math.min(1,completed/total))+'%"></div></div>'+
    '<section class="kr-review-card" aria-labelledby="kr-front"><p class="kr-label">Recall the answer before revealing it</p>'+
@@ -148,22 +153,22 @@ function create(env){
  }
  function finished(){
   if(!active)return menu();
-  var total=active.original.length,subject=subjectForRoute(active.route),back=menuLink(subject);
+  var total=active.original.length,subject=subjectForRoute(active.route),back=deckReturn;
   var completion=root.KeystoneFeedback.markup("complete",{animate:!active.over,label:"Review complete"});
   active.over=true;saveActive();
-  var h='<p class="crumb"><a href="'+back+'">← Flashcards</a></p><h1>'+completion+'</h1>'+
+  var h='<p class="crumb"><a href="'+E.esc(back)+'">← Back</a></p><h1>'+completion+'</h1>'+
    '<div class="kr-entry"><h2>'+total+' cards completed</h2><p>'+root.KeystoneReview.firstReviewText(active)+'</p>'+
    '<p>Successful cards will reappear after a delay, rather than counting as permanently mastered today.</p>'+
-   '<div class="kr-actions"><a class="btn primary" href="'+back+'">Choose another set</a><a class="btn" href="#flashreview'+(subject?"-"+subject:"")+'">Review due cards</a></div></div>';
+   '<div class="kr-actions"><a class="btn primary" href="'+E.esc(back)+'">Choose another set</a><a class="btn" href="#flashreview'+(subject?"-"+subject:"")+'">Review due cards</a></div></div>';
   E.render(h);active=null;
  }
- function route(hash){
+ function route(hash,previousHash){
   if(/^flashcards(?:-[bcp])?$/.test(hash))return menu(subjectForRoute(hash));
-  if(/^flash(?:review|weak|mixed|resume)(?:-[bcp])?$/.test(hash)||/^cards-[bcp]\d+$/.test(hash)||/^paperflash-[bcp]\d$/.test(hash))return session(hash);
+  if(/^flash(?:review|weak|mixed|resume)(?:-[bcp])?$/.test(hash)||/^cards-[bcp]\d+$/.test(hash)||/^paperflash-[bcp]\d$/.test(hash))return session(hash,previousHash);
   menu();
  }
  function isActive(){return !!(active&&!active.over);}
- return {route:route,isActive:isActive,stats:stats,hasContent:function(){return cards.length>0;},count:function(){return cards.length;}};
+ return {route:route,leave:function(){active=null;},isActive:isActive,stats:stats,hasContent:function(){return cards.length>0;},count:function(){return cards.length;}};
 }
 root.KeystoneGcseFlash={create:create};
 })(window);
