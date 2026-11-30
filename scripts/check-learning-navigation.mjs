@@ -33,7 +33,7 @@ export async function checkLearningNavigation(browser, base) {
       assert(await main.getByRole("heading", { name: "Topics", exact: true }).isVisible());
       assert((await main.locator('.hb-unit-topics a[href^="#unit/' + unit + '/"]').count()) > 0);
       await learningRoutes.getByRole("link", { name: "Revise", exact: true }).press("Enter");
-      await main.getByRole("link", { name: "Start Revise", exact: true }).waitFor();
+      await main.getByRole("link", { name: "Mixed questions across this unit", exact: true }).waitFor();
       assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Revise");
       assert.equal(await main.getByRole("heading", { level: 1 }).innerText(), title);
       const more = main.locator(".hb-more-practice");

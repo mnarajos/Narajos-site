@@ -74,6 +74,17 @@ try {
     assert.equal(await resources.getByRole("link", {name: "Flashcards", exact: true}).getAttribute("href"), "#paperflash-p2");
     assert.equal(await resources.getByRole("link", {name: "Topics", exact: true}).getAttribute("href"), "#subject-physics");
     await capture("paper");
+    await activate(resources.getByRole("link", {name:"Flashcards",exact:true}));
+    await within("paperflash-p2","Flashcard review");
+    await activate(main.getByRole("button",{name:"Reveal answer"}));
+    await page.goBack();
+    await within("paper-p2","Physics Paper 2");
+    await page.goForward();
+    await within("paperflash-p2","Flashcard review");
+    await main.getByText("Expected answer",{exact:true}).waitFor();
+    await activate(main.getByRole("link",{name:/Leave flashcards/}));
+    await activate(page.getByRole("button",{name:"Leave",exact:true}));
+    await within("paper-p2","Physics Paper 2");
 
     await page.goto(course + "#topic-c3?route=revise");
     const higherMaterial = main.getByRole("heading", {name: "Moles HT", exact: true});
@@ -93,6 +104,11 @@ try {
     await extra.getByRole("link", {name: "Flashcards", exact: true}).waitFor();
     await extra.getByRole("link", {name: /^Exam traps: Quantitative chemistry/}).waitFor();
     await capture("topic-extras");
+    await activate(extra.getByRole("link", {name: "Flashcards", exact: true}));
+    await h1("Flashcard review").waitFor();
+    await activate(main.getByRole("link", {name: /Leave flashcards/}));
+    await activate(page.getByRole("button", {name: "Leave", exact: true}));
+    await within("topic-c3?route=revise", "5.3 Quantitative chemistry");
 
     await page.goto(course + "#lesson-c3-moles");
     await h1("Moles HT").waitFor();
@@ -119,6 +135,9 @@ try {
       assert.match(await fresh.locator(".kr-subtle").first().innerText(), /Physics Paper 2/);
       const direct = await fresh.evaluate(() => JSON.parse(localStorage.getItem("narajos-gcse-fc-active-v1")).queue);
       assert(direct.length && direct.every(id => /^p[5-7]-/.test(id)), "A bookmarked deck keeps its paper and subject");
+      await fresh.getByRole("link",{name:/Leave flashcards/}).press("Enter");
+      await fresh.getByRole("button",{name:"Leave",exact:true}).press("Enter");
+      await fresh.getByRole("heading",{name:"Physics Paper 2",exact:true}).waitFor();
       const chooser = await browser.newPage();
       try {
         await chooser.goto(course + "#flashcards");
@@ -131,6 +150,47 @@ try {
     } finally {
       await fresh.close();
     }
+    for (const tier of ["Higher", "Foundation"]) {
+      // The teacher's link temporarily overrides an explicitly saved opposite preference.
+      const opposite = tier === "Higher" ? "Foundation" : "Higher";
+      const chooseTier = async label => {
+        if (!await page.locator("#gear").evaluate(el => el.open)) await activate(gear);
+        await page.getByRole("radio", {name: label === "Higher" ? "Higher" : "Foundation only", exact: true}).check();
+      };
+      await page.goto(course);
+      await chooseTier(opposite);
+      await page.goto(course + "?tier=" + tier.toLowerCase() + "#topic-b1");
+      await activate(main.getByRole("link", {name: "Learn: Cell structures", exact: true}));
+      await page.getByRole("heading", {name: "Cell structures", exact: true}).waitFor();
+      await activate(page.getByRole("link", {name: "Cell biology", exact: true}));
+      await main.getByRole("heading", {name: /Cell biology/i, level: 1}).waitFor();
+      assert.equal(await activeTier.innerText(), tier);
+      await activate(main.getByRole("link", {name: "Learn: Cell structures", exact: true}));
+      await activate(page.getByRole("link", {name: "Revise: Animal and plant cells", exact: true}));
+      await main.locator("#qf").waitFor();
+      assert.equal(await activeTier.innerText(), tier);
+      await page.goto(course + new URL(page.url()).search + "#topic-c3?route=revise");
+      await h1("5.3 Quantitative chemistry").waitFor();
+      assert.equal(await higherMaterial.count(), tier === "Higher" ? 1 : 0);
+      await page.goto(course + "?tier=" + tier.toLowerCase() + "#topic-b1");
+      await activate(main.getByRole("link", {name: "Learn: Cell structures", exact: true}));
+      await activate(page.getByRole("link", {name: "Cell biology", exact: true}));
+      await chooseTier(opposite);
+      assert.equal(await activeTier.innerText(), opposite);
+      await page.goBack();
+      await page.getByRole("heading", {name: "Cell structures", exact: true}).waitFor();
+      await activate(page.getByRole("link", {name: "Cell biology", exact: true}));
+      await main.getByRole("heading", {name: /Cell biology/i, level: 1}).waitFor();
+      assert.equal(await activeTier.innerText(), opposite);
+      await page.goto(course + "#topic-c3?route=revise");
+      await h1("5.3 Quantitative chemistry").waitFor();
+      assert.equal(await higherMaterial.count(), opposite === "Higher" ? 1 : 0);
+    }
+    await page.goto(course + "?tier=foundation#practical-16");
+    await activate(main.getByRole("link", {name: "Open lesson", exact: true}));
+    await activate(page.getByRole("link", {name: "Back to the practical", exact: true}));
+    await main.getByRole("heading", {name: "Learn the practical", exact: true}).waitFor();
+    assert.equal(await activeTier.innerText(), "Foundation");
     assert.deepEqual(errors, []);
     await context.close();
     console.log(name + " passed GCSE scoped study tools, Higher and Foundation, direct flashcards and learning routes");

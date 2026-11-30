@@ -290,9 +290,17 @@ function intro(unit,mode="learn",areaCode){
  if(mode==="learn"&&area)h+='<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"core"):"stretch";
-  if(!filter(unit,scope).length&&mode==="challenge")h+=learningDevelopment(area?.title||meta.title,"Challenge",learningLocation(unit,"revise",area?.code),"Back to Revise");
+  const available=filter(unit,scope).length>0;
+  if(area && available){
+   location.replace("#"+prefix+scope);
+   return;
+  }
+  if(!available){
+   const challenge=mode==="challenge";
+   h+=learningDevelopment(area?.title||meta.title,challenge?"Challenge":"Revise",learningLocation(unit,challenge?"revise":"learn",area?.code),challenge?"Back to Revise":"Back to Learn");
+  }
   else{
-   const action=mode==="revise"?"Start Revise":"Start Challenge";
+   const action=mode==="revise"?"Mixed questions across this unit":"Challenge questions across this unit";
    const purpose=mode==="revise"?"Retrieve key ideas and apply them in questions.":"Apply your understanding in more demanding questions and unfamiliar contexts.";
    h+='<div class="hb-route-start"><p>'+purpose+'</p><a class="button primary learning-primary" href="#'+prefix+scope+'">'+action+'</a></div>';
   }
@@ -826,7 +834,7 @@ function drawQuestion(animateFeedback=false){
   [learning[2]]:{route:session.route}
  }):lessonChallenge?window.KeystoneHumanCatchup?.lessonRoutes(session.returnTo,null,"challenge"):
    tissue||lessonContext?window.KeystoneHumanCatchup?.lessonRoutes(session.returnTo,session.route,"revise",tissue?.title):"";
- var exit=learning?learningLocation(q.unit,learning[2],learning[1]):lessonChallenge?session.returnTo+"?route=challenge":session.skillId?"skills/"+q.unit:"challenge/"+q.unit;
+ var exit=learning?learningLocation(q.unit,"learn",learning[1]):lessonChallenge?session.returnTo+"?route=challenge":session.skillId?"skills/"+q.unit:"challenge/"+q.unit;
  var h='<div class="k-wrap k-question-view"><p data-save-notice role="alert"'+(saveFailed?'':' hidden')+'>Your work could not be saved on this device. Your response may be lost if you leave this activity.</p><p class="crumb"><a href="#'+exit+'">← Leave this set</a></p>'+routes+(tissue?'':skillReturnLink(session.returnTo))+'<div class="k-question-meta"><span>'+esc(sub)+'</span><span>'+num+' of '+max+'</span></div><div class="progress-track" role="progressbar" aria-label="Questions completed" aria-valuemin="0" aria-valuemax="'+max+'" aria-valuenow="'+session.index+'"><div style="width:'+prog+'%"></div></div>';
  if(session.point){var point=ladders.get(session.point);h+='<p class="k-sequence-note"><strong>'+esc(point.statement)+'</strong><br>'+esc(q.stage==="foundation"?"1 · Activate prior knowledge":q.stage==="diagnostic"?"2 · Check a misconception":q.stage==="challenge"?(tissue?"4 · Apply the idea":"4 · Transfer and challenge"):"3 · Use the idea")+'</p>';}
  h+='<div class="k-question-paper" data-word-help-scope><div class="k-question-tags"><span class="k-type">'+icon(iconFor(q))+esc(labelType(q))+'</span><span class="k-level '+esc(q.level)+'">'+esc(q.level==="warmup"?"Warm-up":q.level==="core"?"Core knowledge":q.level==="apply"||tissue?"Application":"Challenge")+'</span>'+(q.marks?'<span class="k-level stretch">'+q.marks+'-mark response</span>':'')+'</div>'+questionPrompt(q);
@@ -1078,7 +1086,7 @@ function showCompletion(old,animate=false){
  }
  if(old.point){var p=ladders.get(old.point);show('<div class="k-wrap k-done">'+heading+'<p>'+esc(p.statement)+'</p>'+summary+'<div class="actions"><a class="button primary" href="#challenge/'+old.unit+'/build">Choose another idea</a><button class="button secondary" type="button" data-repeat-point="'+p.id+'"'+(old.returnTo?' data-return-to="'+esc(old.returnTo)+'"':'')+((old.route||'').startsWith('revise/f170/')?' data-revise-route="'+esc(old.route)+'"':'')+'>Repeat this idea</button><a class="button secondary" href="#'+esc(old.returnTo||('catchup/'+old.unit+'/'+p.section))+'">Revisit the explanation</a></div></div>');return;}
  const learning=scopedLearning(old.route?.split("/")[2]);
- const overview=learning?learningLocation(old.unit,learning[2],learning[1]):"challenge/"+old.unit;
+ const overview=learning?learningLocation(old.unit,"learn",learning[1]):"challenge/"+old.unit;
  var h='<div class="k-wrap k-done"><p class="crumb"><a href="#'+overview+'">← '+(learning?"Topic overview":"Unit overview")+'</a></p>'+heading+summary+'<div class="actions">'+
  (old.needsReview&&!learning?'<a class="button primary" href="#challenge/'+old.unit+'/weak">Practise questions to revisit</a>':'')+
  '<a class="button '+(old.needsReview&&!learning?'secondary':'primary')+'" href="#'+overview+'">Choose another set</a>'+skillReturnLink(old.returnTo)+'</div></div>';show(h);

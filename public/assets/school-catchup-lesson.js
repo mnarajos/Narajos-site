@@ -64,9 +64,9 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   const mode = ["revise", "challenge"].includes(params.get("route")) ? params.get("route") : "learn";
   const revisions = (matchingRevision && matchingRevision[0] !== "traps" ? [matchingRevision] : pair?.revisions || [])
     .filter(([key]) => key !== "traps");
-  const revisionHref = ([key, , topic = pair.topic]) => "/gcse/#lesson-" + topic + "-" + key;
+  const revisionHref = ([key, , topic = pair.topic]) => window.GcseTierJourney.courseHref("#lesson-" + topic + "-" + key);
   const practical = params.get("practical");
-  const practicalRevision = /^(?:[1-9]|1[0-9]|2[01])$/.test(practical || "") ? "/gcse/#practical-" + practical + "?route=revise" : null;
+  const practicalRevision = /^(?:[1-9]|1[0-9]|2[01])$/.test(practical || "") ? window.GcseTierJourney.courseHref("#practical-" + practical + "?route=revise") : null;
   const practicalChallenge = {"amylase-endpoint": 4, chromatography: 12, "current-potential-difference": 16}[id];
   const revise = revisions.length === 1 ? revisionHref(revisions[0]) : !revisions.length && practicalRevision ? practicalRevision : routeHref("revise");
   const routes = document.createElement("nav");
@@ -75,7 +75,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   for (const [label, href, available] of [
     ["Learn", routeHref("learn"), true],
     ["Revise", revise, revisions.length > 0 || !!practicalRevision],
-    ["Challenge", practicalChallenge ? "/gcse/#practical-" + practicalChallenge + "?route=challenge" : routeHref("challenge"), !!practicalChallenge]
+    ["Challenge", practicalChallenge ? window.GcseTierJourney.courseHref("#practical-" + practicalChallenge + "?route=challenge") : routeHref("challenge"), !!practicalChallenge]
   ]) {
     const link = routeLink(label, href);
     if (label === "Revise" && revisions.length === 1) link.setAttribute("aria-label", "Revise: " + revisions[0][1]);
@@ -103,7 +103,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   } else if (mode === "revise" && practicalRevision) {
     panel.append(textElement("h2", "Revise the practical"), routeLink("Open Revise", practicalRevision), back);
   } else if (mode === "challenge" && practicalChallenge) {
-    panel.append(textElement("h2", "Practical reasoning"), routeLink("Open Challenge", "/gcse/#practical-" + practicalChallenge + "?route=challenge"), back);
+    panel.append(textElement("h2", "Practical reasoning"), routeLink("Open Challenge", window.GcseTierJourney.courseHref("#practical-" + practicalChallenge + "?route=challenge")), back);
   } else {
     back.className = "learning-primary";
     panel.append(
@@ -129,7 +129,7 @@ function loadLesson() {
   if (senior && id !== "salt-electrolysis") canonical.searchParams.set("year", lesson.year);
   canonicalLink.href = canonical.href;
   const breadcrumb = document.querySelector(".school-breadcrumb");
-  breadcrumb.href = id === "salt-electrolysis" ? "/gcse/#topic-c4" : "/science-catch-up/?year=" + back;
+  breadcrumb.href = id === "salt-electrolysis" ? window.GcseTierJourney.courseHref("#topic-c4") : "/science-catch-up/?year=" + back;
   breadcrumb.textContent = id === "salt-electrolysis" ? "← GCSE Chemistry · C4" : "← Year " + back + " topics";
   document.querySelector("[data-lesson-breadcrumb]").textContent = lesson.title;
   const pair = Object.hasOwn(gcsePairs, id) ? gcsePairs[id] : null;
@@ -142,10 +142,10 @@ function loadLesson() {
   if (gcseContext) {
     const trail = document.querySelector(".resource-breadcrumb");
     const course = document.createElement(questionReturn ? "span" : "a");
-    if (!questionReturn) course.href = "/gcse/";
+    if (!questionReturn) course.href = window.GcseTierJourney.courseHref();
     course.textContent = "GCSE Science";
     const topic = document.createElement(questionReturn ? "span" : "a");
-    if (!questionReturn) topic.href = "/gcse/#topic-" + contextTopic;
+    if (!questionReturn) topic.href = window.GcseTierJourney.courseHref("#topic-" + contextTopic);
     topic.textContent = contextTopic === "b4" ? "Bioenergetics" : (gcseTopicTitles[contextTopic] || lesson.code);
     const separator = () => {
       const span = document.createElement("span");
@@ -160,7 +160,7 @@ function loadLesson() {
     const practicalNumber = params.get("practical");
     if (!questionReturn && /^(?:[1-9]|1[0-9]|2[01])$/.test(practicalNumber || "")) {
       const practical = document.createElement("a");
-      practical.href = "/gcse/#practical-" + practicalNumber;
+      practical.href = window.GcseTierJourney.courseHref("#practical-" + practicalNumber);
       practical.textContent = "Back to the practical";
       trail.after(practical);
     }
@@ -240,6 +240,7 @@ function loadLesson() {
     // moving between related catch-up lessons inside it.
     if (gcseContext && earlierUrl.pathname === "/science-catch-up/lesson/") {
       earlierUrl.searchParams.set("from", "gcse");
+      if (params.has("tier")) earlierUrl.searchParams.set("tier", params.get("tier"));
       if (questionReturn) earlierUrl.searchParams.set("returnToQuestion", "1");
     }
     link.href = earlierUrl.pathname + earlierUrl.search + earlierUrl.hash;
@@ -293,7 +294,7 @@ function loadLesson() {
   }
   let completion = pair ? (questionReturn
     ? [{label: "Return to question", action: () => window.parent.postMessage({type: "gcse-return-to-question"}, location.origin)}]
-    : completionRevisions.map(([key, name, topic = pair.topic]) => ({label: "Revise: " + name, href: "/gcse/#lesson-" + topic + "-" + key}))) : null;
+    : completionRevisions.map(([key, name, topic = pair.topic]) => ({label: "Revise: " + name, href: window.GcseTierJourney.courseHref("#lesson-" + topic + "-" + key)}))) : null;
   if (id === "respiration-exercise" && params.get("route") === "learn") {
     const revise = new URL(location.href);
     revise.searchParams.set("route", "revise");
