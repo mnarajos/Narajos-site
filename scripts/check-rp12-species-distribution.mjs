@@ -10,6 +10,7 @@ const browser = await chromium.launch({headless:true, executablePath});
 try {
   const page = await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
   const errors=[]; page.on('pageerror', e=>errors.push(e.message));
+  await page.addInitScript(()=>{const seed=sessionStorage.getItem('rp12-review-seed');if(seed){localStorage.setItem('nj-rp12-v1',seed);sessionStorage.removeItem('rp12-review-seed');}});
   await page.goto(base+'/alevel/#practical-12');
   const link=page.getByRole('link',{name:'Open simulation'}); await link.waitFor();
   assert.equal(await link.getAttribute('href'),'/alevel/species-distribution/');
@@ -34,6 +35,37 @@ try {
   assert.match(await page.locator('#tasks').innerText(), /Exam-style questions/);
   await page.reload();
   assert.match(await page.locator('#tasks').innerText(), /Exam-style questions/);
+  // Open authored Apply tasks at their real UI states and check the corrected feedback.
+  async function openApplyTask(previous) {
+    await page.evaluate(ids=>{
+      const d=JSON.parse(localStorage.getItem('nj-rp12-v1'));
+      d.st.area='apply';d.st.sec=window.__rp12.SECTIONS.findIndex(s=>s.area==='apply');
+      d.st.adv=Object.fromEntries(ids.map(id=>[id,true]));
+      d.st.res={};d.st.pick={};d.st.wr={};d.st.vr={};d.st.txt={};d.st.self={};
+      sessionStorage.setItem('rp12-review-seed',JSON.stringify(d));
+    },previous);
+    await page.reload();
+  }
+  await openApplyTask(['a1','a2','a3']);
+  assert.match(await page.locator('#tasks').innerText(),/pooled equal-variance t-test/i);
+  await page.locator('#in-a4').fill('28');
+  await page.locator('#tasks [data-act="num"]').click();
+  assert.match(await page.locator('#tasks').innerText(),/Welch’s test estimates degrees of freedom/);
+  await openApplyTask(['a1','a2','a3','a4']);
+  await page.getByText(/The open area has a higher mean/).click();
+  await page.locator('#tasks [data-act="check"]').click();
+  assert.match(await page.locator('#tasks').innerText(),/describe spread, not statistical significance/);
+  await openApplyTask(['a1','a2','a3','a4','a5','a6','a7']);
+  await page.locator('#wr-a8').fill('The sampling was biased and both areas need more random quadrats.');
+  await page.locator('#tasks [data-act="write"]').click();
+  assert.match(await page.locator('#tasks').innerText(),/independent replication across multiple areas/);
+  assert.match(await page.locator('#tasks').innerText(),/improve estimates for these two areas/);
+  await openApplyTask(['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10']);
+  assert.match(await page.locator('#p-task').innerText(),/Welch’s test estimates its degrees of freedom/);
+  await page.locator('#in-a11').fill('10.8');
+  await page.locator('#tasks [data-act="num"]').click();
+  assert.match(await page.locator('#tasks').innerText(),/df = 10 \+ 10 − 2 = 18/);
+  assert.match(await page.locator('#tasks').innerText(),/14.96/);
   await page.setViewportSize({width:320,height:800});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.addScriptTag({content:axe.source});
