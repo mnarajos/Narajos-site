@@ -214,7 +214,7 @@ async function checkBenchPlayback(width,method){
   }
   const magnify=p.locator('#csvg + .diagram-zoom');
   assert.match(await magnify.getAttribute('aria-label'),/^Magnify diagram/);
-  const size=await magnify.boundingBox();assert(size.width>=44&&size.height>=44);
+  const size=await magnify.boundingBox();assert(size.width>=44&&size.height>=44,`Magnifier target at ${width}px was ${size.width} × ${size.height}`);
   if(width<400)await magnify.tap();else await magnify.press('Enter');
   await p.locator('#zoom-dialog[open]').waitFor();await p.keyboard.press('Escape');
   assert(await magnify.evaluate(b=>b===document.activeElement));
