@@ -342,6 +342,11 @@
       box.innerHTML = window.ALevelGuidedFigures?.render(family.id, index) || "";
       return box.firstElementChild ? box : null;
     }
+    if (family.id === "a2fractionation" && index === 0 && window.ALevelCatchupFigures) {
+      const box = node("div", null, "al-guided-visual");
+      box.innerHTML = window.ALevelCatchupFigures.render("a2", "fract", 0) + window.ALevelCatchupFigures.render("a2", "fract", 1);
+      return box.firstElementChild ? box : null;
+    }
     if (family.id === "a7epistasis") {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = '<figure class="kc-visual"><div class="kc-visual-heading"><strong>How E masks B</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 190" role="img" aria-label="In this model, E underscore permits pigment and B underscore gives black, while bb gives brown. Genotype ee prevents pigment, whatever the B genotype." xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c"><text x="20" y="35">E_ → pigment made</text><text x="40" y="75">B_ → black</text><text x="40" y="110">bb → brown</text><path d="M20 125h260" stroke="#a6b8b2"/><text x="20" y="160">ee → no pigment, regardless of B</text></svg></div><figcaption>First check E. When pigment is absent, the B genotype cannot affect its colour.</figcaption></figure>';
@@ -445,6 +450,7 @@
   }
 
   function journey(host, family, options = {}) {
+    if (family.id === "a2fractionation") host.classList.add("al-fractionation");
     if (family.id === "interpret") {
       interpretationJourney(host, options.back, options.catalogueHref);
       return;
@@ -513,7 +519,7 @@
           panel.append(visual("countercurrent", 2));
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
-        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
+        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
           const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : 0);
           if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
@@ -2170,6 +2176,7 @@
     });
   }
   const contextualLabels = {
+    "a2-fract": "Reteach",
     "a2-mitosis": "Review mitosis",
     "a4-translation": "Review translation",
     "a5-chromat": "Review chromatography",
@@ -2220,6 +2227,7 @@
     return line;
   }
   const catchupMap = {
+    "a2-fract": "a2fractionation",
     "a2-osmosis": "osmosis",
     "a3-fish": "countercurrent",
     "a5-calvin": "calvin",
@@ -2310,7 +2318,7 @@
     catchup(host, topic, concept, options) {
       const source = topic + "-" + concept;
       const family = families[catchupMap[source]];
-      if (family) journey(host, family, { ...options, topic7Learn: topic === "a7", context: contextualLink(family, "catchup-" + source) });
+      if (family) journey(host, family, { ...options, topic7Learn: topic === "a7" || source === "a2-fract", context: contextualLink(family, "catchup-" + source) });
     },
     searchActivities,
     validFamily(route) {
