@@ -21,6 +21,7 @@ try {
   assert.match(opener.url(),/#practical-7$/);
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await page.locator("#legacy-work summary").first().click();
   await page.locator('[data-act="adv"]').focus();
   await page.keyboard.press("Enter");
   assert.equal(await page.evaluate(() => document.activeElement.id), "tasks");
