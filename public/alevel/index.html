@@ -6858,6 +6858,7 @@ function showCatchup(t,c,step,focus,returnRoute){
  if(t==='a7'&&crossStep[c.id])practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/?return='+encodeURIComponent(c.id)+'#'+crossStep[c.id]+'" target="_blank" rel="opener">Independent Practice: genetic crosses — '+esc(crossTitle[c.id])+' (opens in a new tab)</a></p>';
  if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
  if(t==="p3s"&&c.id==="dilutions"&&suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a6-glucal")practicalAction='<p>'+practicalLink(11,'glucose calibration')+'</p>';
+ if(t==="a6"&&c.id==="actionpot")practicalAction+='<lesson-media resource="neuron-action-potential"></lesson-media>';
  if(t==="a6"&&c.id==="heartrate")practicalAction+='<p><a href="/teaching/simulations/cardiac-cycle/" target="_blank" rel="noopener noreferrer">Cardiac model (opens in a new tab)</a> · Select Electrical conduction.</p>';
  if(t==="a6"&&c.id==="kidney")practicalAction+='<p><a href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a></p>';
  if(!returnRoute)h+=practicalAction;

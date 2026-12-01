@@ -25,6 +25,13 @@
       link: "yourgenome on YouTube · 1:48–2:20",
       video: { id: "gG7uCskUOrA", start: 108, end: 140, placement: "course" }
     },
+    "neuron-action-potential": {
+      title: "Optional simulation: Explore an action potential",
+      prompt: "Select Potential Chart and Slow Motion, then select Stimulate Neuron. Which ions move during the rise and fall of the trace?",
+      limit: "Sodium entry corresponds to the rising phase; potassium leaving contributes to the falling phase. The diagrams on this page show these ideas too. This simplified model does not show myelinated conduction or synapses. Some controls require a pointer; a larger screen or landscape view may help.",
+      link: "Open PhET Neuron",
+      href: "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html"
+    },
     "atom-symbol": {
       title: "Build two isotopes of hydrogen",
       prompt: "Choose Symbol. Add one proton and one electron to make hydrogen. Predict which number in its symbol will change when you add a neutron. Add it and check the mass number, atomic number and charge.",

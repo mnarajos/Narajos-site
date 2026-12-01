@@ -203,12 +203,12 @@ const simulated=read("teaching/simulations/index.html");
 const simulationCards=htmlTags(simulated,"a").filter(tag=>tag.class?.split(/\s+/).includes("sim-card"));
 const simulationDestinations=[
  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
- "/teaching/simulations/cardiac-cycle/", "/alevel/beetroot/", "/alevel/chromatography/",
+ "/teaching/simulations/cardiac-cycle/", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
  "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/",
  "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
 ];
-requireTrue(simulationCards.length===simulationDestinations.length,"Simulation catalogue should have twelve fully clickable cards");
+requireTrue(simulationCards.length===simulationDestinations.length,"Simulation catalogue should have thirteen fully clickable cards");
 for(const href of simulationDestinations)requireTrue(simulationCards.filter(card=>card.href===href).length===1,"Missing or duplicate simulation card: "+href);
 requireTrue(/<a\b[^>]*href="\/alevel\/beetroot\/"[^>]*>(?:(?!<\/a>)[\s\S])*?<h3>Membrane permeability in beetroot<\/h3>(?:(?!<\/a>)[\s\S])*?<\/a>/.test(simulated),"Beetroot simulation card title or destination is incorrect");
 requireTrue(existsSync(path.join(root,"assets/site-nav.js")),"Site nav script missing");
