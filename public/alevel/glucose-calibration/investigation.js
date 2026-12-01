@@ -9,7 +9,7 @@ function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG,
     return runs.find(run => run.id === state.runId && run.investigation);
   }
   function sample(run) {
-    return run.unk.find(item => item.n === 'Arya');
+    return run.unk.find(item => item.n === 'Sam');
   }
   function estimate(run) {
     return readOff(run, sample(run).A, 'curve', 'A');
@@ -29,8 +29,8 @@ function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG,
     el('method').value = state.method;
     el('prediction').value = state.prediction || '';
     el('conditions').textContent = qualitative(state.method)
-      ? 'Shake the red-brown suspension and read promptly at 600 nm. Zero with the heated zero-glucose standard.'
-      : 'Let the white precipitate settle. Read the clear blue liquid at 680 nm. This simulation uses a distilled-water blank.';
+      ? 'Shake to suspend any red-brown precipitate. Read at 600 nm. Use the heated zero-glucose standard as the blank.'
+      : 'Read the clear blue liquid above the white precipitate at 680 nm. Use distilled water as the blank.';
     for (const link of document.querySelectorAll('[data-closeup]')) {
       const url = new URL(link.href);
       url.searchParams.set('method', state.method);
@@ -41,7 +41,7 @@ function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG,
   function drawGraph(run) {
     el('calibration').innerHTML = calSVG(run, {
       line:'curve', Y:'A', unk:[sample(run)], guides:run.investigation.status === 'explained',
-      aria:'Calibration of absorbance against glucose concentration. Arya’s absorbance is marked. The same measurements are in Raw readings.'
+      aria:'Calibration of absorbance against glucose concentration. Sam’s absorbance is marked. The same measurements are in Raw readings.'
     });
     installZoom();
   }
@@ -107,7 +107,7 @@ function mountGlucoseInvestigation({state, runs, save, measure, readOff, calSVG,
       row.append(label, value);
       return row;
     }));
-    const reading = 'Arya’s sample has an absorbance of '+sample(run).A.toFixed(2)+'.';
+    const reading = 'Sam’s sample has an absorbance of '+sample(run).A.toFixed(2)+'.';
     el('sample-reading').textContent = reading;
     el('unknown-prompt').textContent = reading+' Estimate its glucose concentration.';
     el('estimate').value = run.investigation.draft;

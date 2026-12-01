@@ -2,6 +2,9 @@
 #investigation { max-width: 65rem; }
 .full-lab-link { margin: .25rem 0 0; }
 #full-lab { scroll-margin-top: .75rem; }
+#p-lab .readout { align-items: center; column-gap: .45rem; }
+#bench-method { margin: 0; }
+#bench-sample { margin: .3rem .2rem; }
 .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .experiment-sheet { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(1rem,3vw,2.5rem); padding: clamp(1rem,3vw,2.1rem); border: 1px solid var(--line); border-radius: 1rem; background: var(--card); margin: 1rem 0; }
 .experiment-sheet h2 { margin: 0 0 .45rem; }

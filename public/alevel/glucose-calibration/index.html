@@ -256,13 +256,13 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
         <label for="method">Measurement method</label>
         <select id="method"><option value="qual">Qualitative Benedict’s</option><option value="quant">Quantitative Benedict’s</option></select>
         <p id="conditions"></p>
-        <label for="prediction">As glucose concentration rises, what happens to absorbance?</label>
+        <label for="prediction">How will more glucose affect absorbance?</label>
         <select id="prediction"><option value="">Choose a prediction</option><option value="rise">It rises</option><option value="fall">It falls</option><option value="same">It stays about the same</option></select>
-        <button class="btn primary" id="run">Run investigation</button>
+        <button class="btn primary" id="run">Run</button>
       </div>
-      <figure id="setup-visual"><figcaption>Prepare the standards</figcaption>
+      <figure id="setup-visual"><figcaption>Glucose standards (mmol dm⁻³)</figcaption>
         <div class="standard-rack" role="img" aria-label="Six standards: 0, 2, 4, 6, 8 and 10 mmol dm⁻³"></div>
-        <p>Standards in mmol dm⁻³. Heat 2 cm³ of each standard or artificial urine sample with 2 cm³ of reagent at 90 °C for 4 minutes, then cool.</p>
+        <p>Heat 2 cm³ of each standard or sample with 2 cm³ of reagent at 90 °C for 4 minutes. Cool before measuring.</p>
       </figure>
     </section>
     <section id="measurement" class="experiment-sheet" hidden aria-labelledby="measurement-title">
@@ -283,23 +283,21 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
         </form>
         <div id="estimate-support" hidden><p>Start at the sample’s absorbance on the vertical axis. Move across to the fitted curve, then down to the concentration axis.</p><button type="button" class="btn" id="support-help" hidden>Help · reveal explanation</button></div>
         <div id="estimate-feedback" role="status"></div>
-        <div class="actions"><button type="button" class="btn" hidden id="retry">Try again</button><button type="button" class="btn" id="repeat">New investigation</button></div>
+        <div class="actions"><button type="button" class="btn" hidden id="retry">Try again</button><button type="button" class="btn" id="repeat">New run</button></div>
       </div>
     </section>
-    <div id="history-row" hidden><label for="history">Previous investigations</label><select id="history"></select></div>
+    <div id="history-row" hidden><label for="history">Saved runs</label><select id="history"></select></div>
     <details id="activities"><summary>Explore the method</summary>
       <h3>Measurement</h3><div class="activity-links"><a href="?activity=ben">Compare Benedict’s methods</a><a href="?activity=reaction" data-closeup>Reaction close-up</a><a href="?activity=light" data-closeup>Inside the colorimeter</a><a href="?activity=filt">Choose a filter</a><a href="?activity=blank">Choose a blank</a><a href="?activity=trans">Absorbance and transmission</a></div>
       <h3>Investigations</h3><div class="activity-links"><a href="?activity=core">Rehearse the handbook method</a><a href="?activity=dil">Compare dilution series</a><a href="?activity=prep">Investigate method errors</a><a href="?activity=line">Compare graph fits</a><a href="?activity=range">Dilute an out-of-range sample</a><a href="?activity=chal">Design a calibration</a><a href="?activity=apply">Interpret unfamiliar data</a></div>
     </details>
-    <div class="activity-links"><a href="/alevel/#catchup-a6-glucal">Glucose calibration theory</a><a href="/alevel/#practical-11-practice" aria-label="Independent Practice: work with practical evidence">Independent Practice</a><a id="resume-practice" href="?activity=practice" hidden>Resume method practice</a></div>
+    <div class="activity-links"><a href="/alevel/#catchup-a6-glucal">Glucose calibration theory</a><a href="/alevel/#practical-11-practice">Independent Practice</a><a id="resume-practice" href="?activity=practice" hidden>Resume method practice</a></div>
   </section>
   <div id="method-work" hidden>
   <p><a href="./">← Back to investigation</a></p>
-  <p class="lead">Make a dilution series of glucose, use Benedict's and a colorimeter to produce a calibration curve, and find the glucose concentration of "urine" samples. </p>
-
-  <p class="spec">Benedict’s detects reducing sugars, not glucose alone. Here the samples are simulated and contain glucose as the only reducing sugar.</p>
-  <p class="rp-shared-resources"><a href="/alevel/#catchup-a6-glucal">Review glucose calibration theory</a></p>
-  <p class="rp-independent-link"><a href="/alevel/#practical-11-practice">Independent Practice: work with practical evidence</a></p>
+  <p class="spec">Glucose is the only reducing sugar in these simulated urine samples.</p>
+  <p class="rp-shared-resources"><a href="/alevel/#catchup-a6-glucal">Glucose calibration theory</a></p>
+  <p class="rp-independent-link"><a href="/alevel/#practical-11-practice">Independent Practice</a></p>
   <nav class="phases" id="nav" aria-label="Sections"></nav>
 
 
@@ -312,16 +310,17 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 
     <div id="p-lab" class="panel">
       <div class="fig app">
-        <div class="readout"><span class="st" id="cstate">Ready</span></div>
-        <svg id="csvg" viewBox="0 0 420 340" role="img" aria-label="Lab bench: a rack of glucose standard tubes and urine sample tubes above a water bath, bottles of glucose standard, water, Benedict's reagent and a waste beaker, a syringe, a cuvette and a colorimeter showing absorbance."></svg>
+        <div class="readout"><h3 id="bench-method" class="figh"></h3><span class="st" id="cstate">Ready</span></div>
+        <p id="bench-sample" class="spec"></p>
+        <svg id="csvg" aria-describedby="bench-method bench-sample" viewBox="0 0 420 340" role="img" aria-label="Lab bench: a rack of glucose standard tubes and urine sample tubes above a water bath, bottles of glucose standard, water, Benedict's reagent and a waste beaker, a syringe, a cuvette and a colorimeter showing absorbance."></svg>
         <p class="tally" id="cnote"></p>
         <div class="runbar">
-          <button class="btn primary" id="call" type="button">Run investigation</button>
+          <button class="btn primary" id="call" type="button">Run</button>
         </div>
       </div>
       <div class="fig app" id="gfig" tabindex="-1">
         <h3 class="figh">Calibration graph</h3>
-        <p class="spec"><a href="#tasks">Back to the current question</a></p>
+        <p class="spec"><a href="#tasks">Back to question</a></p>
         <svg id="gsvg" viewBox="0 0 360 290" role="img" aria-label="Calibration graph of the standards' readings against glucose concentration, with the urine samples' readings marked on the right."></svg>
         <div class="ctrls" id="gctrls"></div>
         <div class="row"><button class="btn small" id="gguide" type="button" aria-pressed="false">Show construction lines</button></div>
@@ -330,7 +329,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
       <div class="fig" id="csetup">
         <h3 class="figh">Set-up</h3>
         <div class="ctrls" id="cctrls"></div>
-        <details id="cadvw"><summary class="sumh">Advanced settings: filter, blank, standards, mistakes</summary><div class="ctrls" id="cadv"></div></details>
+        <details id="cadvw"><summary class="sumh">Method settings</summary><div class="ctrls" id="cadv"></div></details>
         <p class="spec" id="clock" hidden>Start a new run to change the set-up.</p>
       </div>
     </div>
@@ -396,7 +395,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   <div id="results"></div>
   </div>
   <details class="note" id="assume">
-    <summary class="sumh">These results are simulated: the model's assumptions</summary>
+    <summary class="sumh">Simulated data and assumptions</summary>
     <ul>
       <li><b>Published and simulated data.</b> The values labelled "Published AQA readings" come from the <a href="https://cdn.sanity.io/files/p28bar15/green/2563b719d41442e27a14abbb2ae5360b85ca38c9.pdf">AQA practical handbook</a>. Its text reports 4.7 mmol dm⁻³ for a 0.89 reading, but its own table brackets 0.89 between the 2 and 4 mmol dm⁻³ standards. The worked interpolation uses the table. All lab readings here are simulated; Apply graphs are illustrative data made up for the questions.</li>
       <li>The method follows the AQA practical handbook: standards of 0 to 10 mmol dm⁻³ made from a 10 mmol dm⁻³ standard, 2 cm³ of each sample and 2 cm³ of Benedict's, 4 minutes in a 90 °C water bath, cooled before reading. The simulated samples contain glucose as their only reducing sugar.</li>
@@ -446,7 +445,7 @@ function syncZoom(){
  }
  $("#zoom-content").replaceChildren(copy);
 }
-function installZoom(){for(const svg of document.querySelectorAll('svg[role="img"]')){if(svg.closest("dialog")||svg.nextElementSibling?.classList.contains("diagram-zoom"))continue;const b=document.createElement("button");b.type="button";b.className="btn small diagram-zoom";b.textContent="Enlarge diagram";b.setAttribute("aria-label","Enlarge diagram: "+(svg.getAttribute("aria-label")||"illustration"));b.addEventListener("click",()=>{zoomSource=svg;zoomResults=!!svg.closest("#results");const dialog=$("#zoom-dialog");dialog.showModal();syncZoom();$("#zoom-close").focus();});svg.after(b);}}
+function installZoom(){for(const svg of document.querySelectorAll('svg[role="img"]')){if(svg.closest("dialog")||svg.nextElementSibling?.classList.contains("diagram-zoom"))continue;const b=document.createElement("button");b.type="button";b.className="btn small diagram-zoom";b.textContent="Enlarge";b.setAttribute("aria-label","Enlarge diagram: "+(svg.getAttribute("aria-label")||"illustration"));b.addEventListener("click",()=>{zoomSource=svg;zoomResults=!!svg.closest("#results");const dialog=$("#zoom-dialog");dialog.showModal();syncZoom();$("#zoom-close").focus();});svg.after(b);}}
 $("#zoom-close").addEventListener("click",()=>$("#zoom-dialog").close());
 $("#zoom-dialog").addEventListener("close",()=>{zoomSource=null;zoomResults=false;});
 
@@ -464,10 +463,10 @@ let speed="normal";
  handbook's sample results (600 nm). The blue Cu²⁺ left absorbs 0.30 × (1 − fr) at 600 nm and 0.80 × (1 − fr) at 680 nm. */
 const CAP=11,PXC=15,TAU=1.25;
 const BEN={qual:"Qualitative Benedict's",quant:"Quantitative Benedict's"};
-const URN=[["Katniss",0],["Arya",5],["Carrie",8]];
+const URN=[["Jo",0],["Sam",5],["Liv",8]];
 /* sample sets: [label, glucose in the tube (mmol dm⁻³), dilution factor]. Y and Z are for the planning challenge. */
 const SAMP={thd:URN,x:[...URN,["X",15]],x2:[...URN,["X ÷ 2",7.5,2]],yz:[["Y",1.3],["Z",17]],yz4:[["Y",1.3],["Z ÷ 4",4.25,4]],yz2:[["Y",1.3],["Z ÷ 2",8.5,2]]};
-const SAMPN={thd:"Katniss, Arya and Carrie",x:"Katniss, Arya, Carrie and patient X",x2:"Katniss, Arya, Carrie and patient X diluted 1 in 2",yz:"Patients Y and Z",yz4:"Patient Y, and Z diluted 1 in 4",yz2:"Patient Y, and Z diluted 1 in 2"};
+const SAMPN={thd:"Jo, Sam and Liv",x:"Jo, Sam, Liv and patient X",x2:"Jo, Sam, Liv and patient X diluted 1 in 2",yz:"Patients Y and Z",yz4:"Patient Y, and Z diluted 1 in 4",yz2:"Patient Y, and Z diluted 1 in 2"};
 const CSTD={ben:"qual",filt:"600",blank:"zero",dil:"prop",cst:"0,0.5,1,1.5,2,2.5",pip:"ok",heat:"all",tech:"good",urine:"thd"};
 const QSTD={...CSTD,ben:"quant",filt:"680",blank:"water"};
 const NOM={prop:[0,2,4,6,8,10],serial:[0,.625,1.25,2.5,5,10]};
@@ -576,7 +575,7 @@ function qSample(i,isBlank){const s=cr.s,t=typeof i==="number"?cr.tubes[i]:null;
  act(.4,p=>{if(p<.5)CU.y=lerp(204,150,ease(p*2));else CU.x=lerp(343,440,ease((p-.5)*2));});}
 function cFinish(){cr.status="done";if(cr.id==null)cr.id=++cId;const T=cr.tubes;
  const r=mkRun(cr.s,T,i=>cr.read[i]??0);r.id=cr.id;cRuns.push(r);trimRuns();delete ST.live;showRun=null;save();cUpdate();renderResults();onRun("lab",r);}
-/* chaining the steps when "Run every step" is used */
+/* The Run action advances through preparation, heating and measurement. */
 function chain(){if(!cr.auto||Q.length)return;const st=cr.status;if(st==="filled")sBen();else if(st==="reagent")sHeat();else if(st==="heated")sMeasure();else if(st==="done"){cr.auto=false;cUpdate();}}
 function cStep(dt){const used=Q.length?stepQ(dt):0;
  if(cr&&(cr.cooling||cr.status==="heated"||cr.status==="measuring")){const k=used*(cr.s.ben==="qual"?.06:.5);cr.tubes.forEach(t=>{if(t.fr>0&&!t.wig)t.sl=Math.min(1,t.sl+k);});}
@@ -599,7 +598,7 @@ function tubeSVG(t,i){const x=TX(i)+(t.wig?Math.sin(performance.now()/30)*2.5:0)
   g+=`<path d="M${x-8} ${top} H${x+8} V${yb-r} A8 8 0 0 1 ${x-8} ${yb-r} Z" fill="${rgb(lc)}" opacity=".92"/>`;
   if(ppt>0)g+=`<path d="M${x-8} ${yb-r-Math.max(0,ppt-r)} H${x+8} V${yb-r} A8 8 0 0 1 ${x-8} ${yb-r} Z" fill="${cr.s.ben==="qual"?"#a5432a":"#f4f4f2"}" stroke="${cr.s.ben==="qual"?"none":"#9aa1a9"}" stroke-width=".8"/>`;}
  g+=`<path class="t-glass" d="M${x-9} ${y} V${yb-r} A9 9 0 0 0 ${x+9} ${yb-r} V${y}"/>`;
- const labelY=y-6-(t.k==="urn"&&(i-6)%2===0?11:0);
+ const labelY=y-6;
  g+=`<text class="f-sm t-lab" x="${x}" y="${labelY}" text-anchor="middle"${t.lab.length>4?' style="font-size:10px"':""}>${esc(t.lab)}</text>`;return g;}
 function sySVG(){if(!SY.vis)return"";const x=SY.x,y=SY.y,h=SY.load/4*30;let g=`<rect class="t-barrel" x="${x-4}" y="${y-44}" width="8" height="34" rx="1.5"/>`;
  if(h>0)g+=`<rect x="${x-3}" y="${y-11-h}" width="6" height="${h}" fill="${rgb(SY.col)}"/>`;
@@ -611,12 +610,13 @@ function cDraw(){if(!cr)return;const s=cr.s;let g="";
  g+=`<rect class="t-bath" x="8" y="168" width="302" height="128" rx="6"/><rect class="t-bathw" x="10" y="178" width="298" height="116" rx="4"/>`;
  g+=`<text class="f-sm" x="16" y="290">Water bath, 90 °C${cr.status==="heating"&&cr.t>0?` · ${cr.t.toFixed(1)} min`:""}${s.heat==="none"&&cr.status==="heating"?" (not used)":""}</text>`;
  // headers
- g+=`<text class="f-sm" x="99" y="12" text-anchor="middle">Standards, mmol dm⁻³</text><text class="f-sm" x="${206+(cr.tubes.length-7)*15}" y="2" text-anchor="middle">"Urine" samples</text>`;
+ g+=`<text class="f-sm" x="99" y="12" text-anchor="middle">Standards, mmol dm⁻³</text><text class="f-sm" x="${206+(cr.tubes.length-7)*15}" y="12" text-anchor="middle">Urine samples</text>`;
  // racks
  g+=`<rect class="t-rack" x="10" y="${104+cr.yS}" width="178" height="7" rx="2"/><rect class="t-rack" x="192" y="${104+cr.yU}" width="${cr.tubes.length>9?118:90}" height="7" rx="2"/>`;
  cr.tubes.forEach((t,i)=>g+=tubeSVG(t,i));
  // bottles
- for(const[k,[x,y,l]]of Object.entries(BOT)){g+=`<rect class="t-bottle" x="${x-15}" y="${y}" width="30" height="40" rx="4"/><rect x="${x-13}" y="${y+12}" width="26" height="26" rx="3" fill="${k==="ben"?rgb(C_BLUE):k==="waste"?"#d9e3ea":rgb(C_WATER)}"/><text class="f-sm" style="font-size:10.5px" x="${x}" y="${y+51}" text-anchor="middle">${l}</text>`;}
+ for(const[k,[x,y,l]]of Object.entries(BOT)){g+=`<rect class="t-bottle" x="${x-15}" y="${y}" width="30" height="40" rx="4"/><rect x="${x-13}" y="${y+12}" width="26" height="26" rx="3" fill="${k==="ben"?rgb(C_BLUE):k==="waste"?"#d9e3ea":rgb(C_WATER)}"/><text class="f-sm" style="font-size:10.5px" x="${k==="ben"?x-7:x}" y="${y+51}" text-anchor="middle">${k==="ben"?(s.ben==="qual"?"Qualitative":"Quantitative"):l}</text>`;
+  if(k==="ben")g+=`<text class="f-sm" style="font-size:10.5px" x="${x-7}" y="${y+63}" text-anchor="middle">Benedict’s</text>`;}
  // cuvette (behind the colorimeter body so it slides into the slot)
  if(CU.x<430){const x=CU.x,y=CU.y;g+=`<rect class="t-cuv" x="${x-7}" y="${y}" width="14" height="22" rx="1.5"/>`;if(CU.fill>0&&CU.col)g+=`<rect x="${x-6}" y="${y+22-19*CU.fill}" width="12" height="${19*CU.fill}" fill="${rgb(CU.col)}"/>`;
   if(CU.fp)g+=`<ellipse cx="${x-1}" cy="${y+9}" rx="3.5" ry="2.5" class="t-fp"/><ellipse cx="${x+2}" cy="${y+15}" rx="3" ry="2" class="t-fp"/>`;}
@@ -625,11 +625,15 @@ function cDraw(){if(!cr)return;const s=cr.s;let g="";
  g+=`<text class="f-sm" style="font-size:10px" x="369" y="272" text-anchor="middle">Filter ${s.filt} nm</text><text class="f-sm" style="font-size:10px" x="369" y="288" text-anchor="middle">Colorimeter</text>`;
  g+=sySVG();
  $("#csvg").innerHTML=`<g transform="translate(0 40)">${g}</g>`;}
-function cText(){const st=cr.status,s=cr.s;if(cr.note&&st==="ready"){$("#cnote").textContent=cr.note;return;}$("#cnote").textContent={ready:`The urine samples are in their tubes. Step 1: make the standards: ${dilTxt(s)}.`,
+function cText(){const st=cr.status,s=cr.s;if(cr.note&&st==="ready"){$("#cnote").textContent=cr.note;return;}$("#cnote").textContent={ready:`Standards: ${dilTxt(s)}.`,
  filling:"Making the standards: each tube should end with 2 cm³.",filled:"Step 2: add 2 cm³ of Benedict's to every tube.",adding:"Adding Benedict's.",reagent:"Every tube is the same blue. Step 3: heat them together.",
- heating:s.heat==="none"?"The tubes are left at room temperature.":"Heating at 90 °C. Watch the colours change.",heated:"Step 4: zero the colorimeter with the blank, then measure each sample.",measuring:"Measuring. Each new reading is added to the graph.",done:"Done. The points are on the calibration graph below."}[st]||"";}
+ heating:s.heat==="none"?"The tubes are left at room temperature.":"Heating at 90 °C. Watch the colours change.",heated:"Step 4: zero the colorimeter with the blank, then measure each sample.",measuring:"Measuring. Each new reading is added to the graph.",done:""}[st]||"";}
 function cUpdate(){const st=cr.status,busy=Q.length>0||cr.auto;
- $("#call").disabled=busy;$("#call").textContent=st==="done"?"Repeat investigation":"Run investigation";
+ $("#bench-method").textContent=BEN[cr.s.ben];
+ $("#bench-sample").textContent=cr.s.ben==="qual"
+   ?"Heating with glucose forms a red-brown precipitate. Shake the tube to measure the suspension."
+   :"Read the clear liquid above the white precipitate. More glucose leaves fewer blue copper(II) ions, so the liquid looks paler.";
+ $("#call").disabled=busy;$("#call").textContent=st==="done"?"Run again":"Run";
  $("#cstate").textContent={ready:"Ready",filling:"Diluting",filled:"Standards made",adding:"Adding Benedict's",reagent:"Ready to heat",heating:"Heating",heated:"Cooled",measuring:"Measuring",done:"Finished"}[st];
  $$("#cctrls input, #cadv input, #urine, #cstd, #custom-apply").forEach(i=>i.disabled=!(st==="ready"||st==="done")&&i.name!=="speed");$("#clock").hidden=st==="ready"||st==="done";
  cText();cDraw();gDraw();renderNav();renderTasks();}
@@ -643,7 +647,7 @@ const CADV=[["filt","Colorimeter filter",[["600","600 nm (orange)"],["680","680 
 const CCTRL=[...CESS,...CADV];
 const segHTML=([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`;
 $("#cctrls").innerHTML=segHTML(CESS[0])+`<div class="tsel"><label for="urine">Samples</label><select id="urine" name="urine">${Object.entries(SAMPN).map(([k,t])=>`<option value="${k}">${t}</option>`).join("")}</select></div>`+segHTML(CESS[1])+
- `<p class="mline" id="mline"></p><div class="row"><button type="button" class="btn small" id="cstd">Reset to standard conditions</button></div>`;
+ `<p class="mline" id="mline"></p><div class="row"><button type="button" class="btn small" id="cstd">Reset settings</button></div>`;
 $("#cadv").innerHTML=CADV.map(segHTML).join("")+'<div id="custom-panel" hidden><label class="numlab" for="custom-values">Custom standards (mmol dm⁻³)</label><p class="spec" id="custom-help">Enter six increasing concentrations, beginning with 0 and no higher than 10, in steps of 0.05. Separate values with commas.</p><input type="text" id="custom-values" aria-describedby="custom-help custom-error"><div class="row"><button type="button" class="btn small" id="custom-apply">Use these standards</button></div><p class="msg" role="status" id="custom-error"></p></div><p class="spec" id="technote"></p>';
 function stdFor(b){return{...CSTD,ben:b,...METHOD_STD[b]};}
 function changed(s){const d=stdFor(s.ben),L=[];for(const[k,l,o]of CADV)if(s[k]!==d[k])L.push(l.toLowerCase()+": "+o.find(x=>x[0]===s[k])[1].toLowerCase());return L;}
@@ -862,7 +866,7 @@ const PAIRS={
   b:{s:NQ({filt:"600"}),seed:8,line:"curve",txt:"Orange filter, 600 nm: absorbance falls only from about 0.30 to 0.04."}},
  trans:{same:"One set of qualitative Benedict's readings, plotted two ways.",a:{s:N0({}),seed:2,line:"curve",txt:"Absorbance against concentration."},
   b:{s:N0({}),seed:2,line:"curve",Y:"T",txt:"% transmission against concentration: the same data. More light absorbed means less transmitted."}},
- line:{same:"One set of qualitative Benedict's readings. Arya's sample was made at 5.0 mmol dm⁻³.",a:{s:N0({}),seed:4,line:"curve",guides:true,txt:"Curve of best fit, with construction lines for each sample."},
+ line:{same:"One set of qualitative Benedict's readings. Sam's sample was made at 5.0 mmol dm⁻³.",a:{s:N0({}),seed:4,line:"curve",guides:true,txt:"Curve of best fit, with construction lines for each sample."},
   b:{s:N0({}),seed:4,line:"straight",guides:true,txt:"Straight line through the same points, with construction lines. This line fits poorly; the value is for comparison only."}},
  shake:{same:"Qualitative Benedict's, the same tubes.",a:{s:N0({}),seed:6,line:"curve",txt:"Each tube shaken just before sampling: the precipitate is evenly suspended."},
   b:{s:N0({tech:"bad"}),seed:6,line:"curve",txt:"Not shaken: the precipitate settled, more in the tubes sampled later. Readings are lower and scattered."}}};
@@ -903,9 +907,9 @@ function showTaskPanel(tp){curTaskPanel=tp||null;curPair=tp&&tp.pair||null;if(tp
 let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},bind:{},peek:{},rt:{},tried:{},lost:{}},fresh=null;
 const SKEY="kst-rp11-v3";
 // Preserve stored experiment evidence when the illustrative sample labels change.
-const OLD_SAMPLE_NAMES={Tom:"Katniss",Dick:"Arya",Harry:"Carrie"};
+const OLD_SAMPLE_NAMES={Tom:"Jo",Katniss:"Jo",Dick:"Sam",Arya:"Sam",Harry:"Liv",Carrie:"Liv"};
 function renameSavedRun(r){if(r&&Array.isArray(r.unk))r.unk.forEach(u=>{if(Object.hasOwn(OLD_SAMPLE_NAMES,u.n))u.n=OLD_SAMPLE_NAMES[u.n];});return r;}
-function renameSavedFeedback(v){return typeof v==="string"?v.replace(/\b(?:Tom|Dick|Harry)\b/g,n=>OLD_SAMPLE_NAMES[n]):Array.isArray(v)?v.map(renameSavedFeedback):v;}
+function renameSavedFeedback(v){return typeof v==="string"?v.replace(/\b(?:Tom|Dick|Harry|Katniss|Arya|Carrie)\b/g,n=>OLD_SAMPLE_NAMES[n]):Array.isArray(v)?v.map(renameSavedFeedback):v;}
 try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs.map(renameSavedRun);Object.values(ST.seen).forEach(renameSavedRun);Object.values(ST.refs||{}).forEach(renameSavedRun);for(const k of Object.keys(ST.wr))ST.wr[k]=renameSavedFeedback(ST.wr[k]);cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);if(d.ui){CS={...CSTD,...d.ui.settings};speed=d.ui.speed||"normal";gLine=d.ui.line||"none";gY=d.ui.axis||"A";guides=!!d.ui.guides;showRun=cRuns.find(r=>r.id===d.ui.run)||null;}}}catch(e){}
 function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns,cid:cId,ui:{settings:CS,speed,line:gLine,axis:gY,guides,run:showRun?.id??null}}));}catch(e){$("#save-warning").hidden=false;}}
 function setOK(m,n){return cmatch(cr.s,n);}
@@ -937,14 +941,14 @@ function resumePracticeURL(){history.replaceState(null,"","?activity=practice");
 function goArea(a){resumePracticeURL();ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
 
 function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
- return`<p class="need">${help?`Set-up needed: ${esc(d)}. `:""}${ok?`<span class="ok">Your set-up matches. Select Run investigation.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
+ return`<p class="need">${help?`Set-up needed: ${esc(d)}. `:""}${ok?`<span class="ok">Ready to run.</span>`:'<span class="notyet">Adjust the settings for this task.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Apply settings</button></div>`:""}`;}
 function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.length,hash(seed));
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
 const nw=id=>fresh===id?" new":"";
 const resultBadge=id=>{const r=ST.res[id];return r==="ind"?'<span class="badge b-ind">Right first time</span>':r==="sup"?'<span class="badge b-sup">Right after support</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} points</span>`:r==="seen"?'<span class="badge">Viewed</span>':"";};
 const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
-const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Show a hint (counts as help)</button></div>`):"";
+const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`):"";
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}</h3>`;h+=lostNote(t);
@@ -954,7 +958,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Confirm prediction</button></div><p class="msg" id="m-${t.id}"></p></div>`;
    return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
@@ -967,13 +971,13 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
   if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
   if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
  if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
-  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  if(vi>0)h+=`<p class="fresh">New question</p>`;
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
   const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
-   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">New question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try again</button></div></div>`;}
   return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
@@ -988,22 +992,22 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
-  if(r){h+=`<p class="spec">Using run ${r.id} (${esc(cshort(r.s))}), shown on the graph.</p>`;const nr=!res&&newerRun(t);if(nr)h+=`<div class="row"><button type="button" class="btn small" data-act="rebind" data-id="${t.id}">Use my newer run ${nr.id} instead</button></div>`;}
-  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  if(r){h+=`<p class="spec">Using run ${r.id} (${esc(cshort(r.s))}), shown on the graph.</p>`;const nr=!res&&newerRun(t);if(nr)h+=`<div class="row"><button type="button" class="btn small" data-act="rebind" data-id="${t.id}">Use run ${nr.id}</button></div>`;}
+  if(vi>0)h+=`<p class="fresh">New question</p>`;
   h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
   h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
   if(t.read&&!res)h+=`<p class="spec"><a href="#gfig">View the calibration graph</a>. ${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p>${ST.peek[t.id]&&res==="sup"?'<p class="spec">Counted as right after support: the construction lines showed the value.</p>':""}</div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${(V.help||t.help)&&(V.help||t.help)!==wm?`<p class="help"><b>Catch-up:</b> ${V.help||t.help}</p>`:""}</div>`;
-   if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
+   if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">New question</button></div>`;}
   return h+hintBtn(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
-  h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
-  const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
-  if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="selfdone" data-id="${t.id}">Save my self-check</button>${rv}</div></div>`;}
+  if(editing)return h+`<p class="spec">Write 2–4 sentences, then review them against the criteria.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Review answer</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  h+=`<div class="crit"><p><b>Self-review (not marked automatically).</b> Tick each point you made.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
+  const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Edit answer</button>`;
+  if(res)return h+`<p class="spec">Review complete. You identified ${res.slice(5)} points in your answer.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="selfdone" data-id="${t.id}">Finish review</button>${rv}</div></div>`;}
  return h+"</div>";}
 
 function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res[t.id]==="ind"),sup=T.filter(t=>t.skill&&ST.res[t.id]==="sup"),wr=T.filter(t=>t.type==="write");
@@ -1016,7 +1020,7 @@ function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res
  else if(sec.area==="core")h+=`<div class="row"><button type="button" class="btn primary" data-act="goarea" data-a="apply">Go to Apply</button><button type="button" class="btn" data-act="goarea" data-a="explore">Optional: explore other methods</button></div>`;
  return h+"</div>";}
 function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
-function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Explore methods (optional)</p><h2>Pick any that interest you</h2><p class="opt-note">These cards are optional extras. You do not need to do them all: open any one, in any order. Each sets up its own starting conditions and opens the lab.</p></div><div class="hub">`;
+function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Explore methods (optional)</p><h2>Pick any that interest you</h2><p class="opt-note">Choose any investigation. Its lab settings load automatically.</p></div><div class="hub">`;
  ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Optional</span>';
   h+=`<article class="vcard${s.key?" key":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p><p class="spec">Starts with: ${esc(cshort(s.start||CSTD))}. ${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
  return h+"</div>";}
@@ -1032,7 +1036,7 @@ function renderTasks(scroll){if(!cr)return;const hub=ST.area==="explore"&&ST.sec
  const at=activeTask();if(at&&at.id==="l1"&&!ST.res[at.id])ST.peek[at.id]=1;syncTaskView(at);let h="";
  if(hub)h=hubHTML();else{const sec=SECTIONS[ST.sec],i=at?sec.tasks.indexOf(at):sec.tasks.length,help=sec.help;
   h=`<div class="sechead">${sec.area==="explore"?`<div class="row"><button type="button" class="btn small" data-act="hub">← Optional methods</button></div>`:""}<p class="phase">${AREAS.find(a=>a[0]===sec.area)[1]}${sec.area==="explore"?" (optional)":""}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p>`;
-  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Set up the starting conditions</button></div>`;
+  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Restore task settings</button></div>`;
   h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
   h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
   const doneT=sec.tasks.filter(t=>ST.adv[t.id]);
@@ -1115,7 +1119,7 @@ const SECTIONS=[
 /* ---------------- Core investigation ---------------- */
 {id:"core",area:"core",name:"The AQA method, start to finish",model:"lab",help:true,intro:"Make standards, test them with Benedict's, measure absorbance, plot a calibration curve and read the urine samples.",
  outro:'<p class="note">Next: compare qualitative and quantitative Benedict\'s in Explore methods. Each card there can be opened on its own.</p>',tasks:[
- {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the AQA set-up",html:STRIP+'<p class="spec">AQA handbook method, qualitative Benedict\'s. Wear eye protection: Benedict\'s is an irritant. Run it in the Lab step by step, or with Run every step.</p>'},
+ {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the AQA set-up",html:STRIP+'<p class="spec">AQA handbook method, qualitative Benedict\'s. Wear eye protection: Benedict\'s is an irritant.</p>'},
  {id:"c2",type:"num",title:"Volumes for a standard",skill:"Calculate the volumes needed to make a standard by dilution",unit:"cm³",tol:.011,
   worked:"<p>2 cm³ of 4 mmol dm⁻³: standard = 4 ÷ 10 × 2 = 0.8 cm³, plus 1.2 cm³ water.</p>",
   v:[{q:"Volume of the 10 mmol dm⁻³ standard needed for 2 cm³ of 6 mmol dm⁻³?",ans:()=>1.2,errs:()=>[[.8,"That is the volume of water. The standard is 6 ÷ 10 of the total."],[1.67,"That is 10 ÷ 6. The fraction of standard needed is 6 ÷ 10."],[.6,"That makes only 1 cm³. Multiply 6 ÷ 10 by the total, 2 cm³."]],why:()=>"6 ÷ 10 × 2 = 1.2 cm³ of standard, plus 0.8 cm³ of water."},
@@ -1135,11 +1139,11 @@ const SECTIONS=[
   q:"Under the graph, choose the line for your calibration graph, then press Check.",get:()=>gLine,ok:"curve",
   fb:{none:"Choose a line under the graph first.",straight:"A straight line misses the pattern: your points curve, so the line runs above some points and below others.",dots:"Joining the points copies every small error in the readings. A line of best fit shows the trend."},
   why:"Your points curve, so a smooth curve of best fit shows the trend without following every small error."},
- {id:"c6",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",title:"Read Arya's sample",skill:"Read a concentration from a calibration curve",missing:"You need a run with the AQA set-up.",unit:"mmol dm⁻³",tol:.3,
+ {id:"c6",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",title:"Read Sam's sample",skill:"Read a concentration from a calibration curve",missing:"You need a run with the AQA set-up.",unit:"mmol dm⁻³",tol:.3,
   worked:"<p><b>Published AQA readings:</b> 0.89 lies between 0.76 at 2 and 1.00 at 4 mmol dm⁻³. Straight-line interpolation gives 2 + (0.89 − 0.76) ÷ (1.00 − 0.76) × 2 ≈ 3.1 mmol dm⁻³. A smooth fitted curve may give a slightly different estimate.</p>",
-  q:r=>`Read Arya's glucose concentration from the curve of best fit (the sample’s absorbance: ${f2(uA(r,"Arya"))}). Give 1 decimal place.`,
-  ans:r=>rdC(r,"Arya"),errs:r=>[[rdC(r,"Arya","straight","A",true),"That is from a straight line. Use the curve of best fit."],[rdC(r,"Carrie"),"That is Carrie's sample."],[rdC(r,"Arya","dots"),"That is from joined points. Use the curve."]],
-  help:"Find Arya's absorbance on the y-axis, go across to the curve, then down.",why:r=>`Arya's sample reads ${f1(rdC(r,"Arya"))} mmol dm⁻³ (it was made at 5.0).`},
+  q:r=>`Read Sam's glucose concentration from the curve of best fit (the sample’s absorbance: ${f2(uA(r,"Sam"))}). Give 1 decimal place.`,
+  ans:r=>rdC(r,"Sam"),errs:r=>[[rdC(r,"Sam","straight","A",true),"That is from a straight line. Use the curve of best fit."],[rdC(r,"Liv"),"That is Liv's sample."],[rdC(r,"Sam","dots"),"That is from joined points. Use the curve."]],
+  help:"Find Sam's absorbance on the y-axis, go across to the curve, then down.",why:r=>`Sam's sample reads ${f1(rdC(r,"Sam"))} mmol dm⁻³ (it was made at 5.0).`},
  {id:"c7",type:"mcq",title:"The blank",skill:"Explain what zeroing with the heated 0 mmol dm⁻³ tube does",help:"The heated 0 tube has been through everything the other tubes have, except that it has no glucose.",
   v:[{q:"In the AQA method, the colorimeter is zeroed with the heated 0 mmol dm⁻³ tube. What does that do?",opts:[K("It cancels the absorbance of the Benedict's itself"),O("It gives the lamp time to warm up before the readings","Zeroing sets a reference point; it is not a warm-up."),O("It makes the 10 mmol dm⁻³ standard read 1.00","The blank sets zero, not the top of the scale."),O("It cancels any fingerprints left on the cuvettes","Each cuvette's marks differ, so a blank cannot cancel them.")],
     why:"The heated zero-glucose tube contains the Benedict's, treated like every other tube, so zeroing on it cancels the reagent's own absorbance: readings show the change caused by glucose. Distilled water is a different reference (see the Explore card on blanks)."},
@@ -1163,9 +1167,9 @@ const SECTIONS=[
   v:[{q:"How should the cuvettes be prepared for each method?",opts:[K("Qualitative: shake, read at once. Quantitative: settle, take clear liquid."),O("Qualitative: settle, take clear liquid. Quantitative: shake, read at once.","Swapped: the qualitative method measures the suspended precipitate."),O("Both methods: shake each tube well, then read the cuvette at once.","For quantitative Benedict's, precipitate in the cuvette adds to the reading."),O("Both methods: let it settle, then take only the clear liquid.","For qualitative Benedict's, the precipitate is what is being measured.")],
     why:"Qualitative Benedict's is read as an evenly mixed suspension. Quantitative Benedict's measures the blue left in solution, so the precipitate must be kept out."}]},
  {id:"q4",type:"num",m:"lab",need:QSTD,filt:full,read:true,line:"curve",title:"Read a falling curve",skill:"Read a concentration from a falling calibration curve",missing:"You need a run with quantitative Benedict's.",unit:"mmol dm⁻³",tol:.35,
-  q:r=>`From the curve of best fit, read Arya's concentration (absorbance ${f2(uA(r,"Arya"))}). 1 decimal place.`,
-  ans:r=>rdC(r,"Arya"),errs:r=>[[rdC(r,"Carrie"),"That is Carrie's sample."],[rdC(r,"Arya")!=null?10-rdC(r,"Arya"):null,"The curve falls here: lower absorbance means more glucose."]],
-  help:"Same method: across to the curve, then down. This curve slopes the other way.",why:r=>`Arya reads ${f1(rdC(r,"Arya"))} mmol dm⁻³ with quantitative Benedict's.`},
+  q:r=>`From the curve of best fit, read Sam's concentration (absorbance ${f2(uA(r,"Sam"))}). 1 decimal place.`,
+  ans:r=>rdC(r,"Sam"),errs:r=>[[rdC(r,"Liv"),"That is Liv's sample."],[rdC(r,"Sam")!=null?10-rdC(r,"Sam"):null,"The curve falls here: lower absorbance means more glucose."]],
+  help:"Same method: across to the curve, then down. This curve slopes the other way.",why:r=>`Sam reads ${f1(rdC(r,"Sam"))} mmol dm⁻³ with quantitative Benedict's.`},
  {id:"q5",type:"mcq",title:"Limitations",skill:"Identify a limitation of each Benedict's method",
   v:[{q:"Which limitation applies to the qualitative method but not the quantitative one?",opts:[K("Readings change as the suspended precipitate settles"),O("It needs a water bath kept at 90 °C for every tube","Both methods are heated in the same way."),O("It needs a full set of glucose standards to be made","Both methods need a calibration curve."),O("It only detects reducing sugars, such as glucose here","Both methods depend on reducing sugars.")],
     why:"The qualitative method reads a suspension, which settles over time; the quantitative method reads the clear liquid."},
@@ -1179,7 +1183,7 @@ const SECTIONS=[
    {q:"Fresh question: a 1 in 10 serial dilution starts at 10 mmol dm⁻³. Concentration after 2 steps?",help:"Each 1 in 10 step divides the concentration by 10.",ans:()=>.1,errs:()=>[[1,"That is after 1 step."],[5,"Each step divides by 10."]],why:()=>"10 → 1 → 0.1 mmol dm⁻³."}],
   help:"Each 1 in 2 step halves the concentration."},
  {id:"s2",type:"run",m:"lab",need:N({dil:"serial"}),title:"Run serial standards",text:"Run the method with serial dilutions, then look at where the points sit on the graph.",
-  res:r=>`Your standards: 0, 0.63, 1.25, 2.5, 5 and 10 mmol dm⁻³. Four of the six are below 3, so the low end of the curve is well defined but there are few points near Arya (5) and Carrie (8).`},
+  res:r=>`Your standards: 0, 0.63, 1.25, 2.5, 5 and 10 mmol dm⁻³. Four of the six are below 3, so the low end of the curve is well defined but there are few points near Sam (5) and Liv (8).`},
  {id:"s3",type:"mcq",panel:{pair:"dil"},title:"One mistake, two methods",skill:"Explain how an error spreads in a serial dilution",help:"In a serial dilution, where does each tube's glucose come from?",
   v:[{q:"Both sets had one volume wrong. Why does B have several low points but A only one?",opts:[K("Each serial tube is made from the one before it"),O("Serial dilutions were heated for less time","Both sets were heated the same way."),O("Serial standards use a weaker glucose stock","Both start from the same 10 mmol dm⁻³ stock."),O("Serial dilutions always contain more mistakes overall","Each set had exactly one mistake.")],
     why:"In a serial dilution an error in one tube is carried into every tube made from it. A proportional error affects only its own tube."}]},
@@ -1240,7 +1244,7 @@ const SECTIONS=[
   q:"The urine tubes go into the bath 2 minutes after the standards. Predict the urine concentrations read from the curve.",
   out:[K("Too low"),O("Too high","Less time in the bath means less reaction."),O("Unchanged","The standards had 4 minutes; the urine only 2.")],
   why:[K("The samples react for less time than the standards did"),O("The urine tubes cool the bath and slow the standards","The bath stays at 90 °C."),O("Late tubes collect extra glucose from the bath","Nothing enters the tubes from the bath.")],
-  res:r=>`Arya (made at 5.0 mmol dm⁻³) has absorbance ${f2(uA(r,"Arya"))}; a matched four-minute run gives about ${f2(uA(BASE,"Arya"))}. The mismatch makes the concentration estimate unreliable.`,
+  res:r=>`Sam (made at 5.0 mmol dm⁻³) has absorbance ${f2(uA(r,"Sam"))}; a matched four-minute run gives about ${f2(uA(BASE,"Sam"))}. The mismatch makes the concentration estimate unreliable.`,
   because:"Less Cu²⁺ is reduced in 2 minutes, so the samples' absorbance is lower than standards of the same concentration. Heat everything together for the same time."}]},
 
 {id:"trans",area:"explore",name:"Absorbance or % transmission",card:"Plot the same readings as % transmission, and read a sample from that graph.",start:N({}),graph:{Y:"T",line:"curve"},model:"lab",help:true,intro:"A colorimeter can show absorbance or % transmission. They describe the same light, in opposite directions.",tasks:[
@@ -1249,9 +1253,9 @@ const SECTIONS=[
     why:"Transmission is the light that gets through the sample; absorbance rises as transmission falls."}],
   extra:'<p class="note"><span class="badge">Beyond the spec</span> Absorbance = log₁₀(100 ÷ % transmission).</p>'},
  {id:"t2",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",gy:"T",title:"Read from % transmission",skill:"Read a concentration from a % transmission calibration curve",missing:"You need a run with the AQA set-up.",unit:"mmol dm⁻³",tol:.35,
-  q:r=>`The graph now shows % transmission. Read Arya's concentration from the curve of best fit (the sample’s transmission: ${gT(uA(r,"Arya")).toFixed(0)}%). 1 decimal place.`,
-  ans:r=>rdC(r,"Arya","curve","T"),errs:r=>[[rdC(r,"Carrie","curve","T"),"That is Carrie's sample."]],
-  help:"Find Arya's % transmission on the y-axis, go across to the curve, then down.",why:r=>`About ${f1(rdC(r,"Arya","curve","T"))} mmol dm⁻³, the same as from absorbance, within reading error.`},
+  q:r=>`The graph now shows % transmission. Read Sam's concentration from the curve of best fit (the sample’s transmission: ${gT(uA(r,"Sam")).toFixed(0)}%). 1 decimal place.`,
+  ans:r=>rdC(r,"Sam","curve","T"),errs:r=>[[rdC(r,"Liv","curve","T"),"That is Liv's sample."]],
+  help:"Find Sam's % transmission on the y-axis, go across to the curve, then down.",why:r=>`About ${f1(rdC(r,"Sam","curve","T"))} mmol dm⁻³, the same as from absorbance, within reading error.`},
  {id:"t3",type:"mcq",title:"Which has more glucose?",skill:"Compare samples using % transmission",
   v:[{q:"Qualitative Benedict's: sample P has a lower % transmission than sample Q. Which contains more glucose?",opts:[K("P: it lets less light through"),O("Q: it lets more light through","More glucose means more precipitate, which blocks light."),O("Neither: transmission ignores glucose","Transmission depends on the precipitate glucose made."),O("You can't tell without absorbance","% transmission carries the same information.")],
     why:"More glucose makes more precipitate, so less light is transmitted."},
@@ -1260,10 +1264,10 @@ const SECTIONS=[
 
 {id:"line",area:"explore",name:"Lines of best fit",card:"A curve of best fit, a straight line and joined points, on the same data.",start:N({}),graph:{line:"straight"},model:"lab",help:true,intro:"The line you draw decides the concentrations you read.",tasks:[
  {id:"l1",type:"num",panel:{pair:"line"},title:"Read the curve",skill:"Read the same data from different lines",unit:"mmol dm⁻³",tol:.3,
-  v:[{q:"Read Arya's concentration from the curve of best fit in A. 1 decimal place.",ans:()=>rdC(PL,"Arya"),errs:()=>[[rdC(PL,"Arya","straight","A",true),"That is from the straight line in B."]],why:()=>`About ${f1(rdC(PL,"Arya"))} mmol dm⁻³ from the curve; the straight line gives ${f1(rdC(PL,"Arya","straight","A",true))}.`}],
-  help:"Follow A's construction line for Arya down to the concentration axis. The displayed guide counts as support."},
+  v:[{q:"Read Sam's concentration from the curve of best fit in A. 1 decimal place.",ans:()=>rdC(PL,"Sam"),errs:()=>[[rdC(PL,"Sam","straight","A",true),"That is from the straight line in B."]],why:()=>`About ${f1(rdC(PL,"Sam"))} mmol dm⁻³ from the curve; the straight line gives ${f1(rdC(PL,"Sam","straight","A",true))}.`}],
+  help:"Follow A's construction line for Sam down to the concentration axis. The displayed guide counts as support."},
  {id:"l2",type:"mcq",panel:{pair:"line"},title:"Why they differ",skill:"Explain why a straight line is a poor fit to curved data",
-  v:[{q:"Why does B give a different reading for Arya?",opts:[K("The straight line misses the curved pattern of points"),O("Arya's sample was measured again for graph B","Same data, different line."),O("A straight line is always the more accurate choice","Only when the points lie on a straight line."),O("B's points were plotted on a different scale","Both use the same axes.")],
+  v:[{q:"Why does B give a different reading for Sam?",opts:[K("The straight line misses the curved pattern of points"),O("Sam's sample was measured again for graph B","Same data, different line."),O("A straight line is always the more accurate choice","Only when the points lie on a straight line."),O("B's points were plotted on a different scale","Both use the same axes.")],
     why:"The straight line runs above some points and below others, so readings from it are too high in some places and too low in others."}]},
  {id:"l3",type:"mcq",title:"Joining the points",skill:"Explain why points are not joined dot to dot",
   v:[{q:"Why not join the points with straight lines from point to point?",opts:[K("It follows every small error in each reading"),O("It makes the concentrations too hard to read","Joined points are easy to read; that is not the problem."),O("It always gives values that are too low","It can be too high or too low."),O("It is only allowed for straight-line data","A fitted line can show a trend without copying every point. Local interpolation may be useful when justified.")],
