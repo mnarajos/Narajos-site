@@ -15,57 +15,83 @@ try {
   const link=page.getByRole('link',{name:'Open simulation'}); await link.waitFor();
   assert.equal(await link.getAttribute('href'),'/alevel/species-distribution/');
   assert.equal(await page.getByRole('link',{name:'Open soil moisture and quadrats model'}).getAttribute('href'),'#practical-12-simulation');
+  await page.goto(base+'/alevel/#practical-12-simulation');
+  await page.locator('#rp-activity').waitFor();
   await page.goto(base+'/teaching/simulations/');
   assert.equal(await page.getByRole('link',{name:/Species distribution in sun and shade/}).getAttribute('href'),'/alevel/species-distribution/');
+  assert.equal(await page.getByRole('link',{name:/Fieldwork/}).getAttribute('href'),'/alevel/#practical-12-simulation');
   await page.goto(base+'/alevel/species-distribution/');
   await page.getByRole('heading',{name:/Distribution of a species/}).waitFor();
-  const stats=await page.evaluate(()=>({t:window.__rp12.tTest([1,2,3,4],[1,2,3,8]), flat:window.__rp12.tTest([1,1,1],[2,2,2]), tie:window.__rp12.spearman([1,1,1,1],[1,2,3,4]), rank:window.__rp12.spearman([1,2,3,4,5],[5,4,3,2,1])}));
-  assert(Math.abs(stats.t.t-0.5940885)<0.001);
-  assert(Math.abs(stats.t.df-4.004619)<0.01);
-  assert(Math.abs(stats.t.p-0.584388)<0.0001);
-  assert.equal(stats.flat,null); assert.equal(stats.tie,null); assert.equal(stats.rank.rs,-1);
+  const stats=await page.evaluate(()=>({tie:window.__rp12.spearman([1,1,1,1],[1,2,3,4]), rank:window.__rp12.spearman([1,2,3,4,5],[5,4,3,2,1])}));
+  assert.equal(stats.tie,null); assert.equal(stats.rank.rs,-1);
   await page.locator('input[name="speed"][value="fast"]').locator('..').click();
   await page.locator('#call').click();
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nj-rp12-v1')||'{}').runs?.length===1,null,{timeout:90000});
   const run=await page.evaluate(()=>JSON.parse(localStorage.getItem('nj-rp12-v1')).runs[0]);
   assert.deepEqual(run.zones.map(z=>z.quads.length),[10,10]);
+  assert(await page.locator('#statbox').isHidden(), 'Two-area run has no inferential statistic');
+  const table=page.locator('#results table').filter({has:page.locator('caption', {hasText:'Summary for each area'})});
+  assert.match(await table.innerText(),/Mean plants per quadrat/);
+  assert.match(await table.innerText(),/Standard deviation of plants per quadrat/);
+  for(const zone of run.zones){
+    const counts=zone.quads.map(q=>q.n), mean=counts.reduce((a,b)=>a+b,0)/counts.length;
+    const sd=Math.sqrt(counts.reduce((a,b)=>a+(b-mean)**2,0)/(counts.length-1));
+    const cells=await table.getByRole('row',{name:new RegExp(zone.key==='open'?'Open area':'Shaded area')}).locator('td').allTextContents();
+    assert.equal(cells[1],(Math.round(mean*10)/10).toFixed(1));
+    assert.equal(cells[5],(Math.round(sd*10)/10).toFixed(1));
+  }
+  assert.equal(await page.locator('#results table').count(),3);
   await page.reload();
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('nj-rp12-v1')).runs[0]),run);
-  await page.locator('#nav [data-area="apply"]').click();
-  assert.match(await page.locator('#tasks').innerText(), /Exam-style questions/);
+
+  // An older draft may have answers for questions whose meaning has changed.
+  await page.evaluate(()=>{
+    const d=JSON.parse(localStorage.getItem('nj-rp12-v1'));
+    delete d.revision;
+    d.st.adv.c2=true;d.st.adv.c3=true;d.st.adv.c8=true;d.st.res.c3='ind';d.st.res.c8='ind';
+    d.st.txt.c12='My retained method draft is available.';
+    sessionStorage.setItem('rp12-review-seed',JSON.stringify(d));
+  });
   await page.reload();
-  assert.match(await page.locator('#tasks').innerText(), /Exam-style questions/);
-  // Open authored Apply tasks at their real UI states and check the corrected feedback.
-  async function openApplyTask(previous) {
-    await page.evaluate(ids=>{
+  const migrated=await page.evaluate(()=>JSON.parse(localStorage.getItem('nj-rp12-v1')));
+  assert.equal(migrated.revision,2);assert.equal(migrated.st.adv.c2,true);
+  assert.equal(migrated.st.adv.c3,undefined);assert.equal(migrated.st.adv.c8,undefined);
+  assert.equal(migrated.st.txt.c12,'My retained method draft is available.');
+  assert.deepEqual(migrated.runs[0],run);
+  async function openTask(area, section, previous) {
+    await page.evaluate(({area,section,previous,run})=>{
       const d=JSON.parse(localStorage.getItem('nj-rp12-v1'));
-      d.st.area='apply';d.st.sec=window.__rp12.SECTIONS.findIndex(s=>s.area==='apply');
-      d.st.adv=Object.fromEntries(ids.map(id=>[id,true]));
-      d.st.res={};d.st.pick={};d.st.wr={};d.st.vr={};d.st.txt={};d.st.self={};
+      d.st.area=area;d.st.sec=window.__rp12.SECTIONS.findIndex(s=>s.id===section);
+      d.st.adv=Object.fromEntries(previous.map(id=>[id,true]));
+      d.st.res={c3:'seen'};d.st.seen={c3:run};d.st.pick={};d.st.wr={};d.st.vr={};d.st.txt={};d.st.self={};
       sessionStorage.setItem('rp12-review-seed',JSON.stringify(d));
-    },previous);
+    },{area,section,previous,run});
     await page.reload();
   }
-  await openApplyTask(['a1','a2','a3']);
-  assert.match(await page.locator('#tasks').innerText(),/pooled equal-variance t-test/i);
-  await page.locator('#in-a4').fill('28');
-  await page.locator('#tasks [data-act="num"]').click();
-  assert.match(await page.locator('#tasks').innerText(),/Welch’s test estimates degrees of freedom/);
-  await openApplyTask(['a1','a2','a3','a4']);
-  await page.getByText(/The open area has a higher mean/).click();
-  await page.locator('#tasks [data-act="check"]').click();
-  assert.match(await page.locator('#tasks').innerText(),/describe spread, not statistical significance/);
-  await openApplyTask(['a1','a2','a3','a4','a5','a6','a7']);
-  await page.locator('#wr-a8').fill('The sampling was biased and both areas need more random quadrats.');
+  await openTask('core','core',['c1','c2','c3','c4','c5','c6','c7']);
+  assert.match(await page.locator('#tasks').innerText(),/counts, means and standard deviations suggest/);
+  await page.locator('#wr-c8').fill('The open area has a different mean, and the spread varies across the sampled quadrats.');
   await page.locator('#tasks [data-act="write"]').click();
-  assert.match(await page.locator('#tasks').innerText(),/independent replication across multiple areas/);
-  assert.match(await page.locator('#tasks').innerText(),/improve estimates for these two areas/);
-  await openApplyTask(['a1','a2','a3','a4','a5','a6','a7','a8','a9','a10']);
-  assert.match(await page.locator('#p-task').innerText(),/Welch’s test estimates its degrees of freedom/);
-  await page.locator('#in-a11').fill('10.8');
-  await page.locator('#tasks [data-act="num"]').click();
-  assert.match(await page.locator('#tasks').innerText(),/df = 10 \+ 10 − 2 = 18/);
-  assert.match(await page.locator('#tasks').innerText(),/14.96/);
+  assert.match(await page.locator('#tasks').innerText(),/Limit the conclusion to these two sampled areas/);
+  await openTask('core','core',['c1','c2','c3','c4','c5','c6','c7','c8']);
+  await page.getByText(/They improve estimates for these areas/).click();
+  await page.locator('#tasks [data-act="check"]').click();
+  assert.match(await page.locator('#tasks').innerText(),/independently replicate across multiple suitable areas/);
+  await openTask('apply','apply',['a1','a2']);
+  await page.getByText('Student’s t-test',{exact:true}).click();
+  await page.locator('#tasks [data-act="check"]').click();
+  assert.match(await page.locator('#tasks').innerText(),/independent group means/);
+  await openTask('apply','apply',['a1','a2','a3']);
+  assert.match(await page.locator('#tasks').innerText(),/P = 0.02/);
+  await page.getByText(/Reject the null hypothesis of equal mean growth/).click();
+  await page.locator('#tasks [data-act="check"]').click();
+  assert.match(await page.locator('#tasks').innerText(),/probability of a result at least as extreme/);
+  await openTask('explore','etrans',[]);
+  await page.evaluate(()=>window.__rp12.cApply({design:'transect'}));
+  await page.locator('input[name="speed"][value="fast"]').locator('..').click();
+  await page.locator('#call').click();
+  await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nj-rp12-v1')||'{}').runs?.some(r=>r.s.design==='transect'),null,{timeout:90000});
+  assert.match(await page.locator('#statbox').innerText(),/Spearman/);
   await page.setViewportSize({width:320,height:800});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.addScriptTag({content:axe.source});
@@ -75,5 +101,5 @@ try {
   await blocked.addInitScript(()=>{Storage.prototype.setItem=function(){throw new Error('blocked');};});
   await blocked.goto(base+'/alevel/species-distribution/');
   assert(await blocked.locator('#save-warning').isVisible()); await blocked.close();
-  console.log('RP12 navigation, statistical calculations, simulation run, saved progress, questions, mobile, accessibility and storage warning passed.');
+  console.log('RP12 routes, descriptive results, inference questions, separate test example, transect, persistence, mobile and accessibility passed.');
 } finally {await browser.close(); await new Promise(resolve=>server.close(resolve));}
