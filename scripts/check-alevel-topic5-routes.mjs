@@ -77,14 +77,14 @@ try{
   const link=student.getByRole('link',{name:'Predict how a proton leak affects ATP production'});
   assert.equal(await link.getAttribute('href'),'#lesson-a5-chemios?task=proton-leak');
   await link.press('Enter');
-  const leakPrompt=prompt.filter({hasText:/membranes leaky to protons/});
+  const leakPrompt=prompt.filter({hasText:/inner mitochondrial membrane leaky to protons.*rate of ATP production by oxidative phosphorylation/i});
   await leakPrompt.waitFor();
   await student.reload();
   await leakPrompt.waitFor();
   assert.equal(await progress.getAttribute('aria-valuenow'),'0');
   assert.equal(Number(await progress.getAttribute('aria-valuemax')),fullSetSize+(coreOnly?1:0));
   const prediction=student.getByRole('radio',{name:/^It decreases/});
-  const reason=student.getByRole('radio',{name:/^Protons leak across without passing through ATP synthase/});
+  const reason=student.getByRole('radio',{name:/^Some protons return to the matrix without passing through ATP synthase.*smaller proton gradient slows ATP production by oxidative phosphorylation/i});
   const feedback=student.locator('#fb');
   assert(await reason.isHidden());
   assert(await feedback.isHidden());
@@ -97,7 +97,8 @@ try{
   await feedback.waitFor();
   const result=await feedback.innerText();
   assert.match(result,/correct/i);
-  assert.match(result,/gradient.*flow through ATP synthase.*less ATP/i);
+  assert.match(result,/some protons leak from the intermembrane space back into the matrix without passing through ATP synthase/i);
+  assert.match(result,/reduces the proton gradient.*fewer protons flow through ATP synthase.*less ATP is made by oxidative phosphorylation/i);
 
   await student.getByRole('link',{name:'Learn',exact:true}).press('Enter');
   const returnLink=student.getByRole('link',{name:'Return to your question'});
