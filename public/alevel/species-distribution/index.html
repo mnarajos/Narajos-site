@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distribution of a species (RP12) – Narajos.com</title>
+<meta name="description" content="Explore species distribution with simulated quadrats, light readings and fieldwork questions.">
+<link rel="canonical" href="https://narajos.com/alevel/species-distribution/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="Species distribution in sun and shade – Narajos Keystone">
+<meta property="og:description" content="Explore species distribution using simulated fieldwork and quadrats.">
+<meta property="og:url" content="https://narajos.com/alevel/species-distribution/">
+<meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Species distribution in sun and shade – Narajos Keystone"><meta name="twitter:description" content="Explore species distribution using simulated fieldwork and quadrats."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<style>
+/* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
+:root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
+--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:#2e7a33;
+--o2:#2f6fb5;--co2:#b8691c;--cc:#4a5565;--water:#d6eaf8;--susp:#f7f1d6;--oil:#f0cf5e;--yeast:#c9a86a;--yeast-b:#a49d90;--yeast-s:#7d6536;--pellet:#f4f1ea;--dye:#c2513b;--bung:#5a6372;--glass:#fbfdff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}}
+:root[data-theme=dark]{color-scheme:dark;--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-arch{fill:var(--ink);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+main{padding-top:1.25rem;padding-bottom:2rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.25rem 0 .5rem;font-weight:800;letter-spacing:-.01em;border-bottom:4px solid var(--tc);padding-bottom:.35rem;display:inline-block}
+h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{color:var(--muted)}
+.spec{color:var(--muted);font-size:.86rem;margin:.15rem 0 .3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(28,28,30,.18);transition:transform .08s,box-shadow .08s}
+.btn.primary{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(28,28,30,.18)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:40px;padding:.3rem .9rem;font-weight:700;font-size:.92rem;color:var(--acc)}
+.seg input:checked+span{background:var(--acc);color:var(--acc-ink)}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:-5px}
+.seg input:disabled+span{opacity:.55;cursor:default}
+.note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
+.gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
+.badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--tc)}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt .otext{flex:1}
+.mark{font-weight:700;font-size:.9rem;white-space:nowrap}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.right .mark{color:var(--good)}.wrong .mark{color:var(--bad)}
+.opt.out{opacity:.6;cursor:default}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;padding:0}
+.fb{border-radius:14px;padding:.2rem 1rem .7rem;margin:.6rem 0;border:2px solid}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.good.new{animation:pop .4s ease-out}.fb.bad.new{animation:nudge .3s ease-in-out}
+.fb.idk{background:var(--acc-soft);border-color:var(--acc)}
+.fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+.numlab{font-weight:700;display:block;margin:.3rem 0}
+.numrow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.numrow input{max-width:12rem}
+.unit{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.chip{font:inherit;min-height:44px;padding:.45rem .85rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line);font-weight:600}
+.chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.chip .tick{color:var(--good);font-weight:800}.chip.sel .tick{color:inherit}
+.fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
+.fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
+.fig td.n{text-align:right;font-variant-numeric:tabular-nums}
+.f-ink{stroke:var(--ink);fill:none;stroke-width:2}
+.f-thin{stroke:var(--ink);fill:none;stroke-width:1.3}
+.f-txt{fill:var(--ink);font:600 15px system-ui,sans-serif}
+.f-sm{fill:var(--muted);font:500 12px system-ui,sans-serif}
+.f-grid{stroke:var(--line);stroke-width:1}
+.f-axis{stroke:var(--ink);stroke-width:1.6}
+.f-line{fill:none;stroke:var(--acc);stroke-width:2.5}
+.f-line2{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 4}
+.f-zero{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.f-dot{fill:var(--acc)}.f-dot2{fill:var(--ink)}
+/* Page-specific: task cards, apparatus, controls */
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow)}
+.task.done{border-left-color:var(--good)}
+.task p{margin:.3rem 0}
+.task .need{font-size:.93rem;margin:.5rem 0}
+.task .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.msg{color:var(--bad);font-weight:700;margin:.4rem 0 0}.msg:empty{display:none}
+.ok{color:var(--good);font-weight:700}.notyet{color:var(--muted);font-weight:600}
+.readout{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;padding:.1rem .2rem .4rem}
+.readout b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.readout .st{margin-left:auto;font-size:.9rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:var(--acc-soft)}
+.app svg{display:block;width:100%;height:auto;max-width:34rem;margin:0 auto}
+.runbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 .2rem}
+.runbar .btn{flex:1 1 7rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;margin:.3rem .2rem}
+.legend svg{width:2.2rem;height:1rem;vertical-align:-.2em}
+.tally{font-size:.9rem;color:var(--muted);margin:.2rem .2rem 0}
+.ctrls{display:grid;gap:.7rem;margin:.3rem 0}
+.ctrls .cl{font-weight:700;font-size:.93rem;margin:0 0 .25rem}
+.ctrls fieldset{border:0;margin:0;padding:0;min-width:0}
+.ctrls .seg{border-radius:14px}
+.gsvg svg{display:block;width:100%;height:auto;max-width:28rem;margin:0 auto}
+.gsvg .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+.a-water{fill:var(--water)}.a-susp{fill:var(--susp)}.a-oil{fill:var(--oil);opacity:.9}
+.a-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1}.boiled .a-cell{fill:var(--yeast-b)}
+.a-pel{fill:var(--pellet);stroke:var(--ink);stroke-width:1}
+.a-gauze{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.a-glass{fill:var(--glass);stroke:var(--ink);stroke-width:2}
+.a-bung{fill:var(--bung)}
+.a-cap{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.a-bore{fill:none;stroke:var(--glass);stroke-width:4;stroke-linecap:round}
+.a-dye{stroke:var(--dye);stroke-width:4.5;stroke-linecap:butt}
+.m-o2{fill:var(--o2)}.m-co2{fill:var(--co2)}.m-c{fill:var(--cc)}
+.a-note{fill:var(--ink);font:700 12px system-ui,sans-serif}
+
+/* Wide screens: tasks beside the apparatus, results side by side */
+@media (min-width:68rem){.wrap{max-width:78rem}
+ .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:start}
+ .col-app{position:sticky;top:.75rem;max-height:calc(100vh - 1.5rem);overflow-y:auto;padding:0 .3rem .3rem}
+ .col-app>h2:first-child,.col-tasks>.chips:first-child{margin-top:0}
+ .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+ .lead{max-width:60rem}
+ .col-app .app svg{max-width:27rem}}
+/* RP9 v2: sections, panels, paired examples, worked examples, written answers */
+.phases{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.phases .ph{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-right:.25rem}
+.ptabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .5rem}
+.sechead{margin-bottom:.4rem}.sechead h2{margin:.1rem 0 .2rem}.sechead .phase{margin:0;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.prog{margin:.2rem 0;font-size:.88rem;color:var(--muted)}.pbar{height:6px;border-radius:9px;background:var(--grey-soft);overflow:hidden}.pbar span{display:block;height:100%;background:var(--tc)}
+.task h3{margin:.1rem 0 .5rem;font-size:1.08rem}
+.steps{margin:.3rem 0 .6rem;padding-left:1.3rem}.steps li{margin:.35rem 0}
+.worked{background:var(--acc-soft);border-radius:10px;padding:.55rem .85rem;margin:.6rem 0}.worked p{margin:.25rem 0}.wlab{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.fresh{font-weight:800;color:var(--acc);margin:.2rem 0}
+.help{margin:.4rem 0 0}.hint{background:var(--warn-soft);border-radius:10px;padding:.5rem .8rem}
+fieldset.q legend.sub{font-size:1rem;margin-top:.6rem}
+.donelist{margin:.8rem 0;font-size:.93rem}.donelist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.donelist li{margin:.25rem 0}
+.badge.b-ind{background:var(--good-soft);border-color:var(--good)}.badge.b-sup{background:var(--amb-soft);border-color:var(--amb)}.badge.b-self{background:var(--acc-soft);border-color:var(--acc)}
+.btn.small{min-height:40px;padding:.35rem .8rem;font-size:.92rem}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;resize:vertical}
+textarea:disabled{opacity:.85}
+.crit{margin:.7rem 0}.copt{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .7rem;margin:.35rem 0;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.copt input{width:1.25rem;height:1.25rem;flex:none;margin-top:.15rem;accent-color:var(--acc)}.copt em{display:block;font-style:normal;font-size:.85rem;font-weight:700}
+.pair{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:34rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.6rem;display:flex;flex-direction:column;gap:.4rem}
+.pcard h4{margin:0;font-size:1rem;color:var(--tc)}.pcard svg{width:100%;height:auto;display:block}.pres{margin:0;font-size:.93rem}
+.info{background:var(--warn-soft);border-radius:10px;padding:.6rem .85rem;font-size:.95rem}
+#p-task svg{width:100%;height:auto;display:block;max-width:34rem;margin:0 auto}
+.figh{margin:.2rem .2rem .4rem;font-size:1rem}.sumh{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#assume ul{margin:.4rem 0 .2rem;padding-left:1.2rem}#assume li{margin:.3rem 0}
+.f-open{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.a-tube{fill:none;stroke:var(--ink);stroke-width:2}.a-therm{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.a-thermb{fill:var(--dye);stroke:var(--ink);stroke-width:1.2}
+.a-bubble{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.65}
+.m-sol{fill:var(--susp);opacity:.55}.m-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1.2}
+.k-mbb{fill:#2858be;stroke:var(--ink);stroke-width:.8}.k-mbr{fill:var(--card);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.k-o2{fill:var(--o2)}.k-co2{fill:var(--co2)}.k-c{fill:var(--cc)}.k-fl{fill:none;stroke:var(--amb);stroke-width:1.5}
+.a-koh{fill:#cfe3ef;stroke:var(--ink);stroke-width:.8}.a-chemx{fill:#e7d9f2;stroke:var(--ink);stroke-width:.8}
+.a-seed{fill:#c9a86a;stroke:var(--ink);stroke-width:.8}.a-bead{fill:var(--card);stroke:var(--ink);stroke-width:1}.a-louse{fill:#7a7f87;stroke:var(--ink);stroke-width:.8}
+.a-plunger{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1}.a-dyeline{fill:none;stroke:var(--dye);stroke-width:4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-koh{fill:#2a4352}:root:not([data-theme=light]) .a-chemx{fill:#3f3150}}
+:root[data-theme=dark] .a-koh{fill:#2a4352}:root[data-theme=dark] .a-chemx{fill:#3f3150}
+/* RP11 glucose calibration */
+.t-glass{fill:none;stroke:var(--ink);stroke-width:1.4}.t-lab{font-size:10px}.t-rack{fill:var(--bung)}
+.t-bath{fill:var(--card);stroke:var(--ink);stroke-width:1.4}.t-bathw{fill:var(--water);opacity:.7}
+.t-bottle{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.t-barrel{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}
+.t-cuv{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}.t-fp{fill:rgba(120,110,100,.35);stroke:none}
+.t-colo{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1.4}.t-slot{fill:var(--ink)}.t-disp{fill:#1d2b24;stroke:var(--ink)}.t-dtxt{fill:#7df0a4;font:700 14px ui-monospace,Menlo,monospace}
+.g-maj{stroke:var(--line);stroke-width:.9}.g-min{stroke:var(--line);stroke-width:.45;opacity:.7}.g-line{fill:none;stroke:var(--acc);stroke-width:2.2}
+.g-pt{fill:none;stroke:var(--ink);stroke-width:1.8}.g-umark{fill:var(--amb);stroke:var(--ink);stroke-width:.6}.g-guide{fill:none;stroke:var(--amb);stroke-width:1.4;stroke-dasharray:4 3}.g-gtxt{fill:var(--ink);font-weight:700}
+.z-box{fill:var(--card);stroke:var(--line);stroke-width:1.4}.z-cu2{fill:#3a70ce;stroke:var(--ink);stroke-width:.7}.z-cu1{fill:#a5432a;stroke:var(--ink);stroke-width:.5}.z-cu1q{fill:#f6f6f4;stroke:var(--ink);stroke-width:.8}
+.z-glu{fill:#f4d35e;stroke:var(--ink);stroke-width:.9}.z-used{fill:#bfbfbf;stroke:var(--ink);stroke-width:.9}.z-suc{fill:#e8c7e8;stroke:var(--ink);stroke-width:.9}
+.z-flok{fill:none;stroke:#e0592a;stroke-width:2}.z-flno{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.l-lamp{fill:#ffe27a;stroke:var(--ink)}.l-cuv{fill:none;stroke:var(--ink);stroke-width:1.4}.l-det{fill:var(--grey-soft);stroke:var(--ink)}
+#p-lab .runbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem;align-items:stretch}
+#p-lab .runbar .btn{width:100%;margin:0;line-height:1.25;padding:.55rem .6rem}
+.pfig svg{width:100%;height:auto;display:block;max-width:24rem;margin:0 auto}.dfig svg{max-width:30rem}
+.meth{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem .6rem 2rem}
+#p-rx .tsel{margin:.2rem 0 .5rem}#zsvg,#lsvg,#gsvg{display:block;width:100%;height:auto;max-width:30rem;margin:0 auto}
+#gfig .ctrls{margin-top:.4rem}
+
+.app .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+
+/* RP11 v2: areas, hub, method comparison, visual strip */
+.phases .cnt{font-size:.8rem;font-weight:700;opacity:.8;margin-left:.2rem}
+.hub{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}@media (min-width:40rem){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem}.vcard.key{border-color:var(--tc)}
+.vcard h3{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.vcard p{margin:0}.vcard .btn{align-self:flex-start;margin-top:auto}
+.strip{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.5rem;padding:0;margin:.3rem 0 .6rem}
+.strip li{background:var(--acc-soft);border-radius:10px;padding:.4rem;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.86rem;gap:.2rem}
+.strip svg{width:3.4rem;height:auto}.ic{fill:none;stroke:var(--ink);stroke-width:1.6}.icl{fill:var(--acc);stroke:none}.icb{fill:#3a70ce;stroke:none}.icc{stroke:var(--acc);stroke-width:2.4}.ict{fill:var(--ink);stroke:none;font:700 9px system-ui,sans-serif}
+.mcomp{display:grid;gap:.6rem;grid-template-columns:minmax(0,1fr)}@media (min-width:30rem){.mcomp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mcol{border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem}.mcol h4{margin:.1rem 0 .3rem;color:var(--tc)}
+.mcol dl{margin:0}.mcol dt{font-weight:800;font-size:.82rem;margin-top:.4rem}.mcol dd{margin:0;font-size:.9rem}
+.mvis svg{width:100%;max-width:14rem;height:auto;display:block}.mv-g{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.mv-d{fill:#7a2a18}.mv-a{fill:none;stroke:var(--ink);stroke-width:1.2}.mv-c{fill:none;stroke:var(--acc);stroke-width:2.4}.mv-t{fill:var(--ink);font:700 10px system-ui,sans-serif}
+.mline{font-size:.9rem;margin:.3rem 0}.chg{color:var(--bad);font-weight:700}
+.obs{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem}
+#cadvw{margin-top:.4rem}#cadvw .ctrls{margin-top:.3rem}
+.strip .sn{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:.8rem}
+
+/* v3: hide the lab on the optional-methods hub */
+.hubmode .col-app,.hubmode #resh,.hubmode #results,.hubmode #assume{display:none}
+@media (min-width:68rem){.hubmode .lab{display:block}}
+.opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
+.tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
+select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+/* RP12 species distribution */
+.fd-grass{fill:#cfe5b0}.fd-shade{fill:#1d3b1a}.fd-crown{fill:#2f5f2a;opacity:.35;stroke:#2f5f2a;stroke-width:1}
+.fd-edge{fill:none;stroke:var(--ink);stroke-width:1.2}.fd-area{fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 2}.fd-area.on{stroke:#d98a2b;stroke-width:2.2;stroke-dasharray:none}
+.fd-tline{stroke:#d9a400;stroke-width:2.4}
+.fd-leaf{fill:#3d7a35}.fd-fl{fill:#fff}
+.fd-leafc{fill:#4c8a3f;stroke:#2c5a25;stroke-width:.6}.fd-pet{fill:#fff;stroke:#bbb;stroke-width:.5}.fd-eye{fill:#f2c200}
+.fd-tape{fill:none;stroke:#e8b800;stroke-width:4;stroke-linecap:butt}.fd-tick{stroke:#5a4600;stroke-width:1}
+.fd-quad{fill:rgba(255,255,255,.12);stroke:#d98a2b;stroke-width:2.6}.fd-done{fill:none;stroke:var(--ink);stroke-width:1.2;opacity:.75}.fd-next{fill:#d98a2b}
+.fd-cubg{fill:var(--grey-soft);stroke:var(--line);stroke-width:1.2}
+.fd-grid{stroke:rgba(30,30,30,.55);stroke-width:.6}.fd-qframe{fill:none;stroke:#d98a2b;stroke-width:3}
+.fd-sq{fill:#0a6b66;opacity:.38}.fd-cnt{fill:none;stroke:#d98a2b;stroke-width:2}.fd-cntn{fill:#1b1b1b;font:800 9px system-ui,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:2.5px}
+.fd-pfbar{stroke:#6b6f76;stroke-width:3}.fd-pin{fill:#6b6f76}.fd-hit{fill:#d98a2b;stroke:#1b1b1b;stroke-width:1}.fd-miss{fill:#fff;stroke:#1b1b1b;stroke-width:1}
+.fd-val{fill:var(--ink);font:700 11px system-ui,sans-serif}
+.fd-sun{fill:#f2c200;stroke:#b38a00;stroke-width:1}.fd-cloud{fill:#e6e8ec;stroke:#8d9096;stroke-width:1}
+.g-eb{fill:none;stroke:var(--ink);stroke-width:1.3}.g-rep{fill:var(--card);stroke:var(--muted);stroke-width:1.2}.g-mean{fill:var(--acc);stroke:var(--ink);stroke-width:.8}
+.g-mbar{stroke:var(--acc);stroke-width:3.2}.g-run{fill:none;stroke:var(--acc);stroke-width:2}.g-rund{fill:var(--acc)}.g-run2{fill:none;stroke:#d98a2b;stroke-width:2;stroke-dasharray:5 3}.g-run2d{fill:#d98a2b}
+.statbox{border:1.5px solid var(--line);border-radius:10px;padding:.5rem .75rem;margin-top:.5rem;background:var(--acc-soft)}.statbox p{margin:.2rem 0}
+.ict2{stroke:#d9a400;stroke-width:4}
+.scroll{overflow-x:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fd-grass{fill:#3c5a2e}:root:not([data-theme=light]) .fd-cubg{fill:#26292d}:root:not([data-theme=light]) .fd-leaf{fill:#86c46f}}
+:root[data-theme=dark] .fd-grass{fill:#3c5a2e}:root[data-theme=dark] .fd-cubg{fill:#26292d}:root[data-theme=dark] .fd-leaf{fill:#86c46f}
+/* keep the three section buttons on one line on phones */
+@media (max-width:480px){.phases{flex-wrap:nowrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}}
+@media (max-width:380px){.phases .chip{padding:.35rem .4rem;font-size:.86rem}.phases .cnt{font-size:.68rem}#zsel .seg span{padding:.3rem .6rem;font-size:.86rem}}
+.player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:nowrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
+@media (max-width:480px){.player .ws{display:none}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem}}
+
+.badge.b-beyond{background:var(--acc-soft);border-color:var(--acc);font-size:.72rem;vertical-align:middle}.beyondnote{font-size:.9rem;color:var(--muted);margin:.1rem 0 .5rem}
+.fd-mlab{fill:var(--ink);font:600 9.5px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+.g-lab{fill:var(--ink);font:700 10px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px}
+</style>
+</head>
+<body data-tc="a7">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/alevel/" aria-label="AQA A-level Biology, Narajos.com"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos.com</span>AQA A-level&nbsp;Biology</span></a>
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <p><a href="/alevel/#practical-12">← Back to required practical 12</a> · <a href="/teaching/simulations/">Models and simulations</a></p>
+  <p class="spec">AQA A-level Biology · 3.7.4 · Required practical 12</p>
+  <h1>Distribution of a species: daisies in sun and shade</h1>
+  <p class="lead">Use random sampling with quadrats to compare the number of daisies in an open area and in an area shaded by trees, and measure light intensity at each quadrat. Explore the core investigation, investigate further, and apply your understanding to questions.</p>
+
+  <p>Progress and completed runs are saved in this browser on this device, separately from course progress.</p><p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
+  <p><a href="/alevel/#catchup-a7-fieldwork">Fieldwork teaching</a> · <a href="/alevel/#lesson-a7-fieldwork">More topic questions</a> · <a href="/alevel/#practical-12-practice">Independent Practice</a> · <a href="/alevel/#practical-12-simulation">Soil moisture and quadrats model</a></p>
+  <nav class="phases" id="nav" aria-label="Sections"></nav>
+
+  <div class="lab">
+  <div class="col-tasks">
+    <section id="tasks" aria-label="Current task"></section>
+  </div>
+  <div class="col-app">
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Model"></div>
+
+    <div id="p-lab" class="panel">
+      <div class="fig app">
+        <div class="readout"><span class="st" id="cstate">Ready</span></div>
+        <svg id="csvg" viewBox="0 0 420 420" role="img" aria-label="Fieldwork: a site map of a school field with trees along one edge, the sampling area with tapes along two edges and a quadrat, a close-up of the quadrat with its 100 squares, and a light meter reading."><defs><filter id="sblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/></filter></defs><g id="fstat"></g><g id="fdyn"></g></svg>
+        <p class="tally" id="cnote"></p>
+        <div class="runbar">
+          <button class="btn primary" id="call" type="button">Run all steps</button>
+          <button class="btn" id="cnext" type="button">Next step</button>
+          <button class="btn" id="cnew" type="button">New run</button>
+        </div>
+        <div class="player" id="player" hidden>
+          <div class="row" role="group" aria-label="Step through the method">
+            <button class="btn small" id="pback" type="button" aria-label="Back a step"><span class="pi" aria-hidden="true">⏮</span>Back<span class="ws">&nbsp;a step</span></button>
+            <button class="btn small" id="pplay" type="button"><span class="pi" aria-hidden="true">⏸</span>Pause</button>
+            <button class="btn small" id="pfwd" type="button" aria-label="Forward a step">Forward<span class="ws">&nbsp;a step</span><span class="pi r" aria-hidden="true">⏭</span></button>
+          </div>
+          <p class="spec" id="pstep" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="fig app" id="gfig">
+        <h3 class="figh">Results graph</h3>
+        <svg id="gsvg" viewBox="0 0 360 270" role="img" aria-label="Graph of the results."></svg>
+        <div class="ctrls" id="gctrls"></div>
+        <p class="spec" id="gnote"></p>
+        <div class="statbox" id="statbox" hidden></div>
+      </div>
+      <div class="fig" id="csetup">
+        <h3 class="figh">Set-up</h3>
+        <div class="ctrls" id="cctrls"></div>
+        <p class="spec" id="clock" hidden>Start a new run to change the set-up.</p>
+        <p class="spec" id="corenote" hidden>The core investigation uses random sampling of the two areas with a square quadrat. In Investigate further you can change the number of quadrats, how they are placed, the measuring method, the weather, and sample along a transect.</p>
+      </div>
+    </div>
+
+    <div id="p-task" class="panel" hidden></div>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </div>
+  </div>
+
+  <h2 id="resh">Results</h2>
+  <div id="results"></div>
+  <details class="note" id="assume">
+    <summary class="sumh">These results are simulated: the model's assumptions</summary>
+    <ul>
+      <li><b>Simulated, illustrative values.</b> The field, the daisies and every reading are generated by this page. The numbers are chosen to be realistic for a school field, not taken from a published survey. The Apply data are made up for the questions.</li>
+      <li><b>The field.</b> 30 m × 12 m, with trees along the west edge whose canopy shades about the first 10 m, with gaps that let some light through. The same field is used for every run, so different sampling methods can be compared against the actual number of plants, which only a simulation can know.</li>
+      <li><b>Daisies.</b> Plants grow in clumps, because daisies spread by short side shoots, and there are more of them where more light reaches the grass. Each plant is a flat rosette of leaves 6 to 13 cm across; about 70% are flowering.</li>
+      <li><b>Measuring.</b> The quadrat is 0.5 m × 0.5 m, divided into 100 squares. A plant is counted if the centre of its rosette is inside the quadrat. A square counts towards percentage cover if daisy leaves cover more than half of it. The point frame has 10 pins, 5 cm apart; a hit is a pin touching a daisy leaf.</li>
+      <li><b>Light.</b> About 12 000 lux in the open on an overcast day, steady to within about 3%; about 45 000 lux on a sunny day, cut to about a third while a cloud passes. Readings are rounded to 10 lux.</li>
+      <li><b>Statistics.</b> The comparison uses an approximate two-sided Welch t-test. Spearman’s rank uses average tied ranks and an approximate two-sided t distribution. These are illustrations: counts may be non-normal and clumped, and quadrats along a transect can be spatially dependent. A real study must check test assumptions and sampling design before interpreting P values.</li>
+    </ul>
+  </details>
+</main>
+<footer class="wrap"><p>Educational simulation; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
+
+<script>
+{
+const NS="http://www.w3.org/2000/svg";
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mr=Math.random,RM=matchMedia("(prefers-reduced-motion: reduce)");
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
+function shuffled(n,seed){const r=rng(seed),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"").replace(/%$/,"").replace(/kpa$/i,"").replace(/g$/,"");
+ const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
+ const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
+function say(h){const d=document.createElement("div");d.innerHTML=h;$("#announce").textContent=d.textContent;}
+const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+const ease=p=>p*p*(3-2*p),lerp=(a,b,p)=>a+(b-a)*p;
+const neg=s=>String(s).replace(/^-/,"−");
+const f1=v=>v==null||!isFinite(v)?"—":neg((Math.round(v*10)/10).toFixed(1)),f2=v=>v==null||!isFinite(v)?"—":neg(v.toFixed(2)),f0=v=>v==null||!isFinite(v)?"—":neg(String(Math.round(v)));
+const sgn1=v=>v==null||!isFinite(v)?"—":(v>0?"+":"")+f1(v);
+let speed="normal";
+
+/* ================= RP12: distribution of daisies in sun and shade =================
+ The field is 30 m × 12 m, with a row of trees along its west edge (x = 0); their canopy shades about the first 10 m.
+ Light reaching the grass (as a fraction of full light) falls under the canopy, with a dappled pattern of gaps.
+ Daisy plants are generated once, so every run samples the same field and the simulation knows the true numbers:
+ clumps of plants (daisies spread by side shoots), more of them where there is more light. Coordinates in metres,
+ with y increasing northwards; the tapes run along the south (x) and west (y) edges of each sampling area. */
+const FW=30,FH=12,ZS=10,QS=.5,QPER=ZS*ZS/(QS*QS),TY=6.5,TN=21;
+const ZONE={open:{n:"Open area",sh:"open area",x0:18,y0:1},shade:{n:"Shaded area",sh:"shaded area",x0:0,y0:1},tr:{n:"Transect",sh:"transect",x0:0,y0:0}};
+const canopy=x=>1/(1+Math.exp((x-10.5)/1));
+function relLight(x,y){const d=1+.35*Math.sin(1.7*x+.8*y+1.3)*Math.sin(1.1*y-.6*x+.4);return Math.max(.04,Math.min(1,1-canopy(x)*.92*d));}
+const LAM0=26;
+const lam=(x,y)=>LAM0*Math.pow(relLight(x,y),1.4)*(1+.3*Math.sin(.9*x+2)*Math.cos(.7*y+1));
+function pois(r,m){if(m>30)return Math.max(0,Math.round(m+Math.sqrt(m)*gauss(r)));const L=Math.exp(-m);let k=0,p=1;do{k++;p*=r();}while(p>L);return k-1;}
+let PL=[],GRID=new Map();
+function mkField(){const r=rng(120612),MU=4,SIG=.2,LM=LAM0*1.3,A=(FW+2)*(FH+2),np=pois(r,LM/MU*A);PL=[];
+ for(let i=0;i<np;i++){const x=-1+r()*(FW+2),y=-1+r()*(FH+2);if(r()>lam(x,y)/LM)continue;const k=pois(r,MU);
+  for(let j=0;j<k;j++){const px=x+gauss(r)*SIG,py=y+gauss(r)*SIG;if(px<0||px>FW||py<0||py>FH)continue;PL.push({x:px,y:py,r:.03+.035*r(),fl:r()<.7,a:r()*6.283});}}
+ GRID=new Map();PL.forEach((p,i)=>{p.i=i;const k=Math.floor(p.x*2)+","+Math.floor(p.y*2);if(!GRID.has(k))GRID.set(k,[]);GRID.get(k).push(p);});}
+mkField();
+function nearBox(x0,y0,x1,y1){const L=[];for(let i=Math.floor(x0*2);i<=Math.floor(x1*2);i++)for(let j=Math.floor(y0*2);j<=Math.floor(y1*2);j++){const c=GRID.get(i+","+j);if(c)for(const p of c)if(p.x>=x0&&p.x<=x1&&p.y>=y0&&p.y<=y1)L.push(p);}return L;}
+const hitAt=(L,x,y)=>L.some(p=>(p.x-x)**2+(p.y-y)**2<p.r*p.r);
+/* One quadrat, 0.5 m × 0.5 m, divided into 100 squares of 5 cm. A plant is counted if its centre (where the rosette
+ is rooted) is inside the quadrat. A square counts towards percentage cover if daisy leaves cover more than half of it.
+ The point frame has 10 pins, 5 cm apart, along the middle of the same area: a hit is a pin that touches a daisy. */
+function qMeasure(qx,qy){const L=nearBox(qx-.07,qy-.07,qx+QS+.07,qy+QS+.07),ins=L.filter(p=>p.x>=qx&&p.x<qx+QS&&p.y>=qy&&p.y<qy+QS);
+ let cov=0;const sq=[];for(let i=0;i<10;i++)for(let j=0;j<10;j++){let h=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(hitAt(L,qx+(i+(a+.5)/3)*.05,qy+(j+(b+.5)/3)*.05))h++;if(h>=5){cov++;sq.push(i*10+j);}}
+ const pins=[...Array(10)].map((_,k)=>hitAt(L,qx+.025+.05*k,qy+.25));
+ return{n:ins.length,ids:ins.map(p=>p.i),cov,sq,pins,hits:pins.filter(Boolean).length};}
+const trueIn=(x0,y0,w,h)=>nearBox(x0,y0,x0+w,y0+h).filter(p=>p.x<x0+w&&p.y<y0+h).length;
+/* Light meter: overcast sky about 12 000 lux in the open; a sunny day about 45 000 lux, and a passing cloud cuts it
+ to about a third. Readings vary by about ±3% and are rounded to 10 lux. */
+const LFULL={overcast:12000,sunny:45000};
+const luxAt=(s,x,y,cl,r)=>Math.round(LFULL[s.sky]*relLight(x,y)*cl*(1+gauss(r)*.03)/10)*10;
+
+/* ---------- settings ---------- */
+const CSTD={design:"random",nq:"10",place:"random",tool:"square",sky:"overcast"};
+const cmatch=(s,n)=>Object.keys(n).every(k=>s[k]===n[k]);
+const TOOLN={square:"0.5 m square quadrat",point:"point frame (10 pins)"},PLACEN={random:"random coordinates",chosen:"placed by eye"},SKYN={overcast:"overcast",sunny:"sunny with passing clouds"};
+function cdesc(s){return s.design==="transect"?`a belt transect from under the trees into the open, a quadrat every 1 m, ${TOOLN[s.tool]}, ${SKYN[s.sky]}`:
+ `random sampling in the open and shaded areas, ${s.nq} quadrats in each, ${PLACEN[s.place]}, ${TOOLN[s.tool]}, ${SKYN[s.sky]}`;}
+function cshort(s){return(s.design==="transect"?["Transect, every 1 m"]:["Two areas",s.nq+" quadrats each"].concat(s.place==="chosen"?["placed by eye"]:[])).concat(s.tool==="point"?["point frame"]:[],s.sky==="sunny"?["sunny, clouds"]:[]).join(", ");}
+const r2=v=>Math.round(v*100)/100;
+function mean(a){return a.length?a.reduce((s,v)=>s+v,0)/a.length:null;}
+function sdOf(a){if(a.length<2)return null;const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1));}
+
+/* ---------- statistics (as a computer would give them) ---------- */
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x);}
+function betacf(a,b,x){const FP=1e-300;let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<FP)d=FP;d=1/d;let h=d;
+ for(let m=1;m<=300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<FP)d=FP;c=1+aa/c;if(Math.abs(c)<FP)c=FP;d=1/d;h*=d*c;
+  aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<FP)d=FP;c=1+aa/c;if(Math.abs(c)<FP)c=FP;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break;}return h;}
+function ibeta(x,a,b){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b;}
+const pT=(t,df)=>ibeta(df/(df+t*t),df/2,.5);// two-tailed
+/* Welch's two-sample t-test with Satterthwaite degrees of freedom. */
+function tTest(a,b){const n1=a.length,n2=b.length;if(n1<2||n2<2)return null;const s1=sdOf(a),s2=sdOf(b),v1=s1*s1/n1,v2=s2*s2/n2,se=Math.sqrt(v1+v2),df=(v1+v2)**2/(v1*v1/(n1-1)+v2*v2/(n2-1));
+ if(se===0)return null;const t=Math.abs(mean(a)-mean(b))/se;return{t,df,p:pT(t,df)};}
+function ranks(a){const o=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]),R=Array(a.length);for(let i=0;i<o.length;){let j=i;while(j+1<o.length&&o[j+1][0]===o[i][0])j++;const rk=(i+j)/2+1;for(let k=i;k<=j;k++)R[o[k][1]]=rk;i=j+1;}return R;}
+function spearman(x,y){const n=x.length;if(n<4)return null;const rx=ranks(x),ry=ranks(y),mx=mean(rx),my=mean(ry);let sxy=0,sxx=0,syy=0;
+ for(let i=0;i<n;i++){sxy+=(rx[i]-mx)*(ry[i]-my);sxx+=(rx[i]-mx)**2;syy+=(ry[i]-my)**2;}if(!sxx||!syy)return null;const rs=Math.max(-1,Math.min(1,sxy/Math.sqrt(sxx*syy))),t=Math.abs(rs)<1?Math.abs(rs)*Math.sqrt((n-2)/(1-rs*rs)):Infinity;
+ return{rs,n,p:isFinite(t)?pT(t,n-2):0};}
+const fP=p=>p<.001?"P < 0.001":p<.01?"P < 0.01":"P = "+p.toFixed(p<.1?4:3);
+const fmtN=v=>neg(Math.round(v).toLocaleString("en-GB"));
+const fmtL=v=>fmtN(Math.round(v/10)*10);
+/* value of one quadrat for a measure: number of plants, or percentage cover (from squares, or from pin hits) */
+const qVal=(q,m,s)=>m==="n"?q.n:s.tool==="point"?q.hits*10:q.cov;
+const zVals=(z,m,s)=>z.quads.map(q=>qVal(q,m,s));
+
+/* ================= The practical: run state, steps and player ================= */
+let CS={...CSTD},cr=null,cRuns=[],cId=0,Q=[],cRand=rng(Math.floor(mr()*1e9)),stDirty=true;
+function act(d,f,start,end){Q.push({d,f,start,end,p:0,st:false});}
+const SPD=()=>(speed==="fast"?4.5:1.6)*(RM.matches?1.3:1);
+function stepQ(dt){let k=SPD()*dt;
+ while(Q.length&&k>1e-9){const a=Q[0];if(!a.st){a.st=true;a.start&&a.start();}const use=Math.min((1-a.p)*a.d,k);a.p=a.d?Math.min(1,a.p+use/a.d):1;a.f&&a.f(a.p,use);k-=use;if(a.p>=1){Q.shift();a.end&&a.end();}else break;}}
+/* coordinates: pairs of whole half-metres (0 to 9.5 m), so each quadrat fits inside the area; a pair that comes up
+ twice is discarded and another generated. "Placed by eye" puts quadrats where daisies look plentiful. */
+function mkCoords(s,Z,r){const n=+s.nq,used=new Set(),C=[];
+ if(s.place==="chosen"){const cand=[];for(let i=0;i<220&&cand.length<120;i++){const a=Math.floor(r()*20),b=Math.floor(r()*20),k=a*20+b;if(used.has(k))continue;used.add(k);
+   const x=Z.x0+a*.5,y=Z.y0+b*.5;cand.push({a,b,v:nearBox(x-.25,y-.25,x+.75,y+.75).length+r()*2});}
+  cand.sort((p,q)=>q.v-p.v);const pick=cand.slice(0,n);return shuffled(pick.length,Math.floor(r()*1e9)).map(i=>[pick[i].a*.5,pick[i].b*.5]);}
+ let dup=0;while(C.length<n){const a=Math.floor(r()*20),b=Math.floor(r()*20),k=a*20+b;if(used.has(k)){dup++;continue;}used.add(k);C.push([a*.5,b*.5]);}C.dup=dup;return C;}
+function cNew(){Q=[];const s={...CS},r=rng(Math.floor(cRand()*1e9)),keys=s.design==="transect"?["tr"]:["open","shade"];
+ let cloudy=false;const nextCl=()=>{if(s.sky!=="sunny")return 1;if(r()<.35)cloudy=!cloudy;return cloudy?.28+.12*r():1;};
+ const zones=keys.map(key=>{const Z=ZONE[key],coords=key==="tr"?[...Array(TN)].map((_,d)=>[d,TY-.25]):mkCoords(s,Z,r);
+  const quads=coords.map(([a,b])=>{const qx=Z.x0+a,qy=Z.y0+b,m=qMeasure(qx,qy),c=nextCl();return{a,b,qx,qy,...m,lux:luxAt(s,qx+.25,qy+.25,c,r),cl:c};});
+  // on a sunny day, make sure clouds pass during the sampling of each area (otherwise the effect may not show)
+  if(s.sky==="sunny"&&quads.length>=5&&(quads.every(q=>q.cl===1)||quads.every(q=>q.cl<1)))[1,2,quads.length-2].forEach(i=>{const q=quads[i];q.cl=q.cl<1?1:.3;q.lux=luxAt(s,q.qx+.25,q.qy+.25,q.cl,r);});
+  return{key,quads,dup:coords.dup||0,tape:0,shown:false,shownN:0,done:0,trueN:key==="tr"?null:trueIn(Z.x0,Z.y0,ZS,ZS)};});
+ cr={s,zones,view:keys[0],Qd:{x:ZONE[keys[0]].x0,y:keys[0]==="tr"?TY-.25:ZONE[keys[0]].y0,vis:false},cu:null,cp:0,note:"",status:"ready"};
+ buildOps();opK=0;opTarget=0;paused=false;SNAP=[];stDirty=true;cUpdate();renderResults();}
+/* the quadrat is carried: back to the x tape, along it, then out at right angles (never jumps) */
+function mvQ(z,tx,ty){const tr=z.key==="tr",yb=tr?ty:ZONE[z.key].y0;let x0,y0,L1,L2,L3,T;
+ act(.25,p=>{const s=ease(p)*T;const Q2=cr.Qd;if(s<L1)Q2.y=lerp(y0,yb,s/L1);else if(s<L1+L2){Q2.y=yb;Q2.x=lerp(x0,tx,(s-L1)/L2);}else{Q2.y=lerp(yb,ty,L3?(s-L1-L2)/L3:1);Q2.x=tx;}},
+  ()=>{x0=cr.Qd.x;y0=cr.Qd.y;cr.Qd.vis=true;L1=Math.abs(y0-yb);L2=Math.abs(x0-tx);L3=Math.abs(ty-yb);T=L1+L2+L3||1;Q[0].d=.12+T*.028;});}
+let OPS=[],opK=0,opTarget=0,paused=false,SNAP=[];
+function buildOps(){OPS=[];cr.zones.forEach((z,zi)=>{const Z=ZONE[z.key],tr=z.key==="tr";
+ OPS.push({lab:tr?"Lay a tape from the tree trunks out into the open":`${Z.n}: lay two tapes at right angles along two edges`,go:()=>{
+  act(0,null,()=>{cr.view=z.key;cr.cu=null;cr.Qd={x:tr?0:Z.x0,y:tr?TY-.25:Z.y0,vis:false};stDirty=true;});act(.7,p=>{z.tape=p;});}});
+ if(!tr)OPS.push({lab:`${Z.n}: generate ${z.quads.length} pairs of ${cr.s.place==="chosen"?"positions (chosen by eye)":"random coordinates"}`,go:()=>{act(.45,p=>{z.shownN=Math.ceil(p*z.quads.length);renderResults();},null,()=>{z.shown=true;renderResults();});}});
+ z.quads.forEach((q,k)=>OPS.push({lab:tr?`Quadrat at ${q.a} m along the tape`:`${Z.n}: quadrat ${k+1} at (${q.a.toFixed(1)}, ${q.b.toFixed(1)}) m`,go:()=>{
+  mvQ(z,q.qx,q.qy);act(.9,p=>{cr.cp=p;},()=>{cr.cu={z:zi,k};cr.cp=0;},()=>{z.done=k+1;renderResults();gDraw();});}}));});}
+function snap(){return JSON.stringify({z:cr.zones.map(z=>({tape:z.tape,shown:z.shown,shownN:z.shownN,done:z.done})),view:cr.view,Qd:cr.Qd,cu:cr.cu,cp:cr.cp});}
+function restore(S){S=JSON.parse(S);cr.zones.forEach((z,i)=>Object.assign(z,S.z[i]));cr.view=S.view;cr.Qd=S.Qd;cr.cu=S.cu;cr.cp=S.cp;stDirty=true;}
+function startOp(){const o=OPS[opK];SNAP[opK]=snap();if(opK===0){ST.live={t:Date.now()};save();cr.started=true;cr.status="run";}opK++;o.go();}
+function finishQ(){while(Q.length){const a=Q[0];if(!a.st){a.st=true;a.start&&a.start();}a.p=1;a.f&&a.f(1,0);Q.shift();a.end&&a.end();}}
+function opDone(){if(opK>=OPS.length&&cr.status!=="done")cFinish();}
+const running=()=>cr&&cr.status!=="done"&&!paused&&(Q.length>0||opK<opTarget);
+function mkRun(){return{s:{...cr.s},zones:cr.zones.map(z=>({key:z.key,trueN:z.trueN,dup:z.dup,quads:z.quads.map(q=>({a:q.a,b:q.b,n:q.n,cov:q.cov,hits:q.hits,lux:q.lux}))}))};}
+function cFinish(){cr.status="done";if(cr.id==null)cr.id=++cId;const r=mkRun();r.id=cr.id;cRuns.push(r);trimRuns();delete ST.live;showRun=null;save();cUpdate();renderResults();onRun("lab",r);}
+function trimRuns(){const keep=new Set(Object.values(ST.bind));while(cRuns.length>30){const i=cRuns.findIndex(r=>!keep.has(r.id));if(i<0)break;cRuns.splice(i,1);}}
+let wasRunning=false;
+function cStep(dt){if(!cr)return;let moved=false;if(cr.status!=="done"&&!paused){
+  if(Q.length){stepQ(dt);moved=true;if(!Q.length){opDone();cUpdate();}}
+  else if(opK<opTarget){startOp();cUpdate();moved=true;}}
+ if(moved||wasRunning)cDraw();wasRunning=moved;}
+function pBack(){paused=true;if(Q.length){Q=[];opK--;}else if(opK>0)opK--;else return cUpdate();restore(SNAP[opK]);renderResults();gDraw();cUpdate();}
+function pFwd(){paused=true;if(Q.length){finishQ();opDone();}else if(opK<OPS.length){startOp();finishQ();opDone();}if(cr.status!=="done")cUpdate();}
+function pPlay(){if(!paused&&(Q.length||opK<opTarget))paused=true;else{paused=false;if(opK>=opTarget)opTarget=OPS.length;}cUpdate();}
+function go(target){if(cr.status==="done")cNew();opTarget=target;paused=false;cUpdate();}
+
+/* ================= Drawing ================= */
+const circ=(x,y,r)=>{const R=r.toFixed(2),D=(2*r).toFixed(2);return`M${(x-r).toFixed(1)} ${y.toFixed(1)}a${R} ${R} 0 1 0 ${D} 0a${R} ${R} 0 1 0 -${D} 0`;};
+function VIEW(v){v=v||cr.view;if(v==="tr")return{x0:0,y0:0,w:21,h:FH,ox:26,oy:128,sc:260/21};const Z=ZONE[v];return{x0:Z.x0,y0:Z.y0,w:ZS,h:ZS,ox:26,oy:128,sc:26};}
+const SXv=(V,x)=>V.ox+(x-V.x0)*V.sc,SYv=(V,y)=>V.oy+(V.y0+V.h-y)*V.sc;
+/* site map: the whole field, 6 px per metre */
+function mapSVG(){const M=6,ox=8,oy=22,X=x=>ox+x*M,Y=y=>oy+(FH-y)*M;let g=`<text class="f-sm" style="font-size:10.5px;font-weight:700" x="${ox}" y="14">Site map</text>`;
+ g+=`<rect class="fd-grass" x="${ox}" y="${oy}" width="${FW*M}" height="${FH*M}"/>`;
+ for(let x=0;x<14;x++)for(let y=0;y<FH;y++){const o=(1-relLight(x+.5,y+.5))*.6;if(o>.04)g+=`<rect class="fd-shade" x="${X(x)}" y="${Y(y+1)}" width="${M}" height="${M}" opacity="${o.toFixed(2)}"/>`;}
+ g+=`<clipPath id="mclip"><rect x="${ox}" y="${oy}" width="${FW*M}" height="${FH*M}"/></clipPath><g clip-path="url(#mclip)">`;[[1.5,1.8],[4.2,6],[1.8,10.4],[6.2,2.4],[6.8,9.6]].forEach(([x,y])=>g+=`<circle class="fd-crown" cx="${X(x)}" cy="${Y(y)}" r="${3.6*M}"/>`);g+="</g>";
+ g+=`<rect x="${ox}" y="${oy}" width="${FW*M}" height="${FH*M}" class="fd-edge"/>`;
+ if(cr.s.design==="transect")g+=`<path class="fd-tline" d="M${X(0)} ${Y(TY)} H${X(20.5)}"/><text class="f-sm" style="font-size:9.5px" x="${X(10.25)}" y="${Y(TY)-4}" text-anchor="middle">transect</text>`;
+ else for(const k of["shade","open"]){const Z=ZONE[k],on=cr.view===k;g+=`<rect class="fd-area${on?" on":""}" x="${X(Z.x0)}" y="${Y(Z.y0+ZS)}" width="${ZS*M}" height="${ZS*M}"/><text class="fd-mlab" style="font-weight:${on?800:600}" x="${X(Z.x0+5)}" y="${Y(Z.y0+5)+3}" text-anchor="middle">${k==="open"?"Open":"Shaded"}</text>`;}
+ g+=`<text class="f-sm" style="font-size:9.5px" x="${ox}" y="${oy+FH*M+11}">Trees along this edge</text><text class="f-sm" style="font-size:9.5px" x="${X(FW)}" y="${oy+FH*M+11}" text-anchor="end">30 m</text>`;
+ return g;}
+/* the area or transect being sampled: drawn once per view (daisies and shade), then the moving parts on top */
+function staticSVG(){const V=VIEW(),W=V.w*V.sc,H=V.h*V.sc;let g=`<clipPath id="vclip"><rect x="${V.ox}" y="${V.oy}" width="${W}" height="${H}"/></clipPath><g clip-path="url(#vclip)"><rect class="fd-grass" x="${V.ox}" y="${V.oy}" width="${W}" height="${H}"/><g filter="url(#sblur)">`;
+ for(let x=Math.floor(V.x0);x<V.x0+V.w;x+=.5)for(let y=V.y0;y<V.y0+V.h;y+=.5){const o=(1-relLight(x+.25,y+.25))*.55;if(o>.03)g+=`<rect class="fd-shade" x="${SXv(V,x).toFixed(1)}" y="${SYv(V,y+.5).toFixed(1)}" width="${(V.sc*.5+.6).toFixed(1)}" height="${(V.sc*.5+.6).toFixed(1)}" opacity="${o.toFixed(2)}"/>`;}
+ g+="</g>";const L=nearBox(V.x0-.1,V.y0-.1,V.x0+V.w+.1,V.y0+V.h+.1);let dl="",df="";
+ for(const p of L){const x=SXv(V,p.x),y=SYv(V,p.y);dl+=circ(x,y,Math.max(.9,p.r*V.sc));if(p.fl)df+=circ(x,y,Math.max(.45,.009*V.sc));}
+ g+=`<path class="fd-leaf" d="${dl}"/><path class="fd-fl" d="${df}"/></g><rect class="fd-edge" x="${V.ox}" y="${V.oy}" width="${W}" height="${H}"/>`;
+ const tr=cr.view==="tr";g+=`<text class="f-sm" style="font-size:10.5px;font-weight:700" x="${V.ox}" y="${V.oy-6}">${tr?"Belt transect: from under the trees (left) into the open":ZONE[cr.view].n+", 10 m × 10 m"+(cr.view==="shade"?": under the tree canopy":"")}</text>`;
+ return g;}
+function tapeSVG(V,z){let g="";const tr=z.key==="tr",p=z.tape;if(p<=0)return g;
+ if(tr){const y=SYv(V,TY),L=20.5*p;g+=`<path class="fd-tape" d="M${SXv(V,0)} ${y} H${SXv(V,L)}"/>`;for(let m=0;m<=Math.floor(L);m++){g+=`<path class="fd-tick" d="M${SXv(V,m)} ${y-3} v6"/>`;if(m%2===0)g+=`<text class="f-sm" style="font-size:9px" x="${SXv(V,m)}" y="${SYv(V,0)+12}" text-anchor="middle">${m}</text>`;}
+  g+=`<text class="f-sm" style="font-size:9.5px" x="${SXv(V,10.5)}" y="${SYv(V,0)+24}" text-anchor="middle">Distance along the tape / m</text>`;return g;}
+ const Z=ZONE[z.key],L=ZS*p,x0=SXv(V,Z.x0),y0=SYv(V,Z.y0);
+ g+=`<path class="fd-tape" d="M${x0} ${y0+4} H${SXv(V,Z.x0+L)}"/><path class="fd-tape" d="M${x0-4} ${y0} V${SYv(V,Z.y0+L)}"/>`;
+ for(let m=0;m<=Math.floor(L+1e-9);m++){g+=`<path class="fd-tick" d="M${SXv(V,Z.x0+m)} ${y0+1} v6 M${x0-7} ${SYv(V,Z.y0+m)} h6"/>`;
+  if(m%2===0)g+=`<text class="f-sm" style="font-size:9px" x="${SXv(V,Z.x0+m)}" y="${y0+17}" text-anchor="middle">${m}</text><text class="f-sm" style="font-size:9px" x="${x0-10}" y="${SYv(V,Z.y0+m)+3}" text-anchor="end">${m}</text>`;}
+ if(p>=1)g+=`<text class="f-sm" style="font-size:9.5px" x="${SXv(V,Z.x0+5)}" y="${y0+29}" text-anchor="middle">x / m (tape along the south edge)</text>`;
+ return g;}
+/* close-up of the quadrat: 0.5 m across, drawn 124 px wide */
+const CU={ox:290,oy:146,w:124};
+function closeSVG(){const{ox,oy,w}=CU,S=w/QS;let g=`<text class="f-sm" style="font-size:10.5px;font-weight:700" x="${ox}" y="${oy-16}">Quadrat close-up</text>`;
+ if(!cr.cu){g+=`<rect class="fd-cubg" x="${ox}" y="${oy-8}" width="${w}" height="${w}" rx="4"/><text class="f-sm" style="font-size:10px" x="${ox+w/2}" y="${oy+w/2-4}" text-anchor="middle">0.5 m × 0.5 m,</text><text class="f-sm" style="font-size:10px" x="${ox+w/2}" y="${oy+w/2+9}" text-anchor="middle">100 squares</text>`;return g;}
+ const z=cr.zones[cr.cu.z],q=z.quads[cr.cu.k],y0=oy-8,P=cr.cp,pt=cr.s.tool==="point",X=x=>ox+(x-q.qx)*S,Y=y=>y0+(q.qy+QS-y)*S;
+ g+=`<clipPath id="cuclip"><rect x="${ox}" y="${y0}" width="${w}" height="${w}"/></clipPath><g clip-path="url(#cuclip)"><rect class="fd-grass" x="${ox}" y="${y0}" width="${w}" height="${w}"/>`;
+ const sh=(1-relLight(q.qx+.25,q.qy+.25))*.55;if(sh>.03)g+=`<rect class="fd-shade" x="${ox}" y="${y0}" width="${w}" height="${w}" opacity="${sh.toFixed(2)}"/>`;
+ const L=nearBox(q.qx-.08,q.qy-.08,q.qx+QS+.08,q.qy+QS+.08);
+ for(const p of L){const cx=X(p.x),cy=Y(p.y),R=p.r*S;for(let k=0;k<7;k++){const a=p.a+k*.8976;g+=`<ellipse class="fd-leafc" cx="${(cx+Math.cos(a)*R*.5).toFixed(1)}" cy="${(cy+Math.sin(a)*R*.5).toFixed(1)}" rx="${(R*.52).toFixed(1)}" ry="${(R*.22).toFixed(1)}" transform="rotate(${(a*57.3).toFixed(0)} ${(cx+Math.cos(a)*R*.5).toFixed(1)} ${(cy+Math.sin(a)*R*.5).toFixed(1)})"/>`;}
+  if(p.fl)g+=`<circle class="fd-pet" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(.012*S).toFixed(1)}"/><circle class="fd-eye" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(.0045*S).toFixed(1)}"/>`;}
+ // percentage cover: squares more than half covered (shown in the second half of the count)
+ if(!pt&&P>.55){const m=Math.ceil(q.sq.length*Math.min(1,(P-.55)/.35));q.sq.slice(0,m).forEach(c=>{const i=Math.floor(c/10),j=c%10;g+=`<rect class="fd-sq" x="${(ox+i*w/10).toFixed(1)}" y="${(y0+(9-j)*w/10).toFixed(1)}" width="${(w/10).toFixed(1)}" height="${(w/10).toFixed(1)}"/>`;});}
+ g+="</g>";for(let k=1;k<10;k++)g+=`<path class="fd-grid" d="M${(ox+k*w/10).toFixed(1)} ${y0} v${w} M${ox} ${(y0+k*w/10).toFixed(1)} h${w}"/>`;
+ g+=`<rect class="fd-qframe" x="${ox}" y="${y0}" width="${w}" height="${w}"/>`;
+ if(pt){const yy=Y(q.qy+.25);g+=`<path class="fd-pfbar" d="M${ox-4} ${yy} H${ox+w+4}"/>`;const m=Math.ceil(10*Math.min(1,P/.85));
+  q.pins.forEach((h,k)=>{const xx=X(q.qx+.025+.05*k);g+=k<m?`<circle class="${h?"fd-hit":"fd-miss"}" cx="${xx.toFixed(1)}" cy="${yy}" r="3.2"/>`:`<circle class="fd-pin" cx="${xx.toFixed(1)}" cy="${yy}" r="2"/>`;});}
+ else{// counted plants: centre inside the quadrat, ringed one by one
+  const m=Math.ceil(q.ids.length*Math.min(1,P/.55));q.ids.slice(0,m).forEach((id,k)=>{const p=PL[id];const lx=Math.min(ox+w-7,X(p.x)+Math.max(6,p.r*S)),ly=Math.max(y0+9,Math.min(y0+w-2,Y(p.y)-Math.max(5,p.r*S*.7)));g+=`<circle class="fd-cnt" cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${Math.max(6,p.r*S*.95).toFixed(1)}"/><text class="fd-cntn" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">${k+1}</text>`;});}
+ return g;}
+function readSVG(){const ox=290;let y=286,g="";const line=(l,v,b)=>{g+=`<text class="f-sm" style="font-size:10px" x="${ox}" y="${y}">${l}</text><text class="fd-val" x="${ox+124}" y="${y}" text-anchor="end"${b?' style="font-weight:800"':""}>${v}</text>`;y+=15;};
+ const cu=cr.cu,z=cu?cr.zones[cu.z]:null,q=cu?z.quads[cu.k]:null,P=cr.cp,pt=cr.s.tool==="point",tr=cr.s.design==="transect";
+ if(q){line(tr?"Quadrat at":"Quadrat",tr?q.a+" m":`${cu.k+1} of ${z.quads.length}`);if(!tr)line("Coordinates",`${q.a.toFixed(1)}, ${q.b.toFixed(1)} m`);
+  if(pt)line("Pins touching a daisy",P>.85?q.hits+" of 10":"…",1);else{line("Daisy plants",P>.55?q.n:Math.ceil(q.n*Math.min(1,P/.55)),1);line("Cover",P>.9?q.cov+"%":"…",1);}}
+ else{line("Quadrat","—");line("Daisy plants","—");}
+ // light meter
+ const lx=q&&P>.2?q.lux:null;y+=4;g+=`<rect class="t-disp" x="${ox}" y="${y}" width="124" height="24" rx="4"/><text class="t-dtxt" style="font-size:12.5px" x="${ox+62}" y="${y+16.5}" text-anchor="middle">${lx==null?"— lux":fmtN(lx)+" lux"}</text><text class="f-sm" style="font-size:9.5px" x="${ox+62}" y="${y+35}" text-anchor="middle">Light meter at the quadrat</text>`;
+ return g;}
+function skySVG(){const x=216,y=14;let g=`<text class="f-sm" style="font-size:10.5px;font-weight:700" x="${x}" y="${y}">Weather</text>`;const sun=cr.s.sky==="sunny",q=cr.cu?cr.zones[cr.cu.z].quads[cr.cu.k]:null,cl=sun&&q&&q.cl<1;
+ if(sun)g+=`<circle class="fd-sun" cx="${x+16}" cy="${y+24}" r="9"/>`;if(!sun||cl)g+=`<path class="fd-cloud" d="M${x+6} ${y+34} a7 7 0 0 1 4 -12 a9 9 0 0 1 17 -2 a7 7 0 0 1 6 14 Z"/>`;
+ g+=`<text class="f-sm" style="font-size:10px" x="${x+44}" y="${y+22}">${sun?(cl?"Sunny: a cloud is":"Sunny, with clouds"):"Overcast: the light"}</text><text class="f-sm" style="font-size:10px" x="${x+44}" y="${y+35}">${sun?(cl?"passing over now":"passing now and then"):"stays about the same"}</text>`;return g;}
+let lastStatic="";
+function cDraw(){if(!cr)return;const key=cr.view+"|"+cr.s.design;if(stDirty||key!==lastStatic){$("#fstat").innerHTML=staticSVG();lastStatic=key;stDirty=false;}
+ const V=VIEW();let g=mapSVG()+skySVG();cr.zones.forEach(z=>{if(z.key===cr.view)g+=tapeSVG(V,z);});
+ // quadrats already sampled in this area: outlines
+ const z=cr.zones.find(o=>o.key===cr.view);if(z){const S=QS*V.sc;z.quads.forEach((q,k)=>{if(k<z.done)g+=`<rect class="fd-done" x="${SXv(V,q.qx).toFixed(1)}" y="${SYv(V,q.qy+QS).toFixed(1)}" width="${S.toFixed(1)}" height="${S.toFixed(1)}"/>`;else if(z.shown||k<z.shownN)g+=`<circle class="fd-next" cx="${SXv(V,q.qx+.25).toFixed(1)}" cy="${SYv(V,q.qy+.25).toFixed(1)}" r="1.8"/>`;});}
+ if(cr.Qd.vis){const S=QS*V.sc,x=SXv(V,cr.Qd.x),y=SYv(V,cr.Qd.y+QS);g+=`<rect class="fd-quad" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${S.toFixed(1)}" height="${S.toFixed(1)}"/>`;}
+ g+=closeSVG()+readSVG();$("#fdyn").innerHTML=g;}
+function cText(){const st=cr.status,s=cr.s;if(cr.note&&st==="ready"){$("#cnote").textContent=cr.note;return;}
+ $("#cnote").textContent=st==="ready"?(s.design==="transect"?"Lay a tape from the tree trunks out into the open, then place a quadrat every 1 m along it. Measure the light intensity at each quadrat.":`In each area: lay two tapes at right angles, generate ${s.nq} pairs of ${s.place==="chosen"?"positions":"random coordinates"}, then sample a quadrat at each one and measure the light intensity there.`)
+  :st==="done"?(s.design==="transect"?"Done. The graph below plots the number of daisies against light intensity.":"Done. Compare the two areas in the graph and tables below."):(opK?OPS[Math.max(0,opK-1)].lab+".":"");}
+function cUpdate(){const st=cr.status,busy=running()||Q.length>0;
+ $("#call").disabled=busy;$("#call").textContent=st==="done"?"New run: all steps":"Run all steps";$("#cnext").disabled=busy;$("#cnew").disabled=busy;
+ const showP=st!=="done"&&!!cr.started;$("#player").hidden=!showP;
+ if(showP){const cur=Q.length?OPS[opK-1]:opK<OPS.length?OPS[opK]:OPS[OPS.length-1],num=Q.length?opK:opK+1;
+  $("#pback").disabled=opK===0&&!Q.length;$("#pfwd").disabled=opK>=OPS.length&&!Q.length;
+  const play=busy&&!paused;$("#pplay").innerHTML=play?'<span class="pi" aria-hidden="true">⏸</span>Pause':'<span class="pi" aria-hidden="true">▶</span>Play';$("#pplay").setAttribute("aria-label",play?"Pause":"Play");
+  $("#pstep").textContent=`${play?"":Q.length?"Paused at ":"Next: "}step ${num} of ${OPS.length}. ${cur.lab}.`;}
+ $("#cstate").textContent=st==="done"?"Finished":!cr.started?"Ready":busy&&!paused?"Sampling":"Paused";
+ $$("#cctrls input").forEach(i=>i.disabled=!(st==="ready"&&!cr.started||st==="done")&&i.name!=="speed");$("#clock").hidden=st==="ready"&&!cr.started||st==="done";coreView();
+ cText();cDraw();gDraw();renderNav();renderTasks();}
+$("#call").onclick=()=>{if(cr.status==="done")cNew();go(OPS.length);};
+$("#cnext").onclick=()=>{if(cr.status==="done")cNew();go(opK+1);};
+$("#cnew").onclick=()=>cNew();
+$("#pback").onclick=pBack;$("#pfwd").onclick=pFwd;$("#pplay").onclick=pPlay;
+
+/* ---------- set-up controls ---------- */
+const CESS=[["design","Sampling design",[["random","Random: two areas"],["transect","Transect"]]],["nq","Quadrats in each area",[["10","10"],["20","20"],["30","30"]]],["place","Placing the quadrats",[["random","Random coordinates"],["chosen","By eye"]]],
+ ["tool","Measuring",[["square","Square quadrat"],["point","Point frame"]]],["sky","Weather",[["overcast","Overcast"],["sunny","Sunny, clouds"]]],["speed","Speed",[["normal","Normal"],["fast","Fast"]]]];
+const segHTML=([k,l,o])=>`<fieldset data-k="${k}"><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`;
+$("#cctrls").innerHTML=CESS.map(segHTML).join("")+`<p class="mline" id="mline"></p><div class="row"><button type="button" class="btn small" id="cstd">Reset to the core set-up</button></div>`;
+/* The core investigation shows only what every student needs: random sampling of the two areas with a square
+ quadrat (only the speed can change). The other set-ups, error bars and the running mean belong to Investigate further. */
+const isCore=()=>typeof ST!=="undefined"&&ST.area==="core";
+function coreView(){const c=isCore();$$("#cctrls fieldset").forEach(f=>{const k=f.dataset.k;f.hidden=c&&k!=="speed"||!c&&CS.design==="transect"&&(k==="nq"||k==="place");});
+ $("#mline").hidden=c;$("#cstd").parentElement.hidden=c;$("#corenote").hidden=!c;gCtrlSync();}
+function changed(s){const L=[];for(const[k,l,o]of CESS)if(k!=="speed"&&s[k]!==CSTD[k])L.push(l.toLowerCase()+": "+o.find(x=>x[0]===s[k])[1].toLowerCase());return L;}
+function cSync(){CESS.forEach(([k])=>{const v=k==="speed"?speed:CS[k];$$(`#cctrls input[name=${k}]`).forEach(i=>i.checked=String(v)===i.value);});
+ const ch=changed(CS);$("#mline").innerHTML=`<b>Core set-up:</b> random coordinates · 10 quadrats in each area · 0.5 m square quadrat · overcast.`+(ch.length?`<br><span class="chg">Changed: ${ch.join("; ")}.</span>`:"");}
+function setCS(k,v){CS[k]=v;cSync();if(cr.status==="ready"||cr.status==="done")cNew();}
+$("#cctrls").addEventListener("change",e=>{const i=e.target,k=i.name;if(!k)return;if(k==="speed"){speed=i.value;return;}setCS(k,i.value);});
+$("#cstd").onclick=()=>{CS={...CSTD};cSync();if(cr.status==="ready"||cr.status==="done")cNew();};
+function cApply(n){CS={...CSTD,...n};cSync();cNew();}
+
+/* ================= Graph and statistics ================= */
+let gView="means",gMeas="n",gEB="none",gX="lux",showRun=null,guides=false;
+const guidesLocked=()=>false;
+/* the data shown: the finished run chosen, or the run in progress (quadrats measured so far) */
+function liveRun(){return{live:true,s:cr.s,zones:cr.zones.map(z=>({key:z.key,trueN:z.trueN,quads:z.quads.slice(0,z.done)}))};}
+const curRun=()=>cr&&cr.status==="run"&&cr.started?liveRun():showRun||cRuns[cRuns.length-1]||null;
+const measOK=(s,m)=>!(s.tool==="point"&&m==="n");
+const effMeas=s=>measOK(s,gMeas)?gMeas:"cov";
+const MEASN={n:"Daisy plants per quadrat",cov:"Percentage cover / %"};
+function niceMax(v){const c=[2,4,5,8,10,12,15,20,25,30,40,50,60,80,100];return c.find(x=>x>=v)||Math.ceil(v/20)*20;}
+function axisY(g,x0,x1,y0,y1,hi,lab){const st=hi<=5?1:hi<=12?2:hi<=30?5:hi<=60?10:20;for(let v=0;v<=hi+1e-9;v+=st){const y=y1-(y1-y0)*v/hi;g.push(`<line class="g-maj" x1="${x0}" y1="${y}" x2="${x1}" y2="${y}"/><text class="f-sm" style="font-size:10px" x="${x0-4}" y="${y+3}" text-anchor="end">${v}</text>`);}
+ g.push(`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/><text class="f-sm" style="font-size:11px" transform="translate(13 ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">${lab}</text>`);}
+/* two areas: each quadrat as a dot, the mean as a bar, optional error bars of ± 1 or ± 2 standard deviations */
+function dotSVG(r,o){o=o||{};const W=360,H=270,x0=48,x1=W-12,y0=14,y1=H-40,m=o.meas||"n",eb=o.eb||"none",zs=r.zones;
+ const V=zs.map(z=>zVals(z,m,r.s)),k=eb==="sd2"?2:eb==="sd1"?1:0;let hi=0;V.forEach(a=>{if(!a.length)return;hi=Math.max(hi,...a);const sd=sdOf(a);if(k&&sd!=null)hi=Math.max(hi,mean(a)+k*sd);});hi=niceMax(Math.max(hi,4));
+ const Y=v=>y1-(y1-y0)*Math.max(0,v)/hi,g=[];axisY(g,x0,x1,y0,y1,hi,MEASN[m]);
+ zs.forEach((z,i)=>{const cx=x0+(x1-x0)*(i+.5)/zs.length,a=V[i];g.push(`<text class="f-sm" style="font-size:11px;font-weight:700" x="${cx}" y="${y1+16}" text-anchor="middle">${ZONE[z.key].n}</text>`);
+  if(!a.length)return;const cnt={};a.forEach((v,j)=>{const c=cnt[v]=(cnt[v]||0)+1;const dx=((c-1)%9-(Math.min(9,a.filter(w=>w===v).length)-1)/2)*5.2;g.push(`<circle class="g-rep" cx="${(cx+dx).toFixed(1)}" cy="${(Y(v)-Math.floor((c-1)/9)*3).toFixed(1)}" r="2.4"/>`);});
+  const mu=mean(a),sd=sdOf(a);g.push(`<path class="g-mbar" d="M${cx-34} ${Y(mu)} H${cx+34}"/><text class="f-sm" style="font-size:10px;font-weight:700" x="${cx+38}" y="${Y(mu)+3}">mean ${f1(mu)}</text>`);
+  if(k&&sd!=null){const lo=mu-k*sd,hi2=mu+k*sd;g.push(`<path class="g-eb" d="M${cx-44} ${Y(lo)} V${Y(hi2)} M${cx-49} ${Y(lo)} H${cx-39} M${cx-49} ${Y(hi2)} H${cx-39}"/>`);if(lo<0)g.push(`<text class="f-sm" style="font-size:9px" x="${cx-44}" y="${y1-3}" text-anchor="middle">↓</text>`);}});
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Dot plot of "+MEASN[m].toLowerCase()+" in each area: each small circle is one quadrat and the bar is the mean")}">${g.join("")}</svg>`;}
+/* running mean: the mean of the first 1, 2, 3 … quadrats */
+function runSVG(r,o){o=o||{};const W=360,H=270,x0=48,x1=W-12,y0=14,y1=H-40,m=o.meas||"n",zs=r.zones,N=Math.max(...zs.map(z=>z.quads.length),2);
+ const RM_=zs.map(z=>{let s=0;return zVals(z,m,r.s).map((v,i)=>(s+=v)/(i+1));});const hi=niceMax(Math.max(4,...RM_.flat())),Y=v=>y1-(y1-y0)*v/hi,X=i=>x0+(x1-x0)*(i-1)/(N-1),g=[];
+ axisY(g,x0,x1,y0,y1,hi,"Running mean: "+MEASN[m].toLowerCase());const st=N<=10?1:N<=20?2:5;for(let i=1;i<=N;i++)if(i===1||i%st===0)g.push(`<text class="f-sm" style="font-size:10px" x="${X(i)}" y="${y1+13}" text-anchor="middle">${i}</text>`);
+ g.push(`<text class="f-sm" style="font-size:11px" x="${(x0+x1)/2}" y="${H-10}" text-anchor="middle">Number of quadrats</text>`);
+ RM_.forEach((a,i)=>{if(!a.length)return;const cls=i?"g-run2":"g-run";g.push(`<path class="${cls}" d="${a.map((v,j)=>(j?"L":"M")+X(j+1).toFixed(1)+" "+Y(v).toFixed(1)).join(" ")}"/>`);a.forEach((v,j)=>g.push(`<circle class="${cls}d" cx="${X(j+1).toFixed(1)}" cy="${Y(v).toFixed(1)}" r="2"/>`));
+  g.push(`<text class="g-lab" x="${Math.min(X(a.length)-4,x1-4)}" y="${Y(a[a.length-1])-8}" text-anchor="end">${ZONE[zs[i].key].n}</text>`);});
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Running mean against the number of quadrats for each area">${g.join("")}</svg>`;}
+/* transect: number (or cover) against light intensity, or along the transect */
+function scatSVG(r,o){o=o||{};const W=360,H=270,x0=48,x1=W-24,y0=14,y1=H-40,m=o.meas||"n",xv=o.x||"lux",z=r.zones[0],Qs=z.quads,g=[];
+ const ys=Qs.map(q=>qVal(q,m,r.s)),xs=Qs.map(q=>xv==="lux"?q.lux:q.a),hi=niceMax(Math.max(4,...ys)),xm=xv==="lux"?Math.max(4000,Math.ceil(Math.max(...xs,1)/2000)*2000):20;
+ const X=v=>x0+(x1-x0)*v/xm,Y=v=>y1-(y1-y0)*v/hi;axisY(g,x0,x1,y0,y1,hi,MEASN[m]);
+ const xst=xv==="lux"?(xm>20000?10000:2000):2;for(let v=0;v<=xm;v+=xst)g.push(`<line class="g-min" x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y1}"/><text class="f-sm" style="font-size:10px" x="${X(v)}" y="${y1+13}" text-anchor="middle">${xv==="lux"?fmtN(v):v}</text>`);
+ g.push(`<text class="f-sm" style="font-size:11px" x="${(x0+x1)/2}" y="${H-10}" text-anchor="middle">${xv==="lux"?"Light intensity / lux":"Distance from the tree trunks / m"}</text>`);
+ if(xv==="dist"&&Qs.length>1)g.push(`<path class="g-run" d="${Qs.map((q,i)=>(i?"L":"M")+X(xs[i]).toFixed(1)+" "+Y(ys[i]).toFixed(1)).join(" ")}"/>`);
+ Qs.forEach((q,i)=>g.push(`<circle class="g-mean" cx="${X(xs[i]).toFixed(1)}" cy="${Y(ys[i]).toFixed(1)}" r="3"/>`));
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Scatter graph of ${MEASN[m].toLowerCase()} against ${xv==="lux"?"light intensity":"distance along the transect"}; each dot is one quadrat">${g.join("")}</svg>`;}
+function hideStats(){const t=typeof activeTask==="function"?activeTask():null;return!!(t&&t.hideStats&&!ST.res[t.id]);}
+function hideSum(){const t=typeof activeTask==="function"?activeTask():null;return!!(t&&t.hideSum&&!ST.res[t.id]);}
+function statText(r){const m=effMeas(r.s),tr=r.s.design==="transect";if(tr){const Qs=r.zones[0].quads;if(Qs.length<5)return"";const sp=spearman(Qs.map(q=>q.lux),Qs.map(q=>qVal(q,m,r.s)));
+  if(!sp)return "Correlation is undefined when all values of one variable are the same.";return`<b>Approximate statistics:</b> Spearman's rank correlation between light intensity and ${m==="n"?"number of daisy plants":"percentage cover"}: r<sub>s</sub> = ${neg(sp.rs.toFixed(2))}, n = ${sp.n}, ${fP(sp.p)}.`;}
+ const[a,b]=r.zones.map(z=>zVals(z,m,r.s));const tt=tTest(a,b);if(!tt)return "A t-test cannot be calculated: each group needs at least two observations and the standard error must be non-zero.";
+ return`<b>Approximate statistics:</b> Welch's t-test comparing the mean ${m==="n"?"number of daisy plants":"percentage cover"} per quadrat in the two areas: t = ${tt.t.toFixed(2)}, degrees of freedom = ${tt.df.toFixed(1)}, ${fP(tt.p)}.`;}
+function gDraw(){const r=curRun(),box=$("#statbox");if(!r||!r.zones.some(z=>z.quads.length)){$("#gsvg").innerHTML=`<text class="f-sm" x="180" y="135" text-anchor="middle">Sample some quadrats to plot the graph.</text>`;$("#gnote").textContent="";box.hidden=true;return;}
+ const m=effMeas(r.s),tr=r.s.design==="transect",core=isCore();
+ const svg=tr?scatSVG(r,{meas:m,x:gX}):gView==="run"&&!core?runSVG(r,{meas:m}):dotSVG(r,{meas:m,eb:core?"none":gEB});
+ $("#gsvg").innerHTML=svg.replace(/^<svg[^>]*>|<\/svg>$/g,"");
+ $("#gnote").textContent=(r.live?"Plotting as each quadrat is sampled. ":`Showing run ${r.id}: ${cshort(r.s)}. `)+(tr?"Each dot is one quadrat.":gView==="run"&&!core?"Each line shows how the mean changes as more quadrats are added.":"Each small circle is one quadrat; the bar is the mean.");
+ const done=!r.live,hs=hideStats();box.hidden=!done;if(done)box.innerHTML=hs?'<p class="spec">The statistics software\'s result is hidden until you have answered this question.</p>':`<p>${statText(r)}</p><p class="spec">${tr?"The approximate two-sided P value assumes the null hypothesis and the test assumptions. Quadrats along a transect can be spatially dependent.":"The approximate two-sided P value assumes the null hypothesis and the test assumptions. Spatial dependence and non-normal counts can make it unreliable."}</p>`;}
+const GCT=()=>{const tr=CS.design==="transect"||(curRun()&&curRun().s.design==="transect");return tr?[["gx","Plot against",[["lux","Light intensity"],["dist","Distance"]]],["gmeas","Measure",[["n","Number of plants"],["cov","Percentage cover"]]]]:
+ [["gview","Graph",[["means","Each quadrat and mean"],["run","Running mean"]]],["gmeas","Measure",[["n","Number of plants"],["cov","Percentage cover"]]],["geb","Error bars",[["none","None"],["sd1","± 1 SD"],["sd2","± 2 SD"]]]];};
+const gGet=k=>({gx:gX,gmeas:gMeas,gview:gView,geb:gEB}[k]);
+let gSig="";
+function gCtrlSync(){const C=GCT(),core=isCore(),r=curRun(),pt=r&&r.s.tool==="point",sig=C.map(c=>c[0]).join()+core+pt+gView;
+ if(sig!==gSig){gSig=sig;$("#gctrls").innerHTML=C.filter(([k])=>!(core&&(k==="geb"||k==="gview"))&&!(pt&&k==="gmeas")&&!(k==="geb"&&gView==="run")).map(([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`).join("");}
+ $$("#gctrls input").forEach(i=>i.checked=gGet(i.name)===i.value);}
+const syncGraphCtrls=gCtrlSync;
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gx")gX=i.value;if(i.name==="gmeas")gMeas=i.value;if(i.name==="gview")gView=i.value;if(i.name==="geb")gEB=i.value;renderTasks();});
+
+/* ---------- results tables ---------- */
+function renderResults(){if(!cr)return;const live=cr.status==="run"&&cr.started,r=live?null:curRun();
+ if(!live&&!r){$("#results").innerHTML='<p class="spec">No runs yet. Results appear here as you sample each quadrat.</p>';return;}
+ const s=live?cr.s:r.s,pt=s.tool==="point",tr=s.design==="transect",core=isCore(),hs=hideSum();
+ const zs=live?cr.zones.map(z=>({key:z.key,trueN:z.trueN,dup:z.dup,quads:z.quads,done:z.done,shownN:z.shown?z.quads.length:z.shownN})):r.zones.map(z=>({...z,done:z.quads.length,shownN:z.quads.length}));
+ const opts=(r&&!cRuns.some(x=>x.id===r.id)?[r]:[]).concat(cRuns).map(x=>`<option value="${x.id}"${r&&x.id===r.id?" selected":""}>Run ${x.id}: ${esc(cshort(x.s))}</option>`).join("");
+ const head=tr?["Distance along the tape / m"]:["Quadrat","Coordinates (x, y) / m"];const H=head.concat(pt?["Pins touching a daisy (of 10)"]:["Daisy plants","Cover / %"],["Light intensity / lux"]);
+ let h=`${cRuns.length>1&&!live?`<div class="tsel"><label for="runsel">Show</label><select id="runsel">${opts}</select></div>`:""}<div class="res">`;
+ zs.forEach(z=>{const rows=z.quads.map((q,k)=>{if(!tr&&k>=z.shownN)return"";const d=k<z.done;const c=tr?[`<td class="n">${q.a}</td>`]:[`<td class="n">${k+1}</td>`,`<td class="n">${q.a.toFixed(1)}, ${q.b.toFixed(1)}</td>`];
+   return`<tr>${c.join("")}${pt?`<td class="n">${d?q.hits:""}</td>`:`<td class="n">${d?q.n:""}</td><td class="n">${d?q.cov:""}</td>`}<td class="n">${d?fmtN(q.lux):""}</td></tr>`;}).join("");
+  h+=`<div class="fig"><div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>${ZONE[z.key].n}${tr?": a quadrat every 1 m, 0 m at the tree trunks":""}. ${live?"Sampling now.":"Run "+r.id+"."} Simulated readings.</caption><thead><tr>${H.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${rows||`<tr><td colspan="${H.length}">${tr?"Not sampled yet.":"Coordinates not generated yet."}</td></tr>`}</tbody></table></div>${!tr&&z.dup&&s.place==="random"&&z.shownN?`<p class="spec">${z.dup} coordinate pair${z.dup===1?"":"s"} came up a second time and ${z.dup===1?"was":"were"} replaced, so no quadrat is sampled twice.</p>`:""}</div>`;});
+ if(!tr){const sr=zs.map(z=>{const Qs=z.quads.slice(0,z.done);if(!Qs.length)return`<tr><th scope="row">${ZONE[z.key].n}</th><td colspan="9">Not sampled yet.</td></tr>`;
+   const n=Qs.map(q=>q.n),c=Qs.map(q=>pt?q.hits*10:q.cov),l=Qs.map(q=>q.lux),mn=mean(n);
+   return`<tr><th scope="row">${ZONE[z.key].n}</th><td class="n">${Qs.length}</td>${pt?"":`<td class="n">${hs?"?":f1(mn)}</td>`}<td class="n">${hs?"?":f1(mean(c))}</td><td class="n">${fmtL(mean(l))}</td>${pt?"":`<td class="n">${hs?"?":fmtN(mn*QPER)}</td>`}${core?"":`${pt?"":`<td class="n">${n.length>1?f1(sdOf(n)):"—"}</td>`}<td class="n">${fmtN(z.trueN)}</td>`}</tr>`;}).join("");
+  h+=`<div class="fig"><div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>Summary for each area (10 m × 10 m = 100 m², so 400 quadrats of 0.25 m² would cover it).</caption><thead><tr><th scope="col">Area</th><th scope="col">Quadrats</th>${pt?"":'<th scope="col">Mean plants per quadrat</th>'}<th scope="col">Mean cover / %</th><th scope="col">Mean light / lux</th>${pt?"":'<th scope="col">Estimated plants in the area</th>'}${core?"":`${pt?"":'<th scope="col">Standard deviation of plants per quadrat</th>'}<th scope="col">Actual plants in the area (known only to the simulation)</th>`}</tr></thead><tbody>${sr}</tbody></table></div>${hs?'<p class="spec">The means and the estimate are hidden until you have calculated them yourself.</p>':""}${pt?'<p class="spec">With a point frame, percentage cover = hits ÷ pins used × 100. It does not count plants, so it cannot estimate the number in the area.</p>':""}</div>`;}
+ h+="</div>";$("#results").innerHTML=h;
+ const sel=$("#runsel");if(sel)sel.onchange=()=>{showRun=cRuns.find(x=>x.id===+sel.value)||null;gCtrlSync();gDraw();renderResults();};}
+
+/* ================= Panel switching ================= */
+let panel="lab",curTaskPanel=null,taskShown=null;
+function setPanel(p){panel=p;["lab","task"].forEach(k=>$("#p-"+k).hidden=p!==k);renderTabs();}
+function renderTabs(){const tabs=[["lab","Practical"]];if(curTaskPanel)tabs.push(["task","Task data"]);
+ $("#ptabs").innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" class="chip${panel===k?" sel":""}" aria-selected="${panel===k}" data-p="${k}">${l}</button>`).join("");}
+$("#ptabs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)setPanel(b.dataset.p);});
+function showTaskPanel(tp){curTaskPanel=tp||null;if(tp)$("#p-task").innerHTML=diagHTML(tp.diag);}
+
+/* ================= Task engine (from RP11) =================
+ Areas: Core investigation (what every student should do), Investigate further (independent cards, any order), Apply.
+ Task types: info, predict (outcome + reason, locked, observed in a run; a wrong prediction must be corrected before
+ it counts as "right after support"), mcq (variants: a fresh question after feedback), num (bound to one saved run),
+ multi, control (set something in the model, then check), write (self-checked against criteria: never automatic).
+ Results: "ind" right first time with no help; "sup" right after feedback, a hint, a fresh question, a correction or
+ a revealed answer (construction lines or the results table); "self:n/m"; "seen" for information.
+ Runs are saved with progress, so evidence survives reloads and later experiments. */
+let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},bind:{},peek:{},rt:{},tried:{},lost:{}},fresh=null;
+const SKEY="nj-rp12-v1";
+try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);}}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns.slice(-30),cid:cId}));document.getElementById("save-warning").hidden=true;}catch(e){document.getElementById("save-warning").hidden=false;}}
+function setOK(m,n){return cmatch(cr.s,n);}
+function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
+const ALL=()=>SECTIONS.flatMap(s=>s.tasks);
+const find=id=>ALL().find(t=>t.id===id);
+const secIdx=id=>SECTIONS.findIndex(s=>s.id===id);
+const secDone=i=>SECTIONS[i].tasks.every(t=>ST.adv[t.id]);
+const secStarted=i=>SECTIONS[i].tasks.some(t=>ST.adv[t.id]||ST.res[t.id]);
+const AREAS=[["core","Core"],["explore","Investigate further"],["apply","Apply"]];
+const inArea=a=>SECTIONS.map((s,i)=>i).filter(i=>SECTIONS[i].area===a);
+/* the run a task uses: once a numerical task has used a run, it keeps it */
+function taskRun(t){if(!t||!t.m)return null;if(t.type==="predict")return ST.seen[t.id]||null;const b=ST.bind[t.id];if(b!=null){const r=cRuns.find(x=>x.id===b);if(r)return r;loseEvidence(t,b);}
+ const r=latestRun(t.m,t.need,t.filt);if(r&&t.type==="num"){ST.bind[t.id]=r.id;save();}return r;}
+/* saved evidence that can no longer be found: say so, and withdraw any completion that relied on it */
+function loseEvidence(t,id){ST.lost[t.id]=id;delete ST.bind[t.id];delete ST.res[t.id];delete ST.adv[t.id];delete ST.seen[t.id];delete ST.lock[t.id];delete ST.peek[t.id];save();}
+function validateEvidence(){for(const t of ALL()){if(!t.m)continue;
+  if(t.type==="num"&&ST.bind[t.id]!=null&&!cRuns.some(r=>r.id===ST.bind[t.id]))loseEvidence(t,ST.bind[t.id]);
+  else if(t.type==="num"&&ST.res[t.id]&&ST.bind[t.id]==null)loseEvidence(t,"?");
+  if((t.type==="predict"||t.type==="run")&&(ST.res[t.id]||ST.adv[t.id])&&!(ST.seen[t.id]&&ST.seen[t.id].s))loseEvidence(t,"?");}}
+const lostNote=t=>ST.lost[t.id]!=null?`<p class="note">The saved run${ST.lost[t.id]==="?"?"":" "+ST.lost[t.id]} for this task could not be found, so this task has been reset. Run the method again to complete it.</p>`:"";
+function newerRun(t){const b=ST.bind[t.id],r=latestRun(t.m,t.need,t.filt);return r&&b!=null&&r.id!==b?r:null;}
+
+function renderNav(){$("#nav").innerHTML=AREAS.map(([a,l])=>{const ix=inArea(a),done=ix.filter(secDone).length,sel=ST.area===a;
+  const st=a==="explore"?(done===ix.length?' <span class="tick" aria-label="complete">✓</span>':` <span class="cnt">${done} of ${ix.length}</span>`):done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
+  return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
+function goArea(a){ST.area=a;if(a==="core"&&cr&&(cr.status==="ready"||cr.status==="done")&&Object.keys(CSTD).some(k=>CS[k]!==CSTD[k]))cApply({});ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
+
+function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
+ return`<p class="need">${help?`Set-up needed: ${esc(d)}. `:""}${ok?`<span class="ok">Your set-up matches. Run the method: step by step, or with Run all steps.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
+function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.length,hash(seed));
+ return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
+  return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
+const nw=id=>fresh===id?" new":"";
+const resultBadge=id=>{const r=ST.res[id];return r==="ind"?'<span class="badge b-ind">Right first time</span>':r==="sup"?'<span class="badge b-sup">Right after support</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} points</span>`:r==="seen"?'<span class="badge">Viewed</span>':"";};
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
+const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Show a hint (counts as help)</button></div>`):"";
+const okIdx=opts=>opts.findIndex(o=>o.ok);
+
+function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);
+ if(t.type==="info"){h+=(t.html||"")+(t.steps?`<ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+(t.text?`<p>${t.text}</p>`:"");
+  if(t.need)h+=`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">${t.btn||"Use this set-up"}</button></div>`;return h+nextBtn(t)+"</div>";}
+ if(t.type==="run"){const r=latestRun(t.m,t.need,t.filt);if(r&&!ST.res[t.id]){ST.res[t.id]="seen";ST.seen[t.id]=r;delete ST.lost[t.id];save();}const R=ST.seen[t.id]||r;
+  return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
+ if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
+  if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
+   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
+  h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
+  h+=`<p class="spec">Your prediction: ${oo.t}. Your reason: ${rr.t}.</p>`;
+  if(oo.ok&&rr.ok)return h+`<div class="fb good${nw(t.id)}"><h3>Your prediction and reason were right.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  // correction needed before it can count as right after support
+  const wo=[ST.pick[t.id+"o"]],wr=[ST.pick[t.id+"r"]];
+  h+=`<div class="fb bad${nw(t.id)}"><h3>${oo.ok?"Your prediction was right, but your reason has a missing link.":"That is not what happened."}</h3>${oo.ok?"":`<p>${oo.fb||""}</p>`}${rr.ok?"":`<p>${rr.fb||""}</p>`}</div>`;
+  if(res)return h+`<div class="fb good"><h3>Corrected.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
+  if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
+  if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
+  h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  h+=`<p><b>${t.q}</b></p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+ if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
+  if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
+  if(r){h+=`<p class="spec">Using run ${r.id} (${esc(cshort(r.s))}), shown on the graph.</p>`;const nr=!res&&newerRun(t);if(nr)h+=`<div class="row"><button type="button" class="btn small" data-act="rebind" data-id="${t.id}">Use my newer run ${nr.id} instead</button></div>`;}
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
+  h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p>${ST.peek[t.id]&&res==="sup"?'<p class="spec">Counted as right after support: the construction lines showed the value.</p>':""}</div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
+  return h+hintBtn(t)+"</div>";}
+ if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
+  h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
+  const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
+  if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="selfdone" data-id="${t.id}">Save my self-check</button>${rv}</div></div>`;}
+ return h+"</div>";}
+
+function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res[t.id]==="ind"),sup=T.filter(t=>t.skill&&ST.res[t.id]==="sup"),wr=T.filter(t=>t.type==="write");
+ let h=`<div class="task done"><h3>${sec.name}: complete</h3>`;
+ if(ind.length)h+=`<p><b>Right first time, without help:</b></p><ul>${ind.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ if(sup.length)h+=`<p><b>Right after support (worth revisiting):</b></p><ul>${sup.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ wr.forEach(t=>{const r=ST.res[t.id]||"";h+=`<p><b>Written answer:</b> self-checked, ${r.slice(5)} points.</p>`;});
+ h+=sec.outro||"";
+ if(sec.area==="explore")h+=`<p class="spec">Each card in Investigate further covers a different kind of exam question about this practical.</p><div class="row"><button type="button" class="btn primary" data-act="hub">Back to Investigate further</button><button type="button" class="btn" data-act="goarea" data-a="apply">Go to Apply</button></div>`;
+ else if(sec.area==="core")h+=`<div class="row"><button type="button" class="btn primary" data-act="goarea" data-a="explore">Next: Investigate further</button><button type="button" class="btn" data-act="goarea" data-a="apply">Go to Apply</button></div>`;
+ return h+"</div>";}
+function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
+function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Sampling decisions, errors and statistics</h2><p class="opt-note">Exam questions on this practical often go beyond the method: what changes the results, where errors come from, and how far you can trust the conclusion. Each card covers one of these. Open them in any order: each sets up its own starting conditions and opens the practical.</p></div><div class="hub">`;
+ ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
+  h+=`<article class="vcard${s.key?" key":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p>${s.exam?`<p class="spec"><b>In the exam:</b> ${s.exam}</p>`:""}<p class="spec">Starts with: ${esc(cshort({...CSTD,...(s.start||{})}))}. ${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
+ return h+"</div>";}
+let shownFor=null;
+function syncTaskView(at){// the graph shows the run the task uses, with the graph settings the task needs
+ const tr=at&&at.m&&(at.type==="num"||at.type==="predict")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
+ if(at&&at.id!==shownFor&&at.g){if(at.g.view)gView=at.g.view;if(at.g.meas)gMeas=at.g.meas;if(at.g.eb)gEB=at.g.eb;if(at.g.x)gX=at.g.x;}
+ shownFor=at&&at.id;gCtrlSync();gDraw();renderResults();}
+function renderTasks(scroll){if(!cr)return;coreView();const hub=ST.area==="explore"&&ST.sec==null;document.body.classList.toggle("hubmode",hub);if(!hub&&ST.sec==null)ST.sec=inArea(ST.area)[0];
+ const at=activeTask();syncTaskView(at);let h="";
+ if(hub)h=hubHTML();else{const sec=SECTIONS[ST.sec],i=at?sec.tasks.indexOf(at):sec.tasks.length,help=sec.help;
+  h=`<div class="sechead">${sec.area==="explore"?`<div class="row"><button type="button" class="btn small" data-act="hub">← Investigate further</button></div>`:""}<p class="phase">${sec.area==="core"?"Core investigation":AREAS.find(a=>a[0]===sec.area)[1]}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p>`;
+  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Set up the starting conditions</button></div>`;
+  h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
+  h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
+  const doneT=sec.tasks.filter(t=>ST.adv[t.id]);
+  if(doneT.length)h+=`<details class="donelist"><summary>Completed here (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title} ${resultBadge(t.id)}</li>`).join("")}</ul></details>`;}
+ fresh=null;const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
+ $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
+ const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"lab");
+ const key=hub?"hub":at?at.id:"sum"+ST.sec;if(key!==taskShown){taskShown=key;showTaskPanel(tp);setPanel(want);}else renderTabs();
+ renderNav();save();if(scroll)$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});}
+
+function resolveCheck(t,usedSupport){delete ST.lost[t.id];ST.res[t.id]=usedSupport||ST.hint[t.id]||ST.peek[t.id]?"sup":"ind";}
+$("#tasks").addEventListener("change",e=>{const i=e.target;
+ if(i.type==="radio")ST.pick[i.name]=+i.value;
+ if(i.dataset.multi){const a=ST.pick[i.dataset.multi]=(ST.pick[i.dataset.multi]||[]).filter(x=>x!==+i.value);if(i.checked)a.push(+i.value);}
+ if(i.dataset.self){const s=ST.self[i.dataset.self];s.ticks=(s.ticks||[]).filter(x=>x!==+i.value);if(i.checked)s.ticks.push(+i.value);}
+ save();});
+let saveT=null;$("#tasks").addEventListener("input",e=>{const i=e.target;if(i.id&&i.id.startsWith("in-")){const t=find(i.id.slice(3));ST.txt[t.id+":"+(ST.vr[t.id]||0)]=i.value;}if(i.id&&i.id.startsWith("wr-"))ST.txt[i.id.slice(3)]=i.value;clearTimeout(saveT);saveT=setTimeout(save,300);});
+addEventListener("pagehide",save);
+$("#tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("in-")){const b=e.target.parentNode.querySelector("button");if(b)b.click();}});
+function toLab(){setPanel("lab");const col=$(".col-app");if(col&&getComputedStyle(col).position==="sticky")col.scrollTo({top:0,behavior:"smooth"});else col.scrollIntoView({behavior:"smooth",block:"start"});}
+$("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const act=b.dataset.act,t=b.dataset.id?find(b.dataset.id):null;
+ if(act==="hub"){ST.area="explore";ST.sec=null;renderTasks(true);return;}
+ if(act==="goarea"){goArea(b.dataset.a);return;}
+ if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
+ if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
+ if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
+ if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
+ if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
+ if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
+  ST.lock[t.id]=cId;renderTasks();return;}
+ if(act==="corr"){const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]],co=oo.ok?null:ST.pick[t.id+"co"],cw=rr.ok?null:ST.pick[t.id+"cr"];
+  if((!oo.ok&&co==null)||(!rr.ok&&cw==null)){$("#m-"+t.id).textContent="Choose your corrected answer first.";return;}
+  const bad=[];if(!oo.ok&&!t.out[co].ok)bad.push(t.out[co].fb||"That outcome does not match what you observed.");if(!rr.ok&&!t.why[cw].ok)bad.push(t.why[cw].fb||"That reason does not explain it.");
+  if(bad.length){$("#m-"+t.id).textContent="Not yet. "+bad.join(" ");return;}
+  ST.res[t.id]="sup";fresh=t.id;renderTasks();say("Corrected.");return;}
+ if(act==="check"){const vi=ST.vr[t.id]||0,key=t.id+":"+vi,p=ST.pick[key],w=ST.wr[key]||[];if(p==null||w.includes(p)){$("#m-"+t.id).textContent="Choose an answer first.";return;}
+  fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
+  if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
+  renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
+ if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
+  const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+  if(issues.length){ST.wr[t.id]=issues;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
+  renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
+ if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
+ if(act==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,v=parseNum(ST.txt[t.id+":"+vi]),key=t.id+":"+vi;fresh=t.id;
+  if(isNaN(v)){ST.wr[key]="Type a number. Standard form such as 7.8 × 10^-3 or 7.8e-3 is fine.";renderTasks();return;}
+  const a=V.ans(r),tol=t.rel?Math.abs(a)*t.rel:t.tol;
+  if(a!=null&&Math.abs(v-a)<=tol+1e-12){const anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":"));resolveCheck(t,anyWrong||vi>0);}
+  else{const hit=(V.errs?V.errs(r):[]).find(([x])=>x!=null&&Math.abs(v-x)<=Math.max(tol,Math.abs(x)*.02)+1e-12);ST.wr[key]=hit?hit[1]:t.generic||"Check your working, one step at a time.";}
+  renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[key]);return;}
+ if(act==="write"){const txt=(ST.txt[t.id]||"").trim();if(txt.length<20){$("#m-"+t.id).textContent="Write a little more first: at least one full sentence.";return;}
+  ST.self[t.id]={ticks:(ST.self[t.id]&&ST.self[t.id].ticks)||[]};delete ST.res[t.id];renderTasks();return;}
+ if(act==="revise"){ST.self[t.id]={...(ST.self[t.id]||{}),rev:true};delete ST.res[t.id];renderTasks();return;}
+ if(act==="selfdone"){const n=(ST.self[t.id].ticks||[]).length;ST.res[t.id]=`self:${n}/${t.crit.length}`;fresh=t.id;renderTasks();return;}});
+function applyStart(s){cApply(s.start);if(s.graph){if(s.graph.view)gView=s.graph.view;if(s.graph.meas)gMeas=s.graph.meas;if(s.graph.eb)gEB=s.graph.eb;if(s.graph.x)gX=s.graph.x;gCtrlSync();}}
+function onRun(m,r){for(const t of ALL()){if(t.type==="predict"&&t.m===m&&t.id in ST.lock&&!ST.seen[t.id]&&r.id>ST.lock[t.id]&&cmatch(r.s,t.need)&&(!t.filt||t.filt(r))){
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];ST.seen[t.id]=r;delete ST.lost[t.id];if(oo.ok&&rr.ok)ST.res[t.id]=ST.hint[t.id]?"sup":"ind";fresh=t.id;}}renderTasks();}
+
+
+/* ================= Task data (Apply): illustrative, made up for the questions ================= */
+const DIAG={
+ pop:{t:"Daisies in a school field",cap:"Number of daisy plants in ten 0.5 m × 0.5 m quadrats placed at random coordinates in a field 20 m × 15 m.",head:["Quadrat","Daisy plants"],rows:[4,2,5,0,3,6,2,4,3,3].map((v,i)=>[String(i+1),String(v)])},
+ cov:{t:"Clover in a lawn",cap:"Percentage cover of white clover in five quadrats placed at random.",head:["Quadrat","Cover / %"],rows:[12,30,25,8,15].map((v,i)=>[String(i+1),String(v)])},
+ sd2:{t:"Two areas compared",cap:"Number of daisy plants per quadrat, 10 quadrats in each area.",head:["Area","Mean","Standard deviation"],rows:[["Open","6.4","1.3"],["Shaded","1.2","0.8"]],note:"t = (x̄₁ − x̄₂) ÷ √( s₁²/n₁ + s₂²/n₂ ). Degrees of freedom = n₁ + n₂ − 2."},
+ sp:{t:"A short transect",cap:"Light intensity and number of daisy plants in six quadrats along a transect.",head:["Quadrat","Light intensity / lux","Daisy plants"],rows:[["1","800","0"],["2","1500","2"],["3","3200","1"],["4","5600","4"],["5","9100","7"],["6","12 000","5"]],
+  note:"Spearman's rank: r<sub>s</sub> = 1 − 6Σd² ÷ ( n(n² − 1) ), where d is the difference between the two ranks of each quadrat and n is the number of quadrats."},
+ sd5:{t:"Five quadrats",cap:"Number of daisy plants in five quadrats.",head:["Quadrat","Daisy plants"],rows:[4,6,5,9,6].map((v,i)=>[String(i+1),String(v)]),note:"s = √( Σ(x − x̄)² ÷ (n − 1) ), where x̄ is the mean and n the number of values."}};
+function diagHTML(k){const d=DIAG[k];if(!d)return"";let h=`<div class="fig app"><h3 class="figh">${d.t}</h3>`;
+ h+=`<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>${d.cap}</caption><thead><tr>${d.head.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${d.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?"n":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+ if(d.note)h+=`<p class="spec">${d.note}</p>`;return h+`<p class="spec">Illustrative data, made up for these questions.</p></div>`;}
+
+/* ================= Content: Core investigation, Investigate further, Apply ================= */
+const O=(t,fb)=>({t,ok:false,fb}),K=t=>({t,ok:true});
+const N=o=>({...CSTD,...o});
+const zOf=(r,k)=>r.zones.find(z=>z.key===k);
+const mN=(r,k)=>mean(zOf(r,k).quads.map(q=>q.n));
+const mL=(r,k)=>mean(zOf(r,k).quads.map(q=>q.lux));
+const sumN=(r,k)=>zOf(r,k).quads.reduce((s,q)=>s+q.n,0);
+const hitsOf=(r,k)=>zOf(r,k).quads.reduce((s,q)=>s+q.hits,0);
+const r1=v=>Math.round(v*10)/10;
+const runMean=(r,k,n)=>{const Qs=zOf(r,k).quads.slice(0,n);return mean(Qs.map(q=>q.n));};
+const BEYOND="AQA's written exams do not ask you to carry out this calculation, but they do ask you to choose a test, or interpret a result or a standard deviation. Calculating it yourself is useful for analysing your own fieldwork data.";
+const ICON={
+ tape:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><path d="M10 6 V36 H54" class="ict2"/><path d="M14 36 v-3 M22 36 v-3 M30 36 v-3 M38 36 v-3 M46 36 v-3 M10 28 h3 M10 20 h3 M10 12 h3"/></g></svg>',
+ rnd:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="8" y="8" width="44" height="28" rx="4"/><text x="30" y="27" text-anchor="middle" class="ict" style="font-size:11px">4.5, 7.0</text></g></svg>',
+ quad:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="14" y="4" width="34" height="34"/><path d="M25 4 V38 M36 4 V38 M14 15 H48 M14 26 H48" stroke-width="1"/><circle cx="22" cy="20" r="4" class="icl"/><circle cx="38" cy="31" r="3" class="icl"/></g></svg>',
+ lux:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="14" y="10" width="30" height="28" rx="4"/><rect x="18" y="15" width="22" height="9" rx="2"/><circle cx="29" cy="31" r="3"/><path d="M50 6 l-4 4 M52 14 h-5 M44 2 v5"/></g></svg>',
+ mean:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><path d="M10 4 V38 H54"/><circle cx="22" cy="14" r="2"/><circle cx="25" cy="20" r="2"/><circle cx="20" cy="24" r="2"/><path d="M14 18 H32" stroke-width="2.6"/><circle cx="42" cy="32" r="2"/><circle cx="45" cy="30" r="2"/><path d="M36 32 H52" stroke-width="2.6"/></g></svg>',
+ test:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><text x="30" y="20" text-anchor="middle" class="ict" style="font-size:11px">t-test</text><text x="30" y="35" text-anchor="middle" class="ict" style="font-size:10px">P ≤ 0.05?</text></g></svg>'};
+const STRIP=`<ol class="strip">${[["tape","Lay two tapes at right angles along two edges"],["rnd","Generate random coordinates"],["quad","Place the quadrat; count the daisies"],["lux","Measure light intensity at each quadrat"],["mean","Repeat in each area; find the means"],["test","Test whether the difference is significant"]].map(([k,t],i)=>`<li><span class="sn">${i+1}</span>${ICON[k]}<span>${t}</span></li>`).join("")}</ol>`;
+const SECTIONS=[
+/* ---------------- Core investigation ---------------- */
+{id:"core",area:"core",name:"Random sampling in two areas",model:"lab",help:true,intro:"Sample an open area and an area shaded by trees at random coordinates, count the daisies and measure light intensity at each quadrat, then compare the two areas with a statistical test.",
+ outro:'<p class="note">Next: Investigate further. Find out how many quadrats you need, what happens when quadrats are placed by eye, how to use a point frame and a transect, and why light readings need care: all of these come up in exam questions.</p>',tasks:[
+ {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the core set-up",html:STRIP+'<p class="spec">Before you start, check the area for hazards such as broken glass, dog mess or stinging plants, and wash your hands afterwards. Run the method in the Practical tab: step by step, or with Run all steps.</p>'},
+ {id:"c2",type:"mcq",title:"Why random coordinates?",skill:"Explain why quadrats are placed at random",
+  v:[{q:"Why do you place the quadrats at random coordinates, rather than choosing where to put them?",opts:[K("To reduce selection bias: each eligible quadrat position has the same chance of being selected"),O("To make sure each quadrat contains some daisies","Choosing places with daisies in them would bias the sample, and the estimate would be too high."),O("Because random sampling needs fewer quadrats","Random placement does not reduce the number of quadrats needed. It removes the bias that comes from choosing."),O("So that the quadrats are evenly spaced","Evenly spaced quadrats are systematic sampling, as along a transect. Random coordinates are not evenly spaced.")],
+   why:"If you choose where to put a quadrat, you tend to pick places that look interesting, such as a clump of daisies. Random coordinates give each eligible quadrat position the same chance of selection, reducing selection bias. A small sample may still be unrepresentative."},
+   {q:"How should the coordinates be chosen?",opts:[K("With a random number generator or random number tables, giving a distance along each tape"),O("By throwing the quadrat over your shoulder","Where a thrown quadrat lands depends on how and where you throw it, so it is not random, and it is unsafe."),O("By walking a set number of paces between quadrats","Pacing a set distance is systematic sampling, not random."),O("By choosing numbers that feel random","Numbers people pick are not random: we avoid some and repeat favourites.")],
+   why:"A random number generator (on a calculator, an app or a spreadsheet) or random number tables gives every coordinate an equal chance. One number gives the distance along one tape, the other the distance along the other."}],
+  help:"In this model, every eligible grid position has the same chance of being chosen."},
+ {id:"c3",type:"predict",m:"lab",need:N({}),title:"Predict, then observe",skill:"Predict and explain how an abiotic factor affects distribution",
+  q:"Predict how the number of daisies per quadrat will differ between the open area and the shaded area under the trees. Then run the method.",
+  out:[K("More daisies per quadrat in the open area"),O("More daisies per quadrat in the shaded area","Look at the results: the open area had more. Daisies are short plants that need light."),O("About the same in both areas","The means were very different. Light intensity differs a lot between the two areas.")],
+  why:[K("Daisies are short plants: under the trees they get less light, so they photosynthesise less, and fewer survive and grow"),O("Daisies move away from the shade to find light","Plants do not move to find light. Fewer daisies survive and grow where there is less light."),O("Daisies do not like the wetter soil in the shade","Soil moisture is not the factor being investigated, and soil under trees is often drier, not wetter. Light intensity is the named factor.")],
+  res:r=>`mean ${f1(mN(r,"open"))} daisy plants per quadrat in the open area and ${f1(mN(r,"shade"))} in the shaded area. Mean light intensity: ${fmtL(mL(r,"open"))} lux in the open and ${fmtL(mL(r,"shade"))} lux in the shade.`,
+  because:"Daisies are low-growing rosette plants. Much less light reaches them under the trees, so they photosynthesise less and fewer survive and grow there. Treat this as a hypothesis: other factors also differ under trees."},
+ {id:"c4",type:"mcq",title:"Plants on the edge",skill:"Use a consistent rule for counting",
+  v:[{q:"A daisy rosette lies across the edge of the quadrat. How should you decide whether to count it?",opts:[K("Use one rule for every quadrat, for example count it only if more than half of the plant is inside"),O("Always count it, because part of it is in the quadrat","Then plants on the edges are over-counted: the same plant could also be counted in a neighbouring quadrat."),O("Decide each time, depending on how much of it you can see","Deciding case by case is not consistent, so quadrats would not all be counted in the same way."),O("Move the quadrat so that no plants cross its edge","Moving the quadrat is choosing its position, which introduces bias.")],
+   why:"The exact rule matters less than using the same rule every time. This simulation counts a plant if the centre of its rosette is inside the quadrat, which is a separate rule from counting more than half of the plant."}]},
+ {id:"c5",type:"num",m:"lab",need:N({}),hideSum:true,title:"Mean number per quadrat",skill:"Calculate a mean from quadrat counts",unit:"plants",tol:.051,missing:"You need a finished run with the core set-up.",
+  v:[{q:()=>"Calculate the mean number of daisy plants per quadrat in the open area, from the counts in your results table. Give your answer to 1 decimal place.",ans:r=>r1(mN(r,"open")),errs:r=>[[sumN(r,"open"),"That is the total. Divide it by the number of quadrats, 10."],[r1(mN(r,"shade")),"That is the shaded area. Use the open area's counts."]],
+   why:r=>`Total ${sumN(r,"open")} plants ÷ 10 quadrats = ${f1(mN(r,"open"))} plants per quadrat.`}],
+  help:"Mean = total number of plants ÷ number of quadrats."},
+ {id:"c6",type:"num",m:"lab",need:N({}),hideSum:true,title:"Estimate the population",skill:"Estimate the size of a population from quadrat data",unit:"plants",rel:.02,missing:"You need a finished run with the core set-up.",
+  worked:"<p>A field 20 m × 20 m = 400 m². Each quadrat is 0.5 m × 0.5 m = 0.25 m², so 400 ÷ 0.25 = 1600 quadrats would cover it. With a mean of 2.5 plants per quadrat: 2.5 × 1600 = 4000 plants.</p>",
+  v:[{q:()=>"The open area is 10 m × 10 m and each quadrat is 0.5 m × 0.5 m. Estimate the number of daisy plants in the whole open area.",ans:r=>mN(r,"open")*400,errs:r=>{const m=mN(r,"open");return[[m*100,"You multiplied by the area in m², 100. Each quadrat is only 0.25 m², so 400 quadrats fit in the area."],[m*4,"That is the number per m². Multiply it by the area, 100 m²."],[m*25,"Each quadrat is 0.25 m², so 400 of them fit in 100 m²: multiply by 400."]];},
+   why:r=>{const z=zOf(r,"open");return`Each quadrat is 0.25 m², so 100 ÷ 0.25 = 400 quadrats fit in the area. ${f1(mN(r,"open"))} × 400 = about ${fmtN(mN(r,"open")*400)} plants. The simulation knows the actual number: ${fmtN(z.trueN)}.`;}}],
+  help:"Work out how many quadrats would fit in the area (area ÷ area of one quadrat), then multiply by the mean per quadrat."},
+ {id:"c7",type:"mcq",title:"Counting or percentage cover?",skill:"Choose between counting and percentage cover",
+  v:[{q:"In a lawn, it is hard to tell where one grass plant ends and the next begins. How should you record the grass in each quadrat?",opts:[K("As percentage cover, because the individual plants cannot be counted"),O("By counting the plants, because counting is more precise","You cannot count plants you cannot tell apart."),O("By counting the shoots","Counting shoots is not counting plants: one grass plant has many shoots."),O("As percentage cover, because it is always more accurate than counting","Percentage cover is an estimate. It is used because individuals cannot be counted, not because it is more accurate.")],
+   why:"Percentage cover estimates the proportion of the quadrat's area covered by a species. Use it when individual plants cannot be counted, as with grasses, mosses or clover. Here, a square counts if more than half of it is covered."}]},
+ {id:"c8",type:"mcq",hideStats:true,title:"Choose the test",skill:"Choose a statistical test",
+  v:[{q:"You want to know whether the difference between the mean number of daisies per quadrat in the two areas is significant. Assuming its conditions are met, which test could compare the means?",opts:[K("Student's t-test, because it compares the means of two sets of data"),O("Chi-squared test","Chi-squared compares observed and expected frequencies in categories, for example whether daisies are present or absent. Here you are comparing two means."),O("Spearman's rank correlation coefficient","A correlation coefficient tests for an association between two variables measured together, as along a transect. Here you are comparing two areas.")],
+   why:"There are two sets of data, the open and the shaded area, each with a mean. You want to know whether the means are significantly different, so a t-test can be used if its assumptions are appropriate."}]},
+ {id:"c9",type:"mcq",hideStats:true,title:"The null hypothesis",skill:"Write a null hypothesis",
+  v:[{q:"Which is the null hypothesis for this t-test?",opts:[K("There is no difference between the mean number of daisies per quadrat in the open and the shaded areas"),O("There are more daisies per quadrat in the open area than in the shaded area","That is the alternative hypothesis. A null hypothesis states that there is no difference."),O("Light intensity causes the difference in the number of daisies","A statistical test cannot show a cause. A null hypothesis states that there is no difference."),O("There is no difference in light intensity between the two areas","The test compares the numbers of daisies, not the light readings.")],
+   why:"A null hypothesis states that there is no difference (or no association). The test finds the probability of getting a difference at least this large if the null hypothesis were true."}]},
+ {id:"c10",type:"mcq",title:"What does P show?",skill:"Interpret a probability value",
+  v:[{q:"Suppose a suitable test gives P = 0.01. Which conclusion is correct?",opts:[K("P is less than 0.05, so reject the null hypothesis: the difference between the means is significant"),O("P is less than 0.05, so accept the null hypothesis","A small P means a difference this large would be unlikely if the null hypothesis were true, so you reject it."),O("The test proves that shade causes there to be fewer daisies","A statistical test can show that a difference is significant, not what causes it."),O("The difference is due to chance","P below 0.05 means the difference is unlikely to be due to chance alone. AQA uses P ≤ 0.05 as the level for significance.")],
+   why:"AQA uses P ≤ 0.05 as the cut-off. If the null hypothesis were true, P = 0.01 is the probability of a test statistic at least as extreme as observed. Reject the null hypothesis: the difference is significant."}]},
+ {id:"c11",type:"mcq",title:"Difference or cause?",skill:"Explain why a correlation or difference does not show cause",
+  v:[{q:"A student concludes: \"Shade causes there to be fewer daisies.\" Why can this investigation not show that?",opts:[K("Other factors also differ under the trees, such as soil moisture and competition, so the difference may not be caused by light"),O("Because only 10 quadrats were used in each area","More quadrats would make the means more reliable, but would not separate light from the other factors."),O("Because the difference was not significant","Statistical significance alone would not establish cause."),O("Because light intensity was measured with a light meter","Measuring light at each quadrat is good practice. The problem is that light was not the only thing that differed.")],
+   why:"In fieldwork you cannot control the other variables. Under trees the soil may be drier, leaves fall on the grass, and other plants may compete. A difference can be consistent with an effect of light, but cannot show that light caused it."}]},
+ {id:"c12",type:"write",title:"Describe the method",q:"Describe how you would use random sampling to compare the number of daisies in an open area and in a shaded area.",
+  crit:[{t:"Lay two tapes at right angles to make a grid"},{t:"Use a random number generator for the coordinates"},{t:"Place a quadrat at each pair of coordinates and count the daisies (or estimate percentage cover)"},{t:"Use a large number of quadrats in each area, for example 10 or more, and calculate the mean"},{t:"Measure light intensity at each quadrat"},{t:"Use a t-test to find out whether the difference between the means is significant"}],
+  model:"In each area, lay two tapes at right angles along two edges. Use a random number generator to give pairs of coordinates, and place a 0.5 m × 0.5 m quadrat at each one. Count the daisy plants in each quadrat. Sample at least 10 quadrats in each area, calculate the mean number per quadrat, and measure the light intensity at each quadrat with a light meter. Use a t-test to find out whether the difference between the two means is significant."}]},
+
+/* ---------------- Investigate further ---------------- */
+{id:"enum",area:"explore",key:true,name:"How many quadrats?",model:"lab",start:{nq:"30"},graph:{view:"run",meas:"n"},card:"Plot a running mean and see where taking more quadrats stops changing the result.",exam:"Explain how you would decide how many quadrats to use.",
+ intro:"Use 30 quadrats in each area and follow the running mean: the mean of the first 1, 2, 3 … quadrats.",tasks:[
+ {id:"n1",type:"run",m:"lab",need:N({nq:"30"}),title:"A running mean",text:"Run the method with 30 quadrats in each area. The graph shows the running mean for each area as each quadrat is added.",
+  res:r=>`In the open area, the running mean was ${f1(runMean(r,"open",3))} after 3 quadrats, ${f1(runMean(r,"open",10))} after 10 and ${f1(runMean(r,"open",30))} after 30. The actual mean, from every plant in the area, is ${f1(zOf(r,"open").trueN/400)}.`},
+ {id:"n2",type:"mcq",title:"Enough quadrats",skill:"Use a running mean to decide how many quadrats to use",
+  v:[{q:"How do you use a running mean to decide how many quadrats are enough?",opts:[K("Keep adding quadrats until the running mean levels off, so that more quadrats change it very little"),O("Stop when the running mean reaches its highest value","The highest value is not special. You are looking for the point where the mean stops changing much."),O("Use the number of quadrats that gives the largest mean","The aim is a representative estimate, not the largest one."),O("Always use 10 quadrats, because that is the AQA number","There is no fixed number: it depends on how much the counts vary.")],
+   why:"At first each new quadrat changes the mean a lot. Once the line levels off, extra quadrats add little, so that number of quadrats is enough."}]},
+ {id:"n3",type:"mcq",title:"Clumps",skill:"Explain how the distribution of a species affects sampling",
+  v:[{q:"Daisies grow in clumps. How does this affect the number of quadrats you need?",opts:[K("More quadrats are needed, because the counts vary a lot from one quadrat to the next"),O("Fewer quadrats are needed, because each clump contains many plants","Clumps make the counts more variable, so a mean from a few quadrats is less reliable."),O("It makes no difference to the number of quadrats","The more the counts vary, the more quadrats you need for a reliable mean.")],
+   why:"A quadrat may land in a clump (many plants) or between clumps (none). The more the counts vary, the more quadrats you need before the mean is reliable. Clumping increases variation between quadrats, so a small sample may not represent the whole area."}]}]},
+{id:"ebias",area:"explore",name:"Random or chosen?",model:"lab",start:{place:"chosen"},card:"Place the quadrats where daisies look plentiful, and compare the estimate with the actual number.",exam:"Explain why the quadrats should be placed at random.",
+ intro:"The simulation knows exactly how many daisies there are, so you can see how far an estimate is from the truth.",tasks:[
+ {id:"b1",type:"predict",m:"lab",need:N({place:"chosen"}),title:"Predict: placed by eye",skill:"Predict the effect of biased sampling",
+  q:"Quadrats are placed by eye, where the daisies look plentiful. Predict how the estimate of the number of daisies in the open area will compare with the actual number.",
+  out:[K("The estimate will be too high"),O("The estimate will be too low","The quadrats were put where daisies looked plentiful, so they had more daisies than average."),O("The estimate will be about right","Compare the estimate with the actual number in the summary table.")],
+  why:[K("People put the quadrats where they can see daisies, so the sample is biased"),O("Placing quadrats by eye means fewer quadrats are used","The same number of quadrats is used. What changes is where they go."),O("Estimates from quadrats are always too high","Estimates from random samples are sometimes too high and sometimes too low, scattered around the actual number.")],
+  res:r=>`estimate ${fmtN(mN(r,"open")*400)} plants in the open area; actual number ${fmtN(zOf(r,"open").trueN)}.`,
+  because:"Choosing positions by eye favours patches with more daisies, so the mean per quadrat, and the estimate, are too high. This is bias, a systematic error. Placing more quadrats by eye would not fix it."},
+ {id:"b2",type:"mcq",title:"The same coordinates twice",skill:"Deal with repeated coordinates",
+  v:[{q:"The same pair of coordinates comes up twice. What should you do?",opts:[K("Generate another pair, so that no place is sampled twice"),O("Sample it twice and record both","Sampling the same place twice gives no new information and gives that spot double weight in the mean."),O("Move the quadrat a little to one side","Moving it is choosing a position, which introduces bias.")],
+   why:"Each quadrat should sample a different, randomly chosen place. The simulation discards repeated pairs and generates another."}]},
+ {id:"b3",type:"mcq",title:"Never exactly right",skill:"Explain sampling error",
+  v:[{q:"Even with random coordinates, an estimate is rarely exactly the actual number. Why?",opts:[K("You sample only part of the area, and the plants are not evenly spread, so each sample differs by chance"),O("Random numbers are not truly random","Random number generators are random enough. The difference comes from sampling only part of the area."),O("The squares in the quadrat make the counts inaccurate","The counts in each quadrat are exact here. The difference comes from which places happened to be sampled.")],
+   why:"This is sampling error. It is random, not biased: estimates from random samples scatter around the actual number, and the scatter gets smaller as you use more quadrats."}]}]},
+{id:"epoint",area:"explore",name:"Point frame",model:"lab",start:{tool:"point"},graph:{meas:"cov"},card:"Use the point frame suggested by AQA: 10 pins at each of 10 positions, and percentage cover from the hits.",exam:"Calculate percentage cover from point-frame data, and explain when percentage cover is used.",
+ intro:"A point frame holds 10 pins in a line. At each position, each pin is lowered and every pin touching a daisy counts as a hit.",tasks:[
+ {id:"f1",type:"run",m:"lab",need:N({tool:"point"}),title:"Sampling with pins",text:"Run the method with the point frame. At each pair of coordinates, the frame's 10 pins are lowered and each pin touching a daisy is a hit.",
+  res:r=>`open area: ${hitsOf(r,"open")} hits from 100 pins; shaded area: ${hitsOf(r,"shade")} hits from 100 pins.`},
+ {id:"f2",type:"num",m:"lab",need:N({tool:"point"}),title:"Cover from hits",skill:"Calculate percentage cover from a point frame",unit:"%",tol:.51,missing:"You need a finished run with the point frame.",
+  v:[{q:()=>"Calculate the percentage cover of daisies in the open area from your point-frame results: 10 positions of 10 pins.",ans:r=>hitsOf(r,"open"),errs:r=>[[hitsOf(r,"open")/10,"That is the mean number of hits per position. Percentage cover = total hits ÷ total pins × 100."]],
+   why:r=>`${hitsOf(r,"open")} hits ÷ 100 pins × 100 = ${hitsOf(r,"open")}%.`}],help:"Percentage cover = number of hits ÷ number of pins × 100."},
+ {id:"f3",type:"mcq",title:"Cover is not a count",skill:"Distinguish percentage cover from numbers of individuals",
+  v:[{q:"Why can't point-frame results be used to estimate the number of daisy plants in the area?",opts:[K("A point frame measures how much ground the leaves cover, not how many separate plants there are"),O("Because 100 pins is too few","More pins give a better estimate of cover, but they still do not count plants."),O("Because the pins might miss small plants","They might, but the main point is that a hit records cover: one large plant can be hit by several pins.")],
+   why:"One large rosette can be hit by several pins, and a small one by none. A point frame measures percentage cover. To estimate a population you need the number of plants per quadrat."}]}]},
+{id:"etrans",area:"explore",key:true,name:"A transect from the trees",model:"lab",start:{design:"transect"},graph:{x:"lux",meas:"n"},card:"Sample at regular intervals along a line from under the trees into the open, and look for a correlation.",exam:"Explain when to use a transect, and choose and interpret Spearman's rank correlation coefficient.",
+ intro:"Light intensity changes gradually from under the trees into the open. A transect samples along that change.",tasks:[
+ {id:"t1",type:"run",m:"lab",need:N({design:"transect"}),title:"Along the transect",text:"Run the method along a transect: a quadrat every 1 m, from the tree trunks to 20 m into the open, with light intensity measured at each one.",
+  res:r=>{const Qs=r.zones[0].quads,a=Qs[0],b=Qs[Qs.length-1];return`light intensity was ${fmtN(a.lux)} lux at 0 m and ${fmtN(b.lux)} lux at 20 m; the quadrat at 0 m had ${a.n} daisy plant${a.n===1?"":"s"} and the one at 20 m had ${b.n}.`;}},
+ {id:"t2",type:"mcq",title:"Why a transect?",skill:"Choose between random and systematic sampling",
+  v:[{q:"Why use a transect here, rather than random sampling?",opts:[K("Light intensity changes gradually from under the trees into the open, and a transect samples along that change"),O("A transect avoids bias better than random sampling","A transect is not chosen to avoid bias. It is used to sample along a gradient."),O("A transect needs fewer measurements","It is chosen because of the gradient, not to save time.")],
+   why:"Use systematic sampling along a transect when a factor changes across a habitat, such as light from shade into the open. Use random sampling to compare areas that are each fairly uniform."}]},
+ {id:"t3",type:"mcq",hideStats:true,title:"Choose the test",skill:"Choose a statistical test for an association",
+  v:[{q:"Which test shows whether there is a significant correlation between light intensity and the number of daisies along the transect?",opts:[K("Spearman's rank correlation coefficient"),O("Student's t-test","A t-test compares the means of two groups. Here each quadrat gives a pair of values, and you want to know whether they are associated."),O("Chi-squared test","Chi-squared compares observed and expected frequencies in categories.")],
+   why:"Each quadrat gives a pair of values: light intensity and number of daisies. A correlation coefficient tests whether they are associated, and AQA recommends Spearman's rank."}]},
+ {id:"t4",type:"mcq",title:"Interpret the correlation",skill:"Interpret a correlation coefficient and its probability",
+  v:[{q:"Suppose a suitable test gives a positive rₛ and P = 0.01. What does it show?",opts:[K("A significant positive correlation: more daisies where the light intensity is higher"),O("Light intensity causes more daisies to grow","A correlation does not show cause: other factors also change from under the trees into the open."),O("A significant negative correlation","rₛ is positive: as light intensity increases, so does the number of daisies."),O("No correlation, because some quadrats in the open had few daisies","A correlation can be significant even if some points do not fit. The test looks at the overall pattern.")],
+   why:"rₛ is positive and P is less than 0.05, so reject the null hypothesis of no correlation: the positive correlation is significant. Other factors, such as soil moisture, fallen leaves and competition, also change along the transect, so this does not show that light is the cause."}]}]},
+{id:"elight",area:"explore",name:"Light readings and clouds",model:"lab",start:{sky:"sunny"},card:"Measure light intensity on a sunny day with clouds passing, and see what happens to the readings.",exam:"Suggest how to make measurements of an abiotic factor valid.",
+ intro:"On a sunny day, a passing cloud can cut the light to about a third of its value within seconds.",tasks:[
+ {id:"l1",type:"predict",m:"lab",need:N({sky:"sunny"}),title:"Predict: passing clouds",skill:"Predict the effect of a changing abiotic factor on readings",
+  q:"Predict how the light readings in the open area will compare with those on an overcast day.",
+  out:[K("They will vary much more from one quadrat to the next"),O("They will all be about the same","Look at the light readings in the results table: they jumped up and down."),O("They will vary less than on an overcast day","On an overcast day the light is steady. With passing clouds it changes.")],
+  why:[K("The light changes as clouds pass, so each reading depends on when it was taken as well as where"),O("The light meter is less accurate in sunshine","The meter is not the problem: the light itself changes from minute to minute."),O("The daisies reflect more light in the sun","Reflection from the daisies is not why the readings change.")],
+  res:r=>{const L=zOf(r,"open").quads.map(q=>q.lux);return`open-area light readings ranged from ${fmtN(Math.min(...L))} to ${fmtN(Math.max(...L))} lux.`;},
+  because:"Passing clouds cut the light to about a third, so readings taken at different times are not comparable. Much of the variation comes from when each reading was taken, not from where."},
+ {id:"l2",type:"multi",title:"Better light readings",skill:"Suggest how to make readings of an abiotic factor valid",q:"Which of these would make the light readings more valid? Select all that apply.",
+  opts:[{t:"Take all the readings at the same time, for example with several light meters",ok:true,fb:"Readings at the same time are not affected by clouds moving."},{t:"Take several readings at each quadrat and use the mean",ok:true,fb:"A mean of several readings evens out short changes."},{t:"Sample when the light is steady, such as on an overcast day",ok:true,fb:"Steady light means differences come from the place, not the time."},{t:"Hold the meter close to your body",ok:false,fb:"Your body would shade the sensor. Hold it at the same height and angle each time, unshaded."},{t:"Measure the light only in the open area",ok:false,fb:"Light must be measured at every quadrat in both areas to compare them."}],
+  why:"Readings of an abiotic factor should be taken in the same way and as close to the same time as possible, so that differences come from the place, not the time."}]},
+
+/* ---------------- Apply ---------------- */
+{id:"apply",area:"apply",name:"Exam-style questions",model:"lab",intro:"Questions in the style of AQA's exam papers, using data made up for each question. The last three questions are calculations that go beyond what the written exams ask.",tasks:[
+ {id:"a1",type:"num",panel:{diag:"pop"},title:"Estimate a population",skill:"Estimate a population from quadrat counts",unit:"plants",tol:.5,
+  v:[{q:"Estimate the number of daisy plants in the whole field.",ans:()=>3840,errs:()=>[[960,"You multiplied the mean by the area in m², 300. Each quadrat is 0.25 m², so 1200 quadrats fit in the field."],[38400,"Use the mean (3.2), not the total (32)."],[3.2,"That is the mean per quadrat. Multiply by the number of quadrats that would fit in the field."],[12.8,"That is the number per m². Multiply by the area of the field, 300 m²."]],
+   why:()=>"Mean = 32 ÷ 10 = 3.2 plants per quadrat. Area = 20 × 15 = 300 m²; each quadrat is 0.25 m², so 300 ÷ 0.25 = 1200 quadrats. 3.2 × 1200 = 3840 plants."}],help:"Find the mean, then multiply by the number of quadrats that would fit in the field."},
+ {id:"a2",type:"num",panel:{diag:"cov"},title:"Mean percentage cover",skill:"Calculate a mean percentage cover",unit:"%",tol:.05,
+  v:[{q:"Calculate the mean percentage cover of clover.",ans:()=>18,errs:()=>[[90,"That is the total. Divide by the number of quadrats, 5."],[15,"That is the median (the middle value). Calculate the mean."]],why:()=>"(12 + 30 + 25 + 8 + 15) ÷ 5 = 90 ÷ 5 = 18%."}]},
+ {id:"a3",type:"mcq",title:"Which test?",skill:"Choose a statistical test",
+  v:[{q:"Students counted limpets in quadrats on two shores, one exposed to waves and one sheltered, and compared the mean number per quadrat. Which test should they use?",opts:[K("Student's t-test"),O("Spearman's rank correlation coefficient","They are comparing two groups, not looking for an association between two measured variables."),O("Chi-squared test","They have counts per quadrat and are comparing means, not frequencies in categories.")],why:"Two groups, each with a mean: the t-test tests whether the means are significantly different."},
+   {q:"Students recorded height above sea level and percentage cover of seaweed in quadrats every 2 m up a shore. Which test should they use?",opts:[K("Spearman's rank correlation coefficient"),O("Student's t-test","They are not comparing two groups: each quadrat gives a pair of values."),O("Chi-squared test","They have measurements, not frequencies in categories.")],why:"Pairs of values from each quadrat, and a possible association between them: a correlation coefficient such as Spearman's rank."},
+   {q:"Students recorded whether moss was present or absent in quadrats on the north and south sides of trees. Which test should they use?",opts:[K("Chi-squared test"),O("Student's t-test","Present or absent is a category, not a measurement with a mean."),O("Spearman's rank correlation coefficient","There are no pairs of measurements to correlate, only frequencies in categories.")],why:"Frequencies in categories (present or absent, north or south): chi-squared compares the observed frequencies with those expected if there were no association."}],
+  help:"Difference between two means: t-test. Association between two measured variables: correlation coefficient. Frequencies in categories: chi-squared."},
+ {id:"a4",type:"num",title:"Degrees of freedom",skill:"Find the degrees of freedom for a t-test",unit:"",tol:.01,
+  v:[{q:"A t-test compares 15 quadrats in one area with 15 quadrats in another. How many degrees of freedom are there?",ans:()=>28,errs:()=>[[30,"Subtract 2: degrees of freedom = n₁ + n₂ − 2."],[29,"For a t-test comparing two groups, subtract 2, not 1."],[14,"Add the two sample sizes, then subtract 2."]],why:()=>"Degrees of freedom = n₁ + n₂ − 2 = 15 + 15 − 2 = 28."}]},
+ {id:"a5",type:"mcq",panel:{diag:"sd2"},title:"Mean ± 2 standard deviations",skill:"Interpret standard deviations",
+  v:[{q:"Use the means and standard deviations. What can you conclude about the difference between the two areas?",opts:[K("The ranges of mean ± 2 standard deviations do not overlap, so the difference is likely to be significant"),O("The ranges of mean ± 2 standard deviations overlap, so the difference is not significant","Work them out: open 6.4 ± 2.6 is 3.8 to 9.0; shaded 1.2 ± 1.6 is below zero to 2.8. They do not overlap."),O("The difference cannot be significant, because the standard deviations are different","Different standard deviations do not stop a difference being significant."),O("Shade causes there to be fewer plants","Data like these cannot show a cause.")],
+   why:"Open: 6.4 ± 2 × 1.3 gives 3.8 to 9.0. Shaded: 1.2 ± 2 × 0.8 gives below zero to 2.8. When the ranges of mean ± 2 standard deviations do not overlap, the difference is likely to be significant. An appropriate statistical test could assess the evidence, subject to its assumptions."}]},
+ {id:"a6",type:"mcq",title:"Interpret a correlation",skill:"Interpret a correlation coefficient and its probability",
+  v:[{q:"Along a transect from a hedge, rₛ = −0.79 between distance from the hedge and the number of bluebells (n = 12, P < 0.01). Which conclusion is best?",opts:[K("There is a significant negative correlation: there are fewer bluebells further from the hedge"),O("Distance from the hedge causes there to be fewer bluebells","A correlation does not show cause. Light, soil and other factors change with distance from the hedge."),O("The correlation is not significant, because rₛ is negative","A negative rₛ shows the direction of the correlation. P < 0.01 shows that it is significant."),O("There is a positive correlation","rₛ is negative: as distance increases, the number of bluebells decreases.")],
+   why:"rₛ is negative and P < 0.01 (below 0.05), so reject the null hypothesis of no correlation. The negative correlation is significant, but it does not show what causes it."}]},
+ {id:"a7",type:"mcq",title:"Assumptions",skill:"State the assumptions of an estimate from quadrats",
+  v:[{q:"Which assumption is made when you estimate the number of plants in a whole field from the mean number per quadrat?",opts:[K("The sampled quadrats are representative of the whole field"),O("All the plants are the same size","Size does not matter when you count plants."),O("Every quadrat contains at least one plant","Quadrats with none are included in the mean."),O("The plants grow in clumps","Plants can be clumped; the sampled quadrats must still represent the whole field.")],
+   why:"The estimate scales the sample up to the whole field, so it assumes that the sampled quadrats are typical of the whole field. Clumped plants and too few quadrats make this less likely."}]},
+ {id:"a8",type:"write",title:"Evaluate a conclusion",q:"A student placed 5 quadrats where they could see daisies in an open area and 5 in a shaded area, measured the light once at the start, and concluded that \"shade stops daisies growing\". Evaluate the method and the conclusion.",
+  crit:[{t:"The quadrats were not placed at random, so the sample is biased"},{t:"Too few quadrats: use more, for example until a running mean levels off"},{t:"Light should be measured at every quadrat, at about the same time"},{t:"A statistical test (a t-test) is needed to find out whether the difference is significant"},{t:"A difference does not show cause: other factors, such as soil moisture and competition, differ under trees"},{t:"\"Stops\" is too strong if any daisies were found in the shade"}],
+  model:"The quadrats were placed where daisies could be seen, so the sample is biased, and 5 quadrats in each area is too few: more should be used, for example until a running mean levels off. Light was measured only once, but it should be measured at every quadrat at about the same time. A t-test is needed to see whether the difference is significant. Even then, other factors such as soil moisture and competition differ under trees, so the data cannot show that shade is the cause, and \"stops\" is too strong if any daisies grew in the shade."},
+ {id:"a9",type:"num",panel:{diag:"sd5"},beyond:BEYOND,title:"Standard deviation by hand",skill:"Calculate a standard deviation",unit:"plants",tol:.051,
+  v:[{q:"Calculate the standard deviation of the five counts. 1 decimal place.",ans:()=>1.9,errs:()=>[[1.7,"You divided by n (5). Divide by n − 1 (4)."],[3.5,"That is the variance. Take the square root."],[14,"That is the sum of the squared differences. Divide by n − 1, then take the square root."],[6,"That is the mean. Now find each value's difference from it."]],
+   why:()=>"Mean = 30 ÷ 5 = 6. Differences: −2, 0, −1, +3, 0. Squares: 4, 0, 1, 9, 0; sum 14. 14 ÷ 4 = 3.5. √3.5 = 1.9."}],help:"Find each value's difference from the mean, square it, add the squares, divide by n − 1, then take the square root."},
+ {id:"a10",type:"num",panel:{diag:"sp"},beyond:BEYOND,title:"Spearman's rank by hand",skill:"Calculate Spearman's rank correlation coefficient",unit:"",tol:.011,
+  v:[{q:"Calculate Spearman's rank correlation coefficient, rₛ, for light intensity and number of daisy plants. 2 decimal places.",ans:()=>.89,errs:()=>[[.11,"That is 6Σd² ÷ n(n² − 1). Subtract it from 1."],[-.89,"Check the sign: the ranks mostly go up together, so rₛ is positive."],[.43,"Check Σd²: rank both columns from smallest (1) to largest (6), find each difference, square it and add."]],
+   why:()=>"Ranks of light: 1, 2, 3, 4, 5, 6. Ranks of plants: 1, 3, 2, 4, 6, 5. Differences: 0, −1, 1, 0, −1, 1; Σd² = 4. rₛ = 1 − (6 × 4) ÷ (6 × 35) = 1 − 24 ÷ 210 = 0.89."}],help:"Rank each column from smallest to largest, find the difference d between the two ranks for each quadrat, then use the formula."},
+ {id:"a11",type:"num",panel:{diag:"sd2"},beyond:BEYOND,title:"A t-test by hand",skill:"Calculate the value of t",unit:"",tol:.11,
+  v:[{q:"Calculate the value of t for the two areas. 1 decimal place.",ans:()=>10.8,errs:()=>[[5.2,"That is the difference between the means. Divide it by √(s₁²/n₁ + s₂²/n₂)."],[22.3,"Take the square root of (s₁²/n₁ + s₂²/n₂) before dividing."],[2.5,"Square each standard deviation before dividing by n."]],
+   why:()=>"s₁²/n₁ = 1.69 ÷ 10 = 0.169; s₂²/n₂ = 0.64 ÷ 10 = 0.064; sum 0.233; √0.233 = 0.483. t = (6.4 − 1.2) ÷ 0.483 = 10.8. Using the stated classroom approximation of 18 degrees of freedom, the critical value at P = 0.05 is 2.10, and 10.8 is far greater, so the difference is significant."}],help:"Square each standard deviation, divide by its sample size, add, take the square root, then divide the difference in means by it."}]}];
+window.__rp12={setCS,cApply,at:()=>activeTask(),run:t=>taskRun(t),st:()=>ST,cr:()=>cr,runs:()=>cRuns,SECTIONS,PL:()=>PL,tTest,spearman,pT,qMeasure,trueIn,ZONE,mN:(r,k)=>mean(r.zones.find(z=>z.key===k).quads.map(q=>q.n))};
+/* ================= Animation loop and start-up ================= */
+let lastT=performance.now();
+function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);requestAnimationFrame(frame);}
+validateEvidence();cSync();cNew();
+if(ST.live){cr.note="Your last run was interrupted (the page was closed or reloaded) before it finished, so nothing from it was saved. Start a new run.";delete ST.live;save();cText();}
+renderTasks();requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>
