@@ -244,10 +244,10 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .scroll{overflow-x:auto}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-towel{fill:#3a372f}:root:not([data-theme=light]) .z-in{fill:#25301c}:root:not([data-theme=light]) .a-cyl,:root:not([data-theme=light]) .a-potin{fill:#c9b47a}}
 :root[data-theme=dark] .a-towel{fill:#3a372f}:root[data-theme=dark] .z-in{fill:#25301c}:root[data-theme=dark] .a-cyl,:root[data-theme=dark] .a-potin{fill:#c9b47a}
-/* keep the three section buttons on one line on phones */
-@media (max-width:480px){.phases{flex-wrap:nowrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}}
+/* Allow section buttons to wrap when phone fonts need more space. */
+@media (max-width:480px){.phases{flex-wrap:wrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}}
 @media (max-width:380px){.phases .chip{padding:.35rem .4rem;font-size:.86rem}.phases .cnt{font-size:.68rem}#zsel .seg span{padding:.3rem .6rem;font-size:.86rem}}
-.player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:nowrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
+.player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:wrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
 @media (max-width:480px){.player .ws{display:none}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem}}
 </style>
 </head>

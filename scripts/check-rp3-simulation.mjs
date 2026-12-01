@@ -42,7 +42,13 @@ try {
   await page.reload();
   assert.match(await page.locator('#tasks').innerText(), /Correct/);
   await page.setViewportSize({ width: 320, height: 800 });
-  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const overflow = await page.evaluate(() => ({width: innerWidth, scrollWidth: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+1 && getComputedStyle(e).position!=='absolute';}).slice(0,12).map(e=>({tag:e.tagName,cls:e.className?.baseVal||e.className,right:Math.round(e.getBoundingClientRect().right)}))}));
+  assert(overflow.scrollWidth<=overflow.width, JSON.stringify(overflow));
+  // Allow longer labels and different system-font metrics to wrap on narrow phones.
+  const largerNav = await page.addStyleTag({content:'#nav .chip{font-size:1rem !important;padding-inline:.6rem !important}'});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  assert(await page.locator('#nav').evaluate(e=>e.scrollWidth<=e.clientWidth));
+  await largerNav.evaluate(el=>el.remove());
   await page.addScriptTag({ content: axe.source });
   const audit = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => ({id:v.id,nodes:v.nodes.map(n=>n.target)})));
   assert.deepEqual(audit, []);
