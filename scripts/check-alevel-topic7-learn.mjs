@@ -6,7 +6,8 @@ import {servePublic} from './browser-test-site.mjs';
 const {server, base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 const cases = [
-  ['pedigree', 'carrier', '0.5', /half receive Xʰ/i],
+  ['sexlink', 'carrier', '0.5', /half receive Xʰ/i],
+  ['pedigree', 'Which family evidence', /Two unaffected parents have an affected daughter/, /Both parents are unshaded/i],
   ['varsel', 'resistant insects', /resistance allele may increase/i, /pass the allele/i],
   ['fieldwork', '0.5 m² quadrat', '6', /3 ÷ 0.5 = 6/],
   ['mrrc', 'second sample', '0.2', /12 ÷ 60 = 0.2/],
@@ -41,7 +42,7 @@ try {
         await host.getByRole('button',{name:'Next step'}).click();
       await host.getByRole('button',{name:'Try with support'}).click();
       assert.match(await host.innerText(), new RegExp(question, 'i'));
-      if (route === 'pedigree') {
+      if (route === 'sexlink') {
         await host.getByRole('textbox').fill('0.5');
         await host.getByRole('link',{name:'Reteach',exact:true}).click();
         await page.getByRole('link',{name:/Return to your question/}).click();
@@ -56,7 +57,7 @@ try {
       await host.getByRole('button',{name:'Check',exact:true}).click();
       assert.match(await host.innerText(), explanation);
       await host.getByRole('button',{name:'Next task'}).click();
-      assert(await host.getByRole('heading',{name:'Your turn'}).isVisible());
+      assert(await host.getByRole('heading',{name:route==='pedigree'?'With support':'Your turn'}).isVisible());
       if (route === 'varsel') {
         await host.getByRole('textbox').fill('Deeper beaks help birds feed, so they may leave more offspring.');
         await host.getByRole('button',{name:'Review answer'}).click();

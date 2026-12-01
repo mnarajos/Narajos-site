@@ -1300,6 +1300,21 @@ window.ALevelTeachingFamilies.extended = {
 
 // Topic 7 Learn journeys use the existing teaching and self-review controls.
 Object.assign(window.ALevelTeachingFamilies, {
+  a7familytrees: {
+    id:"a7familytrees", title:"Interpreting family trees", topics:["a7"], papers:["p2", "p3"],
+    principle:"Use the relationships and phenotypes in a pedigree to test a stated inheritance model. A family can support a model without proving it is the only possibility.",
+    model:[
+      "In this pedigree two unaffected parents have an affected daughter. Squares represent males, circles females, and shading identifies an affected person. Assume a single gene, full penetrance and no new mutation.",
+      "Test an autosomal recessive model: let A be the unaffected allele and a the recessive affected allele. The affected daughter is aa and must receive a from each parent.",
+      "Both parents are unaffected but each carries a, so each must be Aa. The observations are consistent with an autosomal recessive model; this family alone does not establish it as the only possible explanation.",
+      "An X-linked recessive model is ruled out under these assumptions: an affected daughter needs an affected allele on her father's X, but her father is unaffected. An autosomal dominant model with full penetrance and no new mutation also cannot explain an affected child of two unaffected parents."
+    ],
+    tasks:[
+      {kind:"choice", guided:true, pedigreeFigure:true, prompt:"Which family evidence is shown in the pedigree?", options:["Two unaffected parents have an affected daughter", "Two affected parents have an unaffected daughter", "An affected father has an unaffected son"], answer:0, hints:["Read the shading and follow the line from the parents to their child."], why:"Both parents are unshaded and their daughter is shaded, so two unaffected parents have an affected daughter."},
+      {kind:"choice", guided:true, pedigreeFigure:true, prompt:"In this pedigree, assume the condition is autosomal recessive, with full penetrance and no new mutation. An affected daughter is aa. What genotype must each unaffected parent have?", options:["Aa", "AA", "aa"], answer:0, hints:["Which allele must each parent pass to an aa child?"], why:"Each parent passes a to the daughter. Because neither is affected, each must also have A: both are Aa."},
+      {kind:"writing", pedigreeFigure:true, prompt:"Using the same pedigree and assumptions, explain why the family supports an autosomal recessive model and rules out an X-linked recessive model. Refer to the parents and daughter.", hints:["Consider the allele from each parent in an autosomal model, then follow the father's X to his daughter."], points:["The affected daughter can be aa if each unaffected heterozygous parent passes on a.","The unaffected father passes his unaffected X to his daughter.","With full penetrance and no new mutation, an affected daughter would need an affected X from her father, so this X-linked recessive model is ruled out."]}
+    ], catchup:"a7-pedigree", specification:"3.7.1", schemaVersion:1
+  },
   a7pedigree: {
     id: "a7pedigree", title: "Inheritance probabilities", topics: ["a7"], papers: ["p2", "p3"],
     principle: "Write the parental genotypes and gametes, then distinguish a joint probability from one conditional on the child's sex.",

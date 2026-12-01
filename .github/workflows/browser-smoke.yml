@@ -50,6 +50,8 @@ jobs:
         run: node scripts/check-phet-neuron.mjs
       - name: Test A-level Topic 7 Learn journeys
         run: node scripts/check-alevel-topic7-learn.mjs
+      - name: Test A-level Family trees Learn
+        run: node scripts/check-alevel-family-trees.mjs
       - name: Test A-level Topic 7 navigation journeys
         run: node scripts/check-alevel-topic7-navigation.mjs
       - name: Test A-level Topic 6 learning routes
