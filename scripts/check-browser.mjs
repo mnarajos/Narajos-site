@@ -536,7 +536,7 @@ try{
  await screen(desktop,"teaching-overview");
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
- assert.equal(await simulationCards.count(),13,"Simulation catalogue does not contain thirteen clickable cards");
+ assert(await simulationCards.count()>=14,"Simulation catalogue is missing clickable cards");
  const neuronCard=simulationCards.filter({has:desktop.getByRole("heading",{name:"Neuron: action potential",exact:true})});
  assert.equal(await neuronCard.count(),1);
  assert.equal(await neuronCard.getAttribute("href"),"https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html");
