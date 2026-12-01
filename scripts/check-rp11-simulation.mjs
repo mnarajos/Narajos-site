@@ -197,7 +197,67 @@ async function checkInvestigation(width,height){
   assert.deepEqual(pageErrors,[]);
  }finally{await p.close();}
 }
+async function checkBenchPlayback(width,method){
+ const p=await browser.newPage({viewport:{width,height:850},hasTouch:width<400,reducedMotion:'no-preference'});
+ try{
+  await p.goto(url+'#full-lab');
+  const tabs=p.locator('#ptabs button'),labels=['Practical','Methods','Colorimetry','Mechanism'];
+  assert.deepEqual(await tabs.allTextContents(),labels);
+  const tops=await tabs.evaluateAll(items=>items.map(x=>x.getBoundingClientRect().top));
+  assert.equal(tops[0],tops[1]);assert.equal(tops[2],tops[3]);
+  assert.equal(tops[0]===tops[2],width>=1000);
+  for(const [label,panel] of [['Methods','methods'],['Colorimetry','light'],['Mechanism','rx'],['Practical','lab']]){
+   const button=p.locator('#ptabs').getByRole('button',{name:label,exact:true});
+   await button.press('Enter');
+   assert.equal(await button.getAttribute('aria-pressed'),'true');
+   assert(await p.locator('#p-'+panel).isVisible());
+  }
+  const magnify=p.locator('#csvg + .diagram-zoom');
+  assert.match(await magnify.getAttribute('aria-label'),/^Magnify diagram/);
+  const size=await magnify.boundingBox();assert(size.width>=44&&size.height>=44);
+  if(width<400)await magnify.tap();else await magnify.press('Enter');
+  await p.locator('#zoom-dialog[open]').waitFor();await p.keyboard.press('Escape');
+  assert(await magnify.evaluate(b=>b===document.activeElement));
+  await chooseSetting(p,'ben',method);
+  await p.locator('#call').press('Enter');
+  const toggle=p.locator('#play-pause'),forward=p.locator('#step-forward'),back=p.locator('#step-back');
+  await toggle.press('Enter');
+  assert.equal(await toggle.getAttribute('aria-label'),'Play');
+  const paused=await p.locator('#csvg').innerHTML();
+  // Run several animation frames while stopped; the syringe and liquid must stand still.
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))));
+  assert.equal(await p.locator('#csvg').innerHTML(),paused);
+  const step=p.locator('#stage-title');
+  assert.match(await step.innerText(),/Prepare the standards/);
+  await step.click();await forward.press('Enter');
+  assert.match(await step.innerText(),/Add Benedict/);assert(!(await p.locator('#stage-why').isVisible()));
+  await back.press('Enter');assert.match(await step.innerText(),/Prepare the standards/);
+  await step.click();
+  await forward.press('Enter');await forward.press('Enter');
+  assert.match(await p.locator('#stage-why').innerText(),/90 °C/);
+  await forward.press('Enter');assert.match(await p.locator('#stage-why').innerText(),method==='qual'?/suspension/:/remaining blue copper/);
+  await forward.press('Enter');assert.match(await p.locator('#stage-why').innerText(),method==='qual'?/zero-glucose standard/:/distilled water/);
+  await toggle.press('Enter');assert.equal(await toggle.getAttribute('aria-label'),'Pause');
+  await p.emulateMedia({reducedMotion:'reduce'});
+  await p.locator('#cstate').getByText('Finished',{exact:true}).waitFor();
+  const runs=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('kst-rp11-v3')).runs);
+  const completed=await runs();assert.equal(completed.length,1);
+  const reading=await p.locator('#csvg .t-dtxt').textContent();
+  await back.press('Enter');assert.match(await step.innerText(),/Measure Liv/);
+  await back.press('Enter');assert.match(await step.innerText(),/Measure Sam/);
+  await forward.press('Enter');await forward.press('Enter');
+  assert.equal(await p.locator('#csvg .t-dtxt').textContent(),reading);
+  assert.deepEqual(await runs(),completed,'Replaying measurements keeps one identical result');
+  await p.locator('#call').press('Enter');
+  await p.locator('#cstate').getByText('Finished',{exact:true}).waitFor();
+  assert.equal((await runs()).length,2,'Run again starts a separate investigation');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }finally{await p.close();}
+}
+
 try {
+ await checkBenchPlayback(1280,"qual");
+ await checkBenchPlayback(320,"quant");
  if(capture)await mkdir('docs/required-practicals',{recursive:true});
  await checkInvestigation(1280,900);
  await checkInvestigation(320,820);

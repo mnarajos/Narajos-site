@@ -2,6 +2,8 @@
 
 The [guided investigation](https://narajos.com/alevel/glucose-calibration/) uses prepared standards to estimate glucose in an artificial urine sample. The [RP11 practical](https://narajos.com/alevel/#practical-11) already teaches the quantitative method, interpolation and correction for dilution. [Topic 6 Learn](https://narajos.com/alevel/#catchup-a6-glucal), [Revise](https://narajos.com/alevel/#lesson-a6-glucal) and [Independent Practice](https://narajos.com/alevel/#practical-11-practice) remain the course entries. Both assays share one investigation. **Open full simulator**, directly below the title, opens the [animated laboratory](https://narajos.com/alevel/glucose-calibration/?activity=practice#full-lab) with the apparatus, adjustable settings, close-ups and full practice interface. Use **Back to investigation** to return to the guided run.
 
+In the full practical, Pause holds the apparatus in place. Previous and Next stop at the beginning of a method step, including each colorimeter reading. The collapsible caption explains what happens and why. Stepping through a finished run keeps its original readings. **Run again** starts a new experiment.
+
 ## Student journey and reuse
 
 The source audit at `15fa7fa` found eight Core tasks, nine Explore activities and nine Apply tasks competing for attention alongside the laboratory and its settings. Keep the same calculations, task variants and run evidence. Organise the main investigation around six decisions:
