@@ -81,6 +81,10 @@
       link.setAttribute("aria-label", resource.title + " · " + link.textContent);
       const action = document.createElement("p");
       action.append(link);
+      if (video) {
+        const end = `${Math.floor(video.end / 60)}:${String(video.end % 60).padStart(2, "0")}`;
+        action.append(document.createTextNode(` Stop at ${end}; YouTube continues beyond the clip.`));
+      }
       panel.append(action);
       this.append(panel);
     }

@@ -49,7 +49,10 @@ try {
       const box = await frame.boundingBox();
       assert(box.width > 0 && box.width <= width);
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-      assert.equal(await media.getByRole("link").getAttribute("href"), "https://www.youtube.com/watch?v=" + video + "&t=" + start + "s");
+      const fallback = media.getByRole("link");
+      assert.equal(await fallback.getAttribute("href"), "https://www.youtube.com/watch?v=" + video + "&t=" + start + "s");
+      const endTime = Math.floor(end / 60) + ":" + String(end % 60).padStart(2, "0");
+      assert.match(await fallback.locator("..").innerText(), new RegExp("Stop at " + endTime + "; YouTube continues beyond the clip\\."));
       if (id !== "translation") {
         await summary.press("Enter");
         await frame.waitFor({state: "detached"});
