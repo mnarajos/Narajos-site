@@ -85,6 +85,9 @@ jobs:
           node scripts/check-rp7-chromatography.mjs
           node scripts/check-rp7-mcq-feedback.mjs
           node scripts/check-rp7-accessibility.mjs
+          node scripts/check-rp7-paper-geometry.mjs
+          node scripts/check-rp7-journey.mjs
+          node scripts/check-rp7-methods.mjs
       - name: Test A-level investigation planning
         run: node scripts/check-alevel-plan-investigation.mjs chromium
       - name: Test RP9 respiration simulation

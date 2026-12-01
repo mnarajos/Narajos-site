@@ -6,11 +6,12 @@ import { servePublic } from "./browser-test-site.mjs";
 const { server, base } = await servePublic();
 let browser;
 try {
-  browser = await chromium.launch({ headless: true });
+  browser = await chromium.launch({ headless: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, reducedMotion: "reduce" });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.addInitScript(() => {
+    document.addEventListener("DOMContentLoaded", () => { document.querySelector("#legacy-work").open = true; document.querySelector("#resh").parentElement.open = true; });
     const seed = sessionStorage.getItem("rp7-test-seed");
     if (seed) { localStorage.setItem("kst-rp7-v2", seed); sessionStorage.removeItem("rp7-test-seed"); }
   });

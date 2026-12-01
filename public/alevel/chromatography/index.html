@@ -28,7 +28,7 @@ a{color:var(--acc)}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 [tabindex="-1"]:focus{outline:none}
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-[hidden]{display:none!important}.skip{position:absolute;left:-9999px;top:.5rem;background:var(--card);color:var(--ink);padding:.6rem;z-index:20}.skip:focus{left:1rem}.scroll{max-width:100%;overflow-x:auto}.fig{min-width:0}
+[hidden],.simple-hidden{display:none!important}.skip{position:absolute;left:-9999px;top:.5rem;background:var(--card);color:var(--ink);padding:.6rem;z-index:20}.skip:focus{left:1rem}.scroll{max-width:100%;overflow-x:auto}.fig{min-width:0}
 .diagram-zoom{margin:.35rem 0}.zoom-dialog{max-width:min(96vw,60rem);max-height:92vh;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:1rem}.zoom-dialog::backdrop{background:rgba(0,0,0,.65)}.zoom-scroll{overflow:auto;max-height:55vh}.zoom-scroll svg{display:block;width:max(100%,640px);height:auto}.zoom-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}
 header.top{background:var(--card);border-bottom:1px solid var(--line)}
 .top-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
@@ -213,24 +213,25 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   <p class="crumb"><a href="/alevel/#practical-7">← Back to required practical 7</a></p>
   <p class="spec">3.5.1 · Required practical 7</p>
   <h1>Chromatography of leaf pigments</h1>
-  <p class="lead">Separate the photosynthetic pigments from a leaf, measure Rf values and compare leaves. For any chromatogram, work out what was measured, why the pigments separated, and what the result can tell you.</p>
+  <p class="lead">Separate leaf pigments, measure an Rf value and explore how the method affects the result.</p>
 
   <p id="restore-notice" role="status" class="note" hidden></p>
   <nav class="rp-shared-nav" aria-label="RP7 learning routes"><a href="/alevel/#practical-7?route=learn">Learn</a><a href="/alevel/#practical-7?route=revise">Revise</a><a href="/alevel/#practical-7?route=challenge">Challenge</a></nav>
   <p class="rp-independent-link"><a href="/alevel/#practical-7-practice">Independent Practice: work with practical evidence</a></p>
-  <nav class="phases" id="nav" aria-label="Sections"></nav>
+
 
   <div class="lab">
   <div class="col-tasks">
-    <section id="tasks" aria-label="Current task" tabindex="-1"></section>
+    <section id="journey" aria-label="Investigation" tabindex="-1"></section>
+
   </div>
   <div class="col-app">
-    <div class="ptabs" id="ptabs" aria-label="Model"></div>
+    <div class="ptabs" id="ptabs" aria-label="Model" hidden></div>
 
     <div id="p-chr" class="panel">
-      <div class="fig app">
+      <div class="fig app" id="apparatus-fig">
         <div class="readout"><span>Experiment <b id="current-run">New</b></span><span>Time <b id="ctime">0.0 min</b></span><span>Solvent front <b id="cfront">0 mm</b></span><span class="st" id="cstate">Ready</span></div>
-        <svg id="csvg" viewBox="0 0 390 300" role="img" aria-label="A boiling tube containing solvent, and a strip of chromatography paper pinned to a bung. The paper is lowered into the tube so its bottom dips into the solvent, and lifted out at the end."></svg>
+        <svg id="csvg" viewBox="0 0 390 350" role="img" aria-label="A boiling tube containing solvent, and a strip of chromatography paper pinned to a bung. The paper is lowered into the tube so its bottom dips into the solvent, and lifted out at the end."></svg>
         <p class="tally" id="cnote"></p>
         <div class="runbar">
           <button class="btn primary" id="cstart" type="button">Lower paper into solvent</button>
@@ -240,18 +241,20 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
           <button class="btn" id="cdraw" type="button" disabled>Draw round the spots</button>
           <button class="btn" id="cskipfront" type="button" disabled>Simulate an unmarked front</button>
           <button class="btn" id="cskipspots" type="button" disabled>Simulate spots fading</button>
-          <button class="btn" id="cnew" type="button">New chromatogram</button>
+
         </div>
       </div>
       <div class="fig app" id="measfig">
-        <h3 class="figh">Measure the dried chromatogram</h3><p id="measure-run" class="spec"></p>
-        <svg id="msvg" viewBox="0 0 360 300" role="img" aria-label="An enlarged chromatogram beside a millimetre ruler whose zero is at the pencil starting line."></svg>
+        <h3 class="figh">Measure the dried chromatogram</h3><p class="spec">Magnified view of the same 120 mm paper; the starting line is 20 mm from its bottom.</p><p id="measure-run" class="spec"></p>
+        <svg id="msvg" viewBox="0 0 360 350" role="img" aria-label="An enlarged chromatogram beside a millimetre ruler whose zero is at the pencil starting line."></svg>
         <div class="row"><button class="btn small" id="cguide" type="button" aria-pressed="false">Show measuring guides</button></div>
         <p class="spec" id="guidenote"></p>
       </div>
-      <details class="fig" id="csetup" open>
-        <summary class="sumh">Set-up</summary>
-        <div class="ctrls" id="cctrls"></div>
+      <button class="btn" id="cnew" type="button">New chromatogram</button>
+      <details class="fig"><summary class="sumh">Why do pigments separate?</summary><p>The solvent is the mobile phase; the paper is the stationary phase. Pigments move different distances because they differ in their solubility in the solvent and interactions with the paper.</p></details>
+      <details class="fig" id="csetup">
+        <summary class="sumh">Explore a different method</summary><p>Change a condition, predict its effect, and compare your result with a standard run. Changes apply to the next chromatogram.</p>
+        <label for="method-choice">Choose an investigation</label><select id="method-choice"><option value="standard">Standard method</option><option value="custom" disabled>Custom conditions</option><option value="leaf">A different leaf sample</option><option value="solvent">A different solvent</option><option value="ink">What if the line is drawn in ink?</option><option value="above">What if the origin is below the solvent?</option><option value="large">What if the spot is too large?</option><option value="faint">What if the spot is faint?</option><option value="open">What if the bung is missing?</option><option value="touch">What if the paper touches the tube?</option></select><details><summary class="sumh">Customise conditions</summary><div class="ctrls" id="cctrls"></div></details>
         <p class="spec" id="clock" hidden>Start a new chromatogram to change the set-up.</p>
       </details>
     </div>
@@ -278,8 +281,8 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   </div>
   </div>
 
-  <h2 id="resh">Results</h2>
-  <div id="results"></div>
+  <details id="legacy-work" class="fig"><summary class="sumh">More simulation questions and saved work</summary><nav class="phases" id="nav" aria-label="Sections"></nav><section id="tasks" aria-label="Current task" tabindex="-1"></section></details>
+  <details class="fig"><summary class="sumh" id="resh">Compare saved chromatograms</summary><div id="results"></div></details>
   <details class="note" id="assume">
     <summary class="sumh">These chromatograms are simulated: the model's assumptions</summary>
     <ul>
@@ -318,7 +321,7 @@ function syncZoom(){const dialog=$("#zoom-dialog");if(!dialog.open||!zoomSource)
  if(zoomResults&&!zoomSource.isConnected)zoomSource=$("#results svg[role='img']");if(!zoomSource||!zoomSource.isConnected)return;
  const copy=zoomSource.cloneNode(true),ids=new Map();for(const el of [copy,...copy.querySelectorAll("[id]")])if(el.id){ids.set(el.id,el.id+"-zoom");el.id+="-zoom";}
  for(const el of [copy,...copy.querySelectorAll("*")])for(const attr of [...el.attributes]){let value=attr.value.replace(/url\(#([^)]*)\)/g,(all,id)=>ids.has(id)?`url(#${ids.get(id)})`:all);if((attr.name==="href"||attr.name==="xlink:href")&&value.startsWith("#")&&ids.has(value.slice(1)))value="#"+ids.get(value.slice(1));if(value!==attr.value)el.setAttribute(attr.name,value);}
- $("#zoom-content").replaceChildren(copy);for(const b of $$("#zoom-actions button")){const original=$("#"+b.dataset.control);b.disabled=original.disabled;b.textContent=original.textContent;}}
+ $("#zoom-content").replaceChildren(copy);for(const b of $$("#zoom-actions button")){const original=$("#"+b.dataset.control);b.disabled=original.disabled;b.hidden=original.hidden;b.textContent=original.textContent;}}
 function installZoom(){for(const svg of document.querySelectorAll('svg[role="img"]')){if(svg.closest("dialog")||svg.nextElementSibling?.classList.contains("diagram-zoom"))continue;const b=document.createElement("button");b.type="button";b.className="btn small diagram-zoom";b.textContent="Enlarge diagram";b.addEventListener("click",()=>{zoomSource=svg;zoomResults=!!svg.closest("#results");zoomLive=!!svg.closest("#p-chr");const actions=$("#zoom-actions");actions.replaceChildren();actions.hidden=!zoomLive;if(zoomLive)for(const id of zoomControls){const control=document.createElement("button");control.type="button";control.className="btn small";control.dataset.control=id;control.onclick=()=>$("#"+id).click();actions.append(control);}const dialog=$("#zoom-dialog");dialog.showModal();syncZoom();$("#zoom-close").focus();});svg.after(b);}}
 $("#zoom-close").addEventListener("click",()=>$("#zoom-dialog").close());$("#zoom-dialog").addEventListener("close",()=>{zoomSource=null;zoomResults=false;zoomLive=false;});
 const r2=v=>Math.round(v*100)/100;
@@ -355,13 +358,14 @@ function cNew(){const rand=rng(Math.floor(cRand()*1e9));cr={s:{...CS},status:"re
 const LOUT=252,MOVE_S={lowering:2,lifting:1.5},SOLVTOP=s=>s.level==="above"?222:256;
 const ease=p=>p*p*(3-2*p);
 function cStart(){if(cr.status==="done")cNew();
- if(cr.status==="ready"){cr.id=++cId;cr.status="lowering";cr.mp=0;cUpdate();say("Lowering the paper into the tube. The bung closes the tube and the bottom of the paper dips into the solvent.");return;}
+ if(cr.status==="ready"){if(!legacyOpen()&&!J.pred){$("#journey-message").textContent="Choose a prediction before starting.";return;}cr.id=++cId;cr.status="lowering";cr.mp=0;cUpdate();say("Lowering the paper into the tube. The bung closes the tube and the bottom of the paper dips into the solvent.");return;}
  if(cr.status==="paused"){cr.status=cr.resumeStatus||"running";delete cr.resumeStatus;cUpdate();}}
 function cRemove(){if(cr.status!=="running"&&!(cr.status==="paused"&&(!cr.resumeStatus||cr.resumeStatus==="running")))return;cr.status="lifting";delete cr.resumeStatus;cr.mp=0;cr.front=Ff(cr.s,cr.t);cUpdate();say("Lifting the paper out of the solvent and out of the tube.");}
 function cLifted(){cr.status="removed";cr.L=LOUT;
  if(cr.offTop){cr.frontMarked=false;cr.whyF="The solvent ran off the top of the paper, so the front cannot be marked.";}
+ if(cr.offTop&&!legacyOpen()){cr.spotsDrawn=true;cFinish();return;}
  cUpdate();say(cr.offTop?"The solvent front ran off the top of the paper, so its distance is unknown. Outline the spots next.":"Paper removed. In a real practical, mark the front promptly. This guided model waits for you.");}
-function cMark(){if(cr.status!=="removed"||cr.frontMarked!=null)return;cr.frontMarked=true;cUpdate();cCheckDone();say("Solvent front marked in pencil.");}
+function cMark(){if(cr.status!=="removed"||cr.frontMarked!=null)return;cr.frontMarked=true;if(!legacyOpen())cr.spotsDrawn=true;cUpdate();cCheckDone();say("Solvent front marked in pencil; visible spots outlined.");}
 function cDrawRound(){if(cr.status!=="removed"||cr.frontMarked==null||cr.spotsDrawn!=null)return;cr.spotsDrawn=true;cUpdate();cCheckDone();say("Spots outlined in pencil.");}
 function cCheckDone(){if(cr.status==="removed"&&cr.frontMarked!=null&&cr.spotsDrawn!=null)cFinish();}
 function cSpots(s,rf,F){return PORDER.filter(p=>intens(s,p)>0).map(p=>{const d=rf[p]*F;return{p,d,r:spotR(s,d),a:intens(s,p)};});}
@@ -372,7 +376,7 @@ function cFinish(){cr.status="done";const F=cr.front,sp=cSpots(cr.s,cr.rf,F);
   spots,overlap,tMin:+cr.t.toFixed(1),ink:cr.s.origin==="ink"&&cr.s.solv!=="water",pool:cr.s.level==="above"};
  cRuns.push(r);if(cRuns.length>16)cRuns.shift();cUpdate();renderResults();onRun("chr",r);}
 $("#cstart").onclick=cStart;$("#cpause").onclick=()=>{if(cr.status==="running"){cr.status="paused";cUpdate();}};
-$("#cremove").onclick=cRemove;$("#cmark").onclick=cMark;$("#cdraw").onclick=cDrawRound;$("#cnew").onclick=()=>cNew();
+$("#cremove").onclick=cRemove;$("#cmark").onclick=cMark;$("#cdraw").onclick=cDrawRound;$("#cnew").onclick=()=>{J={scenario:J.scenario||"standard"};cNew();};
 $("#cskipfront").onclick=()=>{if(cr.status!=="removed"||cr.frontMarked!=null)return;cr.frontMarked=false;cr.whyF="The front was not marked before it evaporated; its position is unavailable.";cUpdate();cCheckDone();};
 $("#cskipspots").onclick=()=>{if(cr.status!=="removed"||cr.frontMarked==null||cr.spotsDrawn!=null)return;cr.spotsDrawn=false;cUpdate();cCheckDone();};
 $("#cguide").onclick=()=>{guides=!guides;cUpdate();};
@@ -383,8 +387,8 @@ function cStep(dt){const mv=MOVE_S[cr.status];
  cDrawDyn();}
 /* ---------- apparatus drawing (2 px per mm; origin at y 236) ---------- */
 const OY=236,PX=2;
-const camS=L=>Math.min(1,290/(278+L));
-const camXY=(x,y,L,rig)=>{const k=camS(L),yy=rig?y-L:y;return[100+(x-100)*k,292-(292-yy)*k];};
+const camPan=L=>Math.max(0,L-14);
+const camXY=(x,y,L,rig)=>[x,(rig?y-L:y)+camPan(L)];
 function cDraw(){const s=cr.s,sh=s.touch?-8:0;let g=`<g id="cscene"><path class="a-glass" d="M66 26 V258 A34 34 0 0 0 134 258 V26"/>`;
  g+=`<path class="${s.solv==="water"?"c-water":"c-solv"}" id="cpool" d="M68 ${SOLVTOP(s)} H132 V258 A32 32 0 0 1 68 258 Z"/><g id="crig">`;
  if(s.lid)g+=`<rect class="a-bung" x="60" y="14" width="80" height="22" rx="4"/>`;else g+=`<line class="f-thin" x1="100" y1="-4" x2="100" y2="38"/>`;
@@ -401,13 +405,13 @@ function cLabels(){const s=cr.s,L=cr.L,sh=s.touch?-8:0,P=(x,y,r)=>camXY(x,y,L,r)
  it.push({a:P(132,SOLVTOP(s)+8,0),t:["Solvent:",SOLV[s.solv].replace("Propanone","propanone").replace("Water","water"),s.level==="above"?"above the starting line!":"below the starting line"]});
  it.sort((p,q)=>p.a[1]-q.a[1]);const H=o=>14*o.t.length;
  it.forEach((o,i)=>{o.ly=o.a[1]+4-7*(o.t.length-1);if(i&&o.ly<it[i-1].ly+H(it[i-1])+2)o.ly=it[i-1].ly+H(it[i-1])+2;});
- const last=it[it.length-1],over=last.ly+H(last)-14-296;if(over>0){last.ly-=over;for(let i=it.length-2;i>=0;i--)if(it[i].ly>it[i+1].ly-H(it[i])-2)it[i].ly=it[i+1].ly-H(it[i])-2;}
+ const last=it[it.length-1],over=last.ly+H(last)-14-346;if(over>0){last.ly-=over;for(let i=it.length-2;i>=0;i--)if(it[i].ly>it[i+1].ly-H(it[i])-2)it[i].ly=it[i+1].ly-H(it[i])-2;}
  if(it[0].ly<12){it[0].ly=12;for(let i=1;i<it.length;i++)if(it[i].ly<it[i-1].ly+H(it[i-1])+2)it[i].ly=it[i-1].ly+H(it[i-1])+2;}
  $("#clabs").innerHTML=it.map(o=>{const c=o.ly+7*(o.t.length-1)-4;return`<polyline class="f-thin" fill="none" points="${o.a[0].toFixed(1)},${o.a[1].toFixed(1)} 176,${c.toFixed(1)} 180,${c.toFixed(1)}"/>`+o.t.map((t,j)=>`<text class="f-sm" x="184" y="${(o.ly+14*j).toFixed(1)}">${t}</text>`).join("");}).join("");}
 function rgbA(c,a){return`rgba(${c.join(",")},${Math.max(0,Math.min(1,a)).toFixed(2)})`;}
 function curF(){const st=cr.status;return st==="ready"||st==="lowering"?0:st==="running"||st==="paused"?Ff(cr.s,cr.t):cr.front;}
-function cDrawDyn(){if(!cr)return;const s=cr.s,st=cr.status,out=st==="ready"||st==="lowering",F=curF(),yF=OY-F*PX,k=camS(cr.L);
- $("#cscene").setAttribute("transform",`translate(${(100*(1-k)).toFixed(2)} ${(292*(1-k)).toFixed(2)}) scale(${k.toFixed(4)})`);$("#crig").setAttribute("transform",`translate(0 ${(-cr.L).toFixed(1)})`);cLabels();
+function cDrawDyn(){if(!cr)return;const s=cr.s,st=cr.status,out=st==="ready"||st==="lowering",F=curF(),yF=OY-F*PX;
+ $("#cscene").setAttribute("transform",`translate(0 ${camPan(cr.L).toFixed(1)})`);$("#crig").setAttribute("transform",`translate(0 ${(-cr.L).toFixed(1)})`);cLabels();
  const wetVis=(st==="removed"&&cr.frontMarked==null)||(st==="running"||st==="paused"||st==="lifting")?1:0;
  const wy=Math.max(36,yF),bottomWet=(cr.status==="ready")?276:276;const w=$("#cwet");if(w){w.setAttribute("y",wy);w.setAttribute("height",Math.max(0,276-wy));w.setAttribute("opacity",(.18+.55*wetVis).toFixed(2));if(out){const sub=Math.max(0,Math.min(240,276-cr.L-SOLVTOP(s)));w.setAttribute("y",276-sub);w.setAttribute("height",sub);w.setAttribute("opacity",.7);}}
  // spots
@@ -433,26 +437,35 @@ function cText(){const F=curF();$("#current-run").textContent=cr.id?"Run "+cr.id
   cr.status==="removed"?(cr.frontMarked==null?"Mark the solvent front promptly. This guided model waits for you.":cr.spotsDrawn==null?"Outline the visible spots. This guided model waits for you.":""):
   cr.status==="done"?(!cr.frontMarked?cr.whyF:!cr.spotsDrawn?"No spots were recorded; no Rf can be calculated.":"Done. Measure the chromatogram below."):"";}
 function cUpdate(){const st=cr.status;
- $("#cstart").disabled=!["ready","paused","done"].includes(st);$("#cstart").textContent=st==="paused"?"Resume":st==="done"?"New run: lower paper":"Lower paper into solvent";
+ if(!legacyOpen()){
+  for(const id of zoomControls)$("#"+id).hidden=true;
+  const id=st==="ready"||st==="paused"?"cstart":st==="running"?"cremove":st==="removed"?"cmark":st==="done"?"cnew":null;
+  if(id)$("#"+id).hidden=st==="done"&&!J.correct&&!!cRuns.at(-1)?.front&&cRuns.at(-1).spots.some(o=>o.visible&&!o.overlap);
+ }else for(const id of zoomControls)$("#"+id).hidden=false;
+ $("#measfig").hidden=!legacyOpen()&&st!=="done";
+ $("#apparatus-fig").hidden=!legacyOpen()&&st==="done";
+ $("#method-choice").disabled=!["ready","done"].includes(st);
+ $("#cstart").disabled=!["ready","paused","done"].includes(st);$("#cstart").textContent=st==="paused"?"Resume":st==="done"?"New run: lower paper":legacyOpen()?"Lower paper into solvent":"Start chromatography";
  $("#cpause").disabled=st!=="running";$("#cremove").disabled=!(st==="running"||(st==="paused"&&(!cr.resumeStatus||cr.resumeStatus==="running")));
  $("#cmark").disabled=!(st==="removed"&&cr.frontMarked==null&&!cr.offTop);$("#cdraw").disabled=!(st==="removed"&&cr.frontMarked!=null&&cr.spotsDrawn==null);
  $("#cskipfront").disabled=!(st==="removed"&&cr.frontMarked==null&&!cr.offTop);$("#cskipspots").disabled=!(st==="removed"&&cr.frontMarked!=null&&cr.spotsDrawn==null);
+ $("#cstart").classList.toggle("primary",!legacyOpen());$("#cremove").classList.toggle("primary",!legacyOpen());$("#cmark").classList.toggle("primary",!legacyOpen());$("#cnew").classList.toggle("primary",!legacyOpen());
  $("#cstate").textContent={ready:"Ready",lowering:"Lowering",running:"Running",paused:"Paused",lifting:"Removing",removed:"Removed",done:"Finished"}[st];
  $$("#cctrls input").forEach(i=>i.disabled=st!=="ready"&&st!=="done"&&i.name!=="cspeed");$("#clock").hidden=st==="ready"||st==="done";
- cText();cDrawDyn();renderNav();renderTasks();}
+ cText();cDrawDyn();renderNav();renderTasks();renderJourney();}
 /* ---------- measuring view: 2.5 px per mm, ruler zero at the origin ---------- */
 const MS=2.5,MY0=280;
 function drawMeas(){const r=measurementRun();let g="";$("#measure-run").textContent=r?"Showing run "+r.id+": "+cshort(r.s)+". "+(r.front==null?"Solvent front unavailable. ":"")+(r.spots.some(o=>o.visible)?"":"No spots recorded."):"";
  if(!r){$("#msvg").setAttribute("aria-label","No recorded chromatogram is available to measure.");$("#msvg").innerHTML=`<text class="f-sm" x="180" y="150" text-anchor="middle">Remove, mark and dry a chromatogram to measure it here.</text>`;$("#guidenote").textContent="";return;}
  const observed=r.spots.filter(o=>o.visible&&!o.overlap).map(o=>PIG[o.p].col+" spot at "+o.d+" mm").join(", ");$("#msvg").setAttribute("aria-label",`Run ${r.id}. Starting line at zero. ${r.front==null?"Solvent front unavailable.":"Solvent front at "+r.front+" millimetres."} ${observed||"No individually resolved spots recorded."}${r.overlap?" Some spots overlap.":""}`);
- const Y=d=>MY0-d*MS;g+=`<rect class="c-paper" x="150" y="${Y(104)}" width="60" height="${MS*110}"/>`;
+ const Y=d=>MY0-d*MS;g+=`<rect class="c-paper" x="150" y="${Y(100)}" width="50" height="${MS*120}"/>`;
  for(let mm=0;mm<=104;mm++){const big=mm%10===0,mid=mm%5===0;g+=`<line class="f-thin" x1="${140-(big?14:mid?9:5)}" y1="${Y(mm)}" x2="140" y2="${Y(mm)}"/>`;if(big)g+=`<text class="f-sm" x="${120}" y="${Y(mm)+4}" text-anchor="end">${mm}</text>`;}
  g+=`<line class="f-axis" x1="140" y1="${Y(0)}" x2="140" y2="${Y(104)}"/><text class="f-sm" x="100" y="${Y(52)}" text-anchor="middle" transform="rotate(-90 100 ${Y(52)})">ruler (mm), zero at the starting line</text>`;
- g+=`<line class="${r.s.origin==="ink"?"c-ink":"c-pencil"}" x1="150" y1="${Y(0)}" x2="210" y2="${Y(0)}"/>`;
- if(r.ink)g+=`<path class="c-inkrun" d="M150 ${Y(.3*r.Ftrue)} H210 M150 ${Y(.55*r.Ftrue)} H210"/>`;
- if(r.front!=null)g+=`<line class="c-pencil" x1="150" y1="${Y(r.front)}" x2="210" y2="${Y(r.front)}"/><text class="f-sm" x="214" y="${Y(r.front)+4}">solvent front</text>`;
+ g+=`<line class="${r.s.origin==="ink"?"c-ink":"c-pencil"}" x1="150" y1="${Y(0)}" x2="200" y2="${Y(0)}"/>`;
+ if(r.ink)g+=`<path class="c-inkrun" d="M150 ${Y(.3*r.Ftrue)} H200 M150 ${Y(.55*r.Ftrue)} H200"/>`;
+ if(r.front!=null)g+=`<line class="c-pencil" x1="150" y1="${Y(r.front)}" x2="200" y2="${Y(r.front)}"/><text class="f-sm" x="204" y="${Y(r.front)+4}">solvent front</text>`;
  for(const o of r.spots){if(!o.visible)continue;
-  g+=`<ellipse cx="180" cy="${Y(o.d)}" rx="${Math.min(22,o.r*3)}" ry="${o.r*MS}" fill="${rgbA(PIG[o.p].c,Math.min(.85,o.a*.85))}"/><ellipse cx="180" cy="${Y(o.d)}" rx="${Math.min(22,o.r*3)+1.5}" ry="${o.r*MS+1.5}" class="c-outline"/>`;}
+  g+=`<ellipse cx="175" cy="${Y(o.d)}" rx="${Math.min(15,o.r*2.4)*1.25}" ry="${o.r*MS}" fill="${rgbA(PIG[o.p].c,Math.min(.85,o.a*.85))}"/><ellipse cx="175" cy="${Y(o.d)}" rx="${Math.min(15,o.r*2.4)*1.25+1.5}" ry="${o.r*MS+1.5}" class="c-outline"/>`;}
  if(guides&&!guidesLocked()){r.spots.filter(o=>o.visible&&!o.overlap).forEach((o,i)=>{g+=`<line class="c-guide" x1="140" y1="${Y(o.d)}" x2="226" y2="${Y(o.d)}"/><text class="f-sm" x="${228+(i%2)*62}" y="${Y(o.d)+4}">${o.d} mm</text>`;});
   if(r.front!=null)g+=`<text class="f-sm" x="290" y="${Y(r.front)+4}">${r.front} mm</text>`;}
  $("#msvg").innerHTML=g;$("#guidenote").textContent=guidesLocked()?"Measuring guides are switched off for this task: read the ruler yourself, to the centre of each spot.":guides?"Guides show the distance from the starting line to the centre of each spot.":"Read each distance from the zero (the starting line) to the centre of each spot.";}
@@ -464,7 +477,7 @@ const CCTRL=[["leaf","Leaf",Object.entries(LEAF).map(([k,v])=>[k,v.n])],["solv",
  ["touch","Paper position",[[false,"Hanging clear"],[true,"Touching the side"]]],["cspeed","Speed",[["normal","Normal"],["fast","Fast"]]]];
 $("#cctrls").innerHTML=CCTRL.map(([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`).join("");
 function cSync(){CCTRL.forEach(([k])=>{const v=k==="cspeed"?speed:CS[k];$$(`#cctrls input[name=${k}]`).forEach(i=>i.checked=String(v)===i.value);});}
-$("#cctrls").addEventListener("change",e=>{const i=e.target,k=i.name;if(k==="cspeed"){speed=i.value;return;}CS[k]=(k==="lid"||k==="touch")?i.value==="true":i.value;if(cr.status==="ready"||cr.status==="done")cNew();zReset();});
+$("#cctrls").addEventListener("change",e=>{const i=e.target,k=i.name;if(k==="cspeed"){speed=i.value;return;}CS[k]=(k==="lid"||k==="touch")?i.value==="true":i.value;J={scenario:"custom"};$("#method-choice").value="custom";if(cr.status==="ready"||cr.status==="done")cNew();zReset();});
 function cApply(n){CS={...CSTD,...n};cSync();cNew();zReset();}
 /* ---------- results ---------- */
 let rfShown=false;
@@ -474,10 +487,10 @@ function spreadLab(items,gap){const a=items.map(o=>({...o,ly:o.y})).sort((p,q)=>
  const c=a.reduce((m,o)=>m+o.ly-o.y,0)/a.length;if(c>0)a.forEach(o=>o.ly-=c/2);
  for(let i=a.length-2;i>=0;i--)if(a[i+1].ly-a[i].ly<gap)a[i].ly=a[i+1].ly-gap;return a;}
 function labSVG(items,gap,x0,x1,fs){return spreadLab(items,gap).map(o=>(Math.abs(o.ly-o.y)>1.5?`<polyline class="f-thin" fill="none" points="${x0},${o.y} ${x1-4},${o.ly} ${x1-1},${o.ly}"/>`:"")+`<text class="f-sm"${fs?` style="font-size:${fs}px"`:""} x="${x1}" y="${o.ly+(fs?fs*.35:4)}">${o.t}</text>`).join("");}
-function miniStrip(s,rf,F,opt){opt=opt||{};const sc=opt.sc||1.6,H=Math.round(108*sc)+30,y0=H-14,Y=d=>y0-d*sc;let g=`<rect class="c-paper" x="22" y="${Y(104)}" width="34" height="${sc*110}"/>`;
- g+=`<line class="${s.origin==="ink"?"c-ink":"c-pencil"}" x1="22" y1="${Y(0)}" x2="56" y2="${Y(0)}"/>`;
- if(F!=null)g+=`<line class="c-pencil" x1="22" y1="${Y(F)}" x2="56" y2="${Y(F)}"/>`;
- const Fd=F??opt.Fhidden;const shownSpots=opt.spots||cSpots(s,rf,Fd);for(const o of shownSpots){if((opt.spots&&!o.visible)||(o.a<.08&&!opt.all))continue;g+=`<ellipse cx="39" cy="${Y(o.d)}" rx="${Math.min(14,o.r*2)}" ry="${o.r*sc}" fill="${rgbA(PIG[o.p].c,Math.min(.85,o.a*.85))}"/>`;}
+function miniStrip(s,rf,F,opt){opt=opt||{};const sc=opt.sc||1.6,H=Math.ceil(120*sc)+28,y0=H-14-20*sc,Y=d=>y0-d*sc;let g=`<rect class="c-paper" x="22" y="${Y(100)}" width="${20*sc}" height="${sc*120}"/>`;
+ g+=`<line class="${s.origin==="ink"?"c-ink":"c-pencil"}" x1="22" y1="${Y(0)}" x2="${22+20*sc}" y2="${Y(0)}"/>`;
+ if(F!=null)g+=`<line class="c-pencil" x1="22" y1="${Y(F)}" x2="${22+20*sc}" y2="${Y(F)}"/>`;
+ const Fd=F??opt.Fhidden;const shownSpots=opt.spots||cSpots(s,rf,Fd);for(const o of shownSpots){if((opt.spots&&!o.visible)||(o.a<.08&&!opt.all))continue;g+=`<ellipse cx="${22+10*sc}" cy="${Y(o.d)}" rx="${Math.min(14,o.r*2)}" ry="${o.r*sc}" fill="${rgbA(PIG[o.p].c,Math.min(.85,o.a*.85))}"/>`;}
  if(opt.ruler){for(let mm=0;mm<=100;mm+=10)g+=`<line class="f-thin" x1="12" y1="${Y(mm)}" x2="20" y2="${Y(mm)}"/><text class="f-sm" style="font-size:9px" x="10" y="${Y(mm)+3}" text-anchor="end">${mm}</text>`;}
  if(opt.labels){const it=cSpots(s,rf,Fd).filter(o=>o.a>=.08).map(o=>({y:Y(o.d),t:opt.labels==="d"?Math.round(o.d)+" mm":PIG[o.p].n}));
   if(F!=null)it.push({y:Y(F),t:"front"+(opt.labels==="d"?" "+Math.round(F)+" mm":"")});g+=labSVG(it,11.5,57,66,10);}
@@ -569,7 +582,8 @@ function diagHTML(id){return`<div class="pfig">${DIAG[id]()}</div><p class="info
 
 /* ================= Panel switching ================= */
 let panel="chr",curPair=null,curTaskPanel=null,taskShown=null;
-function setPanel(p){panel=p;$("#p-chr").hidden=p!=="chr";$("#p-close").hidden=p!=="close";$("#p-task").hidden=p!=="task";if(p==="close")zReset();renderTabs();}
+function legacyOpen(){return $("#legacy-work").open;}
+function setPanel(p){if(!legacyOpen())p="chr";panel=p;$("#p-chr").hidden=p!=="chr";$("#p-close").hidden=p!=="close";$("#p-task").hidden=p!=="task";if(p==="close")zReset();renderTabs();}
 function renderTabs(){const tabs=[["chr","Chromatogram"],["close","Close-up"]];if(curTaskPanel)tabs.push(["task",curTaskPanel.pair?"Paired examples":"Task diagram"]);
  $("#ptabs").innerHTML=tabs.map(([k,l])=>`<button type="button" class="chip${panel===k?" sel":""}" aria-pressed="${panel===k}" data-p="${k}">${l}</button>`).join("");}
 $("#ptabs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)setPanel(b.dataset.p);});
@@ -586,11 +600,11 @@ let ST={sec:0,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},s
 let saved=null,initialising=true,evidenceLost=false,legacyFound=false,storageFailed=false;
 try{saved=JSON.parse(localStorage.getItem("kst-rp7-v2")||"null");if(saved&&saved.version===2){ST={...ST,...saved.state};cRuns=Array.isArray(saved.cRuns)?saved.cRuns:[];cId=saved.cId||0;}}catch(e){saved=null;}
 try{legacyFound=!saved&&!!localStorage.getItem("kst-rp7");}catch(e){}
-function save(){if(initialising)return;try{localStorage.setItem("kst-rp7-v2",JSON.stringify({version:2,state:ST,cRuns,cId,cr,CS,speed,guides,rfShown,zLane,panel}));}catch(e){if(!storageFailed){storageFailed=true;const warning="Progress could not be saved in this browser. Your work may be lost when you leave or reload.";$("#restore-notice").textContent=warning;$("#restore-notice").hidden=false;say(warning);}}}
+function save(){if(initialising)return;try{localStorage.setItem("kst-rp7-v2",JSON.stringify({version:2,state:ST,cRuns,cId,cr,CS,speed,guides,rfShown,zLane,panel,journey:J}));}catch(e){if(!storageFailed){storageFailed=true;const warning="Progress could not be saved in this browser. Your work may be lost when you leave or reload.";$("#restore-notice").textContent=warning;$("#restore-notice").hidden=false;say(warning);}}}
 function evidence(t){if(!t.m)return null;const key=["l5","l6","l7"].includes(t.id)?"standard-measurement":t.id;
  if(!ST.evidence[key]){const r=latestRun(t.m,t.need,t.filt);if(r)ST.evidence[key]=JSON.parse(JSON.stringify(r));}
  return ST.evidence[key]||null;}
-function measurementRun(){const t=activeTask();if(t&&["l5","l6","l7"].includes(t.id))return evidence(t);return cRuns[cRuns.length-1]||null;}
+function measurementRun(){if(!legacyOpen())return cRuns[cRuns.length-1]||null;const t=activeTask();if(t&&["l5","l6","l7"].includes(t.id))return evidence(t);return cRuns[cRuns.length-1]||null;}
 
 const ALL=()=>SECTIONS.flatMap(s=>s.tasks);
 const find=id=>ALL().find(t=>t.id===id);
@@ -923,6 +937,27 @@ for(const task of ALL().filter(t=>t.type==="predict")){
   evidenceLost=true;delete ST.res[task.id];delete ST.adv[task.id];delete ST.lock[task.id];delete ST.seen[task.id];delete ST.review[task.id];delete ST.attempts[task.id];delete ST.pick[task.id+"o"];delete ST.pick[task.id+"r"];
  }
 }
+/* Focused investigation: the model and recorded runs remain shared with the earlier tasks. */
+let J=(saved&&saved.journey)||{};
+const scenarios={standard:{},leaf:{leaf:"shade"},solvent:{solv:"prop"},ink:{origin:"ink"},above:{level:"above"},large:{spot:"large"},faint:{spot:"faint"},open:{lid:false},touch:{touch:true}};
+const scenarioObservations={custom:"Compare the result with a standard run and explain how your chosen conditions affected the spots and front.",standard:"In this model the pigments travel different distances because their interactions with solvent and paper differ.",leaf:"This model leaf has a different relative pigment composition; spot intensity is illustrative, not a calibrated measurement.",solvent:"In this model propanone carries the pigments to similar positions, making them harder to resolve than with the standard mixture.",ink:"In this model the ink dissolves and travels with the solvent, adding marks that can be mistaken for sample components.",above:"The sample washes into the solvent, leaving weak, unreliable spots; the origin should begin above the solvent.",large:"A large starting spot spreads and can cause overlap, so individual centres and Rf values are less reliable.",faint:"A faint sample gives less visible spots, making their centres harder to judge.",open:"The open tube allows evaporation; the model front rises unevenly and Rf values vary more.",touch:"Contact with the tube distorts the front in this model and makes results less reliable."};
+const scenarioQuestions={custom:"Will your chosen conditions change the pattern compared with the standard method?",standard:"Will the pigments all travel the same distance?",leaf:"Will this leaf give a different pattern of spot intensities?",solvent:"Will this solvent separate the pigments as clearly as the standard mixture?",ink:"Will the ink line stay in place during the run?",above:"Will the sample stay concentrated on the paper?",large:"Will a large starting spot make separate centres easier to measure?",faint:"Will a faint starting spot be easy to see after the run?",open:"Will leaving the bung off make the front and measurements less reliable?",touch:"Will touching the tube make the front and measurements less reliable?"};
+$("#method-choice").addEventListener("change",e=>{if(!["ready","done"].includes(cr.status)){e.target.value=J.scenario||"standard";return;}const key=e.target.value;J={scenario:key};cApply(scenarios[key]);});
+$("#legacy-work").addEventListener("toggle",()=>{if(legacyOpen()){taskShown=null;$("#csetup").open=true;$("#csetup details").open=true;}else setPanel("chr");$("#ptabs").hidden=!legacyOpen();$("#journey").hidden=legacyOpen();cUpdate();});
+$("#journey").addEventListener("change",e=>{if(e.target.name==="prediction"){J.pred=e.target.value;save();}if(e.target.id==="spot-choice"){J.spot=e.target.value;J.answer="";J.feedback="";J.correct=false;J.review=false;renderJourney();save();}});
+$("#journey").addEventListener("input",e=>{if(e.target.id==="rf-answer"){J.answer=e.target.value;J.correct=false;J.review=false;$("#cnew").hidden=true;save();}});
+$("#journey").addEventListener("click",e=>{const action=e.target.dataset.journey;if(action==="check-rf"){const run=cRuns.at(-1),spot=run?.spots.find(o=>o.p===J.spot&&o.visible&&!o.overlap),v=parseNum(J.answer);if(!spot||!run.front){J.feedback="A marked front and a resolved spot are needed to calculate Rf.";}else if(!Number.isFinite(v)){J.feedback="Enter a number for Rf.";}else if(Math.abs(v-spot.d/run.front)<=.015){J.correct=true;$("#cnew").hidden=false;J.feedback=`Correct: ${spot.d} ÷ ${run.front} = ${(spot.d/run.front).toFixed(2)}. Rf has no units.`;}else J.feedback="Check that both distances start at the pencil line, and divide the spot distance by the front distance.";renderJourney();$("#rf-feedback").focus();say(J.feedback);save();}if(action==="interpret"){J.review=true;renderJourney();save();}});
+$("#journey").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="rf-answer"){e.preventDefault();$("[data-journey=check-rf]").click();}});
+function renderJourney(){if(!cr)return;const el=$("#journey"),st=cr.status;if(legacyOpen()){el.hidden=true;return;}el.hidden=false;const name=J.scenario||"standard";let h="";
+ if(st==="ready"){h=`<div class="task"><h2>Prepare and predict</h2><p>A leaf sample on a pencil line 20 mm from the bottom; ${esc(cshort(cr.s))}. The solvent starts ${cr.s.level==="above"?"above":"below"} the line.</p><fieldset class="q"><legend>${scenarioQuestions[name]||scenarioQuestions.standard}</legend><label class="opt"><input type="radio" name="prediction" value="yes" ${J.pred==="yes"?"checked":""}><span>Yes</span></label><label class="opt"><input type="radio" name="prediction" value="no" ${J.pred==="no"?"checked":""}><span>No</span></label></fieldset><p id="journey-message" class="msg" role="status"></p></div>`;}
+ else if(st==="lowering"||st==="running"||st==="paused"||st==="lifting")h=`<div class="task"><h2>Run and remove</h2><p>Watch the solvent rise. Remove the paper before the front reaches the top; a longer run can separate close spots more clearly.</p></div>`;
+ else if(st==="removed")h=`<div class="task"><h2>Mark the front</h2><p>Mark the solvent front promptly before it evaporates. The visible spots will also be outlined.</p></div>`;
+ else if(st==="done"){const r=cRuns.at(-1),valid=r?.spots.filter(o=>o.visible&&!o.overlap)||[];if(!r||!r.front||!valid.length)h=`<div class="task"><h2>Interpret the result</h2><p>${!r?.front?"The solvent front was not recorded, so Rf cannot be measured.":"The spots are not individually resolved, so reliable individual Rf values cannot be measured."} Try a different run and compare the result.</p></div>`;
+ else{if(!valid.some(o=>o.p===J.spot))J.spot=valid[0].p;h=`<div class="task"><h2>Measure and interpret</h2><p>Measure from the starting line to the centre of a resolved spot and to the solvent front. Divide the spot distance by the front distance.</p><label class="numlab" for="spot-choice">Choose a spot</label><select id="spot-choice">${valid.map(o=>`<option value="${o.p}" ${J.spot===o.p?"selected":""}>${PIG[o.p].col} spot</option>`).join("")}</select><label class="numlab" for="rf-answer">Rf (to 2 decimal places)</label><div class="numrow"><input type="text" inputmode="decimal" id="rf-answer" value="${esc(J.answer||"")}"><button class="btn primary" type="button" data-journey="check-rf">Check</button></div><p role="status" id="rf-feedback" tabindex="-1">${esc(J.feedback||"")}</p>${J.correct?`<p><b>What can separation and matching Rf values establish?</b> Think about what further evidence would be needed.</p>${J.review?"<p>Separate spots show components with different movement in this system. A matching Rf under the same conditions supports a possible identity, but does not prove it: different substances may co-migrate. These are simulated results.</p>":'<button type="button" class="btn" data-journey="interpret">Review interpretation</button>'}`:""}</div>`;}}
+ if(st==="done")h+=`<details class="fig"><summary class="sumh">Review your prediction</summary><p>You predicted ${J.pred==="yes"?"yes":J.pred==="no"?"no":"before this run"}. ${scenarioObservations[name]||scenarioObservations.standard} Compare with your observation and explain the effect.</p></details>`;
+ el.innerHTML=h;
+}
+
 /* ================= Animation loop and start-up ================= */
 let lastT=performance.now();
 function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);
@@ -932,7 +967,7 @@ if(saved&&saved.version===2){
  if(saved.CS)CS=saved.CS;if(saved.speed)speed=saved.speed;if(Array.isArray(saved.zLane))zLane=saved.zLane;guides=!!saved.guides;rfShown=!!saved.rfShown;
  if(saved.cr&&saved.cr.s&&saved.cr.rf){cr=saved.cr;if(["running","lowering","lifting"].includes(cr.status)){cr.resumeStatus=cr.status;cr.status="paused";}cDraw();}
 }
-initialising=false;cSync();zSync();zReset();cUpdate();renderResults();renderTasks();if(saved&&["chr","close"].includes(saved.panel))setPanel(saved.panel);if(evidenceLost||legacyFound){const notice=legacyFound?"Earlier prototype progress could not be restored because it lacked experiment evidence. This activity starts fresh.":"Some saved experiment evidence was unavailable. The dependent answers and completion statuses have been reset.";$("#restore-notice").textContent=notice;$("#restore-notice").hidden=false;say(notice);}requestAnimationFrame(frame);
+initialising=false;$("#method-choice").value=J.scenario==="custom"?"custom":scenarios[J.scenario]?J.scenario:"standard";cSync();zSync();zReset();cUpdate();renderResults();renderTasks();if(saved&&["chr","close"].includes(saved.panel)&&legacyOpen())setPanel(saved.panel);if(evidenceLost||legacyFound){const notice=legacyFound?"Earlier prototype progress could not be restored because it lacked experiment evidence. This activity starts fresh.":"Some saved experiment evidence was unavailable. The dependent answers and completion statuses have been reset.";$("#restore-notice").textContent=notice;$("#restore-notice").hidden=false;say(notice);}requestAnimationFrame(frame);
 setInterval(save,500);window.addEventListener("pagehide",save);
 
 }
