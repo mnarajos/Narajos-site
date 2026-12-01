@@ -93,7 +93,15 @@ try {
   await page.waitForFunction(()=>JSON.parse(localStorage.getItem('nj-rp12-v1')||'{}').runs?.some(r=>r.s.design==='transect'),null,{timeout:90000});
   assert.match(await page.locator('#statbox').innerText(),/Spearman/);
   await page.setViewportSize({width:320,height:800});
-  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  const assertMobileWidth=async label=>{
+    const geometry=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,buttons:[...document.querySelectorAll('.phases .chip')].map(el=>({text:el.textContent.trim(),left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right}))}));
+    assert(geometry.scrollWidth<=geometry.width,`${label}: document overflows: ${JSON.stringify(geometry)}`);
+    assert(geometry.buttons.every(button=>button.left>=0&&button.right<=geometry.width),`${label}: section button is clipped: ${JSON.stringify(geometry)}`);
+  };
+  await assertMobileWidth('Completed transect');
+  // Wider system fonts and enlarged text previously pushed Apply off-screen.
+  await page.addStyleTag({content:'body { font-family: "DejaVu Sans", sans-serif; } .phases .chip { font-size: 1rem; }'});
+  await assertMobileWidth('Completed transect with wider labels');
   await page.addScriptTag({content:axe.source});
   const audit=await page.evaluate(async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})));
   assert.deepEqual(audit,[]); assert.deepEqual(errors,[]);
