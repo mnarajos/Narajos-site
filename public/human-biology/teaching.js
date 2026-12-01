@@ -213,7 +213,7 @@
     const explanation = (context.booklet ? '<section class="paper panel hb-teach-explain"><h2>Understand the idea</h2>' : '<details class="paper panel hb-teach-explain" open><summary><h2>Understand the idea</h2></summary>') +
       explanationParagraphs(lesson) + figure(lesson.explanationPhoto) + figure(lesson.explanationPhoto2) + teachingDiagram(lesson.explanationDiagram) + (lesson.explanationDiagrams || []).map(teachingDiagram).join("") + (lesson.teachingDiagramModelOnly ? "" : teachingDiagram(lesson.teachingDiagram)) + targeted(targeted(comparison, "gamete-contributions"), "comparison") +
       targeted(afterComparison, "fractionation") +
-      context.inline +
+      context.inline + (lesson.explanationMedia ? '<lesson-media resource="' + escape(lesson.explanationMedia) + '"></lesson-media>' : '') +
       (lesson.revision && !context.booklet ? '<div class="actions hb-start">' + openStageButton("model", "See worked example", "primary") + '</div>' : '') +
       (context.booklet ? '</section>' : '</details>');
     const evidenceModel = lesson.revision && (lesson.focusCells || lesson.graph || lesson.visual === "model");

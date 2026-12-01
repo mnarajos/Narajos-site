@@ -536,7 +536,11 @@ try{
  await screen(desktop,"teaching-overview");
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
- assert.equal(await simulationCards.count(),12,"Simulation catalogue does not contain twelve clickable cards");
+ assert.equal(await simulationCards.count(),13,"Simulation catalogue does not contain thirteen clickable cards");
+ const neuronCard=simulationCards.filter({has:desktop.getByRole("heading",{name:"Neuron: action potential",exact:true})});
+ assert.equal(await neuronCard.count(),1);
+ assert.equal(await neuronCard.getAttribute("href"),"https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html");
+ assert.equal(await neuronCard.getAttribute("target"),"_blank");
  const beetrootCard=simulationCards.filter({has:desktop.getByRole("heading",{name:"Membrane permeability in beetroot",exact:true})});
  assert.equal(await beetrootCard.count(),1);
  assert.equal(await beetrootCard.locator(".sim-meta").innerText(),"A-level Biology · AQA required practical 4");
