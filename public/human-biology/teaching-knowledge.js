@@ -310,6 +310,7 @@
         "Sensory neurones carry information from a receptor towards the CNS.")
     },
     "f176/a2": {
+      explanationMedia: "neuron-action-potential",
       revision: 1,
       visual: "model",
       visualFrom: ["a6", "synapse"],

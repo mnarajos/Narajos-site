@@ -1,0 +1,19 @@
+lesson-media {
+  display: block;
+  margin-block: 1rem;
+}
+
+lesson-media .lesson-video {
+  width: 100%;
+  max-width: 42rem;
+}
+
+lesson-media iframe {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 200px;
+  border: 0;
+  border-radius: .5rem;
+}

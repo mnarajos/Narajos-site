@@ -213,6 +213,11 @@ function maintainedGradient() {
 }
 
 export function year9OpeningSupplement(id) {
+  if (id === "atomic-number") {
+    const media = node("lesson-media");
+    media.setAttribute("resource", "atom-symbol");
+    return media;
+  }
   return id === "energy-transfer" ? efficiencyNote() : id === "gas-exchange" ? maintainedGradient() : null;
 }
 

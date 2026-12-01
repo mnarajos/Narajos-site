@@ -300,6 +300,7 @@ window.KeystoneHumanLessons = {
         "Cirrhosis involves long-term scarring and changes to the structure and function of the liver. Hepatocytes are liver cells.",
         "Hepatocytes normally process bilirubin, a pigment formed during the breakdown of red blood cells, so it can be excreted in bile. They also produce albumin, a plasma protein that helps draw water into blood vessels."
       ],
+      modelMedia: {1: "clotting-proteins"},
       modelTitle: "Link altered liver function to easy bruising",
       nodes: ["Tissue damage", "Change in function", "Symptom"],
       model: [

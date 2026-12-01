@@ -354,6 +354,7 @@
     }
     const topic7Figures = {
       a7pedigree: [window.ALevelPedigreeFigures, "pedigree", 2],
+      a7familytrees: [window.ALevelPedigreeFigures, "pedigree", 0],
       a7selection: [window.ALevelSelectionFrequency, "varsel", 2],
       a7fieldwork: [window.ALevelPopulationFigures, "fieldwork", 0],
       a7recapture: [window.ALevelPopulationProcesses, "mrrc", 1],
@@ -518,7 +519,7 @@
           panel.append(visual("countercurrent", 2));
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
-        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
+        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
           const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : 0);
           if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
@@ -898,6 +899,12 @@
       recommendation.classList.add("primary");
       actions.append(recommendation);
       if (flow.topic7Actions && flow.topic7Actions.nextHref) actions.append(quietLink(flow.topic7Actions.nextLabel, flow.topic7Actions.nextHref));
+      if (family.id === "a7familytrees" && flow.topic7Learn) {
+        const transfer = quietLink("Continue: conditional carrier probability (opens in a new tab)", "/alevel/inheritance-carrier/?return=pedigree#probability");
+        transfer.target = "_blank";
+        transfer.rel = "opener";
+        actions.append(transfer);
+      }
       if (flow.paper) {
         actions.append(button("Review the worked example", flow.openModel));
         for (const related of flow.paper.related) actions.append(quietLink(...related));
@@ -983,7 +990,7 @@
       block.append(heading);
       if (flow.paper) heading.append(node("span", count, "al-task-count"));
       else if (!flow.interpretation) block.append(node("p", count, "al-task-count"));
-      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence;
+      const hasStimulus = q.stimulus || q.essayTitle || q.passage?.length || q.visual || q.evidence || q.pedigreeFigure;
       let question = block;
       if (flow.paper && review.open) {
         question = node("details", null, "al-question-review");
@@ -1001,6 +1008,11 @@
         if (q.stimulus) stimulus.append(q.vocabulary ? vocabularyParagraph(q.stimulus) : node("p", q.stimulus));
         for (const paragraph of q.passage || []) stimulus.append(node("p", paragraph));
         if (q.visual) stimulus.append(visual(q.visual));
+        if (q.pedigreeFigure && window.ALevelPedigreeFigures) {
+          const figure = node("div", null, "al-guided-visual");
+          figure.innerHTML = window.ALevelPedigreeFigures.evidence();
+          stimulus.append(figure);
+        }
         if (q.evidence) stimulus.append(table(...q.evidence, [], flow.paper, family.id === "geneExpression", q.compactEvidence));
         if (q.examPrompt) stimulus.append(node("p", q.examPrompt, "al-interpretation-exam-question"));
         question.append(stimulus);
@@ -2221,7 +2233,7 @@
     "a5-calvin": "calvin",
     "a7-dihybrid": "dihybrid",
     "a7-hardy": "hardy",
-    "a7-pedigree": "a7pedigree",
+    "a7-pedigree": "a7familytrees",
     "a7-sexlink": "a7pedigree",
     "a7-varsel": "a7selection",
     "a7-fieldwork": "a7fieldwork",

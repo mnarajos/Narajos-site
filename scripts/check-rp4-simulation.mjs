@@ -9,7 +9,6 @@ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (!exis
 const browser = await chromium.launch({ headless: true, executablePath });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
-  await page.addInitScript(() => { const seed=sessionStorage.getItem('rp4-test-seed'); if(seed){ localStorage.setItem('kst-rp4-v1',seed); sessionStorage.removeItem('rp4-test-seed'); } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.goto(base + '/alevel/#practical-4');
@@ -39,60 +38,110 @@ try {
   await destinations.goto(base + '/alevel/#practical-4-practice');
   await destinations.locator('[data-rp-practice] h2').first().waitFor();
   await destinations.close();
-  assert(await page.locator('input[name="iv"][value="eth"]').isChecked(), 'Ethanol is selected on first entry');
-  await page.getByRole('heading', { name: 'Ethanol and membrane permeability' }).waitFor();
-  await page.locator('input[name="speed"][value="fast"]').locator('..').click();
-  await page.locator('#call').click();
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem('kst-rp4-v1') || '{}').runs?.length === 1, null, { timeout: 30000 });
-  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[0]);
-  assert.equal(saved.s.iv, 'eth');
-  assert.deepEqual(saved.samp.map(x => x.x), [0, 20, 40, 60, 80, 100]);
-  assert.equal(saved.samp.length, 6);
-  assert.equal(saved.std.length, 6);
-  assert(saved.samp.every(x => Number.isFinite(x.A)));
-  await page.reload();
-  assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[0]), saved);
-  await page.locator('#nav [data-area="explore"]').click();
-  const tempCard = page.locator('.vcard').filter({ has: page.getByRole('heading', { name: /Temperature and membrane permeability/ }) });
-  await tempCard.getByRole('button', { name: 'Open' }).click();
-  assert(await page.locator('input[name="iv"][value="temp"]').isChecked(), 'Temperature alternative selects its own set-up');
-  await page.locator('input[name="speed"][value="fast"]').locator('..').click();
-  await page.locator('#call').click();
-  await page.waitForFunction(() => JSON.parse(localStorage.getItem('kst-rp4-v1') || '{}').runs?.length === 2, null, { timeout: 30000 });
-  const temp = await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs[1]);
-  assert.equal(temp.s.iv, 'temp');
-  assert.deepEqual(temp.samp.map(x => x.x), [20, 30, 40, 50, 60, 70]);
-  await page.locator('#nav [data-area="core"]').click();
-  assert(await page.locator('input[name="iv"][value="eth"]').isChecked());
-  // An old temperature learner stays on their existing task and keeps saved runs.
-  await page.evaluate(() => { const d=JSON.parse(localStorage.getItem('kst-rp4-v1')); delete d.ethanolCore; d.st.area='core'; d.st.sec=0; d.st.adv.c1=true; sessionStorage.setItem('rp4-test-seed', JSON.stringify(d)); });
-  await page.reload();
-  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).st.area), 'explore');
-  await page.getByRole('heading', { name: 'Rinsing the discs' }).waitFor();
-  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs.length), 2);
-  assert(await page.locator('input[name="iv"][value="temp"]').isChecked());
-  // Existing ethanol progress follows that section to the core investigation.
-  await page.evaluate(() => { const d=JSON.parse(localStorage.getItem('kst-rp4-v1')); delete d.ethanolCore; d.st.area='explore'; d.st.sec=1; d.st.adv.x0=true; sessionStorage.setItem('rp4-test-seed', JSON.stringify(d)); });
-  await page.reload();
-  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).st.area), 'core');
-  await page.getByRole('heading', { name: 'Predict, then observe' }).waitFor();
-  assert(await page.locator('input[name="iv"][value="eth"]').isChecked());
-  await page.locator('#ptabs button[data-p="rx"]').click();
-  assert.equal(await page.locator('#ptabs button[data-p="rx"]').getAttribute('aria-pressed'), 'true');
-  await page.locator('#ptabs button[data-p="light"]').click();
-  await page.setViewportSize({ width: 320, height: 800 });
-  assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-  await page.addScriptTag({ content: axe.source });
-  const audit = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => v.id));
-  assert.deepEqual(audit, []);
-  assert.deepEqual(errors, []);
-  const blocked = await browser.newPage();
-  await blocked.addInitScript(() => { Storage.prototype.setItem = function () { throw new Error('blocked'); }; });
-  await blocked.goto(base + '/alevel/beetroot/');
+  const readRuns = p => p.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs);
+  const selectVariable = async (p, value) => p.locator('input[name="iv"][value="'+value+'"]').check();
+  const run = async p => {
+    await p.locator('#call').click();
+    await p.locator('#outcome').waitFor();
+  };
+  assert(await page.getByRole('radio',{name:'Temperature',exact:true}).isChecked());
+  assert.equal(await page.locator('#gsvg').isVisible(),false);
+  for(const [i,iv] of ['temp','eth','det'].entries()){
+    if(i) await selectVariable(page,iv);
+    await page.locator('#prediction-select').selectOption({label:'Increase overall'});
+    await run(page);
+    const runs=await readRuns(page), result=runs.at(-1);
+    assert.equal(runs.length,i+1);
+    assert.equal(result.s.iv,iv);
+    assert.deepEqual(result.samp.map(p=>p.x), i?[0,20,40,60,80,100]:[20,30,40,50,60,70]);
+    assert.equal(result.std.length,6);
+    assert(result.samp.every(p=>Number.isFinite(p.A)));
+    assert(result.samp.at(-1).A>result.samp[0].A);
+    assert.match(await page.locator('#result-plot').innerText(), [/Temperature \/ °C/,/Ethanol \/ % by volume/,/Detergent \/ % of stock/][i]);
+    assert.match(await page.locator('#result-plot').innerText(),/Absorbance at 520 nm/);
+    await page.locator('#raw summary').click();
+    assert.equal(await page.locator('#results tbody tr').count(),6);
+    await page.locator('#calibration summary').click();
+    await page.getByRole('radio',{name:'Straight line',exact:true}).check();
+    await page.locator('#gguide').click();
+    assert.equal(await page.locator('#standards tbody').count(),2);
+    await page.locator('#gguide').click();
+    await page.locator('#conclusion').fill('More pigment entered the solution.');
+    await page.locator('#review').click();
+    assert.match(await page.locator('#review-text').innerText(),/cannot identify which changed first/);
+    await page.locator('#conclusion').fill('Equal volumes let me compare the pigment released.');
+    await page.locator('#review').click();
+    await page.reload();
+    assert(await page.locator('#conclusion').evaluate(e=>e.readOnly));
+    assert.match(await page.locator('#conclusion').inputValue(),/Equal volumes/);
+    await page.locator('#replay').click();
+    assert(await page.locator('#replay-summary').isVisible());
+    assert.equal((await readRuns(page)).length,i+1);
+  }
+  await page.locator('#runsel').selectOption('1');
+  assert(await page.getByRole('radio',{name:'Temperature',exact:true}).isChecked());
+  assert.match(await page.locator('#result-title').innerText(),/Run 1/);
+  const original=(await readRuns(page))[0];
+  await run(page);
+  assert.equal((await readRuns(page)).length,4);
+  assert.deepEqual((await readRuns(page))[0],original);
+  await page.locator('#hint').click();
+  assert.equal(await page.locator('#help').isVisible(),false);
+  await page.locator('#help').click({timeout:15000});
+  assert.match(await page.locator('#review-text').innerText(),/Compare your reasoning/);
+  assert.equal((await readRuns(page)).at(-1).review.finished,undefined);
+  await page.setViewportSize({width:320,height:800});
+  const choicesFit = await page.locator('#cctrls').evaluate(controls => {
+    const bounds = controls.getBoundingClientRect();
+    return [...controls.querySelectorAll('label')].every(label => {
+      const choice = label.getBoundingClientRect();
+      return choice.left >= bounds.left && choice.right <= bounds.right + 1;
+    });
+  });
+  assert(choicesFit, 'All three variable choices must fit inside the workbench at 320 px.');
+  await page.locator('#closeups summary').press('Enter');
+  await page.getByRole('button',{name:'Membrane close-up'}).press('Enter');
+  assert(await page.locator('#zsvg').isVisible());
+  await page.getByRole('button',{name:'Inside the colorimeter'}).press('Enter');
+  assert(await page.locator('#lsvg').isVisible());
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.addScriptTag({content:axe.source});
+  assert.deepEqual(await page.evaluate(async()=>(await axe.run(document,{runOnly:['wcag2a','wcag2aa']})).violations.map(v=>v.id)),[]);
+  const fixed = await page.evaluate(()=>{
+    const m=window.__rp4, r=m.simRun(m.CSTD,1);
+    return ['straight','curve'].map(type=>{
+      const f=m.calFn(r,type);
+      return [m.readE(r,f(0)-0.01,type),m.readE(r,f(100)+0.01,type),m.readE(r,f(60),type)];
+    });
+  });
+  fixed.forEach(([lo,hi,mid])=>{assert.equal(lo,null);assert.equal(hi,null);assert(Math.abs(mid-60)<0.01);});
+  // Identical initial randomness gives the same measurements with animation and skip.
+  const samples=[];
+  for(const skip of [true,false]){
+    const p=await browser.newPage({viewport:{width:375,height:812},reducedMotion:'no-preference'});
+    await p.addInitScript(()=>{Math.random=()=>0.4;});
+    await p.goto(base+'/alevel/beetroot/');
+    const box=await p.locator('#call').boundingBox();assert(box.y+box.height<=812);
+    await p.getByRole('radio',{name:'Temperature',exact:true}).focus();
+    await p.keyboard.press('ArrowRight');
+    assert(await p.getByRole('radio',{name:'Ethanol',exact:true}).isChecked());
+    await p.locator('#call').press('Enter');
+    if(skip)await p.locator('#skip-run').press('Enter');
+    await p.locator('#result-title').waitFor({timeout:45000});
+    const result=(await readRuns(p))[0];samples.push(result.samp);
+    await p.locator('#replay').click();await p.locator('#skip-run').click();
+    assert.deepEqual(await readRuns(p),[result]);
+    await p.close();
+  }
+  assert.deepEqual(samples[0],samples[1]);
+  const blocked=await browser.newPage({reducedMotion:'reduce'});
+  await blocked.addInitScript(()=>{Storage.prototype.setItem=()=>{throw new Error('blocked');};});
+  await blocked.goto(base+'/alevel/beetroot/');await run(blocked);
   assert(await blocked.locator('#save-warning').isVisible());
-  await blocked.close();
-  console.log('RP4 links, run, persistence, reduced motion, mobile, accessibility and storage warning passed.');
+  assert.equal(await blocked.locator('#tubes strong').count(),6);
+  await blocked.close();assert.deepEqual(errors,[]);
+  console.log('RP4 passed for three variables, animation/skip/replay, review, graph fits, saved runs, keyboard, phone and accessibility.');
 } finally {
   await browser.close();
-  await new Promise(resolve => server.close(resolve));
+  await new Promise(resolve=>server.close(resolve));
 }

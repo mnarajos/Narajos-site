@@ -451,6 +451,11 @@ function renderLesson(lesson, year, index) {
     explanation.append(scienceParagraph(text));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
+    if (lesson.id === "health-and-lifestyle" && index === 0) {
+      const media = element("lesson-media");
+      media.setAttribute("resource", "food-energy");
+      explanation.append(media);
+    }
   });
   teaching.append(recallFor(lesson.id), explanation);
   if (fairTests) {
