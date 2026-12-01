@@ -13,6 +13,7 @@ export async function checkChromatographyPilot(browser, base) {
     // Create real simulation progress in this isolated browser, then show that
     // navigation within the pilot neither erases nor rewrites its saved state.
     await page.goto(app + "chromatography/");
+    await page.getByText("More simulation questions and saved work", { exact: true }).click();
     await page.locator('[data-act="adv"]').click();
     await page.locator('input[name="l2o"][value="1"]').check();
     await page.locator('input[name="l2r"][value="1"]').check();
@@ -144,6 +145,7 @@ export async function checkChromatographyPilot(browser, base) {
       page.getByRole("link", { name: "Open simulation", exact: true }).first().press("Enter")
     ]);
     await simulationPage.waitForURL("**/alevel/chromatography/");
+    await simulationPage.getByText("More simulation questions and saved work", { exact: true }).click();
     await simulationPage.locator("#tasks").waitFor();
     const simulationAfter = await simulationPage.evaluate(() => JSON.parse(localStorage.getItem("kst-rp7-v2")));
     assert.deepEqual(simulationAfter.state.adv, JSON.parse(simulationBefore).state.adv, "simulation progress must remain available after returning from the pilot");
