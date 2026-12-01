@@ -124,6 +124,7 @@ async function checkInvestigation(width,height){
   await fullLab.click();
   await p.locator('#full-lab:focus').waitFor();
   await p.getByRole('link',{name:'Back to investigation'}).click();
+  await p.locator('#estimate').waitFor({state:'visible'});
   assert.equal((await shownRun()).id,first.id,'Returning from the full lab restores the guided run');
   assert.equal(await p.locator('#estimate').inputValue(),outside,'Reload and lab return restore the draft');
   assert.equal((await shownRun()).investigation.status,'incorrect','Reload restores the review state');
