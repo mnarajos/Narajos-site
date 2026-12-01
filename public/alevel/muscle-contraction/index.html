@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muscle contraction – Narajos.com</title>
+<meta name="description" content="Explore muscle contraction from nerve impulse to sliding filaments with an interactive model and questions.">
+<link rel="canonical" href="https://narajos.com/alevel/muscle-contraction/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="Muscle contraction – Narajos Keystone">
+<meta property="og:description" content="Explore muscle contraction from nerve impulse to sliding filaments.">
+<meta property="og:url" content="https://narajos.com/alevel/muscle-contraction/">
+<meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Muscle contraction – Narajos Keystone"><meta name="twitter:description" content="Explore muscle contraction from nerve impulse to sliding filaments."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<style>
+/* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
+:root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
+--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:#2e7a33;
+--o2:#2f6fb5;--co2:#b8691c;--cc:#4a5565;--water:#d6eaf8;--susp:#f7f1d6;--oil:#f0cf5e;--yeast:#c9a86a;--yeast-b:#a49d90;--yeast-s:#7d6536;--pellet:#f4f1ea;--dye:#c2513b;--bung:#5a6372;--glass:#fbfdff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}}
+:root[data-theme=dark]{color-scheme:dark;--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-arch{fill:var(--ink);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+main{padding-top:1.25rem;padding-bottom:2rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.25rem 0 .5rem;font-weight:800;letter-spacing:-.01em;border-bottom:4px solid var(--tc);padding-bottom:.35rem;display:inline-block}
+h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{color:var(--muted)}
+.spec{color:var(--muted);font-size:.86rem;margin:.15rem 0 .3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(28,28,30,.18);transition:transform .08s,box-shadow .08s}
+.btn.primary{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(28,28,30,.18)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:40px;padding:.3rem .9rem;font-weight:700;font-size:.92rem;color:var(--acc)}
+.seg input:checked+span{background:var(--acc);color:var(--acc-ink)}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:-5px}
+.seg input:disabled+span{opacity:.55;cursor:default}
+.note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
+.gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
+.badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--tc)}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt .otext{flex:1}
+.mark{font-weight:700;font-size:.9rem;white-space:nowrap}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.right .mark{color:var(--good)}.wrong .mark{color:var(--bad)}
+.opt.out{cursor:default}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;padding:0}
+.fb{border-radius:14px;padding:.2rem 1rem .7rem;margin:.6rem 0;border:2px solid}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.good.new{animation:pop .4s ease-out}.fb.bad.new{animation:nudge .3s ease-in-out}
+.fb.idk{background:var(--acc-soft);border-color:var(--acc)}
+.fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+.numlab{font-weight:700;display:block;margin:.3rem 0}
+.numrow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.numrow input{max-width:12rem}
+.unit{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.chip{font:inherit;min-height:44px;padding:.45rem .85rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line);font-weight:600}
+.chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.chip .tick{color:var(--good);font-weight:800}.chip.sel .tick{color:inherit}
+.fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
+.fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
+.fig td.n{text-align:right;font-variant-numeric:tabular-nums}
+.f-ink{stroke:var(--ink);fill:none;stroke-width:2}
+.f-thin{stroke:var(--ink);fill:none;stroke-width:1.3}
+.f-txt{fill:var(--ink);font:600 15px system-ui,sans-serif}
+.f-sm{fill:var(--muted);font:500 12px system-ui,sans-serif}
+.f-grid{stroke:var(--line);stroke-width:1}
+.f-axis{stroke:var(--ink);stroke-width:1.6}
+.f-line{fill:none;stroke:var(--acc);stroke-width:2.5}
+.f-line2{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 4}
+.f-zero{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.f-dot{fill:var(--acc)}.f-dot2{fill:var(--ink)}
+/* Page-specific: task cards, apparatus, controls */
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow)}
+.task.done{border-left-color:var(--good)}
+.task p{margin:.3rem 0}
+.task .need{font-size:.93rem;margin:.5rem 0}
+.task .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.msg{color:var(--bad);font-weight:700;margin:.4rem 0 0}.msg:empty{display:none}
+.ok{color:var(--good);font-weight:700}.notyet{color:var(--muted);font-weight:600}
+.readout{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;padding:.1rem .2rem .4rem}
+.readout b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.readout .st{margin-left:auto;font-size:.9rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:var(--acc-soft)}
+.app svg{display:block;width:100%;height:auto;max-width:34rem;margin:0 auto}
+.runbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 .2rem}
+.runbar .btn{flex:1 1 7rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;margin:.3rem .2rem}
+.legend svg{width:2.2rem;height:1rem;vertical-align:-.2em}
+.tally{font-size:.9rem;color:var(--muted);margin:.2rem .2rem 0}
+.ctrls{display:grid;gap:.7rem;margin:.3rem 0}
+.ctrls .cl{font-weight:700;font-size:.93rem;margin:0 0 .25rem}
+.ctrls fieldset{border:0;margin:0;padding:0;min-width:0}
+.ctrls .seg{border-radius:14px}
+.gsvg svg{display:block;width:100%;height:auto;max-width:28rem;margin:0 auto}
+.gsvg .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+.a-water{fill:var(--water)}.a-susp{fill:var(--susp)}.a-oil{fill:var(--oil);opacity:.9}
+.a-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1}.boiled .a-cell{fill:var(--yeast-b)}
+.a-pel{fill:var(--pellet);stroke:var(--ink);stroke-width:1}
+.a-gauze{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.a-glass{fill:var(--glass);stroke:var(--ink);stroke-width:2}
+.a-bung{fill:var(--bung)}
+.a-cap{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.a-bore{fill:none;stroke:var(--glass);stroke-width:4;stroke-linecap:round}
+.a-dye{stroke:var(--dye);stroke-width:4.5;stroke-linecap:butt}
+.m-o2{fill:var(--o2)}.m-co2{fill:var(--co2)}.m-c{fill:var(--cc)}
+.a-note{fill:var(--ink);font:700 12px system-ui,sans-serif}
+
+/* Wide screens: tasks beside the apparatus, results side by side */
+@media (min-width:68rem){.wrap{max-width:78rem}
+ .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:start}
+ .col-app{position:sticky;top:.75rem;max-height:calc(100vh - 1.5rem);overflow-y:auto;padding:0 .3rem .3rem}
+ .col-app>h2:first-child,.col-tasks>.chips:first-child{margin-top:0}
+ .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+ .lead{max-width:60rem}
+ .col-app .app svg{max-width:27rem}}
+/* RP9 v2: sections, panels, paired examples, worked examples, written answers */
+.phases{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.phases .ph{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-right:.25rem}
+.ptabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .5rem}
+.sechead{margin-bottom:.4rem}.sechead h2{margin:.1rem 0 .2rem}.sechead .phase{margin:0;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.prog{margin:.2rem 0;font-size:.88rem;color:var(--muted)}.pbar{height:6px;border-radius:9px;background:var(--grey-soft);overflow:hidden}.pbar span{display:block;height:100%;background:var(--tc)}
+.task h3{margin:.1rem 0 .5rem;font-size:1.08rem}
+.steps{margin:.3rem 0 .6rem;padding-left:1.3rem}.steps li{margin:.35rem 0}
+.worked{background:var(--acc-soft);border-radius:10px;padding:.55rem .85rem;margin:.6rem 0}.worked p{margin:.25rem 0}.wlab{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.fresh{font-weight:800;color:var(--acc);margin:.2rem 0}
+.help{margin:.4rem 0 0}.hint{background:var(--warn-soft);border-radius:10px;padding:.5rem .8rem}
+fieldset.q legend.sub{font-size:1rem;margin-top:.6rem}
+.donelist{margin:.8rem 0;font-size:.93rem}.donelist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.donelist li{margin:.25rem 0}
+.badge.b-ind{background:var(--good-soft);border-color:var(--good)}.badge.b-sup{background:var(--amb-soft);border-color:var(--amb)}.badge.b-self{background:var(--acc-soft);border-color:var(--acc)}
+.btn.small{min-height:40px;padding:.35rem .8rem;font-size:.92rem}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;resize:vertical}
+textarea:disabled{opacity:.85}
+.crit{margin:.7rem 0}.copt{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .7rem;margin:.35rem 0;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.copt input{width:1.25rem;height:1.25rem;flex:none;margin-top:.15rem;accent-color:var(--acc)}.copt em{display:block;font-style:normal;font-size:.85rem;font-weight:700}
+.pair{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:34rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.6rem;display:flex;flex-direction:column;gap:.4rem}
+.pcard h4{margin:0;font-size:1rem;color:var(--tc)}.pcard svg{width:100%;height:auto;display:block}.pres{margin:0;font-size:.93rem}
+.info{background:var(--warn-soft);border-radius:10px;padding:.6rem .85rem;font-size:.95rem}
+#p-task svg{width:100%;height:auto;display:block;max-width:34rem;margin:0 auto}
+.figh{margin:.2rem .2rem .4rem;font-size:1rem}.sumh{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#assume ul{margin:.4rem 0 .2rem;padding-left:1.2rem}#assume li{margin:.3rem 0}
+.f-open{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.a-tube{fill:none;stroke:var(--ink);stroke-width:2}.a-therm{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.a-thermb{fill:var(--dye);stroke:var(--ink);stroke-width:1.2}
+.a-bubble{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.65}
+.m-sol{fill:var(--susp);opacity:.55}.m-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1.2}
+.k-mbb{fill:#2858be;stroke:var(--ink);stroke-width:.8}.k-mbr{fill:var(--card);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.k-o2{fill:var(--o2)}.k-co2{fill:var(--co2)}.k-c{fill:var(--cc)}.k-fl{fill:none;stroke:var(--amb);stroke-width:1.5}
+.a-koh{fill:#cfe3ef;stroke:var(--ink);stroke-width:.8}.a-chemx{fill:#e7d9f2;stroke:var(--ink);stroke-width:.8}
+.a-seed{fill:#c9a86a;stroke:var(--ink);stroke-width:.8}.a-bead{fill:var(--card);stroke:var(--ink);stroke-width:1}.a-louse{fill:#7a7f87;stroke:var(--ink);stroke-width:.8}
+.a-plunger{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1}.a-dyeline{fill:none;stroke:var(--dye);stroke-width:4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-koh{fill:#2a4352}:root:not([data-theme=light]) .a-chemx{fill:#3f3150}}
+:root[data-theme=dark] .a-koh{fill:#2a4352}:root[data-theme=dark] .a-chemx{fill:#3f3150}
+/* RP11 glucose calibration */
+.t-glass{fill:none;stroke:var(--ink);stroke-width:1.4}.t-lab{font-size:10px}.t-rack{fill:var(--bung)}
+.t-bath{fill:var(--card);stroke:var(--ink);stroke-width:1.4}.t-bathw{fill:var(--water);opacity:.7}
+.t-bottle{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.t-barrel{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}
+.t-cuv{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}.t-fp{fill:rgba(120,110,100,.35);stroke:none}
+.t-colo{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1.4}.t-slot{fill:var(--ink)}.t-disp{fill:#1d2b24;stroke:var(--ink)}.t-dtxt{fill:#7df0a4;font:700 14px ui-monospace,Menlo,monospace}
+.g-maj{stroke:var(--line);stroke-width:.9}.g-min{stroke:var(--line);stroke-width:.45;opacity:.7}.g-line{fill:none;stroke:var(--acc);stroke-width:2.2}
+.g-pt{fill:none;stroke:var(--ink);stroke-width:1.8}.g-umark{fill:var(--amb);stroke:var(--ink);stroke-width:.6}.g-guide{fill:none;stroke:var(--amb);stroke-width:1.4;stroke-dasharray:4 3}.g-gtxt{fill:var(--ink);font-weight:700}
+.z-box{fill:var(--card);stroke:var(--line);stroke-width:1.4}.z-cu2{fill:#3a70ce;stroke:var(--ink);stroke-width:.7}.z-cu1{fill:#a5432a;stroke:var(--ink);stroke-width:.5}.z-cu1q{fill:#f6f6f4;stroke:var(--ink);stroke-width:.8}
+.z-glu{fill:#f4d35e;stroke:var(--ink);stroke-width:.9}.z-used{fill:#bfbfbf;stroke:var(--ink);stroke-width:.9}.z-suc{fill:#e8c7e8;stroke:var(--ink);stroke-width:.9}
+.z-flok{fill:none;stroke:#e0592a;stroke-width:2}.z-flno{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.l-lamp{fill:#ffe27a;stroke:var(--ink)}.l-cuv{fill:none;stroke:var(--ink);stroke-width:1.4}.l-det{fill:var(--grey-soft);stroke:var(--ink)}
+#p-lab .runbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem;align-items:stretch}
+#p-lab .runbar .btn{width:100%;margin:0;line-height:1.25;padding:.55rem .6rem}
+.pfig svg{width:100%;height:auto;display:block;max-width:24rem;margin:0 auto}.dfig svg{max-width:30rem}
+.meth{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem .6rem 2rem}
+#p-rx .tsel{margin:.2rem 0 .5rem}#zsvg,#lsvg,#gsvg{display:block;width:100%;height:auto;max-width:30rem;margin:0 auto}
+#gfig .ctrls{margin-top:.4rem}
+
+.app .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+
+/* RP11 v2: areas, hub, method comparison, visual strip */
+.phases .cnt{font-size:.8rem;font-weight:700;opacity:.8;margin-left:.2rem}
+.hub{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}@media (min-width:40rem){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem}.vcard.key{border-color:var(--tc)}
+.vcard h3{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.vcard p{margin:0}.vcard .btn{align-self:flex-start;margin-top:auto}
+.strip{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.5rem;padding:0;margin:.3rem 0 .6rem}
+.strip li{background:var(--acc-soft);border-radius:10px;padding:.4rem;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.86rem;gap:.2rem}
+.strip svg{width:3.4rem;height:auto}.ic{fill:none;stroke:var(--ink);stroke-width:1.6}.icl{fill:var(--acc);stroke:none}.icb{fill:#3a70ce;stroke:none}.icc{stroke:var(--acc);stroke-width:2.4}.ict{fill:var(--ink);stroke:none;font:700 9px system-ui,sans-serif}
+.mcomp{display:grid;gap:.6rem;grid-template-columns:minmax(0,1fr)}@media (min-width:30rem){.mcomp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mcol{border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem}.mcol h4{margin:.1rem 0 .3rem;color:var(--tc)}
+.mcol dl{margin:0}.mcol dt{font-weight:800;font-size:.82rem;margin-top:.4rem}.mcol dd{margin:0;font-size:.9rem}
+.mvis svg{width:100%;max-width:14rem;height:auto;display:block}.mv-g{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.mv-d{fill:#7a2a18}.mv-a{fill:none;stroke:var(--ink);stroke-width:1.2}.mv-c{fill:none;stroke:var(--acc);stroke-width:2.4}.mv-t{fill:var(--ink);font:700 10px system-ui,sans-serif}
+.mline{font-size:.9rem;margin:.3rem 0}.chg{color:var(--bad);font-weight:700}
+.obs{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem}
+#cadvw{margin-top:.4rem}#cadvw .ctrls{margin-top:.3rem}
+.strip .sn{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:.8rem}
+
+/* v3: hide the lab on the optional-methods hub */
+.hubmode .col-app,.hubmode #resh,.hubmode #results,.hubmode #assume{display:none}
+@media (min-width:68rem){.hubmode .lab{display:block}}
+.opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
+.tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
+select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+/* ================= Muscle contraction models ================= */
+:root{--c-act:#0e8a8c;--c-act2:#0b6e70;--c-myo:#3f1d6e;--c-myo2:#6a46a3;--c-tm:#e8790c;--c-ca:#1f78ff;--c-atp:#24963a;--c-adp:#d4ecd0;--c-adpk:#1f6b2c;--c-pi:#f4e7b0;--c-pik:#594c0d;--c-ach:#a26a00;--c-na:#8a8f98;--c-ap:#c2185b;--c-ext:#eef6fb;--c-fib:#fbf3f4;--c-neu:#fff8e6;--c-sr:#dbe9ff;--c-myof:#efe9f6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--c-act:#2fb6b8;--c-act2:#1e8f91;--c-myo:#7c55c2;--c-myo2:#a283dc;--c-ca:#5aa2ff;--c-atp:#46c05e;--c-adp:#24412a;--c-adpk:#9fdcaa;--c-pi:#4a4220;--c-pik:#f0dc8a;--c-ach:#e0a43a;--c-ap:#ff5c9a;--c-ext:#18222b;--c-fib:#241c1f;--c-neu:#2a2618;--c-sr:#1b2a44;--c-myof:#2a2335}}
+:root[data-theme=dark]{--c-act:#2fb6b8;--c-act2:#1e8f91;--c-myo:#7c55c2;--c-myo2:#a283dc;--c-ca:#5aa2ff;--c-atp:#46c05e;--c-adp:#24412a;--c-adpk:#9fdcaa;--c-pi:#4a4220;--c-pik:#f0dc8a;--c-ach:#e0a43a;--c-ap:#ff5c9a;--c-ext:#18222b;--c-fib:#241c1f;--c-neu:#2a2618;--c-sr:#1b2a44;--c-myof:#2a2335}
+#asvg,#bsvg,#ssvg{width:100%;height:auto;display:block}
+.cap{min-height:6.2rem;border-left:4px solid var(--acc);padding:.2rem .7rem;margin:.4rem 0}.cap h3{margin:.1rem 0 .2rem;font-size:1.08rem}.cap p{margin:.15rem 0}.cap .stepn{font-size:.82rem;color:var(--muted);font-weight:700;margin:0}
+.spd{margin-top:.35rem}.player .row .btn.primary{min-width:6.2rem}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:.35rem .9rem;padding:0;margin:.5rem 0 0;font-size:.86rem;color:var(--muted)}.key li{display:flex;align-items:center;gap:.3rem}.key svg{width:20px;height:14px}
+.kmol{display:inline-block;font:700 .72rem/1 system-ui,sans-serif;padding:.18rem .4rem;border-radius:99px}.kmol.mol-atp{background:var(--c-atp);color:#000000}.kmol.mol-adp{background:var(--c-adp);color:var(--c-adpk);border:1.5px solid var(--c-adpk)}.kmol.kpi{background:var(--c-pi);color:var(--c-pik);border:1.5px solid var(--c-pik)}
+/* Animation A */
+.m-ext{fill:var(--c-ext)}.m-fib{fill:var(--c-fib)}.m-neu{fill:var(--c-neu)}.m-sr{fill:var(--c-sr);stroke:var(--c-ca);stroke-width:1.6}.m-myof{fill:var(--c-myof);stroke:var(--c-myo2);stroke-width:1.2;stroke-dasharray:4 3}
+.m-mem{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.a-lab{fill:var(--ink);font:500 11px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px}.a-lab.b{font-weight:700}.a-lab.s{font-size:9.5px;fill:var(--muted)}
+.a-ap{fill:none;stroke:#ffe44d;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ffca28)}.a-ap-edge{fill:none;stroke:#a96500;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.a-rec{fill:#7d5ba6;stroke:var(--ink);stroke-width:.8}.a-ache{fill:#c25b2e;stroke:var(--ink);stroke-width:.8}.a-vgc{fill:var(--c-ca);stroke:var(--ink);stroke-width:.8}.a-rel{fill:var(--c-ca);stroke:var(--ink);stroke-width:.8}
+.a-pump{fill:var(--card);stroke:var(--c-ca);stroke-width:2}.a-ves{fill:var(--card);stroke:var(--c-ach);stroke-width:1.6}.a-hit{stroke:var(--bad);stroke-width:2}
+.i-ca{fill:var(--c-ca);stroke:#0b3d91;stroke-width:1}.i-ach{fill:var(--c-ach);stroke:#4d3200;stroke-width:.8}.i-ach.bd{stroke:var(--ink);stroke-width:1.6}.i-cho{fill:var(--c-ach);opacity:.7}
+.i-na{fill:var(--c-na);stroke:#3a3d42;stroke-width:.6}.i-nat{fill:#fff;font:800 7px system-ui,sans-serif}
+.a-badge rect{fill:var(--card);stroke:var(--c-ca);stroke-width:2}.a-badge text{fill:var(--ink);font:700 10.5px system-ui,sans-serif}.a-badge.on rect{stroke-width:3.2}
+.a-meter text{fill:var(--ink);font:600 10px system-ui,sans-serif}.mt-bg{fill:var(--line)}.mt-fg{fill:var(--c-ca)}
+/* Animation B */
+.sarcop{fill:var(--c-fib)}.cl-lab{fill:var(--muted);font:600 10.5px system-ui,sans-serif}
+.cl-tag{font:700 10.5px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px}.t-ac{fill:var(--c-act2)}.t-tm{fill:#a24f00}.t-my{fill:var(--c-myo)}.t-ca{fill:#0b4fbf}
+.ac{fill:var(--c-act);stroke:var(--c-act2);stroke-width:1}.ac.bk{fill:var(--c-act2);opacity:.85}.ac-mark{fill:var(--card);stroke:var(--c-act2);stroke-width:1.5}
+.site{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.tropo{fill:none;stroke:var(--c-tm);stroke-width:7;stroke-linecap:round;opacity:.95}
+.myo{fill:var(--c-myo);stroke:#21093f;stroke-width:1.2}.myo-ln{stroke:rgba(255,255,255,.18);stroke-width:2}
+.my-neck{fill:none;stroke:var(--c-myo);stroke-width:8;stroke-linecap:round}.my-head{fill:var(--c-myo);stroke:#21093f;stroke-width:1.4}.my-shine{fill:rgba(255,255,255,.16)}
+.hd.att .my-head{stroke:var(--ink);stroke-width:2.4}.hd.hl .my-head{stroke:#ffb300;stroke-width:3}
+.rej circle{fill:none;stroke:var(--bad);stroke-width:2}.rej path{stroke:var(--bad);stroke-width:2.2}
+.mol-atp rect{fill:var(--c-atp);stroke:#0f4d1c;stroke-width:1}.mol-atp text{fill:#000000;font:800 9px system-ui,sans-serif}
+.mol-adp rect{fill:var(--c-adp);stroke:var(--c-adpk);stroke-width:1.4}.mol-adp text{fill:var(--c-adpk);font:800 9px system-ui,sans-serif}
+.mol-pi circle{fill:var(--c-pi);stroke:var(--c-pik);stroke-width:1.4}.mol-pi text{fill:var(--c-pik);font:800 9px system-ui,sans-serif}
+.mol-ca circle{fill:var(--c-ca);stroke:#0b3d91;stroke-width:1}
+/* sarcomere */
+.thin{stroke:var(--c-act);stroke-width:3.2}.thick{fill:var(--c-myo);stroke:#21093f;stroke-width:.8}
+.sh{stroke:var(--c-myo2);stroke-width:2;stroke-linecap:round}.sh.att{stroke:var(--c-myo);stroke-width:2.4}.sh.hl{stroke:#ffb300;stroke-width:3}
+.zline{fill:none;stroke:var(--ink);stroke-width:2.2}.mline{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 3}.z-ghost{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 3}
+.cu-box{fill:none;stroke:#ffb300;stroke-width:1.6}
+.s-lab{fill:var(--muted);font:600 9.5px system-ui,sans-serif}.s-val{fill:var(--ink);font:700 10.5px system-ui,sans-serif}
+.brk{fill:none;stroke:var(--ink);stroke-width:1.3}.brk.b-h,.s-val.b-h{stroke:var(--c-tm)}.s-val.b-h{fill:#a24f00;stroke:none}.brk.b-i{stroke:var(--c-act2)}.s-val.b-i{fill:var(--c-act2)}
+/* status */
+.meters{display:grid;gap:.3rem;margin:.4rem 0}.meters>div{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr);gap:.5rem;align-items:center;font-size:.9rem}.meters span{color:var(--muted);font-weight:600}.meters em{font-style:normal;font-weight:700}
+.bar{display:block;height:.7rem;border-radius:99px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%}.bar .ca{background:var(--c-ca)}.bar .atp{background:var(--c-atp)}.bar .pcr{background:#8a5cc2}
+.warn{background:var(--bad-soft,#fbe9e7);color:var(--bad);border-radius:8px;padding:.35rem .6rem;font-weight:600}
+.rx{font-weight:700;padding:.3rem .5rem;border-radius:8px;border:1.5px dashed var(--line)}.rx.on{border-style:solid;border-color:var(--c-atp);background:var(--good-soft)}
+#bsup h4{margin:.1rem 0}
+/* tasks */
+.parts{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem;padding:0;margin:0 0 .5rem}.parts .chip{font-size:.82rem;padding:.3rem .55rem}
+.ordl{padding-left:1.6rem}.ordl li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border:1.5px solid var(--line);border-radius:10px;padding:.35rem .5rem;margin:.3rem 0;background:var(--card)}.ordl li.wrong{border-color:var(--bad)}.ordl li.right{border-color:var(--good)}.ordl .ob{display:flex;gap:.25rem;flex:none}.ordl .ob .btn{min-width:44px}
+@media (prefers-reduced-motion:reduce){.a-ap{stroke-dasharray:none}}
+/* keep the three section buttons on one line on phones */
+@media (max-width:480px){.phases{flex-wrap:nowrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}}
+.player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:nowrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
+@media (max-width:480px){.player .ws{display:none}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem}}
+
+.badge.b-beyond{background:var(--acc-soft);border-color:var(--acc);font-size:.72rem;vertical-align:middle}.beyondnote{font-size:.9rem;color:var(--muted);margin:.1rem 0 .5rem}
+.player .row{flex-wrap:nowrap}
+@media (max-width:480px){.player .ws{display:none}.player .pi{margin:0}.player .pi.r{margin:0}.player .row .btn{min-width:44px}.player .row .btn.primary{min-width:5.5rem}
+ .a-lab{font-size:12.5px}.cl-tag,.cl-lab{font-size:12px}.s-lab{font-size:11px}.s-val{font-size:12px}.a-badge text{font-size:12px}}
+/* v2: modes, views, live controls */
+.mbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin:0 0 .4rem}
+.segb{display:flex;flex-wrap:wrap;gap:.3rem}.segb .chip{font-size:.9rem;padding:.4rem .7rem}.vsel{margin:0 0 .45rem}
+#views{display:grid;gap:.6rem}#views .fig{margin:0}#views .fig>svg{width:100%;height:auto;display:block}
+.vw .figh{margin:.1rem 0 .3rem}
+.m-catint{fill:var(--c-ca)}.t-tub{stroke-width:1.6;opacity:.55}.t-tub.hl{opacity:1}
+.m-mem.hl,.a-vgc.hl,.a-rec.hl,.a-rel.hl,.a-pump.hl,.a-ache.hl,.m-sr.hl,.a-ves.hl{stroke:#ffb300;stroke-width:3.2}
+.a-lab{fill:var(--muted);font:500 11px system-ui,sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:3px}.a-lab.on{fill:var(--ink);font-weight:800}
+.a-lead{stroke:var(--muted);stroke-width:1;opacity:.7}.a-lead.on{stroke:var(--ink);opacity:1}
+.a-rel.blk{fill:var(--line)}.a-x{stroke:var(--bad);stroke-width:2.2}.a-pump.off{fill:var(--line);stroke:var(--muted)}
+.site{fill:#fff;stroke:#0b2e2e;stroke-width:2}
+.tropo{stroke-width:9}
+.nuc-teth{stroke:var(--c-myo2);stroke-width:1.5;stroke-dasharray:2 2}
+.hd.dim{opacity:.55}.mol-pi rect{fill:var(--c-pi);stroke:var(--c-pik);stroke-width:1.4}
+.t-ok{fill:#0b6e2e}.cl-tag.t-in{fill:#fff;font-weight:700;stroke:none}
+.lmsg{font-weight:600;margin:.3rem 0;min-height:2.6em}
+.chain{list-style:none;padding:0;margin:.3rem 0;display:grid;gap:.2rem}
+.chain li{display:grid;grid-template-columns:1.5rem minmax(0,10rem) minmax(0,1fr);gap:.45rem;align-items:center;padding:.25rem .45rem;border-radius:8px;border:1.5px solid var(--line);font-size:.9rem;color:var(--muted);background:var(--card)}
+.chain li.on{border-color:var(--acc);color:var(--ink);background:var(--acc-soft)}
+.chain .ci{display:inline-flex;width:1.4rem;height:1.4rem;border-radius:50%;align-items:center;justify-content:center;background:var(--line);font-weight:800;font-size:.78rem;color:var(--ink)}.chain li.on .ci{background:var(--acc);color:var(--acc-ink)}
+.chain .cn{font-weight:700}.chain .bar{width:min(10rem,100%)}
+.chartfig{padding:.4rem}#chart{width:100%;height:auto;display:block}
+.ch-ca{fill:none;stroke:var(--c-ca);stroke-width:2}.ch-xb{fill:none;stroke:var(--c-myo);stroke-width:2}.ch-sh{fill:none;stroke:var(--c-tm);stroke-width:1.6;stroke-dasharray:4 3}.ch-ap{stroke:var(--c-ap);stroke-width:1.6}
+.stimbar{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1.5px solid var(--line);padding:.45rem .2rem .3rem;margin:.4rem 0}
+.stimrow{flex-wrap:wrap;gap:.4rem;align-items:center}
+.btn.stim{font-size:1.05rem;padding:.75rem 1.1rem;background:#ffb300;color:#1b1b1b;border-color:#8a5a00;user-select:none;-webkit-user-select:none;touch-action:none;min-width:15rem}
+.btn.stim.on{background:var(--c-ap);color:#fff;border-color:#7a0f3a;box-shadow:0 0 0 4px rgba(194,24,91,.25)}
+#stimhelp{margin:.2rem 0 0}
+/* wider model on desktop; presentation view fills the screen */
+@media (min-width:68rem){body.mc .wrap{max-width:110rem}body.mc .lab{grid-template-columns:minmax(0,.72fr) minmax(0,1.55fr)}}
+@media (min-width:75rem){#views.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+body.pres .top,body.pres main>.spec,body.pres main>h1,body.pres .lead,body.pres #nav,body.pres .col-tasks,body.pres #assume{display:none}
+body.pres .wrap{max-width:none;padding:0 1.2rem}body.pres .lab{display:block}body.pres .col-app{position:static;max-height:none;overflow:visible}
+body.pres #views.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}body.pres #views:not(.two){max-width:min(100%,calc((100vh - 12rem)*1.15));margin:0 auto}
+body.pres .chain{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}body.pres .chain li{font-size:1rem}body.pres .btn.stim{font-size:1.25rem;padding:1rem 1.6rem}
+@media (max-width:480px){.chain li{grid-template-columns:1.4rem minmax(0,1fr);font-size:.86rem}.chain .cv{grid-column:2}.btn.stim{min-width:0;flex:1 1 100%}.segb .chip{font-size:.84rem;padding:.35rem .55rem}}
+.col-app #views .fig>svg,.col-app #chart{max-width:none}
+#fA>svg{max-width:min(100%,calc((100vh - 12rem)*1.1))!important;margin:0 auto}
+#fB>svg{max-width:min(100%,calc((100vh - 12rem)*1.24))!important;margin:0 auto}
+#fC>svg{max-width:min(100%,calc((100vh - 12rem)*1.68))!important;margin:0 auto}
+.col-app .key svg,.key svg{width:20px!important;height:14px!important;display:inline-block!important;margin:0!important;max-width:none!important}
+.col-app #chart,#chart{max-width:44rem!important;margin:0 auto}
+@media(min-width:90rem){#chainbox:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem 1rem;align-items:start}#chainbox>.lmsg,#chainbox>#bsup{grid-column:1/-1}#chainbox .chartfig{margin:0}}
+@media(max-width:40rem){#views .cl-tag,#views .cl-lab{font-size:15px}#views .a-lab{font-size:13.5px}#views .a-lab.s{font-size:11px}#views .s-lab{font-size:14px}#views .s-val{font-size:15px}}
+@media(prefers-color-scheme:dark){.t-ok{fill:#6ee39a}.t-tm{fill:#ffa24d}.t-ca{fill:#7fb0ff}.s-val.b-h{fill:#ffa24d}}
+/* view D */
+.d-ghost{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:4 3;opacity:.8}
+.d-musc{fill:#d9776a;stroke:#7d2c22;stroke-width:1.5}
+.d-mline{fill:none;stroke:#9a3c30;stroke-width:1;opacity:.6}
+.d-fib{fill:#f0aea3;stroke:#7d2c22;stroke-width:1.3}
+.d-str{fill:#8a3328;opacity:.45}
+.d-nuc{fill:#2f3c4f;opacity:.85}
+.d-zoom{fill:none;stroke:#e0a100;stroke-width:1.6}
+.d-zl{fill:none;stroke:#e0a100;stroke-width:1;stroke-dasharray:3 3}
+.d-iband{fill:#f7e3df;stroke:none}
+.d-aband{fill:#6a4f96}
+.d-hzone{fill:#a996cf}
+.d-m{stroke:#2b1650;stroke-width:1;stroke-dasharray:2 2}
+.d-z{stroke:var(--ink);stroke-width:2}
+.d-ring{fill:none;stroke:#e0a100;stroke-width:2}
+#fD>svg{max-width:min(100%,calc((100vh - 12rem)*1.4))!important;margin:0 auto}
+@media(prefers-color-scheme:dark){.d-iband{fill:#4a3a3d}.d-fib{fill:#b8665a}.d-musc{fill:#b85a4e}.d-str{fill:#2a0f0b}}
+.d-lab{paint-order:stroke;stroke:var(--c-fib);stroke-width:5px;stroke-linejoin:round}
+@media (min-width:68rem){body.mc .col-tasks{grid-column:1;grid-row:1}body.mc .col-app{grid-column:2;grid-row:1;position:static;max-height:none!important;overflow:visible}}
+.neuron-diagram{position:relative}.neuron-diagram #asvg{display:block}.neuron-diagram #neuron-trigger{position:absolute;left:32%;top:0;width:24%;height:36%;border:2px dashed transparent;background:transparent;border-radius:45%;cursor:pointer}.neuron-diagram #neuron-trigger:hover,.neuron-diagram #neuron-trigger:focus-visible{border-color:#aa7100;outline:3px solid var(--focus);outline-offset:2px}.model-options,.part-picker,.resource-links{margin:.6rem 0}.model-options>summary,.part-picker>summary,.resource-links>summary{cursor:pointer;color:var(--acc);font-weight:700}.model-options #gen{margin-top:.5rem}.part-picker .parts{margin-top:.5rem}
+</style>
+</head>
+<body data-tc="a6" class="mc">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/alevel/" aria-label="AQA A-level Biology, Narajos.com"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos.com</span>AQA A-level&nbsp;Biology</span></a>
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <p><a href="/alevel/#topic-a6">← Back to Topic 6</a> · <a href="/teaching/simulations/">Models and simulations</a></p>
+  <p class="spec">AQA A-level Biology · 3.6.2.2 and 3.6.3 · Topic 6</p>
+  <h1>Muscle contraction: from nerve impulse to sliding filaments</h1>
+  <p class="lead">Follow a nerve impulse through to muscle contraction.</p>
+
+  <p class="spec">Progress is saved on this device.</p><p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
+  <details class="resource-links"><summary>Related teaching and questions</summary><p><a href="/alevel/#catchup-a6-sliding">Sliding filament teaching</a> · <a href="/alevel/#lesson-a6-sliding">Topic questions</a> · <a href="/alevel/#catchup-a6-muscle">Muscle structure</a></p></details>
+  <nav class="phases" id="nav" aria-label="Sections"></nav>
+
+  <div class="lab">
+  <div class="col-app">
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Panels"></div>
+    <div id="p-m" class="panel">
+      <div class="mbar">
+        <div class="segb" id="modesw" role="group" aria-label="Mode"><button type="button" class="chip" data-m="live">Live: stimulate</button><button type="button" class="chip" data-m="step">Step by step</button></div>
+
+      </div>
+      <div class="segb vsel" id="vlive" role="group" aria-label="View"><button type="button" class="chip" data-v="A">A: Nerve to Ca²⁺</button><button type="button" class="chip" data-v="B">B: Close-up</button><button type="button" class="chip" data-v="C">C: Sarcomere</button><button type="button" class="chip" data-v="BC">B + C</button><button type="button" class="chip" data-v="D">D: Whole muscle</button><button type="button" class="chip" data-v="CD">C + D</button></div>
+      <div class="segb vsel" id="vstep" role="group" aria-label="View" hidden><button type="button" class="chip" data-v="A">A: Nerve to Ca²⁺</button><button type="button" class="chip" data-v="B">B: One myosin head</button></div>
+      <div id="views">
+        <div class="fig app vw" id="fA"><h3 class="figh">A: From a nerve impulse to Ca²⁺ release</h3><div class="neuron-diagram"><svg id="asvg" viewBox="0 0 420 380" role="img" aria-label="Neuromuscular junction: motor neurone terminal with vesicles, a wide synaptic cleft, ACh receptors on the end plate, the sarcolemma with a T-tubule, and the sarcoplasmic reticulum storing Ca²⁺. The caption describes what is happening."></svg><button type="button" id="neuron-trigger" aria-label="Stimulate the motor neurone: one impulse" title="Stimulate the motor neurone" hidden></button></div><p class="spec" id="neuron-help" hidden>Tap the neurone for one impulse. Yellow shows the action potential, not actual light.</p></div>
+        <div class="fig app vw" id="fB"><h3 class="figh">B: Cross-bridges, close-up</h3><svg id="bsvg" viewBox="0 0 420 340" role="img" aria-label="Close-up: an actin thin filament with binding sites and tropomyosin, above a thicker myosin filament with myosin heads on flexible necks. The caption describes what is happening."></svg>
+          <ul class="key"><li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ac" cx="7" cy="7" r="5"/></svg>Actin</li><li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="site" cx="7" cy="7" r="4"/></svg>Binding site</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="tropo" d="M1 7 H21"/></svg>Tropomyosin</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><rect class="myo" x="1" y="2" width="20" height="10" rx="3"/></svg>Myosin</li><li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="i-ca" cx="7" cy="7" r="5"/></svg>Ca²⁺</li><li><span class="kmol mol-atp">ATP</span></li><li><span class="kmol mol-adp">ADP</span></li><li><span class="kmol kpi mol-pi">Pᵢ</span></li></ul></div>
+        <div class="fig app vw" id="fC"><h3 class="figh">C: Sarcomere (same moment as B)</h3><svg id="ssvg" viewBox="0 0 420 250" role="img" aria-label="A sarcomere between two Z-lines that move as it shortens and lengthens: thick myosin filaments centred on the M-line, thin actin filaments fixed to the Z-lines, and brackets for the A-band, I-band and H-zone with their widths."></svg>
+          <ul class="key"><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="thin" d="M1 7 H21"/></svg>Thin filament (actin)</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><rect class="thick" x="1" y="3" width="20" height="8" rx="2"/></svg>Thick filament (myosin)</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="sh att" d="M4 12 L14 2"/></svg>Attached head</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><rect class="cu-box" x="3" y="2" width="16" height="10"/></svg>Area in the close-up</li></ul></div>
+        <div class="fig app vw" id="fD" hidden><h3 class="figh">D: From whole muscle to sarcomere (same moment as C)</h3><svg id="dsvg" viewBox="0 0 420 300" role="img" aria-label="Three magnified levels, each with a dashed outline at resting length: the whole muscle, one muscle fibre with its stripes and nuclei, and a myofibril made of sarcomeres joined end to end. All three shorten by the same fraction as the sarcomere."></svg>
+          <ul class="key"><li><svg viewBox="0 0 22 14" aria-hidden="true"><rect class="d-aband" x="1" y="2" width="20" height="10"/></svg>A-band (whole length of myosin)</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><rect class="d-iband" x="1" y="2" width="20" height="10"/></svg>I-band (actin only)</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><rect class="d-hzone" x="1" y="2" width="20" height="10"/></svg>H-zone (myosin only)</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="d-z" d="M11 1 V13"/></svg>Z-line</li></ul></div>
+      </div>
+      <div class="cap" id="scap" aria-live="polite"></div>
+      <div class="player" id="stepbox" role="group" aria-label="Step-by-step controls">
+        <div class="row">
+          <button class="btn small" id="sback" type="button" aria-label="Back a step"><span class="pi" aria-hidden="true">⏮</span><span class="ws">Back</span></button>
+          <button class="btn small primary" id="splay" type="button"><span class="pi" aria-hidden="true">▶</span>Play</button>
+          <button class="btn small" id="snext" type="button" aria-label="Next step"><span>Next step</span><span class="pi r" aria-hidden="true">⏭</span></button>
+          <button class="btn small" id="sreset" type="button" aria-label="Reset"><span class="pi" aria-hidden="true">↺</span><span class="ws">Reset</span></button>
+        </div>
+      </div>
+      <div class="stimbar" id="livebox" hidden>
+        <div class="row stimrow">
+          <button type="button" class="btn stim" id="lstim" aria-pressed="false" aria-describedby="stimhelp">Press and hold to stimulate</button>
+          <button type="button" class="btn small" id="lone">One impulse</button>
+          <button type="button" class="btn small" id="lplay"><span class="pi" aria-hidden="true">⏸</span>Pause</button>
+          <button type="button" class="btn small" id="lreset" aria-label="Reset the live model"><span class="pi" aria-hidden="true">↺</span><span class="ws">Reset</span></button>
+        </div>
+        <p class="spec" id="stimhelp">Hold with the mouse, a finger, or the space bar. Letting go stops the impulses.</p>
+      </div>
+      <div id="chainbox" hidden>
+        <p class="lmsg" id="lmsg" aria-live="polite"></p>
+        <ol class="chain" id="chain"></ol>
+        <div class="fig app chartfig"><svg id="chart" viewBox="0 0 420 96" role="img" aria-label="Chart of the last 12 seconds: impulses, Ca²⁺ concentration and the number of attached cross-bridges."></svg>
+          <ul class="key"><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-ca" d="M1 7 H21"/></svg>Ca²⁺ in the sarcoplasm</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-xb" d="M1 7 H21"/></svg>Cross-bridges attached (force)</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-sh" d="M1 7 H21"/></svg>Shortening</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-ap" d="M11 2 V12"/></svg>Impulse</li></ul></div>
+        <div class="fig app" id="bsup" hidden></div>
+      </div>
+      <div class="fig" id="lcond" hidden>
+        <h3 class="figh">Stimulation and conditions</h3>
+        <div class="ctrls" id="lctl">
+          <fieldset><legend class="cl">Impulse frequency while held</legend><div class="seg"><label><input type="radio" name="fmode" value="rise" checked><span>Rises</span></label><label><input type="radio" name="fmode" value="low"><span>Low</span></label><label><input type="radio" name="fmode" value="high"><span>High</span></label></div></fieldset>
+          <fieldset data-lvl="4"><legend class="cl">ATP (extreme, hypothetical)</legend><div class="seg"><label><input type="radio" name="atp" value="on" checked><span>Available</span></label><label><input type="radio" name="atp" value="off"><span>Remove ATP</span></label></div></fieldset>
+          <fieldset data-lvl="4"><legend class="cl">Ca²⁺ release from the SR</legend><div class="seg"><label><input type="radio" name="carel" value="normal" checked><span>Normal</span></label><label><input type="radio" name="carel" value="blocked"><span>Blocked</span></label></div></fieldset>
+          <fieldset data-lvl="5"><legend class="cl">Track the ATP supply</legend><div class="seg"><label><input type="radio" name="supply" value="off" checked><span>Off</span></label><label><input type="radio" name="supply" value="on"><span>On</span></label></div></fieldset>
+        </div>
+        <label class="copt" data-lvl="4"><input type="checkbox" id="lfree"><span>Hands-free: keep firing (for investigations and class demonstrations)</span></label>
+        <p class="spec">"Rises" increases the impulse frequency the longer you hold: a way to explore frequency, not something a real neurone does just because a stimulus lasts longer.</p>
+      </div>
+      <details class="model-options"><summary>Model options</summary><div class="fig" id="gen"><button type="button" class="btn small" id="pres" aria-pressed="false">Presentation view</button>
+        <div class="ctrls"><fieldset><legend class="cl">Speed</legend><div class="seg"><label><input type="radio" name="spd" value="slow"><span>Slow</span></label><label><input type="radio" name="spd" value="normal" checked><span>Normal</span></label><label><input type="radio" name="spd" value="fast"><span>Fast</span></label></div></fieldset></div>
+        <label class="copt"><input type="checkbox" id="lab" checked><span>Labels</span></label>
+        <label class="copt"><input type="checkbox" id="ball"><span>Show all controls</span></label>
+      </div></details>
+    </div>
+    <div id="p-task" class="panel" hidden></div>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </div>
+  <div class="col-tasks"><section id="tasks" aria-label="Current task"></section></div>
+  </div>
+
+  <details class="note" id="assume">
+    <summary class="sumh">What these models simplify, and why</summary>
+    <ul>
+      <li><b>One model behind every view.</b> In live mode, a single simulated muscle fibre runs the whole chain: impulses, ACh, depolarisation, Ca²⁺ release, tropomyosin, cross-bridges and sliding. Views A, B and C only draw it differently; switching view never restarts it.</li>
+      <li><b>Schematic, not to scale.</b> Sizes, speeds and numbers of molecules are chosen so the mechanism can be seen. The step each head pulls (about 19 nm) is exaggerated, and there are far fewer heads than in a real sarcomere. Lengths are based on a resting sarcomere of 2.50 µm.</li>
+      <li><b>Troponin is left out</b>, as in the AQA specification. Ca²⁺ is shown causing tropomyosin to move; it acts through troponin, which is not drawn, and does not bind to tropomyosin itself.</li>
+      <li><b>Cross-bridge cycle.</b> ATP hydrolysis re-cocks the head; Pᵢ release goes with the power stroke; ADP leaves at the end of the stroke; a new ATP binding causes detachment. Exam wording: AQA mark schemes have credited "hydrolysis of ATP causes the myosin heads to bend": the energy for the power stroke does come from ATP hydrolysis.</li>
+      <li><b>Returning to resting length.</b> Myosin only pulls. When there are no cross-bridges, the sarcomere returns towards its resting length because of a restoring force, which is not modelled in detail (in the body, for example, the antagonistic muscle).</li>
+      <li><b>"Rises" frequency</b> is a teaching convention: the impulse frequency increases the longer you hold, so that you can explore frequency. A real neurone does not fire faster just because a stimulus lasts longer.</li>
+      <li><b>No ATP</b> is an extreme, hypothetical condition used to show what ATP does. It is not how muscles fatigue during exercise; it is related to rigor mortis.</li>
+      <li><b>ATP supply.</b> Phosphocreatine regenerates ATP quickly; respiration also regenerates ATP, more slowly; the rates are illustrative.</li>
+      <li><b>View A</b> shows a few receptors and channels, Na⁺ entering at the end plate, and one T-tubule (an inward fold of the sarcolemma, shown for context). Other ions and receptor details are beyond the specification.</li>
+    </ul>
+  </details>
+</main>
+<footer class="wrap"><p>Educational model; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
+
+<script>
+{
+const NS="http://www.w3.org/2000/svg";
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mr=Math.random,RM=matchMedia("(prefers-reduced-motion: reduce)");
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
+function shuffled(n,seed){const r=rng(seed),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"").replace(/%$/,"").replace(/kpa$/i,"").replace(/g$/,"");
+ const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
+ const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
+function say(h){const d=document.createElement("div");d.innerHTML=h;$("#announce").textContent=d.textContent;}
+const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+const ease=p=>p*p*(3-2*p),lerp=(a,b,p)=>a+(b-a)*p;
+const neg=s=>String(s).replace(/^-/,"−");
+const f1=v=>v==null||!isFinite(v)?"—":neg((Math.round(v*10)/10).toFixed(1)),f2=v=>v==null||!isFinite(v)?"—":neg(v.toFixed(2)),f0=v=>v==null||!isFinite(v)?"—":neg(String(Math.round(v)));
+const sgn1=v=>v==null||!isFinite(v)?"—":(v>0?"+":"")+f1(v);
+let speed="normal";
+/* ================= Glue between the models and the task engine =================
+ An observation is a record of something seen in a model (for example, every attached head stuck in rigor after ATP
+ was removed). Prediction tasks are checked against observations made after the prediction was locked in. */
+let cRuns=[],cId=0,showRun=null;
+const cmatch=(s,n)=>Object.keys(n).every(k=>s[k]===n[k]);
+function obs(s){const r={id:++cId,s};cRuns.push(r);const keep=new Set(Object.values(ST.bind));while(cRuns.length>60){const i=cRuns.findIndex(x=>!keep.has(x.id));if(i<0)break;cRuns.splice(i,1);}save();onRun("m",r);}
+function cdesc(n){return n.view==="A"?"view A, step by step, from the start":(SCEN[n.scen]||SCEN.single).d;}
+const cshort=cdesc;
+/* progressive disclosure: which of Animation B's controls are shown depends on how far through Learn the pupil is */
+function level(){if($("#ball")&&$("#ball").checked)return 9;if(ST.area!=="learn")return 9;const s=SECTIONS[ST.sec];return s&&s.lvl||1;}
+function applyLevel(){const L=level();$$("#lcond [data-lvl]").forEach(f=>f.hidden=+f.dataset.lvl>L);}
+function setOK(m,n){if(n.view==="A")return UI.mode==="step"&&UI.vStep==="A";const S=SCEN[n.scen],t=S&&S.step?BS:BL;return!!t&&t.scen===n.scen;}
+
+/* ================= View A: excitation–contraction coupling =================
+ A cutaway of a motor neurone terminal, a wide synaptic cleft, the muscle end plate, the sarcolemma (with an
+ unobtrusive T-tubule) and part of the sarcoplasmic reticulum (SR). Labels sit next to their structures, and the
+ structure involved in the current event is highlighted.
+ Step-by-step mode: a scripted sequence of 10 steps; the picture is a function of the step k and progress p only,
+ so going back restores exactly the same picture.
+ Live mode: the picture is drawn from the shared model (impulses, ACh, Ca²⁺ in the terminal and the sarcoplasm).
+ The two Ca²⁺ events are kept apart: ① Ca²⁺ entering the neurone terminal from tissue fluid; ② Ca²⁺ leaving the SR. */
+const AST=[
+ {t:"The structures",c:"A motor neurone ends at a neuromuscular junction. Ca²⁺ is in two separate places: in the tissue fluid outside the neurone terminal, and stored inside the sarcoplasmic reticulum (SR) of the muscle fibre."},
+ {t:"An action potential arrives",c:"An action potential travels along the motor neurone and depolarises the membrane of its terminal."},
+ {t:"① Ca²⁺ enters the neurone terminal",c:"Depolarisation opens voltage-gated Ca²⁺ channels in the terminal membrane. Ca²⁺ diffuses from the tissue fluid into the terminal."},
+ {t:"ACh is released",c:"The Ca²⁺ that entered causes vesicles to move to and fuse with the presynaptic membrane, releasing acetylcholine (ACh) into the synaptic cleft."},
+ {t:"ACh binds; the end plate depolarises",c:"ACh diffuses across the cleft and binds to ACh receptors on the muscle end plate. Their channels open, Na⁺ diffuses in, and the end plate depolarises."},
+ {t:"An action potential spreads along the sarcolemma",c:"An action potential travels along the sarcolemma, and into the fibre along T-tubules (inward folds of the sarcolemma)."},
+ {t:"② Ca²⁺ is released from the SR",c:"The depolarisation causes Ca²⁺ release channels in the sarcoplasmic reticulum to open. Ca²⁺ diffuses out of the SR into the sarcoplasm, around the myofibrils."},
+ {t:"Ca²⁺ in the sarcoplasm allows contraction",c:"The raised Ca²⁺ concentration lets myosin heads bind to actin. See it in the close-up of the cross-bridges, or in the sarcomere."},
+ {t:"Stimulation stops: ACh is broken down",c:"No more action potentials arrive. Acetylcholinesterase hydrolyses ACh in the cleft, and the products diffuse back into the neurone. The receptor channels close."},
+ {t:"Ca²⁺ is pumped back into the SR",c:"Ca²⁺ release stops. Ca²⁺ pumps in the SR membrane use ATP to actively transport Ca²⁺ back into the SR, so the Ca²⁺ concentration in the sarcoplasm falls."},
+ {t:"Back at rest",c:"Ca²⁺ is also removed from the neurone terminal. With little Ca²⁺ in the sarcoplasm, cross-bridges stop forming and the muscle relaxes."}];
+const ADUR=[0,1.8,2.6,3,3.6,2.6,3,1.6,3.6,3.6,2.2];
+let A={k:0,p:1,play:false,all:false,clock:0};
+/* geometry (viewBox 0 0 420 380): terminal membrane at y 127, end plate at y 190 */
+const BOUTON="M168 -2 V28 C112 34 92 60 94 90 C96 112 108 124 128 127 H242 C262 124 274 112 276 90 C278 60 258 34 202 28 V-2";
+const AREC=[146,172,198,224],AACHE=[159,211];
+const AVG=[[[104,127],[121,112]],[[266,127],[249,112]]];// voltage-gated Ca²⁺ channels: [outside, inside]
+const APRE=[[84,118],[96,138],[286,118],[274,138]],APIN=[[134,110],[142,99],[236,110],[228,99]];
+const AV=[[160,78],[185,66],[210,78]],AVM=[[163,115],[185,115],[207,115]];
+const AOFF=[[-6,1],[0,-1],[6,1]];
+const ABIND={0:0,3:1,6:2,8:3},ABOUNCE={4:[188,186]};
+const AD=[[138,150],[150,166],[166,148],[182,160],[196,150],[208,168],[222,152],[236,164],[160,172]];
+const ANA=[[152,172],[178,174],[204,172]],ANAIN=[[150,210],[176,214],[202,210]];
+const ASRC=[258,294,330],ASRP=[276,312];// SR release channels and pumps (y) on the SR's left face, x = 280
+const ASR=[[300,272],[322,280],[344,270],[300,306],[324,316],[350,302],[306,338],[338,336]];
+const ASQ=[[80,272],[118,292],[156,270],[196,296],[236,276],[96,318],[150,322],[214,324]];
+const pathAt=(pts,p)=>{if(pts.length===1)return pts[0];const L=[];let tot=0;for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);L.push(d);tot+=d;}
+ let s=ease(Math.max(0,Math.min(1,p)))*tot;for(let i=0;i<L.length;i++){if(s<=L[i]||i===L.length-1){const f=L[i]?Math.min(1,s/L[i]):1;return[lerp(pts[i][0],pts[i+1][0],f),lerp(pts[i][1],pts[i+1][1],f)];}s-=L[i];}return pts[pts.length-1];};
+const seg=(p,a,b)=>Math.max(0,Math.min(1,(p-a)/(b-a)));
+const jit=(i,amp,t)=>{if(RM.matches)return[0,0];return[Math.sin(t*1.7+i*2.1)*amp,Math.cos(t*1.3+i*1.7)*amp];};
+const caPill=(x,y,o)=>`<circle class="i-ca" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.6"${o!=null&&o<1?` opacity="${Math.max(0,o).toFixed(2)}"`:""}/>`;
+const achD=(x,y,bd,o)=>`<path class="i-ach${bd?" bd":""}" d="M${x.toFixed(1)} ${(y-4.4).toFixed(1)} l3 4.4 l-3 4.4 l-3 -4.4 Z"${o!=null&&o<1?` opacity="${o.toFixed(2)}"`:""}/>`;
+const naD=(x,y,o)=>`<g${o!=null&&o<1?` opacity="${o.toFixed(2)}"`:""}><circle class="i-na" cx="${x}" cy="${y}" r="3.6"/><text class="i-nat" x="${x}" y="${y+2.5}" text-anchor="middle">+</text></g>`;
+/* the static scene; on = which structures to highlight, lab = which labels to emphasise */
+function aScene(o){const on=o.on||{},caT=o.caT||0,preT=o.preT||0,show=o.show||{};let g="";
+ g+=`<rect class="m-ext" x="0" y="0" width="420" height="190"/><rect class="m-fib" x="0" y="190" width="420" height="190"/>`;
+ if(caT>.01)g+=`<rect class="m-catint" x="0" y="190" width="384" height="190" opacity="${(caT*.3).toFixed(3)}"/>`;
+ g+=`<rect class="m-ext" x="384" y="190" width="10" height="170"/>`;
+ g+=`<path class="m-neu" d="${BOUTON} Z"/>`;if(preT>.01)g+=`<path class="m-catint" d="${BOUTON} Z" opacity="${(preT*.35).toFixed(3)}"/>`;
+ g+=`<path class="m-mem${on.term?" hl":""}" d="${BOUTON}"/>`;
+ g+=`<path class="m-mem${on.sarco?" hl":""}" d="M0 190 H384"/><path class="m-mem t-tub${on.ttub?" hl":""}" d="M384 190 V360 H394 V190"/><path class="m-mem${on.sarco?" hl":""}" d="M394 190 H420"/>`;
+ g+=`<rect class="m-sr${on.sr?" hl":""}" x="280" y="236" width="92" height="116" rx="16"/>`;
+ // structures with labels next to them
+ const L=(x,y,t,k,anc)=>`<text class="a-lab${k?" on":""}" x="${x}" y="${y}"${anc?` text-anchor="${anc}"`:""}>${t}</text>`,lead=(x1,y1,x2,y2,k)=>`<path class="a-lead${k?" on":""}" d="M${x1} ${y1} L${x2} ${y2}"/>`;
+ g+=L(208,14,"Motor neurone",on.term)+L(282,62,"Neurone terminal",on.term);
+ g+=L(8,14,"Tissue fluid",0)+L(286,160,"Synaptic cleft",0);
+ g+=L(8,206,"Sarcolemma",on.sarco)+L(8,236,"Sarcoplasm",on.sarcop);
+ g+=`<text class="a-lab b${on.sr?" on":""}" x="326" y="254" text-anchor="middle">SR</text>`;
+ if(on.ttub||show.ttub)g+=L(380,374,"T-tubule",on.ttub,"end");
+ // voltage-gated Ca²⁺ channels
+ const co=o.vgOpen||0;AVG.forEach(([a,b],s)=>{const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,ang=s?-42:42,w=1.6+co*2.8;g+=`<g transform="translate(${mx} ${my}) rotate(${ang})"><rect class="a-vgc${on.vgc?" hl":""}" x="${-w-4.5}" y="-8" width="4.5" height="16" rx="1.5"/><rect class="a-vgc${on.vgc?" hl":""}" x="${w}" y="-8" width="4.5" height="16" rx="1.5"/></g>`;});
+ g+=L(8,150,"Voltage-gated",on.vgc)+L(8,162,"Ca²⁺ channels",on.vgc)+lead(70,156,104,124,on.vgc);
+ // ACh receptors on the end plate, and acetylcholinesterase
+ const ro=o.recOpen||0;AREC.forEach(x=>{const w=1.8+ro*3.2;g+=`<rect class="a-rec${on.rec?" hl":""}" x="${x-w-5}" y="182" width="5" height="17" rx="2"/><rect class="a-rec${on.rec?" hl":""}" x="${x+w}" y="182" width="5" height="17" rx="2"/>`;});
+ g+=L(256,182,"ACh receptors",on.rec)+lead(254,180,232,186,on.rec);
+ AACHE.forEach(x=>g+=`<path class="a-ache${on.ache?" hl":""}" d="M${x-6} 190 a6 6 0 1 1 12 0 l-6 -3 Z"/>`);
+ if(on.ache||show.ache)g+=L(8,184,"Acetylcholinesterase",on.ache)+lead(112,182,154,187,on.ache);
+ // SR: Ca²⁺ release channels and Ca²⁺ pumps
+ const so=o.srOpen||0;ASRC.forEach(y=>{const w=1.6+so*2.8;g+=`<rect class="a-rel${on.rel?" hl":""}${o.blocked?" blk":""}" x="276" y="${y-w-4.5}" width="9" height="4.5" rx="1.5"/><rect class="a-rel${on.rel?" hl":""}${o.blocked?" blk":""}" x="276" y="${y+w}" width="9" height="4.5" rx="1.5"/>`;if(o.blocked)g+=`<path class="a-x" d="M266 ${y-6} l10 12 M276 ${y-6} l-10 12"/>`;});
+ g+=L(150,248,o.blocked?"Ca²⁺ release blocked":"Ca²⁺ release channels",on.rel)+lead(254,246,276,256,on.rel);
+ if(o.pumps){ASRP.forEach(y=>g+=`<circle class="a-pump${on.pump?" hl":""}${o.pumps==="off"?" off":""}" cx="280" cy="${y}" r="6.5"/>`);g+=L(118,356,o.pumps==="off"?"Ca²⁺ pumps: no ATP":"Ca²⁺ pumps (use ATP)",on.pump)+lead(232,352,274,316,on.pump);}
+ return g;}
+const ap=(d,o)=>`<g${o!=null&&o<1?` opacity="${o.toFixed(2)}"`:""}><path class="a-ap-edge" d="${d}"/><path class="a-ap" d="${d}"/></g>`;
+function waveSVG(f,o){// f: 0..1 progress of the muscle action potential from the end plate
+ const d=f*400,l=Math.min(d,185),r=Math.min(d,199),dn=Math.max(0,d-199);let s=`M185 190 H${185-l} M185 190 H${185+r}`;if(dn>0)s+=` M384 190 V${190+Math.min(170,dn)} M394 190 V${190+Math.min(170,dn)}`;return ap(s,o);}
+/* ---------- step-by-step: scripted positions ---------- */
+function aCaPre(i,k,p){const s=i<2?0:1,C=AVG[s];if(k<2)return APRE[i];if(k===2)return pathAt([APRE[i],C[0],C[1],APIN[i]],seg(p,(i%2)*.12,.7+(i%2)*.12));
+ if(k<10)return APIN[i];return pathAt([APIN[i],C[1],C[0],APRE[i]],seg(p,(i%2)*.1,.75+(i%2)*.1));}
+function aVes(v,k,p){if(k<3)return{xy:AV[v],f:0};if(k===3)return{xy:pathAt([AV[v],AVM[v]],seg(p,v*.06,.45+v*.06)),f:seg(p,.5+v*.05,.72+v*.05)};return{xy:AVM[v],f:1};}
+function aACh(i,k,p){const v=Math.floor(i/3),o=AOFF[i%3],E=[AVM[v][0]+o[0]*2.2,136+(i%3)*3];
+ if(k<3)return{xy:[AV[v][0]+o[0],AV[v][1]+o[1]],st:"ves"};
+ if(k===3){const f=aVes(v,k,p);if(p<.62)return{xy:[f.xy[0]+o[0],f.xy[1]+o[1]],st:"ves"};return{xy:pathAt([[AVM[v][0]+o[0],AVM[v][1]+o[1]],[AVM[v][0]+o[0],130],E],seg(p,.62,1)),st:"free"};}
+ const R_=ABIND[i]!=null?[AREC[ABIND[i]],178]:null,Bn=ABOUNCE[i],at4=R_||AD[i];
+ if(k===4){if(R_)return{xy:pathAt([E,[R_[0],160],R_],seg(p,0,.55)),st:p>.55?"bound":"free"};if(Bn)return{xy:pathAt([E,Bn,AD[i]],seg(p,0,.8)),st:"free",hit:p>.35&&p<.5,hp:Bn};return{xy:pathAt([E,AD[i]],seg(p,0,.75)),st:"free"};}
+ if(k<8)return{xy:at4,st:R_?"bound":"free"};
+ const Z=AACHE[at4[0]<185?0:1],top=[Z+(i%2?6:-6),127],inn=[Z+(i%3-1)*10,112-(i%4)*4];
+ if(k===8){if(p<.45)return{xy:pathAt([at4,[Z,180]],seg(p,0,.4)),st:"free"};return{xy:pathAt([[Z,180],top,inn],seg(p,.5,1)),st:"split",sp:seg(p,.45,.6)};}
+ return{xy:inn,st:"split",sp:1};}
+function aNa(i,k,p){if(k<4)return ANA[i];if(k===4)return pathAt([ANA[i],[AREC[i]+(i?0:0),176],[AREC[i],196],ANAIN[i]],seg(p,.6,1));return ANAIN[i];}
+function aCaSR(i,k,p){const c=ASRC[i%3],q=ASRP[i%2];if(k<6)return ASR[i];if(k===6)return pathAt([ASR[i],[286,c],[270,c],ASQ[i]],seg(p,(i%4)*.06,.7+(i%4)*.06));
+ if(k<9)return ASQ[i];if(k===9)return pathAt([ASQ[i],[272,q],[288,q],ASR[i]],seg(p,(i%4)*.07,.7+(i%4)*.07));return ASR[i];}
+const ON={1:{term:1},2:{vgc:1},3:{term:1},4:{rec:1},5:{sarco:1,ttub:1},6:{rel:1,sr:1},7:{sarcop:1},8:{ache:1},9:{pump:1,sr:1},10:{}};
+function drawAStep(){const k=A.k,p=A.p,t=A.clock;
+ const caLv=k<6?0:k===6?seg(p,.2,1):k<9?1:k===9?1-seg(p,.2,1):0,preLv=k<2?0:k===2?seg(p,.3,.9):k<10?(k<4?1:.5):.5*(1-seg(p,0,.8));
+ let g=aScene({on:ON[k]||{},caT:caLv,preT:preLv,vgOpen:k===2?seg(p,0,.15):k===3?1-seg(p,.7,1):0,recOpen:k===4?seg(p,.5,.65):k>4&&k<8?1:k===8?1-seg(p,.4,.7):0,
+  srOpen:k===6?seg(p,0,.15):k===7||k===8?1:k===9?1-seg(p,0,.2):0,pumps:k>=9?"on":null,show:{ttub:k>=5&&k<=6,ache:k>=8&&k<=9}});
+ if(k===1)g+=ap(`M168 0 V${Math.min(28,p*34)} M202 0 V${Math.min(28,p*34)}`)+(p>.8?ap(BOUTON,seg(p,.8,1)):"");
+ if(k===4&&p>.65)g+=ap("M140 190 H230");
+ if(k===5)g+=waveSVG(p);
+ if(k===6)g+=waveSVG(1,.45);
+ for(let v=0;v<3;v++){const s=aVes(v,k,p);if(s.f<1){const[x,y]=s.xy;g+=s.f>0?`<path class="a-ves" style="opacity:${(1-s.f).toFixed(2)}" d="M${x-11} ${y} a11 11 0 1 1 22 0"/>`:`<circle class="a-ves${k===3?" hl":""}" cx="${x}" cy="${y}" r="11"/>`;}}
+ for(let i=0;i<9;i++){const a=aACh(i,k,p);let[x,y]=a.xy;if(a.st==="free"&&k!==3&&k!==4&&k!==8){const j=jit(i,1.1,t);x+=j[0];y+=j[1];}
+  if(a.st==="split"){const d=4*(a.sp||1);g+=`<circle class="i-cho" cx="${(x-d).toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/><path class="i-ach" d="M${(x+d).toFixed(1)} ${(y-2.6).toFixed(1)} l2.2 2.6 l-2.2 2.6 l-2.2 -2.6 Z"/>`;}
+  else g+=achD(x,y,a.st==="bound")+(a.hit?`<path class="a-hit" d="M${a.hp[0]-7} ${a.hp[1]+2} h14"/>`:"");}
+ if(k>=4)for(let i=0;i<3;i++){const[x,y]=aNa(i,k,p);g+=naD(x,y,k>=6?.45:1);}else for(let i=0;i<3;i++){const[x,y]=ANA[i];g+=naD(x,y);}
+ for(let i=0;i<4;i++){const[x,y]=aCaPre(i,k,p);const j=(k===2||k===10)?[0,0]:jit(i+20,1,t);g+=caPill(x+j[0],y+j[1]);}
+ for(let i=0;i<8;i++){const[x,y]=aCaSR(i,k,p);const j=(k===6||k===9)?[0,0]:jit(i+40,1,t);g+=caPill(x+j[0],y+j[1]);}
+ if(k===9)ASRP.forEach((y,j)=>{const q=seg(p,.15+j*.15,.6+j*.15);if(q>0&&q<1)g+=q<.5?`<g class="mol-atp"><rect x="244" y="${y-7}" width="26" height="13" rx="6.5"/><text x="257" y="${y+3}" text-anchor="middle">ATP</text></g>`:`<g class="mol-adp"><rect x="${244-q*10}" y="${y-7}" width="26" height="13" rx="6.5"/><text x="${257-q*10}" y="${y+3}" text-anchor="middle">ADP</text></g><g class="mol-pi"><circle cx="${238-q*12}" cy="${y+12}" r="5"/></g>`;});
+ g+=badges(k>=2&&k<=4,k===2,k>=6&&k<=9,k===6);
+ g+=meterA(caLv);
+ $("#asvg").innerHTML=g;}
+function badges(b1,h1,b2,h2){return`<g class="a-badge${h1?" on":""}" opacity="${b1?1:.3}"><rect x="8" y="34" width="78" height="34" rx="8"/><text x="47" y="48" text-anchor="middle">① Ca²⁺ into</text><text x="47" y="61" text-anchor="middle">the terminal</text></g>`+
+ `<g class="a-badge${h2?" on":""}" opacity="${b2?1:.3}"><rect x="150" y="206" width="124" height="22" rx="8"/><text x="212" y="221" text-anchor="middle">② Ca²⁺ out of the SR</text></g>`;}
+function meterA(lv){return`<g class="a-meter"><text x="8" y="374">Ca²⁺ concentration in the sarcoplasm</text><rect class="mt-bg" x="196" y="366" width="70" height="9" rx="4.5"/><rect class="mt-fg" x="196" y="366" width="${(70*lv).toFixed(1)}" height="9" rx="4.5"/><text x="272" y="374">${lv>.6?"high":lv>.15?"medium":"low"}</text></g>`;}
+/* ---------- live: drawn from the shared model ---------- */
+function drawALive(){const S=BL,t=S.t,ages=S.aps.map(a=>t-a.t);let g="";
+ const inW=(a,b)=>ages.some(x=>x>=a&&x<b);
+ const pumping=atpOfLive()&&S.ca>.03&&!(S.fire&&!S.caBlock&&inW(T_SR,T_SR+.25));
+ g+=aScene({on:{term:inW(T_ARR,T_ARR+.12),vgc:inW(T_ARR,T_ARR+.18),rec:S.ach>.35,sarco:inW(T_EP,T_SR),ttub:inW(T_EP+.04,T_SR+.04),rel:inW(T_SR,T_SR+.2),ache:S.ach>.05&&!S.fire,pump:pumping},
+  caT:S.ca,preT:S.caPre,vgOpen:inW(T_ARR,T_ARR+.18)?1:0,recOpen:Math.min(1,S.ach*1.6),srOpen:S.caBlock?0:inW(T_SR,T_SR+.2)?1:0,pumps:S.atpOn?(S.ca>.03||S.fire?"on":null):"off",blocked:S.caBlock,show:{ttub:1,ache:S.ach>.05}});
+ // impulses along the axon, then the terminal membrane
+ S.aps.forEach((a,n)=>{const age=t-a.t;if(age<T_ARR){const y=age/T_ARR*28;g+=ap(`M168 ${Math.max(0,y-10)} V${y} M202 ${Math.max(0,y-10)} V${y}`);}else if(age<T_ARR+.1)g+=ap(BOUTON,1-(age-T_ARR)/.1);
+  // ① Ca²⁺ into the terminal through the voltage-gated channels
+  if(age>=T_ARR&&age<T_ARR+.6)for(let s=0;s<2;s++){const C=AVG[s],q=(age-T_ARR)/.18;const xy=q<1?pathAt([APRE[s*2],C[0],C[1],APIN[s*2]],q):APIN[s*2+((n+s)%2)];g+=caPill(xy[0],xy[1],q<1?1:1-(age-T_ARR-.18)/.42);}
+  // a vesicle fuses; three ACh molecules cross the cleft, two bind receptors, then acetylcholinesterase breaks them down
+  const v=n%3;if(age>=T_ACH-.06&&age<T_ACH+.7){for(let i=0;i<3;i++){const o=AOFF[i],st=[AVM[v][0]+o[0]*2,134+i*3],rx=AREC[(v+i)%4],tgt=i<2?[rx,178]:[AREC[(v+2)%4]+12,186],en=AACHE[rx<185?0:1];
+    const q=age-T_ACH;let xy,bd=false,op=1;
+    if(q<0)continue;if(q<.1)xy=pathAt([st,[st[0],150],tgt],q/.1);else if(q<.2){xy=tgt;bd=i<2;}else if(q<.3)xy=pathAt([tgt,[en,180]],(q-.2)/.1);else{xy=pathAt([[en,180],[en+(i-1)*8,127]],(q-.3)/.3);op=1-(q-.3)/.4;}
+    g+=q>=.3?`<g opacity="${Math.max(0,op).toFixed(2)}"><circle class="i-cho" cx="${(xy[0]-3).toFixed(1)}" cy="${xy[1].toFixed(1)}" r="2.4"/><path class="i-ach" d="M${(xy[0]+3).toFixed(1)} ${(xy[1]-2.4).toFixed(1)} l2 2.4 l-2 2.4 l-2 -2.4 Z"/></g>`:achD(xy[0],xy[1],bd);}}
+  // Na⁺ in through the opened receptor channels
+  if(age>=T_ACH+.1&&age<T_ACH+.45){const q=(age-T_ACH-.1)/.2,i=n%3;const xy=pathAt([ANA[i],[AREC[i],176],[AREC[i],196],ANAIN[i]],Math.min(1,q));g+=naD(+xy[0].toFixed(1),+xy[1].toFixed(1),q<1?1:1-(q-1)/.75);}
+  // the muscle action potential along the sarcolemma and down the T-tubule
+  if(age>=T_EP&&age<T_SR+.06)g+=waveSVG(Math.min(1,(age-T_EP)/(T_SR-T_EP)));
+  // ② Ca²⁺ out of the SR through the release channels
+  if(!S.caBlock&&age>=T_SR&&age<T_SR+.3)for(let i=0;i<2;i++){const c=ASRC[(n+i)%3],q=(age-T_SR)/.3,d=ASQ[(n*2+i)%8];const xy=pathAt([[296,c],[270,c],d],q);g+=caPill(xy[0],xy[1]);}});
+ // vesicles: one per impulse is used, then a new one forms
+ for(let v=0;v<3;v++){const used=S.aps.map((a,n)=>[t-a.t,n]).filter(([age,n])=>n%3===v&&age>=T_ARR&&age<T_ACH+.9);let x=AV[v][0],y=AV[v][1],op=1;
+  if(used.length){const age=used[used.length-1][0];if(age<T_ACH){const q=(age-T_ARR)/(T_ACH-T_ARR);[x,y]=pathAt([AV[v],AVM[v]],q);}else op=Math.max(0,(age-T_ACH-.5)/.4);}
+  if(op>0)g+=`<g opacity="${op.toFixed(2)}"><circle class="a-ves" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11"/>${AOFF.map(o=>achD(x+o[0],y+o[1])).join("")}</g>`;}
+ // Ca²⁺ in tissue fluid (always there), in the SR, and in the sarcoplasm (number shows the concentration)
+ APRE.forEach(([x,y],i)=>{const j=jit(i+20,1,t);g+=caPill(x+j[0],y+j[1]);});
+ const nS=Math.round(S.ca*8);ASR.forEach(([x,y],i)=>{if(i<8-nS){const j=jit(i+40,1,t);g+=caPill(x+j[0],y+j[1]);}});
+ ASQ.forEach(([x,y],i)=>{if(i<nS){const j=jit(i+60,1.4,t);g+=caPill(x+j[0],y+j[1]);}});
+ if(pumping)ASRP.forEach((y,j)=>{const q=((t*1.6+j*.5)%1);g+=caPill(lerp(246,290,q),y,1-q*.6);});
+ if(S.ca>.01&&!S.atpOn)ASRP.forEach(y=>g+=`<path class="a-x" d="M274 ${y-6} l12 12 M286 ${y-6} l-12 12"/>`);
+ const r1=ages.some(x=>x>=T_ARR&&x<T_ACH+.4),r2=ages.some(x=>x>=T_SR&&x<T_SR+.4)&&!S.caBlock;
+ g+=badges(r1||S.caPre>.2,r1,r2||S.ca>.2,r2);g+=meterA(S.ca);
+ $("#asvg").innerHTML=g;}
+function drawA(){if(UI.mode==="live")drawALive();else drawAStep();}
+function aCaption(){if(UI.mode==="live")return;const s=AST[A.k];$("#scap").innerHTML=`<p class="stepn">Step ${A.k} of 10</p><h3>${s.t}</h3><p>${s.c}</p>${A.k===7&&A.p>=1?'<div class="row"><button type="button" class="btn small" data-go="step:B">See the cross-bridges, step by step</button><button type="button" class="btn small" data-go="live:BC">Stimulate it live</button></div>':""}`;
+ $("#sback").disabled=A.k===0&&A.p>=1;$("#snext").disabled=A.k===10&&A.p>=1;setPlayBtn($("#splay"),A.play);}
+function aTick(dt){A.clock+=dt;if(!A.play){if(!RM.matches)drawAStep();return;}
+ const d=ADUR[A.k]||1;A.p+=dt*SPD()/d;if(A.p>=1){A.p=1;aDone(A.k);if(A.all&&A.k<10){A.k++;A.p=0;}else A.play=false;aCaption();}drawAStep();}
+function aDone(k){if(k===3||k===7||k===10)obs({view:"A",ev:"A"+k});}
+function aStepTo(k,p){A.k=k;A.p=p;drawAStep();aCaption();}
+
+/* ================= The shared model =================
+ One physiological state drives every view. In live mode it runs the whole chain:
+ motor neurone impulses → ACh release → end-plate and sarcolemma depolarisation → Ca²⁺ release from the SR →
+ tropomyosin movement → cross-bridge cycling → sarcomere shortening. Stopping stimulation runs the chain back down:
+ ACh is hydrolysed, Ca²⁺ is pumped back into the SR, cross-bridges stop forming, and the sarcomere returns towards
+ its resting length, pulled back by an implicit restoring force (myosin never pushes).
+ Step-by-step mode uses the same head and filament rules with a single myosin head.
+ Lengths are in model units (u): 1 u ≈ 1.56 nm, so a resting sarcomere of 1600 u is 2.50 µm. Thick filaments are
+ 1000 u long (A-band), centred on the M-line; thin filaments are 640 u long, fixed to the Z-lines; each half-sarcomere
+ slides by s, so the Z-lines are at ±(800 − s). The step each head pulls is exaggerated (12 u ≈ 19 nm).
+ The model runs in fixed time steps and its random numbers come from a counter stored in the state, so it is
+ deterministic: a saved state replays exactly. */
+const DS=12,LH=17,L0=1600,AB=1000,TL=640,SMAX=150,TP=1.2,TISO=1.1,VA=40,KR=.3,DT=1/60;
+const HX=[...Array(10)].map((_,i)=>100+i*40);
+const MOLW=420;
+let B=null;
+function R(){B.rc=(B.rc+1)>>>0;let t=Math.imul(B.rc^0x9E3779B9,0x85EBCA6B);t^=t>>>13;t=Math.imul(t,0xC2B2AE35);t^=t>>>16;return(t>>>0)/4294967296;}
+function mkHeads(){const H=[];for(const row of[0,1])for(const side of[0,1])for(const half of[1,-1])HX.forEach(xp=>H.push({id:H.length,row,side,half,xp,st:"cocked",t:0,k:null,au:0,q:0,cyc:0,wait:0,cd:0,nuc:"ADPPi",molId:null,j:1}));return H;}
+const isHL=h=>h.row===0&&h.side===0&&h.half===1&&h.xp===300;
+const inWin=h=>h.row===0&&h.side===0&&h.half===1&&Math.abs(h.xp-300)<=40;
+function addMol(o){o.id=++B.mid;B.mols.push(o);return o;}
+function newB(mode){B={mid:0,mode,t:0,s:0,v:0,ca:0,tm:0,fire:false,hold:0,fmode:"rise",phase:.999,aps:[],caPre:0,ach:0,depol:0,caBlock:false,atpOn:true,supply:false,atp:1,pcr:1,pcrRate:0,
+  heads:mkHeads(),mols:[],rc:12345,ev:{},flags:{},scen:"",nA:0,nS:0,locked:false,hist:[],hT:0,stim:false};
+ B.heads.forEach(h=>{h.active=mode==="sarc"||isHL(h);if(mode==="sarc")h.j=.65+R()*.9;});
+ return B;}
+const HL=()=>B.heads.find(isHL);
+const atpAvail=()=>B.atpOn&&B.atp>.02;
+const siteU=k=>800-B.s-20-k*DS;
+const KMAX=Math.floor((TL-20)/DS);
+function siteInWindow(h){const k=Math.round((800-B.s-20-h.xp)/DS),u=siteU(k);if(Math.abs(u-h.xp)>DS/2+1e-9)return null;if(B.mode==="sarc"&&(k<0||k>KMAX))return null;return k;}
+const exposed=()=>B.tm>=(B.mode==="single"?.95:.5);
+function headAlpha(h){switch(h.st){case"stroke":return 90+45*h.q;case"adprel":case"rigor":case"atpbind":case"detach":return 135;case"recock":return 135-45*ease(Math.min(1,h.t/Dh(h,TREC)));default:return 90;}}
+const TBIND=.45,TBOUND=.45,TADP=.5,TATP=.8,TDET=.4,TREC=.9,TPROBE=1;
+/* each head gets slightly different timings on each cycle, so heads drift out of step (asynchronous) */
+const Dh=(h,T)=>T*(h.j||1);
+function setSt(h,st){h.st=st;h.t=0;}
+function spawnMol(k,x,y,vx,vy){addMol({k,x,y,vx,vy,st:"out",age:0});}
+let molGeom=null;// set by the drawing code: the nucleotide pocket of a head in the close-up (px)
+function stepHead(h,dt){h.t+=dt;if(h.cd>0)h.cd-=dt;const win=B.mode==="single"||inWin(h);
+ // a head that has finished its stroke but is being dragged further by the other heads completes its cycle sooner
+ if(B.mode==="sarc"&&h.k!=null&&(h.st==="adprel"||h.st==="rigor"||h.st==="atpbind"||h.st==="detach")&&(h.au-DS)-siteU(h.k)>3)h.t+=dt*3;
+ switch(h.st){
+  case"cocked":{if(h.wait>0){h.wait-=dt;break;}const k=siteInWindow(h);
+   const act=Math.max(0,Math.min(1,(B.ca-.1)/.6));// how strongly the thin filament is switched on by Ca²⁺
+   if(k!=null&&exposed()&&(B.mode==="single"?B.ca>.3:R()<dt*2.4*act*act)){h.k=k;setSt(h,"binding");}
+   else if(k!=null&&!exposed()&&h.cd<=0&&win){setSt(h,"probe");}
+   break;}
+  case"probe":if(h.t>=Dh(h,TPROBE)){setSt(h,"cocked");h.cd=1.4+R()*1.2;if(isHL(h))B.flags.probed=(B.flags.probed||0)+1;}break;
+  case"binding":if(h.t>=Dh(h,TBIND))setSt(h,"bound");break;
+  case"bound":if(h.t>=Dh(h,TBOUND)){setSt(h,"stroke");h.au=siteU(h.k);h.q=0;h.nuc="ADP";if(win&&molGeom){const[x,y]=molGeom(h);spawnMol("Pi",x+10,y+6,70,60);}}break;
+  case"stroke":{const qg=(h.au-siteU(h.k))/DS;h.q=Math.max(0,Math.min(1,B.mode==="single"?qg:Math.max(qg,h.t/Dh(h,TISO))));if(h.q>=1-1e-6){h.q=1;setSt(h,"adprel");}break;}
+  case"adprel":if(h.t>=Dh(h,TADP)){setSt(h,"rigor");h.nuc="none";if(win&&molGeom){const[x,y]=molGeom(h);spawnMol("ADP",x+14,y+10,80,50);}}break;
+  case"rigor":{if(!atpAvail())break;if(h.t<.15+7.5*(1/Math.max(B.atp,.05)-1))break;
+   if(win&&molGeom){// one ATP molecule comes in from the sarcoplasm below to the head's nucleotide pocket
+    const g=molGeom(h),m=addMol({k:"ATP",x:g[0]+30,y:350,st:"to",x0:g[0]+30,y0:350});h.molId=m.id;}
+   setSt(h,"atpbind");break;}
+  case"atpbind":{const m=h.molId!=null?B.mols.find(o=>o.id===h.molId):null;if(m&&molGeom){const g=molGeom(h),f=ease(Math.min(1,h.t/Dh(h,TATP)));m.x=lerp(m.x0,g[0],f);m.y=lerp(m.y0,g[1],f);}
+   if(h.t>=Dh(h,TATP)){if(m)B.mols.splice(B.mols.indexOf(m),1);h.molId=null;h.nuc="ATP";useATP(1);setSt(h,"detach");}break;}
+  case"detach":if(h.t>=Dh(h,TDET)){setSt(h,"recock");h.k=null;h.nuc="ADPPi";}break;
+  case"recock":if(h.t>=Dh(h,TREC)){h.cyc++;setSt(h,"cocked");if(B.mode==="sarc"){h.wait=R()*1.6;h.j=.65+R()*.9;}}break;}}
+const ATTACHED=new Set(["binding","bound","stroke","adprel","rigor","atpbind"]);
+const isAtt=h=>ATTACHED.has(h.st)&&!(h.st==="binding"&&h.t<TBIND*.6);
+function useATP(n){if(B.supply)B.atp=Math.max(0,B.atp-n*.004);}
+/* ATP supply (only tracked in the phosphocreatine investigation): PCr + ADP → creatine + ATP is fast while
+ phosphocreatine lasts; other ATP-regenerating processes (respiration) continue, more slowly; at rest the
+ phosphocreatine reserve is rebuilt. Without tracking, ATP simply stays available (or is removed). */
+function supplyStep(dt){if(!B.atpOn){B.atp=0;return;}if(!B.supply){B.atp=1;B.pcrRate=0;return;}
+ const def=1-B.atp,r1=Math.min(B.pcr,def*2.4*dt);B.atp+=r1;B.pcr-=r1;B.pcrRate=r1/dt;
+ B.atp+=Math.min(1-B.atp,.016*dt);
+ if(!B.fire&&B.atp>.97&&B.nA===0)B.pcr=Math.min(1,B.pcr+.03*dt);}
+/* motor neurone firing: while stimulation is held, impulses fire at a frequency that rises during a long hold
+ (a teaching convention), or stays low or high. Times after each impulse leaves the neurone (s, model time):
+ arrives at the terminal 0.10; ACh released 0.16; end plate depolarised 0.26; sarcolemma and T-tubules 0.26–0.36;
+ Ca²⁺ released from the SR 0.36. */
+const FIRE={rise:h=>1+9*Math.min(1,h/5),low:()=>.7,high:()=>10};
+const freq=()=>B.fire?FIRE[B.fmode](B.hold):0;
+const T_ARR=.10,T_ACH=.16,T_EP=.26,T_SR=.36;
+function impulse(){B.aps.push({t:B.t,done:0});B.apLog=(B.apLog||[]).filter(x=>B.t-x.t<12.5);B.apLog.push({t:B.t});}
+function stepPhys(dt){if(B.fire){B.hold+=dt;B.phase+=freq()*dt;if(B.phase>=1){B.phase-=1;impulse();}}else{B.hold=0;B.phase=.999;}
+ for(const a of B.aps){const age=B.t-a.t;
+  if(!(a.done&1)&&age>=T_ARR){a.done|=1;B.caPre=Math.min(1,B.caPre+.6);}
+  if(!(a.done&2)&&age>=T_ACH){a.done|=2;B.ach=Math.min(1.5,B.ach+.8);}
+  if(!(a.done&4)&&age>=T_EP){a.done|=4;B.depol=1;}
+  if(!(a.done&8)&&age>=T_SR){a.done|=8;if(!B.caBlock)B.ca+=.6*(1-B.ca);}}
+ B.aps=B.aps.filter(a=>B.t-a.t<1.4);
+ B.caPre*=Math.exp(-dt/.25);B.ach*=Math.exp(-dt/.12);B.depol*=Math.exp(-dt/.15);
+ // Ca²⁺ is actively pumped back into the SR, which needs ATP
+ if(atpAvail()){B.ca*=Math.exp(-1.6*dt);if(B.ca<.003)B.ca=0;if(B.supply)B.atp=Math.max(0,B.atp-.002*B.ca*dt);}}
+function stepB(dt){B.t+=dt;const tm0=B.tm;
+ if(B.mode==="sarc")stepPhys(dt);else{// step-by-step, one head: Ca²⁺ is simply raised while impulses are said to arrive
+  if(B.stim)B.ca+=(1-B.ca)*2.2*dt;else if(atpAvail()){B.ca*=Math.exp(-1.1*dt);if(B.ca<.004)B.ca=0;}}
+ B.nA=B.heads.filter(h=>h.active&&isAtt(h)).length;
+ // tropomyosin moves when Ca²⁺ is high; it moves back when Ca²⁺ falls, more slowly while heads are still attached
+ const tgt=B.mode==="single"?(B.ca>.5?1:B.ca<.35?(B.nA>0?B.tm:0):B.tm):Math.max(0,Math.min(1,(B.ca-.1)/.3));
+ const rate=tgt>B.tm?(B.mode==="single"?2.6:6):(B.nA>0?(B.mode==="single"?.4:.9):1.6);B.tm+=Math.sign(tgt-B.tm)*Math.min(Math.abs(tgt-B.tm),rate*dt);B.tmRise=B.tm>tm0+1e-9?1:B.tm<tm0-1e-9?-1:0;
+ B.heads.forEach(h=>{if(h.active)stepHead(h,dt);});
+ const H=HL(),act=B.heads.filter(h=>h.active);B.nS=act.filter(h=>h.st==="stroke").length;
+ {const a=Math.max(0,Math.min(1,(B.ca-.1)/.6)),aS=B.aS||0;B.aS=aS+(a-aS)*Math.min(1,dt/(a>aS?.25:1.2));}// Ca²⁺ activation, smoothed: sets how far the filaments are pulled
+ B.F=(B.F||0)+(B.nS-(B.F||0))*Math.min(1,dt/.6);// pulling force: the number of heads in their power stroke, smoothed
+ // rigor: a head attached with nothing bound, and no ATP to bind, locks the filaments together
+ B.locked=act.some(h=>h.st==="rigor"&&!atpAvail());
+ let v=0;if(B.mode==="single"){v=H.st==="stroke"&&H.q<1?DS/TP:0;}
+ else if(!B.locked){// with cross-bridges: the sarcomere moves towards a length set by how many heads are pulling; with none,
+  // an implicit restoring force returns it towards its resting length (myosin never pushes)
+  if(B.nA>0&&B.F>.5)v=Math.max(-12,Math.min(24,1.2*(145*Math.min(1,B.aS)-B.s)));else v=-Math.min(B.nA>0?25:50,(B.nA>0?.9:1.5)*B.s);}
+ B.v=v;B.s+=v*dt;if(B.mode==="sarc")B.s=Math.max(0,Math.min(SMAX,B.s));
+ supplyStep(dt);molStep(dt);
+ B.hT+=dt;if(B.mode==="sarc"&&B.hT>=.1){B.hT=0;B.hist.push([+B.t.toFixed(2),+B.ca.toFixed(3),B.nA,+B.s.toFixed(1)]);if(B.hist.length>130)B.hist.shift();}
+ checkObs();}
+/* only a few molecules are drawn in the close-up: Ca²⁺ ions (their number shows the concentration), an ATP on its way
+ to a head that needs it, and Pᵢ and ADP leaving a head */
+function molStep(dt){const M=B.mols,nCa=Math.round(B.ca*6),ca=M.filter(m=>m.k==="Ca"&&m.st!=="leave");
+ if(ca.length<nCa&&R()<dt*6)addMol({k:"Ca",x:-6,y:18+R()*56,st:"free"});
+ if(ca.length>nCa){const m=ca[ca.length-1];m.st="leave";}
+ for(const m of M){if(m.st==="to")continue;
+  if(m.st==="free"){if(m.tx==null||Math.hypot(m.tx-m.x,m.ty-m.y)<6||R()<dt*.3){m.tx=14+R()*(MOLW-28);m.ty=16+R()*58;}
+   const d=Math.hypot(m.tx-m.x,m.ty-m.y)||1;m.x+=((m.tx-m.x)/d*34+(R()-.5)*40)*dt;m.y+=((m.ty-m.y)/d*34+(R()-.5)*40)*dt;m.y=Math.max(14,Math.min(76,m.y));m.x=Math.max(6,Math.min(MOLW-6,m.x));}
+  else if(m.st==="leave"){m.x-=80*dt;}
+  else if(m.st==="out"){m.age+=dt;m.x+=m.vx*dt;m.y+=m.vy*dt;}}
+ B.mols=M.filter(m=>m.x>-20&&m.x<MOLW+20&&m.y>-20&&m.y<370&&!(m.st==="out"&&m.age>.9));}
+/* named stages of the highlighted head, used for stepping and captions */
+function stageOf(){const h=HL();
+ if(h.st==="cocked"||h.st==="probe"){if(!exposed()||B.ca<=.3){if(B.ca<=.05&&B.tm<=.02)return"blocked";return B.tmRise>0||(B.mode==="single"&&B.stim)?"exposing":"covering";}return"attach";}
+ if(h.st==="binding"||h.st==="bound")return"attach";if(h.st==="stroke"||h.st==="adprel")return"stroke";
+ if(h.st==="rigor"&&!atpAvail())return"rigor";if(h.st==="rigor"||h.st==="atpbind"||h.st==="detach")return"detach";return"recock";}
+const STG={blocked:{t:"Low Ca²⁺: binding sites covered",c:"Tropomyosin covers the myosin-binding sites on actin. The cocked myosin head, carrying ADP and Pᵢ, touches the thin filament but cannot bind."},
+ exposing:{t:"Ca²⁺ arrives: tropomyosin moves",c:"Ca²⁺ released from the SR raises the Ca²⁺ concentration around the filaments. This causes tropomyosin to move, exposing the binding sites on actin. (Ca²⁺ acts through another protein, not required by AQA: it does not bind to tropomyosin itself.)"},
+ attach:{t:"A cross-bridge forms",c:"The cocked myosin head, still carrying ADP and Pᵢ, binds to an exposed binding site on actin, forming a cross-bridge (actinomyosin bridge)."},
+ stroke:{t:"The power stroke",c:"Pᵢ is released and the head pivots while it stays attached, pulling the actin filament towards the M-line. ADP is released at the end of the stroke."},
+ detach:{t:"ATP binds: the head detaches",c:"A new ATP molecule binds to the myosin head. This causes the head to detach from actin."},
+ covering:{t:"Ca²⁺ removed: tropomyosin covers the sites",c:"Ca²⁺ is pumped back into the SR, so its concentration falls. Heads detach as ATP binds, no new cross-bridges form, and tropomyosin moves back over the binding sites."},
+ rigor:{t:"No ATP: the head stays attached",c:"The head is attached with nothing bound. Without ATP to bind, it cannot detach from actin."},
+ recock:{t:"ATP is hydrolysed: the head re-cocks",c:"The myosin head hydrolyses ATP to ADP and Pᵢ. The energy released returns the head to its cocked position, ready to bind further along the actin."}};
+/* observations: events the tasks can use as evidence */
+function obsB(ev,data){if(B.ev[ev])return;B.ev[ev]=1;obs({view:"B",mode:B.mode,scen:B.scen,ev,...(data||{})});}
+function checkObs(){const H=HL(),F=B.flags;
+ if(B.mode==="single"){if(F.probed>=1)obsB("probe");if(H.cyc>=1&&H.st==="cocked")obsB("cycle1");if(H.cyc>=3)obsB("cycle3");return;}
+ if(B.aps.length)F.anyAP=1;
+ F.maxS=Math.max(F.maxS||0,B.s);F.maxCa=Math.max(F.maxCa||0,B.ca);
+ // one impulse: a small, brief response that relaxes completely
+ if(F.single&&!B.fire&&F.maxS>.5&&B.ca<.02&&B.s<1&&B.nA===0)obsB("twitch",{maxS:F.maxS,maxCa:F.maxCa});
+ if(B.fire&&B.s>=60)obsB("short",{s:B.s,f:freq()});
+ if(B.s>=30)F.wasShort=1;
+ if(F.wasShort&&!B.fire&&B.ca<.03&&B.nA===0&&B.s<3&&atpAvail())obsB("relaxed");
+ // compare frequencies: hold for at least 4 s at each
+ if(B.fire&&(B.fmode==="low"||B.fmode==="high")&&B.hold>6){const r=F[B.fmode]={s:B.s,ca:B.ca};if(F.low&&F.high)obsB("lowhigh",{sLow:F.low.s,sHigh:F.high.s,caLow:F.low.ca,caHigh:F.high.ca});}
+ if(!B.atpOn&&B.nA>0&&B.nS===0&&B.heads.filter(h=>h.active).every(h=>!["binding","bound","stroke","adprel","atpbind","detach","recock"].includes(h.st))){F.rigT=(F.rigT||0)+DT;if(F.rigT>1)obsB("rigor",{nA:B.nA,s:B.s,ca:B.ca});}else F.rigT=0;
+ if(B.ev.rigor&&B.atpOn&&!B.locked&&(B.nS>0||B.nA===0))obsB("resumed");
+ if(B.fire&&B.caBlock){F.ncT=(F.ncT||0)+DT;if(F.ncT>3&&B.nA===0)obsB("noca");}
+ if(B.supply&&B.pcr<.1)obsB("pcrlow",{atp:B.atp});}
+
+/* ================= Views B (close-up) and C (sarcomere), live controls, step-by-step player ================= */
+let BL=null,BS=null;// the live model (whole sarcomere) and the step-by-step model (one head)
+const UI={mode:"step",vLive:"BC",vStep:"A",paused:false,hold:false,free:false,speed:"normal"};
+const SPD=()=>({slow:.5,normal:1,fast:2}[UI.speed]);
+const atpOfLive=()=>BL.atpOn&&BL.atp>.02;
+function setPlayBtn(b,play){b.innerHTML=play?'<span class="pi" aria-hidden="true">⏸</span>Pause':'<span class="pi" aria-hidden="true">▶</span>Play';b.setAttribute("aria-label",play?"Pause":"Play");}
+/* ---------- close-up (px): actin at y ≈ 100, binding-site line YS, thick filament from YTK ---------- */
+const KM=3.2,LHP=LH*KM,YS=114,YJ0=YS+LHP+12,YTK=246;
+const XU=u=>200+(u-300)*KM,rad=a=>a*Math.PI/180;
+function headPos(h){const a=rad(headAlpha(h)),dx=LHP*Math.cos(a),dy=-LHP*Math.sin(a),rest=[XU(h.xp),YJ0],tipAt=u=>[XU(u),YS];
+ switch(h.st){
+  case"binding":{const f=ease(Math.min(1,h.t/Dh(h,TBIND))),t0=[rest[0]+dx,rest[1]+dy],t1=tipAt(siteU(h.k)),tip=[lerp(t0[0],t1[0],f),lerp(t0[1],t1[1],f)];return{J:[tip[0]-dx,tip[1]-dy],tip};}
+  case"bound":case"stroke":case"adprel":case"rigor":case"atpbind":{const tip=tipAt(siteU(h.k));return{J:[tip[0]-dx,tip[1]-dy],tip};}
+  case"detach":{const a1=rad(135),t0=tipAt(siteU(h.k)),t1=[rest[0]+LHP*Math.cos(a1),rest[1]-LHP*Math.sin(a1)],f=ease(Math.min(1,h.t/Dh(h,TDET))),tip=[lerp(t0[0],t1[0],f),lerp(t0[1],t1[1],f)];return{J:[tip[0]-dx,tip[1]-dy],tip};}
+  case"probe":{const f=Math.sin(Math.PI*Math.min(1,h.t/Dh(h,TPROBE))),lift=f*(YJ0-LHP-YS-3);return{J:[rest[0],rest[1]-lift],tip:[rest[0]+dx,rest[1]+dy-lift]};}
+  default:return{J:rest,tip:[rest[0]+dx,rest[1]+dy]};}}
+molGeom=h=>{const{J,tip}=headPos(h),ux=(tip[0]-J[0])/LHP,uy=(tip[1]-J[1])/LHP;return[J[0]+ux*LHP*.45-uy*24,J[1]+uy*LHP*.45+ux*24];};
+const molSVG={ATP:(x,y,c)=>`<g class="mol-atp${c||""}"><rect x="${(x-15).toFixed(1)}" y="${(y-7.5).toFixed(1)}" width="30" height="15" rx="7.5"/><text x="${x.toFixed(1)}" y="${(y+3.8).toFixed(1)}" text-anchor="middle">ATP</text></g>`,
+ ADP:(x,y,c)=>`<g class="mol-adp${c||""}"><rect x="${(x-15).toFixed(1)}" y="${(y-7.5).toFixed(1)}" width="30" height="15" rx="7.5"/><text x="${x.toFixed(1)}" y="${(y+3.8).toFixed(1)}" text-anchor="middle">ADP</text></g>`,
+ Pi:(x,y,c)=>`<g class="mol-pi${c||""}"><rect x="${(x-9).toFixed(1)}" y="${(y-8).toFixed(1)}" width="18" height="16" rx="3"/><text x="${x.toFixed(1)}" y="${(y+3.8).toFixed(1)}" text-anchor="middle">Pᵢ</text></g>`,
+ Ca:(x,y)=>`<circle class="i-ca" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="5"/>`};
+/* what is bound to a head is drawn on its side, joined to the head by a short tether so it is clearly bound */
+function nucSVG(h){if(h.nuc==="none")return"";const[x,y]=molGeom(h),{J,tip}=headPos(h),cx=(J[0]+tip[0])/2,cy=(J[1]+tip[1])/2;let g=`<path class="nuc-teth" d="M${cx.toFixed(1)} ${cy.toFixed(1)} L${x.toFixed(1)} ${y.toFixed(1)}"/>`;
+ if(h.nuc==="ATP")return g+molSVG.ATP(x,y," on");if(h.nuc==="ADP")return g+molSVG.ADP(x,y," on");return g+molSVG.ADP(x,y-4," on")+molSVG.Pi(x+24,y+6," on");}
+function headSVG(h,hl,dim){const{J,tip}=headPos(h),P=[XU(h.xp)-12,YTK],a=Math.atan2(tip[1]-J[1],tip[0]-J[0]),deg=a*180/Math.PI,cx=(J[0]+tip[0])/2,cy=(J[1]+tip[1])/2;
+ let g=`<g class="hd${hl?" hl":""}${isAtt(h)?" att":""}${dim?" dim":""}">`;
+ g+=`<path class="my-neck" d="M${P[0].toFixed(1)} ${P[1]} C${(P[0]+14).toFixed(1)} ${P[1]-30} ${J[0].toFixed(1)} ${(J[1]+26).toFixed(1)} ${J[0].toFixed(1)} ${J[1].toFixed(1)}"/>`;
+ g+=`<ellipse class="my-head" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(LHP/2+5).toFixed(1)}" ry="14" transform="rotate(${deg.toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})"/>`;
+ g+=`<ellipse class="my-shine" cx="${(cx-Math.sin(a)*5).toFixed(1)}" cy="${(cy+Math.cos(a)*5).toFixed(1)}" rx="${(LHP/2-6).toFixed(1)}" ry="4" transform="rotate(${deg.toFixed(1)} ${(cx-Math.sin(a)*5).toFixed(1)} ${(cy+Math.cos(a)*5).toFixed(1)})"/>`;
+ if(h.st==="probe"&&h.t>Dh(h,TPROBE)*.38&&h.t<Dh(h,TPROBE)*.62)g+=`<g class="rej"><circle cx="${tip[0].toFixed(1)}" cy="${(tip[1]-4).toFixed(1)}" r="9"/><path d="M${tip[0]-4} ${tip[1]-8} l8 8 M${tip[0]+4} ${tip[1]-8} l-8 8"/></g>`;
+ return g+"</g>"+(dim?"":nucSVG(h));}
+function actinSVG(){let g="";const b=DS*KM/3,u0=800-B.s-20,jmin=Math.ceil((XU(u0)-440)/b),jmax=Math.floor((XU(u0)+20)/b);let back="",front="";
+ for(let j=jmin;j<=jmax;j++){const x=XU(u0)-j*b;if(x<-12||x>432)continue;const ph=2*Math.PI*j/14,y1=100-5.5*Math.cos(ph),y2=100+5.5*Math.cos(ph+Math.PI/14),c1=Math.sin(ph)>0;
+  const s1=`<circle class="ac${c1?"":" bk"}" cx="${x.toFixed(1)}" cy="${y1.toFixed(1)}" r="${(b*.46).toFixed(1)}"/>`,s2=`<circle class="ac${c1?" bk":""}" cx="${(x-b/2).toFixed(1)}" cy="${y2.toFixed(1)}" r="${(b*.46).toFixed(1)}"/>`;
+  if(c1){front+=s1;back+=s2;}else{front+=s2;back+=s1;}}
+ g+=back+front;
+ // binding sites (every third monomer): white when exposed; hidden under tropomyosin when covered
+ const occ=new Set(B.heads.filter(h=>h.active&&h.k!=null&&isAtt(h)&&inWin(h)).map(h=>h.k)),ex=ease(Math.min(1,B.tm));
+ for(let k=Math.floor((u0-300-80)/DS);k<=Math.ceil((u0-300+80)/DS)+1;k++){const x=XU(u0-k*DS);if(x<-10||x>430||occ.has(k))continue;if(B.mode==="sarc"&&(k<0||k>KMAX))continue;g+=`<circle class="site" cx="${x.toFixed(1)}" cy="${YS-1}" r="5"/>`;}
+ const ty=lerp(YS-1,84,ex);let d="";for(let x=-10;x<=430;x+=6){const y=ty+2*Math.sin((x-XU(u0))/(b*14)*2*Math.PI*2);d+=(x===-10?"M":"L")+x+" "+y.toFixed(1);}
+ g+=`<path class="tropo" d="${d}"/>`;return{g,ty};}
+function closeSVG(){let g=`<rect class="sarcop" x="0" y="0" width="420" height="340"/>`;
+ g+=`<text class="cl-lab" x="6" y="12">← towards the M-line</text><text class="cl-lab" x="414" y="12" text-anchor="end">towards the Z-line →</text>`;
+ const A_=actinSVG();g+=A_.g;
+ g+=`<rect class="myo" x="-5" y="${YTK}" width="430" height="46" rx="8"/><path class="myo-ln" d="M0 ${YTK+13} H420 M0 ${YTK+23} H420 M0 ${YTK+33} H420"/>`;
+ const sarc=B.mode==="sarc",hs=B.heads.filter(h=>h.active&&inWin(h)).sort((a,b)=>isHL(a)-isHL(b));hs.forEach(h=>g+=headSVG(h,sarc&&isHL(h),sarc&&!isHL(h)));
+ for(const m of B.mols){if(m.k==="Ca")g+=molSVG.Ca(m.x,m.y);else{const op=m.st==="out"?Math.max(0,1-m.age/.9):1;g+=`<g opacity="${op.toFixed(2)}">${molSVG[m.k](m.x,m.y,m.st==="to"?" to":"")}</g>`;}}
+ if(showLabels){const L=(x,y,t,c,anc)=>`<text class="cl-tag ${c}" x="${x}" y="${y}"${anc?` text-anchor="${anc}"`:""}>${t}</text>`,ex=B.tm>.6,h0=HL(),sx=XU(800-B.s-20-Math.round((800-B.s-20-340)/DS)*DS);
+  g+=L(6,50,"Actin","t-ac");
+  g+=L(6,ex?A_.ty-10:A_.ty+22,"Tropomyosin","t-tm");
+  if(sx>300&&sx<414)g+=`<path class="a-lead on" d="M${sx.toFixed(1)} ${YS+5} L${sx.toFixed(1)} ${YS+18}"/>`+L(Math.min(414,sx+4),YS+30,ex?"binding site: exposed":"binding site: covered",ex?"t-ok":"t-tm","end");
+  if(B.ca>.03)g+=L(6,28,"Ca²⁺","t-ca");
+  g+=L(Math.min(300,XU(h0.xp)+22),YTK-10,"Myosin head","t-my")+`<text class="cl-tag t-in" x="10" y="${YTK+30}">Myosin (thick filament)</text>`;}
+ return g;}
+/* ---------- the sarcomere (one sarcomere, two Z-lines, with the edges of its neighbours) ---------- */
+const SC=.18,CX=210,YT=[56,92,128],YK=[74,110],UM=u=>(u*.0015625).toFixed(2);
+function sarcSVG(){const s=B.s,Z=800-s,X=u=>CX+u*SC;let g=`<rect class="sarcop" x="0" y="0" width="420" height="250"/>`;
+ g+=`<path class="z-ghost" d="M${X(-800)} 42 V142 M${X(800)} 42 V142"/>`;
+ g+=`<clipPath id="sclip"><rect x="2" y="40" width="416" height="104"/></clipPath><g clip-path="url(#sclip)">`;
+ for(const y of YT)for(const sg of[-1,1]){const z=X(sg*Z);g+=`<path class="thin" d="M${z} ${y} H${X(sg*(Z-TL))} M${z} ${y} H${X(sg*(Z+TL))}"/>`;}
+ for(const y of YK)for(const c of[0,-(1600-2*s),(1600-2*s)])g+=`<rect class="thick" x="${X(c-AB/2)}" y="${y-5}" width="${AB*SC}" height="10" rx="3"/>`;
+ B.heads.forEach(h=>{if(!h.active)return;const bx=X(h.half*h.xp),by=YK[h.row]+(h.side?5:-5),dir=h.side?1:-1,ty=YT[h.row+h.side]-dir*1.6;
+  if(isAtt(h)){const tx=X(h.half*siteU(h.k));g+=`<path class="sh att${isHL(h)?" hl":""}" d="M${bx} ${by} L${tx.toFixed(1)} ${ty}"/>`;}
+  else{const al=headAlpha(h),lean=Math.cos(rad(al))*h.half,len=7;g+=`<path class="sh${isHL(h)?" hl":""}" d="M${bx} ${by} l${(lean*len).toFixed(1)} ${(dir*len*Math.sin(rad(al))).toFixed(1)}"/>`;}});
+ g+="</g>";
+ for(const sg of[-1,1]){const z=X(sg*Z);g+=`<path class="zline" d="M${z} 42 l4 8 l-8 8 l8 8 l-8 8 l8 8 l-8 8 l8 8 l-8 8 l8 8 l-8 8 l8 8 l-8 8 l4 4"/>`;}
+ g+=`<path class="mline" d="M${CX} 62 V124"/>`;
+ g+=`<text class="s-lab" x="${X(-Z)}" y="155" text-anchor="middle">Z-line</text><text class="s-lab" x="${X(Z)}" y="155" text-anchor="middle">Z-line</text><text class="s-lab" x="${CX}" y="56" text-anchor="middle">M-line</text>`;
+ g+=`<text class="s-lab" x="${X(-800)}" y="37" text-anchor="middle">rest</text><text class="s-lab" x="${X(800)}" y="37" text-anchor="middle">rest</text>`;
+ g+=`<rect class="cu-box" x="${X(260)-3}" y="${YT[0]-5}" width="${80*SC+6}" height="${YK[0]-YT[0]+10}"/>`;
+ g+=`<path class="brk" d="M${X(-Z)} 24 V30 M${X(-Z)} 27 H${X(Z)} M${X(Z)} 24 V30"/><text class="s-val" x="${CX}" y="19" text-anchor="middle">Sarcomere ${UM(2*Z)} µm</text>`;
+ const br=(x1,x2,y,lab,cls)=>x2-x1<1.5?`<text class="s-val ${cls}" x="${((x1+x2)/2).toFixed(1)}" y="${y+15}" text-anchor="middle">${lab}</text>`:`<path class="brk ${cls}" d="M${x1.toFixed(1)} ${y-5} V${y+5} M${x1.toFixed(1)} ${y} H${x2.toFixed(1)} M${x2.toFixed(1)} ${y-5} V${y+5}"/><text class="s-val ${cls}" x="${((x1+x2)/2).toFixed(1)}" y="${y+16}" text-anchor="middle">${lab}</text>`;
+ const hz=Math.max(0,2*(160-s)),ib=2*(Z-AB/2);
+ g+=br(X(-AB/2),X(AB/2),178,`A-band ${UM(AB)} µm`,"b-a");
+ g+=br(X(-(160-s)),X(160-s),212,`H-zone ${UM(hz)} µm`,"b-h");
+ g+=br(X(-(1600-2*s)+AB/2),X(-AB/2),212,`I-band ${UM(ib)} µm`,"b-i")+br(X(AB/2),X((1600-2*s)-AB/2),212,"I-band","b-i");
+ return g;}
+/* ---------- the causal chain and the time chart (live) ---------- */
+function chainHTML(){const S=BL,fr=(()=>{const b=B;B=BL;const v=freq();B=b;return v;})();
+ const rows=[["Motor neurone",S.fire?`firing ${fr.toFixed(fr<3?1:0)} impulses per second`:S.aps.length?"impulse travelling":"not firing",S.fire||S.aps.length>0],
+  ["ACh in the cleft",S.ach>.35?"released, binding to receptors":S.ach>.05?"being broken down":"none",S.ach>.05],
+  ["Sarcolemma",S.depol>.3?"depolarised":"at rest",S.depol>.3],
+  ["Ca²⁺ in the sarcoplasm",`<b class="bar"><i class="ca" style="width:${(S.ca*100).toFixed(0)}%"></i></b>`+(S.caBlock?" release blocked":!S.atpOn&&S.ca>.03?" cannot be pumped back (no ATP)":""),S.ca>.05],
+  ["Tropomyosin",S.tm>.6?"moved: binding sites exposed":S.tm>.05?"moving":"covering the binding sites",S.tm>.05],
+  ["Cross-bridges",S.locked?`${S.nA} attached and locked: no ATP to detach them`:S.nA?`${S.nA} attached and cycling`:"none attached",S.nA>0],
+  ["Sarcomere",`${UM(1600-2*S.s)} µm, `+(S.locked?"fixed (rigor)":S.v>1?"shortening":S.v<-1?"lengthening back towards rest":S.s>3?"held shorter":"at resting length"),S.s>3]];
+ return rows.map(([a,b,on],i)=>`<li class="${on?"on":""}"><span class="ci">${i+1}</span><span class="cn">${a}</span><span class="cv">${b}</span></li>`).join("");}
+function chartSVG(){const H=BL.hist,W=420,Hh=96,x0=34,x1=W-6,y0=10,y1=Hh-16,tEnd=BL.t,tSt=tEnd-12,X=t=>x0+(t-tSt)/12*(x1-x0);let g=`<rect class="sarcop" x="0" y="0" width="${W}" height="${Hh}"/>`;
+ g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><text class="s-lab" x="${x0}" y="${Hh-3}">12 s ago</text><text class="s-lab" x="${x1}" y="${Hh-3}" text-anchor="end">now</text>`;
+ const pl=(i,sc,cls)=>{const pts=H.filter(r=>r[0]>=tSt).map(r=>`${X(r[0]).toFixed(1)},${(y1-(y1-y0)*Math.min(1,r[i]/sc)).toFixed(1)}`);return pts.length>1?`<polyline class="${cls}" points="${pts.join(" ")}"/>`:"";};
+ g+=pl(1,1,"ch-ca")+pl(2,36,"ch-xb")+pl(3,SMAX,"ch-sh");
+ (BL.apLog||[]).forEach(a=>{if(a.t>=tSt)g+=`<line class="ch-ap" x1="${X(a.t).toFixed(1)}" y1="${y0-6}" x2="${X(a.t).toFixed(1)}" y2="${y0+2}"/>`;});
+ g+=`<text class="s-lab" x="2" y="${y0+2}">impulses</text>`;
+ return g;}
+/* ---------- the step-by-step player for one head ---------- */
+let PB={play:false,stop:false,acc:0,SN:[],cur:null,shownStage:null},lastCap="";
+function snapB(){PB.SN.push({t:B.t,j:JSON.stringify(B)});if(PB.SN.length>300)PB.SN.splice(1,1);}
+function restoreB(e){B=BS=JSON.parse(e.j);PB.cur=stageOf();PB.shownStage=null;}
+function bStepTick(dt){if(!PB.play)return;PB.acc+=Math.min(dt,.1)*SPD();let n=0;
+ while(PB.acc>=DT&&n<40){PB.acc-=DT;n++;stepB(DT);const st=stageOf();if(st!==PB.cur){const prev=PB.cur;PB.cur=st;snapB();if(PB.stop&&prev!=="blocked"){PB.play=false;PB.shownStage=prev;PB.acc=0;break;}}}}
+function stepCaption(){const st=stageOf(),S=STG[PB.shownStage||st],pre=PB.shownStage?"Just shown":PB.play?"Now":"Next";const html=`<p class="stepn">${pre}</p><h3>${S.t}</h3><p>${S.c}</p>`;
+ if(html!==lastCap){lastCap=html;$("#scap").innerHTML=html;}setPlayBtn($("#splay"),PB.play);$("#sback").disabled=PB.SN.length<=1&&B.t<=PB.SN[0].t+1e-6;$("#snext").disabled=false;}
+/* ---------- modes and views ---------- */
+let showLabels=true;
+function useModel(){B=UI.mode==="live"?BL:BS;}
+function setView(spec){const[m,v]=spec.split(":");UI.mode=m;if(m==="live")UI.vLive=v;else UI.vStep=v;useModel();layout();drawAll(true);}
+function layout(){const live=UI.mode==="live",v=live?UI.vLive:UI.vStep;
+ $$("#modesw button").forEach(b=>{const on=b.dataset.m===UI.mode;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on);});
+ $("#vlive").hidden=!live;$("#vstep").hidden=live;
+ $$("#vlive button,#vstep button").forEach(b=>{const on=b.dataset.v===v;b.classList.toggle("sel",on);b.setAttribute("aria-pressed",on);});
+ $("#neuron-trigger").hidden=!live;$("#neuron-help").hidden=!live;
+ $("#fA").hidden=v!=="A";$("#fB").hidden=!(v==="B"||v==="BC");$("#fC").hidden=!(v==="C"||v==="BC"||v==="CD");$("#fD").hidden=!(v==="D"||v==="CD");$("#views").classList.toggle("two",v==="BC"||v==="CD");
+ $("#livebox").hidden=!live;$("#stepbox").hidden=live;$("#scap").hidden=live;$("#chainbox").hidden=!live;$("#lcond").hidden=!live;
+ $("#fB .figh").textContent=live?"B: Cross-bridges, close-up (ringed head in C)":"B: One myosin head, step by step";applyLevel();}
+function drawAll(force){const live=UI.mode==="live",v=live?UI.vLive:UI.vStep;
+ if(v==="A")drawA();if(v==="B"||v==="BC")$("#bsvg").innerHTML=closeSVG();if(v==="C"||v==="BC"||v==="CD")$("#ssvg").innerHTML=sarcSVG();if(v==="D"||v==="CD")$("#dsvg").innerHTML=muscleSVG();
+ if(live){liveText(force);}else if(v==="A")aCaption();else stepCaption();}
+let lastLive=0;
+function liveText(force){if(!force&&performance.now()-lastLive<120)return;lastLive=performance.now();$("#chain").innerHTML=chainHTML();$("#chart").innerHTML=chartSVG();
+ const S=BL;let msg;if(S.locked)msg="No ATP: attached heads cannot detach, so the filaments are locked and the sarcomere cannot return to its resting length. Ca²⁺ cannot be pumped back into the SR.";
+ else if(S.fire&&S.caBlock)msg="Impulses arrive and the sarcolemma depolarises, but Ca²⁺ is not released from the SR. Tropomyosin still covers the binding sites, so no cross-bridges form, even though ATP is available.";
+ else if(S.fire)msg=S.nA?"While impulses keep arriving, Ca²⁺ stays high, so cross-bridges keep cycling and pulling the thin filaments towards the M-line.":"Impulses are arriving: watch the chain from the motor neurone to the cross-bridges.";
+ else if(S.ca>.05||S.nA)msg="Stimulation has stopped. ACh is broken down, Ca²⁺ is pumped back into the SR, tropomyosin covers the binding sites again, and cross-bridges stop forming.";
+ else if(S.s>3)msg="Relaxed: no cross-bridges, so no pulling force. The sarcomere returns towards its resting length, pulled back by a restoring force (myosin does not push).";
+ else msg="At rest. Press and hold the button to stimulate the motor neurone.";
+ $("#lmsg").textContent=msg;setPlayBtn($("#lplay"),!UI.paused);
+ $("#lstim").classList.toggle("on",S.fire);$("#lstim").setAttribute("aria-pressed",S.fire);
+ if(S.supply){$("#bsup").hidden=false;$("#bsup").innerHTML=`<div class="meters"><div><span>ATP</span><b class="bar"><i class="atp" style="width:${(S.atp*100).toFixed(0)}%"></i></b></div><div><span>Phosphocreatine</span><b class="bar"><i class="pcr" style="width:${(S.pcr*100).toFixed(0)}%"></i></b></div></div><p class="rx${S.pcrRate>.002?" on":""}">Phosphocreatine + ADP → creatine + ATP</p><p class="spec">${S.pcr>.01?"Phosphocreatine regenerates ATP quickly while it lasts.":"Phosphocreatine has run out: other processes, such as respiration, still regenerate ATP, more slowly, so cycling slows but continues."} It is rebuilt during rest. Simplified: rates are illustrative.</p>`;}else $("#bsup").hidden=true;}
+/* ---------- the animation loop ---------- */
+let acc=0;
+function tick(dt){if(UI.mode==="live"){BL.fire=UI.hold||UI.free;if(!UI.paused){acc+=Math.min(dt,.1)*SPD();let n=0;B=BL;while(acc>=DT&&n<40){acc-=DT;n++;stepB(DT);}}drawAll();}
+ else{B=BS;if(UI.vStep==="A")aTick(dt);else{bStepTick(dt);drawAll();}}}
+/* ---------- press and hold to stimulate ---------- */
+function holdOn(){if(UI.mode!=="live")return;if(!UI.hold){UI.hold=true;BL.flags.single=0;}UI.paused=false;}
+function holdOff(){UI.hold=false;}
+const stimBtn=$("#lstim");
+stimBtn.addEventListener("pointerdown",e=>{e.preventDefault();try{stimBtn.setPointerCapture(e.pointerId);}catch(_){}holdOn();});
+["pointerup","pointercancel","lostpointercapture","pointerleave"].forEach(ev=>stimBtn.addEventListener(ev,holdOff));
+stimBtn.addEventListener("keydown",e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();holdOn();}});
+stimBtn.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")holdOff();});
+stimBtn.addEventListener("blur",holdOff);stimBtn.addEventListener("contextmenu",e=>e.preventDefault());
+addEventListener("blur",holdOff);document.addEventListener("visibilitychange",()=>{if(document.hidden)holdOff();});
+function oneImpulse(){B=BL;impulse();const F=BL.flags;F.single=1;F.maxS=0;F.maxCa=0;BL.ev.twitch=0;delete BL.ev.twitch;UI.paused=false;}
+$("#lone").onclick=oneImpulse;$("#neuron-trigger").onclick=oneImpulse;
+$("#lfree").addEventListener("change",e=>{UI.free=e.target.checked;UI.paused=false;});
+$("#lplay").onclick=()=>{UI.paused=!UI.paused;liveText(true);};
+$("#lreset").onclick=()=>{cApply({scen:"live"});};
+$("#lctl").addEventListener("change",e=>{const i=e.target;if(i.name==="fmode"){BL.fmode=i.value;BL.hold=0;}if(i.name==="atp"){BL.atpOn=i.value==="on";}if(i.name==="carel")BL.caBlock=i.value==="blocked";if(i.name==="supply"){BL.supply=i.value==="on";if(BL.supply)BL.atp=Math.max(BL.atp,.98);}liveText(true);renderTasks();});
+$("#lab").addEventListener("change",e=>{showLabels=e.target.checked;drawAll(true);});
+$$('input[name=spd]').forEach(i=>i.addEventListener("change",()=>{UI.speed=i.value;}));
+/* ---------- step-by-step controls (A scripted; B one head) ---------- */
+$("#splay").onclick=()=>{if(UI.vStep==="A"){if(A.play)A.play=false;else{if(A.k===10&&A.p>=1){A.k=0;A.p=1;}A.all=true;if(A.p>=1&&A.k<10){A.k++;A.p=0;}A.play=true;}aCaption();}
+ else{if(PB.play)PB.play=false;else{PB.stop=false;PB.shownStage=null;PB.play=true;}stepCaption();}};
+$("#snext").onclick=()=>{if(UI.vStep==="A"){if(A.p<1){A.p=1;aDone(A.k);A.play=false;}else if(A.k<10){A.k++;A.p=0;A.play=true;A.all=false;}drawAStep();aCaption();}
+ else{if(PB.play&&PB.stop)return;PB.shownStage=null;if(stageOf()==="blocked"&&!B.stim){snapB();B.stim=true;}PB.stop=true;PB.play=true;stepCaption();}};
+$("#sback").onclick=()=>{if(UI.vStep==="A"){A.play=false;if(A.p<1){A.k=Math.max(0,A.k-1);A.p=1;}else if(A.k>0){A.k--;A.p=1;}drawAStep();aCaption();}
+ else{PB.play=false;const last=PB.SN[PB.SN.length-1];if(last&&B.t>last.t+1e-6)restoreB(last);else if(PB.SN.length>1){PB.SN.pop();restoreB(PB.SN[PB.SN.length-1]);}drawAll(true);}};
+$("#sreset").onclick=()=>{if(UI.vStep==="A"){A.play=false;A.k=0;A.p=1;drawAStep();aCaption();}else cApply({scen:BS.scen||"single"});};
+/* ---------- mode and view buttons; links from captions ---------- */
+$("#modesw").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(b)setView(b.dataset.m+":"+(b.dataset.m==="live"?UI.vLive:UI.vStep));});
+$("#vlive").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)setView("live:"+b.dataset.v);});
+$("#vstep").addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)setView("step:"+b.dataset.v);});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){setView(b.dataset.go);}});
+$("#pres").onclick=()=>{const on=!document.body.classList.contains("pres");document.body.classList.toggle("pres",on);$("#pres").textContent=on?"Exit presentation view":"Presentation view";$("#pres").setAttribute("aria-pressed",on);};
+/* ---------- starting states that tasks can set up ---------- */
+const SCEN={single:{d:"step by step: one myosin head, low Ca²⁺",step:1},singleOn:{d:"step by step: one myosin head, with nerve impulses arriving",step:1,stim:1},
+ live:{d:"live: a relaxed muscle fibre"},liveFire:{d:"live: a contracting muscle fibre (hands-free firing, high frequency)",free:1,fmode:"high",warm:3},
+ noca:{d:"live: Ca²⁺ release from the SR blocked",caBlock:1},pcr:{d:"live: the ATP supply tracked (phosphocreatine)",supply:1}};
+function cApply(n){if(n.view==="A"){A.play=false;A.k=0;A.p=1;setView("step:A");return;}
+ const sc=n.scen||"single",S=SCEN[sc];
+ if(S.step){BS=newB("single");BS.scen=sc;BS.stim=!!S.stim;B=BS;PB={play:false,stop:false,acc:0,SN:[],cur:stageOf(),shownStage:null};snapB();lastCap="";setView("step:B");}
+ else{BL=newB("sarc");BL.scen=sc;BL.caBlock=!!S.caBlock;BL.supply=!!S.supply;BL.fmode=S.fmode||"rise";UI.free=!!S.free;UI.hold=false;UI.paused=false;$("#lfree").checked=UI.free;
+  B=BL;if(S.warm){BL.fire=true;for(let i=0;i<S.warm/DT;i++)stepB(DT);}BL.ev={};BL.flags={};
+  const set=(nm,v)=>$$(`#lctl input[name=${nm}]`).forEach(i=>i.checked=i.value===v);set("fmode",BL.fmode);set("atp","on");set("carel",BL.caBlock?"blocked":"normal");set("supply",BL.supply?"on":"off");
+  setView("live:"+(n.v||UI.vLive));}
+ renderTasks();}
+/* ---------- view D: from whole muscle to sarcomere (same live state as B and C) ----------
+   Every level shortens by the same fraction as the sarcomere in C. Rows are magnified from the one above, not to scale.
+   Muscle and fibre get slightly fatter as they shorten (their volume stays the same). No tendons, bones or load are modelled. */
+function muscleSVG(){const s=B.s,L=1600-2*s,f=L/1600,cx=210,n=v=>v.toFixed(1);
+ let g=`<rect class="sarcop" x="0" y="0" width="420" height="300"/>`;
+ const spindle=(w,h,cy,cls)=>{const x0=cx-w/2,x1=cx+w/2;return`<path class="${cls}" d="M${n(x0)} ${cy} C${n(x0+.22*w)} ${n(cy-h)} ${n(x1-.22*w)} ${n(cy-h)} ${n(x1)} ${cy} C${n(x1-.22*w)} ${n(cy+h)} ${n(x0+.22*w)} ${n(cy+h)} ${n(x0)} ${cy} Z"/>`;};
+ const bulge=1/Math.sqrt(f);
+ /* row 1: whole muscle */
+ const W1=340*f,H1=24*bulge,Y1=58;
+ g+=`<text class="s-lab d-lab" x="8" y="16">Muscle</text>`;
+ g+=spindle(340,24,Y1,"d-ghost");g+=spindle(W1,H1,Y1,"d-musc");
+ for(const k of[-.45,-.15,.15,.45])g+=`<path class="d-mline" d="M${n(cx-W1/2+W1*.08)} ${n(Y1+k*H1*.9)} Q${cx} ${n(Y1+k*H1*1.25)} ${n(cx+W1/2-W1*.08)} ${n(Y1+k*H1*.9)}"/>`;
+ /* zoom from a slice of the muscle to the fibre */
+ const Y2=142,W2=340*f,H2=12*bulge,bx=cx-7,by=Y1-5;
+ g+=`<rect class="d-zoom" x="${bx}" y="${by}" width="14" height="10"/><path class="d-zl" d="M${bx} ${by+10} L${n(cx-W2/2)} ${n(Y2-H2)} M${bx+14} ${by+10} L${n(cx+W2/2)} ${n(Y2-H2)}"/>`;
+ /* row 2: one muscle fibre */
+ g+=`<text class="s-lab d-lab" x="8" y="${Y2-24}">Muscle fibre (one cell, many nuclei)</text>`;
+ g+=`<rect class="d-ghost" x="${cx-170}" y="${Y2-12}" width="340" height="24" rx="12"/>`;
+ g+=`<clipPath id="dfib"><rect x="${n(cx-W2/2)}" y="${n(Y2-H2)}" width="${n(W2)}" height="${n(2*H2)}" rx="${n(H2)}"/></clipPath>`;
+ g+=`<rect class="d-fib" x="${n(cx-W2/2)}" y="${n(Y2-H2)}" width="${n(W2)}" height="${n(2*H2)}" rx="${n(H2)}"/><g clip-path="url(#dfib)">`;
+ const sp=8*f,aw=8*AB/1600;for(let x=cx-Math.ceil(W2/2/sp)*sp;x<=cx+W2/2;x+=sp)g+=`<rect class="d-str" x="${n(x-aw/2)}" y="${n(Y2-H2)}" width="${n(aw)}" height="${n(2*H2)}"/>`;
+ g+=`</g>`;for(const k of[-.38,-.13,.12,.36])g+=`<ellipse class="d-nuc" cx="${n(cx+k*W2)}" cy="${n(Y2-H2+4.5)}" rx="5" ry="2.6"/>`;
+ /* zoom from a short piece of the fibre to the myofibril */
+ const Y3=226,P=46*f,N=7,W3=P*N,zx=cx-2*sp,zw=4*sp;
+ g+=`<rect class="d-zoom" x="${n(zx)}" y="${n(Y2-H2-2)}" width="${n(zw)}" height="${n(2*H2+4)}"/><path class="d-zl" d="M${n(zx)} ${n(Y2+H2+2)} L${n(cx-W3/2)} ${Y3-12} M${n(zx+zw)} ${n(Y2+H2+2)} L${n(cx+W3/2)} ${Y3-12}"/>`;
+ /* row 3: a myofibril: sarcomeres in series, banding drawn from the same geometry as C */
+ g+=`<text class="s-lab d-lab" x="8" y="${Y3-26}">Myofibril (sarcomeres joined end to end)</text>`;
+ g+=`<rect class="d-ghost" x="${cx-46*N/2}" y="${Y3-10}" width="${46*N}" height="20"/>`;
+ const k=P/L,A=AB*k,H=Math.max(0,2*(800-s-TL))*k;
+ for(let i=0;i<N;i++){const x0=cx-W3/2+i*P,m=x0+P/2;
+  g+=`<rect class="d-iband" x="${n(x0)}" y="${Y3-10}" width="${n(P)}" height="20"/><rect class="d-aband" x="${n(m-A/2)}" y="${Y3-10}" width="${n(A)}" height="20"/>`;
+  if(H>.2)g+=`<rect class="d-hzone" x="${n(m-H/2)}" y="${Y3-10}" width="${n(H)}" height="20"/>`;
+  g+=`<path class="d-m" d="M${n(m)} ${Y3-10} V${Y3+10}"/><path class="d-z" d="M${n(x0)} ${Y3-12} V${Y3+12}"/>`;}
+ g+=`<path class="d-z" d="M${n(cx+W3/2)} ${Y3-12} V${Y3+12}"/>`;
+ const rx=cx-P/2;g+=`<rect class="d-ring" x="${n(rx-1.5)}" y="${Y3-15}" width="${n(P+3)}" height="30" rx="3"/><text class="s-lab d-lab" x="${cx}" y="${Y3+27}" text-anchor="middle">one sarcomere (view C)</text>`;
+ const pct=(1-f)*100;
+ g+=`<text class="s-val" x="${cx}" y="${282}" text-anchor="middle">Sarcomere ${UM(L)} µm · muscle, fibre and myofibril ${pct<.5?"at resting length":pct.toFixed(0)+"% shorter than at rest"}</text>`;
+ g+=`<text class="s-lab" x="${cx}" y="${296}" text-anchor="middle">Dashed outlines: resting length. Each row is magnified from the one above.</text>`;
+ return g;}
+
+/* ================= Panel switching ================= */
+let panel="m",curTaskPanel=null,taskShown=null;
+function setPanel(p){if(p&&p.includes(":")){setView(p);p="m";}panel=p;["m","task"].forEach(k=>$("#p-"+k).hidden=p!==k);renderTabs();}
+function renderTabs(){$("#ptabs").hidden=!curTaskPanel;const tabs=[["m","Model"]];if(curTaskPanel)tabs.push(["task","Task data"]);
+ $("#ptabs").innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" class="chip${panel===k?" sel":""}" aria-selected="${panel===k}" data-p="${k}">${l}</button>`).join("");}
+$("#ptabs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)setPanel(b.dataset.p);});
+function showTaskPanel(tp){curTaskPanel=tp||null;if(tp)$("#p-task").innerHTML=diagHTML(tp.diag);}
+
+/* ================= Task engine (from RP11) =================
+ Areas: Core investigation (what every student should do), Investigate further (independent cards, any order), Apply.
+ Task types: info, predict (outcome + reason, locked, observed in a run; a wrong prediction must be corrected before
+ it counts as "right after support"), mcq (variants: a fresh question after feedback), num (bound to one saved run),
+ multi, control (set something in the model, then check), write (self-checked against criteria: never automatic).
+ Results: "ind" right first time with no help; "sup" right after feedback, a hint, a fresh question, a correction or
+ a revealed answer (construction lines or the results table); "self:n/m"; "seen" for information.
+ Runs are saved with progress, so evidence survives reloads and later experiments. */
+let ST={area:"learn",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},bind:{},peek:{},rt:{},tried:{},lost:{}},fresh=null;
+const SKEY="nj-muscle-v1";
+try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);}}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns,cid:cId}));document.getElementById("save-warning").hidden=true;}catch(e){document.getElementById("save-warning").hidden=false;}}
+function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
+const ALL=()=>SECTIONS.flatMap(s=>s.tasks);
+const find=id=>ALL().find(t=>t.id===id);
+const secIdx=id=>SECTIONS.findIndex(s=>s.id===id);
+const secDone=i=>SECTIONS[i].tasks.every(t=>ST.adv[t.id]);
+const secStarted=i=>SECTIONS[i].tasks.some(t=>ST.adv[t.id]||ST.res[t.id]);
+const AREAS=[["learn","Learn"],["revise","Revise"],["challenge","Challenge"]];
+const inArea=a=>SECTIONS.map((s,i)=>i).filter(i=>SECTIONS[i].area===a);
+/* the run a task uses: once a numerical task has used a run, it keeps it */
+function taskRun(t){if(!t||!t.m)return null;if(t.type==="predict")return ST.seen[t.id]||null;const b=ST.bind[t.id];if(b!=null){const r=cRuns.find(x=>x.id===b);if(r)return r;loseEvidence(t,b);}
+ const r=latestRun(t.m,t.need,t.filt);if(r&&t.type==="num"){ST.bind[t.id]=r.id;save();}return r;}
+/* saved evidence that can no longer be found: say so, and withdraw any completion that relied on it */
+function loseEvidence(t,id){ST.lost[t.id]=id;delete ST.bind[t.id];delete ST.res[t.id];delete ST.adv[t.id];delete ST.seen[t.id];delete ST.lock[t.id];delete ST.peek[t.id];save();}
+function validateEvidence(){for(const t of ALL()){if(!t.m)continue;
+  if(t.type==="num"&&ST.bind[t.id]!=null&&!cRuns.some(r=>r.id===ST.bind[t.id]))loseEvidence(t,ST.bind[t.id]);
+  else if(t.type==="num"&&ST.res[t.id]&&ST.bind[t.id]==null)loseEvidence(t,"?");
+  if((t.type==="predict"||t.type==="run")&&(ST.res[t.id]||ST.adv[t.id])&&!(ST.seen[t.id]&&ST.seen[t.id].s))loseEvidence(t,"?");}}
+const lostNote=t=>ST.lost[t.id]!=null?`<p class="note">The saved observation for this task could not be found, so this task has been reset. Watch it in the model again to complete it.</p>`:"";
+function newerRun(t){const b=ST.bind[t.id],r=latestRun(t.m,t.need,t.filt);return r&&b!=null&&r.id!==b?r:null;}
+
+function renderNav(){$("#nav").innerHTML=AREAS.map(([a,l])=>{const ix=inArea(a),done=ix.filter(secDone).length,sel=ST.area===a;
+  const st=done===ix.length?' <span class="tick" aria-label="complete">✓</span>':ix.length>1?` <span class="cnt">${done} of ${ix.length}</span>`:"";
+  return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
+function goArea(a){ST.area=a;const ix=inArea(a);ST.sec=ix.find(i=>!secDone(i))??ix[0];openSec(ST.sec);save();renderTasks(true);}
+function openSec(i){const s=SECTIONS[i];if(s.start&&!secStarted(i))applyStart(s);else if(s.model)setPanel(s.model);}
+
+function needLine(t,help){const ok=setOK(t.m,t.need);
+ return`<p class="need">${ok?`<span class="ok">${t.go||"Now run the model and watch."}</span>`:`<span class="notyet">Start from: ${esc(cdesc(t.need))}.</span>`}</p>${ok?"":`<div class="row"><button type="button" class="btn primary" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`}`;}
+function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.length,hash(seed));
+ return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
+  return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
+const nw=id=>fresh===id?" new":"";
+const resultBadge=id=>{const r=ST.res[id];return r==="ind"||r==="sup"?'<span class="badge">Answer checked</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} points</span>`:r==="seen"?'<span class="badge">Viewed</span>':"";};
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Continue</button></div>`;
+const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`):"";
+const okIdx=opts=>opts.findIndex(o=>o.ok);
+
+function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);
+ if(t.type==="info"){h+=(t.html||"")+(t.steps?`<ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+(t.text?`<p>${t.text}</p>`:"");
+  if(t.need)h+=`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">${t.btn||"Use this set-up"}</button></div>`;return h+nextBtn(t)+"</div>";}
+ if(t.type==="run"){const r=latestRun(t.m,t.need,t.filt);if(r&&!ST.res[t.id]){ST.res[t.id]="seen";ST.seen[t.id]=r;delete ST.lost[t.id];save();}const R=ST.seen[t.id]||r;
+  return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
+ if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
+  if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
+   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   return h+`<p class="gate">Locked in. Now observe it in the model.</p>${needLine(t,help)}</div>`;}
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
+  h+=`<p class="obs"><b>Observed:</b> ${t.res(r)}</p>`;
+  h+=`<p class="spec">Your prediction: ${oo.t}. Your reason: ${rr.t}.</p>`;
+  if(oo.ok&&rr.ok)return h+`<div class="fb good${nw(t.id)}"><h3>Your prediction and reason were right.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  // correction needed before it can count as right after support
+  const wo=[ST.pick[t.id+"o"]],wr=[ST.pick[t.id+"r"]];
+  h+=`<div class="fb bad${nw(t.id)}"><h3>${oo.ok?"Your prediction was right, but your reason has a missing link.":"That is not what happened."}</h3>${oo.ok?"":`<p>${oo.fb||""}</p>`}${rr.ok?"":`<p>${rr.fb||""}</p>`}</div>`;
+  if(res)return h+`<div class="fb good"><h3>Corrected.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
+  if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
+  if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Spot on!</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
+  h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Spot on!</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  h+=`<p><b>${t.q}</b></p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Spot on!</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+ if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
+  if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
+  if(r){h+=`<p class="spec">Using the measurements you recorded in the model.</p>`;const nr=!res&&newerRun(t);if(nr)h+=`<div class="row"><button type="button" class="btn small" data-act="rebind" data-id="${t.id}">Use my newer measurements instead</button></div>`;}
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
+  h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Construction lines can help you read the graph."}</p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Spot on!</h3><p>${V.why(r)}</p></div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
+  return h+hintBtn(t)+"</div>";}
+ if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
+  h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
+  const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
+  if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Continue</button></div></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="selfdone" data-id="${t.id}">Save my self-check</button>${rv}</div></div>`;}
+ if(t.type==="order"){const res=ST.res[t.id];let ord=ST.pick[t.id];if(!Array.isArray(ord)){ord=shuffled(t.items.length,hash(t.id+"ord"));if(ord.every((v,i)=>v===i))ord.reverse();ST.pick[t.id]=ord;}
+  const wr=ST.wr[t.id]||[];h+=`<p><b>${t.q}</b></p><ol class="ordl">${ord.map((it,pos)=>{const tx=t.items[it];return`<li class="${res?"right":wr.includes(pos)?"wrong":""}"><span class="otext">${tx}</span>${res?"":`<span class="ob"><button type="button" class="btn small" data-act="up" data-id="${t.id}" data-pos="${pos}" aria-label="Move up: ${esc(tx.replace(/<[^>]+>/g,""))}"${pos===0?" disabled":""}>↑</button><button type="button" class="btn small" data-act="down" data-id="${t.id}" data-pos="${pos}" aria-label="Move down: ${esc(tx.replace(/<[^>]+>/g,""))}"${pos===ord.length-1?" disabled":""}>↓</button></span>`}</li>`;}).join("")}</ol>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct order.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  if(wr.length)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wr.length} ${wr.length===1?"step is":"steps are"} in the wrong place (marked). ${t.help||""}</p></div>`;
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="order" data-id="${t.id}">Check the order</button></div></div>`;}
+ return h+"</div>";}
+
+function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res[t.id]==="ind"),sup=T.filter(t=>t.skill&&ST.res[t.id]==="sup"),wr=T.filter(t=>t.type==="write");
+ let h=`<div class="task done"><h3>${sec.name}: complete</h3>`;
+ if(ind.length||sup.length)h+=`<p><b>Answers checked:</b></p><ul>${ind.concat(sup).map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ wr.forEach(t=>{const r=ST.res[t.id]||"";h+=`<p><b>Written answer:</b> self-checked, ${r.slice(5)} points.</p>`;});
+ h+=sec.outro||"";
+ const ix=inArea(sec.area),nx=ix[ix.indexOf(i)+1];
+ if(nx!=null)h+=`<div class="row"><button type="button" class="btn primary" data-act="open" data-sec="${nx}">Next: ${SECTIONS[nx].name}</button></div>`;
+ else if(sec.area==="learn")h+=`<div class="row"><button type="button" class="btn primary" data-act="goarea" data-a="revise">Next: Revise</button><button type="button" class="btn" data-act="goarea" data-a="challenge">Go to Challenge</button></div>`;
+ else if(sec.area==="revise")h+=`<div class="row"><button type="button" class="btn primary" data-act="goarea" data-a="challenge">Next: Challenge</button></div>`;
+ return h+"</div>";}
+function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
+let shownFor=null;
+function syncTaskView(at){if(at&&at.id!==shownFor&&at.onShow)at.onShow();shownFor=at&&at.id;}
+function partsNav(sec){const ix=inArea(sec.area);if(ix.length<2)return"";return`<details class="part-picker"><summary>Jump to part</summary><ol class="parts">${ix.map((j,n)=>`<li><button type="button" class="chip small${j===ST.sec?" sel":""}" data-act="open" data-sec="${j}"${j===ST.sec?' aria-current="step"':""}>${n+1}. ${SECTIONS[j].short||SECTIONS[j].name}${secDone(j)?' <span class="tick" aria-label="complete">✓</span>':""}</button></li>`).join("")}</ol></details>`;}
+function renderTasks(scroll){if(!B)return;const hub=false;if(ST.sec==null||SECTIONS[ST.sec].area!==ST.area)ST.sec=inArea(ST.area)[0];applyLevel();
+ const at=activeTask();syncTaskView(at);let h="";
+ if(hub)h=hubHTML();else{const sec=SECTIONS[ST.sec],i=at?sec.tasks.indexOf(at):sec.tasks.length,help=sec.help;
+  const ixa=inArea(sec.area);h=`<div class="sechead">${partsNav(sec)}<p class="phase">${AREAS.find(a=>a[0]===sec.area)[1]}${ixa.length>1?`: part ${ixa.indexOf(ST.sec)+1} of ${ixa.length}`:""}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p>`;
+  if(sec.start&&at&&secStarted(ST.sec))h+=`<details><summary>Restart this model</summary><p><button type="button" class="btn small" data-act="start">Restart this part’s model</button></p></details>`;
+  h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
+  h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
+  const doneT=sec.tasks.filter(t=>ST.adv[t.id]);
+  if(doneT.length)h+=`<details class="donelist"><summary>Completed here (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title} ${resultBadge(t.id)}</li>`).join("")}</ul></details>`;}
+ fresh=null;const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
+ $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
+ const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"live:BC");
+ const key=hub?"hub":at?at.id:"sum"+ST.sec;if(key!==taskShown){taskShown=key;showTaskPanel(tp);setPanel(want);}else renderTabs();
+ renderNav();save();if(scroll)$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});}
+
+function resolveCheck(t,usedSupport){delete ST.lost[t.id];ST.res[t.id]=usedSupport||ST.hint[t.id]||ST.peek[t.id]?"sup":"ind";}
+$("#tasks").addEventListener("change",e=>{const i=e.target;
+ if(i.type==="radio")ST.pick[i.name]=+i.value;
+ if(i.dataset.multi){const a=ST.pick[i.dataset.multi]=(ST.pick[i.dataset.multi]||[]).filter(x=>x!==+i.value);if(i.checked)a.push(+i.value);}
+ if(i.dataset.self){const s=ST.self[i.dataset.self];s.ticks=(s.ticks||[]).filter(x=>x!==+i.value);if(i.checked)s.ticks.push(+i.value);}
+ save();});
+let saveT=null;$("#tasks").addEventListener("input",e=>{const i=e.target;if(i.id&&i.id.startsWith("in-")){const t=find(i.id.slice(3));ST.txt[t.id+":"+(ST.vr[t.id]||0)]=i.value;}if(i.id&&i.id.startsWith("wr-"))ST.txt[i.id.slice(3)]=i.value;clearTimeout(saveT);saveT=setTimeout(save,300);});
+addEventListener("pagehide",save);
+$("#tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("in-")){const b=e.target.parentNode.querySelector("button");if(b)b.click();}});
+function toLab(){const col=$(".col-app");if(col&&getComputedStyle(col).position==="sticky")col.scrollTo({top:0,behavior:"smooth"});else col.scrollIntoView({behavior:"smooth",block:"start"});}
+$("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const act=b.dataset.act,t=b.dataset.id?find(b.dataset.id):null;
+ if(act==="goarea"){goArea(b.dataset.a);return;}
+ if(act==="open"){ST.sec=+b.dataset.sec;ST.area=SECTIONS[ST.sec].area;openSec(ST.sec);renderTasks(true);return;}
+ if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
+ if(act==="show"){if(t.show)t.show();toLab();renderTasks();return;}
+ if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
+ if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
+ if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
+ if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
+  ST.lock[t.id]=cId;if(B&&t.need&&t.need.ev)delete B.ev[t.need.ev];renderTasks();toLab();return;}
+ if(act==="corr"){const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]],co=oo.ok?null:ST.pick[t.id+"co"],cw=rr.ok?null:ST.pick[t.id+"cr"];
+  if((!oo.ok&&co==null)||(!rr.ok&&cw==null)){$("#m-"+t.id).textContent="Choose your corrected answer first.";return;}
+  const bad=[];if(!oo.ok&&!t.out[co].ok)bad.push(t.out[co].fb||"That outcome does not match what you observed.");if(!rr.ok&&!t.why[cw].ok)bad.push(t.why[cw].fb||"That reason does not explain it.");
+  if(bad.length){$("#m-"+t.id).textContent="Not yet. "+bad.join(" ");return;}
+  ST.res[t.id]="sup";fresh=t.id;renderTasks();say("Corrected.");return;}
+ if(act==="check"){const vi=ST.vr[t.id]||0,key=t.id+":"+vi,p=ST.pick[key],w=ST.wr[key]||[];if(p==null||w.includes(p)){$("#m-"+t.id).textContent="Choose an answer first.";return;}
+  fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
+  if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
+  renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
+ if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
+  const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+  if(issues.length){ST.wr[t.id]=issues;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
+  renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
+ if(act==="up"||act==="down"){const o=ST.pick[t.id],p=+b.dataset.pos,q=act==="up"?p-1:p+1;[o[p],o[q]]=[o[q],o[p]];delete ST.wr[t.id];renderTasks();const nb=$(`#task-${t.id} button[data-act=${act}][data-pos="${q}"]`)||$(`#task-${t.id} button[data-pos="${q}"]`);if(nb)nb.focus();say(`Moved to position ${q+1}.`);return;}
+ if(act==="order"){const o=ST.pick[t.id],bad=o.map((v,i)=>v===i?-1:i).filter(i=>i>=0);fresh=t.id;if(bad.length){ST.wr[t.id]=bad;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}renderTasks();say(bad.length?"Not quite.":"Correct order.");return;}
+ if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
+ if(act==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,v=parseNum(ST.txt[t.id+":"+vi]),key=t.id+":"+vi;fresh=t.id;
+  if(isNaN(v)){ST.wr[key]="Type a number. Standard form such as 7.8 × 10^-3 or 7.8e-3 is fine.";renderTasks();return;}
+  const a=V.ans(r),tol=t.rel?Math.abs(a)*t.rel:t.tol;
+  if(a!=null&&Math.abs(v-a)<=tol+1e-12){const anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":"));resolveCheck(t,anyWrong||vi>0);}
+  else{const hit=(V.errs?V.errs(r):[]).find(([x])=>x!=null&&Math.abs(v-x)<=Math.max(tol,Math.abs(x)*.02)+1e-12);ST.wr[key]=hit?hit[1]:t.generic||"Check your working, one step at a time.";}
+  renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[key]);return;}
+ if(act==="write"){const txt=(ST.txt[t.id]||"").trim();if(txt.length<20){$("#m-"+t.id).textContent="Write a little more first: at least one full sentence.";return;}
+  ST.self[t.id]={ticks:(ST.self[t.id]&&ST.self[t.id].ticks)||[]};delete ST.res[t.id];renderTasks();return;}
+ if(act==="revise"){ST.self[t.id]={...(ST.self[t.id]||{}),rev:true};delete ST.res[t.id];renderTasks();return;}
+ if(act==="selfdone"){const n=(ST.self[t.id].ticks||[]).length;ST.res[t.id]=`self:${n}/${t.crit.length}`;fresh=t.id;renderTasks();return;}});
+function applyStart(s){cApply(s.start);}
+function onRun(m,r){for(const t of ALL()){if(t.type==="predict"&&t.m===m&&t.id in ST.lock&&!ST.seen[t.id]&&r.id>ST.lock[t.id]&&cmatch(r.s,t.need)&&(!t.filt||t.filt(r))){
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];ST.seen[t.id]=r;delete ST.lost[t.id];if(oo.ok&&rr.ok)ST.res[t.id]=ST.hint[t.id]?"sup":"ind";fresh=t.id;}}renderTasks();}
+
+
+/* ================= Task data (Challenge): illustrative, made up for the questions ================= */
+const DIAG={
+ bands:{t:"Measurements from electron micrographs",cap:"Widths in one sarcomere of a muscle fibre, relaxed and then contracted.",head:["","Relaxed","Contracted"],rows:[["Sarcomere length / µm","2.60","2.30"],["A-band / µm","1.60","?"],["H-zone / µm","0.60","?"]]}};
+function diagHTML(k){const d=DIAG[k];if(!d)return"";return`<div class="fig app"><h3 class="figh">${d.t}</h3><div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>${d.cap}</caption><thead><tr>${d.head.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${d.rows.map(r=>`<tr>${r.map((c,i)=>i?`<td class="n">${c}</td>`:`<th scope="row">${c}</th>`).join("")}</tr>`).join("")}</tbody></table></div><p class="spec">Illustrative data, made up for this question.</p></div>`;}
+
+/* ================= Content: Learn (five parts), Revise, Challenge ================= */
+const O=(t,fb)=>({t,ok:false,fb}),K=t=>({t,ok:true});
+const M="m";
+const EXAMW="Exam wording: AQA mark schemes have credited \"hydrolysis of ATP (on the myosin heads) causes the heads to bend\". It is accurate to say that the energy released by ATP hydrolysis is stored in the cocked head and used in the power stroke.";
+const SECTIONS=[
+/* ---------------- Learn 1: nerve impulse to Ca²⁺ (step by step) ---------------- */
+{id:"la",area:"learn",lvl:1,name:"From a nerve impulse to Ca²⁺ release",short:"Nerve to Ca²⁺",model:"step:A",start:{view:"A"},intro:"Follow one impulse, step by step, from the motor neurone to Ca²⁺ release inside the muscle fibre.",tasks:[
+ {id:"a1",type:"info",title:"The structures",html:'<p>Use <b>Next step</b> on the diagram, then continue to predict what happens.</p>'},
+ {id:"a2",type:"predict",m:M,need:{view:"A",ev:"A3"},title:"Predict: the impulse arrives",skill:"Explain how ACh release is triggered",go:"Press Next step until step 3.",
+  q:"An action potential arrives at the neurone terminal. Predict what happens first.",
+  out:[K("Ca²⁺ diffuses into the neurone terminal"),O("Ca²⁺ is released from the sarcoplasmic reticulum","That happens later, inside the muscle fibre, after the muscle membrane has depolarised."),O("ACh is released straight away, without Ca²⁺","Vesicles release ACh only after Ca²⁺ has entered the terminal.")],
+  why:[K("Depolarisation opens voltage-gated Ca²⁺ channels, so Ca²⁺ diffuses in from the tissue fluid"),O("The action potential carries Ca²⁺ along the axon","Ca²⁺ enters from the tissue fluid at the terminal."),O("Ca²⁺ is actively pumped into the terminal","It diffuses in through channels. Pumps remove it afterwards.")],
+  res:()=>"voltage-gated Ca²⁺ channels opened and Ca²⁺ diffused into the terminal. Then vesicles fused with the membrane and released ACh into the cleft.",
+  because:"Depolarisation opens voltage-gated Ca²⁺ channels; Ca²⁺ diffuses in and causes vesicles to fuse with the presynaptic membrane, releasing ACh."},
+ {id:"a3",type:"mcq",title:"Two Ca²⁺ events",skill:"Distinguish the two Ca²⁺ events",help:"Use Next to step to 6 and look at badge ②.",
+  v:[{q:"Which Ca²⁺ allows myosin heads to bind to actin?",opts:[K("Ca²⁺ released from the sarcoplasmic reticulum into the sarcoplasm"),O("Ca²⁺ that entered the neurone terminal","That Ca²⁺ triggers the release of ACh. It stays in the neurone."),O("Ca²⁺ that diffuses from the synaptic cleft into the muscle fibre","At the end plate it is Na⁺ that diffuses in.")],why:"① Ca²⁺ entering the neurone terminal triggers ACh release. ② Ca²⁺ released from the SR into the sarcoplasm allows cross-bridges to form."},
+   {q:"What depolarises the end plate of the muscle fibre?",opts:[K("ACh binds to receptors, opening channels so that Na⁺ diffuses in"),O("Ca²⁺ from the terminal diffuses across the cleft","The Ca²⁺ that entered the terminal stays there."),O("The action potential jumps across the cleft","An impulse cannot cross the cleft: ACh carries the signal across.")],why:"ACh diffuses across the cleft and binds to receptors on the end plate; their channels open and Na⁺ diffuses in."}]},
+ {id:"a4",type:"order",title:"Put it in order",skill:"Sequence excitation–contraction coupling",q:"Put these events in order, from first to last.",
+  items:["An action potential reaches the motor neurone terminal","Ca²⁺ diffuses into the terminal","Vesicles fuse with the membrane and release ACh","ACh binds to receptors on the end plate; Na⁺ diffuses in","An action potential travels along the sarcolemma","Ca²⁺ is released from the SR into the sarcoplasm"],
+  why:"Electrical (neurone) → chemical (ACh across the cleft) → electrical (sarcolemma) → Ca²⁺ released from the SR. When stimulation stops, acetylcholinesterase breaks down ACh and Ca²⁺ is pumped back into the SR using ATP."}]},
+/* ---------------- Learn 2: one myosin head (step by step) ---------------- */
+{id:"lb",area:"learn",lvl:2,name:"The cross-bridge cycle, one head at a time",short:"One head",model:"step:B",start:{scen:"single"},intro:"One actin filament and one myosin head. See each stage on its own before the cycle runs continuously.",tasks:[
+ {id:"b1",type:"info",title:"What you are looking at",html:'<ul><li><b>Actin</b> (teal), with white <b>binding sites</b> for myosin.</li><li><b>Tropomyosin</b> (orange) lies along the actin. When Ca²⁺ is low, it covers the binding sites.</li><li><b>Myosin</b> (dark purple): a thick filament with a <b>head</b> on a flexible neck. The head is <b>cocked</b>, carrying <b>ADP</b> and <b>Pᵢ</b>.</li></ul><p class="spec">The M-line is to the left. The Z-line, where this actin is fixed, is to the right.</p>'},
+ {id:"b2",type:"predict",m:M,need:{scen:"single",ev:"probe"},title:"Predict: low Ca²⁺",skill:"Explain the role of tropomyosin",go:"Press Play and watch the head.",
+  q:"Ca²⁺ is low. Predict whether the cocked head can form a cross-bridge.",
+  out:[K("No: it reaches the thin filament but cannot bind"),O("Yes: it binds and pulls the actin","Watch again: the head touched the thin filament and dropped back."),O("It does not move at all","The head moved towards the actin, but could not bind.")],
+  why:[K("Tropomyosin covers the myosin-binding sites on actin"),O("The head has no ATP bound to it","The cocked head carries ADP and Pᵢ and is ready to bind. Tropomyosin is in the way."),O("Ca²⁺ is needed to hydrolyse ATP","The head is already cocked. Ca²⁺ is needed so that tropomyosin moves.")],
+  res:()=>"the head rose to the thin filament, touched the tropomyosin covering the binding site, and dropped back.",
+  because:"While Ca²⁺ is low, tropomyosin covers the binding sites, so the cocked heads cannot form cross-bridges."},
+ {id:"b3",type:"run",m:M,need:{scen:"single",ev:"cycle1"},title:"One stage at a time",text:"Press <b>Next step</b> repeatedly. Each press plays one stage and pauses, so you can read the caption: Ca²⁺ arrives; a cross-bridge forms; the power stroke; ATP binds and the head detaches; ATP is hydrolysed and the head re-cocks. Back replays a stage.",go:"Press Next step, one stage at a time.",
+  res:()=>"the head went through one complete cycle and pulled the actin one step towards the M-line."},
+ {id:"b4",type:"mcq",title:"What ATP does",skill:"Explain the roles of ATP binding and hydrolysis",
+  v:[{q:"What causes the myosin head to detach from actin?",opts:[K("A new ATP molecule binding to the head"),O("Hydrolysis of ATP","Hydrolysis happens after detachment: it re-cocks the head."),O("Release of ADP","The head stays attached until ATP binds."),O("Ca²⁺ leaving the sarcoplasm","Low Ca²⁺ stops new cross-bridges forming; attached heads detach when ATP binds.")],why:"ATP binding to the head causes detachment. Without ATP, the head stays attached."},
+   {q:"What does the energy from hydrolysing ATP on the myosin head do?",opts:[K("Returns the head to its cocked position, ready to bind again"),O("Breaks the cross-bridge","ATP binding breaks the cross-bridge, before hydrolysis."),O("Moves tropomyosin","Ca²⁺ causes tropomyosin to move."),O("Moves the head along the actin to the next site","The head pivots; the actin moves.")],why:"Hydrolysis re-cocks the head; that stored energy is released in the next power stroke. "+EXAMW},
+   {q:"Which describes the power stroke?",opts:[K("Pᵢ is released and the attached head pivots, pulling actin towards the M-line"),O("ATP binds and the head pushes actin towards the Z-line","ATP binding causes detachment."),O("The head slides along the actin","The head stays attached to the same site and pivots.")],why:"With the cross-bridge formed, Pᵢ is released and the head pivots while attached, pulling the actin towards the M-line. ADP is released at the end of the stroke."}]},
+ {id:"b5",type:"order",title:"The cycle in order",skill:"Sequence the cross-bridge cycle",q:"Put the stages in order, starting when Ca²⁺ arrives.",
+  items:["Ca²⁺ causes tropomyosin to move, exposing binding sites","The cocked head (ADP + Pᵢ) binds to actin, forming a cross-bridge","Pᵢ is released: the power stroke pulls actin towards the M-line","ADP is released; the head stays attached","ATP binds to the head, which detaches from actin","ATP is hydrolysed and the head re-cocks"],
+  why:"The cycle repeats while Ca²⁺ stays high and ATP is available."}]},
+/* ---------------- Learn 3: live stimulation ---------------- */
+{id:"lc",area:"learn",lvl:3,name:"Live: stimulate the muscle fibre",short:"Stimulate",model:"live:BC",start:{scen:"live"},intro:"Now everything runs together. Stimulate the motor neurone and watch the same events in each view: A (nerve to Ca²⁺), B (close-up) and C (sarcomere).",tasks:[
+ {id:"c1",type:"info",title:"How to use the live model",html:'<ul><li><b>Press and hold to stimulate</b> fires impulses for as long as you hold. Let go to stop.</li><li>Choose a view: <b>A</b>, <b>B</b>, <b>C</b>, or <b>B + C</b> together. Switching view does not restart anything.</li><li>The numbered chain under the diagrams shows each link, from the motor neurone to the sarcomere.</li></ul>'},
+ {id:"c2",type:"run",m:M,need:{scen:"live",ev:"twitch"},title:"One impulse",text:"Press <b>One impulse</b>. Watch the chain, then view A, B and C.",go:"Press One impulse, then wait until everything is back at rest.",
+  res:r=>"one impulse released a little Ca²⁺ for a short time. A few cross-bridges formed, the sarcomere shortened slightly, and then everything returned to rest."},
+ {id:"c3",type:"predict",m:M,need:{scen:"live",ev:"short"},title:"Predict: hold to stimulate",skill:"Explain the changes in the sarcomere",go:"Choose B + C, then press and hold to stimulate.",
+  q:"You press and hold. Predict how the bands change as the sarcomere shortens.",
+  out:[K("The I-band and H-zone narrow; the A-band stays the same width"),O("All three bands narrow","The A-band is the length of the thick filaments, which do not shorten."),O("The A-band narrows; the H-zone stays the same","Look at view C: the A-band stays 1.56 µm.")],
+  why:[K("Thin filaments slide over the thick filaments; neither filament changes length"),O("The actin and myosin filaments shorten","Neither filament changes length: they slide."),O("The myosin heads shorten and pull the Z-lines together","The heads pivot while attached, pulling the actin, which is fixed to the Z-lines.")],
+  res:r=>`the sarcomere shortened from 2.50 µm to ${UM(1600-2*r.s.s)} µm. The I-band and H-zone narrowed; the A-band stayed 1.56 µm.`,
+  because:"Cross-bridges pull the thin filaments towards the M-line from both ends, so the Z-lines move closer. The I-band and H-zone narrow; the A-band is the length of the thick filaments, so it does not change."},
+ {id:"c4",type:"predict",m:M,need:{scen:"live",ev:"relaxed"},title:"Predict: let go",skill:"Explain relaxation",go:"Hold until the sarcomere has shortened, then let go and keep watching.",
+  q:"The muscle is contracting. Predict what happens when you let go.",
+  out:[K("Ca²⁺ falls, cross-bridges stop forming, and the sarcomere returns to its resting length over a few seconds"),O("Everything stops at once and the sarcomere jumps back to its resting length","Watch the chain: the steps happen in order, over a few seconds."),O("The sarcomere stays short","With no cross-bridges, nothing holds it short.")],
+  why:[K("Ca²⁺ is pumped back into the SR, tropomyosin covers the sites, and with no cross-bridges the filaments are pulled back"),O("Myosin heads push the actin back out","Myosin heads only pull towards the M-line. The return is due to a restoring force."),O("ATP runs out, so the heads let go","ATP is still available. It is Ca²⁺ that is removed.")],
+  res:()=>"impulses stopped, ACh was broken down and Ca²⁺ was pumped back into the SR. Tropomyosin covered the binding sites, cross-bridges stopped forming, and the sarcomere returned to 2.50 µm.",
+  because:"Relaxation is a sequence: no more ACh, Ca²⁺ pumped back into the SR (using ATP), tropomyosin covers the sites, attached heads detach as ATP binds, no new cross-bridges form. With no pulling force, the sarcomere is pulled back to its resting length: in the body, by forces such as the antagonistic muscle."},
+ {id:"c5",type:"run",m:M,need:{scen:"live",ev:"lowhigh"},title:"Low or high frequency?",text:"Set the frequency to <b>Low</b> and hold for about 8 seconds. Let go and wait for the sarcomere to relax, then set it to <b>High</b> and hold for about 8 seconds again. Compare the chart and the sarcomere.",go:"Hold for at least 7 seconds at Low, and again at High.",
+  res:r=>`at low frequency, Ca²⁺ rose and fell with each impulse and the sarcomere reached about ${UM(1600-2*r.s.sLow)} µm. At high frequency, Ca²⁺ stayed high and the sarcomere reached about ${UM(1600-2*r.s.sHigh)} µm.`},
+ {id:"c6",type:"mcq",title:"Why frequency matters",skill:"Explain how impulse frequency affects force",
+  v:[{q:"Why does a higher impulse frequency produce a stronger contraction?",opts:[K("Impulses arrive before the Ca²⁺ has been pumped back, so Ca²⁺ stays higher and more cross-bridges form"),O("Each impulse releases more ACh, which binds to actin","ACh acts at the end plate; it never reaches the myofibrils."),O("Higher frequency makes the myosin heads pivot further","Each head pivots the same way; more of them are attached."),O("Higher frequency produces more ATP","ATP supply does not set the force here; Ca²⁺ does.")],why:"Each impulse releases Ca²⁺ from the SR. If the next impulse arrives before the Ca²⁺ is pumped back, the responses add together (summation): Ca²⁺ stays high, more binding sites are exposed, more cross-bridges form, and the force is greater."}]},
+ {id:"c7",type:"mcq",title:"From sarcomere to muscle",skill:"Explain how sarcomere shortening shortens the whole muscle",
+  v:[{q:"Choose <b>D: Whole muscle</b> (or <b>C + D</b>) and hold to stimulate. Why does the whole muscle get shorter?",opts:[K("Each myofibril is made of many sarcomeres joined end to end, and every sarcomere shortens at the same time"),O("The actin and myosin filaments get shorter","Neither filament changes length; they slide past each other. Watch the A-band in D stay the same width."),O("The muscle fibres slide past each other","Shortening happens inside each fibre, in its sarcomeres."),O("The myosin heads push the Z-lines together","The heads pull the thin filaments towards the M-line; the Z-lines move closer as a result.")],why:"A myofibril is thousands of sarcomeres in series. When the thin filaments slide towards the M-line, each sarcomere shortens, so the myofibril, the fibre and the whole muscle shorten by the same fraction. The A-band stays the same width; the I-band and H-zone narrow."}]}]},
+/* ---------------- Learn 4: investigations ---------------- */
+{id:"ld",area:"learn",lvl:5,name:"Investigate: ATP, Ca²⁺ and phosphocreatine",short:"Investigate",model:"live:BC",start:{scen:"liveFire"},intro:"Change one thing at a time in the live model and see which links in the chain stop working.",tasks:[
+ {id:"d1",type:"info",title:"Extreme conditions",html:'<p>Removing all ATP is a thought experiment, used to show what ATP does. Muscles do not normally run out of ATP during exercise: fatigue has other causes. Something like it happens after death, in <b>rigor mortis</b>.</p><p class="spec">Hands-free firing is on, so the fibre keeps contracting while you change the conditions.</p>'},
+ {id:"d2",type:"predict",m:M,need:{scen:"liveFire",ev:"rigor"},title:"Predict: no ATP",skill:"Explain why ATP is needed for detachment",go:"Choose Remove ATP, then watch B + C. You can also untick Hands-free.",
+  q:"The fibre is contracting. Predict what happens if all ATP is removed.",
+  out:[K("The heads end up attached to actin and the sarcomere stays at its length, even when stimulation stops"),O("All the heads detach and the muscle relaxes","Detachment needs ATP to bind to the head."),O("Every head freezes exactly where it was","Heads already carrying ADP + Pᵢ still bind and complete their power stroke first.")],
+  why:[K("ATP must bind to a myosin head for it to detach, and Ca²⁺ cannot be pumped back without ATP"),O("Without ATP there is no energy to keep the heads attached","Attachment needs no ATP; detachment does."),O("Without ATP, Ca²⁺ falls and tropomyosin traps the heads","Ca²⁺ stays high: the pumps need ATP.")],
+  res:r=>`cocked heads still bound and completed their power strokes, then stayed attached: ${r.s.nA} heads were locked. Ca²⁺ stayed high, and the sarcomere could not return to its resting length.`,
+  because:"Each head continues until it needs ATP: heads with ADP + Pᵢ bind and pull, then cannot detach. The filaments are locked (rigor), and Ca²⁺ cannot be pumped back into the SR."},
+ {id:"d3",type:"run",m:M,need:{scen:"liveFire",ev:"resumed"},title:"Restore ATP",text:"Choose <b>Available</b> for ATP again.",go:"Choose ATP: Available.",
+  res:()=>"ATP bound to the locked heads, so they detached and either cycled again (while impulses continued) or let the fibre relax."},
+ {id:"d4",type:"predict",m:M,need:{scen:"noca",ev:"noca"},title:"Predict: no Ca²⁺ release",skill:"Explain why Ca²⁺ is needed for cross-bridges",go:"Press and hold to stimulate for a few seconds.",
+  q:"ATP is available and impulses arrive, but Ca²⁺ release from the SR is blocked. Predict what happens.",
+  out:[K("The sarcolemma depolarises, but no cross-bridges form and the sarcomere does not shorten"),O("Cross-bridges form, because ATP is available","ATP alone is not enough: the binding sites must be exposed."),O("Heads attach but cannot detach","They never attach.")],
+  why:[K("Tropomyosin still covers the binding sites on actin"),O("Without Ca²⁺, ATP cannot bind to myosin","The heads are already cocked with ADP + Pᵢ."),O("Ca²⁺ is needed to hydrolyse ATP","The heads are cocked; Ca²⁺ is needed so that tropomyosin moves.")],
+  res:()=>"impulses arrived and the sarcolemma depolarised, but the SR released no Ca²⁺. Tropomyosin stayed over the binding sites and no cross-bridges formed.",
+  because:"Ca²⁺ is needed so that tropomyosin moves off the binding sites. With ATP but no Ca²⁺, the heads are ready but cannot bind."},
+ {id:"d5",type:"predict",m:M,need:{scen:"pcr",ev:"pcrlow"},title:"Predict: repeated contractions",skill:"Explain the role of phosphocreatine",go:"Press and hold (or tick Hands-free) and watch the ATP supply panel. Fast speed helps.",
+  q:"The fibre keeps contracting. Predict what happens to ATP and phosphocreatine.",
+  out:[K("Phosphocreatine falls while ATP stays nearly constant"),O("ATP falls quickly while phosphocreatine stays the same","Phosphocreatine is used to regenerate ATP."),O("Both stay the same","Each cross-bridge cycle uses ATP.")],
+  why:[K("Phosphocreatine gives a phosphate group to ADP, regenerating ATP as it is used"),O("Phosphocreatine binds to myosin in place of ATP","It never binds to myosin."),O("Phosphocreatine is made from ATP during contraction","During contraction it is used up.")],
+  res:r=>`phosphocreatine fell below 10% while ATP stayed at about ${Math.round(r.s.atp*100)}%. After that, respiration still regenerates ATP, more slowly, so contraction continues but cycling slows.`,
+  because:"Phosphocreatine + ADP → creatine + ATP. It regenerates ATP quickly but the store is small; respiration also regenerates ATP, more slowly. Phosphocreatine is rebuilt during rest."},
+ {id:"d6",type:"mcq",title:"Compare",skill:"Distinguish the roles of Ca²⁺ and ATP",
+  v:[{q:"Which statement is correct?",opts:[K("Without Ca²⁺, heads cannot attach; without ATP, attached heads cannot detach"),O("Without Ca²⁺, heads cannot detach; without ATP, heads cannot attach","It is the other way round."),O("Phosphocreatine provides the energy for the power stroke directly","Phosphocreatine regenerates ATP; it does not act on myosin.")],why:"Ca²⁺ controls whether heads can attach (tropomyosin). ATP detaches and re-cocks heads, and powers the Ca²⁺ pumps. Phosphocreatine only regenerates ATP."}]}]},
+/* ---------------- Revise ---------------- */
+{id:"rv",area:"revise",lvl:9,name:"Revise: muscle contraction",model:"live:BC",intro:"Retrieval practice: answer from memory first, then check in the model if you need to.",tasks:[
+ {id:"r1",type:"mcq",title:"Bands",skill:"Recall what each band contains",
+  v:[{q:"Which part of a sarcomere contains thin filaments only?",opts:[K("The I-band"),O("The H-zone","The H-zone has thick filaments only."),O("The A-band","The A-band is the length of the thick filaments.")],why:"I-band: thin only. H-zone: thick only. A-band: the length of the thick filaments, overlapping thin filaments at each end."},
+   {q:"Which part of a sarcomere contains thick filaments only?",opts:[K("The H-zone"),O("The I-band","The I-band has thin filaments only."),O("The Z-line","Thin filaments are fixed at the Z-line.")],why:"The H-zone is the middle of the A-band, where thin filaments do not reach."}]},
+ {id:"r2",type:"mcq",title:"During contraction",skill:"Describe the changes in a sarcomere",
+  v:[{q:"Which change happens when a sarcomere contracts?",opts:[K("The H-zone narrows"),O("The A-band narrows","The thick filaments do not shorten."),O("The thin filaments shorten","Filaments slide; they do not shorten."),O("The Z-lines move further apart","They move closer together.")],why:"Thin filaments slide towards the M-line: Z-lines closer, I-band and H-zone narrower, A-band unchanged."}]},
+ {id:"r3",type:"multi",title:"The roles of ATP",skill:"Recall the roles of ATP",q:"Select every role of ATP in muscle contraction.",
+  opts:[{t:"ATP binding to a myosin head causes it to detach from actin",ok:true,fb:"Without ATP, heads stay attached."},{t:"ATP hydrolysis re-cocks the myosin head",ok:true,fb:"The energy is stored in the cocked head."},{t:"ATP is used to pump Ca²⁺ back into the sarcoplasmic reticulum",ok:true,fb:"Active transport needs ATP."},{t:"ATP causes tropomyosin to move",ok:false,fb:"Ca²⁺ causes tropomyosin to move."},{t:"ATP binds to the binding sites on actin",ok:false,fb:"Myosin heads bind there."}],
+  why:"ATP binding detaches the head; hydrolysis re-cocks it; ATP powers the pumps that return Ca²⁺ to the SR."},
+ {id:"r4",type:"mcq",title:"Tropomyosin",skill:"Explain the role of tropomyosin",
+  v:[{q:"What is the role of tropomyosin in a resting muscle?",opts:[K("It covers the myosin-binding sites on actin, preventing cross-bridges"),O("It stores Ca²⁺","The SR stores Ca²⁺."),O("It hydrolyses ATP","Myosin heads hydrolyse ATP.")],why:"At rest tropomyosin blocks the binding sites; Ca²⁺ causes it to move."}]},
+ {id:"r5",type:"mcq",title:"At the junction",skill:"Recall the role of acetylcholinesterase",
+  v:[{q:"Why is acetylcholinesterase needed at the neuromuscular junction?",opts:[K("It hydrolyses ACh so the end plate is not stimulated continuously"),O("It makes ACh for the next impulse","ACh is resynthesised in the neurone."),O("It pumps Ca²⁺ back into the SR","That needs ATP-driven pumps in the SR.")],why:"Breaking down ACh stops continuous stimulation, so the fibre can relax."}]},
+ {id:"r6",type:"num",title:"Bands from data",skill:"Calculate band widths",unit:"µm",tol:.006,
+  v:[{q:"A sarcomere is 2.20 µm long and the A-band is 1.56 µm. Assuming equal halves on either side, calculate the width of one complete I-band spanning a Z-line.",ans:()=>.64,errs:()=>[[.32,"The I-band spans the Z-line: sarcomere length − A-band gives the whole I-band."],[1.56,"Subtract the A-band from the sarcomere length."]],why:()=>"2.20 − 1.56 = 0.64 µm."}]},
+ {id:"r7",type:"mcq",title:"Phosphocreatine",skill:"Recall the role of phosphocreatine",
+  v:[{q:"What does phosphocreatine do in muscle?",opts:[K("Regenerates ATP by giving a phosphate group to ADP"),O("Binds to myosin heads to cause detachment","ATP does that."),O("Transports Ca²⁺ into the SR","ATP-driven pumps do that.")],why:"Phosphocreatine + ADP → creatine + ATP."}]},
+ {id:"r8",type:"write",title:"From memory",q:"Describe the roles of calcium ions and ATP in the contraction of a myofibril.",
+  crit:[{t:"Ca²⁺ is released from the SR (into the sarcoplasm)"},{t:"Ca²⁺ causes tropomyosin to move, exposing binding sites on actin"},{t:"Myosin heads bind, forming cross-bridges"},{t:"Heads pivot (power stroke), pulling actin; energy from ATP hydrolysis"},{t:"New ATP binding detaches the head"},{t:"Hydrolysis of ATP re-cocks the head so the cycle repeats"}],
+  model:"Calcium ions released from the sarcoplasmic reticulum cause tropomyosin to move, exposing the binding sites on actin. Myosin heads carrying ADP and Pᵢ bind, forming cross-bridges. Pᵢ is released and the heads pivot, pulling the actin towards the M-line, using energy from ATP hydrolysis. A new ATP binds to each head, causing it to detach. ATP hydrolysis re-cocks the head so it can bind again further along the actin."}]},
+/* ---------------- Challenge ---------------- */
+{id:"ch",area:"challenge",lvl:9,name:"Challenge: unfamiliar situations",model:"live:BC",intro:"AQA-style questions in contexts you may not have met. Use the model to test your reasoning where it helps.",tasks:[
+ {id:"h1",type:"mcq",title:"Rigor mortis",skill:"Apply the model to rigor mortis",
+  v:[{q:"After death, respiration stops and ATP is used up. Ca²⁺ leaks out of the SR. Hours later, muscles become stiff. Which explanation is best?",opts:[K("Ca²⁺ exposes binding sites so heads attach, but without ATP they cannot detach, so the filaments are locked"),O("Without ATP, all the heads detach, so the muscles stiffen","Detached heads would let the filaments slide freely."),O("Without ATP, tropomyosin locks the filaments","Ca²⁺ is high, so tropomyosin has moved; the heads lock on.")],why:"Ca²⁺ cannot be pumped back without ATP; heads bind; without ATP they cannot detach: rigor."}]},
+ {id:"h2",type:"mcq",title:"An enzyme inhibitor",skill:"Predict the effect of a drug at a neuromuscular junction",
+  v:[{q:"Some insecticides inhibit acetylcholinesterase. Suggest the effect on an insect's muscles.",opts:[K("ACh stays in the cleft and keeps stimulating the end plate, so the muscles keep contracting"),O("No ACh is released, so the muscles cannot contract","The inhibitor acts on the enzyme, not on release."),O("Ca²⁺ cannot be pumped back into the SR","The pumps are not affected.")],why:"ACh is not broken down, so the end plate stays depolarised, Ca²⁺ keeps being released, and the muscle cannot relax."}]},
+ {id:"h3",type:"mcq",title:"A receptor blocker",skill:"Predict the effect of a drug at a neuromuscular junction",
+  v:[{q:"A drug binds to the ACh receptors on the end plate without opening them. Suggest the effect.",opts:[K("The end plate is not depolarised, so no Ca²⁺ is released from the SR and the muscle does not contract"),O("The muscle contracts more strongly","Blocking receptors prevents depolarisation."),O("Cross-bridges form but cannot detach","No Ca²⁺ is released, so they never form.")],why:"No ACh binding → no Na⁺ entry → no action potential in the sarcolemma → no Ca²⁺ release: paralysis."}]},
+ {id:"h4",type:"mcq",title:"Reduced Ca²⁺ release",skill:"Apply the model to an unfamiliar drug",
+  v:[{q:"A drug reduces Ca²⁺ release from the SR, but action potentials still spread along the sarcolemma. Explain the effect.",opts:[K("Fewer binding sites are exposed, so fewer cross-bridges form and the force is lower"),O("No effect, because the sarcolemma still depolarises","Depolarisation works through Ca²⁺ release."),O("Heads cannot detach","Detachment depends on ATP.")],why:"Less Ca²⁺ means tropomyosin is moved off fewer binding sites, so fewer cross-bridges form. Try Ca²⁺ release: Blocked in the live model."}]},
+ {id:"h5",type:"num",panel:{diag:"bands"},title:"Micrograph data",skill:"Use band changes to calculate a width",unit:"µm",tol:.006,
+  v:[{q:"Use the table. Calculate the width of the H-zone in the contracted sarcomere.",ans:()=>.3,errs:()=>[[.6,"The H-zone narrows as the sarcomere shortens."],[.45,"The H-zone narrows by the full 0.30 µm (0.15 µm from each side)."]],why:()=>"The sarcomere shortened by 2.60 − 2.30 = 0.30 µm; each thin filament slid 0.15 µm, so the H-zone narrowed by 0.30 µm: 0.60 − 0.30 = 0.30 µm. The A-band stays 1.60 µm."}],help:"Each half of the sarcomere shortens by the same amount, and so does each side of the H-zone."},
+ {id:"h6",type:"write",title:"An extended answer",q:"Explain how an action potential arriving at a neuromuscular junction leads to the shortening of a sarcomere, and what happens when the impulses stop.",
+  crit:[{t:"Ca²⁺ enters the terminal; vesicles release ACh"},{t:"ACh binds to receptors; Na⁺ enters; the sarcolemma depolarises"},{t:"Ca²⁺ is released from the SR and causes tropomyosin to move, exposing binding sites"},{t:"Myosin heads bind, pivot and pull actin towards the M-line; ATP detaches and re-cocks them"},{t:"Thin filaments slide over thick filaments: Z-lines closer, I-band and H-zone narrower"},{t:"When impulses stop: ACh hydrolysed, Ca²⁺ pumped back into the SR using ATP, no new cross-bridges"}],
+  model:"Ca²⁺ diffuses into the terminal and vesicles release ACh, which binds to receptors on the end plate; Na⁺ enters and the sarcolemma depolarises. Ca²⁺ is released from the SR and causes tropomyosin to move, exposing binding sites. Myosin heads bind and pivot, pulling actin towards the M-line; ATP binding detaches them and hydrolysis re-cocks them. Repeated cycles slide the thin filaments over the thick filaments, so the Z-lines move closer and the I-band and H-zone narrow. When impulses stop, acetylcholinesterase hydrolyses ACh, Ca²⁺ is pumped back into the SR using ATP, tropomyosin covers the sites and no new cross-bridges form."}]}];
+window.__mc={A,UI,DT,renderTasks,drawAll,setView,st:()=>ST,at:()=>activeTask(),run:t=>taskRun(t),SECTIONS,PB:()=>PB,stageOf:()=>stageOf(),cApply,stepB,HL:()=>HL(),runs:()=>cRuns,aStepTo,BL:()=>BL,BS:()=>BS,setB:m=>{B=m==="live"?BL:BS;},impulse:()=>{B=BL;impulse();}};
+/* ================= Animation loop and start-up ================= */
+let lastT=performance.now();
+function frame(now){const dt=Math.min(.1,(now-lastT)/1000);lastT=now;tick(dt);requestAnimationFrame(frame);}
+if(RM.matches){UI.speed="slow";$$("input[name=spd]").forEach(i=>i.checked=i.value==="slow");}
+validateEvidence();
+BS=newB("single");BS.scen="single";BL=newB("sarc");BL.scen="live";B=BS;PB={play:false,stop:false,acc:0,SN:[],cur:stageOf(),shownStage:null};snapB();
+{const s=SECTIONS[ST.sec]||SECTIONS[0];setView(s.model);}
+renderTasks();requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>
