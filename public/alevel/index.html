@@ -2193,7 +2193,7 @@ DATA.a5={
    {"t":"cloze","tier":"F","q":"Complete the sentences about chemiosmosis.","text":"Energy from electrons is used to pump {protons} across a membrane. This creates a/an {gradient}. Protons diffuse back through {ATP synthase}, which joins ADP and {Pi} to make ATP.","extra":["ATP hydrolase","glucose"],"why":"Protons, gradient, ATP synthase, Pi."},
    {"t":"pick","err":true,"tier":"F","q":"A student wrote this about chemiosmosis.","text":"Protons are actively pumped back through ATP synthase, which uses the energy to make ATP.","asks":[["Tap the word that is wrong.","pumped"]],"why":"Protons diffuse back through ATP synthase, down their gradient."},
    {"t":"two","tier":"F","q":"Which is the odd one out, based on its role in making ATP?","opts":["ATP hydrolase","Proton pump","ATP synthase","Electron transfer chain"],"a":0,"q2":"Why is it the odd one out?","opts2":["It is the only one that hydrolyses ATP","It is the only protein","It is the only one found in a membrane of the cell","It is the only one that needs energy to work, rather than releasing it"],"a2":0,"why":"Proton pumps, ATP synthase and the electron transfer chain all take part in making ATP by chemiosmosis."},
-   {"t":"two","tier":"H","q":"A chemical makes membranes leaky to protons. What happens to the rate of ATP production?","opts":["It increases","It decreases","It stays the same"],"a":1,"q2":"Which is the best reason?","opts2":["Protons leak across without passing through ATP synthase, so the gradient is lost","More electrons enter the electron transfer chain","ATP synthase works faster, because more protons can now reach it from every side of the membrane","The proton pumps stop needing energy"],"a2":0,"why":"No proton gradient → no flow through ATP synthase → less ATP.","fixed":true},
+   {"t":"two","tier":"H","task":"proton-leak","taskLabel":"Predict how a proton leak affects ATP production","q":"A chemical makes the inner mitochondrial membrane leaky to protons. What happens to the rate of ATP production by oxidative phosphorylation?","opts":["It increases","It decreases","It stays the same"],"a":1,"q2":"Which is the best reason?","opts2":["Some protons return to the matrix without passing through ATP synthase. The smaller proton gradient slows ATP production by oxidative phosphorylation.","More electrons enter the electron transfer chain","ATP synthase works faster, because more protons can now reach it from every side of the membrane","The proton pumps stop needing energy"],"a2":0,"why":"Some protons leak from the intermembrane space back into the matrix without passing through ATP synthase. This reduces the proton gradient, so fewer protons flow through ATP synthase each second and less ATP is made by oxidative phosphorylation.","fixed":true},
    {"t":"two","tier":"H","q":"A question asks: “Explain how electron transfer leads to the production of ATP.” (3 marks) Which answer would score more marks?","cards":["Electrons lose energy along the electron transfer chain. This energy pumps protons across the membrane, forming a gradient. Protons diffuse back through ATP synthase, making ATP.","Electrons lose energy as they pass along the chain, and this energy is used to pump protons across the membrane. ATP synthase then pumps the protons back across, making ATP."],"opts":["Answer A","Answer B","They would score the same"],"fixed":true,"a":0,"q2":"What is the best reason?","opts2":["In B, protons are pumped back; they diffuse back","B does not mention the electron transfer chain","A mentions a gradient, which is the only extra mark","A is longer, so it scores more"],"a2":0,"why":"Protons diffuse back through ATP synthase down their gradient; this provides the energy to make ATP.","hint":"Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."},
    {"t":"pick","err":true,"tier":"H","q":"A student wrote this about mitochondria. Tap the word that is wrong.","text":"Oxidative phosphorylation is the pumping of protons across the inner mitochondrial membrane.","asks":[["Tap the word that is wrong.","pumping"]],"why":"Oxidative phosphorylation is the synthesis of ATP, using energy from the electron transfer chain. Pumping protons sets up the gradient that drives ATP synthesis."},
    {"t":"sort","tier":"F","q":"Tap where each feature goes: chloroplast only, both, or mitochondrion only.","venn":["Chloroplast","Mitochondrion"],"cats":["Chloroplast only","Both","Mitochondrion only"],"items":[["Thylakoids",0],["Stroma",0],["ATP synthase",1],["Electron transfer chain",1],["Double membrane",1],["Cristae",2],["Matrix",2]],"why":"Both make ATP by chemiosmosis, using an electron transfer chain and ATP synthase, and both have a double membrane. Thylakoids and stroma are in chloroplasts; cristae and the matrix are in mitochondria.","alt":"a5-chemios-4"}
@@ -6844,6 +6844,9 @@ function showCatchup(t,c,step,focus,returnRoute){
  var h=mapped?'<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code)+': '+esc(DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1><p class="spec">A-level Biology · '+esc(DATA[t].code)+' · Learn</p>'+topicRouteNav(t,c,'learn'):'<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code+': '+DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1>';
  if(mapped){
   ready=true;
+  if(!suspendedA1Lesson)c.qs.forEach(function(q){
+   if(q.taskLabel)h+='<p><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'?task='+encodeURIComponent(q.task)+'">'+esc(q.taskLabel)+'</a></p>';
+  });
   if(suspendedA1Lesson&&(suspendedA1Lesson.teaching==="catchup-"+t+"-"+c.id||suspendedA1Lesson.lesson==="lesson-"+t+"-"+c.id))h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
  }
  if(!mapped&&!returnRoute&&suspendedA1Lesson&&suspendedA1Lesson.teaching==='catchup-'+t+'-'+c.id&&!(t==='a2'&&c.id==='osmosis')&&!isPlantConcept(t,c))h+='<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>';
@@ -6928,12 +6931,14 @@ function orderLesson(qs){
  var qq=items.map(function(it){return it.q;});
  if(!qq.slice(0,/^Now in exam wording/.test((qq[1]||{}).q||"")?3:2).some(function(x){return x.fig;})){var fi=-1;qq.forEach(function(x,i){if(fi<0&&i>1&&x.fig&&!x.seq&&qRank(x)<2.5&&!/^Now in exam wording/.test(x.q||""))fi=i;});if(fi>1){var at=/^Now in exam wording/.test(qq[1].q||"")?2:1;if(fi>at)qq.splice(at,0,qq.splice(fi,1)[0]);}}
  return qq;}
-function startLesson(t,c){
+function startLesson(t,c,firstQuestion){
  if(L&&!L.slop)releaseNestedPractice(L);
  var qs=qsFor(c);var before={};
  DATA[t].concepts.forEach(function(x){if(isUnlocked(t,x))before[x.id]=1;});
  var qq=orderLesson(qs);
- L={fromRP12:t==="a7"&&c.id==="fieldwork"&&/^practical-12(?:\?|$)/.test(practicalReturn),t:t,c:c,queue:qq,total:qs.length,i:0,first:new Map(),retried:new Set(),phase:"intro",before:before,tier:S.tier};
+ // An explicit task link starts here, then continues with the rest of the learner's set.
+ if(firstQuestion)qq=[firstQuestion].concat(qq.filter(function(q){return q!==firstQuestion;}));
+ L={fromRP12:t==="a7"&&c.id==="fieldwork"&&/^practical-12(?:\?|$)/.test(practicalReturn),t:t,c:c,queue:qq,total:qq.length,i:0,first:new Map(),retried:new Set(),phase:"intro",before:before,tier:S.tier};
  if(!L.fromRP12&&(t.charAt(0)==="p"||/\(RP\d/.test(c.title)||c.passage))showIntro();else{L.phase="q";showQ();}
 }
 
@@ -7850,7 +7855,12 @@ function suspendedPracticalMatches(saved,hash){
  return !!practical&&new RegExp("^practical-"+practical[0]+"(?:$|[?-])").test(hash);
 }
 function route(focus){
- var nextHash=location.hash.slice(1),pilotRoute=osmosisPilotRoute(nextHash),previousPilot=osmosisPilotRoute(viewedRoute);
+ var nextHash=location.hash.slice(1);
+ var taskRoute=/^(lesson-([a-z0-9]+)-([a-z0-9]+))\?task=([a-z0-9-]+)$/.exec(nextHash);
+ var firstQuestion=taskRoute&&DATA[taskRoute[2]]?.byId[taskRoute[3]]?.qs?.find(function(q){return q.task===taskRoute[4];});
+ // Use the lesson's route for teaching detours and keep the shareable task URL in the address bar.
+ if(firstQuestion)nextHash=taskRoute[1];
+ var pilotRoute=osmosisPilotRoute(nextHash),previousPilot=osmosisPilotRoute(viewedRoute);
  var plantRoute=plantTransportRoute(nextHash),previousPlant=plantTransportRoute(viewedRoute),plantHost=$("#plant-transport-pilot");
  var activeSource=L&&!L.slop&&L.c&&viewedRoute==="lesson-"+L.t+"-"+L.c.id?L:null;
  // Keep the practice state as well when returning to the originating topic question.
@@ -7918,7 +7928,7 @@ function route(focus){
  if(leavePractical){leavePractical();leavePractical=null;}
  siteLeaveAllowed=false;
  stopTimer();cdStop();NAVG.on=false;var dl=$(".lvdlg");if(dl&&dl.parentNode)dl.parentNode.removeChild(dl);
- var h=location.hash.slice(1),m;
+ var h=nextHash,m;
  if(h!==viewedRoute){
   window.ALevelCourseNavigation.remember(h,viewedRoute);
   if(!(pilotRoute&&previousPilot&&pilotRoute.number===previousPilot.number))practicalReturn=viewedRoute;
@@ -7930,7 +7940,9 @@ function route(focus){
   if(nestedIndex!==-1){var nestedWork=heldNestedPractices.splice(nestedIndex,1)[0].work;resumeNestedPractice(nestedWork);return;}
  }
  if(suspendedA1Lesson&&h===suspendedA1Lesson.lesson){
-  var work=suspendedA1Lesson.work;suspendedA1Lesson=null;resumeTopicOneLesson(work);return;
+  var work=suspendedA1Lesson.work;suspendedA1Lesson=null;
+  if(!firstQuestion||work.lesson.queue[0]===firstQuestion){resumeTopicOneLesson(work);return;}
+  releaseNestedPractice(work.lesson);
  }
  if(h==="exam"||/^exam-[a-z0-9-]+$/.test(h)){
   L=null;
@@ -7955,7 +7967,7 @@ function route(focus){
  }
  if((m=/^lesson-([a-z0-9]+)-([a-z0-9]+)$/.exec(h))&&DATA[m[1]]){
   var c=DATA[m[1]].byId[m[2]];
-  if(c&&(m[1]==="a1"||topicLearnAvailable(m[1],c)||(subtopicHasRoutes(m[1],c)&&avail(c))||c.practiceLabel||(m[1]==="a6"&&["ctx6","traps6","pass6","pass6b"].includes(c.id))||isUnlocked(m[1],c)))return startLesson(m[1],c);
+  if(c&&(m[1]==="a1"||topicLearnAvailable(m[1],c)||(subtopicHasRoutes(m[1],c)&&avail(c))||c.practiceLabel||(m[1]==="a6"&&["ctx6","traps6","pass6","pass6b"].includes(c.id))||isUnlocked(m[1],c)))return startLesson(m[1],c,firstQuestion);
   return showTopic(m[1],focus);
  }
  if(h==="spaced"||/^spaced-(?:due|new|weak|reverse|resume)$/.test(h)){L=null;stopTimer();return KSReview.route(h);}

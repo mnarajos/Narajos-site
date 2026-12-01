@@ -58,6 +58,61 @@ try{
   await destination.close();
  }
 
+ // The Learn shortcut opens the existing two-part question before any explanatory feedback.
+ for(const [width,coreOnly] of [[1280,false],[375,true]]){
+  const student=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+  if(coreOnly)await student.addInitScript(()=>{
+   localStorage.setItem('keystone-aqa-alevel-biology-v1',JSON.stringify({tier:'F',tierSet:true}));
+  });
+  await student.goto(app+'#lesson-a5-chemios');
+  const prompt=student.locator('#qf legend');
+  const progress=student.getByRole('progressbar',{name:'Lesson progress'});
+  const warmup=await prompt.innerText();
+  assert.match(warmup,/which organelle carries out photosynthesis/i);
+  const fullSetSize=Number(await progress.getAttribute('aria-valuemax'));
+
+  await student.goto(app+'#topic-a5');
+  const card=student.locator('.concept').filter({has:student.locator('h3 a[href="#catchup-a5-chemios"]')});
+  await card.getByRole('link',{name:/^Learn/}).press('Enter');
+  const link=student.getByRole('link',{name:'Predict how a proton leak affects ATP production'});
+  assert.equal(await link.getAttribute('href'),'#lesson-a5-chemios?task=proton-leak');
+  await link.press('Enter');
+  const leakPrompt=prompt.filter({hasText:/inner mitochondrial membrane leaky to protons.*rate of ATP production by oxidative phosphorylation/i});
+  await leakPrompt.waitFor();
+  await student.reload();
+  await leakPrompt.waitFor();
+  assert.equal(await progress.getAttribute('aria-valuenow'),'0');
+  assert.equal(Number(await progress.getAttribute('aria-valuemax')),fullSetSize+(coreOnly?1:0));
+  const prediction=student.getByRole('radio',{name:/^It decreases/});
+  const reason=student.getByRole('radio',{name:/^Some protons return to the matrix without passing through ATP synthase.*smaller proton gradient slows ATP production by oxidative phosphorylation/i});
+  const feedback=student.locator('#fb');
+  assert(await reason.isHidden());
+  assert(await feedback.isHidden());
+  await prediction.press('Space');
+  await student.getByRole('button',{name:'Check',exact:true}).press('Enter');
+  await reason.waitFor();
+  assert(await feedback.isHidden());
+  await reason.press('Space');
+  await student.getByRole('button',{name:'Check',exact:true}).press('Enter');
+  await feedback.waitFor();
+  const result=await feedback.innerText();
+  assert.match(result,/correct/i);
+  assert.match(result,/some protons leak from the intermembrane space back into the matrix without passing through ATP synthase/i);
+  assert.match(result,/reduces the proton gradient.*fewer protons flow through ATP synthase.*less ATP is made by oxidative phosphorylation/i);
+
+  await student.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+  const returnLink=student.getByRole('link',{name:'Return to your question'});
+  await returnLink.waitFor();
+  if(coreOnly)await student.goBack();
+  else await returnLink.press('Enter');
+  await leakPrompt.waitFor();
+  assert(await prediction.isChecked() && await reason.isChecked());
+  assert.equal(await feedback.innerText(),result);
+  await student.getByRole('button',{name:'Continue',exact:true}).press('Enter');
+  await prompt.filter({hasText:warmup}).waitFor();
+  assert.equal(await progress.getAttribute('aria-valuenow'),'1','only the prediction has been completed');
+  await student.close();
+ }
  for(const viewport of [{width:1280,height:900},{width:375,height:812}]){
   const p=await browser.newPage({viewport,reducedMotion:'reduce'});
   await p.goto(app+'#topic-a5');
@@ -211,5 +266,5 @@ try{
   }
   await p.close();
  }
- console.log(`Checked ${ids.length} Topic 5 mappings and desktop/mobile learning and RP7 journeys.`);
+ console.log(`Checked ${ids.length} Topic 5 mappings, the chemiosmosis prediction shortcut and desktop/mobile learning and RP7 journeys.`);
 }finally{await browser.close();server.close();}
