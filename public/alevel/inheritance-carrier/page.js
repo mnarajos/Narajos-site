@@ -27,7 +27,8 @@ if (Object.hasOwn(learnOrigins, origin)) {
  link.textContent = '← Return to ' + learnOrigins[origin] + ' Learn';
  link.addEventListener('click', event => {
   const hasWork = Object.values(data.tasks).some(task => Object.values(task.values || {}).some(value => String(value).trim()));
-  if (!storageOK && hasWork && !window.confirm('Device storage is unavailable. Your practice work will be lost if you leave. Leave practice?')) event.preventDefault();
+  if (!storageOK && hasWork && !window.confirm('Device storage is unavailable. Your practice work will be lost if you leave. Leave practice?')) { event.preventDefault(); return; }
+  try { if (window.opener && !window.opener.closed && window.opener.location.origin === location.origin && window.opener.location.hash === '#catchup-a7-' + origin) { event.preventDefault(); window.opener.focus(); window.close(); } } catch (_) {}
  });
  container.append(link);
  container.hidden = false;

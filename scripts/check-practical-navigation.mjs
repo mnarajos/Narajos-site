@@ -49,13 +49,27 @@ try {
         await routes.getByRole('link',{name:/^Challenge/}).press('Enter');
         await page.getByRole('heading',{name:'Site in development'}).waitFor();
         await page.getByRole('link',{name:'Open Revise',exact:true}).press('Enter');
-        await page.waitForURL(`**/#practical-${number}?route=revise`);
-        const questions=page.getByRole('link',{name:'Open questions',exact:true});
-        await questions.waitFor();
-        assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Revise');
-        assert.match(await questions.getAttribute('href'),/^#lesson-a[1-8]-/);
-        await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
-        await page.waitForURL(`**/#practical-${number}`);
+        if (number===12) {
+          const checkFieldwork = async () => {
+            await page.waitForURL('**/#lesson-a7-fieldwork');
+            assert.match(await page.locator('#qf legend').first().innerText(),/which piece of equipment is used to sample plants in a field/i);
+            assert.equal(await page.locator('a.exit').getAttribute('href'),'#practical-12');
+            await page.locator('a.exit').press('Enter');
+            await page.locator('#site-leave-confirm').press('Enter');
+            await page.waitForURL('**/#practical-12');
+          };
+          await checkFieldwork();
+          await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Revise',exact:true}).press('Enter');
+          await checkFieldwork();
+        } else {
+          await page.waitForURL(`**/#practical-${number}?route=revise`);
+          const questions=page.getByRole('link',{name:'Open questions',exact:true});
+          await questions.waitFor();
+          assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Revise');
+          assert.match(await questions.getAttribute('href'),/^#lesson-a[1-8]-/);
+          await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+          await page.waitForURL(`**/#practical-${number}`);
+        }
       }
       await page.getByRole('link',{name:/^Independent Practice:/}).waitFor();
       await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
