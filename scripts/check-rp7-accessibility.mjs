@@ -25,7 +25,7 @@ try {
   await page.locator('[data-act="adv"]').focus();
   await page.keyboard.press("Enter");
   assert.equal(await page.evaluate(() => document.activeElement.id), "tasks");
-  await page.locator('input[name="cspeed"][value="fast"]').check({ force: true });
+  await page.locator('input[name="cspeed"][value="fast"]').locator("..").click();
   await page.locator("#csvg + .diagram-zoom").focus();
   await page.keyboard.press("Enter");
   assert(await page.locator("#zoom-dialog").evaluate(el => el.open));

@@ -8,7 +8,7 @@ The links below open the new routes on Narajos once the change is deployed. In a
 | --- | --- |
 | [RP1 · Enzyme activity](https://narajos.com/alevel/#practical-1) | Read the first visible cross in a simulated trypsin–casein sequence, calculate reciprocal time, and decide when to equilibrate and mix the reagents. Existing amylase questions and enzyme simulations remain available. |
 | [RP2 · Root-tip squashes](https://narajos.com/alevel/#practical-2) | Follow a slide preparation diagram, identify a cell from its chromosome arrangement and count a second onion field using a boundary and uncertainty rule. |
-| [RP3 · Water potential](https://narajos.com/alevel/#practical-3) | Follow the sucrose dilution series and potato weighing setup, compute percentage mass change and interpret the zero-change concentration. |
+| [RP3 · Water potential](https://narajos.com/alevel/#practical-3) | Explore the water potential simulation and its Core, Investigate further and Apply questions; use the existing practical to follow the dilution series, calculate percentage mass change and interpret the zero-change concentration. |
 | [RP4 · Membrane permeability](https://narajos.com/alevel/#practical-4) | Trace beetroot pigment from the vacuole to a reading, then judge how rinsing and controlling volume affect the temperature comparison. |
 | [RP5 · Dissection](https://narajos.com/alevel/#practical-5) | Identify features in a photographed lamb left ventricle, use the thick muscle wall to reason about function and continue into Biological Drawing. |
 | [RP6 · Antimicrobials](https://narajos.com/alevel/#practical-6) | Compare discs on an authentic photograph, read total inhibition-zone diameter using a scaled schematic, and evaluate what a larger zone can establish. |
@@ -27,6 +27,7 @@ The links below open the new routes on Narajos once the change is deployed. In a
 - [RP7 chromatogram, reuse licence, modifications, AQA and SAPS references](../required-practicals-chromatography.md)
 - [RP8 and RP9 scientific sources and model assumptions](../required-practicals-mechanisms.md)
 - [RP10 and RP12 model assumptions and sources](../required-practicals-simulations.md)
+- [RP3 water potential simulation and model assumptions](../required-practicals-water-potential.md)
 - [RP1, RP3, RP4 and RP11 apparatus and assay references](../required-practicals-methods.md)
 - [RP11 glucose simulation, assumptions and assessment evidence](../required-practicals-glucose.md)
 
