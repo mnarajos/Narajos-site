@@ -52,6 +52,27 @@ try {
  assert((await page.evaluate(()=>window.__mc.BL().aps.length))>firstCount);
  await page.locator('#lone').click();
  await page.waitForFunction(()=>window.__mc.BL().aps.length>0,null,{timeout:5000});
+ assert.match(await page.locator('#chart').getAttribute('aria-label'),/Attached cross-bridges/);
+ assert.match(await page.locator('.chartfig').innerText(),/Attached cross-bridges/);
+ assert.doesNotMatch(await page.locator('.chartfig').innerText(),/attached \(force\)/i);
+ assert.match(await page.locator('.chartfig').innerText(),/count does not show force or cycling/);
+ // Keep firing, remove ATP and wait for the existing heads to settle into rigor.
+ await page.locator('#vlive [data-v="BC"]').click();
+ await page.locator('input[name="fmode"][value="high"]').locator('..').click();
+ await page.locator('#lfree').check();
+ await page.waitForFunction(()=>window.__mc.BL().nA>0,null,{timeout:30000});
+ await page.locator('input[name="atp"][value="off"]').locator('..').click();
+ await page.waitForFunction(()=>{const s=window.__mc.BL();return s.locked&&s.nA>0&&s.nS===0&&s.ev.rigor;},null,{timeout:30000});
+ assert.match(await page.locator('#chain').innerText(),/locked heads cannot detach without ATP/);
+ assert.match(await page.locator('#lmsg').innerText(),/new cycles need ATP/);
+ const rigor=await page.evaluate(()=>({attached:window.__mc.BL().nA,length:window.__mc.BL().s}));
+ await page.waitForTimeout(800);
+ const held=await page.evaluate(()=>({attached:window.__mc.BL().nA,length:window.__mc.BL().s,strokes:window.__mc.BL().nS}));
+ assert.equal(held.attached,rigor.attached); assert.equal(held.length,rigor.length); assert.equal(held.strokes,0);
+ await page.locator('#lfree').uncheck();
+ await page.locator('input[name="atp"][value="on"]').locator('..').click();
+ await page.waitForFunction(()=>!window.__mc.BL().locked,null,{timeout:15000});
+ await page.locator('#vlive [data-v="A"]').click();
  await page.locator('#lplay').click();
  assert.match(await page.locator('#lplay').innerText(),/Play/);
  await page.setViewportSize({width:320,height:800});

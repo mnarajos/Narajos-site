@@ -412,8 +412,8 @@ body.pres .chain{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}body.p
       <div id="chainbox" hidden>
         <p class="lmsg" id="lmsg" aria-live="polite"></p>
         <ol class="chain" id="chain"></ol>
-        <div class="fig app chartfig"><svg id="chart" viewBox="0 0 420 96" role="img" aria-label="Chart of the last 12 seconds: impulses, Ca²⁺ concentration and the number of attached cross-bridges."></svg>
-          <ul class="key"><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-ca" d="M1 7 H21"/></svg>Ca²⁺ in the sarcoplasm</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-xb" d="M1 7 H21"/></svg>Cross-bridges attached (force)</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-sh" d="M1 7 H21"/></svg>Shortening</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-ap" d="M11 2 V12"/></svg>Impulse</li></ul></div>
+        <div class="fig app chartfig"><svg id="chart" viewBox="0 0 420 96" role="img" aria-label="Chart of the last 12 seconds: impulses, Ca²⁺ concentration, Attached cross-bridges and shortening."></svg>
+          <ul class="key"><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-ca" d="M1 7 H21"/></svg>Ca²⁺ in the sarcoplasm</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-xb" d="M1 7 H21"/></svg>Attached cross-bridges</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-sh" d="M1 7 H21"/></svg>Shortening</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="ch-ap" d="M11 2 V12"/></svg>Impulse</li></ul><p class="spec">Attached cross-bridges include locked heads; the count does not show force or cycling.</p></div>
         <div class="fig app" id="bsup" hidden></div>
       </div>
       <div class="fig" id="lcond" hidden>
@@ -878,7 +878,7 @@ function chainHTML(){const S=BL,fr=(()=>{const b=B;B=BL;const v=freq();B=b;retur
   ["Sarcolemma",S.depol>.3?"depolarised":"at rest",S.depol>.3],
   ["Ca²⁺ in the sarcoplasm",`<b class="bar"><i class="ca" style="width:${(S.ca*100).toFixed(0)}%"></i></b>`+(S.caBlock?" release blocked":!S.atpOn&&S.ca>.03?" cannot be pumped back (no ATP)":""),S.ca>.05],
   ["Tropomyosin",S.tm>.6?"moved: binding sites exposed":S.tm>.05?"moving":"covering the binding sites",S.tm>.05],
-  ["Cross-bridges",S.locked?`${S.nA} attached and locked: no ATP to detach them`:S.nA?`${S.nA} attached and cycling`:"none attached",S.nA>0],
+  ["Cross-bridges",!S.atpOn?(S.locked?`${S.nA} attached; locked heads cannot detach without ATP`:S.nA?`${S.nA} attached; heads may finish their current stroke before locking`:"none attached; new cycles need ATP"):(S.nA?`${S.nA} attached; cycles can continue while ATP is available`:"none attached"),S.nA>0],
   ["Sarcomere",`${UM(1600-2*S.s)} µm, `+(S.locked?"fixed (rigor)":S.v>1?"shortening":S.v<-1?"lengthening back towards rest":S.s>3?"held shorter":"at resting length"),S.s>3]];
  return rows.map(([a,b,on],i)=>`<li class="${on?"on":""}"><span class="ci">${i+1}</span><span class="cn">${a}</span><span class="cv">${b}</span></li>`).join("");}
 function chartSVG(){const H=BL.hist,W=420,Hh=96,x0=34,x1=W-6,y0=10,y1=Hh-16,tEnd=BL.t,tSt=tEnd-12,X=t=>x0+(t-tSt)/12*(x1-x0);let g=`<rect class="sarcop" x="0" y="0" width="${W}" height="${Hh}"/>`;
@@ -913,7 +913,8 @@ function drawAll(force){const live=UI.mode==="live",v=live?UI.vLive:UI.vStep;
  if(live){liveText(force);}else if(v==="A")aCaption();else stepCaption();}
 let lastLive=0;
 function liveText(force){if(!force&&performance.now()-lastLive<120)return;lastLive=performance.now();$("#chain").innerHTML=chainHTML();$("#chart").innerHTML=chartSVG();
- const S=BL;let msg;if(S.locked)msg="No ATP: attached heads cannot detach, so the filaments are locked and the sarcomere cannot return to its resting length. Ca²⁺ cannot be pumped back into the SR.";
+ const S=BL;let msg;if(S.locked)msg="No ATP: locked heads remain attached and cannot detach. Other heads may finish their current stroke, but new cycles need ATP. The sarcomere cannot return to rest, and Ca²⁺ cannot be pumped back into the SR.";
+ else if(!S.atpOn)msg="No ATP: heads may finish their current stroke, then remain attached. New cycles and Ca²⁺ pumping need ATP.";
  else if(S.fire&&S.caBlock)msg="Impulses arrive and the sarcolemma depolarises, but Ca²⁺ is not released from the SR. Tropomyosin still covers the binding sites, so no cross-bridges form, even though ATP is available.";
  else if(S.fire)msg=S.nA?"While impulses keep arriving, Ca²⁺ stays high, so cross-bridges keep cycling and pulling the thin filaments towards the M-line.":"Impulses are arriving: watch the chain from the motor neurone to the cross-bridges.";
  else if(S.ca>.05||S.nA)msg="Stimulation has stopped. ACh is broken down, Ca²⁺ is pumped back into the SR, tropomyosin covers the binding sites again, and cross-bridges stop forming.";
