@@ -4906,6 +4906,9 @@ function showPractical(number,focus,pilot){
    number===9?host.children[host.children.length-2]:
    [1,4,6,8].indexOf(number)!==-1?host.lastElementChild:host;
   if(target)target.setAttribute('data-rp-practice','');
+  if(number===4 && target)target.insertAdjacentHTML('beforeend',
+   '<ul><li><a href="/alevel/beetroot/?activity=data">Interpret unfamiliar beetroot data</a></li>'+
+   '<li><a href="/alevel/beetroot/?activity=change">Calculate percentage change from your run</a></li></ul>');
   var current=/^practical-\d+-(simulation|practice)$/.exec(location.hash.slice(1));
   if(current)practicalJump(number,current[1]);
   if(returnFocus&&focus!==false&&returnFocus.isConnected&&!returnFocus.disabled){
@@ -7749,7 +7752,7 @@ function membraneRoutes(current,returnTask){
  return '<nav class="learning-routes osm-routes" aria-label="Learning routes">'+
   '<a href="'+membranePracticalHref(task)+'"'+(current==="learn"?' aria-current="page"':'')+'>Learn</a>'+
   '<a href="#practical-4?route=revise'+suffix+'"'+(current==="revise"?' aria-current="page"':'')+'>Revise</a>'+
-  '<a href="#practical-4?route=challenge'+suffix+'"'+(current==="challenge"?' aria-current="page"':'')+'>Challenge<small>In development</small></a></nav>';
+  '<a href="#practical-4?route=challenge'+suffix+'"'+(current==="challenge"?' aria-current="page"':'')+'>Challenge</a></nav>';
 }
 function mountMembranePilot(host,options){
  var returnTask=membraneReturnTask(options.returnTask);
@@ -7758,7 +7761,12 @@ function mountMembranePilot(host,options){
  var crumb=main.querySelector('.crumb');
  if(crumb)crumb.innerHTML='<a href="'+membranePracticalHref(returnTask)+'">← Required practical 4</a>';
  if(options.route==="challenge"){
-  host.innerHTML='<section class="osmosis-pilot" aria-labelledby="membrane-page-heading">'+membraneRoutes("challenge",returnTask)+membraneReturnLink(returnTask)+membraneSimulationLink()+'<section class="osm-task" aria-labelledby="osm-task-heading"><h2 id="osm-task-heading" tabindex="-1">Site in development</h2><p>The RP4 Challenge route is not available yet. You can use the existing practical and independent practice while it is developed.</p><p><a href="'+membranePracticalHref(returnTask)+'">Open the practical</a> · <a href="#practical-4-practice">Independent Practice</a></p><p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><p><a href="/support/">Support on Ko-fi</a></p></section></section>';
+  var returnQuery=returnTask?'&amp;return='+encodeURIComponent(returnTask):'';
+  var activities=[['chal','Refine the temperature range'],['design','Design a pH investigation'],['evaluate','Evaluate a conclusion about membrane damage']];
+  host.innerHTML='<section class="osmosis-pilot" aria-labelledby="membrane-page-heading">'+membraneRoutes("challenge",returnTask)+membraneReturnLink(returnTask)+
+   '<section class="osm-task" aria-labelledby="osm-task-heading"><h2 id="osm-task-heading" tabindex="-1">Challenge investigations</h2><ul>'+
+   activities.map(function(activity){return '<li><a href="/alevel/beetroot/?activity='+activity[0]+returnQuery+'">'+activity[1]+'</a></li>';}).join('')+
+   '</ul></section>'+membraneSimulationLink()+'<p><a href="'+membranePracticalHref(returnTask)+'">Open the practical</a> · <a href="#practical-4-practice">Independent Practice</a></p></section>';
   return null;
  }
  var leave=window.MembranePilot.mount(host,Object.assign({},options,{returnTask:returnTask}));

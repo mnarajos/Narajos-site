@@ -88,7 +88,7 @@ try {
     assert.equal(await page.locator('#membrane-pilot .osm-routes [aria-current="page"]').innerText(),'Revise');
     await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:/^Challenge/}).click();
     await page.waitForURL('**/#practical-4?route=challenge');
-    await page.getByRole('heading',{name:'Site in development'}).waitFor();
+    await page.getByRole('heading',{name:'Challenge investigations'}).waitFor();
     assert.match(await page.locator('#membrane-pilot .osm-routes [aria-current="page"]').innerText(),/^Challenge/);
     await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).click();
     await page.waitForURL('**/#practical-4');
