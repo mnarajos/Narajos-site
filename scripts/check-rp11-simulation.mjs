@@ -72,6 +72,17 @@ async function checkInvestigation(width,height){
   };
   assert(await p.locator('#method').isVisible(),'The investigation is the default entry');
   assert(await p.locator('#prediction').isVisible());
+  const fullLab = p.getByRole('link',{name:'Open full simulator',exact:true});
+  const box = await fullLab.boundingBox();
+  assert(box && box.y >= 0 && box.y+box.height <= height,'The lab shortcut is visible on first entry');
+  await fullLab.press('Enter');
+  await p.locator('#full-lab:focus').waitFor();
+  assert(await p.locator('#csvg').isVisible());
+  await p.locator('#cadvw summary').click();
+  await chooseSetting(p,'filt','680');
+  assert(await p.locator('input[name=filt][value="680"]').isChecked());
+  await p.getByRole('link',{name:'Back to investigation'}).click();
+  await p.addScriptTag({content:axe.source});
   assert(await p.locator('#activities').count(),'Other activities remain accessible');
   await p.locator('#activities summary').press('Enter');
   assert.equal(await p.getByRole('link',{name:'Rehearse the handbook method'}).getAttribute('href'),'?activity=core');
@@ -110,7 +121,11 @@ async function checkInvestigation(width,height){
   assert((await p.locator('#estimate-feedback').innerText()).trim(),'An incorrect estimate receives feedback');
   await p.reload();await p.locator('#estimate').waitFor({state:'visible'});
   assert.equal((await shownRun()).id,first.id,'Reload restores the same run');
-  assert.equal(await p.locator('#estimate').inputValue(),outside,'Reload restores the draft');
+  await fullLab.click();
+  await p.locator('#full-lab:focus').waitFor();
+  await p.getByRole('link',{name:'Back to investigation'}).click();
+  assert.equal((await shownRun()).id,first.id,'Returning from the full lab restores the guided run');
+  assert.equal(await p.locator('#estimate').inputValue(),outside,'Reload and lab return restore the draft');
   assert.equal((await shownRun()).investigation.status,'incorrect','Reload restores the review state');
 
   await p.clock.install();await p.clock.pauseAt((await p.evaluate(()=>Date.now()))+1000);

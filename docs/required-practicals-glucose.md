@@ -1,6 +1,6 @@
 # RP11 glucose calibration simulation
 
-The [full simulation](https://narajos.com/alevel/glucose-calibration/) uses prepared standards to estimate glucose in an artificial urine sample. The [RP11 practical](https://narajos.com/alevel/#practical-11) already teaches the quantitative method, interpolation and correction for dilution. [Topic 6 Learn](https://narajos.com/alevel/#catchup-a6-glucal), [Revise](https://narajos.com/alevel/#lesson-a6-glucal) and [Independent Practice](https://narajos.com/alevel/#practical-11-practice) remain the course entries. The simulation shares one investigation across the two assays.
+The [guided investigation](https://narajos.com/alevel/glucose-calibration/) uses prepared standards to estimate glucose in an artificial urine sample. The [RP11 practical](https://narajos.com/alevel/#practical-11) already teaches the quantitative method, interpolation and correction for dilution. [Topic 6 Learn](https://narajos.com/alevel/#catchup-a6-glucal), [Revise](https://narajos.com/alevel/#lesson-a6-glucal) and [Independent Practice](https://narajos.com/alevel/#practical-11-practice) remain the course entries. Both assays share one investigation. **Open full simulator**, directly below the title, opens the [animated laboratory](https://narajos.com/alevel/glucose-calibration/?activity=practice#full-lab) with the apparatus, adjustable settings, close-ups and full practice interface. Use **Back to investigation** to return to the guided run.
 
 ## Student journey and reuse
 

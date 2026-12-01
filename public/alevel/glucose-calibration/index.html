@@ -250,6 +250,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   <h1>Glucose calibration curve</h1>
   <p id="save-warning" class="note" role="status" hidden>Progress could not be saved in this browser. Check browser storage before leaving this page.</p>
   <section id="investigation" hidden aria-label="Glucose investigation">
+    <a class="btn full-lab-link" href="?activity=practice#full-lab">Open full simulator</a>
     <section id="setup" class="experiment-sheet">
       <div>
         <label for="method">Measurement method</label>
@@ -306,7 +307,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   <div class="col-tasks">
     <section id="tasks" aria-label="Current task" tabindex="-1"></section>
   </div>
-  <div class="col-app">
+  <div class="col-app" id="full-lab" tabindex="-1" role="region" aria-label="Full glucose calibration simulator">
     <div class="ptabs" id="ptabs" aria-label="Model"></div>
 
     <div id="p-lab" class="panel">
@@ -1373,6 +1374,9 @@ if (section < 0 && activity !== "practice" && !closeup) {
  requestAnimationFrame(frame);
 } else {
  $("#method-work").hidden = false;
+ const openLab = activity === "practice" && location.hash === "#full-lab";
+ // The optional methods index has no apparatus. Open its core lab when following the lab shortcut.
+ if (openLab && ST.area === "explore" && ST.sec == null) ST.area = "core";
  if (section >= 0) {
    const chosen = SECTIONS[section];
    if (ST.sec !== section && chosen.start) {
@@ -1395,6 +1399,12 @@ if (section < 0 && activity !== "practice" && !closeup) {
    cText();
  }
  renderTasks();
+ if (openLab) {
+   setPanel("lab");
+   const lab = $("#full-lab");
+   lab.focus({preventScroll:true});
+   lab.scrollIntoView({block:"start"});
+ }
  requestAnimationFrame(frame);
 }
 // A restored back/forward page must see evidence saved by the page just left.
