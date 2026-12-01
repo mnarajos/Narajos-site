@@ -9,11 +9,16 @@ const engineName=process.argv[2]||'chromium';
 const capture=engineName==='chromium'&&process.env.RP11_CAPTURE_SCREENSHOTS==='1';
 const engine={chromium,firefox,webkit}[engineName];
 assert(engine,`Unsupported browser: ${engineName}`);
-const browser=await engine.launch({headless:true});
+// Optional local override: RP11_CHROMIUM_EXECUTABLE=/usr/bin/chromium
+// node scripts/check-rp11-simulation.mjs chromium
+// Add RP11_INVESTIGATION_ONLY=1 to run just the new entry journey.
+const executablePath=engineName==='chromium'?process.env.RP11_CHROMIUM_EXECUTABLE:undefined;
+const browser=await engine.launch({headless:true,...(executablePath?{executablePath}: {})});
 const page=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
 const errors=[];
 page.on('pageerror',e=>errors.push(e.message));
-const url=base+'/alevel/glucose-calibration/';
+const investigationUrl=base+'/alevel/glucose-calibration/';
+const url=investigationUrl+'?activity=practice';
 await page.addInitScript(()=>{const seed=sessionStorage.getItem('rp11-test-seed');if(seed){if(seed==='clear')localStorage.clear();else localStorage.setItem('kst-rp11-v3',seed);sessionStorage.removeItem('rp11-test-seed');}});
 const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('kst-rp11-v3')));
 const fresh=async()=>{await page.evaluate(()=>sessionStorage.setItem('rp11-test-seed','clear'));await page.reload();};
@@ -39,11 +44,228 @@ async function seedTask(sectionIndex,taskIndex,variant=0){
  },{sectionIndex,taskIndex,variant});
  await page.reload();
 }
+
+// Exercise the default investigation separately from the older guided practice.
+// Calculate the expected answer from the run actually shown, rather than from
+// a fixed example or an independently generated simulation.
+async function checkInvestigation(width,height){
+ const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+ const pageErrors=[];p.on('pageerror',e=>pageErrors.push(e.message));
+ const getState=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('kst-rp11-v3')||'{}'));
+ const shownRun=async()=>p.evaluate(()=>{
+  const d=JSON.parse(localStorage.getItem('kst-rp11-v3')||'{}');
+  const r=d.runs?.find(x=>x.id===d.st?.investigation?.runId);
+  if(!r)return null;
+  const u=r.unk.find(x=>x.n==='Sam');
+  return {id:r.id,method:r.s.ben,first:r.std[0].A,last:r.std.at(-1).A,
+   expected:window.__rp11.readOff(r,u.A,'curve','A'),investigation:r.investigation};
+ });
+ try{
+  await p.goto(investigationUrl);
+  await p.addScriptTag({content:axe.source});
+  const audit=async where=>{
+   const violations=await p.evaluate(async()=>{
+    const result=await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}});
+    return result.violations.map(v=>({id:v.id,targets:v.nodes.map(n=>n.target)}));
+   });
+   assert.deepEqual(violations,[],`${width}: ${where} accessibility`);
+  };
+  assert(await p.locator('#method').isVisible(),'The investigation is the default entry');
+  assert(await p.locator('#prediction').isVisible());
+  const fullLab = p.getByRole('link',{name:'Open full simulator',exact:true});
+  const box = await fullLab.boundingBox();
+  assert(box && box.y >= 0 && box.y+box.height <= height,'The lab shortcut is visible on first entry');
+  await fullLab.press('Enter');
+  await p.locator('#full-lab:focus').waitFor();
+  assert(await p.locator('#csvg').isVisible());
+  for (const [method, label, sample] of [
+   ['quant', 'Quantitative', /white precipitate.*blue copper.*paler/],
+   ['qual', 'Qualitative', /red-brown precipitate.*suspension/]
+  ]) {
+   await chooseSetting(p,'ben',method);
+   assert.equal(await p.locator('#bench-method').innerText(), label+" Benedict's");
+   assert.match(await p.locator('#bench-sample').innerText(), sample);
+   assert.equal(await p.locator('#csvg text').filter({hasText:new RegExp('^'+label+'$')}).count(),1);
+  }
+  await p.locator('#cadvw summary').click();
+  await chooseSetting(p,'filt','680');
+  assert(await p.locator('input[name=filt][value="680"]').isChecked());
+  await p.getByRole('link',{name:'Back to investigation'}).click();
+  await p.addScriptTag({content:axe.source});
+  assert(await p.locator('#activities').count(),'Other activities remain accessible');
+  await p.locator('#activities summary').press('Enter');
+  assert.equal(await p.getByRole('link',{name:'Rehearse the handbook method'}).getAttribute('href'),'?activity=core');
+  await p.locator('#activities summary').press('Enter');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${width}: entry overflows`);
+  await audit('entry');
+  await p.locator('#method').selectOption('qual');
+  await p.locator('#prediction').selectOption('fall');
+  await p.locator('#run').focus();await p.keyboard.press('Enter');
+  await p.locator('#calibration').waitFor({state:'visible',timeout:30000});
+  await p.locator('#estimate').waitFor({state:'visible'});
+  const first=await shownRun();
+  assert(first&&first.method==='qual'&&Number.isFinite(first.expected),'The graph and question use a saved qualitative run');
+  assert(first.last>first.first,'Qualitative Benedict’s absorbance should rise with glucose');
+  const firstInterpretation=await p.locator('#interpretation').innerText();
+  assert.match(firstInterpretation,/predict.*fall/i,'Feedback refers to the chosen prediction');
+  assert.match(firstInterpretation,/rose/i,'Feedback reports the observed qualitative direction');
+  assert(firstInterpretation.includes(first.first.toFixed(2))&&firstInterpretation.includes(first.last.toFixed(2)),
+   'The explanation reports the actual endpoint readings');
+  assert(await p.locator('#calibration svg').count(),'The saved run has a plotted calibration graph');
+  assert(await p.locator('#support-hint').isVisible(),'A hint is available before an attempt');
+  assert(!(await p.locator('#support-help').isVisible()),'Answer-revealing Help is initially hidden');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${width}: graph overflows`);
+  await audit('calibration');
+  if(capture){await p.locator('#calibration').scrollIntoViewIfNeeded();await p.screenshot({path:`docs/required-practicals/rp11-investigation-${width}.png`});}
+
+  const outside=(first.expected<5?first.expected+.5:first.expected-.5).toFixed(1);
+  const inside=(first.expected<5?first.expected+.2:first.expected-.2).toFixed(1);
+  await p.locator('#estimate').fill('abc');await p.locator('#estimate').press('Enter');
+  assert((await p.locator('#format-error').innerText()).trim(),'Invalid input gets a format instruction');
+  assert.notEqual((await shownRun()).investigation.status,'correct','Invalid input is not marked correct');
+  assert.doesNotMatch(await p.locator('#format-error').innerText(),new RegExp(first.expected.toFixed(1).replace('.','\\.')),'Invalid input must not disclose the answer');
+  await p.locator('#estimate').fill(outside);
+  await p.locator('#estimate').press('Enter');
+  assert.equal((await shownRun()).investigation.status,'incorrect','An estimate beyond tolerance needs another try');
+  assert((await p.locator('#estimate-feedback').innerText()).trim(),'An incorrect estimate receives feedback');
+  // Restore a guided run saved under the preceding generation of sample names.
+  await p.evaluate(()=>{
+   const key='kst-rp11-v3', data=JSON.parse(localStorage.getItem(key));
+   const run=data.runs.find(r=>r.id===data.st.investigation.runId);
+   run.unk.forEach(u=>{u.n=({Jo:'Katniss',Sam:'Arya',Liv:'Carrie'})[u.n];});
+   localStorage.setItem(key,JSON.stringify(data));
+  });
+  await p.reload();await p.locator('#estimate').waitFor({state:'visible'});
+  assert.match(await p.locator('#unknown-prompt').innerText(),/Sam/);
+  assert.equal(await p.locator('#estimate').inputValue(),outside);
+  assert((await p.locator('#estimate-feedback').innerText()).trim(),'Migrated draft restores its feedback');
+  // Loading migrates in memory; an ordinary save writes the updated labels.
+  await p.locator('#estimate').press('Enter');
+  assert.deepEqual((await getState()).runs.find(r=>r.id===first.id).unk.map(u=>u.n),['Jo','Sam','Liv']);
+  assert.equal((await shownRun()).id,first.id,'Reload restores the same run');
+  await fullLab.click();
+  await p.locator('#full-lab:focus').waitFor();
+  await p.getByRole('link',{name:'Back to investigation'}).click();
+  await p.locator('#estimate').waitFor({state:'visible'});
+  assert.equal((await shownRun()).id,first.id,'Returning from the full lab restores the guided run');
+  assert.equal(await p.locator('#estimate').inputValue(),outside,'Reload and lab return restore the draft');
+  assert.equal((await shownRun()).investigation.status,'incorrect','Reload restores the review state');
+
+  await p.clock.install();await p.clock.pauseAt((await p.evaluate(()=>Date.now()))+1000);
+  await p.locator('#support-hint').press('Enter');
+  assert(!(await p.locator('#support-help').isVisible()),'Help follows Hint without a visible timer');
+  await p.clock.fastForward(9999);assert(!(await p.locator('#support-help').isVisible()));
+  await p.clock.fastForward(1);await p.locator('#support-help').waitFor({state:'visible'});
+  await p.locator('#support-help').press('Enter');
+  assert.notEqual((await shownRun()).investigation.status,'correct','Viewing Help alone is not a checked correct answer');
+  assert.equal(await p.locator('#estimate-feedback [data-learning-feedback="correct"]').count(),0,'Help alone is not a checked success');
+  await p.locator('#retry').press('Enter');
+  assert.equal(await p.locator('#estimate').inputValue(),outside,'Try again keeps the earlier response');
+  await p.locator('#estimate').fill(inside);
+  await p.locator('#estimate').press('Enter');
+  assert.equal((await shownRun()).investigation.status,'correct','An estimate within ±0.3 is accepted');
+  const reviewed=await p.locator('#estimate-feedback').innerText();assert(reviewed.trim(),'A checked answer receives feedback');
+  await p.reload();await p.locator('#estimate').waitFor({state:'visible'});
+  assert.equal(await p.locator('#estimate').inputValue(),inside);
+  assert.equal((await shownRun()).investigation.status,'correct');
+  assert.equal(await p.locator('#estimate-feedback').innerText(),reviewed,'Reload restores the review');
+  await p.clock.resume();
+
+  await p.locator('#repeat').press('Enter');
+  await p.locator('#method').selectOption('quant');
+  await p.locator('#prediction').selectOption('rise');
+  await p.locator('#run').press('Enter');
+  await p.waitForFunction(id=>{
+   const d=JSON.parse(localStorage.getItem('kst-rp11-v3')||'{}');return d.st?.investigation?.runId!==id;
+  },first.id,{timeout:30000});
+  const second=await shownRun();
+  assert(second&&second.method==='quant'&&second.last<second.first,'A new quantitative run has falling absorbance');
+  const secondInterpretation=await p.locator('#interpretation').innerText();
+  assert.match(secondInterpretation,/predict.*rise/i);
+  assert.match(secondInterpretation,/fell/i,'Feedback reports the observed quantitative direction');
+  assert(secondInterpretation.includes(second.first.toFixed(2))&&secondInterpretation.includes(second.last.toFixed(2)));
+  assert(Number.isFinite(second.expected),'The quantitative run has a readable sample estimate');
+  await p.locator('#estimate').fill(second.expected.toFixed(1));
+  await p.locator('#estimate').press('Enter');
+  assert.equal((await shownRun()).investigation.status,'correct','A correct independent estimate is checked');
+  assert.equal(await p.locator('#estimate-feedback [data-learning-feedback="correct"]').count(),1);
+  await p.locator('#history').selectOption(String(first.id));
+  assert.equal((await shownRun()).id,first.id,'History returns to the selected run');
+  assert.equal(await p.locator('#estimate').inputValue(),inside,'History restores the run’s own response');
+  assert.equal((await shownRun()).investigation.status,'correct','History restores the run’s review');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${width}: history overflows`);
+  assert.deepEqual(pageErrors,[]);
+ }finally{await p.close();}
+}
+async function checkBenchPlayback(width,method){
+ const p=await browser.newPage({viewport:{width,height:850},hasTouch:width<400,reducedMotion:'no-preference'});
+ try{
+  await p.goto(url+'#full-lab');
+  const tabs=p.locator('#ptabs button'),labels=['Practical','Methods','Colorimetry','Mechanism'];
+  assert.deepEqual(await tabs.allTextContents(),labels);
+  const tops=await tabs.evaluateAll(items=>items.map(x=>x.getBoundingClientRect().top));
+  assert.equal(tops[0],tops[1]);assert.equal(tops[2],tops[3]);
+  assert.equal(tops[0]===tops[2],width>=1000);
+  for(const [label,panel] of [['Methods','methods'],['Colorimetry','light'],['Mechanism','rx'],['Practical','lab']]){
+   const button=p.locator('#ptabs').getByRole('button',{name:label,exact:true});
+   await button.press('Enter');
+   assert.equal(await button.getAttribute('aria-pressed'),'true');
+   assert(await p.locator('#p-'+panel).isVisible());
+  }
+  const magnify=p.locator('#csvg + .diagram-zoom');
+  assert.match(await magnify.getAttribute('aria-label'),/^Magnify diagram/);
+  const size=await magnify.boundingBox();assert(size.width>=44&&size.height>=44,`Magnifier target at ${width}px was ${size.width} × ${size.height}`);
+  if(width<400)await magnify.tap();else await magnify.press('Enter');
+  await p.locator('#zoom-dialog[open]').waitFor();await p.keyboard.press('Escape');
+  assert(await magnify.evaluate(b=>b===document.activeElement));
+  await chooseSetting(p,'ben',method);
+  await p.locator('#call').press('Enter');
+  const toggle=p.locator('#play-pause'),forward=p.locator('#step-forward'),back=p.locator('#step-back');
+  await toggle.press('Enter');
+  assert.equal(await toggle.getAttribute('aria-label'),'Play');
+  const paused=await p.locator('#csvg').innerHTML();
+  // Run several animation frames while stopped; the syringe and liquid must stand still.
+  await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))));
+  assert.equal(await p.locator('#csvg').innerHTML(),paused);
+  const step=p.locator('#stage-title');
+  assert.match(await step.innerText(),/Prepare the standards/);
+  await step.click();await forward.press('Enter');
+  assert.match(await step.innerText(),/Add Benedict/);assert(!(await p.locator('#stage-why').isVisible()));
+  await back.press('Enter');assert.match(await step.innerText(),/Prepare the standards/);
+  await step.click();
+  await forward.press('Enter');await forward.press('Enter');
+  assert.match(await p.locator('#stage-why').innerText(),/90 °C/);
+  await forward.press('Enter');assert.match(await p.locator('#stage-why').innerText(),method==='qual'?/suspension/:/remaining blue copper/);
+  await forward.press('Enter');assert.match(await p.locator('#stage-why').innerText(),method==='qual'?/zero-glucose standard/:/distilled water/);
+  await toggle.press('Enter');assert.equal(await toggle.getAttribute('aria-label'),'Pause');
+  await p.emulateMedia({reducedMotion:'reduce'});
+  await p.locator('#cstate').getByText('Finished',{exact:true}).waitFor();
+  const runs=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('kst-rp11-v3')).runs);
+  const completed=await runs();assert.equal(completed.length,1);
+  const reading=await p.locator('#csvg .t-dtxt').textContent();
+  await back.press('Enter');assert.match(await step.innerText(),/Measure Liv/);
+  await back.press('Enter');assert.match(await step.innerText(),/Measure Sam/);
+  await forward.press('Enter');await forward.press('Enter');
+  assert.equal(await p.locator('#csvg .t-dtxt').textContent(),reading);
+  assert.deepEqual(await runs(),completed,'Replaying measurements keeps one identical result');
+  await p.locator('#call').press('Enter');
+  await p.locator('#cstate').getByText('Finished',{exact:true}).waitFor();
+  assert.equal((await runs()).length,2,'Run again starts a separate investigation');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ }finally{await p.close();}
+}
+
 try {
+ await checkBenchPlayback(1280,"qual");
+ await checkBenchPlayback(320,"quant");
+ if(capture)await mkdir('docs/required-practicals',{recursive:true});
+ await checkInvestigation(1280,900);
+ await checkInvestigation(320,820);
+ if(process.env.RP11_INVESTIGATION_ONLY!=='1'){
  await page.goto(url);await fresh();
  // A previously saved run keeps its readings and assessment evidence under the new labels.
  const oldReadings=await page.evaluate(()=>{
-  const d=JSON.parse(localStorage.getItem('kst-rp11-v3')),r=window.__rp11.simRun(window.__rp11.CSTD,27),old={Katniss:'Tom',Arya:'Dick',Carrie:'Harry'};
+  const d=JSON.parse(localStorage.getItem('kst-rp11-v3')),r=window.__rp11.simRun(window.__rp11.CSTD,27),old={Jo:'Tom',Sam:'Dick',Liv:'Harry'};
   r.id=7;r.unk.forEach(u=>{u.n=old[u.n]||u.n;});d.runs=[r];d.cid=7;d.st.area='core';d.st.sec=0;
   for(const id of ['c1','c2','c3','c4','c5'])d.st.adv[id]=true;
   d.st.res.c3='sup';d.st.seen.c3=structuredClone(r);d.st.refs={h3:structuredClone(r)};d.st.bind.c6=7;
@@ -51,14 +273,15 @@ try {
   sessionStorage.setItem('rp11-test-seed',JSON.stringify(d));return JSON.parse(JSON.stringify(r.unk.map(({c,A,df})=>({c,A,df}))));
  });
  await page.reload();let migrated=await state();
- assert.deepEqual(migrated.runs[0].unk.map(u=>u.n),['Katniss','Arya','Carrie']);
+ assert.deepEqual(migrated.runs[0].unk.map(u=>u.n),['Jo','Sam','Liv']);
  assert.deepEqual(migrated.runs[0].unk.map(({c,A,df})=>({c,A,df})),oldReadings);
- assert.deepEqual(migrated.st.seen.c3.unk.map(u=>u.n),['Katniss','Arya','Carrie']);assert.deepEqual(migrated.st.refs.h3.unk.map(u=>u.n),['Katniss','Arya','Carrie']);
- assert.equal(migrated.st.bind.c6,7);assert.equal(migrated.st.txt['c6:0'],'4.2');assert.equal(migrated.st.txt.a9,'Dick is a name in my own draft.');assert.equal(migrated.st.wr['c6:0'],"That is Carrie's sample.");
- assert.match(await page.locator('#task-c6').innerText(),/Arya/);assert.match(await page.locator('#results').innerText(),/Katniss/);assert.match(await page.locator('#results').innerText(),/Carrie/);
+ assert.deepEqual(migrated.st.seen.c3.unk.map(u=>u.n),['Jo','Sam','Liv']);assert.deepEqual(migrated.st.refs.h3.unk.map(u=>u.n),['Jo','Sam','Liv']);
+ assert.equal(migrated.st.bind.c6,7);assert.equal(migrated.st.txt['c6:0'],'4.2');assert.equal(migrated.st.txt.a9,'Dick is a name in my own draft.');assert.equal(migrated.st.wr['c6:0'],"That is Liv's sample.");
+ assert.match(await page.locator('#task-c6').innerText(),/Sam/);assert.match(await page.locator('#results').innerText(),/Jo/);assert.match(await page.locator('#results').innerText(),/Liv/);
  await fresh();
- const names=await page.evaluate(()=>window.__rp11.simRun(window.__rp11.CSTD,1).unk.map(({n,c})=>[n,c]));assert.deepEqual(names,[['Katniss',0],['Arya',5],['Carrie',8]]);
- // The longer names must not overlap on the live apparatus.
+ const names=await page.evaluate(()=>window.__rp11.simRun(window.__rp11.CSTD,1).unk.map(({n,c})=>[n,c]));assert.deepEqual(names,[['Jo',0],['Sam',5],['Liv',8]]);
+ // Sample names fit the rack and have distinct initials for the miniature graphs.
+ assert.equal(new Set(names.map(([name])=>name[0])).size,names.length);
  const labels=await page.locator('#csvg .t-lab').evaluateAll(nodes=>nodes.slice(6,9).map(n=>{const b=n.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}}));
  for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const a=labels[i],b=labels[j];assert(a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y,'Sample labels overlap on the apparatus');}
  assert.match(await page.locator('#tasks').innerText(),/Task 1 of 8/);
@@ -84,14 +307,14 @@ try {
  await page.emulateMedia({reducedMotion:'reduce'});await waitRun(2);
  assert.equal((await state()).st.bind.c6,first);
  assert.match(await page.locator('#task-c6').innerText(),/Using run 1/);
- assert((await page.locator('#task-c6').innerText()).includes(oldQuestion.split('Read Arya\'s glucose concentration')[1].split('Your answer')[0]));
+ assert((await page.locator('#task-c6').innerText()).includes(oldQuestion.split('Read Sam\'s glucose concentration')[1].split('Your answer')[0]));
  assert.equal(await page.locator('#runsel').isDisabled(),true);
  if(capture){
   await page.locator('#gfig').scrollIntoViewIfNeeded();await page.screenshot({path:'docs/required-practicals/rp11-graph-desktop.png'});
   await page.setViewportSize({width:390,height:844});await page.locator('#tasks').scrollIntoViewIfNeeded();await page.screenshot({path:'docs/required-practicals/rp11-question-phone.png'});await page.setViewportSize({width:1280,height:900});
  }
  await page.locator('#gguide').click();await page.locator('#gguide').click();assert.equal((await state()).st.peek.c6,1);await page.locator('[data-act="rebind"]').click();assert.equal((await state()).st.tried.c6,1);assert.equal((await state()).st.bind.c6,2);
- const answer=await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem('kst-rp11-v3'));const r=d.runs.find(x=>x.id===d.st.bind.c6),u=r.unk.find(x=>x.n==='Arya');return window.__rp11.readOff(r,u.A,'curve','A').toFixed(1)});
+ const answer=await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem('kst-rp11-v3'));const r=d.runs.find(x=>x.id===d.st.bind.c6),u=r.unk.find(x=>x.n==='Sam');return window.__rp11.readOff(r,u.A,'curve','A').toFixed(1)});
  await page.locator('#in-c6').fill(answer);await page.locator('[data-act="num"]').click();assert.equal((await state()).st.res.c6,'sup');
  const feedback=await page.locator('#task-c6 .fb.good').innerText();await page.locator('#call').click();await waitRun(3);await page.reload();
  assert.equal((await state()).st.bind.c6,2);assert.equal(await page.locator('#task-c6 .fb.good').innerText(),feedback);
@@ -108,7 +331,7 @@ try {
   const m=window.__rp11,base=m.CSTD,q=m.QSTD;
   const run=(o,seed=44)=>m.simRun({...base,...o},seed);
   const normal=run({}),serial=run({dil:'serial'}),spill=run({dil:'serial',pip:'slip'}),mistake=run({pip:'slip'}),narrow=run({dil:'custom',urine:'yz'}),quant=m.simRun(q,44),orange=m.simRun({...q,filt:'600'},44),zero=m.simRun({...q,blank:'zero'},44),water=run({blank:'water'}),bad=m.simRun({...q,tech:'bad'},44),late=run({heat:'late'}),high=run({urine:'x'}),x2=run({urine:'x2'}),z4=run({urine:'yz4'});
-  const poor=structuredClone(normal);poor.std[2].A+=.6;const arya=normal.unk.find(x=>x.n==='Arya');return {normal,serial,spill,mistake,narrow,quant,orange,zero,water,bad,late,high,x2,z4,T:m.gT(.3),poorResult:m.readOff(poor,arya.A,'curve','A'),straightResult:m.readOff(normal,arya.A,'straight','A'),readA:m.readOff(normal,arya.A,'curve','A'),readT:m.readOff(normal,arya.A,'curve','T'),highResult:m.readOff(high,high.unk.find(x=>x.n==='X').A,'curve','A'),badResult:m.readOff(bad,bad.unk[1].A,'curve','A'),xResult:m.readOff(x2,x2.unk.find(x=>x.n==='X ÷ 2').A,'curve','A'),zResult:m.readOff(z4,z4.unk.find(x=>x.n==='Z ÷ 4').A,'curve','A')};
+  const poor=structuredClone(normal);poor.std[2].A+=.6;const sample=normal.unk.find(x=>x.n==='Sam');return {normal,serial,spill,mistake,narrow,quant,orange,zero,water,bad,late,high,x2,z4,T:m.gT(.3),poorResult:m.readOff(poor,sample.A,'curve','A'),straightResult:m.readOff(normal,sample.A,'straight','A'),readA:m.readOff(normal,sample.A,'curve','A'),readT:m.readOff(normal,sample.A,'curve','T'),highResult:m.readOff(high,high.unk.find(x=>x.n==='X').A,'curve','A'),badResult:m.readOff(bad,bad.unk[1].A,'curve','A'),xResult:m.readOff(x2,x2.unk.find(x=>x.n==='X ÷ 2').A,'curve','A'),zResult:m.readOff(z4,z4.unk.find(x=>x.n==='Z ÷ 4').A,'curve','A')};
  });
  const close=(a,b,t=1e-6)=>assert(Math.abs(a-b)<=t,`${a} not close to ${b}`);
  facts.normal.std.forEach(p=>{close(p.conc,p.c);close(p.vol,2)});
@@ -121,6 +344,19 @@ try {
  assert(facts.quant.std[0].A>facts.orange.std[0].A);assert(facts.zero.std[5].A<0);
  assert(facts.water.std[0].A>facts.normal.std[0].A);assert(facts.bad.std[5].A>facts.quant.std[5].A+.1);assert(facts.late.unk[1].A<facts.normal.unk[1].A);assert(facts.badResult===null);assert(facts.highResult===null);assert(facts.poorResult===null);assert(facts.straightResult===null);close(facts.readA,facts.readT,1e-5);
  close(facts.T,50.1187,.001);close(facts.xResult*2,15,2);close(facts.zResult*4,17,2);
+
+ // Joined points are ambiguous when the same absorbance crosses more than
+ // once or coincides with a flat segment. A shared vertex is one crossing.
+ const joined=await page.evaluate(()=>{
+  const make=values=>({std:values.map((A,c)=>({c,A})),unk:[]});
+  const read=(values,A)=>window.__rp11.readOff(make(values),A,'dots','A');
+  return {between:read([0,.5,1],.25),vertex:read([0,.5,1],.5),
+   crossing:read([0,.8,.2],.5),flat:read([0,.5,.5,1],.5),outside:read([0,.5,1],1.1)};
+ });
+ close(joined.between,.5);close(joined.vertex,1);
+ assert.equal(joined.crossing,null,'Multiple crossings cannot give one concentration');
+ assert.equal(joined.flat,null,'A matching flat segment cannot give one concentration');
+ assert.equal(joined.outside,null,'Do not extrapolate beyond the standards');
 
  // Independent Explore and Apply, including interrupted settings and a written draft.
  await fresh();
@@ -138,6 +374,16 @@ try {
  await page.locator('#wr-a9').fill('This is a partly written response about uncertainty.');await page.reload();assert.equal(await page.locator('#wr-a9').inputValue(),'This is a partly written response about uncertainty.');
  await page.locator('[data-act="write"]').click();assert.match(await page.locator('#tasks').innerText(),/not marked automatically/);await page.locator('[data-self="a9"]').first().check();await page.locator('[data-act="selfdone"]').click();await next();
  assert.match(await page.locator('#tasks').innerText(),/complete/i);assert(!/all sections complete/i.test(await page.locator('#tasks').innerText()));assert.equal((await state()).runs.length,0);assert.equal((await state()).st.adv.c1,undefined);
+
+ // A learner with older practice can open the new entry and resume the saved
+ // activity through its generic route, without discarding its progress.
+ await page.goto(investigationUrl);
+ const resumePractice=page.locator('#resume-practice');
+ assert(await resumePractice.isVisible(),'Existing practice progress offers a resume link');
+ assert.equal(await resumePractice.getAttribute('href'),'?activity=practice');
+ await resumePractice.click();
+ assert.match(await page.locator('#tasks').innerText(),/complete/i);
+ assert.equal((await state()).st.adv.a9,true,'Resuming keeps the previous practice result');
 
  // A real interruption preserves selected conditions and does not invent readings. The enlarged apparatus follows the live run.
  const live=await browser.newPage({viewport:{width:1000,height:850},reducedMotion:'no-preference'});const liveErrors=[];live.on('pageerror',e=>liveErrors.push(e.message));
@@ -221,4 +467,5 @@ try {
  assert.equal(await glucoseCard.getAttribute('href'),'/alevel/glucose-calibration/');
  assert.deepEqual(errors,[]);
  console.log(`RP11 Core journey, independent Explore and Apply, model calculations, persistence, ${paths} MCQ, ${numericPaths} numerical and ${predictionPaths} prediction distractors, responsive layout and accessibility passed (${engineName}).`);
+ }else console.log(`RP11 investigation entry, results, support, repeat and history passed at desktop and 320px (${engineName}).`);
 } finally {await browser.close();server.close();}
