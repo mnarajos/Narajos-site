@@ -59,7 +59,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Link reaction | Same (`link`) | Reviewed — no change |
 | Krebs cycle | Same (`krebs`) | Updated and verified |
 | Oxidative phosphorylation | Same (`oxphos`) | Updated and verified |
-| Light-dependent reaction | Same (`ldr`) | Not reviewed |
+| Light-dependent reaction | Same (`ldr`) | Deferred |
 | Calvin cycle | Same (`calvin`) | Not reviewed |
 | Anaerobic respiration in animals | Same (`animal`) | Not reviewed |
 | Anaerobic respiration in plants and fungi | Same (`plant`) | Not reviewed |
@@ -226,6 +226,12 @@ These entries are separate models or interactive visual comparisons; shared sour
 - Objective: relate pyruvate oxidation and decarboxylation to acetyl CoA formation per pyruvate and per glucose.
 - Findings: the stages link the carbon loss and reduced carrier to the acetyl product; the summary distinguishes the two counting bases. No high-confidence P0–P2 change identified from the source review.
 - Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px selected the stage, sought the final event and checked horizontal overflow. Screenshots captured but not visually inspected. The first test looked for the full name at the final stage, where the interface uses “Acetyl CoA”; the corrected check passed. No change; no deferral identified.
+
+### Light-dependent reaction — Deferred
+
+- Objective: connect photolysis, electron transport, proton gradients and formation of ATP and reduced NADP.
+- P0: the shared chemiosmosis engine configures NADP reduction with one electron per reduced NADP (`needE:1`), whereas NADP reduction requires two electrons. Correcting this needs coordinated animation, product accounting and verification of interactions with the shared engine; no speculative change made.
+- Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px exercised guided observation, transition to the full model, dark control and horizontal overflow. A 320 px screenshot of controls was inspected; desktop screenshot captured only. No implementation change.
 
 ## Resume instructions
 
