@@ -209,9 +209,13 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-oocyte-structure.svg` | F170 reproduction teaching `/human-biology/#catchup/f170/3.3.1`; identify oocyte structures and cortical granules. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-oocyte-unequal-division.svg` | F170 meiosis teaching `/human-biology/#catchup/f170/1.1.5.meiosis`; compare products of unequal cytokinesis. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-ovarian-hormones.svg` | F170 hormonal control teaching and worked model `/human-biology/#catchup/f170/3.3.2`; follow selected events in ovulation. | Reviewed — no change in teaching use; worked-model states remain to inspect. |
+| `public/human-biology/f170-ovarian-lining.svg` | F170 reproduction recap `/human-biology/#catchup/f170/3.3.2/1`; compare selected ovarian hormone roles. | Updated and verified — P1: moved Progesterone clear of the corpus luteum outline. |
 | `public/human-biology/f170-muscle-cell-comparison.svg` | F170 muscle teaching `/human-biology/#catchup/f170/1.1.1.muscle`; compare skeletal, cardiac and smooth muscle cells. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-muscle-oxygen-demand.svg` | F170 exercise worked model `/human-biology/#catchup/f170/2.2.2`; relate contraction, ATP and possible oxygen demand. | Deferred — P2: narrow worked-model layout reduces label size. |
-| `public/human-biology/f170-population-balance.svg` | F170 bacterial growth teaching and worked model `/human-biology/#catchup/f170/4.1.4`; illustrate one possible stable viable count. | Reviewed — no change in teaching use; later worked-model state remains to inspect. |
+| `public/human-biology/f170-population-balance.svg` | F170 bacterial growth teaching and worked model `/human-biology/#catchup/f170/4.1.4`; illustrate one possible stable viable count. | Deferred — P2: later worked-model state shrinks labels on narrow screens. |
 | `public/human-biology/f170-mitosis-count.svg` | F170 mitosis teaching and worked model `/human-biology/#catchup/f170/1.1.5`; compare chromosome and DNA counts. | Deferred — P2: the later worked-model state shrinks labels on narrow screens. |
 | `public/human-biology/f170-mitosis-stages.svg` | Same lesson, teaching; follow selected stages through nuclear division. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-microbial-environments.svg` | F170 microbiology recap `/human-biology/#catchup/f170/4.1.3/0`; identify possible bacterial locations. | Reviewed — no change; no priority finding. |
@@ -304,7 +308,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
-F170 muscle and population: inspected the muscle comparison, initial demand model and population teaching figure at 320 and 1280 px. The demand diagram qualifies the relationship with aerobic respiration, and population balance is described as one possible example. Demand labels shrink in the narrow worked-model container, deferred for responsive review. The later population worked-model state, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source changes. See Git history for this review.
+F170 reproductive figures: inspected the four teaching or recap figures at 320 and 1280 px. The captions qualify the model scale, later stages and selected hormone roles. Moved Progesterone above the corpus luteum outline; compared before/after at mobile and desktop and inspected the corrected 768 px render. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other ovarian worked-model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
+F170 muscle and population: inspected the muscle comparison, initial demand model and population teaching figure at 320 and 1280 px. The demand diagram qualifies the relationship with aerobic respiration, and population balance is described as one possible example. Demand labels shrink in the narrow worked-model container, deferred for responsive review. Stepped to the later population worked-model state at 320 px; its reduced text is deferred for responsive review. Tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source changes. See Git history for this review.
 
 F170 mitosis: inspected both teaching figures at 320 and 1280 px; 768 px captures have not been visually assessed. The stated counts agree with the model and the stages show the sister chromatids separating. Stepped to the later count worked-model state at 320 px; its smaller text is deferred for responsive layout review. No source changes. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -464,10 +470,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-mitochondrial-donation.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-nephron-overview.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-oocyte-structure.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-oocyte-unequal-division.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-ovarian-hormones.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-ovarian-lining.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-oxygen-delivery.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-oxygen-diffusion.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-pancreas-two-functions.svg` — Not reviewed; purpose, contexts and provenance to establish.
