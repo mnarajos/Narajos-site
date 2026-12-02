@@ -60,8 +60,8 @@ try {
    assert.equal(await page.locator('.school-completion').getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b3-${set}`);
    await page.goto(base+'/gcse/#topic-b3');
    if(set==='traps'){
-    await page.getByText('Other ways to revise this topic',{exact:true}).press('Enter');
-    const extra=page.locator('.topic-more-practice[open]').filter({hasText:'Other ways to revise this topic'});
+    await page.getByText('More revision',{exact:true}).press('Enter');
+    const extra=page.locator('.topic-more-practice[open]').filter({hasText:'More revision'});
     await extra.getByRole('link',{name:title,exact:true}).waitFor();
     assert.equal(await extra.getByRole('link',{name:title,exact:true}).getAttribute('href'),'#lesson-b3-traps');
     assert.equal(await page.locator('.stage a[href="#lesson-b3-traps"]').count(),0);
