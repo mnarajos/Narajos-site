@@ -213,7 +213,8 @@ jobs:
   additional-browser-smoke:
     name: ${{ matrix.engine }} smoke
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    # WebKit installs substantial system dependencies on a fresh runner.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -243,7 +244,8 @@ jobs:
   visual-audit:
     name: Readability and accessibility checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    # Allow for browser installation as well as the full accessibility audit.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

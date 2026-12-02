@@ -743,7 +743,7 @@ const MSTEPS=[
   {d:3.0,cue:"Check which isotope the new strands will contain.",t:"The bacteria are moved to a medium containing only the other isotope. From now on, every NEW strand must be built from that one \u2014 the original strands cannot change."},
   {d:3.6,cue:"Find the single intermediate-density band.",t:"Generation 1: every molecule now has one original strand and one new strand. All of the DNA is intermediate in density, so it all settles at one level between the two."},
   {d:3.8,cue:"Compare the two DNA bands after the second generation.",t:"Generation 2: the two original strands still exist, in two molecules of intermediate density. The other two molecules were built entirely from the new isotope."},
-  {d:3.8,cue:"Trace where the original DNA strands ended up.",t:"The original strands are never destroyed or broken up \u2014 they are passed on intact, one to each new molecule. This is exactly what semi-conservative replication predicts."}
+  {d:3.8,cue:"Trace where the original DNA strands ended up.",t:"In this model the original strands remain intact and are passed on, one to each new molecule. This is the pattern semi-conservative replication predicts."}
 ];
 let MSS=null;
 function ms_(){ if(!MSS) MSS={step:0,t:0,helix:0}; return MSS; }
@@ -898,7 +898,7 @@ const LSTEPS=[
   {d:2.75,cue:"Look for the new peptide bond.",t:"A peptide bond forms inside the large subunit. The energy stored in the bond between an amino acid and its tRNA helps drive this reaction."},
   {d:2.75,cue:"Watch the first tRNA leave as the ribosome moves.",t:"The ribosome moves one codon along the mRNA. The first tRNA leaves and can collect another amino acid."},
   {d:5.4,cue:"Follow the growing polypeptide chain.",t:"The process repeats. The polypeptide grows one amino acid at a time and threads out of the large subunit."},
-  {d:3.05,cue:"Watch the polypeptide leave at the stop codon.",t:"A stop codon is reached. No tRNA has a complementary anticodon, so nothing binds and the finished polypeptide is released."}
+  {d:3.05,cue:"Watch the polypeptide leave at the stop codon.",t:"A stop codon is reached. No tRNA binds to it; the stop codon signals release of the finished polypeptide."}
 ];
 let TLS=null;
 function tl(){ if(!TLS) TLS={step:0,t:0,cum:{poly:0}}; return TLS; }
@@ -1130,7 +1130,7 @@ const SP_BASE=[
 ];
 const SP_CAP=[{p:"cap",d:2.1,cue:"Find the cap and tail at opposite ends of the mRNA.",t:"BEYOND THE SPECIFICATION: the mRNA is also given a cap at its 5\u2032 end and a tail of adenine nucleotides \u2014 the poly(A) tail \u2014 at its 3\u2032 end. These protect it from enzymes and help a ribosome bind."},
   {p:"protect",d:4.6,cue:"Look at how the cap and tail protect the mRNA.",t:"BEYOND THE SPECIFICATION: the cap and tail are what keep the mRNA usable. Without them the exposed ends are attacked by enzymes and the mRNA is broken down quickly, and a ribosome has nothing to bind to."}];
-const SP_ALT=[{p:"alt",d:4.4,cue:"Compare the exons kept in each version.",t:"BEYOND THE SPECIFICATION: the same pre-mRNA can be spliced in more than one way. An exon can be left out, or an intron kept in. Each version gives a different mRNA and so a different polypeptide \u2014 one reason an organism has far more proteins than genes."}];
+const SP_ALT=[{p:"alt",d:4.4,cue:"Compare the exons kept in each version.",t:"BEYOND THE SPECIFICATION: the same pre-mRNA can be spliced in more than one way. An exon can be left out, or an intron kept in. Different versions can produce different mRNAs and polypeptides \u2014 one reason an organism has far more proteins than genes."}];
 /* four of the mRNAs this one pre-mRNA could give */
 const SPALTS=[
   {b:["E1","E2","E3"],      t:"all three exons kept"},
@@ -1440,8 +1440,8 @@ function gxMRNA(x0,x1,y,g,n){
 /* ---------- overview: a click-through map of the cell ---------- */
 const GXPARTS={
   nucleus:{n:"nucleus",d:"Holds the cell's DNA. Transcription happens here \u2014 translation does not."},
-  chromatin:{n:"chromatin",d:"DNA wound around histone proteins. DNA plus its histones is a nucleosome."},
-  gene:{n:"gene",d:"A length of DNA that codes for one polypeptide."},
+  chromatin:{n:"chromatin",d:"DNA associated with histone proteins. A nucleosome is a length of DNA wrapped around a histone core."},
+  gene:{n:"gene",d:"A length of DNA containing information for a polypeptide or a functional RNA."},
   promoter:{n:"promoter region",d:"A base sequence just before the gene, where transcription factors and RNA polymerase bind."},
   mrna:{n:"mRNA",d:"A copy of the gene made in the nucleus, which carries the message out to a ribosome."},
   pore:{n:"nuclear pore",d:"A gap in the nuclear envelope. mRNA leaves the nucleus through it."},
@@ -1975,7 +1975,7 @@ const STAGES={
     facts:["Bacteria are grown so that all their DNA contains one isotope of nitrogen.",
       "They are then moved to a medium containing only the other isotope.",
       "After one generation all the DNA is intermediate in density.",
-      "After that, only two molecules ever contain an original strand.",
+      "When tracing one starting molecule in this model, two molecules contain an original strand.",
       "Denser DNA settles lower down; less dense DNA settles higher up."],
     note:"Use the toggle to start the bacteria on either isotope \u2014 the pattern mirrors." },
   splicing:{ name:"Splicing", type:"sp",
