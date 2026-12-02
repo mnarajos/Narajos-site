@@ -10,7 +10,7 @@ import { separationOrder } from "./separation-order.js";
 import { ks3ExplanationVisuals } from "./ks3-step-visuals.js";
 
 const illustrations = {
-  "fair-tests": ["ramps", "A green toy car on a low ramp and a blue car on a higher ramp."],
+  "fair-tests": ["ramps", "The same toy car on a low ramp and a higher ramp."],
   "the-body": ["oxygen-route", "Arrows run from a pair of lungs to a blood vessel, then to muscle cells."],
   reproduction: ["flower", "Cross-section of a flower showing pollen moving from an anther to a stigma, with an ovule below."],
   "chemical-reactions": ["reaction-flask", "A flask with a stopper in place before mixing and while gas bubbles form. Both pictures show a closed flask."],
@@ -460,7 +460,7 @@ function renderLesson(lesson, year, index) {
   teaching.append(recallFor(lesson.id), explanation);
   if (fairTests) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),
-      element("p", "The drawing uses two colours to show the setups. In your test, use the same toy in both runs.")));
+      element("p", "In your test, use the same toy in both runs.")));
   }
   if (lesson.id === "states-of-matter") {
     teaching.append(disclosure("Compare the three arrangements", renderVisual(lesson.visual)));
