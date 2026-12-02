@@ -46,13 +46,17 @@ try {
       ['infrared-evidence','A detector faces one surface of a hot-water cube'],
       ['wave-measurement','A simplified top view of a ripple tank'],
       ['domestic-electricity','A qualitative alternating-potential-difference graph'],
+      ['national-grid','The worked example transmits 24 kilowatts'],
+      ['current-potential-difference','As potential difference rises, current increases'],
+      ['vaccine-memory','A simplified Y-shaped antibody'],
       ['solution-concentration','The worked example gives sample A a concentration'],
       ['plant-transport','Water evaporates from moist leaf cells']
     ]) {
       const year=['spring-evidence','trolley-evidence','infrared-evidence','wave-measurement'].includes(topic) ? 11 : 10;
       await lesson.goto(base+`/science-catch-up/lesson/?topic=${topic}&year=${year}`);
       const diagram=lesson.locator(`svg[aria-label*="${fragment}"]`);
-      const evidence=topic==='domestic-electricity' ? '#catchup-evidence svg[role="img"]' : '#catchup-evidence table';
+      const visualEvidence=['domestic-electricity','national-grid','current-potential-difference','vaccine-memory'].includes(topic);
+      const evidence=visualEvidence ? '#catchup-evidence svg[role="img"]' : '#catchup-evidence table';
       assert(await lesson.locator(evidence).count()>0,`${topic}: retain the opening evidence`);
       assert.equal(await lesson.locator('#catchup-evidence').locator(diagram).count(),0,`${topic}: avoid repeating the worked figure`);
       assert.equal(await lesson.locator('.school-current-stage').locator(diagram).count(),1,`${topic}: retain the worked figure`);

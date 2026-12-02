@@ -684,7 +684,7 @@ gcseCatchup["circuit-resistance"].visual = ["custom", () => {
 // Preserve each original opening while placing a second, relevant explanation
 // next to concepts whose key idea includes another substantial process.
 const additionalOpeningFigures = {
-  "vaccine-memory": [gcseStepVisuals["vaccine-memory"][0], moreGcseStepVisuals["vaccine-memory"][1]],
+  "vaccine-memory": [moreGcseStepVisuals["vaccine-memory"][1]],
   "food-web-change": [moreGcseStepVisuals["food-web-change"][2]],
   "reaction-rate": [meanGasRate],
   "crude-oil": [alkene],
@@ -693,8 +693,10 @@ const additionalOpeningFigures = {
   "selection-and-variation": [moreGcseStepVisuals["selection-and-variation"][0]],
   "quadrat-evidence": [moreGcseStepVisuals["food-web-change"][2]],
   "infrared-evidence": [infraredAbsorbEmit],
-  "national-grid": [gridCurrentComparison, gridHeatingComparison],
-  "current-potential-difference": [filamentCurrentGraph],
+  // Keep the original opening figures available to the worked steps below;
+  // the comparisons themselves are shown alongside their worked explanations.
+  "national-grid": [],
+  "current-potential-difference": [],
   "electrode-evidence": [ionsInElectrolytes],
   "potable-water": [waterTreatment],
   "dynamic-equilibrium": [gcseWorkedLineVisuals["dynamic-equilibrium"][2]]
