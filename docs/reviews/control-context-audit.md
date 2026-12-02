@@ -4,9 +4,10 @@ Reviewed 2026-12-02 against the shared learning and UI standards. This follows t
 
 ## Inventory and limits
 
-- Inspected the visible controls in the initial states of 54 standalone index pages at 1280 px; checked the two non-index HTML pages separately. A source and rendered-state inventory recorded 1,147 visible standalone controls before changes. Hidden disclosures and later activity states require separate inspection.
+- Inspected the visible controls in the initial states of 54 standalone index pages at 1280 px; checked the two non-index HTML pages separately. A source and rendered-state inventory recorded 1,147 visible standalone controls before changes. Later activity states require separate inspection.
 - Traversed 1,033 A-level, 973 GCSE and 181 Human Biology hash routes with a browser, collecting visible actions and duplicate destinations. A-level routes with the same task but differing `from` or `return` parameters were consolidated for the final pass; this is not an exhaustive test of return-state combinations. Page-level scans are an inventory, not a manual judgement of every control.
 - A second pass extracted visible labels of five or more words on those 2,187 views: 980 distinct labels, including answer choices and descriptive activity cards. Kept content-specific wording, destinations and warnings; the repeated generic topic disclosures were shortened below.
+- Programmatically expanded disclosures on the same 2,187 course views and inventoried 263 distinct labels of five or more words. This discovers controls inside disclosures; it does not verify each disclosure's operation or every state generated after an interaction.
 - Visually inspected the mobile A-level and GCSE question screens before and after an answer, Human Biology challenge before and after an answer, RP3 Learn, plant-transport Challenge and an A-level topic card. Inspected the changed plant-transport and rock-photo layouts at 320 px and 1280 px. Screen-reader software was not tested.
 - The traversal did not activate every question, answer, hint, dialog, progress state or disclosure. Repeat the inventory when new activities are merged; these unvisited states must not be described as reviewed.
 
