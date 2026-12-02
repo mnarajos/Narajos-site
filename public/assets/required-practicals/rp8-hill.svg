@@ -3,9 +3,9 @@
   <rect width="500" height="310" rx="12" fill="#f3f8fa"/>
   <g font-family="system-ui, sans-serif" font-size="19" fill="#233e4c" text-anchor="middle">
     <text x="113" y="38">Lamp</text>
-    <text x="174" y="109">A</text>
-    <text x="222" y="86">B</text>
-    <text x="322" y="109">C</text>
+    <text x="163" y="100">A</text>
+    <text x="220" y="110">B</text>
+    <text x="280" y="110">C</text>
     <text x="259" y="216">Temperature-controlled water bath</text>
     <text x="425" y="163">Colorimeter</text>
     <text x="425" y="186">red filter</text>
