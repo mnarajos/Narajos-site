@@ -93,31 +93,31 @@ Interactive labelling and application activities are included even where the mod
 
 | Activity | Location | Status | Note |
 | --- | --- | --- | --- |
-| Trace the connections to a transplanted kidney | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`kidney-graft`) | Not reviewed | Human Biology F170; 1 diagram state(s) |
+| Trace the connections to a transplanted kidney | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`kidney-graft`) | Reviewed — no change | Human Biology F170; 1 diagram state(s) |
 | Breathing in and out | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`breathing`) | Reviewed — no change | Human Biology F170; 2 diagram state(s) |
-| The lining of an airway | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`airway`) | Not reviewed | Human Biology F170; 1 diagram state(s) |
-| Measuring blood pressure | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cuff`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
-| How a cast supports healing | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cast`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
-| Antibody structure and binding | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`antibody`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
-| Separating sand from water | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`filtration`) | Not reviewed | KS3; 1 diagram state(s) |
+| The lining of an airway | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`airway`) | Reviewed — no change | Human Biology F170; 1 diagram state(s) |
+| Measuring blood pressure | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cuff`) | Reviewed — no change | Human Biology F171; 1 diagram state(s) |
+| How a cast supports healing | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cast`) | Reviewed — no change | Human Biology F171; 1 diagram state(s) |
+| Antibody structure and binding | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`antibody`) | Reviewed — no change | Human Biology F171; 1 diagram state(s) |
+| Separating sand from water | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`filtration`) | Reviewed — no change | KS3; 1 diagram state(s) |
 | Follow a complete circuit | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`circuits`) | Reviewed — no change | KS3; 2 diagram state(s) |
-| Squeezing a gas | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`syringe`) | Not reviewed | KS3; 1 diagram state(s) |
-| Measuring current and potential difference | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`iv-circuit`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
-| Electrolysis of copper chloride solution | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`electrolysis`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
-| Leaf structure and gas exchange | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`leaf`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
-| The mass flow hypothesis | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`phloem`) | Not reviewed | A-level Biology; 1 diagram state(s) |
-| The nephron and selective reabsorption | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`nephron`) | Not reviewed | A-level Biology; 1 diagram state(s) |
+| Squeezing a gas | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`syringe`) | Reviewed — no change | KS3; 1 diagram state(s) |
+| Measuring current and potential difference | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`iv-circuit`) | Reviewed — no change | GCSE Combined Science; 1 diagram state(s) |
+| Electrolysis of copper chloride solution | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`electrolysis`) | Reviewed — no change | GCSE Combined Science; 1 diagram state(s) |
+| Leaf structure and gas exchange | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`leaf`) | Reviewed — no change | GCSE Combined Science; 1 diagram state(s) |
+| The mass flow hypothesis | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`phloem`) | Reviewed — no change | A-level Biology; 1 diagram state(s) |
+| The nephron and selective reabsorption | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`nephron`) | Reviewed — no change | A-level Biology; 1 diagram state(s) |
 | Sliding filaments in a sarcomere | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`sarcomere`) | Reviewed — no change | A-level Biology; 2 diagram state(s) |
-| Explain a difference in cooling | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`insulation`) | Not reviewed | Focused Writing; 1 diagram state(s) |
-| Evaluate a claim about mowing | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`quadrats`) | Not reviewed | Focused Writing; 1 diagram state(s) |
+| Explain a difference in cooling | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`insulation`) | Reviewed — no change | Focused Writing; 1 diagram state(s) |
+| Evaluate a claim about mowing | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`quadrats`) | Reviewed — no change | Focused Writing; 1 diagram state(s) |
 | Heat loss through the skin | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`thermoregulation`) | Reviewed — no change | Human Biology F170; 2 diagram state(s) |
-| Hormone patterns across the menstrual cycle | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cycle`) | Not reviewed | Human Biology F170; 1 diagram state(s) |
-| Interpreting screening results | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`screening`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
-| Simple distillation of salt solution | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`distillation`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
-| Trace light through a glass block | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`refraction`) | Not reviewed | KS3; 1 diagram state(s) |
+| Hormone patterns across the menstrual cycle | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cycle`) | Reviewed — no change | Human Biology F170; 1 diagram state(s) |
+| Interpreting screening results | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`screening`) | Reviewed — no change | Human Biology F171; 1 diagram state(s) |
+| Simple distillation of salt solution | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`distillation`) | Reviewed — no change | GCSE Combined Science; 1 diagram state(s) |
+| Trace light through a glass block | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`refraction`) | Reviewed — no change | KS3; 1 diagram state(s) |
 | Transmission across a cholinergic synapse | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`synapse`) | Reviewed — no change | A-level Biology; 2 diagram state(s) |
-| A fair test of force and acceleration | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`trolley`) | Not reviewed | Focused Writing; 1 diagram state(s) |
-| An inheritance grid for two carriers | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`inheritance`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
+| A fair test of force and acceleration | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`trolley`) | Reviewed — no change | Focused Writing; 1 diagram state(s) |
+| An inheritance grid for two carriers | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`inheritance`) | Reviewed — no change | GCSE Combined Science; 1 diagram state(s) |
 
 ## Individual reviews
 
@@ -378,6 +378,33 @@ The source data and paired diagrams were reviewed individually. Each presents la
 - **Cholinergic synapse:** connect the arriving impulse and calcium entry to vesicle release and receptor binding.
 
 Verification for each: mounted the real shared component in a local browser harness, switched both states and checked pressed-state feedback, descriptions and horizontal overflow using system Chromium at 1280 px and 320 px. The 320 px second-state screenshots were visually inspected. Course-specific mounting and question completion were not exercised in this focused check. No implementation changes.
+
+### Twenty single-state diagram activities — Reviewed — no change
+
+Each activity's diagram description, labelled roles, question prompts and feedback were reviewed individually in `diagram-practice-data.js` or `diagram-depth-data.js`, with rendered diagrams checked in a 320 px contact sheet. These activities use the shared `diagram-practice.js` component. No high-confidence P0–P2 finding or deferred improvement was identified in these reviews.
+
+- **Kidney graft:** distinguish incoming and outgoing blood from urine leaving the donor kidney.
+- **Airway lining:** connect mucus trapping to ciliary clearance.
+- **Blood pressure cuff:** identify cuff and artery and compare readings under matched conditions.
+- **Cast:** relate immobilisation and alignment to living tissue repair.
+- **Antibody:** distinguish antigen-binding tips from the constant region and consider binding specificity.
+- **Filtration:** trace residue and filtrate and apply the distinction to dissolved salt.
+- **Sealed syringe:** relate reduced volume to more frequent particle-wall collisions at constant temperature.
+- **I–V circuit:** distinguish series ammeter from parallel voltmeter and apply resistance calculations.
+- **Copper chloride electrolysis:** trace ion movement and electron transfer at the electrodes.
+- **Leaf cross-section:** relate a stoma and internal air spaces to gas diffusion.
+- **Phloem:** connect source loading and osmosis to a pressure difference and flow.
+- **Nephron:** distinguish filtration, proximal reabsorption and ADH effects on the collecting duct.
+- **Insulation:** compare two temperature drops while distinguishing temperature change from energy.
+- **Quadrat comparison:** evaluate a mowing claim and the need for independently sampled patches.
+- **Menstrual hormones:** compare illustrative LH, FSH, oestrogen and progesterone patterns and timing.
+- **Screening:** distinguish true/false positive and negative results and calculate proportions.
+- **Distillation:** distinguish the vapour route from cooling-water flow and the collected liquid.
+- **Refraction:** compare ray angles to the normal across air and glass.
+- **Trolley:** relate mass transfer to driving force while retaining the total moving mass.
+- **Inheritance:** interpret allele combinations and probabilities in a carrier cross.
+
+Verification for each: the shared component was mounted in a local browser harness using system Chromium at 1280 px and 320 px; image loading, alternative text, description and horizontal overflow passed. At 320 px the first question was answered and checked successfully for each. An earlier attempt used an incorrect “Check” selector; the actual control is “Check answer”. The remaining questions and course-specific mounting were not exercised in this focused check. No implementation changes.
 
 ## Resume instructions
 
