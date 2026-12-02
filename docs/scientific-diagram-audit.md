@@ -209,6 +209,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-cholesterol-membrane.svg` | F170 membrane worked model `/human-biology/#catchup/f170/1.1.4.surface` and optional reteach `/human-biology/membrane-components-revise.html#q2`; compare illustrative membrane effects. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-chamber-sampling.svg` | F170 counting teaching `/human-biology/#catchup/f170/1.1.2.counting`; sampling and one boundary convention. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-carrier-diffusion.svg` | F170 membrane transport teaching `/human-biology/#catchup/f170/1.1.4`; carrier binding, shape change and release. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-channel-diffusion.svg` | Same lesson; distinguish bidirectional transfer from net movement through a channel. | Reviewed — no change; no priority finding. |
@@ -250,6 +251,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 cholesterol membrane review: inspected the worked-model state at 320, 768 and 1280 px and the optional revision reteach disclosure at 320 and 1280 px. Labels distinguish horizontal lipid motion from downward tracer leakage, the arrow weights are explicitly illustrative, and low-temperature packing is qualified as a possible effect. The revision image appears only after opening the optional explanation; no assessment cue or source was changed. No page overflow observed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 chamber-sampling review: inspected the teaching figure at 320, 768 and 1280 px. The example distinguishes a settled and mixed suspension and uses solid top/left versus dashed bottom/right boundaries, with matching text. The caption explains that mixing is not a guarantee and other consistent rules are possible. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -355,7 +358,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-cholesterol-membrane.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-cilia-movement.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-circulation-path.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-cns-myelin-damage.svg` — Not reviewed; purpose, contexts and provenance to establish.
