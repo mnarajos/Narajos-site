@@ -204,6 +204,14 @@ KS3 open/closed circuit review: the teaching model compares a broken single loop
 
 Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?activity=iv-circuit#topic-p2`. A 320 px render shows the B and C markers obscuring the voltmeter and resistor; 768 and 1280 px renders separate them. The enlarged diagram pans locally at narrow widths and provides an alternative, but requires horizontal navigation. The target controls and instructions are part of the assessment; repositioning them must retain target sizes, connections, keyboard and drag behaviour, and not give away the answer. Defer a layout change until these constraints can be met without creating new collisions. Inspected all three rendered sizes and the mobile enlarged view; no code changed. Complete scientific, contrast, colour-vision and other reuse checks before closing this entry. See the Git history of this log for the audit reference.
 
+## Confirmed diagrams: A-level generated teaching figures
+
+| Source and identifier | Context and purpose | Status |
+| --- | --- | --- |
+| `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+ABO review: opened Review key knowledge and inspected the rendered figure at 320, 768 and 1280 px. The schematic correctly maps the four displayed genotypes and uses triangle/square shapes as well as colour for the antigens. The sticky page header covered the figure heading in the scrolled tablet and desktop screenshots; the figure contents were visible. No source changes. Contrast, colour-vision, zoom, screen-reader and other potential uses remain to check. See Git history for this review.
+
 ## Confirmed diagrams: Human Biology standalone figures
 
 | Source | Context and purpose | Status |
@@ -781,7 +789,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/404.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/about/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-abo-dominance.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-adh-receptor.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-antagonistic-muscles.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-antibiotic-targets.js` — Not reviewed; identify relevant diagrams and contexts.
