@@ -45,12 +45,14 @@ These sources were introduced by site commits in the history of `public/assets/k
 | `oxygen-route.svg` — Oxygen route | KS3 the-body lesson and explanation `/ks3/lesson/?topic=the-body`; teaching | Updated and verified — P2: text alternative now explains what the arrows mean. |
 | `flower.svg` — Flower section | KS3 reproduction supported question `/ks3/lesson/?topic=reproduction`; the lesson teaching uses a separate sequence component | Updated and verified — P1: the scaffold alternative now describes pollen movement; small mobile labels remain deferred. |
 | `reaction-flask.svg` — Closed reaction flask | KS3 catalogue fallback mapping; current chemical-reactions lesson renders a separate model | Not reviewed — student-facing use not established; see discovery note. |
-| `filtration.svg` — Filtration apparatus | KS3 separating-techniques lesson and catch-up worked example; teaching | Not reviewed |
+| `filtration.svg` — Filtration apparatus | KS3 separating-techniques lesson `/ks3/lesson/?topic=separating-techniques` and guided worked example (`&guided=1`); teaching | Reviewed — no change; no priority finding. |
 | `rock-samples.svg` — Rock sample comparison | KS3 earth-structure lesson; interpretation | Not reviewed |
 | `photosynthesis.svg` — Photosynthesis inputs and outputs | KS3 photosynthesis lesson; teaching | Not reviewed |
 | `displacement.svg` — Displacement reaction | KS3 metals lesson; teaching | Not reviewed |
 | `root-cell-check.svg` — Unfamiliar root cell | Year 9 cell-structures catch-up check; assessment, preserve A/B/C labels | Not reviewed |
 | `gut-transport-check.svg` — Gut transport | Year 9 active-transport catch-up check; assessment, preserve demand | Not reviewed |
+
+KS3 standalone filtration review: this is a separate SVG from the diagram-practice filtration asset. Two lesson uses and a guided worked example show sand retained in filter paper and salt solution collected; the nearby prose explains the sequence. Inspected all three rendered uses at 320, 768 and 1280 px and checked their text alternatives. The arrows indicate stages and labels remain separated; no page overflow was observed. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 Discovery — reaction flask: `/ks3/lesson/?topic=chemical-reactions` at 320, 768 and 1280 px renders the separate `ks3CatchupModel`/sequence, not `reaction-flask.svg`. Repository search found the SVG only in the catalogue’s fallback mapping; confirm whether any other route can reach that fallback before treating the asset as student-facing or excluding it. The separate model and sequence static states remain in discovery. No change to the asset. See Git history for this discovery record.
 
