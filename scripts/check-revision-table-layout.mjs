@@ -32,6 +32,32 @@ try{
   assert(figureAudit.checked>100,`${course}: inspect the authored table figures`);
   assert.deepEqual(figureAudit.missing,[],`${course}: figure tables must be keyboard accessible`);
   assert.deepEqual(figureAudit.failed,[],`${course}: figure renderers must run`);
+  for(const width of [320,390,1280]){
+   await page.setViewportSize({width,height:850});
+   const broken=await page.evaluate(()=>{
+    const host=document.createElement('div');host.className='fig';host.style.cssText='position:absolute;left:0;top:0;width:calc(100% - 32px);visibility:hidden';document.body.append(host);
+    const failures=[];
+    for(const [name,render] of Object.entries(window.__tableTest.FIGS)){
+     const output=render();if(typeof output!=='string'||!output.includes('<table'))continue;
+     host.innerHTML=output;host.querySelectorAll('details').forEach(d=>d.open=true);
+     for(const cell of host.querySelectorAll('th,td,caption')){
+      const walker=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT);
+      while(walker.nextNode()){
+       const node=walker.currentNode;
+       const patterns=[/[^\s]{5,}/g,/(?:mmol|mol|kJ|µL|mg|kg|cm³|m³|dm³|µm|mL|m|g|s)\s+(?:dm⁻³|g⁻¹|min⁻¹|m⁻²|s⁻¹|kg⁻¹|year⁻¹|cm⁻³)/g];
+       for(const pattern of patterns)for(const match of node.textContent.matchAll(pattern)){
+        if(pattern===patterns[0]&&match[0].includes('-'))continue;
+        const range=document.createRange();range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);
+        if([...range.getClientRects()].filter(rect=>rect.width>0).length>1)failures.push(name+': '+match[0]);
+       }
+      }
+     }
+    }
+    host.remove();return failures;
+   });
+   assert.deepEqual(broken,[],`${course}: figure table words and compound units at ${width}px`);
+  }
+  await page.setViewportSize({width:320,height:850});
   await page.evaluate(()=>{
    const root=document.createElement('section');root.className='fig';root.id='table-test';
    root.innerHTML=window.__tableTest.htmlTable('Example measurements',['Sample','Temperature','Concentration','Mass'],[['A','20 °C','0.25 mol dm⁻³','2 g'],['B','30 °C','0.50 mol dm⁻³','3 g']]);
