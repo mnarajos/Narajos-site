@@ -40,6 +40,13 @@ try {
  assert.match(await dataPage.locator('#tasks').innerText(),/rather than deleting it merely because it differs/);
  const model=await dataPage.evaluate(()=>{const x=window.__rp1;x.cApply({scen:'core'});for(const T of x.BATHS){const c=x.cr();c.sel=T;for(let i=0;i<3;i++){x.doStep();for(let j=0;j<50;j++)x.cStep(.05);}for(let j=0;j<700&&!c.baths[T].tubes.every(t=>t.done);j++)x.cStep(.05);}return x.coreRows();});
  assert.equal(model.length,5);assert.ok(model.every(row=>row.times.length===3));assert.ok(model.every(row=>row.times.every(t=>t===null||t>0)));
+ // An immediate judgement is below the displayed timer resolution and must not produce 1/0.
+ const premature=await dataPage.evaluate(()=>{const x=window.__rp1;x.cApply({scen:'core'});const b=x.cr().baths[20];x.cr().sel=20;for(let i=0;i<3;i++){x.doStep();for(let j=0;j<50;j++)x.cStep(.05);}const t=b.tubes[0];t.t=0;x.record(b,t,true);return {done:t.done,message:document.querySelector('#cap1').textContent};});
+ assert.equal(premature.done,false);assert.match(premature.message,/Too soon/);
+ await dataPage.evaluate(()=>{const x=window.__rp1;x.runs().push({id:102,s:{ev:'all15'},d:{rows:[20,30,40,50,60].map(T=>({T,times:[0,null,null],eye:[true,false,false]}))}});x.setPanel('lab');x.setPanel('data');});
+ assert.match(await dataPage.locator('#p-data').innerText(),/below 0.5 s/);
+ assert.equal(await dataPage.locator('#p-data input[data-cell]').count(),0);
+ assert.doesNotMatch(await dataPage.locator('#p-data svg').last().innerHTML(),/NaN|Infinity/);
  await dataPage.close();
  const page=await browser.newPage({viewport:{width:1280,height:900},hasTouch:true});
  await page.goto(`${base}/alevel/root-tip-mitosis/`);await page.getByRole('button',{name:'Next',exact:true}).first().click();
