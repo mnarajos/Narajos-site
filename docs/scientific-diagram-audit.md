@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-nephron-overview.svg` | F170 systems recaps `/human-biology/#catchup/f170/2.1.2/2` and `/human-biology/#catchup/f170/2.2.1/1`; follow filtration and reabsorption. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-pancreas-two-functions.svg` | F170 systems recap `/human-biology/#catchup/f170/2.1.2/2`; compare exocrine and endocrine destinations. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-oxygen-diffusion.svg` | F170 membrane transport teaching and worked model `/human-biology/#catchup/f170/1.1.4`; distinguish two-way movement from net diffusion. | Reviewed — no change in teaching use; later model states remain to inspect. |
+| `public/human-biology/f170-oxygen-delivery.svg` | F170 circulation, gas exchange, exercise and measurement lessons `/human-biology/#catchup/f170/2.1.2`, `/human-biology/#catchup/f170/2.1.3`, `/human-biology/#catchup/f170/2.2.2`, `/human-biology/#catchup/f170/2.2.3`; F171 oxygen teaching `/human-biology/#catchup/f171/1.2.1.oxygen`. Trace oxygen delivery. | Reviewed — no change in inspected teaching uses; later worked-model states remain to inspect. |
 | `public/human-biology/f170-oocyte-structure.svg` | F170 reproduction teaching `/human-biology/#catchup/f170/3.3.1`; identify oocyte structures and cortical granules. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-oocyte-unequal-division.svg` | F170 meiosis teaching `/human-biology/#catchup/f170/1.1.5.meiosis`; compare products of unequal cytokinesis. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-ovarian-hormones.svg` | F170 hormonal control teaching and worked model `/human-biology/#catchup/f170/3.3.2`; follow selected events in ovulation. | Reviewed — no change in teaching use; worked-model states remain to inspect. |
@@ -307,6 +311,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 systems and oxygen: inspected nephron, pancreas, oxygen diffusion and F170 gas-exchange delivery figures at 320 and 1280 px; also inspected the second nephron recap and circulation, exercise and F171 delivery teaching uses at 320 px. Captions distinguish the simplified pathways. F170 respiratory measurement and later worked-model uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source changes. See Git history for this review.
 
 F170 reproductive figures: inspected the four teaching or recap figures at 320 and 1280 px. The captions qualify the model scale, later stages and selected hormone roles. Moved Progesterone above the corpus luteum outline; compared before/after at mobile and desktop and inspected the corrected 768 px render. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other ovarian worked-model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -469,10 +475,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-mitochondrial-donation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-nephron-overview.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-oxygen-delivery.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-oxygen-diffusion.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-pancreas-two-functions.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-phagocyte-granules.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-print-magnification.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-prostate-enlargement.svg` — Not reviewed; purpose, contexts and provenance to establish.
