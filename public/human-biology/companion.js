@@ -415,7 +415,7 @@ function practiceLabel(unit,id,topic){
 }
 function relatedLinks(unit,id,origin,practice,label,back){
  const build=buildLink(unit,id,origin);
- const resume=back?'<a data-hb-resume href="#'+esc(back)+'">Return to your unfinished question set</a>':"";
+ const resume=back?'<a data-hb-resume href="#'+esc(back)+'">Resume question set</a>':"";
  const practiceLink=!practice||sameQuestionSet(practice,back)?"":'<a data-hb-practice href="#'+esc(practice)+'">'+esc(label)+'</a>';
  const exactLessonPractice=unit==="f170"&&lessonFor(unit,id)?.practice;
  const transplantTopic=unit==="f170"&&id==="2.1.4";
@@ -790,7 +790,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   const destination=mode==="revise"?revision.href:engine.lessonChallengeRoute(unit,id,origin);
   const label=mode==="revise"?"Revise":"Challenge";
   const returning=sameQuestionSet(destination,resume);
-  const holding=destination?'<p><a class="button primary learning-primary" href="#'+esc(returning?resume:destination)+'">'+(returning?'Return to your unfinished question set':'Start '+label)+'</a></p>':
+  const holding=destination?'<p><a class="button primary learning-primary" href="#'+esc(returning?resume:destination)+'">'+(returning?'Resume question set':'Start '+label)+'</a></p>':
    engine.learningDevelopment(topic,label,origin,"Back to Learn");
   render('<div class="k-wrap k-catchup-concept" data-unit="'+esc(unit)+'">'+breadcrumb+'<h1>'+esc(topic)+'</h1>'+routes+holding+'</div>');
   return;

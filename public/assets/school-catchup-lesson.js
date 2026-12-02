@@ -288,7 +288,7 @@ function loadLesson() {
     const extra = document.createElement("details");
     extra.className = "school-lesson-extras";
     const summary = document.createElement("summary");
-    summary.textContent = "Practise writing a short explanation";
+    summary.textContent = "Practise an explanation";
     extra.append(summary, createWritingPractice("9." + id, year9Writing[id]));
     host.append(extra);
   }

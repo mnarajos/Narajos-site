@@ -28,7 +28,7 @@ export async function checkHumanReliability(browser, base, { touch = false, audi
     await page.getByRole("link", { name: "Return to lesson" }).press("Enter");
     await page.locator("#leave-confirm").press("Enter");
     await page.waitForURL(url => url.hash === "#" + lesson);
-    await page.getByRole("link", { name: "Return to your unfinished question set" }).press("Enter");
+    await page.getByRole("link", { name: "Resume question set" }).press("Enter");
     assert.deepEqual((await read(slot)).queue, contextual.queue);
 
     // Seed a fixed queue so the same choice and review can be reproduced in each engine.
