@@ -209,6 +209,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-carrier-diffusion.svg` | F170 membrane transport teaching `/human-biology/#catchup/f170/1.1.4`; carrier binding, shape change and release. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-channel-diffusion.svg` | Same lesson; distinguish bidirectional transfer from net movement through a channel. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-binary-fission.svg` | F170 bacterial growth teaching `/human-biology/#catchup/f170/4.1.4`; follow chromosome copying and division. | Updated and verified — P1: made the copying label an action between the one- and two-chromosome stages. |
 | `public/human-biology/f170-bilirubin-albumin.svg` | F170 cirrhosis teaching `/human-biology/#catchup/f170/2.1.3.cirrhosis`; compare two liver functions. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-beta-insulin.svg` | F170 homeostasis worked model `/human-biology/#catchup/f170/3.1.1`; rising glucose and insulin release. | Reviewed — no change; no priority finding. |
@@ -247,6 +249,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 facilitated-diffusion review: inspected both teaching figures at 320, 768 and 1280 px. The carrier stages show binding, change of shape and release; the caption and alternative qualify that individual transfers are reversible and ATP is not directly used. The channel view shows movement both ways and a stronger net direction down the gradient. The different labels and shapes support interpretation without relying on colour. No source changes. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 binary-fission review: the first bacterium contains one chromosome symbol and the following stage contains two. Its first label said “Chromosome copied,” implying copying was already complete in the one-symbol picture. Changed it to “Copy the chromosome,” an action leading through the arrow to the next stage. The structures, sequence, caption and alternative are unchanged. Compared before/after at 320, 768 and 1280 px. `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
@@ -348,9 +352,7 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-carrier-diffusion.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-chamber-sampling.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-channel-diffusion.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-cholesterol-membrane.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-cilia-movement.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-circulation-path.svg` — Not reviewed; purpose, contexts and provenance to establish.
