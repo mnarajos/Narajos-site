@@ -42,6 +42,50 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | KS3 catch-up models | `public/assets/ks3-catchup-models.js` | Not reviewed | Expand into individual interactive activities; recent KS3 changes require exclusion checks |
 | Guided enzyme investigations | `public/teaching/enzyme-investigations/` | Not reviewed | Establish which activities are interactive models and check recent history |
 
+## Additional inventory discovered (eligibility checks pending)
+
+These entries are separate models or interactive visual comparisons; shared source files do not imply a shared review. Recent changes need checking at activity level. Static figures, ordinary question reveals and third-party activities are not treated as editable simulations.
+
+| Activity | Location | Status |
+| --- | --- | --- |
+| DNA replication | `public/teaching/simulations/molecular-biology/` (`replication`) | Not reviewed |
+| Meselson–Stahl | Same (`meselson`) | Not reviewed |
+| Transcription | Same (`transcription`) | Not reviewed |
+| Splicing | Same (`splicing`) | Not reviewed |
+| Translation | Same (`translation`) | Not reviewed |
+| Gene expression | Same (`genex`) | Not reviewed |
+| Glycolysis | `public/teaching/simulations/bioenergetics/` (`glycolysis`) | Not reviewed |
+| Link reaction | Same (`link`) | Not reviewed |
+| Krebs cycle | Same (`krebs`) | Not reviewed |
+| Oxidative phosphorylation | Same (`oxphos`) | Not reviewed |
+| Light-dependent reaction | Same (`ldr`) | Not reviewed |
+| Calvin cycle | Same (`calvin`) | Not reviewed |
+| Anaerobic respiration in animals | Same (`animal`) | Not reviewed |
+| Anaerobic respiration in plants and fungi | Same (`plant`) | Not reviewed |
+| RP1 enzyme method | `public/alevel/practical-methods.js` | Not reviewed |
+| RP3 method | `public/alevel/practical-methods.js` | Not reviewed |
+| RP4 method | `public/alevel/practical-methods.js` | Not reviewed |
+| RP11 method | `public/alevel/practical-methods.js` | Not reviewed |
+| RP8 chloroplast extract comparison | `public/alevel/practical-mechanisms.js` | Not reviewed |
+| RP9 yeast comparison | `public/alevel/practical-mechanisms.js` | Not reviewed |
+| KS3 atoms and compounds comparison | `public/assets/ks3-explorations.js` | Not reviewed |
+| KS3 forces comparison | Same | Not reviewed |
+| KS3 oxygen route comparison | Same | Not reviewed |
+| KS3 energy transfers comparison | Same | Not reviewed |
+| KS3 pollination comparison | Same | Not reviewed |
+| KS3 acids and alkalis comparison | Same | Not reviewed |
+| KS3 reactions comparison | Same | Not reviewed |
+| KS3 light and sound comparison | Same | Not reviewed |
+| KS3 nutrients comparison | Same | Not reviewed |
+| KS3 periodic table comparison | Same | Not reviewed |
+| KS3 separation comparison | Same | Not reviewed |
+| KS3 work done comparison | Same | Not reviewed |
+| KS3 respiration comparison | Same | Not reviewed |
+| KS3 rock formation comparison | Same | Not reviewed |
+| KS3 photosynthesis comparison | Same | Not reviewed |
+| KS3 metals comparison | Same | Not reviewed |
+| KS3 journey speed comparison | Same | Not reviewed |
+
 ## Individual reviews
 
 ### Gas pressure — Reviewed — no change
