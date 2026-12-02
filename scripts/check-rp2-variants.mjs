@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+import {servePublic} from './browser-test-site.mjs';
+const {server,base}=await servePublic();
+const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
+try{
+ const page=await browser.newPage({viewport:{width:1280,height:900}});let errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base+'/alevel/root-tip-mitosis/');
+ await page.getByRole('button',{name:/Investigate further/}).first().click();
+ const cards=page.locator('.vcard');assert.equal(await cards.count(),4);
+ for(let i=0;i<4;i++){const name=await cards.nth(i).locator('h3').innerText();await cards.nth(i).getByRole('button',{name:'Open'}).click();assert.match(await page.locator('#tasks').innerText(),new RegExp(name.replace(/Not started|Done/g,'').trim()));await page.getByRole('button',{name:/Investigate further/}).first().click();}
+ const cases=await page.evaluate(()=>window.__rp2.SECTIONS.flatMap((s,si)=>s.tasks.flatMap((t,ti)=>t.type==='mcq'?(t.v||[]).map((v,vi)=>({si,ti,vi,id:t.id,correct:v.opts.findIndex(o=>o.ok),wrong:v.opts.findIndex(o=>!o.ok)})):[])));
+ for(const c of cases){
+  await page.evaluate(c=>{const z=window.__rp2,st=z.ST;st.adv={};for(let j=0;j<c.ti;j++)st.adv[z.SECTIONS[c.si].tasks[j].id]=true;st.res={};st.wr={};st.vr={[c.id]:c.vi};st.pick={};st.rt={};},c);
+  const area=await page.evaluate(si=>window.__rp2.SECTIONS[si].area,c.si);await page.locator(`[data-area="${area}"]`).click();
+  if(area==='explore')await page.locator(`[data-sec="${c.si}"]`).click();
+  const task=page.locator('#task-'+c.id);assert.equal(await task.count(),1,`${c.id} variant ${c.vi}`);
+  await task.locator(`input[value="${c.wrong}"]`).check();await task.locator('[data-act="check"]').click();assert.match(await task.innerText(),/Not quite/,c.id);
+  await task.getByRole('button',{name:'Try this one again'}).click();await task.locator(`input[value="${c.correct}"]`).check();await task.locator('[data-act="check"]').click();assert.match(await task.innerText(),/Correct/,c.id);
+ }
+ assert.deepEqual(errors,[]);console.log(`RP2: all four card entry points and ${cases.length} MCQ variants tested for incorrect and correct feedback.`);
+}finally{await browser.close();await new Promise(r=>server.close(r));}
