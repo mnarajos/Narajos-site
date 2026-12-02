@@ -26,9 +26,9 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Gas pressure | `public/ks3/particles/`, `public/assets/ks3-gas-pressure.js` | Reviewed — no change | See review below |
 | Changes of state | `public/assets/ks3-states.js` | Updated and verified | See review below |
 | Toy ramp | `public/assets/toy-ramp.js` | Reviewed — no change | See review below |
-| Earth rotation (day and night) | `public/assets/ks3-catalogue.js` (`earth`) | Not reviewed | Check recent KS3 route integrations |
-| Circuit switch | `public/assets/ks3-catalogue.js` (`circuits`) | Not reviewed | Check recent KS3 route integrations |
-| Moments balance | `public/assets/ks3-catalogue.js` (`moments`) | Not reviewed | Check recent KS3 route integrations |
+| Earth rotation (day and night) | `public/assets/ks3-catalogue.js` (`earth`) | Reviewed — no change | Existing model predates route changes |
+| Circuit switch | `public/assets/ks3-catalogue.js` (`circuits`) | Reviewed — no change | Existing model predates route changes |
+| Moments balance | `public/assets/ks3-catalogue.js` (`moments`) | Reviewed — no change | Existing model predates route changes |
 | Lightning and thunder stages | `public/assets/ks3-catchup-models.js` (`light-and-sound`) | Reviewed — no change | #164 added routes; this model predates them |
 | Pollen tube stages | `public/assets/ks3-catchup-models.js` (`reproduction`) | Reviewed — no change | |
 | Cell division stages | `public/assets/school-catchup-visuals.js` | Reviewed — no change | |
@@ -306,6 +306,16 @@ Verification for each: focused Playwright checks using system Chromium at 1280 p
 
 - Objective: distinguish pollination from later pollen-tube growth and possible fertilisation. The named parts and staged captions support that distinction; no high-confidence P0–P2 change or deferred improvement identified.
 - Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px exercised both states, pressed feedback and horizontal overflow. The initial locator found two copies and was narrowed to the first. No visual inspection or implementation change.
+
+### Three KS3 interactive diagrams — Reviewed — no change
+
+Source in `public/assets/ks3-catalogue.js` and the lesson context in `public/assets/ks3-lessons.js` were reviewed individually. No high-confidence P0–P2 finding or deferred improvement identified.
+
+- **Earth rotation:** moving a location across the lit and unlit sides connects rotation to day and night, with text reporting the position.
+- **Circuit switch:** switching circuit A changes the path and lamp feedback while circuit B remains a comparison.
+- **Moments balance:** moving one of two equal forces changes its turning moment; numeric feedback reports both moments and the resulting tilt.
+
+Verification for each: focused Playwright checks using system Chromium at 1280 px and 320 px exercised one state change, checked its text feedback and horizontal overflow. The diagrams were reviewed in source, not visually inspected in the browser. No implementation changes.
 
 ## Resume instructions
 
