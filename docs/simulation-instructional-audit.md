@@ -1,6 +1,6 @@
 # Simulation instructional audit
 
-Started 2026-12-02 at checkout e8ad2cb. **Inventory incomplete; no individual audit has yet been completed.** Continue discovery across course-embedded interactive visual activities before treating this list as complete. Statuses below describe audit progress, not scientific approval. Recheck open PRs and recent integration dates before reviewing or changing an item.
+Started 2026-12-02 at checkout e8ad2cb. **Inventory incomplete.** Continue discovery across course-embedded interactive visual activities before treating this list as complete. Statuses below describe audit progress, not scientific approval. Recheck open PRs and recent integration dates before reviewing or changing an item.
 
 The requested exclusion covers integrations during the four days preceding 2026-12-02 and pending PRs. Open PRs found: #195 (RP3), #192 (muscle contraction, not yet in this checkout), #191 (RP12 species distribution, not yet in this checkout and dependent on #192). Recent first-parent merges include #194 RP3, #188 RP7, #184 RP4, #186 RP11, #187 PhET neuron and #189/#190/#193 bioenergetics. Exclude the affected activities for now; verify scope at activity level rather than assuming all content in shared files is excluded.
 
@@ -23,9 +23,34 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Molecular biology | `public/teaching/simulations/molecular-biology/` | Not reviewed | Identify constituent models individually |
 | Bioenergetics | `public/teaching/simulations/bioenergetics/` | Not reviewed | Recent #189, #190, #193 affect parts; identify eligible constituent models |
 | Ovulation and fertilisation | `public/human-biology/reproduction-simulation.js` | Not reviewed | |
+| Gas pressure | `public/ks3/particles/`, `public/assets/ks3-gas-pressure.js` | Reviewed — no change | See review below |
+| Changes of state | `public/assets/ks3-states.js` | Not reviewed | |
+| Toy ramp | `public/assets/toy-ramp.js` | Not reviewed | |
+| Earth rotation (day and night) | `public/assets/ks3-catalogue.js` (`earth`) | Not reviewed | Check recent KS3 route integrations |
+| Circuit switch | `public/assets/ks3-catalogue.js` (`circuits`) | Not reviewed | Check recent KS3 route integrations |
+| Moments balance | `public/assets/ks3-catalogue.js` (`moments`) | Not reviewed | Check recent KS3 route integrations |
+| Lightning and thunder stages | `public/assets/ks3-catchup-models.js` (`light-and-sound`) | Not reviewed | Check recent #164 |
+| Pollen tube stages | `public/assets/ks3-catchup-models.js` (`reproduction`) | Not reviewed | |
+| Cell division stages | `public/assets/school-catchup-visuals.js` | Not reviewed | |
+| Isotope and ion comparisons | `public/assets/school-catchup-visuals.js` | Not reviewed | Recent integration fc253f6; excluded |
+| Power timeline | `public/assets/school-catchup-visuals.js` | Not reviewed | |
+| Lung gas exchange stages | `public/assets/school-catchup-visuals.js` | Not reviewed | |
+| Temperature and enzyme activity stages | `public/assets/school-catchup-visuals.js` | Not reviewed | |
+| Parallel circuit branch | `public/assets/gcse-catchup-visuals.js` | Not reviewed | |
+| Transverse wave point | `public/assets/gcse-catchup-visuals.js` | Not reviewed | |
+| Electromagnet switch | `public/assets/gcse-catchup-visuals.js` | Not reviewed | |
 | KS3 catch-up models | `public/assets/ks3-catchup-models.js` | Not reviewed | Expand into individual interactive activities; recent KS3 changes require exclusion checks |
 | Guided enzyme investigations | `public/teaching/enzyme-investigations/` | Not reviewed | Establish which activities are interactive models and check recent history |
 
+## Individual reviews
+
+### Gas pressure — Reviewed — no change
+
+- Objective: explain pressure through particle collisions and predict effects of temperature, volume and particle count.
+- Findings: staged predictions, pause, free exploration, textual readings and same-wall comparison connect the representations; the explanation includes both collision frequency and force. No high-confidence P0–P2 change identified in this review. The pressure reading is a simplified idealised relative model, not a measured collision count.
+- Verification: source and associated explanation inspected; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium passed at 1280 px and 320 px for guided warming and compression, pause, free particle-count control, displayed ratios and horizontal overflow. Screenshots captured but not visually inspected. No implementation change.
+- Deferrals: none identified.
+
 ## Resume instructions
 
-Complete the inventory, including embedded models and their learning objectives. Inspect open PR file lists and recent merged changes before assigning eligibility; the open PR search on 2026-12-02 returned #191, #192 and #195. Review each eligible activity against the requested criteria, update its row immediately, and record priorities, evidence, verification and any deferrals. No changes or verification are claimed in this initial inventory. The local `node_modules/` directory was already untracked and is not part of this audit.
+Complete the inventory, including embedded models and their learning objectives. Inspect open PR file lists and recent merged changes before assigning eligibility; the open PR search on 2026-12-02 returned #191, #192 and #195. Review each eligible activity against the requested criteria, update its row immediately, and record priorities, evidence, verification and any deferrals. Do not infer review completion from inventory entries; the gas pressure entry is the only completed review so far. The local `node_modules/` directory was already untracked and is not part of this audit.
