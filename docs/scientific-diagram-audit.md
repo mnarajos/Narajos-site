@@ -22,14 +22,21 @@ Verification for the group: Chromium renders in the page at 320, 768 and 1280 CS
 | Leaf cell question (`public/alevel/independent-practice/co-transport/diagrams/plant.svg`) | Apply proton–sucrose co-transport in an unfamiliar context; mechanism is left for the student to identify. | Reviewed — no change |
 | Leaf cell answer (`public/alevel/independent-practice/co-transport/diagrams/plant-answer.svg`) | Revealed gradient comparison; directions match the supplied concentrations. | Reviewed — no change |
 
+## Confirmed diagrams: A-level plant transport
+
+Both illustrations were introduced in `158b8fd`. Their shared templates are in `public/alevel/plant-transport/plant-transport.js`; each is used in one task. Preliminary context and rendered checks are recorded below, but the full audit remains open (contrast, colour-vision, zoom and full mobile scroll inspection still needed). No changes made; no priority assigned yet.
+
+| Diagram and source | Context and purpose | Status / progress |
+| --- | --- | --- |
+| Plant transport tissues (`public/alevel/plant-transport/transport-tissues.svg`) | `/alevel/#plant-transport?route=learn&task=learn-tissues`; supported comparison of xylem and phloem before a question about lignin. | Not reviewed — inspected at 320, 768 and 1280 px; narrow view scrolls locally. Review remaining criteria and the far edge of the scroll region. |
+| Root pathways (`public/alevel/plant-transport/root-pathways.svg`) | `/alevel/#plant-transport?route=challenge&task=challenge-casparian-a`; unfamiliar-context assessment, deliberately identifies the barrier by number. Preserve its assessment demand. | Not reviewed — inspected at 320, 768 and 1280 px; narrow view scrolls locally. Review remaining criteria and the far edge of the scroll region. |
+
 ## Discovery still required
 
 The candidate lists below retain untriaged matches, including possible duplicate uses, external assets, icons and simulation graphics. Promote only verified original student-facing static diagrams to individual records, group repeated uses by source, and record all affected contexts. The animated co-transport refresher is not one of the seven static figures; assess its static parts separately without changing animation. Search source references, generated markup, CSS drawings and editable raster sources, including files not matched by the original scan. Assess assessment and answer states separately. The absence of a candidate from the confirmed table is not evidence it is out of scope.
 
 ## Standalone SVG candidates
 
-- [ ] `public/alevel/plant-transport/root-pathways.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/alevel/plant-transport/transport-tissues.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/ks3-diagrams/cheek-cell.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/ks3-diagrams/displacement.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/ks3-diagrams/filtration.svg` — Not reviewed; purpose, contexts and provenance to establish.
