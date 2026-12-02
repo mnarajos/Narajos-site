@@ -57,7 +57,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Gene expression | Same (`genex`) | Updated and verified |
 | Glycolysis | `public/teaching/simulations/bioenergetics/` (`glycolysis`) | Not reviewed |
 | Link reaction | Same (`link`) | Not reviewed |
-| Krebs cycle | Same (`krebs`) | Not reviewed |
+| Krebs cycle | Same (`krebs`) | Updated and verified |
 | Oxidative phosphorylation | Same (`oxphos`) | Not reviewed |
 | Light-dependent reaction | Same (`ldr`) | Not reviewed |
 | Calvin cycle | Same (`calvin`) | Not reviewed |
@@ -200,6 +200,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - P0: the overview defined every gene as coding for one polypeptide, excluding functional RNA genes and implying a single product. Updated the definition to include functional RNA.
 - P1 deferred: the transcription-factor animation describes a specific sequence of recruitment as universal; the illustrated mechanism and explanation need coordinated subject review. Mobile canvas labels are also very small; see transcription.
 - Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px exercised overview part selection, the revised definition, epigenetic view selection and horizontal overflow. The 320 px epigenetic screenshot was visually inspected; desktop screenshot captured only. Other views were reviewed in source, not exercised in this check.
+
+### Krebs cycle — Updated and verified
+
+- Objective: connect acetyl CoA oxidation, carrier reduction, ATP formation and regeneration of oxaloacetate.
+- P0: the model omitted reduced FAD from its stated products. Added one reduced FAD per turn to the summary and key points, explicitly saying it is not drawn, so the text accurately describes both the cycle and the simplified animation.
+- P1 deferred: animating and tallying FAD would require coordinated changes to the cycle and its visual timing. This is a larger modelling change than the verified textual correction.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the cycle, confirmed the updated summary and facts, exercised step/reset and checked horizontal overflow. A 320 px screenshot of the controls was inspected; desktop screenshot captured only.
 
 ## Resume instructions
 
