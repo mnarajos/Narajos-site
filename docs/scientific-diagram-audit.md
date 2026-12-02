@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f172-meiosis-alleles.svg` | F172 gene worked model `/human-biology/#catchup/f172/a1`, later step; track one locus through meiosis. Assessment-sensitive. | Deferred — P2: narrow worked-model layout reduces label size. |
+| `public/human-biology/f172-mitosis-alleles.svg` | Same worked model, later step; track one pair through mitosis. Assessment-sensitive. | Deferred — P2: narrow worked-model layout reduces label size. |
+| `public/human-biology/f172-somatic-target.svg` | F172 gene therapy worked model `/human-biology/#catchup/f172/a4`, later step, and recap mapping `/human-biology/#catchup/f172/a4/0`; distinguish somatic targets from gametes. Assessment-sensitive. | Deferred — P2: narrow worked-model layout reduces label size; first-step recap mapping opens the guided lesson. |
+| `public/human-biology/f172-variant-significance.svg` | F172 genetic-testing teaching and recap `/human-biology/#catchup/f172/a3`, `/human-biology/#catchup/f172/a3/1`; distinguish a detected variant from its clinical interpretation. Assessment-sensitive. | Reviewed — no change in teaching use; recap remains to inspect. |
 | `public/human-biology/f172-editing-risk.svg` | F172 gene therapy recap `/human-biology/#catchup/f172/a4/2`; illustrate a possible off-target event. Assessment-sensitive. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f172-gene-therapy-methods.svg` | F172 gene therapy teaching and recap `/human-biology/#catchup/f172/a4`, `/human-biology/#catchup/f172/a4/1`; compare delivery and editing. Assessment-sensitive. | Updated and verified — P1: moved the heading clear of the cell outline. |
 | `public/human-biology/f172-genetic-consent.svg` | F172 genetic-testing teaching and recap `/human-biology/#catchup/f172/a3`, `/human-biology/#catchup/f172/a3/2`; illustrate discussion and confidentiality. Assessment-sensitive. | Updated and verified — P1: moved role labels clear of the discussion box. |
@@ -434,6 +438,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+F172 allele division, somatic targeting and variant evidence: inspected the three later worked-model states and the variant teaching figure at 320 and 1280 px. The division models track R and r consistently, crossing over is explicitly omitted at the locus, and variant significance is qualified. Model labels shrink on mobile, deferred for responsive review. The somatic first-step recap route opens the guided lesson rather than a recap. No source changes. Variant recap, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 F172 therapy, consent and inheritance recaps: inspected the four recap figures at 320 and 1280 px. Off-target effects are conditional, and each fictional pregnancy has the stated one-in-four recessive probability. Moved the therapy heading and consent role labels clear of their outlines; compared before/after at mobile and desktop, inspected corrected 768 px renders and both teaching uses at 320 px. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other tablet contexts, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F172 inheritance and therapy: inspected the five teaching, recap or worked-model states at 320 and 1280 px. The carrier calculation correctly excludes the recessive outcome under the stated equal-chance model; fictional genotype and expression examples are qualified. Two model figures shrink text on mobile, deferred for responsive review. No source changes or assessment cues added. Other model/recap states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -656,10 +662,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f172-meiosis-alleles.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f172-mitosis-alleles.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f172-somatic-target.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f172-variant-significance.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f173-biomolecule-tests.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f173-chromatography-partition.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f173-contained-sample.svg` — Not reviewed; purpose, contexts and provenance to establish.
