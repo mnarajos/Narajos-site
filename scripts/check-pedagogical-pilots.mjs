@@ -36,7 +36,7 @@ try {
     assert(await answer.getByText('Replication produces two sister chromatids', {exact: false}).isVisible());
     await page.getByRole('link', {name: 'Explore RP2: root-tip squash and mitotic index'}).click();
     await page.waitForURL('**/#practical-2');
-    assert(await page.locator('#mitosis-pilot').isVisible());
+    await page.locator('#mitosis-pilot').waitFor({state: 'visible'});
     await page.goto(base + '/alevel/#catchup-a6-sliding2');
     assert.equal(await page.locator('.companion-chunk figure').count(), 4);
     const link = page.getByRole('link', {name: /Open muscle contraction model/}).first();
