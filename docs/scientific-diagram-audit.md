@@ -209,6 +209,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-cone-sensitivity.svg` | F170 cell-signalling teaching `/human-biology/#catchup/f170/1.1.1.signals`; compare conceptual cone sensitivities. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-colon-water.svg` | F170 exchange recap `/human-biology/#catchup/f170/2.1.2/1`; trace net water absorption into blood. | Updated and verified — P1: moved the lining label clear of a cell boundary. |
 | `public/human-biology/f170-cns-myelin-damage.svg` | F170 nervous-system teaching `/human-biology/#catchup/f170/3.2.1`; compare intact and damaged CNS myelin. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-circulation-path.svg` | F170 circulation teaching and worked model `/human-biology/#catchup/f170/2.1.2`; trace blood through heart, lungs and body. | Reviewed — no change; no priority finding. |
@@ -255,6 +256,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 cone-sensitivity review: inspected the teaching figure at 320, 768 and 1280 px and in grayscale. The key and curves use solid, dashed and dotted lines as well as colour; axes and caption identify qualitative overlapping sensitivity rather than measured values or exclusive colours. The alternative carries the same limitation. No source change. Formal colour-vision, contrast, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 colon-water review: the diagram shows net water movement across the colon lining, through tissue fluid and towards a blood capillary. A vertical cell boundary crossed the Colon lining label; moved the label just below the layer with a short leader. The water arrows, cell boundaries and accessible description remain unchanged. Compared before/after at 320, 768 and 1280 px. `node scripts/check-human-f170-system-links.mjs`, `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
@@ -370,7 +373,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-cone-sensitivity.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-count-dilution.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-crossing-over.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-cytokinesis.svg` — Not reviewed; purpose, contexts and provenance to establish.
