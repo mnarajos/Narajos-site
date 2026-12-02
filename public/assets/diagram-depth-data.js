@@ -80,7 +80,7 @@ export const depthTopics={
   ["synapse-rest","Impulse arrives","An action potential opens voltage-gated calcium channels in the presynaptic membrane.","A presynaptic terminal has vesicles. Receptors below it face a narrow gap."],
   ["synapse-release","Transmitter crosses","Calcium entry triggers vesicle fusion. Released acetylcholine diffuses across the cleft and binds to receptors.","Neurotransmitter moves across a narrow space towards receptors."]
  ],{
-  A:part(116,116,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
+  A:part(139,109,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
   B:part(179,203,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
   C:part(181,227,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
  },[
