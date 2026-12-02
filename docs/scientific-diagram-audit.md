@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/muscle-tissue-comparison.svg` | F170 tissue recap `/human-biology/#catchup/f170/1.2.2/1`; compare selected muscle features. | Reviewed — no change; no priority finding. |
+| `public/human-biology/myelinated-axon.svg` | F170 nervous-system teaching `/human-biology/#catchup/f170/3.2.1`; identify myelin and nodes. | Reviewed — no change in teaching use; other uses remain to discover. |
+| `public/human-biology/nociception-pathway.svg` | F176 pain teaching/model `/human-biology/#catchup/f176/a3`; distinguish signalling and brain processing. | Reviewed — no change in teaching use; model states remain to inspect. |
+| `public/human-biology/organoid-context.svg` | F170 organoid recap `/human-biology/#catchup/f170/1.2.3/2`; compare selected tissue features and whole-body context. | Reviewed — no change; no priority finding. |
 | `public/human-biology/meiosis.svg` | F172 gene teaching/model `/human-biology/#catchup/f172/a1`; compare homologues before and after replication. | Reviewed — no change in teaching use; model state remains to inspect. |
 | `public/human-biology/membrane-section.svg` | F170 membrane independent practice `/human-biology/#catchup/f170/1.1.4.surface`; interpret numbered structures. | Deferred — P1: small labels in the narrow assessment rendering; enlarge without changing question cues. |
 | `public/human-biology/meninges-csf.svg` | F170 and F176 brain recaps `/human-biology/#catchup/f170/3.2.2/2`, `/human-biology/#catchup/f176/a1/2`; identify coverings and CSF. | Reviewed — no change in F176 recap; F170 use remains to inspect. |
@@ -487,6 +491,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+Shared muscle, nerve and organoid figures: inspected the four teaching or recap uses at 320 and 1280 px. Captions qualify the simplified structures, node-to-node signalling, nociception and model limitations. No source changes. Other reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 Shared meiosis, membrane, meninges and MRSA figures: inspected teaching, recap or independent-practice uses at 320 and 1280 px. The assessment figures retain intentionally limited labels and evidence; mobile text is small, especially on the membrane diagram, and needs a larger responsive presentation without altering demand. No source changes. Other model/recap states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 Shared nutrition, IVF and laboratory figures: inspected one teaching or recap use of each at 320 and 1280 px. Captions qualify the examples and distinguish clinical context, conditional IVF outcomes and qualitative meal comparisons. No source changes. Other reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -736,10 +742,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/muscle-tissue-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/myelinated-axon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/nociception-pathway.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/organoid-context.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/organoid-structure.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/oviduct-obstruction.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/peak-flow-method.svg` — Not reviewed; purpose, contexts and provenance to establish.
