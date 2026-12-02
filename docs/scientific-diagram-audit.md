@@ -33,24 +33,33 @@ Both illustrations were introduced in `158b8fd`. Their shared templates are in `
 
 Verification: grayscale inspection preserves the route line styles and labels. Diagram text colours #1c3b45, #357a63, #42616a, #176e9a and #a44623 have at least 4.81:1 contrast against both white and #f5f9f7. At 200% page zoom both figures remain locally scrollable and the page did not overflow; scrolling can move the figure below the sticky header that obscured the initial automated screenshot. Approximate protanopia, deuteranopia and tritanopia colour transformations were inspected; direct labels and line styles remain visible. Each image uses an accessible description; the challenge description retains the numbered barrier without naming it.
 
+## Confirmed diagrams: KS3 and Year 9 standalone assets
+
+These sources were introduced by site commits in the history of `public/assets/ks3-diagrams/`. Each is listed once even when reused. KS3 catalogue contexts use `/ks3/lesson/?topic=<topic>`; Year 9 contexts use `/science-catch-up/lesson/?topic=<topic>`. Discovery is based on source references, including the dynamic filename mapping in `public/assets/ks3-catalogue.js` and `public/assets/school-catchup-visuals.js`; additional uses may still need identification. No changes made or priorities assigned.
+
+| Source and diagram | Known contexts and purpose | Status |
+| --- | --- | --- |
+| `cheek-cell.svg` — Human cheek cell | KS3 cells lesson and Year 9 cell-structures catch-up comparison; teaching | Not reviewed |
+| `palisade-cell.svg` — Palisade leaf cell | KS3 cells lesson and its scaffold; Year 9 cell-structures catch-up comparison and specialised-cell teaching | Not reviewed |
+| `ramps.svg` — Ramp comparison | KS3 fair-tests lesson; also decorative link thumbnail in focused writing | Not reviewed |
+| `oxygen-route.svg` — Oxygen route | KS3 the-body lesson and explanation; teaching | Not reviewed |
+| `flower.svg` — Flower section | KS3 reproduction lesson and catch-up scaffold; teaching and supported question | Not reviewed |
+| `reaction-flask.svg` — Closed reaction flask | KS3 chemical-reactions lesson; teaching | Not reviewed |
+| `filtration.svg` — Filtration apparatus | KS3 separating-techniques lesson and catch-up worked example; teaching | Not reviewed |
+| `rock-samples.svg` — Rock sample comparison | KS3 earth-structure lesson; interpretation | Not reviewed |
+| `photosynthesis.svg` — Photosynthesis inputs and outputs | KS3 photosynthesis lesson; teaching | Not reviewed |
+| `displacement.svg` — Displacement reaction | KS3 metals lesson; teaching | Not reviewed |
+| `root-cell-check.svg` — Unfamiliar root cell | Year 9 cell-structures catch-up check; assessment, preserve A/B/C labels | Not reviewed |
+| `gut-transport-check.svg` — Gut transport | Year 9 active-transport catch-up check; assessment, preserve demand | Not reviewed |
+
+All paths in this table are under `public/assets/ks3-diagrams/`. Preliminary screenshots of the two cell diagrams in `/ks3/cells/` at 320, 768 and 1280 px show smaller labels at 320 px; inspect all reuse contexts and available controls before assigning a finding.
+
 ## Discovery still required
 
 The candidate lists below retain untriaged matches, including possible duplicate uses, external assets, icons and simulation graphics. Promote only verified original student-facing static diagrams to individual records, group repeated uses by source, and record all affected contexts. The animated co-transport refresher is not one of the seven static figures; assess its static parts separately without changing animation. Search source references, generated markup, CSS drawings and editable raster sources, including files not matched by the original scan. Assess assessment and answer states separately. The absence of a candidate from the confirmed table is not evidence it is out of scope.
 
 ## Standalone SVG candidates
 
-- [ ] `public/assets/ks3-diagrams/cheek-cell.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/displacement.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/filtration.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/flower.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/gut-transport-check.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/oxygen-route.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/palisade-cell.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/photosynthesis.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/ramps.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/reaction-flask.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/rock-samples.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/ks3-diagrams/root-cell-check.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/practice-diagrams/airway.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/practice-diagrams/antibody.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/practice-diagrams/breath-in.svg` — Not reviewed; purpose, contexts and provenance to establish.
