@@ -60,7 +60,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Krebs cycle | Same (`krebs`) | Updated and verified |
 | Oxidative phosphorylation | Same (`oxphos`) | Updated and verified |
 | Light-dependent reaction | Same (`ldr`) | Deferred |
-| Calvin cycle | Same (`calvin`) | Not reviewed |
+| Calvin cycle | Same (`calvin`) | Reviewed — no change |
 | Anaerobic respiration in animals | Same (`animal`) | Not reviewed |
 | Anaerobic respiration in plants and fungi | Same (`plant`) | Not reviewed |
 | RP1 enzyme method | `public/alevel/practical-methods.js` | Not reviewed |
@@ -232,6 +232,12 @@ These entries are separate models or interactive visual comparisons; shared sour
 - Objective: connect photolysis, electron transport, proton gradients and formation of ATP and reduced NADP.
 - P0: the shared chemiosmosis engine configures NADP reduction with one electron per reduced NADP (`needE:1`), whereas NADP reduction requires two electrons. Correcting this needs coordinated animation, product accounting and verification of interactions with the shared engine; no speculative change made.
 - Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px exercised guided observation, transition to the full model, dark control and horizontal overflow. A 320 px screenshot of controls was inspected; desktop screenshot captured only. No implementation change.
+
+### Calvin cycle — Reviewed — no change
+
+- Objective: relate carbon fixation, reduction and RuBP regeneration to ATP and reduced NADP use.
+- Findings: stated per-turn and per-glucose totals align with the model's documented carbon balance. No high-confidence P0–P2 change identified from the source review. Recent #190/#193 change separate embedded lesson questions, not this standalone model.
+- Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px selected the model, checked the summary, toggled CO₂ and light controls and checked horizontal overflow. Screenshots captured but not visually inspected; the complete animated transition was not verified. No implementation change; no deferral identified.
 
 ## Resume instructions
 
