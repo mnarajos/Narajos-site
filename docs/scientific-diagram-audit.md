@@ -1,0 +1,586 @@
+# Static scientific diagram audit
+
+Status: discovery in progress; no diagrams have been visually reviewed in this audit. This is a candidate file index, not a confirmed inventory of original scientific diagrams. Matches include icons, external assets, interactive graphics and non-scientific material; classify each before review. A file may contain multiple diagrams or reused components.
+
+Resume: identify individual diagrams, authorship, contexts and teaching or assessment purpose; add one entry per diagram with findings, priority, change, verification, commit and deferred work. Check CSS and programmatically generated graphics, editable raster sources and references as well as these candidates. Inspect rendered desktop, tablet and mobile states before marking reviewed. Preserve assessment demand and simulation behaviour. Existing visual coverage documents may help locate contexts but do not substitute for this audit.
+
+Statuses: Not reviewed; Reviewed — no change; Updated and verified; Deferred. Priority: P0 critical, P1 high, P2 medium, P3 low. No priority has been assigned to these untriaged candidates.
+
+## Standalone SVG candidates
+
+- [ ] `public/alevel/independent-practice/co-transport/diagrams/ileum-answer.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/alevel/independent-practice/co-transport/diagrams/ileum.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/alevel/independent-practice/co-transport/diagrams/kidney-answer.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/alevel/independent-practice/co-transport/diagrams/kidney.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/alevel/independent-practice/co-transport/diagrams/plant-answer.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/alevel/independent-practice/co-transport/diagrams/plant.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/alevel/independent-practice/co-transport/diagrams/pump.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/alevel/plant-transport/root-pathways.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/alevel/plant-transport/transport-tissues.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/cheek-cell.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/displacement.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/filtration.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/flower.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/gut-transport-check.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/oxygen-route.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/palisade-cell.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/photosynthesis.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/ramps.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/reaction-flask.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/rock-samples.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/ks3-diagrams/root-cell-check.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/airway.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/antibody.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/breath-in.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/breath-out.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/cast.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/chromatogram.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/circuit-closed.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/circuit-open.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/cuff.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/cycle-curves.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/electrolysis.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/filtration.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/gas-syringe.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/glass-ray.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/inheritance-grid.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/insulation.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/iv-circuit.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/kidney-graft.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/leaf.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/nephron.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/phloem.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/quadrats.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/sarcomere-long.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/sarcomere-short.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/screening-grid.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/septal-openings.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/simple-distillation.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/skin-cool.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/skin-warm.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/synapse-release.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/synapse-rest.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/practice-diagrams/trolley-force.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/required-practicals/rp1-apparatus.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/required-practicals/rp11-apparatus.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/required-practicals/rp3-apparatus.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/required-practicals/rp4-apparatus.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/required-practicals/rp7-tlc.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/required-practicals/rp8-hill.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/required-practicals/rp9-respirometer.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/required-practicals/rp9-yeast.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/stretch.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/challenge-support-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/challenge-support-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/framework-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/framework-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/integrated-learning-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/integrated-learning-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/performance-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/performance-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/responsive-teaching-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/responsive-teaching-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/assets/writing-prompts/same-car-ramps.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/action-potential-ions.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/adh-epo-kidney.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/airway-narrowing.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/alveolar-wall-loss.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/aorta-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/artery-plaque-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/bacteriophage.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/benedicts-controls.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/blood-components.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/body-composition.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/bone-functions.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/brain-regions.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-counting-chamber.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-counting-clumps.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-counting-impedance.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-culture-vessel.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-er-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-mito-protein-import.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-nucleus-rer.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-nucleus-traffic.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-protein-routing.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/cell-secretion-failure.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/chromatography.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/connective-tissue-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/dexa-scan.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/digestion.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/division-fields.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/epithelia-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/er-profiles.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-age-fertility.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-alveolar-area.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-alveolar-barrier.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-alveolar-gradient.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-antigen-recognition.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-asepsis-limit.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-autonomic-cns-pns.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-beta-insulin.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-bilirubin-albumin.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-binary-fission.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-carrier-diffusion.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-chamber-sampling.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-channel-diffusion.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-cholesterol-membrane.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-cilia-movement.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-circulation-path.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-cns-myelin-damage.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-colon-water.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-cone-sensitivity.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-count-dilution.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-crossing-over.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-cytokinesis.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-diabetes-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-enzyme-misrouting.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-extrinsic-receptor.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-feno-measurement.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-fractionation-prep.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-fractionation-spins.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-fungal-digestion.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-fungal-disease-examples.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-fungal-hyphae.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-gamete-patterns.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-gastric-mucus.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-glucose-response.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-glucose-testing-context.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-glucose-tolerance-graph.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-gram-envelope.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-gram-stain-sequence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-growth-graph.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-growth-media.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-hepatocyte-features.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-insulin-targets.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-levels-organisation.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-liver-bruising.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-liver-cirrhosis.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-lysosome-digestion.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-magnification-resolution.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-medulla-control.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-meiosis-copying.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-meiosis-first-division.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-meiosis-orientation.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-meiosis-second-division.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-membrane-labelled.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-menopause-change.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-menopause-therapy.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-mesosome-artefact.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-microbial-environments.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-microbial-metabolites.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-microbiota-benefits.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-microbiota-interventions.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-microbiota-sites.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-mitochondrial-donation.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-mitosis-count.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-mitosis-stages.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-muscle-cell-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-muscle-oxygen-demand.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-nephron-overview.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-oocyte-structure.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-oocyte-unequal-division.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-ovarian-hormones.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-ovarian-lining.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-oxygen-delivery.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-oxygen-diffusion.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-pancreas-two-functions.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-phagocyte-granules.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-population-balance.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-print-magnification.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-prostate-enlargement.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-pulmonary-valve.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-pulses-viability.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-receptor-signalling.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-red-cell-division.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-red-cell-flexibility.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-reproductive-tissue-patterns.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-respiration-atp.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-retinal-convergence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-ribosome-assembly.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-ribosome-types.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-rod-cone-structure.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-sampling-contamination.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-scale-bar-ratio.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-section-stain.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-sister-chromatids.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-smooth-filaments.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-smooth-muscle-lumen.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-sperm-route.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-sperm-structure.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-stem-cell-states.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-surface-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-testicular-hormones.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-testosterone-puberty.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-transplant-risk.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-tubule-atp.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-tubule-limits.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-tubule-transport.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-vad-risks.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-ventilation-example.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-ventricle-damage.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-vesicle-traffic.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-water-active.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f170-wet-mount.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-activity-breathlessness.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-air-blood-prevention.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-antigen-presentation.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-aorta-local-widening.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-aorta-measurements.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-asthma-airway.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-blood-pressure-reading.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-bmi-example.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-bone-mineral.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-bronchiole-alveoli.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-candida-overgrowth.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-care-activity-timeline.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-conjugate-vaccine.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-copd-clearance.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-copd-spirometry.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-cyst-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-disease-cause-examples.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-ecg-electrical.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-examination-methods.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-expired-volume-time.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-fluke-ingestion.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-fracture-alignment.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-fracture-treatment.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-functional-outcome.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-glomerular-barrier.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-graft-immune-tradeoff.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-grip-fasteners.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-helper-b-cells.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-hiatus-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-hiatus-position.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-histoplasma-exposure.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-hiv-stage.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-hodgkin-node-cells.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-hydatid-ingestion.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-image-tissue-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-immune-effectors.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-immune-memory.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-immune-targets.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-immunodeficiency-origins.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-inflamed-joint.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-intestinal-absorption.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-kidney-cysts.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-kidney-volume-filtration.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-levodopa-signalling.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-local-systemic.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-lymph-node-airway.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-malaria-blood-cells.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-malaria-vector.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-melanocytes.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-movement-pathways.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-mrsa-contact.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-myelin-change.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-node-biopsy-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-pressure-readings.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-pulse-oximetry.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-reflux-daily-life.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-risk-prevention.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-risk-probability.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-screen-diagnose-monitor.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-screen-mismatches.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-sickle-vessel.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-sign-symptom.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-sleep-study-bars.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-sleep-study-confounding.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-starting-movement.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-susceptibility-test.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-tb-ventilation.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-tick-bacterium.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-tissues-normal-functions.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-toxoplasma-routes.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-travel-urgency.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-treatment-aims.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-vaccine-delivery.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-vaccine-organisms.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-vitamin-d-calcium.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f171-walking-mechanisms.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-conditional-carrier.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-editing-risk.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-gene-allele-locus.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-gene-expression-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-gene-therapy-methods.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-genetic-consent.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-genotype-environment.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-genotype-phenotype.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-independent-pregnancies.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-meiosis-alleles.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-mitosis-alleles.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-somatic-target.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f172-variant-significance.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f173-biomolecule-tests.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f173-chromatography-partition.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f173-contained-sample.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f173-control-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f174-bmi-calculation.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f174-bmi-composition.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f174-glucose-absorption.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f174-glucose-feedback.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f174-intake-biomarker.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f174-iron-haemoglobin-oxygen.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f174-nutrient-roles.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f174-starch-digestion.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-baseline-pressure.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-blocked-gamete-routes.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-fertilisation-development.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-fertility-factors.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-fsh-lh.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-gamete-meeting.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-history-ultrasound.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-ivf-bypass.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-oocyte-route.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-placenta-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-placenta-orientation.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-placenta-villus.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f175-ultrasound-echo.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f176-analgesic-pathways.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f176-coordination-injury.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f176-eeg-trace.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f176-mri-ct.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f176-synapse-stages.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f177-antagonist-response.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f177-antibiotic-targets.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f177-preclinical-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f177-random-blind.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f177-safety-signal.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f177-study-duration.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/f177-uncontrolled-outcomes.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/gene-delivery.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/genetic-test.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/gut-wall-tissues.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/hypothalamus-pituitary.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/iron-blood-oxygen.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/ivf-icsi.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/lab-sample-workflow.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/meals-energy-iron.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/meiosis.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/membrane-section.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/meninges-csf.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/mrsa-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/muscle-tissue-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/myelinated-axon.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/nociception-pathway.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/organoid-context.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/organoid-structure.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/oviduct-obstruction.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/peak-flow-method.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/placental-exchange.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/protozoan-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/pulse-measurement-context.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/punnett-cross.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/receptor.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/red-cell-capacity.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/red-cell-section.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/reflex-pathway.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/sensory-motor-route.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/threshold-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/trial-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/valve-repair.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/ventricular-assist.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/virus-host.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/virus-particle.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/water-balance.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/white-cell-defence.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [ ] `public/human-biology/white-cell-nuclei.svg` — Not reviewed; purpose, contexts and provenance to establish.
+
+## Possible embedded, referenced or generated graphics
+
+These source matches require triage; they are not a count of diagrams.
+
+- [ ] `public/404.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/about/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-abo-dominance.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-adh-receptor.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-antagonistic-muscles.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-antibiotic-targets.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-antibody-drug.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-antigen-bonds.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-aseptic-actions.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-calvin-supply.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-cardiac-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-cell-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-cell-organisation.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-cell-reuse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-cellulose-structure.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-chloroplast-preparation.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-colorimeter-preparation.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-compact-cells.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-conservation-details.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-context-molecules.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-energy-neural-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-energy-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-enzyme-denaturation.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-exchange-disease-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-exchange-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-exchange-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-farming-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-fertiliser-release.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-fibre-oxygen.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-forced-expiration.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-foundation-gene-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-gene-control-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-gene-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-gene-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-gene-synthesis.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-gene-techniques.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-genetics-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-genome-context.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-glucose-standards.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-herd-immunity.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-homeostasis-purpose.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-ileum-adaptations.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-light-electron-flow.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-linked-crossover.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-lipid-storage.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-magnification-example.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-meiosis-ii-nondisjunction.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-membrane-fluidity.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-metabolism-practicals.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-microscope-comparison.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-muscle-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-named-vessels.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-niche-example.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-nucleic-comparison.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-osmosis-chain.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-osmosis-practical.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-phloem-loading.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-phloem-tracer.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-phosphorus-decomposition.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-plant-fungus.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-plasmid-amplification.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-population-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-population-processes.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-population-recap.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-practical-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-practicals-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-predator-prey-cause.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-promoter-terminator.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-protein-detail.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-proton-leak.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-quadrat-estimate.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-respirometer-control.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-response-core-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-response-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-risk-surface-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-running-mean.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-sampling-choice.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-segment-changes.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-selection-frequency.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-single-cell-exchange.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-smooth-lysosome.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-solute-water-potential.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-sticky-ends.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-succession-competition.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-synapse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-synaptic-delay.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-transcription-access.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-transpiration-air.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-transport-details.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-transport-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-ultrafiltration.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-variation-pool.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-vein-valves.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-viral-assembly.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-water-solvent.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-xerophyte-roll.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-xylem-water-potential.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/chromatography-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/chromatography/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/drawing-bank.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/drawing-worked.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/evidence/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/exam-skills.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/glucose-calibration/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/independent-practice/co-transport/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/inheritance-carrier/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/mitosis-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/osmosis-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/plant-transport/plant-transport.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/practical-chromatography.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/practical-methods.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/practical-observations.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/practical-simulations.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/respiration/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/water-potential/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/catchup-models.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/catchup-visuals.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/diagram-practice.css` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/diagram-practice.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/enzyme-investigation.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/graph-series.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/ks3-catalogue.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/ks3-states.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/learning-feedback.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/science-practice.css` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/science-sequences.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/simulation-shell.css` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/site.css` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/stretch.css` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/toy-ramp.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/diagram-practice/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/gcse/practicals/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/human-biology/challenge.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/human-biology/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/human-biology/membrane-components-revise.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/human-biology/membrane-components-revise.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/human-biology/reproduction-simulation.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/human-biology/skills.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/human-biology/teaching.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/ks3/adaptation/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/ks3/cells/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/ks3/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/ks3/particles/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/privacy/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/science-catch-up/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/science-catch-up/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/science-practice/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/support/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teacher/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching-for-lasting-learning/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/enzyme-investigations/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/enzyme-investigations/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/enzyme-investigations/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/enzyme-investigations/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/gcse/compare-bags/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/gcse/compare-insulation/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/gcse/light-and-photosynthesis/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/gcse/meadow-biodiversity/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/gcse/temperature-change-method/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/gcse/trolley-acceleration/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/focused-writing/order/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/simulations/bioenergetics/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/simulations/cardiac-cycle/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/simulations/enzyme-inhibition/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/simulations/enzyme-kinetics/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/simulations/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teaching/simulations/molecular-biology/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/terms/index.html` — Not reviewed; identify relevant diagrams and contexts.
