@@ -25,7 +25,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Ovulation and fertilisation | `public/human-biology/reproduction-simulation.js` | Not reviewed | |
 | Gas pressure | `public/ks3/particles/`, `public/assets/ks3-gas-pressure.js` | Reviewed — no change | See review below |
 | Changes of state | `public/assets/ks3-states.js` | Updated and verified | See review below |
-| Toy ramp | `public/assets/toy-ramp.js` | Not reviewed | |
+| Toy ramp | `public/assets/toy-ramp.js` | Reviewed — no change | See review below |
 | Earth rotation (day and night) | `public/assets/ks3-catalogue.js` (`earth`) | Not reviewed | Check recent KS3 route integrations |
 | Circuit switch | `public/assets/ks3-catalogue.js` (`circuits`) | Not reviewed | Check recent KS3 route integrations |
 | Moments balance | `public/assets/ks3-catalogue.js` (`moments`) | Not reviewed | Check recent KS3 route integrations |
@@ -57,6 +57,13 @@ The requested exclusion covers integrations during the four days preceding 2026-
 - P1: the tracker is reconstructed when phase composition changes; the former label could suggest continuous tracking between snapshots. Changed the label and added a brief reset note in `public/assets/ks3-states.js`; existing heating, cooling and motion remain unchanged.
 - Verification: source and diff inspected; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px exercised tracking, heat, melting, cooling and overflow. The 320 px model screenshot was visually inspected; desktop screenshot was captured but not visually inspected.
 - Deferred: continuous particle trajectories through phase changes would require a different model and reliable scientific/behavioural verification.
+
+### Toy ramp — Reviewed — no change
+
+- Objective: compare runs while controlling variables and reading distance from the ramp.
+- Findings: settings, labelled comparison history and reduced-motion result support controlled comparison; the page labels distances as model outcomes. No high-confidence P0–P2 change identified. The model assumes a load increases distance; whether that holds for a particular real toy depends on its losses, so the model note remains important.
+- Verification: source reviewed; focused Playwright checks with system Chromium at 1280 px and 320 px exercised two rolls, angle selection, run history and horizontal overflow with reduced motion. The 320 px model screenshot was visually inspected. No implementation change.
+- Deferred: a physically predictive load/friction model would require additional scientific modelling and verification beyond this task.
 
 ## Resume instructions
 
