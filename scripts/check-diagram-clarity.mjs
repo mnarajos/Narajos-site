@@ -25,6 +25,9 @@ try {
     await correct.check();
     assert(await correct.isChecked());
     assert(!await wrong.isChecked());
+    const semantics = await group.ariaSnapshot();
+    assert.match(semantics, /radiogroup "Which dimension remains constant/);
+    assert.match(semantics, /radio "Width of the A band" \[checked\]/);
     await question.getByRole('button', {name:'Check answer'}).click();
     assert.match(await question.getByRole('status').innerText(), /correct/i);
     await page.addScriptTag({content:axe.source});

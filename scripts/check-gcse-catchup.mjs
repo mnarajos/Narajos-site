@@ -299,7 +299,6 @@ export async function checkGCSECatchup(browser, base) {
       ["chromatography", "A sample spot and a solvent front"],
       ["electromagnet-switch", "Two coils have the same current"],
       ["selection-and-variation", "Two of five symbols are dark"],
-      ["amylase-endpoint", "Equal volumes of amylase and starch"],
       ["quadrat-evidence", "On a field grid"],
       ["reacting-masses", "Six magnesium atoms react with three"],
       ["temperature-evidence", "Both methods start at twenty degrees"],

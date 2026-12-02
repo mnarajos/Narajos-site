@@ -29,5 +29,12 @@ try {
     }
     await page.close();
   }
+  const lesson=await browser.newPage({viewport:{width:320,height:850}});
+  await lesson.goto(base+'/science-catch-up/lesson/?topic=amylase-endpoint&year=10');
+  const preparation=lesson.locator('svg[aria-label*="Equal volumes of amylase and starch"]');
+  assert.equal(await lesson.locator('#catchup-evidence').locator(preparation).count(),0,'Do not duplicate the worked diagram in the opening');
+  assert.equal(await lesson.locator('.school-current-stage').locator(preparation).count(),1,'Keep the diagram with its worked explanation');
+  assert(await lesson.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await lesson.close();
   console.log('Instructional layout checks passed.');
 } finally {await browser.close();server.close();}
