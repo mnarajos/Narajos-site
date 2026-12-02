@@ -12,10 +12,10 @@
 <path d="M75 158v77m-6-8 6 8 6-8" fill="none" stroke="#276972" stroke-width="2.5"/>
 <rect x="126" y="178" width="132" height="31" rx="15" fill="#f1d9ca" stroke="#ad6748" stroke-width="2"/>
 <text x="192" y="199" text-anchor="middle" font-size="15">Seminal vesicle</text>
-<path d="M126 194h-39m8-6-8 6 8 6" fill="none" stroke="#ad6748" stroke-width="2"/>
+<path d="M126 194H75m8-6-8 6 8 6" fill="none" stroke="#ad6748" stroke-width="2"/>
 <rect x="139" y="241" width="108" height="31" rx="15" fill="#f1d9ca" stroke="#ad6748" stroke-width="2"/>
 <text x="193" y="262" text-anchor="middle">Prostate</text>
-<path d="M139 257H87m8-6-8 6 8 6" fill="none" stroke="#ad6748" stroke-width="2"/>
+<path d="M139 257H75m8-6-8 6 8 6" fill="none" stroke="#ad6748" stroke-width="2"/>
 <path d="M75 235v66m-6-8 6 8 6-8" fill="none" stroke="#276972" stroke-width="2.5"/><text x="95" y="298">Urethra</text>
 <text x="140" y="333" text-anchor="middle">Glands add fluid to semen</text>
 <text x="140" y="358" text-anchor="middle" font-size="15">Simplified pathway;</text><text x="140" y="379" text-anchor="middle" font-size="15">not a body section or to scale</text>
