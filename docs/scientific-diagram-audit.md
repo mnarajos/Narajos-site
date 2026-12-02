@@ -208,7 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source | Context and purpose | Status |
 | --- | --- | --- |
+| `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+ADH/EPO recap review: the teaching diagram contrasts water reabsorption from the collecting duct with kidney signalling to bone marrow. The collecting-duct text crossed the narrow box boundaries. Widened the box around the existing label and shortened the adjacent arrow while retaining its direction to blood. Compared before/after at 320, 768 and 1280 px; no page overflow observed. The labelled pathways and accessible description remain unchanged. Area 3 route, visual-integrity and site checks and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
 Action-potential ion review: visually inspected the teaching figure at 320, 768 and 1280 px. The two stages label outside and inside, identify the ions and use arrows in the correct directions; channels intersect the membrane intentionally. The caption and alternative describe the simplified mechanism. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -248,7 +251,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/adh-epo-kidney.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/airway-narrowing.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/alveolar-wall-loss.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/aorta-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
