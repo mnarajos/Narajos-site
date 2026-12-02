@@ -17,9 +17,9 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Chromatography (RP7) | `public/alevel/chromatography/` | Not reviewed | Recent #188; excluded |
 | Chloroplast extracts (RP8) | `public/alevel/#practical-8-simulation` | Not reviewed | |
 | Respiration (RP9) | `public/alevel/respiration/` | Not reviewed | |
-| Animal responses (RP10) | `public/alevel/#practical-10-simulation` | Not reviewed | |
+| Animal responses (RP10) | `public/alevel/#practical-10-simulation` | Reviewed — no change | See review below |
 | Glucose calibration (RP11) | `public/alevel/glucose-calibration/` | Not reviewed | Recent #186; excluded |
-| Quadrat fieldwork (RP12) | `public/alevel/#practical-12-simulation` | Not reviewed | Check overlap with open #191 before review |
+| Quadrat fieldwork (RP12) | `public/alevel/#practical-12-simulation` | Reviewed — no change | #191 adds a separate activity; see review below |
 | Molecular biology | `public/teaching/simulations/molecular-biology/` | Not reviewed | Identify constituent models individually |
 | Bioenergetics | `public/teaching/simulations/bioenergetics/` | Not reviewed | Recent #189, #190, #193 affect parts; identify eligible constituent models |
 | Ovulation and fertilisation | `public/human-biology/reproduction-simulation.js` | Not reviewed | |
@@ -108,6 +108,20 @@ These entries are separate models or interactive visual comparisons; shared sour
 - Findings: settings, labelled comparison history and reduced-motion result support controlled comparison; the page labels distances as model outcomes. No high-confidence P0–P2 change identified. The model assumes a load increases distance; whether that holds for a particular real toy depends on its losses, so the model note remains important.
 - Verification: source reviewed; focused Playwright checks with system Chromium at 1280 px and 320 px exercised two rolls, angle selection, run history and horizontal overflow with reduced motion. The 320 px model screenshot was visually inspected. No implementation change.
 - Deferred: a physically predictive load/friction model would require additional scientific modelling and verification beyond this task.
+
+### Choice chamber (RP10) — Reviewed — no change
+
+- Objective: distinguish speed-dependent accumulation from directional movement using tracks and observations.
+- Findings: tracks, sided movement summaries, reset, independent groups and prediction/application feedback link observations to kinesis and taxis; model assumptions and controlled conditions are explicit. No high-confidence P0–P2 change identified.
+- Verification: source and model rules reviewed against `docs/required-practicals-simulations.md`; `checkPracticalSimulations` passed using system Chromium at 390 px, including step, reset, track selection and comparison. No visual inspection or implementation change.
+- Deferred: none identified.
+
+### Quadrat sampling (RP12) — Reviewed — no change
+
+- Objective: compare sampling methods, estimate abundance and interpret association with moisture cautiously.
+- Findings: field, observation table, sampling rule, model population and questions distinguish sample estimates from field counts and association from causation. No high-confidence P0–P2 change identified. Open #191 adds a separate sun/shade activity and does not modify this model's source.
+- Verification: source and model rules reviewed against `docs/required-practicals-simulations.md`; `checkPracticalSimulations` passed using system Chromium at 390 px, including sampling and method controls. No visual inspection or implementation change.
+- Deferred: none identified.
 
 ## Resume instructions
 
