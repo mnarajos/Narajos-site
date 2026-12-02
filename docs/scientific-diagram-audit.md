@@ -209,6 +209,11 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f176-analgesic-pathways.svg` | F176 pain recap `/human-biology/#catchup/f176/a3/2`; compare simplified NSAID and opioid pathways. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f176-coordination-injury.svg` | F176 injury teaching `/human-biology/#catchup/f176/a4`; locate a fictional injury near the cerebellum. Assessment-sensitive. | Reviewed — no change in teaching use; recap reuse remains to inspect. |
+| `public/human-biology/f176-eeg-trace.svg` | F176 investigations teaching and recap `/human-biology/#catchup/f176/a5`; show an illustrative EEG trace. Assessment-sensitive. | Reviewed — no change in teaching use; model/recap states remain to inspect. |
+| `public/human-biology/f176-mri-ct.svg` | Same investigations lesson and recap; compare imaging methods. Assessment-sensitive. | Reviewed — no change in teaching use; model/recap states remain to inspect. |
+| `public/human-biology/f176-synapse-stages.svg` | F176 synapse teaching, model and recap `/human-biology/#catchup/f176/a2`, `/human-biology/#catchup/f176/a2/2`; trace chemical transmission. Assessment-sensitive. | Deferred — P2: labels shrink in the narrow rendering; other model/recap states remain to inspect. |
 | `public/human-biology/f175-baseline-pressure.svg` | F175 antenatal teaching/model `/human-biology/#catchup/f175/2.1` and F171 evidence recap `/human-biology/#catchup/f171/a4/1`; distinguish a baseline from a trend. | Reviewed — no change in teaching and recap uses; model state remains to inspect. |
 | `public/human-biology/f175-oocyte-route.svg` | F175 gamete teaching/model and key-ideas mapping `/human-biology/#catchup/f175/a1`, `/human-biology/#catchup/f175/a1/0`; follow a secondary oocyte towards the uterus. Assessment-sensitive. | Reviewed — no change in teaching use; model and key-ideas states remain to inspect. |
 | `public/human-biology/f175-history-ultrasound.svg` | F175 antenatal teaching `/human-biology/#catchup/f175/2.1`; compare history and ultrasound evidence. Assessment-sensitive. | Reviewed — no change in teaching use; key-ideas reuse remains to inspect. |
@@ -463,6 +468,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+F176 nervous-system figures: inspected the five teaching or recap views at 320 and 1280 px. The captions qualify the fictional injury, illustrative traces and simplified synapse and analgesic pathways. The synapse figure shrinks labels at 320 px, deferred for responsive review. No source changes or assessment cues added. Other model/recap states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 F175 baseline and oocyte route: inspected both teaching figures at 320 and 1280 px and the F171 baseline recap at 320 px. The baseline has one point and an unknown later reading; the route and caption distinguish the gap, fimbriae and transport. No source changes. Model/key-ideas states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F175 placenta and antenatal figures: inspected six recap or teaching figures at 320 and 1280 px, and the three placenta teaching uses at 320 px. Their captions distinguish maternal and foetal blood, the selected villus and conditional outcomes. Dense placenta labels need a larger narrow-screen arrangement, deferred. Split the ultrasound pulse and echo paths so both receive arrowheads; compared before/after at mobile and desktop and inspected the corrected 768 px render. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other contexts, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -702,11 +709,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f176-analgesic-pathways.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f176-coordination-injury.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f176-eeg-trace.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f176-mri-ct.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f176-synapse-stages.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f177-antagonist-response.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f177-antibiotic-targets.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f177-preclinical-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
