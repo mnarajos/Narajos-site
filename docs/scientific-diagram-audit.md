@@ -196,6 +196,20 @@ KS3 open/closed circuit review: the teaching model compares a broken single loop
 
 Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?activity=iv-circuit#topic-p2`. A 320 px render shows the B and C markers obscuring the voltmeter and resistor; 768 and 1280 px renders separate them. The enlarged diagram pans locally at narrow widths and provides an alternative, but requires horizontal navigation. The target controls and instructions are part of the assessment; repositioning them must retain target sizes, connections, keyboard and drag behaviour, and not give away the answer. Defer a layout change until these constraints can be met without creating new collisions. Inspected all three rendered sizes and the mobile enlarged view; no code changed. Complete scientific, contrast, colour-vision and other reuse checks before closing this entry. See the Git history of this log for the audit reference.
 
+## Confirmed diagrams: KS3 pollen models
+
+Original generated diagrams in `public/assets/ks3-catchup-models.js` and `public/assets/science-sequences.js`, encountered in `/ks3/lesson/?topic=reproduction`. They are static states within interactive teaching controls; inspect each state in context without changing behaviour. Reuse and additional model states elsewhere remain to be discovered.
+
+| State | Purpose | Status |
+| --- | --- | --- |
+| Flower: pollen reaches stigma (`flower(false)`) | Show pollination. | Not reviewed |
+| Flower: pollen misses stigma (`flower(true)`) | Contrast an unsuccessful transfer. | Not reviewed |
+| Flower: pollen tube grows (`flower(false, true)`) | Show the route towards the ovule. | Not reviewed |
+| Sequence: pollination (`science-sequence`, stage 1) | Show a pollen grain reaching the stigma. | Not reviewed |
+| Sequence: tube starts (`science-sequence`, stage 2) | Show growth down the style. | Not reviewed |
+| Sequence: tube reaches ovule (`science-sequence`, stage 3) | Show the male nucleus travelling towards an ovule. | Not reviewed |
+| Sequence: fertilisation (`science-sequence`, stage 4) | Show the nuclei joining. | Not reviewed |
+
 ## Discovery still required
 
 The candidate lists below retain untriaged matches, including possible duplicate uses, external assets, icons and simulation graphics. Promote only verified original student-facing static diagrams to individual records, group repeated uses by source, and record all affected contexts. The animated co-transport refresher is not one of the seven static figures; assess its static parts separately without changing animation. Search source references, generated markup, CSS drawings and editable raster sources, including files not matched by the original scan. Assess assessment and answer states separately. The absence of a candidate from the confirmed table is not evidence it is out of scope.
