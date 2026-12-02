@@ -209,6 +209,12 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f175-history-ultrasound.svg` | F175 antenatal teaching `/human-biology/#catchup/f175/2.1`; compare history and ultrasound evidence. Assessment-sensitive. | Reviewed — no change in teaching use; key-ideas reuse remains to inspect. |
+| `public/human-biology/f175-ivf-bypass.svg` | F175 IVF recap `/human-biology/#catchup/f175/a4/1`; illustrate conditional embryo transfer. Assessment-sensitive. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f175-placenta-orientation.svg` | F175 placenta teaching and recaps `/human-biology/#catchup/f175/a2`, `/human-biology/#catchup/f175/a2/0`, `/human-biology/#catchup/f175/a2/1`; locate the placenta. Assessment-sensitive. | Deferred — P1: dense labels are small in narrow views; provide more room. |
+| `public/human-biology/f175-placenta-many-villi.svg` | Same contexts; show selected villi and blood spaces. Assessment-sensitive. | Deferred — P1: dense labels are small in narrow views; provide more room. |
+| `public/human-biology/f175-placenta-villus.svg` | Same contexts; show a villus and gas transfer. Assessment-sensitive. | Deferred — P1: dense labels are small in narrow views; provide more room and review leader spacing. |
+| `public/human-biology/f175-ultrasound-echo.svg` | F175 ultrasound recap `/human-biology/#catchup/f175/a2/2`; follow pulse and returning echo. Assessment-sensitive. | Updated and verified — P1: restored the outgoing pulse arrowhead. |
 | `public/human-biology/f175-blocked-gamete-routes.svg` | F175 fertility worked model and recaps `/human-biology/#catchup/f175/a3`, `/human-biology/#catchup/f175/a3/0`, `/human-biology/#catchup/f175/a3/1`; illustrate blocked routes. Assessment-sensitive. | Reviewed — no change in recap; model and other use remain to inspect. |
 | `public/human-biology/f175-fertilisation-development.svg` | F175 gamete worked model and recap `/human-biology/#catchup/f175/a1`, `/human-biology/#catchup/f175/a1/1`; trace conditional development. Assessment-sensitive. | Reviewed — no change in recap; model state remains to inspect. |
 | `public/human-biology/f175-fertility-factors.svg` | F175 fertility recap `/human-biology/#catchup/f175/a3/1`; compare two possible difficulties. Assessment-sensitive. | Reviewed — no change; no priority finding. |
@@ -455,6 +461,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+F175 placenta and antenatal figures: inspected six recap or teaching figures at 320 and 1280 px, and the three placenta teaching uses at 320 px. Their captions distinguish maternal and foetal blood, the selected villus and conditional outcomes. Dense placenta labels need a larger narrow-screen arrangement, deferred. Split the ultrasound pulse and echo paths so both receive arrowheads; compared before/after at mobile and desktop and inspected the corrected 768 px render. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other contexts, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 F175 fertility and gamete figures: inspected four recaps and the later meeting model at 320 and 1280 px. Captions qualify the fictional bilateral obstruction, possible gamete meeting and conditional development; the meeting model shrinks labels on mobile, deferred for responsive review. No source changes or assessment cues added. Other model/recap states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F174 nutrient figures: inspected teaching or worked states at 320 and 1280 px. The captions qualify nutrient roles, symbolic blood evidence and omitted digestion intermediates. The two worked figures shrink labels on mobile, deferred for responsive review. No source changes or assessment cues added. Other model/key-ideas states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -669,6 +677,8 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+Discovery note: `f175-many-villi.svg` has no production source reference in the current search; existing catch-up checks explicitly assert that it is not rendered. Keep it in discovery until generated or indirect uses have been ruled out.
+
 The candidate lists below retain untriaged matches, including possible duplicate uses, external assets, icons and simulation graphics. Promote only verified original student-facing static diagrams to individual records, group repeated uses by source, and record all affected contexts. The animated co-transport refresher is not one of the seven static figures; assess its static parts separately without changing animation. Search source references, generated markup, CSS drawings and editable raster sources, including files not matched by the original scan. Assess assessment and answer states separately. The absence of a candidate from the confirmed table is not evidence it is out of scope.
 
 ## Standalone SVG candidates
@@ -688,14 +698,8 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-baseline-pressure.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f175-history-ultrasound.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f175-ivf-bypass.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-oocyte-route.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f175-placenta-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f175-placenta-orientation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f175-placenta-villus.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f175-ultrasound-echo.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f176-analgesic-pathways.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f176-coordination-injury.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f176-eeg-trace.svg` — Not reviewed; purpose, contexts and provenance to establish.
