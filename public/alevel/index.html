@@ -112,6 +112,10 @@ fieldset.q legend{font-size:1.18rem;font-weight:700;line-height:1.4;margin-botto
 .hint{color:var(--muted);margin:.2rem 0 .4rem;font-size:.93rem}
 .opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer}
 .opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.pilot-check{margin:1.5rem 0;padding-block:1rem;border-block:1px solid var(--line)}
+.pilot-check legend{line-height:1.5}.pilot-check legend strong{display:inline-block;margin-bottom:.45rem}
+.pilot-option{display:flex;gap:.65rem;align-items:flex-start;margin:.65rem 0;cursor:pointer}.pilot-option input{flex:none;width:1.2rem;height:1.2rem;margin:.2rem 0;accent-color:var(--acc)}
+.pilot-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.pilot-check [data-pilot-feedback]{overflow-wrap:anywhere}
 .opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
 .opt .otext{flex:1}
 .mark{font-weight:700;font-size:.9rem}
@@ -6268,7 +6272,7 @@ var L=null;
 function render(h,focus){
  window.ALevelVocabulary.setPage({topic:L&&L.t,concept:L&&L.c&&L.c.id});
  var hold=$("#hold");["#tierfs","#setbox"].forEach(function(x){var e=$(x);if(e&&main.contains(e))hold.appendChild(e);});
- document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");main.innerHTML=h;if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);
+ document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");main.innerHTML=h;wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);
  if(focus!==false){var f=$("h1",main);if(f){f.setAttribute("tabindex","-1");f.focus({preventScroll:true});}}
 }
 
@@ -6713,15 +6717,39 @@ function muscleCatchupFigures(topic,concept,group){
  }
  return replacement;
 }
+// Pilot checks read the authored question and feedback directly from the bank.
+// Their local state is deliberately separate from the scored Revise queue.
+var pilotChecks={
+ mitosis:{topic:'a2',concept:'mitosis',question:'Look at the diagram. Which cell is in anaphase?',hint:'Compare the arrangement of the chromatids in each cell.',term:'sister-chromatid',label:'chromatids'},
+ sliding:{topic:'a6',concept:'sliding2',question:'What makes a myosin head detach from actin?',hint:'Distinguish ATP binding from ATP hydrolysis.',term:'hydrolysis',label:'hydrolysis'}
+};
+function pilotQuestion(key){var config=pilotChecks[key],concept=config&&DATA[config.topic].byId[config.concept];return concept&&concept.qs.find(function(q){return q.t==='mcq'&&q.q===config.question;});}
+function pilotCheckHTML(key){
+ var q=pilotQuestion(key);if(!q)return '';
+ return '<form class="pilot-check" data-word-help-scope data-pilot-check="'+key+'" novalidate><fieldset class="q"><legend><strong>Check your understanding</strong><br>'+fmt(q.q)+'</legend>'+(q.fig?figHTML(q.fig):'')+q.opts.map(function(option,i){return '<label class="pilot-option"><input type="radio" name="pilot-'+key+'" value="'+i+'"> <span>'+fmt(option)+'</span></label>';}).join('')+'</fieldset><div class="pilot-actions"><button class="btn" type="submit">Check</button> <button class="btn" type="button" data-pilot-hint>Hint</button></div><p data-pilot-clue hidden></p><span data-pilot-hint-status class="sr-only" role="status" aria-live="polite"></span><button class="btn" type="button" data-pilot-help hidden>Help: reveal answer</button><p data-pilot-feedback role="status" aria-live="polite"></p><button class="btn" type="button" data-pilot-reteach hidden>Return to explanation</button><p class="spec">This check is not saved.</p></form>';
+}
+function wirePilotChecks(scope){
+ scope.querySelectorAll('[data-pilot-check]').forEach(function(form){
+  var key=form.dataset.pilotCheck,q=pilotQuestion(key),config=pilotChecks[key];if(!q)return;
+  var feedback=form.querySelector('[data-pilot-feedback]'),hint=form.querySelector('[data-pilot-hint]'),clue=form.querySelector('[data-pilot-clue]'),help=form.querySelector('[data-pilot-help]'),reteach=form.querySelector('[data-pilot-reteach]'),celebrated=false;
+  window.ALevelVocabulary?.setAssessment(form,{incidental:[config.term]});
+  hint.addEventListener('click',function(){var at=config.hint.indexOf(config.label);clue.setAttribute('data-word-help-text','');if(at>=0&&window.NarajosVocabulary)window.NarajosVocabulary.append(clue,[config.hint.slice(0,at),{term:config.term,label:config.label},config.hint.slice(at+config.label.length)+' Answer-revealing Help becomes available shortly.']);else clue.textContent=config.hint+' Answer-revealing Help becomes available shortly.';clue.hidden=false;form.querySelector('[data-pilot-hint-status]').textContent='Hint shown.';window.ALevelVocabulary?.update();hint.disabled=true;setTimeout(function(){if(form.isConnected)help.hidden=false;},10000);});
+  help.addEventListener('click',function(){feedback.textContent='Answer: '+q.opts[q.a]+'. '+q.why+' Return to the explanation, then try again.';reteach.hidden=false;window.ALevelVocabulary?.setAssessment(form,{completed:true});});
+  reteach.addEventListener('click',function(){var heading=key==='sliding'?scope.querySelector('#pilot-atp-explanation'):form.closest('.companion-chunk')?.querySelector('h3');if(heading){heading.tabIndex=-1;heading.focus();heading.scrollIntoView({block:'start'});}});
+  form.addEventListener('submit',function(event){event.preventDefault();var chosen=form.querySelector('input:checked');if(!chosen){feedback.textContent='Choose an answer first.';return;}var index=Number(chosen.value),correct=index===q.a;
+   feedback.innerHTML=(correct?KeystoneFeedback.markup('correct',{key:q.q,animate:!celebrated}):'<strong>Not yet.</strong>')+' Your answer: '+fmt(q.opts[index])+'. '+fmt(correct?q.why:((q.fb&&q.fb[index])||'Look again at the evidence before trying another answer.'))+(correct?' Continue to the next section.':' Try again.');if(correct)celebrated=true;
+   reteach.hidden=correct;window.ALevelVocabulary?.setAssessment(form,correct?{completed:true}:{incidental:[config.term]});
+  });
+ });
+}
 function catchupChunks(notes,synapse,topic,concept){
  if(topic==='a6'&&concept==='sliding2'){
   var muscleFigure=function(group){return muscleCatchupFigures(topic,concept,group);};
   return '<div class="companion-chunk"><h3>Calcium exposes binding sites</h3><p>An action potential spreads into the muscle fibre, causing the sarcoplasmic reticulum to release calcium ions. Calcium causes tropomyosin to move, exposing myosin-binding sites on actin.</p>'+muscleFigure(0)+
-   '<p><strong>Predict:</strong> If tropomyosin remained over the binding sites, what would happen to cross-bridge formation?</p><details><summary>Review answer</summary><p>Myosin heads could not bind to the covered sites on actin, so cross-bridges could not form there. Continue by following a head once a site is exposed.</p></details></div>'+
+   '<p><strong>Predict:</strong> If tropomyosin remained over the binding sites, what would happen to cross-bridge formation?</p><details><summary>Review answer</summary><p>Myosin heads could not bind to the covered sites on actin, so cross-bridges could not form there. Continue by following a head once a site is exposed.</p></details><p>Recall the cross-bridge cycle from part 1 before following it in more detail.</p>'+pilotCheckHTML('sliding')+'</div>'+
    '<div class="companion-chunk"><h3>Cross-bridge and power stroke</h3><p>A myosin head carrying ADP and Pi binds to actin, forming an actinomyosin cross-bridge. The attached head pivots, pulling actin towards the sarcomere centre; Pi and then ADP are released.</p>'+muscleFigure(1)+
    '<p>The energy for the power stroke was stored in the head when ATP was hydrolysed during recocking.</p></div>'+
-   '<div class="companion-chunk"><h3>ATP detaches and recocks the head</h3><p>ATP binding detaches myosin from actin. ATP hydrolase hydrolyses ATP; the energy released recocks the head, which retains ADP and Pi. Calcium activates ATP hydrolase.</p>'+muscleFigure(2)+
-   '<p><strong>Apply:</strong> What would happen to attached myosin heads if ATP were unavailable?</p><details><summary>Review answer</summary><p>Without ATP binding, attached heads cannot detach. Binding and hydrolysis have distinct roles: hydrolysis recocks a detached head. Use the model above to follow the cycle again.</p></details></div>'+
+   '<div class="companion-chunk"><h3 id="pilot-atp-explanation">ATP detaches and recocks the head</h3><p>ATP binding detaches myosin from actin. ATP hydrolase hydrolyses ATP; the energy released recocks the head, which retains ADP and Pi. Calcium activates ATP hydrolase.</p>'+muscleFigure(2)+'</div>'+
    '<div class="companion-chunk"><h3>Calcium returns to storage</h3><p>When stimulation stops, calcium is actively transported back into the sarcoplasmic reticulum. As calcium falls, tropomyosin again covers the binding sites.</p>'+muscleFigure(3)+'</div>';
  }
  if(topic==='a2'&&concept==='mitosis'){
@@ -6730,7 +6758,7 @@ function catchupChunks(notes,synapse,topic,concept){
    '<details><summary>Review answer</summary><p>Replication produces two sister chromatids joined at a centromere: together they are one replicated chromosome. The chromatids separate later in mitosis.</p></details></div>'+
    '<div class="companion-chunk"><h3>Mitosis: separate the chromatids</h3><p>Follow the chromosomes through the four stages. In prophase chromosomes condense, the nuclear envelope breaks down and a spindle forms. At metaphase the chromosomes align at the equator, attached to spindle fibres. In anaphase the centromeres divide and sister chromatids move to opposite poles. Nuclear envelopes reform in telophase.</p>'+cellFigure(1)+
    '<p><strong>Interpret:</strong> Which change in the diagram would help you distinguish anaphase from metaphase?</p><details><summary>Review answer</summary><p>At metaphase duplicated chromosomes are aligned at the equator. In anaphase sister chromatids have separated and move towards opposite poles. Compare the visible arrangement rather than relying on the cell outline.</p></details>'+
-   '<p><strong>Cytokinesis</strong> divides the cytoplasm, usually after nuclear division. The daughter cells normally have the same chromosome number and genetic information as the parent cell, assuming accurate replication and segregation.</p></div>'+
+   '<p><strong>Cytokinesis</strong> divides the cytoplasm, usually after nuclear division. The daughter cells normally have the same chromosome number and genetic information as the parent cell, assuming accurate replication and segregation.</p>'+pilotCheckHTML('mitosis')+'</div>'+
    '<div class="companion-chunk"><h3>From diagrams to evidence</h3><p>Real cells do not appear in a fixed order in a microscope field. Look for chromosome arrangement and separation, then use the root-tip practical to interpret micrographs and estimate a mitotic index.</p><p><a href="#practical-2">Explore RP2: root-tip squash and mitotic index</a></p></div>'+
    '<div class="companion-chunk"><h3>Cell division and other processes</h3><p>Uncontrolled cell division can lead to tumours; some cancer treatments target dividing cells. Prokaryotic cells divide by binary fission; viruses are assembled using host-cell machinery rather than dividing by mitosis.</p>'+cellFigure(2)+
    (window.ALevelMitosisCancer?window.ALevelMitosisCancer.render(topic,concept,2):'')+
