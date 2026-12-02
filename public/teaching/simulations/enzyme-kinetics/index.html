@@ -325,7 +325,7 @@
     <div class="ctrl lvl2">
       <div class="head"><label for="s-ph">pH</label><span class="read" id="r-ph">7.0</span></div>
       <input type="range" id="s-ph" class="track-ph" min="1" max="14" value="7" step="0.5">
-      <div class="sub"><span class="optimum-note" id="opt-ph">The optimum pH for this enzyme is pH 7</span>. Away from the optimum the active site changes shape, so the substrate no longer fits.</div>
+      <div class="sub"><span class="optimum-note" id="opt-ph">The optimum pH for this enzyme is pH 7</span>. Away from the optimum, changes to the active site can reduce substrate binding or activity.</div>
     </div>
 
     <div class="ctrl lvl2">
@@ -355,7 +355,7 @@
     <details class="notes lvl3">
       <summary>The science behind the model</summary>
       <p><b>Specificity.</b> Each enzyme has a differently shaped active site. Only a substrate with a complementary shape can bind, so amylase cannot digest protein however much of it you add.</p>
-      <p><b>Two different temperature effects.</b> Cold isn't denaturing — molecules simply move slowly, so there are fewer collisions, and warming restores the rate. Heat above the optimum <em>denatures</em> the enzyme: the shape is ruined permanently and does not return on cooling.</p>
+      <p><b>Two different temperature effects.</b> Cold isn't denaturing — molecules simply move slowly, so there are fewer collisions, and warming restores the rate. At sufficiently high temperatures enzymes can <em>denature</em>: their shape changes and may not return on cooling.</p>
       <p><b>pH does both.</b> A small shift from the optimum distorts the active site and slows the enzyme, and that part is reversible. An extreme pH breaks the bonds holding the protein's shape and denatures it permanently — which is why stomach acid destroys salivary amylase once food is swallowed, and why pepsin is finished once it reaches the alkaline small intestine.</p>
       <p><b>Arbitrary units.</b> Rate is shown in AU, scaled so that the standard conditions (the default concentrations, 37 °C, optimum pH) give a rate of 1.00 AU. Real rates would be measured as product formed per unit volume per second (mol dm<sup>-3</sup> s<sup>-1</sup>); AU lets you compare conditions without inventing units the model can't justify.</p>
       <p><b>Saturation.</b> With a fixed number of enzymes, adding more substrate stops increasing the rate once every active site is always occupied — that ceiling is the maximum rate.</p>

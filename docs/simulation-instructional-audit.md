@@ -8,7 +8,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 
 | Activity | Location | Status | Note |
 | --- | --- | --- | --- |
-| Enzyme kinetics | `public/teaching/simulations/enzyme-kinetics/` | Not reviewed | |
+| Enzyme kinetics | `public/teaching/simulations/enzyme-kinetics/` | Updated and verified | See review below |
 | Enzyme inhibition | `public/teaching/simulations/enzyme-inhibition/` | Not reviewed | |
 | Cardiac cycle | `public/teaching/simulations/cardiac-cycle/` | Not reviewed | |
 | Neuron action potential | Catalogue links to external PhET | Not reviewed | Recent #187; excluded |
@@ -171,6 +171,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - P0: the text described original strands as never destroyed and implied only two original-containing molecules exist generally. Qualified both statements as the outcome of tracing one starting molecule in the model, preserving the intended evidence pattern.
 - P1 deferred: the band and strand labels are very small on a 320 px screen; see the shared molecular-diagram finding under transcription.
 - Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the model, sought its final stage, checked both revised statements and horizontal overflow. The 320 px screenshot was visually inspected; desktop screenshot captured only.
+
+### Enzyme kinetics — Updated and verified
+
+- Objective: investigate specificity and effects of enzyme/substrate concentration, temperature and pH on activity.
+- P0: the pH control implied any departure from optimum prevents binding, and the notes claimed all temperatures above the optimum permanently denature enzymes. Qualified both descriptions to reflect reduced activity and denaturation at sufficiently high temperatures; model settings and intended questions are unchanged.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px exercised detail levels, pH, explanatory notes, start/pause and horizontal overflow. A 320 px screenshot was visually inspected; desktop screenshot captured only.
+- Deferred: none identified.
 
 ## Resume instructions
 
