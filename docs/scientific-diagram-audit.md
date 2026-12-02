@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/meiosis.svg` | F172 gene teaching/model `/human-biology/#catchup/f172/a1`; compare homologues before and after replication. | Reviewed — no change in teaching use; model state remains to inspect. |
+| `public/human-biology/membrane-section.svg` | F170 membrane independent practice `/human-biology/#catchup/f170/1.1.4.surface`; interpret numbered structures. | Deferred — P1: small labels in the narrow assessment rendering; enlarge without changing question cues. |
+| `public/human-biology/meninges-csf.svg` | F170 and F176 brain recaps `/human-biology/#catchup/f170/3.2.2/2`, `/human-biology/#catchup/f176/a1/2`; identify coverings and CSF. | Reviewed — no change in F176 recap; F170 use remains to inspect. |
+| `public/human-biology/mrsa-evidence.svg` | F171 bacterial independent practice `/human-biology/#catchup/f171/1.3.1.bacteria`; compare screening and wound evidence. | Deferred — P2: text shrinks in the narrow question layout. |
 | `public/human-biology/iron-blood-oxygen.svg` | F171 oxygen teaching/model `/human-biology/#catchup/f171/1.2.1.oxygen` and F174 nutrition recaps `/human-biology/#catchup/f174/a1/1`, `/human-biology/#catchup/f174/a2/0`; illustrate a possible deficiency pathway. | Reviewed — no change in F171 teaching use; model and F174 recaps remain to inspect. |
 | `public/human-biology/ivf-icsi.svg` | F175 IVF teaching/model and recaps `/human-biology/#catchup/f175/a4`, `/human-biology/#catchup/f175/a4/0`, `/human-biology/#catchup/f175/a4/2`; compare methods. | Reviewed — no change in teaching use; other states remain to inspect. |
 | `public/human-biology/lab-sample-workflow.svg` | F173 laboratory key ideas and recaps `/human-biology/#catchup/f173/a1/0`, `/human-biology/#catchup/f173/a1/1`, `/human-biology/#catchup/f173/a1/2`; trace sample to decision. | Reviewed — no change in middle recap; other uses remain to inspect. |
@@ -483,6 +487,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+Shared meiosis, membrane, meninges and MRSA figures: inspected teaching, recap or independent-practice uses at 320 and 1280 px. The assessment figures retain intentionally limited labels and evidence; mobile text is small, especially on the membrane diagram, and needs a larger responsive presentation without altering demand. No source changes. Other model/recap states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 Shared nutrition, IVF and laboratory figures: inspected one teaching or recap use of each at 320 and 1280 px. Captions qualify the examples and distinguish clinical context, conditional IVF outcomes and qualitative meal comparisons. No source changes. Other reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 Shared Human Biology genetics, gut and brain figures: inspected teaching or recap uses at 320 and 1280 px. The targeted-test figure distinguishes an untested site from a negative result; the other views identify their simplified structures. No source changes. Other model/recap uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -730,10 +736,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/meiosis.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/membrane-section.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/meninges-csf.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/mrsa-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/muscle-tissue-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/myelinated-axon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/nociception-pathway.svg` — Not reviewed; purpose, contexts and provenance to establish.
