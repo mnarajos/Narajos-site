@@ -209,7 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
-| `public/human-biology/f170-mitosis-count.svg` | F170 mitosis teaching and worked model `/human-biology/#catchup/f170/1.1.5`; compare chromosome and DNA counts. | Reviewed — no change in teaching use; worked-model state still to inspect. |
+| `public/human-biology/f170-muscle-cell-comparison.svg` | F170 muscle teaching `/human-biology/#catchup/f170/1.1.1.muscle`; compare skeletal, cardiac and smooth muscle cells. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-muscle-oxygen-demand.svg` | F170 exercise worked model `/human-biology/#catchup/f170/2.2.2`; relate contraction, ATP and possible oxygen demand. | Deferred — P2: narrow worked-model layout reduces label size. |
+| `public/human-biology/f170-population-balance.svg` | F170 bacterial growth teaching and worked model `/human-biology/#catchup/f170/4.1.4`; illustrate one possible stable viable count. | Reviewed — no change in teaching use; later worked-model state remains to inspect. |
+| `public/human-biology/f170-mitosis-count.svg` | F170 mitosis teaching and worked model `/human-biology/#catchup/f170/1.1.5`; compare chromosome and DNA counts. | Deferred — P2: the later worked-model state shrinks labels on narrow screens. |
 | `public/human-biology/f170-mitosis-stages.svg` | Same lesson, teaching; follow selected stages through nuclear division. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-microbial-environments.svg` | F170 microbiology recap `/human-biology/#catchup/f170/4.1.3/0`; identify possible bacterial locations. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-microbial-metabolites.svg` | F170 microbiota recap `/human-biology/#catchup/f170/4.2/0`; trace one example of fermentation and potential effects. | Reviewed — no change; no priority finding. |
@@ -301,7 +304,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
-F170 mitosis: inspected both teaching figures at 320 and 1280 px; 768 px captures have not been visually assessed. The stated counts agree with the model and the stages show the sister chromatids separating. The count figure also appears in a later worked-model state, still to inspect. No source changes. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+F170 muscle and population: inspected the muscle comparison, initial demand model and population teaching figure at 320 and 1280 px. The demand diagram qualifies the relationship with aerobic respiration, and population balance is described as one possible example. Demand labels shrink in the narrow worked-model container, deferred for responsive review. The later population worked-model state, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source changes. See Git history for this review.
+
+F170 mitosis: inspected both teaching figures at 320 and 1280 px; 768 px captures have not been visually assessed. The stated counts agree with the model and the stages show the sister chromatids separating. Stepped to the later count worked-model state at 320 px; its smaller text is deferred for responsive layout review. No source changes. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 microbiota recaps: inspected all five figures in context at 320 and 1280 px; also inspected the second benefits use at 320 px. Moved the Mouth label into the viewBox with its leader; compared the first use before and after at 320 and 1280 px and inspected the corrected figure at 768 px and its second use at 320 px. The remaining examples are qualified in their captions and the intervention figure distinguishes established and investigational contexts. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other tablet views, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -458,8 +463,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-mitochondrial-donation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-muscle-cell-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-muscle-oxygen-demand.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-nephron-overview.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-oocyte-structure.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-oocyte-unequal-division.svg` — Not reviewed; purpose, contexts and provenance to establish.
@@ -469,7 +472,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/human-biology/f170-oxygen-diffusion.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-pancreas-two-functions.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-phagocyte-granules.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-population-balance.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-print-magnification.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-prostate-enlargement.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-pulmonary-valve.svg` — Not reviewed; purpose, contexts and provenance to establish.
