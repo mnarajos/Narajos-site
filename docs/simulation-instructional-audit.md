@@ -204,9 +204,9 @@ These entries are separate models or interactive visual comparisons; shared sour
 ### Krebs cycle — Updated and verified
 
 - Objective: connect acetyl CoA oxidation, carrier reduction, ATP formation and regeneration of oxaloacetate.
-- P0: the model omitted reduced FAD from its stated products. Added one reduced FAD per turn to the summary and key points, explicitly saying it is not drawn, so the text accurately describes both the cycle and the simplified animation.
+- P0: the model omitted reduced FAD from its stated products. Added one reduced FAD per turn to the summary and key points, explicitly saying it is not drawn, so the text accurately describes both the cycle and the simplified animation. Also corrected the final stage: products move away from the cycle, not necessarily out of the mitochondrial matrix.
 - P1 deferred: animating and tallying FAD would require coordinated changes to the cycle and its visual timing. This is a larger modelling change than the verified textual correction.
-- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the cycle, confirmed the updated summary and facts, exercised step/reset and checked horizontal overflow. A 320 px screenshot of the controls was inspected; desktop screenshot captured only.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the cycle, confirmed the updated summary and facts, exercised step/reset and checked horizontal overflow. A separate check sought the final stage and confirmed its revised text at both widths; an immediate assertion initially failed because rendering occurs on the next frame, then passed after waiting. A 320 px screenshot of the controls was inspected; desktop screenshot captured only.
 
 ## Resume instructions
 
