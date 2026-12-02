@@ -1,20 +1,33 @@
 # Static scientific diagram audit
 
-Status: discovery in progress; no diagrams have been visually reviewed in this audit. This is a candidate file index, not a confirmed inventory of original scientific diagrams. Matches include icons, external assets, interactive graphics and non-scientific material; classify each before review. A file may contain multiple diagrams or reused components.
+Status: discovery and review in progress. The confirmed entries below are diagram-level records; the candidate queues are not yet fully triaged. This is a candidate file index, not a confirmed inventory of original scientific diagrams. Matches include icons, external assets, interactive graphics and non-scientific material; classify each before review. A file may contain multiple diagrams or reused components.
 
 Resume: identify individual diagrams, authorship, contexts and teaching or assessment purpose; add one entry per diagram with findings, priority, change, verification, commit and deferred work. Check CSS and programmatically generated graphics, editable raster sources and references as well as these candidates. Inspect rendered desktop, tablet and mobile states before marking reviewed. Preserve assessment demand and simulation behaviour. Existing visual coverage documents may help locate contexts but do not substitute for this audit.
 
 Statuses: Not reviewed; Reviewed — no change; Updated and verified; Deferred. Priority: P0 critical, P1 high, P2 medium, P3 low. No priority has been assigned to these untriaged candidates.
 
+## Confirmed diagrams: A-level co-transport Independent Practice
+
+All seven sources below are site-authored (introduced in commit `979c209`), each used once in `/alevel/independent-practice/co-transport/`. Source and surrounding questions were read together. The question figures intentionally omit gradient answers; answer figures appear inside the corresponding Check and improve disclosure. Their intersections between carrier and membrane are intentional. No diagram was changed. No priority finding or deferred redesign was identified for this group. Reference: this audit commit (see Git history for this document).
+
+Verification for the group: Chromium renders in the page at 320, 768 and 1280 CSS px with answer disclosures open were visually inspected, plus a 200% page zoom of the ileum answer; no label or arrow collisions or page overflow were observed in those views. A grayscale render was inspected: labelled substances and solid/dashed arrows remain distinguishable. On white, text colours #126746 and #87410b measure 6.88:1 and 7.52:1; #1f2937 measures 14.68:1. White-backed figures retain their appearance in dark mode. The stated values are illustrative; page text explicitly qualifies the effect of electrical gradients. Formal colour-vision simulation and assistive-technology testing remain outstanding; do not infer those were performed.
+
+| Diagram and source | Purpose and finding | Status |
+| --- | --- | --- |
+| Ileum question (`public/alevel/independent-practice/co-transport/diagrams/ileum.svg`) | Worked sodium comparison and glucose gradient question; directions and supplied concentrations are consistent. | Reviewed — no change |
+| Ileum answer (`public/alevel/independent-practice/co-transport/diagrams/ileum-answer.svg`) | Revealed comparison of both gradients; consistent with the supplied values. | Reviewed — no change |
+| Kidney question (`public/alevel/independent-practice/co-transport/diagrams/kidney.svg`) | Apply co-transport to a kidney lining cell; arrows and concentrations support the question without revealing the explanation. | Reviewed — no change |
+| Kidney answer (`public/alevel/independent-practice/co-transport/diagrams/kidney-answer.svg`) | Revealed sodium and glucose gradient comparison; consistent with the supplied values. | Reviewed — no change |
+| Sodium–potassium pump (`public/alevel/independent-practice/co-transport/diagrams/pump.svg`) | Context for a subsequent question about direct ATP use and maintaining the sodium gradient; out/in directions agree with adjacent text. | Reviewed — no change |
+| Leaf cell question (`public/alevel/independent-practice/co-transport/diagrams/plant.svg`) | Apply proton–sucrose co-transport in an unfamiliar context; mechanism is left for the student to identify. | Reviewed — no change |
+| Leaf cell answer (`public/alevel/independent-practice/co-transport/diagrams/plant-answer.svg`) | Revealed gradient comparison; directions match the supplied concentrations. | Reviewed — no change |
+
+## Discovery still required
+
+The candidate lists below retain untriaged matches, including possible duplicate uses, external assets, icons and simulation graphics. Promote only verified original student-facing static diagrams to individual records, group repeated uses by source, and record all affected contexts. The animated co-transport refresher is not one of the seven static figures; assess its static parts separately without changing animation. Search source references, generated markup, CSS drawings and editable raster sources, including files not matched by the original scan. Assess assessment and answer states separately. The absence of a candidate from the confirmed table is not evidence it is out of scope.
+
 ## Standalone SVG candidates
 
-- [ ] `public/alevel/independent-practice/co-transport/diagrams/ileum-answer.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/alevel/independent-practice/co-transport/diagrams/ileum.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/alevel/independent-practice/co-transport/diagrams/kidney-answer.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/alevel/independent-practice/co-transport/diagrams/kidney.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/alevel/independent-practice/co-transport/diagrams/plant-answer.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/alevel/independent-practice/co-transport/diagrams/plant.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/alevel/independent-practice/co-transport/diagrams/pump.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/alevel/plant-transport/root-pathways.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/alevel/plant-transport/transport-tissues.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/ks3-diagrams/cheek-cell.svg` — Not reviewed; purpose, contexts and provenance to establish.
