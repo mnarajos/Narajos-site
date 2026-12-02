@@ -15,7 +15,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Water potential (RP3) | `public/alevel/water-potential/` | Not reviewed | Recent #194 and open #195; excluded |
 | Beetroot (RP4) | `public/alevel/beetroot/` | Not reviewed | Recent #184; excluded |
 | Chromatography (RP7) | `public/alevel/chromatography/` | Not reviewed | Recent #188; excluded |
-| Chloroplast extracts (RP8) | `public/alevel/#practical-8-simulation` | Not reviewed | |
+| Chloroplast extracts (RP8) | `public/alevel/#practical-8-simulation` | Reviewed — no change | See review below |
 | Respiration (RP9) | `public/alevel/respiration/` | Not reviewed | |
 | Animal responses (RP10) | `public/alevel/#practical-10-simulation` | Reviewed — no change | See review below |
 | Glucose calibration (RP11) | `public/alevel/glucose-calibration/` | Not reviewed | Recent #186; excluded |
@@ -66,7 +66,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | RP3 method | `public/alevel/practical-methods.js` | Not reviewed |
 | RP4 method | `public/alevel/practical-methods.js` | Not reviewed |
 | RP11 method | `public/alevel/practical-methods.js` | Not reviewed |
-| RP8 chloroplast extract comparison | `public/alevel/practical-mechanisms.js` | Not reviewed |
+| RP8 chloroplast extract comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
 | RP9 yeast comparison | `public/alevel/practical-mechanisms.js` | Not reviewed |
 | KS3 atoms and compounds comparison | `public/assets/ks3-explorations.js` | Not reviewed |
 | KS3 forces comparison | Same | Not reviewed |
@@ -121,6 +121,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - Objective: compare sampling methods, estimate abundance and interpret association with moisture cautiously.
 - Findings: field, observation table, sampling rule, model population and questions distinguish sample estimates from field counts and association from causation. No high-confidence P0–P2 change identified. Open #191 adds a separate sun/shade activity and does not modify this model's source.
 - Verification: source and model rules reviewed against `docs/required-practicals-simulations.md`; `checkPracticalSimulations` passed using system Chromium at 390 px, including sampling and method controls. No visual inspection or implementation change.
+- Deferred: none identified.
+
+### Chloroplast extracts (RP8) — Reviewed — no change
+
+- Objective: use DCPIP and control treatments to infer light-driven electron transfer and interpret a rate.
+- Findings: predictions, matched controls, appearance and numerical readings are connected; the text distinguishes dye reduction from carbon fixation. The model states its limited light-intensity range. No high-confidence P0–P2 change identified.
+- Verification: source reviewed; focused Playwright checks with system Chromium at 1280 px and 320 px exercised prediction, all four time steps, displayed final absorbance, reset and horizontal overflow. No visual inspection or implementation change.
 - Deferred: none identified.
 
 ## Resume instructions
