@@ -150,7 +150,7 @@
       });
     });
     const shared = window.NarajosLearningPilot.create({
-      practicalId: "plant-transport", pageHeadingId: "plant-transport-page-heading", topicHref: "#topic-a3",
+      practicalId: "plant-transport", pageHeadingId: "plant-transport-page-heading", topicHref: "#topic-a3", showTopicLink: false,
       storagePrefix: "narajos.plant-transport.pilot.v1.", tasks, previousTask, hintTerms, wordHelpTargets, routeInfo,
       incidentalTerms: ["cellulose", "xylem", "phloem", "sucrose", "transpiration", "osmosis", "water-potential", "diffusion", "active-transport", "hydrostatic-pressure"],
       targetedTeaching: (route, id) => id.includes("tracer") || id === "learn-phloem" || id === "revise-evidence" ? phloemTeaching + membraneTeaching : id.includes("root-pressure") || id === "learn-xylem" || id === "revise-cohesion" || id === "revise-humidity" ? xylemTeaching + membraneTeaching : membraneTeaching,

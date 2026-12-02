@@ -23,6 +23,8 @@ export async function checkPlantTransportPilot(browser, base) {
       ["challenge", "challenge-apoplast-a", "Cellulose and the apoplast · part a"]
     ]) {
       await go(route, id);
+      assert.equal(await page.locator('main > .crumb a[href="#topic-a3"]').count(), 1, "The topic breadcrumb remains available");
+      assert.equal(await host.locator('.osm-heading a[href="#topic-a3"]').count(), 0, "Do not repeat the breadcrumb in the route heading");
       assert.equal(await host.locator("#osm-task-heading").innerText(), heading);
       assert.equal((await host.locator('.osm-routes [aria-current="page"]').innerText()).toLowerCase(), route);
       assert(await host.getByRole("button", { name: "Hint", exact: true }).isEnabled());
