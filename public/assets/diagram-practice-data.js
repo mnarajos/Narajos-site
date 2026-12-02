@@ -124,7 +124,7 @@ export const topics = {
     parts: {
       A: part(156, 91, "Tip of the left arm of the Y", "Antigen-binding site", "Its shape and chemical properties allow specific binding."),
       B: part(143, 44, "Separate shape above the arm", "Antigen", "A target recognised by the antibody."),
-      C: part(301, 266, "Lower stem of the Y", "Constant region", "Can interact with other immune components.")
+      C: part(326, 266, "Lower stem of the Y", "Constant region", "Can interact with other immune components.")
     },
     questions: [
       label(["A", "B", "C"], "The antigen and antibody are different molecules. The site on the antibody binds the antigen."),
