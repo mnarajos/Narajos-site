@@ -1,0 +1,31 @@
+# Simulation instructional audit
+
+Started 2026-12-02 at checkout e8ad2cb. **Inventory incomplete; no individual audit has yet been completed.** Continue discovery across course-embedded interactive visual activities before treating this list as complete. Statuses below describe audit progress, not scientific approval. Recheck open PRs and recent integration dates before reviewing or changing an item.
+
+The requested exclusion covers integrations during the four days preceding 2026-12-02 and pending PRs. Open PRs found: #195 (RP3), #192 (muscle contraction, not yet in this checkout), #191 (RP12 species distribution, not yet in this checkout and dependent on #192). Recent first-parent merges include #194 RP3, #188 RP7, #184 RP4, #186 RP11, #187 PhET neuron and #189/#190/#193 bioenergetics. Exclude the affected activities for now; verify scope at activity level rather than assuming all content in shared files is excluded.
+
+## Preliminary inventory
+
+| Activity | Location | Status | Note |
+| --- | --- | --- | --- |
+| Enzyme kinetics | `public/teaching/simulations/enzyme-kinetics/` | Not reviewed | |
+| Enzyme inhibition | `public/teaching/simulations/enzyme-inhibition/` | Not reviewed | |
+| Cardiac cycle | `public/teaching/simulations/cardiac-cycle/` | Not reviewed | |
+| Neuron action potential | Catalogue links to external PhET | Not reviewed | Recent #187; excluded |
+| Water potential (RP3) | `public/alevel/water-potential/` | Not reviewed | Recent #194 and open #195; excluded |
+| Beetroot (RP4) | `public/alevel/beetroot/` | Not reviewed | Recent #184; excluded |
+| Chromatography (RP7) | `public/alevel/chromatography/` | Not reviewed | Recent #188; excluded |
+| Chloroplast extracts (RP8) | `public/alevel/#practical-8-simulation` | Not reviewed | |
+| Respiration (RP9) | `public/alevel/respiration/` | Not reviewed | |
+| Animal responses (RP10) | `public/alevel/#practical-10-simulation` | Not reviewed | |
+| Glucose calibration (RP11) | `public/alevel/glucose-calibration/` | Not reviewed | Recent #186; excluded |
+| Quadrat fieldwork (RP12) | `public/alevel/#practical-12-simulation` | Not reviewed | Check overlap with open #191 before review |
+| Molecular biology | `public/teaching/simulations/molecular-biology/` | Not reviewed | Identify constituent models individually |
+| Bioenergetics | `public/teaching/simulations/bioenergetics/` | Not reviewed | Recent #189, #190, #193 affect parts; identify eligible constituent models |
+| Ovulation and fertilisation | `public/human-biology/reproduction-simulation.js` | Not reviewed | |
+| KS3 catch-up models | `public/assets/ks3-catchup-models.js` | Not reviewed | Expand into individual interactive activities; recent KS3 changes require exclusion checks |
+| Guided enzyme investigations | `public/teaching/enzyme-investigations/` | Not reviewed | Establish which activities are interactive models and check recent history |
+
+## Resume instructions
+
+Complete the inventory, including embedded models and their learning objectives. Inspect open PR file lists and recent merged changes before assigning eligibility; the open PR search on 2026-12-02 returned #191, #192 and #195. Review each eligible activity against the requested criteria, update its row immediately, and record priorities, evidence, verification and any deferrals. No changes or verification are claimed in this initial inventory. The local `node_modules/` directory was already untracked and is not part of this audit.
