@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-malaria-blood-cells.svg` | F171 protozoa teaching `/human-biology/#catchup/f171/1.3.1.protozoa`; relate illustrative red-cell loss to oxygen capacity. Assessment-sensitive. | Reviewed — no change in teaching use; other states remain to inspect. |
+| `public/human-biology/f171-malaria-vector.svg` | Same lesson; distinguish mosquito vector and parasite. Assessment-sensitive. | Reviewed — no change in teaching use; other states remain to inspect. |
+| `public/human-biology/f171-melanocytes.svg` | F171 tissue teaching `/human-biology/#catchup/f171/1.2.1.tissues`; show a conceptual melanocyte cluster. | Updated and verified — P1: shortened the cluster leader clear of its label. |
+| `public/human-biology/f171-movement-pathways.svg` | F171 movement teaching and worked model `/human-biology/#catchup/f171/1.2.1.movement`; compare simplified disease pathways. Assessment-sensitive. | Reviewed — no change in teaching use; model states remain to inspect. |
 | `public/human-biology/f171-kidney-volume-filtration.svg` | F171 polycystic kidney worked model `/human-biology/#catchup/f171/1.2.1.pkd`; distinguish urine volume from filtration evidence. | Reviewed — no change in inspected state; no priority finding. |
 | `public/human-biology/f171-levodopa-signalling.svg` | F171 management worked model `/human-biology/#catchup/f171/2.2`; trace a simplified treatment mechanism. | Deferred — P2: narrow worked-model layout reduces label size. |
 | `public/human-biology/f171-local-systemic.svg` | F171 treatment recap `/human-biology/#catchup/f171/2.1/1`; compare local and systemic reach. | Reviewed — no change; no priority finding. |
@@ -392,6 +396,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 malaria, melanocyte and movement figures: inspected the four teaching figures at 320 and 1280 px. The captions distinguish vector and parasite, qualify symbolic cell counts and explain the simplified movement pathways. Shortened the melanocyte cluster leader so it no longer crosses the label; compared before/after at mobile and desktop and inspected the corrected 768 px view. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 kidney, treatment and airway figures: inspected the four teaching, recap or worked states at 320 and 1280 px. Captions qualify the fictional evidence, treatment response and possible compression. Levodopa model labels shrink on mobile, deferred for responsive review. No source changes. Other model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -597,10 +603,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-care-activity-timeline.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-grip-fasteners.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-malaria-blood-cells.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-malaria-vector.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-melanocytes.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-movement-pathways.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-mrsa-contact.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-myelin-change.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-node-biopsy-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
