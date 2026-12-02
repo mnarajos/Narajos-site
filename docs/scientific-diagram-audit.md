@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-aorta-measurements.svg` | F171 aorta teaching, worked model and daily-life example `/human-biology/#catchup/f171/1.2.1.aorta`; compare diameter and pressure measurement. | Reviewed — no change in teaching use; model and daily-life uses remain to inspect. |
+| `public/human-biology/f171-asthma-airway.svg` | F171 airways teaching and worked model `/human-biology/#catchup/f171/1.2.1.airways`, and disease recap `/human-biology/#catchup/f171/a1/2`; compare airway openings. Assessment-sensitive. | Reviewed — no change in teaching use; model and recap uses remain to inspect. |
+| `public/human-biology/f171-blood-pressure-reading.svg` | F171 assessment teaching `/human-biology/#catchup/f171/4.1`; interpret a fictional cuff reading. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-bmi-example.svg` | Same lesson; calculate an illustrative BMI. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f171-activity-breathlessness.svg` | F171 airways and oxygen teaching/recap `/human-biology/#catchup/f171/1.2.1.airways/3`, `/human-biology/#catchup/f171/1.2.1.oxygen/4`; illustrate a possible activity pause. | Reviewed — no change in airways recap; oxygen use remains to inspect. |
 | `public/human-biology/f171-air-blood-prevention.svg` | F171 viral prevention comparison and worked model `/human-biology/#catchup/f171/1.3.1.viruses`; distinguish exposure routes. | Updated and verified — P1: shortened the ventilation arrow away from its label; narrow model text needs responsive review. |
 | `public/human-biology/f171-antigen-presentation.svg` | F171 immunity teaching and worked model `/human-biology/#catchup/f171/a3`; compare helper T and B-cell recognition. | Reviewed — no change in teaching use; model state remains to inspect. |
@@ -352,6 +356,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 measurements and airways: inspected these four teaching figures at 320 and 1280 px. The pulse peak and trough match the stated reading, BMI arithmetic and units agree, and the airway structures have direct labels. The captions qualify measurement limitations and schematic anatomy. No source changes. Additional aorta and airway contexts, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 symptoms, prevention, immunity and aorta: inspected the four teaching, comparison or recap figures at 320 and 1280 px. The symptoms illustration does not assert a diagnosis; the immune and aortic examples are schematic. Shortened the ventilation arrow away from its label, compared before/after at 320 and 1280 px, inspected the corrected 768 px comparison and stepped to the narrow worked-model state. The model shrinks text and needs responsive review. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other reused and model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -535,10 +541,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-aorta-measurements.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-asthma-airway.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-blood-pressure-reading.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-bmi-example.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-bone-mineral.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-bronchiole-alveoli.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-candida-overgrowth.svg` — Not reviewed; purpose, contexts and provenance to establish.
