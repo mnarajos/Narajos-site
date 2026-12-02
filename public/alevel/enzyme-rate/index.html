@@ -454,7 +454,7 @@ const fmtT=t=>{t=Math.floor(t);return Math.floor(t/60)+":"+String(t%60).padStart
 function warmRing(p){const a=p*2*Math.PI,x=260+40*Math.sin(a),y=360-40*Math.cos(a);
  return`<g class="warmring"><circle cx="260" cy="360" r="40" fill="var(--card)" stroke="var(--line)" stroke-width="8" opacity=".95"/><path d="M260 320 A40 40 0 ${p>.5?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="var(--amb)" stroke-width="8"/><text class="lab-t" x="260" y="358" text-anchor="middle">${Math.round(p*10)} of</text><text class="lab-t" x="260" y="374" text-anchor="middle">10 min</text></g>`;}
 function benchSVG(){const b=bath(),sc=SCEN[cr.scen],showShelf=b.on&&(b.step===0||b.step===2)&&!b.anim||b.anim&&(b.anim.k==="fill"||b.anim.k==="mix");
- let s=`<svg id="bench" viewBox="0 0 520 514" role="img" aria-label="${benchAria()}">`;
+ let s=`<svg id="bench" viewBox="0 0 520 514" role="group" aria-label="${benchAria()}">`;
  if(showShelf)s+=shelf(b.step===0||b.anim&&b.anim.k==="fill"?"milk":"tryp");
  s+=`<g transform="translate(0,18)">`;BATHS.forEach((T,i)=>s+=smallBath(i,T));
  const i=BATHS.indexOf(cr.sel),x0=12+i*101;
@@ -477,7 +477,7 @@ function filmSVG(){const F=cr.film,tb=F.tb,H=tb.h;const tEnd=Math.min(H[H.length
  const t0=Math.max(0,Math.round((F.tap-45)/10)*10),times=[];for(let t=t0;t<=t0+80;t+=10)times.push(t);
  const Sat=t=>{let best=H[0];for(const p of H)if(p[0]<=t)best=p;return best[1];};
  const x0=24,fw=40,gap=12,X=t=>x0+fw/2+(t-t0)/10*(fw+gap);
- let s=`<svg id="film" viewBox="0 0 520 300" role="img" aria-label="Filmstrip of your practice tube from ${t0} to ${t0+80} seconds, from cloudy to clear, with your tap at ${F.tap} seconds and other people's taps.">`;
+ let s=`<svg id="film" viewBox="0 0 520 300" role="group" aria-label="Filmstrip of your practice tube from ${t0} to ${t0+80} seconds, from cloudy to clear, with your tap at ${F.tap} seconds and other people's taps.">`;
  times.forEach((t,i)=>{const x=x0+i*(fw+gap),S=Sat(t),id="fm"+i;
   s+=`<g class="frame" data-ft="${t}" role="button" tabindex="0" aria-label="Frame at ${t} seconds"><clipPath id="c${id}"><path d="M${x} 40 V${158-fw/2} a${fw/2} ${fw/2} 0 0 0 ${fw} 0 V40 Z"/></clipPath><filter id="f${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${(blurOf(S)*.8).toFixed(2)}"/></filter>`;
   s+=`<g clip-path="url(#c${id})"><rect x="${x}" y="40" width="${fw}" height="118" class="water"/><g filter="url(#f${id})"><path class="xmark" style="stroke-width:3.6" d="M${x+fw/2-10} 99 l20 20 M${x+fw/2+10} 99 l-20 20"/></g><rect x="${x}" y="54" width="${fw}" height="110" fill="${MILK}" opacity="${opOf(S).toFixed(3)}"/></g><path class="glassl" d="M${x} 40 V${158-fw/2} a${fw/2} ${fw/2} 0 0 0 ${fw} 0 V40"/></g>`;});

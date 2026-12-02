@@ -1,6 +1,6 @@
 # RP1 and RP2 simulations: draft review notes
 
-These are illustrative models, not measurements or evidence of practical competence. This is an initial review, not a complete subject or learner-journey audit.
+These are illustrative models, not measurements or evidence of practical competence. The source and scripted journey review does not replace independent subject review or classroom testing.
 
 ## Sources and checks
 
@@ -13,3 +13,5 @@ These are illustrative models, not measurements or evidence of practical compete
 ## Remaining review
 
 Automated checks exercise both core journeys to completion, including RP2 measurement and drawing, and the RP2 Apply route. Model hooks accelerate runs or identify simulated cells; the paper drawing is self-reviewed. The four Investigate further cards have now been exercised to completion; separate checks cover 21 multiple-choice variants with incorrect and correct feedback. These tests use scripted selections and do not exhaust all generated specimens or combinations of preparation settings. RP2 offers a keyboard cell picker for guided classification, counting and snapshots; the biological stage is not revealed by the picker. Check interpretation of stage durations, sampling across plants, spindle-inhibitor examples and question variants with a subject reviewer. [Polarised-light microscopy research](https://pmc.ncbi.nlm.nih.gov/articles/PMC25393/) distinguishes visible spindle-fibre bundles from individual microtubules below conventional light-microscope resolution. The simulated field positions and local rates of division are schematic, not biological measurements. PR #191 is merged; its RP12 catalogue and practical destination have been retained alongside these simulations.
+
+The RP1 bench and filmstrip group their interactive controls rather than exposing them as children of a single image. Opening-state axe checks passed at 320 and 1280 pixels in light and dark themes; they do not establish full assistive-technology access across the journeys.
