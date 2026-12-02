@@ -69,44 +69,56 @@ Respirometer verification: compared before and after renders at 320, 768 and 128
 
 TLC follow-up: check contrast, grayscale, colour-vision, zoom, the disclosure and neighbouring layouts when a viable arrangement is prepared. Preserve distinction between the TLC plate and the linked paper simulation. Review reference: Git history of this document.
 
+## Confirmed diagrams: shared diagram practice
+
+These original assets are drawn by `public/assets/diagram-practice.js` from state definitions in `diagram-practice-data.js` and `diagram-depth-data.js`. Each state is listed once by source; the route identifies its known course activity via `diagram-practice-redirect.js`, or the Human Biology catch-up mapping for kidney graft. Their models support teaching and related label, choice, matching or explanation checks; inspect each question separately before making changes so answers are not revealed. The listed route is a starting point, not proof that all reuse contexts have been found. Entries without a finding remain **Not reviewed**, with no assigned priority, changes or verification in this audit. Additional static overlays and programmatic diagrams still require discovery.
+
+| Source (under `public/assets/practice-diagrams/`) | Diagram / activity | Known route | Status |
+| --- | --- | --- | --- |
+| `kidney-graft.svg` | Human Biology F170: Trace the connections to a transplanted kidney — A donor kidney in the lower abdomen | `/human-biology/#catchup/f170/2.1.4` | Not reviewed |
+| `breath-in.svg` | Human Biology F170: Breathing in and out — Breathing in | `/human-biology/#catchup/f170/2.2.2` | Not reviewed |
+| `breath-out.svg` | Human Biology F170: Breathing in and out — Breathing out | `/human-biology/#catchup/f170/2.2.2` | Not reviewed |
+| `airway.svg` | Human Biology F170: The lining of an airway — Airway lining | `/human-biology/#catchup/f170/1.2.2` | Not reviewed |
+| `cuff.svg` | Human Biology F171: Measuring blood pressure — Upper-arm measurement | `/human-biology/#catchup/f171/4.2.2` | Not reviewed |
+| `cast.svg` | Human Biology F171: How a cast supports healing — Forearm cast cutaway | `/human-biology/#catchup/f171/2.1` | Not reviewed |
+| `antibody.svg` | Human Biology F171: Antibody structure and binding — One antibody molecule | `/human-biology/#catchup/f171/a3` | Not reviewed |
+| `filtration.svg` | KS3: Separating sand from water — Filtration apparatus | `/ks3/lesson/?topic=separating-techniques#activity-filtration` | Not reviewed |
+| `circuit-open.svg` | KS3: Follow a complete circuit — Switch open | `/ks3/lesson/?topic=electricity#activity-circuits` | Not reviewed |
+| `circuit-closed.svg` | KS3: Follow a complete circuit — Switch closed | `/ks3/lesson/?topic=electricity#activity-circuits` | Not reviewed |
+| `gas-syringe.svg` | KS3: Squeezing a gas — A sealed syringe | `/ks3/particles/#activity-syringe` | Not reviewed |
+| `iv-circuit.svg` | GCSE Combined Science: Measuring current and potential difference — An I–V circuit | `/gcse/?activity=iv-circuit#topic-p2` | Deferred — P1: markers obscure circuit features at 320 px; see below. |
+| `electrolysis.svg` | GCSE Combined Science: Electrolysis of copper chloride solution — Copper chloride solution | `/gcse/?activity=electrolysis#topic-c4` | Not reviewed |
+| `leaf.svg` | GCSE Combined Science: Leaf structure and gas exchange — Leaf cross-section | `/gcse/?activity=leaf#topic-b2` | Not reviewed |
+| `phloem.svg` | A-level Biology: The mass flow hypothesis — One source-to-sink route | `/alevel/#catchup-a3-phloem` | Not reviewed |
+| `nephron.svg` | A-level Biology: The nephron and selective reabsorption — Blood and filtrate routes | `/alevel/#catchup-a6-kidney` | Not reviewed |
+| `sarcomere-long.svg` | A-level Biology: Sliding filaments in a sarcomere — Longer sarcomere | `/alevel/#catchup-a6-sliding` | Not reviewed |
+| `sarcomere-short.svg` | A-level Biology: Sliding filaments in a sarcomere — Shorter sarcomere | `/alevel/#catchup-a6-sliding` | Not reviewed |
+| `insulation.svg` | Focused Writing: Explain a difference in cooling — Two cooling setups | `/teaching/focused-writing/gcse/compare-insulation/#activity-insulation` | Not reviewed |
+| `quadrats.svg` | Focused Writing: Evaluate a claim about mowing — Sampling two meadow patches | `/teaching/focused-writing/gcse/meadow-biodiversity/#activity-quadrats` | Not reviewed |
+| `skin-warm.svg` | Human Biology F170: Heat loss through the skin — Too warm | `/human-biology/#catchup/f170/3.1.1` | Not reviewed |
+| `skin-cool.svg` | Human Biology F170: Heat loss through the skin — Too cold | `/human-biology/#catchup/f170/3.1.1` | Not reviewed |
+| `cycle-curves.svg` | Human Biology F170: Hormone patterns across the menstrual cycle — Illustrative cycle | `/human-biology/#catchup/f170/3.3.2` | Not reviewed |
+| `screening-grid.svg` | Human Biology F171: Interpreting screening results — Fictional results | `/human-biology/#catchup/f171/4.2.1` | Not reviewed |
+| `simple-distillation.svg` | GCSE Combined Science: Simple distillation of salt solution — Distillation apparatus | `/gcse/?activity=distillation#topic-c1` | Not reviewed |
+| `glass-ray.svg` | KS3: Trace light through a glass block — Air, glass, air | `/ks3/lesson/?topic=light-and-sound#activity-refraction` | Not reviewed |
+| `synapse-rest.svg` | A-level Biology: Transmission across a cholinergic synapse — Impulse arrives | `/alevel/#catchup-a6-synapse` | Not reviewed |
+| `synapse-release.svg` | A-level Biology: Transmission across a cholinergic synapse — Transmitter crosses | `/alevel/#catchup-a6-synapse` | Not reviewed |
+| `trolley-force.svg` | Focused Writing: A fair test of force and acceleration — Trolley, pulley and hanging mass | `/teaching/focused-writing/gcse/trolley-acceleration/#activity-trolley` | Not reviewed |
+| `inheritance-grid.svg` | GCSE Combined Science: An inheritance grid for two carriers — Ff × Ff | `/gcse/?activity=inheritance#topic-b6` | Not reviewed |
+
+`septal-openings.svg` and `chromatogram.svg` are separately referenced by the Human Biology Challenge figure mapping; their assessment contexts and other uses still need triage.
+
+
+Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?activity=iv-circuit#topic-p2`. A 320 px render shows the B and C markers obscuring the voltmeter and resistor; 768 and 1280 px renders separate them. The enlarged diagram pans locally at narrow widths and provides an alternative, but requires horizontal navigation. The target controls and instructions are part of the assessment; repositioning them must retain target sizes, connections, keyboard and drag behaviour, and not give away the answer. Defer a layout change until these constraints can be met without creating new collisions. Inspected all three rendered sizes and the mobile enlarged view; no code changed. Complete scientific, contrast, colour-vision and other reuse checks before closing this entry. See the Git history of this log for the audit reference.
+
 ## Discovery still required
 
 The candidate lists below retain untriaged matches, including possible duplicate uses, external assets, icons and simulation graphics. Promote only verified original student-facing static diagrams to individual records, group repeated uses by source, and record all affected contexts. The animated co-transport refresher is not one of the seven static figures; assess its static parts separately without changing animation. Search source references, generated markup, CSS drawings and editable raster sources, including files not matched by the original scan. Assess assessment and answer states separately. The absence of a candidate from the confirmed table is not evidence it is out of scope.
 
 ## Standalone SVG candidates
 
-- [ ] `public/assets/practice-diagrams/airway.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/antibody.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/breath-in.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/breath-out.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/cast.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/practice-diagrams/chromatogram.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/circuit-closed.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/circuit-open.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/cuff.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/cycle-curves.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/electrolysis.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/filtration.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/gas-syringe.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/glass-ray.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/inheritance-grid.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/insulation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/iv-circuit.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/kidney-graft.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/leaf.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/nephron.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/phloem.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/quadrats.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/sarcomere-long.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/sarcomere-short.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/screening-grid.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/practice-diagrams/septal-openings.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/simple-distillation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/skin-cool.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/skin-warm.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/synapse-release.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/synapse-rest.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/trolley-force.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/required-practicals/rp1-apparatus.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/required-practicals/rp11-apparatus.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/required-practicals/rp3-apparatus.svg` — Not reviewed; purpose, contexts and provenance to establish.
