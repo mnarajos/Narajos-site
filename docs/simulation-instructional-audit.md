@@ -87,6 +87,38 @@ These entries are separate models or interactive visual comparisons; shared sour
 | KS3 metals comparison | Same | Reviewed — no change |
 | KS3 journey speed comparison | Same | Reviewed — no change |
 
+## Diagram-practice activities
+
+Interactive labelling and application activities are included even where the model has a single state. Shared renderer: `public/assets/diagram-practice.js`; diagrams: `public/assets/practice-diagrams/`. Verify recent integration overlap for each before review.
+
+| Activity | Location | Status | Note |
+| --- | --- | --- | --- |
+| Trace the connections to a transplanted kidney | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`kidney-graft`) | Not reviewed | Human Biology F170; 1 diagram state(s) |
+| Breathing in and out | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`breathing`) | Not reviewed | Human Biology F170; 2 diagram state(s) |
+| The lining of an airway | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`airway`) | Not reviewed | Human Biology F170; 1 diagram state(s) |
+| Measuring blood pressure | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cuff`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
+| How a cast supports healing | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cast`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
+| Antibody structure and binding | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`antibody`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
+| Separating sand from water | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`filtration`) | Not reviewed | KS3; 1 diagram state(s) |
+| Follow a complete circuit | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`circuits`) | Not reviewed | KS3; 2 diagram state(s) |
+| Squeezing a gas | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`syringe`) | Not reviewed | KS3; 1 diagram state(s) |
+| Measuring current and potential difference | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`iv-circuit`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
+| Electrolysis of copper chloride solution | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`electrolysis`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
+| Leaf structure and gas exchange | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`leaf`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
+| The mass flow hypothesis | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`phloem`) | Not reviewed | A-level Biology; 1 diagram state(s) |
+| The nephron and selective reabsorption | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`nephron`) | Not reviewed | A-level Biology; 1 diagram state(s) |
+| Sliding filaments in a sarcomere | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`sarcomere`) | Not reviewed | A-level Biology; 2 diagram state(s) |
+| Explain a difference in cooling | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`insulation`) | Not reviewed | Focused Writing; 1 diagram state(s) |
+| Evaluate a claim about mowing | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`quadrats`) | Not reviewed | Focused Writing; 1 diagram state(s) |
+| Heat loss through the skin | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`thermoregulation`) | Not reviewed | Human Biology F170; 2 diagram state(s) |
+| Hormone patterns across the menstrual cycle | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cycle`) | Not reviewed | Human Biology F170; 1 diagram state(s) |
+| Interpreting screening results | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`screening`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
+| Simple distillation of salt solution | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`distillation`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
+| Trace light through a glass block | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`refraction`) | Not reviewed | KS3; 1 diagram state(s) |
+| Transmission across a cholinergic synapse | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`synapse`) | Not reviewed | A-level Biology; 2 diagram state(s) |
+| A fair test of force and acceleration | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`trolley`) | Not reviewed | Focused Writing; 1 diagram state(s) |
+| An inheritance grid for two carriers | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`inheritance`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
+
 ## Individual reviews
 
 ### Gas pressure — Reviewed — no change
