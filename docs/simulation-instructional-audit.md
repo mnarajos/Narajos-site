@@ -67,7 +67,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | RP4 method | `public/alevel/practical-methods.js` | Not reviewed |
 | RP11 method | `public/alevel/practical-methods.js` | Not reviewed |
 | RP8 chloroplast extract comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
-| RP9 yeast comparison | `public/alevel/practical-mechanisms.js` | Not reviewed |
+| RP9 yeast comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
 | KS3 atoms and compounds comparison | `public/assets/ks3-explorations.js` | Not reviewed |
 | KS3 forces comparison | Same | Not reviewed |
 | KS3 oxygen route comparison | Same | Not reviewed |
@@ -128,6 +128,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - Objective: use DCPIP and control treatments to infer light-driven electron transfer and interpret a rate.
 - Findings: predictions, matched controls, appearance and numerical readings are connected; the text distinguishes dye reduction from carbon fixation. The model states its limited light-intensity range. No high-confidence P0–P2 change identified.
 - Verification: source reviewed; focused Playwright checks with system Chromium at 1280 px and 320 px exercised prediction, all four time steps, displayed final absorbance, reset and horizontal overflow. No visual inspection or implementation change.
+- Deferred: none identified.
+
+### Yeast colour endpoint comparison (RP9) — Reviewed — no change
+
+- Objective: compare indicator endpoints and interpret reciprocal time as an indirect rate measure.
+- Findings: staged observations pair text and colour, retain the first endpoint, distinguish respiration evidence from direct gas measurement and explain measurement intervals. No high-confidence P0–P2 change identified.
+- Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px exercised the seven intervals, endpoint, reset and horizontal overflow. No visual inspection or implementation change. This is separate from the full respiration simulation, which remains unreviewed.
 - Deferred: none identified.
 
 ## Resume instructions
