@@ -33,6 +33,20 @@ try{
   assert.equal(await standards.locator('th').count(),2);
   await p.close();
  }
+ const muscle=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
+ await muscle.goto(base+'/alevel/muscle-contraction/');
+ await muscle.evaluate(()=>{
+  const api=window.__mc,index=api.SECTIONS.findIndex(section=>section.tasks.some(task=>task.id==='h5'));
+  const section=api.SECTIONS[index],state=api.st();state.area=section.area;state.sec=index;state.adv={};
+  for(const task of section.tasks){if(task.id==='h5')break;state.adv[task.id]=true;}
+  api.renderTasks(false);
+ });
+ await muscle.locator('#ptabs [data-p="task"]').click();
+ const bandData=muscle.getByRole('region',{name:'Scrollable data table'});
+ assert.equal(await bandData.locator('tbody tr').count(),3);
+ assert.equal(await bandData.evaluate(el=>getComputedStyle(el).overflowX),'auto');
+ assert.equal(await bandData.getAttribute('tabindex'),'0');
+ await muscle.close();
  const year9=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
  await year9.goto(base+'/science-catch-up/lesson/?topic=atomic-number');
  await year9.getByRole('button',{name:/^(Check|Resume check)$/}).press('Enter');

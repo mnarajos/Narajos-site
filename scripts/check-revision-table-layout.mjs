@@ -11,10 +11,27 @@ try{
   const html=await readFile(`public/${course}/index.html`,'utf8');
   const marker='route(false);\n})();';
   assert(html.includes(marker),`${course}: renderer test hook location`);
-  const instrumented=html.replace(marker,'window.__tableTest={htmlTable,table,renderExtra,eqSheet};\n'+marker);
+  const instrumented=html.replace(marker,'window.__tableTest={htmlTable,table,renderExtra,eqSheet,FIGS};\n'+marker);
   const page=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
   await page.route(`**/${course}/`,route=>route.fulfill({status:200,contentType:'text/html',body:instrumented}));
   await page.goto(`${base}/${course}/`);
+  const figureAudit=await page.evaluate(()=>{
+   const container=document.createElement('div');let checked=0;const missing=[];const failed=[];
+   for(const [name,render] of Object.entries(window.__tableTest.FIGS)){
+    try{
+     const output=render();if(typeof output!=='string'||!output.includes('<table'))continue;
+     container.innerHTML=output;checked++;
+     for(const table of container.querySelectorAll('table')){
+      const region=table.closest('.question-table-scroll,[role="region"]');
+      if(!region||region.getAttribute('tabindex')!=='0')missing.push(name);
+     }
+    }catch(error){failed.push(name+': '+error.message);}
+   }
+   return {checked,missing,failed};
+  });
+  assert(figureAudit.checked>100,`${course}: inspect the authored table figures`);
+  assert.deepEqual(figureAudit.missing,[],`${course}: figure tables must be keyboard accessible`);
+  assert.deepEqual(figureAudit.failed,[],`${course}: figure renderers must run`);
   await page.evaluate(()=>{
    const root=document.createElement('section');root.className='fig';root.id='table-test';
    root.innerHTML=window.__tableTest.htmlTable('Example measurements',['Sample','Temperature','Concentration','Mass'],[['A','20 °C','0.25 mol dm⁻³','2 g'],['B','30 °C','0.50 mol dm⁻³','3 g']]);
