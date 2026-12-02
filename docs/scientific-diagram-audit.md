@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-copd-clearance.svg` | F171 COPD teaching `/human-biology/#catchup/f171/1.2.1`; explain reduced airway clearance and possible effects. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-copd-spirometry.svg` | Same lesson; compare illustrative volume-time patterns. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-cyst-evidence.svg` | F171 helminth worked model `/human-biology/#catchup/f171/1.3.1.worms`; distinguish a visible structure from its cause. | Reviewed — no change in inspected use; further model states remain to inspect. |
+| `public/human-biology/f171-disease-cause-examples.svg` | F171 disease recap `/human-biology/#catchup/f171/a1/1`; compare possible infectious and non-infectious examples. Assessment-sensitive. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f171-bone-mineral.svg` | F171 tissue teaching and worked model `/human-biology/#catchup/f171/1.2.1.tissues`; compare symbolic mineral content. Assessment-sensitive. | Reviewed — no change in teaching use; worked-model state remains to inspect. |
 | `public/human-biology/f171-bronchiole-alveoli.svg` | F171 airways teaching `/human-biology/#catchup/f171/1.2.1.airways`; relate bronchioles to alveoli. | Deferred — P2: the branch and alveolar cluster are separated by explanatory text; a clearer connection needs layout work. |
 | `public/human-biology/f171-candida-overgrowth.svg` | F171 fungal teaching and worked model `/human-biology/#catchup/f171/1.3.1.fungi`; compare presence with possible overgrowth. Assessment-sensitive. | Reviewed — no change in teaching use; worked-model state remains to inspect. |
@@ -360,6 +364,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 COPD and disease evidence: inspected the four teaching, model or recap figures at 320 and 1280 px. Spirometry curves use different line styles and are explicitly illustrative; infection, cyst cause and disease examples are qualified in context. No source changes. Further cyst model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 bone, airways, fungi and vaccination: inspected the four teaching or recap figures at 320 and 1280 px. The bone symbols and Candida example are explicitly illustrative; the disconnected airway and alveolar drawings need a clearer spatial connection, deferred because intervening text needs rearrangement. Moved the T-cell help label above its arrow and enlarged it; compared mobile and desktop before/after and inspected the corrected 768 px render. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -548,10 +554,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-care-activity-timeline.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-copd-clearance.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-copd-spirometry.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-cyst-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-disease-cause-examples.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-ecg-electrical.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-examination-methods.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-expired-volume-time.svg` — Not reviewed; purpose, contexts and provenance to establish.
