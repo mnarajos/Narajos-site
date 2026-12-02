@@ -29,8 +29,8 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Earth rotation (day and night) | `public/assets/ks3-catalogue.js` (`earth`) | Not reviewed | Check recent KS3 route integrations |
 | Circuit switch | `public/assets/ks3-catalogue.js` (`circuits`) | Not reviewed | Check recent KS3 route integrations |
 | Moments balance | `public/assets/ks3-catalogue.js` (`moments`) | Not reviewed | Check recent KS3 route integrations |
-| Lightning and thunder stages | `public/assets/ks3-catchup-models.js` (`light-and-sound`) | Not reviewed | Check recent #164 |
-| Pollen tube stages | `public/assets/ks3-catchup-models.js` (`reproduction`) | Not reviewed | |
+| Lightning and thunder stages | `public/assets/ks3-catchup-models.js` (`light-and-sound`) | Reviewed — no change | #164 added routes; this model predates them |
+| Pollen tube stages | `public/assets/ks3-catchup-models.js` (`reproduction`) | Reviewed — no change | |
 | Cell division stages | `public/assets/school-catchup-visuals.js` | Reviewed — no change | |
 | Isotope and ion comparisons | `public/assets/school-catchup-visuals.js` | Reviewed — no change | Existing staged diagram; #181 added a separate external exploration |
 | PhET isotope exploration | `public/assets/lesson-media.js` (`atom-symbol`) | Not reviewed | Recent #181; excluded |
@@ -296,6 +296,16 @@ Source diagrams and lesson context were reviewed individually. All use labelled 
 - **Electromagnet** (same, `electromagnet-switch`): compare the coil's field with and without current.
 
 Verification for each: focused Playwright checks using system Chromium at 1280 px and 320 px activated the last and first stages, checked pressed-state feedback and horizontal overflow. Diagrams were reviewed in source, not visually inspected in the browser. No implementation changes.
+
+### Lightning and thunder stages — Reviewed — no change
+
+- Objective: relate the arrival times of light and sound from the same strike to their different speeds in air. The illustrative timeline is labelled and can be revisited; no high-confidence P0–P2 change or deferred improvement identified.
+- Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px exercised first/last states, pressed feedback and horizontal overflow. No visual inspection or implementation change.
+
+### Pollen tube stages — Reviewed — no change
+
+- Objective: distinguish pollination from later pollen-tube growth and possible fertilisation. The named parts and staged captions support that distinction; no high-confidence P0–P2 change or deferred improvement identified.
+- Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px exercised both states, pressed feedback and horizontal overflow. The initial locator found two copies and was narrowed to the first. No visual inspection or implementation change.
 
 ## Resume instructions
 
