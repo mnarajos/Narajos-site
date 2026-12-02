@@ -87,6 +87,8 @@
   .summary{background:#f6f9fb;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
     font-size:12.5px;line-height:1.5;color:#2a3d4a}
   .summary b{color:var(--ink)}
+  .model-note{margin:.5rem 0 0;font-size:.875rem;line-height:1.5}
+  .model-note a{color:#075e7a}
   .facts{display:flex;flex-direction:column;gap:7px}
   .fact{display:flex;gap:8px;font-size:12.5px;line-height:1.4;color:#33475580}
   .fact{color:#374956}
@@ -223,6 +225,7 @@
     <div>
       <div class="sectlabel">The bottom line</div>
       <div class="summary" id="summary"></div>
+      <p class="model-note" id="oxphos-note" hidden><strong>Model note:</strong> The animation simplifies the chain by showing reduced NAD at both entry points. In cells, reduced NAD passes electrons to complex I and reduced FAD to complex II. <a href="https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation">Learn more: electron transport (OpenStax)</a>.</p>
     </div>
 
     <div>
@@ -2030,6 +2033,7 @@ function refreshStatic(){
   document.getElementById("equation").textContent=st.equation;
   document.getElementById("equation").style.display = (st.type==="chemi"||st.type==="calvin"||st.type==="glyco"||st.type==="linkr"||st.type==="krebs"||st.type==="anaer") ? "none" : "";
   document.getElementById("summary").innerHTML=st.summary;
+  document.getElementById("oxphos-note").hidden=S.sub!=="oxphos";
   const facts=document.getElementById("facts");
   facts.innerHTML=st.facts.map(f=>'<div class="fact"><span class="b">›</span><span>'+f+'</span></div>').join("");
   document.getElementById("turn-note").textContent=st.turnNote||"";
