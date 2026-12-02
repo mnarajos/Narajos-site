@@ -62,6 +62,8 @@ jobs:
         run: node scripts/check-alevel-pilot-transfer.mjs
       - name: Test A-level practical activities
         run: node scripts/check-alevel-practicals.mjs
+      - name: Test RP3 water potential simulation
+        run: node scripts/check-rp3-simulation.mjs
       - name: Test RP4 membrane permeability revision
         run: |
           node scripts/check-membrane-pilot.mjs
@@ -78,6 +80,8 @@ jobs:
         run: node scripts/check-plant-transport-pilot.mjs
       - name: Test A-level Topic 8 learning routes
         run: node scripts/check-alevel-topic8-routes.mjs
+      - name: Test muscle contraction simulation
+        run: node scripts/check-muscle-contraction.mjs
       - name: Test required-practical navigation
         run: node scripts/check-practical-navigation.mjs
       - name: Test RP7 chromatography simulation

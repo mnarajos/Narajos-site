@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Water potential of potato tissue (RP3) – Narajos.com</title>
+<meta name="description" content="Explore osmosis and water potential with a guided potato practical simulation and questions.">
+<link rel="canonical" href="https://narajos.com/alevel/water-potential/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos">
+<meta property="og:title" content="Water potential of potato tissue – Narajos Keystone">
+<meta property="og:description" content="Explore osmosis and water potential using a guided potato practical simulation.">
+<meta property="og:url" content="https://narajos.com/alevel/water-potential/">
+<meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Water potential of potato tissue – Narajos Keystone"><meta name="twitter:description" content="Explore osmosis and water potential using a guided potato practical simulation."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+
+<style>
+/* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
+:root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
+--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:#2e7a33;
+--o2:#2f6fb5;--co2:#b8691c;--cc:#4a5565;--water:#d6eaf8;--susp:#f7f1d6;--oil:#f0cf5e;--yeast:#c9a86a;--yeast-b:#a49d90;--yeast-s:#7d6536;--pellet:#f4f1ea;--dye:#c2513b;--bung:#5a6372;--glass:#fbfdff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}}
+:root[data-theme=dark]{color-scheme:dark;--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-arch{fill:var(--ink);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+main{padding-top:1.25rem;padding-bottom:2rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.25rem 0 .5rem;font-weight:800;letter-spacing:-.01em;border-bottom:4px solid var(--tc);padding-bottom:.35rem;display:inline-block}
+h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{color:var(--muted)}
+.spec{color:var(--muted);font-size:.86rem;margin:.15rem 0 .3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(28,28,30,.18);transition:transform .08s,box-shadow .08s}
+.btn.primary{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(28,28,30,.18)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:40px;padding:.3rem .9rem;font-weight:700;font-size:.92rem;color:var(--acc)}
+.seg input:checked+span{background:var(--acc);color:var(--acc-ink)}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:-5px}
+.seg input:disabled+span{opacity:.55;cursor:default}
+.note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
+.gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
+.badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--tc)}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt .otext{flex:1}
+.mark{font-weight:700;font-size:.9rem;white-space:nowrap}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.right .mark{color:var(--good)}.wrong .mark{color:var(--bad)}
+.opt.out{opacity:.6;cursor:default}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;padding:0}
+.fb{border-radius:14px;padding:.2rem 1rem .7rem;margin:.6rem 0;border:2px solid}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.good.new{animation:pop .4s ease-out}.fb.bad.new{animation:nudge .3s ease-in-out}
+.fb.idk{background:var(--acc-soft);border-color:var(--acc)}
+.fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+.numlab{font-weight:700;display:block;margin:.3rem 0}
+.numrow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.numrow input{max-width:12rem}
+.unit{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.chip{font:inherit;min-height:44px;padding:.45rem .85rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line);font-weight:600}
+.chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.chip .tick{color:var(--good);font-weight:800}.chip.sel .tick{color:inherit}
+.fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
+.fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
+.fig td.n{text-align:right;font-variant-numeric:tabular-nums}
+.f-ink{stroke:var(--ink);fill:none;stroke-width:2}
+.f-thin{stroke:var(--ink);fill:none;stroke-width:1.3}
+.f-txt{fill:var(--ink);font:600 15px system-ui,sans-serif}
+.f-sm{fill:var(--muted);font:500 12px system-ui,sans-serif}
+.f-grid{stroke:var(--line);stroke-width:1}
+.f-axis{stroke:var(--ink);stroke-width:1.6}
+.f-line{fill:none;stroke:var(--acc);stroke-width:2.5}
+.f-line2{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 4}
+.f-zero{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.f-dot{fill:var(--acc)}.f-dot2{fill:var(--ink)}
+/* Page-specific: task cards, apparatus, controls */
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow)}
+.task.done{border-left-color:var(--good)}
+.task p{margin:.3rem 0}
+.task .need{font-size:.93rem;margin:.5rem 0}
+.task .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.msg{color:var(--bad);font-weight:700;margin:.4rem 0 0}.msg:empty{display:none}
+.ok{color:var(--good);font-weight:700}.notyet{color:var(--muted);font-weight:600}
+.readout{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;padding:.1rem .2rem .4rem}
+.readout b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.readout .st{margin-left:auto;font-size:.9rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:var(--acc-soft)}
+.app svg{display:block;width:100%;height:auto;max-width:34rem;margin:0 auto}
+.runbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 .2rem}
+.runbar .btn{flex:1 1 7rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;margin:.3rem .2rem}
+.legend svg{width:2.2rem;height:1rem;vertical-align:-.2em}
+.tally{font-size:.9rem;color:var(--muted);margin:.2rem .2rem 0}
+.ctrls{display:grid;gap:.7rem;margin:.3rem 0}
+.ctrls .cl{font-weight:700;font-size:.93rem;margin:0 0 .25rem}
+.ctrls fieldset{border:0;margin:0;padding:0;min-width:0}
+.ctrls .seg{border-radius:14px}
+.gsvg svg{display:block;width:100%;height:auto;max-width:28rem;margin:0 auto}
+.gsvg .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+.a-water{fill:var(--water)}.a-susp{fill:var(--susp)}.a-oil{fill:var(--oil);opacity:.9}
+.a-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1}.boiled .a-cell{fill:var(--yeast-b)}
+.a-pel{fill:var(--pellet);stroke:var(--ink);stroke-width:1}
+.a-gauze{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.a-glass{fill:var(--glass);stroke:var(--ink);stroke-width:2}
+.a-bung{fill:var(--bung)}
+.a-cap{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.a-bore{fill:none;stroke:var(--glass);stroke-width:4;stroke-linecap:round}
+.a-dye{stroke:var(--dye);stroke-width:4.5;stroke-linecap:butt}
+.m-o2{fill:var(--o2)}.m-co2{fill:var(--co2)}.m-c{fill:var(--cc)}
+.a-note{fill:var(--ink);font:700 12px system-ui,sans-serif}
+
+/* Wide screens: tasks beside the apparatus, results side by side */
+@media (min-width:68rem){.wrap{max-width:78rem}
+ .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:start}
+ .col-app{position:sticky;top:.75rem;max-height:calc(100vh - 1.5rem);overflow-y:auto;padding:0 .3rem .3rem}
+ .col-app>h2:first-child,.col-tasks>.chips:first-child{margin-top:0}
+ .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+ .lead{max-width:60rem}
+ .col-app .app svg{max-width:27rem}}
+/* RP9 v2: sections, panels, paired examples, worked examples, written answers */
+.phases{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.phases .ph{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-right:.25rem}
+.ptabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .5rem}
+.sechead{margin-bottom:.4rem}.sechead h2{margin:.1rem 0 .2rem}.sechead .phase{margin:0;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.prog{margin:.2rem 0;font-size:.88rem;color:var(--muted)}.pbar{height:6px;border-radius:9px;background:var(--grey-soft);overflow:hidden}.pbar span{display:block;height:100%;background:var(--tc)}
+.task h3{margin:.1rem 0 .5rem;font-size:1.08rem}
+.steps{margin:.3rem 0 .6rem;padding-left:1.3rem}.steps li{margin:.35rem 0}
+.worked{background:var(--acc-soft);border-radius:10px;padding:.55rem .85rem;margin:.6rem 0}.worked p{margin:.25rem 0}.wlab{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.fresh{font-weight:800;color:var(--acc);margin:.2rem 0}
+.help{margin:.4rem 0 0}.hint{background:var(--warn-soft);border-radius:10px;padding:.5rem .8rem}
+fieldset.q legend.sub{font-size:1rem;margin-top:.6rem}
+.donelist{margin:.8rem 0;font-size:.93rem}.donelist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.donelist li{margin:.25rem 0}
+.badge.b-ind{background:var(--good-soft);border-color:var(--good)}.badge.b-sup{background:var(--amb-soft);border-color:var(--amb)}.badge.b-self{background:var(--acc-soft);border-color:var(--acc)}
+.btn.small{min-height:40px;padding:.35rem .8rem;font-size:.92rem}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;resize:vertical}
+textarea:disabled{opacity:.85}
+.crit{margin:.7rem 0}.copt{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .7rem;margin:.35rem 0;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.copt input{width:1.25rem;height:1.25rem;flex:none;margin-top:.15rem;accent-color:var(--acc)}.copt em{display:block;font-style:normal;font-size:.85rem;font-weight:700}
+.pair{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:34rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.6rem;display:flex;flex-direction:column;gap:.4rem}
+.pcard h4{margin:0;font-size:1rem;color:var(--tc)}.pcard svg{width:100%;height:auto;display:block}.pres{margin:0;font-size:.93rem}
+.info{background:var(--warn-soft);border-radius:10px;padding:.6rem .85rem;font-size:.95rem}
+#p-task svg{width:100%;height:auto;display:block;max-width:34rem;margin:0 auto}
+.figh{margin:.2rem .2rem .4rem;font-size:1rem}.sumh{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#assume ul{margin:.4rem 0 .2rem;padding-left:1.2rem}#assume li{margin:.3rem 0}
+.f-open{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.a-tube{fill:none;stroke:var(--ink);stroke-width:2}.a-therm{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.a-thermb{fill:var(--dye);stroke:var(--ink);stroke-width:1.2}
+.a-bubble{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.65}
+.m-sol{fill:var(--susp);opacity:.55}.m-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1.2}
+.k-mbb{fill:#2858be;stroke:var(--ink);stroke-width:.8}.k-mbr{fill:var(--card);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.k-o2{fill:var(--o2)}.k-co2{fill:var(--co2)}.k-c{fill:var(--cc)}.k-fl{fill:none;stroke:var(--amb);stroke-width:1.5}
+.a-koh{fill:#cfe3ef;stroke:var(--ink);stroke-width:.8}.a-chemx{fill:#e7d9f2;stroke:var(--ink);stroke-width:.8}
+.a-seed{fill:#c9a86a;stroke:var(--ink);stroke-width:.8}.a-bead{fill:var(--card);stroke:var(--ink);stroke-width:1}.a-louse{fill:#7a7f87;stroke:var(--ink);stroke-width:.8}
+.a-plunger{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1}.a-dyeline{fill:none;stroke:var(--dye);stroke-width:4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-koh{fill:#2a4352}:root:not([data-theme=light]) .a-chemx{fill:#3f3150}}
+:root[data-theme=dark] .a-koh{fill:#2a4352}:root[data-theme=dark] .a-chemx{fill:#3f3150}
+/* RP11 glucose calibration */
+.t-glass{fill:none;stroke:var(--ink);stroke-width:1.4}.t-lab{font-size:10px}.t-rack{fill:var(--bung)}
+.t-bath{fill:var(--card);stroke:var(--ink);stroke-width:1.4}.t-bathw{fill:var(--water);opacity:.7}
+.t-bottle{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.t-barrel{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}
+.t-cuv{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}.t-fp{fill:rgba(120,110,100,.35);stroke:none}
+.t-colo{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1.4}.t-slot{fill:var(--ink)}.t-disp{fill:#1d2b24;stroke:var(--ink)}.t-dtxt{fill:#7df0a4;font:700 14px ui-monospace,Menlo,monospace}
+.g-maj{stroke:var(--line);stroke-width:.9}.g-min{stroke:var(--line);stroke-width:.45;opacity:.7}.g-line{fill:none;stroke:var(--acc);stroke-width:2.2}
+.g-pt{fill:none;stroke:var(--ink);stroke-width:1.8}.g-umark{fill:var(--amb);stroke:var(--ink);stroke-width:.6}.g-guide{fill:none;stroke:var(--amb);stroke-width:1.4;stroke-dasharray:4 3}.g-gtxt{fill:var(--ink);font-weight:700}
+.z-box{fill:var(--card);stroke:var(--line);stroke-width:1.4}.z-cu2{fill:#3a70ce;stroke:var(--ink);stroke-width:.7}.z-cu1{fill:#a5432a;stroke:var(--ink);stroke-width:.5}.z-cu1q{fill:#f6f6f4;stroke:var(--ink);stroke-width:.8}
+.z-glu{fill:#f4d35e;stroke:var(--ink);stroke-width:.9}.z-used{fill:#bfbfbf;stroke:var(--ink);stroke-width:.9}.z-suc{fill:#e8c7e8;stroke:var(--ink);stroke-width:.9}
+.z-flok{fill:none;stroke:#e0592a;stroke-width:2}.z-flno{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.l-lamp{fill:#ffe27a;stroke:var(--ink)}.l-cuv{fill:none;stroke:var(--ink);stroke-width:1.4}.l-det{fill:var(--grey-soft);stroke:var(--ink)}
+#p-lab .runbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem;align-items:stretch}
+#p-lab .runbar .btn{width:100%;margin:0;line-height:1.25;padding:.55rem .6rem}
+.pfig svg{width:100%;height:auto;display:block;max-width:24rem;margin:0 auto}.dfig svg{max-width:30rem}
+.meth{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem .6rem 2rem}
+#p-rx .tsel{margin:.2rem 0 .5rem}#zsvg,#lsvg,#gsvg{display:block;width:100%;height:auto;max-width:30rem;margin:0 auto}
+#gfig .ctrls{margin-top:.4rem}
+
+.app .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+
+/* RP11 v2: areas, hub, method comparison, visual strip */
+.phases .cnt{font-size:.8rem;font-weight:700;opacity:.8;margin-left:.2rem}
+.hub{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}@media (min-width:40rem){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem}.vcard.key{border-color:var(--tc)}
+.vcard h3{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.vcard p{margin:0}.vcard .btn{align-self:flex-start;margin-top:auto}
+.strip{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.5rem;padding:0;margin:.3rem 0 .6rem}
+.strip li{background:var(--acc-soft);border-radius:10px;padding:.4rem;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.86rem;gap:.2rem}
+.strip svg{width:3.4rem;height:auto}.ic{fill:none;stroke:var(--ink);stroke-width:1.6}.icl{fill:var(--acc);stroke:none}.icb{fill:#3a70ce;stroke:none}.icc{stroke:var(--acc);stroke-width:2.4}.ict{fill:var(--ink);stroke:none;font:700 9px system-ui,sans-serif}
+.mcomp{display:grid;gap:.6rem;grid-template-columns:minmax(0,1fr)}@media (min-width:30rem){.mcomp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mcol{border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem}.mcol h4{margin:.1rem 0 .3rem;color:var(--tc)}
+.mcol dl{margin:0}.mcol dt{font-weight:800;font-size:.82rem;margin-top:.4rem}.mcol dd{margin:0;font-size:.9rem}
+.mvis svg{width:100%;max-width:14rem;height:auto;display:block}.mv-g{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.mv-d{fill:#7a2a18}.mv-a{fill:none;stroke:var(--ink);stroke-width:1.2}.mv-c{fill:none;stroke:var(--acc);stroke-width:2.4}.mv-t{fill:var(--ink);font:700 10px system-ui,sans-serif}
+.mline{font-size:.9rem;margin:.3rem 0}.chg{color:var(--bad);font-weight:700}
+.obs{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem}
+#cadvw{margin-top:.4rem}#cadvw .ctrls{margin-top:.3rem}
+.strip .sn{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:.8rem}
+
+/* v3: hide the lab on the optional-methods hub */
+.hubmode .col-app,.hubmode #resh,.hubmode #results,.hubmode #assume{display:none}
+@media (min-width:68rem){.hubmode .lab{display:block}}
+.opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
+.tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
+select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+/* RP3 water potential */
+.a-sol{fill:var(--water)}
+.a-cyl{fill:#ecd9a0;stroke:var(--ink);stroke-width:.8}.a-skin{fill:#8a6a3c;stroke:none}
+.a-tile{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.a-potato{fill:#b8935a;stroke:var(--ink);stroke-width:1.2}.a-potin{fill:#ecd9a0;stroke:none}
+.a-borer{fill:#b9bec6;stroke:var(--ink);stroke-width:1}.a-borerh{fill:var(--bung);stroke:var(--ink);stroke-width:1}
+.a-towel{fill:#f5f1e6;stroke:var(--line);stroke-width:1.2}.a-pan{fill:#c9ced6;stroke:var(--ink);stroke-width:1}
+.g-eb{fill:none;stroke:var(--ink);stroke-width:1.3}.g-rep{fill:var(--card);stroke:var(--muted);stroke-width:1.2}.g-mean{fill:var(--acc);stroke:var(--ink);stroke-width:.8}
+.g-line2{fill:none;stroke:var(--acc);stroke-width:2.2}.g-rdot{fill:var(--ink)}
+.k-w{fill:#3a86d6}.k-sol{fill:#8d8f96;stroke:var(--ink);stroke-width:.5}
+.k-mem{fill:none;stroke:#d98a2b;stroke-width:2.2}.k-mem2{fill:none;stroke:#d98a2b;stroke-width:1.2;opacity:.7}.k-wall{fill:none;stroke:#2e7a33;stroke-width:5;opacity:.6}
+.z-out{fill:var(--water);opacity:.35}.z-in{fill:#eef4dd;opacity:.8}.z-wallb{fill:#2e7a33;opacity:.18}.z-fib{stroke:#2e7a33;stroke-width:1.2;opacity:.7}
+.z-push{fill:none;stroke:var(--bad);stroke-width:1.6}
+.scroll{overflow-x:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-towel{fill:#3a372f}:root:not([data-theme=light]) .z-in{fill:#25301c}:root:not([data-theme=light]) .a-cyl,:root:not([data-theme=light]) .a-potin{fill:#c9b47a}}
+:root[data-theme=dark] .a-towel{fill:#3a372f}:root[data-theme=dark] .z-in{fill:#25301c}:root[data-theme=dark] .a-cyl,:root[data-theme=dark] .a-potin{fill:#c9b47a}
+/* Allow section buttons to wrap when phone fonts need more space. */
+@media (max-width:480px){.phases{flex-wrap:wrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}}
+@media (max-width:380px){.phases .chip{padding:.35rem .4rem;font-size:.86rem}.phases .cnt{font-size:.68rem}#zsel .seg span{padding:.3rem .6rem;font-size:.86rem}}
+.player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:wrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
+@media (max-width:480px){.player .ws{display:none}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem}}
+</style>
+</head>
+<body data-tc="a2">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="/alevel/" aria-label="AQA A-level Biology, Narajos.com"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos.com</span>AQA A-level&nbsp;Biology</span></a>
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <p><a href="/alevel/#practical-3">← Back to required practical 3</a> · <a href="/teaching/simulations/">Models and simulations</a></p>
+  <p class="spec">AQA A-level Biology · 3.2.3 · Required practical 3</p>
+  <h1>Water potential of potato tissue</h1>
+  <p class="lead">Make a dilution series of sucrose, measure the change in mass of potato cylinders, and use a calibration curve to find the water potential of the tissue. Explore the core investigation, investigate further, and apply your understanding to questions.</p>
+
+  <p>Progress and completed runs are saved in this browser on this device, separately from course progress.</p><p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
+  <p><a href="/alevel/#theory-a2-osmosis">Osmosis teaching</a> · <a href="/alevel/#lesson-a2-osmosis">More topic questions</a> · <a href="/alevel/#practical-3-practice">Independent Practice</a></p>
+  <nav class="phases" id="nav" aria-label="Sections"></nav>
+
+  <div class="lab">
+  <div class="col-tasks">
+    <section id="tasks" aria-label="Current task"></section>
+  </div>
+  <div class="col-app">
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Model"></div>
+
+    <div id="p-lab" class="panel">
+      <div class="fig app">
+        <div class="readout"><span class="st" id="cstate">Ready</span></div>
+        <svg id="csvg" viewBox="0 0 420 330" role="img" aria-label="Practical bench: a rack of boiling tubes of sucrose solutions, bottles of 1.0 mol dm⁻³ sucrose and distilled water, a syringe, a potato on a tile with a cork borer, a paper towel, a top-pan balance and a timer."></svg>
+        <p class="tally" id="cnote"></p>
+        <div class="runbar">
+          <button class="btn" id="cfill" type="button">1. Dilution series</button>
+          <button class="btn" id="ccut" type="button" disabled>2. Cut and weigh</button>
+          <button class="btn" id="cwait" type="button" disabled>3. Leave in solution</button>
+          <button class="btn" id="cweigh" type="button" disabled>4. Blot and reweigh</button>
+          <button class="btn primary" id="call" type="button">Run all steps</button>
+          <button class="btn" id="cnew" type="button">New run</button>
+        </div>
+        <div class="player" id="player" hidden>
+          <div class="row" role="group" aria-label="Step through the method">
+            <button class="btn small" id="pback" type="button" aria-label="Back a step"><span class="pi" aria-hidden="true">⏮</span>Back<span class="ws">&nbsp;a step</span></button>
+            <button class="btn small" id="pplay" type="button"><span class="pi" aria-hidden="true">⏸</span>Pause</button>
+            <button class="btn small" id="pfwd" type="button" aria-label="Forward a step">Forward<span class="ws">&nbsp;a step</span><span class="pi r" aria-hidden="true">⏭</span></button>
+          </div>
+          <p class="spec" id="pstep" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="fig app" id="gfig">
+        <h3 class="figh">Calibration curve: change in mass</h3>
+        <svg id="gsvg" viewBox="0 0 360 290" role="img" aria-label="Graph of percentage change in mass against sucrose concentration."></svg>
+        <div class="ctrls" id="gctrls"></div>
+        <div class="row"><button class="btn small" id="gguide" type="button" aria-pressed="false">Show construction lines</button></div>
+        <p class="spec" id="gnote"></p>
+      </div>
+      <div class="fig app" id="rfig">
+        <h3 class="figh">Reference: water potential of sucrose solutions</h3>
+        <svg id="rsvg" viewBox="0 0 360 270" role="img" aria-label="Reference curve of the water potential of sucrose solutions against concentration, falling from 0 kPa in water to −3500 kPa at 1.0 mol dm⁻³, more steeply at higher concentrations."></svg>
+        <details><summary class="sumh">Reference table</summary><div id="rtab"></div></details>
+        <p class="spec" id="rnote"></p>
+      </div>
+      <div class="fig" id="csetup">
+        <h3 class="figh">Set-up</h3>
+        <div class="ctrls" id="cctrls"></div>
+        <details id="cadvw"><summary class="sumh">More conditions: concentrations, blotting, cylinder size, peel</summary><div class="ctrls" id="cadv"></div></details>
+        <p class="spec" id="clock" hidden>Start a new run to change the set-up.</p>
+        <p class="spec" id="corenote" hidden>The core investigation uses the AQA set-up. In Investigate further you can change the potato, the time, the number of repeats and more.</p>
+      </div>
+    </div>
+
+    <div id="p-cell" class="panel" hidden>
+      <div class="fig app">
+        <h3 class="figh">Mechanism (schematic, not to scale)</h3>
+        <div class="ctrls" id="zsel"></div>
+        <svg id="zsvg" viewBox="0 0 360 250" role="img" aria-label="Part of a potato cell next to the outside solution. Water molecules and sucrose drift at random. Both pass through the cell wall. Water crosses the cell surface membrane where it touches it; sucrose bounces off. The membrane moves as the protoplast gains or loses water."></svg>
+        <div class="legend">
+          <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><circle r="2.6" class="k-w"/></svg>Water molecule</span>
+          <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><polygon points="0.5,0 -2.2,4.8 -7.8,4.8 -10.5,0 -7.8,-4.8 -2.2,-4.8" class="z-suc"/><polygon points="11,0 8.3,4.8 2.7,4.8 0,0 2.7,-4.8 8.3,-4.8" class="z-suc"/></svg>Sucrose</span>
+          <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><circle r="4" class="k-sol"/></svg>Solutes in the cell</span>
+          <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><path d="M-10 0 H10" class="k-mem"/></svg>Cell surface membrane</span>
+          <span><svg viewBox="-12 -7 24 14" aria-hidden="true"><path d="M-10 0 H10" class="k-wall"/></svg>Cell wall</span>
+        </div>
+        <p class="tally" id="ztally"></p>
+        <div class="row"><button class="btn small" id="zreset" type="button">Restart</button></div>
+        <p class="spec"><b>Schematic.</b> Each dot stands for a very large number of molecules, and the numbers are chosen to show the idea, not real amounts. What it does show: water molecules move in both directions all the time, and cross the membrane only where they touch it; sucrose passes through the cell wall but not the membrane; the net movement of water is from the higher to the lower water potential; when the protoplast presses on the wall, the wall pushes back.</p>
+      </div>
+    </div>
+
+    <div id="p-task" class="panel" hidden></div>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </div>
+  </div>
+
+  <h2 id="resh">Results</h2>
+  <div id="results"></div>
+  <details class="note" id="assume">
+    <summary class="sumh">These results are simulated: the model's assumptions</summary>
+    <ul>
+      <li><b>Published and simulated data.</b> The conversion table follows <a href="https://www.wjec.co.uk/media/wh2jtgea/tg-04-determination-of-water-potential-by-measuring-changes-in-mass-or-length.pdf">a published teaching example</a>; the model interpolates between its values. Actual solution water potentials depend on conditions, including temperature. All readings in the practical are simulated by this page, and the Apply data are illustrative, made up for the questions.</li>
+      <li>The method follows the AQA set-up: a dilution series made from 1.0 mol dm⁻³ sucrose and distilled water, 10 cm³ per tube, potato cylinders of the same size with the peel removed, weighed on a balance reading to 0.01 g, left for 20 minutes unless you choose longer, then blotted and reweighed.</li>
+      <li><b>Potatoes.</b> Each potato has its own water potential: stored supermarket potato about −620 kPa, new potato about −350 kPa, old soft potato about −850 kPa. These are illustrative values, not measurements from this activity. Cylinders from the same potato differ slightly (about ±20 kPa).</li>
+      <li><b>Change in mass.</b> Water moves from the higher to the lower water potential. Gains are limited by the cell walls, so the curve flattens in water; losses flatten in strong solutions as the cells plasmolyse. Left long enough, a stored potato changes by about +12% in water and −30% in 1.0 mol dm⁻³; after 20 minutes, about a third of that (the approach to equilibrium has a time constant of about 50 minutes). Sucrose entering the tissue and solutes leaking out are ignored.</li>
+      <li><b>Errors.</b> Careful blotting leaves a little liquid that varies slightly; not blotting leaves 0.03 to 0.07 g; inconsistent blotting leaves 0 to 0.06 g. Skin on one end reduces the surface for water movement. The balance rounds to 0.01 g. Cylinders in the practical drawing change size twice as much as they really would, so the change is visible.</li>
+      <li>Lines of best fit are calculated through the mean of each concentration and drawn only between the lowest and highest concentrations. The mechanism view is schematic.</li>
+    </ul>
+  </details>
+</main>
+<footer class="wrap"><p>Educational simulation; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
+
+<script>
+{
+const NS="http://www.w3.org/2000/svg";
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mr=Math.random,RM=matchMedia("(prefers-reduced-motion: reduce)");
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
+function shuffled(n,seed){const r=rng(seed),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"").replace(/%$/,"").replace(/kpa$/i,"").replace(/g$/,"");
+ const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
+ const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
+function say(h){const d=document.createElement("div");d.innerHTML=h;$("#announce").textContent=d.textContent;}
+const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+const ease=p=>p*p*(3-2*p),lerp=(a,b,p)=>a+(b-a)*p;
+const neg=s=>String(s).replace(/^-/,"−");
+const f1=v=>v==null||!isFinite(v)?"—":neg((Math.round(v*10)/10).toFixed(1)),f2=v=>v==null||!isFinite(v)?"—":neg(v.toFixed(2)),f0=v=>v==null||!isFinite(v)?"—":neg(String(Math.round(v)));
+const sgn1=v=>v==null||!isFinite(v)?"—":(v>0?"+":"")+f1(v);
+let speed="normal";
+
+/* ================= RP3: water potential model =================
+ Reference: water potential of sucrose solutions (kPa), the standard table used in UK A-level resources.
+ Each potato has a water potential; each cylinder differs slightly from its potato. A cylinder's equilibrium change
+ in mass depends on the difference in water potential d = ψ(solution) − ψ(cylinder), in kPa:
+  gain (d > 0): 0.18 × (1 − e^(−d/600)), limited by the cell walls; loss (d < 0): −0.32 × (1 − e^(d/1100)), limited by plasmolysis.
+ The fraction of that change reached after t minutes is 1 − e^(−t/50). Skin on one end reduces it to 0.75. */
+const REF=[[0,0],[.05,-130],[.1,-260],[.15,-410],[.2,-540],[.25,-680],[.3,-860],[.35,-970],[.4,-1120],[.45,-1280],[.5,-1450],[.55,-1620],[.6,-1800],[.65,-1980],[.7,-2180],[.75,-2370],[.8,-2580],[.85,-2790],[.9,-3000],[.95,-3250],[1,-3500]];
+function psiOf(c){if(c<=0)return 0;for(let i=1;i<REF.length;i++)if(c<=REF[i][0]+1e-12){const[a,pa]=REF[i-1],[b,pb]=REF[i];return pa+(pb-pa)*(c-a)/(b-a);}const[a,pa]=REF[REF.length-2],[b,pb]=REF[REF.length-1];return pb+(pb-pa)*(c-b)/(b-a);}
+function cOfPsi(p){if(p>=0)return 0;for(let i=1;i<REF.length;i++)if(p>=REF[i][1]-1e-9){const[a,pa]=REF[i-1],[b,pb]=REF[i];return a+(b-a)*(p-pa)/(pb-pa);}return 1;}
+const POT={stored:{n:"Stored supermarket potato",sh:"stored potato",psi:-620},new:{n:"New potato, freshly harvested",sh:"new potato",psi:-350},old:{n:"Old, soft potato, stored for months",sh:"old soft potato",psi:-850}};
+const TIMEN={"20":"20 minutes","60":"1 hour","1440":"24 hours"};
+const CONCS={std:[0,.2,.4,.6,.8,1],narrow:[0,.1,.2,.3,.4,.5]};
+const GMAX=.18,LMAX=.32,TAUM=50;
+const feq=d=>d>=0?GMAX*(1-Math.exp(-d/600)):-LMAX*(1-Math.exp(d/1100));
+const kt=t=>1-Math.exp(-t/TAUM);
+const fracAt=(cy,c,t)=>feq(psiOf(c)-cy.psi)*kt(t*(cy.rf||1))*(cy.skin?.75:1);
+const CSTD={pot:"stored",time:"20",rep:"3",conc:"std",blot:"good",size:"same",skin:"none"};
+const r2=v=>Math.round(v*100)/100;
+const pctOf=(m0,m1)=>(m1-m0)/m0*100;
+function mean(a){return a.reduce((s,v)=>s+v,0)/a.length;}
+function sdOf(a){if(a.length<2)return null;const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1));}
+const cmatch=(s,n)=>Object.keys(n).every(k=>s[k]===n[k]);
+/* cylinders for one run, from one potato */
+function mkCyls(s,rand){const P=POT[s.pot];return CONCS[s.conc].map(c=>({c,cyl:[...Array(+s.rep)].map(()=>{const psi=P.psi+gauss(rand)*30,rf=Math.max(.7,1+gauss(rand)*.1),m0t=s.size==="same"?1.6+gauss(rand)*.04:.85+rand()*1.6,skin=s.skin==="some"&&rand()<.3;
+  return{psi,rf,m0t,skin,m0:r2(m0t+Math.abs(gauss(rand))*.004),mt:m0t,m1:null};})}));}
+function wetOf(s,rand){return s.blot==="good"?Math.abs(gauss(rand))*.008:s.blot==="none"?.03+.04*rand():.06*rand();}
+function finish(s,rows,rand){rows.forEach(row=>row.cyl.forEach(cy=>{cy.mt=cy.m0t*(1+fracAt(cy,row.c,+s.time));cy.m1=r2(cy.mt+wetOf(s,rand));}));}
+function mkRun(s,rows){return{s:{...s},rows:rows.map(row=>({c:row.c,cyl:row.cyl.map(cy=>({m0:cy.m0,m1:cy.m1,skin:cy.skin}))}))};}
+function simRun(s,seed){const rand=rng(seed),rows=mkCyls(s,rand);finish(s,rows,rand);return mkRun(s,rows);}
+/* per-concentration statistics */
+function stats(row){const P=row.cyl.filter(c=>c.m1!=null).map(c=>pctOf(c.m0,c.m1));if(!P.length)return null;return{c:row.c,P,mean:mean(P),min:Math.min(...P),max:Math.max(...P),sd:sdOf(P)};}
+const runStats=r=>r.rows.map(stats).filter(Boolean);
+function cdesc(s){return `${POT[s.pot].n.toLowerCase()}, ${TIMEN[s.time]} in solution, ${s.rep} cylinder${s.rep==="1"?"":"s"} per concentration, concentrations ${s.conc==="std"?"0 to 1.0 in steps of 0.2":"0 to 0.5 in steps of 0.1"} mol dm⁻³, ${s.blot==="good"?"blotted the same way":s.blot==="none"?"not blotted":"blotted inconsistently"}, ${s.size==="same"?"cylinders the same size":"cylinders of different sizes"}, ${s.skin==="none"?"peel removed":"peel left on some ends"}`;}
+function cshort(s){return [POT[s.pot].sh[0].toUpperCase()+POT[s.pot].sh.slice(1),TIMEN[s.time].replace("minutes","min"),s.rep+" per concentration"].concat(s.conc==="narrow"?["0 to 0.5"]:[],s.blot!=="good"?[s.blot==="none"?"not blotted":"inconsistent blotting"]:[],s.size!=="same"?["different sizes"]:[],s.skin!=="none"?["peel on some"]:[]).join(", ");}
+
+/* ---------- live lab: action queue (as in RP11) ---------- */
+let CS={...CSTD},cr=null,cRuns=[],cId=0,Q=[],cRand=rng(Math.floor(mr()*1e9));
+const SY={x:258,y:140,vis:true,load:0};
+let disp="",dispNote="",heldC=null;
+function act(d,f,start,end){Q.push({d,f,start,end,p:0,st:false});}
+const SPD=()=>(speed==="fast"?4.5:1.6)*(RM.matches?1.3:1);
+function stepQ(dt){let k=SPD()*dt;const k0=k;
+ while(Q.length&&k>1e-9){const a=Q[0];if(!a.st){a.st=true;a.start&&a.start();}const use=Math.min((1-a.p)*a.d,k);a.p=a.d?Math.min(1,a.p+use/a.d):1;a.f&&a.f(a.p,use);k-=use;if(a.p>=1){Q.shift();a.end&&a.end();}else break;}
+ if(!Q.length)k=0;return k0-k;}
+/* geometry */
+const TX=i=>30+i*40,TTOP=32,TBOT=142,TW=11;
+const BOT={suc:[296,26,"Sucrose","1.0 mol dm⁻³"],water:[350,26,"Distilled","water"]};
+const POTXY=[62,252],PAN=[360,229],BLOT=[176,256];
+function mvSY(gx,gy,d=.32){let x0,y0;act(d,p=>{const H=12,a=.3,b=.7;const[x,y]=[gx,gy];
+  if(p<a){SY.x=x0;SY.y=lerp(y0,H,ease(p/a));}else if(p<b){SY.x=lerp(x0,x,ease((p-a)/(b-a)));SY.y=H;}else{SY.x=x;SY.y=lerp(H,y,ease((p-b)/(1-b)));}},()=>{x0=SY.x;y0=SY.y;});}
+function qTransfer(from,i,v){const[bx,by]=BOT[from];mvSY(bx,by+12);act(.14,p=>{SY.load=v*p;});
+ mvSY(TX(i),TTOP+6);let v0;act(.18,p=>{SY.load=v*(1-p);cr.tubes[i].vol=v0+v*p;if(from==="suc")cr.tubes[i].vs=(cr.tubes[i].vs0||0)+v*p;},()=>{v0=cr.tubes[i].vol;cr.tubes[i].vs0=cr.tubes[i].vs||0;});}
+function parkSY(){mvSY(258,140,.3);act(0,null,null,()=>{SY.load=0;});}
+/* cylinder positions */
+function inTubeXY(i,j){return[TX(i),TBOT-12-j*10];}
+function towelXY(i,j){return[148+i*22,276+j*7];}
+function mvC(cy,to,d=.22){let x0,y0;act(d,p=>{const[x,y]=typeof to==="function"?to():to;const lift=Math.sin(Math.PI*p)*28;cy.x=lerp(x0,x,ease(p));cy.y=lerp(y0,y,ease(p))-lift;},()=>{x0=cy.x;y0=cy.y;cy.vis=true;});}
+
+/* ---------- run steps ----------
+ A run is a list of small operations (one transfer, one cylinder, the wait). Before each operation starts, the state is
+ saved, so the player can pause, step forward (finish the current operation, or do the next one at once) and step back
+ (return to the state before the current or previous operation). Each cylinder's final mass is decided when the run
+ is set up, so stepping back and forward always gives the same readings. */
+let OPS=[],opK=0,opTarget=0,paused=false,SNAP=[];
+const RUNST=["","filling","cutting","waiting","weighing"],BOUND=["ready","filled","cut","waited"];
+function cNew(){Q=[];const rand=rng(Math.floor(cRand()*1e9));const rows=mkCyls(CS,rand);
+ cr={s:{...CS},status:"ready",rand,rows,tubes:CONCS[CS.conc].map(c=>({c,vol:0,vs:0})),t:0,note:""};
+ rows.forEach((row,i)=>row.cyl.forEach((cy,j)=>{cy.x=POTXY[0];cy.y=POTXY[1];cy.vis=false;cy.m0shown=false;cy.m1shown=false;cy.loc="potato";cy.i=i;cy.j=j;cy.blot=0;}));
+ rows.forEach(row=>row.cyl.forEach(cy=>{cy.m1=r2(cy.m0t*(1+fracAt(cy,row.c,+CS.time))+wetOf(CS,rand));}));
+ SY.x=258;SY.y=140;SY.load=0;disp="";dispNote="";buildOps();opK=0;opTarget=0;paused=false;SNAP=[];cUpdate();renderResults();zPot(cr.s.pot);}
+function buildOps(){OPS=[];const s=cr.s,T=+s.time,n=cr.tubes.length;
+ cr.tubes.forEach((t,i)=>OPS.push({st:1,lab:`Dilution series: tube ${i+1}, ${t.c.toFixed(1)} mol dm⁻³`,first:i?null:"Making the dilution series: 10 cm³ in each tube.",go:()=>{
+  const vs=Math.round(t.c*10*100)/100,vw=Math.round((10-vs)*100)/100;if(vs)qTransfer("suc",i,vs);if(vw)qTransfer("water",i,vw);if(i===n-1)parkSY();}}));
+ cr.rows.forEach((row,i)=>row.cyl.forEach((cy,j)=>OPS.push({st:2,lab:`Cut and weigh: tube ${i+1}, cylinder ${j+1}`,first:i||j?null:"Cutting cylinders with a cork borer, blotting and weighing each one.",go:()=>{
+  act(.08,null,()=>{cy.vis=true;cy.x=POTXY[0];cy.y=POTXY[1];cy.loc="moving";});
+  mvC(cy,PAN);act(.2,p=>{disp=p<.4?"…":cy.m0.toFixed(2);dispNote="tube "+(i+1)+", cylinder "+(j+1);},null,()=>{cy.m0shown=true;renderResults();});
+  mvC(cy,()=>inTubeXY(i,j));act(0,null,null,()=>{cy.loc="tube";disp="";dispNote="";});}})));
+ OPS.push({st:3,lab:`Leave in solution: ${TIMEN[s.time]}`,first:`Leaving the cylinders in the solutions for ${TIMEN[s.time]}.`,go:()=>{
+  act(5,p=>{cr.t=T*p;cr.rows.forEach(row=>row.cyl.forEach(cy=>{cy.mt=cy.m0t*(1+fracAt(cy,row.c,cr.t));}));},null,()=>say("Time is up."));}});
+ cr.rows.forEach((row,i)=>row.cyl.forEach((cy,j)=>OPS.push({st:4,lab:`Blot and reweigh: tube ${i+1}, cylinder ${j+1}`,first:i||j?null:"Removing each cylinder, blotting it and reweighing it.",go:()=>{
+  mvC(cy,BLOT);act(.16,p=>{cy.blot=p;},null,()=>{cy.blot=0;});
+  mvC(cy,PAN);act(.2,p=>{disp=p<.4?"…":cy.m1.toFixed(2);dispNote="tube "+(i+1)+", cylinder "+(j+1);},null,()=>{cy.m1shown=true;renderResults();gDraw();});
+  mvC(cy,()=>towelXY(i,j));act(0,null,null,()=>{cy.loc="done";disp="";dispNote="";});}})));}
+const stageEnd=st=>{const i=OPS.findIndex(o=>o.st>st);return i<0?OPS.length:i;};
+function snap(){return{tubes:cr.tubes.map(t=>({...t})),cyl:cr.rows.flatMap(r=>r.cyl.map(c=>({x:c.x,y:c.y,vis:c.vis,loc:c.loc,m0shown:c.m0shown,m1shown:c.m1shown,mt:c.mt,blot:c.blot}))),t:cr.t,SY:{...SY},disp,dispNote};}
+function restore(S){cr.tubes=S.tubes.map(t=>({...t}));let k=0;cr.rows.forEach(r=>r.cyl.forEach(c=>Object.assign(c,S.cyl[k++])));cr.t=S.t;Object.assign(SY,S.SY);disp=S.disp;dispNote=S.dispNote;}
+function statusAt(){if(opK===0)return"ready";const prev=OPS[opK-1];if(Q.length)return RUNST[prev.st];if(opK>=OPS.length)return"done";return OPS[opK].st!==prev.st?BOUND[prev.st]:RUNST[prev.st];}
+function startOp(){const o=OPS[opK];SNAP[opK]=snap();if(opK===0){ST.live={t:Date.now()};save();cr.started=true;}if(o.first)say(o.first);opK++;o.go();cr.status=statusAt();}
+function finishQ(){while(Q.length){const a=Q[0];if(!a.st){a.st=true;a.start&&a.start();}a.p=1;a.f&&a.f(1,0);Q.shift();a.end&&a.end();}}
+function opDone(){if(opK>=OPS.length){if(cr.status!=="done")cFinish();return;}cr.status=statusAt();}
+const running=()=>cr&&cr.status!=="done"&&!paused&&(Q.length>0||opK<opTarget);
+function cFinish(){cr.status="done";if(cr.id==null)cr.id=++cId;const r=mkRun(cr.s,cr.rows);r.id=cr.id;cRuns.push(r);trimRuns();delete ST.live;showRun=null;save();cUpdate();renderResults();onRun("lab",r);}
+function trimRuns(){const keep=new Set(Object.values(ST.bind));while(cRuns.length>30){const i=cRuns.findIndex(r=>!keep.has(r.id));if(i<0)break;cRuns.splice(i,1);}}
+function cStep(dt){if(!cr)return;if(cr.status!=="done"&&!paused){
+  if(Q.length){stepQ(dt);if(!Q.length){opDone();cUpdate();}}
+  else if(opK<opTarget){startOp();cUpdate();}}
+ cDraw();}
+/* player: back a step, play or pause, forward a step */
+function pBack(){paused=true;if(Q.length){Q=[];opK--;}else if(opK>0)opK--;else return cUpdate();restore(SNAP[opK]);cr.status=statusAt();renderResults();cUpdate();}
+function pFwd(){paused=true;if(Q.length){finishQ();opDone();}else if(opK<OPS.length){startOp();finishQ();opDone();}if(cr.status!=="done")cUpdate();}
+function pPlay(){if(!paused&&(Q.length||opK<opTarget)){paused=true;}else{paused=false;if(opK>=opTarget)opTarget=OPS.length;}cUpdate();}
+function go(target){if(cr.status==="done")cNew();opTarget=target;paused=false;cUpdate();}
+
+/* ---------- drawing ---------- */
+const C_WATER="var(--water)";
+function cylSVG(cy){if(!cy.vis)return"";const f=(cy.mt/cy.m0t-1)*2,sz=Math.cbrt(cy.m0t/1.6),w=16*sz*(1+f/3),h=6.5*sz*(1+f/3),x=cy.x+(cy.blot?Math.sin(performance.now()/40)*2:0),y=cy.y;
+ let g=`<rect class="a-cyl" x="${(x-w/2).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="2.4"/>`;if(cy.skin)g+=`<rect class="a-skin" x="${(x+w/2-2.4).toFixed(1)}" y="${(y-h/2).toFixed(1)}" width="2.4" height="${h.toFixed(1)}" rx="1"/>`;return g;}
+function cDraw(){if(!cr)return;const s=cr.s;let g="";
+ g+=`<text class="f-sm" x="${(TX(0)+TX(cr.tubes.length-1))/2}" y="10" text-anchor="middle">Sucrose, mol dm⁻³</text>`;
+ g+=`<rect class="t-rack" x="10" y="${TBOT-2}" width="${TX(cr.tubes.length-1)+20-10}" height="7" rx="2"/>`;
+ cr.tubes.forEach((t,i)=>{const x=TX(i),h=t.vol/10*(TBOT-TTOP-22),top=TBOT-TW-Math.max(0,h-TW);
+  if(t.vol>0)g+=`<path d="M${x-TW+1} ${top} H${x+TW-1} V${TBOT-TW} A${TW-1} ${TW-1} 0 0 1 ${x-TW+1} ${TBOT-TW} Z" class="a-sol" style="opacity:${(.55+.35*(t.vs/Math.max(t.vol,.01))).toFixed(2)}"/>`;
+  g+=`<path class="t-glass" d="M${x-TW} ${TTOP} V${TBOT-TW} A${TW} ${TW} 0 0 0 ${x+TW} ${TBOT-TW} V${TTOP}"/><text class="f-sm t-lab" x="${x}" y="${TTOP-6}" text-anchor="middle">${t.c.toFixed(1)}</text>`;});
+ // bottles
+ for(const[k,[x,y,l,l2]]of Object.entries(BOT))g+=`<rect class="t-bottle" x="${x-16}" y="${y}" width="32" height="42" rx="4"/><rect x="${x-14}" y="${y+12}" width="28" height="28" rx="3" class="a-sol" style="opacity:${k==="suc"?.9:.55}"/><text class="f-sm" style="font-size:10px" x="${x}" y="${y+53}" text-anchor="middle">${l}</text><text class="f-sm" style="font-size:9.5px" x="${x}" y="${y+64}" text-anchor="middle">${l2}</text>`;
+ // timer
+ const T=+s.time,tt=cr.status==="waiting"||cr.status==="waited"||cr.status==="weighing"||cr.status==="done"?(cr.status==="waiting"?cr.t:T):0;
+ const tl=T>=60?`${Math.floor(tt/60)} h ${String(Math.floor(tt%60)).padStart(2,"0")} min`:`${Math.floor(tt)} min`;
+ g+=`<rect class="t-disp" x="300" y="104" width="94" height="28" rx="4"/><text class="t-dtxt" x="347" y="123" text-anchor="middle" style="font-size:12px">${tl}</text><text class="f-sm" style="font-size:10px" x="347" y="145" text-anchor="middle">Timer: ${TIMEN[s.time]}</text>`;
+ // potato, tile and cork borer
+ g+=`<rect class="a-tile" x="10" y="232" width="112" height="60" rx="4"/><ellipse class="a-potato" cx="58" cy="262" rx="40" ry="22"/><ellipse class="a-potin" cx="58" cy="262" rx="31" ry="15"/>`;
+ g+=`<rect class="a-borer" x="96" y="200" width="7" height="46" rx="2"/><rect class="a-borerh" x="88" y="194" width="23" height="8" rx="3"/><text class="f-sm" style="font-size:10px" x="66" y="304" text-anchor="middle">${esc(POT[s.pot].sh)}</text>`;
+ // paper towel
+ g+=`<rect class="a-towel" x="134" y="244" width="158" height="${36+(+s.rep)*7}" rx="3"/><text class="f-sm" style="font-size:10px" x="140" y="256">Paper towel</text>`;
+ // balance
+ g+=`<rect class="t-colo" x="306" y="236" width="104" height="62" rx="8"/><rect class="a-pan" x="330" y="230" width="60" height="6" rx="2"/><rect class="t-disp" x="320" y="248" width="76" height="26" rx="4"/><text class="t-dtxt" x="358" y="266" text-anchor="middle">${disp||"0.00"}</text><text class="f-sm" style="font-size:10px" x="358" y="290" text-anchor="middle">${esc(dispNote||"balance, g")}</text>`;
+ // cylinders: in tubes first, then any moving one on top
+ const all=cr.rows.flatMap(r=>r.cyl);g+=all.filter(c=>c.loc==="tube"||c.loc==="done").map(cylSVG).join("")+all.filter(c=>c.loc!=="tube"&&c.loc!=="done").map(cylSVG).join("");
+ // syringe
+ if(SY.vis){const x=SY.x,y=SY.y,h=SY.load/10*30;g+=`<rect class="t-barrel" x="${x-4}" y="${y-44}" width="8" height="34" rx="1.5"/>`;if(h>0)g+=`<rect x="${x-3}" y="${y-11-h}" width="6" height="${h}" class="a-sol"/>`;
+  g+=`<line class="f-thin" x1="${x}" y1="${y-10}" x2="${x}" y2="${y}"/><line class="f-thin" x1="${x}" y1="${y-44}" x2="${x}" y2="${y-54+h*.3}"/><line class="f-thin" x1="${x-5}" y1="${y-54+h*.3}" x2="${x+5}" y2="${y-54+h*.3}"/>`;}
+ $("#csvg").innerHTML=`<g transform="translate(0 14)">${g}</g>`;}
+function cText(){const st=cr.status,s=cr.s;if(cr.note&&st==="ready"){$("#cnote").textContent=cr.note;return;}$("#cnote").textContent={ready:`Step 1: make the dilution series, ${s.conc==="std"?"0 to 1.0":"0 to 0.5"} mol dm⁻³, 10 cm³ in each tube.`,
+ filling:"Making the dilutions from 1.0 mol dm⁻³ sucrose and distilled water.",filled:`Step 2: cut ${s.rep} cylinder${s.rep==="1"?"":"s"} for each tube from the ${POT[s.pot].sh}, blot each one and weigh it.`,cutting:"Cutting, blotting and weighing. Each initial mass goes into the results table.",
+ cut:`Step 3: leave the cylinders in the solutions for ${TIMEN[s.time]}.`,waiting:"Waiting. The cylinders swell or shrink a little (the drawing exaggerates the change).",waited:"Step 4: remove each cylinder, blot it and reweigh it.",weighing:"Reweighing. Each final mass is added to the table and the graph.",done:"Done. Plot the graph below and find where it crosses zero."}[st]||"";}
+function cUpdate(){const st=cr.status,busy=running()||Q.length>0;
+ const at=b=>!busy&&st===b;
+ $("#cfill").disabled=!at("ready");$("#ccut").disabled=!at("filled");$("#cwait").disabled=!at("cut");$("#cweigh").disabled=!at("waited");
+ $("#call").disabled=busy;$("#call").textContent=st==="done"?"New run: all steps":"Run all steps";$("#cnew").disabled=busy;
+ const showP=st!=="done"&&!!cr.started;$("#player").hidden=!showP;
+ if(showP){const cur=Q.length?OPS[opK-1]:opK<OPS.length?OPS[opK]:OPS[OPS.length-1],num=Q.length?opK:opK+1;
+  $("#pback").disabled=opK===0&&!Q.length;$("#pfwd").disabled=opK>=OPS.length&&!Q.length;
+  const play=busy&&!paused;$("#pplay").innerHTML=play?'<span class="pi" aria-hidden="true">⏸</span>Pause':'<span class="pi" aria-hidden="true">▶</span>Play';$("#pplay").setAttribute("aria-label",play?"Pause":"Play");
+  $("#pstep").textContent=`${play?"":Q.length?"Paused at ":"Next: "}step ${num} of ${OPS.length}. ${cur.lab}.`;}
+ $("#cstate").textContent=paused&&st!=="done"&&cr.started?"Paused":{ready:"Ready",filling:"Diluting",filled:"Solutions made",cutting:"Cutting and weighing",cut:"Ready to wait",waiting:"Waiting",waited:"Time up",weighing:"Reweighing",done:"Finished"}[st];
+ $$("#cctrls input, #cadv input").forEach(i=>i.disabled=!(st==="ready"&&!cr.started||st==="done")&&i.name!=="speed");$("#clock").hidden=st==="ready"&&!cr.started||st==="done";coreView();
+ cText();cDraw();gDraw();rDraw();renderNav();renderTasks();}
+$("#cfill").onclick=()=>go(stageEnd(1));$("#ccut").onclick=()=>go(stageEnd(2));$("#cwait").onclick=()=>go(stageEnd(3));$("#cweigh").onclick=()=>go(OPS.length);
+$("#call").onclick=()=>{if(cr.status==="done")cNew();go(OPS.length);};
+$("#cnew").onclick=()=>cNew();
+$("#pback").onclick=pBack;$("#pfwd").onclick=pFwd;$("#pplay").onclick=pPlay;
+
+/* ---------- set-up controls ---------- */
+const CESS=[["pot","Potato",[["stored","Stored"],["new","New"],["old","Old, soft"]]],["time","Time in solution",[["20","20 min"],["60","1 hour"],["1440","24 hours"]]],["rep","Cylinders per concentration",[["1","1"],["3","3"],["5","5"]]],["speed","Speed",[["normal","Normal"],["fast","Fast"]]]];
+const CADV=[["conc","Concentrations, mol dm⁻³",[["std","0 to 1.0, steps of 0.2"],["narrow","0 to 0.5, steps of 0.1"]]],["blot","Blotting before weighing",[["good","Same way each time"],["none","Not blotted"],["vary","Inconsistent"]]],
+ ["size","Cylinder size",[["same","All the same"],["vary","Different sizes"]]],["skin","Peel",[["none","Removed"],["some","Left on some ends"]]]];
+const CCTRL=[...CESS,...CADV];
+const segHTML=([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"><span>${t}</span></label>`).join("")}</div></fieldset>`;
+$("#cctrls").innerHTML=CESS.map(segHTML).join("")+`<p class="mline" id="mline"></p><div class="row"><button type="button" class="btn small" id="cstd">Reset to the AQA set-up</button></div>`;
+$("#cadv").innerHTML=CADV.map(segHTML).join("");
+/* The core investigation shows only what every student needs: the AQA set-up (only the speed can change) and the
+ line of best fit. Changing the conditions, error bars and standard deviations belong to Investigate further and Apply. */
+const isCore=()=>typeof ST!=="undefined"&&ST.area==="core";
+function coreView(){const c=isCore();$$("#cctrls fieldset").forEach(f=>f.hidden=c&&!f.querySelector("input[name=speed]"));$("#mline").hidden=c;$("#cstd").parentElement.hidden=c;$("#cadvw").hidden=c;$("#corenote").hidden=!c;
+ const eb=$("#gctrls input[name=geb]").closest("fieldset");eb.hidden=c;if(c&&gEB!=="none"){gEB="none";syncGraphCtrls();}}
+function changed(s){const L=[];for(const[k,l,o]of CCTRL)if(k!=="speed"&&s[k]!==CSTD[k])L.push(l.toLowerCase()+": "+o.find(x=>x[0]===s[k])[1].toLowerCase());return L;}
+function cSync(){CCTRL.forEach(([k])=>{const v=k==="speed"?speed:CS[k];$$(`#p-lab input[name=${k}]`).forEach(i=>i.checked=String(v)===i.value);});
+ const ch=changed(CS);$("#mline").innerHTML=`<b>AQA set-up:</b> one stored potato · 20 minutes · 3 cylinders per concentration · 0 to 1.0 mol dm⁻³ · blotted the same way.`+(ch.length?`<br><span class="chg">Changed: ${ch.join("; ")}.</span>`:"");
+ if(CADV.some(([k])=>CS[k]!==CSTD[k]))$("#cadvw").open=true;}
+function setCS(k,v){CS[k]=v;cSync();if(cr.status==="ready"||cr.status==="done")cNew();}
+$("#p-lab").addEventListener("change",e=>{const i=e.target,k=i.name;if(!k||!CCTRL.some(c=>c[0]===k))return;if(k==="speed"){speed=i.value;return;}setCS(k,i.value);});
+$("#cstd").onclick=()=>{CS={...CSTD};cSync();if(cr.status==="ready"||cr.status==="done")cNew();};
+function cApply(n){CS={...CSTD,...n};cSync();cNew();}
+
+/* ================= Calibration curve: % change in mass ================= */
+let calN=0,gLine="none",gEB="none",guides=false,showRun=null;
+function guidesLocked(){const t=typeof activeTask==="function"?activeTask():null;return!!(t&&t.noGuides);}
+/* curve of best fit: y = a + b·tanh((x − c) ÷ w), chosen by least squares. It follows the usual shape of these
+ results, levelling off in water (the walls limit swelling) and in strong solutions (plasmolysis), and always rises or
+ falls steadily, so it crosses zero once. */
+function fitCurve(P){const xs=P.map(p=>p[0]),lo=Math.min(...xs),hi=Math.max(...xs),sp=hi-lo||1;let best=null;
+ for(let i=0;i<=60;i++){const c=lo-.5*sp+2*sp*i/60;for(let k=0;k<=40;k++){const w=sp*.04*Math.pow(10,k*2/40);
+   const X=P.map(p=>Math.tanh((p[0]-c)/w)),n=P.length,mx=X.reduce((a,v)=>a+v,0)/n,my=P.reduce((a,p)=>a+p[1],0)/n;let sxx=0,sxy=0;X.forEach((x,j)=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(P[j][1]-my);});if(sxx<1e-12)continue;
+   const b=sxy/sxx,a=my-b*mx,sse=X.reduce((s2,x,j)=>s2+(a+b*x-P[j][1])**2,0);if(!best||sse<best.sse)best={a,b,c,w,sse};}}
+ return x=>best.a+best.b*Math.tanh((x-best.c)/best.w);}
+function fitQuad(P){const S=k=>P.reduce((a,[x])=>a+x**k,0),T=k=>P.reduce((a,[x,y])=>a+y*x**k,0),M=[[S(0),S(1),S(2),T(0)],[S(1),S(2),S(3),T(1)],[S(2),S(3),S(4),T(2)]];
+ for(let i=0;i<3;i++){let m=i;for(let j=i+1;j<3;j++)if(Math.abs(M[j][i])>Math.abs(M[m][i]))m=j;[M[i],M[m]]=[M[m],M[i]];for(let j=0;j<3;j++)if(j!==i){const f=M[j][i]/M[i][i];for(let k=i;k<4;k++)M[j][k]-=f*M[i][k];}}
+ const c=M.map((r,i)=>r[3]/r[i]);return x=>c[0]+c[1]*x+c[2]*x*x;}
+function fitLine(P){const n=P.length,mx=P.reduce((a,p)=>a+p[0],0)/n,my=P.reduce((a,p)=>a+p[1],0)/n;let sxx=0,sxy=0;P.forEach(([x,y])=>{sxx+=(x-mx)**2;sxy+=(x-mx)*(y-my);});const m=sxy/sxx;return x=>my+m*(x-mx);}
+function lineFn(r,type){const S=runStats(r);if(S.length<3)return null;const P=S.map(o=>[o.c,o.mean]);return type==="curve"?fitCurve(P):type==="straight"?fitLine(P):null;}
+/* concentration where the line crosses zero change in mass, between the lowest and highest concentration */
+function zeroOf(r,type){const f=lineFn(r,type);if(!f)return null;const cs=r.rows.map(o=>o.c),x0=Math.min(...cs),x1=Math.max(...cs);let pv=f(x0);if(Math.abs(pv)<1e-9)return x0;
+ for(let i=1;i<=800;i++){const x=x0+(x1-x0)*i/800,v=f(x);if(pv*v<=0)return x-(x1-x0)/800*v/(v-pv||1);pv=v;}return null;}
+const curRun=()=>{if(cr&&cr.status==="weighing")return{live:true,s:cr.s,rows:cr.rows.map(row=>({c:row.c,cyl:row.cyl.filter(c=>c.m1shown).map(c=>({m0:c.m0,m1:c.m1,skin:c.skin}))}))};return showRun||cRuns[cRuns.length-1];};
+function pctSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,x0=50,x1=W-16,y0=14,y1=H-46,line=o.line||"none",eb=o.eb||"none";
+ const S=runStats(r),cmax=Math.max(...r.rows.map(p=>p.c)),XM=cmax<=.5?.5:1,XS=XM===.5?.1:.2,XN=XM===.5?.05:.1;
+ const vals=S.flatMap(o=>o.P.concat(eb==="sd"&&o.sd?[o.mean-o.sd,o.mean+o.sd]:[]));let lo=Math.min(-2,...vals),hi=Math.max(2,...vals);const span=hi-lo,step=span>30?10:span>12?5:2;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+ const X=c=>x0+(x1-x0)*c/XM,Yp=v=>y1-(y1-y0)*(v-lo)/(hi-lo),cid="cp"+(++calN);let g=`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
+ for(let k=0;k<=Math.round(XM/XN);k++){const c=k*XN,mj=Math.abs(c/XS-Math.round(c/XS))<1e-6;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(c)}" y1="${y0}" x2="${X(c)}" y2="${y1}"/>`;}
+ const mn=step/(step===2?2:5),nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn,maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:10px" x="${x0-4}" y="${Yp(v)+3}" text-anchor="end">${v>0?"+":""}${neg(String(Math.round(v)))}</text>`;}
+ for(let k=0;k<=Math.round(XM/XS);k++){const c=k*XS;g+=`<text class="f-sm" style="font-size:10px" x="${X(c)}" y="${y1+13}" text-anchor="middle">${c.toFixed(1)}</text>`;}
+ g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/><line class="f-zero" x1="${x0}" y1="${Yp(0)}" x2="${x1}" y2="${Yp(0)}"/>`;
+ g+=`<text class="f-sm" style="font-size:11px" x="${(x0+x1)/2}" y="${H-16}" text-anchor="middle">Sucrose concentration / mol dm⁻³</text><text class="f-sm" style="font-size:11px" transform="translate(13 ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">Change in mass / %</text>`;
+ const f=S.length>=3&&line!=="none"?lineFn(r,line):null;
+ if(f){const cs=r.rows.map(p=>p.c),a=Math.min(...cs),b=Math.max(...cs);let d="";for(let i=0;i<=80;i++){const c=a+(b-a)*i/80;d+=(i?" L":"M")+X(c).toFixed(1)+" "+Yp(f(c)).toFixed(1);}g+=`<path class="g-line" clip-path="url(#${cid})" d="${d}"/>`;}
+ for(const s of S){const x=X(s.c);if(eb!=="none"&&s.P.length>1){const[a,b]=eb==="sd"?[s.mean-s.sd,s.mean+s.sd]:[s.min,s.max];g+=`<path class="g-eb" d="M${x} ${Yp(a)} V${Yp(b)} M${x-4} ${Yp(a)} H${x+4} M${x-4} ${Yp(b)} H${x+4}"/>`;}
+  if(o.reps!==false&&s.P.length>1)s.P.forEach((p,k)=>g+=`<circle class="g-rep" cx="${(x+(k-(s.P.length-1)/2)*3.2).toFixed(1)}" cy="${Yp(p).toFixed(1)}" r="2.3"/>`);
+  g+=`<circle class="g-mean" cx="${x}" cy="${Yp(s.mean)}" r="${s.P.length>1?3.6:3}"/>`;}
+ if(o.guides&&f){const z=zeroOf(r,line);if(z!=null)g+=`<path class="g-guide" d="M${X(z)} ${Yp(0)} V${y1}"/><circle class="g-umark" cx="${X(z)}" cy="${Yp(0)}" r="3.5"/><text class="f-sm g-gtxt" x="${X(z)+4}" y="${y1-5}">${z.toFixed(2)}</text>`;}
+ return`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.aria||"Graph of percentage change in mass against sucrose concentration: dots show the mean at each concentration"+(S.some(s=>s.P.length>1)?", small circles each repeat":""))}">${g}</svg>`;}
+function gDraw(){const r=curRun();if(!r||!runStats(r).length){$("#gsvg").innerHTML=`<text class="f-sm" x="180" y="140" text-anchor="middle">Reweigh the cylinders to plot the graph.</text>`;$("#gnote").textContent="";return;}
+ const gl=guidesLocked();$("#gsvg").innerHTML=pctSVG(r,{line:gLine,eb:gEB,guides:guides&&!gl}).replace(/^<svg[^>]*>|<\/svg>$/g,"");
+ const z=gLine!=="none"?zeroOf(r,gLine):null;
+ $("#gnote").textContent=(r.live?"Plotting as each cylinder is reweighed. ":`Showing run ${r.id}: ${cshort(r.s)}. `)+(gLine==="none"?"Choose a line of best fit through the means.":gl?"Construction lines are switched off for this task: read the graph yourself.":guides?(z==null?"The line does not cross zero between the lowest and highest concentrations.":"The construction line marks where the line crosses zero change in mass."):"Turn on construction lines to mark where the line crosses zero.");}
+const GCTRL=[["gline","Line of best fit through the means",[["none","No line"],["curve","Curve"],["straight","Straight line"]]],["geb","Error bars",[["none","None"],["range","Range"],["sd","± 1 standard deviation"]]]];
+$("#gctrls").innerHTML=GCTRL.map(([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"${(k==="gline"?gLine:gEB)===v?" checked":""}><span>${t}</span></label>`).join("")}</div></fieldset>`).join("");
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gline")gLine=i.value;if(i.name==="geb")gEB=i.value;renderTasks();});
+$("#gguide").onclick=()=>{guides=!guides;renderTasks();};
+function syncGraphCtrls(){$$("#gctrls input").forEach(i=>i.checked=(i.name==="gline"?gLine:gEB)===i.value);}
+
+/* ================= Reference curve: water potential of sucrose solutions ================= */
+function refSVG(o){o=o||{};const W=360,H=270,x0=56,x1=W-16,y0=14,y1=H-44,lo=-3600,hi=0;
+ const X=c=>x0+(x1-x0)*c,Yp=v=>y1-(y1-y0)*(v-lo)/(hi-lo);let g="";
+ for(let k=0;k<=20;k++){const c=k*.05,mj=k%4===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(c)}" y1="${y0}" x2="${X(c)}" y2="${y1}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:10px" x="${X(c)}" y="${y1+13}" text-anchor="middle">${c.toFixed(1)}</text>`;}
+ for(let v=0;v>=lo;v-=100){const mj=v%500===0;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(mj)g+=`<text class="f-sm" style="font-size:10px" x="${x0-4}" y="${Yp(v)+3}" text-anchor="end">${neg(String(v))}</text>`;}
+ g+=`<line class="f-axis" x1="${x0}" y1="${y1}" x2="${x1}" y2="${y1}"/><line class="f-axis" x1="${x0}" y1="${y0}" x2="${x0}" y2="${y1}"/>`;
+ g+=`<text class="f-sm" style="font-size:11px" x="${(x0+x1)/2}" y="${H-12}" text-anchor="middle">Sucrose concentration / mol dm⁻³</text><text class="f-sm" style="font-size:11px" transform="translate(13 ${(y0+y1)/2}) rotate(-90)" text-anchor="middle">Water potential / kPa</text>`;
+ g+=`<path class="g-line2" d="${REF.map(([c,p],i)=>(i?"L":"M")+X(c).toFixed(1)+" "+Yp(p).toFixed(1)).join(" ")}"/>`;
+ REF.forEach(([c,p])=>g+=`<circle class="g-rdot" cx="${X(c).toFixed(1)}" cy="${Yp(p).toFixed(1)}" r="2"/>`);
+ if(o.c!=null){const p=psiOf(o.c);g+=`<path class="g-guide" d="M${X(o.c)} ${y1} V${Yp(p)} H${x0}"/><circle class="g-umark" cx="${X(o.c)}" cy="${Yp(p)}" r="3.5"/><text class="f-sm g-gtxt" x="${x0+4}" y="${Yp(p)+13}">${neg(String(Math.round(p/10)*10))} kPa</text><text class="f-sm g-gtxt" x="${X(o.c)+4}" y="${y1-5}">${o.c.toFixed(2)}</text>`;}
+ return g;}
+function rDraw(){const r=curRun(),gl=guidesLocked(),z=r&&!r.live&&gLine!=="none"?zeroOf(r,gLine):null,show=guides&&!gl&&z!=null;$("#rsvg").innerHTML=refSVG({c:show?z:null});
+ $("#rnote").textContent=show?`Construction lines: from ${z.toFixed(2)} mol dm⁻³ up to the curve, then across: the tissue's water potential is about ${neg(String(Math.round(psiOf(z)/10)*10))} kPa.`:"The concentration where your graph crosses zero has the same water potential as the tissue. Read its water potential from this curve or the table.";}
+$("#rtab").innerHTML=`<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>Water potential of sucrose solutions (standard reference values)</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Water potential / kPa</th></tr></thead><tbody>${REF.map(([c,p])=>`<tr><td class="n">${c.toFixed(2)}</td><td class="n">${neg(String(p))}</td></tr>`).join("")}</tbody></table></div>`;
+
+/* ---------- results ---------- */
+function hidePct(){const t=typeof activeTask==="function"?activeTask():null;return!!(t&&t.hidePct&&!ST.res[t.id]);}
+function renderResults(){if(!cr)return;let r=curRun();if(cr.status==="cutting"||cr.status==="cut"||cr.status==="waiting"||cr.status==="waited"||cr.status==="weighing")r={live:true,s:cr.s,rows:cr.rows.map(row=>({c:row.c,cyl:row.cyl.map(c=>({m0:c.m0shown?c.m0:null,m1:c.m1shown?c.m1:null,skin:c.skin}))}))};
+ const opts=(r&&!r.live&&!cRuns.some(x=>x.id===r.id)?[r]:[]).concat(cRuns).map(x=>`<option value="${x.id}"${r&&!r.live&&x.id===r.id?" selected":""}>Run ${x.id}: ${esc(cshort(x.s))}</option>`).join("");
+ if(!r){$("#results").innerHTML='<p class="spec">No runs yet. Masses appear here as you weigh the cylinders.</p>';return;}
+ const hp=hidePct(),many=+r.s.rep>1,showSD=many&&!isCore(),skinAny=r.rows.some(row=>row.cyl.some(c=>c.skin&&c.m0!=null));
+ const rows=r.rows.flatMap(row=>row.cyl.map((c,j)=>`<tr><td class="n">${j?"":row.c.toFixed(1)}</td><td class="n">${j+1}${c.skin&&c.m0!=null?" †":""}</td><td class="n">${c.m0==null?"":c.m0.toFixed(2)}</td><td class="n">${c.m1==null?"":c.m1.toFixed(2)}</td><td class="n">${c.m1==null||c.m0==null?"":hp?"?":sgn1(pctOf(c.m0,c.m1))}</td></tr>`)).join("");
+ const S=runStats(r),srows=S.map(s=>`<tr><td class="n">${s.c.toFixed(1)}</td><td class="n">${hp?"?":sgn1(s.mean)}</td>${many?`<td class="n">${hp?"?":sgn1(s.min)} to ${hp?"?":sgn1(s.max)}</td>`:""}${showSD?`<td class="n">${hp||s.sd==null?"—":f1(s.sd)}</td>`:""}</tr>`).join("");
+ $("#results").innerHTML=`${cRuns.length>1?`<div class="tsel"><label for="runsel">Show</label><select id="runsel">${opts}</select></div>`:""}<div class="res">
+ <div class="fig"><div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>${r.live?"Weighing now: ":"Run "+r.id+": "}${esc(cshort(r.s))}. Simulated masses.</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Cylinder</th><th scope="col">Initial mass / g</th><th scope="col">Final mass / g</th><th scope="col">Change in mass / %</th></tr></thead><tbody>${rows}</tbody></table></div>${skinAny?'<p class="spec">† peel left on one end of this cylinder.</p>':""}${hp?'<p class="spec">The percentage changes are hidden until you have calculated one yourself.</p>':""}</div>
+ <div class="fig"><div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>Summary${many?(showSD?": mean, range and standard deviation of the repeats":": mean and range of the repeats"):""}.</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Mean change / %</th>${many?'<th scope="col">Range / %</th>':""}${showSD?'<th scope="col">Standard deviation / %</th>':""}</tr></thead><tbody>${srows||`<tr><td colspan="${2+(many?1:0)+(showSD?1:0)}">Not reweighed yet.</td></tr>`}</tbody></table></div></div></div>`;
+ const sel=$("#runsel");if(sel)sel.onchange=()=>{showRun=cRuns.find(x=>x.id===+sel.value)||null;gDraw();rDraw();renderResults();};}
+
+/* ================= Cell close-up (schematic) =================
+ A slab of one potato cell beside the outside solution. Every dot takes up the same space, so the protoplast's width
+ is set by how many particles it holds. Water molecules cross the membrane only where they touch it, in either
+ direction, with the same chance; sucrose passes the wall but bounces off the membrane; the cell's own solutes stay
+ inside. Net movement therefore follows the difference in free water: from the higher to the lower water potential.
+ When the protoplast presses on the wall it cannot widen, so it becomes crowded and more water leaves: the wall pushes back.
+ The left edge is the rest of a large volume of solution: particles enter and leave there, keeping the solution's
+ concentration steady. */
+const ZY0=16,ZY1=226,ZX0=8,WALL0=146,WALL1=156,ZX1=352,ZH=ZY1-ZY0,ZU=1.75;
+/* The cell comes from the potato used in the Practical. Its equal-ψ concentration is read from the reference table
+ (stored 0.23, new 0.13, old 0.30 mol dm⁻³). */
+let zPotK="stored",zEq=false;
+const zCell=()=>Math.round(cOfPsi(POT[zPotK].psi)*100)/100;
+/* fraction of the particles that are solute, for a sucrose concentration c (chosen so the idea shows clearly; not real proportions) */
+const zf=c=>c/(c+.6);
+const zOpts=()=>[["0","Water"],["eq",zCell().toFixed(2)+" (equal ψ)"],["0.5","0.5"],["1","1.0"]];
+let zc=0,ZP=[],zV=0,zNs=0,zCap=0,zMx=WALL1+2,zT=0,zIn=[],zOut=[],zFlash=[],zr=rng(7);
+function zMk(k,side,x){const a=zr()*Math.PI*2,v=(k==="w"?85:k==="s"?34:28)*(.7+.6*zr());return{k,side,x,y:ZY0+6+zr()*(ZH-12),vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:k==="w"?2.5:k==="s"?5:3.8};}
+const zBulk=()=>Math.round((WALL0-ZX0)*ZH/(ZU*ZH)*1);
+function zReset(){zr=rng(7+Math.round(zc*100));ZP=[];zT=0;zIn=[];zOut=[];zFlash=[];zMx=WALL1+2;
+ const nIn=Math.round((ZX1-zMx)/ZU),nSol=Math.round(nIn*zf(zCell()));
+ zV=zCap=nIn;zNs=nSol;
+ for(let i=0;i<nIn;i++){const p=zMk(i<nSol?"sol":"w","in");p.x=zMx+6+zr()*(ZX1-zMx-12);ZP.push(p);}
+ const nB=zBulk(),nS=Math.round(nB*zf(zc));for(let i=0;i<nB;i++){const p=zMk(i<nS?"s":"w","out");p.x=ZX0+6+zr()*(WALL1-ZX0-12);ZP.push(p);}
+ zDraw();zText();}
+function zStep(dt){if(!ZP.length)return;dt=Math.min(dt,.05);zT+=dt;
+ /* The protoplast's water follows the water potential difference: ψ inside = −(solute fraction) + wall pressure,
+  ψ outside = −(solute fraction). Crossings stay random; their chances lean slightly so that the particle count follows it,
+  which stops chance runs of crossings from moving the membrane on their own. */
+ const P=3.6*Math.max(0,zV-zCap)/zCap;zV+=dt*17*(zNs/zV-P-zf(zc));
+ const nNow=ZP.filter(p=>p.side==="in").length,bias=Math.max(-.6,Math.min(.6,(zV-nNow)*.12)),pIn=Math.min(.95,Math.max(.05,.55*(1+bias))),pOut=Math.min(.95,Math.max(.05,.55*(1-bias)));
+ // the protoplast's width follows the number of particles inside it; it cannot be wider than the space inside the wall
+ const nIn=ZP.filter(p=>p.side==="in").length,tgt=Math.max(WALL1+2,Math.min(ZX1-20,ZX1-nIn*ZU));zMx+=(tgt-zMx)*Math.min(1,dt*1.5);
+ for(const p of ZP){p.x+=p.vx*dt;p.y+=p.vy*dt;if(zr()<dt*.8){const a=Math.atan2(p.vy,p.vx)+(zr()-.5)*1.6,v=Math.hypot(p.vx,p.vy);p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v;}
+  if(p.y<ZY0+p.r){p.y=ZY0+p.r;p.vy=Math.abs(p.vy);}if(p.y>ZY1-p.r){p.y=ZY1-p.r;p.vy=-Math.abs(p.vy);}
+  if(p.side==="in"){if(p.x>ZX1-p.r){p.x=ZX1-p.r;p.vx=-Math.abs(p.vx);}
+   if(p.x<zMx+p.r){if(p.k==="w"&&p.vx<0&&zr()<pOut){p.side="out";zOut.push(zT);}else{p.x=zMx+p.r;p.vx=Math.abs(p.vx);}}}
+  else{if(p.x>zMx-p.r){if(p.k==="w"&&p.vx>0&&zr()<pIn){p.side="in";zIn.push(zT);}else{if(p.k==="s"&&p.vx>0)zFlash.push({x:zMx-p.r,y:p.y,t:zT});p.x=zMx-p.r;p.vx=-Math.abs(p.vx);}}
+   if(p.x<ZX0+p.r){p.x=ZX0+p.r;p.vx=Math.abs(p.vx);}}}
+ // the rest of the beaker: keep the bulk solution's amount and concentration steady at the left edge
+ const bulk=ZP.filter(p=>p.side==="out"&&p.x<WALL0),nB=zBulk(),nS=bulk.filter(p=>p.k==="s").length,wantS=Math.round(nB*zf(zc));
+ if(bulk.length<nB-1){const k=nS<wantS?"s":"w",p=zMk(k,"out");p.x=ZX0+p.r;p.vx=Math.abs(p.vx);ZP.push(p);}
+ else if(bulk.length>nB+1){const k=nS>wantS?"s":"w",i=ZP.findIndex(p=>p.side==="out"&&p.k===k&&p.x<ZX0+10&&p.vx<0);if(i>=0)ZP.splice(i,1);}
+ zIn=zIn.filter(t=>zT-t<8);zOut=zOut.filter(t=>zT-t<8);zFlash=zFlash.filter(f=>zT-f.t<.45);}
+function zState(){const gap=zMx-WALL1;return gap>14?"plas":zV-zCap>3?"turgid":"touch";}
+function zDraw(){const press=zV-zCap;let g="";
+ g+=`<rect class="z-out" x="${ZX0}" y="${ZY0}" width="${zMx-ZX0}" height="${ZH}"/><rect class="z-in" x="${zMx}" y="${ZY0}" width="${ZX1-zMx}" height="${ZH}"/>`;
+ // wall: a band of fibres, permeable
+ g+=`<rect class="z-wallb" x="${WALL0}" y="${ZY0}" width="${WALL1-WALL0}" height="${ZH}"/>`;for(let y=ZY0;y<ZY1;y+=9)g+=`<path class="z-fib" d="M${WALL0} ${y} l${WALL1-WALL0} 6"/>`;
+ for(const p of ZP){if(p.k==="w")g+=`<circle class="k-w" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}"/>`;else if(p.k==="sol")g+=`<circle class="k-sol" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r}"/>`;
+  else g+=`<g transform="translate(${(p.x-2.6).toFixed(1)} ${p.y.toFixed(1)}) scale(.55)"><polygon points="0.5,0 -2.2,4.8 -7.8,4.8 -10.5,0 -7.8,-4.8 -2.2,-4.8" class="z-suc"/><polygon points="11,0 8.3,4.8 2.7,4.8 0,0 2.7,-4.8 8.3,-4.8" class="z-suc"/></g>`;}
+ for(const f of zFlash)g+=`<circle class="z-flno" cx="${f.x.toFixed(1)}" cy="${f.y.toFixed(1)}" r="${(6+12*(zT-f.t)).toFixed(1)}" opacity="${(1-(zT-f.t)/.45).toFixed(2)}"/>`;
+ // membrane
+ g+=`<path class="k-mem" d="M${zMx.toFixed(1)} ${ZY0} V${ZY1}"/><path class="k-mem2" d="M${(zMx+3).toFixed(1)} ${ZY0} V${ZY1}"/>`;
+ if(press>3)for(let y=ZY0+30;y<ZY1-10;y+=50)g+=`<path class="z-push" d="M${WALL1+4} ${y} h12 m-5 -4 l5 4 l-5 4"/>`;
+ g+=`<text class="f-sm" style="font-size:10.5px" x="${ZX0+4}" y="${ZY1+14}">Outside solution</text><text class="f-sm" style="font-size:10.5px" x="${WALL0+5}" y="${ZY0-4}" text-anchor="middle">Wall</text><text class="f-sm" style="font-size:10.5px" x="${Math.min(zMx+4,ZX1-110)}" y="${ZY1+14}">Cytoplasm and vacuole</text>`;
+ $("#zsvg").innerHTML=g;}
+function zText(){if(!ZP.length)return;const st=zState(),n=zIn.length,m=zOut.length,psi=psiOf(zc);
+ $("#ztally").textContent=`Outside: ${zc?zc.toFixed(2)+" mol dm⁻³ sucrose, about "+neg(String(Math.round(psi/10)*10))+" kPa":"distilled water, 0 kPa"}. The cell, from the ${POT[zPotK].sh}, starts at about ${neg(String(POT[zPotK].psi))} kPa. Water molecules crossing the membrane in the last 8 seconds: ${n} into the cell, ${m} out. `+
+  ({turgid:"The protoplast presses on the wall, and the wall pushes back (arrows): the cell is turgid.",touch:Math.abs(zV-zCap)<2&&Math.abs(zMx-WALL1-2)<3?"About as many cross each way: no net movement.":"The protoplast is against the wall.",plas:"The protoplast has pulled away from the wall: the cell is plasmolysed, and outside solution, including sucrose, fills the gap."}[st]);}
+function zSync(){$("#zsel").innerHTML=`<fieldset><legend class="cl">Outside solution: sucrose, mol dm⁻³ (ψ = water potential)</legend><div class="seg">${zOpts().map(([v,t])=>`<label><input type="radio" name="zc" value="${v}"${(v==="eq"?zEq:!zEq&&+v===zc)?" checked":""}><span>${t}</span></label>`).join("")}</div></fieldset>`;}
+$("#zsel").addEventListener("change",e=>{if(e.target.name==="zc")zSet(e.target.value==="eq"?"eq":+e.target.value);});
+$("#zreset").onclick=zReset;
+function zSet(c){zEq=c==="eq";zc=zEq?zCell():c;zSync();zReset();}
+const zIs=c=>c==="eq"?zEq&&zc===zCell():!zEq&&zc===c;
+/* called when a new run is set up: if the potato has changed, the cell changes with it */
+function zPot(k){if(k===zPotK)return;zPotK=k;if(zEq)zc=zCell();zSync();zReset();}
+
+/* ================= Panel switching ================= */
+let panel="lab",curTaskPanel=null,taskShown=null;
+function setPanel(p){panel=p;["lab","cell","task"].forEach(k=>$("#p-"+k).hidden=p!==k);if(p==="cell"&&!ZP.length)zReset();renderTabs();}
+function renderTabs(){const tabs=[["lab","Practical"],["cell","Mechanism"]];if(curTaskPanel)tabs.push(["task","Task data"]);
+ $("#ptabs").innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" class="chip${panel===k?" sel":""}" aria-selected="${panel===k}" data-p="${k}">${l}</button>`).join("");}
+$("#ptabs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)setPanel(b.dataset.p);});
+function showTaskPanel(tp){curTaskPanel=tp||null;if(tp)$("#p-task").innerHTML=diagHTML(tp.diag);}
+
+/* ================= Task engine (from RP11) =================
+ Areas: Core investigation (what every student should do), Investigate further (independent cards, any order), Apply.
+ Task types: info, predict (outcome + reason, locked, observed in a run; a wrong prediction must be corrected before
+ it counts as "right after support"), mcq (variants: a fresh question after feedback), num (bound to one saved run),
+ multi, control (set something in the model, then check), write (self-checked against criteria: never automatic).
+ Results: "ind" right first time with no help; "sup" right after feedback, a hint, a fresh question, a correction or
+ a revealed answer (construction lines or the results table); "self:n/m"; "seen" for information.
+ Runs are saved with progress, so evidence survives reloads and later experiments. */
+let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},bind:{},peek:{},rt:{},tried:{},lost:{}},fresh=null;
+const SKEY="nj-rp3-v1";
+try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);}}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns.slice(-30),cid:cId}));document.getElementById("save-warning").hidden=true;}catch(e){document.getElementById("save-warning").hidden=false;}}
+function setOK(m,n){return cmatch(cr.s,n);}
+function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
+const ALL=()=>SECTIONS.flatMap(s=>s.tasks);
+const find=id=>ALL().find(t=>t.id===id);
+const secIdx=id=>SECTIONS.findIndex(s=>s.id===id);
+const secDone=i=>SECTIONS[i].tasks.every(t=>ST.adv[t.id]);
+const secStarted=i=>SECTIONS[i].tasks.some(t=>ST.adv[t.id]||ST.res[t.id]);
+const AREAS=[["core","Core"],["explore","Investigate further"],["apply","Apply"]];
+const inArea=a=>SECTIONS.map((s,i)=>i).filter(i=>SECTIONS[i].area===a);
+/* the run a task uses: once a numerical task has used a run, it keeps it */
+function taskRun(t){if(!t||!t.m)return null;if(t.type==="predict")return ST.seen[t.id]||null;const b=ST.bind[t.id];if(b!=null){const r=cRuns.find(x=>x.id===b);if(r)return r;loseEvidence(t,b);}
+ const r=latestRun(t.m,t.need,t.filt);if(r&&t.type==="num"){ST.bind[t.id]=r.id;save();}return r;}
+/* saved evidence that can no longer be found: say so, and withdraw any completion that relied on it */
+function loseEvidence(t,id){ST.lost[t.id]=id;delete ST.bind[t.id];delete ST.res[t.id];delete ST.adv[t.id];delete ST.seen[t.id];delete ST.lock[t.id];delete ST.peek[t.id];save();}
+function validateEvidence(){for(const t of ALL()){if(!t.m)continue;
+  if(t.type==="num"&&ST.bind[t.id]!=null&&!cRuns.some(r=>r.id===ST.bind[t.id]))loseEvidence(t,ST.bind[t.id]);
+  else if(t.type==="num"&&ST.res[t.id]&&ST.bind[t.id]==null)loseEvidence(t,"?");
+  if((t.type==="predict"||t.type==="run")&&(ST.res[t.id]||ST.adv[t.id])&&!(ST.seen[t.id]&&ST.seen[t.id].std))loseEvidence(t,"?");}}
+const lostNote=t=>ST.lost[t.id]!=null?`<p class="note">The saved run${ST.lost[t.id]==="?"?"":" "+ST.lost[t.id]} for this task could not be found, so this task has been reset. Run the method again to complete it.</p>`:"";
+function newerRun(t){const b=ST.bind[t.id],r=latestRun(t.m,t.need,t.filt);return r&&b!=null&&r.id!==b?r:null;}
+
+function renderNav(){$("#nav").innerHTML=AREAS.map(([a,l])=>{const ix=inArea(a),done=ix.filter(secDone).length,sel=ST.area===a;
+  const st=a==="explore"?(done===ix.length?' <span class="tick" aria-label="complete">✓</span>':` <span class="cnt">${done} of ${ix.length}</span>`):done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
+  return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
+function goArea(a){ST.area=a;if(a==="core"&&cr&&(cr.status==="ready"||cr.status==="done")&&Object.keys(CSTD).some(k=>CS[k]!==CSTD[k]))cApply({});ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
+
+function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
+ return`<p class="need">${help?`Set-up needed: ${esc(d)}. `:""}${ok?`<span class="ok">Your set-up matches. Run the method: step by step, or with Run all steps.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
+function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.length,hash(seed));
+ return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
+  return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
+const nw=id=>fresh===id?" new":"";
+const resultBadge=id=>{const r=ST.res[id];return r==="ind"?'<span class="badge b-ind">Right first time</span>':r==="sup"?'<span class="badge b-sup">Right after support</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} points</span>`:r==="seen"?'<span class="badge">Viewed</span>':"";};
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
+const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Show a hint (counts as help)</button></div>`):"";
+const okIdx=opts=>opts.findIndex(o=>o.ok);
+
+function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}</h3>`;h+=lostNote(t);
+ if(t.type==="info"){h+=(t.html||"")+(t.steps?`<ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+(t.text?`<p>${t.text}</p>`:"");
+  if(t.need)h+=`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">${t.btn||"Use this set-up"}</button></div>`;return h+nextBtn(t)+"</div>";}
+ if(t.type==="run"){const r=latestRun(t.m,t.need,t.filt);if(r&&!ST.res[t.id]){ST.res[t.id]="seen";ST.seen[t.id]=r;delete ST.lost[t.id];save();}const R=ST.seen[t.id]||r;
+  return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
+ if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
+  if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
+   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
+  h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
+  h+=`<p class="spec">Your prediction: ${oo.t}. Your reason: ${rr.t}.</p>`;
+  if(oo.ok&&rr.ok)return h+`<div class="fb good${nw(t.id)}"><h3>Your prediction and reason were right.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  // correction needed before it can count as right after support
+  const wo=[ST.pick[t.id+"o"]],wr=[ST.pick[t.id+"r"]];
+  h+=`<div class="fb bad${nw(t.id)}"><h3>${oo.ok?"Your prediction was right, but your reason has a missing link.":"That is not what happened."}</h3>${oo.ok?"":`<p>${oo.fb||""}</p>`}${rr.ok?"":`<p>${rr.fb||""}</p>`}</div>`;
+  if(res)return h+`<div class="fb good"><h3>Corrected.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
+  if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
+  if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
+  h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  h+=`<p><b>${t.q}</b></p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+ if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
+  if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
+  if(r){h+=`<p class="spec">Using run ${r.id} (${esc(cshort(r.s))}), shown on the graph.</p>`;const nr=!res&&newerRun(t);if(nr)h+=`<div class="row"><button type="button" class="btn small" data-act="rebind" data-id="${t.id}">Use my newer run ${nr.id} instead</button></div>`;}
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
+  h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p>${ST.peek[t.id]&&res==="sup"?'<p class="spec">Counted as right after support: the construction lines showed the value.</p>':""}</div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
+  return h+hintBtn(t)+"</div>";}
+ if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
+  h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
+  const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
+  if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="selfdone" data-id="${t.id}">Save my self-check</button>${rv}</div></div>`;}
+ return h+"</div>";}
+
+function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res[t.id]==="ind"),sup=T.filter(t=>t.skill&&ST.res[t.id]==="sup"),wr=T.filter(t=>t.type==="write");
+ let h=`<div class="task done"><h3>${sec.name}: complete</h3>`;
+ if(ind.length)h+=`<p><b>Right first time, without help:</b></p><ul>${ind.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ if(sup.length)h+=`<p><b>Right after support (worth revisiting):</b></p><ul>${sup.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ wr.forEach(t=>{const r=ST.res[t.id]||"";h+=`<p><b>Written answer:</b> self-checked, ${r.slice(5)} points.</p>`;});
+ h+=sec.outro||"";
+ if(sec.area==="explore")h+=`<p class="spec">Each card in Investigate further covers a different kind of exam question about this practical.</p><div class="row"><button type="button" class="btn primary" data-act="hub">Back to Investigate further</button><button type="button" class="btn" data-act="goarea" data-a="apply">Go to Apply</button></div>`;
+ else if(sec.area==="core")h+=`<div class="row"><button type="button" class="btn primary" data-act="goarea" data-a="explore">Next: Investigate further</button><button type="button" class="btn" data-act="goarea" data-a="apply">Go to Apply</button></div>`;
+ return h+"</div>";}
+function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
+function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Variation, errors and evaluating the method</h2><p class="opt-note">Exam questions on this practical often go beyond the method: what changes the results, where errors come from, and how far you can trust the conclusion. Each card covers one of these. Open them in any order: each sets up its own starting conditions and opens the practical.</p></div><div class="hub">`;
+ ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
+  h+=`<article class="vcard${s.key?" key":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p>${s.exam?`<p class="spec"><b>In the exam:</b> ${s.exam}</p>`:""}<p class="spec">Starts with: ${esc(cshort({...CSTD,...(s.start||{})}))}. ${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
+ return h+"</div>";}
+let shownFor=null;
+function syncTaskView(at){// graph shows the run the task uses; construction lines count as help on reading tasks
+ const tr=at&&at.m&&(at.type==="num"||at.type==="predict")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
+ if(at&&at.id!==shownFor){if(at.line&&gLine!==at.line)gLine=at.line;if(at.eb&&gEB!==at.eb)gEB=at.eb;syncGraphCtrls();if(at.zc!=null&&!zIs(at.zc))zSet(at.zc);}
+ shownFor=at&&at.id;const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
+ if(at&&at.read&&tr&&guides&&!gl&&gLine!=="none"&&!ST.res[at.id])ST.peek[at.id]=1;
+ gDraw();rDraw();renderResults();}
+function renderTasks(scroll){if(!cr)return;coreView();const hub=ST.area==="explore"&&ST.sec==null;document.body.classList.toggle("hubmode",hub);if(!hub&&ST.sec==null)ST.sec=inArea(ST.area)[0];
+ const at=activeTask();syncTaskView(at);let h="";
+ if(hub)h=hubHTML();else{const sec=SECTIONS[ST.sec],i=at?sec.tasks.indexOf(at):sec.tasks.length,help=sec.help;
+  h=`<div class="sechead">${sec.area==="explore"?`<div class="row"><button type="button" class="btn small" data-act="hub">← Investigate further</button></div>`:""}<p class="phase">${sec.area==="core"?"Core investigation":AREAS.find(a=>a[0]===sec.area)[1]}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p>`;
+  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Set up the starting conditions</button></div>`;
+  h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
+  h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
+  const doneT=sec.tasks.filter(t=>ST.adv[t.id]);
+  if(doneT.length)h+=`<details class="donelist"><summary>Completed here (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title} ${resultBadge(t.id)}</li>`).join("")}</ul></details>`;}
+ fresh=null;const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
+ $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
+ const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"lab");
+ const key=hub?"hub":at?at.id:"sum"+ST.sec;if(key!==taskShown){taskShown=key;showTaskPanel(tp);setPanel(want);}else renderTabs();
+ renderNav();save();if(scroll)$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});}
+
+function resolveCheck(t,usedSupport){delete ST.lost[t.id];ST.res[t.id]=usedSupport||ST.hint[t.id]||ST.peek[t.id]?"sup":"ind";}
+$("#tasks").addEventListener("change",e=>{const i=e.target;
+ if(i.type==="radio")ST.pick[i.name]=+i.value;
+ if(i.dataset.multi){const a=ST.pick[i.dataset.multi]=(ST.pick[i.dataset.multi]||[]).filter(x=>x!==+i.value);if(i.checked)a.push(+i.value);}
+ if(i.dataset.self){const s=ST.self[i.dataset.self];s.ticks=(s.ticks||[]).filter(x=>x!==+i.value);if(i.checked)s.ticks.push(+i.value);}
+ save();});
+let saveT=null;$("#tasks").addEventListener("input",e=>{const i=e.target;if(i.id&&i.id.startsWith("in-")){const t=find(i.id.slice(3));ST.txt[t.id+":"+(ST.vr[t.id]||0)]=i.value;}if(i.id&&i.id.startsWith("wr-"))ST.txt[i.id.slice(3)]=i.value;clearTimeout(saveT);saveT=setTimeout(save,300);});
+addEventListener("pagehide",save);
+$("#tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("in-")){const b=e.target.parentNode.querySelector("button");if(b)b.click();}});
+function toLab(){setPanel("lab");const col=$(".col-app");if(col&&getComputedStyle(col).position==="sticky")col.scrollTo({top:0,behavior:"smooth"});else col.scrollIntoView({behavior:"smooth",block:"start"});}
+$("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const act=b.dataset.act,t=b.dataset.id?find(b.dataset.id):null;
+ if(act==="hub"){ST.area="explore";ST.sec=null;renderTasks(true);return;}
+ if(act==="goarea"){goArea(b.dataset.a);return;}
+ if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
+ if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
+ if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
+ if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
+ if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
+ if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
+  ST.lock[t.id]=cId;renderTasks();return;}
+ if(act==="corr"){const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]],co=oo.ok?null:ST.pick[t.id+"co"],cw=rr.ok?null:ST.pick[t.id+"cr"];
+  if((!oo.ok&&co==null)||(!rr.ok&&cw==null)){$("#m-"+t.id).textContent="Choose your corrected answer first.";return;}
+  const bad=[];if(!oo.ok&&!t.out[co].ok)bad.push(t.out[co].fb||"That outcome does not match what you observed.");if(!rr.ok&&!t.why[cw].ok)bad.push(t.why[cw].fb||"That reason does not explain it.");
+  if(bad.length){$("#m-"+t.id).textContent="Not yet. "+bad.join(" ");return;}
+  ST.res[t.id]="sup";fresh=t.id;renderTasks();say("Corrected.");return;}
+ if(act==="check"){const vi=ST.vr[t.id]||0,key=t.id+":"+vi,p=ST.pick[key],w=ST.wr[key]||[];if(p==null||w.includes(p)){$("#m-"+t.id).textContent="Choose an answer first.";return;}
+  fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
+  if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
+  renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
+ if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
+  const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+  if(issues.length){ST.wr[t.id]=issues;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
+  renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
+ if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
+ if(act==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,v=parseNum(ST.txt[t.id+":"+vi]),key=t.id+":"+vi;fresh=t.id;
+  if(isNaN(v)){ST.wr[key]="Type a number. Standard form such as 7.8 × 10^-3 or 7.8e-3 is fine.";renderTasks();return;}
+  const a=V.ans(r),tol=t.rel?Math.abs(a)*t.rel:t.tol;
+  if(a!=null&&Math.abs(v-a)<=tol+1e-12){const anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":"));resolveCheck(t,anyWrong||vi>0);}
+  else{const hit=(V.errs?V.errs(r):[]).find(([x])=>x!=null&&Math.abs(v-x)<=Math.max(tol,Math.abs(x)*.02)+1e-12);ST.wr[key]=hit?hit[1]:t.generic||"Check your working, one step at a time.";}
+  renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[key]);return;}
+ if(act==="write"){const txt=(ST.txt[t.id]||"").trim();if(txt.length<20){$("#m-"+t.id).textContent="Write a little more first: at least one full sentence.";return;}
+  ST.self[t.id]={ticks:(ST.self[t.id]&&ST.self[t.id].ticks)||[]};delete ST.res[t.id];renderTasks();return;}
+ if(act==="revise"){ST.self[t.id]={...(ST.self[t.id]||{}),rev:true};delete ST.res[t.id];renderTasks();return;}
+ if(act==="selfdone"){const n=(ST.self[t.id].ticks||[]).length;ST.res[t.id]=`self:${n}/${t.crit.length}`;fresh=t.id;renderTasks();return;}});
+function applyStart(s){cApply(s.start);if(s.graph){if(s.graph.line)gLine=s.graph.line;if(s.graph.eb)gEB=s.graph.eb;syncGraphCtrls();}}
+function onRun(m,r){for(const t of ALL()){if(t.type==="predict"&&t.m===m&&t.id in ST.lock&&!ST.seen[t.id]&&r.id>ST.lock[t.id]&&cmatch(r.s,t.need)&&(!t.filt||t.filt(r))){
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];ST.seen[t.id]=r;delete ST.lost[t.id];if(oo.ok&&rr.ok)ST.res[t.id]=ST.hint[t.id]?"sup":"ind";fresh=t.id;}}renderTasks();}
+
+
+/* ================= Task data (Apply): illustrative, made up for the questions ================= */
+const fakeRun=(rows,s)=>({s:{...CSTD,...(s||{})},rows:rows.map(([c,P])=>({c,cyl:P.map(p=>({m0:1,m1:1+p/100}))}))});
+const DIAG={
+ rep3:{t:"Three cylinders in 0.4 mol dm⁻³ sucrose",cap:"Percentage change in mass of three cylinders from one potato, 20 minutes in 0.4 mol dm⁻³ sucrose.",head:["Cylinder","Change in mass / %"],rows:[["1","−4.3"],["2","−3.2"],["3","−4.8"]],
+  note:"Standard deviation, as used by AQA: s = √( Σ(x − x̄)² ÷ (n − 1) ), where x̄ is the mean and n the number of values."},
+ rep5:{t:"Five cylinders in 0.2 mol dm⁻³ sucrose",cap:"Percentage change in mass of five cylinders from one potato, 20 minutes in 0.2 mol dm⁻³ sucrose.",head:["Cylinder","Change in mass / %"],rows:[["1","+1.1"],["2","+0.4"],["3","+0.9"],["4","−0.2"],["5","+0.8"]],
+  note:"s = √( Σ(x − x̄)² ÷ (n − 1) )."},
+ bars:{t:"Means with error bars of ± 1 standard deviation",cap:"Mean percentage change in mass of three cylinders at each concentration, with ± 1 standard deviation.",
+  run:fakeRun([[0,[4.6,3.9,4.2]],[.1,[2.4,1.6,2.9]],[.2,[1.1,.2,.8]],[.3,[-.1,-1.9,-.7]],[.4,[-3.6,-4.4,-2.9]],[.5,[-5.4,-6.2,-5.1]]],{conc:"narrow"}),
+  head:["Sucrose / mol dm⁻³","Mean / %","Standard deviation / %"]},
+ two:{t:"Crossing points from five groups",cap:"Each group cut cylinders from its own potato and found the concentration where its line crossed zero change in mass, in mol dm⁻³.",head:["Group","Stored potatoes","Old, soft potatoes"],rows:[["1","0.22","0.30"],["2","0.25","0.28"],["3","0.21","0.32"],["4","0.24","0.29"],["5","0.23","0.31"]],
+  note:"Mean ± standard deviation: stored 0.23 ± 0.016; old, soft 0.30 ± 0.016 mol dm⁻³."},
+ interp:{t:"Part of the reference table",cap:"Water potential of sucrose solutions.",head:["Sucrose / mol dm⁻³","Water potential / kPa"],rows:[["0.20","−540"],["0.25","−680"],["0.30","−860"],["0.35","−970"]]}};
+(()=>{const d=DIAG.bars;d.rows=runStats(d.run).map(s=>[s.c.toFixed(1),sgn1(s.mean),f1(s.sd)]);})();
+function diagHTML(k){const d=DIAG[k];if(!d)return"";let h=`<div class="fig app"><h3 class="figh">${d.t}</h3>`;
+ if(d.run)h+=`<div class="gsvg">${pctSVG(d.run,{eb:"sd",reps:false,aria:"Mean percentage change in mass against sucrose concentration, 0 to 0.5 mol dm⁻³, with error bars of plus or minus one standard deviation. The means fall from about +4% to about −6%, crossing zero between 0.2 and 0.3."})}</div>`;
+ h+=`<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>${d.cap}</caption><thead><tr>${d.head.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${d.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?"n":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+ if(d.note)h+=`<p class="spec">${d.note}</p>`;return h+`<p class="spec">Illustrative data, made up for these questions.</p></div>`;}
+
+/* ================= Content: Core investigation, Explore, Apply ================= */
+const O=(t,fb)=>({t,ok:false,fb}),K=t=>({t,ok:true});
+const N=o=>({...CSTD,...o});
+const meanAt=(r,c)=>{const s=runStats(r).find(o=>Math.abs(o.c-c)<1e-6);return s?s.mean:null;};
+const topC=r=>Math.max(...r.rows.map(o=>o.c));
+const z2=(r,t)=>{const z=zeroOf(r,t||"curve");return z==null?null:Math.round(z*100)/100;};
+const psi10=c=>c==null?null:Math.round(psiOf(c)/10)*10;
+const cyl=(r,c,j)=>{const row=r.rows.find(o=>Math.abs(o.c-c)<1e-6);return row?row.cyl[j]:null;};
+const full=r=>runStats(r).length===r.rows.length;
+const ICON={
+ dil:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic">'+[0,1,2,3,4].map(i=>`<path d="M${8+i*11} 6 V34 a4 4 0 0 0 8 0 V6"/><rect x="${9+i*11}" y="22" width="6" height="12" class="icl" opacity="${.25+i*.15}"/>`).join("")+'</g></svg>',
+ cut:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><ellipse cx="26" cy="30" rx="20" ry="10"/><rect x="38" y="4" width="5" height="26" rx="1.5"/><rect x="34" y="2" width="13" height="5" rx="2"/></g></svg>',
+ bal:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="8" y="18" width="44" height="22" rx="4"/><rect x="16" y="13" width="28" height="4" rx="1.5"/><rect x="20" y="24" width="20" height="9" rx="2"/><text x="30" y="31.5" text-anchor="middle" class="ict" style="font-size:7px">1.60</text></g></svg>',
+ time:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><circle cx="30" cy="23" r="16"/><path d="M30 23 V12 M30 23 L38 27"/></g></svg>',
+ blot:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><path d="M6 32 L54 32 L48 40 L12 40 Z"/><rect x="22" y="22" width="16" height="7" rx="3" class="icl"/></g></svg>',
+ graph:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><path d="M10 4 V38 H54"/><path d="M10 20 H54" stroke-dasharray="3 2"/><path d="M12 8 C22 18 34 30 52 34" class="icc"/><path d="M23 20 V38" stroke-dasharray="2 2"/></g></svg>'};
+const STRIP=`<ol class="strip">${[["dil","Dilute 1.0 mol dm⁻³ sucrose: 0 to 1.0"],["cut","Cut equal cylinders, peel removed"],["bal","Blot and weigh each one"],["time","Leave in the solutions, 20 min"],["blot","Blot the same way, reweigh"],["graph","Plot % change; find where it crosses zero"]].map(([k,t],i)=>`<li><span class="sn">${i+1}</span>${ICON[k]}<span>${t}</span></li>`).join("")}</ol>`;
+const SECTIONS=[
+/* ---------------- Core investigation ---------------- */
+{id:"core",area:"core",name:"The AQA method, start to finish",model:"lab",help:true,intro:"Make the dilution series, find the change in mass of potato cylinders, plot a calibration curve and use it to find the water potential of the tissue.",
+ outro:'<p class="note">Next: Investigate further. See what time in solution, different potatoes, repeats and mistakes do to the results, and how to judge the spread: all of these come up in exam questions.</p>',tasks:[
+ {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the AQA set-up",html:STRIP+'<p class="spec">Cut onto a tile, pressing the cork borer and scalpel away from your hand. Run the method in the Practical tab step by step, or with Run all steps.</p>'},
+ {id:"c2",type:"num",title:"Volumes for a dilution",skill:"Calculate the volumes needed to make a solution by dilution",unit:"cm³",tol:.051,
+  worked:"<p>10 cm³ of 0.4 mol dm⁻³: sucrose = 0.4 ÷ 1.0 × 10 = 4.0 cm³, plus 6.0 cm³ of water.</p>",
+  v:[{q:"Volume of 1.0 mol dm⁻³ sucrose needed to make 10 cm³ of 0.6 mol dm⁻³?",ans:()=>6,errs:()=>[[4,"That is the volume of water. The sucrose is 0.6 ÷ 1.0 of the total."],[1.67,"That is 1.0 ÷ 0.6. The fraction of sucrose needed is 0.6 ÷ 1.0."],[.6,"That would make only 1 cm³. Multiply 0.6 ÷ 1.0 by the total, 10 cm³."]],why:()=>"0.6 ÷ 1.0 × 10 = 6.0 cm³ of sucrose, plus 4.0 cm³ of distilled water."},
+   {q:"Fresh question: volume of 1.0 mol dm⁻³ sucrose needed for 10 cm³ of 0.2 mol dm⁻³?",ans:()=>2,errs:()=>[[8,"That is the volume of water."],[5,"That is 1.0 ÷ 0.2. Use 0.2 ÷ 1.0."]],why:()=>"0.2 ÷ 1.0 × 10 = 2.0 cm³ of sucrose, plus 8.0 cm³ of water."}],
+  help:"Volume of sucrose = (concentration wanted ÷ 1.0) × 10 cm³. The rest is distilled water."},
+ {id:"c3",type:"predict",m:"lab",need:N({}),title:"Predict, then observe",skill:"Predict and explain the direction of water movement",
+  q:"Predict what happens to the mass of the cylinders in distilled water and in 1.0 mol dm⁻³ sucrose. Then run the method.",
+  out:[K("They gain mass in water and lose mass in 1.0 mol dm⁻³"),O("They lose mass in water and gain mass in 1.0 mol dm⁻³","Distilled water has the highest possible water potential, 0 kPa: higher than the potato cells'."),O("They gain mass in both, more in 1.0 mol dm⁻³","In 1.0 mol dm⁻³ the solution's water potential is much lower than the cells'. Which way does water move then?")],
+  why:[K("Water moves by osmosis from a higher to a lower water potential, across the cell membranes"),O("Sucrose moves into the cells in the strong solution, which adds mass","Sucrose can pass through the cell wall but not the cell surface membrane, and in strong solutions the cylinders get lighter."),O("Water moves from a lower to a higher water potential","It is the other way round: from the higher (less negative) to the lower (more negative) water potential.")],
+  res:r=>`mean change ${sgn1(meanAt(r,0))}% in distilled water and ${sgn1(meanAt(r,topC(r)))}% in ${topC(r).toFixed(1)} mol dm⁻³.`,
+  because:"Distilled water (0 kPa) has a higher water potential than the potato cells (about −600 kPa), so there is a net movement of water into the cells by osmosis. In 1.0 mol dm⁻³ sucrose (about −3500 kPa) the water potential outside is lower, so there is a net movement of water out of the cells.",
+  extra:'<p class="spec">Open Mechanism to see why: water molecules cross the membrane in both directions all the time.</p>'},
+ {id:"c4",type:"num",m:"lab",need:N({}),filt:full,hidePct:true,title:"Percentage change in mass",skill:"Calculate a percentage change in mass",missing:"You need a finished run with the AQA set-up.",unit:"%",tol:.051,
+  worked:"<p>A cylinder goes from 1.60 g to 1.52 g. Change = 1.52 − 1.60 = −0.08 g. Percentage change = −0.08 ÷ 1.60 × 100 = −5.0%.</p>",
+  q:r=>{const c=cyl(r,.6,0);return`Cylinder 1 in 0.6 mol dm⁻³: initial mass ${c.m0.toFixed(2)} g, final mass ${c.m1.toFixed(2)} g. Calculate the percentage change in mass, to 1 decimal place. Use a minus sign for a loss.`;},
+  ans:r=>{const c=cyl(r,.6,0);return Math.round(pctOf(c.m0,c.m1)*10)/10;},
+  errs:r=>{const c=cyl(r,.6,0),p=pctOf(c.m0,c.m1);return[[-Math.round(p*10)/10,"Check the sign: the cylinder lost mass, so the change is negative."],[Math.round((c.m1-c.m0)*100)/100,"That is the change in grams. Divide by the initial mass and multiply by 100."],[Math.round((c.m1-c.m0)/c.m1*1000)/10,"Divide by the initial mass, not the final mass."],[Math.round(c.m1/c.m0*1000)/10,"That is the final mass as a percentage of the initial mass. Subtract 100 to get the change."]];},
+  help:"Percentage change = (final mass − initial mass) ÷ initial mass × 100.",why:r=>{const c=cyl(r,.6,0);return`(${c.m1.toFixed(2)} − ${c.m0.toFixed(2)}) ÷ ${c.m0.toFixed(2)} × 100 = ${sgn1(pctOf(c.m0,c.m1))}%. The table now shows every percentage change.`;}},
+ {id:"c5",type:"mcq",title:"Why a percentage?",skill:"Explain why percentage change in mass is used",help:"Think about cylinders that start with different masses.",
+  v:[{q:"Why is the percentage change in mass plotted, rather than the change in mass in grams?",opts:[K("The cylinders start with slightly different masses, so percentage change makes them comparable"),O("It makes the changes larger, so they are easier to see","A percentage does not make a change more reliable; it makes cylinders of different starting mass comparable."),O("It cancels out any liquid left on the surface after blotting","Surface liquid adds to the final mass whether you use grams or percentages."),O("Percentage change is the same at every sucrose concentration","It differs: that difference is what the graph shows.")],
+    why:"A heavier cylinder gains or loses more grams in the same solution. Dividing by each cylinder's initial mass gives a change that can be compared between cylinders."},
+   {q:"Fresh question: two cylinders each gain 0.10 g. One started at 1.25 g, the other at 2.50 g. Which is true?",opts:[K("The 1.25 g cylinder changed by twice the percentage of the 2.50 g cylinder"),O("Both changed by the same percentage, because both gained 0.10 g","0.10 ÷ 1.25 is 8%; 0.10 ÷ 2.50 is 4%."),O("The 2.50 g cylinder changed by the larger percentage","Dividing by a larger initial mass gives a smaller percentage."),O("You cannot compare them without knowing the time","They were in the same solution for the same time; the percentages can be compared.")],
+    why:"0.10 ÷ 1.25 × 100 = 8%, but 0.10 ÷ 2.50 × 100 = 4%. The same gain in grams is a bigger proportion of a smaller cylinder."}]},
+ {id:"c6",type:"multi",title:"Keep it the same",skill:"Identify the variables to control",
+  q:"Which must be kept the same for every cylinder? Select all that apply.",
+  opts:[{t:"Potato the cylinders are cut from",ok:true,fb:"Different potatoes have different water potentials."},{t:"Length and diameter of the cylinders",ok:true,fb:"The surface area to volume ratio affects how fast water moves in or out."},{t:"Time in the solution",ok:true,fb:"Longer times give larger changes."},{t:"Temperature",ok:true,fb:"Temperature affects the rate of osmosis."},{t:"Volume of solution, enough to cover the cylinder",ok:true,fb:"An uncovered part cannot exchange water with the solution."},{t:"How the cylinders are blotted before each weighing",ok:true,fb:"Liquid left on the surface adds to the mass."},{t:"Sucrose concentration",ok:false,fb:"That is the independent variable: it must differ."},{t:"Final mass",ok:false,fb:"That is what you measure."}],
+  why:"Then any difference in the percentage change in mass is caused by the sucrose concentration."},
+ {id:"c7",type:"control",m:"lab",need:N({}),filt:full,line:"none",eb:"none",title:"Choose the line",skill:"Choose a suitable line of best fit",missing:"You need a finished run with the AQA set-up.",
+  q:"Under the graph, choose a line of best fit through the means, then press Check.",get:()=>gLine,ok:"curve",
+  fb:{none:"Choose a line under the graph first.",straight:"Your means curve: the changes level off in the strongest solutions. A straight line through all of them runs above some points and below others, and crosses zero in the wrong place."},
+  why:"The means curve, so a smooth curve of best fit follows the trend without joining every point. The part that matters most is where it crosses zero."},
+ {id:"c8",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",title:"Where it crosses zero",skill:"Read where a calibration curve crosses zero",missing:"You need a finished run with the AQA set-up.",unit:"mol dm⁻³",tol:.021,
+  q:()=>"Read the sucrose concentration where your curve crosses zero change in mass. Give 2 decimal places.",
+  ans:r=>z2(r,"curve"),errs:r=>[[z2(r,"straight"),"That is where a straight line crosses zero. Use the curve."]],
+  help:"Find where the curve meets the dashed zero line, then read down to the concentration axis.",why:r=>`It crosses at about ${f2(z2(r,"curve"))} mol dm⁻³. In a solution of this concentration, the cylinders would neither gain nor lose mass.`},
+ {id:"c9",type:"num",m:"lab",need:N({}),filt:full,read:true,line:"curve",title:"The water potential of the tissue",skill:"Use a reference curve to find a water potential",missing:"You need a finished run with the AQA set-up.",unit:"kPa",tol:25,
+  q:r=>`Use the reference curve or table to find the water potential of the potato tissue, from your crossing point (${f2(z2(r,"curve"))} mol dm⁻³). Give it to the nearest 10 kPa.`,
+  ans:r=>psi10(z2(r,"curve")),errs:r=>[[-psi10(z2(r,"curve")),"Water potentials of solutions and cells are negative: pure water is 0 kPa, the highest possible."]],
+  help:"Find the concentration on the reference curve's x-axis, go up to the curve, then across to the water potential.",why:r=>`About ${neg(String(psi10(z2(r,"curve"))))} kPa. The potato in this model was given about −620 kPa: your estimate is close.`},
+ {id:"c10",type:"mcq",panel:"cell",zc:"eq",title:"No change in mass",skill:"Explain what zero change in mass shows",help:"Watch Mechanism at 0.23 mol dm⁻³.",
+  v:[{q:"At the crossing point the cylinders neither gain nor lose mass. What is happening to the water?",opts:[K("Water molecules move into and out of the cells at the same rate: no net movement"),O("No water molecules move between the cells and the solution","Water molecules cross the membranes in both directions all the time. Watch the tally in Mechanism."),O("The cells are fully plasmolysed, so no more water can leave","That happens in strong solutions, not at the crossing point."),O("The cells contain exactly the same sucrose concentration as the solution","The cells' water potential depends on all their solutes and on the wall's pressure, not just sucrose.")],
+    why:"The solution and the cells have the same water potential, so water molecules move in and out at the same rate. That is why this concentration tells you the water potential of the tissue."}]}]},
+
+/* ---------------- Investigate further: independent cards (area id "explore") ---------------- */
+{id:"etime",area:"explore",name:"Time in solution",key:true,model:"lab",help:true,start:{time:"1440"},graph:{line:"curve"},card:"Leave the cylinders for 24 hours instead of 20 minutes. What changes, and what does not?",exam:"why time must be controlled, and how it affects the size of the changes but not the water potential.",intro:"The AQA set-up uses 20 minutes. Compare a much longer time.",tasks:[
+ {id:"t1",type:"predict",m:"lab",need:N({time:"1440"}),title:"Predict: 24 hours",skill:"Predict how time in solution affects the results",
+  q:"Predict how leaving the cylinders for 24 hours, instead of 20 minutes, changes the results. Then run it.",
+  out:[K("Bigger changes in mass, but the line crosses zero at about the same concentration"),O("Bigger changes, and the crossing point moves to a higher concentration","Which way water moves depends only on which water potential is higher, so the crossing point stays put."),O("The same changes as after 20 minutes","After 20 minutes the cylinders are still changing: water keeps moving until the water potentials are equal.")],
+  why:[K("Time changes how much water moves, not which way it moves"),O("Sucrose has more time to enter the cells","Sucrose does not cross the cell surface membrane."),O("The potato's water potential rises the longer it is in a solution","Where a cylinder gains water its water potential does rise, but that only slows the change; the concentration with no net movement is the same.")],
+  res:r=>`in water ${sgn1(meanAt(r,0))}%, in 1.0 mol dm⁻³ ${sgn1(meanAt(r,1))}%; the curve crosses zero at about ${f2(z2(r,"curve"))} mol dm⁻³.`,
+  because:"Given more time, more water moves, so the changes are larger: about three times larger here. But at the crossing point there is no net movement whatever the time, so the crossing point, and the water potential, are about the same."},
+ {id:"t2",type:"mcq",title:"The same time for every tube",skill:"Explain why time must be controlled",
+  v:[{q:"Why must every tube be left for the same time?",opts:[K("A tube left longer would show a bigger change, distorting the shape of the line"),O("So that the sucrose solutions do not evaporate unevenly","Evaporation is small over these times; the main effect is on how much water moves."),O("Because the crossing point depends on the time","It does not: only the sizes of the changes do."),O("So that each cylinder reaches the same final mass","Cylinders in different solutions should reach different masses.")],
+    why:"The size of each change depends on time. If the tubes had different times, points would be raised or lowered by different amounts and the line would cross zero in the wrong place."}]},
+ {id:"t3",type:"mcq",title:"Why longer can be better",skill:"Evaluate the effect of time on the precision of the result",
+  v:[{q:"Why can a longer time give a more precise crossing point?",opts:[K("The changes are larger compared with the errors in weighing and blotting"),O("The cells have time to make more solutes","The cells' solutes are not changing in this practical."),O("A longer time makes the line straighter","The curve still levels off at high concentrations."),O("Any surface liquid evaporates over the longer time","Surface liquid is left after blotting at the end, however long the cylinders were in solution.")],
+    why:"Errors of about ±0.01 g from blotting and the balance matter less when the changes are 0.2 g than when they are 0.05 g."}]}]},
+{id:"epot",area:"explore",name:"Different potatoes",model:"lab",help:true,start:{pot:"new"},graph:{line:"curve"},card:"Potatoes differ. Compare a new potato with a stored one, and see why pooling cylinders adds spread.",exam:"predicting results for tissue with a different water potential, and explaining variation between samples.",intro:"Every potato has its own water potential: it depends on the variety, how long it has been stored and how much water it has lost.",tasks:[
+ {id:"p1",type:"predict",m:"lab",need:N({pot:"new"}),title:"Predict: a new potato",skill:"Predict how tissue water potential affects the crossing point",
+  q:"A freshly harvested new potato has a higher (less negative) water potential than a stored one. Predict where its line crosses zero. Then run it.",
+  out:[K("At a lower concentration than the stored potato's (about 0.23 mol dm⁻³)"),O("At a higher concentration than the stored potato's","A higher concentration has a lower water potential: it would match a more negative tissue."),O("At the same concentration as the stored potato's","Their water potentials differ, so the solution that matches each one differs.")],
+  why:[K("A weaker solution has the same, higher water potential as its cells"),O("New potatoes contain more sucrose","Potatoes store mainly starch, which does not lower the water potential much; and the tissue's water potential is higher, not lower."),O("New potatoes have thinner cell walls, so water enters faster","That would change how fast water moves, not where the line crosses zero.")],
+  res:r=>`the curve crosses zero at about ${f2(z2(r,"curve"))} mol dm⁻³.`,
+  because:"The crossing point is the solution whose water potential equals the tissue's. A higher (less negative) water potential is matched by a weaker solution, so the crossing point is at a lower concentration."},
+ {id:"p2",type:"num",m:"lab",need:N({pot:"new"}),filt:full,read:true,line:"curve",title:"The new potato's water potential",skill:"Find a water potential from a crossing point",missing:"You need a finished run with the new potato.",unit:"kPa",tol:25,
+  q:r=>`The new potato's curve crosses zero at about ${f2(z2(r,"curve"))} mol dm⁻³. Use the reference curve or table to find its water potential, to the nearest 10 kPa.`,
+  ans:r=>psi10(z2(r,"curve")),errs:r=>[[-psi10(z2(r,"curve")),"Water potentials of cells are negative."]],why:r=>`About ${neg(String(psi10(z2(r,"curve"))))} kPa: higher than the stored potato's, about −620 kPa.`},
+ {id:"p3",type:"mcq",title:"Pooling potatoes",skill:"Explain a source of variation between repeats",
+  v:[{q:"A class shares out cylinders from several potatoes, so each tube gets cylinders from different potatoes. What is the main effect?",opts:[K("The repeats vary more, because the potatoes differ in water potential"),O("The mean is more accurate, because more potatoes are used","Mixing adds variation; it does not make one potato's water potential more accurate."),O("No effect, because all potatoes have the same water potential","Potatoes differ: compare the new and stored potatoes."),O("The cylinders change mass more quickly","Speed depends on size and time, not on mixing potatoes.")],
+    why:"Cylinders from different potatoes start with different water potentials, so their changes differ. Use one potato for one experiment, or record which potato each cylinder came from."}]},
+ {id:"p4",type:"mcq",title:"Why stored potatoes differ",skill:"Explain why water potential changes in storage",
+  v:[{q:"Stored potatoes usually have a lower (more negative) water potential than freshly harvested ones. Which explanation fits?",opts:[K("They lose water in storage, so their cells are less turgid and their solutes more concentrated"),O("They absorb sucrose from the air","Sucrose is not taken up from the air."),O("Storage makes their cell membranes fully permeable","Then osmosis would not happen at all."),O("They gain water in storage, which lowers the water potential","Gaining water would raise it.")],
+    why:"In this model, water loss during storage reduces turgor pressure and concentrates the cell sap, lowering water potential."}]}]},
+{id:"erep",area:"explore",name:"Repeats and spread",model:"lab",help:true,start:{rep:"5"},graph:{line:"curve",eb:"range"},card:"Use five cylinders per concentration. See the spread, and show it as a range or a standard deviation.",exam:"what repeats can and cannot do, error bars, and standard deviation.",intro:"Repeats show how much the results vary, help you spot anomalies, and give a mean that is less affected by random error.",tasks:[
+ {id:"r1",type:"run",m:"lab",need:N({rep:"5"}),title:"Five cylinders per concentration",text:"Run the method with five cylinders per concentration. The small circles are the repeats; the larger dots are the means; the bars show the range.",
+  res:r=>{const S=runStats(r),w=S.reduce((a,s)=>s.max-s.min>a.max-a.min?s:a,S[0]);return`run ${r.id}: the widest range is at ${w.c.toFixed(1)} mol dm⁻³, from ${sgn1(w.min)}% to ${sgn1(w.max)}%.`;}},
+ {id:"r2",type:"control",m:"lab",need:N({rep:"5"}),filt:full,eb:"range",title:"Standard deviation bars",skill:"Show spread as a standard deviation",missing:"You need a finished run with five cylinders per concentration.",
+  q:"Under the graph, change the error bars to show ± 1 standard deviation, then press Check.",get:()=>gEB,ok:"sd",fb:{none:"Choose ± 1 standard deviation under the graph.",range:"The bars show the range. Choose ± 1 standard deviation."},
+  why:"The range uses only the two most extreme values. The standard deviation uses every value, so one unusual cylinder affects it less."},
+ {id:"r3",type:"mcq",title:"Where spread matters most",skill:"Interpret spread near the crossing point",
+  v:[{q:"Near the crossing point the mean changes are small, but the spread is about the same as elsewhere. Why does that matter?",opts:[K("The spread is large compared with the change, so the crossing point is uncertain"),O("It does not matter, because the mean is used","The mean is also uncertain when the spread is large compared with it."),O("It shows that osmosis stops near the crossing point","Water still moves in and out; the net change is small."),O("It means the balance is less accurate at small masses","The cylinders all have similar masses.")],
+    why:"Blotting, the balance and small differences between cylinders add the same errors everywhere. Where the change is close to zero, those errors are large compared with it, so it is harder to be sure where the line crosses zero."}]},
+ {id:"r4",type:"mcq",title:"What repeats can and cannot do",skill:"Distinguish random and systematic error",
+  v:[{q:"A student never blots the cylinders before reweighing. Will repeats fix this?",opts:[K("No: it raises every final mass, so the mean is wrong however many repeats"),O("Yes: the extra liquid averages out over many repeats","It is always added, never taken away, so it does not average out."),O("Yes, if the standard deviation is small","A small standard deviation shows the results agree, not that they are right."),O("No, because repeats make the spread bigger","Repeats show the spread; they do not make it bigger.")],
+    why:"Repeats reduce the effect of random error on the mean. Not blotting is a systematic error: it shifts every result the same way. Try it in the Mistakes card."}]}]},
+{id:"emis",area:"explore",name:"Mistakes",model:"lab",help:true,start:{blot:"none"},graph:{line:"curve",eb:"none"},card:"Not blotting, inconsistent blotting, cylinders of different sizes, and peel left on: what each one does.",exam:"sources of error, systematic and random errors, and improving the method.",intro:"Some mistakes shift every result; others add spread. Some are cancelled by the method.",tasks:[
+ {id:"m1",type:"predict",m:"lab",need:N({blot:"none"}),title:"Predict: not blotted",skill:"Predict the effect of a systematic error",
+  q:"The cylinders are blotted before the first weighing, but not before reweighing. Predict the effect. Then run it.",
+  out:[K("Every change is higher, so the line crosses zero at a higher concentration"),O("No effect, because the liquid is only on the surface","Surface liquid is weighed with the cylinder."),O("Only the spread increases; the means are unchanged","The extra liquid is always added, so the means rise too.")],
+  why:[K("The liquid left on the surface adds to every final mass"),O("Unblotted cylinders keep taking up water on the balance","The extra mass is liquid sitting on the surface."),O("The sucrose on the surface is heavier than water","Any liquid on the surface adds mass, sucrose or not.")],
+  res:r=>`the curve crosses zero at about ${f2(z2(r,"curve"))} mol dm⁻³ (blotted the same way: about 0.23).`,
+  because:"The liquid on the surface adds mass to every cylinder, so every point is raised. The line crosses zero further to the right, at a higher concentration, which would give a water potential that is too negative."},
+ {id:"m2",type:"mcq",title:"Two kinds of error",skill:"Classify errors as systematic or random",
+  v:[{q:"Not blotting at all, and blotting some cylinders harder than others: what kinds of error are these?",opts:[K("Not blotting is systematic; inconsistent blotting is random"),O("Both are random errors","Not blotting always adds liquid: it shifts every result the same way."),O("Both are systematic errors","Inconsistent blotting raises some results more than others, at random."),O("Not blotting is random; inconsistent blotting is systematic","It is the other way round.")],
+    why:"A systematic error shifts every result in the same direction; a random error makes results vary unpredictably. Try Inconsistent under More conditions in the set-up: the means move a little, and the spread grows."}]},
+ {id:"m3",type:"mcq",title:"Different sizes",skill:"Explain how the method compensates for different sizes",
+  v:[{q:"Under More conditions in the set-up, choose cylinders of different sizes and run it. The masses differ widely, but the percentage changes are still similar at each concentration. Why?",opts:[K("Each change is divided by that cylinder's own initial mass"),O("Bigger cylinders have more cells, so they change by the same number of grams","Bigger cylinders change by more grams; the percentage stays similar."),O("The balance corrects for size","A balance only measures mass."),O("Size has no effect on how fast water moves","Size does affect speed, through the surface area to volume ratio; the percentage handles differences in starting mass.")],
+    why:"Percentage change compares each cylinder with itself. Size still matters a little: very different shapes have different surface area to volume ratios, so water moves at different rates. That is why the AQA method cuts cylinders of the same size."}]},
+ {id:"m4",type:"mcq",title:"Peel left on",skill:"Explain the effect of peel on water movement",
+  v:[{q:"A cylinder with peel left on one end changes by less than the others in the same solution. Why?",opts:[K("The peel's waterproofed cells reduce the surface through which water can move"),O("The peel cells have no cell membranes","Peel cells are dead, corky cells; the point is that they let little water through."),O("The peel adds mass, so the percentage looks smaller","The peel's mass is in the initial mass too; the main effect is on water movement."),O("Peel cells have a higher water potential","The peel mainly blocks water movement.")],
+    why:"The corky cells of the peel let little water through, so less of the cylinder's surface can exchange water. The cylinder changes less in the same time: remove the peel from both ends."}]}]},
+{id:"enar",area:"explore",name:"A narrow range",model:"lab",help:true,start:{conc:"narrow"},graph:{line:"straight"},card:"Concentrations of 0 to 0.5 in steps of 0.1: more points close to where the line crosses zero.",exam:"choosing a suitable range and interval of concentrations to make the result more precise.",intro:"Once you know roughly where the crossing point is, a narrower range of concentrations around it can pin it down more precisely.",tasks:[
+ {id:"n1",type:"num",m:"lab",need:N({conc:"narrow"}),filt:full,read:true,line:"straight",title:"Read the crossing point",skill:"Read a crossing point from a narrow-range graph",missing:"You need a finished run with concentrations 0 to 0.5.",unit:"mol dm⁻³",tol:.021,
+  q:()=>"Over this narrower range the points lie close to a straight line. Read where the straight line of best fit crosses zero. 2 decimal places.",
+  ans:r=>z2(r,"straight"),errs:()=>[],help:"Find where the line meets the dashed zero line, then read down.",why:r=>`About ${f2(z2(r,"straight"))} mol dm⁻³.`},
+ {id:"n2",type:"mcq",title:"Why a narrow range helps",skill:"Evaluate the choice of concentrations",
+  v:[{q:"Why does a narrow range of concentrations around the crossing point give a more precise result?",opts:[K("More points lie close to the crossing point, so the line there is better defined"),O("Water moves faster in weak solutions","Speed is not the point: the line needs points close to where it crosses zero."),O("The reference table is more accurate at low concentrations","The table is not the limiting factor here."),O("It removes the need for repeats","Repeats are still needed to see the spread.")],
+    why:"With 0 to 1.0 in steps of 0.2, only two concentrations lie either side of the crossing point. With steps of 0.1 near it, the line is fixed by more points where it matters. Over a narrow range the line is also close to straight."}]}]},
+
+/* ---------------- Apply: stretch maths, no runs needed ---------------- */
+{id:"apply",area:"apply",name:"Spread, standard deviation and conclusions",model:"lab",help:false,intro:"Stretch questions using new data. No simulation runs are needed.",tasks:[
+ {id:"a1",type:"num",panel:{diag:"rep3"},title:"Mean of three repeats",skill:"Calculate a mean",unit:"%",tol:.051,
+  v:[{q:"Calculate the mean percentage change in mass of the three cylinders. 1 decimal place.",ans:()=>-4.1,errs:()=>[[4.1,"Keep the minus sign: the cylinders lost mass."],[-12.3,"That is the total. Divide by 3."]],why:()=>"(−4.3 + −3.2 + −4.8) ÷ 3 = −12.3 ÷ 3 = −4.1%."}]},
+ {id:"a2",type:"num",panel:{diag:"rep3"},title:"Standard deviation by hand",skill:"Calculate a standard deviation",unit:"%",tol:.051,
+  worked:"<p>Values 2.0, 3.0 and 4.0. Mean = 3.0. Differences from the mean: −1.0, 0, +1.0. Squares: 1.0, 0, 1.0; sum = 2.0. Divide by n − 1 = 2: 1.0. Square root: s = 1.0.</p>",
+  v:[{q:"Calculate the standard deviation of the three percentage changes (mean −4.1%). 1 decimal place.",ans:()=>.8,errs:()=>[[.7,"You divided by n (3). The AQA formula divides by n − 1 (2)."],[.67,"That is the variance. Take the square root."],[1.34,"That is the sum of the squared differences. Divide by n − 1, then take the square root."]],why:()=>"Differences from −4.1: −0.2, +0.9, −0.7. Squares: 0.04, 0.81, 0.49; sum 1.34. Divide by 2: 0.67. Square root: 0.8%."}],
+  help:"Find each value's difference from the mean, square it, add the squares, divide by n − 1, then take the square root."},
+ {id:"a3",type:"num",panel:{diag:"rep5"},title:"Five repeats",skill:"Calculate a standard deviation with more values",unit:"%",tol:.051,
+  v:[{q:"Calculate the standard deviation of the five percentage changes. 1 decimal place.",ans:()=>.5,errs:()=>[[.6,"That is the mean. Now find each value's difference from it."],[.46,"You divided by n (5). Divide by n − 1 (4)."],[.27,"That is the variance. Take the square root."],[1.06,"That is the sum of squared differences. Divide by 4, then take the square root."]],why:()=>"Mean = 3.0 ÷ 5 = 0.6. Differences: +0.5, −0.2, +0.3, −0.8, +0.2. Squares: 0.25, 0.04, 0.09, 0.64, 0.04; sum 1.06. ÷ 4 = 0.265. √0.265 = 0.5%."}]},
+ {id:"a4",type:"mcq",panel:{diag:"bars"},title:"Reading error bars",skill:"Interpret standard deviation error bars",
+  v:[{q:"Look at the means at 0.2 and 0.3 mol dm⁻³ and their bars. What can you conclude?",opts:[K("At 0.2 the gain is clear, but at 0.3 the bar includes zero, so the crossing point is close to 0.3 and uncertain there"),O("Both bars lie wholly above zero, so the crossing point is above 0.3","Check 0.3: its mean is below zero, and its bar reaches zero."),O("The bars overlap, so the results at 0.2 and 0.3 are the same","They do not overlap here; and overlap alone does not show that two means are equal."),O("Error bars show the mistakes in each measurement","They show how much the repeats vary.")],
+    why:"At 0.2 the whole bar is above zero: the cylinders gained mass. At 0.3 the mean is just below zero, but the bar reaches zero, so a small gain cannot be ruled out. The line crosses zero between 0.2 and 0.3, nearer 0.3."}]},
+ {id:"a5",type:"num",panel:{diag:"two"},title:"Mean of the old potatoes",skill:"Calculate a mean from grouped data",unit:"mol dm⁻³",tol:.0051,
+  v:[{q:"Calculate the mean crossing point for the old, soft potatoes. 2 decimal places.",ans:()=>.3,errs:()=>[[.23,"That is the stored potatoes' mean."],[1.5,"That is the total. Divide by 5."]],why:()=>"(0.30 + 0.28 + 0.32 + 0.29 + 0.31) ÷ 5 = 1.50 ÷ 5 = 0.30 mol dm⁻³."}]},
+ {id:"a6",type:"mcq",panel:{diag:"two"},title:"A real difference?",skill:"Use means and standard deviations to compare two sets of data",
+  v:[{q:"Stored: 0.23 ± 0.016. Old, soft: 0.30 ± 0.016 mol dm⁻³ (mean ± standard deviation). Which is the best conclusion?",opts:[K("The means differ by much more than the spread, which supports a difference; an appropriate statistical test could assess the evidence"),O("The difference is certainly real, because the means are different","Any two sets of results differ a little. The question is whether the difference is large compared with the spread."),O("No conclusion is possible, because the standard deviations are different","Different spreads do not stop you comparing the means."),O("The old potatoes have the higher water potential, because their crossing point is higher","A higher crossing concentration means a lower (more negative) water potential.")],
+    why:"The means differ by 0.07 mol dm⁻³, more than four times either standard deviation, and the ranges mean ± 2 standard deviations (0.20 to 0.26, and 0.27 to 0.33) do not overlap. This supports a difference, but spread alone does not establish statistical significance; an appropriate test could assess the evidence. The old potatoes cross at a higher concentration, so their water potential is lower (more negative)."}]},
+ {id:"a7",type:"num",panel:{diag:"interp"},title:"Between two table values",skill:"Interpolate between values in a table",unit:"kPa",tol:6,
+  v:[{q:"A curve crosses zero at 0.27 mol dm⁻³. Use the table and assume a straight line between 0.25 and 0.30 to estimate the water potential. Nearest 10 kPa.",ans:()=>-750,errs:()=>[[-680,"That is the value at 0.25. 0.27 is two-fifths of the way to 0.30."],[-860,"That is the value at 0.30."],[750,"Water potentials of solutions are negative."]],why:()=>"0.27 is 2/5 of the way from 0.25 to 0.30. −680 + 2/5 × (−860 − (−680)) = −680 − 72 = −752, about −750 kPa."}]},
+ {id:"a8",type:"write",panel:{diag:"two"},title:"Evaluate a conclusion",skill:"Evaluate a conclusion using spread",
+  q:"A student concludes: \"Old, soft potatoes have a lower water potential than stored ones.\" Use the data to evaluate this conclusion.",
+  crit:[{t:"The old potatoes cross zero at a higher concentration, so their water potential is lower (more negative)"},{t:"The difference in means is large compared with the standard deviations"},{t:"Only five potatoes of each kind, possibly of one variety: limits how far it generalises"},{t:"A statistical test, or more potatoes, would strengthen the conclusion"}],
+  model:"The data support it: the old potatoes' mean crossing point (0.30 mol dm⁻³) is higher than the stored potatoes' (0.23), so their water potential is lower, about −860 rather than −630 kPa. The difference of 0.07 is more than four times either standard deviation, which supports a difference. But there were only five potatoes of each kind, perhaps of one variety, so the conclusion may not hold for all potatoes; more potatoes and a statistical test would make it more secure."}]}];
+
+window.__rp3={z:()=>({ZP,zMx,zIn:zIn.length,zOut:zOut.length,zc,zEq,zPotK,zV,zCap,st:zState(),nIn:ZP.filter(p=>p.side==="in").length}),setCS,zSet,setPanel,at:()=>activeTask(),run:t=>taskRun(t),st:()=>ST,cr:()=>cr,simRun,psiOf,cOfPsi,zeroOf,lineFn,runStats,sdOf,REF,POT,CSTD,feq,kt,fracAt,SECTIONS,pctSVG,DIAG};
+/* ================= Animation loop and start-up ================= */
+let lastT=performance.now(),zTick=0;
+function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);
+ if(panel==="cell"){zStep(dt*(RM.matches?.5:1));zDraw();zTick+=dt;if(zTick>.4){zTick=0;zText();}}requestAnimationFrame(frame);}
+validateEvidence();cSync();zSync();cNew();
+if(ST.live){cr.note="Your last experiment was interrupted (the page was closed or reloaded) before it finished, so nothing from it was saved. Start a new run.";delete ST.live;save();cText();}
+renderTasks();requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>

@@ -25,7 +25,15 @@ try {
   await page.locator('[data-act="adv"]').focus();
   await page.keyboard.press("Enter");
   assert.equal(await page.evaluate(() => document.activeElement.id), "tasks");
-  await page.locator('input[name="cspeed"][value="fast"]').check({ force: true });
+  const fast = page.getByRole("radio", { name: "Fast", exact: true });
+  const normal = page.getByRole("radio", { name: "Normal", exact: true });
+  await fast.locator("..").click();
+  assert(await fast.isChecked(), "Clicking the Fast label must select the Fast radio");
+  await fast.focus();
+  await page.keyboard.press("ArrowLeft");
+  assert(await normal.isChecked(), "Keyboard selection must select Normal");
+  await page.keyboard.press("ArrowRight");
+  assert(await fast.isChecked(), "Keyboard selection must select Fast");
   await page.locator("#csvg + .diagram-zoom").focus();
   await page.keyboard.press("Enter");
   assert(await page.locator("#zoom-dialog").evaluate(el => el.open));
