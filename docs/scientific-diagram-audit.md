@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-mitochondrial-donation.svg` | F170 cell-division recap `/human-biology/#catchup/f170/1.1.5/2`; compare mitochondrial sources in one donation approach. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-stem-cell-states.svg` | F170 cells recap `/human-biology/#catchup/f170/1.1.1/2`; compare adult stem-cell activity and pluripotent potential. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-vesicle-traffic.svg` | F170 membrane teaching `/human-biology/#catchup/f170/1.1.4.surface` and optional revision explanation `/human-biology/membrane-components-revise.html#q4`; contrast endocytosis and exocytosis. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-water-active.svg` | F170 membrane transport teaching `/human-biology/#catchup/f170/1.1.4`; compare osmosis and active transport. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-transplant-risk.svg` | F170 treatment recap `/human-biology/#catchup/f170/2.1.4/0`; show matching and immunosuppression as risk reduction. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-vad-risks.svg` | Same recap, step 2; illustrate possible device complications. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-ventilation-example.svg` | F170 respiratory measurement teaching and worked model `/human-biology/#catchup/f170/2.2.3`; calculate illustrative ventilation. | Reviewed — no change in teaching use; worked-model states remain to inspect. |
@@ -344,6 +348,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 inheritance, stem-cell and membrane figures: inspected the four teaching or recap figures at 320 and 1280 px and the optional vesicle revision explanation at 320 px. Captions qualify the example lineages, donation approach and water-potential symbol. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 treatment and circulation figures: inspected teaching or recap uses at 320 and 1280 px. The risks are conditional, the ventricular output statement holds heart rate constant, and the ventilation multiplication and units agree. No source changes. Worked-model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -523,10 +529,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-mitochondrial-donation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-stem-cell-states.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-vesicle-traffic.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-water-active.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-activity-breathlessness.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-air-blood-prevention.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-antigen-presentation.svg` — Not reviewed; purpose, contexts and provenance to establish.
