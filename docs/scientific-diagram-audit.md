@@ -70,6 +70,14 @@ Ramp comparison review: the teaching text asks students to change only ramp angl
 
 All paths in this table are under `public/assets/ks3-diagrams/`. Cell review: the two labelled models compare animal and plant structures; the palisade image also appears in the KS3 question scaffold and Year 9 specialised-cell step. Expanded the Year 9 comparison alternatives and the two palisade scaffold alternatives to name the structures already visibly labelled, including vacuole and ribosomes; no visual or assessed content changed. Visually inspected comparison contexts and both scaffold uses at 320, 768 and 1280 px; at 320 px scaffold images render at 235–236 px wide and their labels are roughly 11 px, so P1 enlargement or a compact alternative remains deferred. The existing inspect controls select a figure but do not enlarge it at that width. Verified the live alternatives in all three changed contexts, comparison selection and return, and progression to the Year 9 step. `node scripts/check-catchup-scaffolds.mjs`, `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Colour-vision, contrast, zoom and manual screen-reader checks remain outstanding. See Git history for this audit commit.
 
+## Confirmed diagram: Focused Writing ramp comparison
+
+| Source | Context and purpose | Status |
+| --- | --- | --- |
+| `public/assets/writing-prompts/same-car-ramps.svg` | `/teaching/focused-writing/order/`; a worked explanation asks why the same car is used at two ramp heights. | Reviewed — no change; no priority finding. |
+
+The figure is a separate source, now visually identical to the reviewed KS3 ramp illustration. Inspected the worked-example figure at 320, 768 and 1280 px; the two labelled heights and same car are clear, with an equivalent text alternative. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source change. See Git history for this review.
+
 ## Confirmed diagrams: A-level required practicals
 
 These site-authored schematics were added in `942b2c9`; the TLC provenance is also documented in `docs/required-practicals-chromatography.md`. Each asset is listed once with known uses; further references should still be checked. The static diagrams are distinct from simulation behaviour.
@@ -231,7 +239,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/responsive-teaching-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/writing-prompts/same-car-ramps.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/action-potential-ions.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/adh-epo-kidney.svg` — Not reviewed; purpose, contexts and provenance to establish.
