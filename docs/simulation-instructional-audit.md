@@ -55,8 +55,8 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Splicing | Same (`splicing`) | Updated and verified |
 | Translation | Same (`translation`) | Updated and verified |
 | Gene expression | Same (`genex`) | Updated and verified |
-| Glycolysis | `public/teaching/simulations/bioenergetics/` (`glycolysis`) | Not reviewed |
-| Link reaction | Same (`link`) | Not reviewed |
+| Glycolysis | `public/teaching/simulations/bioenergetics/` (`glycolysis`) | Reviewed — no change |
+| Link reaction | Same (`link`) | Reviewed — no change |
 | Krebs cycle | Same (`krebs`) | Updated and verified |
 | Oxidative phosphorylation | Same (`oxphos`) | Updated and verified |
 | Light-dependent reaction | Same (`ldr`) | Not reviewed |
@@ -214,6 +214,18 @@ These entries are separate models or interactive visual comparisons; shared sour
 - P1: the text could be read as saying oxidised FAD donates electrons. Explicitly named reduced FAD in the equation, summary and feedback. Also removed the earlier three-oxidation count from the Krebs summary, consistent with the separately acknowledged FAD-producing oxidation.
 - P0 deferred: the animation selects reduced NAD as a donor at both complex I and complex II. A scientifically coherent correction must also adjust donor identities, output labels and counts and verify the downstream behaviour; do not merely relabel the particle. Review the theoretical ATP-yield presentation alongside this model.
 - Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px exercised stage selection, the revised summaries and equation, the no-oxygen control and horizontal overflow. Screenshots captured but not visually inspected.
+
+### Glycolysis — Reviewed — no change
+
+- Objective: follow phosphorylation, splitting, oxidation and net ATP production per glucose.
+- Findings: staged explanations and running totals distinguish ATP used and made. No high-confidence P0–P2 change identified from the source review.
+- Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px selected the stage, sought the final event and checked horizontal overflow. A 320 px screenshot of the controls and totals was inspected; the full animation was not visually reviewed. No change; no deferral identified.
+
+### Link reaction — Reviewed — no change
+
+- Objective: relate pyruvate oxidation and decarboxylation to acetyl CoA formation per pyruvate and per glucose.
+- Findings: the stages link the carbon loss and reduced carrier to the acetyl product; the summary distinguishes the two counting bases. No high-confidence P0–P2 change identified from the source review.
+- Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px selected the stage, sought the final event and checked horizontal overflow. Screenshots captured but not visually inspected. The first test looked for the full name at the final stage, where the interface uses “Acetyl CoA”; the corrected check passed. No change; no deferral identified.
 
 ## Resume instructions
 
