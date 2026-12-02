@@ -91,8 +91,8 @@ These original assets are drawn by `public/assets/diagram-practice.js` from stat
 | `leaf.svg` | GCSE Combined Science: Leaf structure and gas exchange — Leaf cross-section | `/gcse/?activity=leaf#topic-b2` | Updated and verified — P1: moved the air-space endpoint into a gap; mobile stoma marker overlap remains deferred. |
 | `phloem.svg` | A-level Biology: The mass flow hypothesis — One source-to-sink route | `/alevel/#catchup-a3-phloem` | Deferred — P1: mobile question marker obscures the sink and unloading arrow. |
 | `nephron.svg` | A-level Biology: The nephron and selective reabsorption — Blood and filtrate routes | `/alevel/#catchup-a6-kidney` | Deferred — P1: mobile targets crowd the glomerulus and collecting duct; vascular relationships need subject review. |
-| `sarcomere-long.svg` | A-level Biology: Sliding filaments in a sarcomere — Longer sarcomere | `/alevel/#catchup-a6-sliding` | Not reviewed |
-| `sarcomere-short.svg` | A-level Biology: Sliding filaments in a sarcomere — Shorter sarcomere | `/alevel/#catchup-a6-sliding` | Not reviewed |
+| `sarcomere-long.svg` | A-level Biology: Sliding filaments in a sarcomere — Longer sarcomere | `/alevel/#catchup-a6-sliding` | Reviewed — no change; no priority finding. |
+| `sarcomere-short.svg` | A-level Biology: Sliding filaments in a sarcomere — Shorter sarcomere | `/alevel/#catchup-a6-sliding` | Reviewed — no change; no priority finding. |
 | `insulation.svg` | Focused Writing: Explain a difference in cooling — Two cooling setups | `/teaching/focused-writing/gcse/compare-insulation/#activity-insulation` | Not reviewed |
 | `quadrats.svg` | Focused Writing: Evaluate a claim about mowing — Sampling two meadow patches | `/teaching/focused-writing/gcse/meadow-biodiversity/#activity-quadrats` | Not reviewed |
 | `skin-warm.svg` | Human Biology F170: Heat loss through the skin — Too warm | `/human-biology/#catchup/f170/3.1.1` | Deferred — P1: the mobile B target partly covers the sweat-gland illustration. |
@@ -108,6 +108,8 @@ These original assets are drawn by `public/assets/diagram-practice.js` from stat
 
 `septal-openings.svg` and `chromatogram.svg` are separately referenced by the Human Biology Challenge figure mapping; their assessment contexts and other uses still need triage.
 
+
+A-level sarcomere review: the paired teaching states compare Z-line separation, overlap and A-band width; the question tests the labelled longer state. Compared both states and the question at 320, 768 and 1280 px; the Z lines move closer while the thick filament/A-band width and individual thin filament lengths remain the same. No obstructing target collision or page overflow observed. In a grayscale desktop render the filaments remain distinguishable by thickness and myosin heads, with labels available in the teaching model. Colour-vision simulation, numerical contrast, zoom and keyboard/screen-reader checks remain outstanding. No source change. See Git history for this review.
 
 A-level nephron review: the model describes filtration and selected reabsorption movements, and questions assess the glomerulus, capsule, proximal tubule and collecting duct. Inspected teaching and question views at 320, 768 and 1280 px; no page overflow observed. On mobile, targets crowd the glomerular region and the right-hand marker approaches the figure edge. The schematic intentionally shows selected capillaries, but their incomplete connections and the filtration arrow merit subject review before altering the vascular drawing. A larger or rearranged mobile question layout is deferred; preserve assessed labels and mechanism. Grayscale, contrast, colour-vision, zoom and keyboard/screen-reader checks remain outstanding. No source change. See Git history for this review.
 
