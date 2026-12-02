@@ -22,8 +22,29 @@ try {
   await page.goto(base + '/alevel/water-potential/');
   await page.getByRole('heading', { name: 'Water potential of potato tissue' }).waitFor();
   assert.equal(await page.getByRole('link', { name: /Back to required practical 3/ }).getAttribute('href'), '/alevel/#practical-3');
+  assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Predict');
+  assert(await page.locator('#call').isDisabled());
+  assert(await page.locator('#gfig').isHidden());
+  assert(!(await page.locator('#rfig').evaluate(el=>el.open)));
+  assert(!(await page.locator('#raw-results').evaluate(el=>el.open)));
+  await page.getByText('They gain mass in water and lose mass in 1.0 mol dm⁻³',{exact:true}).click();
+  await page.getByText('Water moves by osmosis from a higher to a lower water potential, across the cell membranes',{exact:true}).click();
+  await page.getByRole('button',{name:'Lock in my prediction and reason'}).click();
+  assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Run experiment');
+  assert(await page.locator('#call').isEnabled());
+  assert(!(await page.locator('#step-through').evaluate(el=>el.open)));
   await page.locator('input[name="speed"][value="fast"]').locator('..').click();
   await page.locator('#call').click();
+  await page.locator('#player').waitFor({state:'visible'});
+  assert(await page.locator('#call').isHidden());
+  assert.match(await page.locator('#pstep').innerText(),/Stage [1-4] of 4/);
+  await page.getByRole('button',{name:'Pause',exact:true}).click();
+  assert.equal(await page.locator('#cstate').innerText(),'Paused');
+  const planned=await page.evaluate(()=>window.__rp3.cr().rows.map(row=>row.cyl.map(c=>c.m1)));
+  await page.getByRole('button',{name:'Forward a step'}).click();
+  await page.getByRole('button',{name:'Back a step'}).click();
+  assert.deepEqual(await page.evaluate(()=>window.__rp3.cr().rows.map(row=>row.cyl.map(c=>c.m1))),planned);
+  await page.getByRole('button',{name:'Play',exact:true}).click();
   await page.waitForFunction(() => JSON.parse(localStorage.getItem('nj-rp3-v1') || '{}').runs?.length === 1, null, { timeout: 45000 });
   const run = await page.evaluate(() => JSON.parse(localStorage.getItem('nj-rp3-v1')).runs[0]);
   assert.deepEqual(run.rows.map(row=>row.c), [0,0.2,0.4,0.6,0.8,1]);
@@ -31,9 +52,39 @@ try {
   const model = await page.evaluate(r=>({zero:window.__rp3.zeroOf(r,'curve'),psi:window.__rp3.psiOf(.27)}),run);
   assert(model.zero>=0 && model.zero<=1);
   assert(Math.abs(model.psi-(-752))<1e-6);
+  await page.getByText('Your prediction and reason were right.',{exact:true}).waitFor();
+  assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'View results');
+  assert(await page.locator('#cnew').isVisible());
+  assert(await page.locator('#gfig').isVisible());
 
   await page.reload();
   assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('nj-rp3-v1')).runs[0]), run);
+  assert.match(await page.locator('#tasks').innerText(),/Your prediction and reason were right/);
+  const next=()=>page.locator('#tasks [data-act="adv"]').click();
+  const number=async(id,value)=>{await page.locator('#in-'+id).fill(String(value));await page.locator('#tasks [data-act="num"]').click();assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();};
+  await next();
+  const cylinder=run.rows.find(row=>row.c===.6).cyl[0];
+  await number('c4',Math.round((cylinder.m1-cylinder.m0)/cylinder.m0*1000)/10);
+  assert(await page.locator('#graph-options').evaluate(el=>el.open));
+  await page.locator('input[name="gline"][value="curve"]').locator('..').click();
+  await page.locator('#tasks [data-act="ctl"]').click();
+  assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();
+  await number('c8',model.zero.toFixed(2));
+  assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Find water potential');
+  assert(await page.locator('#rfig').evaluate(el=>el.open));
+  await number('c9',await page.evaluate(z=>Math.round(window.__rp3.psiOf(z)/10)*10,model.zero));
+  assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Review');
+  assert(await page.getByRole('tab',{name:'Osmosis cell'}).isVisible());
+  await page.getByText('Water molecules move into and out of the cells at the same rate: no net movement',{exact:true}).click();
+  await page.locator('#tasks [data-act="check"]').click();await next();
+  await next(); // Method review.
+  await number('c2',6);
+  await page.getByText('The cylinders start with slightly different masses, so percentage change makes them comparable',{exact:true}).click();
+  await page.locator('#tasks [data-act="check"]').click();await next();
+  for(const text of ['Potato the cylinders are cut from','Length and diameter of the cylinders','Time in the solution','Temperature','Volume of solution, enough to cover the cylinder','How the cylinders are blotted before each weighing']) await page.getByText(text,{exact:true}).click();
+  await page.locator('#tasks [data-act="multi"]').click();
+  assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();
+  assert.match(await page.locator('#tasks').innerText(),/complete/i);
   await page.locator('#nav [data-area="apply"]').click();
   assert.match(await page.locator('#tasks').innerText(), /Mean of three repeats/);
   await page.locator('#in-a1').fill('-4.1');
@@ -41,6 +92,32 @@ try {
   assert.match(await page.locator('#tasks').innerText(), /Correct/);
   await page.reload();
   assert.match(await page.locator('#tasks').innerText(), /Correct/);
+  // Different potatoes is an illustrative comparison, not a claim about all stored potatoes.
+  await page.locator('#nav [data-area="explore"]').click();
+  const potatoes = page.locator('.vcard').filter({has:page.getByRole('heading', {name:'Different potatoes'})});
+  await potatoes.getByRole('button', {name:'Open'}).click();
+  const taskText=await page.locator('#tasks').innerText();
+  assert.match(taskText, /fresh potato.*−350 kPa.*stored potato.*−620 kPa/s);
+  assert.match(taskText, /illustrative assumptions, not measured values or a rule for all potatoes/);
+  const assumed=await page.evaluate(()=>({fresh:window.__rp3.POT.new.psi,stored:window.__rp3.POT.stored.psi}));
+  assert.deepEqual(assumed,{fresh:-350,stored:-620});
+  await page.getByText("At a lower concentration than the stored potato's (about 0.23 mol dm⁻³)",{exact:true}).click();
+  await page.getByText('A weaker solution has the same, higher water potential as its cells',{exact:true}).click();
+  await page.getByRole('button',{name:'Lock in my prediction and reason'}).click();
+  assert.match(await page.locator('#tasks').innerText(), /Locked in/);
+  await page.locator('input[name="speed"][value="fast"]').locator('..').click();
+  await page.locator('#call').click();
+  await page.getByText('Your prediction and reason were right.',{exact:true}).waitFor({timeout:45000});
+  assert.match(await page.locator('#tasks').innerText(), /higher \(less negative\) water potential is matched by a weaker solution/);
+  // Reach the later question directly without making up experimental evidence.
+  await page.evaluate(()=>Object.assign(window.__rp3.st().adv,{p1:true,p2:true,p3:true}));
+  await page.locator('#nav [data-area="explore"]').click();
+  await potatoes.getByRole('button',{name:'Continue'}).click();
+  assert.match(await page.locator('#tasks').innerText(), /If a potato loses water during storage/);
+  await page.getByText('It could become more negative as cells lose turgor and their solutes become more concentrated',{exact:true}).click();
+  await page.locator('#tasks [data-act="check"]').click();
+  assert.match(await page.locator('#tasks').innerText(), /not a rule for every stored potato/);
+  assert.doesNotMatch(await page.locator('#tasks').innerText(), /stored potatoes usually/i);
   await page.setViewportSize({ width: 320, height: 800 });
   const overflow = await page.evaluate(() => ({width: innerWidth, scrollWidth: document.documentElement.scrollWidth, elements: [...document.querySelectorAll('body *')].filter(e=>{const r=e.getBoundingClientRect();return r.right>innerWidth+1 && getComputedStyle(e).position!=='absolute';}).slice(0,12).map(e=>({tag:e.tagName,cls:e.className?.baseVal||e.className,right:Math.round(e.getBoundingClientRect().right)}))}));
   assert(overflow.scrollWidth<=overflow.width, JSON.stringify(overflow));
@@ -49,6 +126,7 @@ try {
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert(await page.locator('#nav').evaluate(e=>e.scrollWidth<=e.clientWidth));
   await largerNav.evaluate(el=>el.remove());
+  await page.waitForTimeout(400);
   await page.addScriptTag({ content: axe.source });
   const audit = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => ({id:v.id,nodes:v.nodes.map(n=>n.target)})));
   assert.deepEqual(audit, []);
@@ -57,12 +135,70 @@ try {
   const darkAudit = await page.evaluate(async () => (await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } })).violations.map(v => ({id:v.id,nodes:v.nodes.map(n=>n.target)})));
   assert.deepEqual(darkAudit, []);
   assert.deepEqual(errors, []);
+
+  // Restore an earlier core ordering with saved task evidence and unrelated work.
+  const legacy=await page.evaluate(()=>{
+    const d=JSON.parse(localStorage.getItem('nj-rp3-v1'));
+    d.st.area='core';d.st.sec=0;d.st.adv.c1=true;d.st.adv.c2=true;delete d.st.adv.c3;
+    d.st.txt['c2:0']='6';return d;
+  });
+  const restored=await browser.newPage();
+  await restored.addInitScript(seed=>localStorage.setItem('nj-rp3-v1',JSON.stringify(seed)),legacy);
+  await restored.goto(base+'/alevel/water-potential/');
+  assert.match(await restored.locator('#tasks').innerText(),/Your prediction and reason were right/);
+  assert.equal(await restored.evaluate(()=>JSON.parse(localStorage.getItem('nj-rp3-v1')).st.txt['c2:0']),'6');
+  assert.deepEqual(await restored.evaluate(()=>JSON.parse(localStorage.getItem('nj-rp3-v1')).runs),legacy.runs);
+  await restored.close();
+
+  // The optional stages and playback must work by touch on a narrow screen.
+  const touch=await browser.newContext({viewport:{width:320,height:800},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+  const phone=await touch.newPage();await phone.goto(base+'/alevel/water-potential/');
+  await phone.getByText('They gain mass in water and lose mass in 1.0 mol dm⁻³',{exact:true}).tap();
+  await phone.getByText('Water moves by osmosis from a higher to a lower water potential, across the cell membranes',{exact:true}).tap();
+  await phone.getByRole('button',{name:'Lock in my prediction and reason'}).tap();
+  await phone.locator('input[name="speed"][value="fast"]').locator('..').tap();
+  await phone.locator('#step-through summary').tap();
+  await phone.getByRole('button',{name:'1. Dilution series'}).tap();
+  await phone.locator('#player').waitFor({state:'visible'});
+  await phone.getByRole('button',{name:'Pause',exact:true}).tap();
+  await phone.getByRole('button',{name:'Forward a step'}).tap();
+  await phone.getByRole('button',{name:'Back a step'}).tap();
+  await phone.getByRole('button',{name:'Play',exact:true}).tap();
+  await phone.waitForFunction(()=>document.querySelector('#cstate').textContent==='Solutions made');
+  await phone.getByRole('button',{name:'2. Cut and weigh'}).tap();
+  await phone.waitForFunction(()=>document.querySelector('#cstate').textContent==='Ready to wait');
+  await phone.getByRole('button',{name:'3. Leave in solution'}).tap();
+  await phone.waitForFunction(()=>document.querySelector('#cstate').textContent==='Time up');
+  await phone.getByRole('button',{name:'4. Blot and reweigh'}).tap();
+  await phone.waitForFunction(()=>JSON.parse(localStorage.getItem('nj-rp3-v1')||'{}').runs?.length===1,null,{timeout:45000});
+  assert(await phone.locator('#cnew').isVisible());
+  assert(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await phone.getByRole('tab',{name:'Osmosis cell'}).tap();
+  assert(await phone.locator('#p-cell').isVisible());
+  await touch.close();
+
+  // Keyboard activation and the interrupted-run notice retain the prediction.
+  const keyboard=await browser.newPage({viewport:{width:1280,height:900},reducedMotion:'reduce'});
+  await keyboard.goto(base+'/alevel/water-potential/');
+  await keyboard.getByRole('radio',{name:'They gain mass in water and lose mass in 1.0 mol dm⁻³'}).focus();await keyboard.keyboard.press('Space');
+  await keyboard.getByRole('radio',{name:'Water moves by osmosis from a higher to a lower water potential, across the cell membranes'}).focus();await keyboard.keyboard.press('Space');
+  await keyboard.getByRole('button',{name:'Lock in my prediction and reason'}).focus();await keyboard.keyboard.press('Enter');
+  await keyboard.getByRole('button',{name:'Run experiment'}).focus();await keyboard.keyboard.press('Enter');
+  await keyboard.locator('#player').waitFor({state:'visible'});
+  await keyboard.getByRole('button',{name:'Pause',exact:true}).focus();await keyboard.keyboard.press('Space');
+  assert.equal(await keyboard.locator('#cstate').innerText(),'Paused');
+  await keyboard.reload();
+  assert.match(await keyboard.locator('#cnote').innerText(),/interrupted/);
+  assert.match(await keyboard.locator('#tasks').innerText(),/Locked in/);
+  assert(await keyboard.getByRole('button',{name:'Run experiment'}).isEnabled());
+  await keyboard.close();
+
   const blocked = await browser.newPage();
   await blocked.addInitScript(() => { Storage.prototype.setItem = function () { throw new Error('blocked'); }; });
   await blocked.goto(base + '/alevel/water-potential/');
   assert(await blocked.locator('#save-warning').isVisible());
   await blocked.close();
-  console.log('RP3 navigation, run, saved progress, questions, mobile, accessibility and storage warning passed.');
+  console.log('RP3 complete journey, playback, saved progress, model assumptions, touch, keyboard, mobile, accessibility and storage warning passed.');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));

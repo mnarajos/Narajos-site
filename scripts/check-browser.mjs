@@ -536,7 +536,19 @@ try{
  await screen(desktop,"teaching-overview");
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
- assert(await simulationCards.count()>=14,"Simulation catalogue is missing clickable cards");
+ const expectedDestinations=[
+  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
+  "/alevel/muscle-contraction/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/",
+  "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
+  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
+  "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/",
+  "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
+ ];
+ assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
+ const destinations=await simulationCards.evaluateAll(cards=>cards.map(card=>card.getAttribute('href')));
+ assert(destinations.every(Boolean),"Every simulation card must have a destination");
+ for(const href of expectedDestinations) assert.equal(destinations.filter(value=>value===href).length,1,`Missing or duplicate simulation card: ${href}`);
+ assert.equal(new Set(destinations).size,destinations.length,"Duplicate simulation catalogue destination");
  const neuronCard=simulationCards.filter({has:desktop.getByRole("heading",{name:"Neuron: action potential",exact:true})});
  assert.equal(await neuronCard.count(),1);
  assert.equal(await neuronCard.getAttribute("href"),"https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html");
@@ -1099,6 +1111,8 @@ try{
  assert.equal(await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).getAttribute("aria-pressed"),"true");
  await overview.getByRole("status").filter({hasText:/tightly the DNA is wound/}).waitFor();
  await overview.getByText("Parts of the cell",{exact:true}).press("Enter");
+ await overview.getByRole("button",{name:"Chromatin",exact:true}).press("Space");
+ await overview.getByRole("status").filter({hasText:"A nucleosome is a length of DNA wrapped around a histone core."}).waitFor();
  await overview.getByRole("button",{name:"Ribosome",exact:true}).press("Space");
  await overview.getByRole("status").filter({hasText:"Where mRNA is translated into a polypeptide."}).waitFor();
  await navPage.setViewportSize({width:320,height:800});
@@ -1118,6 +1132,21 @@ try{
  assert((await inhibitionTable.boundingBox()).width<=390,"Enzyme Inhibition data table is wider than the phone");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/bioenergetics/");
+ // Exercise the terminal reaction independently of random particle timing.
+ const nadpReduction=await navPage.evaluate(()=>{
+  S.playing=false;
+  const state=chemiOf();
+  state.sub={state:"bound",e:1,h:1,t:0,charge:0,x:590,y:300};
+  updateChemi(.01);
+  const oneElectron=state.sub?.state;
+  state.sub.e=2;
+  updateChemi(.01);
+  const twoElectrons=state.sub?.state;
+  updateChemi(.5);
+  return {oneElectron,twoElectrons,products:state.totals.term,oxygenThreshold:CH_CFG.oxphos.needE};
+ });
+ assert.deepEqual(nadpReduction,{oneElectron:"bound",twoElectrons:"charging",products:1,oxygenThreshold:4});
+ await navPage.reload();
  const guide=navPage.getByRole("region",{name:"Guided observations"});
  const guidePlay=guide.locator("#btn-guide-play");
  const guideNext=guide.getByRole("button",{name:"Next observation"});
@@ -1143,6 +1172,16 @@ try{
  await navPage.getByRole("button",{name:"Open full model"}).click();
  assert(await navPage.getByRole("button",{name:/Switch to dark/}).isVisible());
  assert(await guide.isHidden());
+ const modelNote=navPage.locator("#oxphos-note");
+ assert(await modelNote.isHidden());
+ await navPage.getByRole("button",{name:/Aerobic respiration/}).click();
+ await navPage.getByRole("button",{name:"Oxidative phosphorylation",exact:true}).click();
+ assert(await modelNote.isVisible());
+ assert.match(await modelNote.innerText(),/reduced NAD and reduced FAD feed electrons into the chain at different points/i);
+ assert.equal(await modelNote.getByRole("link",{name:"Explore the electron transport chain (OpenStax)"}).getAttribute("href"),"https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation");
+ assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Oxidative phosphorylation note overflows a narrow viewport");
+ await navPage.getByRole("button",{name:/Photosynthesis/}).click();
+ assert(await modelNote.isHidden());
  await navPage.getByRole("button",{name:"Calvin cycle",exact:true}).click();
  assert(await navPage.getByRole("button",{name:/Remove CO₂/}).isVisible());
  await navPage.setViewportSize({width:1280,height:900});
@@ -1723,7 +1762,7 @@ try{
   await particleStatus.filter({hasText:caption}).waitFor();
  }
  assert.equal(await coolParticles.getAttribute("aria-disabled"),"true");
- await stateModel.getByRole("checkbox",{name:"Follow one particle"}).check();
+ await stateModel.getByRole("checkbox",{name:"Follow a particle in this snapshot"}).check();
  await stateModel.getByRole("button",{name:"Pause motion"}).press("Enter");
  await navPage.setViewportSize({width:320,height:800});
  await checkReadingSpacing(navPage,"KS3 states of matter");
@@ -1895,6 +1934,9 @@ try{
  assert(await navPage.locator("#btn-std").isHidden());
  assert(await navPage.locator("#s-temp").isHidden());
  await navPage.getByRole("button",{name:/Investigate/}).click();
+ await navPage.getByRole("button",{name:/Analyse/}).click();
+ await navPage.locator("details.notes summary").click();
+ assert.match(await navPage.locator("details.notes").innerText(),/whether it recovers depends on the enzyme and conditions/);
  const standardConditions=navPage.locator("#btn-std");
  assert((await standardConditions.boundingBox()).height<65,"Standard conditions button is oversized");
  await navPage.goto(base+"/teaching/simulations/enzyme-kinetics/?activity=gcse");
@@ -2038,8 +2080,10 @@ try{
  await circuit.locator("summary").click();
  const chip=circuit.getByRole("button",{name:"Ammeter",exact:true});
  const target=circuit.getByRole("button",{name:/^A\./});
- await chip.scrollIntoViewIfNeeded();
+ await desktop.evaluate(()=>document.fonts.ready);
+ await chip.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
  const ch=await chip.boundingBox(), to=await target.boundingBox();
+ assert(to.y>=0 && to.y+to.height<=desktop.viewportSize().height,"Drag target must be visible");
  await desktop.mouse.move(ch.x+ch.width/2,ch.y+ch.height/2);
  await desktop.mouse.down();
  await desktop.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:8});
@@ -2053,8 +2097,10 @@ try{
  await touchLabels.locator("summary").tap();
  const tch=touchLabels.getByRole("button",{name:"Cathode",exact:true});
  const dst=touchLabels.getByRole("button",{name:/^A\./});
- await tch.scrollIntoViewIfNeeded();
+ await touch.evaluate(()=>document.fonts.ready);
+ await tch.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
  const t1=await tch.boundingBox(),t2=await dst.boundingBox();
+ assert(t2.y>=0 && t2.y+t2.height<=touch.viewportSize().height,"Touch drag target must be visible");
  const device=await touch.context().newCDPSession(touch);
  const center=rect=>({x:rect.x+rect.width/2,y:rect.y+rect.height/2});
  await device.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[center(t1)]});

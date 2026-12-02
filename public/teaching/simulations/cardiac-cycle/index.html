@@ -222,7 +222,7 @@
 
     <div class="status" id="status"></div>
 
-    <div class="hint-strip" id="hint">Valves open when the pressure behind them is higher than the pressure in front. Every crossing point on the graph is a valve opening or closing.</div>
+    <div class="hint-strip" id="hint">Valves open when the pressure behind them is higher than the pressure in front. A crossing of the pressures on either side of a valve marks its opening or closing.</div>
   </section>
 
   <aside class="panel">
@@ -293,7 +293,7 @@
     <details class="notes">
       <summary>The science behind the model</summary>
       <div id="notes-mech" class="scene-mech" style="display:block">
-        <p><b>Valves follow pressure.</b> A valve opens when the pressure behind it is greater than the pressure in front, and closes when the pressure in front is greater. So each crossing of two pressure lines on the graph is a valve opening or closing.</p>
+        <p><b>Valves follow pressure.</b> A valve opens when the pressure behind it is greater than the pressure in front, and closes when the pressure in front is greater. A crossing of the pressure lines on either side of a valve marks its opening or closing.</p>
         <p><b>Heart sounds.</b> The first sound (“lub”, S1) is the atrioventricular valves closing at the start of ventricular systole. The second (“dub”, S2) is the semilunar valves closing at the start of diastole.</p>
         <p><b>Isovolumetric phases.</b> Just after the AV valves close and just after the SL valves close, all four valves are shut. Pressure changes sharply but volume stays constant because no blood can enter or leave.</p>
         <p><b>Filling is mostly passive.</b> About 80% of ventricular filling happens passively before the atria contract; atrial systole tops up the rest (the “atrial kick”).</p>
@@ -1156,7 +1156,7 @@ function setScene(sc){
   document.getElementById("notes-elec").style.display=sc==="elec"?"block":"none";
   document.getElementById("mechanical-graph-panel").hidden=sc!=="mech";
   document.getElementById("hint").textContent= sc==="mech"
-    ? "Valves open when the pressure behind them is higher than in front. Every crossing point on the graph is a valve opening or closing."
+    ? "Valves open when the pressure behind them is higher than in front. A crossing of the pressures on either side of a valve marks its opening or closing."
     : "The impulse starts at the SAN, is delayed at the AVN, then spreads through the His–Purkinje system. Electrical events come just before the contractions they cause.";
   buildLegend();applyLevel();sizeCanvas();
 }

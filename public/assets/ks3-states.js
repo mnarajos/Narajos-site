@@ -147,8 +147,8 @@ class KS3StatesModel extends HTMLElement {
           <button type="button" class="ks3-model-button" data-heat>Heat</button>
           <button type="button" class="ks3-model-button" data-cool>Cool</button>
         </div>
-        <label class="ks3-tracer"><input type="checkbox" data-trace> Follow one particle</label>
-        <p class="ks3-cell-note">Particle size and number stay the same.</p>
+        <label class="ks3-tracer"><input type="checkbox" data-trace> Follow a particle in this snapshot</label>
+        <p class="ks3-cell-note">Particle size and number stay the same. Positions reset at changes of state.</p>
       </section>`;
     const canvas = this.querySelector("canvas");
     const context = canvas.getContext("2d");

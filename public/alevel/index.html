@@ -4760,7 +4760,7 @@ var RP_DETAILS=[
  ["Glucose calibration","Use glucose standards and a calibration curve to estimate an unknown concentration."],
  ["Fieldwork","Investigate how an environmental factor affects the distribution of a species."]
 ];
-var RP_SIMULATIONS={3:"/alevel/water-potential/",4:"/alevel/beetroot/",7:"/alevel/chromatography/",8:"#practical-8-simulation",9:"/alevel/respiration/",10:"#practical-10-simulation",11:"/alevel/glucose-calibration/",12:"#practical-12-simulation"};
+var RP_SIMULATIONS={3:"/alevel/water-potential/",4:"/alevel/beetroot/",7:"/alevel/chromatography/",8:"#practical-8-simulation",9:"/alevel/respiration/",10:"#practical-10-simulation",11:"/alevel/glucose-calibration/",12:"/alevel/species-distribution/"};
 function rpItem(r){
  return '<li><a class="rp-entry" href="#practical-'+r[0]+'"><span class="rp-entry-number">RP'+r[0]+'</span><span class="rp-entry-copy"><strong>'+esc(RP_DETAILS[r[0]-1][0])+'</strong><span>'+esc(DATA[r[2]].code)+(RP_SIMULATIONS[r[0]]?' · Simulation':'')+'</span></span><span class="rp-entry-arrow" aria-hidden="true">→</span></a></li>';
 }
@@ -4810,11 +4810,12 @@ function addPilotPracticeLink(host,number){
 function practicalResources(number){
  var r=RPS[number-1],sim=RP_SIMULATIONS[number];
  var concept=DATA[r[2]].byId[r[3]];
- var newTab=number===3||number===4||number===7||number===9;
+ var newTab=number===3||number===4||number===7||number===9||number===12;
  var secondary=number===3?"Osmosis theory":"Review key ideas";
  return '<div class="rp-resources">'+
   (sim?'<a href="'+sim+'"'+(newTab?' target="_blank" rel="noopener noreferrer" aria-describedby="rp-simulation-new-tab"':'')+'>Open simulation</a>'+
    (newTab?'<span id="rp-simulation-new-tab">(opens in a new tab)</span>':''):'')+
+  (number===12?'<a href="#practical-12-simulation">Open soil moisture and quadrats model</a>':'')+
   '<a href="'+esc(topicLearnHref(r[2],concept))+'">'+secondary+'</a></div>';
 }
 function practicalRoute(number,mode){
@@ -6592,7 +6593,8 @@ function topicRouteNav(t,c,current){
  return courseLearningRoutes({
   learn:hasLearn?topicLearnHref(t,c):"#learn-"+t+"-"+c.id,revise:"#lesson-"+t+"-"+c.id,challenge:challenge
  },current,unavailable)+
- ((osmosis||isPlantConcept(t,c))&&current==="revise"?'<p><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Reteach</a></p>':'');
+ ((osmosis||isPlantConcept(t,c))&&current==="revise"?'<p><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Reteach</a></p>':'') +
+ (t==='a6'&&['muscle','sliding','sliding2'].includes(c.id)&&current==='revise'?'<p><a class="al-quiet-link" href="/alevel/muscle-contraction/" target="_blank" rel="noopener noreferrer">Open muscle contraction model (opens in a new tab)</a></p>':'');
 }
 function showTopicDevelopment(t,c,mode,focus){
  L=null;window._tc=t;
@@ -6865,6 +6867,7 @@ function showCatchup(t,c,step,focus,returnRoute){
  if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
  if(t==="p3s"&&c.id==="dilutions"&&suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a6-glucal")practicalAction='<p>'+practicalLink(11,'glucose calibration')+'</p>';
  if(t==="a6"&&c.id==="actionpot")practicalAction+='<lesson-media resource="neuron-action-potential"></lesson-media>';
+ if(t==="a6"&&["muscle","sliding","sliding2"].includes(c.id))practicalAction+='<p><a href="/alevel/muscle-contraction/" target="_blank" rel="noopener noreferrer">Open muscle contraction model (opens in a new tab)</a></p>';
  if(t==="a6"&&c.id==="heartrate")practicalAction+='<p><a href="/teaching/simulations/cardiac-cycle/" target="_blank" rel="noopener noreferrer">Cardiac model (opens in a new tab)</a> · Select Electrical conduction.</p>';
  if(t==="a6"&&c.id==="kidney")practicalAction+='<p><a href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a></p>';
  if(!returnRoute)h+=practicalAction;

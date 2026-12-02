@@ -224,7 +224,7 @@ textarea:disabled{opacity:.85}
 .strip .sn{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:.8rem}
 
 /* v3: hide the lab on the optional-methods hub */
-.hubmode .col-app,.hubmode #resh,.hubmode #results,.hubmode #assume{display:none}
+.hubmode .col-app,.hubmode #raw-results,.hubmode #assume{display:none}
 @media (min-width:68rem){.hubmode .lab{display:block}}
 .opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
 .tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
@@ -249,6 +249,17 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 @media (max-width:380px){.phases .chip{padding:.35rem .4rem;font-size:.86rem}.phases .cnt{font-size:.68rem}#zsel .seg span{padding:.3rem .6rem;font-size:.86rem}}
 .player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:wrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
 @media (max-width:480px){.player .ws{display:none}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem}}
+/* A short route through the core experiment; detailed tools remain available. */
+.journey{display:flex;flex-wrap:wrap;gap:.35rem;list-style:none;margin:.5rem 0 1rem;padding:0}
+.journey li{border:1px solid var(--line);border-radius:999px;padding:.25rem .65rem;color:var(--muted);font-size:.82rem;font-weight:700}
+.journey li[aria-current=step]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.related-links{margin:.35rem 0}.related-links summary,.secondary summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:.4rem}
+.related-links summary::before,.secondary summary::before{content:'▸';display:inline-block}.related-links[open] summary::before,.secondary[open] summary::before{transform:rotate(90deg)}
+.bench-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.bench-actions .primary{flex:1}
+.stage-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin:.4rem 0}.stage-actions .btn{flex:1 1 8rem}
+.player .icon-btn{min-width:44px;min-height:44px;padding:.55rem}.player .icon-btn svg{display:block;width:20px;height:20px;fill:currentColor}
+.secondary{margin:.5rem 0}.secondary>summary{color:var(--acc)}
+.related-links p{margin:.2rem 0 .6rem}
 </style>
 </head>
 <body data-tc="a2">
@@ -262,11 +273,11 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   <p><a href="/alevel/#practical-3">← Back to required practical 3</a> · <a href="/teaching/simulations/">Models and simulations</a></p>
   <p class="spec">AQA A-level Biology · 3.2.3 · Required practical 3</p>
   <h1>Water potential of potato tissue</h1>
-  <p class="lead">Make a dilution series of sucrose, measure the change in mass of potato cylinders, and use a calibration curve to find the water potential of the tissue. Explore the core investigation, investigate further, and apply your understanding to questions.</p>
-
-  <p>Progress and completed runs are saved in this browser on this device, separately from course progress.</p><p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
-  <p><a href="/alevel/#theory-a2-osmosis">Osmosis teaching</a> · <a href="/alevel/#lesson-a2-osmosis">More topic questions</a> · <a href="/alevel/#practical-3-practice">Independent Practice</a></p>
+  <p class="lead">Predict how potato tissue changes in sucrose, then use your results to find its water potential.</p>
+  <p class="spec">Progress saves on this device.</p><p id="save-warning" class="note" role="status" hidden>Progress could not be saved on this device. Your work may be lost when you leave or refresh.</p>
+  <details class="related-links"><summary>Related resources</summary><p><a href="/alevel/#theory-a2-osmosis">Osmosis teaching</a> · <a href="/alevel/#lesson-a2-osmosis">Topic questions</a> · <a href="/alevel/#practical-3-practice">Independent Practice</a></p></details>
   <nav class="phases" id="nav" aria-label="Sections"></nav>
+  <ol class="journey" id="journey" aria-label="Investigation journey"></ol>
 
   <div class="lab">
   <div class="col-tasks">
@@ -280,36 +291,36 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
         <div class="readout"><span class="st" id="cstate">Ready</span></div>
         <svg id="csvg" viewBox="0 0 420 330" role="img" aria-label="Practical bench: a rack of boiling tubes of sucrose solutions, bottles of 1.0 mol dm⁻³ sucrose and distilled water, a syringe, a potato on a tile with a cork borer, a paper towel, a top-pan balance and a timer."></svg>
         <p class="tally" id="cnote"></p>
-        <div class="runbar">
-          <button class="btn" id="cfill" type="button">1. Dilution series</button>
-          <button class="btn" id="ccut" type="button" disabled>2. Cut and weigh</button>
-          <button class="btn" id="cwait" type="button" disabled>3. Leave in solution</button>
-          <button class="btn" id="cweigh" type="button" disabled>4. Blot and reweigh</button>
-          <button class="btn primary" id="call" type="button">Run all steps</button>
-          <button class="btn" id="cnew" type="button">New run</button>
-        </div>
+        <div class="bench-actions"><button class="btn primary" id="call" type="button" aria-describedby="run-hint">Run experiment</button><button class="btn" id="cnew" type="button" hidden>New run</button></div>
+        <p class="spec" id="run-hint"></p>
         <div class="player" id="player" hidden>
-          <div class="row" role="group" aria-label="Step through the method">
-            <button class="btn small" id="pback" type="button" aria-label="Back a step"><span class="pi" aria-hidden="true">⏮</span>Back<span class="ws">&nbsp;a step</span></button>
-            <button class="btn small" id="pplay" type="button"><span class="pi" aria-hidden="true">⏸</span>Pause</button>
-            <button class="btn small" id="pfwd" type="button" aria-label="Forward a step">Forward<span class="ws">&nbsp;a step</span><span class="pi r" aria-hidden="true">⏭</span></button>
+          <div class="row" role="group" aria-label="Experiment playback">
+            <button class="btn icon-btn" id="pback" type="button" aria-label="Back a step" title="Back a step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zm3 7 10-7v14z"/></svg></button>
+            <button class="btn icon-btn" id="pplay" type="button" aria-label="Pause" title="Pause"></button>
+            <button class="btn icon-btn" id="pfwd" type="button" aria-label="Forward a step" title="Forward a step"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button>
           </div>
           <p class="spec" id="pstep" aria-live="polite"></p>
         </div>
+        <details class="secondary" id="step-through"><summary>Step through the method</summary><div class="stage-actions">
+          <button class="btn small" id="cfill" type="button">1. Dilution series</button>
+          <button class="btn small" id="ccut" type="button" disabled>2. Cut and weigh</button>
+          <button class="btn small" id="cwait" type="button" disabled>3. Leave in solution</button>
+          <button class="btn small" id="cweigh" type="button" disabled>4. Blot and reweigh</button>
+        </div></details>
       </div>
       <div class="fig app" id="gfig">
         <h3 class="figh">Calibration curve: change in mass</h3>
         <svg id="gsvg" viewBox="0 0 360 290" role="img" aria-label="Graph of percentage change in mass against sucrose concentration."></svg>
-        <div class="ctrls" id="gctrls"></div>
-        <div class="row"><button class="btn small" id="gguide" type="button" aria-pressed="false">Show construction lines</button></div>
+        <details class="secondary" id="graph-options"><summary>Graph options and construction lines</summary><div class="ctrls" id="gctrls"></div>
+        <div class="row"><button class="btn small" id="gguide" type="button" aria-pressed="false">Show construction lines</button></div></details>
         <p class="spec" id="gnote"></p>
       </div>
-      <div class="fig app" id="rfig">
-        <h3 class="figh">Reference: water potential of sucrose solutions</h3>
+      <details class="fig app secondary" id="rfig">
+        <summary>Reference: water potential of sucrose solutions</summary>
         <svg id="rsvg" viewBox="0 0 360 270" role="img" aria-label="Reference curve of the water potential of sucrose solutions against concentration, falling from 0 kPa in water to −3500 kPa at 1.0 mol dm⁻³, more steeply at higher concentrations."></svg>
         <details><summary class="sumh">Reference table</summary><div id="rtab"></div></details>
         <p class="spec" id="rnote"></p>
-      </div>
+      </details>
       <div class="fig" id="csetup">
         <h3 class="figh">Set-up</h3>
         <div class="ctrls" id="cctrls"></div>
@@ -342,8 +353,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
   </div>
   </div>
 
-  <h2 id="resh">Results</h2>
-  <div id="results"></div>
+  <details class="secondary" id="raw-results"><summary id="resh">View results tables</summary><div id="results"></div></details>
   <details class="note" id="assume">
     <summary class="sumh">These results are simulated: the model's assumptions</summary>
     <ul>
@@ -513,15 +523,21 @@ function cDraw(){if(!cr)return;const s=cr.s;let g="";
 function cText(){const st=cr.status,s=cr.s;if(cr.note&&st==="ready"){$("#cnote").textContent=cr.note;return;}$("#cnote").textContent={ready:`Step 1: make the dilution series, ${s.conc==="std"?"0 to 1.0":"0 to 0.5"} mol dm⁻³, 10 cm³ in each tube.`,
  filling:"Making the dilutions from 1.0 mol dm⁻³ sucrose and distilled water.",filled:`Step 2: cut ${s.rep} cylinder${s.rep==="1"?"":"s"} for each tube from the ${POT[s.pot].sh}, blot each one and weigh it.`,cutting:"Cutting, blotting and weighing. Each initial mass goes into the results table.",
  cut:`Step 3: leave the cylinders in the solutions for ${TIMEN[s.time]}.`,waiting:"Waiting. The cylinders swell or shrink a little (the drawing exaggerates the change).",waited:"Step 4: remove each cylinder, blot it and reweigh it.",weighing:"Reweighing. Each final mass is added to the table and the graph.",done:"Done. Plot the graph below and find where it crosses zero."}[st]||"";}
-function cUpdate(){const st=cr.status,busy=running()||Q.length>0;
+function syncBench(){const st=cr.status,busy=running()||Q.length>0,t=activeTask();
+ const predictFirst=isCore()&&t&&t.id==="c3"&&!("c3" in ST.lock)&&!ST.seen.c3;
  const at=b=>!busy&&st===b;
- $("#cfill").disabled=!at("ready");$("#ccut").disabled=!at("filled");$("#cwait").disabled=!at("cut");$("#cweigh").disabled=!at("waited");
- $("#call").disabled=busy;$("#call").textContent=st==="done"?"New run: all steps":"Run all steps";$("#cnew").disabled=busy;
+ $("#cfill").disabled=predictFirst||!at("ready");$("#ccut").disabled=predictFirst||!at("filled");$("#cwait").disabled=predictFirst||!at("cut");$("#cweigh").disabled=predictFirst||!at("waited");
+ $("#call").hidden=!!cr.started||st==="done";$("#call").disabled=busy||predictFirst;$("#cnew").hidden=st!=="done";$("#cnew").disabled=busy;
+ $("#run-hint").textContent=predictFirst?"Lock in your prediction to start the experiment.":"";
+}
+function cUpdate(){const st=cr.status,busy=running()||Q.length>0;
+ syncBench();
  const showP=st!=="done"&&!!cr.started;$("#player").hidden=!showP;
  if(showP){const cur=Q.length?OPS[opK-1]:opK<OPS.length?OPS[opK]:OPS[OPS.length-1],num=Q.length?opK:opK+1;
   $("#pback").disabled=opK===0&&!Q.length;$("#pfwd").disabled=opK>=OPS.length&&!Q.length;
-  const play=busy&&!paused;$("#pplay").innerHTML=play?'<span class="pi" aria-hidden="true">⏸</span>Pause':'<span class="pi" aria-hidden="true">▶</span>Play';$("#pplay").setAttribute("aria-label",play?"Pause":"Play");
-  $("#pstep").textContent=`${play?"":Q.length?"Paused at ":"Next: "}step ${num} of ${OPS.length}. ${cur.lab}.`;}
+  const play=busy&&!paused,label=play?"Pause":"Play";$("#pplay").innerHTML=play?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l13 8-13 8z"/></svg>';$("#pplay").setAttribute("aria-label",label);$("#pplay").title=label;
+  const stages=["","Making the dilution series","Cutting and weighing cylinders","Leaving cylinders in the solutions","Blotting and reweighing"];
+  $("#pstep").textContent=`${play?"":"Paused · "}Stage ${cur.st} of 4: ${stages[cur.st]}.`;}
  $("#cstate").textContent=paused&&st!=="done"&&cr.started?"Paused":{ready:"Ready",filling:"Diluting",filled:"Solutions made",cutting:"Cutting and weighing",cut:"Ready to wait",waiting:"Waiting",waited:"Time up",weighing:"Reweighing",done:"Finished"}[st];
  $$("#cctrls input, #cadv input").forEach(i=>i.disabled=!(st==="ready"&&!cr.started||st==="done")&&i.name!=="speed");$("#clock").hidden=st==="ready"&&!cr.started||st==="done";coreView();
  cText();cDraw();gDraw();rDraw();renderNav();renderTasks();}
@@ -697,7 +713,7 @@ function zPot(k){if(k===zPotK)return;zPotK=k;if(zEq)zc=zCell();zSync();zReset();
 /* ================= Panel switching ================= */
 let panel="lab",curTaskPanel=null,taskShown=null;
 function setPanel(p){panel=p;["lab","cell","task"].forEach(k=>$("#p-"+k).hidden=p!==k);if(p==="cell"&&!ZP.length)zReset();renderTabs();}
-function renderTabs(){const tabs=[["lab","Practical"],["cell","Mechanism"]];if(curTaskPanel)tabs.push(["task","Task data"]);
+function renderTabs(){const tabs=[["lab","Practical"],["cell","Osmosis cell"]];if(curTaskPanel)tabs.push(["task","Task data"]);
  $("#ptabs").innerHTML=tabs.map(([k,l])=>`<button type="button" role="tab" class="chip${panel===k?" sel":""}" aria-selected="${panel===k}" data-p="${k}">${l}</button>`).join("");}
 $("#ptabs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)setPanel(b.dataset.p);});
 function showTaskPanel(tp){curTaskPanel=tp||null;if(tp)$("#p-task").innerHTML=diagHTML(tp.diag);}
@@ -731,18 +747,24 @@ function loseEvidence(t,id){ST.lost[t.id]=id;delete ST.bind[t.id];delete ST.res[
 function validateEvidence(){for(const t of ALL()){if(!t.m)continue;
   if(t.type==="num"&&ST.bind[t.id]!=null&&!cRuns.some(r=>r.id===ST.bind[t.id]))loseEvidence(t,ST.bind[t.id]);
   else if(t.type==="num"&&ST.res[t.id]&&ST.bind[t.id]==null)loseEvidence(t,"?");
-  if((t.type==="predict"||t.type==="run")&&(ST.res[t.id]||ST.adv[t.id])&&!(ST.seen[t.id]&&ST.seen[t.id].std))loseEvidence(t,"?");}}
+  if((t.type==="predict"||t.type==="run")&&(ST.res[t.id]||ST.adv[t.id])){const r=ST.seen[t.id];
+   if(!(r&&r.s&&Array.isArray(r.rows)&&r.rows.length&&r.rows.every(row=>Array.isArray(row.cyl)&&row.cyl.length&&row.cyl.every(c=>Number.isFinite(c.m0)&&Number.isFinite(c.m1)))))loseEvidence(t,"?");}}}
 const lostNote=t=>ST.lost[t.id]!=null?`<p class="note">The saved run${ST.lost[t.id]==="?"?"":" "+ST.lost[t.id]} for this task could not be found, so this task has been reset. Run the method again to complete it.</p>`:"";
 function newerRun(t){const b=ST.bind[t.id],r=latestRun(t.m,t.need,t.filt);return r&&b!=null&&r.id!==b?r:null;}
 
 function renderNav(){$("#nav").innerHTML=AREAS.map(([a,l])=>{const ix=inArea(a),done=ix.filter(secDone).length,sel=ST.area===a;
   const st=a==="explore"?(done===ix.length?' <span class="tick" aria-label="complete">✓</span>':` <span class="cnt">${done} of ${ix.length}</span>`):done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
-  return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
+  return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");
+ const t=activeTask(),id=t&&t.id;let current=4;
+ if(id==="c3")current=ST.seen.c3?2:("c3" in ST.lock)?1:0;
+ else if(["c4","c7","c8"].includes(id))current=2;else if(id==="c9")current=3;
+ $("#journey").hidden=ST.area!=="core";
+ $("#journey").innerHTML=["Predict","Run experiment","View results","Find water potential","Review"].map((label,i)=>`<li${i===current?' aria-current="step"':''}>${label}</li>`).join("");}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
 function goArea(a){ST.area=a;if(a==="core"&&cr&&(cr.status==="ready"||cr.status==="done")&&Object.keys(CSTD).some(k=>CS[k]!==CSTD[k]))cApply({});ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
 
 function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
- return`<p class="need">${help?`Set-up needed: ${esc(d)}. `:""}${ok?`<span class="ok">Your set-up matches. Run the method: step by step, or with Run all steps.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
+ return`<p class="need">${help?`Set-up needed: ${esc(d)}. `:""}${ok?`<span class="ok">Your set-up matches. Select Run experiment, or step through the method.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
 function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.length,hash(seed));
  return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
   return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
@@ -828,8 +850,10 @@ function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p cla
 let shownFor=null;
 function syncTaskView(at){// graph shows the run the task uses; construction lines count as help on reading tasks
  const tr=at&&at.m&&(at.type==="num"||at.type==="predict")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
- if(at&&at.id!==shownFor){if(at.line&&gLine!==at.line)gLine=at.line;if(at.eb&&gEB!==at.eb)gEB=at.eb;syncGraphCtrls();if(at.zc!=null&&!zIs(at.zc))zSet(at.zc);}
+ if(at&&at.id!==shownFor){if(at.line&&gLine!==at.line)gLine=at.line;if(at.eb&&gEB!==at.eb)gEB=at.eb;syncGraphCtrls();if(at.zc!=null&&!zIs(at.zc))zSet(at.zc);
+  if(at.id==="c7")$("#graph-options").open=true;if(at.id==="c9"||at.id==="p2")$("#rfig").open=true;}
  shownFor=at&&at.id;const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
+ $("#gfig").hidden=!curRun();
  if(at&&at.read&&tr&&guides&&!gl&&gLine!=="none"&&!ST.res[at.id])ST.peek[at.id]=1;
  gDraw();rDraw();renderResults();}
 function renderTasks(scroll){if(!cr)return;coreView();const hub=ST.area==="explore"&&ST.sec==null;document.body.classList.toggle("hubmode",hub);if(!hub&&ST.sec==null)ST.sec=inArea(ST.area)[0];
@@ -845,7 +869,7 @@ function renderTasks(scroll){if(!cr)return;coreView();const hub=ST.area==="explo
  $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
  const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"lab");
  const key=hub?"hub":at?at.id:"sum"+ST.sec;if(key!==taskShown){taskShown=key;showTaskPanel(tp);setPanel(want);}else renderTabs();
- renderNav();save();if(scroll)$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});}
+ renderNav();syncBench();save();if(scroll)$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});}
 
 function resolveCheck(t,usedSupport){delete ST.lost[t.id];ST.res[t.id]=usedSupport||ST.hint[t.id]||ST.peek[t.id]?"sup":"ind";}
 $("#tasks").addEventListener("change",e=>{const i=e.target;
@@ -937,9 +961,9 @@ const ICON={
 const STRIP=`<ol class="strip">${[["dil","Dilute 1.0 mol dm⁻³ sucrose: 0 to 1.0"],["cut","Cut equal cylinders, peel removed"],["bal","Blot and weigh each one"],["time","Leave in the solutions, 20 min"],["blot","Blot the same way, reweigh"],["graph","Plot % change; find where it crosses zero"]].map(([k,t],i)=>`<li><span class="sn">${i+1}</span>${ICON[k]}<span>${t}</span></li>`).join("")}</ol>`;
 const SECTIONS=[
 /* ---------------- Core investigation ---------------- */
-{id:"core",area:"core",name:"The AQA method, start to finish",model:"lab",help:true,intro:"Make the dilution series, find the change in mass of potato cylinders, plot a calibration curve and use it to find the water potential of the tissue.",
+{id:"core",area:"core",name:"Potato tissue and sucrose",model:"lab",help:true,intro:"Make a prediction, then investigate.",
  outro:'<p class="note">Next: Investigate further. See what time in solution, different potatoes, repeats and mistakes do to the results, and how to judge the spread: all of these come up in exam questions.</p>',tasks:[
- {id:"c1",type:"info",m:"lab",need:N({}),title:"The method at a glance",btn:"Use the AQA set-up",html:STRIP+'<p class="spec">Cut onto a tile, pressing the cork borer and scalpel away from your hand. Run the method in the Practical tab step by step, or with Run all steps.</p>'},
+ {id:"c1",type:"info",title:"The method at a glance",html:STRIP+'<p class="spec">Cut onto a tile, pressing the cork borer and scalpel away from your hand.</p>'},
  {id:"c2",type:"num",title:"Volumes for a dilution",skill:"Calculate the volumes needed to make a solution by dilution",unit:"cm³",tol:.051,
   worked:"<p>10 cm³ of 0.4 mol dm⁻³: sucrose = 0.4 ÷ 1.0 × 10 = 4.0 cm³, plus 6.0 cm³ of water.</p>",
   v:[{q:"Volume of 1.0 mol dm⁻³ sucrose needed to make 10 cm³ of 0.6 mol dm⁻³?",ans:()=>6,errs:()=>[[4,"That is the volume of water. The sucrose is 0.6 ÷ 1.0 of the total."],[1.67,"That is 1.0 ÷ 0.6. The fraction of sucrose needed is 0.6 ÷ 1.0."],[.6,"That would make only 1 cm³. Multiply 0.6 ÷ 1.0 by the total, 10 cm³."]],why:()=>"0.6 ÷ 1.0 × 10 = 6.0 cm³ of sucrose, plus 4.0 cm³ of distilled water."},
@@ -951,7 +975,7 @@ const SECTIONS=[
   why:[K("Water moves by osmosis from a higher to a lower water potential, across the cell membranes"),O("Sucrose moves into the cells in the strong solution, which adds mass","Sucrose can pass through the cell wall but not the cell surface membrane, and in strong solutions the cylinders get lighter."),O("Water moves from a lower to a higher water potential","It is the other way round: from the higher (less negative) to the lower (more negative) water potential.")],
   res:r=>`mean change ${sgn1(meanAt(r,0))}% in distilled water and ${sgn1(meanAt(r,topC(r)))}% in ${topC(r).toFixed(1)} mol dm⁻³.`,
   because:"Distilled water (0 kPa) has a higher water potential than the potato cells (about −600 kPa), so there is a net movement of water into the cells by osmosis. In 1.0 mol dm⁻³ sucrose (about −3500 kPa) the water potential outside is lower, so there is a net movement of water out of the cells.",
-  extra:'<p class="spec">Open Mechanism to see why: water molecules cross the membrane in both directions all the time.</p>'},
+  extra:'<p class="spec">Open Osmosis cell to see why: water molecules cross the membrane in both directions all the time.</p>'},
  {id:"c4",type:"num",m:"lab",need:N({}),filt:full,hidePct:true,title:"Percentage change in mass",skill:"Calculate a percentage change in mass",missing:"You need a finished run with the AQA set-up.",unit:"%",tol:.051,
   worked:"<p>A cylinder goes from 1.60 g to 1.52 g. Change = 1.52 − 1.60 = −0.08 g. Percentage change = −0.08 ÷ 1.60 × 100 = −5.0%.</p>",
   q:r=>{const c=cyl(r,.6,0);return`Cylinder 1 in 0.6 mol dm⁻³: initial mass ${c.m0.toFixed(2)} g, final mass ${c.m1.toFixed(2)} g. Calculate the percentage change in mass, to 1 decimal place. Use a minus sign for a loss.`;},
@@ -979,8 +1003,8 @@ const SECTIONS=[
   q:r=>`Use the reference curve or table to find the water potential of the potato tissue, from your crossing point (${f2(z2(r,"curve"))} mol dm⁻³). Give it to the nearest 10 kPa.`,
   ans:r=>psi10(z2(r,"curve")),errs:r=>[[-psi10(z2(r,"curve")),"Water potentials of solutions and cells are negative: pure water is 0 kPa, the highest possible."]],
   help:"Find the concentration on the reference curve's x-axis, go up to the curve, then across to the water potential.",why:r=>`About ${neg(String(psi10(z2(r,"curve"))))} kPa. The potato in this model was given about −620 kPa: your estimate is close.`},
- {id:"c10",type:"mcq",panel:"cell",zc:"eq",title:"No change in mass",skill:"Explain what zero change in mass shows",help:"Watch Mechanism at 0.23 mol dm⁻³.",
-  v:[{q:"At the crossing point the cylinders neither gain nor lose mass. What is happening to the water?",opts:[K("Water molecules move into and out of the cells at the same rate: no net movement"),O("No water molecules move between the cells and the solution","Water molecules cross the membranes in both directions all the time. Watch the tally in Mechanism."),O("The cells are fully plasmolysed, so no more water can leave","That happens in strong solutions, not at the crossing point."),O("The cells contain exactly the same sucrose concentration as the solution","The cells' water potential depends on all their solutes and on the wall's pressure, not just sucrose.")],
+ {id:"c10",type:"mcq",panel:"cell",zc:"eq",title:"No change in mass",skill:"Explain what zero change in mass shows",help:"Watch the osmosis cell at 0.23 mol dm⁻³.",
+  v:[{q:"At the crossing point the cylinders neither gain nor lose mass. What is happening to the water?",opts:[K("Water molecules move into and out of the cells at the same rate: no net movement"),O("No water molecules move between the cells and the solution","Water molecules cross the membranes in both directions all the time. Watch the tally in the osmosis cell."),O("The cells are fully plasmolysed, so no more water can leave","That happens in strong solutions, not at the crossing point."),O("The cells contain exactly the same sucrose concentration as the solution","The cells' water potential depends on all their solutes and on the wall's pressure, not just sucrose.")],
     why:"The solution and the cells have the same water potential, so water molecules move in and out at the same rate. That is why this concentration tells you the water potential of the tissue."}]}]},
 
 /* ---------------- Investigate further: independent cards (area id "explore") ---------------- */
@@ -997,22 +1021,22 @@ const SECTIONS=[
  {id:"t3",type:"mcq",title:"Why longer can be better",skill:"Evaluate the effect of time on the precision of the result",
   v:[{q:"Why can a longer time give a more precise crossing point?",opts:[K("The changes are larger compared with the errors in weighing and blotting"),O("The cells have time to make more solutes","The cells' solutes are not changing in this practical."),O("A longer time makes the line straighter","The curve still levels off at high concentrations."),O("Any surface liquid evaporates over the longer time","Surface liquid is left after blotting at the end, however long the cylinders were in solution.")],
     why:"Errors of about ±0.01 g from blotting and the balance matter less when the changes are 0.2 g than when they are 0.05 g."}]}]},
-{id:"epot",area:"explore",name:"Different potatoes",model:"lab",help:true,start:{pot:"new"},graph:{line:"curve"},card:"Potatoes differ. Compare a new potato with a stored one, and see why pooling cylinders adds spread.",exam:"predicting results for tissue with a different water potential, and explaining variation between samples.",intro:"Every potato has its own water potential: it depends on the variety, how long it has been stored and how much water it has lost.",tasks:[
+{id:"epot",area:"explore",name:"Different potatoes",model:"lab",help:true,start:{pot:"new"},graph:{line:"curve"},card:"Compare the model's new and stored potatoes, and see why pooling cylinders can add spread.",exam:"predicting results for tissue with a different water potential, and explaining variation between samples.",intro:"In this simulation, the fresh potato is assigned a water potential of −350 kPa and the stored potato −620 kPa. These are illustrative assumptions, not measured values or a rule for all potatoes.",tasks:[
  {id:"p1",type:"predict",m:"lab",need:N({pot:"new"}),title:"Predict: a new potato",skill:"Predict how tissue water potential affects the crossing point",
-  q:"A freshly harvested new potato has a higher (less negative) water potential than a stored one. Predict where its line crosses zero. Then run it.",
+  q:"The model assumes −350 kPa for the fresh potato and −620 kPa for the stored potato. Predict where the fresh potato's line crosses zero. Then run it.",
   out:[K("At a lower concentration than the stored potato's (about 0.23 mol dm⁻³)"),O("At a higher concentration than the stored potato's","A higher concentration has a lower water potential: it would match a more negative tissue."),O("At the same concentration as the stored potato's","Their water potentials differ, so the solution that matches each one differs.")],
   why:[K("A weaker solution has the same, higher water potential as its cells"),O("New potatoes contain more sucrose","Potatoes store mainly starch, which does not lower the water potential much; and the tissue's water potential is higher, not lower."),O("New potatoes have thinner cell walls, so water enters faster","That would change how fast water moves, not where the line crosses zero.")],
   res:r=>`the curve crosses zero at about ${f2(z2(r,"curve"))} mol dm⁻³.`,
   because:"The crossing point is the solution whose water potential equals the tissue's. A higher (less negative) water potential is matched by a weaker solution, so the crossing point is at a lower concentration."},
  {id:"p2",type:"num",m:"lab",need:N({pot:"new"}),filt:full,read:true,line:"curve",title:"The new potato's water potential",skill:"Find a water potential from a crossing point",missing:"You need a finished run with the new potato.",unit:"kPa",tol:25,
   q:r=>`The new potato's curve crosses zero at about ${f2(z2(r,"curve"))} mol dm⁻³. Use the reference curve or table to find its water potential, to the nearest 10 kPa.`,
-  ans:r=>psi10(z2(r,"curve")),errs:r=>[[-psi10(z2(r,"curve")),"Water potentials of cells are negative."]],why:r=>`About ${neg(String(psi10(z2(r,"curve"))))} kPa: higher than the stored potato's, about −620 kPa.`},
+  ans:r=>psi10(z2(r,"curve")),errs:r=>[[-psi10(z2(r,"curve")),"Water potentials of cells are negative."]],why:r=>`About ${neg(String(psi10(z2(r,"curve"))))} kPa: higher than the model's stored potato, assigned −620 kPa.`},
  {id:"p3",type:"mcq",title:"Pooling potatoes",skill:"Explain a source of variation between repeats",
   v:[{q:"A class shares out cylinders from several potatoes, so each tube gets cylinders from different potatoes. What is the main effect?",opts:[K("The repeats vary more, because the potatoes differ in water potential"),O("The mean is more accurate, because more potatoes are used","Mixing adds variation; it does not make one potato's water potential more accurate."),O("No effect, because all potatoes have the same water potential","Potatoes differ: compare the new and stored potatoes."),O("The cylinders change mass more quickly","Speed depends on size and time, not on mixing potatoes.")],
     why:"Cylinders from different potatoes start with different water potentials, so their changes differ. Use one potato for one experiment, or record which potato each cylinder came from."}]},
- {id:"p4",type:"mcq",title:"Why stored potatoes differ",skill:"Explain why water potential changes in storage",
-  v:[{q:"Stored potatoes usually have a lower (more negative) water potential than freshly harvested ones. Which explanation fits?",opts:[K("They lose water in storage, so their cells are less turgid and their solutes more concentrated"),O("They absorb sucrose from the air","Sucrose is not taken up from the air."),O("Storage makes their cell membranes fully permeable","Then osmosis would not happen at all."),O("They gain water in storage, which lowers the water potential","Gaining water would raise it.")],
-    why:"In this model, water loss during storage reduces turgor pressure and concentrates the cell sap, lowering water potential."}]}]},
+ {id:"p4",type:"mcq",title:"Water loss in storage",skill:"Explain a possible effect of water loss",
+  v:[{q:"If a potato loses water during storage, how could this affect its water potential?",opts:[K("It could become more negative as cells lose turgor and their solutes become more concentrated"),O("It must become more negative because the potato absorbs sucrose from the air","Sucrose is not taken up from the air."),O("It must stay the same because storage makes cell membranes fully permeable","That does not follow from storage; membranes remain selectively permeable."),O("It must become more negative because the potato gains water","Water loss, not gain, can reduce turgor and concentrate solutes.")],
+    why:"Water loss can reduce turgor pressure and concentrate cell sap, making water potential more negative. Storage conditions and other factors vary, so this is not a rule for every stored potato."}]}]},
 {id:"erep",area:"explore",name:"Repeats and spread",model:"lab",help:true,start:{rep:"5"},graph:{line:"curve",eb:"range"},card:"Use five cylinders per concentration. See the spread, and show it as a range or a standard deviation.",exam:"what repeats can and cannot do, error bars, and standard deviation.",intro:"Repeats show how much the results vary, help you spot anomalies, and give a mean that is less affected by random error.",tasks:[
  {id:"r1",type:"run",m:"lab",need:N({rep:"5"}),title:"Five cylinders per concentration",text:"Run the method with five cylinders per concentration. The small circles are the repeats; the larger dots are the means; the bars show the range.",
   res:r=>{const S=runStats(r),w=S.reduce((a,s)=>s.max-s.min>a.max-a.min?s:a,S[0]);return`run ${r.id}: the widest range is at ${w.c.toFixed(1)} mol dm⁻³, from ${sgn1(w.min)}% to ${sgn1(w.max)}%.`;}},
@@ -1074,6 +1098,9 @@ const SECTIONS=[
   crit:[{t:"The old potatoes cross zero at a higher concentration, so their water potential is lower (more negative)"},{t:"The difference in means is large compared with the standard deviations"},{t:"Only five potatoes of each kind, possibly of one variety: limits how far it generalises"},{t:"A statistical test, or more potatoes, would strengthen the conclusion"}],
   model:"The data support it: the old potatoes' mean crossing point (0.30 mol dm⁻³) is higher than the stored potatoes' (0.23), so their water potential is lower, about −860 rather than −630 kPa. The difference of 0.07 is more than four times either standard deviation, which supports a difference. But there were only five potatoes of each kind, perhaps of one variety, so the conclusion may not hold for all potatoes; more potatoes and a statistical test would make it more secure."}]}];
 
+// Keep task IDs and evidence intact while presenting the core journey in order.
+const coreOrder=["c3","c4","c7","c8","c9","c10","c1","c2","c5","c6"];
+SECTIONS.find(s=>s.id==="core").tasks.sort((a,b)=>coreOrder.indexOf(a.id)-coreOrder.indexOf(b.id));
 window.__rp3={z:()=>({ZP,zMx,zIn:zIn.length,zOut:zOut.length,zc,zEq,zPotK,zV,zCap,st:zState(),nIn:ZP.filter(p=>p.side==="in").length}),setCS,zSet,setPanel,at:()=>activeTask(),run:t=>taskRun(t),st:()=>ST,cr:()=>cr,simRun,psiOf,cOfPsi,zeroOf,lineFn,runStats,sdOf,REF,POT,CSTD,feq,kt,fracAt,SECTIONS,pctSVG,DIAG};
 /* ================= Animation loop and start-up ================= */
 let lastT=performance.now(),zTick=0;
