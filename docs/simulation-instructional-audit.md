@@ -44,7 +44,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 
 ## Individual process and comparison inventory
 
-These entries are separate models or interactive visual comparisons; shared source files do not imply a shared review. The standalone bioenergetics file predates #189, #190 and #193. Ordinary question reveals and separately hosted third-party models are outside the editable repository; recently integrated external links are listed as excluded.
+These entries are separate models or interactive visual comparisons; shared source files do not imply a shared review. The standalone bioenergetics file predates #189, #190 and #193. Ordinary question reveals and separately hosted third-party models are outside the editable repository; recently integrated external links are listed as excluded. Existing optional external PhET links in `ks3-catalogue.js` also point to third-party States of Matter, Forces and Motion, pH Scale and Circuit Construction Kit; their hosted code is not part of this checkout.
 
 | Activity | Location | Status |
 | --- | --- | --- |
@@ -66,7 +66,6 @@ These entries are separate models or interactive visual comparisons; shared sour
 | RP3 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP3 integration and open #195; conservatively excluded |
 | RP4 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP4 integration #184; conservatively excluded |
 | RP11 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP11 integration #186; conservatively excluded |
-| RP8 chloroplast extract comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
 | RP9 yeast comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
 | KS3 atoms and compounds comparison | `public/assets/ks3-explorations.js` | Reviewed — no change |
 | KS3 forces comparison | Same | Reviewed — no change |
@@ -414,4 +413,4 @@ Verification for each: the shared component was mounted in a local browser harne
 
 ## Resume instructions
 
-Complete the inventory, including embedded models and their learning objectives. Connected GitHub changed-file lists confirm #191 adds a separate RP12 species-distribution activity and #192 adds muscle contraction; #195 changes RP3. Inspect recent merged changes before assigning eligibility; the open PR search on 2026-12-02 returned #191, #192 and #195. Review each eligible activity against the requested criteria, update its row immediately, and record priorities, evidence, verification and any deferrals. Do not infer review completion from inventory entries; only entries explicitly marked reviewed or updated have been reviewed. The local `node_modules/` directory was already untracked and is not part of this audit.
+Recheck open pull requests and the four-day integration window before resuming excluded items. Connected GitHub changed-file lists on 2026-12-02 confirm #191 adds a separate RP12 species-distribution activity, #192 adds muscle contraction and #195 changes RP3. A Deferred status records a reviewed activity with an unresolved proposed improvement. The local `node_modules/` directory was already untracked and is not part of this audit.

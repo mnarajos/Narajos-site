@@ -1118,6 +1118,21 @@ try{
  assert((await inhibitionTable.boundingBox()).width<=390,"Enzyme Inhibition data table is wider than the phone");
  await navPage.setViewportSize({width:1280,height:900});
  await navPage.goto(base+"/teaching/simulations/bioenergetics/");
+ // Exercise the terminal reaction independently of random particle timing.
+ const nadpReduction=await navPage.evaluate(()=>{
+  S.playing=false;
+  const state=chemiOf();
+  state.sub={state:"bound",e:1,h:1,t:0,charge:0,x:590,y:300};
+  updateChemi(.01);
+  const oneElectron=state.sub?.state;
+  state.sub.e=2;
+  updateChemi(.01);
+  const twoElectrons=state.sub?.state;
+  updateChemi(.5);
+  return {oneElectron,twoElectrons,products:state.totals.term,oxygenThreshold:CH_CFG.oxphos.needE};
+ });
+ assert.deepEqual(nadpReduction,{oneElectron:"bound",twoElectrons:"charging",products:1,oxygenThreshold:4});
+ await navPage.reload();
  const guide=navPage.getByRole("region",{name:"Guided observations"});
  const guidePlay=guide.locator("#btn-guide-play");
  const guideNext=guide.getByRole("button",{name:"Next observation"});
