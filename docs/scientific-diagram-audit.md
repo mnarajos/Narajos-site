@@ -208,7 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level ADH review: inspected the key-ideas figure at 320, 768 and 1280 px. Its labels distinguish duct fluid, cell and blood, and the caption qualifies the schematic signalling and feedback. No source changes. Contrast, colour-vision, zoom, screen-reader and other potential uses remain to check. See Git history for this review.
 
 ABO review: opened Review key knowledge and inspected the rendered figure at 320, 768 and 1280 px. The schematic correctly maps the four displayed genotypes and uses triangle/square shapes as well as colour for the antigens. The sticky page header covered the figure heading in the scrolled tablet and desktop screenshots; the figure contents were visible. No source changes. Contrast, colour-vision, zoom, screen-reader and other potential uses remain to check. See Git history for this review.
 
@@ -789,7 +792,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/404.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/about/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-adh-receptor.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-antagonistic-muscles.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-antibiotic-targets.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-antibody-drug.js` — Not reviewed; identify relevant diagrams and contexts.
