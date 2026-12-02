@@ -1312,6 +1312,9 @@ function calibTask(id,obj){const ans=obj===40?{n:100,d:26,e:2.6}:{n:50,d:52,e:10
   return h+numIn(t,"d",`How many stage micrometer divisions line up with ${ans.n} eyepiece units?`,"divisions")+numIn(t,"e","So one eyepiece unit at this magnification is","µm")+badFb(t)+`<div class="row">${btn(t,"check","Check",1)}</div>`;},
  act(a){const t=this;if(a==="mic"){if(Object.keys(MS.marks).length){MS.note="Record or clear your marks first.";return mUI();}MS.rid="mic";MS.obj=obj;MS.grat=true;setPanel("micro");mSize();mUI();renderTasks();return;}
   if(a==="line"){if(MS.rid!=="mic"){MS.rid="mic";}MS.obj=obj;MS.grat=true;setPanel("micro");moveTo(50*EPU[obj],-3,.6);setTimeout(()=>renderTasks(),900);return;}
+  const p=P0();if(MS.rid!=="mic"||MS.obj!==obj||!MS.grat)return finish(t,false,`Put the stage micrometer on the stage at ×${obj*10}, with the graticule on.`);
+  if(!inFocus())return finish(t,false,"Bring the micrometer into focus before reading the scales.");
+  if(Math.abs(p.x-50*EPU[obj])>=1||Math.abs(p.y+3)>=1)return finish(t,false,"Line up the zero marks before reading the scales.");
   const d=parseNum(ST.txt[t.id+"-d"]),e=parseNum(ST.txt[t.id+"-e"]);
   if(isNaN(d)||isNaN(e))return finish(t,false,"Type both numbers.");
   if(Math.abs(d-ans.d)>.5)return finish(t,false,Math.abs(d-ans.n*EPU[obj]/10)<.5?"Check the zero marks are lined up first.":`Look closer at where the scales line up again: compare the ${ans.n} mark on the graticule with the divisions below it.`);

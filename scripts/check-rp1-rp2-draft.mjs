@@ -122,18 +122,40 @@ try {
  const total=Object.values(counts).reduce((a,b)=>a+b,0), mit=counts.P+counts.M+counts.A+counts.T;
  await page.locator('#tasks input').first().fill((mit/total).toFixed(2));await page.locator('#tasks button[data-act="num"]').click();
  assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great/);
-
-
-
-
-
-
+ await page.locator('#task-c10 [data-act="adv"]').click();
+ await page.locator('#task-c11 input[value="0"]').check();await page.locator('#task-c11 [data-act="check"]').click();await page.locator('#task-c11 [data-act="adv"]').click();
+ const indexStage=Object.entries(counts).filter(([k])=>k!=='I').sort((a,b)=>b[1]-a[1])[0][1];
+ await page.locator('#in-c12').fill(String(Math.round(indexStage/total*12.8*60)));await page.locator('#task-c12 [data-act="num"]').click();assert.match(await page.locator('#task-c12').innerText(),/Correct/);await page.locator('#task-c12 [data-act="adv"]').click();
+ await page.locator('#task-c13 input[value="0"]').check();await page.locator('#task-c13 [data-act="check"]').click();await page.locator('#task-c13 [data-act="adv"]').click();
+ await page.getByRole('button',{name:'Put the stage micrometer on the stage'}).click();
+ await page.getByRole('button',{name:'Line up the zero marks'}).click();await page.waitForTimeout(1200);
+ for(let i=0;i<100&&!(await page.locator('#mstat').innerText()).includes('In focus');i++)await page.getByRole('button',{name:i<50?'Fine focus up':'Fine focus down'}).click();
+ assert.match(await page.locator('#mstat').innerText(),/In focus/);
+ await page.locator('#in-c14-d').fill('26');await page.locator('#in-c14-e').fill('2.6');await page.locator('#task-c14 [data-a="check"]').click();assert.match(await page.locator('#task-c14').innerText(),/Done/);await page.locator('#task-c14 [data-act="adv"]').click();
+ await page.getByRole('button',{name:'Show the outlined cell under the scale'}).click();await page.waitForTimeout(800);
+ const length=await page.evaluate(()=>{const z=window.__rp2,st=z.ST,run=z.runs.find(r=>r.id===st.mt.rid);return z.slideOf(run).cells[st.mt.id].h;});
+ await page.locator('#in-c15-e').fill(String(length/2.6));await page.locator('#in-c15-u').fill(String(length));await page.locator('#task-c15 [data-a="check"]').click();assert.match(await page.locator('#task-c15').innerText(),/Done/);await page.locator('#task-c15 [data-act="adv"]').click();
+ for(const i of [0,1,2,3])await page.locator(`#task-c16 input[value="${i}"]`).check();await page.locator('#task-c16 [data-act="multi"]').click();assert.match(await page.locator('#task-c16').innerText(),/Correct/);await page.locator('#task-c16 [data-act="adv"]').click();
+ await page.getByRole('button',{name:'Open the snapshot'}).click();await page.locator('#snap-cell').selectOption(String(dividing.id));await page.locator('[data-pick="snap-cell"]').click();await page.getByRole('button',{name:'Use these cells'}).click();
+ const drawing=await page.evaluate(()=>{const z=window.__rp2,s=z.ST.snaps.at(-1),c=z.slideOf(z.runs.find(r=>r.id===s.rid)).cells[z.ST.dr.ids[0]];return {ratio:2*c.r/c.w,real:Math.round(Math.max(c.w,c.h)),stage:c.ob,labels:z.drTargets(c).map(x=>x.n)};});
+ await page.locator('#in-c17-ra').fill(String(drawing.ratio));await page.locator('#task-c17 [data-a="s2"]').click();
+ for(let i=0;i<drawing.labels.length;i++)await page.locator(`#dl-${i}`).selectOption({label:drawing.labels[i]});
+ await page.locator(`input[name="ann"][value="${['I','P','M','A','T'].indexOf(drawing.stage)}"]`).check();await page.locator('#task-c17 [data-a="s3"]').click();
+ await page.locator('#in-c17-mm').fill('70');await page.locator('#in-c17-mg').fill(String(70000/drawing.real));await page.locator('#in-c17-bar').fill(String(700/drawing.real));await page.locator('#task-c17 [data-a="s4"]').click();
+ assert.match(await page.locator('#task-c17').innerText(),/Check your paper drawing/);await page.locator('#task-c17 [data-a="save"]').click();await page.locator('#task-c17 [data-act="adv"]').click();assert.match(await page.locator('#tasks').innerText(),/complete/);
+ await page.reload();assert.match(await page.locator('#tasks').innerText(),/complete/);
  await page.getByRole('button',{name:'Apply',exact:true}).click();
  assert.match(await page.locator('#tasks').innerText(),/Unfamiliar cells/);
  await page.locator('#tasks label').filter({hasText:'Cell C'}).locator('input').check();
  await page.locator('#tasks button[data-act="check"]').click();
  assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great/);
  await page.reload();assert.match(await page.locator('#tasks').innerText(),/Unfamiliar cells/);
+ await page.locator('#task-a1 [data-act="adv"]').click();
+ for(const id of ['a2','a3']){const answer=await page.evaluate(id=>window.__rp2.SECTIONS.flatMap(s=>s.tasks).find(t=>t.id===id).v[0].ans(),id);await page.locator(`#in-${id}`).fill(String(answer));await page.locator(`#task-${id} [data-act="num"]`).click();assert.match(await page.locator(`#task-${id}`).innerText(),/Correct/);await page.locator(`#task-${id} [data-act="adv"]`).click();}
+ for(const id of ['a4','a5']){await page.locator(`#task-${id} input[value="0"]`).check();await page.locator(`#task-${id} [data-act="check"]`).click();assert.match(await page.locator(`#task-${id}`).innerText(),/Correct/);await page.locator(`#task-${id} [data-act="adv"]`).click();}
+ await page.locator('#in-a6').fill('12.5');await page.locator('#task-a6 [data-act="num"]').click();await page.locator('#task-a6 [data-act="adv"]').click();
+ for(const i of [0,1,2,3])await page.locator(`#task-a7 input[value="${i}"]`).check();await page.locator('#task-a7 [data-act="multi"]').click();await page.locator('#task-a7 [data-act="adv"]').click();
+ await page.locator('#wr-a8').fill('A mitotic index is a proportion, not a rate. One field per root is not sufficient evidence to compare roots.');await page.locator('#task-a8 [data-act="write"]').click();assert.match(await page.locator('#task-a8').innerText(),/not marked automatically/);await page.locator('#task-a8 [data-act="selfdone"]').click();await page.locator('#task-a8 [data-act="adv"]').click();assert.match(await page.locator('#tasks').innerText(),/complete/);
  await page.close();
- console.log('RP1/RP2 focused checks passed: direct entry, feedback, layout, progress, RP1 synthetic data, RP2 slide, microscopy, three fields, snapshot and index.');
+ console.log('RP1/RP2 focused checks passed: layouts, progress, RP1 data, RP2 complete core and Apply journeys (using model hooks).');
 } finally {await browser.close();await new Promise(r=>server.close(r));}

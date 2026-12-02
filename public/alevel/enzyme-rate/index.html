@@ -666,7 +666,7 @@ let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},t
 const SKEY="nj-rp1-v1";
 try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);}}catch(e){}
 function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns.slice(-30),cid:cId}));}catch(e){document.querySelector("#storage-warning").hidden=false;}}
-function setOK(m,n){return cmatch(cr.s,n);}
+function setOK(m,n){return !!cr&&(!n||!n.scen||cr.scen===n.scen);}
 function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
 const ALL=()=>SECTIONS.flatMap(s=>s.tasks);
 const find=id=>ALL().find(t=>t.id===id);
