@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/reflex-pathway.svg` | F170 nervous-system teaching and worked model `/human-biology/#catchup/f170/3.2.1`; trace a withdrawal pathway. | Updated and verified — P1: moved Synapses clear of the relay symbol. |
+| `public/human-biology/sensory-motor-route.svg` | F176 nervous-system teaching/model `/human-biology/#catchup/f176/a1` and injury teaching `/human-biology/#catchup/f176/a4`; compare sensory and motor directions. | Reviewed — no change in F176 a1 teaching use; other states remain to inspect. |
+| `public/human-biology/threshold-comparison.svg` | F176 synapse worked model `/human-biology/#catchup/f176/a2`, later step; compare potentials with threshold. | Deferred — P2: narrow worked-model rendering reduces graph label size. |
+| `public/human-biology/trial-comparison.svg` | F177 trial teaching/model `/human-biology/#catchup/f177/a2`; compare fictional group outcomes. | Reviewed — no change in teaching use; model states remain to inspect. |
 | `public/human-biology/pulse-measurement-context.svg` | F170 circulation recaps `/human-biology/#catchup/f170/2.1.1/1`, `/human-biology/#catchup/f170/2.1.1/2`; compare measurement conditions. | Reviewed — no change in first recap; second remains to inspect. |
 | `public/human-biology/punnett-cross.svg` | F172 inheritance teaching/model `/human-biology/#catchup/f172/a2`; combine equally likely gametes. Assessment-sensitive in worked model. | Reviewed — no change in teaching use; model states remain to inspect. |
 | `public/human-biology/receptor.svg` | F177 medicines teaching/model `/human-biology/#catchup/f177/a1`; compare agonist and antagonist binding. | Updated and verified — P1: restored the agonist binding arrowhead. |
@@ -500,6 +504,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+Shared reflex, sensory route, threshold and trial figures: inspected teaching or later worked-model states at 320 and 1280 px. Threshold points and trial pictogram counts match the stated values. Moved Synapses clear of the relay symbol; compared before/after at mobile and desktop, inspected corrected 768 px and the initial model at 320 px. The threshold model shrinks labels on mobile. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other reused/model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 Shared pulse, inheritance, receptor and red-cell figures: inspected teaching, recap, comparison or later model states at 320 and 1280 px. The Punnett combinations and schematic red-cell comparisons agree with captions. Split the two receptor-binding paths to restore the agonist arrowhead; compared before/after at mobile and desktop and inspected the corrected 768 px view. Red-cell capacity model text shrinks on mobile. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other reused/model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 Shared organoid, fertility, peak-flow and protozoan figures: inspected teaching, recap or independent-practice uses at 320 and 1280 px. Captions qualify the organoid section and fictional obstruction, and the peak-flow figure describes repeated acceptable blows. The protozoan question retains its supplied evidence but shrinks text on mobile, deferred for responsive review. No source changes or assessment cues added. Other reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -756,10 +762,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/placental-exchange.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/reflex-pathway.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/sensory-motor-route.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/threshold-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/trial-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/valve-repair.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/ventricular-assist.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/virus-host.svg` — Not reviewed; purpose, contexts and provenance to establish.
