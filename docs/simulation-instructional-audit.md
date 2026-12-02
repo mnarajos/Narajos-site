@@ -1,10 +1,10 @@
 # Simulation instructional audit
 
-Started 2026-12-02 at checkout e8ad2cb. **Inventory incomplete.** Continue discovery across course-embedded interactive visual activities before treating this list as complete. Statuses below describe audit progress, not scientific approval. Recheck open PRs and recent integration dates before reviewing or changing an item.
+Started 2026-12-02 at checkout e8ad2cb. Inventory covers the checkout and known open-PR activities, including embedded selectable diagrams and diagram-practice activities. Statuses below describe audit progress, not scientific approval. Recheck open PRs and recent integration dates before reviewing or changing an item.
 
 The requested exclusion covers integrations during the four days preceding 2026-12-02 and pending PRs. Open PRs found: #195 (RP3), #192 (muscle contraction, not yet in this checkout), #191 (RP12 species distribution, not yet in this checkout and dependent on #192). Recent first-parent merges include #194 RP3, #188 RP7, #184 RP4, #186 RP11, #187 PhET neuron and #181 PhET isotope exploration. #189/#190/#193 affect embedded A-level topic 5 activities in `public/alevel/index.html`, not the standalone bioenergetics simulation file. Exclude the affected activities for now; verify scope at activity level rather than assuming all content in shared files is excluded.
 
-## Preliminary inventory
+## Inventory
 
 | Activity | Location | Status | Note |
 | --- | --- | --- | --- |
@@ -20,8 +20,6 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Animal responses (RP10) | `public/alevel/#practical-10-simulation` | Reviewed — no change | See review below |
 | Glucose calibration (RP11) | `public/alevel/glucose-calibration/` | Not reviewed | Recent #186; excluded |
 | Quadrat fieldwork (RP12) | `public/alevel/#practical-12-simulation` | Reviewed — no change | #191 adds a separate activity; see review below |
-| Molecular biology | `public/teaching/simulations/molecular-biology/` | Not reviewed | Identify constituent models individually |
-| Bioenergetics | `public/teaching/simulations/bioenergetics/` | Not reviewed | Standalone file predates #189, #190 and #193; constituent models listed below |
 | Ovulation and fertilisation | `public/human-biology/reproduction-simulation.js` | Reviewed — no change | See review below |
 | Gas pressure | `public/ks3/particles/`, `public/assets/ks3-gas-pressure.js` | Reviewed — no change | See review below |
 | Changes of state | `public/assets/ks3-states.js` | Updated and verified | See review below |
@@ -33,6 +31,8 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Pollen tube stages | `public/assets/ks3-catchup-models.js` (`reproduction`) | Reviewed — no change | |
 | Cell division stages | `public/assets/school-catchup-visuals.js` | Reviewed — no change | |
 | Isotope and ion comparisons | `public/assets/school-catchup-visuals.js` | Reviewed — no change | Existing staged diagram; #181 added a separate external exploration |
+| Muscle contraction | PR #192, `public/alevel/muscle-contraction/` | Not reviewed | Pending PR; not in checkout; excluded |
+| Species distribution (RP12) | PR #191, `public/alevel/species-distribution/` | Not reviewed | Pending PR; not in checkout; excluded |
 | PhET isotope exploration | `public/assets/lesson-media.js` (`atom-symbol`) | Not reviewed | Recent #181; excluded |
 | Power timeline | `public/assets/school-catchup-visuals.js` | Reviewed — no change | |
 | Lung gas exchange stages | `public/assets/school-catchup-visuals.js` | Reviewed — no change | |
@@ -40,12 +40,11 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Parallel circuit branch | `public/assets/gcse-catchup-visuals.js` | Reviewed — no change | |
 | Transverse wave point | `public/assets/gcse-catchup-visuals.js` | Reviewed — no change | |
 | Electromagnet switch | `public/assets/gcse-catchup-visuals.js` | Reviewed — no change | |
-| KS3 catch-up models | `public/assets/ks3-catchup-models.js` | Not reviewed | Expand into individual interactive activities; recent KS3 changes require exclusion checks |
 | KS3 enzyme specificity investigation | `public/teaching/enzyme-investigations/ks3/`, `public/assets/enzyme-investigation.js` | Reviewed — no change | GCSE/A-level investigations link to the already inventoried full model |
 
-## Additional inventory discovered (eligibility checks pending)
+## Individual process and comparison inventory
 
-These entries are separate models or interactive visual comparisons; shared source files do not imply a shared review. Recent changes need checking at activity level. Static figures, ordinary question reveals and third-party activities are not treated as editable simulations.
+These entries are separate models or interactive visual comparisons; shared source files do not imply a shared review. The standalone bioenergetics file predates #189, #190 and #193. Ordinary question reveals and separately hosted third-party models are outside the editable repository; recently integrated external links are listed as excluded.
 
 | Activity | Location | Status |
 | --- | --- | --- |
