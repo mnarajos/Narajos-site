@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-medulla-control.svg` | F170 brain recap `/human-biology/#catchup/f170/3.2.2/1`; locate the medulla and illustrate selected functions. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-menopause-change.svg` | F170 ageing recap `/human-biology/#catchup/f170/3.3.3/0`; summarise variable menopause-related changes. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-menopause-therapy.svg` | Same recap, step 2; compare example systemic and local therapies. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-mesosome-artefact.svg` | F170 bacterial classification recap `/human-biology/#catchup/f170/4.1.1/2`; illustrate a possible preparation artefact. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-meiosis-copying.svg` | F170 meiosis worked model `/human-biology/#catchup/f170/1.1.5.meiosis`; compare chromosome and DNA counts across S phase. | Deferred — P2: narrow worked-model layout reduces label size. |
 | `public/human-biology/f170-meiosis-first-division.svg` | Same lesson, teaching and worked model; follow homologues through meiosis I. | Reviewed — no change; no priority finding in teaching use. |
 | `public/human-biology/f170-meiosis-orientation.svg` | Same lesson, teaching and worked model; compare homologous-pair orientations. | Reviewed — no change; no priority finding in teaching use. |
@@ -287,6 +291,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 recap figures: inspected medulla, menopause change and therapy, and mesosome artefact at 320 and 1280 px. Accompanying text qualifies the medulla arrows as functional, notes variation and individual treatment suitability, and identifies the mesosome image as a conceptual possibility rather than an observation. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 meiosis sequence: inspected the initial copying worked-model state and the teaching figures for division I, orientation and division II at 320 and 1280 px; 768 px captures have not been visually assessed. The chromosome and DNA counts are consistent in this model, and maternal/paternal origins are lettered in the orientation comparison. Copying labels shrink on mobile; deferred for responsive layout review. Other worked-model states, contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source changes. See Git history for this review.
 
@@ -437,11 +443,7 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-magnification-resolution.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-medulla-control.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-membrane-labelled.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-menopause-change.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-menopause-therapy.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-mesosome-artefact.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-microbial-environments.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-microbial-metabolites.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-microbiota-benefits.svg` — Not reviewed; purpose, contexts and provenance to establish.
