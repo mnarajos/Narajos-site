@@ -194,6 +194,9 @@ function loadLesson() {
     const [caption, columns, rows] = lesson.visual;
     const box = document.createElement("div");
     box.className = "writing-data";
+    box.tabIndex = 0;
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", caption);
     const table = document.createElement("table");
     table.className = "school-lesson-table";
     table.createCaption().textContent = caption;

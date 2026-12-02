@@ -74,6 +74,38 @@ try {
       }
     }
   }
+  // Short headings should remain whole without forcing the page sideways.
+  for (const [topic, year, heading] of [
+    ['solution-concentration',10,'Sample'], ['ruler-drop',10,'Participant'],
+    ['trolley-evidence',11,'Acceleration'], ['plant-transport',10,'Destination']
+  ]) {
+    for (const width of [320,390,1280]) {
+      await lesson.setViewportSize({width,height:850});
+      await lesson.goto(base+`/science-catch-up/lesson/?topic=${topic}&year=${year}`);
+      const cell=lesson.locator('#catchup-evidence th').filter({hasText:heading}).first();
+      const split=await cell.evaluate((el,word)=>{
+        const node=el.firstChild, start=node.textContent.indexOf(word), range=document.createRange();
+        range.setStart(node,start); range.setEnd(node,start+word.length);
+        return range.getClientRects().length;
+      },heading);
+      assert.equal(split,1,`${topic}: ${heading} should not break within a word at ${width}px`);
+      assert(await lesson.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${topic}: page overflow at ${width}px`);
+      if(width===320) {
+        await lesson.evaluate(()=>document.body.style.zoom='2');
+        const region=lesson.locator('#catchup-evidence .writing-data').first();
+        assert(await region.evaluate(el=>el.scrollWidth>el.clientWidth),'Enlarged table should scroll locally');
+        await region.focus();
+        await lesson.keyboard.press('ArrowRight');
+        await lesson.waitForFunction(el=>el.scrollLeft>0,await region.elementHandle(),{timeout:2000});
+        assert(await lesson.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${topic}: page overflow at enlarged text`);
+      }
+    }
+  }
+  await lesson.goto(base+'/alevel/chromatography/');
+  await lesson.setViewportSize({width:320,height:850});
+  await lesson.evaluate(()=>document.querySelectorAll('details').forEach(el=>el.open=true));
+  const setup=lesson.getByRole('columnheader',{name:'Set-up'});
+  assert.equal(await setup.evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);return r.getClientRects().length}),1,'Keep Set-up on one line');
   await lesson.close();
   console.log('Instructional layout checks passed.');
 } finally {await browser.close();server.close();}
