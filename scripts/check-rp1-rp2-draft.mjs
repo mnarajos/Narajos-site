@@ -92,7 +92,7 @@ try {
  assert.match(await page.locator('#tasks').innerText(),/5 of 5 right first time/);
  await page.getByRole('button',{name:'Next',exact:true}).first().click();
  await page.locator('input[name="c7o"][value="0"]').check();await page.locator('input[name="c7r"][value="0"]').check();
- await page.getByRole('button',{name:'Lock in my prediction and reason'}).click();
+ await page.getByRole('button',{name:'Lock prediction and reason'}).click();
  const field2=await page.evaluate(()=>window.__rp2.findField(1));assert.ok(field2);await page.evaluate(({x,y})=>window.__rp2.moveTo(x,y),field2);await page.waitForTimeout(400);
  const cells=await page.evaluate(()=>{const z=window.__rp2,m=z.MS,run=z.runs.find(r=>r.id===m.rid),sl=z.slideOf(run),p=m.pos[m.rid];return z.countable(sl,p.x,p.y).map(c=>({id:c.id,stage:c.acc[0]}));});
  for(const c of cells){await page.locator("#mic-cell").selectOption(String(c.id));await page.locator('[data-pick="mic-cell"]').focus();await page.keyboard.press("Enter");await page.locator(`#mtools [data-cat="${c.stage}"]`).focus();await page.keyboard.press("Enter");}
