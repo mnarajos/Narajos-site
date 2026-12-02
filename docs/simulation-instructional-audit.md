@@ -61,8 +61,8 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Oxidative phosphorylation | Same (`oxphos`) | Updated and verified |
 | Light-dependent reaction | Same (`ldr`) | Deferred |
 | Calvin cycle | Same (`calvin`) | Reviewed — no change |
-| Anaerobic respiration in animals | Same (`animal`) | Not reviewed |
-| Anaerobic respiration in plants and fungi | Same (`plant`) | Not reviewed |
+| Anaerobic respiration in animals | Same (`anaer-animal`) | Updated and verified |
+| Anaerobic respiration in plants and fungi | Same (`anaer-plant`) | Updated and verified |
 | RP1 enzyme method | `public/alevel/practical-methods.js` | Not reviewed |
 | RP3 method | `public/alevel/practical-methods.js` | Not reviewed |
 | RP4 method | `public/alevel/practical-methods.js` | Not reviewed |
@@ -238,6 +238,18 @@ These entries are separate models or interactive visual comparisons; shared sour
 - Objective: relate carbon fixation, reduction and RuBP regeneration to ATP and reduced NADP use.
 - Findings: stated per-turn and per-glucose totals align with the model's documented carbon balance. No high-confidence P0–P2 change identified from the source review. Recent #190/#193 change separate embedded lesson questions, not this standalone model.
 - Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px selected the model, checked the summary, toggled CO₂ and light controls and checked horizontal overflow. Screenshots captured but not visually inspected; the complete animated transition was not verified. No implementation change; no deferral identified.
+
+### Anaerobic respiration in animals — Updated and verified
+
+- Objective: connect lactate formation to NAD regeneration and continued glycolysis.
+- P1: a shared stage said pyruvate moves *into* the cytosol, although glycolysis already takes place there. Changed it to “through the cytosol” in the shared anaerobic explanation.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the animal model, sought the affected stage and checked the displayed text and horizontal overflow. No visual inspection. No deferral identified.
+
+### Anaerobic respiration in plants and fungi — Updated and verified
+
+- Objective: connect pyruvate decarboxylation and ethanol formation to NAD regeneration.
+- P1: applied the same shared pyruvate-location correction described above. The text and visual model otherwise retain the existing curriculum simplifications.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the plant/fungal model, sought the affected stage and checked the displayed text and horizontal overflow. No visual inspection. No deferral identified.
 
 ## Resume instructions
 
