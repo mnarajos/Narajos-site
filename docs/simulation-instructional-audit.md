@@ -52,7 +52,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Meselson–Stahl | Same (`meselson`) | Not reviewed |
 | Transcription | Same (`transcription`) | Deferred |
 | Splicing | Same (`splicing`) | Updated and verified |
-| Translation | Same (`translation`) | Not reviewed |
+| Translation | Same (`translation`) | Updated and verified |
 | Gene expression | Same (`genex`) | Not reviewed |
 | Glycolysis | `public/teaching/simulations/bioenergetics/` (`glycolysis`) | Not reviewed |
 | Link reaction | Same (`link`) | Not reviewed |
@@ -150,6 +150,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - P0: the optional explanation implied every alternative transcript necessarily produces a different polypeptide. Qualified it to say different versions can produce different mRNAs and polypeptides in `public/teaching/simulations/molecular-biology/index.html`; this avoids a universal claim while retaining the teaching point.
 - P1 deferred: detailed diagram labels become very small at 320 px, as in transcription. A responsive treatment requires coordinated design and verification across molecular stages.
 - Verification: diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the alternative-splicing view, sought its final stage, confirmed the changed explanation and checked horizontal overflow. The 320 px screenshot was visually inspected; desktop screenshot captured only.
+
+### Translation — Updated and verified
+
+- Objective: follow codon recognition, peptide-bond formation and termination.
+- P0: the stop-codon explanation said nothing binds, which excludes the release factor. Changed the wording to state that no tRNA binds and the stop codon signals polypeptide release, without adding assessed content.
+- P1 deferred: detailed canvas labels are very small on a 320 px screen; see the shared molecular-diagram finding under transcription.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px selected translation, sought termination, checked the revised explanation and horizontal overflow. The 320 px screenshot was visually inspected; desktop screenshot captured only.
 
 ## Resume instructions
 

@@ -898,7 +898,7 @@ const LSTEPS=[
   {d:2.75,cue:"Look for the new peptide bond.",t:"A peptide bond forms inside the large subunit. The energy stored in the bond between an amino acid and its tRNA helps drive this reaction."},
   {d:2.75,cue:"Watch the first tRNA leave as the ribosome moves.",t:"The ribosome moves one codon along the mRNA. The first tRNA leaves and can collect another amino acid."},
   {d:5.4,cue:"Follow the growing polypeptide chain.",t:"The process repeats. The polypeptide grows one amino acid at a time and threads out of the large subunit."},
-  {d:3.05,cue:"Watch the polypeptide leave at the stop codon.",t:"A stop codon is reached. No tRNA has a complementary anticodon, so nothing binds and the finished polypeptide is released."}
+  {d:3.05,cue:"Watch the polypeptide leave at the stop codon.",t:"A stop codon is reached. No tRNA binds to it; the stop codon signals release of the finished polypeptide."}
 ];
 let TLS=null;
 function tl(){ if(!TLS) TLS={step:0,t:0,cum:{poly:0}}; return TLS; }
