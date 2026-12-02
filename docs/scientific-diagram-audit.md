@@ -209,6 +209,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-magnification-resolution.svg` | F170 microscopy teaching `/human-biology/#catchup/f170/1.1.2` and F173 worked example `/human-biology/#catchup/f173/a2`; distinguish enlargement from resolution. | Deferred — P2: labels shrink in the narrow F173 worked-model container. |
+| `public/human-biology/f170-membrane-labelled.svg` | F170 membrane teaching and worked model `/human-biology/#catchup/f170/1.1.4.surface`; optional reteach `/human-biology/membrane-components-revise.html#q3`. | Updated and verified — P1: moved the oxygen arrow between lipid heads and its arrowhead below the bilayer. |
 | `public/human-biology/f170-medulla-control.svg` | F170 brain recap `/human-biology/#catchup/f170/3.2.2/1`; locate the medulla and illustrate selected functions. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-menopause-change.svg` | F170 ageing recap `/human-biology/#catchup/f170/3.3.3/0`; summarise variable menopause-related changes. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-menopause-therapy.svg` | Same recap, step 2; compare example systemic and local therapies. | Reviewed — no change; no priority finding. |
@@ -291,6 +293,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 membrane and magnification: compared membrane teaching renders before and after at 320, 768 and 1280 px and inspected its optional revision explanation at 320 px. The oxygen path now crosses the lipid region without obscuring head outlines; the revision image remains inside its optional explanation. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Inspected the magnification teaching figure at 320 and 1280 px and stepped to its F173 worked example at 320 px; the latter shrinks text, deferred for responsive layout review. The F173 figure is assessment-sensitive and no content was added. Other model states, complete contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for these reviews.
 
 F170 recap figures: inspected medulla, menopause change and therapy, and mesosome artefact at 320 and 1280 px. Accompanying text qualifies the medulla arrows as functional, notes variation and individual treatment suitability, and identifies the mesosome image as a conceptual possibility rather than an observation. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -442,8 +446,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-magnification-resolution.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-membrane-labelled.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-microbial-environments.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-microbial-metabolites.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-microbiota-benefits.svg` — Not reviewed; purpose, contexts and provenance to establish.
