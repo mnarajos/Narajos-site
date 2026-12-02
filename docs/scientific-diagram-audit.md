@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source | Context and purpose | Status |
 | --- | --- | --- |
+| `public/human-biology/chromatography.svg` | F173 teaching, recap and worked stages `/human-biology/#catchup/f173/a3`; compare migration and interpret Rf. | Reviewed — no change; no priority finding. |
 | `public/human-biology/cell-nucleus-traffic.svg` | F170 organelles `/human-biology/#catchup/f170/1.1.3`; nuclear contents and export. | Reviewed — no change; no priority finding. |
 | `public/human-biology/cell-mito-protein-import.svg` | Same lesson; nuclear instructions and mitochondrial protein import. | Updated and verified — P1: cleared the ribosome label and arrowhead. |
 | `public/human-biology/cell-er-comparison.svg` | Same lesson; compare rough and smooth ER. | Reviewed — no change; no priority finding. |
@@ -230,6 +231,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F173 chromatography teaching review: inspected the source in the lesson and three revealed worked stages at 320, 768 and 1280 px. The baseline-to-front distance is 149 viewBox units; X and the lower unknown travel 30, Y 60 and the upper unknown 75, consistent with the worked example’s relative distances and Rf values. Same-height spots remain identifiable by position, and captions state that a match is consistent with identity rather than proof. The descriptions are restricted to teaching/revealed states. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 organelle and protein-routing review: inspected the four teaching figures and three worked-model figures at 320, 768 and 1280 px, including both contexts for the shared routing image. Captions and alternatives qualify the simplified models and describe the intended routes. In the mitochondrial import figure the protein arrow crossed the cytoplasmic-ribosome label and its tip met the mitochondrial outline; moved the label beside it and stopped the arrow just before the organelle. Compared before/after at all three widths; direction and scientific content are unchanged. No page overflow observed in the checked contexts. `node scripts/check-human-f170-tissue-links.mjs`, `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
@@ -297,7 +300,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/chromatography.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/connective-tissue-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/dexa-scan.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/digestion.svg` — Not reviewed; purpose, contexts and provenance to establish.
