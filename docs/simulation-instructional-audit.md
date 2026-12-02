@@ -50,7 +50,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | --- | --- | --- |
 | DNA replication | `public/teaching/simulations/molecular-biology/` (`replication`) | Not reviewed |
 | Meselson–Stahl | Same (`meselson`) | Not reviewed |
-| Transcription | Same (`transcription`) | Not reviewed |
+| Transcription | Same (`transcription`) | Deferred |
 | Splicing | Same (`splicing`) | Not reviewed |
 | Translation | Same (`translation`) | Not reviewed |
 | Gene expression | Same (`genex`) | Not reviewed |
@@ -136,6 +136,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - Findings: staged observations pair text and colour, retain the first endpoint, distinguish respiration evidence from direct gas measurement and explain measurement intervals. No high-confidence P0–P2 change identified.
 - Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px exercised the seven intervals, endpoint, reset and horizontal overflow. No visual inspection or implementation change. This is separate from the full respiration simulation, which remains unreviewed.
 - Deferred: none identified.
+
+### Transcription — Deferred
+
+- Objective: follow template exposure, complementary RNA assembly and transcript release.
+- P1: at 320 px the full-width canvas scales down strand labels and bases until they are difficult to read. A legible alternative requires a considered responsive treatment or equivalent detailed representation; changing the drawing speculatively could compromise its spatial relationships. No implementation change.
+- Verification: source and 320 px screenshot inspected; focused Playwright checks using system Chromium at 1280 px and 320 px exercised tab selection, step, timeline, explanation and horizontal overflow. An initial assertion expected Step to advance immediately; it failed because Step plays the current stage, and the corrected check waited for the next cue. Desktop screenshot captured but not visually inspected.
+- Deferred improvement: investigate responsive enlargement or an equivalent accessible representation, testing all molecular stages and the intended level of detail.
 
 ## Resume instructions
 
