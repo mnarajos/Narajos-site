@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-fracture-alignment.svg` | F171 fracture worked model `/human-biology/#catchup/f171/2.1`; compare fictional follow-up alignment. | Deferred — P2: narrow worked-model layout reduces label size. |
+| `public/human-biology/f171-fracture-treatment.svg` | Same lesson, teaching and worked model; compare external and internal support. | Reviewed — no change in teaching use; later worked-model state remains to inspect. |
+| `public/human-biology/f171-functional-outcome.svg` | F171 management teaching and worked model `/human-biology/#catchup/f171/2.2`; compare illustrative timed walking. | Reviewed — no change in teaching use; later worked-model state remains to inspect. |
+| `public/human-biology/f171-glomerular-barrier.svg` | F171 renal teaching and worked model `/human-biology/#catchup/f171/1.2.1.renal`; compare filtration barriers. Assessment-sensitive. | Updated and verified — P1: restored the missing blood-cell movement arrowhead; narrow model text needs responsive review. |
 | `public/human-biology/f171-ecg-electrical.svg` | F171 evidence recap `/human-biology/#catchup/f171/a4/1`; show what an ECG records. Assessment-sensitive. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f171-examination-methods.svg` | F171 assessment teaching `/human-biology/#catchup/f171/4.1`; distinguish four examination methods. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f171-expired-volume-time.svg` | Same lesson, worked model; compare fictional volume-time curves. | Deferred — P2: narrow worked-model layout reduces graph and label size. |
@@ -368,6 +372,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 fracture, management and renal figures: inspected teaching or initial worked-model figures at 320 and 1280 px. Alignment and functional outcomes are explicitly illustrative. Split the two glomerular movement paths so both receive arrowheads; compared before/after at 320 and 1280 px, inspected the corrected 768 px view and initial model at 320 px. Model text is small on mobile, deferred for responsive review. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other worked states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 examination, flow and parasite figures: inspected teaching, recap or initial worked-model views at 320 and 1280 px. The ECG and parasite examples are qualified, and the differentiated flow curves match the stated first-second values; the existing integrity check verifies their initial slopes. The model graph shrinks at 320 px, deferred for responsive review. No source changes. Other model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -560,10 +566,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-care-activity-timeline.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-fracture-alignment.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-fracture-treatment.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-functional-outcome.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-glomerular-barrier.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-graft-immune-tradeoff.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-grip-fasteners.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-helper-b-cells.svg` — Not reviewed; purpose, contexts and provenance to establish.
