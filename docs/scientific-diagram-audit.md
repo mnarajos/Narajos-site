@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-levels-organisation.svg` | F170 organisation teaching `/human-biology/#catchup/f170/1.2.1`; relate cell, tissue, organ and system. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-liver-bruising.svg` | F170 cirrhosis worked model `/human-biology/#catchup/f170/2.1.3.cirrhosis`; follow one possible cause of bruising. | Deferred — P2: small labels in the narrow worked-model layout. |
+| `public/human-biology/f170-liver-cirrhosis.svg` | Same lesson, teaching; compare illustrative liver outlines and scar tissue. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-lysosome-digestion.svg` | F170 organelle teaching `/human-biology/#catchup/f170/1.1.3` and `/human-biology/#catchup/f170/1.1.3.evidence`; follow simplified lysosomal digestion. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-gamete-patterns.svg` | F170 reproduction recap `/human-biology/#catchup/f170/3.3.2/2`; compare conceptual patterns of gamete production. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-gastric-mucus.svg` | F170 specialised surfaces comparison `/human-biology/#catchup/f170/1.1.1.surfaces`; show secretion and protective mucus. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-hepatocyte-features.svg` | Same specialised surfaces comparison; relate hepatocyte organelles to functions. | Reviewed — no change; no priority finding. |
@@ -278,6 +282,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 liver, organisation and lysosome figures: inspected the first teaching or worked-model state at 320 and 1280 px and the second lysosome context at 320 px; 768 px captures have not been visually assessed. The cirrhosis and bruising claims are qualified, the lysosome sequence indicates fusion and possible reuse, and the organisation example specifies that several tissues form an organ. Bruising text shrinks in the narrow worked-model container, deferred for responsive layout review. No source changes. Remaining worked-model states, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 gamete and cell figures: inspected the gamete recap and gastric and hepatocyte comparisons at 320 and 1280 px; 768 px captures have not been visually assessed. The gamete timeline is explicitly conceptual, the mucus figure identifies bicarbonate retention, and the hepatocyte caption qualifies the simplified secretion route. No source changes. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -422,10 +428,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-insulin-targets.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-levels-organisation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-liver-bruising.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-liver-cirrhosis.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-lysosome-digestion.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-magnification-resolution.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-medulla-control.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-meiosis-copying.svg` — Not reviewed; purpose, contexts and provenance to establish.
