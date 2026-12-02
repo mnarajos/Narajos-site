@@ -209,6 +209,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-beta-insulin.svg` | F170 homeostasis worked model `/human-biology/#catchup/f170/3.1.1`; rising glucose and insulin release. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-autonomic-cns-pns.svg` | F170 nervous-system recap `/human-biology/#catchup/f170/3.2.1/2`; trace a simplified autonomic pathway. | Updated and verified — P1: separated the peripheral-system boundary from the effector branch. |
 | `public/human-biology/f170-asepsis-limit.svg` | F170 asepsis recap `/human-biology/#catchup/f170/4.1.3/2`; distinguish reduced transfer from guaranteed safety. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-antigen-recognition.svg` | F170 membrane-surface teaching `/human-biology/#catchup/f170/1.1.4.surface`; relate donor antigens to immune recognition. | Deferred — P1: surface antigen and receptor are visibly detached from both cell outlines. |
@@ -244,6 +245,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 beta-cell review: inspected the revealed worked-model state at 320, 768 and 1280 px. The sequence distinguishes a rise in blood glucose, pancreatic beta-cell response and insulin entering blood as a signal; the caption and alternative do not conflate insulin with glucose. Labels and arrows remain separated. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 autonomic-pathway review: the recap shows a simplified route from CNS through a peripheral ganglion to effectors. The dashed PNS boundary ran along the horizontal effector branch, obscuring both. Extended the boundary around the branch and its three short output arrows so they cross it deliberately towards the labelled effectors; the pathway and directions are unchanged. Compared before/after at 320, 768 and 1280 px. `node scripts/check-human-f170-area3-links.mjs`, `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
@@ -339,7 +342,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-beta-insulin.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-bilirubin-albumin.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-binary-fission.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-carrier-diffusion.svg` — Not reviewed; purpose, contexts and provenance to establish.
