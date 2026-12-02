@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-meiosis-copying.svg` | F170 meiosis worked model `/human-biology/#catchup/f170/1.1.5.meiosis`; compare chromosome and DNA counts across S phase. | Deferred — P2: narrow worked-model layout reduces label size. |
+| `public/human-biology/f170-meiosis-first-division.svg` | Same lesson, teaching and worked model; follow homologues through meiosis I. | Reviewed — no change; no priority finding in teaching use. |
+| `public/human-biology/f170-meiosis-orientation.svg` | Same lesson, teaching and worked model; compare homologous-pair orientations. | Reviewed — no change; no priority finding in teaching use. |
+| `public/human-biology/f170-meiosis-second-division.svg` | Same lesson, teaching and worked model; follow sister chromatids through meiosis II. | Reviewed — no change; no priority finding in teaching use. |
 | `public/human-biology/f170-insulin-targets.svg` | F170 homeostasis worked model `/human-biology/#catchup/f170/3.1.1`, later step; show insulin effects on uptake, glycogen and liver output. | Deferred — P2: narrow worked-model layout reduces text size. |
 | `public/human-biology/f170-levels-organisation.svg` | F170 organisation teaching `/human-biology/#catchup/f170/1.2.1`; relate cell, tissue, organ and system. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-liver-bruising.svg` | F170 cirrhosis worked model `/human-biology/#catchup/f170/2.1.3.cirrhosis`; follow one possible cause of bruising. | Deferred — P2: small labels in the narrow worked-model layout. |
@@ -283,6 +287,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 meiosis sequence: inspected the initial copying worked-model state and the teaching figures for division I, orientation and division II at 320 and 1280 px; 768 px captures have not been visually assessed. The chromosome and DNA counts are consistent in this model, and maternal/paternal origins are lettered in the orientation comparison. Copying labels shrink on mobile; deferred for responsive layout review. Other worked-model states, contrast, colour-vision, zoom and screen-reader checks remain outstanding. No source changes. See Git history for this review.
 
 F170 insulin targets: stepped through the worked example and inspected the target figure at 320 and 1280 px; the 768 px capture has not been visually assessed. The caption clarifies insulin effects in liver, muscle and fat. The figure remains identifiable but shrinks in the narrow model container, deferred for responsive layout review. No source changes. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -432,10 +438,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-magnification-resolution.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-medulla-control.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-meiosis-copying.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-meiosis-first-division.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-meiosis-orientation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-meiosis-second-division.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-membrane-labelled.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-menopause-change.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-menopause-therapy.svg` — Not reviewed; purpose, contexts and provenance to establish.
