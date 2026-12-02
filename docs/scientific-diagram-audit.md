@@ -208,10 +208,13 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source | Context and purpose | Status |
 | --- | --- | --- |
+| `public/human-biology/aorta-comparison.svg` | F171 aneurysm and hypertension independent practice `/human-biology/#catchup/f171/1.2.1.aorta`; interpret two fictional scans without inferring blood pressure. | Deferred — P1: diameter labels crowd the vessel outlines. |
 | `public/human-biology/alveolar-wall-loss.svg` | F171 COPD and airways teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.airways`, including worked-model uses. | Updated and verified — P2: shortened a line that nearly touched both SVG edges. |
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 aorta assessment review: inspected the independent-practice figure at 320, 768 and 1280 px. The measurements and alt match the question’s 3.4 cm and 4.1 cm, and the schematic explicitly is not to scale; neither image nor alt supplies the requested judgement. The diameter labels sit against the curved vessel outlines, particularly for the first visit. More space or a different label placement is needed without obscuring the measurement lines or altering the task, so defer a layout change. The question text and alternative also provide the measurements. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 alveolar-wall review: the teaching and worked models compare four intact alveoli with an air space after partitions are lost. One explanatory line almost touched both SVG edges; shortened it to “gas-exchange surface area” without changing the scientific claim. Compared both teaching uses before/after at 320, 768 and 1280 px and the model uses at 320 and 1280 px; no page overflow observed. Keyboard progression through the worked model passed. `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
@@ -257,7 +260,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/aorta-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/artery-plaque-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/bacteriophage.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/benedicts-controls.svg` — Not reviewed; purpose, contexts and provenance to establish.
