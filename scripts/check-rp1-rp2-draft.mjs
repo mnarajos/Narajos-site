@@ -41,7 +41,7 @@ try {
  const model=await dataPage.evaluate(()=>{const x=window.__rp1;x.cApply({scen:'core'});for(const T of x.BATHS){const c=x.cr();c.sel=T;for(let i=0;i<3;i++){x.doStep();for(let j=0;j<50;j++)x.cStep(.05);}for(let j=0;j<700&&!c.baths[T].tubes.every(t=>t.done);j++)x.cStep(.05);}return x.coreRows();});
  assert.equal(model.length,5);assert.ok(model.every(row=>row.times.length===3));assert.ok(model.every(row=>row.times.every(t=>t===null||t>0)));
  await dataPage.close();
- const page=await browser.newPage({viewport:{width:1280,height:900}});
+ const page=await browser.newPage({viewport:{width:1280,height:900},hasTouch:true});
  await page.goto(`${base}/alevel/root-tip-mitosis/`);await page.getByRole('button',{name:'Next',exact:true}).first().click();
  await page.getByLabel('Fast').click();await page.getByRole('button',{name:'All steps'}).click();
  await page.waitForFunction(()=>window.__rp2.runs.length===1,null,{timeout:25000});
@@ -69,7 +69,13 @@ try {
  await page.getByRole('button',{name:'Next',exact:true}).first().click();
  assert.match(await page.locator('#tasks').innerText(),/Identify five cells/);
  if(process.env.SIM_SCREENSHOTS){await page.screenshot({path:process.env.SIM_SCREENSHOTS+"/rp2-keyboard-desktop.png",fullPage:true});await page.setViewportSize({width:320,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:process.env.SIM_SCREENSHOTS+"/rp2-keyboard-mobile.png",fullPage:true});await page.setViewportSize({width:1280,height:900});}
- for(let i=0;i<5;i++){
+
+ await page.setViewportSize({width:320,height:900});await page.waitForTimeout(300);
+ await page.locator("#mcv").scrollIntoViewIfNeeded();
+ const touchCell=await page.evaluate(()=>{const x=window.__rp2,m=x.MS,id=m.guide[m.gi],c=x.slideOf(x.runs.find(r=>r.id===m.rid)).cells[id];return {pos:x.cellXY(id),stage:c.acc[0]};});
+ await page.touchscreen.tap(...touchCell.pos);await page.locator(`#mtools [data-cat="${touchCell.stage}"]`).click();assert.match(await page.locator('#mnote').innerText(),/✓/);
+ await page.locator('#mtools [data-mt="gnext"]').click();await page.setViewportSize({width:1280,height:900});
+ for(let i=1;i<5;i++){
   await page.waitForTimeout(800);
   const cell=await page.evaluate(()=>{const x=window.__rp2,m=x.MS,id=m.guide[m.gi],c=x.slideOf(x.runs.find(r=>r.id===m.rid)).cells[id];return {pos:x.cellXY(id),stage:c.acc[0]};});
   await page.locator("#mic-cell").focus();await page.keyboard.press("Home");await page.keyboard.press("ArrowDown");await page.locator('[data-pick="mic-cell"]').focus();await page.keyboard.press("Enter");await page.locator(`#mtools [data-cat="${cell.stage}"]`).focus();await page.keyboard.press("Enter");
