@@ -70,21 +70,21 @@ These entries are separate models or interactive visual comparisons; shared sour
 | RP8 chloroplast extract comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
 | RP9 yeast comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
 | KS3 atoms and compounds comparison | `public/assets/ks3-explorations.js` | Reviewed — no change |
-| KS3 forces comparison | Same | Not reviewed |
-| KS3 oxygen route comparison | Same | Not reviewed |
-| KS3 energy transfers comparison | Same | Not reviewed |
-| KS3 pollination comparison | Same | Not reviewed |
+| KS3 forces comparison | Same | Reviewed — no change |
+| KS3 oxygen route comparison | Same | Reviewed — no change |
+| KS3 energy transfers comparison | Same | Reviewed — no change |
+| KS3 pollination comparison | Same | Reviewed — no change |
 | KS3 acids and alkalis comparison | Same | Reviewed — no change |
-| KS3 reactions comparison | Same | Not reviewed |
-| KS3 light and sound comparison | Same | Not reviewed |
+| KS3 reactions comparison | Same | Reviewed — no change |
+| KS3 light and sound comparison | Same | Reviewed — no change |
 | KS3 nutrients comparison | Same | Reviewed — no change |
-| KS3 periodic table comparison | Same | Not reviewed |
+| KS3 periodic table comparison | Same | Reviewed — no change |
 | KS3 separation comparison | Same | Reviewed — no change |
-| KS3 work done comparison | Same | Not reviewed |
-| KS3 respiration comparison | Same | Not reviewed |
-| KS3 rock formation comparison | Same | Not reviewed |
-| KS3 photosynthesis comparison | Same | Not reviewed |
-| KS3 metals comparison | Same | Not reviewed |
+| KS3 work done comparison | Same | Reviewed — no change |
+| KS3 respiration comparison | Same | Reviewed — no change |
+| KS3 rock formation comparison | Same | Reviewed — no change |
+| KS3 photosynthesis comparison | Same | Reviewed — no change |
+| KS3 metals comparison | Same | Reviewed — no change |
 | KS3 journey speed comparison | Same | Reviewed — no change |
 
 ## Individual reviews
@@ -262,6 +262,25 @@ Each is in `public/assets/ks3-explorations.js` with its original context in `pub
 - **Journey speed:** compare equal distances and differing times to reason about average speed.
 
 Verification for each: focused Playwright checks using system Chromium at 1280 px and 320 px switched to the changed state and back, checked pressed-state feedback and horizontal overflow. The diagrams were reviewed in source, not visually inspected in the browser. No implementation changes.
+
+### Twelve KS3 comparisons — Reviewed — no change
+
+Each is in `public/assets/ks3-explorations.js`, with related diagrams in `public/assets/ks3-catchup-models.js` and original lesson context in `public/assets/ks3-lessons.js`. Each source and changed state was reviewed individually. No high-confidence P0–P2 finding or deferred change was identified for these comparisons.
+
+- **Forces:** compare balanced forces with a backward resultant acting on a forward-moving cyclist.
+- **Oxygen route:** trace diffusion at the air sac within the wider blood-to-muscle route.
+- **Energy transfers:** compare two lamps with the same input and different light/heating outputs.
+- **Pollination:** distinguish pollen leaving an anther from reaching a stigma.
+- **Reactions:** compare gas retained by a sealed flask with gas escaping an open flask.
+- **Light and sound:** contrast transmission through air and a vacuum.
+- **Periodic table:** use same-group examples to predict similar chemical properties.
+- **Work done:** compare distances under the same force in its direction of motion.
+- **Respiration:** apply the same aerobic inputs to muscle and root cells.
+- **Rock formation:** distinguish solid-state metamorphism from cooling molten rock.
+- **Photosynthesis:** compare the same leaf in light and darkness while respiration continues.
+- **Metals:** compare iron in copper sulfate with the reverse pairing.
+
+Verification for each: focused Playwright checks using system Chromium at 1280 px and 320 px switched to the changed state and back, checked pressed-state feedback and horizontal overflow. Diagrams were reviewed in source, not visually inspected in the browser. No implementation changes.
 
 ## Resume instructions
 
