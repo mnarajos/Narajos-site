@@ -136,7 +136,10 @@ try {
  await page.locator('#task-c13 input[value="0"]').check();await page.locator('#task-c13 [data-act="check"]').click();await page.locator('#task-c13 [data-act="adv"]').click();
  await page.getByRole('button',{name:'Put the stage micrometer on the stage'}).click();
  await page.getByRole('button',{name:'Line up the zero marks'}).click();await page.waitForTimeout(1200);
- for(let i=0;i<100&&!(await page.locator('#mstat').innerText()).includes('In focus');i++)await page.getByRole('button',{name:i<50?'Fine focus up':'Fine focus down'}).click();
+ // The previous field may be focused above or below the micrometer plane.
+ // Sweep both sides of the starting point rather than returning to it.
+ for(let i=0;i<100&&!(await page.locator('#mstat').innerText()).includes('In focus');i++)await page.getByRole('button',{name:'Fine focus up'}).click();
+ for(let i=0;i<200&&!(await page.locator('#mstat').innerText()).includes('In focus');i++)await page.getByRole('button',{name:'Fine focus down'}).click();
  assert.match(await page.locator('#mstat').innerText(),/In focus/);
  await page.locator('#in-c14-d').fill('26');await page.locator('#in-c14-e').fill('2.6');await page.locator('#task-c14 [data-a="check"]').click();assert.match(await page.locator('#task-c14').innerText(),/Done/);await page.locator('#task-c14 [data-act="adv"]').click();
  await page.getByRole('button',{name:'Show the outlined cell under the scale'}).click();await page.waitForTimeout(800);

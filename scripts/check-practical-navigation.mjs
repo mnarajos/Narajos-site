@@ -71,9 +71,11 @@ try {
           await page.waitForURL(`**/#practical-${number}`);
         }
       }
-      await page.getByRole('link',{name:/^Independent Practice:/}).waitFor();
+      const practiceLink=page.getByRole('link',{name:'Independent Practice',exact:true});
+      await practiceLink.waitFor();
+      assert.equal(await practiceLink.getAttribute('href'),`#practical-${number}-practice`);
       await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
-      await page.getByRole('link',{name:/^Independent Practice:/}).focus();
+      await practiceLink.focus();
       await page.keyboard.press('Enter');
       await page.waitForFunction(()=>document.activeElement?.matches('[data-rp-practice] h2'));
       assert.notEqual(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'none');
@@ -150,7 +152,7 @@ try {
     await page.keyboard.press('Enter');
     await page.waitForFunction(()=>document.activeElement?.id==='rp-activity');
     assert.notEqual(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'none');
-    await page.getByRole('link',{name:/^Independent Practice:/}).focus();
+    await page.getByRole('link',{name:'Independent Practice',exact:true}).focus();
     await page.keyboard.press('Enter');
     await page.waitForFunction(()=>document.activeElement?.matches('[data-rp-practice] h2'));
     assert.notEqual(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'none');
@@ -177,7 +179,7 @@ try {
       assert.equal(await independent.isVisible(),false);
       const evidence=number===10?page.locator('[data-time]'):page.locator('[data-status]');
       const initial=await evidence.innerText();
-      await page.getByRole('link',{name:/^Independent Practice:/}).click();
+      await page.getByRole('link',{name:'Independent Practice',exact:true}).click();
       await independent.waitFor({state:'visible'});
       assert.equal(await evidence.innerText(),initial);
       await independent.getByRole('radio',{name:answer}).check();
@@ -202,7 +204,7 @@ try {
 
     for(const [number,path] of [[7,'chromatography'],[9,'respiration'],[11,'glucose-calibration']]) {
       await page.goto(base+`/alevel/${path}/`);
-      const link=page.getByRole('link',{name:/^Independent Practice:/});
+      const link=page.getByRole('link',{name:number===11?'Independent Practice: work with practical evidence':'Independent Practice',exact:true});
       assert.equal(await link.getAttribute('href'),`/alevel/#practical-${number}-practice`);
       if(number===7) for(const route of ['Learn','Revise','Challenge']) assert(await page.getByRole('navigation',{name:'RP7 learning routes'}).getByRole('link',{name:route,exact:true}).isVisible());
       await link.click();
