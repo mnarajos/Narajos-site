@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f173-biomolecule-tests.svg` | F173 biomolecule key-ideas disclosure `/human-biology/#catchup/f173/a3/0`; show examples of positive tests. Assessment-sensitive. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f173-chromatography-partition.svg` | F173 biomolecule teaching and recap `/human-biology/#catchup/f173/a3`, `/human-biology/#catchup/f173/a3/1`; compare qualitative partitioning. Assessment-sensitive. | Reviewed — no change in recap; teaching use remains to inspect. |
+| `public/human-biology/f173-contained-sample.svg` | F173 safe-handling recap `/human-biology/#catchup/f173/a1/1`; show capped primary and sealed secondary containment. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f173-control-comparison.svg` | F173 biomolecule recap `/human-biology/#catchup/f173/a3/2`; explain why an unexpected negative control prevents interpretation. Assessment-sensitive. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f172-meiosis-alleles.svg` | F172 gene worked model `/human-biology/#catchup/f172/a1`, later step; track one locus through meiosis. Assessment-sensitive. | Deferred — P2: narrow worked-model layout reduces label size. |
 | `public/human-biology/f172-mitosis-alleles.svg` | Same worked model, later step; track one pair through mitosis. Assessment-sensitive. | Deferred — P2: narrow worked-model layout reduces label size. |
 | `public/human-biology/f172-somatic-target.svg` | F172 gene therapy worked model `/human-biology/#catchup/f172/a4`, later step, and recap mapping `/human-biology/#catchup/f172/a4/0`; distinguish somatic targets from gametes. Assessment-sensitive. | Deferred — P2: narrow worked-model layout reduces label size; first-step recap mapping opens the guided lesson. |
@@ -438,6 +442,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+F173 laboratory figures: inspected the four key-ideas or recap views at 320 and 1280 px. The first-step biomolecule URL opens the guided lesson; the figure appears after opening Review the key ideas. The labels identify positive test examples, partition phases, containment and the failed control without relying only on colour. No source changes or assessment cues added. Partition teaching use, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 F172 allele division, somatic targeting and variant evidence: inspected the three later worked-model states and the variant teaching figure at 320 and 1280 px. The division models track R and r consistently, crossing over is explicitly omitted at the locus, and variant significance is qualified. Model labels shrink on mobile, deferred for responsive review. The somatic first-step recap route opens the guided lesson rather than a recap. No source changes. Variant recap, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F172 therapy, consent and inheritance recaps: inspected the four recap figures at 320 and 1280 px. Off-target effects are conditional, and each fictional pregnancy has the stated one-in-four recessive probability. Moved the therapy heading and consent role labels clear of their outlines; compared before/after at mobile and desktop, inspected corrected 768 px renders and both teaching uses at 320 px. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other tablet contexts, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -662,10 +668,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f173-biomolecule-tests.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f173-chromatography-partition.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f173-contained-sample.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f173-control-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f174-bmi-calculation.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f174-bmi-composition.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f174-glucose-absorption.svg` — Not reviewed; purpose, contexts and provenance to establish.
