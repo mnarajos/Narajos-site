@@ -122,7 +122,7 @@ export const ks3Scaffolds = {
     {guide: "Trace an imaginary path from the cell. A single gap breaks the whole path."}
   ],
   reproduction: [
-    {image: ["/assets/ks3-diagrams/flower.svg", "Flower cross-section. The anther is to the left of the central stigma. The ovule is lower down, inside the ovary."]},
+    {image: ["/assets/ks3-diagrams/flower.svg", "Flower cross-section: pollen moves from the anther to the central stigma. An ovule is lower down, inside the ovary."]},
     {guide: "Look for a process that happens after the male and female sex cells can meet."}
   ],
   "journey-speed": [

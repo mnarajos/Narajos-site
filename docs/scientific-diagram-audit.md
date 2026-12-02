@@ -43,7 +43,7 @@ These sources were introduced by site commits in the history of `public/assets/k
 | `palisade-cell.svg` — Palisade leaf cell | KS3 cells lesson and its scaffold; Year 9 cell-structures catch-up comparison and specialised-cell teaching | Updated and verified — P1: completed the Year 9 and scaffold text alternatives; small mobile labels remain deferred. |
 | `ramps.svg` — Ramp comparison | KS3 fair-tests lesson `/ks3/lesson/?topic=fair-tests` in Compare the two ramp shapes; also decorative link thumbnail in focused writing | Updated and verified — P2: show the same toy in both setups, matching the fair-test instruction. |
 | `oxygen-route.svg` — Oxygen route | KS3 the-body lesson and explanation `/ks3/lesson/?topic=the-body`; teaching | Updated and verified — P2: text alternative now explains what the arrows mean. |
-| `flower.svg` — Flower section | KS3 reproduction lesson and catch-up scaffold; teaching and supported question | Not reviewed |
+| `flower.svg` — Flower section | KS3 reproduction supported question `/ks3/lesson/?topic=reproduction`; the lesson teaching uses a separate sequence component | Updated and verified — P1: the scaffold alternative now describes pollen movement; small mobile labels remain deferred. |
 | `reaction-flask.svg` — Closed reaction flask | KS3 chemical-reactions lesson; teaching | Not reviewed |
 | `filtration.svg` — Filtration apparatus | KS3 separating-techniques lesson and catch-up worked example; teaching | Not reviewed |
 | `rock-samples.svg` — Rock sample comparison | KS3 earth-structure lesson; interpretation | Not reviewed |
@@ -51,6 +51,8 @@ These sources were introduced by site commits in the history of `public/assets/k
 | `displacement.svg` — Displacement reaction | KS3 metals lesson; teaching | Not reviewed |
 | `root-cell-check.svg` — Unfamiliar root cell | Year 9 cell-structures catch-up check; assessment, preserve A/B/C labels | Not reviewed |
 | `gut-transport-check.svg` — Gut transport | Year 9 active-transport catch-up check; assessment, preserve demand | Not reviewed |
+
+Flower scaffold review: the supported question already states that pollen lands on the stigma and asks whether pollination or fertilisation has occurred. The image alternative named the structures but omitted the arrow showing the pollen route; added that relationship without changing the supplied question cue or answer. Inspected the rendered question image at 320, 768 and 1280 px and verified the live alternative. At 320 px the image is about 145 px wide and labels are approximately 8 px; P1 enlargement or a compact arrangement is deferred. The main lesson renders a separate interactive sequence, not this SVG; inventory and review its static states separately. `node scripts/check-catchup-scaffolds.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
 Oxygen-route review: two teaching uses show oxygen moving from lungs via the blood to muscle, supported by adjacent explanation. The previous image alternative described arrows but not their meaning; updated it to state the oxygen relationship, without changing the figure or any assessment. Inspected both rendered uses at 320, 768 and 1280 px; labels and arrows remain separated. Verified both live alternatives and ran `node scripts/check-site.mjs` and `git diff --check`. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
