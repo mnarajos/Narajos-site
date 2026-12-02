@@ -134,7 +134,12 @@ These original assets are drawn by `public/assets/diagram-practice.js` from stat
 | `trolley-force.svg` | Focused Writing: A fair test of force and acceleration — Trolley, pulley and hanging mass | `/teaching/focused-writing/gcse/trolley-acceleration/#activity-trolley` | Deferred — P1: mobile B and C question markers obscure the removable and hanging masses. |
 | `inheritance-grid.svg` | GCSE Combined Science: An inheritance grid for two carriers — Ff × Ff | `/gcse/?activity=inheritance#topic-b6` | Updated and verified — P1: enlarged the uppercase and lowercase allele headings for narrow screens. |
 
-`septal-openings.svg` and `chromatogram.svg` are separately referenced by the Human Biology Challenge figure mapping; their assessment contexts and other uses still need triage.
+Additional confirmed assessment diagrams (both original site assets, each used by the Challenge figure mapping; see `content-knowledge.js` and `challenge-extension.js`). Preserve assessment demand; inspect question and feedback states before changing.
+
+| Source | Context and purpose | Status |
+| --- | --- | --- |
+| `public/assets/practice-diagrams/septal-openings.svg` | Human Biology F170 Challenge `f170-septal-openings`; interpret upper and lower septal gaps. | Not reviewed — route and figure mapping identified; visual review pending. |
+| `public/assets/practice-diagrams/chromatogram.svg` | Human Biology F173 Challenge `f173-chromatogram-transfer`; calculate Rf and interpret a match. | Not reviewed — route and figure mapping identified; visual review pending. |
 
 
 Focused Writing quadrats review: the model shows six equal sampling grids per patch, and the question asks which item defines one sample area. B describes the area around the grids in Patch A but its endpoint lay inside a grid; moved it into the patch outside the grids. The supplied counts, A target and assessed answer are unchanged. Compared model and question views before/after at 320, 768 and 1280 px; no page overflow observed. Keyboard selection of A, correct feedback, enlargement and focus return passed at 320 px. `node scripts/check-diagram-clarity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. P1 deferred: at 320 px large question targets overlap several grids and B/C approach or cross figure edges; a more spacious mobile arrangement needs contextual verification. Colour-vision, contrast, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
@@ -193,8 +198,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 
 ## Standalone SVG candidates
 
-- [ ] `public/assets/practice-diagrams/chromatogram.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/practice-diagrams/septal-openings.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/stretch.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/challenge-support-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/challenge-support-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
