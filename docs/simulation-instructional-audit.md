@@ -41,7 +41,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Transverse wave point | `public/assets/gcse-catchup-visuals.js` | Reviewed — no change | |
 | Electromagnet switch | `public/assets/gcse-catchup-visuals.js` | Reviewed — no change | |
 | KS3 catch-up models | `public/assets/ks3-catchup-models.js` | Not reviewed | Expand into individual interactive activities; recent KS3 changes require exclusion checks |
-| Guided enzyme investigations | `public/teaching/enzyme-investigations/` | Not reviewed | Establish which activities are interactive models and check recent history |
+| KS3 enzyme specificity investigation | `public/teaching/enzyme-investigations/ks3/`, `public/assets/enzyme-investigation.js` | Reviewed — no change | GCSE/A-level investigations link to the already inventoried full model |
 
 ## Additional inventory discovered (eligibility checks pending)
 
@@ -316,6 +316,12 @@ Source in `public/assets/ks3-catalogue.js` and the lesson context in `public/ass
 - **Moments balance:** moving one of two equal forces changes its turning moment; numeric feedback reports both moments and the resulting tilt.
 
 Verification for each: focused Playwright checks using system Chromium at 1280 px and 320 px exercised one state change, checked its text feedback and horizontal overflow. The diagrams were reviewed in source, not visually inspected in the browser. No implementation changes.
+
+### KS3 enzyme specificity — Reviewed — no change
+
+- Objective: test matching and non-matching enzyme/substrate pairs and explain specificity.
+- Findings: prediction precedes testing; labelled shape, text feedback and retained results connect the four combinations. The explanation invites application to the second enzyme. No high-confidence P0–P2 change or deferred improvement identified.
+- Verification: source reviewed; focused Playwright checks with system Chromium at 1280 px and 320 px exercised all four pairings, result text, retained results and horizontal overflow. The 320 px result screenshot was visually inspected. No implementation change.
 
 ## Resume instructions
 
