@@ -90,7 +90,7 @@ These original assets are drawn by `public/assets/diagram-practice.js` from stat
 | `electrolysis.svg` | GCSE Combined Science: Electrolysis of copper chloride solution — Copper chloride solution | `/gcse/?activity=electrolysis#topic-c4` | Updated and verified — P1: enlarged polarity signs and moved gas bubbles from above the surface into the solution. |
 | `leaf.svg` | GCSE Combined Science: Leaf structure and gas exchange — Leaf cross-section | `/gcse/?activity=leaf#topic-b2` | Updated and verified — P1: moved the air-space endpoint into a gap; mobile stoma marker overlap remains deferred. |
 | `phloem.svg` | A-level Biology: The mass flow hypothesis — One source-to-sink route | `/alevel/#catchup-a3-phloem` | Deferred — P1: mobile question marker obscures the sink and unloading arrow. |
-| `nephron.svg` | A-level Biology: The nephron and selective reabsorption — Blood and filtrate routes | `/alevel/#catchup-a6-kidney` | Not reviewed |
+| `nephron.svg` | A-level Biology: The nephron and selective reabsorption — Blood and filtrate routes | `/alevel/#catchup-a6-kidney` | Deferred — P1: mobile targets crowd the glomerulus and collecting duct; vascular relationships need subject review. |
 | `sarcomere-long.svg` | A-level Biology: Sliding filaments in a sarcomere — Longer sarcomere | `/alevel/#catchup-a6-sliding` | Not reviewed |
 | `sarcomere-short.svg` | A-level Biology: Sliding filaments in a sarcomere — Shorter sarcomere | `/alevel/#catchup-a6-sliding` | Not reviewed |
 | `insulation.svg` | Focused Writing: Explain a difference in cooling — Two cooling setups | `/teaching/focused-writing/gcse/compare-insulation/#activity-insulation` | Not reviewed |
@@ -108,6 +108,8 @@ These original assets are drawn by `public/assets/diagram-practice.js` from stat
 
 `septal-openings.svg` and `chromatogram.svg` are separately referenced by the Human Biology Challenge figure mapping; their assessment contexts and other uses still need triage.
 
+
+A-level nephron review: the model describes filtration and selected reabsorption movements, and questions assess the glomerulus, capsule, proximal tubule and collecting duct. Inspected teaching and question views at 320, 768 and 1280 px; no page overflow observed. On mobile, targets crowd the glomerular region and the right-hand marker approaches the figure edge. The schematic intentionally shows selected capillaries, but their incomplete connections and the filtration arrow merit subject review before altering the vascular drawing. A larger or rearranged mobile question layout is deferred; preserve assessed labels and mechanism. Grayscale, contrast, colour-vision, zoom and keyboard/screen-reader checks remain outstanding. No source change. See Git history for this review.
 
 A-level phloem review: the model represents one source-to-sink route, loading and unloading, and net water movement between xylem and sieve tube; the label question includes a sieve plate and sink. Inspected teaching and label views at 320, 768 and 1280 px, with no page overflow. At 320 px the D question marker obscures much of the sink and unloading arrow, and the source/sink text is small. The SVG itself also names the sink while a question asks students to identify it; changing that cue would change assessment demand and is deferred for an assessment review. A mobile arrangement needs more room without covering another process; no source change. Grayscale, contrast, colour-vision, zoom and keyboard/screen-reader checks remain outstanding. See Git history for this review.
 
