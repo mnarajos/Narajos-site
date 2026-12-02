@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-sickle-vessel.svg` | F171 oxygen teaching and worked model `/human-biology/#catchup/f171/1.2.1.oxygen`; illustrate possible vessel obstruction. Assessment-sensitive. | Reviewed — no change in teaching use; model state remains to inspect. |
+| `public/human-biology/f171-sign-symptom.svg` | F171 virus teaching/comparison/model `/human-biology/#catchup/f171/1.3.1.viruses` and disease recap `/human-biology/#catchup/f171/a1/0`; distinguish measured and reported findings. | Reviewed — no change in teaching use; other contexts remain to inspect. |
+| `public/human-biology/f171-sleep-study-bars.svg` | F171 evidence teaching and worked model `/human-biology/#catchup/f171/a5` and recap `/human-biology/#catchup/f171/a5/1`; compare fictional group means. Assessment-sensitive. | Reviewed — no change in teaching use; other contexts remain to inspect. |
+| `public/human-biology/f171-sleep-study-confounding.svg` | Same teaching, model and recap contexts; trace possible alternative influences. Assessment-sensitive. | Updated and verified — P2: separated the two overlapping branch outlines; narrow model text needs responsive review. |
 | `public/human-biology/f171-pulse-oximetry.svg` | F171 measurements teaching and worked model `/human-biology/#catchup/f171/4.1`; explain a saturation estimate. | Reviewed — no change in teaching use; model state remains to inspect. |
 | `public/human-biology/f171-risk-prevention.svg` | F171 prevention teaching `/human-biology/#catchup/f171/2.3`; illustrate reduction rather than elimination of risk. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f171-risk-probability.svg` | F171 disease recap `/human-biology/#catchup/f171/a1/1`; compare hypothetical group outcomes. Assessment-sensitive. | Reviewed — no change; no priority finding. |
@@ -405,6 +409,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 oxygen and evidence figures: inspected teaching uses at 320 and 1280 px. Fictional sleep bars and their stated difference agree, and the captions qualify possible sickling effects and causal inference. Reduced the two branch-ellipse widths to remove their unintended overlap; compared before/after at mobile and desktop, inspected the corrected 768 px view and the recap and worked model at 320 px. Model text remains small on mobile. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other reused/model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 screening and measurement figures: inspected five teaching or recap figures at 320 and 1280 px, plus both other screening-matrix recaps at 320 px. The hypothetical group counts and four matrix outcomes agree with their descriptions; the prevention and measurement statements are qualified. Matrix labels are small in narrow recaps, deferred for responsive review. No source changes. Pulse-oximetry model, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -617,10 +623,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/human-biology/f171-care-activity-timeline.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-grip-fasteners.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-reflux-daily-life.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-sickle-vessel.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-sign-symptom.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-sleep-study-bars.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-sleep-study-confounding.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-starting-movement.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-susceptibility-test.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-tb-ventilation.svg` — Not reviewed; purpose, contexts and provenance to establish.
