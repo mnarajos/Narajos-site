@@ -209,6 +209,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-crossing-over.svg` | F170 meiosis teaching `/human-biology/#catchup/f170/1.1.5.meiosis`; illustrate exchange between non-sister chromatids. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-count-dilution.svg` | F170 counting teaching `/human-biology/#catchup/f170/1.1.2.counting`; explain a twofold dilution. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-cone-sensitivity.svg` | F170 cell-signalling teaching `/human-biology/#catchup/f170/1.1.1.signals`; compare conceptual cone sensitivities. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-colon-water.svg` | F170 exchange recap `/human-biology/#catchup/f170/2.1.2/1`; trace net water absorption into blood. | Updated and verified — P1: moved the lining label clear of a cell boundary. |
@@ -257,6 +258,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 crossing-over review: inspected the teaching figure at 320, 768 and 1280 px. Matching gene positions are shown on homologues; the inner non-sister chromatids exchange segments, producing the labelled AB, Ab, aB and ab combinations. Allele letters distinguish the result without requiring colour alone, and the caption and alternative describe the schematic. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 counting dilution review: inspected the teaching figure at 320, 768 and 1280 px. Equal-width containers show the same four symbols in one and two parts of volume; the text and caption correctly state that the diluted concentration is half and the original estimate is twice it. The alternative describes the illustrative model. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -376,7 +379,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-crossing-over.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-cytokinesis.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-diabetes-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-enzyme-misrouting.svg` — Not reviewed; purpose, contexts and provenance to establish.
