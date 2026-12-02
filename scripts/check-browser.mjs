@@ -2080,8 +2080,10 @@ try{
  await circuit.locator("summary").click();
  const chip=circuit.getByRole("button",{name:"Ammeter",exact:true});
  const target=circuit.getByRole("button",{name:/^A\./});
- await chip.scrollIntoViewIfNeeded();
+ await desktop.evaluate(()=>document.fonts.ready);
+ await chip.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
  const ch=await chip.boundingBox(), to=await target.boundingBox();
+ assert(to.y>=0 && to.y+to.height<=desktop.viewportSize().height,"Drag target must be visible");
  await desktop.mouse.move(ch.x+ch.width/2,ch.y+ch.height/2);
  await desktop.mouse.down();
  await desktop.mouse.move(to.x+to.width/2,to.y+to.height/2,{steps:8});
@@ -2095,8 +2097,10 @@ try{
  await touchLabels.locator("summary").tap();
  const tch=touchLabels.getByRole("button",{name:"Cathode",exact:true});
  const dst=touchLabels.getByRole("button",{name:/^A\./});
- await tch.scrollIntoViewIfNeeded();
+ await touch.evaluate(()=>document.fonts.ready);
+ await tch.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
  const t1=await tch.boundingBox(),t2=await dst.boundingBox();
+ assert(t2.y>=0 && t2.y+t2.height<=touch.viewportSize().height,"Touch drag target must be visible");
  const device=await touch.context().newCDPSession(touch);
  const center=rect=>({x:rect.x+rect.width/2,y:rect.y+rect.height/2});
  await device.send("Input.dispatchTouchEvent",{type:"touchStart",touchPoints:[center(t1)]});

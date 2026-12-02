@@ -1,0 +1,33 @@
+name: RP1 and RP2 simulation regression
+on:
+  push:
+    branches: [main]
+    paths: ['public/alevel/enzyme-rate/**', 'public/alevel/root-tip-mitosis/**', 'scripts/check-rp1*.mjs', 'scripts/check-rp2*.mjs', '.github/workflows/rp1-rp2-regression.yml']
+  pull_request:
+    paths: ['public/alevel/enzyme-rate/**', 'public/alevel/root-tip-mitosis/**', 'scripts/check-rp1*.mjs', 'scripts/check-rp2*.mjs', '.github/workflows/rp1-rp2-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-simulations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Exercise practicals, feedback and accessibility
+        run: |
+          node scripts/check-rp1-full-journey.mjs
+          node scripts/check-rp1-rp2-draft.mjs
+          node scripts/check-rp1-rp2-opening-a11y.mjs
+          node scripts/check-rp2-distance.mjs
+          node scripts/check-rp2-measure-sampling.mjs
+          node scripts/check-rp2-troubleshooting.mjs
+          node scripts/check-rp2-variants.mjs
+          node scripts/check-rp2-rounding.mjs

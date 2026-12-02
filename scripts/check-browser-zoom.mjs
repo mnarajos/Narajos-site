@@ -54,6 +54,24 @@ export async function checkBrowserZoom(base) {
     assert(await diagnostic.locator(".diagnostic-scenario").first().isVisible(),"Diagnostic scenario not visible at 200% zoom");
 
     assert(await page.evaluate(old=>devicePixelRatio>=old*1.95,before.ratio));
+    // Check the pages flagged by the CSS-zoom stress test at actual tab zoom.
+    // At 400% a 1280px window has a 320 CSS-pixel layout viewport.
+    for (const zoom of [2,4]) {
+      await worker.evaluate(async ({base,zoom})=>{
+        const tab=(await chrome.tabs.query({})).find(tab=>tab.url?.startsWith(base+'/'));
+        await chrome.tabs.setZoom(tab.id,zoom);
+      },{base,zoom});
+      await page.waitForFunction(({width,zoom})=>innerWidth<=width/zoom+3,{width:before.width,zoom});
+      for (const [path,selector] of [
+        ['/ks3/cells/','[data-catchup-check]'],
+        ['/alevel/water-potential/','#journey'],
+        ['/human-biology/#challenge/f171/4.2.1','.k-question-view']
+      ]) {
+        await page.goto(base+path);
+        await page.locator(selector).first().waitFor({state:'visible'});
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),path+' overflows at '+(zoom*100)+'% browser zoom');
+      }
+    }
   }finally{
     await context?.close();
     await rm(extension,{recursive:true,force:true});
