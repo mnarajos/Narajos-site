@@ -77,6 +77,9 @@ try {
   await page.getByText(/They improve estimates for these areas/).click();
   await page.locator('#tasks [data-act="check"]').click();
   assert.match(await page.locator('#tasks').innerText(),/independently replicate across multiple suitable areas/);
+  const samplingReview=await page.evaluate(()=>window.__rp12.SECTIONS.find(s=>s.id==='enum').tasks.find(t=>t.id==='n2').v[0]);
+  assert.match(samplingReview.opts.find(o=>o.ok).t,/stays broadly stable/);
+  assert.match(samplingReview.why,/A short plateau alone does not guarantee a representative estimate/);
   await openTask('apply','apply',['a1','a2']);
   await page.getByText('Student’s t-test',{exact:true}).click();
   await page.locator('#tasks [data-act="check"]').click();
