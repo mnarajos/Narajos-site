@@ -53,7 +53,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Transcription | Same (`transcription`) | Deferred |
 | Splicing | Same (`splicing`) | Updated and verified |
 | Translation | Same (`translation`) | Updated and verified |
-| Gene expression | Same (`genex`) | Not reviewed |
+| Gene expression | Same (`genex`) | Updated and verified |
 | Glycolysis | `public/teaching/simulations/bioenergetics/` (`glycolysis`) | Not reviewed |
 | Link reaction | Same (`link`) | Not reviewed |
 | Krebs cycle | Same (`krebs`) | Not reviewed |
@@ -192,6 +192,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - P1: the hint said every graph crossing marks a valve event, even though the graph also contains a ventricular-volume curve on a different axis. Clarified both the initial and dynamically restored hint and the notes: the relevant crossing compares pressures on either side of a valve.
 - Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px exercised the cycle slider, optional ECG, both views, restored hint, notes and horizontal overflow. A 320 px screenshot of controls was inspected; desktop screenshot captured only.
 - Deferred: none identified.
+
+### Gene expression — Updated and verified
+
+- Objective: explore epigenetic, transcriptional and post-transcriptional control.
+- P0: the overview defined every gene as coding for one polypeptide, excluding functional RNA genes and implying a single product. Updated the definition to include functional RNA.
+- P1 deferred: the transcription-factor animation describes a specific sequence of recruitment as universal; the illustrated mechanism and explanation need coordinated subject review. Mobile canvas labels are also very small; see transcription.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px exercised overview part selection, the revised definition, epigenetic view selection and horizontal overflow. The 320 px epigenetic screenshot was visually inspected; desktop screenshot captured only. Other views were reviewed in source, not exercised in this check.
 
 ## Resume instructions
 
