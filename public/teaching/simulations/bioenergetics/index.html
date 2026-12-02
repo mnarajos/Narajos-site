@@ -375,7 +375,7 @@ STAGES.link={
 /* ---- KREBS CYCLE ---- */
 STAGES.krebs={
   top:"aerobic", loc:"Mitochondrial matrix", locColor:"#c85a2b", equation:"",
-  summary:"Per turn: <b>2 CO\u2082</b>, <b>3 reduced NAD</b>, <b>1 reduced FAD</b> and <b>1 ATP</b>. Reduced FAD is not shown in this model. Acetyl CoA (2C) joins oxaloacetate (4C) to make citrate (6C); two decarboxylations and three oxidations return it to 4C, <b>regenerating oxaloacetate</b>. The cycle turns <b>twice per glucose</b>.",
+  summary:"Per turn: <b>2 CO\u2082</b>, <b>3 reduced NAD</b>, <b>1 reduced FAD</b> and <b>1 ATP</b>. Reduced FAD is not shown in this model. Acetyl CoA (2C) joins oxaloacetate (4C) to make citrate (6C); two decarboxylations and oxidation steps return it to 4C, <b>regenerating oxaloacetate</b>. The cycle turns <b>twice per glucose</b>.",
   facts:["Acetyl CoA (2C) + oxaloacetate (4C) \u2192 citrate (6C); coenzyme A is released and reused.",
     "Two decarboxylations release 2 CO\u2082 per turn (6C \u2192 5C \u2192 4C).",
     "Three oxidations produce 3 reduced NAD; another produces reduced FAD (not shown).",
@@ -386,8 +386,8 @@ STAGES.krebs={
 /* ---- OXIDATIVE PHOSPHORYLATION (membrane) ---- */
 STAGES.oxphos={
   top:"aerobic", loc:"Inner mitochondrial membrane (cristae)", locColor:"#c85a2b",
-  equation:"reduced NAD / FAD → e⁻ → H⁺ gradient → ATP    ·    O₂ + e⁻ + H⁺ → H₂O",
-  summary:"Reduced NAD and FAD deliver electrons to the electron transport chain. Their energy pumps <b>H⁺</b> into the intermembrane space; H⁺ flow back through <b>ATP synthase</b> (chemiosmosis) making most of the cell's ATP. <b>Oxygen is the final electron acceptor</b>, forming water. Theoretical yield ≈ 38 ATP per glucose (AQA accepts 30–32).",
+  equation:"reduced NAD / reduced FAD → e⁻ → H⁺ gradient → ATP    ·    O₂ + e⁻ + H⁺ → H₂O",
+  summary:"Reduced NAD and reduced FAD deliver electrons to the electron transport chain. Their energy pumps <b>H⁺</b> into the intermembrane space; H⁺ flow back through <b>ATP synthase</b> (chemiosmosis) making most of the cell's ATP. <b>Oxygen is the final electron acceptor</b>, forming water. Theoretical yield ≈ 38 ATP per glucose (AQA accepts 30–32).",
   facts:["Reduced NAD is oxidised to NAD, releasing electrons and H⁺.","Complexes I, III and IV pump H⁺ into the intermembrane space.","Chemiosmosis: H⁺ diffuse back through ATP synthase → ATP.","O₂ + 4e⁻ + 4H⁺ → 2H₂O at complex IV. Block it and the whole chain stops."],
   type:"chemi"
 };
@@ -2244,7 +2244,7 @@ function frame(now){
     document.getElementById("step-num").textContent="Chemiosmosis";
     document.getElementById("step-desc").textContent = st===STAGES.ldr
       ? "Electrons from photoionised chlorophyll drive H⁺ into the thylakoid space; H⁺ flow back through ATP synthase to make ATP. Photolysis of water replaces the electrons and releases O₂."
-      : "Reduced NAD and FAD feed electrons into the chain, pumping H⁺ into the intermembrane space; H⁺ flow back through ATP synthase to make ATP. Oxygen accepts the electrons, forming water.";
+      : "Reduced NAD and reduced FAD feed electrons into the chain, pumping H⁺ into the intermembrane space; H⁺ flow back through ATP synthase to make ATP. Oxygen accepts the electrons, forming water.";
   }
   if(S.ff && curStepIdx(st)!==ffBefore){ S.ff=false; setRun(false); }
   renderTally();

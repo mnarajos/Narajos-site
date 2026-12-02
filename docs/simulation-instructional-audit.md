@@ -58,7 +58,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Glycolysis | `public/teaching/simulations/bioenergetics/` (`glycolysis`) | Not reviewed |
 | Link reaction | Same (`link`) | Not reviewed |
 | Krebs cycle | Same (`krebs`) | Updated and verified |
-| Oxidative phosphorylation | Same (`oxphos`) | Not reviewed |
+| Oxidative phosphorylation | Same (`oxphos`) | Updated and verified |
 | Light-dependent reaction | Same (`ldr`) | Not reviewed |
 | Calvin cycle | Same (`calvin`) | Not reviewed |
 | Anaerobic respiration in animals | Same (`animal`) | Not reviewed |
@@ -207,6 +207,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - P0: the model omitted reduced FAD from its stated products. Added one reduced FAD per turn to the summary and key points, explicitly saying it is not drawn, so the text accurately describes both the cycle and the simplified animation. Also corrected the final stage: products move away from the cycle, not necessarily out of the mitochondrial matrix.
 - P1 deferred: animating and tallying FAD would require coordinated changes to the cycle and its visual timing. This is a larger modelling change than the verified textual correction.
 - Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the cycle, confirmed the updated summary and facts, exercised step/reset and checked horizontal overflow. A separate check sought the final stage and confirmed its revised text at both widths; an immediate assertion initially failed because rendering occurs on the next frame, then passed after waiting. A 320 px screenshot of the controls was inspected; desktop screenshot captured only.
+
+### Oxidative phosphorylation — Updated and verified
+
+- Objective: relate oxidation of reduced carriers, proton pumping, chemiosmosis and oxygen reduction.
+- P1: the text could be read as saying oxidised FAD donates electrons. Explicitly named reduced FAD in the equation, summary and feedback. Also removed the earlier three-oxidation count from the Krebs summary, consistent with the separately acknowledged FAD-producing oxidation.
+- P0 deferred: the animation selects reduced NAD as a donor at both complex I and complex II. A scientifically coherent correction must also adjust donor identities, output labels and counts and verify the downstream behaviour; do not merely relabel the particle. Review the theoretical ATP-yield presentation alongside this model.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px exercised stage selection, the revised summaries and equation, the no-oxygen control and horizontal overflow. Screenshots captured but not visually inspected.
 
 ## Resume instructions
 
