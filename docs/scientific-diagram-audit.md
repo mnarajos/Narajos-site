@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-tissues-normal-functions.svg` | F171 tissue teaching `/human-biology/#catchup/f171/1.2.1.tissues`; compare normal functions in simplified views. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-toxoplasma-routes.svg` | F171 protozoa comparison `/human-biology/#catchup/f171/1.3.1.protozoa`; compare possible ingestion routes. Assessment-sensitive. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-treatment-aims.svg` | F171 treatment teaching `/human-biology/#catchup/f171/2.1`; compare illustrative curative intent and supportive care. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-vitamin-d-calcium.svg` | F171 tissue teaching `/human-biology/#catchup/f171/1.2.1.tissues`; connect absorption and bone mineralisation. Assessment-sensitive. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f171-starting-movement.svg` | F171 management worked model `/human-biology/#catchup/f171/2.2`; illustrate a possible difficulty initiating movement. Assessment-sensitive. | Deferred — P2: narrow worked-model layout reduces label size. |
 | `public/human-biology/f171-susceptibility-test.svg` | F171 bacterial comparison `/human-biology/#catchup/f171/1.3.1.bacteria`; show a schematic susceptibility test. Assessment-sensitive. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f171-tb-ventilation.svg` | Same lesson, comparison; illustrate reduced airborne exposure. | Reviewed — no change; no priority finding. |
@@ -413,6 +417,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 tissue, toxoplasma and treatment figures: inspected the four teaching or comparison figures at 320 and 1280 px. The captions qualify schematic routes, variation and treatment intent; the nutrient diagram indicates vitamin D supports absorption. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 movement and bacterial figures: inspected teaching, comparison or initial model views at 320 and 1280 px. The diagrams qualify the illustrative movement pause, lack of measured susceptibility result, TB exposure and tick transmission. The movement model shrinks text at 320 px, deferred for responsive review. No source changes. Reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -629,13 +635,9 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/human-biology/f171-care-activity-timeline.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-grip-fasteners.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-reflux-daily-life.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-tissues-normal-functions.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-toxoplasma-routes.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-travel-urgency.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-treatment-aims.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-vaccine-delivery.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-vaccine-organisms.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-vitamin-d-calcium.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-walking-mechanisms.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f172-conditional-carrier.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f172-editing-risk.svg` — Not reviewed; purpose, contexts and provenance to establish.
