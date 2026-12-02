@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-image-tissue-evidence.svg` | F171 assessment teaching `/human-biology/#catchup/f171/4.1`; compare imaging and tissue evidence. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-immune-effectors.svg` | F171 immunity teaching and worked model `/human-biology/#catchup/f171/a3`; compare effector roles. | Reviewed — no change in teaching use; model state remains to inspect. |
+| `public/human-biology/f171-immune-memory.svg` | F171 immunity teaching, model and recaps `/human-biology/#catchup/f171/a3`, `/human-biology/#catchup/f171/a3/1`, `/human-biology/#catchup/f171/a3/2`, `/human-biology/#catchup/f171/3.2.2/3`; vaccination model `/human-biology/#catchup/f171/3.2.2`. | Reviewed — no change in teaching use; other uses remain to inspect. |
+| `public/human-biology/f171-immune-targets.svg` | F171 immune teaching and worked model `/human-biology/#catchup/f171/3.2.1`; compare targets and weakened defence. Assessment-sensitive. | Reviewed — no change in teaching use; model state remains to inspect. |
 | `public/human-biology/f171-histoplasma-exposure.svg` | F171 fungal teaching and worked model `/human-biology/#catchup/f171/1.3.1.fungi`; trace possible environmental exposure. Assessment-sensitive. | Reviewed — no change in teaching use; model state remains to inspect. |
 | `public/human-biology/f171-hiv-stage.svg` | F171 virus teaching and comparison `/human-biology/#catchup/f171/1.3.1.viruses`; compare possible pathways after infection. Assessment-sensitive. | Reviewed — no change in teaching use; comparison reuse remains to inspect. |
 | `public/human-biology/f171-hodgkin-node-cells.svg` | F171 lymphoma teaching `/human-biology/#catchup/f171/1.2.1.hodgkin`; show a conceptual affected node. | Reviewed — no change; no priority finding. |
@@ -380,6 +384,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 evidence and immune figures: inspected the four teaching figures at 320 and 1280 px. Labels and shapes identify immune targets, the memory caption describes omitted T-cell memory and uncertain protection, and the tissue example qualifies the sampled site. No source changes. Reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 infection and lymphoma figures: inspected the four teaching figures at 320 and 1280 px. The captions qualify possible exposure and disease outcomes, and the lymphoma illustration identifies its symbols as a conceptual model. No source changes or assessment cues added. Reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -579,10 +585,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-care-activity-timeline.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-grip-fasteners.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-image-tissue-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-immune-effectors.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-immune-memory.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-immune-targets.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-immunodeficiency-origins.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-inflamed-joint.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-intestinal-absorption.svg` — Not reviewed; purpose, contexts and provenance to establish.
