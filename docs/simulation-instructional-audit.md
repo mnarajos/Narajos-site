@@ -69,23 +69,23 @@ These entries are separate models or interactive visual comparisons; shared sour
 | RP11 method | `public/alevel/practical-methods.js` | Not reviewed |
 | RP8 chloroplast extract comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
 | RP9 yeast comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
-| KS3 atoms and compounds comparison | `public/assets/ks3-explorations.js` | Not reviewed |
+| KS3 atoms and compounds comparison | `public/assets/ks3-explorations.js` | Reviewed — no change |
 | KS3 forces comparison | Same | Not reviewed |
 | KS3 oxygen route comparison | Same | Not reviewed |
 | KS3 energy transfers comparison | Same | Not reviewed |
 | KS3 pollination comparison | Same | Not reviewed |
-| KS3 acids and alkalis comparison | Same | Not reviewed |
+| KS3 acids and alkalis comparison | Same | Reviewed — no change |
 | KS3 reactions comparison | Same | Not reviewed |
 | KS3 light and sound comparison | Same | Not reviewed |
-| KS3 nutrients comparison | Same | Not reviewed |
+| KS3 nutrients comparison | Same | Reviewed — no change |
 | KS3 periodic table comparison | Same | Not reviewed |
-| KS3 separation comparison | Same | Not reviewed |
+| KS3 separation comparison | Same | Reviewed — no change |
 | KS3 work done comparison | Same | Not reviewed |
 | KS3 respiration comparison | Same | Not reviewed |
 | KS3 rock formation comparison | Same | Not reviewed |
 | KS3 photosynthesis comparison | Same | Not reviewed |
 | KS3 metals comparison | Same | Not reviewed |
-| KS3 journey speed comparison | Same | Not reviewed |
+| KS3 journey speed comparison | Same | Reviewed — no change |
 
 ## Individual reviews
 
@@ -250,6 +250,18 @@ These entries are separate models or interactive visual comparisons; shared sour
 - Objective: connect pyruvate decarboxylation and ethanol formation to NAD regeneration.
 - P1: applied the same shared pyruvate-location correction described above. The text and visual model otherwise retain the existing curriculum simplifications.
 - Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the plant/fungal model, sought the affected stage and checked the displayed text and horizontal overflow. No visual inspection. No deferral identified.
+
+### Five KS3 comparisons — Reviewed — no change
+
+Each is in `public/assets/ks3-explorations.js` with its original context in `public/assets/ks3-lessons.js`. Source and both representations were reviewed individually. Each offers prediction, an explicit changed state and feedback. For each, no high-confidence P0–P2 finding or deferred change was identified.
+
+- **Atoms and compounds:** distinguish a mixture from a single substance by adding a different bonded pair; labels identify both atom types.
+- **Acids and alkalis:** interpret a rise from pH 3 to 5 while the solution remains acidic; numeric labels supplement colour.
+- **Nutrients:** compare the combinations provided by foods rather than assigning each food a single nutrient.
+- **Separation:** trace dissolved salt through filtration and into crystals after evaporation.
+- **Journey speed:** compare equal distances and differing times to reason about average speed.
+
+Verification for each: focused Playwright checks using system Chromium at 1280 px and 320 px switched to the changed state and back, checked pressed-state feedback and horizontal overflow. The diagrams were reviewed in source, not visually inspected in the browser. No implementation changes.
 
 ## Resume instructions
 
