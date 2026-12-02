@@ -691,7 +691,6 @@ const additionalOpeningFigures = {
   "chromatography": [moreGcseStepVisuals["chromatography"][1]],
   "electromagnet-switch": [moreGcseStepVisuals["electromagnet-switch"][2]],
   "selection-and-variation": [moreGcseStepVisuals["selection-and-variation"][0]],
-  "amylase-endpoint": [gcseWorkedLineVisuals["amylase-endpoint"][0], gcseWorkedLineVisuals["amylase-endpoint"][1]],
   "quadrat-evidence": [moreGcseStepVisuals["food-web-change"][2]],
   "reacting-masses": [gcseWorkedLineVisuals["reacting-masses"][0], gcseWorkedLineVisuals["reacting-masses"][1]],
   "temperature-evidence": [gcseWorkedLineVisuals["temperature-evidence"][0], gcseWorkedLineVisuals["temperature-evidence"][1]],
