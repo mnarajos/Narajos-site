@@ -2,7 +2,7 @@
 
 Started 2026-12-02 at checkout e8ad2cb. Inventory covers the checkout and known open-PR activities, including embedded selectable diagrams and diagram-practice activities. Statuses below describe audit progress, not scientific approval. Recheck open PRs and recent integration dates before reviewing or changing an item.
 
-The requested exclusion covers integrations during the four days preceding 2026-12-02 and pending PRs. Open PRs found: #195 (RP3), #192 (muscle contraction, not yet in this checkout), #191 (RP12 species distribution, not yet in this checkout and dependent on #192). Recent first-parent merges include #194 RP3, #188 RP7, #184 RP4, #186 RP11, #187 PhET neuron and #181 PhET isotope exploration. #189/#190/#193 affect embedded A-level topic 5 activities in `public/alevel/index.html`, not the standalone bioenergetics simulation file. Exclude the affected activities for now; verify scope at activity level rather than assuming all content in shared files is excluded.
+The requested exclusion covers integrations during the four days preceding 2026-12-02 and pending PRs. At the final check, open PRs were #196 (RP3), #192 (muscle contraction, not yet in this checkout), and #191 (RP12 species distribution, not yet in this checkout and dependent on #192). RP3 #195 merged on 2026-12-02. Recent first-parent merges include #194 RP3, #188 RP7, #184 RP4, #186 RP11, #187 PhET neuron and #181 PhET isotope exploration. #189/#190/#193 affect embedded A-level topic 5 activities in `public/alevel/index.html`, not the standalone bioenergetics simulation file. Exclude the affected activities for now; verify scope at activity level rather than assuming all content in shared files is excluded.
 
 ## Inventory
 
@@ -12,7 +12,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Enzyme inhibition | `public/teaching/simulations/enzyme-inhibition/` | Updated and verified | See review below |
 | Cardiac cycle | `public/teaching/simulations/cardiac-cycle/` | Updated and verified | See review below |
 | Neuron action potential | Catalogue links to external PhET | Not reviewed | Recent #187; excluded |
-| Water potential (RP3) | `public/alevel/water-potential/` | Not reviewed | Recent #194 and open #195; excluded |
+| Water potential (RP3) | `public/alevel/water-potential/` | Not reviewed | Recent #194/#195 and open #196; excluded |
 | Beetroot (RP4) | `public/alevel/beetroot/` | Not reviewed | Recent #184; excluded |
 | Chromatography (RP7) | `public/alevel/chromatography/` | Not reviewed | Recent #188; excluded |
 | Chloroplast extracts (RP8) | `public/alevel/#practical-8-simulation` | Reviewed — no change | See review below |
@@ -63,7 +63,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Anaerobic respiration in animals | Same (`anaer-animal`) | Updated and verified |
 | Anaerobic respiration in plants and fungi | Same (`anaer-plant`) | Updated and verified |
 | RP1 enzyme method | `public/alevel/practical-methods.js` | Reviewed — no change |
-| RP3 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP3 integration and open #195; conservatively excluded |
+| RP3 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP3 integration and open #196; conservatively excluded |
 | RP4 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP4 integration #184; conservatively excluded |
 | RP11 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP11 integration #186; conservatively excluded |
 | RP9 yeast comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
@@ -262,7 +262,7 @@ Interactive labelling and application activities are included even where the mod
 - Objective: connect photolysis, electron transport, proton gradients and formation of ATP and reduced NADP.
 - P0: NADP reduction was configured to require one electron. Changed its threshold to two, using the existing shared engine's threshold and product accounting. The oxygen-reduction threshold remains four. This replaces the earlier deferral after inspecting the engine and establishing a focused verification.
 - P1 deferred: detailed canvas labels are very small at 320 px; improving their readability requires a coordinated responsive treatment.
-- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px verified the bound substrate does not react with one electron, reacts with two and produces one reduced NADP; the oxidative-phosphorylation threshold remained four. Guided observation, full-model transition and horizontal overflow also passed. A 320 px full-model screenshot was inspected; desktop screenshot captured only.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px verified the bound substrate does not react with one electron, reacts with two and produces one reduced NADP; the oxidative-phosphorylation threshold remained four. Added the same focused regression check to `scripts/check-browser.mjs`. Guided observation, full-model transition and horizontal overflow also passed. A 320 px full-model screenshot was inspected; desktop screenshot captured only.
 
 ### Calvin cycle — Reviewed — no change
 
@@ -413,4 +413,10 @@ Verification for each: the shared component was mounted in a local browser harne
 
 ## Resume instructions
 
-Recheck open pull requests and the four-day integration window before resuming excluded items. Connected GitHub changed-file lists on 2026-12-02 confirm #191 adds a separate RP12 species-distribution activity, #192 adds muscle contraction and #195 changes RP3. A Deferred status records a reviewed activity with an unresolved proposed improvement. The local `node_modules/` directory was already untracked and is not part of this audit.
+Recheck open pull requests and the four-day integration window before resuming excluded items. Connected GitHub changed-file lists on 2026-12-02 confirm #191 adds a separate RP12 species-distribution activity and #192 adds muscle contraction; #195 merged and #196 continues RP3 work. A Deferred status records a reviewed activity with an unresolved proposed improvement. The local `node_modules/` directory was already untracked and is not part of this audit.
+
+## Final quality checks
+
+- `node scripts/check-site.mjs` passed; `scripts/check-alevel-practicals.mjs` passed using system Chromium at 320 and 1200 px.
+- The full `scripts/check-browser.mjs` was attempted twice with system Chromium. The first attempt lacked Playwright's full Chromium executable; after linking it, the zoom-extension check timed out waiting for its service worker before the new NADP regression check ran. The focused NADP check was run separately and passed. Full CI remains necessary on the PR's configured Chromium installation.
+- The complete source diff was reviewed with `git diff --check`. The untracked `node_modules/` directory predated the audit and was not committed.
