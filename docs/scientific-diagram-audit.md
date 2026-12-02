@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-mrsa-contact.svg` | F171 bacterial comparison `/human-biology/#catchup/f171/1.3.1.bacteria`; illustrate a possible contact route. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-myelin-change.svg` | F171 tissue teaching and worked model `/human-biology/#catchup/f171/1.2.1.tissues`; compare intact and damaged myelin. Assessment-sensitive. | Reviewed — no change in teaching use; model state remains to inspect. |
+| `public/human-biology/f171-node-biopsy-evidence.svg` | F171 lymphoma teaching and worked model `/human-biology/#catchup/f171/1.2.1.hodgkin`; relate biopsy to evidence. Assessment-sensitive. | Reviewed — no change in teaching use; model state remains to inspect. |
+| `public/human-biology/f171-pressure-readings.svg` | F171 repeat-measurement teaching and worked model `/human-biology/#catchup/f171/4.2.2`; interpret fictional readings in different conditions. Assessment-sensitive. | Reviewed — no change in teaching use; model states remain to inspect. |
 | `public/human-biology/f171-malaria-blood-cells.svg` | F171 protozoa teaching `/human-biology/#catchup/f171/1.3.1.protozoa`; relate illustrative red-cell loss to oxygen capacity. Assessment-sensitive. | Reviewed — no change in teaching use; other states remain to inspect. |
 | `public/human-biology/f171-malaria-vector.svg` | Same lesson; distinguish mosquito vector and parasite. Assessment-sensitive. | Reviewed — no change in teaching use; other states remain to inspect. |
 | `public/human-biology/f171-melanocytes.svg` | F171 tissue teaching `/human-biology/#catchup/f171/1.2.1.tissues`; show a conceptual melanocyte cluster. | Updated and verified — P1: shortened the cluster leader clear of its label. |
@@ -396,6 +400,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 contact, myelin, biopsy and pressure figures: inspected the four teaching or comparison figures at 320 and 1280 px. The plotted pressure points match the specified values and show the missing reading; the other examples qualify their conclusions. No source changes or assessment cues added. Model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 malaria, melanocyte and movement figures: inspected the four teaching figures at 320 and 1280 px. The captions distinguish vector and parasite, qualify symbolic cell counts and explain the simplified movement pathways. Shortened the melanocyte cluster leader so it no longer crosses the label; compared before/after at mobile and desktop and inspected the corrected 768 px view. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -603,10 +609,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-care-activity-timeline.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-grip-fasteners.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-mrsa-contact.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-myelin-change.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-node-biopsy-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-pressure-readings.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-pulse-oximetry.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-reflux-daily-life.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-risk-prevention.svg` — Not reviewed; purpose, contexts and provenance to establish.
