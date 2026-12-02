@@ -209,6 +209,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-growth-graph.svg` | F170 bacterial growth worked model `/human-biology/#catchup/f170/4.1.4`; interpret illustrative log viable counts. | Deferred — P2: mobile rendering reduces graph labels; assess a larger responsive worked-model layout. |
+| `public/human-biology/f170-growth-media.svg` | F170 growth recap `/human-biology/#catchup/f170/4.1.4/2`; compare ideal doubling and physical culture media. | Deferred — P2: mobile rendering makes the formula and captions small; assess a larger responsive recap layout. |
 | `public/human-biology/f170-gram-envelope.svg` | F170 bacterial classification teaching and worked model `/human-biology/#catchup/f170/4.1.1`; compare typical envelopes. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-gram-stain-sequence.svg` | Same lesson, teaching and worked model; compare typical staining outcomes. | Updated and verified — P1: labelled the purple cells in the first two stages so their appearance does not depend on colour alone. |
 | `public/human-biology/f170-glucose-response.svg` | F170 homeostasis teaching and worked model `/human-biology/#catchup/f170/3.1.1`; interpret an illustrative post-meal response. | Reviewed — no change; no priority finding. |
@@ -273,6 +275,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 growth figures: inspected the graph and media recap at 320, 768 and 1280 px. The graph matches the stated log values, and the recap identifies idealised cell doubling and solid versus liquid media. At 320 px the images shrink and some labels are small; resolving their containing layouts needs broader responsive review. No source changes. Other model states, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 Gram figures: inspected teaching figures at 320, 768 and 1280 px. The envelope labels identify the typical layer order and exaggerated spacing; the stain figure labels later outcomes and states that shape does not determine Gram class. Added direct white “Purple” labels within both cells in the first two stages; compared before and after at 320, 768 and 1280 px. White on purple contrast is 7.68:1. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other worked-model states, complete contrast and colour-vision checks, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -414,8 +418,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-gamete-patterns.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-gastric-mucus.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-growth-graph.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-growth-media.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-hepatocyte-features.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-insulin-targets.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-levels-organisation.svg` — Not reviewed; purpose, contexts and provenance to establish.
