@@ -46,7 +46,7 @@ try {
       if (set !== 'traps') {
         assert.equal(await page.locator(`a[href="${path}&from=gcse&revise=${set}"]`).count(),1);
       } else {
-        const extra=page.locator('.topic-more-practice').filter({hasText:'Other ways to revise this topic'});
+        const extra=page.locator('.topic-more-practice').filter({hasText:'More revision'});
         assert.equal(await extra.locator('a[href="#lesson-b6-traps"]').count(),1);
         assert.equal(await page.locator(`a[href="${path}&from=gcse&revise=traps"]`).count(),0);
       }
