@@ -8,7 +8,8 @@ try{
   const page=await browser.newPage({viewport:{width,height:900}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/alevel/choice-chamber/');
   assert.match(await page.locator('main').innerText(),/simulated/i);
-  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,`overflow at ${width}`);
+  const overflow=await page.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).slice(0,8).map(e=>({tag:e.tagName,cls:e.className?.baseVal||e.className,right:Math.round(e.getBoundingClientRect().right)}))}));
+  assert.ok(overflow.width<=overflow.viewport,`overflow at ${width}: ${JSON.stringify(overflow)}`);
   await page.locator('#task-c1 button[data-act="hint"]').click();assert.match(await page.locator('#task-c1').innerText(),/Hint:/);
   assert.equal(await page.locator('#task-c1 button[data-act="explain"]').count(),0);
   await page.evaluate(()=>{const x=window.__rp10;x.st().hintAt['c1:0']-=10001;x.renderTasks();});
