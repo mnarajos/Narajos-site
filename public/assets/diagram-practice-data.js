@@ -299,7 +299,7 @@ export const topics = {
     cue: "Compare the two patches and the size and spread of the squares used to sample them.",
     states: [["quadrats", "Sampling two meadow patches", "Each drawn grid is one quadrat of the same area. The drawing shows sampling positions. Use the supplied counts, rather than counting drawing marks.", "Two adjacent meadow patches. Six equal square grids sample locations in each patch."]],
     parts: { A: part(120, 123, "Square grid in the left patch", "Quadrat", "Defines a standard area to sample."),
-      B: part(268, 204, "Area around the grids on the left", "Patch A", "Mown weekly in this example."),
+      B: part(255, 250, "Area around the grids on the left", "Patch A", "Mown weekly in this example."),
       C: part(520, 83, "Area around the grids on the right", "Patch B", "Mown once a term in this example.") },
     questions: [
       point("Which item defines the area used for one sample?", "A", "A quadrat gives a fixed area for each sample."),
