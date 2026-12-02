@@ -11,7 +11,7 @@ Started on main `c8d9ae3`. This record covers the changes below, not a completed
 
 ## Reference limitation
 
-BBC Bitesize was requested as a design reference. The accessible web lookup reported its current teaching pages blocked by robots.txt. A current desktop or mobile visual comparison was therefore not completed; the readability and grouping principles above are general design choices, not claims about an observed BBC layout.
+The web lookup reports current BBC Bitesize teaching pages blocked by robots.txt. An independently accessible [BBC-hosted app image](https://ichef.bbci.co.uk/images/ic/1280xn/p063s6xq.jpg) shows the same GCSE Biology topic on phone and tablet: a clear topic heading and short introduction precede separate revision, video and test navigation, pagination and a prominent visual. This is a promotional image of the app, not evidence of current website behaviour or its question and feedback states. A [Bitesize-branded printed revision sample](https://www.pearsonschoolsandfecolleges.co.uk/asset-library/pdf/Secondary/Revision/BBC-Bitesize/9781406685763-bitesize-edexcel-gcse-9-1-combined-science-trilogy-revision-guide-higher.pdf) is another possible reference, but is a different medium. The general principles of hierarchy, proximity and purposeful sequencing are compatible with the app example; Narajos retains integrated checks. A direct desktop/mobile comparison of current KS3 and GCSE teaching and quizzes remains outstanding.
 
 ## Verification and remaining work
 
