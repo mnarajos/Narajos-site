@@ -24,7 +24,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Bioenergetics | `public/teaching/simulations/bioenergetics/` | Not reviewed | Recent #189, #190, #193 affect parts; identify eligible constituent models |
 | Ovulation and fertilisation | `public/human-biology/reproduction-simulation.js` | Not reviewed | |
 | Gas pressure | `public/ks3/particles/`, `public/assets/ks3-gas-pressure.js` | Reviewed — no change | See review below |
-| Changes of state | `public/assets/ks3-states.js` | Not reviewed | |
+| Changes of state | `public/assets/ks3-states.js` | Updated and verified | See review below |
 | Toy ramp | `public/assets/toy-ramp.js` | Not reviewed | |
 | Earth rotation (day and night) | `public/assets/ks3-catalogue.js` (`earth`) | Not reviewed | Check recent KS3 route integrations |
 | Circuit switch | `public/assets/ks3-catalogue.js` (`circuits`) | Not reviewed | Check recent KS3 route integrations |
@@ -51,6 +51,13 @@ The requested exclusion covers integrations during the four days preceding 2026-
 - Verification: source and associated explanation inspected; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium passed at 1280 px and 320 px for guided warming and compression, pause, free particle-count control, displayed ratios and horizontal overflow. Screenshots captured but not visually inspected. No implementation change.
 - Deferrals: none identified.
 
+### Changes of state — Updated and verified
+
+- Objective: compare particle arrangement and motion as a substance is heated or cooled, including phase changes.
+- P1: the tracker is reconstructed when phase composition changes; the former label could suggest continuous tracking between snapshots. Changed the label and added a brief reset note in `public/assets/ks3-states.js`; existing heating, cooling and motion remain unchanged.
+- Verification: source and diff inspected; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px exercised tracking, heat, melting, cooling and overflow. The 320 px model screenshot was visually inspected; desktop screenshot was captured but not visually inspected.
+- Deferred: continuous particle trajectories through phase changes would require a different model and reliable scientific/behavioural verification.
+
 ## Resume instructions
 
-Complete the inventory, including embedded models and their learning objectives. Inspect open PR file lists and recent merged changes before assigning eligibility; the open PR search on 2026-12-02 returned #191, #192 and #195. Review each eligible activity against the requested criteria, update its row immediately, and record priorities, evidence, verification and any deferrals. Do not infer review completion from inventory entries; the gas pressure entry is the only completed review so far. The local `node_modules/` directory was already untracked and is not part of this audit.
+Complete the inventory, including embedded models and their learning objectives. Connected GitHub changed-file lists confirm #191 adds a separate RP12 species-distribution activity and #192 adds muscle contraction; #195 changes RP3. Inspect recent merged changes before assigning eligibility; the open PR search on 2026-12-02 returned #191, #192 and #195. Review each eligible activity against the requested criteria, update its row immediately, and record priorities, evidence, verification and any deferrals. Do not infer review completion from inventory entries; only entries explicitly marked reviewed or updated have been reviewed. The local `node_modules/` directory was already untracked and is not part of this audit.
