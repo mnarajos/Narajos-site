@@ -59,7 +59,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Link reaction | Same (`link`) | Reviewed — no change |
 | Krebs cycle | Same (`krebs`) | Updated and verified |
 | Oxidative phosphorylation | Same (`oxphos`) | Updated and verified |
-| Light-dependent reaction | Same (`ldr`) | Deferred |
+| Light-dependent reaction | Same (`ldr`) | Updated and verified |
 | Calvin cycle | Same (`calvin`) | Reviewed — no change |
 | Anaerobic respiration in animals | Same (`anaer-animal`) | Updated and verified |
 | Anaerobic respiration in plants and fungi | Same (`anaer-plant`) | Updated and verified |
@@ -259,11 +259,12 @@ Interactive labelling and application activities are included even where the mod
 - Findings: the stages link the carbon loss and reduced carrier to the acetyl product; the summary distinguishes the two counting bases. No high-confidence P0–P2 change identified from the source review.
 - Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px selected the stage, sought the final event and checked horizontal overflow. Screenshots captured but not visually inspected. The first test looked for the full name at the final stage, where the interface uses “Acetyl CoA”; the corrected check passed. No change; no deferral identified.
 
-### Light-dependent reaction — Deferred
+### Light-dependent reaction — Updated and verified
 
 - Objective: connect photolysis, electron transport, proton gradients and formation of ATP and reduced NADP.
-- P0: the shared chemiosmosis engine configures NADP reduction with one electron per reduced NADP (`needE:1`), whereas NADP reduction requires two electrons. Correcting this needs coordinated animation, product accounting and verification of interactions with the shared engine; no speculative change made.
-- Verification: source reviewed; focused Playwright checks using system Chromium at 1280 px and 320 px exercised guided observation, transition to the full model, dark control and horizontal overflow. A 320 px screenshot of controls was inspected; desktop screenshot captured only. No implementation change.
+- P0: NADP reduction was configured to require one electron. Changed its threshold to two, using the existing shared engine's threshold and product accounting. The oxygen-reduction threshold remains four. This replaces the earlier deferral after inspecting the engine and establishing a focused verification.
+- P1 deferred: detailed canvas labels are very small at 320 px; improving their readability requires a coordinated responsive treatment.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px verified the bound substrate does not react with one electron, reacts with two and produces one reduced NADP; the oxidative-phosphorylation threshold remained four. Guided observation, full-model transition and horizontal overflow also passed. A 320 px full-model screenshot was inspected; desktop screenshot captured only.
 
 ### Calvin cycle — Reviewed — no change
 
