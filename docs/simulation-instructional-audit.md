@@ -31,15 +31,15 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Moments balance | `public/assets/ks3-catalogue.js` (`moments`) | Not reviewed | Check recent KS3 route integrations |
 | Lightning and thunder stages | `public/assets/ks3-catchup-models.js` (`light-and-sound`) | Not reviewed | Check recent #164 |
 | Pollen tube stages | `public/assets/ks3-catchup-models.js` (`reproduction`) | Not reviewed | |
-| Cell division stages | `public/assets/school-catchup-visuals.js` | Not reviewed | |
-| Isotope and ion comparisons | `public/assets/school-catchup-visuals.js` | Not reviewed | Existing staged diagram; #181 added a separate external exploration |
+| Cell division stages | `public/assets/school-catchup-visuals.js` | Reviewed — no change | |
+| Isotope and ion comparisons | `public/assets/school-catchup-visuals.js` | Reviewed — no change | Existing staged diagram; #181 added a separate external exploration |
 | PhET isotope exploration | `public/assets/lesson-media.js` (`atom-symbol`) | Not reviewed | Recent #181; excluded |
-| Power timeline | `public/assets/school-catchup-visuals.js` | Not reviewed | |
-| Lung gas exchange stages | `public/assets/school-catchup-visuals.js` | Not reviewed | |
-| Temperature and enzyme activity stages | `public/assets/school-catchup-visuals.js` | Not reviewed | |
-| Parallel circuit branch | `public/assets/gcse-catchup-visuals.js` | Not reviewed | |
-| Transverse wave point | `public/assets/gcse-catchup-visuals.js` | Not reviewed | |
-| Electromagnet switch | `public/assets/gcse-catchup-visuals.js` | Not reviewed | |
+| Power timeline | `public/assets/school-catchup-visuals.js` | Reviewed — no change | |
+| Lung gas exchange stages | `public/assets/school-catchup-visuals.js` | Reviewed — no change | |
+| Temperature and enzyme activity stages | `public/assets/school-catchup-visuals.js` | Reviewed — no change | |
+| Parallel circuit branch | `public/assets/gcse-catchup-visuals.js` | Reviewed — no change | |
+| Transverse wave point | `public/assets/gcse-catchup-visuals.js` | Reviewed — no change | |
+| Electromagnet switch | `public/assets/gcse-catchup-visuals.js` | Reviewed — no change | |
 | KS3 catch-up models | `public/assets/ks3-catchup-models.js` | Not reviewed | Expand into individual interactive activities; recent KS3 changes require exclusion checks |
 | Guided enzyme investigations | `public/teaching/enzyme-investigations/` | Not reviewed | Establish which activities are interactive models and check recent history |
 
@@ -281,6 +281,21 @@ Each is in `public/assets/ks3-explorations.js`, with related diagrams in `public
 - **Metals:** compare iron in copper sulfate with the reverse pairing.
 
 Verification for each: focused Playwright checks using system Chromium at 1280 px and 320 px switched to the changed state and back, checked pressed-state feedback and horizontal overflow. Diagrams were reviewed in source, not visually inspected in the browser. No implementation changes.
+
+### Eight staged visual activities — Reviewed — no change
+
+Source diagrams and lesson context were reviewed individually. All use labelled stage controls and equivalent figure descriptions. No high-confidence P0–P2 finding or deferred change was identified in these reviews.
+
+- **Cell division** (`school-catchup-visuals.js`, `mitosis`): sequence DNA copying, separation and cell division.
+- **Isotope and ion comparisons** (same, `atomic-number`): distinguish a neutron change from electron loss while retaining proton count. The separate PhET exploration from #181 remains excluded.
+- **Power timeline** (same, `energy-transfer`): distinguish joules per second from total energy using two durations.
+- **Lung gas exchange** (same, `gas-exchange`): compare diffusion distance at normal and thicker barriers.
+- **Enzyme temperature** (same, `enzymes`): compare collision frequency with changes to the active site after strong heating.
+- **Parallel circuit** (`gcse-catchup-visuals.js`, `parallel-circuits`): compare intact branches with one branch open.
+- **Transverse wave** (same, `wave-motion`): distinguish the direction of the travelling pattern from the marked point's oscillation.
+- **Electromagnet** (same, `electromagnet-switch`): compare the coil's field with and without current.
+
+Verification for each: focused Playwright checks using system Chromium at 1280 px and 320 px activated the last and first stages, checked pressed-state feedback and horizontal overflow. Diagrams were reviewed in source, not visually inspected in the browser. No implementation changes.
 
 ## Resume instructions
 
