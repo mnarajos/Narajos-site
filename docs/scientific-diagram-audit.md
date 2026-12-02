@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source | Context and purpose | Status |
 | --- | --- | --- |
+| `public/human-biology/cell-culture-vessel.svg` | F170 cell-culture recap `/human-biology/#catchup/f170/1.2.3`; identify cells, medium and controlled conditions. | Reviewed — no change; no priority finding. |
 | `public/human-biology/cell-counting-chamber.svg` | F170 counting lesson `/human-biology/#catchup/f170/1.1.2.counting`, teaching and worked model; area and chamber depth. | Reviewed — no change; no priority finding. |
 | `public/human-biology/cell-counting-impedance.svg` | Same counting lesson, teaching; aperture and illustrative impedance pulses. | Reviewed — no change; no priority finding. |
 | `public/human-biology/cell-counting-clumps.svg` | Same counting lesson, worked model; compare separated cells and a clump. | Reviewed — no change; no priority finding. |
@@ -223,6 +224,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 cell-culture review: inspected the recap image at 320, 768 and 1280 px. Labels identify the cover, medium and cells, while the accompanying text names suitable conditions and aseptic handling; the diagram does not claim that a cover guarantees sterility. The alternative describes the simplified setup. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 cell-counting review: inspected the chamber and impedance teaching figures and clumps worked-model state at 320, 768 and 1280 px. The chamber distinguishes area and depth, the impedance figure relates count and pulse height to particle events and volume, and the clumps figure cautions that a pulse does not prove viability. The descriptions and captions preserve the simplified context; labels and relationships remain legible in the checked views. No source changes. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -286,7 +289,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/cell-culture-vessel.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/cell-er-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/cell-mito-protein-import.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/cell-nucleus-rer.svg` — Not reviewed; purpose, contexts and provenance to establish.
