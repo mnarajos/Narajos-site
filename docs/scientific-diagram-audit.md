@@ -52,7 +52,7 @@ These sources were introduced by site commits in the history of `public/assets/k
 | `root-cell-check.svg` — Unfamiliar root cell | Year 9 cell-structures catch-up check; assessment, preserve A/B/C labels | Not reviewed |
 | `gut-transport-check.svg` — Gut transport | Year 9 active-transport catch-up check; assessment, preserve demand | Not reviewed |
 
-All paths in this table are under `public/assets/ks3-diagrams/`. Preliminary screenshots of the two cell diagrams in `/ks3/cells/` at 320, 768 and 1280 px show smaller labels at 320 px; inspect all reuse contexts and available controls before assigning a finding.
+All paths in this table are under `public/assets/ks3-diagrams/`. Preliminary screenshots of the two cell diagrams in `/ks3/cells/` and the Year 9 cell-structures catch-up comparison at 320, 768 and 1280 px show small labels at 320 px. The inspect controls select a single figure but do not enlarge it at that width. Review the remaining scaffold and specialised-cell use, accessibility and possible local scrolling or enlargement before assigning a finding; a shared layout change would need wider regression checks. No changes made.
 
 ## Discovery still required
 
