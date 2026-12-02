@@ -63,10 +63,10 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Calvin cycle | Same (`calvin`) | Reviewed — no change |
 | Anaerobic respiration in animals | Same (`anaer-animal`) | Updated and verified |
 | Anaerobic respiration in plants and fungi | Same (`anaer-plant`) | Updated and verified |
-| RP1 enzyme method | `public/alevel/practical-methods.js` | Not reviewed |
-| RP3 method | `public/alevel/practical-methods.js` | Not reviewed |
-| RP4 method | `public/alevel/practical-methods.js` | Not reviewed |
-| RP11 method | `public/alevel/practical-methods.js` | Not reviewed |
+| RP1 enzyme method | `public/alevel/practical-methods.js` | Reviewed — no change |
+| RP3 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP3 integration and open #195; conservatively excluded |
+| RP4 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP4 integration #184; conservatively excluded |
+| RP11 method | `public/alevel/practical-methods.js` | Not reviewed | Related RP11 integration #186; conservatively excluded |
 | RP8 chloroplast extract comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
 | RP9 yeast comparison | `public/alevel/practical-mechanisms.js` | Reviewed — no change |
 | KS3 atoms and compounds comparison | `public/assets/ks3-explorations.js` | Reviewed — no change |
@@ -405,6 +405,12 @@ Each activity's diagram description, labelled roles, question prompts and feedba
 - **Inheritance:** interpret allele combinations and probabilities in a carrier cross.
 
 Verification for each: the shared component was mounted in a local browser harness using system Chromium at 1280 px and 320 px; image loading, alternative text, description and horizontal overflow passed. At 320 px the first question was answered and checked successfully for each. An earlier attempt used an incorrect “Check” selector; the actual control is “Check answer”. The remaining questions and course-specific mounting were not exercised in this focused check. No implementation changes.
+
+### RP1 enzyme endpoint activity — Reviewed — no change
+
+- Objective: interpret timed clearing as an endpoint and use reciprocal time to compare rates.
+- Findings: the simulated views have text as well as colour, the worked reading separates observation interval from exact endpoint, and application requires controlling temperature. No high-confidence P0–P2 change or deferred improvement identified.
+- Verification: source reviewed; focused Playwright checks with system Chromium at 1280 px and 320 px exercised the table, a correct reciprocal-time response and horizontal overflow. Initial test assumptions about the button's accessible name and success message were corrected. No visual inspection or implementation change.
 
 ## Resume instructions
 
