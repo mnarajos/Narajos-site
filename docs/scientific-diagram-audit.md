@@ -209,6 +209,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/epithelia-comparison.svg` | F170 tissue recap `/human-biology/#catchup/f170/1.2.2`; compare squamous, ciliated and cuboidal layers. | Reviewed — no change; no priority finding. |
 | `public/human-biology/digestion.svg` | F174 digestion teaching, worked model and key-ideas recap `/human-biology/#catchup/f174/a3`; trace starch digestion, absorption and use. | Reviewed — no change; no priority finding. |
 | `public/human-biology/dexa-scan.svg` | F170 imaging recap `/human-biology/#catchup/f170/2.1.3/2`; follow a simplified DXA beam and estimate. | Reviewed — no change; no priority finding. |
 | `public/human-biology/connective-tissue-comparison.svg` | F170 tissue recap `/human-biology/#catchup/f170/1.2.2/2`; compare bone and cartilage cells and matrix. | Updated and verified — P1: identify cells by dot shape rather than colour alone. |
@@ -235,6 +236,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 epithelial-shapes review: inspected the recap figure at 320, 768 and 1280 px. Labels and diagrams distinguish a thin squamous layer, cilia moving surface material and cuboidal cells; arrows do not obscure the relationships. The caption and alternative describe the selected examples. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 division-fields assessment review: inspected the independent-practice figure at 320, 768 and 1280 px. Field A shows long and short doubled structures moving to each pole, while B shows long and short single structures moving apart; this supports the question’s comparison without naming the divisions. The alternative describes the same visible evidence without supplying the classification. No page overflow or source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -312,7 +315,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/epithelia-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/er-profiles.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-age-fertility.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-alveolar-area.svg` — Not reviewed; purpose, contexts and provenance to establish.
