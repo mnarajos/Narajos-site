@@ -202,13 +202,15 @@ Original generated diagrams in `public/assets/ks3-catchup-models.js` and `public
 
 | State | Purpose | Status |
 | --- | --- | --- |
-| Flower: pollen reaches stigma (`flower(false)`) | Show pollination. | Not reviewed |
-| Flower: pollen misses stigma (`flower(true)`) | Contrast an unsuccessful transfer. | Not reviewed |
-| Flower: pollen tube grows (`flower(false, true)`) | Show the route towards the ovule. | Not reviewed |
-| Sequence: pollination (`science-sequence`, stage 1) | Show a pollen grain reaching the stigma. | Not reviewed |
-| Sequence: tube starts (`science-sequence`, stage 2) | Show growth down the style. | Not reviewed |
-| Sequence: tube reaches ovule (`science-sequence`, stage 3) | Show the male nucleus travelling towards an ovule. | Not reviewed |
-| Sequence: fertilisation (`science-sequence`, stage 4) | Show the nuclei joining. | Not reviewed |
+| Flower: pollen reaches stigma (`flower(false)`) | Show pollination. | Reviewed — no change |
+| Flower: pollen misses stigma (`flower(true)`) | Contrast an unsuccessful transfer. | Updated and verified — P1: moved the arrow clear of the Anther label. |
+| Flower: pollen tube grows (`flower(false, true)`) | Show the route towards the ovule. | Reviewed — no change |
+| Sequence: pollination (`science-sequence`, stage 1) | Show a pollen grain reaching the stigma. | Reviewed — no change |
+| Sequence: tube starts (`science-sequence`, stage 2) | Show growth down the style. | Reviewed — no change |
+| Sequence: tube reaches ovule (`science-sequence`, stage 3) | Show the male nucleus travelling towards an ovule. | Reviewed — no change |
+| Sequence: fertilisation (`science-sequence`, stage 4) | Show the nuclei joining. | Reviewed — no change |
+
+Pollen model review: inspected the three model states and four sequence stages in the lesson at 320, 768 and 1280 px. In the missed-pollen state the arrow crossed the Anther label; changed only its endpoint to point left into clear space while still starting at the anther. Compared before/after at all three widths; the other states and stage descriptions retain the pollination, tube-growth and fertilisation distinctions. No page overflow observed. Keyboard state selection and sequence next/back passed at 320 px. `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and manual screen-reader checks remain outstanding. See Git history for this audit commit.
 
 ## Discovery still required
 

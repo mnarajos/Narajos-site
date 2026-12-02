@@ -19,7 +19,7 @@ export function cyclist(reduced, {showExplanation = true} = {}) {
 }
 
 function flower(missed, tube = false) {
-  const pollen = missed ? arrow(86,77,32,52,rust,3.5) : arrow(88,77,146,47,rust,3.5);
+  const pollen = missed ? arrow(86,77,28,70,rust,3.5) : arrow(88,77,146,47,rust,3.5);
   return picture(tube ? "Fertilisation can happen in the ovule" : missed ? "Pollen misses the stigma" : "Pollination",
     diagram(tube ? "A pollen tube grows down the style to the ovule. A male sex cell can reach the female sex cell."
       : missed ? "Pollen moves away from the anther without reaching the stigma." : "Pollen moves from an anther to the stigma.", `
