@@ -17,6 +17,7 @@ try{
    assert(await region.locator('table caption').innerText(),'A table must retain its caption');
    assert.equal(await region.getAttribute('tabindex'),'0');
    assert.equal(await region.evaluate(el=>getComputedStyle(el).overflowX),'auto');
+   assert(await region.locator('th').first().evaluate(el=>parseFloat(getComputedStyle(el).paddingLeft)>0),'Table headings need cell spacing');
   }
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`Root-tip page overflow at ${width}`);
   if(width===320){
@@ -47,6 +48,8 @@ try{
  await osmTable.first().waitFor();
  assert.equal(await osmTable.first().getAttribute('tabindex'),'0');
  assert.equal(await osmTable.first().evaluate(el=>getComputedStyle(el).overflowX),'auto');
+ const unitHeading=osmTable.first().locator('th').first();
+ assert.equal(await unitHeading.evaluate(el=>{const n=el.firstChild,i=n.textContent.indexOf('mol');const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+'mol dm⁻³'.length);return r.getClientRects().length}),1,'Keep the compound concentration unit on one line');
  await osmosis.close();
  const human=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
  await human.goto(base+'/human-biology/#catchup/f176/a2?review=6');
