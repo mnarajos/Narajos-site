@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-surface-comparison.svg` | F170 specialised-surface teaching `/human-biology/#catchup/f170/1.1.1.surfaces`; compare microvilli, cilia and a thin barrier. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-tubule-atp.svg` | Same lesson, comparison and worked model; show the indirect ATP link to sodium-glucose uptake. | Reviewed — no change in comparison use; worked-model state remains to inspect. |
+| `public/human-biology/f170-tubule-limits.svg` | Same lesson, later worked model; compare reduced brush border and impaired pumping. | Deferred — P2: narrow worked-model layout reduces label size. |
+| `public/human-biology/f170-tubule-transport.svg` | Same lesson, comparison and worked model; follow sodium and glucose across a cell. | Updated and verified — P1: separated outgoing arrows from the uptake label; narrow model text still needs responsive review. |
 | `public/human-biology/f170-rod-cone-structure.svg` | F170 signalling teaching `/human-biology/#catchup/f170/1.1.1.signals`; compare idealised photoreceptor structures. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-sister-chromatids.svg` | F170 mitosis teaching and worked model `/human-biology/#catchup/f170/1.1.5`; trace each sister chromatid. | Reviewed — no change in teaching use; worked-model states remain to inspect. |
 | `public/human-biology/f170-smooth-filaments.svg` | F170 muscle worked model `/human-biology/#catchup/f170/1.1.1.muscle`; compare actin and myosin in a smooth muscle cell. | Deferred — P2: narrow worked-model layout reduces label size. |
@@ -336,6 +340,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 surface and tubule figures: inspected the four comparison or model figures at 320 and 1280 px. Shortened only the starts of the two outgoing transport arrows to separate them from the uptake label; compared before and after at 320 and 1280 px, inspected the corrected 768 px view and the initial model at 320 px. The model still shrinks text at narrow widths, as does the limits figure. Captions distinguish direct ATP use from the sodium gradient and qualify omitted steps. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Later model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 receptor, chromatid and muscle models: inspected the rod/cone and sister-chromatid teaching figures and both smooth-muscle worked states at 320 and 1280 px. The teaching captions qualify the simplified structures; the muscle model uses line thickness and labels for the filament types. Both muscle figures shrink text in the narrow model container, deferred for responsive review. No source changes. Sister-chromatid worked states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -513,11 +519,7 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-mitochondrial-donation.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-stem-cell-states.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-surface-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-transplant-risk.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-tubule-atp.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-tubule-limits.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-tubule-transport.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-vad-risks.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-ventilation-example.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-ventricle-damage.svg` — Not reviewed; purpose, contexts and provenance to establish.
