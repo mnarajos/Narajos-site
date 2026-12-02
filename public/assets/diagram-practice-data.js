@@ -264,7 +264,7 @@ export const topics = {
   },
   sarcomere: {
     group: "A-level Biology", title: "Sliding filaments in a sarcomere",
-    cue: "Compare the positions of the ends of the blue filaments. Watch the distance between the Z lines and the width of the A band.",
+    cue: "Select each sarcomere length and compare the distance between the Z lines, the filament overlap and the width of the A band.",
     states: [
       ["sarcomere-long", "Longer sarcomere", "The Z lines are farther apart, with less overlap between actin and myosin.", "Blue thin filaments attach to the outer Z lines. Thick red filaments occupy the central A band."],
       ["sarcomere-short", "Shorter sarcomere", "The Z lines are closer and overlap is greater. The thick and thin filaments keep the same lengths.", "The Z lines and attached blue filaments have moved inwards. The red filaments and A band have the same width."]

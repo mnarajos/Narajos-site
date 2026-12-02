@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate of an enzyme-controlled reaction (RP1) – Narajos.com</title>
+<meta name="description" content="Investigate temperature and the rate of a simulated enzyme reaction.">
+<link rel="canonical" href="https://narajos.com/alevel/enzyme-rate/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Trypsin and milk (RP1) – Narajos"><meta property="og:description" content="Investigate temperature and the rate of a simulated enzyme reaction."><meta property="og:url" content="https://narajos.com/alevel/enzyme-rate/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Trypsin and milk (RP1) – Narajos"><meta name="twitter:description" content="Investigate temperature and the rate of a simulated enzyme reaction."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css">
+<style>
+/* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
+:root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
+--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:#2e7a33;
+--o2:#2f6fb5;--co2:#b8691c;--cc:#4a5565;--water:#d6eaf8;--susp:#f7f1d6;--oil:#f0cf5e;--yeast:#c9a86a;--yeast-b:#a49d90;--yeast-s:#7d6536;--pellet:#f4f1ea;--dye:#c2513b;--bung:#5a6372;--glass:#fbfdff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}}
+:root[data-theme=dark]{color-scheme:dark;--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-arch{fill:var(--ink);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+main{padding-top:1.25rem;padding-bottom:2rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.25rem 0 .5rem;font-weight:800;letter-spacing:-.01em;border-bottom:4px solid var(--tc);padding-bottom:.35rem;display:inline-block}
+h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{color:var(--muted)}
+.spec{color:var(--muted);font-size:.86rem;margin:.15rem 0 .3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(28,28,30,.18);transition:transform .08s,box-shadow .08s}
+.btn.primary{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(28,28,30,.18)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:40px;padding:.3rem .9rem;font-weight:700;font-size:.92rem;color:var(--acc)}
+.seg input:checked+span{background:var(--acc);color:var(--acc-ink)}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:-5px}
+.seg input:disabled+span{opacity:.55;cursor:default}
+.note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
+.gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
+.badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--tc)}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt .otext{flex:1}
+.mark{font-weight:700;font-size:.9rem;white-space:nowrap}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.right .mark{color:var(--good)}.wrong .mark{color:var(--bad)}
+.opt.out{opacity:.6;cursor:default}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;padding:0}
+.fb{border-radius:14px;padding:.2rem 1rem .7rem;margin:.6rem 0;border:2px solid}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.good.new{animation:pop .4s ease-out}.fb.bad.new{animation:nudge .3s ease-in-out}
+.fb.idk{background:var(--acc-soft);border-color:var(--acc)}
+.fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+.numlab{font-weight:700;display:block;margin:.3rem 0}
+.numrow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.numrow input{max-width:12rem}
+.unit{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.chip{font:inherit;min-height:44px;padding:.45rem .85rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line);font-weight:600}
+.chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.chip .tick{color:var(--good);font-weight:800}.chip.sel .tick{color:inherit}
+.fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
+.fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
+.fig td.n{text-align:right;font-variant-numeric:tabular-nums}
+.f-ink{stroke:var(--ink);fill:none;stroke-width:2}
+.f-thin{stroke:var(--ink);fill:none;stroke-width:1.3}
+.f-txt{fill:var(--ink);font:600 15px system-ui,sans-serif}
+.f-sm{fill:var(--muted);font:500 12px system-ui,sans-serif}
+.f-grid{stroke:var(--line);stroke-width:1}
+.f-axis{stroke:var(--ink);stroke-width:1.6}
+.f-line{fill:none;stroke:var(--acc);stroke-width:2.5}
+.f-line2{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 4}
+.f-zero{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.f-dot{fill:var(--acc)}.f-dot2{fill:var(--ink)}
+/* Page-specific: task cards, apparatus, controls */
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow)}
+.task.done{border-left-color:var(--good)}
+.task p{margin:.3rem 0}
+.task .need{font-size:.93rem;margin:.5rem 0}
+.task .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.msg{color:var(--bad);font-weight:700;margin:.4rem 0 0}.msg:empty{display:none}
+.ok{color:var(--good);font-weight:700}.notyet{color:var(--muted);font-weight:600}
+.readout{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;padding:.1rem .2rem .4rem}
+.readout b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.readout .st{margin-left:auto;font-size:.9rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:var(--acc-soft)}
+.app svg{display:block;width:100%;height:auto;max-width:34rem;margin:0 auto}
+.runbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 .2rem}
+.runbar .btn{flex:1 1 7rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;margin:.3rem .2rem}
+.legend svg{width:2.2rem;height:1rem;vertical-align:-.2em}
+.tally{font-size:.9rem;color:var(--muted);margin:.2rem .2rem 0}
+.ctrls{display:grid;gap:.7rem;margin:.3rem 0}
+.ctrls .cl{font-weight:700;font-size:.93rem;margin:0 0 .25rem}
+.ctrls fieldset{border:0;margin:0;padding:0;min-width:0}
+.ctrls .seg{border-radius:14px}
+.gsvg svg{display:block;width:100%;height:auto;max-width:28rem;margin:0 auto}
+.gsvg .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+.a-water{fill:var(--water)}.a-susp{fill:var(--susp)}.a-oil{fill:var(--oil);opacity:.9}
+.a-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1}.boiled .a-cell{fill:var(--yeast-b)}
+.a-pel{fill:var(--pellet);stroke:var(--ink);stroke-width:1}
+.a-gauze{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.a-glass{fill:var(--glass);stroke:var(--ink);stroke-width:2}
+.a-bung{fill:var(--bung)}
+.a-cap{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.a-bore{fill:none;stroke:var(--glass);stroke-width:4;stroke-linecap:round}
+.a-dye{stroke:var(--dye);stroke-width:4.5;stroke-linecap:butt}
+.m-o2{fill:var(--o2)}.m-co2{fill:var(--co2)}.m-c{fill:var(--cc)}
+.a-note{fill:var(--ink);font:700 12px system-ui,sans-serif}
+
+/* Wide screens: tasks beside the apparatus, results side by side */
+@media (min-width:68rem){.wrap{max-width:78rem}
+ .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:start}
+ .col-app{position:sticky;top:.75rem;max-height:calc(100vh - 1.5rem);overflow-y:auto;padding:0 .3rem .3rem}
+ .col-app>h2:first-child,.col-tasks>.chips:first-child{margin-top:0}
+ .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+ .lead{max-width:60rem}
+ .col-app .app svg{max-width:27rem}}
+/* RP9 v2: sections, panels, paired examples, worked examples, written answers */
+.phases{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.phases .ph{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-right:.25rem}
+.ptabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .5rem}
+.sechead{margin-bottom:.4rem}.sechead h2{margin:.1rem 0 .2rem}.sechead .phase{margin:0;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.prog{margin:.2rem 0;font-size:.88rem;color:var(--muted)}.pbar{height:6px;border-radius:9px;background:var(--grey-soft);overflow:hidden}.pbar span{display:block;height:100%;background:var(--tc)}
+.task h3{margin:.1rem 0 .5rem;font-size:1.08rem}
+.steps{margin:.3rem 0 .6rem;padding-left:1.3rem}.steps li{margin:.35rem 0}
+.worked{background:var(--acc-soft);border-radius:10px;padding:.55rem .85rem;margin:.6rem 0}.worked p{margin:.25rem 0}.wlab{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.fresh{font-weight:800;color:var(--acc);margin:.2rem 0}
+.help{margin:.4rem 0 0}.hint{background:var(--warn-soft);border-radius:10px;padding:.5rem .8rem}
+fieldset.q legend.sub{font-size:1rem;margin-top:.6rem}
+.donelist{margin:.8rem 0;font-size:.93rem}.donelist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.donelist li{margin:.25rem 0}
+.badge.b-ind{background:var(--good-soft);border-color:var(--good)}.badge.b-sup{background:var(--amb-soft);border-color:var(--amb)}.badge.b-self{background:var(--acc-soft);border-color:var(--acc)}
+.btn.small{min-height:40px;padding:.35rem .8rem;font-size:.92rem}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;resize:vertical}
+textarea:disabled{opacity:.85}
+.crit{margin:.7rem 0}.copt{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .7rem;margin:.35rem 0;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.copt input{width:1.25rem;height:1.25rem;flex:none;margin-top:.15rem;accent-color:var(--acc)}.copt em{display:block;font-style:normal;font-size:.85rem;font-weight:700}
+.pair{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:34rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.6rem;display:flex;flex-direction:column;gap:.4rem}
+.pcard h4{margin:0;font-size:1rem;color:var(--tc)}.pcard svg{width:100%;height:auto;display:block}.pres{margin:0;font-size:.93rem}
+.info{background:var(--warn-soft);border-radius:10px;padding:.6rem .85rem;font-size:.95rem}
+#p-task svg{width:100%;height:auto;display:block;max-width:34rem;margin:0 auto}
+.figh{margin:.2rem .2rem .4rem;font-size:1rem}.sumh{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#assume ul{margin:.4rem 0 .2rem;padding-left:1.2rem}#assume li{margin:.3rem 0}
+.f-open{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.a-tube{fill:none;stroke:var(--ink);stroke-width:2}.a-therm{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.a-thermb{fill:var(--dye);stroke:var(--ink);stroke-width:1.2}
+.a-bubble{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.65}
+.m-sol{fill:var(--susp);opacity:.55}.m-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1.2}
+.k-mbb{fill:#2858be;stroke:var(--ink);stroke-width:.8}.k-mbr{fill:var(--card);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.k-o2{fill:var(--o2)}.k-co2{fill:var(--co2)}.k-c{fill:var(--cc)}.k-fl{fill:none;stroke:var(--amb);stroke-width:1.5}
+.a-koh{fill:#cfe3ef;stroke:var(--ink);stroke-width:.8}.a-chemx{fill:#e7d9f2;stroke:var(--ink);stroke-width:.8}
+.a-seed{fill:#c9a86a;stroke:var(--ink);stroke-width:.8}.a-bead{fill:var(--card);stroke:var(--ink);stroke-width:1}.a-louse{fill:#7a7f87;stroke:var(--ink);stroke-width:.8}
+.a-plunger{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1}.a-dyeline{fill:none;stroke:var(--dye);stroke-width:4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-koh{fill:#2a4352}:root:not([data-theme=light]) .a-chemx{fill:#3f3150}}
+:root[data-theme=dark] .a-koh{fill:#2a4352}:root[data-theme=dark] .a-chemx{fill:#3f3150}
+/* RP11 glucose calibration */
+.t-glass{fill:none;stroke:var(--ink);stroke-width:1.4}.t-lab{font-size:10px}.t-rack{fill:var(--bung)}
+.t-bath{fill:var(--card);stroke:var(--ink);stroke-width:1.4}.t-bathw{fill:var(--water);opacity:.7}
+.t-bottle{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.t-barrel{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}
+.t-cuv{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}.t-fp{fill:rgba(120,110,100,.35);stroke:none}
+.t-colo{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1.4}.t-slot{fill:var(--ink)}.t-disp{fill:#1d2b24;stroke:var(--ink)}.t-dtxt{fill:#7df0a4;font:700 14px ui-monospace,Menlo,monospace}
+.g-maj{stroke:var(--line);stroke-width:.9}.g-min{stroke:var(--line);stroke-width:.45;opacity:.7}.g-line{fill:none;stroke:var(--acc);stroke-width:2.2}
+.g-pt{fill:none;stroke:var(--ink);stroke-width:1.8}.g-umark{fill:var(--amb);stroke:var(--ink);stroke-width:.6}.g-guide{fill:none;stroke:var(--amb);stroke-width:1.4;stroke-dasharray:4 3}.g-gtxt{fill:var(--ink);font-weight:700}
+.z-box{fill:var(--card);stroke:var(--line);stroke-width:1.4}.z-cu2{fill:#3a70ce;stroke:var(--ink);stroke-width:.7}.z-cu1{fill:#a5432a;stroke:var(--ink);stroke-width:.5}.z-cu1q{fill:#f6f6f4;stroke:var(--ink);stroke-width:.8}
+.z-glu{fill:#f4d35e;stroke:var(--ink);stroke-width:.9}.z-used{fill:#bfbfbf;stroke:var(--ink);stroke-width:.9}.z-suc{fill:#e8c7e8;stroke:var(--ink);stroke-width:.9}
+.z-flok{fill:none;stroke:#e0592a;stroke-width:2}.z-flno{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.l-lamp{fill:#ffe27a;stroke:var(--ink)}.l-cuv{fill:none;stroke:var(--ink);stroke-width:1.4}.l-det{fill:var(--grey-soft);stroke:var(--ink)}
+#p-lab .runbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem;align-items:stretch}
+#p-lab .runbar .btn{width:100%;margin:0;line-height:1.25;padding:.55rem .6rem}
+.pfig svg{width:100%;height:auto;display:block;max-width:24rem;margin:0 auto}.dfig svg{max-width:30rem}
+.meth{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem .6rem 2rem}
+#p-rx .tsel{margin:.2rem 0 .5rem}#zsvg,#lsvg,#gsvg{display:block;width:100%;height:auto;max-width:30rem;margin:0 auto}
+#gfig .ctrls{margin-top:.4rem}
+
+.app .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+
+/* RP11 v2: areas, hub, method comparison, visual strip */
+.phases .cnt{font-size:.8rem;font-weight:700;opacity:.8;margin-left:.2rem}
+.hub{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}@media (min-width:40rem){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem}.vcard.key{border-color:var(--tc)}
+.vcard h3{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.vcard p{margin:0}.vcard .btn{align-self:flex-start;margin-top:auto}
+.strip{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.5rem;padding:0;margin:.3rem 0 .6rem}
+.strip li{background:var(--acc-soft);border-radius:10px;padding:.4rem;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.86rem;gap:.2rem}
+.strip svg{width:3.4rem;height:auto}.ic{fill:none;stroke:var(--ink);stroke-width:1.6}.icl{fill:var(--acc);stroke:none}.icb{fill:#3a70ce;stroke:none}.icc{stroke:var(--acc);stroke-width:2.4}.ict{fill:var(--ink);stroke:none;font:700 9px system-ui,sans-serif}
+.mcomp{display:grid;gap:.6rem;grid-template-columns:minmax(0,1fr)}@media (min-width:30rem){.mcomp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mcol{border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem}.mcol h4{margin:.1rem 0 .3rem;color:var(--tc)}
+.mcol dl{margin:0}.mcol dt{font-weight:800;font-size:.82rem;margin-top:.4rem}.mcol dd{margin:0;font-size:.9rem}
+.mvis svg{width:100%;max-width:14rem;height:auto;display:block}.mv-g{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.mv-d{fill:#7a2a18}.mv-a{fill:none;stroke:var(--ink);stroke-width:1.2}.mv-c{fill:none;stroke:var(--acc);stroke-width:2.4}.mv-t{fill:var(--ink);font:700 10px system-ui,sans-serif}
+.mline{font-size:.9rem;margin:.3rem 0}.chg{color:var(--bad);font-weight:700}
+.obs{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem}
+#cadvw{margin-top:.4rem}#cadvw .ctrls{margin-top:.3rem}
+.strip .sn{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:.8rem}
+
+/* v3: hide the lab on the optional-methods hub */
+.hubmode .col-app,.hubmode #resh,.hubmode #results,.hubmode #assume{display:none}
+@media (min-width:68rem){.hubmode .lab{display:block}}
+.opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
+.tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
+select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+/* RP3 water potential */
+.a-sol{fill:var(--water)}
+.a-cyl{fill:#ecd9a0;stroke:var(--ink);stroke-width:.8}.a-skin{fill:#8a6a3c;stroke:none}
+.a-tile{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.a-potato{fill:#b8935a;stroke:var(--ink);stroke-width:1.2}.a-potin{fill:#ecd9a0;stroke:none}
+.a-borer{fill:#b9bec6;stroke:var(--ink);stroke-width:1}.a-borerh{fill:var(--bung);stroke:var(--ink);stroke-width:1}
+.a-towel{fill:#f5f1e6;stroke:var(--line);stroke-width:1.2}.a-pan{fill:#c9ced6;stroke:var(--ink);stroke-width:1}
+.g-eb{fill:none;stroke:var(--ink);stroke-width:1.3}.g-rep{fill:var(--card);stroke:var(--muted);stroke-width:1.2}.g-mean{fill:var(--acc);stroke:var(--ink);stroke-width:.8}
+.g-line2{fill:none;stroke:var(--acc);stroke-width:2.2}.g-rdot{fill:var(--ink)}
+.k-w{fill:#3a86d6}.k-sol{fill:#8d8f96;stroke:var(--ink);stroke-width:.5}
+.k-mem{fill:none;stroke:#d98a2b;stroke-width:2.2}.k-mem2{fill:none;stroke:#d98a2b;stroke-width:1.2;opacity:.7}.k-wall{fill:none;stroke:#2e7a33;stroke-width:5;opacity:.6}
+.z-out{fill:var(--water);opacity:.35}.z-in{fill:#eef4dd;opacity:.8}.z-wallb{fill:#2e7a33;opacity:.18}.z-fib{stroke:#2e7a33;stroke-width:1.2;opacity:.7}
+.z-push{fill:none;stroke:var(--bad);stroke-width:1.6}
+.scroll{overflow-x:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-towel{fill:#3a372f}:root:not([data-theme=light]) .z-in{fill:#25301c}:root:not([data-theme=light]) .a-cyl,:root:not([data-theme=light]) .a-potin{fill:#c9b47a}}
+:root[data-theme=dark] .a-towel{fill:#3a372f}:root[data-theme=dark] .z-in{fill:#25301c}:root[data-theme=dark] .a-cyl,:root[data-theme=dark] .a-potin{fill:#c9b47a}
+/* keep the three section buttons on one line on phones */
+@media (max-width:480px){.phases{flex-wrap:nowrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}}
+@media (max-width:380px){.phases .chip{padding:.35rem .4rem;font-size:.86rem}.phases .cnt{font-size:.68rem}#zsel .seg span{padding:.3rem .6rem;font-size:.86rem}}
+.player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:nowrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
+@media (max-width:480px){.player .ws{display:none}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem}}
+
+.badge.b-beyond{background:var(--acc-soft);border-color:var(--acc);font-size:.72rem;vertical-align:middle}.beyondnote{font-size:.9rem;color:var(--muted);margin:.1rem 0 .5rem}
+.lab-t{fill:var(--ink);font:600 11.5px system-ui,sans-serif}
+.lab-s{fill:var(--muted);font:500 10.5px system-ui,sans-serif}
+.blab{font:600 6.4px system-ui,sans-serif;fill:#1F2937}.blab2{font:500 5.8px system-ui,sans-serif;fill:#4f5057}
+.lead-l{stroke:var(--muted);stroke-width:1;fill:none}
+.tank{fill:#e8edf1;stroke:var(--ink);stroke-width:1.3}
+.water{fill:#d6eaf8}
+.gl{fill:#fbfdff;stroke:var(--ink);stroke-width:1}
+.glassl{fill:none;stroke:var(--ink);stroke-width:1.5}
+.hil{stroke:#fff;stroke-width:2.2;opacity:.75;fill:none;stroke-linecap:round}
+.bung{fill:#5a6372;stroke:var(--ink);stroke-width:1}
+.xmark{stroke:#1b1b1b;stroke-width:4.5;stroke-linecap:round;fill:none}
+.sel-ring{fill:none;stroke:var(--amb);stroke-width:2.6}
+.zoom{fill:none;stroke:var(--amb);stroke-width:1.2;stroke-dasharray:4 3}
+.cview{fill:var(--card);stroke:var(--line)}
+.shelf{fill:#d9cbb2;stroke:var(--ink);stroke-width:1}.wall{fill:var(--grey-soft)}
+.shelfg .dim{opacity:.35}.shelfg .hl rect.bung{fill:var(--amb)}
+.sbath{cursor:pointer}.sbath.off{opacity:.35;cursor:default}.sbath:focus{outline:none}.sbath:focus-visible .tank{stroke:var(--focus);stroke-width:3}
+.eyebtn{cursor:pointer}.eyebtn.big circle:first-child{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.7}}
+.frame{cursor:pointer}.frame:hover .glassl{stroke:var(--amb);stroke-width:2.4}
+#bench,#film,#close{max-width:none!important;width:100%;display:block}
+svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important;margin:0!important;vertical-align:-5px}
+.stepper{display:flex;align-items:center;gap:.35rem;margin:.5rem 0 .2rem;flex-wrap:nowrap}
+.stp{width:2.75rem;height:2.75rem;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.6px solid var(--line);color:var(--muted);background:var(--card);position:relative;padding:0;cursor:default}
+.stp svg.inl{width:22px!important;height:22px!important;vertical-align:0}
+.stp.done{color:var(--acc);border-color:var(--acc)}
+.stp.cur{background:var(--acc);color:#fff;border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft);cursor:pointer;animation:pulse 1.6s ease-in-out infinite}
+.stp.watch{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
+.stp.skip{border-style:dashed}
+.stp.done::after{content:"";position:absolute;right:-2px;bottom:-2px;width:.75rem;height:.75rem;border-radius:50%;background:var(--good);border:2px solid var(--card)}
+.sline{flex:0 0 1rem;height:2px;background:var(--line)}.sline.done{background:var(--acc)}
+.spd{margin-left:auto;display:inline-flex;align-items:center;gap:.25rem;border:1.6px solid var(--acc);color:var(--acc);border-radius:999px;padding:.4rem .7rem;font:700 .95rem system-ui,sans-serif;background:var(--card);cursor:pointer}
+.spd.icon{margin-left:.3rem;padding:.4rem .5rem}
+.cap1{margin:.3rem 0 0;font-size:1.02rem;min-height:1.5em}
+.ptabs .chip svg.inl{width:20px!important;height:20px!important;vertical-align:-4px;margin-right:.3rem}
+.ptabs .chip.pulse{animation:tabpulse 1.2s ease-in-out infinite;border-color:var(--amb)}
+@keyframes tabpulse{50%{box-shadow:0 0 0 5px var(--amb-soft)}}
+.dt{border-collapse:collapse;width:100%;font-size:.92rem}.dt th,.dt td{border:1px solid var(--line);padding:.3rem .4rem;text-align:center}
+.dt th{background:var(--grey-soft);font-weight:600}.dt input{width:4.8rem;font:inherit;text-align:center;border:1.5px solid var(--acc);border-radius:6px;padding:.2rem;background:var(--card);color:var(--ink)}
+.dt .ok{color:var(--good);font-weight:700}.dt .gt{color:var(--bad)}.eyemini{color:var(--acc)}
+.cctl{display:flex;align-items:center;gap:.6rem;margin-top:.5rem}.cctl input{flex:1}.cctl .spd{margin-left:0}
+.cbg{fill:#f4f8fb}.cbead{fill:#efe3c4;stroke:#a08d5c;stroke-width:1.1}.cbond{stroke:#b9a77a;stroke-width:2.2;fill:none}
+.enz{fill:#f2c46d;stroke:#9a6412;stroke-width:1.6}.enz.den{fill:#e9cf9a;stroke:#9a6412;stroke-dasharray:3 2}
+.wo{fill:#cfe3f5;stroke:#2f6fb5;stroke-width:1.1}.wh{fill:#fff;stroke:#2f6fb5;stroke-width:.9}.h2o{opacity:.75}.h2o.hot{opacity:1}
+.pbond{fill:none;stroke:var(--amb);stroke-width:2;stroke-dasharray:3 2}
+.bounce{fill:none;stroke:var(--bad);stroke-width:2}.cutfx{fill:none;stroke:var(--good);stroke-width:2.4}
+@media(prefers-color-scheme:dark){.cbg{fill:#1f2a33}.tank{fill:#2b3238}.water{fill:#24465e}.shelf{fill:#5c4f3a}.gl{fill:#2a2f35}}
+@media(max-width:40rem){#bench .lab-t,#close .lab-t{font-size:15px}#bench .lab-s,#close .lab-s{font-size:13px}.stp{width:2.4rem;height:2.4rem}.sline{flex-basis:.5rem}}
+</style>
+</head>
+<body data-tc="a2">
+<header class="top">
+  <div class="wrap top-inner">
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+    <a class="brand" href="/alevel/" aria-label="AQA A-level Biology, Narajos.com"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos.com</span>AQA A-level&nbsp;Biology</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <p><a href="/alevel/#practical-1">← Return to required practical 1</a></p>
+  <p class="spec">3.1.4.2 · Required practical 1</p>
+  <h1>Rate of an enzyme-controlled reaction: trypsin and milk</h1>
+  <p class="lead">How does temperature affect how fast trypsin clears milk?</p>
+  <p class="spec">Progress is saved on this device when browser storage is available. An interrupted experiment may need to be repeated.</p><p id="storage-warning" class="note" role="status" hidden>Browser storage is unavailable. Progress will be lost when you leave this page.</p>
+  <nav class="phases" id="nav" aria-label="Sections"></nav>
+  <div class="lab">
+  <div class="col-tasks"><section id="tasks" aria-label="Current task"></section></div>
+  <div class="col-app">
+    <div class="ptabs" id="ptabs" role="tablist" aria-label="Views"></div>
+    <div id="p-lab" class="panel"><div class="fig app"><div id="benchwrap"></div><div id="stepbox"></div></div></div>
+    <div id="p-data" class="panel" hidden></div>
+    <div id="p-close" class="panel" hidden></div>
+    <div id="p-task" class="panel" hidden></div>
+    <p class="sr-only" id="announce" aria-live="polite"></p>
+  </div>
+  </div>
+  <details class="note" id="assume">
+    <summary class="sumh">These results are simulated: the model's assumptions</summary>
+    <ul>
+      <li><b>Simulated values.</b> Every time is generated by this page from a simple illustrative model of trypsin hydrolysing casein. The model was informed by AQA handbook example results, but it does not reproduce those measurements: outcomes depend on the selected end point and some tubes may not clear within 600 s.</li>
+      <li><b>The model.</b> In this model, the temperature-dependent reaction term rises approximately twofold per 10 °C at lower temperatures, while activity is reduced at higher temperatures and falls during a hot run. Some tubes may not clear within 10 minutes. These relationships are assumptions, not universal trypsin properties.</li>
+      <li><b>Tubes.</b> Each tube varies slightly (pipetting, bath temperature). A tube put in without 10 minutes' warming starts at 20 °C and warms towards the bath temperature.</li>
+      <li><b>Comparative rate.</b> The reciprocal of time compares rates only when the same end point is used. It is not the initial rate.</li>
+      <li><b>The end point.</b> The X becomes visible gradually. Your cut-off is the cloudiness at the frame you choose; every tube is then timed to that same cloudiness.</li>
+      <li><b>The close-up</b> is an explanation, not to scale: casein is shown as short chains of beads (amino acids) and trypsin as a simplified shape with its active site.</li>
+    </ul>
+  </details>
+</main>
+<footer class="wrap"><p>Educational simulation; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
+
+<script>
+{
+const NS="http://www.w3.org/2000/svg";
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mr=Math.random,RM=matchMedia("(prefers-reduced-motion: reduce)");
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;}
+function shuffled(n,seed){const r=rng(seed),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function parseNum(str){let s=String(str||"").trim().replace(/,/g,".").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g,c=>({"⁰":"0","¹":"1","²":"2","³":"3","⁴":"4","⁵":"5","⁶":"6","⁷":"7","⁸":"8","⁹":"9","⁻":"-"}[c])).replace(/\s+/g,"").replace(/%$/,"").replace(/kpa$/i,"").replace(/g$/,"");
+ const m=s.match(/^([+-]?\d*\.?\d+)(?:[x×*X]10\^?([+-]?\d+))?$/);if(m)return parseFloat(m[1])*(m[2]!=null?10**(+m[2]):1);
+ const v=Number(s);return s!==""&&isFinite(v)?v:NaN;}
+function say(h){const d=document.createElement("div");d.innerHTML=h;$("#announce").textContent=d.textContent;}
+const gauss=r=>{let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r());};
+const ease=p=>p*p*(3-2*p),lerp=(a,b,p)=>a+(b-a)*p;
+const neg=s=>String(s).replace(/^-/,"−");
+const f1=v=>v==null||!isFinite(v)?"—":neg((Math.round(v*10)/10).toFixed(1)),f2=v=>v==null||!isFinite(v)?"—":neg(v.toFixed(2)),f0=v=>v==null||!isFinite(v)?"—":neg(String(Math.round(v)));
+const sgn1=v=>v==null||!isFinite(v)?"—":(v>0?"+":"")+f1(v);
+let speed="normal";
+/* ================= Model: trypsin hydrolysing casein (simulated, calibrated to the AQA handbook's sample means) =================
+ S = casein remaining (1 = start), E = active enzyme (1 = start). dS/dt = -k(T)·E·S/(Km+S)·(1+Km).
+ k(T) = k40 · 2^((T-40)/10) · act(T), act falls above about 48 °C (shape of the active site changing);
+ E falls over time at high temperature (denaturation during the run). Tube temperature approaches the bath with a time constant of 90 s. */
+const BATHS=[20,30,40,50,60],K40=.0096,TM=48,TW=5,KDA=.0035,KM=.6,TMAX=600,ROOM=20;
+const N40=1/(1+Math.exp((40-TM)/TW));
+const actT=T=>1/(1+Math.exp((T-TM)/TW))/N40;
+const kOf=T=>K40*2**((T-40)/10)*actT(T),kdOf=T=>KDA*Math.exp((T-60)*.25);
+const opOf=S=>Math.min(.97,.16+.84*Math.pow(Math.max(0,S),.85));       // how cloudy the milk looks
+const blurOf=S=>Math.max(0,Math.min(4.5,S*5-.6));                        // how blurred the X looks
+const CUTDEF=.35;
+function tubeStep(tb,T,dt){if(tb.done&&tb.t>TMAX+5)return;tb.Tt+=(T-tb.Tt)*(1-Math.exp(-dt/90));
+ if(tb.kind!=="ctl"){const k=kOf(tb.Tt)*tb.mult;tb.S=Math.max(0,tb.S-k*tb.E*tb.S/(KM+tb.S)*(1+KM)*dt);tb.E*=Math.exp(-kdOf(tb.Tt)*dt);}
+ tb.t+=dt;if(!tb.h.length||tb.t-tb.h[tb.h.length-1][0]>=1)tb.h.push([Math.round(tb.t),+tb.S.toFixed(4)]);}
+
+/* ================= Scenarios and state ================= */
+const CSTD={scen:"core"};let CS={...CSTD};
+const SCEN={core:{d:"all five water baths, three tubes in each",baths:BATHS,n:3},
+ control:{d:"the 40 °C bath: one tube with trypsin and one control tube with boiled trypsin",baths:[40],n:1,ctl:true},
+ noeq:{d:"the 40 °C bath: one tube mixed straight away, without 10 minutes in the bath first",baths:[40],n:1,noeq:true},
+ practice:{d:"the 40 °C bath: one practice tube, judged by eye",baths:[40],n:1,practice:true}};
+let cRuns=[],cId=0,cr=null,showRun=null;
+const RSEED=hash("rp1");
+function newTube(T,i,kind,seed){const r=rng(seed);return{i,kind,S:1,E:1,Tt:ROOM,t:0,mult:Math.exp(.07*gauss(r)),done:false,time:null,eye:false,h:[]};}
+function cNew(){const sc=SCEN[CS.scen];cr={scen:CS.scen,sel:sc.baths.includes(40)?40:sc.baths[0],speed:5,baths:{},seed:(cId+1)*7919+RSEED,film:null,flash:null};
+ for(const T of BATHS){const on=sc.baths.includes(T);cr.baths[T]={on,step:on?0:-1,warm:0,anim:null,tubes:[]};}cSync();}
+function cApply(n){CS={...CSTD,scen:(n&&n.scen)||"core"};cNew();if(typeof renderTasks==="function")renderTasks();}
+const cmatch=(s,n)=>!n||!n.ev||s.ev===n.ev;
+const cdesc=n=>SCEN[(n&&n.scen)||"core"].d;
+const cshort=s=>s&&s.ev?({control:"control tube",noeq:"no warming first",cut:"your cut-off",all15:"all 15 tubes"}[s.ev]||s.ev):"";
+const cutOf=()=>ST.cut!=null?ST.cut:CUTDEF;
+function addRun(ev,data){cId++;const r={id:cId,s:{ev},d:data};cRuns.push(r);if(ev==="all15"){ST.dval={};ST.dchk={};ST.dmsg="";ST.dataRun=r.id;delete ST.res.c10;delete ST.adv.c10;}save();onRun("x",r);}
+
+/* ================= Bench actions ================= */
+function bath(){return cr.baths[cr.sel];}
+function doStep(){const b=bath(),sc=SCEN[cr.scen],T=cr.sel;if(!b.on||b.anim)return;
+ if(b.step===0){b.anim={k:"fill",p:0};b.tubes=[];for(let i=0;i<sc.n;i++)b.tubes.push(newTube(T,i,"rep",cr.seed+T*31+i*7));if(sc.ctl)b.tubes.push(newTube(T,9,"ctl",cr.seed+99));}
+ else if(b.step===1){b.anim={k:sc.noeq?"skip":"warm",p:0};}
+ else if(b.step===2){b.anim={k:"mix",p:0};}
+ cSync();}
+function finishAnim(b,T){const k=b.anim.k;b.anim=null;
+ if(k==="fill"){b.step=1;b.tubes.forEach(tb=>tb.Tt=ROOM);}
+ else if(k==="warm"){b.step=2;b.tubes.forEach(tb=>tb.Tt=T);}
+ else if(k==="skip"){b.step=2;}
+ else if(k==="mix"){b.step=3;b.tubes.forEach(tb=>{tb.t=0;tb.h=[[0,1]];});}
+ cSync();}
+function record(b,tb,byEye){if(tb.done)return;if(tb.t<.5){cr.tooSoon=true;cText();return;}cr.tooSoon=false;tb.done=true;tb.eye=!!byEye;tb.time=Math.round(tb.t);tb.Sat=tb.S;cr.flash={tb,until:performance.now()+900};checkBath(b);cSync();}
+function checkBath(b){const reps=b.tubes.filter(t=>t.kind==="rep");if(reps.every(t=>t.done))b.step=4;
+ const sc=SCEN[cr.scen];
+ if(sc.ctl&&b.step===4){const c=b.tubes.find(t=>t.kind==="ctl");addRun("control",{t:reps[0].time,ctlS:c.S});}
+ if(sc.noeq&&b.step===4)addRun("noeq",{t:reps[0].time});
+ if(sc.practice&&b.step===4&&!cr.film){const tb=reps[0];cr.film={tb,tap:tb.time,pick:null};}
+ if(cr.scen==="core"&&BATHS.every(T=>cr.baths[T].step===4))addRun("all15",{rows:coreRows()});}
+function coreRows(){return BATHS.map(T=>({T,times:cr.baths[T].tubes.filter(t=>t.kind==="rep").map(t=>t.time),eye:cr.baths[T].tubes.map(t=>t.eye)}));}
+function cStep(dt){if(!cr)return;let any=false;const sp=RM.matches?Math.min(cr.speed,5):cr.speed;
+ for(const T of BATHS){const b=cr.baths[T];if(!b.on)continue;
+  if(b.anim){b.anim.p+=dt/(b.anim.k==="warm"?1.6:b.anim.k==="mix"?1.3:.9);any=true;if(b.anim.p>=1)finishAnim(b,T);continue;}
+  if(b.step===3){const sc=SCEN[cr.scen];any=true;
+   for(const tb of b.tubes){if(tb.kind==="ctl"&&b.tubes.filter(t=>t.kind==="rep").every(t=>t.done))continue;if(tb.done)continue;
+    let left=dt*sp;while(left>0){const h=Math.min(.25,left);tubeStep(tb,T,h);left-=h;}
+    if(tb.kind!=="rep")continue;
+    if(!sc.practice&&tb.S<cutOf())record(b,tb,false);
+    else if(tb.t>=TMAX){tb.done=true;tb.time=null;tb.noClear=true;checkBath(b);}}}}
+ if(any||cr.flash)cDraw();}
+
+/* ================= Drawing ================= */
+const MILK="#efe3c4";
+function bottle(x,l1,l2,liq,op){return`<g transform="translate(${x},0)"><path class="t-bottle" d="M6 22 h16 v6 q8 3 8 12 v22 a4 4 0 0 1 -4 4 h-24 a4 4 0 0 1 -4 -4 v-22 q0 -9 8 -12 z"/><rect x="4" y="16" width="20" height="7" rx="2" class="bung"/><rect x="-1" y="40" width="30" height="25" rx="3" fill="${liq}" opacity="${op}"/><rect x="0" y="45" width="28" height="14" rx="2" fill="#fff" stroke="#d3d1c8"/><text x="14" y="51" text-anchor="middle" class="blab">${l1}</text><text x="14" y="57.5" text-anchor="middle" class="blab2">${l2}</text></g>`;}
+function shelf(which){let s=`<g class="shelfg"><rect class="wall" x="0" y="0" width="520" height="88" rx="8"/><rect class="shelf" x="6" y="84" width="508" height="6" rx="2"/><g transform="translate(14,2) scale(1.27)">`;
+ const B=[["3% milk","powder","#efe3c4",1,"milk"],["0.5%","trypsin","#f2c46d",.75,"tryp"],["pH 7","buffer","#cfe6f7",1,"tryp"],["distilled","water","#e8f4fb",1,""]];
+ B.forEach((b,i)=>{s+=`<g class="${b[4]===which?"hl":"dim"}">${bottle(i*44,b[0],b[1],b[2],b[3])}</g>`;});
+ return s+`</g></g>`;}
+function smallBath(i,T){const b=cr.baths[T],x=12+i*101,sel=T===cr.sel;let s=`<g class="sbath${b.on?"":" off"}" data-bath="${T}" role="button" tabindex="${b.on?0:-1}" aria-label="${T} °C water bath${b.on?"":" (not used now)"}"><rect class="tank" x="${x}" y="96" width="92" height="82" rx="7"/><rect class="water" x="${x+5}" y="108" width="82" height="48" rx="3"/>`;
+ const n=b.tubes.length||SCEN[cr.scen].n;for(let k=0;k<Math.max(n,3);k++){const tx=x+16+k*20,tb=b.tubes[k];
+  s+=`<rect x="${tx}" y="84" width="10" height="62" rx="5" class="gl"/>`;if(tb)s+=`<rect x="${tx+1}" y="102" width="8" height="43" rx="4" fill="${MILK}" opacity="${opOf(tb.S).toFixed(2)}"/>`;s+=`<rect x="${tx-1}" y="79" width="12" height="7" rx="1.5" class="bung"/>`;}
+ s+=`<rect class="t-disp" x="${x+18}" y="160" width="56" height="14" rx="3"/><text class="t-dtxt" x="${x+46}" y="171" text-anchor="middle" style="font-size:10.5px">${T.toFixed(1)} °C</text>`;
+ if(b.on){const reps=b.tubes.filter(t=>t.kind==="rep");for(let k=0;k<SCEN[cr.scen].n;k++){const t=reps[k],f=t&&t.done?"var(--acc)":t&&b.step===3?"var(--amb)":"none";s+=`<circle cx="${x+46+(k-(SCEN[cr.scen].n-1)/2)*12}" cy="189" r="4" fill="${f}" stroke="var(--ink)" stroke-width="1"/>`;}}
+ if(sel)s+=`<rect class="sel-ring" x="${x-3}" y="74" width="98" height="124" rx="9"/>`;
+ return s+`</g>`;}
+function bigTube(cx,tb,lab,anim,active,eyeBtn){const w=52,x=cx-w/2,top=252,bot=440,id="t"+cx;
+ const fillP=anim&&anim.k==="fill"?ease(Math.min(1,anim.p)):1,lvl=bot-(bot-284)*fillP;
+ let s=`<clipPath id="c${id}"><path d="M${x} ${top} V${bot-w/2} a${w/2} ${w/2} 0 0 0 ${w} 0 V${top} Z"/></clipPath><filter id="f${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${tb?blurOf(tb.S).toFixed(2):4}"/></filter>`;
+ const tilt=anim&&anim.k==="mix"?Math.sin(anim.p*Math.PI*5)*Math.sin(anim.p*Math.PI)*28:0;
+ s+=`<g transform="rotate(${tilt.toFixed(1)} ${cx} ${(top+bot)/2})"><g clip-path="url(#c${id})"><rect x="${x}" y="${top}" width="${w}" height="${bot-top}" fill="#fff" opacity=".18"/><g filter="url(#f${id})"><path class="xmark" d="M${cx-13} 346 l26 26 M${cx+13} 346 l-26 26"/></g>`;
+ if(tb)s+=`<rect x="${x}" y="${lvl.toFixed(1)}" width="${w}" height="${(bot-lvl+2).toFixed(1)}" fill="${MILK}" opacity="${opOf(tb.S).toFixed(3)}"/><path d="M${x} ${lvl.toFixed(1)} q${w/2} 6 ${w} 0" fill="none" stroke="#c9bfa5" stroke-width="1"/>`;
+ s+=`</g><path class="glassl" d="M${x} ${top} V${bot-w/2} a${w/2} ${w/2} 0 0 0 ${w} 0 V${top}"/><path class="hil" d="M${x+7} ${top+20} V${bot-40}"/>`;
+ if(tb&&cr.baths[cr.sel].step>=1||anim&&anim.k==="fill"&&anim.p>.9)s+=`<path class="bung" d="M${x-4} ${top-14} h${w+8} l-3 16 h-${w+2} z"/>`;
+ s+=`</g>`;
+ if(tb&&cr.baths[cr.sel].step>=3){const txt=tb.noClear?"> 600 s":tb.done?`${tb.time} s`:tb.kind==="ctl"&&cr.baths[cr.sel].step===4?"—":fmtT(tb.t);
+  s+=`<rect class="t-disp" x="${cx-30}" y="452" width="60" height="17" rx="3"/><text class="t-dtxt" x="${cx}" y="465" text-anchor="middle" style="font-size:12px">${txt}</text>`;}
+ s+=`<text class="lab-t" x="${cx}" y="486" text-anchor="middle">${lab}</text>`;
+ if(tb&&tb.done&&!tb.noClear)s+=`<g transform="translate(${cx+30},${top-6})"><circle r="10" fill="var(--good)"/><path d="M-5 0 l3.5 3.5 l6 -7" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`+(tb.eye?`<g transform="translate(${cx-30},${top-6})">${eyeG(8,"var(--acc)")}</g>`:"");
+ if(active)s+=`<rect class="sel-ring" x="${x-7}" y="${top-20}" width="${w+14}" height="${bot-top+26}" rx="14"/>`;
+ if(eyeBtn)s+=`<g class="eyebtn${eyeBtn==="big"?" big":""}" data-eye="${tb.i}" role="button" tabindex="0" aria-label="I can see the X in tube ${tb.kind==="ctl"?"control":tb.i+1}" transform="translate(${cx+46},${eyeBtn==="big"?330:300})">${eyeG(eyeBtn==="big"?17:11,"var(--acc)")}</g>`;
+ return s;}
+function eyeG(r,fill){const k=r/17;return`<circle r="${r}" fill="${fill}" stroke="var(--ink)" stroke-width="1"/><path d="M${-10*k} 0 q${10*k} ${-10*k} ${20*k} 0 q${-10*k} ${10*k} ${-20*k} 0 z" fill="none" stroke="#fff" stroke-width="${Math.max(1.4,2*k)}"/><circle r="${3.4*k}" fill="#fff"/>`;}
+const fmtT=t=>{t=Math.floor(t);return Math.floor(t/60)+":"+String(t%60).padStart(2,"0");};
+function warmRing(p){const a=p*2*Math.PI,x=260+40*Math.sin(a),y=360-40*Math.cos(a);
+ return`<g class="warmring"><circle cx="260" cy="360" r="40" fill="var(--card)" stroke="var(--line)" stroke-width="8" opacity=".95"/><path d="M260 320 A40 40 0 ${p>.5?1:0} 1 ${x.toFixed(1)} ${y.toFixed(1)}" fill="none" stroke="var(--amb)" stroke-width="8"/><text class="lab-t" x="260" y="358" text-anchor="middle">${Math.round(p*10)} of</text><text class="lab-t" x="260" y="374" text-anchor="middle">10 min</text></g>`;}
+function benchSVG(){const b=bath(),sc=SCEN[cr.scen],showShelf=b.on&&(b.step===0||b.step===2)&&!b.anim||b.anim&&(b.anim.k==="fill"||b.anim.k==="mix");
+ let s=`<svg id="bench" viewBox="0 0 520 514" role="group" aria-label="${benchAria()}">`;
+ if(showShelf)s+=shelf(b.step===0||b.anim&&b.anim.k==="fill"?"milk":"tryp");
+ s+=`<g transform="translate(0,18)">`;BATHS.forEach((T,i)=>s+=smallBath(i,T));
+ const i=BATHS.indexOf(cr.sel),x0=12+i*101;
+ s+=`<path class="zoom" d="M${x0} 198 L10 220 M${x0+92} 198 L510 220"/><rect x="10" y="206" width="500" height="290" rx="10" class="cview"/>`;
+ s+=`<rect class="water" x="22" y="302" width="476" height="148" rx="5"/><path d="M22 302 ${Array.from({length:20},()=>"q12 -4 24 0").join(" ")}" fill="none" stroke="#7aa9c9" stroke-width="1.2"/>`;
+ const xs=b.tubes.length===4?[110,200,290,410]:b.tubes.length===2?[180,330]:b.tubes.length===1?[260]:[150,260,370];
+ const n=b.tubes.length||sc.n+(sc.ctl?1:0);
+ for(let k=0;k<n;k++){const tb=b.tubes[k],lab=tb&&tb.kind==="ctl"?"Control":sc.n===1?"":String(k+1),cx=xs[k]||[150,260,370][k];
+  let eyeBtn=null;if(tb&&tb.kind==="rep"&&b.step===3&&!tb.done)eyeBtn=sc.practice?"big":"small";
+  s+=bigTube(cx,tb,lab,b.anim,eyeBtn==="big",eyeBtn);}
+ if(b.anim&&b.anim.k==="warm")s+=warmRing(Math.min(1,b.anim.p));
+ if(b.anim&&b.anim.k==="skip")s+=`<g><circle cx="260" cy="360" r="40" fill="var(--card)" stroke="var(--bad)" stroke-width="6"/><path d="M232 332 L288 388" stroke="var(--bad)" stroke-width="6"/><text class="lab-t" x="260" y="420" text-anchor="middle">No warming first</text></g>`;
+ if(b.tubes.length&&!ST.seenX){s+=`<path class="lead-l" d="M226 226 L${(xs[0]||150)+8} 346"/><text class="lab-s" x="230" y="229">X marked on the back of each tube</text>`;}
+ if(b.step>=1&&b.step<3&&sc.noeq&&!b.anim)s+=`<text class="lab-s" x="260" y="236" text-anchor="middle">Milk at room temperature: ${b.tubes[0]?b.tubes[0].Tt.toFixed(0):20} °C</text>`;
+ return s+`</g></svg>`;}
+function benchAria(){const b=bath();return`Practical bench. Five water baths at 20, 30, 40, 50 and 60 °C. The ${cr.sel} °C bath is shown close up with ${b.tubes.length} tube${b.tubes.length===1?"":"s"}.`;}
+
+/* ---------- filmstrip (task 8) ---------- */
+function filmSVG(){const F=cr.film,tb=F.tb,H=tb.h;const tEnd=Math.min(H[H.length-1][0],Math.max(F.tap+45,90));
+ const t0=Math.max(0,Math.round((F.tap-45)/10)*10),times=[];for(let t=t0;t<=t0+80;t+=10)times.push(t);
+ const Sat=t=>{let best=H[0];for(const p of H)if(p[0]<=t)best=p;return best[1];};
+ const x0=24,fw=40,gap=12,X=t=>x0+fw/2+(t-t0)/10*(fw+gap);
+ let s=`<svg id="film" viewBox="0 0 520 300" role="group" aria-label="Filmstrip of your practice tube from ${t0} to ${t0+80} seconds, from cloudy to clear, with your tap at ${F.tap} seconds and other people's taps.">`;
+ times.forEach((t,i)=>{const x=x0+i*(fw+gap),S=Sat(t),id="fm"+i;
+  s+=`<g class="frame" data-ft="${t}" role="button" tabindex="0" aria-label="Frame at ${t} seconds"><clipPath id="c${id}"><path d="M${x} 40 V${158-fw/2} a${fw/2} ${fw/2} 0 0 0 ${fw} 0 V40 Z"/></clipPath><filter id="f${id}" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="${(blurOf(S)*.8).toFixed(2)}"/></filter>`;
+  s+=`<g clip-path="url(#c${id})"><rect x="${x}" y="40" width="${fw}" height="118" class="water"/><g filter="url(#f${id})"><path class="xmark" style="stroke-width:3.6" d="M${x+fw/2-10} 99 l20 20 M${x+fw/2+10} 99 l-20 20"/></g><rect x="${x}" y="54" width="${fw}" height="110" fill="${MILK}" opacity="${opOf(S).toFixed(3)}"/></g><path class="glassl" d="M${x} 40 V${158-fw/2} a${fw/2} ${fw/2} 0 0 0 ${fw} 0 V40"/></g>`;});
+ const pk=F.pick;if(pk!=null){const i=times.indexOf(pk);if(i>=0){const x=x0+i*(fw+gap);s+=`<rect class="sel-ring" x="${x-6}" y="30" width="${fw+12}" height="142" rx="10"/><text class="lab-t" x="${x+fw/2}" y="22" text-anchor="middle">your cut-off</text>`;}}
+ s+=`<path class="f-axis" fill="none" d="M${X(t0)-10} 196 H${X(t0+80)+10}"/>`;
+ times.forEach(t=>s+=`<path d="M${X(t)} 192 v8" stroke="var(--ink)" stroke-width="1.2"/><text class="f-sm" x="${X(t)}" y="214" text-anchor="middle">${t}</text>`);s+=`<text class="f-sm" x="${X(t0+80)+14}" y="214">s</text>`;
+ othersTaps(F).forEach((t,j)=>{if(t>=t0-5&&t<=t0+85)s+=`<circle cx="${X(t).toFixed(1)}" cy="${236-(j%2)*9}" r="5.5" fill="var(--grey-soft)" stroke="var(--muted)" stroke-width="1.2"/>`;});
+ s+=`<text class="lab-s" x="${X(t0)-10}" y="244">others</text>`;
+ s+=`<g transform="translate(${X(F.tap).toFixed(1)},262)">${eyeG(11,"var(--acc)")}</g><text class="lab-t" x="${(X(F.tap)+16).toFixed(1)}" y="266">you, ${F.tap} s</text>`;
+ if(pk!=null)s+=`<path d="M${X(pk)} 182 l-9 -12 h18 z" fill="var(--amb)" stroke="var(--ink)" stroke-width="1"/><path d="M${X(pk)} 182 V196" stroke="var(--amb)" stroke-width="2.4"/>`;
+ return s+`</svg>`;}
+function othersTaps(F){const H=F.tb.h,cuts=[.52,.47,.43,.40,.36,.33,.30,.27];return cuts.map(c=>{const p=H.find(q=>q[1]<c);return p?p[0]:null;}).filter(x=>x!=null);}
+function filmPick(t){const F=cr.film;F.pick=t;const H=F.tb.h;let S=1;for(const p of H)if(p[0]<=t)S=p[1];F.S=S;cDraw();cText();}
+
+/* ---------- stepper and captions ---------- */
+const IC={pip:'<path d="M12 3 v3 M10 6 h4 v4 l-1 9 h-2 l-1 -9 z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 13 h2" stroke="currentColor" stroke-width="1.6"/>',
+ clk:'<circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12 V7 M12 12 l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ inv:'<rect x="9" y="6" width="6" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 9 a8 8 0 0 1 4 -5 M20 15 a8 8 0 0 1 -4 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M7 2 l1 3 -3 1 M17 22 l-1 -3 3 -1" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>',
+ eye:'<path d="M3 12 q9 -9 18 0 q-9 9 -18 0 z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
+ ff:'<path d="M4 6 l7 6 -7 6 z M12 6 l7 6 -7 6 z" fill="currentColor"/>',
+ flask:'<path d="M9 3 h6 M10 3 v6 l-5 9 a2 2 0 0 0 2 3 h10 a2 2 0 0 0 2 -3 l-5 -9 V3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M7.5 15 h9" stroke="currentColor" stroke-width="1.6"/>',
+ chart:'<path d="M4 4 v16 h16" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 16 q4 -10 7 -8 t5 6" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+ zoom:'<circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14.5 14.5 L20 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ reset:'<path d="M5 12 a7 7 0 1 0 2 -5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 3 v5 h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'};
+const I=(k,sz=22)=>`<svg class="inl" viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true">${IC[k]}</svg>`;
+const STEPS=[["pip","Pipette 10 cm³ of milk into each tube"],["clk","Leave the tubes in the water bath for 10 minutes"],["inv","Add 2 cm³ trypsin + 2 cm³ buffer, bung, invert gently 5 times"],["eye","Watch for the X"]];
+function stepperHTML(){const b=bath(),sc=SCEN[cr.scen];let h=`<div class="stepper" role="group" aria-label="Method steps for the ${cr.sel} °C bath">`;
+ STEPS.forEach((st,i)=>{const done=b.step>i||(i===3&&b.step===4),cur=b.step===i&&!b.anim,skip=i===1&&sc.noeq;
+  h+=(i?`<span class="sline${b.step>i-1+1?" done":""}"></span>`:"")+`<button type="button" class="stp${done?" done":""}${cur&&i<3?" cur":""}${cur&&i===3?" watch":""}${skip?" skip":""}" data-step="${i}" title="${st[1]}" aria-label="${st[1]}${done?" (done)":""}"${cur&&i<3?"":' tabindex="-1"'}>${I(st[0])}</button>`;});
+ h+=`<button type="button" class="spd" id="spd" aria-label="Speed: times ${cr.speed}. Change speed">${I("ff",18)}×${cr.speed}</button>`;
+ h+=`<button type="button" class="spd icon" id="cnew" aria-label="Start again" title="Start again">${I("reset",18)}</button></div>`;
+ return h+`<p class="cap1" id="cap1" aria-live="polite">${capText()}</p>`;}
+function capText(){const b=bath(),sc=SCEN[cr.scen];
+ if(cr.film){return cr.film.pick==null?"Tap the frame you will count as “X visible”.":`Your cut-off: the X as it looks at ${cr.film.pick} s. Use it for every tube.`;}
+ if(!b.on)return"This bath is not used in this set-up.";
+ if(b.anim)return{fill:"Pipetting 10 cm³ of milk into each tube…",warm:"Warming in the bath…",skip:"Mixed straight away, without warming first.",mix:"Bung, then invert gently 5 times…"}[b.anim.k];
+ if(b.step===0)return"Tap "+I("pip",18)+" to pipette the milk.";
+ if(b.step===1)return sc.noeq?"Tap "+I("clk",18)+" — this time, skip the 10 minutes.":"Tap "+I("clk",18)+" to warm the tubes for 10 minutes.";
+ if(b.step===2)return"Tap "+I("inv",18)+" to add trypsin and buffer, then mix.";
+ if(b.step===3)return cr.tooSoon?"Too soon to record at this timer’s one-second resolution. Wait, then judge the tube again.":sc.practice?"Tap "+eyeInl()+" the moment you first see the X.":sc.ctl?"Watch both tubes. The X appears when you would see it.":"Timing with your cut-off. Tap "+eyeInl()+" on a tube to judge it yourself.";
+ const nxt=BATHS.find(T=>cr.baths[T].on&&cr.baths[T].step<4);
+ return nxt!=null?`Done. Tap the ${nxt} °C bath next.`:cr.scen==="core"?"All tubes recorded. Open the Data tab.":"Done.";}
+const eyeInl=()=>`<svg class="inl" viewBox="-12 -12 24 24" width="20" height="20" aria-hidden="true">${eyeG(11,"var(--acc)")}</svg>`;
+
+/* ---------- panel render ---------- */
+let lastDraw=0;
+function cDraw(force){if(!cr)return;const now=performance.now();if(!force&&now-lastDraw<40)return;lastDraw=now;
+ if(cr.flash&&now>cr.flash.until)cr.flash=null;
+ $("#benchwrap").innerHTML=cr.film?filmSVG()+filmCtl():benchSVG();
+ const tab=$('#ptabs button[data-p="data"]');if(tab)tab.classList.toggle("pulse",cr.scen==="core"&&BATHS.every(T=>cr.baths[T].step===4)&&panel!=="data");}
+function filmCtl(){const F=cr.film;return F.pick==null?"":`<div class="row"><button type="button" class="btn primary" id="fuse">Use this cut-off</button><button type="button" class="btn" id="fagain">Try another practice tube</button></div>`;}
+function cText(){const el=$("#stepbox");if(el)el.innerHTML=cr.film?`<p class="cap1">${capText()}</p>`:stepperHTML();}
+function cSync(){cDraw(true);cText();}
+$("#benchwrap").addEventListener("click",e=>{const g=e.target.closest("[data-bath]");if(g&&cr.baths[+g.dataset.bath].on){cr.sel=+g.dataset.bath;cSync();return;}
+ const ey=e.target.closest("[data-eye]");if(ey){const b=bath(),tb=b.tubes.find(t=>t.i===+ey.dataset.eye);if(tb&&!tb.done){if(!ST.seenX){ST.seenX=1;}record(b,tb,true);}return;}
+ const fr=e.target.closest("[data-ft]");if(fr&&cr.film){filmPick(+fr.dataset.ft);return;}
+ if(e.target.id==="fuse"&&cr.film&&cr.film.pick!=null){ST.cut=cr.film.S;save();addRun("cut",{tap:cr.film.tap,pick:cr.film.pick,S:cr.film.S});cr.film.used=true;return;}
+ if(e.target.id==="fagain"){cApply({scen:"practice"});}});
+$("#benchwrap").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const t=e.target.closest("[data-bath],[data-eye],[data-ft]");if(t){e.preventDefault();t.dispatchEvent(new MouseEvent("click",{bubbles:true}));}});
+$("#stepbox").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="spd"){cr.speed=cr.speed===1?5:cr.speed===5?20:1;cText();return;}
+ if(b.id==="cnew"){cApply({scen:cr.scen});return;}
+ if(b.dataset.step!=null&&+b.dataset.step===bath().step)doStep();});
+/* ================= Data tab: results table (pupil calculates means and rates) and graph drawn from checked rows ================= */
+function coreRun(){for(let i=cRuns.length-1;i>=0;i--)if(cRuns[i].s.ev==="all15")return cRuns[i];return null;}
+function rowCalc(row){const ok=row.times.filter(t=>t!=null&&t>0);if(!ok.length)return{mean:null,rate:null,n:0};const m=ok.reduce((a,b)=>a+b,0)/ok.length;return{mean:m,rate:1/m,n:ok.length,min:Math.min(...ok),max:Math.max(...ok)};}
+const sig3=v=>v==null?"—":Number(v.toPrecision(2)).toString();
+function rowOK(T){const c=(ST.dchk||{})[T];return c&&c.m&&c.r;}
+function dataHTML(){const r=coreRun();
+ if(!r)return`<div class="fig app"><p class="spec">Your results appear here once all 15 tubes are recorded in the Practical tab.</p></div>`;
+ if(ST.dataRun!==r.id){ST.dval={};ST.dchk={};ST.dataRun=r.id;save();}
+ const rows=r.d.rows,dv=ST.dval||{},dc=ST.dchk||{};
+ let h=`<div class="fig app"><h3 class="figh">Your results <span class="spec" style="font-weight:500">(run ${r.id})</span></h3><div class="scroll"><table class="dt"><thead><tr><th rowspan="2">Temperature / °C</th><th colspan="3">Time for the X to appear / s</th><th rowspan="2">Mean time / s</th><th rowspan="2">Comparative rate / s⁻¹</th></tr><tr><th>1</th><th>2</th><th>3</th></tr></thead><tbody>`;
+ rows.forEach(row=>{const T=row.T,c=dc[T]||{},C=rowCalc(row);
+  h+=`<tr><td>${T}</td>${row.times.map((t,k)=>`<td>${t==null?'<span class="gt">&gt; 600</span>':t<=0?'&lt; 0.5':t}${row.eye[k]?` <span class="eyemini" title="judged by eye">${I("eye",14)}</span>`:""}</td>`).join("")}`;
+  if(!C.n){h+=`<td colspan="2" class="spec">no usable exact times</td></tr>`;return;}
+  h+=`<td>${c.m?`<span class="ok">${(dv[T+"m"]||"")} ✓</span>`:`<input inputmode="decimal" aria-label="Mean time at ${T} °C in seconds" data-cell="${T}m" value="${esc(dv[T+"m"]||"")}">`}</td>`;
+  h+=`<td>${c.r?`<span class="ok">${(dv[T+"r"]||"")} ✓</span>`:`<input inputmode="decimal" aria-label="Rate at ${T} °C" data-cell="${T}r" value="${esc(dv[T+"r"]||"")}">`}</td></tr>`;});
+ h+=`</tbody></table></div>${dataDone()?`<p class="fb good" style="padding:.5rem .8rem">${rows.some(row=>rowCalc(row).n)?"All calculable rows correct ✓":"No usable exact times to average."}</p>`:`<div class="row"><button type="button" class="btn primary" id="dcheck">Check</button></div><p class="msg" id="dmsg" aria-live="polite">${esc(ST.dmsg||"")}</p>`}</div>`;
+ h+=`<div class="fig app"><h3 class="figh">Rate against temperature</h3>${graphSVG(rows)}<p class="spec">Drawn from the rows you have checked. Bars show the range of cleared repeats. Where tubes did not clear within 600 s, the mean and range describe only tubes that cleared; they can overstate the rate for all tubes. A saved result below 0.5 s is below the timer’s resolution and is omitted; repeat that tube.</p></div>`;
+ return h;}
+function checkData(){const r=coreRun();if(!r)return;const dv=ST.dval||{},dc=ST.dchk=ST.dchk||{};let msgs=[];
+ r.d.rows.forEach(row=>{const T=row.T,C=rowCalc(row);if(!C.n)return;const c=dc[T]=dc[T]||{};
+  const m=parseNum(dv[T+"m"]),q=parseNum(dv[T+"r"]);
+  if(!c.m&&dv[T+"m"]!=null&&dv[T+"m"]!==""){if(Math.abs(m-C.mean)<=.6)c.m=1;else{const all=row.times.filter(t=>t!=null);msgs.push(row.times.includes(null)&&Math.abs(m-(all.reduce((a,b)=>a+b,0)+600)/3)<2?`${T} °C: leave out the tube that did not clear; it has no time to average.`:`${T} °C: check your mean (add the times, divide by how many there are).`);}}
+  if(!c.r&&dv[T+"r"]!=null&&dv[T+"r"]!==""){const ref=1/(c.m?m:C.mean);if(Math.abs(q-ref)/ref<=.02){c.r=1;}else if(Math.abs(q-C.mean)<1)msgs.push(`${T} °C: rate = 1 ÷ mean time, not the mean time itself.`);else msgs.push(`${T} °C: rate = 1 ÷ mean time. For example, 1 ÷ 80 = 0.0125 s⁻¹.`);}});
+ ST.dmsg=msgs.length?msgs.slice(0,2).join(" "):"";save();renderData();if(typeof renderTasks==="function")renderTasks();}
+function dataDone(){const r=coreRun();return!!r&&ST.dataRun===r.id&&r.d.rows.every(row=>!rowCalc(row).n||rowOK(row.T));}
+function graphSVG(rows){const W=420,H=260,x0=58,y0=218,x1=405,y1=18,ymax=Math.max(.016,Math.ceil(Math.max(0,...rows.map(row=>{const C=rowCalc(row);return C.n?1/C.min:0;}))/.004)*.004);
+ const X=t=>x0+(t-15)/50*(x1-x0),Y=v=>y0-Math.min(v,ymax)/ymax*(y0-y1);
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph of rate against temperature, drawn from your checked results.">`;
+ for(let t=20;t<=60;t+=10)s+=`<path class="g-maj" d="M${X(t)} ${y0} V${y1}"/><text class="f-sm" x="${X(t)}" y="${y0+16}" text-anchor="middle">${t}</text>`;
+ for(let v=0;v<=ymax+1e-9;v+=ymax/4)s+=`<path class="g-maj" d="M${x0} ${Y(v)} H${x1}"/><text class="f-sm" x="${x0-6}" y="${Y(v)+4}" text-anchor="end">${v.toFixed(3)}</text>`;
+ s+=`<path class="f-axis" fill="none" d="M${x0} ${y1} V${y0} H${x1}"/><text class="f-sm" x="${(x0+x1)/2}" y="${H-6}" text-anchor="middle">Temperature / °C</text><text class="f-sm" transform="translate(13,${(y0+y1)/2}) rotate(-90)" text-anchor="middle">Rate / s⁻¹</text>`;
+ const pts=[];rows.forEach(row=>{const C=rowCalc(row);if(!C.n||!rowOK(row.T))return;pts.push([X(row.T),Y(C.rate)]);
+  s+=`<path class="g-eb" d="M${X(row.T)} ${Y(1/C.max)} V${Y(1/C.min)} M${X(row.T)-4} ${Y(1/C.max)} h8 M${X(row.T)-4} ${Y(1/C.min)} h8"/><circle class="g-mean" cx="${X(row.T)}" cy="${Y(C.rate)}" r="4.5"/>`;
+  if(C.n<row.times.length)s+=`<text class="f-sm" x="${X(row.T)}" y="${Y(C.rate)-14}" text-anchor="middle">${C.n} of ${row.times.length} cleared</text>`;});
+ if(pts.length>=3){let d=`M${pts[0][0]} ${pts[0][1]}`;for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+  d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0]} ${p2[1]}`;}
+  s=s.replace(`<path class="f-axis"`,`<path class="g-line" d="${d}"/><path class="f-axis"`);}
+ return s+`</svg>`;}
+function renderData(){const el=$("#p-data");if(!el)return;const ae=document.activeElement,aid=ae&&ae.dataset&&ae.dataset.cell;el.innerHTML=dataHTML();if(aid){const x=el.querySelector(`[data-cell="${aid}"]`);if(x)x.focus();}}
+$("#p-data").addEventListener("input",e=>{const c=e.target.dataset.cell;if(!c)return;ST.dval=ST.dval||{};ST.dval[c]=e.target.value;save();});
+$("#p-data").addEventListener("click",e=>{if(e.target.id==="dcheck")checkData();});
+$("#p-data").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.cell)checkData();});
+/* ================= Close-up: trypsin hydrolysing casein (explanatory animation, not data) =================
+ Standards: random drift; contact before reaction; collisions away from the active site bounce off; no teleportation.
+ Temperature sets how fast molecules move and how often they meet. Above about 50 °C the trypsin vibrates more and,
+ the longer it stays hot, the more its active site loses its shape (irreversible here, as in the tubes). */
+const CL={T:40,run:true,t:0,lab:0,enz:[],ch:[],cl:[],bounces:[],cuts:[],water:[]};
+function clNew(){const r=rng(4242);CL.t=0;CL.lab=0;CL.bounces=[];CL.cuts=[];CL.water=[];
+ CL.enz=[[300,110],[150,230],[400,300]].map(([x,y],i)=>({x,y,vx:0,vy:0,rot:i*40-20,den:0,ph:r()*6}));
+ CL.cl=[[100,90],[430,110],[110,320]].map(([x,y])=>({x,y,vx:0,vy:0}));CL.ch=[];
+ CL.cl.forEach((c,ci)=>{for(let n=0;n<5;n++){let a=r()*6.3,x=(r()-.5)*30,y=(r()-.5)*26;const b=[];for(let k=0;k<6;k++){b.push([x,y]);a+=(r()-.5)*2;x+=10*Math.cos(a);y+=10*Math.sin(a);}CL.ch.push({cl:ci,b,vx:0,vy:0,bound:null});}});
+ for(let n=0;n<3;n++){let a=r()*6.3,x=200+r()*150,y=180+r()*120;const b=[];for(let k=0;k<5;k++){b.push([x,y]);a+=(r()-.5)*1.2;x+=10*Math.cos(a);y+=10*Math.sin(a);}CL.ch.push({cl:null,b,vx:(r()-.5)*20,vy:(r()-.5)*20,bound:null});}
+ for(let n=0;n<10;n++)CL.water.push({x:20+r()*480,y:20+r()*340,vx:0,vy:0});}
+const W520=520,H380=380;
+function site(e){const a=(e.rot-90)*Math.PI/180;return[e.x+26*Math.cos(a),e.y+26*Math.sin(a)];}
+function beadsAbs(c){const o=c.cl!=null?CL.cl[c.cl]:{x:0,y:0};return c.b.map(([x,y])=>[x+o.x,y+o.y]);}
+function clStep(dt){if(!CL.run)return;CL.t+=dt;CL.lab+=dt;const T=CL.T,sp=Math.sqrt((T+273)/313)*Math.max(.15,(T-0)/40),R=Math.random;
+ const kick=(o,s)=>{o.vx+=(R()-.5)*s*dt*60;o.vy+=(R()-.5)*s*dt*60;o.vx*=.96;o.vy*=.96;};
+ CL.enz.forEach(e=>{kick(e,4*sp);e.x+=e.vx*dt;e.y+=e.vy*dt;e.x=Math.max(40,Math.min(480,e.x));e.y=Math.max(45,Math.min(335,e.y));
+  if(T>50)e.den=Math.min(1,e.den+dt*(T-50)/25);});
+ CL.cl.forEach(c=>{kick(c,1.2*sp);c.x+=c.vx*dt;c.y+=c.vy*dt;c.x=Math.max(50,Math.min(470,c.x));c.y=Math.max(50,Math.min(330,c.y));});
+ CL.water.forEach(w=>{kick(w,14*sp);w.x+=w.vx*dt;w.y+=w.vy*dt;if(w.x<10||w.x>510)w.vx*=-1;if(w.y<10||w.y>370)w.vy*=-1;});
+ for(const c of CL.ch){if(c.bound){c.bound.t+=dt;continue;}if(c.cl!=null)continue;kick(c,9*sp);const dx=c.vx*dt,dy=c.vy*dt;c.b=c.b.map(([x,y])=>[x+dx,y+dy]);
+  const xs=c.b.map(p=>p[0]),ys=c.b.map(p=>p[1]);if(Math.min(...xs)<8&&c.vx<0||Math.max(...xs)>512&&c.vx>0)c.vx*=-1;if(Math.min(...ys)<8&&c.vy<0||Math.max(...ys)>372&&c.vy>0)c.vy*=-1;}
+ // contact with trypsin: at the active site (and the right fit) → bound; elsewhere → bounce off
+ for(const c of CL.ch){if(c.bound||c.b.length<3)continue;const B=beadsAbs(c);
+  for(const e of CL.enz){const [sx,sy]=site(e);let hit=-1,dmin=1e9;B.forEach(([x,y],k)=>{const d=Math.hypot(x-e.x,y-e.y);if(d<dmin){dmin=d;hit=k;}});
+   if(dmin>31)continue;const mid=Math.min(B.length-2,Math.max(1,hit));const ds=Math.hypot(B[mid][0]-sx,B[mid][1]-sy);
+   if(ds<15&&e.den<.55&&!e.busy&&(c.cl==null||R()<.5)){c.bound={e,k:mid,t:0,ox:sx-B[mid][0],oy:sy-B[mid][1]};e.busy=c;break;}
+   if(c.cl==null){const nx=(B[hit][0]-e.x)/dmin,ny=(B[hit][1]-e.y)/dmin,vd=c.vx*nx+c.vy*ny;if(vd<0){c.vx-=2*vd*nx;c.vy-=2*vd*ny;CL.bounces.push({x:B[hit][0],y:B[hit][1],t:0});}}
+   else{const cc=CL.cl[c.cl],nx=(cc.x-e.x),ny=(cc.y-e.y),d=Math.hypot(nx,ny)||1;e.vx-=nx/d*8;e.vy-=ny/d*8;}}}
+ // bound: slide into the active site, a water molecule arrives, the peptide bond is hydrolysed, two products drift apart
+ for(const c of CL.ch){const bd=c.bound;if(!bd)continue;const B=beadsAbs(c),p=Math.min(1,bd.t/.5);
+  if(c.cl!=null){c.b=B;c.cl=null;}c.b=c.b.map(([x,y])=>[x+bd.ox*p*.2,y+bd.oy*p*.2]);
+  if(bd.t>1.3){const k=bd.k,A=c.b.slice(0,k+1),Bp=c.b.slice(k+1),e=bd.e,[sx,sy]=site(e);CL.cuts.push({x:sx,y:sy,t:0});
+   const ang=Math.atan2(sy-e.y,sx-e.x);c.b=A;c.bound=null;c.vx=Math.cos(ang+1.2)*30;c.vy=Math.sin(ang+1.2)*30;
+   CL.ch.push({cl:null,b:Bp,vx:Math.cos(ang-1.2)*30,vy:Math.sin(ang-1.2)*30,bound:null});e.busy=null;}}
+ CL.bounces=CL.bounces.filter(b=>(b.t+=dt)<.7);CL.cuts=CL.cuts.filter(b=>(b.t+=dt)<.9);}
+function enzPath(e){const d=e.den,j=t=>Math.sin(e.ph+t*3.1+CL.t*(CL.T>45?(CL.T-40)/3:0))*(CL.T>45?(CL.T-45)/12:0);
+ const nd=12*(1-d)+2,nw=9+d*4,closeIn=e.busy&&e.busy.bound&&e.busy.bound.t>.3?3:0;
+ return`M-30 ${-6+j(1)} C-30 -26 -14 -30 ${-nw} -30 q${nw-closeIn} ${nd} ${2*nw} ${d*6} C14 -30 30 ${-26+j(2)*3} 30 -6 C30 ${18+j(3)*3} 16 30 0 30 C-16 30 -30 18 -30 -6 Z`;}
+function closeSVG(){const T=CL.T;let s=`<svg id="close" viewBox="0 0 520 380" role="img" aria-label="Close-up at ${T} °C: trypsin molecules with active sites, casein chains, some in clusters. Casein that meets an active site is hydrolysed into shorter products; casein that hits trypsin elsewhere bounces off.${CL.enz.some(e=>e.den>.55)?" The active sites have lost their shape, so casein no longer fits.":""}"><rect x="0" y="0" width="520" height="380" rx="10" class="cbg"/>`;
+ CL.water.forEach(w=>s+=`<g transform="translate(${w.x.toFixed(1)},${w.y.toFixed(1)})" class="h2o"><circle r="4" class="wo"/><circle cx="-4.5" cy="3.5" r="2.2" class="wh"/><circle cx="4.5" cy="3.5" r="2.2" class="wh"/></g>`);
+ for(const c of CL.ch){const B=beadsAbs(c);s+=`<path d="M${B.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" L")}" class="cbond"/>`+B.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5.5" class="cbead"/>`).join("");
+  if(c.bound){const k=c.bound.k,a=B[k],b=B[k+1];if(a&&b){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;s+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="9" class="pbond"/>`;
+   if(c.bound.t>.6)s+=`<g transform="translate(${(mx-14+Math.min(1,(c.bound.t-.6)/.5)*10).toFixed(1)},${(my-18).toFixed(1)})" class="h2o hot"><circle r="4.5" class="wo"/><circle cx="-5" cy="4" r="2.4" class="wh"/><circle cx="5" cy="4" r="2.4" class="wh"/></g>`;}}}
+ CL.enz.forEach(e=>s+=`<g transform="translate(${e.x.toFixed(1)},${e.y.toFixed(1)}) rotate(${e.rot})"><path d="${enzPath(e)}" class="enz${e.den>.55?" den":""}"/></g>`);
+ CL.bounces.forEach(b=>s+=`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${(6+b.t*20).toFixed(1)}" class="bounce" opacity="${(1-b.t/.7).toFixed(2)}"/>`);
+ CL.cuts.forEach(b=>s+=`<circle cx="${b.x.toFixed(1)}" cy="${b.y.toFixed(1)}" r="${(4+b.t*16).toFixed(1)}" class="cutfx" opacity="${(1-b.t/.9).toFixed(2)}"/>`);
+ const op=CL.lab<7?1:Math.max(0,1-(CL.lab-7)/1.5);if(op>0){const e=CL.enz[0],[sx,sy]=site(e),c0=CL.cl[0];
+  s+=`<g opacity="${op.toFixed(2)}" class="clabs"><text class="lab-t" x="${e.x.toFixed(0)}" y="${(e.y+48).toFixed(0)}" text-anchor="middle">trypsin</text><path class="lead-l" d="M${(sx+30).toFixed(0)} ${(sy-22).toFixed(0)} L${sx.toFixed(0)} ${sy.toFixed(0)}"/><text class="lab-t" x="${(sx+32).toFixed(0)}" y="${(sy-25).toFixed(0)}">active site</text><text class="lab-t" x="${c0.x.toFixed(0)}" y="${(c0.y-36).toFixed(0)}" text-anchor="middle">casein</text>`;
+  const w=CL.water[0];s+=`<text class="lab-s" x="${w.x.toFixed(0)}" y="${(w.y-9).toFixed(0)}" text-anchor="middle">water</text></g>`;}
+ // the tube at this moment: cloudiness from the casein still in clusters or long chains
+ const big=CL.ch.reduce((a,c)=>a+(c.cl!=null||c.b.length>=4?c.b.length:0),0),tot=CL.ch.reduce((a,c)=>a+c.b.length,0),S=big/Math.max(1,tot);
+ s+=`<g transform="translate(482,282)"><rect x="-26" y="-20" width="52" height="116" rx="8" class="cview"/><clipPath id="cmini"><path d="M-12 -10 V68 a12 12 0 0 0 24 0 V-10 Z"/></clipPath><g clip-path="url(#cmini)"><rect x="-12" y="-10" width="24" height="92" class="water"/><path class="xmark" style="stroke-width:2.6" d="M-6 30 l12 12 M6 30 l-12 12" filter="url(#fmini)"/><rect x="-12" y="0" width="24" height="92" fill="${MILK}" opacity="${opOf(S).toFixed(2)}"/></g><filter id="fmini"><feGaussianBlur stdDeviation="${(blurOf(S)*.5).toFixed(2)}"/></filter><path class="glassl" d="M-12 -10 V68 a12 12 0 0 0 24 0 V-10"/><text class="lab-s" x="0" y="92" text-anchor="middle">tube now</text></g>`;
+ return s+`</svg>`;}
+function closeCtl(){return`<div class="cctl"><span class="thermo" aria-hidden="true"><svg class="inl" viewBox="0 0 24 24" width="24" height="24"><path d="M10 4 a2 2 0 0 1 4 0 v10 a4 4 0 1 1 -4 0 z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="17" r="2" fill="var(--bad)"/></svg></span><input type="range" id="ctemp" min="10" max="70" step="1" value="${CL.T}" aria-label="Temperature"><b id="ctv">${CL.T} °C</b><button type="button" class="spd icon" id="cplay" aria-label="${CL.run?"Pause":"Play"}">${CL.run?'<svg class="inl" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 5 h3 v14 h-3 z M14 5 h3 v14 h-3 z" fill="currentColor"/></svg>':I("ff",18)}</button><button type="button" class="spd icon" id="creset" aria-label="Start again with fresh molecules" title="Start again">${I("reset",18)}</button></div>`;}
+let clLast=0;function clDraw(force){const n=performance.now();if(!force&&n-clLast<33)return;clLast=n;const el=$("#closewrap");if(el)el.innerHTML=closeSVG();}
+function clInit(){$("#p-close").innerHTML=`<div class="fig app"><div id="closewrap"></div>${closeCtl()}</div>`;clDraw(true);}
+$("#p-close").addEventListener("input",e=>{if(e.target.id==="ctemp"){CL.T=+e.target.value;$("#ctv").textContent=CL.T+" °C";}});
+$("#p-close").addEventListener("click",e=>{const b=e.target.closest("button");if(!b){if(e.target.closest("#closewrap"))CL.lab=0;return;}
+ if(b.id==="cplay"){CL.run=!CL.run;clInit();}if(b.id==="creset"){clNew();clInit();}});
+clNew();
+
+/* ================= Panel switching ================= */
+let panel="lab",curTaskPanel=null,taskShown=null;
+function setPanel(p){panel=p;["lab","data","close","task"].forEach(k=>$("#p-"+k).hidden=p!==k);if(p==="data")renderData();if(p==="close")clInit();renderTabs();if(cr)cDraw(true);}
+function renderTabs(){const tabs=[["lab","Practical","flask"],["data","Data","chart"],["close","Close-up","zoom"]];if(curTaskPanel)tabs.push(["task","Task data","chart"]);
+ $("#ptabs").innerHTML=tabs.map(([k,l,ic])=>`<button type="button" role="tab" class="chip${panel===k?" sel":""}" aria-selected="${panel===k}" data-p="${k}">${I(ic,20)}${l}</button>`).join("");
+ const tab=$('#ptabs button[data-p="data"]');if(tab&&cr)tab.classList.toggle("pulse",cr.scen==="core"&&BATHS.every(T=>cr.baths[T].step===4)&&panel!=="data");}
+$("#ptabs").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b)setPanel(b.dataset.p);});
+function showTaskPanel(tp){curTaskPanel=tp||null;if(tp)$("#p-task").innerHTML=diagHTML(tp.diag);}
+
+/* ================= Task engine (from RP11) =================
+ Areas: Core investigation (what every student should do), Investigate further (independent cards, any order), Apply.
+ Task types: info, predict (outcome + reason, locked, observed in a run; a wrong prediction must be corrected before
+ it counts as "right after support"), mcq (variants: a fresh question after feedback), num (bound to one saved run),
+ multi, control (set something in the model, then check), write (self-checked against criteria: never automatic).
+ Results: "ind" right first time with no help; "sup" right after feedback, a hint, a fresh question, a correction or
+ a revealed answer (construction lines or the results table); "self:n/m"; "seen" for information.
+ Runs are saved with progress, so evidence survives reloads and later experiments. */
+let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},bind:{},peek:{},rt:{},tried:{},lost:{}},fresh=null;
+const SKEY="nj-rp1-v1";
+try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);}}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns.slice(-30),cid:cId}));}catch(e){document.querySelector("#storage-warning").hidden=false;}}
+function setOK(m,n){return !!cr&&(!n||!n.scen||cr.scen===n.scen);}
+function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
+const ALL=()=>SECTIONS.flatMap(s=>s.tasks);
+const find=id=>ALL().find(t=>t.id===id);
+const secIdx=id=>SECTIONS.findIndex(s=>s.id===id);
+const secDone=i=>SECTIONS[i].tasks.every(t=>ST.adv[t.id]);
+const secStarted=i=>SECTIONS[i].tasks.some(t=>ST.adv[t.id]||ST.res[t.id]);
+const AREAS=[["core","Core"],["explore","Investigate further"],["apply","Apply"]];
+const inArea=a=>SECTIONS.map((s,i)=>i).filter(i=>SECTIONS[i].area===a);
+/* the run a task uses: once a numerical task has used a run, it keeps it */
+function taskRun(t){if(!t||!t.m)return null;if(t.type==="predict")return ST.seen[t.id]||null;const b=ST.bind[t.id];if(b!=null){const r=cRuns.find(x=>x.id===b);if(r)return r;loseEvidence(t,b);}
+ const r=latestRun(t.m,t.need,t.filt);if(r&&t.type==="num"){ST.bind[t.id]=r.id;save();}return r;}
+/* saved evidence that can no longer be found: say so, and withdraw any completion that relied on it */
+function loseEvidence(t,id){ST.lost[t.id]=id;delete ST.bind[t.id];delete ST.res[t.id];delete ST.adv[t.id];delete ST.seen[t.id];delete ST.lock[t.id];delete ST.peek[t.id];save();}
+function validateEvidence(){for(const t of ALL()){if(!t.m)continue;
+  if(t.type==="num"&&ST.bind[t.id]!=null&&!cRuns.some(r=>r.id===ST.bind[t.id]))loseEvidence(t,ST.bind[t.id]);
+  else if(t.type==="num"&&ST.res[t.id]&&ST.bind[t.id]==null)loseEvidence(t,"?");
+  if((t.type==="predict"||t.type==="run")&&(ST.res[t.id]||ST.adv[t.id])&&!(ST.seen[t.id]&&ST.seen[t.id].s))loseEvidence(t,"?");}}
+const lostNote=t=>ST.lost[t.id]!=null?`<p class="note">The saved run${ST.lost[t.id]==="?"?"":" "+ST.lost[t.id]} for this task could not be found, so this task has been reset. Run the method again to complete it.</p>`:"";
+function newerRun(t){const b=ST.bind[t.id],r=latestRun(t.m,t.need,t.filt);return r&&b!=null&&r.id!==b?r:null;}
+
+function renderNav(){$("#nav").innerHTML=AREAS.filter(([a])=>inArea(a).length).map(([a,l])=>{const ix=inArea(a),done=ix.filter(secDone).length,sel=ST.area===a;
+  const st=a==="explore"?(done===ix.length?' <span class="tick" aria-label="complete">✓</span>':` <span class="cnt">${done} of ${ix.length}</span>`):done===ix.length?' <span class="tick" aria-label="complete">✓</span>':"";
+  return`<button type="button" class="chip${sel?" sel":""}" data-area="${a}"${sel?' aria-current="page"':""}>${l}${st}</button>`;}).join("");}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button[data-area]");if(!b)return;goArea(b.dataset.area);});
+function goArea(a){ST.area=a;ST.sec=a==="explore"?null:inArea(a)[0];save();renderTasks(true);}
+
+function needLine(t,help){const ok=setOK(t.m,t.need),d=cdesc(t.need);
+ return`<p class="need">${help?`Set-up: ${esc(d)}. `:""}${ok?`<span class="ok">Ready in the Practical tab.</span>`:'<span class="notyet">Your set-up does not match yet.</span>'}</p>${!ok?`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">Set it up for me</button></div>`:""}`;}
+function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.length,hash(seed));
+ return ord.map(i=>{const o=opts[i],w=(wrongs||[]).includes(i),r=rightIdx===i;
+  return`<label class="opt${w?" wrong":""}${r?" right":""}${dis?" out":""}"><input type="radio" name="${name}" value="${i}"${ST.pick[name]===i?" checked":""}${dis||w?" disabled":""}><span class="otext">${o.t}</span><span class="mark">${r?"✓":w?"✗":""}</span></label>`;}).join("");}
+const nw=id=>fresh===id?" new":"";
+const resultBadge=id=>{const r=ST.res[id];return r==="ind"?'<span class="badge b-ind">Right first time</span>':r==="sup"?'<span class="badge b-sup">Right after support</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} points</span>`:r==="seen"?'<span class="badge">Viewed</span>':"";};
+const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
+const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Show a hint (counts as help)</button></div>`):"";
+const okIdx=opts=>opts.findIndex(o=>o.ok);
+
+function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);
+ if(t.type==="info"){h+=(t.html||"")+(t.steps?`<ol class="steps">${t.steps.map(s=>`<li>${s}</li>`).join("")}</ol>`:"")+(t.text?`<p>${t.text}</p>`:"");
+  if(t.need)h+=`<div class="row"><button type="button" class="btn" data-act="setup" data-id="${t.id}">${t.btn||"Use this set-up"}</button></div>`;return h+nextBtn(t)+"</div>";}
+ if(t.type==="run"){const r=latestRun(t.m,t.need,t.filt);if(r&&!ST.res[t.id]){ST.res[t.id]="seen";ST.seen[t.id]=r;delete ST.lost[t.id];save();}const R=ST.seen[t.id]||r;
+  return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
+ if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
+  if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
+   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
+  h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
+  h+=`<p class="spec">Your prediction: ${oo.t}. Your reason: ${rr.t}.</p>`;
+  if(oo.ok&&rr.ok)return h+`<div class="fb good${nw(t.id)}"><h3>Your prediction and reason were right.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  // correction needed before it can count as right after support
+  const wo=[ST.pick[t.id+"o"]],wr=[ST.pick[t.id+"r"]];
+  h+=`<div class="fb bad${nw(t.id)}"><h3>${oo.ok?"Your prediction was right, but your reason has a missing link.":"That is not what happened."}</h3>${oo.ok?"":`<p>${oo.fb||""}</p>`}${rr.ok?"":`<p>${rr.fb||""}</p>`}</div>`;
+  if(res)return h+`<div class="fb good"><h3>Corrected.</h3><p>${t.because}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  h+=`<p class="gate"><b>Correct your prediction</b> so it matches what you observed.</p>`;
+  if(!oo.ok)h+=`<fieldset class="q"><legend>${t.cq||"What actually happened?"}</legend>${optList(t,t.id+"co",t.out,t.id+"o",false,wo)}</fieldset>`;
+  if(!rr.ok)h+=`<fieldset class="q"><legend class="sub">Which reason explains it?</legend>${optList(t,t.id+"cr",t.why,t.id+"r",false,wr)}</fieldset>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="corr" data-id="${t.id}">Check my correction</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="mcq"){const vi=ST.vr[t.id]||0,V=t.v[vi],key=t.id+":"+vi,w=ST.wr[key]||[],res=ST.res[t.id],last=w[w.length-1];
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w,res?okIdx(V.opts):-1)}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
+  const ack=ST.rt[key]||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   return h+`<div class="row">${vi+1<t.v.length?`<button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button>`:""}<button type="button" class="btn${vi+1<t.v.length?"":" primary"}" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
+  h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+ if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  h+=`<p><b>${t.q}</b></p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+ if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
+  if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
+  if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
+  if(r){h+=`<p class="spec">Using run ${r.id} (${esc(cshort(r.s))}), shown on the graph.</p>`;const nr=!res&&newerRun(t);if(nr)h+=`<div class="row"><button type="button" class="btn small" data-act="rebind" data-id="${t.id}">Use my newer run ${nr.id} instead</button></div>`;}
+  if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
+  h+=`<p><b>${typeof V.q==="function"?V.q(r):V.q}</b></p>`;
+  h+=`<label class="numlab" for="in-${t.id}">Your answer</label><div class="numrow"><input type="text" inputmode="decimal" autocomplete="off" id="in-${t.id}" value="${esc(ST.txt[t.id+":"+vi]||"")}"${res?" disabled":""}><span class="unit">${t.unit}</span>${res?"":`<button type="button" class="btn primary" data-act="num" data-id="${t.id}">Check</button>`}</div>`;
+  if(t.read&&!res)h+=`<p class="spec">${t.noGuides?"Construction lines are off for this question.":"Showing construction lines on the graph counts as help for this question."}</p>`;
+  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why(r)}</p>${ST.peek[t.id]&&res==="sup"?'<p class="spec">Counted as right after support: the construction lines showed the value.</p>':""}</div>${nextBtn(t)}</div>`;
+  const wm=ST.wr[t.id+":"+vi];if(wm){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+   if(t.v&&vi+1<t.v.length)h+=`<div class="row"><button type="button" class="btn" data-act="freshq" data-id="${t.id}">Try a fresh question</button></div>`;}
+  return h+hintBtn(t)+"</div>";}
+ if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
+  h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
+  if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
+  const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
+  if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
+  return h+`<div class="row"><button type="button" class="btn primary" data-act="selfdone" data-id="${t.id}">Save my self-check</button>${rv}</div></div>`;}
+ return h+"</div>";}
+
+function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res[t.id]==="ind"),sup=T.filter(t=>t.skill&&ST.res[t.id]==="sup"),wr=T.filter(t=>t.type==="write");
+ let h=`<div class="task done"><h3>${sec.name}: complete</h3>`;
+ if(ind.length)h+=`<p><b>Right first time, without help:</b></p><ul>${ind.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ if(sup.length)h+=`<p><b>Right after support (worth revisiting):</b></p><ul>${sup.map(t=>`<li>${t.skill}</li>`).join("")}</ul>`;
+ wr.forEach(t=>{const r=ST.res[t.id]||"";h+=`<p><b>Written answer:</b> self-checked, ${r.slice(5)} points.</p>`;});
+ h+=sec.outro||"";
+ if(sec.area==="explore")h+=`<p class="spec">Each card in Investigate further covers a different kind of exam question about this practical.</p><div class="row"><button type="button" class="btn primary" data-act="hub">Back to Investigate further</button><button type="button" class="btn" data-act="goarea" data-a="apply">Go to Apply</button></div>`;
+ else if(sec.area==="core")h+=`<div class="row"><a class="btn primary" href="/alevel/#practical-1">Return to required practical 1</a></div>`;
+ return h+"</div>";}
+function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
+function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Other methods and variables</h2><p class="opt-note">Each card covers a kind of exam question about this practical. Open them in any order.</p></div><div class="hub">`;
+ ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
+  h+=`<article class="vcard${s.key?" key":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p>${s.exam?`<p class="spec"><b>In the exam:</b> ${s.exam}</p>`:""}<p class="spec">${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
+ return h+"</div>";}
+let shownFor=null;
+function syncTaskView(at){if(panel==="data")renderData();}
+function renderTasks(scroll){if(!cr)return;const hub=ST.area==="explore"&&ST.sec==null;document.body.classList.toggle("hubmode",hub);if(!hub&&ST.sec==null)ST.sec=inArea(ST.area)[0];
+ const at=activeTask();syncTaskView(at);let h="";
+ if(hub)h=hubHTML();else{const sec=SECTIONS[ST.sec],i=at?sec.tasks.indexOf(at):sec.tasks.length,help=sec.help;
+  h=`<div class="sechead">${sec.area==="explore"?`<div class="row"><button type="button" class="btn small" data-act="hub">← Investigate further</button></div>`:""}<p class="phase">${sec.area==="core"?"Core investigation":AREAS.find(a=>a[0]===sec.area)[1]}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p>`;
+  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Set up the starting conditions</button></div>`;
+  h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
+  h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
+  const doneT=sec.tasks.filter(t=>ST.adv[t.id]);
+  if(doneT.length)h+=`<details class="donelist"><summary>Completed here (${doneT.length})</summary><ul>${doneT.map(t=>`<li>${t.title} ${resultBadge(t.id)}</li>`).join("")}</ul></details>`;}
+ fresh=null;const ae=document.activeElement,aid=ae&&ae.id,pos=ae&&ae.selectionStart;
+ $("#tasks").innerHTML=h;if(aid&&(aid.startsWith("in-")||aid.startsWith("wr-"))){const el=$("#"+aid);if(el&&!el.disabled){el.focus();try{el.setSelectionRange(pos,pos);}catch(e){}}}
+ const sec=hub?null:SECTIONS[ST.sec],raw=at&&at.panel?at.panel:null,isS=typeof raw==="string",tp=raw&&!isS?raw:null,want=at?(isS?raw:tp?"task":sec.model):(sec?sec.model:"lab");
+ const key=hub?"hub":at?at.id:"sum"+ST.sec;if(key!==taskShown){taskShown=key;showTaskPanel(tp);setPanel(want);}else renderTabs();
+ renderNav();save();if(scroll)$("#tasks").scrollIntoView({behavior:"smooth",block:"start"});}
+
+function resolveCheck(t,usedSupport){delete ST.lost[t.id];ST.res[t.id]=usedSupport||ST.hint[t.id]||ST.peek[t.id]?"sup":"ind";}
+$("#tasks").addEventListener("change",e=>{const i=e.target;
+ if(i.type==="radio")ST.pick[i.name]=+i.value;
+ if(i.dataset.multi){const a=ST.pick[i.dataset.multi]=(ST.pick[i.dataset.multi]||[]).filter(x=>x!==+i.value);if(i.checked)a.push(+i.value);}
+ if(i.dataset.self){const s=ST.self[i.dataset.self];s.ticks=(s.ticks||[]).filter(x=>x!==+i.value);if(i.checked)s.ticks.push(+i.value);}
+ save();});
+let saveT=null;$("#tasks").addEventListener("input",e=>{const i=e.target;if(i.id&&i.id.startsWith("in-")){const t=find(i.id.slice(3));ST.txt[t.id+":"+(ST.vr[t.id]||0)]=i.value;}if(i.id&&i.id.startsWith("wr-"))ST.txt[i.id.slice(3)]=i.value;clearTimeout(saveT);saveT=setTimeout(save,300);});
+addEventListener("pagehide",save);
+$("#tasks").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("in-")){const b=e.target.parentNode.querySelector("button");if(b)b.click();}});
+function toLab(){setPanel("lab");const col=$(".col-app");if(col&&getComputedStyle(col).position==="sticky")col.scrollTo({top:0,behavior:"smooth"});else col.scrollIntoView({behavior:"smooth",block:"start"});}
+$("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-act]");if(!b)return;const act=b.dataset.act,t=b.dataset.id?find(b.dataset.id):null;
+ if(act==="hub"){ST.area="explore";ST.sec=null;renderTasks(true);return;}
+ if(act==="goarea"){goArea(b.dataset.a);return;}
+ if(act==="open"){ST.area="explore";ST.sec=+b.dataset.sec;const s=SECTIONS[ST.sec];if(s.start&&!secStarted(ST.sec))applyStart(s);renderTasks(true);return;}
+ if(act==="start"){applyStart(SECTIONS[ST.sec]);toLab();renderTasks();return;}
+ if(act==="adv"){ST.adv[t.id]=true;if(t.onAdv)t.onAdv();if(!ST.res[t.id])ST.res[t.id]="seen";renderTasks(true);return;}
+ if(act==="hint"){ST.hint[t.id]=true;renderTasks();return;}
+ if(act==="setup"){cApply(t.need);toLab();renderTasks();return;}
+ if(act==="rebind"){const r=newerRun(t);if(r){ST.bind[t.id]=r.id;showRun=r;}renderTasks();return;}
+ if(act==="lock"){if(ST.pick[t.id+"o"]==null||ST.pick[t.id+"r"]==null){$("#m-"+t.id).textContent="Choose a prediction and a reason first.";return;}
+  ST.lock[t.id]=cId;renderTasks();return;}
+ if(act==="corr"){const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]],co=oo.ok?null:ST.pick[t.id+"co"],cw=rr.ok?null:ST.pick[t.id+"cr"];
+  if((!oo.ok&&co==null)||(!rr.ok&&cw==null)){$("#m-"+t.id).textContent="Choose your corrected answer first.";return;}
+  const bad=[];if(!oo.ok&&!t.out[co].ok)bad.push(t.out[co].fb||"That outcome does not match what you observed.");if(!rr.ok&&!t.why[cw].ok)bad.push(t.why[cw].fb||"That reason does not explain it.");
+  if(bad.length){$("#m-"+t.id).textContent="Not yet. "+bad.join(" ");return;}
+  ST.res[t.id]="sup";fresh=t.id;renderTasks();say("Corrected.");return;}
+ if(act==="check"){const vi=ST.vr[t.id]||0,key=t.id+":"+vi,p=ST.pick[key],w=ST.wr[key]||[];if(p==null||w.includes(p)){$("#m-"+t.id).textContent="Choose an answer first.";return;}
+  fresh=t.id;const ok=t.v[vi].opts[p].ok,anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":")&&ST.wr[k].length);
+  if(ok)resolveCheck(t,anyWrong||vi>0);else(ST.wr[key]=w).push(p);
+  renderTasks();say(ok?"Correct.":"Not quite. "+t.v[vi].opts[p].fb);return;}
+ if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
+ if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
+ if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
+  const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+  if(issues.length){ST.wr[t.id]=issues;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
+  renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
+ if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
+ if(act==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,v=parseNum(ST.txt[t.id+":"+vi]),key=t.id+":"+vi;fresh=t.id;
+  if(isNaN(v)){ST.wr[key]="Type a number. Standard form such as 7.8 × 10^-3 or 7.8e-3 is fine.";renderTasks();return;}
+  const a=V.ans(r),tol=t.rel?Math.abs(a)*t.rel:t.tol;
+  if(a!=null&&Math.abs(v-a)<=tol+1e-12){const anyWrong=Object.keys(ST.wr).some(k=>k.startsWith(t.id+":"));resolveCheck(t,anyWrong||vi>0);}
+  else{const hit=(V.errs?V.errs(r):[]).find(([x])=>x!=null&&Math.abs(v-x)<=Math.max(tol,Math.abs(x)*.02)+1e-12);ST.wr[key]=hit?hit[1]:t.generic||"Check your working, one step at a time.";}
+  renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[key]);return;}
+ if(act==="write"){const txt=(ST.txt[t.id]||"").trim();if(txt.length<20){$("#m-"+t.id).textContent="Write a little more first: at least one full sentence.";return;}
+  ST.self[t.id]={ticks:(ST.self[t.id]&&ST.self[t.id].ticks)||[]};delete ST.res[t.id];renderTasks();return;}
+ if(act==="revise"){ST.self[t.id]={...(ST.self[t.id]||{}),rev:true};delete ST.res[t.id];renderTasks();return;}
+ if(act==="selfdone"){const n=(ST.self[t.id].ticks||[]).length;ST.res[t.id]=`self:${n}/${t.crit.length}`;fresh=t.id;renderTasks();return;}});
+function applyStart(s){cApply(s.start);}
+function onRun(m,r){for(const t of ALL()){if(t.type==="predict"&&t.m===m&&t.id in ST.lock&&!ST.seen[t.id]&&r.id>ST.lock[t.id]&&cmatch(r.s,t.need)&&(!t.filt||t.filt(r))){
+  const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];ST.seen[t.id]=r;delete ST.lost[t.id];if(oo.ok&&rr.ok)ST.res[t.id]=ST.hint[t.id]?"sup":"ind";fresh=t.id;}}renderTasks();}
+
+/* ================= Content ================= */
+const O=(t,fb)=>({t,ok:false,fb}),K=t=>({t,ok:true});
+const GL=[['<path d="M22 2 V34 a7 7 0 0 0 14 0 V2"/><path d="M23 14 V34 a6 6 0 0 0 12 0 V14 Z" class="icl" opacity=".35"/><path d="M25 21 l8 8 M33 21 l-8 8"/>',"10 cm³ milk in each tube, X on the back"],
+ ['<rect x="4" y="18" width="40" height="22" rx="4"/><path d="M14 4 V32 M24 4 V32 M34 4 V32"/><circle cx="50" cy="12" r="8"/><path d="M50 12 V7 M50 12 l4 2"/>',"10 minutes in the water bath"],
+ ['<path d="M14 6 V32 a6 6 0 0 0 12 0 V6"/><path d="M34 6 V32 a6 6 0 0 0 12 0 V6"/><path d="M15 20 V32 a5 5 0 0 0 10 0 V20 Z" class="icl" opacity=".5"/><path d="M35 24 V32 a5 5 0 0 0 10 0 V24 Z" class="icl" opacity=".25"/>',"2 cm³ trypsin + 2 cm³ pH 7 buffer, warmed too"],
+ ['<rect x="24" y="8" width="12" height="30" rx="5"/><path d="M12 14 a18 18 0 0 1 10 -8 M48 30 a18 18 0 0 1 -10 8"/><path d="M20 4 l2 3 -4 1 M40 40 l-2 -3 4 -1"/>',"Mix, bung, invert gently 5 times"],
+ ['<path d="M6 22 q14 -14 28 0 q-14 14 -28 0 z"/><circle cx="20" cy="22" r="4"/><circle cx="46" cy="24" r="10"/><path d="M46 24 V17 M46 24 l5 3"/>',"Time until you first see the X"],
+ ['<path d="M10 4 V38 H54"/><path d="M12 34 C24 30 30 10 36 10 C42 10 46 24 52 32" class="icc"/>',"Comparative rate = 1 ÷ time; plot it against temperature"]];
+const GLANCE=`<ol class="strip">${GL.map((g,i)=>`<li><span class="sn">${i+1}</span><svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic">${g[0]}</g></svg><span>${g[1]}</span></li>`).join("")}</ol>`;
+const SHAPES=[["Rises, then falls","M6 36 C16 34 22 8 30 8 C38 8 42 28 54 36"],["Rises, then levels off","M6 36 C16 20 24 10 54 8"],["Falls steadily","M6 8 L54 36"],["Rises steadily","M6 36 L54 8"]];
+const shapeOpt=i=>`<svg viewBox="0 0 60 44" width="60" height="44" aria-hidden="true" style="vertical-align:middle;margin-right:.5rem"><path d="M4 2 V40 H58" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="${SHAPES[i][1]}" fill="none" stroke="var(--acc)" stroke-width="2.4"/></svg>${SHAPES[i][0]}`;
+const avgT=r=>r&&r.d&&r.d.t;
+const SECTIONS=[
+{id:"core",area:"core",name:"The AQA method",model:"lab",intro:"",tasks:[
+ {id:"c1",type:"info",title:"The method at a glance",html:GLANCE+`<p>Trypsin hydrolyses casein, the protein that makes milk cloudy. The products dissolve, so the milk clears and the X shows through.</p>`},
+ {id:"c2",type:"mcq",title:"Why the milk clears",skill:"Explain why the milk clears",v:[
+  {q:"Why does milk become clear when trypsin is added?",opts:[K("Trypsin hydrolyses peptide bonds in casein, and the products are soluble"),O("Trypsin dissolves the casein without changing it","Trypsin is a catalyst: it breaks bonds. The casein is changed into shorter molecules."),O("Trypsin hydrolyses the fat in the milk","Trypsin is a protease: it acts on protein rather than hydrolysing fat."),O("Trypsin reacts with the casein and is used up","An enzyme is not used up; one molecule hydrolyses many casein molecules.")],why:"Casein is a protein that scatters light. Trypsin, a protease, hydrolyses its peptide bonds; the shorter products are soluble, so less light is scattered and the X shows through."},
+  {q:"Which bond does trypsin break in casein?",opts:[K("Peptide bonds, by hydrolysis"),O("Glycosidic bonds","Glycosidic bonds join sugars, not amino acids."),O("Ester bonds","Ester bonds are in lipids; casein is a protein."),O("Hydrogen bonds only","Breaking only hydrogen bonds would unfold the protein, not split it into shorter chains.")],why:"Proteases hydrolyse the peptide bonds between amino acids, using water."}]},
+ {id:"c3",type:"mcq",title:"Mixing",skill:"Know the mixing step",v:[
+  {q:"You have just poured the warmed trypsin and buffer into the milk. What next?",opts:[K("Bung the tube, invert it gently 5 times, return it to the bath and start timing"),O("Shake the tube hard so it mixes well","Shaking makes froth, which hides the X."),O("Leave the tube for 10 minutes before timing","Timing starts as soon as the solutions meet; the reaction starts then."),O("Start timing only when the milk begins to clear","Then you miss the start of the reaction.")],why:"Inverting gently mixes without froth; timing starts when the enzyme and substrate meet."}]},
+ {id:"c4",type:"multi",title:"Keeping it fair",skill:"Identify controlled variables",q:"The independent variable is temperature. Which must be kept the same in every tube? Select all that apply.",
+  opts:[{t:"Volume and concentration of milk",ok:true,fb:"More casein would take longer to clear."},{t:"Volume and concentration of trypsin",ok:true,fb:"More enzyme gives more active sites, so a faster rate."},{t:"pH, using the same buffer",ok:true,fb:"pH changes the shape of the active site."},{t:"Time in the bath before mixing",ok:true,fb:"Otherwise tubes start at different temperatures."},{t:"Temperature of the water bath",ok:false,fb:"That is the independent variable: it is changed on purpose."},{t:"Time for the X to appear",ok:false,fb:"That is what you measure: the dependent variable."}],
+  why:"Control other conditions so temperature can be investigated; measurement variation and uncontrolled factors can still affect the times."},
+ {id:"c5",type:"mcq",title:"Predict",skill:"Predict the effect of temperature",v:[
+  {q:"How will the rate change as the temperature rises from 20 °C to 60 °C?",opts:[K(shapeOpt(0)),O(shapeOpt(1),"Above the optimum, trypsin denatures, so the rate falls."),O(shapeOpt(2),"Warming gives molecules more kinetic energy, so at first the rate rises."),O(shapeOpt(3),"Above the optimum, trypsin denatures, so the rate falls.")],why:"Rate rises as molecules gain kinetic energy, up to an optimum; above it, trypsin denatures and the rate falls. Your results will test this."}]},
+ {id:"c6",type:"predict",title:"The control tube",skill:"Explain the purpose of a control",m:"x",need:{ev:"control",scen:"control"},
+  q:"Two tubes at 40 °C: one with trypsin, one with boiled (then cooled) trypsin. What will the boiled tube do?",
+  out:[K("Stay cloudy"),O("Clear at the same time","Boiled trypsin cannot hydrolyse casein."),O("Clear, but more slowly","Boiling denatures all of it, not some of it.")],
+  why:[K("Boiling denatured the trypsin: its active site changed shape, so no enzyme–substrate complexes form"),O("Boiling killed the trypsin","Enzymes are proteins, not living things: they are denatured, not killed."),O("The boiled trypsin was used up","Enzymes are not used up.")],
+  res:r=>`The tube with trypsin cleared; the boiled-trypsin tube stayed cloudy.`,because:"In this model, the control supports the role of active trypsin; a real control limits alternative explanations but cannot rule out every confounding factor."},
+ {id:"c7",type:"predict",title:"Why 10 minutes in the bath?",skill:"Explain why solutions are equilibrated",m:"x",need:{ev:"noeq",scen:"noeq"},
+  q:"One tube at 40 °C is mixed straight away, without 10 minutes in the bath first. Tubes warmed first take about 80 s. This one will…",
+  out:[K("take longer"),O("take the same time","The milk starts at room temperature."),O("take less time","Cooler milk reacts more slowly, not faster.")],
+  why:[K("The milk starts at room temperature, so at first the reaction runs at a lower temperature than 40 °C"),O("Trypsin needs 10 minutes to switch on","Trypsin works as soon as it meets casein; temperature is the difference."),O("The milk needs 10 minutes to dissolve","Hydration matters, but this tube's difference is its temperature.")],
+  res:r=>`Without warming first, the X appeared at ${avgT(r)} s, compared with about 80 s for warmed tubes.`,because:"Warming both solutions helps them approach the bath temperature before mixing; check equilibration in a real experiment."},
+ {id:"c8",type:"run",title:"When is the X “visible”?",m:"x",need:{ev:"cut",scen:"practice"},text:"Judge one practice tube at 40 °C by eye. Then compare with other people and choose your cut-off.",
+  res:r=>`You tapped at ${r.d.tap} s. Your cut-off is the X as it looks at ${r.d.pick} s. It will time every tube.`},
+ {id:"c9",type:"run",title:"Time every tube",m:"x",need:{ev:"all15",scen:"core"},text:"Run all five baths, three tubes each. Your cut-off times them; tap the eye on a tube to judge it yourself.",
+  res:r=>`All 15 tubes recorded. Open the Data tab.`},
+ {id:"c10",type:"control",title:"Mean time and rate",skill:"Calculate means and rates",panel:"data",m:"x",need:{ev:"all15",scen:"core"},missing:"Record all 15 tubes first.",
+  q:"In the Data tab, work out each mean time and rate = 1 ÷ mean time, then press Check.",get:()=>dataDone()?"ok":"no",ok:"ok",fb:{no:"Some rows are not checked yet. Fill them in and press Check in the Data tab."},
+  why:"For the same end point, 1 ÷ time is a comparative measure of rate, in s⁻¹. It is not an initial rate."},
+ {id:"c11",type:"mcq",title:"Tubes that did not clear",skill:"Handle a result with no end point",panel:"data",v:[
+  {q:"A tube at 60 °C did not clear within 10 minutes. What should you do?",opts:[K("Record “did not clear within 600 s”, and leave it out of the mean"),O("Record 600 s and include it in the mean","It did not clear at 600 s, so 600 s is not its time; including it makes the mean wrong."),O("Delete it without recording it","Record it: the end point is later than the observation period; several factors could explain that outcome."),O("Record 0 s","0 s would mean it cleared at once.")],why:"Record what happened and say how the mean was worked out. It still contains information: the time exceeds 600 s. A mean of only cleared tubes does not represent all three, and denaturation is one possible explanation."},
+  {q:"Another group's times at 30 °C were 140 s, 152 s and 61 s. What should they do with 61 s?",opts:[K("Flag it as unusual, investigate and repeat; document any justified exclusion"),O("Include it: every result counts","A result can be unusual without being wrong. Investigate it rather than assuming an error."),O("Average all three: 118 s","A mean need not match a particular result; check the observation before deciding whether to exclude it."),O("Change it to 146 s","Results are never changed to fit.")],why:"The result is unusual. Check for a documented error and repeat; report the result and justify any exclusion rather than deleting it merely because it differs."}]},
+ {id:"c12",type:"mcq",title:"Read your graph",skill:"Interpret the rate–temperature graph",panel:"data",v:[
+  {q:"From your graph, what can you say about the optimum temperature of trypsin?",opts:[K("If any tubes cleared, the fastest observed clearing suggests where to investigate; more temperatures are needed to locate the optimum"),O("It is exactly 40 °C","Your highest rate was at a tested temperature; the true optimum could be anywhere near it."),O("It must be 60 °C because that is the highest temperature","A higher temperature does not establish a higher rate; some tubes may not have cleared within the observation time."),O("There is definitely no optimum","These observations cannot establish that there is no optimum.")],why:"Compare the rates for temperatures where tubes cleared, taking account of repeat variation. Tubes still cloudy at 600 s have no exact end-point time; smaller temperature steps and further repeats could refine the estimate."}]},
+ {id:"c13",type:"mcq",title:"Explaining the rise",skill:"Explain why rate rises with temperature",panel:"close",v:[
+  {q:"Use the close-up: slide the temperature from 20 °C to 40 °C. Why does the rate increase?",opts:[K("Molecules have more kinetic energy, so they collide more often and more enzyme–substrate complexes form"),O("Trypsin works harder when warm","Enzymes do not try; the molecules move faster and meet more often."),O("Heat breaks the casein down","Heat alone does not hydrolyse casein; the boiled-trypsin control stayed cloudy."),O("Warmer trypsin has a bigger active site","Faster molecular movement and more frequent successful collisions explain the initial rise; an enzyme population can also lose activity gradually.")],why:"More kinetic energy means more frequent successful collisions between casein and active sites, so more enzyme–substrate complexes form each second."}]},
+ {id:"c14",type:"mcq",title:"Explaining the fall",skill:"Explain denaturation",panel:"close",v:[
+  {q:"Now hold 65 °C for a while. Why does the rate fall above the optimum?",opts:[K("Hydrogen and ionic bonds in trypsin break; the active site changes shape and casein no longer fits, so fewer complexes form"),O("The trypsin dies","Enzymes are not alive; they are denatured."),O("Molecules move too fast to bind","They still collide; the active site has lost its shape."),O("The casein is denatured, so trypsin cannot act","It is the change to trypsin's active site that matters here.")],why:"Vibrations break the bonds that hold the tertiary structure, so the active site is no longer complementary to the substrate."}]},
+ {id:"c15",type:"multi",title:"A less subjective end point",skill:"Improve the method",q:"Which would make the end point less subjective? Select all that apply.",
+  opts:[{t:"The same person judges every tube using a consistent reference",ok:true,fb:"Different people choose different moments."},{t:"Compare each tube with a reference tube showing the end point",ok:true,fb:"A fixed standard to match against."},{t:"Use a colorimeter to measure the cloudiness",ok:true,fb:"An instrument reading replaces a judgement."},{t:"Do more repeats at each temperature",ok:false,fb:"More repeats improve reliability, but each judgement is just as subjective."},{t:"Use smaller temperature steps",ok:false,fb:"That locates the optimum more precisely; it does not change the judgement."}],
+  why:"Subjectivity comes from judging when the X appears. Fixing who judges and what counts, or measuring instead of judging, reduces it."},
+ {id:"c16",type:"write",title:"Evaluate a conclusion",skill:"Evaluate a conclusion",q:"A student concludes: “The optimum temperature of trypsin is 40 °C.” Evaluate this conclusion using your results.",
+  crit:[{t:"Identifies the highest tested rate from the results"},{t:"10 °C steps do not establish the exact optimum"},{t:"Mentions the spread of repeats or the subjective end point"},{t:"Suggests smaller steps around 40 °C or a colorimeter"}],
+  model:"If the highest tested rate is at 40 °C, the data give tentative support to the conclusion. But temperatures were 10 °C apart, so the exact optimum is uncertain. Compare the spread of the repeats before drawing a conclusion. Judging the X is subjective. Testing at smaller temperature intervals around the observed peak, with repeats and a defined colorimeter end point, could improve the estimate under these conditions."}
+]}];
+/* ================= Animation loop and start-up ================= */
+window.__rp1={cApply,doStep,cStep,st:()=>ST,cr:()=>cr,runs:()=>cRuns,SECTIONS,CL,record,filmPick,setPanel,renderTasks,at:()=>activeTask(),kOf,BATHS,coreRows,checkData};
+let lastT=performance.now();
+function frame(now){const dt=Math.min(.05,(now-lastT)/1000);lastT=now;cStep(dt);if(panel==="close"&&!RM.matches){clStep(dt);clDraw();}requestAnimationFrame(frame);}
+cNew();renderTasks();requestAnimationFrame(frame);
+}
+
+</script>
+</body>
+</html>
