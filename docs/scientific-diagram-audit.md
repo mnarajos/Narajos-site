@@ -209,6 +209,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-alveolar-barrier.svg` | F170 anatomy recap `/human-biology/#catchup/f170/2.1.1`, surface recap `2.1.2/1`, surface comparison `1.1.1.surfaces`, worked models `2.1.2`, `2.1.3`, `2.2.2`, and F171 airways teaching `1.2.1.airways`. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-alveolar-area.svg` | F170 surface-area recap `/human-biology/#catchup/f170/2.1.2/1` and F171 airways teaching `/human-biology/#catchup/f171/1.2.1.airways`; compare mathematical models of equal volume. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-age-fertility.svg` | F170 reproduction recap `/human-biology/#catchup/f170/3.3.3/2`; qualitative age-related trends. | Reviewed — no change; no priority finding. |
 | `public/human-biology/er-profiles.svg` | F170 organelle evidence independent practice `/human-biology/#catchup/f170/1.1.3.evidence`; compare membrane profiles P and Q. | Reviewed — no change; no priority finding. |
@@ -239,6 +240,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+Alveolar-barrier review: inspected all seven listed F170/F171 teaching and worked-model contexts at 320 and 1280 px, plus a 768 px recap view. Oxygen points from air to blood and carbon dioxide in the opposite direction; solid and dashed outlines identify the enlarged alveolar and capillary layers without relying on colour. A grayscale render remains interpretable and alternatives describe the simplified barrier. No page overflow or source change. Formal colour-vision, contrast, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 Alveolar-area model review: inspected both teaching contexts at 320, 768 and 1280 px. Eight spheres at half the radius have the same total volume as one original sphere and twice its combined surface area; the figure and alternative explicitly distinguish the model from real alveoli. Labels are separated and no page overflow was observed. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -324,7 +327,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-alveolar-barrier.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-alveolar-gradient.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-antigen-recognition.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-asepsis-limit.svg` — Not reviewed; purpose, contexts and provenance to establish.
