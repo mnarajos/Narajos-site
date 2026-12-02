@@ -90,7 +90,7 @@ export const topics = {
     parts: {
       A: part(243, 118, "Band around the upper arm", "Inflatable cuff", "Applies pressure around the arm."),
       B: part(385, 183, "Red vessel drawn beneath the skin", "Artery", "Carries blood away from the heart."),
-      C: part(474, 271, "Two numbers on the display", "Blood pressure reading", "Shows systolic pressure above diastolic pressure in mmHg.")
+      C: part(510, 290, "Display with two numbers", "Blood pressure reading", "Shows systolic pressure first and diastolic pressure second, in mmHg.")
     },
     questions: [
       label(["A", "B", "C"], "Follow the tube from the inflatable cuff to the monitor."),
