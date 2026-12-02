@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-activity-breathlessness.svg` | F171 airways and oxygen teaching/recap `/human-biology/#catchup/f171/1.2.1.airways/3`, `/human-biology/#catchup/f171/1.2.1.oxygen/4`; illustrate a possible activity pause. | Reviewed — no change in airways recap; oxygen use remains to inspect. |
+| `public/human-biology/f171-air-blood-prevention.svg` | F171 viral prevention comparison and worked model `/human-biology/#catchup/f171/1.3.1.viruses`; distinguish exposure routes. | Updated and verified — P1: shortened the ventilation arrow away from its label; narrow model text needs responsive review. |
+| `public/human-biology/f171-antigen-presentation.svg` | F171 immunity teaching and worked model `/human-biology/#catchup/f171/a3`; compare helper T and B-cell recognition. | Reviewed — no change in teaching use; model state remains to inspect. |
+| `public/human-biology/f171-aorta-local-widening.svg` | F171 aorta teaching and worked model `/human-biology/#catchup/f171/1.2.1.aorta`; compare schematic aortic outlines. Assessment-sensitive. | Reviewed — no change in teaching use; model state remains to inspect. |
 | `public/human-biology/f170-mitochondrial-donation.svg` | F170 cell-division recap `/human-biology/#catchup/f170/1.1.5/2`; compare mitochondrial sources in one donation approach. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-stem-cell-states.svg` | F170 cells recap `/human-biology/#catchup/f170/1.1.1/2`; compare adult stem-cell activity and pluripotent potential. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-vesicle-traffic.svg` | F170 membrane teaching `/human-biology/#catchup/f170/1.1.4.surface` and optional revision explanation `/human-biology/membrane-components-revise.html#q4`; contrast endocytosis and exocytosis. | Reviewed — no change; no priority finding. |
@@ -348,6 +352,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 symptoms, prevention, immunity and aorta: inspected the four teaching, comparison or recap figures at 320 and 1280 px. The symptoms illustration does not assert a diagnosis; the immune and aortic examples are schematic. Shortened the ventilation arrow away from its label, compared before/after at 320 and 1280 px, inspected the corrected 768 px comparison and stepped to the narrow worked-model state. The model shrinks text and needs responsive review. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other reused and model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 inheritance, stem-cell and membrane figures: inspected the four teaching or recap figures at 320 and 1280 px and the optional vesicle revision explanation at 320 px. Captions qualify the example lineages, donation approach and water-potential symbol. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -529,10 +535,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-activity-breathlessness.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-air-blood-prevention.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-antigen-presentation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-aorta-local-widening.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-aorta-measurements.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-asthma-airway.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-blood-pressure-reading.svg` — Not reviewed; purpose, contexts and provenance to establish.
