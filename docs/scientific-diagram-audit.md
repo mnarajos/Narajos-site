@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source | Context and purpose | Status |
 | --- | --- | --- |
+| `public/human-biology/body-composition.svg` | F174 nutrition recap `/human-biology/#catchup/f174/a2/2`; compare equal totals with different body compositions. | Updated and verified — P1: directly labelled both bar segments so the distinction does not rely on colour. |
 | `public/human-biology/blood-components.svg` | F170 tissue recap `/human-biology/#catchup/f170/1.2.2/2`; identify blood components suspended in plasma. | Reviewed — no change; no priority finding. |
 | `public/human-biology/benedicts-controls.svg` | F173 teaching and key-ideas recap `/human-biology/#catchup/f173/a3`; compare expected Benedict’s positive and negative controls. | Reviewed — no change; no priority finding. |
 | `public/human-biology/bacteriophage.svg` | F170 microbiology recap `/human-biology/#catchup/f170/4.1.5/2`; show a tailed bacteriophage attaching and its genome entering a bacterium. | Reviewed — no change; no priority finding. |
@@ -217,6 +218,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F174 body-composition review: the two illustrative equal-height bars compare proportions of fat and other mass; the caption cautions that they are not measured data and do not establish health status. Added short Fat and Other labels within each segment because the key previously depended on colour. Bar dimensions, category meanings and text alternative are unchanged. Compared before/after at 320, 768 and 1280 px, and inspected grayscale plus approximate protanopia, deuteranopia and tritanopia transformations. The labels contrast 8.4:1 or better against both fills; no page overflow observed. `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
 F170 blood-components recap review: inspected the teaching image at 320, 768 and 1280 px. Red cells, a white cell and platelets have distinct shapes and a nearby key; the caption and alternative identify plasma and say the symbols are schematic and not to scale. No page overflow or source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -272,7 +275,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/body-composition.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/bone-functions.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/brain-regions.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/cell-counting-chamber.svg` — Not reviewed; purpose, contexts and provenance to establish.
