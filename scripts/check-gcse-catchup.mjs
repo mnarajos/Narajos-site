@@ -300,16 +300,12 @@ export async function checkGCSECatchup(browser, base) {
       ["electromagnet-switch", "Two coils have the same current"],
       ["selection-and-variation", "Two of five symbols are dark"],
       ["quadrat-evidence", "On a field grid"],
-      ["wave-measurement", "A simplified top view of a ripple tank"],
       ["infrared-evidence", "Under matched conditions a matt black surface"],
-      ["domestic-electricity", "A qualitative alternating-potential-difference graph"],
       ["national-grid", "The worked example transmits 24 kilowatts"],
-      ["solution-concentration", "The worked example gives sample A a concentration"],
       ["current-potential-difference", "As potential difference rises, current increases"],
       ["electrode-evidence", "Compare molten sodium chloride with sodium chloride dissolved in water"],
       ["potable-water", "Water suitable for drinking is not necessarily pure water"],
       ["dynamic-equilibrium", "At dynamic equilibrium in a closed system"],
-      ["plant-transport", "Water evaporates from moist leaf cells"]
     ]) {
       const lesson = gcseCatchup[id], key = `narajos.catchup.v1.${lesson.year}.${id}`;
       const figure = `svg[aria-label*="${fragment}"]`;

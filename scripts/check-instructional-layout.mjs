@@ -43,15 +43,31 @@ try {
       ['temperature-evidence','Both methods start at twenty degrees'],
       ['spring-evidence','A spring measures eight centimetres'],
       ['trolley-evidence','In trial A, two equal slotted masses'],
-      ['infrared-evidence','A detector faces one surface of a hot-water cube']
+      ['infrared-evidence','A detector faces one surface of a hot-water cube'],
+      ['wave-measurement','A simplified top view of a ripple tank'],
+      ['domestic-electricity','A qualitative alternating-potential-difference graph'],
+      ['solution-concentration','The worked example gives sample A a concentration'],
+      ['plant-transport','Water evaporates from moist leaf cells']
     ]) {
-      const year=['spring-evidence','trolley-evidence','infrared-evidence'].includes(topic) ? 11 : 10;
+      const year=['spring-evidence','trolley-evidence','infrared-evidence','wave-measurement'].includes(topic) ? 11 : 10;
       await lesson.goto(base+`/science-catch-up/lesson/?topic=${topic}&year=${year}`);
       const diagram=lesson.locator(`svg[aria-label*="${fragment}"]`);
-      assert.equal(await lesson.locator('#catchup-evidence table').count(),1,`${topic}: retain the opening evidence`);
+      const evidence=topic==='domestic-electricity' ? '#catchup-evidence svg[role="img"]' : '#catchup-evidence table';
+      assert(await lesson.locator(evidence).count()>0,`${topic}: retain the opening evidence`);
       assert.equal(await lesson.locator('#catchup-evidence').locator(diagram).count(),0,`${topic}: avoid repeating the worked figure`);
       assert.equal(await lesson.locator('.school-current-stage').locator(diagram).count(),1,`${topic}: retain the worked figure`);
       assert(await lesson.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${topic}: page overflow at ${width}px`);
+      if (topic==='wave-measurement' && width===320) {
+        const lines=await lesson.locator('.school-wave-evidence th').last().evaluate(th=>{
+          const range=document.createRange();range.selectNodeContents(th);return range.getClientRects().length;
+        });
+        assert.equal(lines,1,'Keep the Reading heading on one line at 320px');
+      }
+      if (topic==='wave-measurement' && width===390) {
+        await lesson.evaluate(()=>document.body.style.zoom='2');
+        assert(await lesson.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Wave lesson overflows with enlarged content');
+        await lesson.evaluate(()=>document.body.style.zoom='');
+      }
     }
   }
   await lesson.close();

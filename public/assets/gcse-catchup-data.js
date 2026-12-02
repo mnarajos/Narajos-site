@@ -2,7 +2,7 @@ import { investigations } from "./gcse-investigations.js";
 import { question } from "./school-catchup-journey.js";
 import { priorityCatchup, distanceWorkedGraph, velocityWorkedGraph } from "./gcse-catchup-priority.js";
 import { gcseStepVisuals } from "./gcse-step-visuals.js";
-import { moreGcseStepVisuals, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, plantPaths, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
+import { moreGcseStepVisuals, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 
 function lesson(year, code, title, hook, notice, idea, visual, stages, independent, retry, higher) {
@@ -692,16 +692,12 @@ const additionalOpeningFigures = {
   "electromagnet-switch": [moreGcseStepVisuals["electromagnet-switch"][2]],
   "selection-and-variation": [moreGcseStepVisuals["selection-and-variation"][0]],
   "quadrat-evidence": [moreGcseStepVisuals["food-web-change"][2]],
-  "wave-measurement": [gcseWorkedLineVisuals["wave-measurement"][0], gcseWorkedLineVisuals["wave-measurement"][1]],
   "infrared-evidence": [infraredAbsorbEmit],
-  "domestic-electricity": [gcseWorkedLineVisuals["domestic-electricity"][0]],
   "national-grid": [gridCurrentComparison, gridHeatingComparison],
-  "solution-concentration": [gcseWorkedLineVisuals["solution-concentration"][0], gcseWorkedLineVisuals["solution-concentration"][1]],
   "current-potential-difference": [filamentCurrentGraph],
   "electrode-evidence": [ionsInElectrolytes],
   "potable-water": [waterTreatment],
-  "dynamic-equilibrium": [gcseWorkedLineVisuals["dynamic-equilibrium"][2]],
-  "plant-transport": [plantPaths, gcseWorkedLineVisuals["plant-transport"][2], gcseWorkedLineVisuals["plant-transport"][3]]
+  "dynamic-equilibrium": [gcseWorkedLineVisuals["dynamic-equilibrium"][2]]
 };
 const originalOpeningFigures = {};
 for (const [id, figures] of Object.entries(additionalOpeningFigures)) {
