@@ -15,6 +15,7 @@ try {
   assert.equal(await page.evaluate(()=>window.__k.tierState().old.checkedIndependent.F),95);
   assert.equal(await page.evaluate(()=>window.__k.tierState().mastered),false);
   assert.equal(await page.evaluate(()=>window.__k.tierState().count),2);
+  assert.deepEqual(await page.evaluate(()=>window.__k.practiceSelection()),{practice:['diagnostic','stretch'],all:['basic','diagnostic','stretch']});
   await page.goto(base+'/alevel/#flashcards');
   for(const n of [1,2,3]) assert.equal(await page.locator('main a[href="#cards-p'+n+'"]').count(),1);
   for(const unit of ['f170','f171']) {
@@ -25,9 +26,11 @@ try {
    assert.equal(await page.locator('main a[href="#skills/'+unit+'"]').count(),1);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   }
-  await page.goto(base+'/human-biology/#learn/1.1.1');
-  await page.waitForURL('**/#catchup/f170/1.1.1');
-  assert.equal(await page.getByText('Review the key ideas').count(),1);
+  for(const id of ['1.1.1','1.1.3']) {
+   await page.goto(base+'/human-biology/#learn/'+id);
+   await page.waitForURL('**/#catchup/f170/'+id);
+   assert.equal(await page.getByText('Review the key ideas').count(),1);
+  }
   await page.close();
  }
  console.log('Sixth-form navigation, saved tier and legacy route passed at 320 and 1280 px.');
