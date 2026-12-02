@@ -66,9 +66,9 @@ export const depthTopics={
  refraction:topic("KS3","Trace light through a glass block","Compare the angle between the ray and the dashed normal at each surface.",[
   ["glass-ray","Air, glass, air","The ray bends towards the normal entering glass and away from it leaving glass. The emerging ray is parallel to the incoming ray.","A red ray passes into a glass block between air regions. It is nearer the vertical normal inside the block."]
  ],{
-  A:part(224,99,"Ray in air before it reaches the block","Incident ray","Approaches the first surface."),
-  B:part(304,193,"Ray within the glass","Refracted ray","Travels at a smaller angle to the normal in glass."),
-  C:part(421,305,"Ray in air after it leaves the block","Emergent ray","Leaves the second surface."),
+  A:part(240,110,"Ray in air before it reaches the block","Incident ray","Approaches the first surface."),
+  B:part(294,173,"Ray within the glass","Refracted ray","Travels at a smaller angle to the normal in glass."),
+  C:part(450,325,"Ray in air after it leaves the block","Emergent ray","Leaves the second surface."),
   D:part(272,160,"Dashed line perpendicular to the first surface","Normal","Angles of incidence and refraction are measured from this line.")
  },[
   label(["A","B","C","D"],"Follow the arrows and distinguish the dashed reference line."),
