@@ -212,6 +212,14 @@ main .opt:focus-within, main .k-option:focus-within {
   outline: 2px solid var(--focus, var(--brand, #146c69));
   outline-offset: 2px;
 }
+/* Choices in the GCSE and A-level question fieldsets are responses, not cards. */
+:is(body.course-gcse, body.course-alevel) main fieldset.q .opt {
+  border-width: 1px;
+  border-radius: .5rem;
+  box-shadow: none;
+  min-height: 44px;
+}
+:is(body.course-gcse, body.course-alevel) main fieldset.q .opt:active { transform: none; box-shadow: none; }
 @media print{a.narajos-home{display:none}}
 
 /* Plain inline copyright on every page, using the page's secondary text colour. */

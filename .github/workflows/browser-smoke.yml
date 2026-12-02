@@ -32,6 +32,8 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check learning feedback and reduced motion
         run: node scripts/check-learning-feedback.mjs
+      - name: Check diagram practice clarity
+        run: node scripts/check-diagram-clarity.mjs
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
       - name: Test A-level Topic 2 learning routes

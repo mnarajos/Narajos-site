@@ -2,9 +2,9 @@
 .dp-practice [hidden]{display:none!important}
 .dp-overview h2,.dp-course h2{font-size:clamp(1.13rem,2.5vw,1.35rem);margin:.3rem 0}
 .dp-overview p{margin:.35rem 0 .8rem;max-width:62ch}
-.dp-study,.dp-question{margin:.55rem 0;border:1px solid #b4c9c6;border-radius:.65rem;background:#fdfefe;color:#203643}
-.dp-study>summary,.dp-question>summary{min-height:44px;padding:.62rem .8rem;cursor:pointer;font-weight:650;color:#203643;line-height:1.45}
-.dp-study[open]>summary,.dp-question[open]>summary{border-bottom:1px solid #d8e4e1}
+.dp-question{margin:.75rem 0;border:1px solid #b4c9c6;border-radius:.65rem;background:#fdfefe;color:#203643}
+.dp-question>summary{min-height:44px;padding:.62rem .8rem;cursor:pointer;font-weight:650;color:#203643;line-height:1.45}
+.dp-question[open]>summary{border-bottom:1px solid #d8e4e1}
 .dp-model,.dp-question-body{padding:.65rem .8rem .85rem}
 .dp-figure{margin:.5rem 0}
 .dp-stage{position:relative;width:100%;border:1px solid #bfd3d2;border-radius:.55rem;background:#fafcfb}
@@ -20,10 +20,15 @@
 .dp-practice span.dp-marker{width:28px;height:28px;font-size:.9rem}
 .dp-practice .dp-marker[aria-pressed="true"],.dp-practice .dp-marker.dp-filled{background:#215c5b;color:#fff}
 .dp-key{display:grid;gap:.45rem;margin:.6rem 0 0}
-.dp-key>div{background:#edf6f4;padding:.45rem .65rem;border-radius:.35rem}
+.dp-key>div{padding:.25rem 0}
 .dp-key dt{font-weight:700}
 .dp-key dd{margin:.1rem 0 0}
 .dp-bank,.dp-states{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.55rem}
+.dp-answers{display:grid;gap:.35rem;margin:0 0 .75rem}
+.dp-answers label{display:flex;align-items:center;gap:.6rem;min-height:44px;box-sizing:border-box;padding:.45rem .6rem;border:1px solid #9aabaa;border-radius:.45rem;background:#fff;cursor:pointer;font-weight:400}
+.dp-answers input{flex:none;accent-color:#215c5b}
+.dp-answers label:has(input:checked){background:#e3f0ed;border-color:#215c5b;font-weight:650}
+.dp-answers label:has(input:focus-visible){outline:3px solid #b25313;outline-offset:3px}
 .dp-chip{touch-action:none}
 .dp-chip.dp-used{text-decoration:underline;text-decoration-thickness:2px}
 .dp-ghost{position:fixed;z-index:10000;transform:translate(-50%,-122%);pointer-events:none;background:#215c5b;color:#fff;border-radius:.4rem;padding:.35rem .6rem;white-space:nowrap;font:650 1rem system-ui}
