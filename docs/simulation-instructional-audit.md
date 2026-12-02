@@ -22,7 +22,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Quadrat fieldwork (RP12) | `public/alevel/#practical-12-simulation` | Reviewed — no change | #191 adds a separate activity; see review below |
 | Molecular biology | `public/teaching/simulations/molecular-biology/` | Not reviewed | Identify constituent models individually |
 | Bioenergetics | `public/teaching/simulations/bioenergetics/` | Not reviewed | Standalone file predates #189, #190 and #193; constituent models listed below |
-| Ovulation and fertilisation | `public/human-biology/reproduction-simulation.js` | Not reviewed | |
+| Ovulation and fertilisation | `public/human-biology/reproduction-simulation.js` | Reviewed — no change | See review below |
 | Gas pressure | `public/ks3/particles/`, `public/assets/ks3-gas-pressure.js` | Reviewed — no change | See review below |
 | Changes of state | `public/assets/ks3-states.js` | Updated and verified | See review below |
 | Toy ramp | `public/assets/toy-ramp.js` | Reviewed — no change | See review below |
@@ -328,6 +328,12 @@ Verification for each: focused Playwright checks using system Chromium at 1280 p
 - Objective: interpret methylene-blue endpoints and respirometer readings, control variables and apply observations to unfamiliar setups.
 - Findings: the two models distinguish indirect indicator evidence from gas-volume readings; assumptions, no-endpoint outcomes, controls, predictions and linked results are explicit. No high-confidence P0–P2 change identified in the source review.
 - Verification: source and `docs/required-practicals-mechanisms.md` reviewed; `scripts/check-rp9-simulation.mjs` passed with system Chromium through a temporary Playwright executable link. The repository check covers prediction, dye controls, shaking, no-endpoint results, saved evidence, retry units and responsive checks. No visual inspection or implementation change; no deferral identified.
+
+### Ovulation and fertilisation — Reviewed — no change
+
+- Objective: relate hormone signals, gamete transport, possible fertilisation and later implantation.
+- Findings: optional prediction, controllable and repeatable motion, text status and written pathway make stages inspectable; separate branches distinguish fertilisation from implantation and no fertilisation. The schematic timing and uncertainties are disclosed. No high-confidence P0–P2 change identified.
+- Verification: source reviewed; focused Playwright checks with reduced motion and system Chromium at 1280 px and 320 px exercised follicle development, ovulation, sperm, fertilisation, implantation, reset, the no-fertilisation branch and horizontal overflow. A 320 px screenshot of the activity was inspected. No implementation change; no deferral identified.
 
 ## Resume instructions
 
