@@ -24,4 +24,11 @@ The user supplied desktop screenshots and a print-to-PDF capture of the BBC Bite
 - RP1 and RP2, merged after the first review, were revisited at 320, 390 and 1280 px. Their initial task views did not overflow. RP1's full core journey, RP2's core and Apply journeys, RP2's 21 MCQ variants, and opening-state axe checks passed after the option styling change. See the [RP1/RP2 review](rp1-rp2-simulation-draft.md) for model and subject-review limitations.
 - After aligning the remaining duplicated practical-option rules, the RP4, RP7, RP9, RP11, RP12 and muscle-contraction suites passed, exercising their respective simulations, feedback, persistence and responsive or accessibility checks. RP12 and RP9 question views were also inspected at 320 px. Open PR #206 changes link text in some of the same files, on separate lines; recheck integration if it merges first.
 
-The recorded visual checks are representative, not an element-by-element review of every lesson or simulation. Outstanding work includes systematically reviewing the remaining course activities and their help, feedback and restored-response states, and using a live screen reader. BBC quiz and feedback states also remain unreviewed. Do not interpret this record as proof of full WCAG conformance.
+The recorded visual checks are representative, not an element-by-element review of every lesson or simulation. The next audit work is:
+
+1. Review KS3 catalogue and Year 9 lesson checks, then the remaining GCSE and A-level Learn, Revise, Challenge and Independent Practice renderers, including written, numerical and diagram responses. Check help, checked feedback, progression and restored responses in context rather than assuming a shared class guarantees the same experience.
+2. Review Human Biology's remaining question and teaching families and the simulations not covered by the focused practical suites; reconcile model-specific findings with the separate simulation and diagram audit records.
+3. Test representative journeys using a live screen reader, including group names, status announcements, disclosures and return to a saved response. Browser accessibility-tree assertions and axe are useful but do not establish the spoken experience.
+4. If accessible reference material becomes available, compare BBC quiz and feedback states and mobile teaching pages. The user-supplied reference covers desktop teaching, not those states.
+
+Do not interpret this record as proof of full WCAG conformance or a completed review of every resource.
