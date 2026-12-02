@@ -209,7 +209,7 @@ main .k-option:has(input:enabled):not(.selected):not(:has(input:checked)) {
   background: color-mix(in srgb, var(--card, #fff) 93%, var(--acc, var(--brand, #146c69)));
 }
 main .opt:focus-within, main .k-option:focus-within {
-  outline: 2px solid var(--focus, var(--brand, #146c69));
+  outline: 3px solid var(--focus, var(--brand, #146c69));
   outline-offset: 2px;
 }
 /* Choices in the GCSE and A-level question fieldsets are responses, not cards. */

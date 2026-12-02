@@ -34,6 +34,8 @@ jobs:
         run: node scripts/check-learning-feedback.mjs
       - name: Check diagram practice clarity
         run: node scripts/check-diagram-clarity.mjs
+      - name: Check instructional layouts
+        run: node scripts/check-instructional-layout.mjs
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
       - name: Test A-level Topic 2 learning routes

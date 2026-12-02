@@ -21,8 +21,9 @@
 .dp-practice .dp-marker[aria-pressed="true"],.dp-practice .dp-marker.dp-filled{background:#215c5b;color:#fff}
 .dp-key{display:grid;gap:.45rem;margin:.6rem 0 0}
 .dp-key>div{padding:.25rem 0}
-.dp-key dt{font-weight:700}
-.dp-key dd{margin:.1rem 0 0}
+.dp-key dt{display:inline;font-weight:700}
+.dp-key dd{display:inline;margin:0}
+.dp-key dd::before{content:" — "}
 .dp-bank,.dp-states{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.55rem}
 .dp-answers{display:grid;gap:.35rem;margin:0 0 .75rem}
 .dp-answers label{display:flex;align-items:center;gap:.6rem;min-height:44px;box-sizing:border-box;padding:.45rem .6rem;border:1px solid #9aabaa;border-radius:.45rem;background:#fff;cursor:pointer;font-weight:400}
