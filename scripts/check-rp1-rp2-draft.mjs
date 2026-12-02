@@ -69,6 +69,43 @@ try {
   await page.locator('#mtools [data-mt="gnext"]').click();
  }
  assert.match(await page.locator('#tasks').innerText(),/5 of 5 right first time/);
+ await page.getByRole('button',{name:'Next',exact:true}).first().click();
+ await page.locator('input[name="c7o"][value="0"]').check();await page.locator('input[name="c7r"][value="0"]').check();
+ await page.getByRole('button',{name:'Lock in my prediction and reason'}).click();
+ const field2=await page.evaluate(()=>window.__rp2.findField(1));assert.ok(field2);await page.evaluate(({x,y})=>window.__rp2.moveTo(x,y),field2);await page.waitForTimeout(400);
+ const cells=await page.evaluate(()=>{const z=window.__rp2,m=z.MS,run=z.runs.find(r=>r.id===m.rid),sl=z.slideOf(run),p=m.pos[m.rid];return z.countable(sl,p.x,p.y).map(c=>({id:c.id,stage:c.acc[0]}));});
+ for(const c of cells){const pt=await page.evaluate(id=>window.__rp2.cellXY(id),c.id);await page.mouse.click(...pt);await page.locator(`#mtools [data-cat="${c.stage}"]`).click();}
+ await page.getByRole('button',{name:'Record this field'}).click();
+ assert.equal(await page.evaluate(()=>window.__rp2.runs[0].fields.length),1);
+ await page.reload();assert.equal(await page.evaluate(()=>window.__rp2.runs[0].fields.length),1);
+ await page.getByRole('button',{name:'Next',exact:true}).first().click();
+ for(let f=0;f<2;f++){
+  const target=await page.evaluate(()=>window.__rp2.findField(1));assert.ok(target);
+  await page.evaluate(({x,y})=>window.__rp2.moveTo(x,y),target);await page.waitForTimeout(400);
+  for(let j=0;j<100 && !(await page.locator('#mstat').innerText()).includes('In focus');j++) await page.getByRole('button',{name:j<50?'Fine focus up':'Fine focus down'}).click();
+  if(!(await page.locator('#mstat').innerText()).includes('In focus')) for(let j=0;j<100 && !(await page.locator('#mstat').innerText()).includes('In focus');j++) await page.getByRole('button',{name:'Fine focus down'}).click();
+  assert.match(await page.locator('#mstat').innerText(),/In focus/);
+  const cc=await page.evaluate(()=>{const z=window.__rp2,m=z.MS,run=z.runs.find(r=>r.id===m.rid),sl=z.slideOf(run),p=m.pos[m.rid];return z.countable(sl,p.x,p.y).map(c=>({id:c.id,stage:c.acc[0]}));});
+  for(const c of cc){await page.locator(`#mtools [data-cat="${c.stage}"]`).click();const pt=await page.evaluate(id=>window.__rp2.cellXY(id),c.id);await page.mouse.click(...pt);}
+  await page.getByRole('button',{name:'Record this field'}).click();assert.equal(await page.evaluate(()=>window.__rp2.runs[0].fields.length),f+2);
+ }
+ assert.match(await page.locator('#tasks').innerText(),/3 fields recorded/);
+ await page.getByRole('button',{name:'Next',exact:true}).first().click();
+ await page.getByRole('button',{name:'Go to the microscope'}).first().click();
+ await page.getByRole('button',{name:'Take a snapshot'}).click();
+ await page.getByRole('button',{name:'Open Snapshots'}).first().click();
+ const snapCells=await page.evaluate(()=>{const z=window.__rp2,s=z.ST.snaps.at(-1),sl=z.slideOf(z.runs.find(r=>r.id===s.rid));return z.countable(sl,s.x,s.y).filter(c=>c.acc.length===1).map(c=>({id:c.id,stage:c.acc[0],nx:c.nx,ny:c.ny,sx:s.x,sy:s.y}));});
+ const dividing=snapCells.find(c=>c.stage!=='I');assert.ok(dividing);const selected=[dividing,...snapCells.filter(c=>c.id!==dividing.id).slice(0,2)];
+ for(const c of selected){const box=await page.locator('#snapbig').boundingBox();const scale=(box.width/2)/225;await page.mouse.click(box.x+box.width/2+(c.nx-c.sx)*scale,box.y+box.height/2+(c.ny-c.sy)*scale);await page.locator(`#p-snap [data-scat="${c.stage}"]`).click();assert.match(await page.locator('#snote').innerText(),/✓/);}
+ assert.match(await page.locator('#tasks').innerText(),/labelled snapshot is saved/);
+ await page.getByRole('button',{name:'Next',exact:true}).first().click();
+ const counts=await page.evaluate(()=>{const fields=window.__rp2.runs[0].fields;return fields.reduce((a,f)=>{for(const [k,v] of Object.entries(f.c))a[k]=(a[k]||0)+v;return a;},{})});
+ const total=Object.values(counts).reduce((a,b)=>a+b,0), mit=counts.P+counts.M+counts.A+counts.T;
+ await page.locator('#tasks input').first().fill((mit/total).toFixed(2));await page.locator('#tasks button[data-act="num"]').click();
+ assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great/);
+
+
+
 
 
 
@@ -79,5 +116,5 @@ try {
  assert.match(await page.locator('#tasks').innerText(),/Correct|Well done|Excellent|Great/);
  await page.reload();assert.match(await page.locator('#tasks').innerText(),/Unfamiliar cells/);
  await page.close();
- console.log('RP1 and RP2: direct entry, initial feedback, narrow/desktop overflow, task restore and RP2 slide creation/restore passed.');
+ console.log('RP1/RP2 focused checks passed: direct entry, feedback, layout, progress, RP1 synthetic data, RP2 slide, microscopy, three fields, snapshot and index.');
 } finally {await browser.close();await new Promise(r=>server.close(r));}
