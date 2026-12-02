@@ -8,7 +8,7 @@ const molecules = (label, groups) => ({type: "molecules", caption: "Joined circl
 
 export const ks3Scaffolds = {
   cells: [
-    {image: ["/assets/ks3-diagrams/palisade-cell.svg", "Leaf cell with a thick outer boundary and a thin line just inside it. The labelled diagram shows a nucleus, chloroplasts and other structures."]},
+    {image: ["/assets/ks3-diagrams/palisade-cell.svg", "Palisade cell with a cell wall, cell membrane, cytoplasm, vacuole, ribosomes, chloroplasts, mitochondria and a nucleus containing DNA."]},
     {...q("Which visible feature in this micrograph is the best evidence that it shows leaf tissue rather than cheek tissue?",
       "Small green structures inside the cells", "The green structures are chloroplasts. Cheek cells do not contain chloroplasts.",
       ["Straight-looking cell edges", "Some animal cells have straight-looking edges. Look for a structure inside the cell."],

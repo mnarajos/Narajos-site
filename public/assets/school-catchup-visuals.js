@@ -5,8 +5,8 @@ function cells() {
   const host = node("div");
   const comparison = node("div", "", "school-cell-comparison");
   const views = [
-    ["Cheek cell", "cheek", "Labelled cheek cell. Its mitochondria are small ovals with folded interiors."],
-    ["Palisade cell", "palisade", "Labelled leaf cell. Its chloroplasts contain small stacks, distinct from the folds in its mitochondria."]
+    ["Cheek cell", "cheek", "Cheek cell with a cell membrane, cytoplasm, ribosomes, mitochondria and a nucleus containing DNA. Mitochondria are ovals with folded interiors."],
+    ["Palisade cell", "palisade", "Palisade cell with a cell wall, cell membrane, cytoplasm, vacuole, ribosomes, chloroplasts, mitochondria and a nucleus containing DNA. Chloroplasts have stacks; mitochondria have folds."]
   ].map(([title, file, alt]) => {
     const figure = node("figure");
     const image = node("img");

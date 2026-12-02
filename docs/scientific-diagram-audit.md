@@ -39,8 +39,8 @@ These sources were introduced by site commits in the history of `public/assets/k
 
 | Source and diagram | Known contexts and purpose | Status |
 | --- | --- | --- |
-| `cheek-cell.svg` — Human cheek cell | KS3 cells lesson and Year 9 cell-structures catch-up comparison; teaching | Not reviewed |
-| `palisade-cell.svg` — Palisade leaf cell | KS3 cells lesson and its scaffold; Year 9 cell-structures catch-up comparison and specialised-cell teaching | Not reviewed |
+| `cheek-cell.svg` — Human cheek cell | KS3 cells lesson and Year 9 cell-structures catch-up comparison; teaching | Updated and verified — P1: completed the Year 9 text alternative; small mobile labels remain deferred. |
+| `palisade-cell.svg` — Palisade leaf cell | KS3 cells lesson and its scaffold; Year 9 cell-structures catch-up comparison and specialised-cell teaching | Updated and verified — P1: completed the Year 9 and scaffold text alternatives; small mobile labels remain deferred. |
 | `ramps.svg` — Ramp comparison | KS3 fair-tests lesson; also decorative link thumbnail in focused writing | Not reviewed |
 | `oxygen-route.svg` — Oxygen route | KS3 the-body lesson and explanation; teaching | Not reviewed |
 | `flower.svg` — Flower section | KS3 reproduction lesson and catch-up scaffold; teaching and supported question | Not reviewed |
@@ -52,7 +52,7 @@ These sources were introduced by site commits in the history of `public/assets/k
 | `root-cell-check.svg` — Unfamiliar root cell | Year 9 cell-structures catch-up check; assessment, preserve A/B/C labels | Not reviewed |
 | `gut-transport-check.svg` — Gut transport | Year 9 active-transport catch-up check; assessment, preserve demand | Not reviewed |
 
-All paths in this table are under `public/assets/ks3-diagrams/`. Preliminary screenshots of the two cell diagrams in `/ks3/cells/` and the Year 9 cell-structures catch-up comparison at 320, 768 and 1280 px show small labels at 320 px. The inspect controls select a single figure but do not enlarge it at that width; provisionally P1 because labels are approximately 12 CSS px. Review the remaining scaffold and specialised-cell use, accessibility and possible local scrolling or enlargement before assigning a finding; a shared layout change would need wider regression checks. No changes made.
+All paths in this table are under `public/assets/ks3-diagrams/`. Cell review: the two labelled models compare animal and plant structures; the palisade image also appears in the KS3 question scaffold and Year 9 specialised-cell step. Expanded the Year 9 comparison alternatives and the two palisade scaffold alternatives to name the structures already visibly labelled, including vacuole and ribosomes; no visual or assessed content changed. Visually inspected comparison contexts and both scaffold uses at 320, 768 and 1280 px; at 320 px scaffold images render at 235–236 px wide and their labels are roughly 11 px, so P1 enlargement or a compact alternative remains deferred. The existing inspect controls select a figure but do not enlarge it at that width. Verified the live alternatives in all three changed contexts, comparison selection and return, and progression to the Year 9 step. `node scripts/check-catchup-scaffolds.mjs`, `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Colour-vision, contrast, zoom and manual screen-reader checks remain outstanding. See Git history for this audit commit.
 
 ## Confirmed diagrams: A-level required practicals
 
