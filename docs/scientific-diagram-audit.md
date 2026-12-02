@@ -208,8 +208,11 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source | Context and purpose | Status |
 | --- | --- | --- |
+| `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 airway narrowing review: inspected the visible teaching uses in both lessons at 320, 768 and 1280 px. The narrower white opening is clear and the accompanying text attributes narrowing to mucus. The ring is a single undifferentiated area, so it does not visually distinguish mucus from airway wall; defer subject review of whether an additional boundary is needed, rather than inventing an anatomical model. Model-diagram uses exist in later lesson states and still need context verification. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 ADH/EPO recap review: the teaching diagram contrasts water reabsorption from the collecting duct with kidney signalling to bone marrow. The collecting-duct text crossed the narrow box boundaries. Widened the box around the existing label and shortened the adjacent arrow while retaining its direction to blood. Compared before/after at 320, 768 and 1280 px; no page overflow observed. The labelled pathways and accessible description remain unchanged. Area 3 route, visual-integrity and site checks and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
@@ -251,7 +254,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/airway-narrowing.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/alveolar-wall-loss.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/aorta-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/artery-plaque-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
