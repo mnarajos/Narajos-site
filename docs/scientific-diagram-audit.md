@@ -24,12 +24,14 @@ Verification for the group: Chromium renders in the page at 320, 768 and 1280 CS
 
 ## Confirmed diagrams: A-level plant transport
 
-Both illustrations were introduced in `158b8fd`. Their shared templates are in `public/alevel/plant-transport/plant-transport.js`; each is used in one task. Preliminary context and rendered checks are recorded below, but the full audit remains open (contrast, colour-vision, zoom and full mobile scroll inspection still needed). No changes made; no priority assigned yet.
+Both illustrations were introduced in `158b8fd`. Their shared templates are in `public/alevel/plant-transport/plant-transport.js`; each is used in one task. Preliminary context and rendered checks are recorded below, but the full audit remains open (colour-vision simulation and complete zoom inspection still needed). No changes made; no priority assigned yet.
 
 | Diagram and source | Context and purpose | Status / progress |
 | --- | --- | --- |
-| Plant transport tissues (`public/alevel/plant-transport/transport-tissues.svg`) | `/alevel/#plant-transport?route=learn&task=learn-tissues`; supported comparison of xylem and phloem before a question about lignin. | Not reviewed — inspected at 320, 768 and 1280 px; narrow view scrolls locally. Review remaining criteria and the far edge of the scroll region. |
-| Root pathways (`public/alevel/plant-transport/root-pathways.svg`) | `/alevel/#plant-transport?route=challenge&task=challenge-casparian-a`; unfamiliar-context assessment, deliberately identifies the barrier by number. Preserve its assessment demand. | Not reviewed — inspected at 320, 768 and 1280 px; narrow view scrolls locally. Review remaining criteria and the far edge of the scroll region. |
+| Plant transport tissues (`public/alevel/plant-transport/transport-tissues.svg`) | `/alevel/#plant-transport?route=learn&task=learn-tissues`; supported comparison of xylem and phloem before a question about lignin. | Not reviewed — inspected at 320, 768 and 1280 px; narrow view scrolls locally. Inspected both ends of the local scroll region; review remaining criteria. |
+| Root pathways (`public/alevel/plant-transport/root-pathways.svg`) | `/alevel/#plant-transport?route=challenge&task=challenge-casparian-a`; unfamiliar-context assessment, deliberately identifies the barrier by number. Preserve its assessment demand. | Not reviewed — inspected at 320, 768 and 1280 px; narrow view scrolls locally. Inspected both ends of the local scroll region; review remaining criteria. |
+
+Additional preliminary checks: grayscale inspection preserves the route line styles and labels. Diagram text colours #1c3b45, #357a63, #42616a, #176e9a and #a44623 have at least 4.81:1 contrast against both white and #f5f9f7. At 200% page zoom the root figure remains locally scrollable and the page did not overflow; a sticky site header obscured part of the captured figure at one scroll position, so inspect the full zoom interaction before resolving its impact.
 
 ## Discovery still required
 
