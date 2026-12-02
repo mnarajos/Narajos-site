@@ -31,7 +31,7 @@ try{
   const box=journey.locator('#task-'+t.id);
   if(t.type==='mcq'){await box.locator(`input[value="${t.right}"]`).check();await box.locator('[data-act="check"]').click();assert.match(await box.innerText(),/Correct/);}
   else if(t.type==='multi'){for(const i of t.multi)await box.locator(`input[data-multi][value="${i}"]`).check();await box.locator('[data-act="multi"]').click();assert.match(await box.innerText(),/Correct/);}
-  else if(t.type==='num'){await box.locator('input[id^="in-"]').fill(String(t.answer));await box.locator('[data-act="num"]').click();assert.match(await box.innerText(),/Correct/);}
+  else if(t.type==='num'){if(t.id==='c10'){await box.locator('input[id^="in-"]').fill((Number(t.answer)+0.01).toFixed(2));await box.locator('[data-act="num"]').click();assert.match(await box.innerText(),/Not quite/);}await box.locator('input[id^="in-"]').fill(['c10','q4','a3'].includes(t.id)?Number(t.answer).toFixed(2):String(t.answer));await box.locator('[data-act="num"]').click();assert.match(await box.innerText(),/Correct/);}
   else if(t.type==='predict'){
    const choices=await journey.evaluate(()=>{const t=window.__rp10.at();return [t.out.findIndex(o=>o.ok),t.why.findIndex(o=>o.ok)];});
    await box.locator(`input[name="${t.id}o"][value="${choices[0]}"]`).check();await box.locator(`input[name="${t.id}r"][value="${choices[1]}"]`).check();await box.locator('[data-act="lock"]').click();
