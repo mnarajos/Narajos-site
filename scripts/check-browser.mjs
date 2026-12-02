@@ -1177,8 +1177,8 @@ try{
  await navPage.getByRole("button",{name:/Aerobic respiration/}).click();
  await navPage.getByRole("button",{name:"Oxidative phosphorylation",exact:true}).click();
  assert(await modelNote.isVisible());
- assert.match(await modelNote.innerText(),/reduced NAD passes electrons to complex I and reduced FAD to complex II/);
- assert.equal(await modelNote.getByRole("link",{name:"Learn more: electron transport (OpenStax)"}).getAttribute("href"),"https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation");
+ assert.match(await modelNote.innerText(),/the entry point depends on which molecule carries the electrons/i);
+ assert.equal(await modelNote.getByRole("link",{name:"Explore the electron transport chain (OpenStax)"}).getAttribute("href"),"https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation");
  assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Oxidative phosphorylation note overflows a narrow viewport");
  await navPage.getByRole("button",{name:/Photosynthesis/}).click();
  assert(await modelNote.isHidden());
