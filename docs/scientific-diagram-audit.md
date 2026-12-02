@@ -49,8 +49,10 @@ These sources were introduced by site commits in the history of `public/assets/k
 | `rock-samples.svg` — Rock sample comparison | KS3 earth-structure fallback mapping; current lesson uses another model | Not reviewed — student-facing use not established. |
 | `photosynthesis.svg` — Photosynthesis inputs and outputs | KS3 photosynthesis fallback mapping; current lesson uses another model | Not reviewed — student-facing use not established. |
 | `displacement.svg` — Displacement reaction | KS3 metals fallback mapping; current lesson uses another model | Not reviewed — student-facing use not established. |
-| `root-cell-check.svg` — Unfamiliar root cell | Year 9 cell-structures catch-up check; assessment, preserve A/B/C labels | Not reviewed |
+| `root-cell-check.svg` — Unfamiliar root cell | Year 9 cell-structures catch-up step 4 `/science-catch-up/lesson/?topic=cell-structures`; assessment, preserve A/B/C labels | Reviewed — no change; no priority finding. |
 | `gut-transport-check.svg` — Gut transport | Year 9 active-transport catch-up check; assessment, preserve demand | Not reviewed |
+
+Year 9 unfamiliar-cell assessment review: after three checks, students identify which letter is evidence of a plant cell. Inspected the question image in context at 320, 768 and 1280 px: A points to the thick outer boundary, B to an oval with folds and C to the dark oval. The existing alternative describes these visible features without naming the answer, preserving assessment demand. The monochrome rendering does not depend on colour. No source change; zoom and manual screen-reader checks remain outstanding. See Git history for this review.
 
 KS3 standalone filtration review: this is a separate SVG from the diagram-practice filtration asset. Two lesson uses and a guided worked example show sand retained in filter paper and salt solution collected; the nearby prose explains the sequence. Inspected all three rendered uses at 320, 768 and 1280 px and checked their text alternatives. The arrows indicate stages and labels remain separated; no page overflow was observed. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
