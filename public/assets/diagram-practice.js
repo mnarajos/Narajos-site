@@ -1,6 +1,7 @@
 import { topics as originalTopics } from "./diagram-practice-data.js";
 import { depthTopics } from "./diagram-depth-data.js";
 const topics = {...originalTopics, ...depthTopics};
+let choiceGroupId = 0;
 
 function el(tag, text, className) {
   const node = document.createElement(tag);
@@ -435,23 +436,27 @@ function makeCheck(section, task, report) {
   if (task.type === "order") return makeOrder(section, task, report);
   let receivedFeedback = false;
   if (task.type === "choice") {
-    const options = el("div", "", "dp-bank");
-    options.setAttribute("role", "group");
-    options.setAttribute("aria-label", "Answers");
+    const options = el("div", "", "dp-answers");
+    options.setAttribute("role", "radiogroup");
+    options.setAttribute("aria-labelledby", section.closest(".dp-question").querySelector("summary").id);
+    const name = "dp-choice-" + ++choiceGroupId;
     let selected = null;
     task.options.forEach((option, i) => {
-      const choice = button(option, () => {
+      const choice = el("label");
+      const input = el("input");
+      input.type = "radio";
+      input.name = name;
+      input.addEventListener("change", () => {
         selected = i;
-        Array.from(options.children).forEach((node, index) => node.setAttribute("aria-pressed", String(index === i)));
         report.textContent = "";
       });
-      choice.setAttribute("aria-pressed", "false");
+      choice.append(input, el("span", option));
       options.append(choice);
     });
     section.append(options);
     checkButton(section, report, () => {
       if (selected === null) return "Choose an answer first.";
-      if (selected === task.answer) return { corrected: receivedFeedback, explanation: task.optionFeedback ? task.feedback : undefined };
+      if (selected === task.answer) return { corrected: receivedFeedback, explanation: task.feedback };
       receivedFeedback = true;
       return "Recheck “" + task.options[selected] + "”. " + (task.optionFeedback?.[selected] || task.feedback);
     });
@@ -497,9 +502,7 @@ class DiagramPractice extends HTMLElement {
     this.classList.add("dp-practice");
     const overview = el("div", "", "dp-overview");
     overview.append(el("h2", topic.title), el("p", topic.cue));
-    const study = el("details", "", "dp-study");
-    study.open = true;
-    study.append(el("summary", "Explore the model"), buildModel(topic));
+    const study = buildModel(topic);
     this.id ||= "activity-" + this.getAttribute("topic");
     this.append(overview, study);
     if (location.hash === "#" + this.id || new URLSearchParams(location.search).get("activity") === this.getAttribute("topic")) {
@@ -508,22 +511,21 @@ class DiagramPractice extends HTMLElement {
     const limit = Number(this.getAttribute("question-limit")) || topic.questions.length;
     for (const task of topic.questions.slice(0, limit)) {
       const question = el("details", "", "dp-question");
-      question.append(el("summary", task.prompt));
+      // Keep the original prompt in the storage key so saved placements survive.
+      const summary = el("summary", task.type === "label" && !task.assignments ? "Label the diagram." : task.prompt);
+      summary.id = "dp-question-" + ++choiceGroupId;
+      question.append(summary);
       const content = el("div", "", "dp-question-body");
       const report = status();
       question.append(content);
       question.addEventListener("toggle", () => {
         if (question.open) {
-          study.open = false;
           for (const other of this.querySelectorAll(".dp-question[open]")) if (other !== question) other.open = false;
         }
       });
       this.append(question);
       if (task.showDiagram) {
-        const visual = el("details", "", "dp-study");
-        visual.open = true;
-        visual.append(el("summary", "View the diagram"), draw(topic.states[0]));
-        content.append(visual);
+        content.append(draw(topic.states[0]));
       }
       if (["label", "point"].includes(task.type)) makeDiagramTask(content, topic, task, report);
       else makeCheck(content, task, report);
