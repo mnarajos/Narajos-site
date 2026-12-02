@@ -275,10 +275,8 @@ function intro(unit,mode="learn",areaCode){
  const shortcuts=knowledge?[
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
  ]:[
-  [f170?"flashcards":"flashcards/f171","Flashcards"],
   ...(ladders?[[prefix+"build","Build Understanding"]]:[]),
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"],
-  ...(skills?[["skills/"+unit,"Skills Practice"]]:[]),
   ...(f170?[["practice","Explanation practice"]]:[[prefix+"clinical","Clinical case questions"]]),
   [prefix+"sam","Exam-style focus"]
  ];
@@ -309,6 +307,7 @@ function intro(unit,mode="learn",areaCode){
   '<ul class="hb-link-list">'+areas.map(item=>unitRow(learningLocation(unit,mode,item.code),item.title,item.code.slice(1))).join("")+'</ul></section>';
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
+  if(!knowledge)h+='<p class="hb-model-link"><a href="#'+(f170?"flashcards":"flashcards/f171")+'">Flashcards</a>'+(skills?' · <a href="#skills/'+unit+'">Skills Practice</a>':'')+'</p>';
   h+='<details class="hb-more-practice"><summary>More practice options</summary><ul class="hb-link-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></details>';
   if(f170&&transplantActivities)h+='<section class="hb-unit-topics" aria-labelledby="hb-transplant-heading"><h2 id="hb-transplant-heading">Transplants and artificial organs</h2><ul class="hb-link-list">'+
    transplantRows("challenge/f170",["kidney-evidence","dialysis-judgement"])+

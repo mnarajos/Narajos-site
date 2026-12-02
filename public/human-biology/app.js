@@ -291,6 +291,7 @@ function runRoute(){
  var m=/^(area|learn|cards|practice)\/([a-zA-Z0-9.-]+)$/.exec(r);
  if(!m)return notFound();
  if(m[1]==="area")return showArea(m[2]);
+ if(m[1]==="learn"&&m[2]==="1.1.1"&&window.KeystoneHumanCatchup){location.replace("#catchup/f170/1.1.1");return;}
  if(m[1]==="learn")return showLearn(m[2]);
  if(m[1]==="cards"||m[1]==="practice"){var type=m[1]==="cards"?"cards":"practice";if(!active){var old=restoreSession();if(old&&old.type===type&&old.scope===m[2])active=old;}if(!active||active.type!==type||active.scope!==m[2])createSession(type,m[2]);else drawSession();return;}
 }
