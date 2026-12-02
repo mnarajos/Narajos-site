@@ -128,7 +128,7 @@ function graphHTML(g){
  });
  h+='<text x="'+((left+right)/2)+'" y="305" text-anchor="middle">'+esc(g.xLabel)+'</text>'+(g.yLines||[g.yLabel]).map(function(label,i){
   return '<text transform="translate('+(22+(i*24))+' 145) rotate(-90)" text-anchor="middle">'+esc(label)+'</text>';
- }).join('')+'</svg><details><summary>Graph values in a table</summary><table><caption>'+esc(g.caption||"Antibody-response data")+'</caption><thead><tr><th scope="col">'+esc(g.xLabel)+'</th><th scope="col">'+esc(g.yLabel)+'</th></tr></thead><tbody>'+g.values.map(function(v,i){return '<tr><th scope="row">'+g.times[i]+'</th><td>'+v+'</td></tr>';}).join('')+'</tbody></table></details></figure>';
+ }).join('')+'</svg><details><summary>Graph values in a table</summary><div class="k-skill-table-scroll" role="region" tabindex="0" aria-label="'+esc(g.caption||"Antibody-response data")+'"><table><caption>'+esc(g.caption||"Antibody-response data")+'</caption><thead><tr><th scope="col">'+esc(g.xLabel)+'</th><th scope="col">'+esc(g.yLabel)+'</th></tr></thead><tbody>'+g.values.map(function(v,i){return '<tr><th scope="row">'+g.times[i]+'</th><td>'+v+'</td></tr>';}).join('')+'</tbody></table></div></details></figure>';
  return h;
 }
 window.KeystoneHumanSkills={definitions:definitions,get:get,generate:generate,graphHTML:graphHTML,version:1};

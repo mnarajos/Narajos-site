@@ -236,7 +236,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .k-mem{fill:none;stroke:#d98a2b;stroke-width:2.2}.k-mem2{fill:none;stroke:#d98a2b;stroke-width:1.2;opacity:.7}.k-wall{fill:none;stroke:#2e7a33;stroke-width:5;opacity:.6}
 .z-out{fill:var(--water);opacity:.35}.z-in{fill:#eef4dd;opacity:.8}.z-wallb{fill:#2e7a33;opacity:.18}.z-fib{stroke:#2e7a33;stroke-width:1.2;opacity:.7}
 .z-push{fill:none;stroke:var(--bad);stroke-width:1.6}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto}.scroll:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-towel{fill:#3a372f}:root:not([data-theme=light]) .z-in{fill:#25301c}:root:not([data-theme=light]) .a-cyl,:root:not([data-theme=light]) .a-potin{fill:#c9b47a}}
 :root[data-theme=dark] .a-towel{fill:#3a372f}:root[data-theme=dark] .z-in{fill:#25301c}:root[data-theme=dark] .a-cyl,:root[data-theme=dark] .a-potin{fill:#c9b47a}
 /* keep the three section buttons on one line on phones */
@@ -550,7 +550,7 @@ function dataHTML(){const r=coreRun();
  if(!r)return`<div class="fig app"><p class="spec">Your results appear here once all 15 tubes are recorded in the Practical tab.</p></div>`;
  if(ST.dataRun!==r.id){ST.dval={};ST.dchk={};ST.dataRun=r.id;save();}
  const rows=r.d.rows,dv=ST.dval||{},dc=ST.dchk||{};
- let h=`<div class="fig app"><h3 class="figh">Your results <span class="spec" style="font-weight:500">(run ${r.id})</span></h3><div class="scroll"><table class="dt"><thead><tr><th rowspan="2">Temperature / °C</th><th colspan="3">Time for the X to appear / s</th><th rowspan="2">Mean time / s</th><th rowspan="2">Comparative rate / s⁻¹</th></tr><tr><th>1</th><th>2</th><th>3</th></tr></thead><tbody>`;
+ let h=`<div class="fig app"><h3 class="figh">Your results <span class="spec" style="font-weight:500">(run ${r.id})</span></h3><div class="scroll" role="region" aria-label="Enzyme results" tabindex="0"><table class="dt"><thead><tr><th rowspan="2">Temperature / °C</th><th colspan="3">Time for the X to appear / s</th><th rowspan="2">Mean time / s</th><th rowspan="2">Comparative rate / s⁻¹</th></tr><tr><th>1</th><th>2</th><th>3</th></tr></thead><tbody>`;
  rows.forEach(row=>{const T=row.T,c=dc[T]||{},C=rowCalc(row);
   h+=`<tr><td>${T}</td>${row.times.map((t,k)=>`<td>${t==null?'<span class="gt">&gt; 600</span>':t<=0?'&lt; 0.5':t}${row.eye[k]?` <span class="eyemini" title="judged by eye">${I("eye",14)}</span>`:""}</td>`).join("")}`;
   if(!C.n){h+=`<td colspan="2" class="spec">no usable exact times</td></tr>`;return;}

@@ -89,7 +89,7 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .chip .tick{color:var(--good);font-weight:800}.chip.sel .tick{color:inherit}
 .fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
-.scroll{max-width:100%;overflow-x:auto}.fig{min-width:0}.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.scroll{max-width:100%;overflow-x:auto}.scroll:focus-visible{outline:3px solid var(--focus);outline-offset:2px}.fig{min-width:0}.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
 .fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
 .fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
 .fig td.n{text-align:right;font-variant-numeric:tabular-nums}
@@ -491,7 +491,7 @@ function renderMbResults(){const G=mbGroups();
  gr+=`<line class="f-axis" x1="${L}" x2="${L}" y1="${Tp}" y2="${Tp+ph}"/><line class="f-axis" x1="${L}" x2="${W-Rm}" y1="${Tp+ph}" y2="${Tp+ph}"/>`;
  gr+=`<text class="f-sm" x="${L+pw/2}" y="${H-8}" text-anchor="middle">Temperature (°C)</text><text class="f-sm" transform="translate(14 ${Tp+ph/2}) rotate(-90)" text-anchor="middle">1/time (× 10⁻³ s⁻¹)</text>`;
  $("#results").innerHTML=`<div class="res"><div class="fig gsvg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Simulated graph of 1/time against temperature for yeast and glucose tubes.">${gr}</svg><p class="spec">Simulated. Rate index = 1 ÷ mean time, for yeast + glucose tubes. No-endpoint results are listed separately below the graph; they are not zero rates.</p></div>
- <p class="spec">${T.filter(g=>g.nr).map(g=>`${g.temp} °C: end point not reached in at least one valid repeat; rate index unknown.`).join(" ")}</p><div class="fig"><div class="scroll"><table><caption>Simulated methylene blue results. A mean uses valid repeats only and is calculated only when every valid repeat reached the end point.</caption><thead><tr><th scope="col">Temp (°C)</th><th scope="col">Tube</th><th scope="col">Time to end point (s)</th><th scope="col">Mean (s)</th><th scope="col">1/time (s⁻¹)</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No tubes timed yet.</td></tr>'}</tbody></table></div></div></div>`;}
+ <p class="spec">${T.filter(g=>g.nr).map(g=>`${g.temp} °C: end point not reached in at least one valid repeat; rate index unknown.`).join(" ")}</p><div class="fig"><div class="scroll" role="region" aria-label="Respiration results" tabindex="0"><table><caption>Simulated methylene blue results. A mean uses valid repeats only and is calculated only when every valid repeat reached the end point.</caption><thead><tr><th scope="col">Temp (°C)</th><th scope="col">Tube</th><th scope="col">Time to end point (s)</th><th scope="col">Mean (s)</th><th scope="col">1/time (s⁻¹)</th></tr></thead><tbody>${rows||'<tr><td colspan="5">No tubes timed yet.</td></tr>'}</tbody></table></div></div></div>`;}
 
 /* ================= Respirometer model =================
  Volumes in mm³. Aerobic oxygen uptake matches the RP9 lesson: 6, 14, 24 and 9 mm in 5 minutes
@@ -611,7 +611,7 @@ function renderGasResults(){const{cur,prev}=gShown();const W=340,H=250,L=52,Rm=1
  $("#results").innerHTML=`<div class="res"><div class="fig gsvg"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc("Simulated graph of distance moved by the coloured liquid towards the yeast against time."+(cur?" This run: "+gshort(cur.s)+".":"")+(prev?" Previous run, dashed: "+gshort(prev.s)+".":""))}">${g}</svg>
  <div class="legend">${cur?`<span>${sw("f-line")}Run ${cur.id}: ${esc(gshort(cur.s))}</span>`:"<span>Press Run to start recording.</span>"}${prev?`<span>${sw("f-line2")}Run ${prev.id} (previous): ${esc(gshort(prev.s))}</span>`:""}</div>
  ${vol!=null?`<p class="spec">This run, first 5 minutes: ${vol>=0?"towards":"away from"} the yeast by ${Math.abs(vol)} mm, a gas-volume change of ${(PI*cur.s.r*cur.s.r*Math.abs(vol)).toFixed(2)} mm³ (πr²l, r = ${cur.s.r} mm).</p>`:""}</div>
- <div class="fig"><div class="scroll"><table><caption>Simulated readings: position of the coloured liquid on the scale (mm). Negative values on the graph mean the liquid moved away from the yeast.</caption><thead><tr><th scope="col">Time (min)</th><th scope="col">This run</th>${prev?'<th scope="col">Previous run</th>':""}</tr></thead><tbody>${rows}</tbody></table></div></div></div>`;}
+ <div class="fig"><div class="scroll" role="region" aria-label="Respiration results" tabindex="0"><table><caption>Simulated readings: position of the coloured liquid on the scale (mm). Negative values on the graph mean the liquid moved away from the yeast.</caption><thead><tr><th scope="col">Time (min)</th><th scope="col">This run</th>${prev?'<th scope="col">Previous run</th>':""}</tr></thead><tbody>${rows}</tbody></table></div></div></div>`;}
 
 /* ================= Paired examples (Compare) and fresh diagrams (Apply) =================
  Paired results are calculated from the same model functions as the live models. */
