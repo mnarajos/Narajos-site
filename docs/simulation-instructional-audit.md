@@ -94,28 +94,28 @@ Interactive labelling and application activities are included even where the mod
 | Activity | Location | Status | Note |
 | --- | --- | --- | --- |
 | Trace the connections to a transplanted kidney | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`kidney-graft`) | Not reviewed | Human Biology F170; 1 diagram state(s) |
-| Breathing in and out | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`breathing`) | Not reviewed | Human Biology F170; 2 diagram state(s) |
+| Breathing in and out | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`breathing`) | Reviewed — no change | Human Biology F170; 2 diagram state(s) |
 | The lining of an airway | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`airway`) | Not reviewed | Human Biology F170; 1 diagram state(s) |
 | Measuring blood pressure | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cuff`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
 | How a cast supports healing | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cast`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
 | Antibody structure and binding | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`antibody`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
 | Separating sand from water | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`filtration`) | Not reviewed | KS3; 1 diagram state(s) |
-| Follow a complete circuit | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`circuits`) | Not reviewed | KS3; 2 diagram state(s) |
+| Follow a complete circuit | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`circuits`) | Reviewed — no change | KS3; 2 diagram state(s) |
 | Squeezing a gas | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`syringe`) | Not reviewed | KS3; 1 diagram state(s) |
 | Measuring current and potential difference | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`iv-circuit`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
 | Electrolysis of copper chloride solution | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`electrolysis`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
 | Leaf structure and gas exchange | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`leaf`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
 | The mass flow hypothesis | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`phloem`) | Not reviewed | A-level Biology; 1 diagram state(s) |
 | The nephron and selective reabsorption | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`nephron`) | Not reviewed | A-level Biology; 1 diagram state(s) |
-| Sliding filaments in a sarcomere | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`sarcomere`) | Not reviewed | A-level Biology; 2 diagram state(s) |
+| Sliding filaments in a sarcomere | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`sarcomere`) | Reviewed — no change | A-level Biology; 2 diagram state(s) |
 | Explain a difference in cooling | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`insulation`) | Not reviewed | Focused Writing; 1 diagram state(s) |
 | Evaluate a claim about mowing | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`quadrats`) | Not reviewed | Focused Writing; 1 diagram state(s) |
-| Heat loss through the skin | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`thermoregulation`) | Not reviewed | Human Biology F170; 2 diagram state(s) |
+| Heat loss through the skin | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`thermoregulation`) | Reviewed — no change | Human Biology F170; 2 diagram state(s) |
 | Hormone patterns across the menstrual cycle | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`cycle`) | Not reviewed | Human Biology F170; 1 diagram state(s) |
 | Interpreting screening results | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`screening`) | Not reviewed | Human Biology F171; 1 diagram state(s) |
 | Simple distillation of salt solution | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`distillation`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
 | Trace light through a glass block | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`refraction`) | Not reviewed | KS3; 1 diagram state(s) |
-| Transmission across a cholinergic synapse | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`synapse`) | Not reviewed | A-level Biology; 2 diagram state(s) |
+| Transmission across a cholinergic synapse | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`synapse`) | Reviewed — no change | A-level Biology; 2 diagram state(s) |
 | A fair test of force and acceleration | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`trolley`) | Not reviewed | Focused Writing; 1 diagram state(s) |
 | An inheritance grid for two carriers | `public/assets/diagram-practice-data.js`, `diagram-depth-data.js` (`inheritance`) | Not reviewed | GCSE Combined Science; 1 diagram state(s) |
 
@@ -366,6 +366,18 @@ Verification for each: focused Playwright checks using system Chromium at 1280 p
 - Objective: relate hormone signals, gamete transport, possible fertilisation and later implantation.
 - Findings: optional prediction, controllable and repeatable motion, text status and written pathway make stages inspectable; separate branches distinguish fertilisation from implantation and no fertilisation. The schematic timing and uncertainties are disclosed. No high-confidence P0–P2 change identified.
 - Verification: source reviewed; focused Playwright checks with reduced motion and system Chromium at 1280 px and 320 px exercised follicle development, ovulation, sperm, fertilisation, implantation, reset, the no-fertilisation branch and horizontal overflow. A 320 px screenshot of the activity was inspected. No implementation change; no deferral identified.
+
+### Five two-state diagram-practice models — Reviewed — no change
+
+The source data and paired diagrams were reviewed individually. Each presents labelled selectable states and text descriptions, followed by application questions. No high-confidence P0–P2 finding or deferred change identified.
+
+- **Breathing:** compare diaphragm and rib positions, then reason from chest volume to pressure and airflow.
+- **Complete circuit:** compare an open and closed switch and apply the single-loop rule.
+- **Sarcomere:** compare Z-line spacing and filament overlap; source SVG coordinates preserve filament and A-band lengths. Pending #192 adds a separate muscle model.
+- **Thermoregulation:** compare skin blood flow and sweating in warm and cold conditions.
+- **Cholinergic synapse:** connect the arriving impulse and calcium entry to vesicle release and receptor binding.
+
+Verification for each: mounted the real shared component in a local browser harness, switched both states and checked pressed-state feedback, descriptions and horizontal overflow using system Chromium at 1280 px and 320 px. The 320 px second-state screenshots were visually inspected. Course-specific mounting and question completion were not exercised in this focused check. No implementation changes.
 
 ## Resume instructions
 
