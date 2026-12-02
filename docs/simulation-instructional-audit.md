@@ -426,3 +426,4 @@ Coordinated delivery: PR #197. Implementation commits: `ae3a7c1` (state snapshot
 - The complete source diff was reviewed with `git diff --check`. The untracked `node_modules/` directory predated the audit and was not committed.
 
 The gene-expression overview also distinguishes chromatin from a nucleosome: a nucleosome is DNA wrapped around a histone core.
+The enzyme-kinetics notes also qualify pH-related denaturation and recovery, which depend on the enzyme and conditions.

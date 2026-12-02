@@ -1912,6 +1912,9 @@ try{
  assert(await navPage.locator("#btn-std").isHidden());
  assert(await navPage.locator("#s-temp").isHidden());
  await navPage.getByRole("button",{name:/Investigate/}).click();
+ await navPage.getByRole("button",{name:/Analyse/}).click();
+ await navPage.locator("details.notes summary").click();
+ assert.match(await navPage.locator("details.notes").innerText(),/whether it recovers depends on the enzyme and conditions/);
  const standardConditions=navPage.locator("#btn-std");
  assert((await standardConditions.boundingBox()).height<65,"Standard conditions button is oversized");
  await navPage.goto(base+"/teaching/simulations/enzyme-kinetics/?activity=gcse");
