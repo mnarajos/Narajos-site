@@ -40,6 +40,11 @@ try{
    root.querySelector('details').open=true;
    document.body.append(root);
   });
+  if(course==='alevel'){
+   await page.evaluate(()=>{const host=document.createElement('div');host.className='fig';host.id='concentration-test';host.innerHTML=window.__tableTest.FIGS.wpConcentrationGraph();host.querySelectorAll('details').forEach(d=>d.open=true);document.body.append(host);});
+   const unit=page.locator('#concentration-test th').filter({hasText:'Sucrose concentration'});
+   assert.equal(await unit.evaluate(el=>{const n=el.firstChild,i=n.textContent.indexOf('mol');const r=document.createRange();r.setStart(n,i);r.setEnd(n,i+'mol dm⁻³'.length);return r.getClientRects().length}),1,'Keep the concentration unit together');
+  }
   const data=page.locator('#table-test [aria-label="Data table"]');
   assert.equal(await data.locator('table caption').innerText(),'Example measurements');
   assert.equal(await data.locator('tbody tr').count(),2);
