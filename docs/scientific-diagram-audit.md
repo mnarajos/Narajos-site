@@ -209,6 +209,13 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f177-antagonist-response.svg` | F177 medicines worked model `/human-biology/#catchup/f177/a1`; compare fictional receptor responses. Assessment-sensitive. | Deferred — P2: narrow worked-model layout reduces label size. |
+| `public/human-biology/f177-antibiotic-targets.svg` | F177 medicines recap `/human-biology/#catchup/f177/a1/1` and F171 recap `/human-biology/#catchup/f171/a2/2`; compare typical bacterial and viral structures. | Reviewed — no change in F177 recap; F171 reuse remains to inspect. |
+| `public/human-biology/f177-preclinical-evidence.svg` | F177 evidence teaching and model `/human-biology/#catchup/f177/a3`; distinguish model response from patient benefit. | Reviewed — no change in teaching use; model state remains to inspect. |
+| `public/human-biology/f177-random-blind.svg` | F177 trial teaching, model and recap `/human-biology/#catchup/f177/a2`, `/human-biology/#catchup/f177/a2/1`; explain allocation and assessor blinding. Assessment-sensitive. | Reviewed — no change in teaching use; other states remain to inspect. |
+| `public/human-biology/f177-safety-signal.svg` | F177 evidence teaching, model and recap `/human-biology/#catchup/f177/a3`, `/human-biology/#catchup/f177/a3/1`; distinguish a report from proof. | Reviewed — no change in teaching use; other states remain to inspect. |
+| `public/human-biology/f177-study-duration.svg` | Same teaching, model and recap; explain limitations of a short observation period. | Reviewed — no change in teaching use; other states remain to inspect. |
+| `public/human-biology/f177-uncontrolled-outcomes.svg` | F177 trial worked model `/human-biology/#catchup/f177/a2`; interpret a fictional uncontrolled observation. Assessment-sensitive. | Deferred — P2: narrow worked-model layout reduces label size. |
 | `public/human-biology/f176-analgesic-pathways.svg` | F176 pain recap `/human-biology/#catchup/f176/a3/2`; compare simplified NSAID and opioid pathways. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f176-coordination-injury.svg` | F176 injury teaching `/human-biology/#catchup/f176/a4`; locate a fictional injury near the cerebellum. Assessment-sensitive. | Reviewed — no change in teaching use; recap reuse remains to inspect. |
 | `public/human-biology/f176-eeg-trace.svg` | F176 investigations teaching and recap `/human-biology/#catchup/f176/a5`; show an illustrative EEG trace. Assessment-sensitive. | Reviewed — no change in teaching use; model/recap states remain to inspect. |
@@ -468,6 +475,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+F177 medicines and evidence figures: inspected the seven teaching, recap or worked views at 320 and 1280 px. Shapes and labels supplement colour; the uncontrolled example contains the stated eight filled and four outlined symbols, and the captions qualify the trial and safety conclusions. Two worked models shrink text on mobile, deferred for responsive review. No source changes or assessment cues added. Other reused/model/recap states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 F176 nervous-system figures: inspected the five teaching or recap views at 320 and 1280 px. The captions qualify the fictional injury, illustrative traces and simplified synapse and analgesic pathways. The synapse figure shrinks labels at 320 px, deferred for responsive review. No source changes or assessment cues added. Other model/recap states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F175 baseline and oocyte route: inspected both teaching figures at 320 and 1280 px and the F171 baseline recap at 320 px. The baseline has one point and an unknown later reading; the route and caption distinguish the gap, fimbriae and transport. No source changes. Model/key-ideas states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -709,13 +718,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f177-antagonist-response.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f177-antibiotic-targets.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f177-preclinical-evidence.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f177-random-blind.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f177-safety-signal.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f177-study-duration.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f177-uncontrolled-outcomes.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/gene-delivery.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/genetic-test.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/gut-wall-tissues.svg` — Not reviewed; purpose, contexts and provenance to establish.
