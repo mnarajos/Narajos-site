@@ -44,9 +44,11 @@ try {
  const neuron=page.getByRole('button',{name:'Stimulate the motor neurone: one impulse'});
  assert(await neuron.isVisible());
  await neuron.focus(); await page.keyboard.press('Enter');
- await page.waitForFunction(()=>window.__mc.BL().aps.length>0,null,{timeout:5000});
- assert(await page.locator('#asvg .a-ap').count()>0);
- assert.equal(await page.evaluate(()=>getComputedStyle(document.querySelector('#asvg .a-ap')).stroke),'rgb(255, 228, 77)');
+ // State updates before the next animation frame paints the impulse.
+ await page.waitForFunction(()=>{
+  const pulse=document.querySelector('#asvg .a-ap');
+  return window.__mc.BL().aps.length>0 && pulse && getComputedStyle(pulse).stroke==='rgb(255, 228, 77)';
+ },null,{timeout:5000});
  const firstCount=await page.evaluate(()=>window.__mc.BL().aps.length);
  await neuron.click();
  assert((await page.evaluate(()=>window.__mc.BL().aps.length))>firstCount);

@@ -538,7 +538,7 @@ try{
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
  const expectedDestinations=[
   "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
-  "/alevel/muscle-contraction/", "/alevel/water-potential/", "/teaching/simulations/cardiac-cycle/",
+  "/alevel/muscle-contraction/", "/alevel/water-potential/", "/alevel/species-distribution/", "/teaching/simulations/cardiac-cycle/",
   "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
   "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
   "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/",

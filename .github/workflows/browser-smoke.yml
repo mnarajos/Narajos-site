@@ -99,6 +99,8 @@ jobs:
           node scripts/check-rp9-simulation.mjs
           node scripts/check-rp9-resume.mjs
           node scripts/check-rp9-review.mjs
+      - name: Test RP12 species distribution simulation
+        run: node scripts/check-rp12-species-distribution.mjs
       - name: Test RP11 glucose calibration simulation
         run: node scripts/check-rp11-simulation.mjs
       - name: Test RP11 Catch up return

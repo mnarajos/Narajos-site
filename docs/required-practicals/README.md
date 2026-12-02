@@ -17,7 +17,7 @@ The links below open the new routes on Narajos once the change is deployed. In a
 | [RP9 · Respiration](https://narajos.com/alevel/#practical-9) | Open the guided respiration simulation for methylene blue, a respirometer, paired examples and unfamiliar apparatus. Simulation progress and evidence are saved in this browser, separately from course progress. The existing endpoint activity and topic questions remain available. |
 | [RP10 · Animal responses](https://narajos.com/alevel/#practical-10) | Follow tracks in a choice chamber, use speed and heading evidence to distinguish kinesis and taxis, and compare equal conditions. |
 | [RP11 · Glucose calibration](https://narajos.com/alevel/#practical-11) | Open the guided glucose calibration simulation for Core, optional methods and independent Apply questions. Compare qualitative and quantitative Benedict’s, interpolate unknown values and account for dilution. The existing quantitative activity remains available. |
-| [RP12 · Fieldwork](https://narajos.com/alevel/#practical-12) | Choose random quadrats, a systematic transect or chosen positions, collect plant counts and compare the density estimate with the virtual field’s census. |
+| [RP12 · Fieldwork](https://narajos.com/alevel/#practical-12) | Explore the sun-and-shade species distribution simulation and its Core, Investigate further and Apply questions; the existing soil-moisture quadrat model and evidence questions remain available. |
 
 ## Sources and image attribution
 
@@ -26,6 +26,7 @@ The links below open the new routes on Narajos once the change is deployed. In a
 - [RP2, RP5 and RP6 photographs, reuse licences, modifications and answer evidence](../required-practicals-observations.md)
 - [RP7 chromatogram, reuse licence, modifications, AQA and SAPS references](../required-practicals-chromatography.md)
 - [RP8 and RP9 scientific sources and model assumptions](../required-practicals-mechanisms.md)
+- [RP12 sun-and-shade species distribution simulation](../required-practicals-species-distribution.md)
 - [RP10 and RP12 model assumptions and sources](../required-practicals-simulations.md)
 - [RP3 water potential simulation and model assumptions](../required-practicals-water-potential.md)
 - [RP1, RP3, RP4 and RP11 apparatus and assay references](../required-practicals-methods.md)
