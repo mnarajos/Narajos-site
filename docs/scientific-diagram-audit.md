@@ -209,6 +209,11 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/pulse-measurement-context.svg` | F170 circulation recaps `/human-biology/#catchup/f170/2.1.1/1`, `/human-biology/#catchup/f170/2.1.1/2`; compare measurement conditions. | Reviewed — no change in first recap; second remains to inspect. |
+| `public/human-biology/punnett-cross.svg` | F172 inheritance teaching/model `/human-biology/#catchup/f172/a2`; combine equally likely gametes. Assessment-sensitive in worked model. | Reviewed — no change in teaching use; model states remain to inspect. |
+| `public/human-biology/receptor.svg` | F177 medicines teaching/model `/human-biology/#catchup/f177/a1`; compare agonist and antagonist binding. | Updated and verified — P1: restored the agonist binding arrowhead. |
+| `public/human-biology/red-cell-capacity.svg` | F170 cell worked model `/human-biology/#catchup/f170/1.1.1`, later step; compare qualitative haemoglobin capacity. | Deferred — P2: narrow worked-model layout reduces label size. |
+| `public/human-biology/red-cell-section.svg` | F170 cell teaching/model `/human-biology/#catchup/f170/1.1.1` and microscopy comparison `/human-biology/#catchup/f170/1.1.2`; identify schematic red-cell features. | Reviewed — no change in microscopy comparison; other uses remain to inspect. |
 | `public/human-biology/organoid-structure.svg` | F170 organoid recap `/human-biology/#catchup/f170/1.2.3/1`; identify a lumen and cell layer. | Reviewed — no change; no priority finding. |
 | `public/human-biology/oviduct-obstruction.svg` | F175 fertility teaching/model and recap `/human-biology/#catchup/f175/a3`, `/human-biology/#catchup/f175/a3/1`; locate an obstruction in a fictional example. | Reviewed — no change in teaching use; other states remain to inspect. |
 | `public/human-biology/peak-flow-method.svg` | F170 and F171 measurement teaching/model/recaps `/human-biology/#catchup/f170/2.2.3`, `/human-biology/#catchup/f171/4.1`, `/human-biology/#catchup/f171/a4/1`; illustrate the method. | Reviewed — no change in F170 teaching use; other uses remain to inspect. |
@@ -495,6 +500,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+Shared pulse, inheritance, receptor and red-cell figures: inspected teaching, recap, comparison or later model states at 320 and 1280 px. The Punnett combinations and schematic red-cell comparisons agree with captions. Split the two receptor-binding paths to restore the agonist arrowhead; compared before/after at mobile and desktop and inspected the corrected 768 px view. Red-cell capacity model text shrinks on mobile. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other reused/model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 Shared organoid, fertility, peak-flow and protozoan figures: inspected teaching, recap or independent-practice uses at 320 and 1280 px. Captions qualify the organoid section and fictional obstruction, and the peak-flow figure describes repeated acceptable blows. The protozoan question retains its supplied evidence but shrinks text on mobile, deferred for responsive review. No source changes or assessment cues added. Other reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 Shared muscle, nerve and organoid figures: inspected the four teaching or recap uses at 320 and 1280 px. Captions qualify the simplified structures, node-to-node signalling, nociception and model limitations. No source changes. Other reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -749,11 +756,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/placental-exchange.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/pulse-measurement-context.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/punnett-cross.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/receptor.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/red-cell-capacity.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/red-cell-section.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/reflex-pathway.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/sensory-motor-route.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/threshold-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
