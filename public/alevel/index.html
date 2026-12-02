@@ -6635,7 +6635,7 @@ function showTopic(t,focus){
   (stages[group]=stages[group]||[]).push(c);
  });
  stages.forEach(function(list,d){  if(!list)return;
-  if(d===4)h+='<details class="al-teaching topic-revision-options"><summary>Other ways to revise this topic</summary>';
+  if(d===4)h+='<details class="al-teaching topic-revision-options"><summary>More revision</summary>';
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 tabindex="-1" id="st'+d+'">'+headings[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
    var ms=isMastered(t,c),best=bestFor(t,c),cls=ms?"mastered":"ready";
@@ -6666,11 +6666,11 @@ function showTopic(t,focus){
   if(t==="p3w"&&d===2)h+='<li class="concept ready"><div class="chead"><h3>Brainstorm: a warm-up for planning</h3></div><p class="spec">Name as many enzymes, proteins, hormones or ions as you can against the clock, then use them to plan an essay.</p><a class="btn primary" href="#brain">Start<span class="sr-only">: Brainstorm</span></a></li>';
   h+='</ul></section>';
  });
- if(CARDS[t]&&!stages[4])h+='<details class="al-teaching topic-revision-options"><summary>Other ways to revise this topic</summary>';
+ if(CARDS[t]&&!stages[4])h+='<details class="al-teaching topic-revision-options"><summary>More revision</summary>';
  if(CARDS[t])h+='<section class="stage" aria-labelledby="stfc"><h2 id="stfc">Flashcards</h2><p class="lead">Key words from the whole topic: read the definition and type the word. Cards you miss or pass come back at the end, until you have them all.</p><p><a class="btn primary" href="#cards-'+t+'">Start flashcards ('+CARDS[t].length+')</a></p>'+qcardHTML('#quick-'+t,'10 key words from this topic, against the clock')+'</section>';
  if(stages[4]||CARDS[t])h+='</details>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t);
- if(window.ALevelExamSkills){h+='<details class="al-teaching"><summary>Exam Skills for this topic</summary><div class="actions">'+window.ALevelExamSkills.links(t)+'</div><a class="btn" href="#exam-drawings">Biological drawings</a></details>';}
+ if(window.ALevelExamSkills){h+='<details class="al-teaching"><summary>Exam Skills</summary><div class="actions">'+window.ALevelExamSkills.links(t)+'</div><a class="btn" href="#exam-drawings">Biological drawings</a></details>';}
  render(h,focus);
  
 }

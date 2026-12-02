@@ -99,8 +99,8 @@ try {
     assert.equal(await activeTier.innerText(), "Foundation");
     assert.equal(await higherMaterial.count(), 0);
     assert.equal(await page.getByRole("heading", {name: "Exam Technique", exact: true}).count(), 0);
-    await activate(main.getByText("Other ways to revise this topic", {exact: true}));
-    const extra = main.locator("details[open]").filter({hasText: "Other ways to revise this topic"});
+    await activate(main.getByText("More revision", {exact: true}));
+    const extra = main.locator("details[open]").filter({hasText: "More revision"});
     await extra.getByRole("link", {name: "Flashcards", exact: true}).waitFor();
     await extra.getByRole("link", {name: /^Exam traps: Quantitative chemistry/}).waitFor();
     await capture("topic-extras");
