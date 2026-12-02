@@ -209,6 +209,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-antigen-recognition.svg` | F170 membrane-surface teaching `/human-biology/#catchup/f170/1.1.4.surface`; relate donor antigens to immune recognition. | Deferred — P1: surface antigen and receptor are visibly detached from both cell outlines. |
 | `public/human-biology/f170-alveolar-gradient.svg` | F170 gas-exchange worked model `/human-biology/#catchup/f170/2.1.3`; relate ventilation and the oxygen partial-pressure gradient. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-alveolar-barrier.svg` | F170 anatomy recap `/human-biology/#catchup/f170/2.1.1`, surface recap `2.1.2/1`, surface comparison `1.1.1.surfaces`, worked models `2.1.2`, `2.1.3`, `2.2.2`, and F171 airways teaching `1.2.1.airways`. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-alveolar-area.svg` | F170 surface-area recap `/human-biology/#catchup/f170/2.1.2/1` and F171 airways teaching `/human-biology/#catchup/f171/1.2.1.airways`; compare mathematical models of equal volume. | Reviewed — no change; no priority finding. |
@@ -241,6 +242,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 antigen-recognition review: inspected the teaching figure at 320, 768 and 1280 px. The drawing and caption describe surface antigen and receptor, but both illustrated structures float visibly away from their respective cell outlines. This can obscure the surface relationship; defer a subject-aware correction that represents attachment without inventing a particular membrane mechanism. The accessible description states the intended relationship. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 alveolar-gradient review: inspected the worked-model figure at 320, 768 and 1280 px. Arrows distinguish air renewal from net oxygen diffusion into incoming blood, and the text identifies higher and lower oxygen partial pressure without inventing numerical values. The description states that the barrier is enlarged. No page overflow or source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -330,7 +333,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-antigen-recognition.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-asepsis-limit.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-autonomic-cns-pns.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-beta-insulin.svg` — Not reviewed; purpose, contexts and provenance to establish.
