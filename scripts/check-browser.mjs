@@ -536,7 +536,19 @@ try{
  await screen(desktop,"teaching-overview");
  await checkPage(desktop,"teaching/simulations");
  const simulationCards=desktop.locator(".simulation-list a.sim-card");
- assert(await simulationCards.count()>=14,"Simulation catalogue is missing clickable cards");
+ const expectedDestinations=[
+  "/teaching/simulations/enzyme-kinetics/", "/teaching/simulations/enzyme-inhibition/",
+  "/alevel/muscle-contraction/", "/alevel/water-potential/", "/teaching/simulations/cardiac-cycle/",
+  "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
+  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
+  "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/",
+  "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
+ ];
+ assert.equal(await desktop.locator('.simulation-list .sim-card').count(),await simulationCards.count(),"Each simulation card must be a link");
+ const destinations=await simulationCards.evaluateAll(cards=>cards.map(card=>card.getAttribute('href')));
+ assert(destinations.every(Boolean),"Every simulation card must have a destination");
+ for(const href of expectedDestinations) assert.equal(destinations.filter(value=>value===href).length,1,`Missing or duplicate simulation card: ${href}`);
+ assert.equal(new Set(destinations).size,destinations.length,"Duplicate simulation catalogue destination");
  const neuronCard=simulationCards.filter({has:desktop.getByRole("heading",{name:"Neuron: action potential",exact:true})});
  assert.equal(await neuronCard.count(),1);
  assert.equal(await neuronCard.getAttribute("href"),"https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html");
