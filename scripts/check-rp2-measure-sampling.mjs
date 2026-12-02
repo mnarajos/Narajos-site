@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';import {chromium} from 'playwright';import {servePublic} from './browser-test-site.mjs';
+const {server,base}=await servePublic();const browser=await chromium.launch({headless:true,...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH?{executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH}:{})});
+try{const p=await browser.newPage({viewport:{width:1280,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(base+'/alevel/root-tip-mitosis/');
+ const open=async title=>{await p.getByRole('button',{name:/Investigate further/}).first().click();await p.locator('.vcard').filter({hasText:title}).getByRole('button',{name:'Open'}).click();};
+ const next=id=>p.locator(`#task-${id} [data-act="adv"]`).click();const mcq=async id=>{await p.locator(`#task-${id} input[value="0"]`).check();await p.locator(`#task-${id} [data-act="check"]`).click();assert.match(await p.locator(`#task-${id}`).innerText(),/Correct/);await next(id)};
+ await open('Sampling: fields and roots');await mcq('s1');
+ const roots=await p.locator('#p-task table').last().locator('tbody tr td').allTextContents();const values=roots.slice(-5).map(Number);assert.equal(values.length,5);const mean=values.reduce((a,b)=>a+b)/5,sd=Math.sqrt(values.reduce((a,b)=>a+(b-mean)**2,0)/4);
+ await p.locator('#in-s2').fill(mean.toFixed(2));await p.locator('#task-s2 [data-act="num"]').click();assert.match(await p.locator('#task-s2').innerText(),/Correct/);await next('s2');
+ await p.locator('#in-s3').fill((Number(sd.toFixed(3))+0.001).toFixed(3));await p.locator('#task-s3 [data-act="num"]').click();assert.match(await p.locator('#task-s3').innerText(),/Not quite/);
+ await p.locator('#in-s3').fill(sd.toFixed(3));await p.locator('#task-s3 [data-act="num"]').click();assert.match(await p.locator('#task-s3').innerText(),/Correct/);await next('s3');await mcq('s4');
+ await p.locator('#wr-s5').fill('Use multiple independent plants and sample fields without selecting dividing cells. This represents variation in each independent unit.');await p.locator('#task-s5 [data-act="write"]').click();await p.locator('#task-s5 [data-act="selfdone"]').click();await next('s5');assert.match(await p.locator('#tasks').innerText(),/complete/);
+ await open('Measuring further');await p.getByRole('button',{name:'Put the stage micrometer on the stage'}).click();await p.getByRole('button',{name:'Line up the zero marks'}).click();await p.waitForTimeout(1000);
+ for(let i=0;i<6;i++)await p.getByRole('button',{name:'Coarse focus down'}).click();
+ for(let i=0;i<30&&!(await p.locator('#mstat').innerText()).includes('In focus');i++)await p.getByRole('button',{name:'Fine focus down'}).click();assert.match(await p.locator('#mstat').innerText(),/In focus/);
+ await p.locator('#in-m1-d').fill('52');await p.locator('#in-m1-e').fill('10.4');await p.locator('#task-m1 [data-a="check"]').click();assert.match(await p.locator('#task-m1').innerText(),/Done/);await next('m1');
+ for(const [id,value] of [['m2','2000'],['m3','12']]){await p.locator(`#in-${id}`).fill(value);await p.locator(`#task-${id} [data-act="num"]`).click();assert.match(await p.locator(`#task-${id}`).innerText(),/Correct/);await next(id);}await mcq('m4');assert.match(await p.locator('#tasks').innerText(),/complete/);assert.deepEqual(errors,[]);await p.close();console.log('RP2 sampling and measurement cards passed, including independent mean, sample SD, graticule, magnification and scale-bar calculations.');
+}finally{await browser.close();await new Promise(r=>server.close(r));}
