@@ -131,14 +131,14 @@ Interactive labelling and application activities are included even where the mod
 - Objective: compare particle arrangement and motion as a substance is heated or cooled, including phase changes.
 - P1: the tracker is reconstructed when phase composition changes; the former label could suggest continuous tracking between snapshots. Changed the label and added a brief reset note in `public/assets/ks3-states.js`; existing heating, cooling and motion remain unchanged.
 - Verification: source and diff inspected; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px exercised tracking, heat, melting, cooling and overflow. The 320 px model screenshot was visually inspected; desktop screenshot was captured but not visually inspected.
-- Deferred: continuous particle trajectories through phase changes would require a different model and reliable scientific/behavioural verification.
+- P2 deferred: continuous particle trajectories through phase changes would require a different model and reliable scientific/behavioural verification.
 
 ### Toy ramp — Reviewed — no change
 
 - Objective: compare runs while controlling variables and reading distance from the ramp.
 - Findings: settings, labelled comparison history and reduced-motion result support controlled comparison; the page labels distances as model outcomes. No high-confidence P0–P2 change identified. The model assumes a load increases distance; whether that holds for a particular real toy depends on its losses, so the model note remains important.
 - Verification: source reviewed; focused Playwright checks with system Chromium at 1280 px and 320 px exercised two rolls, angle selection, run history and horizontal overflow with reduced motion. The 320 px model screenshot was visually inspected. No implementation change.
-- Deferred: a physically predictive load/friction model would require additional scientific modelling and verification beyond this task.
+- P2 deferred: a physically predictive load/friction model would require additional scientific modelling and verification beyond this task.
 
 ### Choice chamber (RP10) — Reviewed — no change
 
@@ -414,6 +414,10 @@ Verification for each: the shared component was mounted in a local browser harne
 ## Resume instructions
 
 Recheck open pull requests and the four-day integration window before resuming excluded items. Connected GitHub changed-file lists on 2026-12-02 confirm #191 adds a separate RP12 species-distribution activity and #192 adds muscle contraction; #195 merged and #196 continues RP3 work. A Deferred status records a reviewed activity with an unresolved proposed improvement. The local `node_modules/` directory was already untracked and is not part of this audit.
+
+## Change references
+
+Coordinated delivery: PR #197. Implementation commits: `ae3a7c1` (state snapshots), `54c00fe` (splicing), `a328009` (translation), `6beb04d` (Meselson–Stahl), `35f0ec6` (gene definition), `9b8a9ae` (enzyme kinetics), `43aeed1` (inhibition canvas), `4018a63` (cardiac graph), `24308ae` / `890dc1c` / `4b68750` (Krebs and oxidative phosphorylation), `3260809` (fermentation), `717f9b5` / `52b5ebf` (NADP threshold and regression).
 
 ## Final quality checks
 
