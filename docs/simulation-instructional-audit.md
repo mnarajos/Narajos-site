@@ -51,7 +51,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | DNA replication | `public/teaching/simulations/molecular-biology/` (`replication`) | Not reviewed |
 | Meselson–Stahl | Same (`meselson`) | Not reviewed |
 | Transcription | Same (`transcription`) | Deferred |
-| Splicing | Same (`splicing`) | Not reviewed |
+| Splicing | Same (`splicing`) | Updated and verified |
 | Translation | Same (`translation`) | Not reviewed |
 | Gene expression | Same (`genex`) | Not reviewed |
 | Glycolysis | `public/teaching/simulations/bioenergetics/` (`glycolysis`) | Not reviewed |
@@ -143,6 +143,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - P1: at 320 px the full-width canvas scales down strand labels and bases until they are difficult to read. A legible alternative requires a considered responsive treatment or equivalent detailed representation; changing the drawing speculatively could compromise its spatial relationships. No implementation change.
 - Verification: source and 320 px screenshot inspected; focused Playwright checks using system Chromium at 1280 px and 320 px exercised tab selection, step, timeline, explanation and horizontal overflow. An initial assertion expected Step to advance immediately; it failed because Step plays the current stage, and the corrected check waited for the next cue. Desktop screenshot captured but not visually inspected.
 - Deferred improvement: investigate responsive enlargement or an equivalent accessible representation, testing all molecular stages and the intended level of detail.
+
+### Splicing — Updated and verified
+
+- Objective: follow intron removal and exon joining, with optional alternative splicing beyond the specification.
+- P0: the optional explanation implied every alternative transcript necessarily produces a different polypeptide. Qualified it to say different versions can produce different mRNAs and polypeptides in `public/teaching/simulations/molecular-biology/index.html`; this avoids a universal claim while retaining the teaching point.
+- P1 deferred: detailed diagram labels become very small at 320 px, as in transcription. A responsive treatment requires coordinated design and verification across molecular stages.
+- Verification: diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the alternative-splicing view, sought its final stage, confirmed the changed explanation and checked horizontal overflow. The 320 px screenshot was visually inspected; desktop screenshot captured only.
 
 ## Resume instructions
 
