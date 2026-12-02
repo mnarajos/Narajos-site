@@ -24,7 +24,7 @@ export const depthTopics={
   written("Explain why skin can go pale in a cold environment.",["Vasoconstriction reduces blood flow near the skin surface.","Less blood near the surface can make the skin appear paler and reduce heat loss."])
  ]),
  cycle:topic("Human Biology F170","Hormone patterns across the menstrual cycle","Compare the narrow mid-cycle LH peak with the broader progesterone rise after ovulation.",[
-  ["cycle-curves","Illustrative cycle","Solid orange shows LH, dashed blue shows FSH, solid green shows oestrogen and dashed purple shows progesterone. Cycle length and timing can vary.","Typical relative hormone patterns across 28 illustrative days. Orange peaks sharply around day 14, green peaks earlier and dashed purple peaks later."]
+  ["cycle-curves","Illustrative cycle","Solid orange shows LH, dotted blue shows FSH, solid green shows oestrogen and dashed purple shows progesterone. Cycle length and timing can vary.","Illustrative relative hormone patterns over 28 days. Oestrogen rises before a sharp LH surge near day 14; progesterone peaks later. FSH has smaller peaks early and near day 14."]
  ],{
   A:part(311,62,"Sharp orange peak close to day 14","LH surge","Triggers ovulation."),
   B:part(268,124,"Green curve peaking just before day 14","Oestrogen rise","Oestrogen supports the rebuilding of the uterine lining."),
