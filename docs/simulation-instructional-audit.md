@@ -2,7 +2,7 @@
 
 Started 2026-12-02 at checkout e8ad2cb. **Inventory incomplete.** Continue discovery across course-embedded interactive visual activities before treating this list as complete. Statuses below describe audit progress, not scientific approval. Recheck open PRs and recent integration dates before reviewing or changing an item.
 
-The requested exclusion covers integrations during the four days preceding 2026-12-02 and pending PRs. Open PRs found: #195 (RP3), #192 (muscle contraction, not yet in this checkout), #191 (RP12 species distribution, not yet in this checkout and dependent on #192). Recent first-parent merges include #194 RP3, #188 RP7, #184 RP4, #186 RP11, #187 PhET neuron and #189/#190/#193 bioenergetics. Exclude the affected activities for now; verify scope at activity level rather than assuming all content in shared files is excluded.
+The requested exclusion covers integrations during the four days preceding 2026-12-02 and pending PRs. Open PRs found: #195 (RP3), #192 (muscle contraction, not yet in this checkout), #191 (RP12 species distribution, not yet in this checkout and dependent on #192). Recent first-parent merges include #194 RP3, #188 RP7, #184 RP4, #186 RP11, #187 PhET neuron and #181 PhET isotope exploration. #189/#190/#193 affect embedded A-level topic 5 activities in `public/alevel/index.html`, not the standalone bioenergetics simulation file. Exclude the affected activities for now; verify scope at activity level rather than assuming all content in shared files is excluded.
 
 ## Preliminary inventory
 
@@ -21,7 +21,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Glucose calibration (RP11) | `public/alevel/glucose-calibration/` | Not reviewed | Recent #186; excluded |
 | Quadrat fieldwork (RP12) | `public/alevel/#practical-12-simulation` | Reviewed — no change | #191 adds a separate activity; see review below |
 | Molecular biology | `public/teaching/simulations/molecular-biology/` | Not reviewed | Identify constituent models individually |
-| Bioenergetics | `public/teaching/simulations/bioenergetics/` | Not reviewed | Recent #189, #190, #193 affect parts; identify eligible constituent models |
+| Bioenergetics | `public/teaching/simulations/bioenergetics/` | Not reviewed | Standalone file predates #189, #190 and #193; constituent models listed below |
 | Ovulation and fertilisation | `public/human-biology/reproduction-simulation.js` | Not reviewed | |
 | Gas pressure | `public/ks3/particles/`, `public/assets/ks3-gas-pressure.js` | Reviewed — no change | See review below |
 | Changes of state | `public/assets/ks3-states.js` | Updated and verified | See review below |
@@ -32,7 +32,8 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Lightning and thunder stages | `public/assets/ks3-catchup-models.js` (`light-and-sound`) | Not reviewed | Check recent #164 |
 | Pollen tube stages | `public/assets/ks3-catchup-models.js` (`reproduction`) | Not reviewed | |
 | Cell division stages | `public/assets/school-catchup-visuals.js` | Not reviewed | |
-| Isotope and ion comparisons | `public/assets/school-catchup-visuals.js` | Not reviewed | Recent integration fc253f6; excluded |
+| Isotope and ion comparisons | `public/assets/school-catchup-visuals.js` | Not reviewed | Existing staged diagram; #181 added a separate external exploration |
+| PhET isotope exploration | `public/assets/lesson-media.js` (`atom-symbol`) | Not reviewed | Recent #181; excluded |
 | Power timeline | `public/assets/school-catchup-visuals.js` | Not reviewed | |
 | Lung gas exchange stages | `public/assets/school-catchup-visuals.js` | Not reviewed | |
 | Temperature and enzyme activity stages | `public/assets/school-catchup-visuals.js` | Not reviewed | |
