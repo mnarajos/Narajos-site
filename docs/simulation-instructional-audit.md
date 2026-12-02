@@ -9,7 +9,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Activity | Location | Status | Note |
 | --- | --- | --- | --- |
 | Enzyme kinetics | `public/teaching/simulations/enzyme-kinetics/` | Updated and verified | See review below |
-| Enzyme inhibition | `public/teaching/simulations/enzyme-inhibition/` | Not reviewed | |
+| Enzyme inhibition | `public/teaching/simulations/enzyme-inhibition/` | Updated and verified | See review below |
 | Cardiac cycle | `public/teaching/simulations/cardiac-cycle/` | Not reviewed | |
 | Neuron action potential | Catalogue links to external PhET | Not reviewed | Recent #187; excluded |
 | Water potential (RP3) | `public/alevel/water-potential/` | Not reviewed | Recent #194 and open #195; excluded |
@@ -177,6 +177,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - Objective: investigate specificity and effects of enzyme/substrate concentration, temperature and pH on activity.
 - P0: the pH control implied any departure from optimum prevents binding, and the notes claimed all temperatures above the optimum permanently denature enzymes. Qualified both descriptions to reflect reduced activity and denaturation at sufficiently high temperatures; model settings and intended questions are unchanged.
 - Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px exercised detail levels, pH, explanatory notes, start/pause and horizontal overflow. A 320 px screenshot was visually inspected; desktop screenshot captured only.
+- Deferred: none identified.
+
+### Enzyme inhibition — Updated and verified
+
+- Objective: distinguish competitive and non-competitive inhibition using binding and rate curves.
+- P2: the particle canvas lacked an accessible name. Added a concise image label directing users to the existing key and mechanism notes; the graph already has a data table. The label identifies the model but is not a live description of each collision.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks with system Chromium at 1280 px and 320 px checked the accessible name, competitive toggle, analysis table, start/pause and horizontal overflow. A 320 px screenshot of the controls was inspected. An initial test used the wrong accessible name for Start; another checked table rows before rendering. The corrected checks used the button ID and waited for rows.
 - Deferred: none identified.
 
 ## Resume instructions
