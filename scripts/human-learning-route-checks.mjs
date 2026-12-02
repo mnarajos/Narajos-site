@@ -13,7 +13,7 @@ export async function returnToHumanQuestion(page, returnPath) {
 
   assert.match(await grouped.getAttribute("href"), /\?route=revise$/);
   await grouped.press("Enter");
-  const resume = page.getByRole("link", {name: "Return to your unfinished question set", exact: true});
+  const resume = page.getByRole("link", {name: "Resume question set", exact: true});
   await resume.waitFor({state: "visible"});
   assert.equal(await resume.getAttribute("href"), returnHref, "Revise overview resumes the same question");
   await resume.press("Enter");

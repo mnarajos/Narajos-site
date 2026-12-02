@@ -125,7 +125,7 @@ try {
       await dedicated.waitFor({ state: "visible" });
       const returnHref = await dedicated.getAttribute("href");
       assert.equal(await page.locator(`a[href="${returnHref}"]`).count(), 1, "Learn has just one direct return to the unfinished question");
-      const returnLabel = "Return to your unfinished question set";
+      const returnLabel = "Resume question set";
       if (returnPath === "grouped") {
         assert.match(await grouped.getAttribute("href"), /\?route=revise$/);
         await grouped.press("Enter");

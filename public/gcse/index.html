@@ -3927,7 +3927,7 @@ DATA.p7={
 
 /* ---------- Figures (inline SVG, themed by CSS) ---------- */
 function svg(vb,label,inner){return '<svg viewBox="'+vb+'" role="img" aria-label="'+esc(label)+'" focusable="false">'+inner+'</svg>';}
-function table(head,rows){return '<details><summary>Show the data as a table</summary><table><thead><tr><th scope="col">'+head[0]+'</th><th scope="col">'+head[1]+'</th></tr></thead><tbody>'+
+function table(head,rows){return '<details><summary>Show data table</summary><table><thead><tr><th scope="col">'+head[0]+'</th><th scope="col">'+head[1]+'</th></tr></thead><tbody>'+
  rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join("")+'</tbody></table></details>';}
 function barChart(o){
  var W=o.W||340,H=230,L=52,R=12,T=14,B=48,pw=W-L-R,ph=H-T-B,n=o.cats.length,g="";
@@ -3963,7 +3963,7 @@ function lineChart(o){
  g+='<text class="f-sm" x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(o.xt)+'</text>';
  g+='<text class="f-sm" transform="translate(14 '+(T+ph/2)+') rotate(-90)" text-anchor="middle">'+esc(o.yt)+'</text>';
  if(o.series){var xs=o.series[0].pts.map(function(p){return p[0];});
-  return svg("0 0 "+W+" "+H,o.label,g)+'<details><summary>Show the data as a table</summary>'+htmlTable(esc(o.yt),[esc(o.xt)].concat(o.series.map(function(z){return esc(z.name);})),xs.map(function(x,i){return [x.toFixed(xd)].concat(o.series.map(function(z){return z.pts[i][1];}));}))+'</details>';}
+  return svg("0 0 "+W+" "+H,o.label,g)+'<details><summary>Show data table</summary>'+htmlTable(esc(o.yt),[esc(o.xt)].concat(o.series.map(function(z){return esc(z.name);})),xs.map(function(x,i){return [x.toFixed(xd)].concat(o.series.map(function(z){return z.pts[i][1];}));}))+'</details>';}
  return svg("0 0 "+W+" "+H,o.label,g)+table([o.xt,o.yt],o.pts.map(function(p){return [p[0].toFixed(xd),(o.signed&&p[1]>0?"+":"")+p[1]];}));
 }
 function lab(x1,y1,x2,y2,t){return '<line class="f-thin" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/><text class="f-txt" x="'+(x2+6)+'" y="'+(y2+5)+'">'+t+'</text>';}

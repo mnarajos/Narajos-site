@@ -29,7 +29,7 @@ try {
   assert(!(await page.locator('#raw-results').evaluate(el=>el.open)));
   await page.getByText('They gain mass in water and lose mass in 1.0 mol dm⁻³',{exact:true}).click();
   await page.getByText('Water moves by osmosis from a higher to a lower water potential, across the cell membranes',{exact:true}).click();
-  await page.getByRole('button',{name:'Lock in my prediction and reason'}).click();
+  await page.getByRole('button',{name:'Lock prediction and reason'}).click();
   assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Run experiment');
   assert(await page.locator('#call').isEnabled());
   assert(!(await page.locator('#step-through').evaluate(el=>el.open)));
@@ -103,7 +103,7 @@ try {
   assert.deepEqual(assumed,{fresh:-350,stored:-620});
   await page.getByText("At a lower concentration than the stored potato's (about 0.23 mol dm⁻³)",{exact:true}).click();
   await page.getByText('A weaker solution has the same, higher water potential as its cells',{exact:true}).click();
-  await page.getByRole('button',{name:'Lock in my prediction and reason'}).click();
+  await page.getByRole('button',{name:'Lock prediction and reason'}).click();
   assert.match(await page.locator('#tasks').innerText(), /Locked in/);
   await page.locator('input[name="speed"][value="fast"]').locator('..').click();
   await page.locator('#call').click();
@@ -155,7 +155,7 @@ try {
   const phone=await touch.newPage();await phone.goto(base+'/alevel/water-potential/');
   await phone.getByText('They gain mass in water and lose mass in 1.0 mol dm⁻³',{exact:true}).tap();
   await phone.getByText('Water moves by osmosis from a higher to a lower water potential, across the cell membranes',{exact:true}).tap();
-  await phone.getByRole('button',{name:'Lock in my prediction and reason'}).tap();
+  await phone.getByRole('button',{name:'Lock prediction and reason'}).tap();
   await phone.locator('input[name="speed"][value="fast"]').locator('..').tap();
   await phone.locator('#step-through summary').tap();
   await phone.getByRole('button',{name:'1. Dilution series'}).tap();
@@ -182,7 +182,7 @@ try {
   await keyboard.goto(base+'/alevel/water-potential/');
   await keyboard.getByRole('radio',{name:'They gain mass in water and lose mass in 1.0 mol dm⁻³'}).focus();await keyboard.keyboard.press('Space');
   await keyboard.getByRole('radio',{name:'Water moves by osmosis from a higher to a lower water potential, across the cell membranes'}).focus();await keyboard.keyboard.press('Space');
-  await keyboard.getByRole('button',{name:'Lock in my prediction and reason'}).focus();await keyboard.keyboard.press('Enter');
+  await keyboard.getByRole('button',{name:'Lock prediction and reason'}).focus();await keyboard.keyboard.press('Enter');
   await keyboard.getByRole('button',{name:'Run experiment'}).focus();await keyboard.keyboard.press('Enter');
   await keyboard.locator('#player').waitFor({state:'visible'});
   await keyboard.getByRole('button',{name:'Pause',exact:true}).focus();await keyboard.keyboard.press('Space');

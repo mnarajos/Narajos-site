@@ -81,7 +81,7 @@
     photoLink.href = photograph;
     photoLink.target = "_blank";
     photoLink.rel = "noopener";
-    photoLink.textContent = "Open full-size photograph in a new tab";
+    photoLink.textContent = "Open full-size photo (new tab)";
     const credit = document.createElement("p");
     credit.innerHTML = `Photograph by Adiga, Chandra P, Kikkeri, Praveen and Senapati, <a href="${study}">Figure 2C</a>, <a href="${license}">CC BY 4.0</a>. Cropped from the original figure.`;
     const task = document.createElement("p");
