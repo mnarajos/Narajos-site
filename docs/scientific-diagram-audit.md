@@ -204,6 +204,14 @@ KS3 open/closed circuit review: the teaching model compares a broken single loop
 
 Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?activity=iv-circuit#topic-p2`. A 320 px render shows the B and C markers obscuring the voltmeter and resistor; 768 and 1280 px renders separate them. The enlarged diagram pans locally at narrow widths and provides an alternative, but requires horizontal navigation. The target controls and instructions are part of the assessment; repositioning them must retain target sizes, connections, keyboard and drag behaviour, and not give away the answer. Defer a layout change until these constraints can be met without creating new collisions. Inspected all three rendered sizes and the mobile enlarged view; no code changed. Complete scientific, contrast, colour-vision and other reuse checks before closing this entry. See the Git history of this log for the audit reference.
 
+## Confirmed diagrams: Human Biology standalone figures
+
+| Source | Context and purpose | Status |
+| --- | --- | --- |
+| `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+Action-potential ion review: visually inspected the teaching figure at 320, 768 and 1280 px. The two stages label outside and inside, identify the ions and use arrows in the correct directions; channels intersect the membrane intentionally. The caption and alternative describe the simplified mechanism. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 ## Confirmed diagrams: KS3 pollen models
 
 Original generated diagrams in `public/assets/ks3-catchup-models.js` and `public/assets/science-sequences.js`, encountered in `/ks3/lesson/?topic=reproduction`. They are static states within interactive teaching controls; inspect each state in context without changing behaviour. Reuse and additional model states elsewhere remain to be discovered.
@@ -240,7 +248,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/action-potential-ions.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/adh-epo-kidney.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/airway-narrowing.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/alveolar-wall-loss.svg` — Not reviewed; purpose, contexts and provenance to establish.
