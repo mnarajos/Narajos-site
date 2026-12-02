@@ -12,4 +12,4 @@ These are illustrative models, not measurements or evidence of practical compete
 
 ## Remaining review
 
-The full learner journeys, all alternate tasks, generated specimens and responses have not yet been exercised. The RP2 microscope cell selection requires a pointer. Check interpretation of stage durations, sampling across plants, spindle-inhibitor examples and all question variants with a subject reviewer. The simulated field positions and local rates of division are schematic, not biological measurements. Recheck shared catalogue changes against open PR #191 before merging.
+The full learner journeys, all alternate tasks, generated specimens and responses have not yet been exercised. RP2 offers a keyboard cell picker for guided classification, counting and snapshots; the biological stage is not revealed by the picker. Check interpretation of stage durations, sampling across plants, spindle-inhibitor examples and all question variants with a subject reviewer. The simulated field positions and local rates of division are schematic, not biological measurements. Recheck shared catalogue changes against open PR #191 before merging.

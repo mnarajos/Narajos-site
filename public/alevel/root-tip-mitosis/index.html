@@ -255,6 +255,7 @@ textarea:disabled{opacity:.85}
 .steps li.ok{color:var(--good)}.conv{margin:.3rem 0 .5rem;padding-left:1.2rem}.conv li{margin:.15rem 0}
 
 #snapbig{display:block;margin:.3rem auto;border-radius:50%;cursor:crosshair}.sgal{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.note select{display:block;max-width:100%;width:100%;min-height:44px;margin:.4rem 0;font:inherit;color:var(--ink);background:var(--card)}
 .sthumb{display:flex;flex-direction:column;align-items:center;gap:.15rem;border:2px solid var(--line);border-radius:10px;background:var(--card);padding:.25rem;min-height:44px;color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer}.sthumb.on{border-color:var(--acc)}.sthumb canvas{border-radius:50%}
 .dots{display:flex;gap:.35rem;margin:.2rem 0 .5rem}.dots span{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;font-weight:700}.dots .on{border-color:var(--acc);background:var(--acc);color:var(--on-acc,#fff)}.dots .done{border-color:var(--good);color:var(--good)}
 
@@ -348,7 +349,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
           <div class="fgrp" id="mmove" data-g="move" hidden><span class="flab">Move</span><button class="btn small" type="button" data-mv="-1,0" aria-label="Move left">←</button><button class="btn small" type="button" data-mv="0,-1" aria-label="Move up">↑</button><button class="btn small" type="button" data-mv="0,1" aria-label="Move down">↓</button><button class="btn small" type="button" data-mv="1,0" aria-label="Move right">→</button></div>
           <input type="checkbox" id="mgrat" hidden aria-label="Graticule">
         </div>
-        <p class="spec">Drag to move the slide. At ×40 and ×100, tap to centre a point.</p>
+        <p class="spec">Drag to move the slide, or open More for movement buttons. At ×40 and ×100, tap to centre a point. During counting, use Choose a cell to select a highlighted cell without a pointer.</p>
       </div>
     </div>
 
@@ -848,6 +849,7 @@ function renderView(mg,N,sc,pr,p,sl,mic,obj,f,light,ov){const Rf=FOVR[obj];
   const ring=(c,clr,lab)=>{mg.strokeStyle=clr;mg.lineWidth=2.2*u;mg.setLineDash([5*u,3*u]);mg.beginPath();mg.arc(c.x,c.y,Math.max(c.w,c.h)*.62,0,7);mg.stroke();mg.setLineDash([]);
    if(lab){mg.fillStyle=clr;mg.font=`bold ${12*u}px sans-serif`;mg.textAlign="center";mg.fillText(lab,c.x,c.y-Math.max(c.w,c.h)*.62-6*u);}};
   if(MS.sel!=null&&sl.cells[MS.sel])ring(sl.cells[MS.sel],"#0a7d70");
+  if(MS.kcell!=null&&sl.cells[MS.kcell])ring(sl.cells[MS.kcell],"#1f4fd1","Selected");
   MS.flag.forEach(id=>sl.cells[id]&&ring(sl.cells[id],"#d97706"));
   if(MS.mode==="guided"&&MS.guide){const c=sl.cells[MS.guide[MS.gi]];if(c)ring(c,"#0a7d70",String(MS.gi+1));}
   if(MS.mode==="measure"&&MS.tgt!=null&&sl.cells[MS.tgt])ring(sl.cells[MS.tgt],"#0a7d70");
@@ -943,18 +945,26 @@ let boundRid=null;
 const onBound=()=>boundRid==null||MS.rid===boundRid;
 function catBtns(sticky,counts){const n={I:0,P:0,M:0,A:0,T:0};if(counts)for(const id in MS.marks)n[MS.marks[id]]++;return`<div class="cats" role="group" aria-label="Stage">${STG.map(k=>`<button type="button" class="btn small cat c-${k}${sticky&&MS.cat===k?" on":""}" data-cat="${k}"${sticky?` aria-pressed="${MS.cat===k}"`:""}>${SPIC[k]}<span>${SNAME[k]}</span>${counts?`<b class="cnt">${n[k]}</b>`:""}</button>`).join("")}</div>`;}
 function tallyLine(){const n={I:0,P:0,M:0,A:0,T:0};for(const id in MS.marks)n[MS.marks[id]]++;const t=tot(n);return`<p class="tally">${STG.map(k=>`${SNAME[k]} <b>${n[k]}</b>`).join(" · ")} · Total <b>${t}</b></p>`;}
-function mTools(){const el=$("#mtools"),m=MS.mode;let h="";
+function cellPicker(cells,selected,id){
+ const options=cells.map((c,i)=>`<option value="${c.id}"${c.id===selected?' selected':''}>Cell ${i+1}: ${Math.round((c.nx-cells.origin.x)/cells.radius*100)}% horizontal, ${Math.round((c.ny-cells.origin.y)/cells.radius*100)}% vertical</option>`).join("");
+ return `<div class="note"><label for="${id}">Choose a cell (top to bottom, then left to right)</label><select id="${id}"><option value="">Choose a cell</option>${options}</select><button type="button" class="btn small" data-pick="${id}">Select highlighted cell</button><p class="spec">The blue outline marks the chosen cell. Negative horizontal values are left; negative vertical values are above the centre. The coordinates do not identify its stage.</p></div>`;
+}
+function pickerCells(sl,p,r,grid){const a=(grid?countable(sl,p.x,p.y):sl.q(p.x,p.y,r).filter(c=>!c.un&&Math.hypot(c.nx-p.x,c.ny-p.y)<r*.9)).sort((a,b)=>a.ny-b.ny||a.nx-b.nx);a.origin=p;a.radius=r;return a;}
+function mTools(){const el=$("#mtools"),m=MS.mode,active=document.activeElement,focusCat=el.contains(active)&&active.dataset.cat,focusPicker=el.contains(active)&&active.id==="mic-cell";let h="";
  if(!m||m==="field"||m==="calib"||m==="measure"){el.innerHTML="";el.hidden=true;return;}el.hidden=false;
  if(m!=="draw"&&!onBound()){el.innerHTML=`<p class="spec">This task uses slide ${boundRid}.</p><div class="row"><button type="button" class="btn small" data-mt="bound">Put slide ${boundRid} on the stage</button></div>`;return;}
- if(m==="guided"){const done=MS.gres&&MS.gres[MS.gi]!=null;h=`<p class="spec">Cell <b>${MS.gi+1}/${MS.guide.length}</b>: tap it, then its stage.</p>${catBtns(false)}`;
+ if(m==="guided"){const done=MS.gres&&MS.gres[MS.gi]!=null;h=`<p class="spec">Cell <b>${MS.gi+1}/${MS.guide.length}</b>: tap it or choose it below, then select its stage.</p>${catBtns(false)}`;
   if(done)h+=`<div class="row"><button type="button" class="btn small primary" data-mt="gnext">${MS.gi+1<MS.guide.length?"Next cell":"Finish"}</button><button type="button" class="btn small" data-mt="close">See this stage in the close-up</button></div>`;}
  else if(m==="count1"){const sl=curSlide(),p=P0(),cc=sl?countable(sl,p.x,p.y):[],done=cc.filter(c=>MS.marks[c.id]).length;
-  h=`<p class="spec">Tap a cell, then its stage. ${fieldProblem()?"":`<b>${done}/${cc.length}</b> counted.`}</p>${catBtns(false,1)}`;
+  h=`<p class="spec">Tap a cell or choose it below, then select its stage. ${fieldProblem()?"":`<b>${done}/${cc.length}</b> counted.`}</p>${catBtns(false,1)}`;
   h+=`<div class="row"><button type="button" class="btn small primary" data-mt="rec">${ICON.tick}<span>Record this field</span></button>${MS.sel!=null&&MS.marks[MS.sel]?`<button type="button" class="btn small" data-mt="close">See this stage in the close-up</button>`:""}</div>`;}
- else if(m==="tally"){h=`<p class="spec">Pick a stage, then tap its cells. Tap again to unmark.</p>${catBtns(true,1)}<div class="row"><button type="button" class="btn small primary" data-mt="rec">${ICON.tick}<span>Record this field</span></button><button type="button" class="btn small" data-mt="clear">${ICON.undo}<span>Clear</span></button></div>`;}
+ else if(m==="tally"){h=`<p class="spec">Pick a stage, then tap its cells or choose them below. Select a marked cell again to unmark it.</p>${catBtns(true,1)}<div class="row"><button type="button" class="btn small primary" data-mt="rec">${ICON.tick}<span>Record this field</span></button><button type="button" class="btn small" data-mt="clear">${ICON.undo}<span>Clear</span></button></div>`;}
  else if(m==="draw")h=`<p class="spec">Tap one to three neighbouring cells to draw. Selected: ${MS.drawSel.length}.</p><div class="row"><button type="button" class="btn small" data-mt="dclear">Clear selection</button></div>`;
- el.innerHTML=h;}
+ if(["guided","count1","tally"].includes(m)&&curSlide()&&MS.obj===40){let cells;if(m==="guided"){const c=curSlide().cells[MS.guide[MS.gi]];cells=c?[c]:[];cells.origin=P0();cells.radius=FOVR[40];}else cells=pickerCells(curSlide(),P0(),GH,true);h+=cellPicker(cells,MS.kcell,"mic-cell");}
+ el.innerHTML=h;if(focusCat){const next=el.querySelector(`[data-cat="${focusCat}"]`);if(next)next.focus();}else if(focusPicker){const next=el.querySelector("#mic-cell");if(next)next.focus();}}
+$("#mtools").addEventListener("change",e=>{if(e.target.id==="mic-cell"){MS.kcell=e.target.value===""?null:+e.target.value;mDirty=true;}});
 $("#mtools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const sl=curSlide();
+ if(b.dataset.pick==="mic-cell"){const choice=$("#mic-cell").value,c=choice!==""&&sl&&sl.cells[+choice];if(!c){MS.note="Choose a cell first.";mUI();return;}mTap(sl,c,c.nx,c.ny);const n=$("#mic-cell");if(n)n.focus();return;}
  if(b.dataset.mt==="bound"){MS.rid=boundRid;mUI();renderTasks();return;}
  if(b.dataset.cat){const k=b.dataset.cat;
   if(MS.mode==="tally"){MS.cat=k;return mUI();}
@@ -1091,19 +1101,22 @@ function drawSnap(cv,sn,size,full){const pr=Math.min(devicePixelRatio||1,2),N=Ma
   P.forEach(({L,cx,cy,ty})=>{const tx=cx<N/2?N*.06:N*.94;
   g.strokeStyle="#111";g.beginPath();g.moveTo(cx,cy);g.lineTo(tx+(cx<N/2?60*pr:-60*pr),ty);g.stroke();g.fillStyle="rgba(255,255,255,.9)";g.font=`bold ${11*pr}px sans-serif`;g.textAlign=cx<N/2?"left":"right";const w=g.measureText(SNAME[L.k]).width;g.fillRect(cx<N/2?tx-2*pr:tx-w-2*pr,ty-11*pr,w+4*pr,15*pr);g.fillStyle="#111";g.fillText(SNAME[L.k],tx,ty);});
   if(shownFor==="c17"&&ST.dr&&ST.dr.sid===sn.id)ST.dr.ids.forEach(id=>{const c=sl.cells[id];if(c){g.strokeStyle="#d97706";g.lineWidth=2.4*pr;g.beginPath();g.arc(N/2+(c.x-sn.x)*sc,N/2+(c.y-sn.y)*sc,Math.max(c.w,c.h)*.62*sc,0,Math.PI*2);g.stroke();}});
+  if(SNAP.cursor!=null){const c=sl.cells[SNAP.cursor];if(c){g.strokeStyle="#1f4fd1";g.lineWidth=3*pr;g.beginPath();g.arc(N/2+(c.x-sn.x)*sc,N/2+(c.y-sn.y)*sc,Math.max(c.w,c.h)*.7*sc,0,Math.PI*2);g.stroke();}}
   if(SNAP.lab!=null){const c=sl.cells[SNAP.lab];if(c){g.strokeStyle="#0a7d70";g.lineWidth=2.4*pr;g.setLineDash([5*pr,3*pr]);g.beginPath();g.arc(N/2+(c.x-sn.x)*sc,N/2+(c.y-sn.y)*sc,Math.max(c.w,c.h)*.62*sc,0,Math.PI*2);g.stroke();g.setLineDash([]);}}}}
+function snapPicker(sn){const run=snapRun(sn);if(!run)return "";const sl=slideOf(run),cells=pickerCells(sl,{x:sn.x,y:sn.y},FOVR[sn.obj],false);return cellPicker(cells,SNAP.cursor,"snap-cell");}
 function snapHTML(){if(!ST.snaps.length)return`<div class="fig app"><h3 class="figh">Snapshots</h3><p class="spec">No snapshots yet. Use the camera on the Microscope tab.</p></div>`;
  const sn=ST.snaps.find(s=>s.id===SNAP.sel)||ST.snaps[ST.snaps.length-1];SNAP.sel=sn.id;const lt=find("c9s"),labelling=lt&&!ST.res.c9s&&sn.obj===40&&sn.rid!=="mic";
  return`<div class="fig app"><h3 class="figh">Snapshot ${sn.id}</h3><canvas id="snapbig" role="img" aria-label="Snapshot ${sn.id}: ${sn.rid==="mic"?"stage micrometer":"slide "+sn.rid} at ×${sn.obj*10}, with a scale bar${sn.labels.length?" and "+sn.labels.length+" stage labels":""}"></canvas>
-  ${labelling?`<p class="spec">Tap a cell, then choose its stage.</p>${catBtns(false).replace(/data-cat=/g,"data-scat=")}`:""}<p class="mnote" id="snote" aria-live="polite"></p>
+  ${labelling?`<p class="spec">Tap a cell or choose it below, then select its stage.</p>${catBtns(false).replace(/data-cat=/g,"data-scat=")}${snapPicker(sn)}`:(shownFor==="c17"&&ST.dr&&ST.dr.step===1?snapPicker(sn):"")}<p class="mnote" id="snote" aria-live="polite"></p>
   <div class="row"><button type="button" class="btn small" data-sn="dl">⤓ Download</button><button type="button" class="btn small" data-sn="del">🗑 Delete</button></div>
   <div class="sgal">${ST.snaps.map(s=>`<button type="button" class="sthumb${s.id===sn.id?" on":""}" data-sid="${s.id}" aria-label="Snapshot ${s.id}"><canvas data-th="${s.id}"></canvas><span>${s.id}: ×${s.obj*10}</span></button>`).join("")}</div></div>`;}
-function renderSnaps(){$("#p-snap").innerHTML=snapHTML();const sn=ST.snaps.find(s=>s.id===SNAP.sel);if(!sn)return;const W=Math.min($("#p-snap").clientWidth-30,520);drawSnap($("#snapbig"),sn,Math.max(240,W),true);$$("#p-snap canvas[data-th]").forEach(cv=>drawSnap(cv,ST.snaps.find(s=>s.id===+cv.dataset.th),76,false));}
+function renderSnaps(){const el=$("#p-snap"),active=document.activeElement,cat=el.contains(active)&&active.dataset.scat,picker=el.contains(active)&&active.id==="snap-cell";el.innerHTML=snapHTML();if(cat){const next=el.querySelector(`[data-scat="${cat}"]`);if(next)next.focus();}else if(picker){const next=el.querySelector("#snap-cell");if(next)next.focus();}const sn=ST.snaps.find(s=>s.id===SNAP.sel);if(!sn)return;const W=Math.min($("#p-snap").clientWidth-30,520);drawSnap($("#snapbig"),sn,Math.max(240,W),true);$$("#p-snap canvas[data-th]").forEach(cv=>drawSnap(cv,ST.snaps.find(s=>s.id===+cv.dataset.th),76,false));}
+$("#p-snap").addEventListener("change",e=>{if(e.target.id==="snap-cell"){SNAP.cursor=e.target.value===""?null:+e.target.value;const sn=ST.snaps.find(s=>s.id===SNAP.sel);if(sn)drawSnap($("#snapbig"),sn,Math.max(240,Math.min($("#p-snap").clientWidth-30,520)),true);}});
 $("#p-snap").addEventListener("click",e=>{const b=e.target.closest("button");const sn=ST.snaps.find(s=>s.id===SNAP.sel);
  if(e.target.id==="snapbig"&&sn){const run=snapRun(sn);if(!run)return;const sl=slideOf(run),r=e.target.getBoundingClientRect(),sc=(r.width/2)/FOVR[sn.obj],x=sn.x+(e.clientX-r.left-r.width/2)/sc,y=sn.y+(e.clientY-r.top-r.height/2)/sc;
   const c=hitCell(sl,x,y);if(shownFor==="c17"&&ST.dr&&ST.dr.step===1&&!ST.res.c17){const D=ST.dr;D.sid=sn.id;if(!c||c.un){$("#snote").textContent=c?c.un:"";return;}const i=D.ids.indexOf(c.id);if(i>=0)D.ids.splice(i,1);else if(D.ids.length>=3){$("#snote").textContent="Draw no more than three cells.";return;}else if(D.ids.length&&!D.ids.some(j=>Math.hypot(sl.cells[j].x-c.x,sl.cells[j].y-c.y)<Math.max(c.w,c.h)*1.6)){$("#snote").textContent="Choose cells next to each other.";return;}else D.ids.push(c.id);save();renderSnaps();renderTasks();return;}
   SNAP.lab=c&&!c.un?c.id:null;renderSnaps();$("#snote").textContent=c&&c.un?c.un:c?"Now choose its stage.":"";return;}
- if(!b)return;if(b.dataset.sid){SNAP.sel=+b.dataset.sid;SNAP.lab=null;renderSnaps();return;}
+ if(!b)return;if(b.dataset.pick==="snap-cell"){const choice=$("#snap-cell").value,run=sn&&snapRun(sn),c=choice!==""&&run&&slideOf(run).cells[+choice];if(!c){$("#snote").textContent="Choose a cell first.";return;}const cv=$("#snapbig"),r=cv.getBoundingClientRect(),sc=(r.width/2)/FOVR[sn.obj];cv.dispatchEvent(new MouseEvent("click",{bubbles:true,clientX:r.left+r.width/2+(c.nx-sn.x)*sc,clientY:r.top+r.height/2+(c.ny-sn.y)*sc}));const el=$("#snap-cell");if(el)el.focus();return;}if(b.dataset.sid){SNAP.sel=+b.dataset.sid;SNAP.lab=null;renderSnaps();return;}
  if(b.dataset.sn==="del"){ST.snaps=ST.snaps.filter(s=>s!==sn);SNAP.sel=null;save();renderSnaps();renderTasks();return;}
  if(b.dataset.sn==="dl"){const cv=document.createElement("canvas");drawSnap(cv,sn,800,true);cv.toBlob(async bl=>{const fn=`rp2-snapshot-${sn.id}.png`;let dl=null;try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null;}catch(_){dl=null;}
    if(dl){try{await dl.save({filename:fn,data:bl});$("#snote").textContent="Snapshot saved.";}catch(err){$("#snote").textContent=err&&err.code==="declined"?"Not saved.":err&&err.code==="host_unavailable"?"This app cannot save files: open the page in a browser to save it.":"The snapshot could not be saved here.";}return;}
@@ -1326,7 +1339,7 @@ const SECTIONS=[
    MS.guide=ST.gd.ids;MS.gi=ST.gi||0;MS.gres=ST.gres||[];if(!ST.gdone&&MS.rid===r.id){MS.obj=40;const c=sl.cells[MS.guide[MS.gi]];if(c)moveTo(c.x,c.y);}},
   render(t){const r=taskRun(t);if(!r)return needSlide(t);const g=ST.gres||[];
    if(ST.gdone){if(!ST.res[t.id]){ST.res[t.id]=g.every(x=>x===1)?"ind":"sup";delete ST.lost[t.id];save();}return doneFb(t,`${g.filter(x=>x===1).length} of ${g.length} right first time. Each stage has features you can see: the shape and position of the chromosomes, and whether there is a nucleus.`);}
-   return`<p>The microscope moves to five cells in turn (Microscope tab). Tap the outlined cell, then choose its stage. Each answer gets feedback on what the cell shows.</p><p class="spec">Cell ${(ST.gi||0)+1} of ${ST.gd?ST.gd.ids.length:5}.</p><div class="row">${btn(t,"show","Go to the microscope",1)}</div>`;},
+   return`<p>The microscope moves to five cells in turn (Microscope tab). Tap the outlined cell or choose it below, then select its stage. Each answer gets feedback on what the cell shows.</p><p class="spec">Cell ${(ST.gi||0)+1} of ${ST.gd?ST.gd.ids.length:5}.</p><div class="row">${btn(t,"show","Go to the microscope",1)}</div>`;},
   act(){if(MS.rid!==taskRun(this).id)MS.rid=taskRun(this).id;setPanel("micro");}},
  {id:"c7",type:"predict",obs:"field",panel:"micro",micro:()=>"c7" in ST.lock&&!ST.seen.c7?"count1":null,title:"Predict, then count field 1",skill:"Predict which stage most cells are in, and explain why",gate:"Now count field 1, cell by cell.",
   q:"Before you count: which stage would you expect to be most common across many comparable fields?",
