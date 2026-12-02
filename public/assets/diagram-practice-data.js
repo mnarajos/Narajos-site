@@ -217,7 +217,7 @@ export const topics = {
     cue: "Follow the arrow from outside air to the air spaces. Compare the densely packed upper cells with the lower layer.",
     states: [["leaf", "Leaf cross-section", "The upper cells receive light. Carbon dioxide can pass through a stoma into the air spaces. This diagram shows selected tissues in one section.", "A cuticle covers the upper surface. Closely packed cells containing many chloroplasts are above a layer with open spaces. A pore interrupts the lower surface."]],
     parts: { A: part(183, 189, "Column of cells with many small green bodies", "Palisade mesophyll", "Contains many chloroplasts for photosynthesis."),
-      B: part(313, 249, "Gap between the irregular cells", "Air space", "Lets gases diffuse within the leaf."),
+      B: part(360, 266, "Gap between the irregular cells", "Air space", "Lets gases diffuse within the leaf."),
       C: part(302, 293, "Opening between two curved cells", "Stoma", "Allows gases to move between the leaf and outside air."),
       D: part(428, 91, "Thin waterproof layer at the top", "Waxy cuticle", "Reduces water loss at the surface.") },
     questions: [

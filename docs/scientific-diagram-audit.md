@@ -88,7 +88,7 @@ These original assets are drawn by `public/assets/diagram-practice.js` from stat
 | `gas-syringe.svg` | KS3: Squeezing a gas — A sealed syringe | `/ks3/particles/#activity-syringe` | Reviewed — no change; no priority finding. |
 | `iv-circuit.svg` | GCSE Combined Science: Measuring current and potential difference — An I–V circuit | `/gcse/?activity=iv-circuit#topic-p2` | Deferred — P1: markers obscure circuit features at 320 px; see below. |
 | `electrolysis.svg` | GCSE Combined Science: Electrolysis of copper chloride solution — Copper chloride solution | `/gcse/?activity=electrolysis#topic-c4` | Updated and verified — P1: enlarged polarity signs and moved gas bubbles from above the surface into the solution. |
-| `leaf.svg` | GCSE Combined Science: Leaf structure and gas exchange — Leaf cross-section | `/gcse/?activity=leaf#topic-b2` | Not reviewed |
+| `leaf.svg` | GCSE Combined Science: Leaf structure and gas exchange — Leaf cross-section | `/gcse/?activity=leaf#topic-b2` | Updated and verified — P1: moved the air-space endpoint into a gap; mobile stoma marker overlap remains deferred. |
 | `phloem.svg` | A-level Biology: The mass flow hypothesis — One source-to-sink route | `/alevel/#catchup-a3-phloem` | Not reviewed |
 | `nephron.svg` | A-level Biology: The nephron and selective reabsorption — Blood and filtrate routes | `/alevel/#catchup-a6-kidney` | Not reviewed |
 | `sarcomere-long.svg` | A-level Biology: Sliding filaments in a sarcomere — Longer sarcomere | `/alevel/#catchup-a6-sliding` | Not reviewed |
@@ -108,6 +108,8 @@ These original assets are drawn by `public/assets/diagram-practice.js` from stat
 
 `septal-openings.svg` and `chromatogram.svg` are separately referenced by the Human Biology Challenge figure mapping; their assessment contexts and other uses still need triage.
 
+
+GCSE leaf review: the model and question distinguish palisade tissue, air space, stoma and cuticle. The B endpoint lay on the boundary of a spongy-mesophyll cell; moved it into a visible gap below the cells. The described structure and assessed answer remain unchanged. Compared model and label views before/after at 320, 768 and 1280 px; no page overflow observed. Keyboard label placement and correct feedback passed at 320 px. P1 deferred: the 320 px C question marker covers the stoma and part of its gas arrow and is clipped at the figure edge. A trial relocation drew a long leader through other tissues, so it was reverted; a larger or rearranged mobile view needs design and testing. Grayscale, colour-vision, contrast, zoom, enlargement and screen-reader checks remain outstanding. See Git history for this audit commit.
 
 GCSE electrolysis review: the teaching image shows inert electrodes, copper coating, bubbles and ion movement; questions ask students to identify the electrodes and electrolyte. Two bubbles were drawn in the air above the liquid. Moved them into the solution beside the positive electrode and enlarged the polarity signs from 23 to 32 viewBox units. The electrodes, coating, directions and assessed answers remain unchanged. Compared model and label views before/after at 320, 768 and 1280 px; no page overflow or sign collisions observed. Keyboard labelling, correct feedback, enlargement and focus return passed at 320 px. `node scripts/check-diagram-clarity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Colour-vision, contrast, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
