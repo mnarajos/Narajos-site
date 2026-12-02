@@ -19,7 +19,7 @@
   <g fill="#233e4c" font-family="system-ui, sans-serif" font-size="18">
     <text x="291" y="36">Capillary tube</text>
     <text x="319" y="77">Liquid marker</text>
-    <text x="298" y="170">Moves towards chamber</text>
+    <text x="485" y="170" text-anchor="end">Moves towards chamber</text>
     <text x="139" y="119">Seeds</text>
     <text x="139" y="147">Soda lime</text>
     <text x="34" y="212">Water bath</text>
