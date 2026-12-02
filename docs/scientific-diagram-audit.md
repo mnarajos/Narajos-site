@@ -42,7 +42,7 @@ These sources were introduced by site commits in the history of `public/assets/k
 | `cheek-cell.svg` — Human cheek cell | KS3 cells lesson and Year 9 cell-structures catch-up comparison; teaching | Updated and verified — P1: completed the Year 9 text alternative; small mobile labels remain deferred. |
 | `palisade-cell.svg` — Palisade leaf cell | KS3 cells lesson and its scaffold; Year 9 cell-structures catch-up comparison and specialised-cell teaching | Updated and verified — P1: completed the Year 9 and scaffold text alternatives; small mobile labels remain deferred. |
 | `ramps.svg` — Ramp comparison | KS3 fair-tests lesson `/ks3/lesson/?topic=fair-tests` in Compare the two ramp shapes; also decorative link thumbnail in focused writing | Updated and verified — P2: show the same toy in both setups, matching the fair-test instruction. |
-| `oxygen-route.svg` — Oxygen route | KS3 the-body lesson and explanation; teaching | Not reviewed |
+| `oxygen-route.svg` — Oxygen route | KS3 the-body lesson and explanation `/ks3/lesson/?topic=the-body`; teaching | Updated and verified — P2: text alternative now explains what the arrows mean. |
 | `flower.svg` — Flower section | KS3 reproduction lesson and catch-up scaffold; teaching and supported question | Not reviewed |
 | `reaction-flask.svg` — Closed reaction flask | KS3 chemical-reactions lesson; teaching | Not reviewed |
 | `filtration.svg` — Filtration apparatus | KS3 separating-techniques lesson and catch-up worked example; teaching | Not reviewed |
@@ -51,6 +51,8 @@ These sources were introduced by site commits in the history of `public/assets/k
 | `displacement.svg` — Displacement reaction | KS3 metals lesson; teaching | Not reviewed |
 | `root-cell-check.svg` — Unfamiliar root cell | Year 9 cell-structures catch-up check; assessment, preserve A/B/C labels | Not reviewed |
 | `gut-transport-check.svg` — Gut transport | Year 9 active-transport catch-up check; assessment, preserve demand | Not reviewed |
+
+Oxygen-route review: two teaching uses show oxygen moving from lungs via the blood to muscle, supported by adjacent explanation. The previous image alternative described arrows but not their meaning; updated it to state the oxygen relationship, without changing the figure or any assessment. Inspected both rendered uses at 320, 768 and 1280 px; labels and arrows remain separated. Verified both live alternatives and ran `node scripts/check-site.mjs` and `git diff --check`. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
 Ramp comparison review: the teaching text asks students to change only ramp angle using the same toy; the image showed otherwise identical cars in different colours and needed an explanation of that visual difference. Made both cars the same colour, simplified the adjacent explanation and updated the alternative text. A/B and low/higher labels still distinguish the setups; no simulation or assessment behaviour changed. Compared rendered disclosure at 320, 768 and 1280 px, with no page overflow, and verified keyboard disclosure open/close and the decorative thumbnail use. `node scripts/check-ks3-routes.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 

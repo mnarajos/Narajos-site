@@ -11,7 +11,7 @@ import { ks3ExplanationVisuals } from "./ks3-step-visuals.js";
 
 const illustrations = {
   "fair-tests": ["ramps", "The same toy car on a low ramp and a higher ramp."],
-  "the-body": ["oxygen-route", "Arrows run from a pair of lungs to a blood vessel, then to muscle cells."],
+  "the-body": ["oxygen-route", "Oxygen passes from the lungs into the blood, which carries it to muscle cells."],
   reproduction: ["flower", "Cross-section of a flower showing pollen moving from an anther to a stigma, with an ovule below."],
   "chemical-reactions": ["reaction-flask", "A flask with a stopper in place before mixing and while gas bubbles form. Both pictures show a closed flask."],
   "separating-techniques": ["filtration", "A mixture of sand and salt water is poured through filter paper. Sand collects in the paper. The salt solution passes through into the beaker."],
