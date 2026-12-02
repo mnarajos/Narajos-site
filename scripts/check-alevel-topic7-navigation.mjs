@@ -30,7 +30,10 @@ try {
    await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).press('Enter');
    await page.locator('.al-catchup-journey').getByRole('link',{name:'Return to your question'}).waitFor();
    const [practice]=await Promise.all([page.waitForEvent('popup'),page.getByRole('link',{name:/Independent Practice: genetic crosses/}).click()]);
-   await Promise.all([practice.waitForEvent('close'),practice.getByRole('link',{name:/Return to .* Learn/}).click()]);
+   const closed=practice.waitForEvent('close');
+   try { await practice.getByRole('link',{name:/Return to .* Learn/}).click({noWaitAfter:true}); }
+   catch (error) { if (!practice.isClosed()) throw error; }
+   await closed;
    await page.getByRole('link',{name:'Return to your question',exact:true}).first().press('Enter');
    assert.equal(await page.locator('#qf legend').innerText(),question); assert(await radio.isChecked()); assert.equal(await page.locator('#fb').isVisible(),checked); if(checked)assert.equal(await page.locator('#fb').innerText(),feedback);
   }

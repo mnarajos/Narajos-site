@@ -375,10 +375,10 @@ STAGES.link={
 /* ---- KREBS CYCLE ---- */
 STAGES.krebs={
   top:"aerobic", loc:"Mitochondrial matrix", locColor:"#c85a2b", equation:"",
-  summary:"Per turn: <b>2 CO\u2082</b>, <b>3 reduced NAD</b> and <b>1 ATP</b>. Acetyl CoA (2C) joins oxaloacetate (4C) to make citrate (6C); two decarboxylations and three oxidations return it to 4C, <b>regenerating oxaloacetate</b>. The cycle turns <b>twice per glucose</b>.",
+  summary:"Per turn: <b>2 CO\u2082</b>, <b>3 reduced NAD</b>, <b>1 reduced FAD</b> and <b>1 ATP</b>. Reduced FAD is not shown in this model. Acetyl CoA (2C) joins oxaloacetate (4C) to make citrate (6C); two decarboxylations and oxidation steps return it to 4C, <b>regenerating oxaloacetate</b>. The cycle turns <b>twice per glucose</b>.",
   facts:["Acetyl CoA (2C) + oxaloacetate (4C) \u2192 citrate (6C); coenzyme A is released and reused.",
     "Two decarboxylations release 2 CO\u2082 per turn (6C \u2192 5C \u2192 4C).",
-    "Three oxidations load 3 reduced NAD per turn.",
+    "Three oxidations produce 3 reduced NAD; another produces reduced FAD (not shown).",
     "1 ATP is made by substrate-level phosphorylation; oxaloacetate is regenerated."],
   type:"krebs"
 };
@@ -386,8 +386,8 @@ STAGES.krebs={
 /* ---- OXIDATIVE PHOSPHORYLATION (membrane) ---- */
 STAGES.oxphos={
   top:"aerobic", loc:"Inner mitochondrial membrane (cristae)", locColor:"#c85a2b",
-  equation:"reduced NAD / FAD → e⁻ → H⁺ gradient → ATP    ·    O₂ + e⁻ + H⁺ → H₂O",
-  summary:"Reduced NAD and FAD deliver electrons to the electron transport chain. Their energy pumps <b>H⁺</b> into the intermembrane space; H⁺ flow back through <b>ATP synthase</b> (chemiosmosis) making most of the cell's ATP. <b>Oxygen is the final electron acceptor</b>, forming water. Theoretical yield ≈ 38 ATP per glucose (AQA accepts 30–32).",
+  equation:"reduced NAD / reduced FAD → e⁻ → H⁺ gradient → ATP    ·    O₂ + e⁻ + H⁺ → H₂O",
+  summary:"Reduced NAD and reduced FAD deliver electrons to the electron transport chain. Their energy pumps <b>H⁺</b> into the intermembrane space; H⁺ flow back through <b>ATP synthase</b> (chemiosmosis) making most of the cell's ATP. <b>Oxygen is the final electron acceptor</b>, forming water. ATP yield varies with the cell and the transport processes involved.",
   facts:["Reduced NAD is oxidised to NAD, releasing electrons and H⁺.","Complexes I, III and IV pump H⁺ into the intermembrane space.","Chemiosmosis: H⁺ diffuse back through ATP synthase → ATP.","O₂ + 4e⁻ + 4H⁺ → 2H₂O at complex IV. Block it and the whole chain stops."],
   type:"chemi"
 };
@@ -455,7 +455,7 @@ const CH_CFG={
     pumpX:[300,356,412],
     epath:[[162,191],[196,211],[214,240],[300,260],[356,266],[412,272],[474,280],[524,248],[590,300]],
     enzLab:["NADP","reductase"], subName:"NADP", prodName:"reduced NADP",
-    needE:1, needH:1, outN:1, donorE:1,
+    needE:2, needH:1, outN:1, donorE:1,
     waters:[{x:142,y:181},{x:182,y:201}],
     tally:[["atp","ATP made",ATPV],["term","reduced NADP made",VIVID],["byp","O\u2082 released","#3d8fd6"],["lum","H\u207a in lumen",PROT]] },
   oxphos:{ title:"Oxidative phosphorylation", sub:"Inner mitochondrial membrane (cristae) \u00b7 oxidative phosphorylation \u00b7 chemiosmosis",
@@ -1529,7 +1529,7 @@ const KSTEPS=[
   {d:4.2, t:"NAD moves out from the matrix towards the citrate, the 5C and the 4C. ADP and Pi move in on the 4C."},
   {d:5.4, t:"Two carbons come away as CO\u2082 and drift into the matrix. Three NAD are reduced, and ADP + Pi join on the 4C to make ATP."},
   {d:3.0, t:"Each molecule moves round to the next position, and the waiting oxaloacetate takes its place at the front."},
-  {d:2.6, t:"The products leave the matrix. Oxaloacetate is regenerated, so the cycle can turn again."}
+  {d:2.6, t:"The products move away from the cycle. Oxaloacetate is regenerated, so the cycle can turn again."}
 ];
 let KRB=null;
 function makeKrb(){ return {step:0,t:0,curls:[],cum:{acoa:0,co2:0,rnad:0,atp:0,turns:0},
@@ -1720,7 +1720,7 @@ function anaSteps(){ const c=anaCfg(), S1=[
   {d:2.2,t:"The 6C sugar splits into two triose phosphate molecules."},
   {d:3.4,t:"NAD and inorganic phosphate arrive together: each triose phosphate gains a second phosphate and NAD is reduced."},
   {d:6.0,t:"4 ADP appear, and each takes a phosphate group straight off the substrate to become ATP. The substrate is left as pyruvate."},
-  {d:3.2,t:"The pyruvate moves round into the cytosol. The reduced NAD lags behind it."},
+  {d:3.2,t:"The pyruvate moves through the cytosol. The reduced NAD lags behind it."},
   {d:1.4,t:"The pyruvate waits, with the reduced NAD just above it."}];
   const MID = c.co2 ? [{d:2.6,t:"Decarboxylation: a carbon leaves each pyruvate as CO\u2082, giving ethanal."}] : [];
   const S2=[
@@ -2244,7 +2244,7 @@ function frame(now){
     document.getElementById("step-num").textContent="Chemiosmosis";
     document.getElementById("step-desc").textContent = st===STAGES.ldr
       ? "Electrons from photoionised chlorophyll drive H⁺ into the thylakoid space; H⁺ flow back through ATP synthase to make ATP. Photolysis of water replaces the electrons and releases O₂."
-      : "Reduced NAD and FAD feed electrons into the chain, pumping H⁺ into the intermembrane space; H⁺ flow back through ATP synthase to make ATP. Oxygen accepts the electrons, forming water.";
+      : "Reduced NAD and reduced FAD feed electrons into the chain, pumping H⁺ into the intermembrane space; H⁺ flow back through ATP synthase to make ATP. Oxygen accepts the electrons, forming water.";
   }
   if(S.ff && curStepIdx(st)!==ffBefore){ S.ff=false; setRun(false); }
   renderTally();
