@@ -209,6 +209,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-diabetes-comparison.svg` | F170 diabetes teaching `/human-biology/#catchup/f170/3.1.2`; compare impaired insulin production and response. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-cytokinesis.svg` | F170 cell-division teaching `/human-biology/#catchup/f170/1.1.5`; compare animal and plant cytokinesis. | Updated and verified — P2: connected the cleavage-furrow label to the furrow. |
 | `public/human-biology/f170-crossing-over.svg` | F170 meiosis teaching `/human-biology/#catchup/f170/1.1.5.meiosis`; illustrate exchange between non-sister chromatids. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-count-dilution.svg` | F170 counting teaching `/human-biology/#catchup/f170/1.1.2.counting`; explain a twofold dilution. | Reviewed — no change; no priority finding. |
@@ -259,6 +260,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 diabetes comparison review: inspected the teaching figure at 320, 768 and 1280 px. The labelled examples distinguish immune-mediated beta-cell damage from reduced target-tissue response and qualify that insulin secretion may also become insufficient. The caption cautions that a glucose curve alone cannot identify the type. Labels and arrows remain separated. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 cytokinesis review: the teaching diagram compares an animal-cell cleavage furrow with a plant-cell plate. A short line extended from the upper furrow into empty space while its label was below the cell. Moved that line to connect the lower furrow towards the label; the cell shapes and scientific meaning are unchanged. Compared before/after at 320, 768 and 1280 px. `node scripts/check-human-f170-tissue-links.mjs`, `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
@@ -382,7 +385,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-diabetes-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-enzyme-misrouting.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-extrinsic-receptor.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-feno-measurement.svg` — Not reviewed; purpose, contexts and provenance to establish.
