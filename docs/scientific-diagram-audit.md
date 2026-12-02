@@ -209,6 +209,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-mitosis-count.svg` | F170 mitosis teaching and worked model `/human-biology/#catchup/f170/1.1.5`; compare chromosome and DNA counts. | Reviewed — no change in teaching use; worked-model state still to inspect. |
+| `public/human-biology/f170-mitosis-stages.svg` | Same lesson, teaching; follow selected stages through nuclear division. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-microbial-environments.svg` | F170 microbiology recap `/human-biology/#catchup/f170/4.1.3/0`; identify possible bacterial locations. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-microbial-metabolites.svg` | F170 microbiota recap `/human-biology/#catchup/f170/4.2/0`; trace one example of fermentation and potential effects. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-microbiota-benefits.svg` | F170 microbiota recaps `/human-biology/#catchup/f170/4.2/0` and `/human-biology/#catchup/f170/4.2/1`; show competition and vitamin synthesis. | Reviewed — no change; no priority finding. |
@@ -298,6 +300,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 mitosis: inspected both teaching figures at 320 and 1280 px; 768 px captures have not been visually assessed. The stated counts agree with the model and the stages show the sister chromatids separating. The count figure also appears in a later worked-model state, still to inspect. No source changes. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F170 microbiota recaps: inspected all five figures in context at 320 and 1280 px; also inspected the second benefits use at 320 px. Moved the Mouth label into the viewBox with its leader; compared the first use before and after at 320 and 1280 px and inspected the corrected figure at 768 px and its second use at 320 px. The remaining examples are qualified in their captions and the intervention figure distinguishes established and investigational contexts. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other tablet views, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -454,8 +458,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-mitochondrial-donation.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-mitosis-count.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-mitosis-stages.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-muscle-cell-comparison.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-muscle-oxygen-demand.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-nephron-overview.svg` — Not reviewed; purpose, contexts and provenance to establish.
