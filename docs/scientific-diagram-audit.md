@@ -209,6 +209,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f170-extrinsic-receptor.svg` | F170 membrane-surface teaching `/human-biology/#catchup/f170/1.1.4.surface`; illustrate one surface receptor and spanning partner arrangement. | Updated and verified — P1: moved Partner clear of the protein outline. |
 | `public/human-biology/f170-enzyme-misrouting.svg` | F170 organelle-evidence worked model `/human-biology/#catchup/f170/1.1.3.evidence`; interpret a fictional destination pattern. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-diabetes-comparison.svg` | F170 diabetes teaching `/human-biology/#catchup/f170/3.1.2`; compare impaired insulin production and response. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f170-cytokinesis.svg` | F170 cell-division teaching `/human-biology/#catchup/f170/1.1.5`; compare animal and plant cytokinesis. | Updated and verified — P2: connected the cleavage-furrow label to the furrow. |
@@ -261,6 +262,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F170 surface-receptor review: the teaching figure presents one possible signal, outer receptor and spanning-partner arrangement. The Partner label crossed the partner outline; shifted it beside the structure. The caption and alternative retain the simplified and non-exclusive nature of the arrangement. Compared before/after at 320, 768 and 1280 px. `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
 F170 enzyme-misrouting review: inspected the revealed worked-model figure at 320, 768 and 1280 px. The fictional finding distinguishes protein present in ER/Golgi, little in lysosomes and more outside than usual; the caption says the arrow widths describe that finding and do not identify a specific failed molecule. Also inspected the reused ER and protein-routing teaching figures in this second lesson at all three widths; the earlier organelle review covers their source. No source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -388,7 +391,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f170-extrinsic-receptor.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-feno-measurement.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-fractionation-prep.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f170-fractionation-spins.svg` — Not reviewed; purpose, contexts and provenance to establish.
