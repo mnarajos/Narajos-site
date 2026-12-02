@@ -1372,7 +1372,7 @@ try{
  await dyeDraft.fill("The dye spread further in the warm water because its particles moved faster.");
  await ks3Sentence.getByRole("button",{name:"Check my sentence",exact:true}).click();
  await ks3Sentence.getByRole("status").filter({hasText:"Possible reasoning link found."}).waitFor();
- await ks3Sentence.getByText("Compare your first and latest sentences",{exact:true}).click();
+ await ks3Sentence.getByText("Compare sentence versions",{exact:true}).click();
  assert((await ks3Sentence.locator("[data-first-sentence]").innerText()).includes("more particles"));
 
  const outline=navPage.getByLabel("Supporting note 1",{exact:true});
@@ -2028,7 +2028,7 @@ try{
   assert(await modelExplanation.isVisible(),"A plausible attempt should unlock model feedback: "+attempt);
  }
  await navPage.reload();
- await explanation.getByText("Help me write my explanation",{exact:true}).click();
+ await explanation.getByText("Help with explanation",{exact:true}).click();
  await explanation.getByRole("button",{name:"I explained it aloud"}).press("Enter");
  assert(await modelExplanation.isVisible());
  for(const width of [320,768,1366]){

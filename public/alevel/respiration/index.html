@@ -746,7 +746,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset>`;
   h+=`<fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
   if(!L&&ST.seen[t.id])return h+`<div class="row"><button type="button" class="btn primary" data-act="correct-prediction" data-id="${t.id}">Check revised response</button></div><p class="msg" id="m-${t.id}"></p></div>`;
-  if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
   if(!res&&!ST.seen[t.id])return h+`<p class="gate">Locked in. Now observe: build the set-up and run it.</p>${ST.review[t.id]?`<p class="msg">${esc(ST.review[t.id])}</p>`:""}${needLine(t,help)}</div>`;
   if(!res&&ST.seen[t.id]){const observed=ST.seen[t.id];return h+`<div class="fb bad"><h3>Review the feedback</h3><p>${t.res(observed)}</p><p>${t.because}</p><p>Revise both choices and check them against this observation.</p></div><div class="row"><button type="button" class="btn primary" data-act="revise-prediction" data-id="${t.id}">Revise my response</button></div></div>`;}
 
