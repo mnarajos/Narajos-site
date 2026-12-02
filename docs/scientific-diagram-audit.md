@@ -209,6 +209,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/white-cell-defence.svg` | F170 cell comparison `/human-biology/#catchup/f170/1.1.1`; contrast engulfment and external granule release. | Reviewed — no change; no priority finding. |
+| `public/human-biology/white-cell-nuclei.svg` | Same comparison; compare schematic nucleus shapes. | Reviewed — no change; no priority finding. |
 | `public/human-biology/valve-repair.svg` | F170 treatment recap `/human-biology/#catchup/f170/2.1.4/2`; compare leaky and repaired closure. | Reviewed — no change; no priority finding. |
 | `public/human-biology/ventricular-assist.svg` | F170 treatment recap `/human-biology/#catchup/f170/2.1.4/1`; trace an assist-device flow route. | Reviewed — no change; no priority finding. |
 | `public/human-biology/virus-host.svg` | F170 virus recap `/human-biology/#catchup/f170/4.1.5/1`; illustrate a generalised host-dependent cycle. | Reviewed — no change; no priority finding. |
@@ -509,6 +511,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
 
+F170 white-cell comparisons: inspected both comparison figures at 320 and 1280 px. Shapes and direct labels distinguish the cells and defence examples; captions qualify their schematic scale and the limits of identification. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
+
 Shared cardiac, virus and water-balance figures: inspected five recap or key-ideas views at 320 and 1280 px. Captions qualify simplified device and valve outcomes, the host-dependent virus example and schematic water flows. Rerouted the capsid leader from the capsid boundary away from the spike and moved its label clear; compared before/after at mobile and desktop and inspected the corrected 768 px view. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 Shared reflex, sensory route, threshold and trial figures: inspected teaching or later worked-model states at 320 and 1280 px. Threshold points and trial pictogram counts match the stated values. Moved Synapses clear of the relay symbol; compared before/after at mobile and desktop, inspected corrected 768 px and the initial model at 320 px. The threshold model shrinks labels on mobile. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other reused/model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
@@ -769,8 +773,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/placental-exchange.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/white-cell-defence.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/white-cell-nuclei.svg` — Not reviewed; purpose, contexts and provenance to establish.
 
 ## Possible embedded, referenced or generated graphics
 
