@@ -424,3 +424,5 @@ Coordinated delivery: PR #197. Implementation commits: `ae3a7c1` (state snapshot
 - `node scripts/check-site.mjs` passed; `scripts/check-alevel-practicals.mjs` passed using system Chromium at 320 and 1200 px.
 - The full `scripts/check-browser.mjs` was attempted twice with system Chromium. The first attempt lacked Playwright's full Chromium executable; after linking it, the zoom-extension check timed out waiting for its service worker before the new NADP regression check ran. The focused NADP check was run separately and passed. Full CI remains necessary on the PR's configured Chromium installation.
 - The complete source diff was reviewed with `git diff --check`. The untracked `node_modules/` directory predated the audit and was not committed.
+
+The gene-expression overview also distinguishes chromatin from a nucleosome: a nucleosome is DNA wrapped around a histone core.

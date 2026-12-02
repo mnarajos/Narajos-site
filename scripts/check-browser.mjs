@@ -1099,6 +1099,8 @@ try{
  assert.equal(await overview.getByRole("button",{name:"1. Epigenetic control",exact:true}).getAttribute("aria-pressed"),"true");
  await overview.getByRole("status").filter({hasText:/tightly the DNA is wound/}).waitFor();
  await overview.getByText("Parts of the cell",{exact:true}).press("Enter");
+ await overview.getByRole("button",{name:"Chromatin",exact:true}).press("Space");
+ await overview.getByRole("status").filter({hasText:"A nucleosome is a length of DNA wrapped around a histone core."}).waitFor();
  await overview.getByRole("button",{name:"Ribosome",exact:true}).press("Space");
  await overview.getByRole("status").filter({hasText:"Where mRNA is translated into a polypeptide."}).waitFor();
  await navPage.setViewportSize({width:320,height:800});
