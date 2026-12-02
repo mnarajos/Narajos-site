@@ -26,6 +26,12 @@ try {
       }
     }
     await page.goto(base + '/alevel/#catchup-a2-mitosis');
+    await page.getByText('Jump to', {exact: true}).click();
+    await page.getByRole('button', {name: 'From diagrams to evidence'}).focus();
+    await page.keyboard.press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'pilot-evidence');
+    await page.getByRole('button', {name: 'Back to lesson contents'}).click();
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'pilot-contents');
     const prediction = page.getByText('How will replication change the number of chromatids', {exact: false});
     const replicationFigure = page.locator('figure').filter({hasText: 'A chromosome before and after DNA replication'});
     assert(await prediction.evaluate((el, figure) => !!(el.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING), await replicationFigure.elementHandle()));
