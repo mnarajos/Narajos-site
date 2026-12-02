@@ -16,7 +16,7 @@ The requested exclusion covers integrations during the four days preceding 2026-
 | Beetroot (RP4) | `public/alevel/beetroot/` | Not reviewed | Recent #184; excluded |
 | Chromatography (RP7) | `public/alevel/chromatography/` | Not reviewed | Recent #188; excluded |
 | Chloroplast extracts (RP8) | `public/alevel/#practical-8-simulation` | Reviewed — no change | See review below |
-| Respiration (RP9) | `public/alevel/respiration/` | Not reviewed | |
+| Respiration (RP9) | `public/alevel/respiration/` | Reviewed — no change | See review below |
 | Animal responses (RP10) | `public/alevel/#practical-10-simulation` | Reviewed — no change | See review below |
 | Glucose calibration (RP11) | `public/alevel/glucose-calibration/` | Not reviewed | Recent #186; excluded |
 | Quadrat fieldwork (RP12) | `public/alevel/#practical-12-simulation` | Reviewed — no change | #191 adds a separate activity; see review below |
@@ -322,6 +322,12 @@ Verification for each: focused Playwright checks using system Chromium at 1280 p
 - Objective: test matching and non-matching enzyme/substrate pairs and explain specificity.
 - Findings: prediction precedes testing; labelled shape, text feedback and retained results connect the four combinations. The explanation invites application to the second enzyme. No high-confidence P0–P2 change or deferred improvement identified.
 - Verification: source reviewed; focused Playwright checks with system Chromium at 1280 px and 320 px exercised all four pairings, result text, retained results and horizontal overflow. The 320 px result screenshot was visually inspected. No implementation change.
+
+### Yeast respiration simulation (RP9) — Reviewed — no change
+
+- Objective: interpret methylene-blue endpoints and respirometer readings, control variables and apply observations to unfamiliar setups.
+- Findings: the two models distinguish indirect indicator evidence from gas-volume readings; assumptions, no-endpoint outcomes, controls, predictions and linked results are explicit. No high-confidence P0–P2 change identified in the source review.
+- Verification: source and `docs/required-practicals-mechanisms.md` reviewed; `scripts/check-rp9-simulation.mjs` passed with system Chromium through a temporary Playwright executable link. The repository check covers prediction, dye controls, shaking, no-endpoint results, saved evidence, retry units and responsive checks. No visual inspection or implementation change; no deferral identified.
 
 ## Resume instructions
 
