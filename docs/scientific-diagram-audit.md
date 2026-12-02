@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source | Context and purpose | Status |
 | --- | --- | --- |
+| `public/human-biology/brain-regions.svg` | F176 teaching and key-ideas recap `/human-biology/#catchup/f176/a1`; locate cerebrum, cerebellum and medulla. | Updated and verified — P1: moved the Front orientation label clear of the brain outline. |
 | `public/human-biology/bone-functions.svg` | F170 musculoskeletal recap `/human-biology/#catchup/f170/2.2.2/1`; show movement support, marrow and calcium exchange. | Reviewed — no change; no priority finding. |
 | `public/human-biology/body-composition.svg` | F174 nutrition recap `/human-biology/#catchup/f174/a2/2`; compare equal totals with different body compositions. | Updated and verified — P1: directly labelled both bar segments so the distinction does not rely on colour. |
 | `public/human-biology/blood-components.svg` | F170 tissue recap `/human-biology/#catchup/f170/1.2.2/2`; identify blood components suspended in plasma. | Reviewed — no change; no priority finding. |
@@ -219,6 +220,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F176 brain-regions review: the side-view teaching figure labels major regions and indicates the front. Front crossed the cerebrum outline; moved it down into clear space on the same side. Compared before/after teaching views at 320, 768 and 1280 px and inspected the expanded key-ideas recap at 320 and 1280 px; no page overflow observed. Region labels, relationships and text alternative are unchanged. `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this audit commit.
 
 F170 bone-functions recap review: inspected the teaching image at 320, 768 and 1280 px. The labels identify the muscle, tendon, bone and marrow; the two-way calcium notation and adjacent explanation present a simplified exchange. The alternative and caption state the relevant functions and that the schematic is not to scale. No page overflow or source change. Contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -278,7 +281,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/brain-regions.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/cell-counting-chamber.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/cell-counting-clumps.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/cell-counting-impedance.svg` — Not reviewed; purpose, contexts and provenance to establish.
