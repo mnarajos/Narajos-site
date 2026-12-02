@@ -6713,6 +6713,28 @@ function muscleCatchupFigures(topic,concept,group){
  return replacement;
 }
 function catchupChunks(notes,synapse,topic,concept){
+ if(topic==='a6'&&concept==='sliding2'){
+  var muscleFigure=function(group){return muscleCatchupFigures(topic,concept,group);};
+  return '<div class="companion-chunk"><h3>Calcium exposes binding sites</h3><p>An action potential spreads into the muscle fibre, causing the sarcoplasmic reticulum to release calcium ions. Calcium causes tropomyosin to move, exposing myosin-binding sites on actin.</p>'+muscleFigure(0)+
+   '<p><strong>Predict:</strong> If tropomyosin remained over the binding sites, what would happen to cross-bridge formation?</p><details><summary>Review answer</summary><p>Myosin heads could not bind to the covered sites on actin, so cross-bridges could not form there. Continue by following a head once a site is exposed.</p></details></div>'+
+   '<div class="companion-chunk"><h3>Cross-bridge and power stroke</h3><p>A myosin head carrying ADP and Pi binds to actin, forming an actinomyosin cross-bridge. The attached head pivots, pulling actin towards the sarcomere centre; Pi and then ADP are released.</p>'+muscleFigure(1)+
+   '<p>The energy for the power stroke was stored in the head when ATP was hydrolysed during recocking.</p></div>'+
+   '<div class="companion-chunk"><h3>ATP detaches and recocks the head</h3><p>ATP binding detaches myosin from actin. ATP hydrolase hydrolyses ATP; the energy released recocks the head, which retains ADP and Pi. Calcium activates ATP hydrolase.</p>'+muscleFigure(2)+
+   '<p><strong>Apply:</strong> What would happen to attached myosin heads if ATP were unavailable?</p><details><summary>Review answer</summary><p>Without ATP binding, attached heads cannot detach. Binding and hydrolysis have distinct roles: hydrolysis recocks a detached head. Use the model above to follow the cycle again.</p></details></div>'+
+   '<div class="companion-chunk"><h3>Calcium returns to storage</h3><p>When stimulation stops, calcium is actively transported back into the sarcoplasmic reticulum. As calcium falls, tropomyosin again covers the binding sites.</p>'+muscleFigure(3)+'</div>';
+ }
+ if(topic==='a2'&&concept==='mitosis'){
+  var cellFigure=function(group){return window.ALevelCatchupFigures?window.ALevelCatchupFigures.render(topic,concept,group):'';};
+  return '<div class="companion-chunk"><h3>Interphase: prepare for division</h3><p>Cells that retain the ability to divide follow the cell cycle. During interphase, DNA replicates before mitosis begins.</p><p><strong>Predict:</strong> How will replication change the number of chromatids in one chromosome? Consider your answer, then inspect the diagram.</p>'+cellFigure(0)+
+   '<details><summary>Review answer</summary><p>Replication produces two sister chromatids joined at a centromere: together they are one replicated chromosome. The chromatids separate later in mitosis.</p></details></div>'+
+   '<div class="companion-chunk"><h3>Mitosis: separate the chromatids</h3><p>Follow the chromosomes through the four stages. In prophase chromosomes condense, the nuclear envelope breaks down and a spindle forms. At metaphase the chromosomes align at the equator, attached to spindle fibres. In anaphase the centromeres divide and sister chromatids move to opposite poles. Nuclear envelopes reform in telophase.</p>'+cellFigure(1)+
+   '<p><strong>Interpret:</strong> Which change in the diagram would help you distinguish anaphase from metaphase?</p><details><summary>Review answer</summary><p>At metaphase duplicated chromosomes are aligned at the equator. In anaphase sister chromatids have separated and move towards opposite poles. Compare the visible arrangement rather than relying on the cell outline.</p></details>'+
+   '<p><strong>Cytokinesis</strong> divides the cytoplasm, usually after nuclear division. The daughter cells normally have the same chromosome number and genetic information as the parent cell, assuming accurate replication and segregation.</p></div>'+
+   '<div class="companion-chunk"><h3>From diagrams to evidence</h3><p>Real cells do not appear in a fixed order in a microscope field. Look for chromosome arrangement and separation, then use the root-tip practical to interpret micrographs and estimate a mitotic index.</p><p><a href="#practical-2">Explore RP2: root-tip squash and mitotic index</a></p></div>'+
+   '<div class="companion-chunk"><h3>Cell division and other processes</h3><p>Uncontrolled cell division can lead to tumours; some cancer treatments target dividing cells. Prokaryotic cells divide by binary fission; viruses are assembled using host-cell machinery rather than dividing by mitosis.</p>'+cellFigure(2)+
+   (window.ALevelMitosisCancer?window.ALevelMitosisCancer.render(topic,concept,2):'')+
+   (window.ALevelViralAssembly?window.ALevelViralAssembly.render(topic,concept,2):'')+'</div>';
+ }
  if(topic==='a3'&&concept==='phloem'){
   var phloemGroups=[['From source to sink',0,3],['Evidence and limits',3,4]];
   return phloemGroups.map(function(g,groupIndex){

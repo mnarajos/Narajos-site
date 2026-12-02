@@ -1707,7 +1707,7 @@ export async function checkHumanCatchup(browser, base) {
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/3.2.1");
     const reflexExplain = page.locator(".hb-teach-explain");
-    for (const [text, file] of [["Electrical signals travel along neurones", "reflex-pathway.svg"], ["Myelin insulates sections of an axon", "myelinated-axon.svg"]]) {
+    for (const [text, file] of [["In a reflex pathway, a sensory neurone", "reflex-pathway.svg"], ["Myelin insulates sections of an axon", "myelinated-axon.svg"]]) {
       const paragraph = reflexExplain.getByText(text, {exact: false});
       assert(await paragraph.evaluate((element, file) => element.nextElementSibling?.querySelector(`img[src$="/${file}"]`) != null, file), `Figure follows ${text}`);
     }
