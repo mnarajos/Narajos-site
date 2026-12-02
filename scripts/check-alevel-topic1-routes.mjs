@@ -106,11 +106,15 @@ try {
     assert(await p.locator('#fb').isHidden());
     await p.close();
   }
-  // Controlled time checks the real hint deadline while the question is detached.
+  // Pause before navigation so only the test advances time from question entry.
+  async function pauseLessonClock(page) {
+    await page.clock.install();
+    await page.clock.pauseAt(Date.now() + 60000);
+  }
   // Observe the normal assessment recorder to verify support accounting.
   for (const [returnMethod,elapsed] of [['link',5000],['browser',5000],['link',11000],['browser',11000]]) {
     const p = await browser.newPage();
-    await p.clock.install();
+    await pauseLessonClock(p);
     await p.goto(base+'/alevel/#lesson-a1-monopoly');
     await p.evaluate(() => {
       window.testOutcomes = [];
@@ -130,10 +134,12 @@ try {
     await p.locator('#qhelp summary').click();
     if (elapsed < 10000) {
       assert(await p.locator('#hint').isDisabled(),`${returnMethod}: Hint stays locked before its deadline`);
-      // Run the 150 ms Hint updates across the deadline.
-      await p.clock.runFor(5300);
+      await p.clock.runFor(10000 - elapsed - 1);
+      assert(await p.locator('#hint').isDisabled(), `${returnMethod}: Hint stays locked just before ten seconds`);
+      // Cross the deadline and deliver the next 150 ms refresh.
+      await p.clock.runFor(151);
     }
-    assert(await p.locator('#hint').isEnabled(),`${returnMethod}: Hint unlocks after elapsed teaching time`);
+    assert(await p.locator('#hint').isEnabled(),`${returnMethod} after ${elapsed} ms in Learn: Hint unlocks at the original deadline`);
     if (returnMethod === 'link') {
       await p.locator('#hint').click();
       assert(await p.locator('#hintbox').isVisible(),'the unlocked Hint opens');
@@ -147,7 +153,7 @@ try {
   const race = await browser.newPage();
   const raceErrors = [];
   race.on('pageerror',e => raceErrors.push(e.message));
-  await race.clock.install();
+  await pauseLessonClock(race);
   await race.goto(base+'/alevel/#lesson-a1-monopoly');
   await race.getByText('Glucose',{exact:true}).click();
   await race.getByRole('link',{name:'Learn',exact:true}).click();
