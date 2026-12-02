@@ -1738,7 +1738,7 @@ try{
   await particleStatus.filter({hasText:caption}).waitFor();
  }
  assert.equal(await coolParticles.getAttribute("aria-disabled"),"true");
- await stateModel.getByRole("checkbox",{name:"Follow one particle"}).check();
+ await stateModel.getByRole("checkbox",{name:"Follow a particle in this snapshot"}).check();
  await stateModel.getByRole("button",{name:"Pause motion"}).press("Enter");
  await navPage.setViewportSize({width:320,height:800});
  await checkReadingSpacing(navPage,"KS3 states of matter");
