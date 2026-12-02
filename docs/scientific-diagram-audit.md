@@ -209,6 +209,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source | Context and purpose | Status |
 | --- | --- | --- |
 | `public/human-biology/division-fields.svg` | F170 meiosis independent practice `/human-biology/#catchup/f170/1.1.5.meiosis`; compare moving structures in two fields. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-immunodeficiency-origins.svg` | F171 immunity recap `/human-biology/#catchup/f171/3.2.1/1`; compare primary and acquired origins. Assessment-sensitive. | Reviewed — no change; no priority finding. |
+| `public/human-biology/f171-inflamed-joint.svg` | F171 tissue teaching and worked model `/human-biology/#catchup/f171/1.2.1.tissues`; identify inflamed synovial lining and joint space. Assessment-sensitive. | Updated and verified — P1: rerouted the joint-space leader around the bone; narrow model text needs responsive review. |
+| `public/human-biology/f171-intestinal-absorption.svg` | F171 digestive teaching and worked model `/human-biology/#catchup/f171/1.2.1.digestive`; compare illustrative uptake. Assessment-sensitive. | Reviewed — no change in teaching use; model state remains to inspect. |
+| `public/human-biology/f171-kidney-cysts.svg` | F171 polycystic kidney and renal teaching/models `/human-biology/#catchup/f171/1.2.1.pkd`, `/human-biology/#catchup/f171/1.2.1.renal`; compare a schematic kidney and cysts. | Reviewed — no change in teaching uses; model states remain to inspect. |
 | `public/human-biology/f171-image-tissue-evidence.svg` | F171 assessment teaching `/human-biology/#catchup/f171/4.1`; compare imaging and tissue evidence. | Reviewed — no change; no priority finding. |
 | `public/human-biology/f171-immune-effectors.svg` | F171 immunity teaching and worked model `/human-biology/#catchup/f171/a3`; compare effector roles. | Reviewed — no change in teaching use; model state remains to inspect. |
 | `public/human-biology/f171-immune-memory.svg` | F171 immunity teaching, model and recaps `/human-biology/#catchup/f171/a3`, `/human-biology/#catchup/f171/a3/1`, `/human-biology/#catchup/f171/a3/2`, `/human-biology/#catchup/f171/3.2.2/3`; vaccination model `/human-biology/#catchup/f171/3.2.2`. | Reviewed — no change in teaching use; other uses remain to inspect. |
@@ -384,6 +388,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/human-biology/airway-narrowing.svg` | F171 COPD and oxygen-delivery teaching `/human-biology/#catchup/f171/1.2.1` and `/human-biology/#catchup/f171/1.2.1.oxygen`; also model diagrams. | Deferred — P2: the drawing does not distinguish mucus from the airway wall; subject review of the simplification and remaining model contexts needed. |
 | `public/human-biology/adh-epo-kidney.svg` | F170 hormones recap `/human-biology/#catchup/f170/3.1.1/2`; compare ADH and erythropoietin pathways. | Updated and verified — P1: the collecting-duct label crossed its box boundaries. |
 | `public/human-biology/action-potential-ions.svg` | F176 teaching `/human-biology/#catchup/f176/a2`; compare sodium entry in depolarisation and potassium exit in repolarisation. | Reviewed — no change; no priority finding. |
+
+F171 immunodeficiency, joint, absorption and kidney: inspected the four teaching or recap figures at 320 and 1280 px and the second kidney teaching use at 320 px. Rerouted the joint-space leader through the gap rather than across bone; compared before/after at mobile and desktop, inspected the corrected 768 px view and initial model at 320 px. Model text remains small at narrow widths. `check-catchup-visual-integrity.mjs` and `check-site.mjs` passed. Other model states, complete tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
 F171 evidence and immune figures: inspected the four teaching figures at 320 and 1280 px. Labels and shapes identify immune targets, the memory caption describes omitted T-cell memory and uncertain protection, and the tissue example qualifies the sampled site. No source changes. Reused/model states, tablet, contrast, colour-vision, zoom and screen-reader checks remain outstanding. See Git history for this review.
 
@@ -585,10 +591,6 @@ The candidate lists below retain untriaged matches, including possible duplicate
 - [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-care-activity-timeline.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-grip-fasteners.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-immunodeficiency-origins.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-inflamed-joint.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-intestinal-absorption.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f171-kidney-cysts.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-kidney-volume-filtration.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-levodopa-signalling.svg` — Not reviewed; purpose, contexts and provenance to establish.
 - [ ] `public/human-biology/f171-local-systemic.svg` — Not reviewed; purpose, contexts and provenance to establish.
