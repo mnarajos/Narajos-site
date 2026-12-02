@@ -63,5 +63,18 @@ try {
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), topic + ' overflows');
   }
   await page.close();
+  const inheritance = await browser.newPage({viewport:{width:390,height:850}});
+  await inheritance.goto(base + '/gcse/#topic-b6');
+  await inheritance.getByText('Inheritance grids · Diagram and questions',{exact:true}).click();
+  const grid = inheritance.locator('diagram-practice[topic="inheritance"]');
+  await grid.getByText('Match each description to its homozygous outcome.',{exact:true}).click();
+  const match = grid.locator('.dp-question[open]');
+  for (const [description, letter] of [['Homozygous dominant','A'], ['Homozygous recessive','D']]) {
+    await match.getByRole('button',{name:description,exact:true}).press('Enter');
+    await match.getByRole('button',{name:new RegExp('^' + letter + '\\.')}).press('Enter');
+  }
+  await match.getByRole('button',{name:'Check answer'}).click();
+  assert.match(await match.getByRole('status').innerText(), /Correct!/);
+  await inheritance.close();
   console.log('Diagram clarity checks passed.');
 } finally { await browser.close(); server.close(); }

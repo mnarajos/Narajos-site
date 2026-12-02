@@ -512,7 +512,7 @@ class DiagramPractice extends HTMLElement {
     for (const task of topic.questions.slice(0, limit)) {
       const question = el("details", "", "dp-question");
       // Keep the original prompt in the storage key so saved placements survive.
-      const summary = el("summary", task.type === "label" ? "Label the diagram." : task.prompt);
+      const summary = el("summary", task.type === "label" && !task.assignments ? "Label the diagram." : task.prompt);
       summary.id = "dp-question-" + ++choiceGroupId;
       question.append(summary);
       const content = el("div", "", "dp-question-body");
