@@ -1172,6 +1172,16 @@ try{
  await navPage.getByRole("button",{name:"Open full model"}).click();
  assert(await navPage.getByRole("button",{name:/Switch to dark/}).isVisible());
  assert(await guide.isHidden());
+ const modelNote=navPage.locator("#oxphos-note");
+ assert(await modelNote.isHidden());
+ await navPage.getByRole("button",{name:/Aerobic respiration/}).click();
+ await navPage.getByRole("button",{name:"Oxidative phosphorylation",exact:true}).click();
+ assert(await modelNote.isVisible());
+ assert.match(await modelNote.innerText(),/reduced NAD and reduced FAD feed electrons into the chain at different points/i);
+ assert.equal(await modelNote.getByRole("link",{name:"Explore the electron transport chain (OpenStax)"}).getAttribute("href"),"https://openstax.org/books/biology-2e/pages/7-4-oxidative-phosphorylation");
+ assert((await navPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Oxidative phosphorylation note overflows a narrow viewport");
+ await navPage.getByRole("button",{name:/Photosynthesis/}).click();
+ assert(await modelNote.isHidden());
  await navPage.getByRole("button",{name:"Calvin cycle",exact:true}).click();
  assert(await navPage.getByRole("button",{name:/Remove CO₂/}).isVisible());
  await navPage.setViewportSize({width:1280,height:900});
