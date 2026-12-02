@@ -49,7 +49,7 @@ These entries are separate models or interactive visual comparisons; shared sour
 | Activity | Location | Status |
 | --- | --- | --- |
 | DNA replication | `public/teaching/simulations/molecular-biology/` (`replication`) | Deferred |
-| Meselson–Stahl | Same (`meselson`) | Not reviewed |
+| Meselson–Stahl | Same (`meselson`) | Updated and verified |
 | Transcription | Same (`transcription`) | Deferred |
 | Splicing | Same (`splicing`) | Updated and verified |
 | Translation | Same (`translation`) | Updated and verified |
@@ -164,6 +164,13 @@ These entries are separate models or interactive visual comparisons; shared sour
 - P1: the staged narrative says helicase first unwinds and then breaks hydrogen bonds, and that polymerase only acts after nucleotides have already paired. These stages risk suggesting a separation of mechanisms that occur together at the fork. The drawing shares that staging; a coherent correction needs coordinated scientific and visual revision rather than an isolated wording change.
 - P1: detailed labels are difficult to read at 320 px; see the shared molecular-diagram finding under transcription.
 - Verification: source and 320 px screenshot inspected; focused Playwright checks with system Chromium at 1280 px and 320 px exercised timeline and explanation and checked horizontal overflow. Desktop screenshot captured but not visually inspected. No implementation change.
+
+### Meselson–Stahl — Updated and verified
+
+- Objective: relate labelled DNA strands and density bands to semi-conservative replication.
+- P0: the text described original strands as never destroyed and implied only two original-containing molecules exist generally. Qualified both statements as the outcome of tracing one starting molecule in the model, preserving the intended evidence pattern.
+- P1 deferred: the band and strand labels are very small on a 320 px screen; see the shared molecular-diagram finding under transcription.
+- Verification: source and diff reviewed; `node scripts/check-site.mjs` passed. Focused Playwright checks using system Chromium at 1280 px and 320 px selected the model, sought its final stage, checked both revised statements and horizontal overflow. The 320 px screenshot was visually inspected; desktop screenshot captured only.
 
 ## Resume instructions
 

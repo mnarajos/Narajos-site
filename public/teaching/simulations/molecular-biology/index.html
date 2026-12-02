@@ -743,7 +743,7 @@ const MSTEPS=[
   {d:3.0,cue:"Check which isotope the new strands will contain.",t:"The bacteria are moved to a medium containing only the other isotope. From now on, every NEW strand must be built from that one \u2014 the original strands cannot change."},
   {d:3.6,cue:"Find the single intermediate-density band.",t:"Generation 1: every molecule now has one original strand and one new strand. All of the DNA is intermediate in density, so it all settles at one level between the two."},
   {d:3.8,cue:"Compare the two DNA bands after the second generation.",t:"Generation 2: the two original strands still exist, in two molecules of intermediate density. The other two molecules were built entirely from the new isotope."},
-  {d:3.8,cue:"Trace where the original DNA strands ended up.",t:"The original strands are never destroyed or broken up \u2014 they are passed on intact, one to each new molecule. This is exactly what semi-conservative replication predicts."}
+  {d:3.8,cue:"Trace where the original DNA strands ended up.",t:"In this model the original strands remain intact and are passed on, one to each new molecule. This is the pattern semi-conservative replication predicts."}
 ];
 let MSS=null;
 function ms_(){ if(!MSS) MSS={step:0,t:0,helix:0}; return MSS; }
@@ -1975,7 +1975,7 @@ const STAGES={
     facts:["Bacteria are grown so that all their DNA contains one isotope of nitrogen.",
       "They are then moved to a medium containing only the other isotope.",
       "After one generation all the DNA is intermediate in density.",
-      "After that, only two molecules ever contain an original strand.",
+      "When tracing one starting molecule in this model, two molecules contain an original strand.",
       "Denser DNA settles lower down; less dense DNA settles higher up."],
     note:"Use the toggle to start the bacteria on either isotope \u2014 the pattern mirrors." },
   splicing:{ name:"Splicing", type:"sp",
