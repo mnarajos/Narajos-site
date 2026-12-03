@@ -1398,8 +1398,9 @@ Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` crea
 | `droppedBall()` — held | `energy-stores`; show the ball before release. | Reviewed — no change in checked teaching state. |
 | `droppedBall()` — falling | `energy-stores`; show the ball gaining kinetic energy. | Reviewed — no change in checked teaching state. |
 | `droppedBall()` — at rest | `energy-stores`; describe energy transfer after impact. | Deferred — P2: the two arrows along the floor have no explicit meaning. |
-| `power()` — seconds and totals | `energy-transfer`; compare power and total energy over time. | Not reviewed — inspect both states. |
-| `efficiencyNote()` | `energy-transfer`; illustrate useful energy as a fraction of input. | Not reviewed. |
+| `power()` — seconds | `energy-transfer`; compare energy transferred in each second. | Reviewed — no change in checked teaching state. |
+| `power()` — totals | `energy-transfer`; compare total energy over time. | Reviewed — no change in checked teaching state. |
+| `efficiencyNote()` | `energy-transfer`; illustrate useful energy as a fraction of input. | Reviewed — no change in checked teaching state. |
 | `maintainedGradient()` — oxygen | `gas-exchange`; show ventilation and blood flow maintaining a difference. | Not reviewed. |
 | `maintainedGradient()` — air spaces | `gas-exchange`; compare surface area at equal total volume. | Not reviewed. |
 | `enzymes()` — cool, warm, heated | `enzymes`; compare substrate fit and temperature. | Not reviewed — inspect all three stills. |
@@ -1417,6 +1418,8 @@ Year 9 atomic-number comparisons: inspected the sodium-23 atom against sodium-24
 Year 9 periodic-group atoms: inspected the lithium and sodium teaching figures at 320, 768 and 1280 px. Their proton counts and 2,1 and 2,8,1 electron arrangements match the labels, and both identify one outer electron in text. No source changes. Worked and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Year 9 dropped-ball sequence: inspected the held, falling and at-rest teaching stills at 320, 768 and 1280 px. The captions describe gravitational and kinetic stores and energy transferred after impact. The at-rest image has two unlabelled arrows along the floor; their intended meaning is not explicit and could be mistaken for motion. Defer clarification until their intended role is established. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+Year 9 power and efficiency: inspected both power states and the useful-energy figure at 320, 768 and 1280 px. The time-block counts and heights distinguish 100 W for 2 s from 50 W for 10 s; the revealed totals are 200 J and 500 J. The efficiency figure labels 4 J useful and 6 J other out of 10 J, with the 40% calculation repeated in its caption and alternative. No source changes. Worked and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Human Biology withdrawal-reflex sequence: `public/assets/science-sequences.js` also generates five static highlighted states used in `/human-biology/#catchup/f170/3.2.1` under “Trace a withdrawal reflex”. The pollen sequence is recorded separately above. Review the still states and their descriptions without changing sequence behaviour. See Git history.
 
