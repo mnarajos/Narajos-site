@@ -231,6 +231,15 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/drawing-worked.js` — tiger frog erythrocyte model | Biological drawings `/alevel/#exam-drawings`; model a labelled drawing and calibrated scale bar from a credited micrograph. | Reviewed — no change in checked worked and enlarged states. |
 | `public/alevel/osmosis-pilot.js` — `learn-water` | RP3 osmosis `/alevel/#practical-3?route=learn&task=learn-water`; show an illustrative water-potential comparison. | Reviewed — no change in checked teaching state. |
 | `public/alevel/osmosis-pilot.js` — `learn-graph` | RP3 osmosis `/alevel/#practical-3?route=learn&task=learn-graph`; estimate zero mass change using a simulated graph and equivalent table. | Reviewed — no change in checked teaching state. |
+| `public/alevel/respiration/index.html` — `PAIRS.absorber` | RP9 Compare; compare respirometers with and without absorber. | Not reviewed — inspect question and diagram states. |
+| `public/alevel/respiration/index.html` — `PAIRS.arrange` | RP9 Compare; compare two respirometer arrangements. | Not reviewed — inspect question and diagram states. |
+| `public/alevel/respiration/index.html` — `PAIRS.little` | RP9 Compare; distinguish reasons for little movement. | Not reviewed — inspect question and diagram states. |
+| `public/alevel/respiration/index.html` — `PAIRS.methods` | RP9 Compare; compare colour end point and gas volume. | Not reviewed — inspect question and diagram states. |
+| `public/alevel/respiration/index.html` — `PAIRS.radius` | RP9 Compare; compare capillary radii. | Not reviewed — inspect question and diagram states. |
+| `public/alevel/respiration/index.html` — `DIAG.utube` | RP9 Compare; interpret a two-tube respirometer. | Not reviewed — inspect shared placement. |
+| `public/alevel/respiration/index.html` — `DIAG.woodlice` | RP9 Apply; interpret an unfamiliar respirometer. | Not reviewed — preserve assessment demand. |
+| `public/alevel/respiration/index.html` — `DIAG.syringe` | RP9 Apply; interpret gas-syringe conditions, including the air variant. | Not reviewed — preserve assessment demand. |
+| `public/alevel/respiration/index.html` — `DIAG.btb` | RP9 Apply; interpret an indicator and colour scale. | Not reviewed — preserve assessment demand. |
 | `public/alevel/practical-simulations.js` — choice-chamber setup | RP10 Independent Practice `/alevel/#practical-10-practice`; explain chamber construction. | Updated and verified — P1: caption now names the components and entry route in readable text when graphic labels shrink. |
 | `public/alevel/practical-simulations.js` — choice-chamber map, initial background | Same practice; locate contrasting conditions and central release line. | Deferred — P1: labels are small at 320 px; moving states belong to the simulation audit. |
 | `public/alevel/practical-simulations.js` — field map, initial background | RP12 Independent Practice `/alevel/#practical-12-practice`; show quadrat positions relative to a path. | Deferred — P1: coordinate labels are small at 320 px; sampling behaviour belongs to the simulation audit. |
