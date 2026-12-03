@@ -277,6 +277,7 @@ footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}
 .small{font-size:.86rem;color:var(--muted)}
 .modebar{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.5rem .9rem;margin:1rem 0}
 .modebar p{margin:0;font-size:.93rem}
+.modebar.topic-skills{display:block}.topic-skills summary{cursor:pointer;min-height:44px;align-content:center;font-weight:700}.topic-skills summary:focus-visible{outline:3px solid var(--focus);outline-offset:3px}.topic-skills .sklinks{margin-top:.6rem}
 .snd{margin-left:auto;min-height:44px;padding:.3rem .7rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .why-not{border-left:4px solid var(--bad);padding-left:.6rem}
 .question-table-scroll{max-width:100%;overflow-x:auto}.question-table-scroll:focus-visible{outline:3px solid var(--focus, #1f4fd1);outline-offset:2px}
@@ -6623,7 +6624,7 @@ function showTopic(t,focus){
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
  if(t==="p3e")h+='<p><a class="btn" href="#exam-investigations">Paper 3 investigations</a></p>';
  var sks=SKILLS.filter(function(x){return (x.t===t||(x.ts&&x.ts.indexOf(t)>-1)||(t==="p3s"&&x.p3));});
- if(sks.length)h+='<div class="modebar"><p><strong>Skills practice:</strong> unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="btn" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></div>';
+ if(sks.length)h+='<details class="modebar topic-skills"><summary>Skills practice</summary><p>Unlimited questions with new values each time.</p><p class="sklinks">'+sks.map(function(x){return '<a class="btn" href="#practice-'+x.id+'">'+esc(x.name)+'</a>';}).join("")+'</p></details>';
  var headings=t==="a7"
   ? ["3.7.1 Inheritance","3.7.2 Populations","3.7.3 Evolution may lead to speciation","3.7.4 Populations in ecosystems","Mixed practice and exam traps","Passage practice"]
   : ["The Basics","Core Knowledge","Deeper Understanding","Application","Exam Technique"];
@@ -6655,7 +6656,7 @@ function showTopic(t,focus){
    if(t==='a2'&&c.id==='active')h+='<a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice<span class="sr-only">: co-transport, same direction, different gradients</span></a>';
    var crossStep={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
  var crossTitle={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
-   if(t==='a7'&&crossStep[c.id])h+='<a class="al-quiet-link" href="/alevel/inheritance-carrier/#'+crossStep[c.id]+'">Independent Practice: genetic crosses — '+esc(crossTitle[c.id])+'</a>';
+   if(t==='a7'&&crossStep[c.id])h+='<a class="al-quiet-link" href="/alevel/inheritance-carrier/#'+crossStep[c.id]+'" aria-label="Independent Practice: genetic crosses — '+esc(crossTitle[c.id])+'">Independent Practice</a>';
    if(t==='a7'&&c.id==='chisq')h+='<a class="al-quiet-link" href="#lesson-p3s-stats">Statistical-testing written practice</a>';
    if(isPlantConcept(t,c))h+='<a class="al-quiet-link" href="#plant-transport?route=learn">Plant transport activities</a>';
    h+='</div>';
@@ -6922,16 +6923,16 @@ function showCatchup(t,c,step,focus,returnRoute){
  // destination when the learner chooses the practical from this teaching.
  var rp4Return=t==='a2'&&c.id==='membrane'&&/^practical-4\?route=revise&task=(revise-(?:barriers|method|evidence|transfer))$/.exec(returnRoute||'');
  if(rp4Return)practicalAction='<p><a class="btn" href="'+membranePracticalHref(rp4Return[1])+'">Explore the practical</a></p>';
- if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a> · approximately 20–25 minutes</p>';
+ if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/" aria-label="Independent Practice: Co-transport">Independent Practice</a> · approximately 20–25 minutes</p>';
  var crossStep={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
  var crossTitle={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
- if(t==='a7'&&crossStep[c.id])practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/?return='+encodeURIComponent(c.id)+'#'+crossStep[c.id]+'" target="_blank" rel="opener">Independent Practice: genetic crosses — '+esc(crossTitle[c.id])+' (opens in a new tab)</a></p>';
+ if(t==='a7'&&crossStep[c.id])practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/?return='+encodeURIComponent(c.id)+'#'+crossStep[c.id]+'" target="_blank" rel="opener" aria-label="Independent Practice: genetic crosses — '+esc(crossTitle[c.id])+' (opens in a new tab)">Independent Practice (opens in a new tab)</a></p>';
  if(t==='a3'&&(c.id==='xylem'||c.id==='phloem'))practicalAction+='<p><a class="al-quiet-link" href="#plant-transport?route=challenge">Plant transport: unfamiliar-context Challenge</a></p>';
  if(t==="p3s"&&c.id==="dilutions"&&suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a6-glucal")practicalAction='<p>'+practicalLink(11,'glucose calibration')+'</p>';
  if(t==="a6"&&c.id==="actionpot")practicalAction+='<lesson-media resource="neuron-action-potential"></lesson-media>';
  if(t==="a6"&&["muscle","sliding","sliding2"].includes(c.id))practicalAction+='<p><a href="/alevel/muscle-contraction/" target="_blank" rel="noopener noreferrer">Open muscle contraction model (opens in a new tab)</a></p>';
  if(t==="a6"&&c.id==="heartrate")practicalAction+='<p><a href="/teaching/simulations/cardiac-cycle/" target="_blank" rel="noopener noreferrer">Cardiac model (opens in a new tab)</a> · Select Electrical conduction.</p>';
- if(t==="a6"&&c.id==="kidney")practicalAction+='<p><a href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a></p>';
+ if(t==="a6"&&c.id==="kidney")practicalAction+='<p><a href="/alevel/independent-practice/co-transport/" aria-label="Independent Practice: Co-transport">Independent Practice</a></p>';
  if(!returnRoute)h+=practicalAction;
  // The Topic 4 mean question opens this page for its worked running-mean example.
  if(!returnRoute&&t==='a7'&&c.id==='fieldwork'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a4-sampling'&&window.ALevelRunningMean)
@@ -7093,7 +7094,7 @@ function showIntro(){
  var h=lessonTop()+'<h1>'+esc(c.title)+'</h1><p class="spec">'+(/^\d/.test(c.spec)?'AQA spec ref ':'')+esc(c.spec)+' · '+L.total+' questions</p>'+(subtopicHasRoutes(L.t,c)?topicRouteNav(L.t,c,'revise'):'')+
  '<section class="key" aria-labelledby="kh"><h2 id="kh">Key idea</h2><ul>'+c.key.map(function(k){return '<li>'+rich(k)+'</li>';}).join("")+'</ul>'+
  (c.gate?'<p class="gate"><strong>Why it matters:</strong> '+fmt(c.gate)+'</p>':'')+introCues(c)+'</section>'+(c.passage?passageHTML(c.passage,true):'')+
- '<div class="actions"><button type="button" class="btn primary big" id="go">Start questions</button>'+(practical?practicalLink(practical[0]):"")+'</div>'+(L.t==='a2'&&c.id==='active'?'<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice: Co-transport</a> · approximately 20–25 minutes</p>':'');
+ '<div class="actions"><button type="button" class="btn primary big" id="go">Start questions</button>'+(practical?practicalLink(practical[0]):"")+'</div>'+(L.t==='a2'&&c.id==='active'?'<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/" aria-label="Independent Practice: Co-transport">Independent Practice</a> · approximately 20–25 minutes</p>':'');
  render(h);wireTop();
  $("#go").onclick=function(){L.phase="q";if(!restoreTopicOneQuestion())showQ();};
 }

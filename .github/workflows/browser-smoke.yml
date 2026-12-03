@@ -55,6 +55,8 @@ jobs:
         run: node scripts/check-alevel-topic5-routes.mjs
       - name: Test A-level Topic 7 learning routes
         run: node scripts/check-alevel-topic7-routes.mjs
+      - name: Check topic skills disclosure
+        run: node scripts/check-topic-skills-disclosure.mjs
       - name: Test embedded lesson videos
         run: node scripts/check-lesson-media.mjs
       - name: Test PhET Neuron links
