@@ -1379,6 +1379,20 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional diagrams from `ks3-lessons.js` using HTML/CSS and SVG. The following were confirmed visible in their Learn contexts; repeated worked uses share the same source. The comparisons in `ks3-explorations.js`, question references and other dynamic states need separate triage. Tables, decorative icons and the animated particle simulation are not counted as standalone diagrams. See Git history.
+
+| Generated diagram | Context and purpose | Status |
+| --- | --- | --- |
+| Particle arrangements — ice, liquid, gas | KS3 `states-of-matter`; compare particle arrangements. | Not reviewed — inspect each panel and reuse. |
+| Particle samples A–C | KS3 `atoms-and-compounds`; compare elements, compounds and mixtures. | Not reviewed — preserve question demand. |
+| Lamp energy bars | KS3 `energy-transfers`; compare 3 J light and 7 J heating. | Not reviewed — inspect all uses. |
+| Indicator pH A–C | KS3 `acids-and-alkalis`; compare pH readings. | Not reviewed — inspect labels and colour independence. |
+| Earth day/night model | KS3 `space`; show illumination as Earth turns. | Not reviewed — inspect each static state without changing controls. |
+| Periodic group lists | KS3 `periodic-table`; compare groups 1 and 0. | Not reviewed — inspect uses and revealed comparison. |
+| Circuits A and B | KS3 `electricity`; compare open and closed circuits. | Not reviewed — inspect teaching and question states without revealing answers. |
+| Runner and cyclist distance bars | KS3 `journey-speed`; compare distances over the same time. | Not reviewed. |
+| Seesaw moments | KS3 `balanced-moments`; compare moments for three right-hand positions. | Not reviewed — inspect each static state without changing controls. |
+
 Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixed scale and apparatus frame inside the interactive toy-ramp model on `/teaching/focused-writing/order/`. The toy, board, release point and stop are dynamic; the fixed scale and its caption can be reviewed without altering simulation behaviour. The separately authored static worked-example ramp SVG is already recorded above. See Git history.
 
 | Diagram component | Instructional purpose | Status |
@@ -1635,7 +1649,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/assets/diagram-practice.js` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/assets/enzyme-investigation.js` — Four generated KS3 pair states and the initial HTML figure were reviewed above. The GCSE and A-level pages have no model host.
 - [x] `public/assets/graph-series.js` — Shared rendering and label helper for live cardiac-cycle and enzyme-inhibition simulation plots; no standalone static diagram. Simulation behaviour and live plots are outside this audit.
-- [ ] `public/assets/ks3-catalogue.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/ks3-catalogue.js` — Nine generated diagram families confirmed in Learn and inventoried above; triage `ks3-explorations.js`, question references and dynamic still states before completing discovery.
 - [ ] `public/assets/ks3-states.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/learning-feedback.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/science-practice.css` — Not reviewed; identify relevant diagrams and contexts.
