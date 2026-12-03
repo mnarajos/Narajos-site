@@ -4428,7 +4428,7 @@ FIGS.diffGraph=function(){return lineChart({label:"Line graph of the rate of mov
 FIGS.wpConcentrationGraph=function(){return lineChart({label:"Graph of percentage change in mass of potato tissue against sucrose concentration. It falls from +18% at 0, to +6% at 0.2, −6% at 0.4, −18% at 0.6, −26% at 0.8 and −30% at 1.0 mol dm⁻³.",
  pts:[[0,18],[0.2,6],[0.4,-6],[0.6,-18],[0.8,-26],[1,-30]],signed:true,x0:0,x1:1,xs:0.2,xm:0.1,xd:1,y0:-40,y1:20,ys:10,ym:5,xt:"Sucrose concentration (mol dm⁻³)",yt:"Change in mass (%)"});};
 FIGS.beetGraph=function(){return lineChart({label:"Graph of absorbance of the solution around beetroot pieces against temperature. Absorbance is low from 20 °C (0.10) to 40 °C (0.18), then rises steeply to 0.45 at 50 °C, 0.80 at 60 °C and 0.95 at 70 °C.",
- pts:[[20,0.1],[30,0.12],[40,0.18],[50,0.45],[60,0.8],[70,0.95]],x0:20,x1:70,xs:10,xm:5,xd:0,y0:0,y1:1,ys:0.2,ym:0.1,xt:"Temperature (°C)",yt:"Absorbance"});};
+ pts:[[20,0.1],[30,0.12],[40,0.18],[50,0.45],[60,0.8],[70,0.95]],x0:20,x1:70,xs:10,xm:5,xd:0,y0:0,y1:1,ys:0.2,ym:0.1,xt:"Temperature (°C)",yt:"Absorbance"}).replace(/class="f-sm"/g,'class="f-sm" style="font-size:15px"');};
 
 
 /* ---------- A-level 3.3 figures ---------- */
