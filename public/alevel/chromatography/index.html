@@ -551,7 +551,7 @@ const PAIRS={
  beet:{same:"Same reference mixture and front; both are model specimens.",a:{s:S0({}),F:90,lab:"n",txt:"Spinach."},b:{s:S0({leaf:"beet"}),F:90,lab:"n",txt:"Red-leaved beet: the same four pigments, plus a red spot that stays on the starting line."},info:'<span class="badge">Beyond the spec</span> In this model the beet specimen includes a water-soluble red pigment (a betacyanin), which is not a photosynthetic pigment.'},
  measure:{same:"One chromatogram, measured by two students. Solvent front: 90 mm.",a:{s:S0({}),F:90,mark:"edge",txt:"Student A measured to the top edge of the xanthophyll spot: 67 mm."},b:{s:S0({}),F:90,mark:"centre",txt:"Student B measured to the centre of the xanthophyll spot: 64 mm."}}};
 function pairCard(x,L){let svg;
- if(x.mark){const sc=1.6,H=Math.round(108*sc)+30,y0=H-14,Y=d=>y0-d*sc,d=x.mark==="edge"?67:64;
+ if(x.mark){const sc=1.6,H=Math.ceil(120*sc)+28,y0=H-14-20*sc,Y=d=>y0-d*sc,d=x.mark==="edge"?67:64;
   svg=miniStrip(x.s,RF0(x.s),x.F,{ruler:true,w:190,aria:"Chromatogram with a measurement marked to the "+x.mark+" of the xanthophyll spot"}).replace("</svg>",`<line class="c-guide" x1="10" y1="${Y(d)}" x2="70" y2="${Y(d)}"/><text class="f-sm" style="font-size:10px" x="72" y="${Y(d)+3}">${d} mm (${x.mark==="edge"?"top edge":"centre"})</text></svg>`);}
  else svg=miniStrip(x.s,RF0(x.s),x.F,{labels:x.lab,ruler:x.lab==="d",w:200,aria:"Example "+L+": "+cdesc(x.s)});
  return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${svg}</div><p class="pres">${x.txt}</p><button type="button" class="btn small" data-load="${L}">Make this chromatogram in the model</button></article>`;}
