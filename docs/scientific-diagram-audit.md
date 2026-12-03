@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-niche-example.js` — `a7/ecosys`, group 0 | A-level ecosystems `/alevel/#catchup-a7-ecosys`; illustrate aspects of a bee's niche. | Updated and verified — P1: moved the temperature label and routed the example links clear of both labels. |
+| `public/alevel/catchup-osmosis-chain.js` — `a2/osmchain`, group 1 | A-level osmosis `/alevel/#catchup-a2-osmchain`; follow water movement and vacuole change. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-phloem-tracer.js` — `a3/phloem`, group 1 | A-level phloem `/alevel/#catchup-a3-phloem`; illustrate labelled-carbon tracing. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-magnification-example.js` — `a2/micro`, group 0 | A-level microscopy `/alevel/#catchup-a2-micro`; demonstrate a magnification calculation. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-membrane-fluidity.js` — `a2/membrane`, group 0 | A-level membranes `/alevel/#catchup-a2-membrane`; illustrate lateral movement. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-meiosis-ii-nondisjunction.js` — `a4/chromut`, group 0 | A-level chromosome mutations `/alevel/#catchup-a4-chromut`; follow one-pair non-disjunction. | Reviewed — no change; no priority finding in this use. |
@@ -233,6 +236,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level niche, osmosis and phloem tracer: inspected all three key-ideas figures at 320 and 1280 px. Moved the niche temperature label and rerouted its arrows to avoid collisions; inspected the result at 320, 768 and 1280 px and checked its render call site. The sticky page header obscures the top of the tall niche figure in the tablet and desktop element captures; remaining visibility can be checked by scrolling. Visual-integrity and site checks passed. Tablet inspection of the unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level magnification, membrane movement and meiosis II: inspected the key-ideas figures at 320 and 1280 px. The magnification arithmetic is correct and its lengths qualified, membrane markers use letters and shapes, and chromosome copies use distinct line styles and counts. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -870,13 +875,10 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-muscle-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-named-vessels.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-niche-example.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-nucleic-comparison.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-osmosis-chain.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-osmosis-practical.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-phloem-loading.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-phloem-tracer.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-phosphorus-decomposition.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-plant-fungus.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-plasmid-amplification.js` — Not reviewed; identify relevant diagrams and contexts.
