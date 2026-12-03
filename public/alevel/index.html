@@ -4586,13 +4586,13 @@ FIGS.synapseFig=function(){var g='<path class="f-cyto" d="M140 0V30Q60 40 60 100
  [95,135,175,215,255].forEach(function(x){g+='<path d="M'+(x-7)+' 160V151H'+(x-3)+'V156H'+(x+3)+'V151H'+(x+7)+'V160Z" style="fill:#7fb3e6;stroke:var(--ink)"/>';});
  g+='<path class="f-thin" d="M213 122L312 104M268 150L318 176M135 158L135 212M193 58L258 18"/>';
  return svg("0 0 340 240","Diagram of a synapse with lines ending in numbered circles. The top part is a swollen ending containing small round sacs and an oval organelle. Below it is a narrow gap, then the membrane of the next cell with small cup-shaped proteins on its surface. Positions 1 to 4 point, respectively, to: one of the small round sacs; the narrow gap; one of the cup-shaped proteins; and the oval organelle.",g);};
-FIGS.sarcomereFig=function(){var g='';
+FIGS.sarcomereFig=function(nl){var g='';
  [60,90,120,150].forEach(function(y){g+='<line x1="30" y1="'+y+'" x2="140" y2="'+y+'" style="stroke:#4a90c2;stroke-width:3"/><line x1="220" y1="'+y+'" x2="330" y2="'+y+'" style="stroke:#4a90c2;stroke-width:3"/>';});
  [75,105,135].forEach(function(y){g+='<rect x="100" y="'+(y-5)+'" width="160" height="10" rx="4" style="fill:#c2513b"/>';for(var x=106;x<255;x+=12)if(x<170||x>190)g+=Ln(x,y-5,x+(x<180?-4:4),y-9,"f-ink");});
  g+='<line x1="30" y1="40" x2="30" y2="170" style="stroke:var(--ink);stroke-width:4"/><line x1="330" y1="40" x2="330" y2="170" style="stroke:var(--ink);stroke-width:4"/>';
  g+='<path d="M140 30V24H220V30" style="fill:none;stroke:var(--ink)"/><path d="M100 178V184H260V178" style="fill:none;stroke:var(--ink)"/><text class="f-sm" x="180" y="198" text-anchor="middle">A band</text>';
  g+='<path class="f-thin" d="M30 170L14 192M60 60L60 14M250 135L306 196M180 24L180 10"/>';
- return svg("0 0 360 210","Diagram of a sarcomere. Thin blue filaments are attached to a thick vertical line at each end. Thick red filaments with small heads lie in the middle, overlapping the thin filaments; the middle of the thick filaments has no heads. A bracket below the thick filaments is labelled A band. Lines with numbered circles point to: the thick line at the left end; a thin filament; a thick filament; and a bracket above the central region where there are only thick filaments.",g);};
+ return svg("0 0 360 210","Diagram of a sarcomere. Thin blue filaments are attached to a thick vertical line at each end. Thick red filaments with small heads lie in the middle, overlapping the thin filaments; the middle of the thick filaments has no heads. A bracket below the thick filaments is labelled A band. "+(nl?"Positions 1 to 4":"Lines")+" point, respectively, to: the thick line at the left end; a thin filament; a thick filament; and a bracket above the central region where there are only thick filaments.",g);};
 FIGS.nephronFig=function(){var g='<line x1="0" y1="112" x2="340" y2="112" style="stroke:var(--ink);stroke-dasharray:5 4"/><text class="f-sm" x="292" y="106">cortex</text><text class="f-sm" x="292" y="126">medulla</text>';
  g+='<path d="M84 48C70 20 34 22 34 48C34 74 70 76 84 52" style="fill:none;stroke:var(--ink);stroke-width:7"/>';
  g+='<path d="M50 40c6-8 14 0 8 8s8 14 0 8-14 0-8-8" style="fill:none;stroke:#c2513b;stroke-width:3"/>'+Ln(20,44,48,46,"f-ink");
@@ -4600,7 +4600,7 @@ FIGS.nephronFig=function(){var g='<line x1="0" y1="112" x2="340" y2="112" style=
  g+=tub("M84 50C100 30 112 70 126 48S150 30 160 60V232Q175 252 190 232V88C200 60 214 96 226 72S246 52 262 66H282");
  g+=tub("M282 30V252");
  g+='<path class="f-thin" d="M50 52L22 100M60 24L40 8M120 50L120 12M175 244L175 252M226 72L232 104M282 200L320 200"/>';
- return svg("0 0 340 262","Diagram of a nephron in the cortex and medulla of the kidney. Lines with numbered circles point to: the knot of capillaries; the cup around it; the coiled tube leaving the cup; the U-shaped loop dipping into the medulla; the second coiled tube in the cortex; and the long straight tube that all the nephrons drain into.",g);};
+ return svg("0 0 340 262","Diagram of a nephron in the cortex and medulla of the kidney. Positions 1 to 6 point, respectively, to: the knot of capillaries; the cup around it; the coiled tube leaving the cup; the U-shaped loop dipping into the medulla; the second coiled tube in the cortex; and the long straight tube into which the second coiled tube enters.",g);};
 FIGS.heartConduct=function(){var g='<path class="f-cyto" d="M60 40Q150 10 240 40Q280 70 260 140Q240 220 150 250Q60 220 40 140Q20 70 60 40Z"/>';
  g+=Ln(150,30,150,130,"f-thin")+'<line x1="40" y1="110" x2="260" y2="110" style="stroke:var(--ink);stroke-dasharray:4 3"/>';
  g+='<path d="M150 130V200" style="fill:none;stroke:#c2513b;stroke-width:4"/><path d="M150 200Q100 230 70 180Q55 150 60 125M150 200Q200 230 230 180Q245 150 240 125" style="fill:none;stroke:#c2513b;stroke-width:3"/>';

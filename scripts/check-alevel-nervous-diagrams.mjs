@@ -16,15 +16,19 @@ try {
     });
     await page.addInitScript(() => { window.name='kstest'; });
     await page.goto(base + '/alevel/');
+    const ordinarySarcomere = await page.evaluate(() => window.__k.fig('sarcomereFig'));
+    assert.doesNotMatch(ordinarySarcomere, /Positions 1 to 4/);
     for (const [concept,fig,labels] of [
       ['heartrate','heartConduct',['sinoatrial node (SAN)','atrioventricular node (AVN)','bundle of His','Purkyne tissue']],
       ['resting','neuroneFig',['cell body','myelin sheath','node of Ranvier','axon']],
       ['resting','neuroneS',['cell body','myelin sheath','node of Ranvier','axon','nucleus of a Schwann cell']],
-      ['synapse','synapseFig',['synaptic vesicle','synaptic cleft','receptor protein','mitochondrion']]
+      ['synapse','synapseFig',['synaptic vesicle','synaptic cleft','receptor protein','mitochondrion']],
+      ['muscle','sarcomereFig',['Z line','actin','myosin','H zone']],
+      ['kidney','nephronFig',['glomerulus','Bowman’s capsule','proximal convoluted tubule','loop of Henle','distal convoluted tubule','collecting duct']]
     ]) {
       await page.evaluate(([c,f]) => window.__auditShow(c,f),[concept,fig]);
       const alt = await page.locator('svg[role="img"]').last().getAttribute('aria-label');
-      assert.match(alt, /Positions 1 to [45] point, respectively/);
+      assert.match(alt, /Positions 1 to [456] point, respectively/);
       if (fig === 'neuroneS') assert.doesNotMatch(alt,/myelin|axon|cell body/i);
       for (const [i,name] of labels.entries()) {
         await page.getByRole('button',{name,exact:true}).click();
