@@ -11,7 +11,7 @@ try {
     await page.route('**/alevel/', async route => {
       const response = await route.fetch();
       const html = (await response.text()).replace('if(window.name==="kstest")window.__k=',
-        'if(window.name==="kstest")window.__auditShow=(f)=>{const cc=DATA.p3s.byId.logscale;startLesson("p3s",cc);L.queue=[cc.qs.find(q=>q.fig===f),DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase="q";showQ()};if(window.name==="kstest")window.__k=');
+        'if(window.name==="kstest")window.__auditGen=(hard)=>{const cc=DATA.p3s.byId.logscale;startLesson("p3s",cc);let q=logTapQ(hard);L.queue=[q,DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase="q";showQ();return {pts:q.pts,a:q.a}};if(window.name==="kstest")window.__auditShow=(f)=>{const cc=DATA.p3s.byId.logscale;startLesson("p3s",cc);L.queue=[cc.qs.find(q=>q.fig===f),DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase="q";showQ()};if(window.name==="kstest")window.__k=');
       await route.fulfill({response,body:html});
     });
     await page.addInitScript(() => { window.name='kstest'; });
@@ -25,6 +25,22 @@ try {
       assert.ok(alt.includes(description));
       await page.getByRole('button',{name:`Position ${position}: empty`,exact:true}).click();
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    }
+    const ticks = [2,3,4,5,6,7,8,9].map(Math.log10);
+    const ord = ['first','second','third','fourth','fifth','sixth','seventh','eighth'];
+    for (const hard of [false,true]) for (let run=0; run<8; run++) {
+      const sample = await page.evaluate(h => window.__auditGen(h),hard);
+      const alt = await page.locator('svg[role="img"]').last().getAttribute('aria-label');
+      for (const [i,[x]] of sample.pts.entries()) {
+        const f = (x-40)/260, at = ticks.findIndex(t => Math.abs(t-f)<0.000001);
+        const next = ticks.findIndex(t => t>f);
+        const place = at>=0 ? `at the ${ord[at]} small tick` : next===0 ? 'before the first small tick' : next<0 ? 'after the eighth small tick' : `between the ${ord[next-1]} and ${ord[next]} small ticks`;
+        assert.ok(alt.includes(`position ${i+1} is ${place}`));
+      }
+      if (run===0) {
+        await page.getByRole('button',{name:`Position ${sample.a+1}: empty`,exact:true}).click();
+        await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+      }
     }
     await page.close();
   }

@@ -5583,11 +5583,16 @@ GEN.frag=function(h){
 function stdF(x){var e=Math.floor(Math.log10(x)),m=+(x/Math.pow(10,e)).toFixed(1);if(m>=10){m=1;e++;}return m.toFixed(1)+" × 10^"+e;}
 function minN(x){var n=Math.ceil(Math.log(x)/Math.LN2-1e-9);return n;}
 function logsLv(){return L&&L.slop&&L.slop.id==="logs"?(L.phase==="ex"?1:Math.min(L.lv||1,slopMax(L.slop))):3;}
+/* Describe pointer positions relative to the visible minor ticks without naming their values. */
+function logPointerText(order){var ticks=[2,3,4,5,6,7,8,9].map(function(n){return Math.log10(n);}),ord=["first","second","third","fourth","fifth","sixth","seventh","eighth"];
+ return " Numbered pointers from left to right: "+order.map(function(f,i){var at=ticks.findIndex(function(t){return Math.abs(t-f)<0.000001;}),place;
+  if(at>=0)place="at the "+ord[at]+" small tick";else if(f<ticks[0])place="before the first small tick";else if(f>ticks[7])place="after the eighth small tick";else{var j=ticks.findIndex(function(t){return t>f;});place="between the "+ord[j-1]+" and "+ord[j]+" small ticks";}
+  return "position "+(i+1)+" is "+place;}).join("; ")+".";}
 /* Tap where a value goes (generated): candidates are the true log position, where a "normal scale" reader would put it, and other ticks. */
 function logTapQ(hard){var base=hard?pick([1000,1e4,1e5,1e6]):pick([10,100,1000]),m=pick(hard?[2,3,4,5,7]:[2,3,5]),f=Math.log10(m),lin=(m-1)/9,c=[f,lin];
  shuffle([2,3,4,5,6,7,8,9].map(function(x){return Math.log10(x);}).concat([0.05,0.95])).forEach(function(x){if(c.length<4&&c.every(function(y){return Math.abs(y-x)>=0.15;}))c.push(x);});
  c=c.slice(0,4);var order=c.slice().sort(function(x,y){return x-y;}),a=order.indexOf(f),v=m*base;
- return {t:"tap",mode:"spot",tier:"F",fig:dynFig(function(){return tapAxisFig(base,null,"One section of a log scale from "+nf(base)+" to "+nf(10*base)+", with eight small unlabelled ticks between them that get closer together towards "+nf(10*base)+". Four dashed pointers below the scale lead to four answer circles.",order);}),
+ return {t:"tap",mode:"spot",tier:"F",fig:dynFig(function(){return tapAxisFig(base,null,"One section of a log scale from "+nf(base)+" to "+nf(10*base)+", with eight small unlabelled ticks between them that get closer together towards "+nf(10*base)+". Four dashed pointers below the scale lead to four answer circles."+logPointerText(order),order);}),
   q:"Tap where "+nf(v)+" goes on this log scale.",pts:order.map(function(x){return [40+x*260,84];}),names:order.map(function(_,i){return "Point "+(i+1)+" from the left";}),a:a,
   tip:"Count the small ticks: they are "+nf(2*base)+", "+nf(3*base)+", "+nf(4*base)+" and so on.",
   why:"The small ticks mark "+nf(2*base)+", "+nf(3*base)+", "+nf(4*base)+"… so "+nf(v)+" is tick number "+(m-1)+". On a log scale it sits "+Math.round(f*100)+"% of the way from "+nf(base)+" to "+nf(10*base)+", not "+Math.round(lin*100)+"% as it would on a normal scale. The ticks crowd together towards "+nf(10*base)+" because each step is a multiple, not an amount."};}
