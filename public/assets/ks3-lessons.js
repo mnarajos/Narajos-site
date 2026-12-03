@@ -231,10 +231,10 @@ export const curriculum = {
       "The body needs more than energy. A balanced diet must supply enough protein for growth and repair, as well as other nutrients. Digestion breaks protein into smaller molecules which are absorbed into the blood and carried to cells. A wider selection of foods adds nutrients.",
       { title: "Explore how enzymes help digest food", href: "/teaching/simulations/enzyme-kinetics/" }),
     lesson("periodic-table", "The Periodic Table", "How can we predict how elements behave?",
-      { type: "periodic", caption: "Examples from two groups in the periodic table", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
+      { type: "periodic", caption: "Compare examples from three groups", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 7", values: ["F · fluorine", "Cl · chlorine", "Br · bromine"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
       "Which elements are in the same column as neon?",
-      ["Elements appear in a particular order in the periodic table. A vertical column is called a [group]. Elements in a group often have similar [chemical properties].",
-       "Lithium, sodium and potassium are reactive metals in Group 1. Helium, neon and argon are very unreactive gases in Group 0. Hydrogen is shown above Group 1 in this table, but it is a non-metal and is not an alkali metal. A position in the table helps you make a prediction about an unfamiliar element."],
+      ["Elements are ordered by atomic number in the periodic table. A horizontal row is a period and a vertical column is called a [group]. Elements in a group often have similar [chemical properties].",
+       "Lithium, sodium and potassium are reactive metals in Group 1. Fluorine, chlorine and bromine are reactive non-metals in Group 7 (IUPAC group 17). Helium, neon and argon are very unreactive gases in Group 0 (IUPAC group 18). Hydrogen is shown separately at the top of this table. It is a non-metal, not an alkali metal; some tables place it above lithium. A position in the table helps you make a prediction about an unfamiliar element."],
       [
         check("Which element shown is in the same group as lithium?", "Sodium", "Lithium and sodium are both in Group 1.", [
           ["Neon", "Neon is in Group 0. Look for an element directly below lithium."],
