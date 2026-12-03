@@ -180,6 +180,7 @@
 
   function pathway(step) {
     const box = node("figure", null, "al-causal-visual");
+    if (step === 3 || step === 4 || step === "double") box.classList.add("al-causal-double");
     function line(parts, active = -1) {
       const diagram = node("p", null, "al-causal-line");
       parts.forEach((part, i) => {
