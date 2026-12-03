@@ -20,7 +20,12 @@ try {
   await page.goto(after.base+'/alevel/#catchup-a7-genterms'); await page.reload(); await page.getByRole('button',{name:'Try without support',exact:true}).waitFor();
   await page.evaluate(()=>localStorage.setItem('keystone.alevel.exam-skills.v1',JSON.stringify({a7mono:{phase:'practice',completed:true,outcomes:{0:'independent',1:'independent'},queue:[0,1],index:0}})));
   await page.goto(after.base+'/alevel/#topic-a7');
-  for (const tier of ['F','FH']) { await page.locator(`input[name=tier][value=${tier}]`).evaluate(el=>{el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}));}); for(const name of ['Autosomal linkage','Epistasis']) assert(await page.getByRole('heading',{name:new RegExp(name)}).count()); }
+  for (const tier of ['F','FH']) {
+   await page.evaluate(tier=>{const key='keystone-aqa-alevel-biology-v1';const saved=JSON.parse(localStorage.getItem(key)||'{}');saved.tier=tier;saved.tierSet=true;localStorage.setItem(key,JSON.stringify(saved));},tier);
+   await page.reload();
+   assert.equal(await page.locator('input[name=tier]').count(),0);
+   for(const name of ['Autosomal linkage','Epistasis']) assert(await page.getByRole('heading',{name:new RegExp(name)}).count());
+  }
   const nav=page.getByRole('navigation',{name:'Topic 7 specification sections'}); await nav.getByRole('link',{name:/3.7.4/}).press('Enter'); assert.equal(await page.evaluate(()=>document.activeElement.id),'st3');
   await page.goto(after.base+'/alevel/#lesson-a7-genterms'); await page.locator('#qf').waitFor();
   const question=await page.locator('#qf legend').innerText(); const radio=page.locator('#qf input[type=radio]').first(); await radio.check();
