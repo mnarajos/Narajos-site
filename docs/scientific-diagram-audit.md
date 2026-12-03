@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/drawing-bank.js` — `epidermis.leader` | Biological drawings `/alevel/#exam-drawings`, guided judgement; assess a deliberately misplaced cell-wall leader. | Reviewed — no change in checked candidate and feedback states; preserve the intentional error. |
 | `public/alevel/drawing-worked.js` — tiger frog erythrocyte model | Biological drawings `/alevel/#exam-drawings`; model a labelled drawing and calibrated scale bar from a credited micrograph. | Reviewed — no change in checked worked and enlarged states. |
 | `public/alevel/beetroot/index.html` — `PAIRS.rinse` | Beetroot method investigation `/alevel/beetroot/?activity=prep`; compare rinsed and unrinsed simulated results after a prediction. | Updated and verified — P1: explained the question marks for readings outside the fitted calibration range. |
 | `public/alevel/beetroot/index.html` — `PAIRS.size` | Same investigation, question 2; compare equal and uneven disc thicknesses. | Deferred — P1: example B states the explanation requested by the adjacent question; determine whether this is intentional scaffolding before changing assessment demand. |
@@ -1389,7 +1390,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-variation-pool.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/chromatography-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/chromatography/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/drawing-bank.js` — Discovery: six specimen sources (onion, tomato leaf, buttercup root, artery, cheek cell and erythrocyte) generate a model and intentionally defective assessment alternatives in `/alevel/#exam-drawings`; inventory and review each state without removing assessed defects. The credited source micrographs are excluded.
+- [ ] `public/alevel/drawing-bank.js` — Discovery: six specimen sources (onion, tomato leaf, buttercup root, artery, cheek cell and erythrocyte) generate a model and intentionally defective assessment alternatives in `/alevel/#exam-drawings`; the onion leader variant is recorded above; inventory and review the remaining states without removing assessed defects. The credited source micrographs are excluded.
 - [ ] `public/alevel/drawing-worked.js` — Worked drawing recorded above; the source micrograph is credited and excluded. Check remaining placements and accessibility verification.
 - [ ] `public/alevel/evidence/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/exam-skills.js` — Not reviewed; identify relevant diagrams and contexts.
@@ -1515,3 +1516,5 @@ Beetroot filter and published comparisons: reached the filter pair by answering 
 A-level phloem mass-flow follow-up: widened the space between xylem and sieve tube, preserving the labels, flow direction and vessel relationships. Compared the lesson figure before and after at 320, 768 and 1280 px; checked render call sites. Visual-integrity and site checks passed. Other potential placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history.
 
 Biological drawing worked example: opened the worked model in its Exam Skills context and inspected it at 320, 768 and 1280 px. Labels and ruled leaders identify the boundary and nucleus; the 5 µm bar is half the stated 10 µm source bar at the same source scale. At 320 px opened the enlarged drawing, focused its named scroll region, used the right arrow to reach the labels, and closed it with Escape. No source changes. Other placements, contrast, colour-vision, browser zoom and screen-reader checks remain. See Git history.
+
+Biological drawing guided onion judgement: reached the first candidate through the six-drawing set, switched to the candidate at 320 px, and inspected the deliberately extended wall leader at 320 and 1280 px. Selected Reject and “Labels and label lines”; feedback identified the same intended defect and highlighted it at both widths. No source changes. Tablet, other variants, contrast, colour-vision, browser zoom and screen-reader checks remain. See Git history.
