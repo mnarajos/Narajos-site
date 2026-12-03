@@ -4039,7 +4039,7 @@ FIGS.sankey=function(){return svg("0 0 340 190","Sankey diagram for a lamp. 100 
   '<path class="f-use" style="stroke:var(--ink);stroke-width:1.5" d="M150 40H290V30L320 50L290 70V60H150Z"/><text class="f-txt" x="230" y="22" text-anchor="middle">20 J light (useful)</text>'+
   '<path class="f-waste" d="M150 60H230V160H240L190 185L140 160H150Z"/><text class="f-txt" x="240" y="115">80 J thermal</text><text class="f-sm" style="font-size:15px" x="240" y="132">(wasted)</text>');};
 FIGS.ramp=function(){return svg("0 0 320 175","A ball at the top of a smooth ramp. The top of the ramp is 2.0 metres above the bottom.",
-  '<line class="f-axis" x1="10" x2="310" y1="150" y2="150"/><path class="f-cyto" d="M70 40V150H295Z"/>'+circ(82,29,11,"f-ball")+
+  '<line class="f-axis" x1="10" x2="310" y1="150" y2="150"/><path class="f-cyto" d="M70 40V150H295Z"/>'+circ(82,33.6,11,"f-ball")+
   '<line class="f-thin" x1="45" y1="42" x2="45" y2="148"/><path class="f-ink" d="M39 50l6-8 6 8M39 140l6 8 6-8"/><text class="f-txt" x="38" y="100" text-anchor="end">2.0 m</text>');};
 function htmlTable(cap,head,rows){return '<div class="question-table-scroll" role="region" tabindex="0" aria-label="Data table"><table><caption>'+cap+'</caption><thead><tr>'+head.map(function(h){return '<th scope="col">'+h+'</th>';}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(function(c){return '<td>'+c+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';}
 FIGS.statesFig=function(){var g="",i,j;
