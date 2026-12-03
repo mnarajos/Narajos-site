@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-forced-expiration.js` — `a3/ventilation`, group 1 | A-level ventilation `/alevel/#catchup-a3-ventilation`; show rib movement during forced expiration. | Updated and verified — P1: moved the numbered key marker off the internal intercostal and added a short leader. |
+| `public/alevel/catchup-ileum-adaptations.js` — `a2/active`, group 1 | A-level active transport `/alevel/#catchup-a2-active`; identify absorptive-cell adaptations. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-lipid-storage.js` — `a1/lipids`, group 1 | A-level lipids `/alevel/#catchup-a1-lipids`; explain energy storage and oxidation. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-glucose-standards.js` — `a1/tests`, group 1 | A-level biological tests `/alevel/#catchup-a1-tests`; illustrate a dilution series. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-herd-immunity.js` — `a2/vaccines`, group 0 | A-level vaccines `/alevel/#catchup-a2-vaccines`; compare hypothetical transmission paths. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-homeostasis-purpose.js` — `a6/homeo`, group 0, blood glucose | A-level homeostasis `/alevel/#catchup-a6-homeo`; explain glucose supply and a water-potential effect. | Reviewed — no change; no priority finding in this use. |
@@ -227,6 +230,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level forced expiration, absorptive cell and lipids: inspected the three key-ideas figures at 320 and 1280 px. Moved the numbered forced-expiration marker off the muscle and connected it with a leader; inspected the result at 320, 768 and 1280 px and checked its render call site. Visual-integrity and site checks passed. The other two figures retain their schematic qualifications. Tablet inspection of the unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level standards, vaccination and homeostasis: inspected each figure and the reused enzyme figure in their key-ideas contexts at 320 and 1280 px. The standards calculations agree with the stated stock and final volumes, transmission paths include letter labels, and the homeostasis caption qualifies water movement. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -842,7 +847,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-exchange-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-farming-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-forced-expiration.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-foundation-gene-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-control-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
@@ -852,12 +856,10 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-genetics-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-genome-context.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-ileum-adaptations.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-light-electron-flow.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-linked-crossover.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-lipid-storage.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-magnification-example.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-meiosis-ii-nondisjunction.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-membrane-fluidity.js` — Not reviewed; identify relevant diagrams and contexts.
