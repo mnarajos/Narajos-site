@@ -95,11 +95,11 @@ function neutralisation() {
 
 function breathing() {
   return picture("Breathing moves air", diagram(
-    "Air moves in through the airway to the lungs when a person breathes in. Air moves out through the same airway when they breathe out.", `
+    "The left arrow points down the airway as air enters the lungs. The right arrow points up the same airway as air leaves the lungs. These happen at different times.", `
     <path d="M148 60V24h24v36M148 60Q115 49 90 83Q70 111 87 139Q109 160 136 129V78M172 60Q205 49 230 83Q250 111 233 139Q211 160 184 129V78" fill="#d6eaf2" stroke="${teal}" stroke-width="3"/>
     ${arrow(154,28,154,68,blue,3)}${arrow(166,68,166,28,rust,3)}
     ${text(69,30,"Air in",blue,17)}${text(251,30,"Air out",rust,17)}${text(160,165,"Lungs",ink,17)}`,320,180),
-    "Follow air in and out. Oxygen can pass from the air in the lungs into the blood; respiration occurs in cells.");
+    "The left arrow shows air in; the right arrow shows air out at a different time. Oxygen can pass from the air in the lungs into the blood; respiration occurs in cells.");
 }
 
 function humanFertilisation() {
