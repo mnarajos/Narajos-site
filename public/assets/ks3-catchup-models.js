@@ -51,10 +51,10 @@ function flask(open, after) {
     ${open ? line(135,26,185,26,teal,3) : `<rect x="134" y="19" width="52" height="14" rx="3" fill="#a57e60" stroke="${rust}"/>`}
     ${after ? [[148,94,4],[164,76,5],[176,58,4],[155,48,3],[136,124,4],[180,130,4]].map(([x,y,r])=>circle(x,y,r,"white",blue)).join("") :
       '<path d="M133 100l15 29h24l15-29" fill="#e8ddbd" stroke="#8d7754" stroke-width="2"/>'}
-    ${after && open ? arrow(160,26,160,4,blue,2.5)+text(223,17,"Gas escapes",blue,15) : ""}
+    ${after && open ? arrow(160,26,160,4,blue,2.5)+text(223,17,"Gas escapes",blue,18) : ""}
     <rect x="76" y="152" width="168" height="45" rx="8" fill="#d6e4e4" stroke="${ink}" stroke-width="2"/>
     <rect x="121" y="163" width="78" height="24" rx="3" fill="white" stroke="${ink}" stroke-width="1.5"/>
-    ${text(160,181,open && after ? "130 g" : "132 g")}`,320,205);
+    ${text(160,181,open && after ? "130 g" : "132 g",ink,20)}`,320,205);
 }
 
 function reaction(open) {

@@ -1384,7 +1384,10 @@ KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies th
 | Shared model source | Lesson context and purpose | Status |
 | --- | --- | --- |
 | `cyclist(false/true)` | `forces`; compare balanced and unbalanced forces on a moving cyclist. | Not reviewed — inspect both states and any assessment reuse. |
-| `flask(open,after)` | `chemical-reactions`; compare open and sealed systems before and after fizzing. | Not reviewed — inspect all four stills. |
+| `flask(false,false)` | `chemical-reactions`; sealed system before mixing. | Updated and verified — P1: enlarged the balance reading. |
+| `flask(false,true)` | `chemical-reactions`; sealed system after fizzing. | Updated and verified — P1: enlarged the unchanged balance reading. |
+| `flask(true,false)` | `chemical-reactions`; open system before mixing. | Updated and verified — P1: enlarged the balance reading. |
+| `flask(true,true)` | `chemical-reactions`; open system after fizzing and gas escape. | Updated and verified — P1: enlarged the balance reading and gas-escape label. |
 | `lightningModel()` | `light-and-sound`; compare arrival of light and thunder in three stages. | Not reviewed — inspect all stages. |
 | `vacuum()` | `light-and-sound`; compare light and sound in an evacuated chamber. | Not reviewed — inspect changed state. |
 | `cart(distance,work)` | `work-done`; compare distance at a fixed force and related work. | Not reviewed — inspect all distinct stills. |
@@ -1393,6 +1396,8 @@ KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies th
 | `evaporation()` | `separating-techniques`; show water removal from salt solution. | Not reviewed — inspect changed state. |
 | `leaf(dark)` | `photosynthesis`; compare a leaf in light and darkness. | Not reviewed — inspect both states. |
 | `metals(reversed)` | `metals`; compare displacement and its reverse before and after. | Not reviewed — inspect all four stills. |
+
+KS3 reaction-flask comparison: inspected all four stills in `/ks3/lesson/?topic=chemical-reactions`, before and after the label-size change at 320, 768 and 1280 px. Increased the balance readings from 16 to 20 SVG units and the gas-escape label from 15 to 18; the labels remain inside their areas and clear of the arrow. The closed system retains 132 g; the open reading falls from 132 g to 130 g as gas leaves, with the diagrams and captions consistent. Keyboard Enter switches the two states and their pressed states and alternatives describe the correct readings. KS3 explanation-visual, catch-up visual-integrity, site and diff checks passed. Colour-vision, contrast, browser zoom, manual screen-reader and other potential reuse checks remain. See Git history.
 
 Shared `public/assets/catchup-models.js` discovery: the drawing helpers support other separately inventoried modules; this file also defines the original air-sac schematic (basic, detailed and thicker-barrier variants) and a CSS periodic-table outline. Known uses include KS3 the-body, Year 9 gas-exchange and periodic-table catch-up, a Year 9 scaffold and GCSE respiration-exercise teaching. Group the shared source across contexts and inspect the still states without changing controls. See Git history.
 
