@@ -1389,9 +1389,14 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 | Indicator pH A–C | KS3 `acids-and-alkalis`; compare pH readings. | Not reviewed — inspect labels and colour independence. |
 | Earth day/night model | KS3 `space`; show illumination as Earth turns. | Not reviewed — inspect each static state without changing controls. |
 | Periodic group lists | KS3 `periodic-table`; compare groups 1 and 0. | Not reviewed — inspect uses and revealed comparison. |
-| Circuits A and B | KS3 `electricity`; compare open and closed circuits. | Not reviewed — inspect teaching and question states without revealing answers. |
+| Circuit A, open (`svgCircuit(false)`) | KS3 `electricity` Learn; identify a gap in the loop. | Reviewed — no change in checked teaching state. |
+| Circuit A, closed (`svgCircuit(true)`) | KS3 `electricity` Learn; show the loop after closing the switch. | Reviewed — no change in checked teaching state. |
+| Circuit B, closed (`svgCircuit(true)`) | KS3 `electricity` Learn; compare a complete loop. | Reviewed — no change in checked teaching state. |
+| Neutral-lamp circuit pair (`svgCircuit(...,true)`) | KS3 `electricity` Revise question; infer which circuit can light. | Reviewed — no change; question demand preserved. |
 | Runner and cyclist distance bars | KS3 `journey-speed`; compare distances over the same time. | Not reviewed. |
 | Seesaw moments | KS3 `balanced-moments`; compare moments for three right-hand positions. | Not reviewed — inspect each static state without changing controls. |
+
+KS3 circuit pair: inspected the open and closed teaching states and the actual first Revise question at 320, 768 and 1280 px. The closed switch completes the loop; the open switch leaves a visible gap. Keyboard activation closes A and the status reports that its lamp lights. In the assessment both lamps remain neutral, so the student must interpret the circuit; the alternatives describe the switch positions rather than stating which lamp lights. No source changes. Contrast, colour-vision, browser zoom, manual screen-reader and additional reuse checks remain. See Git history.
 
 Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixed scale and apparatus frame inside the interactive toy-ramp model on `/teaching/focused-writing/order/`. The toy, board, release point and stop are dynamic; the fixed scale and its caption can be reviewed without altering simulation behaviour. The separately authored static worked-example ramp SVG is already recorded above. See Git history.
 
