@@ -91,7 +91,11 @@ try {
   assert.equal(await page.getByRole("link", { name: /Put digestive enzymes to the test/ }).count(), 1);
   assert(await page.locator(".home-option--sim p").evaluate(p => parseFloat(getComputedStyle(p).fontSize) >= 16));
   await page.goto(base + "/ks3/");
-  assert.equal(await page.getByRole("link", { name: "Science lessons for Years 7–11" }).getAttribute("href"), "/science-catch-up/");
+  const year7 = page.locator("#year-7 summary");
+  assert(await year7.isVisible());
+  await year7.focus();
+  await page.keyboard.press("Enter");
+  assert(await page.locator('#year-7 [data-ks3-year="7"] a').first().isVisible());
 
   await page.goto(base + "/teaching/focused-writing/order/");
   const paragraphOrder = page.locator('[data-writing-order="sandstone"]');
