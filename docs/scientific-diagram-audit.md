@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-population-recap.js` — `diversity` | A-level population context `/alevel/#catchup-a7-ctx7`; compare a hypothetical response to selection. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-guided-figures.js` — `osmosis/0` | Exam Skills `/alevel/#exam-osmosis`, worked step 1; compare signed water potentials. | Reviewed — no change in checked step. |
 | `public/alevel/catchup-guided-figures.js` — `osmosis/1` | Same worked example, step 2; distinguish two-way water movement from net direction. | Reviewed — no change in checked step. |
 | `public/alevel/catchup-guided-figures.js` — `pressures/0` | Exam Skills `/alevel/#exam-pressures`, worked step 1; compare pressures at a one-way valve. | Reviewed — no change in checked step. |
@@ -462,6 +463,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level population recap: inspected the locally defined selection-pressure example at 320, 768 and 1280 px. The variants are lettered as well as coloured and the caption qualifies the hypothetical outcome. No source changes. The module also reuses figures owned elsewhere; check those contexts separately. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level guided figures: navigated the four worked examples and inspected each of the nine authored states at 320 and 1280 px. Water-potential ordering and net direction, gamete combinations and Hardy–Weinberg calculations match the stated assumptions. The sticky header obscured headings in some desktop element captures; the headings were visible at mobile width. No source changes. Check key-idea reuses and tablet, contrast, colour-vision, zoom and screen-reader accessibility. These are worked supports, not independent assessment states. See Git history for this review.
 
@@ -1199,7 +1202,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-processes.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-population-recap.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-population-recap.js` — Locally defined diversity figure recorded above; check reused figures and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-practicals-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
