@@ -625,7 +625,7 @@ function miniGas(s,lab){const d=towards(s,5),p=clampP(START-d),Xm=mm=>72+mm*1.15
  for(let mm=0;mm<=120;mm+=20)g+=`<line class="f-thin" x1="${Xm(mm)}" y1="16" x2="${Xm(mm)}" y2="22"/><text class="f-sm" style="font-size:9px" x="${Xm(mm)}" y="32" text-anchor="middle">${mm}</text>`;
  g+=`<text class="f-sm" style="font-size:10px" x="92" y="52">${s.abs?"CO₂ absorber in":"No CO₂ absorber"}</text>`;
  g+=`<text class="f-sm" style="font-size:10px" x="92" y="66">${an?"Nitrogen, oil layer":"Air in the tube"}</text>`;
- g+=`<text class="f-sm" style="font-size:10px" x="92" y="80">${s.amt&&s.amt<1?"One-tenth of the yeast":"Yeast in glucose"}, ${s.temp} °C</text>`;
+ g+=`<text class="f-sm" style="font-size:10px" x="92" y="80">${s.amt&&s.amt<1?"One-tenth yeast":"Yeast in glucose"}, ${s.temp} °C</text>`;
  g+=`<text class="f-sm" style="font-size:10px" x="92" y="94">Capillary radius ${s.r} mm</text>`;
  return`<svg viewBox="0 0 220 150" role="img" aria-label="${esc(lab+": "+gdesc(s))}">${g}</svg>`;}
 function miniMB(temp){const t=mbEndOf(temp);
