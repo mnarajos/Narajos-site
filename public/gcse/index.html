@@ -4014,7 +4014,9 @@ FIGS.atomLi=function(nl){var g=circ(150,100,52,"f-thin")+circ(150,100,86,"f-thin
   g+=onRing(150,100,52,2,0)+onRing(150,100,86,1,-Math.PI/4);
   if(nl)g+='<path class="f-ink" d="M126 104L58 160M174 104L242 160M214 36L258 18"/>';
   if(!nl)g+=circ(40,205,7,"f-p")+'<text class="f-ptxt" x="40" y="209" text-anchor="middle">+</text><text class="f-sm" x="52" y="209">proton</text>'+circ(130,205,7,"f-n")+'<text class="f-sm" x="142" y="209">neutron</text>'+circ(222,205,5,"f-e")+'<text class="f-sm" x="232" y="209">electron</text>';
-  return svg("0 0 300 220","Diagram of an atom. The nucleus contains 3 protons, marked with a plus sign, and 4 neutrons, shown as plain circles. There are 2 electrons on the inner shell and 1 electron on the outer shell.",g);};
+  var description="An atom has a central cluster of circles: two plain circles at the top; plus, plus and plain across the middle; and plain then plus at the bottom. Two rings surround the cluster. Dark dots sit at the left and right of the inner ring and at the upper right of the outer ring. ";
+  description+=nl?"Positions 1 and 2 point to a plus and a plain circle in the cluster; 3 points to the outer dark dot; 4 sits on the inner ring.":"The key identifies plus circles as protons, plain circles as neutrons and dark dots as electrons.";
+  return svg("0 0 300 220",description,g);};
 FIGS.naShells=function(){return svg("0 0 260 250","Diagram of an atom with three electron shells: 2 electrons on the inner shell, 8 on the middle shell and 1 on the outer shell.",
   circ(130,125,40,"f-thin")+circ(130,125,70,"f-thin")+circ(130,125,100,"f-thin")+circ(130,125,15,"f-nuc")+onRing(130,125,40,2,0)+onRing(130,125,70,8,Math.PI/8)+onRing(130,125,100,1,-Math.PI/2));};
 FIGS.chromatogram=function(){var cols=[["X",[93,39]],["A",[93]],["B",[54]],["C",[39]],["D",[124]]],g='<rect class="f-cyto" x="20" y="10" width="260" height="200" rx="4"/><line class="f-zero" x1="20" x2="280" y1="30" y2="30"/><text class="f-sm" x="276" y="24" text-anchor="end">solvent front</text><line class="f-thin" x1="20" x2="280" y1="185" y2="185"/><text class="f-sm" x="276" y="202" text-anchor="end">start line (pencil)</text>';
