@@ -208,6 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-figures.js` — `a2/membrane/0` | A-level membranes `/alevel/#catchup-a2-membrane`; identify bilayer components. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-figures.js` — `a1/enzymes/1` | A-level enzymes `/alevel/#catchup-a1-enzymes`; follow induced fit. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-figures.js` — `a2/active/1` | A-level active transport `/alevel/#catchup-a2-active`; trace ileum co-transport. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-figures.js` — `a2/prok/0` | A-level prokaryotic cells `/alevel/#catchup-a2-prok`; identify bacterial structures. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-transport-figures.js` — `a3/xylem/0` | A-level xylem `/alevel/#catchup-a3-xylem`; trace water through a leaf. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-transport-figures.js` — `a3/xylem/1` cohesion | Same lesson; distinguish cohesion from adhesion in a water column. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-transport-figures.js` — `a3/phloem/0` | A-level phloem `/alevel/#catchup-a3-phloem`; trace source-to-sink mass flow. | Deferred — P1: water labels are squeezed between vessel outlines; a wider layout should be tested without shrinking text. |
@@ -1350,7 +1354,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-exchange-extra-figures.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification. Figures invoked from other modules remain in discovery.
 - [ ] `public/alevel/catchup-exchange-figures.js` — Twenty figures recorded above; identify and inspect remaining diagrams, placements and accessibility verification.
 - [ ] `public/alevel/catchup-farming-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-figures.js` — Four active figures recorded above. Identify remaining figures and placements; the eukaryotic cell and alveolar exchange titles did not render in their apparent lessons and may be overridden.
 - [ ] `public/alevel/catchup-foundation-gene-figures.js` — Five locally defined figures recorded above; check replaced/reused figures and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-control-figures.js` — Locally defined figures recorded above; check further dynamic uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Locally defined cDNA figure recorded above; check reused figures, additional uses and outstanding accessibility verification.
@@ -1489,3 +1493,5 @@ A-level response core: inspected six key-ideas figures at 320 and 1280 px. Movem
 A-level response figures: inspected six key-ideas figures at 320 and 1280 px. Shortened an IAA marker clear of the shoot label and connected glycogenolysis to the breakdown arrow; inspected before and after at 320 and 1280 px and after at 768 px. Pressure signalling states the threshold condition, and retinal circuitry and neurone lengths are qualified as simplified. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements including the eye alias, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level transport diagrams: inspected the three active local figures at 320 and 1280 px. Captions qualify the simplified leaf and hydrogen-bond models; the mass-flow arrows and source/sink directions agree with the description. Its water labels crowd the vessel boundaries, so wider arrangement is deferred. The potometer and ringing placements use compact overrides inventoried separately. No source changes. Tablet, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+
+A-level catch-up base figures, first group: inspected four active key-ideas figures at 320 and 1280 px. The membrane key names structures, induced fit is qualified as schematic, and the ileum caption explicitly notes omitted potassium movement. The eukaryotic-cell and alveolar titles were absent from their apparent lesson placements; investigate overrides before treating those definitions as active. No source changes. Tablet, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
