@@ -229,6 +229,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/drawing-bank.js` — `arterial.outline` | Same activity; judge an artery tissue plan. | Reviewed — no change in checked candidate state. |
 | `public/alevel/drawing-bank.js` — `paper` onion-cell model | Biological drawings `/alevel/#exam-drawings`, paper-drawing self-review; compare a separately observed neighbouring cell with a labelled model. | Reviewed — no change in checked self-review state. |
 | `public/alevel/drawing-worked.js` — tiger frog erythrocyte model | Biological drawings `/alevel/#exam-drawings`; model a labelled drawing and calibrated scale bar from a credited micrograph. | Reviewed — no change in checked worked and enlarged states. |
+| `public/alevel/osmosis-pilot.js` — `learn-water` | RP3 osmosis `/alevel/#practical-3?route=learn&task=learn-water`; show an illustrative water-potential comparison. | Reviewed — no change in checked teaching state. |
+| `public/alevel/osmosis-pilot.js` — `learn-graph` | RP3 osmosis `/alevel/#practical-3?route=learn&task=learn-graph`; estimate zero mass change using a simulated graph and equivalent table. | Reviewed — no change in checked teaching state. |
 | `public/alevel/chromatography/index.html` — `PAIRS.length` | RP7 chromatography simulation, Compare task 1; compare short and long chromatogram runs. | Reviewed — no change in checked question state. |
 | `public/alevel/chromatography/index.html` — `PAIRS.solvent` | Same simulation, Compare task 2; compare solvent effects. | Reviewed — no change in checked question state. |
 | `public/alevel/chromatography/index.html` — `PAIRS.shade` | Same simulation, Compare task 3; compare simulated pigment intensity. | Reviewed — no change in checked question state; captions qualify model intensity and real measurements. |
@@ -1427,7 +1429,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/inheritance-carrier/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/mitosis-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/osmosis-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/osmosis-pilot.js` — Two locally authored teaching figures recorded above; check other placements and accessibility verification.
 - [ ] `public/alevel/plant-transport/plant-transport.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/practical-chromatography.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/practical-methods.js` — Not reviewed; identify relevant diagrams and contexts.
@@ -1558,3 +1560,5 @@ RP7 comparison diagrams: followed the student Compare sequence through all five 
 RP7 Apply diagrams: followed six student questions and inspected the four distinct assessment diagrams at 320 and 1280 px, including both placements of the TLC and unknown diagrams. The flawed setup intentionally has an open tube, ink line, submerged origin and late front marking; moved its crossing leader lines without altering those assessed features, then inspected at 320, 768 and 1280 px. TLC labels and ruler text render at approximately 10 CSS px at 320 px; enlargement exists but compact legibility remains deferred. The autumn model’s faint pigment differences also need a non-colour treatment that preserves question demand. RP7 feedback and accessibility suites and the site check passed. Other placements, tablet checks for unchanged figures, colour-vision, browser zoom and screen-reader checks remain. PR #207 changes separate parts of the same file; recheck integration. See Git history.
 
 Co-transport refresher still state: inspected the rendered reduced-motion figure in its practice context at 320, 768 and 1280 px. Sodium and glucose have different shapes and text labels as well as colour; adjacent text explains the carrier sequence when motion is reduced. No source changes. Contrast, colour-vision, browser zoom and screen-reader checks remain; the moving simulation was not audited here. See Git history.
+
+RP3 osmosis teaching figures: inspected the CSS water-potential model and graph at 320, 768 and 1280 px in their learning tasks. The −300 to −600 kPa net direction is correct, the graph’s plotted values match the equivalent table, and the zero estimate is left for the question. The graph is hidden from assistive technology in favour of the table. No source changes. Contrast, colour-vision, browser zoom, screen-reader and other placements remain to check. See Git history.
