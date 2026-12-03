@@ -2001,9 +2001,11 @@ Source: `public/human-biology/skills.js`, `graphHTML(g)`. The same renderer plot
 | Dataset | Context and purpose | Status |
 | --- | --- | --- |
 | F170 viable count | `/human-biology/#catchup/f170/4.1.4`; interpret phases and net change on a log₁₀ viable-count graph. | Deferred — P1: graph text is very small at 320 px; assess a readable shared layout. |
-| F170 glucose tolerance | `/human-biology/#catchup/f170/3.1.2` and `learn-glucose-guided` Challenge question; compare fictional glucose readings. | Deferred — P1: graph text is very small at 320 px; Challenge reuse remains to inspect. |
-| Seeded antibody response | Skills `graph` and `rate` worked and independent questions; read a value or calculate a rate. | Not reviewed. |
-| Kidney transplant creatinine | `kidney-evidence`, patient A guided graph; read fictional measurements. | Not reviewed. |
-| Cumulative heartbeat count | F171 `f171-method-time-rate`; calculate a rate from a fictional graph. | Not reviewed. |
+| F170 glucose tolerance | `/human-biology/#catchup/f170/3.1.2` and `learn-glucose-guided` Challenge question; compare fictional glucose readings. | Deferred — P1: graph text is very small at 320 px in both contexts. |
+| Seeded antibody response | Skills `graph` and `rate` worked and independent questions; read a value or calculate a rate. | Deferred — P1: axis labels are very small on mobile; check independent variants. |
+| Kidney transplant creatinine | `kidney-evidence`, patient A guided graph; read fictional measurements. | Reviewed — no change in the checked first question; other steps remain. |
+| Cumulative heartbeat count | F171 `f171-method-time-rate`; calculate a rate from a fictional graph. | Deferred — P1: axis labels are very small on mobile. |
 
 Shared graph initial teaching review: inspected the viable-count and glucose-tolerance worked examples at 320, 768 and 1280 px. Plotted points match the data and worked text; the values-table disclosure supplies an alternative. Axis and tick labels shrink to around 8 px on mobile. A shared change would affect assessment and transplant contexts, so defer until those uses are checked and a local, readable layout is verified. No source change. Other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history.
+
+Shared graph reuse: inspected the Skills graph/rate worked examples, patient A transplant first question, F171 heartbeat question and F170 glucose Challenge reuse at 320, 768 and 1280 px (the question fixtures select existing bank items). The plotted values and labels agree with the supplied data and existing table disclosures. The kidney graph uses a wider label margin and visible point values; other mobile graphs have very small axis text. Defer the shared layout until it can be tested across teaching, generated and assessed variants without changing demand. Check the remaining kidney steps, seeded independent variants, contrast, colour-vision, browser zoom and manual screen-reader behaviour. No source changes. See Git history.
