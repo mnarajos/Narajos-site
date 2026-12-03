@@ -209,7 +209,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
 | `public/alevel/catchup-energy-mechanism-figures.js` — `a5/calvin/0` | A-level Calvin cycle `/alevel/#catchup-a5-calvin`; count carbons in fixation. | Reviewed — no change; no priority finding in checked lesson. |
-| `public/alevel/catchup-energy-mechanism-figures.js` — `a5/calvin/1` | Same lesson; follow reduction and regeneration. Also used in `/alevel/#catchup-a5-traps5`; reuse remains to be checked. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-mechanism-figures.js` — `a5/calvin/1` | Same lesson; follow reduction and regeneration. Also used in Exam Skills `/alevel/#exam-calvin` key idea and recap `/alevel/#catchup-a5-traps5`; recap remains to be checked. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-mechanism-figures.js` — `a5/calvin/2` | Exam Skills `/alevel/#exam-calvin`, worked example steps 4–5; follow carbon through fixation and regeneration. | Reviewed — no change; no priority finding in checked step 4. |
 | `public/alevel/catchup-energy-mechanism-figures.js` — `a5/krebs/0` | A-level respiration `/alevel/#catchup-a5-krebs`; trace the link reaction. | Reviewed — no change; no priority finding in checked lesson. |
 | `public/alevel/catchup-energy-mechanism-figures.js` — `a5/krebs/1` | Same lesson; follow carbon through a turn of the Krebs cycle. | Reviewed — no change; no priority finding in checked lesson. |
 | `public/alevel/catchup-exchange-extra-figures.js` — `cardiacOutput` | A-level exchange context `/alevel/#catchup-a3-ctx3`; calculate illustrative cardiac output. | Reviewed — no change; no priority finding in checked use. |
@@ -369,7 +370,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
 
-A-level energy mechanisms (partial): inspected fixation, reduction and regeneration, the link reaction and a Krebs cycle turn in their lesson contexts at 320 and 1280 px. Captions explain simplifications and the fixation carbon counts are consistent. No source changes. Discover where the `a5/calvin/2` carbon-counting variant is actually student-facing and inspect the reduction figure’s recap reuse. Other module figures and uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+A-level energy mechanisms (partial): inspected fixation, reduction and regeneration, the link reaction and a Krebs cycle turn in their lesson contexts at 320 and 1280 px. Captions explain simplifications and the fixation carbon counts are consistent. No source changes. The `a5/calvin/2` variant is used in Exam Skills worked-example steps 4–5: inspected step 4 at 320 and 1280 px. Its carbon totals are consistent. The sticky header obscures the heading in the desktop capture. The reduction figure is also visible in the Exam Skills key idea at both widths; inspect its lesson recap reuse and the fifth worked step. Other module figures and uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level exchange extras: inspected cardiac output, plant transport and association figures at 320 and 1280 px. The cardiac-output calculation agrees with its inputs, the plant caption qualifies different sieve-tube directions, and the scatterplot is labelled illustrative. No source changes. This module also invokes figures owned by other modules; those remain in discovery. Additional dynamic uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1050,7 +1051,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Four figures recorded above; discover the carbon-counting variant and remaining figures and uses, then complete outstanding accessibility checks.
+- [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Five figures recorded above; discover remaining figures and uses, then complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-exchange-extra-figures.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification. Figures invoked from other modules remain in discovery.
