@@ -23,6 +23,9 @@ try {
   assert.match(await y8.locator('a').first().innerText(),/Health/i);
   assert.equal(await page.getByRole('link',{name:'Year 9'}).getAttribute('href'),'/science-catch-up/?year=9');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await page.getByRole('link',{name:'Year 9'}).click();
+  await page.locator('[data-catchup-catalogue] a[href*="lesson/?topic="]').first().waitFor();
+  assert.equal(new URL(page.url()).searchParams.get('year'),'9');
   await page.goto(base+'/ks3/#year-7');
   await y7.locator('a').first().waitFor();
   assert.equal(await y7.evaluate(e=>e.open),true);
