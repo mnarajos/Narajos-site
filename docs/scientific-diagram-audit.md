@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-response-recap-figures.js` — `cones` | A-level eye `/alevel/#catchup-a6-eye` and recap `/alevel/#catchup-a6-traps6`; compare schematic cone sensitivity. | Reviewed — no change in checked uses. |
+| `public/alevel/catchup-response-recap-figures.js` — `receptors` | A-level heart-rate control `/alevel/#catchup-a6-hrcontrol`; show receptors and signals to the medulla. | Updated and verified — P1: moved receptor-sites label clear of the arrows. |
+| `public/alevel/catchup-response-recap-figures.js` — `pct` | A-level kidney `/alevel/#catchup-a6-kidney`; trace proximal-tubule reabsorption. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-energy-neural-figures.js` — `a6/resting/1` | A-level resting potential `/alevel/#catchup-a6-resting`; distinguish pump and potassium channel. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-energy-neural-figures.js` — `a6/actionpot/0` and alias `/1` | A-level action potential `/alevel/#catchup-a6-actionpot`; interpret a qualitative potential graph. | Reviewed — no change in first checked placement; other placements remain. |
 | `public/alevel/catchup-energy-neural-figures.js` — `a6/kidney/0` | A-level kidney `/alevel/#catchup-a6-kidney`; trace filtrate through the nephron. | Reviewed — no change in checked lesson. |
@@ -394,6 +397,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level response recap: inspected the three locally defined figures at 320 and 1280 px, including the cone graph reuse. Its line styles and labels distinguish the normalised schematic curves. Moved the receptor-sites label clear of the signalling arrows and compared before/after at 320 and 1280 px; inspected the update at 768 px. Arrow endpoints and content are unchanged. Visual-integrity and site checks and `git diff --check` passed. Additional reuses, tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level neural and succession figures: inspected resting potential, action potential, nephron, primary succession and the reflex arc at 320 and 1280 px. Pump directions and threshold labelling match the explanations; the nephron is explicitly qualified as simplified. The action-potential, succession and reflex figures appear repeatedly within their lessons: check each placement and defer removal pending teaching-context judgement. Other reuses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. No source changes. See Git history for this review.
 
@@ -1111,7 +1116,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-response-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-response-recap-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-risk-surface-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-single-cell-exchange.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-synapse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
