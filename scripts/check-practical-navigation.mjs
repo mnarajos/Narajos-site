@@ -185,8 +185,8 @@ try {
       await independent.getByRole('radio',{name:answer}).check();
       await independent.getByRole('button',{name:'Check answer'}).click();
       assert.equal(await independent.getByRole('status').getAttribute('data-outcome'),'independent');
-      await page.getByRole('link',{name:'Open simulation',exact:true}).click();
-      assert.equal(await independent.getByRole('status').getAttribute('data-outcome'),'independent');
+      await page.getByRole('link',{name:number===10?'Open the original choice-chamber model':'Open soil moisture and quadrats model',exact:true}).click();
+      assert.equal(await independent.getByRole('status',{includeHidden:true}).getAttribute('data-outcome'),'independent');
       assert.equal(await evidence.innerText(),initial);
     }
     await page.goto(base+'/teaching/simulations/');
