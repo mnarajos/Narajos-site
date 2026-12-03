@@ -1396,7 +1396,7 @@ KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates 
 | `meltingGraph()` | KS3 states of matter; interpret a qualitative heating curve. | Reviewed — no change in checked explanation. |
 | `earthOrbit()` | KS3 space; compare rotation and orbit. | Reviewed — no change in checked explanation. |
 | `electromagnet()` | KS3 electricity; show a coil in a complete circuit. | Reviewed — no change in checked explanation. |
-| `neutralisation()` | KS3 acids and alkalis; interpret pH change. | Not reviewed. |
+| `neutralisation()` | KS3 acids and alkalis; interpret pH change. | Reviewed — no change in checked explanation. |
 | `breathing()` | KS3 respiration; distinguish breathing from cellular respiration. | Not reviewed. |
 | `humanFertilisation()` — flower and human | KS3 reproduction; compare fertilisation contexts. | Not reviewed — inspect both figures. |
 | `rockFormation()` — sedimentary and igneous | KS3 earth structure; compare formation routes. | Not reviewed — inspect both figures. |
@@ -1410,6 +1410,8 @@ KS3 states-of-matter explanation figures: inspected the solid-vibration, liquid-
 KS3 electromagnet explanation: inspected the closed-loop schematic at 320, 768 and 1280 px. The wire traces through the cell, closed switch and coil; the coil intentionally overlaps the iron core. Labels and the alternative identify the components, while the caption explains the effect of opening the switch. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 rotation and orbit: inspected the space explanation at 320, 768 and 1280 px. The spin arrow and orbital path are distinct, their approximate periods are labelled, and the caption says sizes and distances are not to scale. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 pH change: inspected the alkali-addition explanation at 320, 768 and 1280 px. The linearly spaced readings move from pH 3 to pH 6, both below the labelled neutral value 7; the caption and alternative explain the outcome without requiring colour. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional diagrams from `ks3-lessons.js` using HTML/CSS and SVG. The following were confirmed visible in their Learn contexts; repeated worked uses share the same source. The comparisons in `ks3-explorations.js`, question references and other dynamic states need separate triage. Tables, decorative icons and the animated particle simulation are not counted as standalone diagrams. See Git history.
 
