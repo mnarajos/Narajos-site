@@ -42,6 +42,16 @@ try {
       await page.getByRole('button',{name:'Check',exact:true}).click();
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     }
+    for (const [fig,description,position] of [
+      ['polyChain','first, third and fourth bonds',1],
+      ['polyChain2','first, fourth and sixth bonds',2]
+    ]) {
+      await page.evaluate(f => window.__auditShow('digestion',f),fig);
+      const alt = await page.locator('svg[role="img"]').last().getAttribute('aria-label');
+      assert.ok(alt.includes(description));
+      await page.getByRole('button',{name:`Position ${position}: empty`,exact:true}).click();
+      await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    }
     await page.close();
   }
   console.log('A-level gas-exchange alternatives and answer checks passed.');
