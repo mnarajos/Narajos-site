@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-predator-prey-cause.js` — `a7/interact`, group 1 | A-level interactions `/alevel/#catchup-a7-interact`; show one possible predator–prey sequence. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-promoter-terminator.js` — `a8/fragments`, group 1 | A-level gene fragments `/alevel/#catchup-a8-fragments`; locate regulatory regions and transcription direction. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-proton-leak.js` — `a5/ctx5`, group 1 | A-level respiration context `/alevel/#catchup-a5-ctx5`; compare ATP synthase and a leak route. | Updated and verified — P2: spaced the route descriptions for easier separation. |
 | `public/alevel/catchup-phosphorus-decomposition.js` — `a5/phosphorus`, group 1 | A-level phosphorus cycle `/alevel/#catchup-a5-phosphorus`; connect decomposition, sediment and weathering. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-plant-fungus.js` — `a2/euk`, group 2 | A-level eukaryotic cells `/alevel/#catchup-a2-euk`; compare plant and yeast cell walls. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-plasmid-amplification.js` — `a8/invivo`, group 0 | A-level in-vivo amplification `/alevel/#catchup-a8-invivo`; follow a recombinant plasmid through cell division. | Updated and verified — P1: added tick markers and a key so the inserted gene is identifiable without colour. |
@@ -239,6 +242,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level predator–prey, gene construct and proton leak: inspected the key-ideas figures at 320 and 1280 px. Spaced the proton-route descriptions and inspected the result at 320, 768 and 1280 px; checked its render call site. Visual-integrity and site checks passed. The sticky page header obscures the predator–prey key in the desktop element capture; it was visible at mobile width. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level phosphorus, plant and yeast walls, and plasmid amplification: inspected all three key-ideas figures at 320 and 1280 px. Added ticks and a key to distinguish inserted genes without colour and updated the SVG description; inspected the result at 320, 768 and 1280 px, plus grayscale at 320 px, and checked its render call site. Visual-integrity and site checks passed. Tablet inspection of the unchanged figures, further colour-vision, contrast, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -889,10 +894,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-population-recap.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-practicals-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-predator-prey-cause.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-promoter-terminator.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-protein-detail.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-proton-leak.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-quadrat-estimate.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-respirometer-control.js` — Not reviewed; identify relevant diagrams and contexts.
