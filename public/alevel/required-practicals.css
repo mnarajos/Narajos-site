@@ -21,12 +21,14 @@
   gap: .55rem;
 }
 .rp-footer, .rp-activity .actions { position: static; background: none; padding-block: 0; }
+.rp-table-scroll { max-width: 100%; overflow-x: auto; }
+.rp-table-scroll:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 2px; }
 .rp-activity .rp-table { width: 100%; border-collapse: collapse; }
 .rp-table th, .rp-table td {
   padding: .35rem;
   border-bottom: 1px solid var(--line);
   text-align: start;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 .rp-question .actions { margin-block: .75rem .25rem; }
 .rp-options { padding: 0; margin: 0; min-width: 0; border: 0; }

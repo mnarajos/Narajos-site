@@ -61,6 +61,9 @@ try {
     assert.match(await page.locator('#result-plot').innerText(),/Absorbance at 520 nm/);
     await page.locator('#raw summary').click();
     assert.equal(await page.locator('#results tbody tr').count(),6);
+    const resultsRegion=page.locator('#results .beetroot-table-scroll');
+    assert.equal(await resultsRegion.getAttribute('tabindex'),'0');
+    assert.equal(await resultsRegion.evaluate(el=>getComputedStyle(el).overflowX),'auto');
     await page.locator('#calibration summary').click();
     await page.getByRole('radio',{name:'Straight line',exact:true}).check();
     await page.locator('#gguide').click();

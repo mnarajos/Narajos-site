@@ -20,7 +20,8 @@ permissions:
 jobs:
   chromium-checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    # The full route suite and fresh browser installation can exceed 18 minutes.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,6 +37,10 @@ jobs:
         run: node scripts/check-diagram-clarity.mjs
       - name: Check instructional layouts
         run: node scripts/check-instructional-layout.mjs
+      - name: Check practical table layouts
+        run: node scripts/check-practical-table-layout.mjs
+      - name: Check revision table layouts
+        run: node scripts/check-revision-table-layout.mjs
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
       - name: Test A-level Topic 2 learning routes

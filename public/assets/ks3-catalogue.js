@@ -92,6 +92,9 @@ function renderTable(visual) {
     for (const value of row) tr.insertCell().textContent = value;
   }
   const wrapper = element("div", "", "writing-data");
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
+  wrapper.setAttribute("aria-label", visual.caption);
   wrapper.append(table);
   return wrapper;
 }
