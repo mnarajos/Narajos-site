@@ -1471,7 +1471,7 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 | Earth day/night — daytime | KS3 `space`; location faces the Sun. | Reviewed — no change in checked teaching state. |
 | Earth day/night — evening | KS3 `space`; location reaches the edge of the dark side. | Reviewed — no change in checked teaching state. |
 | Earth day/night — night | KS3 `space`; location faces away from the Sun. | Reviewed — no change in checked teaching state. |
-| Periodic group lists | KS3 `periodic-table`; compare groups 1 and 0. | Not reviewed — inspect uses and revealed comparison. |
+| Periodic group lists | KS3 `periodic-table`; compare groups 1 and 0 in initial and revealed teaching states. | Reviewed — no change. Inspected both states at 320, 768 and 1280 px; each named group remains a separate ordered list, including the added rubidium and krypton. The Revise question has no diagram. Contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history. |
 | Circuit A, open (`svgCircuit(false)`) | KS3 `electricity` Learn; identify a gap in the loop. | Reviewed — no change in checked teaching state. |
 | Circuit A, closed (`svgCircuit(true)`) | KS3 `electricity` Learn; show the loop after closing the switch. | Reviewed — no change in checked teaching state. |
 | Circuit B, closed (`svgCircuit(true)`) | KS3 `electricity` Learn; compare a complete loop. | Reviewed — no change in checked teaching state. |
