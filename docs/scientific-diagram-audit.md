@@ -208,6 +208,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-named-vessels.js` — `a3/circulation`, pulmonary route | A-level circulation `/alevel/#catchup-a3-circulation`; trace heart–lung vessels. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-named-vessels.js` — `a3/circulation`, body and kidney routes | Same lesson; trace systemic and renal vessels. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-smooth-lysosome.js` — `a2/euk`, group 1 | A-level eukaryotic cells `/alevel/#catchup-a2-euk`; illustrate smooth ER and lysosomal digestion. | Updated and verified — P1: moved two labels and expanded the cell outline so it no longer crosses them. |
 | `public/alevel/catchup-nucleic-comparison.js` — `a1/nucleic`, group 1 | A-level nucleic acids `/alevel/#catchup-a1-nucleic`; compare schematic DNA and RNA. | Updated and verified — P1: interrupted the RNA backbone behind phosphate letters so they remain readable. |
 | `public/alevel/catchup-light-electron-flow.js` — `a5/lightdep`, group 1 | A-level light-dependent reactions `/alevel/#catchup-a5-lightdep`; trace electrons and products. | Reviewed — no change; no priority finding in this use. |
@@ -268,6 +270,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level named vessels: inspected both circulation key-ideas figures at 320 and 1280 px. The pulmonary, systemic and renal routes are labelled and directed consistently with their captions. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level endomembrane system and nucleic acids: inspected both key-ideas figures before and after at 320 and 1280 px and the revised figures at 768 px. Moved the lysosome and material labels clear of the cell boundary, and opened small gaps in the RNA backbone behind phosphate letters. Checked render call sites; visual-integrity and site checks passed. Contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -927,7 +931,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-metabolism-practicals.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-muscle-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-named-vessels.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-processes.js` — Not reviewed; identify relevant diagrams and contexts.
