@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-calvin-supply.js` — `ALevelCalvinSupply`, first Calvin worked state | A-level exam skills `/alevel/#exam-calvin`; relate light-dependent products to the Calvin cycle. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-antigen-bonds.js` — `a4/linkp1/1`, antigen change | A-level Paper 1 links `/alevel/#catchup-a4-linkp1`; compare one possible mutation outcome. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-antigen-bonds.js` — `a4/linkp1/1`, recurring bonds | Same lesson; compare simplified glycosidic, ester, peptide and hydrogen bonds. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-aseptic-actions.js` — `a4/aseptic`, group 0 | A-level aseptic key ideas `/alevel/#catchup-a4-aseptic`; illustrate selected transfer actions. | Reviewed — no change; no priority finding. |
@@ -217,6 +218,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level Calvin supply: inspected the first worked-example figure in its exam-skills context at 320, 768 and 1280 px. The arrows identify ATP and reduced NADP supply, and the caption qualifies the schematic. No source changes. Contrast, colour-vision, zoom, screen-reader and other potential uses remain to check. See Git history for this review.
 
 A-level antigen, bonds and asepsis: inspected all three generated key-ideas figures at 320, 768 and 1280 px. The gene example is explicitly conditional, the bond notation is labelled and schematic, and the practical sequence includes cooling the loop. No source changes. Contrast, colour-vision, zoom, screen-reader and other potential uses remain to check. See Git history for this review.
 
@@ -806,7 +809,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/about/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-calvin-supply.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cardiac-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cell-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cell-organisation.js` — Not reviewed; identify relevant diagrams and contexts.
