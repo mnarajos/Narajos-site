@@ -1,10 +1,27 @@
 import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
+import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { servePublic } from './browser-test-site.mjs';
+// Verify the documented accessibility of each flagged source question.
+const source=await readFile(new URL('../public/alevel/index.html',import.meta.url),'utf8');
+const sections=[...source.matchAll(/^ \{id:"([a-z0-9]+)".*?title:"[^"]+"/gm)];
+let bypassed=0;
+for(let i=0;i<sections.length;i++) {
+ const block=source.slice(sections[i].index,sections[i+1]?.index ?? source.length);
+ const questions=[...block.matchAll(/^\s+(\{"t":.*\}),?$/gm)].map(m=>JSON.parse(m[1]));
+ const selected=questions.filter(q=>q.prerequisiteOnly);
+ if(!selected.length) continue;
+ bypassed+=selected.length;
+ assert(questions.some(q=>!q.prerequisiteOnly),sections[i][1]+' has a non-recall alternative');
+ assert(selected.every(q=>!q.task),sections[i][1]+' has a direct task URL; update the inventory');
+}
+assert.equal(bypassed,44);
 const {server,base}=await servePublic();
 let browser;
 try {
- browser=await chromium.launch({executablePath:process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || '/usr/bin/chromium'});
+ const executablePath=process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? '/usr/bin/chromium' : undefined);
+ browser=await chromium.launch({executablePath});
  for(const width of [320,1280]) {
   const page=await browser.newPage({viewport:{width,height:850}});
   await page.addInitScript(()=>{ window.name='kstest'; localStorage.setItem('keystone-aqa-alevel-biology-v1',JSON.stringify({tier:'F',tierSet:true,best:{'a1:test':{F:95,checkedIndependent:{F:95}}}})); });
@@ -15,6 +32,11 @@ try {
   assert.equal(await page.evaluate(()=>window.__k.tierState().old.checkedIndependent.F),95);
   assert.equal(await page.evaluate(()=>window.__k.tierState().mastered),false);
   assert.equal(await page.evaluate(()=>window.__k.tierState().count),2);
+  assert.deepEqual(await page.evaluate(()=>{
+   const first=new Map([[{t:'mcq'},'independent'],[{t:'mcq'},'supported'],[{t:'short'},'self-reviewed']]);
+   const {checked,independent,percent}=window.NarajosAssessment.lessonEvidence({first});
+   return {checked,independent,percent};
+  }),{checked:2,independent:1,percent:50});
   assert.deepEqual(await page.evaluate(()=>window.__k.practiceSelection()),{practice:['diagnostic','stretch'],all:['basic','diagnostic','stretch']});
   await page.goto(base+'/alevel/#topic-a2');
   const euk=page.locator('.concept').filter({has:page.locator('h3 a[href="#catchup-a2-euk"]')});
