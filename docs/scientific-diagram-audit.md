@@ -1755,7 +1755,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/human-biology/skills.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/human-biology/teaching.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/ks3/adaptation/index.html` — Discovery in progress: five inline or CSS-drawn teaching states inventoried above; check generated additions and question reuses.
+- [x] `public/ks3/adaptation/index.html` — Discovery complete: five inline or CSS-drawn teaching states are inventoried above. The guided and check questions use text rather than additional adaptation diagrams; the external HHMI pictures are excluded.
 - [ ] `public/ks3/cells/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/ks3/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
