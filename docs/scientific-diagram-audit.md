@@ -1379,6 +1379,21 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies the following original stills to `/ks3/lesson/?topic=<id>`; the pollen states and shared air sac/periodic outline are recorded separately. Credits for separate photographs remain outside this audit. Each paired or staged model needs contextual review, including its changed state and any assessment reuse. See Git history.
+
+| Shared model source | Lesson context and purpose | Status |
+| --- | --- | --- |
+| `cyclist(false/true)` | `forces`; compare balanced and unbalanced forces on a moving cyclist. | Not reviewed — inspect both states and any assessment reuse. |
+| `flask(open,after)` | `chemical-reactions`; compare open and sealed systems before and after fizzing. | Not reviewed — inspect all four stills. |
+| `lightningModel()` | `light-and-sound`; compare arrival of light and thunder in three stages. | Not reviewed — inspect all stages. |
+| `vacuum()` | `light-and-sound`; compare light and sound in an evacuated chamber. | Not reviewed — inspect changed state. |
+| `cart(distance,work)` | `work-done`; compare distance at a fixed force and related work. | Not reviewed — inspect all distinct stills. |
+| `respiration(root)` | `respiration` and `the-body`; relate respiration inputs and products in root and muscle cells. | Not reviewed — inspect both variants and reuses. |
+| `rocks(true)` | `earth-structure`; show solid rock changed by heat and pressure. | Not reviewed — inspect the generated schematic; credited rock photographs excluded. |
+| `evaporation()` | `separating-techniques`; show water removal from salt solution. | Not reviewed — inspect changed state. |
+| `leaf(dark)` | `photosynthesis`; compare a leaf in light and darkness. | Not reviewed — inspect both states. |
+| `metals(reversed)` | `metals`; compare displacement and its reverse before and after. | Not reviewed — inspect all four stills. |
+
 Shared `public/assets/catchup-models.js` discovery: the drawing helpers support other separately inventoried modules; this file also defines the original air-sac schematic (basic, detailed and thicker-barrier variants) and a CSS periodic-table outline. Known uses include KS3 the-body, Year 9 gas-exchange and periodic-table catch-up, a Year 9 scaffold and GCSE respiration-exercise teaching. Group the shared source across contexts and inspect the still states without changing controls. See Git history.
 
 | Diagram source | Known context and instructional purpose | Status |
