@@ -1383,6 +1383,18 @@ Pollen model review: inspected the three model states and four sequence stages i
 | --- | --- | --- |
 | `public/teaching/focused-writing/gcse/temperature-change-method/index.html` — inline insulated cup | GCSE Focused Writing, Plan a fair temperature test; identify the apparatus for a written method. The existing labels support, rather than assess, equipment identification. | Updated and verified — P1: enlarged labels and wrapped the cup label, with its leader moved clear of the text. Compared the actual figure before and after at 320, 768 and 1280 px. Thermometer, lid, water and cup relationships and the existing accessible name remain unchanged. Shared-interaction and site checks passed. Contrast, browser zoom, colour-vision and manual screen-reader checks remain. See Git history. |
 
+## Confirmed diagrams: KS3 adaptation lesson
+
+Source: `public/ks3/adaptation/index.html`, `/ks3/adaptation/`. CSS-drawn and inline figures are distinct authored teaching diagrams; the HHMI comparison is external and excluded. Inspect each in its lesson context. See Git history.
+
+| Diagram | Instructional purpose | Status |
+| --- | --- | --- |
+| Pale bark comparison | Compare visibility of pale and dark insects. | Not reviewed. |
+| Dark bark comparison | Compare visibility of the same two insect appearances. | Not reviewed. |
+| Dark parent and offspring | Illustrate inheritance without excluding pale survivors. | Not reviewed. |
+| Initial population | Show four pale and four dark insects. | Not reviewed. |
+| Later population | Show two pale and six dark insects. | Not reviewed. |
+
 ## Discovery still required
 
 KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates additional authored static schematics used by lesson explanations and worked steps. The table records each distinct source figure; confirm which states are actually mounted and group any repeated placements. See Git history.
@@ -1743,7 +1755,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/human-biology/skills.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/human-biology/teaching.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/ks3/adaptation/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/ks3/adaptation/index.html` — Discovery in progress: five inline or CSS-drawn teaching states inventoried above; check generated additions and question reuses.
 - [ ] `public/ks3/cells/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/ks3/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
