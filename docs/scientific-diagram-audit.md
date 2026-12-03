@@ -1379,6 +1379,16 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+KS3 enzyme investigation discovery: `/teaching/enzyme-investigations/ks3/` has an authored initial SVG and `public/assets/enzyme-investigation.js` generates four fixed visual states when students test the enzyme/substrate pairs. These are still diagrams within an activity; review their scientific simplification, labels and alternatives without changing its behaviour. The GCSE and A-level pages load the script but contain no `data-enzyme-model` host. See Git history.
+
+| Diagram state | Instructional purpose | Status |
+| --- | --- | --- |
+| Initial amylase and two substrates | Show the choices before testing. | Not reviewed. |
+| Amylase + starch | Show the matching pair. | Not reviewed. |
+| Amylase + protein | Show the non-matching pair. | Not reviewed. |
+| Protease + starch | Show the non-matching pair. | Not reviewed. |
+| Protease + protein | Show the matching pair. | Not reviewed. |
+
 Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` creates the following original stills for `/science-catch-up/lesson/?topic=<id>`. Shared cell SVGs, the air-sac variants and periodic outline are recorded separately. Group repeat uses by source and inspect each still in its teaching and question context; the credited photographs elsewhere are excluded. See Git history.
 
 | Model and state | Lesson context and purpose | Status |
@@ -1613,8 +1623,8 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/assets/catchup-visuals.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/diagram-practice.css` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/diagram-practice.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/enzyme-investigation.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/graph-series.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/enzyme-investigation.js` — Four generated KS3 pair states and the initial HTML figure are inventoried above; inspect each in context. The GCSE and A-level pages have no model host.
+- [x] `public/assets/graph-series.js` — Shared rendering and label helper for live cardiac-cycle and enzyme-inhibition simulation plots; no standalone static diagram. Simulation behaviour and live plots are outside this audit.
 - [ ] `public/assets/ks3-catalogue.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/ks3-states.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/learning-feedback.js` — Not reviewed; identify relevant diagrams and contexts.
