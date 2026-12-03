@@ -1397,11 +1397,15 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 | Circuit B, closed (`svgCircuit(true)`) | KS3 `electricity` Learn; compare a complete loop. | Reviewed — no change in checked teaching state. |
 | Neutral-lamp circuit pair (`svgCircuit(...,true)`) | KS3 `electricity` Revise question; infer which circuit can light. | Reviewed — no change; question demand preserved. |
 | Runner and cyclist distance bars | KS3 `journey-speed`; compare distances over the same time. | Not reviewed. |
-| Seesaw moments | KS3 `balanced-moments`; compare moments for three right-hand positions. | Not reviewed — inspect each static state without changing controls. |
+| Seesaw moments — 1 m | KS3 `balanced-moments`; compare 20 N m left with 10 N m right. | Reviewed — no change in checked teaching state. |
+| Seesaw moments — 2 m | KS3 `balanced-moments`; compare equal moments. | Reviewed — no change in checked teaching state. |
+| Seesaw moments — 3 m | KS3 `balanced-moments`; compare 20 N m left with 30 N m right. | Reviewed — no change in checked teaching state. |
 
 KS3 circuit pair: inspected the open and closed teaching states and the actual first Revise question at 320, 768 and 1280 px. The closed switch completes the loop; the open switch leaves a visible gap. Keyboard activation closes A and the status reports that its lamp lights. In the assessment both lamps remain neutral, so the student must interpret the circuit; the alternatives describe the switch positions rather than stating which lamp lights. No source changes. Contrast, colour-vision, browser zoom, manual screen-reader and additional reuse checks remain. See Git history.
 
 KS3 lamp energy bars: inspected both opening comparison states, the first-lamp worked figure and the two-lamp Revise question at 320, 768 and 1280 px. Bar lengths agree with their labelled joules, and each lamp's outputs total 10 J. Labels and values convey the categories without colour alone; the question leaves the usefulness judgement to the learner. No source changes. Contrast, colour-vision, browser zoom, manual screen-reader and additional reuse checks remain. See Git history.
+
+KS3 seesaw moments: inspected the three right-weight positions at 320, 768 and 1280 px. The displayed moments are 20 N m versus 10, 20 or 30 N m, and the illustrated lower end matches the larger turning effect; the adjacent status states the same information. Keyboard selection of each distance worked. No source changes or simulation-behaviour changes. Question and other reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixed scale and apparatus frame inside the interactive toy-ramp model on `/teaching/focused-writing/order/`. The toy, board, release point and stop are dynamic; the fixed scale and its caption can be reviewed without altering simulation behaviour. The separately authored static worked-example ramp SVG is already recorded above. See Git history.
 
