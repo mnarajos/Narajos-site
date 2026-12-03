@@ -4395,7 +4395,7 @@ FIGS.hivFig=function(){var g='<circle class="f-cyto" cx="150" cy="125" r="80" st
  g+='<path class="f-thin" d="M156 25L232 12M93 182L40 222M184 150L262 196M140 98L40 38M153 162L238 240"/>';
  return svg("0 0 300 250","Diagram of HIV with five lines ending in numbered circles. They point to: a knob sticking out from the surface; the outer layer of the particle; a cone-shaped protein coat inside; two wavy strands inside the coat; and a small dot inside the coat.",g);};
 FIGS.mitosisFig=function(){var g="";function X(x,y){return '<path class="f-ink" style="stroke-width:3" d="M'+(x-5)+' '+(y-5)+'L'+(x+5)+' '+(y+5)+'M'+(x+5)+' '+(y-5)+'L'+(x-5)+' '+(y+5)+'"/>';}
- function V(x,y,d){return '<path class="f-ink" style="fill:none;stroke-width:3" d="M'+(x-d*8)+' '+(y-6)+'L'+x+' '+y+'L'+(x-d*8)+' '+(y+6)+'"/>';}
+ function V(x,y,d){return '<path class="f-ink" style="fill:none;stroke-width:3" d="M'+(x-d*8)+' '+(y-4)+'L'+x+' '+y+'L'+(x-d*8)+' '+(y+4)+'"/>';}
  // A metaphase
  g+='<circle class="f-cyto" cx="50" cy="70" r="34"/>';[52,64,76,88].forEach(function(y){g+=Ln(22,70,50,y,"f-thin")+Ln(78,70,50,y,"f-thin")+X(50,y);});
  // B telophase
@@ -4404,7 +4404,7 @@ FIGS.mitosisFig=function(){var g="";function X(x,y){return '<path class="f-ink" 
  // C prophase
  g+='<circle class="f-cyto" cx="210" cy="70" r="34"/><circle cx="210" cy="70" r="22" style="fill:none;stroke:var(--ink);stroke-dasharray:4 3"/>'+X(200,62)+X(218,58)+X(204,80)+X(220,78);
  // D anaphase
- g+='<ellipse class="f-cyto" cx="290" cy="70" rx="40" ry="32"/>';[56,70,84].forEach(function(y){g+=Ln(254,70,272,y,"f-thin")+Ln(326,70,308,y,"f-thin")+V(272,y,-1)+V(308,y,1);});
+ g+='<ellipse class="f-cyto" cx="290" cy="70" rx="40" ry="32"/>';[50,63,76,89].forEach(function(y){g+=Ln(254,70,272,y,"f-thin")+Ln(326,70,308,y,"f-thin")+V(272,y,-1)+V(308,y,1);});
  ["A","B","C","D"].forEach(function(l,i){g+=T_([50,130,210,290][i],128,l);});
  return svg("0 0 340 140","Four cells, A to D, at different stages of mitosis. A: X-shaped chromosomes lined up down the middle of the cell, attached to spindle fibres from both poles. B: the cell is pinching in the middle, with a new nucleus forming in each half. C: X-shaped chromosomes scattered inside a nucleus whose envelope is breaking down. D: V-shaped chromatids being pulled towards opposite ends of the cell.",g);};
 FIGS.fluidMosaic=function(){var g="";for(var x=12;x<=330;x+=14){if((x>88&&x<132)||(x>156&&x<196)||(x>212&&x<258)||(x>40&&x<72&&false))continue;

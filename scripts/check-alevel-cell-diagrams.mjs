@@ -11,7 +11,7 @@ try {
     await page.route('**/alevel/', async route => {
       const response = await route.fetch();
       const html = (await response.text()).replace('if(window.name==="kstest")window.__k=',
-        'if(window.name==="kstest")window.__auditShow=(c,f)=>{const cc=DATA.a2.byId[c];startLesson("a2",cc);L.queue=[cc.qs.find(q=>q.fig===f),DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase="q";showQ()};if(window.name==="kstest")window.__k=');
+        'if(window.name==="kstest")window.__auditShow=(c,f,i=0)=>{const cc=DATA.a2.byId[c];startLesson("a2",cc);L.queue=[cc.qs.filter(q=>q.fig===f)[i],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase="q";showQ()};if(window.name==="kstest")window.__k=');
       await route.fulfill({response,body:html});
     });
     await page.addInitScript(() => { window.name = 'kstest'; });
@@ -29,6 +29,25 @@ try {
         await page.getByRole('button',{name,exact:true}).click();
         await page.getByRole('button',{name:`Position ${i+1}: empty`}).click();
       }
+      await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    }
+    for (const index of [0,1]) {
+      await page.evaluate(i => window.__auditShow('mitosis','mitosisFig',i),index);
+      const svg = page.locator('svg[role="img"]').last();
+      // Four separate chromatids travel towards each pole in the anaphase cell.
+      for (const y of [50,63,76,89]) {
+        assert.equal(await svg.locator(`path[d="M280 ${y-4}L272 ${y}L280 ${y+4}"]`).count(),1);
+        assert.equal(await svg.locator(`path[d="M300 ${y-4}L308 ${y}L300 ${y+4}"]`).count(),1);
+      }
+      if (index === 0) {
+        for (const [position,cell] of ['Cell C','Cell A','Cell D','Cell B'].entries()) {
+          while (await page.locator('#ord .otext').allTextContents().then(items => items.indexOf(cell)) > position)
+            await page.getByRole('button',{name:`Move up: ${cell}`}).click();
+        }
+      } else {
+        await page.getByText('Cell D',{exact:true}).click();
+      }
+      await page.getByRole('button',{name:'Check',exact:true}).click();
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     }
     await page.close();
