@@ -1379,6 +1379,15 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+Shared `public/assets/catchup-models.js` discovery: the drawing helpers support other separately inventoried modules; this file also defines the original air-sac schematic (basic, detailed and thicker-barrier variants) and a CSS periodic-table outline. Known uses include KS3 the-body, Year 9 gas-exchange and periodic-table catch-up, a Year 9 scaffold and GCSE respiration-exercise teaching. Group the shared source across contexts and inspect the still states without changing controls. See Git history.
+
+| Diagram source | Known context and instructional purpose | Status |
+| --- | --- | --- |
+| `public/assets/catchup-models.js` — `airSac(false,false)` | KS3 the-body model and Year 9 scaffold; show oxygen crossing from an air sac into blood. | Not reviewed — inspect each context and responsive presentation. |
+| `public/assets/catchup-models.js` — `airSac(true,false)` | Year 9 gas exchange and GCSE respiration-exercise teaching; show the air sac, capillary and blood flow. | Not reviewed — inspect shared figure and both contexts. |
+| `public/assets/catchup-models.js` — `airSac(true,true)` | Year 9 gas exchange comparison; illustrate a longer diffusion path. | Not reviewed — verify the scientific comparison in context. |
+| `public/assets/catchup-models.js` — `periodicOutline()` | Year 9 periodic-table catch-up; show the positions of groups 1 and 0. | Not reviewed — inspect the generated grid in context. |
+
 Exam Skills local diagram discovery: `public/alevel/exam-skills.js` generates a water-potential calibration graph (`/alevel/#exam-osmosis`), a cardiac pressure graph with worked-step and independent-question states (`/alevel/#exam-pressures`), a chromatin-regulation schematic (`/alevel/#exam-regulation`), a worked epistasis model (`/alevel/#exam-a7epistasis`), and several causal-pathway variants in enzyme and inhibition questions. These are separate from the shared lesson figures already inventoried. Not reviewed — establish which states are actually mounted, then inspect each in context without revealing assessment answers. `visual()` also generates tables and reuses shared figures; classify those separately before counting. See Git history.
 
 | Diagram source | Intended context and purpose | Status |
@@ -1480,7 +1489,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/practical-simulations.js` — Choice-chamber setup and initial map backgrounds recorded above; dynamic behaviour is reserved for the separate simulation audit. Check remaining contexts and accessibility verification.
 - [ ] `public/alevel/respiration/index.html` — Discovery: five fixed Compare pairs (`absorber`, `arrange`, `little`, `methods`, `radius`) and four Apply diagram sources (`utube`, `woodlice`, `syringe` including air variant, `btb`) are reviewed and recorded above; check remaining placements and accessibility verification. Live bench, plots and animated models remain in the separate simulation audit. PR #207 changes this shared file; recheck before edits.
 - [ ] `public/alevel/water-potential/index.html` — Discovery: the fixed `DIAG.bars` assessment graph is inventoried above; other `DIAG` entries are data tables. Live bench, plots and animated cell models remain in the separate simulation audit. Check static states and other contexts.
-- [ ] `public/assets/catchup-models.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/catchup-models.js` — Three shared air-sac variants and one CSS periodic-table outline inventoried above; inspect all contexts and states. Helpers are also used by other modules, which require separate discovery.
 - [ ] `public/assets/catchup-visuals.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/diagram-practice.css` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/diagram-practice.js` — Not reviewed; identify relevant diagrams and contexts.
