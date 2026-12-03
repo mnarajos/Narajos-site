@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-gene-synthesis.js` — `a8/fragments`, group 0 | A-level gene fragments `/alevel/#catchup-a8-fragments`; illustrate chemical synthesis from a known sequence. | Updated and verified — P1: widened the synthesiser display to clear its label. |
 | `public/alevel/catchup-cardiac-figures.js` — `a6/heartrate/0` | A-level heartbeat `/alevel/#catchup-a6-heartrate` and recap `/alevel/#catchup-a6-traps6`; show SAN activity. | Reviewed — no change; no priority finding in these uses. |
 | `public/alevel/catchup-cardiac-figures.js` — `a6/heartrate/1` | Same contexts; trace AVN delay and ventricular conduction. | Updated and verified — P1: moved the non-conducting-layer label clear of the signal line. |
 | `public/alevel/catchup-cardiac-figures.js` — `a6/hrcontrol/1` | A-level heart-rate control `/alevel/#catchup-a6-hrcontrol`; compare nervous pathways. | Reviewed — no change; no priority finding in this use. |
@@ -317,6 +318,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level gene synthesis: inspected the key-ideas figure before and after at 320 and 1280 px and the revised figure at 768 px. Widened the sequence display to avoid text touching its border; the two labelled short sequences still match the illustrative sequence. Checked the render call site; visual-integrity and site checks passed. Contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level cardiac and χ² figures: inspected all six key-ideas figures at 320 and 1280 px, including the SAN and observed-count figures in their recap and worked-example contexts. Moved the AVN non-conducting-layer label off the signal and inspected the result at 320, 768 and 1280 px and its recap use at 320 and 1280 px. The χ² arithmetic and critical-value comparison agree with the hypothetical counts. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -985,7 +988,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-gene-control-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-gene-synthesis.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-techniques.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-genetics-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
