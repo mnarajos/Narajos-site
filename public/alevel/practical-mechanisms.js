@@ -49,7 +49,11 @@
   }
 
   function readings(host, headings, rows) {
-    const table = add(host, "table", null, "rp-table");
+    const region = add(host, "div", null, "rp-table-scroll");
+    region.setAttribute("role", "region");
+    region.setAttribute("aria-label", "Simulated observations");
+    region.tabIndex = 0;
+    const table = add(region, "table", null, "rp-table");
     const top = table.createTHead().insertRow();
     headings.forEach(label => { add(top, "th", label).scope = "col"; });
     const tbody = table.createTBody();

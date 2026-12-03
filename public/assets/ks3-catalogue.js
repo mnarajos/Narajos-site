@@ -8,6 +8,7 @@ import { addKS3Journey } from "./school-catchup-ks3.js";
 import { ks3CatchupModel } from "./ks3-catchup-models.js";
 import { separationOrder } from "./separation-order.js";
 import { ks3ExplanationVisuals } from "./ks3-step-visuals.js";
+import { particleAnimations } from "./ks3-particle-animations.js";
 
 const illustrations = {
   "fair-tests": ["ramps", "A green toy car on a low ramp and a blue car on a higher ramp."],
@@ -42,33 +43,32 @@ const activityLabels = {
 };
 const activityName = topic => activityLabels[topic.id || topic.href] || topic.unit;
 
-// Keep the topic list and the legacy year menus sourced from the same catalogue.
+// Keep each year in the order provided by the lesson catalogue.
 function topicsForYear(year) {
   return year === "8" ? [...curriculum[year], ...motionLessons] : curriculum[year];
 }
 
-function topicItem(topic, year, showYear = false) {
+function topicItem(topic) {
   const item = element("li");
   const url = new URL(topic.href || "/ks3/lesson/?topic=" + topic.id, location.origin);
   url.searchParams.set("guided", "1");
   const lessonLink = link("", url.pathname + url.search);
-  lessonLink.append(element("strong", activityName(topic)), element("span", (showYear ? "Year " + year + " · " : "") + topic.title));
+  lessonLink.append(element("strong", activityName(topic)));
   item.append(lessonLink);
   return item;
 }
 
-const topicList = document.querySelector("[data-ks3-topics]");
-if (topicList) {
-  const topics = Object.keys(curriculum).flatMap(year => topicsForYear(year).map(topic => ({topic, year})));
-  topics.sort((a, b) => activityName(a.topic).localeCompare(activityName(b.topic)) || a.year.localeCompare(b.year));
-  for (const {topic, year} of topics) topicList.append(topicItem(topic, year));
-}
-
 for (const list of document.querySelectorAll("[data-ks3-year]")) {
   const year = list.dataset.ks3Year;
-  for (const topic of topicsForYear(year)) list.append(topicItem(topic, year, true));
-  if (location.hash === "#year-" + year) list.closest("details").open = true;
+  for (const topic of topicsForYear(year)) list.append(topicItem(topic));
 }
+
+function openLinkedYear() {
+  const match = /^#year-(7|8)$/.exec(location.hash);
+  if (match) document.querySelector(`[data-ks3-year="${match[1]}"]`)?.closest("details")?.setAttribute("open", "");
+}
+openLinkedYear();
+window.addEventListener("hashchange", openLinkedYear);
 
 
 function disclosure(label, ...contents) {
@@ -92,6 +92,9 @@ function renderTable(visual) {
     for (const value of row) tr.insertCell().textContent = value;
   }
   const wrapper = element("div", "", "writing-data");
+  wrapper.tabIndex = 0;
+  wrapper.setAttribute("role", "region");
+  wrapper.setAttribute("aria-label", visual.caption);
   wrapper.append(table);
   return wrapper;
 }
@@ -451,12 +454,17 @@ function renderLesson(lesson, year, index) {
     explanation.append(scienceParagraph(text));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
+    if (lesson.id === "states-of-matter" && index === 0) explanation.append(particleAnimations());
     if (lesson.id === "health-and-lifestyle" && index === 0) {
       const media = element("lesson-media");
       media.setAttribute("resource", "food-energy");
       explanation.append(media);
     }
   });
+  if (lesson.id === "health-and-lifestyle") {
+    const sequence = renderVisual({type: "flow", caption: "From food to cells", panels: ["Food is eaten", "Digestion breaks large molecules into small soluble molecules", "Small intestine absorbs nutrients into blood", "Blood carries nutrients to cells"]});
+    explanation.append(sequence);
+  }
   teaching.append(recallFor(lesson.id), explanation);
   if (fairTests) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),

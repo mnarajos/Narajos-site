@@ -75,6 +75,7 @@
 .writing-task-menu ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr))}
 .writing-task-menu a{display:block;min-height:44px;border:1px solid #d4dcd8;border-radius:8px;padding:.5rem .7rem;background:white}
 .writing-data{overflow-x:auto}
+.writing-data:focus-visible{outline:3px solid #175466;outline-offset:2px}
 .trolley-setup{display:flex;align-items:center;min-height:7.5rem;position:relative;max-width:30rem;margin:0 auto 1rem;padding:0 2rem 2.4rem 1rem;border-radius:8px;background:#f0f7f4}
 .trolley-setup::after{position:absolute;content:"";height:3px;background:#50746c;left:1rem;right:2.55rem;top:calc(50% - .18rem)}
 .trolley-block,.trolley-load{border:2px solid #41746b;background:white;border-radius:5px;padding:.35rem;font-size:.85rem}
@@ -96,20 +97,20 @@
 .gas-model button{min-height:44px;border:1px solid #276a62;border-radius:8px;background:#f0f7f4;color:#20564f;padding:.4rem .8rem;font:inherit;font-weight:650;cursor:pointer}
 .ks3-lesson .gas-result{margin:.5rem 0 0}
 
-.ks3-year-menu details{border-top:1px solid #d4dcd8;padding:.45rem 0}
-.ks3-year-menu summary{padding:.6rem 0;min-height:44px;font-size:1.12rem;font-weight:700;cursor:pointer}
-.ks3-year-menu summary:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
-.ks3-year-menu .practice-choices{grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
-.ks3-year-menu .practice-choices a {
-  border-inline-start: .25rem solid #a84a13;
-  border-radius: var(--narajos-panel-radius, .875rem);
-  background: #fffaf3;
-}
-.ks3-year-menu .practice-choices a:hover {
-  background: #fcf0e7;
-  border-color: #a84a13;
-}
-.ks3-year-menu .practice-choices a:hover strong { text-decoration: underline; }
+.ks3-year-menu{max-width:52rem}
+.ks3-year-menu details{border:1px solid #e4d2c5;border-radius:.85rem;background:#fffaf6;margin:.8rem 0;overflow:visible}
+.ks3-year-menu summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.15rem;min-height:52px;border-radius:.8rem;background:#9c390d;color:#fff;font-size:1.12rem;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #632309}
+.ks3-year-menu summary::-webkit-details-marker{display:none}
+.ks3-year-menu summary::after{content:"＋";font-size:1.3rem;line-height:1}
+.ks3-year-menu details[open] summary::after{content:"−"}
+.ks3-year-menu summary:hover{background:#7e2d0a}
+.ks3-year-menu summary:active{transform:translateY(2px);box-shadow:0 1px 0 #632309}
+.ks3-year-menu summary:focus-visible,.ks3-topic-list a:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+.ks3-topic-list{list-style:none;padding:1rem;margin:0;display:grid;gap:.45rem}
+.ks3-topic-list a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem .85rem;border:1px solid #dbc5b6;border-radius:.6rem;background:#fff;color:#35271f;text-decoration:none;min-height:44px}
+.ks3-topic-list a::after{content:"→";color:#9c390d;font-weight:700}
+.ks3-topic-list a:hover{background:#fff0e6;border-color:#9c390d}
+.ks3-topic-list strong{display:block}
 .ks3-diagram{margin:0 0 .9rem;padding:.65rem;background:#f0f7f4;border-radius:8px}
 .ks3-diagram figcaption{font-weight:700;margin-bottom:.5rem}
 .ks3-diagram-panels{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}

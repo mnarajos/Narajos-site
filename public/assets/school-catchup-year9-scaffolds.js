@@ -20,7 +20,12 @@ function readings(caption, headers, ...data) {
       const tr = body.insertRow();
       for (const value of row) tr.insertCell().textContent = value;
     }
-    return table;
+    const region = node("div", "", "writing-data");
+    region.tabIndex = 0;
+    region.setAttribute("role", "region");
+    region.setAttribute("aria-label", caption);
+    region.append(table);
+    return region;
   });
 }
 

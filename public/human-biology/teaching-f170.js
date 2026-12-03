@@ -431,9 +431,9 @@ window.KeystoneHumanLessons = {
       goal: "Follow a reflex pathway and predict which parts still work if one link is interrupted.",
       activate: ["What is an effector?", "A muscle or gland that produces a response to a signal."],
       explain: [
-        "Electrical signals travel along neurones. At a chemical synapse, a neurotransmitter carries information across the gap. A relay neurone in the spinal cord can connect sensory input to a motor response.",
+        "In a reflex pathway, a sensory neurone carries impulses from a receptor towards the central nervous system (CNS). A relay neurone connects neurones within the CNS; a motor neurone carries impulses from the CNS to an effector. At a chemical synapse, a neurotransmitter carries information across the gap.",
         "Myelin insulates sections of an axon. Current spreads quickly under myelin and action potentials are regenerated at nodes of Ranvier, the small gaps in the sheath. This faster node-to-node propagation is saltatory conduction. In multiple sclerosis, damage to myelin in the CNS can slow or interrupt conduction along affected axons.",
-        "A hot surface activates receptors in the skin. The sensory neurone carries impulses towards the CNS. Neurotransmitter passes the signal across synapses in the spinal pathway. A motor neurone carries impulses to a muscle. Contraction causes withdrawal of the limb."
+        "Follow the withdrawal pathway in the worked example below: stimulus → receptor → sensory neurone → relay in the spinal cord → motor neurone → effector → response. Consider which events occur before a damaged link."
       ],
       explanationDiagram: {src:"/human-biology/myelinated-axon.svg",width:280,height:270,compact:true,
         alt:"A schematic axon has three myelin-covered sections separated by nodes of Ranvier. An arrow shows current spreading along the axon, and the nodes are marked as places where action potentials regenerate.",

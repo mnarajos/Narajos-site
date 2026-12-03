@@ -17,6 +17,9 @@ export async function checkPracticalSimulations(browser, base) {
     const positions = page.locator("[data-positions]");
     const track = positions.locator("polyline");
     const start = await positions.innerHTML();
+    const movementTable = page.getByRole("region", {name: "Movement observations"});
+    assert.equal(await movementTable.getAttribute("tabindex"), "0");
+    assert.equal(await movementTable.evaluate(el => getComputedStyle(el).overflowX), "auto");
     const summary = page.locator("[data-summary] tr");
     const comparison = page.locator("[data-comparison] tr");
 
@@ -75,7 +78,12 @@ export async function checkPracticalSimulations(browser, base) {
     const observations = page.locator("[data-observations] tbody tr");
     const counts = page.locator("[data-grid] text");
     assert.equal(await reveal.isDisabled(), true);
-    for (let i = 0; i < 12; i++) await sample.click();
+    const quadratRegion = page.locator('[aria-label="Quadrat observations"]');
+    assert(await quadratRegion.isHidden());
+    await sample.click();
+    assert(await quadratRegion.isVisible());
+    assert.equal(await quadratRegion.getAttribute("tabindex"), "0");
+    for (let i = 1; i < 12; i++) await sample.click();
     assert.equal(new Set(await observations.locator("th").allTextContents()).size, 12);
     assert.equal(await sample.isDisabled(), true);
     await reveal.click();

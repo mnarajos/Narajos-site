@@ -10,7 +10,7 @@ export const rampAngleQuestion = "How does ramp angle affect the distance a toy 
 
 export const curriculum = {
   7: [
-    lesson("fair-tests", "Science Skills", "How could you find out what makes a toy roll farther?",
+    lesson("fair-tests", "Science Skills", "How do we plan experiments scientifically?",
       { caption: "Example results from the ramp model", headers: ["Setting or result", "Run A", "Run B"],
         rows: [["Ramp angle", "10° (shallow)", "30° (steep)"], ["Toy and load", "Car, unloaded", "Car, unloaded"],
           ["Ramp surface", "Smooth plastic", "Smooth plastic"], ["Release point", "Near the top", "Near the top"],
@@ -18,7 +18,7 @@ export const curriculum = {
       "Look across each row. Which setting changes and which settings stay the same?",
       ["Change one factor on purpose. This is the [independent variable]. Here it is the ramp angle. Measure how far the toy rolls from the foot of the ramp to where it stops. This is the [dependent variable].",
        "Keep other factors that could affect the result the same. These are [control variables|control variable]. Use the same toy and load, the same ramp surface and the same release point. Let go without pushing.",
-       "A clear method lets someone else repeat the test. Use the foot of the ramp as 0 cm each time. Repeat each setup and check whether the readings are similar."],
+       "A clear method lets someone else repeat the test. Use the foot of the ramp as 0 cm each time. Repeat each setup and check whether the readings are similar. To plan scientifically, choose what to change and measure, control other relevant factors, and write a repeatable method."],
       [
         check(rampAngleQuestion + " Which condition should change?", "The ramp angle", "Change the angle to answer this question. Keep the toy, load, ramp surface, and release point the same.", [
           ["The toy used", "Changing the toy could change the distance. Use the same one for both runs."],
@@ -35,13 +35,13 @@ export const curriculum = {
       ],
       "How does water temperature affect how long sugar takes to dissolve? Plan two runs. Say what you would change, what you would measure and two things you would keep the same. Explain why one of your controls matters.",
       "Use two different water temperatures and time how long the sugar takes to dissolve. Keep the amount of sugar and the volume of water the same. If the amount of sugar changes, the time might change because there is more sugar to dissolve. You could also use the same type of sugar and stir each sample in the same way."),
-    { unit: "Cells", title: "How could you spot a plant cell without a label?", href: "/ks3/cells/" },
-    lesson("states-of-matter", "Particles and their Behaviour", "Can ice get warmer and stay solid?",
+    { unit: "Cells", title: "What do cells look like?", href: "/ks3/cells/" },
+    lesson("states-of-matter", "Particles and their Behaviour", "Why doesn’t ice get warmer while it’s melting?",
       { type: "particles", caption: "Particle model of water", panels: [{ label: "Ice", layout: "solid" }, { label: "Liquid water", layout: "liquid" }, { label: "Water vapour", layout: "gas" }] },
       "Where are the particles close together? Where are they spread out?",
       ["Use a [particle model] to explain the pictures. Solid particles [vibrate] in fixed positions. In a liquid they are still close together, but they can move past each other.",
        "A liquid is almost [incompressible]. Its particles are already packed close together, so squeezing it hardly changes its volume.",
-       "As a substance warms, its particles have more [kinetic energy] on average. A pure substance can keep taking in energy while melting or boiling without getting hotter.",
+       "As ice warms, its particles have more [kinetic energy] on average. At normal atmospheric pressure, at its melting point, pure ice continues to take in energy, but its temperature stays steady until it has melted. The energy helps overcome attractions between water particles, allowing them to move past each other instead of increasing their average kinetic energy.",
        "In a [change of state], the arrangement or motion of the particles changes. Gas particles move quickly and spread through the container. Ice, liquid water and water vapour are the same substance."],
       [
         check("Which statement describes the particles in ice?", "They vibrate in fixed positions.", "The particles move back and forth around their positions.", [
@@ -51,10 +51,14 @@ export const curriculum = {
         check("What happens to the particles when ice melts?", "They can move past each other.", "The particles can move past each other in liquid water.", [
           ["They become larger particles.", "The same particles move differently after melting. Each particle stays the same size."],
           ["They turn into a different substance.", "Ice and liquid water are the same substance in different states."]
+        ]),
+        check("Pure ice at its melting point is still being heated at constant pressure. Why does its temperature stay steady until it melts?", "The energy helps overcome attractions between particles rather than increasing their average kinetic energy.", "Energy is still supplied, but it helps particles move past each other by overcoming attractions instead of increasing their average kinetic energy.", [
+          ["The ice stops taking in energy until it has melted.", "Energy is still transferred to the ice. Think about what changes in the particle arrangement."],
+          ["The particles gain kinetic energy, but the thermometer cannot detect it.", "A rise in average kinetic energy would raise the temperature. During melting the supplied energy helps overcome attractions instead."]
         ])
       ],
-      "A puddle dries on a cool day. Do its water particles disappear? Explain what happens to the particles that leave it.",
-      "Some water particles at the surface have enough energy to escape into the air. They are still water particles. They move freely in all directions and spread out as water vapour. This is evaporation."),
+      "Pure lauric acid, a solid used in laboratories, is heated at its melting point at constant pressure. Its temperature stays steady while it melts. Explain what the energy being supplied does.",
+      "The energy helps overcome attractions between its particles so they can move past one another. Their average kinetic energy does not increase during melting, so the temperature stays steady."),
     lesson("atoms-and-compounds", "Atoms, Elements, and Compounds", "Can two joined atoms still be part of an element?",
       { type: "molecules", caption: "Three samples shown as particles", panels: [{ label: "Sample A", groups: ["aa", "aa", "aa"] }, { label: "Sample B", groups: ["ab", "ab", "ab"] }, { label: "Sample C", groups: ["aa", "ab", "aa"] }] },
       "The letters X and Y stand for different types of atom. Joined circles are bonded. Find the sample with both types in every group.",
@@ -161,7 +165,7 @@ export const curriculum = {
       { caption: "Mass of a closed flask and its contents", headers: ["Before mixing", "After bubbles stop"], rows: [["132 g", "132 g"]] },
       "Watch the balance in the sealed case. Then compare what happens when gas can escape.",
       ["A [chemical reaction] rearranges atoms to form new substances. Bubbles can be evidence that a new gas has formed.",
-       "The sealed flask is a [closed system], so the gas stays inside. The same atoms are present before and after, so the total mass is [conserved]."],
+       "The sealed flask is a [closed system], so the gas stays inside. The same atoms are present before and after, so the total mass is [conserved]. In an open flask, gas can escape from the balance, making the measured mass fall even though total mass is conserved."],
       [
         check("Where is the gas after the reaction in this example?", "Inside the flask", "The container is closed, so the gas remains part of the measured contents.", [
           ["It all escaped from the flask.", "The flask is closed. The new gas stays inside."],
@@ -210,11 +214,13 @@ export const curriculum = {
       "The opposite side faces away from the Sun. Earth blocks the light, so that side is experiencing night.")
   ],
   8: [
-    lesson("health-and-lifestyle", "Health and Lifestyle", "Can two lunches give you the same energy and different nutrients?",
+    lesson("health-and-lifestyle", "Health and Lifestyle", "How do we gain nutrition from food?",
       { caption: "Some nutrients in typical foods", headers: ["Food", "Some nutrients it supplies"], rows: [["Wholemeal bread", "Carbohydrate, fibre"], ["Lentils", "Protein, carbohydrate, fibre"], ["Sunflower oil", "Lipid"]] },
       "Look at the foods. Find one that supplies more than one kind of nutrient.",
       ["A [nutrient] is a substance in food that the body uses. A [carbohydrate] or a [lipid] can supply energy. [Protein] supplies building blocks for growth and repair.",
-       "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs."],
+       "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs.",
+       "Food travels through the digestive system. Digestion breaks large food molecules into smaller soluble molecules; for example, starch is broken down into sugars. These small molecules are absorbed through the wall of the small intestine into the blood.",
+       "The blood carries absorbed nutrients to cells. Cells can use glucose in respiration to release energy, and use building blocks from digested protein for growth and repair. So we gain nutrition by eating a varied diet, digesting food and absorbing nutrients."],
       [
         check("Which nutrient is particularly useful for growth and repair?", "Protein", "Proteins in food provide building blocks the body can use to grow or repair tissues.", [
           ["Fibre", "Fibre helps the digestive system work well. Protein provides building blocks for growth and repair."],
@@ -223,16 +229,20 @@ export const curriculum = {
         check("What can you tell from the lentil row?", "One food can supply several nutrients.", "Lentils supply protein, carbohydrate and fibre in this example.", [
           ["Lentils only supply protein.", "Read the whole row. It also lists carbohydrate and fibre."],
           ["A food and a nutrient are the same thing.", "Lentils are a food. They contain different substances that we call nutrients."]
+        ]),
+        check("How can starch from bread reach body cells after it is eaten?", "Digestion breaks it into sugars, which are absorbed into the blood in the small intestine.", "Small soluble sugar molecules pass through the small intestine wall into the blood, which carries them to cells.", [
+          ["Starch passes unchanged through the stomach wall directly into cells.", "Large starch molecules must be broken down into smaller soluble molecules before absorption through the small intestine wall into the blood."],
+          ["Digestion releases energy from starch in the intestine, and the blood carries the energy to cells.", "Digestion breaks starch into sugars. The blood carries these molecules to cells, where respiration can release energy."]
         ])
       ],
-      "A pupil says bread and oil are enough for a balanced diet because both supply energy. Use the table to explain a problem with that reasoning.",
-      "The body needs more than energy. A balanced diet must supply enough protein for growth and repair, as well as other nutrients. The table shows that a wider selection adds nutrients.",
+      "A pupil says bread and oil are enough for a balanced diet because both supply energy. Use the table to explain a problem with that reasoning. How could the body use protein from lentils for growth?",
+      "The body needs more than energy. A balanced diet must supply enough protein for growth and repair, as well as other nutrients. Digestion breaks protein into smaller molecules which are absorbed into the blood and carried to cells. A wider selection of foods adds nutrients.",
       { title: "Explore how enzymes help digest food", href: "/teaching/simulations/enzyme-kinetics/" }),
-    lesson("periodic-table", "The Periodic Table", "Can you predict how an unfamiliar element behaves from its place in the periodic table?",
-      { type: "periodic", caption: "Examples from two groups in the periodic table", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
+    lesson("periodic-table", "The Periodic Table", "How can we predict how elements behave?",
+      { type: "periodic", caption: "Compare examples from three groups", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 7", values: ["F · fluorine", "Cl · chlorine", "Br · bromine"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
       "Which elements are in the same column as neon?",
-      ["Elements appear in a particular order in the periodic table. A vertical column is called a [group]. Elements in a group often have similar [chemical properties].",
-       "Lithium, sodium and potassium are reactive metals in Group 1. Helium, neon and argon are very unreactive gases in Group 0. In this GCSE layout, hydrogen is shown separately at the top centre. It is a non-metal and is not an alkali metal. A position in the table helps you make a prediction about an unfamiliar element."],
+      ["Elements are ordered by atomic number in the periodic table. A horizontal row is a period and a vertical column is called a [group]. Elements in a group often have similar [chemical properties].",
+       "Lithium, sodium and potassium are reactive metals in Group 1. Fluorine, chlorine and bromine are reactive non-metals in Group 7 (IUPAC group 17). Helium, neon and argon are very unreactive gases in Group 0 (IUPAC group 18). Hydrogen is shown separately at the top of this table. It is a non-metal, not an alkali metal; some tables place it above lithium. A position in the table helps you make a prediction about an unfamiliar element."],
       [
         check("Which element shown is in the same group as lithium?", "Sodium", "Lithium and sodium are both in Group 1.", [
           ["Neon", "Neon is in Group 0. Look for an element directly below lithium."],
@@ -245,7 +255,7 @@ export const curriculum = {
       ],
       "Rubidium appears directly below potassium in Group 1. Predict one of its chemical properties and explain the link to its position.",
       "Rubidium is likely to be reactive. It belongs to the same group as lithium, sodium, and potassium, which are reactive metals."),
-    { unit: "Motion and Pressure", title: "Why is a bicycle pump harder to push when you block the outlet?", href: "/ks3/particles/" },
+    { unit: "Motion and Pressure", title: "Why can a balloon be difficult to inflate?", href: "/ks3/particles/" },
     { unit: "Adaptation and Inheritance", title: "How could darker tree bark make dark insects more common?", href: "/ks3/adaptation/" },
     lesson("separating-techniques", "Separating Techniques", "How can a filter catch sand but let dissolved salt through?",
       { type: "flow", caption: "Salt water containing sand passes through a filter", panels: ["Sand + salt water", "Filter paper", "Sand stays in the paper. Salt solution passes through."] },
@@ -285,7 +295,7 @@ export const curriculum = {
       { type: "flow", caption: "From breathing to aerobic respiration", panels: ["Air moves in and out of your lungs", "Blood carries oxygen to cells", "Cells use oxygen and glucose in respiration"] },
       "Trace oxygen and glucose into the cell. Then find the products.",
       ["[Breathing] *moves air in and out*. In humans, it helps supply oxygen for a different process inside cells.",
-       "[Aerobic respiration] uses oxygen and [glucose] to transfer energy for cell activities. Carbon dioxide and water are produced. Plant cells and animal cells both respire."],
+       "[Aerobic respiration] uses oxygen and [glucose] to transfer energy for cell activities. Carbon dioxide and water are produced. Plant cells and animal cells both respire. A germinating seed needs energy for growth, so its cells use oxygen for aerobic respiration even before leaves develop."],
       [
         check("Which statement describes aerobic respiration?", "Cells use glucose and oxygen.", "Cells transfer energy from glucose in a process that uses oxygen.", [
           ["Air moves in and out of the lungs.", "That is breathing. It helps supply oxygen to cells where respiration happens."],
@@ -374,7 +384,7 @@ export const motionLessons = [
     { type: "bars", caption: "Distance covered in the same 5 seconds", max: 20, bars: [["Runner",10,"m"],["Cyclist",20,"m"]] },
     "Who travelled further? Which part of the comparison stayed the same?",
     ["[Average speed] is the total distance divided by the total time. If we measure in metres and seconds, the answer tells us *metres per second*.",
-     "The runner covers 10 m in 5 s, an average of 2 m/s. The cyclist covers 20 m in 5 s, an average of 4 m/s. With equal times, the greater distance gives the higher average speed."],
+     "The runner covers 10 m in 5 s, an average of 2 m/s. The cyclist covers 20 m in 5 s, an average of 4 m/s. With equal times, the greater distance gives the higher average speed. A shorter journey can still be faster: 10 m in 2 s is 5 m/s, while 20 m in 10 s is 2 m/s."],
     [
       check("An athlete covers 15 m in 5 s. What is their average speed?", "3 m/s", "15 m divided by 5 s gives 3 m/s.", [
         ["75 m/s", "Divide distance by time to find metres covered per second."],

@@ -64,7 +64,7 @@ try {
     await p.locator('main h1').filter({hasText:/DNA/i}).waitFor();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learn reflows');
     await p.getByRole('link',{name:'Revise',exact:true}).press('Enter');
-    const answer=p.getByText('In the nucleus',{exact:true}).locator('..').locator('input');
+    const answer=p.getByText('A section of DNA that holds the instructions for making a protein or an RNA',{exact:true}).locator('..').locator('input');
     await answer.focus();await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
@@ -81,7 +81,7 @@ try {
     await p.goto(app+'#topic-a4');
     await p.locator('h3 a[href="#catchup-a4-dnachrom"]').waitFor();
     await p.goto(app+'#lesson-a4-dnachrom');
-    const wrong=p.getByText('In the cytoplasm only',{exact:true}).locator('..').locator('input');
+    const wrong=p.getByText('A whole chromosome',{exact:true}).locator('..').locator('input');
     await wrong.focus();await p.keyboard.press('Space');
     await p.locator('#act').press('Enter');
     await p.locator('#fb').waitFor({state:'visible'});
