@@ -10,7 +10,7 @@ export const rampAngleQuestion = "How does ramp angle affect the distance a toy 
 
 export const curriculum = {
   7: [
-    lesson("fair-tests", "Science Skills", "How could you find out what makes a toy roll farther?",
+    lesson("fair-tests", "Science Skills", "How do we plan experiments scientifically?",
       { caption: "Example results from the ramp model", headers: ["Setting or result", "Run A", "Run B"],
         rows: [["Ramp angle", "10° (shallow)", "30° (steep)"], ["Toy and load", "Car, unloaded", "Car, unloaded"],
           ["Ramp surface", "Smooth plastic", "Smooth plastic"], ["Release point", "Near the top", "Near the top"],
@@ -35,13 +35,13 @@ export const curriculum = {
       ],
       "How does water temperature affect how long sugar takes to dissolve? Plan two runs. Say what you would change, what you would measure and two things you would keep the same. Explain why one of your controls matters.",
       "Use two different water temperatures and time how long the sugar takes to dissolve. Keep the amount of sugar and the volume of water the same. If the amount of sugar changes, the time might change because there is more sugar to dissolve. You could also use the same type of sugar and stir each sample in the same way."),
-    { unit: "Cells", title: "How could you spot a plant cell without a label?", href: "/ks3/cells/" },
-    lesson("states-of-matter", "Particles and their Behaviour", "Can ice get warmer and stay solid?",
+    { unit: "Cells", title: "What do cells look like?", href: "/ks3/cells/" },
+    lesson("states-of-matter", "Particles and their Behaviour", "Why does ice stay at the same temperature while it melts?",
       { type: "particles", caption: "Particle model of water", panels: [{ label: "Ice", layout: "solid" }, { label: "Liquid water", layout: "liquid" }, { label: "Water vapour", layout: "gas" }] },
       "Where are the particles close together? Where are they spread out?",
       ["Use a [particle model] to explain the pictures. Solid particles [vibrate] in fixed positions. In a liquid they are still close together, but they can move past each other.",
        "A liquid is almost [incompressible]. Its particles are already packed close together, so squeezing it hardly changes its volume.",
-       "As a substance warms, its particles have more [kinetic energy] on average. A pure substance can keep taking in energy while melting or boiling without getting hotter.",
+       "As a substance warms, its particles have more [kinetic energy] on average. At normal pressure, pure ice stays at about 0 °C while it melts. Energy transferred to it helps overcome attractions between water molecules, rather than increasing their average kinetic energy.",
        "In a [change of state], the arrangement or motion of the particles changes. Gas particles move quickly and spread through the container. Ice, liquid water and water vapour are the same substance."],
       [
         check("Which statement describes the particles in ice?", "They vibrate in fixed positions.", "The particles move back and forth around their positions.", [
@@ -210,10 +210,11 @@ export const curriculum = {
       "The opposite side faces away from the Sun. Earth blocks the light, so that side is experiencing night.")
   ],
   8: [
-    lesson("health-and-lifestyle", "Health and Lifestyle", "Can two lunches give you the same energy and different nutrients?",
+    lesson("health-and-lifestyle", "Health and Lifestyle", "How do we get nutrients from food?",
       { caption: "Some nutrients in typical foods", headers: ["Food", "Some nutrients it supplies"], rows: [["Wholemeal bread", "Carbohydrate, fibre"], ["Lentils", "Protein, carbohydrate, fibre"], ["Sunflower oil", "Lipid"]] },
       "Look at the foods. Find one that supplies more than one kind of nutrient.",
       ["A [nutrient] is a substance in food that the body uses. A [carbohydrate] or a [lipid] can supply energy. [Protein] supplies building blocks for growth and repair.",
+       "Digestive enzymes break large molecules such as starch and proteins into smaller soluble molecules. These are absorbed through the wall of the small intestine into the blood and carried to cells. Some nutrients, such as minerals, do not need to be broken down.",
        "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs."],
       [
         check("Which nutrient is particularly useful for growth and repair?", "Protein", "Proteins in food provide building blocks the body can use to grow or repair tissues.", [
@@ -228,7 +229,7 @@ export const curriculum = {
       "A pupil says bread and oil are enough for a balanced diet because both supply energy. Use the table to explain a problem with that reasoning.",
       "The body needs more than energy. A balanced diet must supply enough protein for growth and repair, as well as other nutrients. The table shows that a wider selection adds nutrients.",
       { title: "Explore how enzymes help digest food", href: "/teaching/simulations/enzyme-kinetics/" }),
-    lesson("periodic-table", "The Periodic Table", "Can you predict how an unfamiliar element behaves from its place in the periodic table?",
+    lesson("periodic-table", "The Periodic Table", "How can we predict how elements behave?",
       { type: "periodic", caption: "Examples from two groups in the periodic table", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
       "Which elements are in the same column as neon?",
       ["Elements appear in a particular order in the periodic table. A vertical column is called a [group]. Elements in a group often have similar [chemical properties].",
@@ -245,7 +246,7 @@ export const curriculum = {
       ],
       "Rubidium appears directly below potassium in Group 1. Predict one of its chemical properties and explain the link to its position.",
       "Rubidium is likely to be reactive. It belongs to the same group as lithium, sodium, and potassium, which are reactive metals."),
-    { unit: "Motion and Pressure", title: "Why is a bicycle pump harder to push when you block the outlet?", href: "/ks3/particles/" },
+    { unit: "Motion and Pressure", title: "Why can a balloon be difficult to inflate?", href: "/ks3/particles/" },
     { unit: "Adaptation and Inheritance", title: "How could darker tree bark make dark insects more common?", href: "/ks3/adaptation/" },
     lesson("separating-techniques", "Separating Techniques", "How can a filter catch sand but let dissolved salt through?",
       { type: "flow", caption: "Salt water containing sand passes through a filter", panels: ["Sand + salt water", "Filter paper", "Sand stays in the paper. Salt solution passes through."] },
@@ -285,7 +286,8 @@ export const curriculum = {
       { type: "flow", caption: "From breathing to aerobic respiration", panels: ["Air moves in and out of your lungs", "Blood carries oxygen to cells", "Cells use oxygen and glucose in respiration"] },
       "Trace oxygen and glucose into the cell. Then find the products.",
       ["[Breathing] *moves air in and out*. In humans, it helps supply oxygen for a different process inside cells.",
-       "[Aerobic respiration] uses oxygen and [glucose] to transfer energy for cell activities. Carbon dioxide and water are produced. Plant cells and animal cells both respire."],
+       "[Aerobic respiration] uses oxygen and [glucose] to transfer energy for cell activities. Carbon dioxide and water are produced. Plant cells and animal cells both respire.",
+       "A germinating seed uses its stored food in respiration to transfer energy for growth. Oxygen can enter the seed from its surroundings; the seed does not need leaves to respire."],
       [
         check("Which statement describes aerobic respiration?", "Cells use glucose and oxygen.", "Cells transfer energy from glucose in a process that uses oxygen.", [
           ["Air moves in and out of the lungs.", "That is breathing. It helps supply oxygen to cells where respiration happens."],
