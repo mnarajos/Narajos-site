@@ -156,6 +156,8 @@ jobs:
         run: node scripts/check-ks3-opening-diagnostics.mjs
       - name: Test KS3 year browsing
         run: node scripts/check-ks3-year-browse.mjs
+      - name: Test KS3 particle animations
+        run: node scripts/check-ks3-particle-animations.mjs
       - name: Test KS3 Forces and Work done learning routes
         run: node scripts/check-ks3-forces-work-routes.mjs
       - name: Test KS3 Energy, Electricity and Light and sound routes
