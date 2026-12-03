@@ -1383,11 +1383,13 @@ KS3 enzyme investigation discovery: `/teaching/enzyme-investigations/ks3/` has a
 
 | Diagram state | Instructional purpose | Status |
 | --- | --- | --- |
-| Initial amylase and two substrates | Show the choices before testing. | Not reviewed. |
-| Amylase + starch | Show the matching pair. | Not reviewed. |
-| Amylase + protein | Show the non-matching pair. | Not reviewed. |
-| Protease + starch | Show the non-matching pair. | Not reviewed. |
-| Protease + protein | Show the matching pair. | Not reviewed. |
+| Initial amylase and two substrates | Show the choices before testing. | Reviewed — no change. |
+| Amylase + starch | Show the matching pair. | Reviewed — no change. |
+| Amylase + protein | Show the non-matching pair. | Reviewed — no change. |
+| Protease + starch | Show the non-matching pair. | Reviewed — no change. |
+| Protease + protein | Show the matching pair. | Reviewed — no change. |
+
+KS3 enzyme investigation: inspected the initial figure and all four pair results at 320, 768 and 1280 px by using the actual selectors and test button. Matching shapes sit in the model active site; non-matching shapes do not. The displayed result and SVG alternative identify the pair's outcome, including maltose for amylase and starch. The surrounding page identifies this as a model. No source changes. Contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` creates the following original stills for `/science-catch-up/lesson/?topic=<id>`. Shared cell SVGs, the air-sac variants and periodic outline are recorded separately. Group repeat uses by source and inspect each still in its teaching and question context; the credited photographs elsewhere are excluded. See Git history.
 
