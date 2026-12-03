@@ -157,7 +157,7 @@
     const markers = points.map(({name, x: cx, y: cy}) =>
       '<g data-crossover="' + name + '"' + (mark === name ? ' class="al-crossover-current"' : '') +
       '><circle cx="' + cx + '" cy="' + cy + '" r="' + (mark === name ? 6 : 3) +
-      '"/><text x="' + (cx + 8) + '" y="' + (cy - 7) + '">' + name + '</text></g>').join("");
+      '"/><text x="' + (cx + (name === "B" ? -16 : name === "C" ? 14 : 8)) + '" y="' + (cy + (name === "C" ? 13 : -7)) + '">' + name + '</text></g>').join("");
     const figure = node("figure", null, "al-science-plot");
     figure.innerHTML = '<svg role="img" aria-label="Illustrative left-heart pressures. The solid trace represents the ventricle, the dashed trace the aorta and the dotted trace the atrium. ' +
       explanation + '" viewBox="0 0 350 229"><g stroke="currentColor" fill="none"><path d="M42 25V185H328"/>' +
