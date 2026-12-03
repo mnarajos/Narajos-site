@@ -117,5 +117,14 @@ try {
   await unavailable.getByText('Flashcards could not be saved.',{exact:false}).waitFor();
   assert.equal(await unavailable.evaluate(() => localStorage.getItem('narajos-dictionary-cards-v1')),null);
   await unavailable.close();
+  const wordFailure = await browser.newPage();
+  await wordFailure.addInitScript(() => { Storage.prototype.setItem = function() { throw new DOMException('Quota exceeded','QuotaExceededError'); }; });
+  await wordFailure.goto(base+'/science-catch-up/lesson/?topic=enzymes');
+  await wordFailure.locator('[data-vocabulary-term="gcse-enzyme"]').first().press('Enter');
+  const wordPanel=wordFailure.locator('dialog.vocabulary-panel[open]');
+  await wordPanel.getByRole('button',{name:'Add flashcard',exact:true}).click();
+  await wordPanel.getByText('Flashcard could not be saved on this device.').waitFor();
+  assert.equal(await wordPanel.getByRole('button',{name:'Add flashcard',exact:true}).count(),1);
+  await wordFailure.close();
   console.log('Science dictionary checks passed: search, senses, persistence, retry, layouts, accessibility and storage failure.');
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
