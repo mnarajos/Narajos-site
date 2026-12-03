@@ -1383,11 +1383,13 @@ Human Biology withdrawal-reflex sequence: `public/assets/science-sequences.js` a
 
 | Sequence state | Teaching purpose | Status |
 | --- | --- | --- |
-| `reflex` — receptor | Identify a skin receptor detecting a stimulus. | Not reviewed. |
-| `reflex` — sensory neurone | Trace the impulse towards the spinal cord. | Not reviewed. |
-| `reflex` — relay neurone | Identify the signal's relay in the spinal cord. | Not reviewed. |
-| `reflex` — motor neurone | Trace the impulse towards the effector. | Not reviewed. |
-| `reflex` — effector muscle | Show the muscle response. | Not reviewed. |
+| `reflex` — receptor | Identify a skin receptor detecting a stimulus. | Updated and verified — enlarged labels; mobile size remains limited. |
+| `reflex` — sensory neurone | Trace the impulse towards the spinal cord. | Updated and verified — enlarged labels; mobile size remains limited. |
+| `reflex` — relay neurone | Identify the signal's relay in the spinal cord. | Updated and verified — enlarged labels and widened the boundary to keep the relay label clear. |
+| `reflex` — motor neurone | Trace the impulse towards the effector. | Updated and verified — enlarged labels; mobile size remains limited. |
+| `reflex` — effector muscle | Show the muscle response. | Updated and verified — enlarged labels; mobile size remains limited. |
+
+Human Biology reflex sequence: inspected all five still states and their descriptions in the F170 lesson at 320, 768 and 1280 px. Increased the reflex-only SVG font from 13 to 15 units and widened the spinal-cord box slightly so the relay label remains inside it; the arrows, sequence and explanations are unchanged. Compared before and after at all three widths, checked keyboard next/previous and live step descriptions, and inspected the separate pollen sequence at 320 px (its 13-unit font is unchanged). Human Biology Area 3, KS3 explanation-visual, site and diff checks passed; the Area 3 check timed out once waiting for question feedback but passed on rerun. Mobile labels remain small despite the improvement; a larger layout, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies the following original stills to `/ks3/lesson/?topic=<id>`; the pollen states and shared air sac/periodic outline are recorded separately. Credits for separate photographs remain outside this audit. Each paired or staged model needs contextual review, including its changed state and any assessment reuse. See Git history.
 

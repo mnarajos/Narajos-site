@@ -18,6 +18,8 @@ science-sequence {
   fill: #193b38;
 }
 
+science-sequence[kind="reflex"] .ks-sequence-art svg { font-size: 15px; }
+
 .ks-sequence-art [hidden] { display: none; }
 .ks-sequence-organ { fill: #deefe7; stroke: #42826e; stroke-width: 2; }
 .ks-sequence-ovule, .ks-sequence-anther { fill: #f7e3aa; stroke: #795017; stroke-width: 2; }
