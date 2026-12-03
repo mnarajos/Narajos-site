@@ -1377,6 +1377,12 @@ Original generated diagrams in `public/assets/ks3-catchup-models.js` and `public
 
 Pollen model review: inspected the three model states and four sequence stages in the lesson at 320, 768 and 1280 px. In the missed-pollen state the arrow crossed the Anther label; changed only its endpoint to point left into clear space while still starting at the anther. Compared before/after at all three widths; the other states and stage descriptions retain the pollination, tube-growth and fertilisation distinctions. No page overflow observed. Keyboard state selection and sequence next/back passed at 320 px. `node scripts/check-catchup-visual-integrity.mjs`, `node scripts/check-site.mjs` and `git diff --check` passed. Contrast, colour-vision, zoom and manual screen-reader checks remain outstanding. See Git history for this audit commit.
 
+## Confirmed diagram: GCSE temperature investigation
+
+| Source | Context and purpose | Status |
+| --- | --- | --- |
+| `public/teaching/focused-writing/gcse/temperature-change-method/index.html` — inline insulated cup | GCSE Focused Writing, Plan a fair temperature test; identify the apparatus for a written method. The existing labels support, rather than assess, equipment identification. | Updated and verified — P1: enlarged labels and wrapped the cup label, with its leader moved clear of the text. Compared the actual figure before and after at 320, 768 and 1280 px. Thermometer, lid, water and cup relationships and the existing accessible name remain unchanged. Shared-interaction and site checks passed. Contrast, browser zoom, colour-vision and manual screen-reader checks remain. See Git history. |
+
 ## Discovery still required
 
 KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates additional authored static schematics used by lesson explanations and worked steps. The table records each distinct source figure; confirm which states are actually mounted and group any repeated placements. See Git history.
@@ -1754,13 +1760,13 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/teaching/enzyme-investigations/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/teaching/enzyme-investigations/ks3/index.html` — Initial figure and four generated pair states reviewed above.
 - [ ] `public/teaching/focused-writing/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/focused-writing/gcse/compare-bags/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/focused-writing/gcse/compare-insulation/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/focused-writing/gcse/compare-bags/index.html` — Discovery complete: No authored scientific diagrams found: source provides numerical tables and text, plus a decorative favicon; writing helpers do not generate diagrams.
+- [x] `public/teaching/focused-writing/gcse/compare-insulation/index.html` — Discovery complete: Uses the shared insulation diagram already inventoried above; no additional inline scientific figure found.
 - [ ] `public/teaching/focused-writing/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/focused-writing/gcse/light-and-photosynthesis/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/focused-writing/gcse/meadow-biodiversity/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/focused-writing/gcse/temperature-change-method/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/focused-writing/gcse/trolley-acceleration/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/focused-writing/gcse/light-and-photosynthesis/index.html` — Discovery complete: No authored scientific diagrams found: source provides a table and text, plus a decorative favicon; writing helpers do not generate diagrams.
+- [x] `public/teaching/focused-writing/gcse/meadow-biodiversity/index.html` — Discovery complete: Uses the shared quadrats diagram already inventoried above; no additional inline scientific figure found.
+- [x] `public/teaching/focused-writing/gcse/temperature-change-method/index.html` — Discovery complete: One inline insulated-cup figure promoted to the confirmed inventory above.
+- [x] `public/teaching/focused-writing/gcse/trolley-acceleration/index.html` — Discovery complete: Uses the shared trolley diagram already inventoried above; no additional inline scientific figure found.
 - [ ] `public/teaching/focused-writing/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/focused-writing/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/focused-writing/order/index.html` — Not reviewed; identify relevant diagrams and contexts.
