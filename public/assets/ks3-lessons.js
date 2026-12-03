@@ -51,6 +51,10 @@ export const curriculum = {
         check("What happens to the particles when ice melts?", "They can move past each other.", "The particles can move past each other in liquid water.", [
           ["They become larger particles.", "The same particles move differently after melting. Each particle stays the same size."],
           ["They turn into a different substance.", "Ice and liquid water are the same substance in different states."]
+        ]),
+        check("A pure substance X is heated at its melting point. Its temperature stays steady while it melts. What does the transferred energy help to do?", "Overcome attractions between its particles.", "During melting, transferred energy helps particles move past one another by overcoming attractions; the temperature stays steady while the pure substance melts at constant pressure.", [
+          ["Make the particles move faster on average.", "A rise in average kinetic energy would raise the temperature. The temperature is steady while the substance melts."],
+          ["Make the energy disappear.", "Energy is transferred to the substance; it does not disappear. Consider the attractions between particles."]
         ])
       ],
       "Pure lauric acid, a solid used in laboratories, is heated at its melting point at constant pressure. Its temperature stays steady while it melts. Explain what the energy being supplied does.",
@@ -225,6 +229,10 @@ export const curriculum = {
         check("What can you tell from the lentil row?", "One food can supply several nutrients.", "Lentils supply protein, carbohydrate and fibre in this example.", [
           ["Lentils only supply protein.", "Read the whole row. It also lists carbohydrate and fibre."],
           ["A food and a nutrient are the same thing.", "Lentils are a food. They contain different substances that we call nutrients."]
+        ]),
+        check("How can protein in food provide building blocks to body cells?", "Digestion makes smaller soluble molecules that are absorbed into the blood and carried to cells.", "Digestion breaks large protein molecules into smaller soluble building blocks; these cross the small-intestine wall into the blood and can reach cells.", [
+          ["Whole protein molecules pass unchanged through the gut wall into every cell.", "Large protein molecules must be broken down before their smaller products can be absorbed."],
+          ["The food passes directly from the stomach into body cells.", "Food stays in the digestive system; absorbed small molecules enter the blood and are carried to cells."]
         ])
       ],
       "A pupil says bread and oil are enough for a balanced diet because both supply energy. Use the table to explain a problem with that reasoning. How could the body use protein from lentils for growth?",
