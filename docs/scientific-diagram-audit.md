@@ -1384,7 +1384,7 @@ KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates 
 | Source figure | Known context and purpose | Status |
 | --- | --- | --- |
 | `fairTest(0)` — shallow and steep ramps | KS3 fair tests; compare ramp angles with controls. | Reviewed — no change in checked lesson comparison. |
-| `fairTest(1)` — measuring distance | KS3 fair tests; show the measurement from ramp foot to stop. | Not reviewed — confirm placement. |
+| `fairTest(1)` — measuring distance | KS3 `fair-tests` guided worked step 2; show the measurement from ramp foot to stop. | Reviewed — no change. Reached through the actual step 1 answer and feedback; inspected at 320, 768 and 1280 px. The double-ended measurement line spans the ramp foot and marked stop; caption and alternative explain the measurement. See Git history. |
 | `fairTest(2)` — controls | KS3 fair tests; identify toy, surface and release point. | Reviewed — no change in checked lesson explanation. |
 | `repeatedRuns()` | KS3 fair tests; compare repeat endpoints. | Reviewed — no change in checked lesson explanation. |
 | `states(0)` — warming solid | KS3 states of matter; illustrate vibration at fixed positions. | Reviewed — no change in checked explanation. |
@@ -1875,4 +1875,4 @@ RP3 water-potential Apply graph: followed the first three numeric questions to t
 
 KS3 explanation discovery progress: inspected the fair-test ramp, controls and repeat-run figures, flower and human fertilisation, sedimentary and igneous rock, atom rearrangement and starch figures in their actual lesson at 320 px. Wider layouts, worked or assessment reuses and remaining criteria still need review before marking these complete. The protein-building figure was subsequently corrected by spacing the enlarged labels. See Git history.
 
-KS3 explanation figures: also inspected the fair-test comparison, controls and repeated runs; both fertilisation and rock-formation figures; atom rearrangement; and starch formation at 768 and 1280 px, following the 320 px inspection above. Labels and arrows are clear in these lesson placements, atom counts are conserved, and captions describe key simplifications. No changes. Other placements, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The separately generated fair-test measurement figure still needs review. See Git history.
+KS3 explanation figures: also inspected the fair-test comparison, controls and repeated runs; both fertilisation and rock-formation figures; atom rearrangement; and starch formation at 768 and 1280 px, following the 320 px inspection above. Labels and arrows are clear in these lesson placements, atom counts are conserved, and captions describe key simplifications. No changes. Other placements, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The separately generated fair-test measurement figure was subsequently checked in worked step 2. See Git history.
