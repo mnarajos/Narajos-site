@@ -1383,10 +1383,10 @@ KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates 
 
 | Source figure | Known context and purpose | Status |
 | --- | --- | --- |
-| `fairTest(0)` — shallow and steep ramps | KS3 fair tests; compare ramp angles with controls. | Not reviewed — inspect both panels. |
+| `fairTest(0)` — shallow and steep ramps | KS3 fair tests; compare ramp angles with controls. | Reviewed — no change in checked lesson comparison. |
 | `fairTest(1)` — measuring distance | KS3 fair tests; show the measurement from ramp foot to stop. | Not reviewed — confirm placement. |
-| `fairTest(2)` — controls | KS3 fair tests; identify toy, surface and release point. | Not reviewed. |
-| `repeatedRuns()` | KS3 fair tests; compare repeat endpoints. | Not reviewed. |
+| `fairTest(2)` — controls | KS3 fair tests; identify toy, surface and release point. | Reviewed — no change in checked lesson explanation. |
+| `repeatedRuns()` | KS3 fair tests; compare repeat endpoints. | Reviewed — no change in checked lesson explanation. |
 | `states(0)` — warming solid | KS3 states of matter; illustrate vibration at fixed positions. | Reviewed — no change in checked explanation. |
 | `states(1)` — liquid motion | KS3 states of matter; illustrate close moving particles. | Reviewed — no change in checked explanation. |
 | `states(2)` — liquid | KS3 states of matter; show close particles. | Reviewed — no change in checked explanation. |
@@ -1398,12 +1398,12 @@ KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates 
 | `electromagnet()` | KS3 electricity; show a coil in a complete circuit. | Reviewed — no change in checked explanation. |
 | `neutralisation()` | KS3 acids and alkalis; interpret pH change. | Reviewed — no change in checked explanation. |
 | `breathing()` | KS3 respiration; distinguish breathing from cellular respiration. | Updated and verified — P1: moved the in/out arrows into the depicted airway. |
-| `humanFertilisation()` — flower and human | KS3 reproduction; compare fertilisation contexts. | Not reviewed — inspect both figures. |
-| `rockFormation()` — sedimentary and igneous | KS3 earth structure; compare formation routes. | Not reviewed — inspect both figures. |
-| `atomsRearranged()` | KS3 chemical reactions; track atoms before and after. | Not reviewed. |
+| `humanFertilisation()` — flower and human | KS3 reproduction; compare fertilisation contexts. | Reviewed — no change in checked lesson explanation. |
+| `rockFormation()` — sedimentary and igneous | KS3 earth structure; compare formation routes. | Reviewed — no change in checked lesson explanation. |
+| `atomsRearranged()` | KS3 chemical reactions; track atoms before and after. | Reviewed — no change in checked lesson explanation. |
 | `speedTimeline()` | KS3 `journey-speed` teaching; illustrate average distance per second. | Reviewed — no change. Rendered in the lesson at 320, 768 and 1280 px: labelled intervals and calculation agree, and the caption makes clear that actual speed need not be constant. |
 | `proteinForRepair()` — food energy and protein | KS3 `health-and-lifestyle` explanation; distinguish food uses. | Updated and verified — P1: enlarged and wrapped the food-energy labels and enlarged and spaced the protein labels. Compared before and after at 320, 768 and 1280 px. Captions retain the scientific explanation. KS3 explanation, visual-integrity and site checks passed. See Git history. |
-| `plantGlucose()` | KS3 photosynthesis; show a simplified starch chain. | Not reviewed. |
+| `plantGlucose()` | KS3 photosynthesis; show a simplified starch chain. | Reviewed — no change in checked lesson explanation. |
 
 KS3 states-of-matter explanation figures: inspected the solid-vibration, liquid-motion, liquid/gas spacing, water-vapour, warming-gas and heating-curve figures at 320, 768 and 1280 px. The captions and alternatives explain the arrows and model limitations; the qualitative curve has plateaus at melting and boiling. No source changes. Worked and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The animated particle model is outside this audit. See Git history.
 
@@ -1874,3 +1874,5 @@ RP9 capillary-radius comparison: followed the student sequence to the calculatio
 RP3 water-potential Apply graph: followed the first three numeric questions to the error-bar assessment, then inspected the graph and accompanying table at 320 and 1280 px. The plotted means and ±1 SD bars agree with the table; the 0.3 mol dm⁻³ bar reaches zero as the question states. Mobile graph text and marks are very small, so an accessible enlargement is deferred without adding a cue to the answer. No source changes. Tablet, contrast, colour-vision, browser zoom and screen-reader checks remain. See Git history.
 
 KS3 explanation discovery progress: inspected the fair-test ramp, controls and repeat-run figures, flower and human fertilisation, sedimentary and igneous rock, atom rearrangement and starch figures in their actual lesson at 320 px. Wider layouts, worked or assessment reuses and remaining criteria still need review before marking these complete. The protein-building figure was subsequently corrected by spacing the enlarged labels. See Git history.
+
+KS3 explanation figures: also inspected the fair-test comparison, controls and repeated runs; both fertilisation and rock-formation figures; atom rearrangement; and starch formation at 768 and 1280 px, following the 320 px inspection above. Labels and arrows are clear in these lesson placements, atom counts are conserved, and captions describe key simplifications. No changes. Other placements, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The separately generated fair-test measurement figure still needs review. See Git history.
