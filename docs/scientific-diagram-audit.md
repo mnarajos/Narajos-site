@@ -1401,8 +1401,8 @@ Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` crea
 | `power()` — seconds | `energy-transfer`; compare energy transferred in each second. | Reviewed — no change in checked teaching state. |
 | `power()` — totals | `energy-transfer`; compare total energy over time. | Reviewed — no change in checked teaching state. |
 | `efficiencyNote()` | `energy-transfer`; illustrate useful energy as a fraction of input. | Reviewed — no change in checked teaching state. |
-| `maintainedGradient()` — oxygen | `gas-exchange`; show ventilation and blood flow maintaining a difference. | Not reviewed. |
-| `maintainedGradient()` — air spaces | `gas-exchange`; compare surface area at equal total volume. | Not reviewed. |
+| `maintainedGradient()` — oxygen | `gas-exchange`; show ventilation and blood flow maintaining a difference. | Reviewed — no change in checked teaching state. |
+| `maintainedGradient()` — air spaces | `gas-exchange`; compare surface area at equal total volume. | Reviewed — no change in checked teaching state. |
 | `enzymes()` — cool, warm, heated | `enzymes`; compare substrate fit and temperature. | Not reviewed — inspect all three stills. |
 | `conduction()` — solid and molten | `ionic-conduction`; compare fixed and mobile ions. | Not reviewed — inspect both stills. |
 | `melting()` — ice and liquid water | `molecular-melting`; distinguish molecules from attractions between them. | Not reviewed — inspect both stills and question reuse. |
@@ -1420,6 +1420,8 @@ Year 9 periodic-group atoms: inspected the lithium and sodium teaching figures a
 Year 9 dropped-ball sequence: inspected the held, falling and at-rest teaching stills at 320, 768 and 1280 px. The captions describe gravitational and kinetic stores and energy transferred after impact. The at-rest image has two unlabelled arrows along the floor; their intended meaning is not explicit and could be mistaken for motion. Defer clarification until their intended role is established. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Year 9 power and efficiency: inspected both power states and the useful-energy figure at 320, 768 and 1280 px. The time-block counts and heights distinguish 100 W for 2 s from 50 W for 10 s; the revealed totals are 200 J and 500 J. The efficiency figure labels 4 J useful and 6 J other out of 10 J, with the 40% calculation repeated in its caption and alternative. No source changes. Worked and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+Year 9 gas-exchange supplements: inspected the maintained-gradient and equal-volume air-space models at 320, 768 and 1280 px. The first labels oxygen concentration and flow directions and explains that the dots represent oxygen only. The four smaller spheres have approximately the same total volume as the single larger sphere, while their total surface area is larger; the caption identifies them as simplified spheres. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Human Biology withdrawal-reflex sequence: `public/assets/science-sequences.js` also generates five static highlighted states used in `/human-biology/#catchup/f170/3.2.1` under “Trace a withdrawal reflex”. The pollen sequence is recorded separately above. Review the still states and their descriptions without changing sequence behaviour. See Git history.
 
