@@ -165,7 +165,7 @@ function proteinForRepair() {
     <path d="M104 42h17v8h6v27h-29V50h6Z" fill="#f1d889" stroke="${rust}" stroke-width="2"/>
     ${arrow(134,67,183,67,teal,2.5)}${text(158,26,"Digest, then",ink,17)}${text(158,46,"respire",ink,17)}
     <path d="M200 69q14-23 45-20 24 2 40 20-16 18-40 20-31 3-45-20Z" fill="#c4e0db" stroke="${teal}" stroke-width="2"/>
-    ${text(75,119,"Carbohydrate / lipid",ink,14)}${text(241,119,"Activity",ink,14)}`,320,145),
+    ${text(75,115,"Carbohydrate /",ink,17)}${text(75,135,"lipid",ink,17)}${text(241,125,"Activity",ink,17)}`,320,145),
     "After digestion and processing, substances from food can be used in respiration to transfer energy for activity."));
   host.append(picture("Protein provides building blocks", diagram(
     "Protein in food is digested into amino acids. Cells use these building blocks to make proteins needed for growth and repair.", `
