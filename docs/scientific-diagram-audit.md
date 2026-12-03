@@ -208,6 +208,14 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-inheritance-details.js` — `a7/genterms/0` | A-level genetic terms `/alevel/#catchup-a7-genterms`; also related visual in guided genetic-cross practice `/alevel/inheritance-carrier/`. | Deferred — P1: diagram labels become small and crowded in narrow practice layout. |
+| `public/alevel/catchup-inheritance-details.js` — `a7/codom/0` | A-level codominance `/alevel/#catchup-a7-codom`; compare hypothetical flower phenotypes. Other placement and practice reuse remain to check. | Reviewed — no change in checked lesson placement. |
+| `public/alevel/catchup-inheritance-details.js` — `a7/sexlink/0` | A-level sex linkage `/alevel/#catchup-a7-sexlink`; compare X-linked allele copies. Practice reuse remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-inheritance-details.js` — `a7/sexlink/1` | Same lesson; illustrate an X-linked recessive allele. Recap reuse remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-inheritance-details.js` — `a7/dihybrid/0` | A-level dihybrid inheritance `/alevel/#catchup-a7-dihybrid`; derive unlinked gametes. Practice reuse remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-inheritance-details.js` — `a7/dihybrid/1` cross | Same lesson; derive a 9:3:3:1 example. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-inheritance-details.js` — `a7/dihybrid/1` test cross | Same lesson; derive a 1:1:1:1 example. Exam Skills reuse remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-inheritance-details.js` — `a7/dihybrid/2` | Same lesson; contrast chromosome arrangements. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-synapse-figures.js` — `synapse/0` | A-level synapse `/alevel/#catchup-a6-synapse` and context `/alevel/#catchup-a6-ctx6`; show transmitter release. | Updated and verified — P2: caption now names membrane fusion and exocytosis. |
 | `public/alevel/catchup-synapse-figures.js` — `synapse/1` | Same lesson and context; show acetylcholine binding and sodium entry. | Reviewed — no change in checked uses. |
 | `public/alevel/catchup-synapse-figures.js` — `synapse/2` | Synapse lesson; show acetylcholine breakdown and choline reuse. | Reviewed — no change in checked lesson. |
@@ -490,6 +498,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level inheritance details: inspected eight locally defined figures in their named lessons at 320 and 1280 px. Genotypes, Punnett-grid results and stated assumptions agree with the examples. The genotype/phenotype diagram is also a related visual in guided genetic-cross practice: in its opened 320 px state the figure is about 221 px wide and labels are small and crowded; the 1280 px state was also inspected. Defer a narrow-layout fix until all figures using that shared practice container and the independent assessment demand can be checked. The desktop dihybrid-cross heading was obscured by the sticky header in the element capture. Other reuses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. No source changes. See Git history for this review.
 
 A-level cholinergic synapse: inspected all four locally defined figures at 320 and 1280 px, including both identified context reuses. The release drawing uses an arrow to summarise movement across the membrane; clarified its visible caption to state vesicle fusion and exocytosis, as already stated in its text alternative. Compared before/after in the lesson and context, and inspected the result in both at 320, 768 and 1280 px. Defer a subject-reviewed drawing of fusion itself: the schematic arrow still omits the physical fusion step. Visual-integrity and site checks and `git diff --check` passed. Additional uses, tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1230,7 +1240,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-genetics-figures.js` — All 27 locally defined figures recorded above; check remaining placements and uses and complete accessibility checks.
 - [ ] `public/alevel/catchup-guided-figures.js` — All nine locally defined worked states recorded above; check key-idea reuses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-inheritance-details.js` — Eight locally defined figures recorded above; check practice and recap reuses, narrow practice layout and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-metabolism-practicals.js` — Nine figures recorded above; discover the pre-empted chloroplast figure and further uses, and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-muscle-figures.js` — Nine figures recorded above; discover the unrendered fibre comparison and further reuses, and complete outstanding accessibility checks.
