@@ -1625,7 +1625,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/assets/catchup-visuals.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/diagram-practice.css` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/diagram-practice.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/enzyme-investigation.js` — Four generated KS3 pair states and the initial HTML figure are inventoried above; inspect each in context. The GCSE and A-level pages have no model host.
+- [x] `public/assets/enzyme-investigation.js` — Four generated KS3 pair states and the initial HTML figure were reviewed above. The GCSE and A-level pages have no model host.
 - [x] `public/assets/graph-series.js` — Shared rendering and label helper for live cardiac-cycle and enzyme-inhibition simulation plots; no standalone static diagram. Simulation behaviour and live plots are outside this audit.
 - [ ] `public/assets/ks3-catalogue.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/ks3-states.js` — Not reviewed; identify relevant diagrams and contexts.
@@ -1659,10 +1659,10 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/support/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teacher/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching-for-lasting-learning/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/enzyme-investigations/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/enzyme-investigations/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/enzyme-investigations/alevel/index.html` — No original static scientific diagram found; only the decorative site logo. The linked full simulation is outside this audit.
+- [x] `public/teaching/enzyme-investigations/gcse/index.html` — No original static scientific diagram found; only the decorative site logo. The linked full simulation is outside this audit.
 - [ ] `public/teaching/enzyme-investigations/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/enzyme-investigations/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/enzyme-investigations/ks3/index.html` — Initial figure and four generated pair states reviewed above.
 - [ ] `public/teaching/focused-writing/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/focused-writing/gcse/compare-bags/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/focused-writing/gcse/compare-insulation/index.html` — Not reviewed; identify relevant diagrams and contexts.
