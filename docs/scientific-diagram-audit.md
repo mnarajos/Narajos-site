@@ -208,6 +208,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-xerophyte-roll.js` — `a3/leafgas`, group 1 | A-level leaf gas exchange `/alevel/#catchup-a3-leafgas`; illustrate a rolled leaf and humid pocket. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-xylem-water-potential.js` — `a3/xylem`, group 0 | A-level xylem `/alevel/#catchup-a3-xylem`; trace water and vapour after evaporation. | Updated and verified — P1: moved the vapour label away from its arrow. |
 | `public/alevel/catchup-vein-valves.js` — `a3/vessels`, group 1 | A-level vessels `/alevel/#catchup-a3-vessels`; compare forward flow with valve closure. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-viral-assembly.js` — `a2/mitosis`, group 2 | A-level cell division `/alevel/#catchup-a2-mitosis`; distinguish viral assembly from binary fission. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-solute-water-potential.js` — `a2/osmosis`, group 0 | A-level osmosis `/alevel/#catchup-a2-osmosis`; compare pure water and solution. | Reviewed — no change; no priority finding in this use. |
@@ -249,6 +251,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level rolled leaf and xylem water potential: inspected both key-ideas figures at 320 and 1280 px. The rolled-leaf caption identifies omitted stomata. Moved the xylem vapour label off the arrow, inspected the result at 320, 768 and 1280 px, and checked its render call site. Visual-integrity and site checks passed. Tablet inspection of the unchanged figure, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level vein valves and viral assembly: inspected both key-ideas figures at 320 and 1280 px. Flow and valve closure are distinguished, and the viral caption qualifies the illustrative entry and release mechanism. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -928,8 +932,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-ultrafiltration.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-variation-pool.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-water-solvent.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-xerophyte-roll.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-xylem-water-potential.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/chromatography-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/chromatography/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/drawing-bank.js` — Not reviewed; identify relevant diagrams and contexts.
