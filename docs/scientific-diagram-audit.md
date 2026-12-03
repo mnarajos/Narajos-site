@@ -26,6 +26,8 @@ New review pass: for every KS3 scientific diagram, record the intended idea and 
 
 Integration check: merged main at `af028dd` into the audit branch. Inspected the Year 8 periodic-table lesson at 320 and 1280 px: the first-20-elements figure, hydrogen distinction and omission note are present. [PR #225](https://github.com/mnarajos/Narajos-site/pull/225) is a subsequent separate periodic-table repair; reconcile it when integrated, without duplicating its changes here. The KS3 year browser retains the new Year 7 and Year 8 disclosures; checked keyboard opening, mutual exclusion, topic counts and page overflow at both widths. Site and KS3 explanation-visual checks passed. See the merge commit in Git history.
 
+After the electricity change, Git merge-tree checks against animation integration PR #224 head `5b97f61` and periodic-table PR #225 head `01e6352` reported no textual conflicts. These are dry runs, not combined functional verification; recheck current heads when either change is integrated.
+
 ## Confirmed diagrams: A-level co-transport Independent Practice
 
 All seven sources below are site-authored (introduced in commit `979c209`), each used once in `/alevel/independent-practice/co-transport/`. Source and surrounding questions were read together. The question figures intentionally omit gradient answers; answer figures appear inside the corresponding Check and improve disclosure. Their intersections between carrier and membrane are intentional. No diagram was changed. No priority finding or deferred redesign was identified for this group. Reference: this audit commit (see Git history for this document).
