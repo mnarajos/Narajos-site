@@ -208,6 +208,12 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-cardiac-figures.js` — `a6/heartrate/0` | A-level heartbeat `/alevel/#catchup-a6-heartrate` and recap `/alevel/#catchup-a6-traps6`; show SAN activity. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-cardiac-figures.js` — `a6/heartrate/1` | Same contexts; trace AVN delay and ventricular conduction. | Updated and verified — P1: moved the non-conducting-layer label clear of the signal line. |
+| `public/alevel/catchup-cardiac-figures.js` — `a6/hrcontrol/1` | A-level heart-rate control `/alevel/#catchup-a6-hrcontrol`; compare nervous pathways. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-chisq-figures.js` — `a7/chisq/0` | A-level χ² `/alevel/#catchup-a7-chisq` and worked example `/alevel/#exam-a7chisq`; compare observed and expected counts. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-chisq-figures.js` — `a7/chisq/1` | Same lesson; calculate χ² and degrees of freedom. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-chisq-figures.js` — `a7/chisq/2` | Same lesson; compare the result with a critical value. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-cell-figures.js` — `hiv/0`, HIV model | A-level HIV `/alevel/#catchup-a2-hiv`, traps `/alevel/#catchup-a2-traps2`, and prokaryotes `/alevel/#catchup-a2-prok`; identify viral structures. | Updated and verified — P1: extended the capsid leader to the inner capsid instead of the envelope. |
 | `public/alevel/catchup-cell-figures.js` — `hiv-replication` | Same three contexts; outline viral RNA, DNA and integration. | Reviewed — no change; no priority finding in these uses. |
 | `public/alevel/catchup-cell-figures.js` — `hiv/1` | A-level HIV lesson; illustrate loss of helper T cells. | Reviewed — no change; no priority finding in checked use. |
@@ -311,6 +317,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level cardiac and χ² figures: inspected all six key-ideas figures at 320 and 1280 px, including the SAN and observed-count figures in their recap and worked-example contexts. Moved the AVN non-conducting-layer label off the signal and inspected the result at 320, 768 and 1280 px and its recap use at 320 and 1280 px. The χ² arithmetic and critical-value comparison agree with the hypothetical counts. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level cell figures: inspected the four HIV figures at 320 and 1280 px in key ideas. Corrected the capsid leader to reach the inner capsid, inspected that result at 320, 768 and 1280 px in the HIV lesson and 320 and 1280 px in both known reused contexts, and checked its companion replication figure in those contexts. Also inspected the resolution figure in Paper 1 wording at 320 and 1280 px. Visual-integrity and site checks passed. The external micrographs in this module are excluded; additional dynamic uses, tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain to check. See Git history for this review.
 
@@ -962,9 +970,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/about/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-cardiac-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
-- [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Not reviewed; identify relevant diagrams and contexts.
