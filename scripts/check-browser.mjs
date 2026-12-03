@@ -470,7 +470,10 @@ try{
   await card.click();
   await desktop.waitForURL(base+route);
   assert(await desktop.locator("main h1").first().isVisible(),`${name} destination did not render`);
-  if(route==="/ks3/") assert.equal(await desktop.getByRole("link",{name:"Science lessons for Years 7–11"}).getAttribute("href"),"/science-catch-up/");
+  if(route==="/ks3/") {
+   assert(await desktop.locator("#year-7 summary").isVisible());
+   assert(await desktop.locator("#year-8 summary").isVisible());
+  }
   await desktop.goto(base+"/");
  }
  assert(await desktop.getByRole("heading",{name:"Models and simulations",exact:true}).isVisible());

@@ -52,9 +52,9 @@ export const curriculum = {
           ["They become larger particles.", "The same particles move differently after melting. Each particle stays the same size."],
           ["They turn into a different substance.", "Ice and liquid water are the same substance in different states."]
         ]),
-        check("A pure substance X is heated at its melting point. Its temperature stays steady while it melts. What does the transferred energy help to do?", "Overcome attractions between its particles.", "During melting, transferred energy helps particles move past one another by overcoming attractions; the temperature stays steady while the pure substance melts at constant pressure.", [
-          ["Make the particles move faster on average.", "A rise in average kinetic energy would raise the temperature. The temperature is steady while the substance melts."],
-          ["Make the energy disappear.", "Energy is transferred to the substance; it does not disappear. Consider the attractions between particles."]
+        check("Pure ice at its melting point is still being heated at constant pressure. Why does its temperature stay steady until it melts?", "The energy helps overcome attractions between particles rather than increasing their average kinetic energy.", "Energy is still supplied, but it helps particles move past each other by overcoming attractions instead of increasing their average kinetic energy.", [
+          ["The ice stops taking in energy until it has melted.", "Energy is still transferred to the ice. Think about what changes in the particle arrangement."],
+          ["The particles gain kinetic energy, but the thermometer cannot detect it.", "A rise in average kinetic energy would raise the temperature. During melting the supplied energy helps overcome attractions instead."]
         ])
       ],
       "Pure lauric acid, a solid used in laboratories, is heated at its melting point at constant pressure. Its temperature stays steady while it melts. Explain what the energy being supplied does.",
@@ -230,9 +230,9 @@ export const curriculum = {
           ["Lentils only supply protein.", "Read the whole row. It also lists carbohydrate and fibre."],
           ["A food and a nutrient are the same thing.", "Lentils are a food. They contain different substances that we call nutrients."]
         ]),
-        check("How can protein in food provide building blocks to body cells?", "Digestion makes smaller soluble molecules that are absorbed into the blood and carried to cells.", "Digestion breaks large protein molecules into smaller soluble building blocks; these cross the small-intestine wall into the blood and can reach cells.", [
-          ["Whole protein molecules pass unchanged through the gut wall into every cell.", "Large protein molecules must be broken down before their smaller products can be absorbed."],
-          ["The food passes directly from the stomach into body cells.", "Food stays in the digestive system; absorbed small molecules enter the blood and are carried to cells."]
+        check("How can starch from bread reach body cells after it is eaten?", "Digestion breaks it into sugars, which are absorbed into the blood in the small intestine.", "Small soluble sugar molecules pass through the small intestine wall into the blood, which carries them to cells.", [
+          ["Starch passes unchanged through the stomach wall directly into cells.", "Large starch molecules must be broken down into smaller soluble molecules before absorption through the small intestine wall into the blood."],
+          ["Digestion releases energy from starch in the intestine, and the blood carries the energy to cells.", "Digestion breaks starch into sugars. The blood carries these molecules to cells, where respiration can release energy."]
         ])
       ],
       "A pupil says bread and oil are enough for a balanced diet because both supply energy. Use the table to explain a problem with that reasoning. How could the body use protein from lentils for growth?",
