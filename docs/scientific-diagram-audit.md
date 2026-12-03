@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/drawing-worked.js` — tiger frog erythrocyte model | Biological drawings `/alevel/#exam-drawings`; model a labelled drawing and calibrated scale bar from a credited micrograph. | Reviewed — no change in checked worked and enlarged states. |
 | `public/alevel/beetroot/index.html` — `PAIRS.rinse` | Beetroot method investigation `/alevel/beetroot/?activity=prep`; compare rinsed and unrinsed simulated results after a prediction. | Updated and verified — P1: explained the question marks for readings outside the fitted calibration range. |
 | `public/alevel/beetroot/index.html` — `PAIRS.size` | Same investigation, question 2; compare equal and uneven disc thicknesses. | Deferred — P1: example B states the explanation requested by the adjacent question; determine whether this is intentional scaffolding before changing assessment demand. |
 | `public/alevel/beetroot/index.html` — `PAIRS.time` | Beetroot exposure-time investigation `/alevel/beetroot/?activity=time`; compare simulated results after a prediction. | Updated and verified — P1: explained question marks for readings outside the fitted calibration range. |
@@ -1388,8 +1389,8 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-variation-pool.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/chromatography-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/chromatography/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/drawing-bank.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/drawing-worked.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/drawing-bank.js` — Discovery: six specimen sources (onion, tomato leaf, buttercup root, artery, cheek cell and erythrocyte) generate a model and intentionally defective assessment alternatives in `/alevel/#exam-drawings`; inventory and review each state without removing assessed defects. The credited source micrographs are excluded.
+- [ ] `public/alevel/drawing-worked.js` — Worked drawing recorded above; the source micrograph is credited and excluded. Check remaining placements and accessibility verification.
 - [ ] `public/alevel/evidence/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/exam-skills.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/glucose-calibration/index.html` — Not reviewed; identify relevant diagrams and contexts.
@@ -1512,3 +1513,5 @@ Beetroot comparison clarification: used the student prediction, run, feedback an
 Beetroot filter and published comparisons: reached the filter pair by answering the first question and continuing, and inspected the published-versus-simulated question directly. Both pairs were inspected at 320 and 1280 px. The filter captions state the comparison requested by the question, so intended scaffolding is deferred. The AQA data are identified as published; the other graph is labelled simulated and fitted. Their vertical minima differ, although both axes are labelled; further comparison-layout review may be useful. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history.
 
 A-level phloem mass-flow follow-up: widened the space between xylem and sieve tube, preserving the labels, flow direction and vessel relationships. Compared the lesson figure before and after at 320, 768 and 1280 px; checked render call sites. Visual-integrity and site checks passed. Other potential placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history.
+
+Biological drawing worked example: opened the worked model in its Exam Skills context and inspected it at 320, 768 and 1280 px. Labels and ruled leaders identify the boundary and nucleus; the 5 µm bar is half the stated 10 µm source bar at the same source scale. At 320 px opened the enlarged drawing, focused its named scroll region, used the right arrow to reach the labels, and closed it with Escape. No source changes. Other placements, contrast, colour-vision, browser zoom and screen-reader checks remain. See Git history.
