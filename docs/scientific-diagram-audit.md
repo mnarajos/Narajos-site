@@ -208,6 +208,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-cell-figures.js` — `mitosis/1` | A-level mitosis `/alevel/#catchup-a2-mitosis`; trace chromosome movement. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-cell-figures.js` — `prok/1` | A-level prokaryotes `/alevel/#catchup-a2-prok`; identify the bacterial envelope and peptidoglycan. | Updated and verified — P1: connected the flagellum leader to the flagellum. |
 | `public/alevel/catchup-cell-reuse-figures.js` — `equal` | A-level osmosis chain `/alevel/#catchup-a2-osmchain`; show equal water potentials and no net flow. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-cell-reuse-figures.js` — `antibody` | A-level traps `/alevel/#catchup-a2-traps2` and wording `/alevel/#catchup-a4-wordp1`; show antibodies linking pathogens. | Reviewed — no change; no priority finding in these uses. |
 | `public/alevel/catchup-cell-reuse-figures.js` — `antigen` | A-level phagocytosis `/alevel/#catchup-a2-phago`; illustrate specific recognition. | Reviewed — no change; no priority finding in this use. |
@@ -296,6 +298,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level cell figures (partial): inspected mitosis and bacterial envelope in key ideas at 320 and 1280 px. Connected the flagellum leader to its target, inspected the result at 320, 768 and 1280 px, and checked explicit render references. Visual-integrity and site checks passed. This module has additional figures still to identify and review; leave its discovery entry open. Tablet inspection of unchanged figures, other uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level cell reuse figures: inspected all five locally defined figures at 320 and 1280 px, including the antibody's wording-lesson reuse. Extended the two equally sized membrane strokes in the gradient figure so the net-flow arrows cross them; inspected the result at 320, 768 and 1280 px. Visual-integrity and site checks passed. This module also invokes figures from `catchup-figures.js` and `catchup-guided-figures.js`; those remain in discovery. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -940,7 +944,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cardiac-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-cell-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-cell-figures.js` — Partially reviewed: `mitosis/1` and `prok/1` recorded above; identify and review remaining figures and uses.
 - [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
