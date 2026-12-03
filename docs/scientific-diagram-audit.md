@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-exchange-extra-figures.js` — `cardiacOutput` | A-level exchange context `/alevel/#catchup-a3-ctx3`; calculate illustrative cardiac output. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-exchange-extra-figures.js` — `plantFlow` | A-level exchange recap `/alevel/#catchup-a3-traps3`; compare xylem and phloem. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-exchange-extra-figures.js` — `lungAssociation` | A-level lung data `/alevel/#catchup-a3-lungdata`; distinguish association from causation. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-exchange-extra-figures.js` — `artery` | A-level vessels `/alevel/#catchup-a3-vessels`; identify artery structures. | Updated and verified — P1: routed the endothelium leader clear of the muscle label. |
 | `public/alevel/catchup-exchange-extra-figures.js` — `arterioles` | Same lesson and recap `/alevel/#catchup-a3-traps3`; compare lumen sizes. | Reviewed — no change; no priority finding in checked uses. |
 | `public/alevel/catchup-exchange-extra-figures.js` — `waterBalance` | A-level water potential `/alevel/#catchup-a3-bwater`, two placements; illustrate equilibrium. | Reviewed — no change; no priority finding in checked uses. |
@@ -361,6 +364,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level exchange extras: inspected cardiac output, plant transport and association figures at 320 and 1280 px. The cardiac-output calculation agrees with its inputs, the plant caption qualifies different sieve-tube directions, and the scatterplot is labelled illustrative. No source changes. This module also invokes figures owned by other modules; those remain in discovery. Additional dynamic uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level exchange extras (partial): inspected artery, arterioles, water equilibrium, aquaporin and capillary-model figures at 320 and 1280 px, including the identified arteriole and water-equilibrium reuses. Routed the artery endothelium leader clear of the muscle label; inspected the result at 320, 768 and 1280 px. The water-equilibrium figure repeats in adjacent groups; defer removal pending teaching-context judgement. Visual-integrity and site checks passed. Remaining module figures, tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1042,7 +1047,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-exchange-extra-figures.js` — Partially reviewed: `airway`, `barrier`, `chambers`, `cycle`, `gill`, `counter`, `parallel`, `spiracle`, `tracheole`, `artery`, `arterioles`, `waterBalance`, `aquaporin` and `venousModel` recorded above; review remaining figures and uses.
+- [ ] `public/alevel/catchup-exchange-extra-figures.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification. Figures invoked from other modules remain in discovery.
 - [ ] `public/alevel/catchup-exchange-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-farming-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-figures.js` — Not reviewed; identify relevant diagrams and contexts.
