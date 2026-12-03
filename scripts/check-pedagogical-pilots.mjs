@@ -71,7 +71,11 @@ try {
       await help.waitFor({state: 'visible', timeout: 12000});
       await help.click();
       assert(await slidingCheck.getByText('Answer: ATP binding to the myosin head.', {exact: false}).isVisible());
-      assert(await slidingCheck.getByRole('button', {name: 'Return to explanation'}).isVisible());
+      assert(await slidingCheck.getByRole('button', {name: 'Reteach'}).isVisible());
+    }
+    if (width === 390) {
+      await page.clock.install();
+      await slidingCheck.getByRole('button', {name: 'Hint', exact: true}).click();
     }
     await slidingCheck.getByLabel('Hydrolysis of ATP by ATP hydrolase').check();
     await slidingCheck.getByRole('button', {name: 'Check', exact: true}).click();
@@ -79,6 +83,11 @@ try {
     await slidingCheck.getByLabel('ATP binding to the myosin head').check();
     await slidingCheck.getByRole('button', {name: 'Check', exact: true}).click();
     assert(await slidingCheck.getByText('ATP binding detaches the head.', {exact: false}).isVisible());
+    if (width === 390) {
+      await page.clock.fastForward(11000);
+      assert(!(await slidingCheck.getByRole('button', {name: 'Help: reveal answer'}).isVisible()), 'Help must not appear after a correct answer');
+      assert(!(await slidingCheck.getByRole('button', {name: 'Reteach'}).isVisible()), 'Successful feedback should not repeat Reteach');
+    }
     await page.goto(base + '/human-biology/#catchup/f170/3.2.1');
     assert(await page.locator('img[src="/human-biology/reflex-pathway.svg"]').first().isVisible());
     assert.match(await page.locator('body').innerText(), /sensory neurone[\s\S]*relay neurone[\s\S]*motor neurone/);
