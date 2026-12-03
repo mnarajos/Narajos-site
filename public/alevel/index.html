@@ -6663,6 +6663,8 @@ function showTopic(t,focus){
  if(CARDS[t]&&!stages[4])h+='<details class="al-teaching topic-revision-options"><summary>More revision</summary>';
  if(CARDS[t])h+='<section class="stage" aria-labelledby="stfc"><h2 id="stfc">Flashcards</h2><p class="lead">Key words from the whole topic: read the definition and type the word. Cards you miss or pass come back at the end, until you have them all.</p><p><a class="btn primary" href="#cards-'+t+'">Start flashcards ('+CARDS[t].length+')</a></p>'+qcardHTML('#quick-'+t,'10 key words from this topic, against the clock')+'</section>';
  if(stages[4]||CARDS[t])h+='</details>';
+ var prerequisites=AL.flatMap(function(c){return c.qs.filter(function(q){return q.prerequisiteOnly;}).map(function(q,i){return {c:c,q:q,index:i+1};});});
+ if(prerequisites.length)h+='<details class="al-teaching"><summary>Prerequisite questions</summary><p>Optional GCSE recall. These checks do not change your recorded topic progress.</p><ul class="rows">'+prerequisites.map(function(item){return rowA("#lesson-"+t+"-"+item.c.id+"?task=prerequisite-"+item.index,item.q.q.replace(/^From GCSE:\s*/,""),item.c.title);}).join("")+'</ul></details>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t);
  if(window.ALevelExamSkills){h+='<details class="al-teaching"><summary>Exam Skills</summary><div class="actions">'+window.ALevelExamSkills.links(t)+'</div><a class="btn" href="#exam-drawings">Biological drawings</a></details>';}
  render(h,focus);
@@ -6936,17 +6938,17 @@ function orderLesson(qs){
  var qq=items.map(function(it){return it.q;});
  if(!qq.slice(0,/^Now in exam wording/.test((qq[1]||{}).q||"")?3:2).some(function(x){return x.fig;})){var fi=-1;qq.forEach(function(x,i){if(fi<0&&i>1&&x.fig&&!x.seq&&qRank(x)<2.5&&!/^Now in exam wording/.test(x.q||""))fi=i;});if(fi>1){var at=/^Now in exam wording/.test(qq[1].q||"")?2:1;if(fi>at)qq.splice(at,0,qq.splice(fi,1)[0]);}}
  return qq;}
-function startLesson(t,c,firstQuestion){
+function startLesson(t,c,firstQuestion,prerequisite){
  if(L&&!L.slop)releaseNestedPractice(L);
  // Bypass selected basic GCSE recall in routine practice; retain the source and direct tasks.
- var qs=qsFor(c,true);
+ var qs=prerequisite?[firstQuestion]:qsFor(c,true);
  var before={};
  DATA[t].concepts.forEach(function(x){if(isUnlocked(t,x))before[x.id]=1;});
  var qq=orderLesson(qs);
  // An explicit task link starts here, then continues with the rest of the learner's set.
- if(firstQuestion)qq=[firstQuestion].concat(qq.filter(function(q){return q!==firstQuestion;}));
- L={fromRP12:t==="a7"&&c.id==="fieldwork"&&/^practical-12(?:\?|$)/.test(practicalReturn),t:t,c:c,queue:qq,total:qq.length,i:0,first:new Map(),retried:new Set(),phase:"intro",before:before,tier:S.tier};
- if(!L.fromRP12&&(t.charAt(0)==="p"||/\(RP\d/.test(c.title)||c.passage))showIntro();else{L.phase="q";showQ();}
+ if(firstQuestion&&!prerequisite)qq=[firstQuestion].concat(qq.filter(function(q){return q!==firstQuestion;}));
+ L={fromRP12:t==="a7"&&c.id==="fieldwork"&&/^practical-12(?:\?|$)/.test(practicalReturn),t:t,c:c,queue:qq,total:qq.length,prerequisite:!!prerequisite,i:0,first:new Map(),retried:new Set(),phase:"intro",before:before,tier:S.tier};
+ if(!prerequisite&&!L.fromRP12&&(t.charAt(0)==="p"||/\(RP\d/.test(c.title)||c.passage))showIntro();else{L.phase="q";showQ();}
 }
 
 function lessonTop(){return (L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+(L.fromRP12?'practical-12':backTo(L.t).h)+'">✕ '+(L.fromRP12?'Return to the practical':'Leave<span class="xt"> lesson</span>')+'</a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+(S.sound?BELL:BELLOFF)+'<span class="sndt">'+(S.sound?' Sound on':' Sound off')+'</span></button></div>';}
@@ -7103,7 +7105,7 @@ function showQ(){
   body+='</p>';
  }else{body=renderExtra(q);}
  var badge=!L.slop&&L.qc===q0&&!L.first.has(q0)?'<span class="badge">Quick check</span>':L.slop&&q.lv?'<span class="badge">Level '+q.lv+' of '+slopMax(L.slop)+': '+LADDER[q.lv].n+'</span>':q.warm?'<span class="badge">Warm-up</span>':q.tier==="H"?'<span class="badge">Stretch</span>':q.tier==="HT"?'<span class="badge">Stretch</span>':'';
- var h=lessonTop()+(subtopicHasRoutes(L.t,L.c)?'<p class="crumb"><a href="#topic-'+L.t+'">← '+esc(DATA[L.t].code)+': '+esc(DATA[L.t].title)+'</a></p><p class="spec">AQA A-level Biology · '+esc(DATA[L.t].code)+' · '+esc(L.c.title)+'</p>'+topicRouteNav(L.t,L.c,'revise'):'')+'<form id="qf" novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.slop?'Question '+(L.n+1):L.rev===L.i&&L.first.has(q0)?'An earlier question':'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(L.rev===L.i&&L.first.has(q0)?'<span class="badge">Looking again</span> ':retry?'Have another go ':'')+badge+'</h1></div>'+
+ var h=lessonTop()+(L.prerequisite?'<p class="spec">Optional prerequisite check · Does not change recorded topic progress</p>':'')+(subtopicHasRoutes(L.t,L.c)?'<p class="crumb"><a href="#topic-'+L.t+'">← '+esc(DATA[L.t].code)+': '+esc(DATA[L.t].title)+'</a></p><p class="spec">AQA A-level Biology · '+esc(DATA[L.t].code)+' · '+esc(L.c.title)+'</p>'+topicRouteNav(L.t,L.c,'revise'):'')+'<form id="qf" novalidate><div class="qtop"><h1 class="qh"><span class="sr-only">'+(L.slop?'Question '+(L.n+1):L.rev===L.i&&L.first.has(q0)?'An earlier question':'Question '+(L.first.size+1)+' of '+L.total)+'. </span>'+(L.rev===L.i&&L.first.has(q0)?'<span class="badge">Looking again</span> ':retry?'Have another go ':'')+badge+'</h1></div>'+
   (L.c&&L.c.passage&&!q.warm?passageHTML(L.c.passage,L.psgOpen!==false):'')+
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   (L.slop&&q.lv?slopEx(q,q.lv===1):'')+
@@ -7427,6 +7429,10 @@ function finish(){
  NarajosAssessment.finishWrittenDrafts();
  var animate=!L.fin;
  L.fin=true;var t=L.t,c=L.c,result=NarajosAssessment.lessonEvidence(L),correct=result.independent;
+ if(L.prerequisite){
+  render('<h1>Prerequisite check complete</h1><p>This check does not change your recorded topic progress.</p><p><a class="btn primary" href="#lesson-'+t+'-'+c.id+'">Open Revise: '+esc(c.title)+'</a> <a class="btn" href="#topic-'+t+'">Back to '+esc(DATA[t].code)+'</a></p>');
+  return;
+ }
  var pct=result.percent,k=bkey(t,c);
  var b=S.best[k]||(S.best[k]={}),lv0=levelOf(t,c);if(result.checked){b[L.tier]=Math.max(b[L.tier]||0,pct);b.checkedIndependent=b.checkedIndependent||{};b.checkedIndependent[L.tier]=Math.max(b.checkedIndependent[L.tier]||0,pct);}
  save();
@@ -7864,7 +7870,9 @@ function suspendedPracticalMatches(saved,hash){
 function route(focus){
  var nextHash=location.hash.slice(1);
  var taskRoute=/^(lesson-([a-z0-9]+)-([a-z0-9]+))\?task=([a-z0-9-]+)$/.exec(nextHash);
- var firstQuestion=taskRoute&&DATA[taskRoute[2]]?.byId[taskRoute[3]]?.qs?.find(function(q){return q.task===taskRoute[4];});
+ var taskConcept=taskRoute&&DATA[taskRoute[2]]?.byId[taskRoute[3]];
+ var prerequisiteTask=taskRoute&&/^prerequisite-([1-9]\d*)$/.exec(taskRoute[4]);
+ var firstQuestion=taskConcept&&(prerequisiteTask?taskConcept.qs.filter(function(q){return q.prerequisiteOnly;})[Number(prerequisiteTask[1])-1]:taskConcept.qs.find(function(q){return q.task===taskRoute[4];}));
  // Use the lesson's route for teaching detours and keep the shareable task URL in the address bar.
  if(firstQuestion)nextHash=taskRoute[1];
  var pilotRoute=osmosisPilotRoute(nextHash),previousPilot=osmosisPilotRoute(viewedRoute);
@@ -7974,7 +7982,7 @@ function route(focus){
  }
  if((m=/^lesson-([a-z0-9]+)-([a-z0-9]+)$/.exec(h))&&DATA[m[1]]){
   var c=DATA[m[1]].byId[m[2]];
-  if(c&&(m[1]==="a1"||topicLearnAvailable(m[1],c)||(subtopicHasRoutes(m[1],c)&&avail(c))||c.practiceLabel||(m[1]==="a6"&&["ctx6","traps6","pass6","pass6b"].includes(c.id))||isUnlocked(m[1],c)))return startLesson(m[1],c,firstQuestion);
+  if(c&&(m[1]==="a1"||topicLearnAvailable(m[1],c)||(subtopicHasRoutes(m[1],c)&&avail(c))||c.practiceLabel||(m[1]==="a6"&&["ctx6","traps6","pass6","pass6b"].includes(c.id))||isUnlocked(m[1],c)))return startLesson(m[1],c,firstQuestion,!!(firstQuestion&&prerequisiteTask));
   return showTopic(m[1],focus);
  }
  if(h==="spaced"||/^spaced-(?:due|new|weak|reverse|resume)$/.test(h)){L=null;stopTimer();return KSReview.route(h);}

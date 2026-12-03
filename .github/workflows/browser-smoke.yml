@@ -75,7 +75,9 @@ jobs:
       - name: Test A-level course and paper navigation
         run: node scripts/check-alevel-course-navigation.mjs
       - name: Test sixth-form selection and links
-        run: node scripts/check-sixth-form-improvements.mjs
+        run: |
+          node scripts/check-sixth-form-improvements.mjs
+          node scripts/check-alevel-prerequisites.mjs
       - name: Test A-level statistical reasoning on mobile
         run: node scripts/check-alevel-statistics-browser.mjs
       - name: Test paper-scoped A-level exam and maths skills

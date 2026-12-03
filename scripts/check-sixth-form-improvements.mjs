@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 import { readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { servePublic } from './browser-test-site.mjs';
-// Verify the documented accessibility of each flagged source question.
+// Verify the inventory and reserve the generated direct-route identifiers.
 const source=await readFile(new URL('../public/alevel/index.html',import.meta.url),'utf8');
 const sections=[...source.matchAll(/^ \{id:"([a-z0-9]+)".*?title:"[^"]+"/gm)];
 let bypassed=0;
@@ -14,7 +14,7 @@ for(let i=0;i<sections.length;i++) {
  if(!selected.length) continue;
  bypassed+=selected.length;
  assert(questions.some(q=>!q.prerequisiteOnly),sections[i][1]+' has a non-recall alternative');
- assert(selected.every(q=>!q.task),sections[i][1]+' has a direct task URL; update the inventory');
+ assert(selected.every(q=>!q.task),sections[i][1]+' has an authored task; review the generated prerequisite route');
 }
 assert.equal(bypassed,44);
 const {server,base}=await servePublic();
