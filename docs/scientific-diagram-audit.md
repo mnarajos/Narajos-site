@@ -1768,8 +1768,8 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/assets/catchup-models.js` — Three shared air-sac variants and one CSS periodic-table outline inventoried above; inspect all contexts and states. Helpers are also used by other modules, which require separate discovery.
 - [ ] `public/assets/school-catchup-visuals.js` — Year 9 locally generated models and their distinct teaching/question states inventoried above; review each in context and resolve other reuses. Shared cell, air-sac and periodic sources are recorded separately.
 - [ ] `public/assets/catchup-visuals.js` — Discovery in progress: 18 mounted shared teaching schematics are inventoried above, grouped by source with confirmed lesson contexts; review each and check further uses and assessment-sensitive states.
-- [ ] `public/assets/diagram-practice.css` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/diagram-practice.js` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/assets/diagram-practice.css` — Discovery complete: styles the shared image, assessment markers, leaders and enlargement dialog; it does not create a separate scientific diagram. The affected states and overlays are inventoried above.
+- [ ] `public/assets/diagram-practice.js` — Discovery: draws the inventoried SVG states with source-specific marker and leader overlays, including teaching and question variants; further context and accessibility checks remain.
 - [x] `public/assets/enzyme-investigation.js` — Four generated KS3 pair states and the initial HTML figure were reviewed above. The GCSE and A-level pages have no model host.
 - [x] `public/assets/graph-series.js` — Shared rendering and label helper for live cardiac-cycle and enzyme-inhibition simulation plots; no standalone static diagram. Simulation behaviour and live plots are outside this audit.
 - [ ] `public/assets/ks3-catalogue.js` — Nine generated diagram families confirmed in Learn and inventoried above; triage `ks3-explorations.js`, question references and dynamic still states before completing discovery.
