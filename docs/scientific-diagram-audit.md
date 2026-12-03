@@ -1403,7 +1403,9 @@ Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` crea
 | `efficiencyNote()` | `energy-transfer`; illustrate useful energy as a fraction of input. | Reviewed — no change in checked teaching state. |
 | `maintainedGradient()` — oxygen | `gas-exchange`; show ventilation and blood flow maintaining a difference. | Reviewed — no change in checked teaching state. |
 | `maintainedGradient()` — air spaces | `gas-exchange`; compare surface area at equal total volume. | Reviewed — no change in checked teaching state. |
-| `enzymes()` — cool, warm, heated | `enzymes`; compare substrate fit and temperature. | Not reviewed — inspect all three stills. |
+| `enzymes()` — cool | `enzymes`; show substrate fit at a cool temperature. | Reviewed — no change in checked teaching state. |
+| `enzymes()` — warm | `enzymes`; describe more successful collisions. | Reviewed — no change in checked teaching state. |
+| `enzymes()` — heated | `enzymes`; show a changed active-site shape. | Reviewed — no change in checked teaching state. |
 | `conduction()` — solid and molten | `ionic-conduction`; compare fixed and mobile ions. | Not reviewed — inspect both stills. |
 | `melting()` — ice and liquid water | `molecular-melting`; distinguish molecules from attractions between them. | Not reviewed — inspect both stills and question reuse. |
 
@@ -1422,6 +1424,8 @@ Year 9 dropped-ball sequence: inspected the held, falling and at-rest teaching s
 Year 9 power and efficiency: inspected both power states and the useful-energy figure at 320, 768 and 1280 px. The time-block counts and heights distinguish 100 W for 2 s from 50 W for 10 s; the revealed totals are 200 J and 500 J. The efficiency figure labels 4 J useful and 6 J other out of 10 J, with the 40% calculation repeated in its caption and alternative. No source changes. Worked and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Year 9 gas-exchange supplements: inspected the maintained-gradient and equal-volume air-space models at 320, 768 and 1280 px. The first labels oxygen concentration and flow directions and explains that the dots represent oxygen only. The four smaller spheres have approximately the same total volume as the single larger sphere, while their total surface area is larger; the caption identifies them as simplified spheres. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+Year 9 enzyme sequence: inspected the cool, warm and strongly heated stills at 320, 768 and 1280 px. Labels distinguish enzyme and substrate; the hot state identifies the changed active site, while captions describe collision frequency and denaturation. The substrate's overlap with the active site in the first two states is intentional. No source changes. Worked and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Human Biology withdrawal-reflex sequence: `public/assets/science-sequences.js` also generates five static highlighted states used in `/human-biology/#catchup/f170/3.2.1` under “Trace a withdrawal reflex”. The pollen sequence is recorded separately above. Review the still states and their descriptions without changing sequence behaviour. See Git history.
 
