@@ -78,7 +78,7 @@ var diagrams={
  },
  organisation:{
   label:"Levels of biological organisation",
-  caption:"Cells form tissues; different tissues together form an organ. Organs cooperate in organ systems.",
+  caption:"Cells form tissues; different tissues together form an organ. Organs cooperate in organ systems. On narrow screens, scroll sideways to see all four levels.",
   image:svg("Four levels of organisation in increasing order: cell, tissue, organ, organ system.",
    [14,134,254,374].map(function(x,i){return box(x,60,92,67,["#e5f3ec","#e9f1fc","#fff0df","#eee9f9"][i]);}).join("")+
    ["Cell","Tissue","Organ","System"].map(function(t,i){return text(60+120*i,99,t,16,700);}).join("")+
@@ -170,7 +170,7 @@ var diagrams={
  },
  heartAnatomy:{
   label:"Heart chambers and septum",
-  caption:"The right side of the heart sends blood towards the lungs and the left towards the body. The interventricular septum separates the ventricles; the myocardium is the muscular wall.",
+  caption:"The right side of the heart sends blood towards the lungs and the left towards the body. The interventricular septum separates the ventricles; the myocardium is the muscular wall. On narrow screens, scroll sideways to see both sides.",
   image:svg("Simplified frontal heart-chamber diagram: the anatomical right side is shown on the left of the image. A right atrium sits above a right ventricle, and a left atrium sits above a left ventricle. Arrows show blood passing from each atrium to its corresponding ventricle, and a vertical septum separates the ventricles.",
    text(240,24,"Front view (anatomical right appears on left)",14,600)+
    box(23,40,204,65,"#e4f1fc")+box(252,40,204,65,"#fae8eb")+
@@ -185,7 +185,7 @@ var diagrams={
  },
  systems:{
   label:"Organ systems work together",
-  caption:"Respiratory exchange, digestive absorption and renal regulation are linked through blood circulation. This is a systems overview, not an anatomical illustration.",
+  caption:"Respiratory exchange, digestive absorption and renal regulation are linked through blood circulation. This is a systems overview, not an anatomical illustration. On narrow screens, scroll sideways to see all the systems.",
   image:svg("Three organ systems are shown at the top: respiratory system exchanging oxygen and carbon dioxide, digestive system absorbing digested nutrients, and kidneys controlling water, ions, and waste. Lines connect each to the circulatory system below because blood transport links their functions.",
    box(9,33,146,89,"#e5f1fc")+box(167,33,146,89,"#f0ebf9")+box(325,33,146,89,"#e9f3ea")+
    text(82,59,"Respiratory",16,700)+text(82,79,"O₂ in / CO₂ out",13,500)+
