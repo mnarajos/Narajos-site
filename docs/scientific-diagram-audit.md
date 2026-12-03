@@ -1408,7 +1408,9 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 
 | Generated diagram | Context and purpose | Status |
 | --- | --- | --- |
-| Particle arrangements — ice, liquid, gas | KS3 `states-of-matter`; compare particle arrangements. | Not reviewed — inspect each panel and reuse. |
+| Particle arrangements — ice | KS3 `states-of-matter`; show an ordered solid. | Reviewed — no change in checked comparison. |
+| Particle arrangements — liquid | KS3 `states-of-matter`; show close, irregular particles. | Reviewed — no change in checked comparison. |
+| Particle arrangements — water vapour | KS3 `states-of-matter`; show widely spaced particles. | Reviewed — no change in checked comparison. |
 | Particle samples A–C | KS3 `atoms-and-compounds`; compare elements, compounds and mixtures. | Not reviewed — preserve question demand. |
 | Lamp energy bars — first lamp | KS3 `energy-transfers`; compare 3 J light and 7 J heating. | Reviewed — no change in checked teaching state. |
 | Lamp energy bars — second lamp | KS3 `energy-transfers`; compare 5 J light and 5 J heating. | Reviewed — no change in checked teaching state. |
@@ -1436,6 +1438,8 @@ KS3 lamp energy bars: inspected both opening comparison states, the first-lamp w
 KS3 seesaw moments: inspected the three right-weight positions at 320, 768 and 1280 px. The displayed moments are 20 N m versus 10, 20 or 30 N m, and the illustrated lower end matches the larger turning effect; the adjacent status states the same information. Keyboard selection of each distance worked. No source changes or simulation-behaviour changes. Question and other reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 day/night model: inspected all four quarter-turn stills in the `space` lesson at 320, 768 and 1280 px. The lit side faces the Sun, the location moves through the labelled sequence, and a text status describes each position; the globe is marked decorative to assistive technology. No source changes or interaction changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 particle arrangements: inspected the three-panel comparison in the `states-of-matter` lesson at 320, 768 and 1280 px. Each panel contains nine same-sized particles: ordered in the solid, close and irregular in the liquid, and spread through the gas. Titles and individual alternatives identify the states and arrangements. No source changes. Question and other reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The separate animated model is outside this audit. See Git history.
 
 Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixed scale and apparatus frame inside the interactive toy-ramp model on `/teaching/focused-writing/order/`. The toy, board, release point and stop are dynamic; the fixed scale and its caption can be reviewed without altering simulation behaviour. The separately authored static worked-example ramp SVG is already recorded above. See Git history.
 
