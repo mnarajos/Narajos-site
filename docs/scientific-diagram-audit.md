@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-quadrat-estimate.js` — `a7/fieldwork`, group 1 | A-level fieldwork `/alevel/#catchup-a7-fieldwork`; illustrate a population estimate. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-running-mean.js` — `a7/fieldwork`, group 0 | Same lesson; interpret a cumulative mean across samples. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-respirometer-control.js` — `a5/respiro`, group 1 | A-level respirometry `/alevel/#catchup-a5-respiro`; compare a matched control and displaced volume. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-predator-prey-cause.js` — `a7/interact`, group 1 | A-level interactions `/alevel/#catchup-a7-interact`; show one possible predator–prey sequence. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-promoter-terminator.js` — `a8/fragments`, group 1 | A-level gene fragments `/alevel/#catchup-a8-fragments`; locate regulatory regions and transcription direction. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-proton-leak.js` — `a5/ctx5`, group 1 | A-level respiration context `/alevel/#catchup-a5-ctx5`; compare ATP synthase and a leak route. | Updated and verified — P2: spaced the route descriptions for easier separation. |
@@ -242,6 +245,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level fieldwork and respirometry: inspected the quadrat estimate, running-mean graph and respirometer control at 320 and 1280 px. Sample counts, graph coordinates and displayed calculations agree; captions qualify representativeness and the control. The sticky header obscures the top of the desktop quadrat element capture; it was visible at mobile width. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level predator–prey, gene construct and proton leak: inspected the key-ideas figures at 320 and 1280 px. Spaced the proton-route descriptions and inspected the result at 320, 768 and 1280 px; checked its render call site. Visual-integrity and site checks passed. The sticky page header obscures the predator–prey key in the desktop element capture; it was visible at mobile width. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -895,14 +900,11 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-practicals-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-protein-detail.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-quadrat-estimate.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-respirometer-control.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-risk-surface-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-running-mean.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-sampling-choice.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-segment-changes.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-selection-frequency.js` — Not reviewed; identify relevant diagrams and contexts.
