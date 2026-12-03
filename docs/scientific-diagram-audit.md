@@ -1389,11 +1389,11 @@ Source: `public/ks3/adaptation/index.html`, `/ks3/adaptation/`. CSS-drawn and in
 
 | Diagram | Instructional purpose | Status |
 | --- | --- | --- |
-| Pale bark comparison | Compare visibility of pale and dark insects. | Not reviewed. |
-| Dark bark comparison | Compare visibility of the same two insect appearances. | Not reviewed. |
-| Dark parent and offspring | Illustrate inheritance without excluding pale survivors. | Not reviewed. |
-| Initial population | Show four pale and four dark insects. | Not reviewed. |
-| Later population | Show two pale and six dark insects. | Not reviewed. |
+| Pale bark comparison | Compare visibility of pale and dark insects. | Updated and verified — P1: added a nearby positional description so the two insects can be identified without colour alone. |
+| Dark bark comparison | Compare visibility of the same two insect appearances. | Updated and verified — P1: the same positional description applies. The low contrast of the camouflaged insect is the scientific relationship being illustrated. |
+| Dark parent and offspring | Illustrate inheritance without excluding pale survivors. | Reviewed — no change in checked lesson. |
+| Initial population | Show four pale and four dark insects. | Reviewed — no change in checked lesson. |
+| Later population | Show two pale and six dark insects. | Reviewed — no change in checked lesson. |
 
 ## Discovery still required
 
@@ -1896,3 +1896,5 @@ KS3 explanation discovery progress: inspected the fair-test ramp, controls and r
 KS3 explanation figures: also inspected the fair-test comparison, controls and repeated runs; both fertilisation and rock-formation figures; atom rearrangement; and starch formation at 768 and 1280 px, following the 320 px inspection above. Labels and arrows are clear in these lesson placements, atom counts are conserved, and captions describe key simplifications. No changes. Other placements, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The separately generated fair-test measurement figure was subsequently checked in worked step 2. See Git history.
 
 Focused Writing raster discovery: the dye-spread, osmosis-results and glucose-cotransport PNGs also appear as decorative thumbnails on the index. Repository history first adds them as PNGs in `fb0ab09`; no editable source or attribution was found by repository and workspace filename search. They are excluded under the brief’s editability/provenance rule, not counted as reviewed diagrams. Reopen discovery if editable sources are identified. See Git history.
+
+KS3 adaptation figures: inspected both bark panels and the individual panel selections, the parent/offspring figure and both population states in their lesson at 320, 768 and 1280 px. The population symbols and written totals agree; captions preserve inherited variation and do not say all pale insects die. Added the left/right description to distinguish the insects without colour alone; compared the bark panels before and after at all three widths and inspected both and the dark panel in grayscale at 320 px. Selection controls still report their existing observations. Catch-up scaffold and site checks passed. Other placements, colour-vision simulations, contrast, browser zoom and manual screen-reader checks remain. See Git history.
