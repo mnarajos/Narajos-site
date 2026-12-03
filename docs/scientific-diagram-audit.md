@@ -1401,7 +1401,7 @@ Source: `public/assets/school-catchup-ks3-scaffolds.js`, shown in guided lesson 
 
 | Source and state | Context and purpose | Status |
 | --- | --- | --- |
-| `compressedGas()` | KS3 particles guided question; compare the same gas before and after compression. | Not reviewed. |
+| `compressedGas()` | KS3 particles guided question; compare the same gas before and after compression. | Updated and verified — P1: enlarged before/after labels. Compared the actual question at 320, 768 and 1280 px; six particles remain in each container and the narrower box depicts compression. The question still withholds the pressure explanation and gives its existing correct feedback. Catch-up scaffold, visual-integrity and site checks passed. See Git history. |
 | `oxygenRoute(true)` | KS3 the-body worked example; trace diffusion and circulation. | Not reviewed. |
 | `oxygenRoute(false)` | KS3 the-body question reference; trace the route without process labels. | Not reviewed. |
 | `filterDiagram(false)` | KS3 separating-techniques question references; identify apparatus. | Not reviewed. |

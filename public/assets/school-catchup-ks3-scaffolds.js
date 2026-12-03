@@ -151,7 +151,7 @@ function compressedGas() {
   const box = (x, width) => `<rect x="${x}" y="26" width="${width}" height="77" rx="4" fill="#e3f1f4" stroke="${teal}" stroke-width="2"/>` +
     [[.19,39],[.64,44],[.32,57],[.86,68],[.23,82],[.72,87]].map(([fraction,y]) => circle(x+width*fraction,y,3.5,"#b7cee5",blue)).join("");
   return picture("The same gas at the same temperature", diagram("Two containers contain six equally sized gas particles each. The right container has less space between its walls.", `
-    ${box(10,129)}${box(214,96)}${arrow(154,64,198,64,ink)}${text(75,123,"Before")}${text(262,123,"After")}`,320,134));
+    ${box(10,129)}${box(214,96)}${arrow(154,64,198,64,ink)}${text(75,123,"Before",ink,20)}${text(262,123,"After",ink,20)}`,320,134));
 }
 
 function filterDiagram(workedExample = false) {
