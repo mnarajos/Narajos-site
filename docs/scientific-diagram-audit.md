@@ -1773,7 +1773,7 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/assets/enzyme-investigation.js` — Four generated KS3 pair states and the initial HTML figure were reviewed above. The GCSE and A-level pages have no model host.
 - [x] `public/assets/graph-series.js` — Shared rendering and label helper for live cardiac-cycle and enzyme-inhibition simulation plots; no standalone static diagram. Simulation behaviour and live plots are outside this audit.
 - [ ] `public/assets/ks3-catalogue.js` — Nine generated diagram families confirmed in Learn and inventoried above; triage `ks3-explorations.js`, question references and dynamic still states before completing discovery.
-- [ ] `public/assets/ks3-states.js` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/assets/ks3-states.js` — Discovery complete: the canvas and state controls form the animated heating/cooling particle model; its changing snapshots remain in the separate simulation audit. Static KS3 explanation diagrams are inventoried separately.
 - [x] `public/assets/learning-feedback.js` — Discovery complete: generates feedback icons and text, not scientific diagrams.
 - [x] `public/assets/science-practice.css` — Discovery complete: styles the inventoried KS3 catalogue, adaptation, enzyme-investigation and Focused Writing figures; interactive canvas states remain in the simulation audit. The old trolley CSS has no production markup reference.
 - [x] `public/assets/science-sequences.js` — Discovery complete: the four pollen and five reflex still states are recorded above. The shared controls are retained; animation or interaction behaviour is outside this audit.
@@ -1781,7 +1781,7 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/assets/site.css` — Discovery complete: site shell, cards, icons and decorative backgrounds; no scientific figure generated here.
 - [x] `public/assets/stretch.css` — Discovery complete: styles the decorative stretch icon and related layout; no scientific figure generated here.
 - [ ] `public/assets/toy-ramp.js` — Fixed apparatus frame and ruler inventoried above. Dynamic toy movement and experiment behaviour belong to the simulation audit.
-- [ ] `public/diagram-practice/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/diagram-practice/index.html` — Discovery complete: redirect shell only; authored activity states are inventoried under shared diagram practice.
 - [ ] `public/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/gcse/practicals/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/human-biology/challenge.js` — Eleven active inline assessment figures and seven reused practice-SVG mappings are inventoried above; credited photographs and the unreferenced antibiotic fallback are excluded. Check remaining contexts and accessibility verification.
@@ -1794,13 +1794,13 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/index.html` — Discovery complete: Navigation and decorative icons; no student-facing scientific figure.
 - [x] `public/ks3/adaptation/index.html` — Discovery complete: five inline or CSS-drawn teaching states are inventoried above. The guided and check questions use text rather than additional adaptation diagrams; the external HHMI pictures are excluded.
 - [x] `public/ks3/cells/index.html` — Discovery complete: the palisade and cheek SVGs and guided reuse are inventoried above. The credited micrographs and the annotated photograph overlay are excluded.
-- [ ] `public/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/ks3/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/ks3/index.html` — Discovery complete for the shell: loads the KS3 catalogue, whose generated diagrams are inventoried separately.
+- [x] `public/ks3/lesson/index.html` — Discovery complete for the shell: loads the catalogue and shared diagram-practice modules, whose sources are inventoried separately.
 - [x] `public/ks3/particles/index.html` — Discovery complete: the shared gas-syringe diagram and guided compressed-gas reference are inventoried above. The animated gas-pressure canvas belongs to the simulation audit; its changing vessel and particles are not separate static diagrams.
 - [x] `public/privacy/index.html` — Discovery complete: Privacy information and site logo; no scientific figure.
-- [ ] `public/science-catch-up/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/science-catch-up/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/science-practice/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/science-catch-up/index.html` — Discovery complete for the shell: loads the Year 9 catalogue; lesson figures are inventoried separately.
+- [x] `public/science-catch-up/lesson/index.html` — Discovery complete for the shell: loads the Year 9 lesson module and shared visual sources, inventoried separately.
+- [x] `public/science-practice/index.html` — Discovery complete: navigation and site logo; no inline scientific figure.
 - [x] `public/support/index.html` — Discovery complete: Support information and site logo; no scientific figure.
 - [ ] `public/teacher/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/teaching-for-lasting-learning/index.html` — Discovery complete: Five teacher-facing pedagogy figures, not student-facing scientific diagrams, are outside this audit.
