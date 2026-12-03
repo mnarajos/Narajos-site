@@ -208,6 +208,11 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-pedigree-figures.js` — `a7/pedigree/0` | A-level pedigree lesson `/alevel/#catchup-a7-pedigree`; labelled autosomal-recessive example. Also a related visual in `/alevel/inheritance-carrier/#diagram`. | Deferred — P1: labels are small in the narrow practice context; lesson checked. Exam Skills key-ideas reuse remains to check. |
+| `public/alevel/catchup-pedigree-figures.js` — `a7/pedigree/1` | Same lesson; explain affected parents with an unaffected daughter under an autosomal-dominant model. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-pedigree-figures.js` — `a7/pedigree/2` father and daughter | Pedigree lesson and `/alevel/#catchup-a7-sexlink`; show why an unaffected father cannot pass the recessive X to an affected daughter under the stated model. | Reviewed — no change in checked lessons; Exam Skills worked-example reuse remains to check. |
+| `public/alevel/catchup-pedigree-figures.js` — `a7/pedigree/2` affected-son cross | Same lessons; calculate the probability of an affected son in the stated cross. | Reviewed — no change in checked lessons; Exam Skills reuse remains to check. |
+| `public/alevel/catchup-pedigree-figures.js` — `evidence()` | Assessment evidence in `/alevel/#exam-a7familytrees`; interpret an unlabelled family pedigree without disclosing its inheritance pattern. | Reviewed — no change in checked question state. |
 | `public/alevel/catchup-population-figures.js` — `a7/genterms/1` | A-level genetic terms `/alevel/#catchup-a7-genterms`; illustrate a monohybrid cross. Other placement and Exam Skills reuse remain to check. | Reviewed — no change in checked placement. |
 | `public/alevel/catchup-population-figures.js` — `a7/codom/1` | A-level codominance `/alevel/#catchup-a7-codom`; compare ABO alleles and genotype. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-population-figures.js` — `a7/sexlink/2` | A-level sex linkage `/alevel/#catchup-a7-sexlink`; trace paternal sex chromosomes. | Reviewed — no change in checked lesson. |
@@ -1275,7 +1280,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-metabolism-practicals.js` — Nine figures recorded above; discover the pre-empted chloroplast figure and further uses, and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-muscle-figures.js` — Nine figures recorded above; discover the unrendered fibre comparison and further reuses, and complete outstanding accessibility checks.
-- [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-pedigree-figures.js` — Four teaching figures and the assessment evidence state recorded above; check remaining Exam Skills placements and accessibility verification.
 - [ ] `public/alevel/catchup-population-figures.js` — Eight locally defined figures recorded above; check remaining placements, reuses and accessibility verification.
 - [ ] `public/alevel/catchup-population-processes.js` — Nine locally defined figures recorded above; check repeated/reused placements and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-population-recap.js` — Locally defined diversity figure recorded above; check reused figures and outstanding accessibility verification.
@@ -1372,3 +1377,5 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/teaching/simulations/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/simulations/molecular-biology/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/terms/index.html` — Not reviewed; identify relevant diagrams and contexts.
+
+A-level pedigree teaching and assessment: inspected four teaching figures in the pedigree lesson and both X-linked figures again in the sex-linkage lesson at 320 and 1280 px; inspected the separate assessment evidence at 320, 768 and 1280 px. The stated penetrance assumptions and cross probabilities are preserved; the evidence state omits genotype and inheritance labels. The narrow practice reuse of the recessive example was previously checked at 320 px and remains deferred under the shared practice layout issue. No source changes. Tablet inspection of teaching figures, contrast, colour-vision, zoom, screen-reader and remaining Exam Skills uses remain to check. See Git history for this review.
