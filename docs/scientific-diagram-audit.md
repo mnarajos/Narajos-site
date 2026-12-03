@@ -1395,7 +1395,8 @@ KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies th
 | `cart(4,false)` | `work-done`; a 10 N push over 4 m. | Reviewed — no change in checked teaching state. |
 | `cart(1,true)` | `work-done`; a 10 N push over 1 m, showing 10 J. | Reviewed — no change in checked teaching state. |
 | `cart(2,true)` | `work-done`; a 10 N push over 2 m, showing 20 J. | Reviewed — no change in checked teaching state. |
-| `respiration(root)` | `respiration` and `the-body`; relate respiration inputs and products in root and muscle cells. | Not reviewed — inspect both variants and reuses. |
+| `respiration(false)` | `respiration` and `the-body`; relate respiration inputs and products in muscle cells. | Deferred — P1: the glucose arrow appears to enter the mitochondrion directly; scientific interpretation and small mobile labels need review. |
+| `respiration(true)` | `respiration`; relate respiration inputs and products in root cells. | Deferred — P1: the glucose arrow appears to enter the mitochondrion directly; scientific interpretation and small mobile labels need review. |
 | `rocks(true)` | `earth-structure`; show solid rock changed by heat and pressure. | Not reviewed — inspect the generated schematic; credited rock photographs excluded. |
 | `evaporation()` | `separating-techniques`; show water removal from salt solution. | Reviewed — no change in checked teaching state. |
 | `leaf(false)` | `photosynthesis`; show inputs and products in light. | Reviewed — no change in checked teaching state. |
@@ -1416,6 +1417,8 @@ KS3 cyclist forces: inspected both Learn comparisons and both Revise questions a
 KS3 work-done carts: inspected all four stills in the `work-done` teaching comparison at 320, 768 and 1280 px. The 10 N force and distances are labelled; the 1 m and 2 m examples state 10 J and 20 J respectively. Cart positions, reference marks and arrows are separated in the checked views. No source changes. Worked-example and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 evaporation: inspected the changed teaching state in `/ks3/lesson/?topic=separating-techniques` at 320, 768 and 1280 px. Labels distinguish the salt solution, water vapour and remaining salt crystals; the caption states that sufficient water must evaporate. The transfer and vapour arrows are separated from the labels. No source change. Other placements, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 respiration stills: inspected both muscle- and root-cell states in `/ks3/lesson/?topic=respiration` at 320, 768 and 1280 px. Oxygen and glucose arrows terminate at the drawn mitochondrion; the glucose arrow could imply glucose itself enters the mitochondrion for the entire process, whereas glycolysis begins in the cytoplasm. The small mobile product labels also need attention. Defer the scientific depiction for subject-reviewed revision rather than changing the model autonomously; the diagram remains unchanged. Check the muscle reuse in `the-body`, other uses, contrast, colour-vision, browser zoom and manual screen-reader behaviour. See Git history.
 
 Shared `public/assets/catchup-models.js` discovery: the drawing helpers support other separately inventoried modules; this file also defines the original air-sac schematic (basic, detailed and thicker-barrier variants) and a CSS periodic-table outline. Known uses include KS3 the-body, Year 9 gas-exchange and periodic-table catch-up, a Year 9 scaffold and GCSE respiration-exercise teaching. Group the shared source across contexts and inspect the still states without changing controls. See Git history.
 
