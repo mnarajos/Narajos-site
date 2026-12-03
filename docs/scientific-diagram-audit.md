@@ -208,6 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-gene-regulation-figures.js` — `a8/rnai/0` | A-level RNA interference `/alevel/#catchup-a8-rnai`; illustrate complex preparation. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-gene-regulation-figures.js` — `a8/rnai/1` | Same lesson and `/alevel/#catchup-a8-ctx8`; show complementary mRNA breakdown. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-gene-regulation-figures.js` — `a8/fragments/1` | A-level fragments `/alevel/#catchup-a8-fragments` and `/alevel/#catchup-a8-traps8`; follow a PCR cycle. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-gene-regulation-figures.js` — `a8/fingerprint/1` | A-level fingerprinting `/alevel/#catchup-a8-fingerprint` and recap `/alevel/#catchup-a8-traps8`; read a gel. | Reviewed — no change; no priority finding in these uses. |
 | `public/alevel/catchup-gene-techniques.js` — `cancer/0`, growth | A-level cancer `/alevel/#catchup-a8-cancer` and mitosis `/alevel/#catchup-a2-mitosis`; compare localised and invasive growth. | Reviewed — no change; no priority finding in these uses. |
 | `public/alevel/catchup-gene-techniques.js` — `cancer/0`, tumour suppressor | A-level cancer lesson; illustrate reduced restraint on division. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-gene-techniques.js` — `cancer/1` | Same lesson; compare ways growth signalling may increase. | Reviewed — no change; no priority finding in checked use. |
@@ -332,6 +336,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level gene regulation: inspected all four locally defined figures at 320 and 1280 px, including the three known recap uses. The RNA interference sequence, PCR temperatures and gel direction are labelled, with captions qualifying the models. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level gene techniques: inspected the cancer, PCR, transformed-cell and repeat figures at 320 and 1280 px. Also inspected the growth comparison in the mitosis lesson, PCR in context, and restriction and both mutation figures in recap at those widths. The PCR counts and repeat numbers agree with their labels; captions qualify the models. No source changes. Additional dynamic uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1007,7 +1013,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-foundation-gene-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-control-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-gene-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-techniques.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-genetics-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
