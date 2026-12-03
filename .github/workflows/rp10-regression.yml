@@ -1,0 +1,25 @@
+name: RP10 choice chamber regression
+on:
+  push:
+    branches: [main]
+    paths: ['public/alevel/choice-chamber/**', 'scripts/check-rp10-*.mjs', '.github/workflows/rp10-regression.yml']
+  pull_request:
+    paths: ['public/alevel/choice-chamber/**', 'scripts/check-rp10-*.mjs', '.github/workflows/rp10-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rp10:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - run: node scripts/check-rp10-choice-chamber.mjs
+      - run: node scripts/check-rp10-opening-a11y.mjs
