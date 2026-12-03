@@ -159,7 +159,7 @@ var diagrams={
  },
  heart:{
   label:"The cardiac cycle",
-  caption:"Atrial systole tops up ventricular filling; ventricular systole ejects blood. Ventricular diastole allows the ventricles to relax and fill. Atrial and ventricular relaxation overlap.",
+  caption:"Atrial systole tops up ventricular filling; ventricular systole ejects blood. Ventricular diastole allows the ventricles to relax and fill. Atrial and ventricular relaxation overlap. On narrow screens, scroll sideways to see all three stages.",
   image:svg("Simplified cardiac-cycle sequence: atrial systole tops up ventricular filling; ventricular systole ejects blood; ventricular diastole allows ventricles to relax and fill. Atria and ventricles do not share identical contraction phases.",
    box(8,54,148,95,"#e6f3f0")+box(166,54,148,95,"#fce8eb")+box(324,54,148,95,"#ecedfa")+
    text(82,77,"Atrial",17,700)+text(82,97,"systole",17,700)+text(82,123,"Atria contract",13,500)+
@@ -210,7 +210,7 @@ var diagrams={
  },
  reflex:{
   label:"Reflex arc",
-  caption:"A reflex response follows a defined pathway from receptor to effector. Sensory and motor neurones communicate through the CNS.",
+  caption:"A reflex response follows a defined pathway from receptor to effector. Sensory and motor neurones communicate through the CNS. On narrow screens, scroll sideways to see the full pathway.",
   image:svg("Reflex arc: stimulus detected by receptor; sensory neurone sends impulses into CNS where synaptic processing occurs; motor neurone carries impulses to effector.",
    box(12,52,100,76,"#edf3ff")+box(135,52,100,76,"#e7f4ef")+box(258,52,100,76,"#f2eafa")+box(381,52,87,76,"#fff0df")+
    text(62,81,"Receptor",16,700)+text(62,104,"detects",13,500)+
@@ -223,7 +223,7 @@ var diagrams={
  },
  vaccines:{
   label:"Vaccination and immune memory",
-  caption:"Different vaccines present antigens or instructions for producing them. The ensuing adaptive immune response can form memory cells.",
+  caption:"Different vaccines present antigens or instructions for producing them. The ensuing adaptive immune response can form memory cells. On narrow screens, scroll sideways to see the full sequence.",
   image:svg("Vaccine antigen or genetic instructions lead to specific immune activation and memory B and T cells; later exposure may provoke a faster response.",
    box(12,55,137,83,"#e9f1fd")+box(171,55,137,83,"#e6f4ee")+box(330,55,138,83,"#f1ebfa")+
    text(80,81,"Vaccine",18,700)+text(80,106,"antigen / instructions",12,500)+
@@ -235,7 +235,7 @@ var diagrams={
  },
  reproduction:{
   label:"Female reproductive anatomy (schematic)",
-  caption:"The oviducts open near the ovaries. The cervix is the lower part of the uterus, with a canal that opens into the vagina.",
+  caption:"The oviducts open near the ovaries. The cervix is the lower part of the uterus, with a canal that opens into the vagina. On narrow screens, scroll sideways to see the full diagram.",
   image:svg("Frontal section. The uterus opens into the central cervical canal. The cervix projects into the upper vagina. An oviduct curves from either side of the uterus to an opening near an ovary.",
    '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#aa617e" stroke-width="13" stroke-linecap="round" fill="none"/>'+
    '<path d="M190 86C169 66 126 60 92 78M290 86C311 66 354 60 389 78" stroke="#fff3f7" stroke-width="5" stroke-linecap="round" fill="none"/>'+

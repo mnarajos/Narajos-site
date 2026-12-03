@@ -1424,13 +1424,13 @@ Source: `public/assets/catchup-visuals.js`; original generated teaching figures,
 | `expression` | A-level `a4/transcription`, `a4/translation`; follow gene expression. | Updated and verified — P1: identified scrolling needed to see the complete sequence on narrow screens. |
 | `photosynthesis` | A-level `a5/lightdep`, `a5/calvin`; relate light-dependent reactions to the Calvin cycle. | Updated and verified — P1: identified scrolling needed to see both stages on narrow screens. |
 | `respiration` | A-level `a5/glycolysis`, `a5/krebs`; locate stages of aerobic respiration. | Updated and verified — P1: identified scrolling needed to see all stages on narrow screens. |
-| `heart` | A-level `a3/heart`, `a6/heartrate`; compare cardiac-cycle stages. | Not reviewed. |
+| `heart` | A-level `a3/heart`, `a6/heartrate`; compare cardiac-cycle stages. | Updated and verified — P1: identified scrolling needed to see all stages on narrow screens. |
 | `heartAnatomy` | F170 `2.1.2`; locate chambers and septum. | Updated and verified — P1: identified narrow-screen scrolling needed to see both sides. |
 | `systems` | F170 `2.2.1`; connect organ systems through circulation. | Updated and verified — P1: identified narrow-screen scrolling needed to see all systems. |
 | `alveolus` | F170 `2.1.3`; compare gas movement between alveolar air and blood. | Updated and verified — P1: identified narrow-screen scrolling needed to see both gas arrows. |
-| `reflex` | A-level `a6/reflex`; trace a reflex pathway. | Not reviewed. |
-| `vaccines` | A-level `a2/vaccines`; F171 `a3`, `3.2.2`; connect vaccination to immune memory. | Not reviewed. |
-| `reproduction` | F170 `3.3.1`; locate female reproductive structures. | Not reviewed. |
+| `reflex` | A-level `a6/reflex`; trace a reflex pathway. | Updated and verified — P1: identified scrolling needed to see the pathway on narrow screens. |
+| `vaccines` | A-level `a2/vaccines`; F171 `a3`, `3.2.2`; connect vaccination to immune memory. | Updated and verified — P1: identified scrolling needed to see the sequence on narrow screens. |
+| `reproduction` | F170 `3.3.1`; locate female reproductive structures. | Updated and verified — P1: identified scrolling needed to see the full anatomy on narrow screens. |
 
 ## Discovery still required
 
@@ -1965,3 +1965,5 @@ Shared gene-expression and photosynthesis supplements: inspected both A-level tr
 Shared condensation/hydrolysis supplement: inspected the generated equation figure (distinct from the earlier same-named lesson illustration) in A-level a1/monopoly before and after at 320, 768 and 1280 px, including both ends of its narrow view. The equations and caption show water released in condensation and used in hydrolysis. Added a scroll instruction so the cropped equations are discoverable. Visual-integrity and site checks passed. A mobile arrangement that displays each equation without scrolling is deferred for layout review; contrast, colour-vision, zoom and manual screen-reader checks remain. See Git history.
 
 Shared enzyme-rate and aerobic-respiration supplements: inspected all three A-level enzyme contexts and both glycolysis/Krebs contexts before and after at 320, 768 and 1280 px, including both ends of narrow figures. The rate curve starts at the origin and approaches a plateau at fixed enzyme concentration; the labelled respiration stages retain their stated locations. Added captions explaining scrolling to see the graph or all stages. Visual-integrity and site checks passed. Contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+Shared cardiac-cycle, reflex, vaccination and female-reproductive supplements: rendered their seven mapped A-level and Human Biology lesson contexts before and after at 320, 768 and 1280 px; inspected representative full-width figures and both ends of their narrow views. The cardiac caption retains overlapping relaxation; the reflex labels show the receptor-to-motor pathway and effector; vaccine text qualifies memory formation; the anatomy retains the labelled cervix, canal, uterus, ovary, oviduct and vagina. Added narrow-screen scroll instructions. Visual-integrity and site checks passed. Contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
