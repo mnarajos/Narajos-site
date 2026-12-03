@@ -154,6 +154,8 @@ jobs:
         run: node scripts/check-ks3-enquiries.mjs
       - name: Test shared periodic table
         run: node scripts/check-periodic-table.mjs
+      - name: Test KS3 rock assessment progression
+        run: node scripts/check-ks3-assessment-rocks.mjs
       - name: Test KS3 opening diagnostic checks
         run: node scripts/check-ks3-opening-diagnostics.mjs
       - name: Test KS3 year browsing
