@@ -121,12 +121,12 @@ export function periodicOutline() {
     const number = symbols.indexOf(symbol) + 1;
     const cell = node("span", "", "catchup-element");
     cell.style.gridArea = row + " / " + (symbol === "H" ? 9 : column);
-    cell.dataset.symbol = symbol;
-    cell.dataset.atomicNumber = number;
-    if (group) cell.dataset.iupacGroup = group;
-    if (group === 1 && symbol !== "H") cell.classList.add("catchup-group-one");
-    if (group === 17) cell.classList.add("catchup-group-seven");
-    if (group === 18) cell.classList.add("catchup-group-zero");
+    cell.setAttribute("data-symbol", symbol);
+    cell.setAttribute("data-atomic-number", String(number));
+    if (group) cell.setAttribute("data-iupac-group", String(group));
+    if (group === 1 && symbol !== "H") cell.className += " catchup-group-one";
+    if (group === 17) cell.className += " catchup-group-seven";
+    if (group === 18) cell.className += " catchup-group-zero";
     cell.append(node("small", String(number)), node("strong", symbol));
     cell.setAttribute("aria-label", number + " " + symbol);
     grid.append(cell);
