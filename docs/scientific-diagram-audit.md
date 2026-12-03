@@ -208,6 +208,18 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-genetics-figures.js` — `dnachrom/1` | A-level DNA and chromosomes `/alevel/#catchup-a4-dnachrom`; identify a gene and its locus. Other placement remains to check. | Reviewed — no change in checked placement. |
+| `public/alevel/catchup-genetics-figures.js` — `chromut/1` | A-level chromosome mutations `/alevel/#catchup-a4-chromut`; count copies after fertilisation. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `aseptic/0` | A-level aseptic practice `/alevel/#catchup-a4-aseptic`; show partial lid opening and loop. | Deferred — P2: loop leader crosses the lid; a clearer placement needs layout review. |
+| `public/alevel/catchup-genetics-figures.js` — `aseptic/1` | Same lesson; compare zones of inhibition. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `aseptic/2` | Same lesson; show short tape strips and incubation temperature. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `linkp1/0` | A-level Paper 1 links `/alevel/#catchup-a4-linkp1`; connect DNA to protein function. Other reuse remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `ctx4/0` | A-level genetics context `/alevel/#catchup-a4-ctx4`; illustrate a reading-frame shift. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `code/1` | A-level genetic code `/alevel/#catchup-a4-code`; distinguish exons, intron and DNA between genes. | Updated and verified — P1: widened the second-gene box to clear its label. |
+| `public/alevel/catchup-genetics-figures.js` — `translation/1` | A-level translation `/alevel/#catchup-a4-translation`; show peptide formation. | Updated and verified — P1: moved the ribosome label clear of its outline. |
+| `public/alevel/catchup-genetics-figures.js` — `translation/2` | Same lesson; show termination at a stop codon. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `mutation/2` | A-level mutation `/alevel/#catchup-a4-mutation`; show mutagenic agents and DNA. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `sampling/0` | A-level sampling `/alevel/#catchup-a4-sampling`; compare spreads around a mean. Other placement remains to check. | Reviewed — no change in checked placement. |
 | `public/alevel/catchup-genetics-figures.js` — `meiosisvar/0` | A-level meiosis variation `/alevel/#catchup-a4-meiosisvar`; compare independent orientations. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-genetics-figures.js` — `crossing` | Same lesson; show exchanged chromatid segments. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-genetics-figures.js` — `meiosisvar/1` | Same lesson; compare possible gamete pairings. | Reviewed — no change in checked lesson. |
@@ -433,6 +445,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level genetics (remaining locally defined figures): inspected gene loci, non-disjunction fertilisation, three aseptic-method diagrams, DNA-to-protein, reading-frame shift, exon/intron, two translation stages, mutagens and sample spread at 320 and 1280 px. Widened the second-gene box and shifted the ribosome label to clear boundaries; compared before/after and inspected each at 320, 768 and 1280 px. The aseptic loop leader crosses the raised lid: defer rearrangement until its endpoint and the method are preserved clearly. Visual-integrity and site checks and `git diff --check` passed. Other placements and dynamic reuses, tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level genetics and diversity (partial): inspected segregation, crossing over, gamete combinations, nested taxa, phylogeny, natural and directional/stabilising selection, sequence comparison and biodiversity at 320 and 1280 px. The inner taxon label touched its circle, so enlarged that circle within the mammal group without changing the nested relationship. Compared before/after and inspected both taxonomy-lesson placements at 320, 768 and 1280 px. Several other diagrams repeat or recur in recap contexts; check those placements and defer removing repetitions pending teaching-context judgement. Visual-integrity and site checks and `git diff --check` passed. Remaining module figures, tablet views for unchanged diagrams, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1152,7 +1166,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-gene-control-figures.js` — Locally defined figures recorded above; check further dynamic uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Locally defined cDNA figure recorded above; check reused figures, additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-techniques.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-genetics-figures.js` — Fifteen figures recorded above; discover remaining figures and uses and complete accessibility checks.
+- [ ] `public/alevel/catchup-genetics-figures.js` — All 27 locally defined figures recorded above; check remaining placements and uses and complete accessibility checks.
 - [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
