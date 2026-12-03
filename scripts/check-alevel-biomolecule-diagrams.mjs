@@ -69,6 +69,25 @@ try {
     alt = await svg.getAttribute('aria-label');
     assert.doesNotMatch(alt, /no inhibitor|same maximum/i);
     assert.match(alt, /Line B rises more slowly and reaches 86/);
+    svg = await load('atp','atpFig');
+    alt = await svg.getAttribute('aria-label');
+    assert.match(alt, /Numbered leaders 1, 2 and 3/);
+    assert.doesNotMatch(alt, /adenine|ribose|phosphate/i);
+    for (const [i,name] of ['adenine','ribose','phosphate group'].entries()) {
+      await page.getByRole('button',{name,exact:true}).click();
+      await page.getByRole('button',{name:`Position ${i+1}: empty`}).click();
+    }
+    await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    svg = await load('atp','atpS');
+    assert.match(await svg.getAttribute('aria-label'), /Positions 1, 2 and 3 mark/);
+    await page.getByRole('button',{name:'Position 3: empty'}).click();
+    await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    for (const index of [0,1,2]) {
+      svg = await load('replication','meselson',index);
+      alt = await svg.getAttribute('aria-label');
+      assert.doesNotMatch(alt, /hybrid/i);
+      assert.match(alt, /Tube B has one band at the middle position/);
+    }
     await page.close();
   }
   console.log('A-level biomolecule figure alternatives and answer checks passed.');
