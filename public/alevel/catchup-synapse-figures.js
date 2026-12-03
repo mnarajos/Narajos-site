@@ -5,7 +5,7 @@
   {
    title: "Calcium triggers transmitter release",
    alt: "An action potential reaches a presynaptic terminal. Calcium ions enter through opened channels. A vesicle containing acetylcholine fuses with the presynaptic membrane and releases acetylcholine into the synaptic cleft by exocytosis.",
-   caption: "Follow calcium into the terminal, then follow acetylcholine from a vesicle into the cleft. The terminal, channels and molecules are not to scale.",
+   caption: "Calcium enters the terminal; a vesicle fuses with the presynaptic membrane and releases acetylcholine into the cleft by exocytosis. The structures are not to scale.",
    art: `<text x="150" y="24" text-anchor="middle">Presynaptic terminal</text><path d="M25 126h250" stroke="#537a94" stroke-width="5"/><rect x="45" y="107" width="35" height="38" fill="#d2e0f2" stroke="#537a94" stroke-width="2"/><path d="M63 182V98m-6 7 6-7 6 7" stroke="#a76125" stroke-width="3" fill="none"/><text x="63" y="203" text-anchor="middle">Ca²⁺ in</text><circle cx="166" cy="90" r="20" fill="#f1dfc6" stroke="#a5792e" stroke-width="2"/><g fill="#a76125"><circle cx="158" cy="88" r="3"/><circle cx="171" cy="88" r="3"/><circle cx="166" cy="99" r="3"/></g><path d="M166 112v24m-6-7 6 7 6-7" stroke="#344958" stroke-width="2" fill="none"/><g fill="#a76125"><circle cx="157" cy="160" r="4"/><circle cx="173" cy="174" r="4"/><circle cx="188" cy="158" r="4"/></g><text x="213" y="79" text-anchor="middle">Vesicle</text><text x="150" y="244" text-anchor="middle">Acetylcholine in cleft</text><text x="168" y="51" text-anchor="middle">Action potential arrives</text>`
   },
   {

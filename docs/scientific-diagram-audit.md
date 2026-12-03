@@ -208,6 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-synapse-figures.js` — `synapse/0` | A-level synapse `/alevel/#catchup-a6-synapse` and context `/alevel/#catchup-a6-ctx6`; show transmitter release. | Updated and verified — P2: caption now names membrane fusion and exocytosis. |
+| `public/alevel/catchup-synapse-figures.js` — `synapse/1` | Same lesson and context; show acetylcholine binding and sodium entry. | Reviewed — no change in checked uses. |
+| `public/alevel/catchup-synapse-figures.js` — `synapse/2` | Synapse lesson; show acetylcholine breakdown and choline reuse. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-synapse-figures.js` — `synapse/3` | Same lesson; explain one-way transmission. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-muscle-figures.js` — `a6/summation/0` summation | A-level summation `/alevel/#catchup-a6-summation`; compare spatial and temporal inputs. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-muscle-figures.js` — `a6/summation/0` inhibitory | Same lesson; show inhibitory ion movements. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-muscle-figures.js` — `a6/muscle/0` | A-level muscle `/alevel/#catchup-a6-muscle`; identify repeating sarcomeres. | Reviewed — no change in checked lesson. |
@@ -486,6 +490,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level cholinergic synapse: inspected all four locally defined figures at 320 and 1280 px, including both identified context reuses. The release drawing uses an arrow to summarise movement across the membrane; clarified its visible caption to state vesicle fusion and exocytosis, as already stated in its text alternative. Compared before/after in the lesson and context, and inspected the result in both at 320, 768 and 1280 px. Defer a subject-reviewed drawing of fusion itself: the schematic arrow still omits the physical fusion step. Visual-integrity and site checks and `git diff --check` passed. Additional uses, tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level muscle and summation (partial): inspected nine rendered diagrams at 320 and 1280 px, including both sliding-filament lesson contexts. The captions qualify the schematic models and distinguish ATP binding from hydrolysis; the sarcomere diagram retains the same A-band width and shows narrower I and H regions. No source changes. The locally defined slow/fast fibre comparison was not rendered in the checked lesson; establish whether it is reachable elsewhere. Check recap and Paper 2 reuses, tablet views, contrast, colour-vision, zoom and screen-reader accessibility. See Git history for this review.
 
@@ -1240,7 +1246,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-response-recap-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-risk-surface-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-single-cell-exchange.js` — Locally defined figure recorded above; check reused surface-area figure, additional uses and accessibility.
-- [ ] `public/alevel/catchup-synapse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-synapse-figures.js` — Four locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transcription-access.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transport-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transport-figures.js` — Not reviewed; identify relevant diagrams and contexts.
