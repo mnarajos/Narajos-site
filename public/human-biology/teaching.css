@@ -160,6 +160,7 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
 .hb-teach-photo figcaption {
   margin-block-start: .4rem;
   font-size: .9rem;
+  overflow-wrap: anywhere;
 }
 .hb-teach-related {
   display: flex;
