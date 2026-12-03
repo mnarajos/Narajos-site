@@ -58,7 +58,7 @@ h3{font-size:1.06rem;margin:0 0 .4rem}
 .note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
 .gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
 .badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
-.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt{display:flex;align-items:flex-start;gap:.75rem;min-height:44px;box-sizing:border-box;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--tc)}
 .opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
 .opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
@@ -89,6 +89,7 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .chip .tick{color:var(--good);font-weight:800}.chip.sel .tick{color:inherit}
 .fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.beetroot-table-scroll{max-width:100%;overflow-x:auto}.beetroot-table-scroll:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
 .fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
 .fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
@@ -661,7 +662,7 @@ $("#runsel").onchange=event=>{
  if(run){$("#replay-summary").hidden=true;showCompleted(run);}
 };
 function readingTable(caption,headers,rows){
- return `<table><caption>${esc(caption)}</caption><thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+ return `<div class="beetroot-table-scroll" role="region" tabindex="0" aria-label="${esc(caption)}"><table><caption>${esc(caption)}</caption><thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(v=>`<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 }
 function renderResults(){
  const r=curRun();
@@ -828,9 +829,9 @@ function pairHTML(id){const P=PAIRS[id];return`<p class="spec">${P.same} ${P.a.p
 document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;const x=b.dataset.load==="A"?P.a:P.b;cApply(x.s);gY=P.g==="cal"?"cal":"res";gSync();setPanel("lab");});
 const TDATA=[[-20,.62],[0,.08],[20,.06],[40,.15],[60,.85],[80,1.12]];
 const DIAG={
- tdata:()=>`<table><caption>Beetroot discs, 5 minutes at each temperature. The −20 °C discs were frozen, then thawed.</caption>
+ tdata:()=>`<div class="beetroot-table-scroll" role="region" tabindex="0" aria-label="Beetroot temperature data"><table><caption>Beetroot discs, 5 minutes at each temperature. The −20 °C discs were frozen, then thawed.</caption>
   <thead><tr><th scope="col">Temperature / °C</th><th scope="col">Absorbance at 520 nm</th></tr></thead>
-  <tbody>${TDATA.map(([temp,absorbance])=>`<tr><th scope="row">${String(temp).replace("-","−")}</th><td class="n">${absorbance.toFixed(2)}</td></tr>`).join("")}</tbody></table>`,
+  <tbody>${TDATA.map(([temp,absorbance])=>`<tr><th scope="row">${String(temp).replace("-","−")}</th><td class="n">${absorbance.toFixed(2)}</td></tr>`).join("")}</tbody></table></div>`,
  flawed:()=>`<ol class="steps meth"><li>Cut discs from a beetroot with a cork borer, slicing by eye.</li><li>Put the discs straight into tubes of water in water baths at 20, 40, 60 and 80 °C.</li><li>Added discs to the 20 °C tube first, and to the 80 °C tube 6 minutes later.</li><li>Removed all the discs together after 15 minutes.</li><li>Zeroed the colorimeter (520 nm) with distilled water.</li><li>Shook each tube gently once a minute.</li></ol>`};
 const DINFO={tdata:"Illustrative data, made up for this question.",flawed:"A student's method for the effect of temperature on beetroot membranes."};
 function diagHTML(id){return`<div class="pfig dfig">${DIAG[id]()}</div><p class="info"><b>Information:</b> ${DINFO[id]}</p>`;}

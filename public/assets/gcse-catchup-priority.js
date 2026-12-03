@@ -27,6 +27,9 @@ export function sequence(year, code, title, hook, idea, options) {
 
 export function table(title, headers, rows, className = "") {
   const container = node("div", "", "writing-data");
+  container.tabIndex = 0;
+  container.setAttribute("role", "region");
+  container.setAttribute("aria-label", title);
   const data = node("table", "", "school-lesson-table");
   if (className) data.classList.add(className);
   data.createCaption().textContent = title;
