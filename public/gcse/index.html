@@ -4061,10 +4061,10 @@ FIGS.alloyFig=function(){var g="",i,j;
   g+='<text class="f-txt" x="82" y="135" text-anchor="middle">Pure metal</text><text class="f-txt" x="252" y="135" text-anchor="middle">Alloy</text>';
   return svg("0 0 340 145","Two diagrams of atoms. Pure metal: identical atoms in neat, regular layers. Alloy: the same atoms with two larger atoms of a different element, so the layers are distorted and no longer in straight lines.",g);};
 FIGS.graphiteFig=function(){var g="";function hex(cx,cy){var p=[];for(var k=0;k<6;k++){var a=(60*k-30)*Math.PI/180;p.push((cx+15*Math.cos(a)).toFixed(1)+","+(cy+15*Math.sin(a)).toFixed(1));}return '<polygon class="f-thin" points="'+p.join(" ")+'"/>';}
-  [30,95,160].forEach(function(y,L){for(var k=0;k<10;k++)g+=hex(32+k*26+(L%2?13:0),y);});
-  g+='<line class="f-zero" x1="10" x2="330" y1="62" y2="62"/><line class="f-zero" x1="10" x2="330" y1="127" y2="127"/>';
-  g+='<text class="f-sm" x="170" y="77" text-anchor="middle">weak forces between layers</text>';
-  return svg("0 0 340 185","Structure of graphite: three flat layers, each made of carbon atoms joined in hexagonal rings. There are only weak forces between the layers.",g);};
+  [30,110,190].forEach(function(y,L){for(var k=0;k<10;k++)g+=hex(32+k*26+(L%2?13:0),y);});
+  g+='<line class="f-zero" x1="10" x2="330" y1="70" y2="70"/><line class="f-zero" x1="10" x2="330" y1="150" y2="150"/>';
+  g+='<text class="f-sm" style="font-size:15px" x="170" y="88" text-anchor="middle">weak forces between layers</text>';
+  return svg("0 0 340 215","Structure of graphite: three flat layers, each made of carbon atoms joined in hexagonal rings. There are only weak forces between the layers.",g);};
 FIGS.massGraph=function(){return lineChart({label:"Line graph of the mass of the flask against time. The plotted points are joined by straight segments. Time in seconds and mass in grams: 0 and 150.0; 60 and 149.4; 120 and 149.0; 180 and 148.9; 240 and 148.8; 300 and 148.8.",
   pts:[[0,150.0],[60,149.4],[120,149.0],[180,148.9],[240,148.8],[300,148.8]],x0:0,x1:300,xs:60,xm:30,xd:0,y0:148.5,y1:150.0,ys:0.5,ym:0.1,xt:"Time (s)",yt:"Mass of flask (g)"});};
 FIGS.repeatsTable=function(){return htmlTable("Time for the reaction to finish",["Repeat","1","2","3","4"],[["Time (s)","21.0","22.0","23.0","22.0"]]);};
