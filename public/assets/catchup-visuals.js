@@ -96,7 +96,7 @@ var diagrams={
  },
  enzyme:{
   label:"Substrate concentration and enzyme activity",
-  caption:"At fixed enzyme concentration, the initial rate eventually levels off as enzyme active sites become saturated.",
+  caption:"At fixed enzyme concentration, the initial rate eventually levels off as enzyme active sites become saturated. On narrow screens, scroll sideways to see the full graph.",
   image:svg("Graph of initial reaction rate against substrate concentration. The curve begins at the origin: zero substrate gives zero reaction rate. The rate increases then approaches a plateau at high substrate concentration.",
    '<path d="M65 22V185H455" stroke="#344958" stroke-width="3" fill="none"/>'+
    '<path d="M65 185C118 112 168 76 217 62S335 46 436 45" stroke="'+palettes.teal+'" stroke-width="5" stroke-linecap="round" fill="none"/>'+
@@ -147,7 +147,7 @@ var diagrams={
  },
  respiration:{
   label:"Stages of aerobic respiration",
-  caption:"Glycolysis occurs in the cytoplasm. The link reaction and Krebs cycle occur in the mitochondrial matrix; oxidative phosphorylation takes place at the inner membrane.",
+  caption:"Glycolysis occurs in the cytoplasm. The link reaction and Krebs cycle occur in the mitochondrial matrix; oxidative phosphorylation takes place at the inner membrane. On narrow screens, scroll sideways to see all stages.",
   image:svg("Simplified sequence: glycolysis in cytoplasm, then link reaction and Krebs cycle in mitochondrial matrix, then oxidative phosphorylation at inner mitochondrial membrane.",
    box(11,55,141,91,"#eef3ff")+box(169,55,141,91,"#e7f5ee")+box(327,55,141,91,"#fff0df")+
    text(81,83,"Glycolysis",17,700)+text(81,110,"Cytoplasm",13,500)+
