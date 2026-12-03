@@ -17,6 +17,7 @@ try {
   const page = await browser.newPage({viewport:{width,height:900}});
   await page.goto(`${base}/science-catch-up/lesson/?year=8&topic=periodic-table`);
   const grid=page.locator('.catchup-periodic').first(); await grid.waitFor();
+  assert(await page.getByText(/Key: In each box, the number at the top is the atomic number/).first().isVisible(), 'element key is visible');
   const cells=await grid.locator(':scope > span').evaluateAll(els=>els.map(e=>({symbol:e.dataset.symbol,number:+e.dataset.atomicNumber,row:+getComputedStyle(e).gridRowStart,column:+getComputedStyle(e).gridColumnStart,classes:e.className})));
   const ordered=rows.flatMap(r=>r.split(' ')); assert.equal(cells.length,118);
   ordered.forEach((symbol,i)=>assert.equal(cells.find(c=>c.symbol===symbol)?.number,i+1,`${symbol} atomic number`));

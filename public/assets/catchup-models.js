@@ -140,7 +140,8 @@ export function periodicOutline() {
   scroller.tabIndex = 0;
   scroller.append(grid);
   const model = node("div");
-  model.append(node("p", "Complete periodic table: each box shows atomic number and symbol. Scroll sideways to see all columns."),
+  model.append(node("p", "Complete periodic table. Scroll sideways to see all columns."),
+    node("p", "Key: In each box, the number at the top is the atomic number and the letters below are the element symbol. For example, 6 is carbon’s atomic number and C is its symbol."),
     scroller,
     node("p", "The two lower rows continue periods 6 and 7 after La and Ac. Hydrogen is shown separately at the top. It is a non-metal, not an alkali metal; some tables place it above lithium."),
     node("p", "Group 1: Li, Na, K, Rb, Cs, Fr (alkali metals). Group 7: F, Cl, Br, I, At, Ts (halogens; IUPAC group 17). Group 0: He, Ne, Ar, Kr, Xe, Rn, Og (noble gases; IUPAC group 18)."));
