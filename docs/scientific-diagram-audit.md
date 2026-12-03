@@ -1391,7 +1391,10 @@ KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies th
 | `flask(true,true)` | `chemical-reactions`; open system after fizzing and gas escape. | Updated and verified — P1: enlarged the balance reading and gas-escape label. |
 | `lightningModel()` | `light-and-sound`; compare arrival of light and thunder in three stages. | Not reviewed — inspect all stages. |
 | `vacuum()` | `light-and-sound`; compare light and sound in an evacuated chamber. | Not reviewed — inspect changed state. |
-| `cart(distance,work)` | `work-done`; compare distance at a fixed force and related work. | Not reviewed — inspect all distinct stills. |
+| `cart(2,false)` | `work-done`; a 10 N push over 2 m. | Reviewed — no change in checked teaching state. |
+| `cart(4,false)` | `work-done`; a 10 N push over 4 m. | Reviewed — no change in checked teaching state. |
+| `cart(1,true)` | `work-done`; a 10 N push over 1 m, showing 10 J. | Reviewed — no change in checked teaching state. |
+| `cart(2,true)` | `work-done`; a 10 N push over 2 m, showing 20 J. | Reviewed — no change in checked teaching state. |
 | `respiration(root)` | `respiration` and `the-body`; relate respiration inputs and products in root and muscle cells. | Not reviewed — inspect both variants and reuses. |
 | `rocks(true)` | `earth-structure`; show solid rock changed by heat and pressure. | Not reviewed — inspect the generated schematic; credited rock photographs excluded. |
 | `evaporation()` | `separating-techniques`; show water removal from salt solution. | Not reviewed — inspect changed state. |
@@ -1409,6 +1412,8 @@ KS3 leaf comparison: inspected light and darkness stills in `/ks3/lesson/?topic=
 KS3 metal-displacement comparison: inspected all four stills in `/ks3/lesson/?topic=metals` at 320, 768 and 1280 px. Iron forms a copper coating in copper sulfate; copper forms no iron coating in iron sulfate, as stated by the captions. In the iron-after image, the deposit leader stopped short of the coating and the label crossed the beaker outline. Extended the leader to the coating and moved the label outside the beaker, preserving both the illustration and teaching content. Compared the changed image before and after at all three widths and inspected the other states. Keyboard Enter switches the comparison and updates pressed state. KS3 explanation-visual, catch-up visual-integrity, site and diff checks passed. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 cyclist forces: inspected both Learn comparisons and both Revise questions at 320, 768 and 1280 px. The force magnitudes and arrow directions show zero resultant in the first state and a 20 N backward resultant in the second; the separate travel arrow points forward. Learn captions explain the outcomes, while the Revise versions omit those explanations and retain the intended question demand. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 work-done carts: inspected all four stills in the `work-done` teaching comparison at 320, 768 and 1280 px. The 10 N force and distances are labelled; the 1 m and 2 m examples state 10 J and 20 J respectively. Cart positions, reference marks and arrows are separated in the checked views. No source changes. Worked-example and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Shared `public/assets/catchup-models.js` discovery: the drawing helpers support other separately inventoried modules; this file also defines the original air-sac schematic (basic, detailed and thicker-barrier variants) and a CSS periodic-table outline. Known uses include KS3 the-body, Year 9 gas-exchange and periodic-table catch-up, a Year 9 scaffold and GCSE respiration-exercise teaching. Group the shared source across contexts and inspect the still states without changing controls. See Git history.
 
