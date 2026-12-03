@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-magnification-example.js` — `a2/micro`, group 0 | A-level microscopy `/alevel/#catchup-a2-micro`; demonstrate a magnification calculation. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-membrane-fluidity.js` — `a2/membrane`, group 0 | A-level membranes `/alevel/#catchup-a2-membrane`; illustrate lateral movement. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-meiosis-ii-nondisjunction.js` — `a4/chromut`, group 0 | A-level chromosome mutations `/alevel/#catchup-a4-chromut`; follow one-pair non-disjunction. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-forced-expiration.js` — `a3/ventilation`, group 1 | A-level ventilation `/alevel/#catchup-a3-ventilation`; show rib movement during forced expiration. | Updated and verified — P1: moved the numbered key marker off the internal intercostal and added a short leader. |
 | `public/alevel/catchup-ileum-adaptations.js` — `a2/active`, group 1 | A-level active transport `/alevel/#catchup-a2-active`; identify absorptive-cell adaptations. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-lipid-storage.js` — `a1/lipids`, group 1 | A-level lipids `/alevel/#catchup-a1-lipids`; explain energy storage and oxidation. | Reviewed — no change; no priority finding in this use. |
@@ -230,6 +233,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level magnification, membrane movement and meiosis II: inspected the key-ideas figures at 320 and 1280 px. The magnification arithmetic is correct and its lengths qualified, membrane markers use letters and shapes, and chromosome copies use distinct line styles and counts. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level forced expiration, absorptive cell and lipids: inspected the three key-ideas figures at 320 and 1280 px. Moved the numbered forced-expiration marker off the muscle and connected it with a leader; inspected the result at 320, 768 and 1280 px and checked its render call site. Visual-integrity and site checks passed. The other two figures retain their schematic qualifications. Tablet inspection of the unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -860,9 +865,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-light-electron-flow.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-linked-crossover.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-magnification-example.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-meiosis-ii-nondisjunction.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-membrane-fluidity.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-metabolism-practicals.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-microscope-comparison.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
