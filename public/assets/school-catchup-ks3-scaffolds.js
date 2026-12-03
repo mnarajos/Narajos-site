@@ -167,9 +167,9 @@ function filterDiagram(workedExample = false) {
     <path d="M82 31H226L170 100V122H138V100Z" fill="#dceeea" stroke="${teal}" stroke-width="2.5"/>
     <path d="M96 41H212L154 93Z" fill="#fcf2df" stroke="${rust}" stroke-width="2"/>
     <path d="M107 118V169Q107 177 115 177H193Q201 177 201 169V118" fill="none" stroke="${ink}" stroke-width="2.5"/>
-    ${arrow(154,99,154,161,blue)}${text(75,20,"Filter paper",rust)}${line(89,23,120,43,rust)}
-    ${text(262,79,"Funnel",teal)}${line(234,77,195,67,teal)}
-    ${text(245,155,"Beaker")}${line(218,151,203,151)}`,320,184));
+    ${arrow(154,99,154,161,blue)}${text(75,20,"Filter paper",rust,20)}${line(130,27,120,43,rust)}
+    ${text(273,79,"Funnel",teal,20)}${line(240,77,195,67,teal)}
+    ${text(255,155,"Beaker",ink,20)}${line(218,151,203,151)}`,320,184));
 }
 
 function seesaw(leftForce, leftDistance, rightForce, rightDistance) {

@@ -1403,8 +1403,8 @@ Source: `public/assets/school-catchup-ks3-scaffolds.js`, shown in guided lesson 
 | --- | --- | --- |
 | `compressedGas()` | KS3 particles guided question; compare the same gas before and after compression. | Updated and verified — P1: enlarged before/after labels. Compared the actual question at 320, 768 and 1280 px; six particles remain in each container and the narrower box depicts compression. The question still withholds the pressure explanation and gives its existing correct feedback. Catch-up scaffold, visual-integrity and site checks passed. See Git history. |
 | `oxygenRoute(true)` | KS3 the-body worked example; trace diffusion and circulation. | Reviewed — no change. |
-| `oxygenRoute(false)` | KS3 the-body question reference; trace the route without process labels. | Not reviewed. |
-| `filterDiagram(false)` | KS3 separating-techniques question references; identify apparatus. | Not reviewed. |
+| `oxygenRoute(false)` | KS3 the-body question reference; trace the route without process labels. | Reviewed — no change. Inspected the actual question at 320, 768 and 1280 px. The process names are intentionally absent and the route remains legible. See Git history. |
+| `filterDiagram(false)` | KS3 separating-techniques question references; identify apparatus. | Updated and verified — P1: enlarged labels and repositioned leaders; compared both actual question placements before and after at 320, 768 and 1280 px. The contents and answer cues remain omitted. Catch-up scaffold, visual-integrity and site checks passed. See Git history. |
 | `seesaw(10 N, 2 m, 10 N, 3 m)` | KS3 balanced-moments worked example. | Reviewed — no change. |
 | `seesaw(12 N, 1 m, 6 N, ? m)` | KS3 balanced-moments question reference; preserve the unknown. | Not reviewed. |
 | `seesaw(40 N, 1 m, 20 N, 2 m)` | KS3 balanced-moments question reference. | Not reviewed. |
