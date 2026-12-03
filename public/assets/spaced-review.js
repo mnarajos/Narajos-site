@@ -4,15 +4,8 @@
 (function(root){
  "use strict";
  var DAY=86400000, STEPS=[1,3,7,14,30,60,120];
- function open(course){
-  if(!/^[a-z0-9-]+$/.test(course))throw new Error("Invalid course");
-  var key="narajos-keystone-review-v1-"+course, records={};
-  try{var stored=JSON.parse(localStorage.getItem(key)||"null");if(stored&&stored.v===1&&stored.cards&&typeof stored.cards==="object"&&!Array.isArray(stored.cards))records=stored.cards;}catch(_){}
-  function persist(){try{localStorage.setItem(key,JSON.stringify({v:1,cards:records}));return true;}catch(_){return false;}}
-  function get(id){return Object.prototype.hasOwnProperty.call(records,id)?records[id]:null;}
-  function mark(id,gotIt,when,evidence){
-   if(typeof id!=="string"||!id||id.length>120)throw new Error("Invalid card id");
-   var now=Number.isFinite(when)?when:Date.now(),old=get(id)||{};
+ function nextRecord(previous,gotIt,when,evidence){
+   var now=Number.isFinite(when)?when:Date.now(),old=previous||{};
    var n={seen:(old.seen||0)+1,good:(old.good||0)+(gotIt?1:0),again:(old.again||0)+(gotIt||evidence==="revealed"?0:1),
     last:now,stage:0,due:now,lastGood:!!gotIt,first:old.first||now};
    if(old.evidence)n.evidence={...old.evidence};
@@ -29,6 +22,17 @@
    } else {
     n.stage=0;n.due=now+10*60000;
    }
+   return n;
+ }
+ function open(course){
+  if(!/^[a-z0-9-]+$/.test(course))throw new Error("Invalid course");
+  var key="narajos-keystone-review-v1-"+course, records={};
+  try{var stored=JSON.parse(localStorage.getItem(key)||"null");if(stored&&stored.v===1&&stored.cards&&typeof stored.cards==="object"&&!Array.isArray(stored.cards))records=stored.cards;}catch(_){}
+  function persist(){try{localStorage.setItem(key,JSON.stringify({v:1,cards:records}));return true;}catch(_){return false;}}
+  function get(id){return Object.prototype.hasOwnProperty.call(records,id)?records[id]:null;}
+  function mark(id,gotIt,when,evidence){
+   if(typeof id!=="string"||!id||id.length>120)throw new Error("Invalid card id");
+   var n=nextRecord(get(id),gotIt,when,evidence);
    records[id]=n;persist();return n;
   }
   function due(id,when){var n=get(id);return !!(n&&n.seen&&n.due<=(Number.isFinite(when)?when:Date.now()));}
@@ -111,5 +115,5 @@
   var labels={matched:["typed match","typed matches"],"self-rated":["self-reported recall","self-reported recalls"],revealed:["reviewed after revealing"],again:["marked for another try"],earlier:["earlier rating","earlier ratings"]};
   return "First review of each card · "+Object.keys(counts).filter(key=>counts[key]).map(key=>counts[key]+" "+(labels[key][Number(counts[key]!==1)]||labels[key][0])).join(" · ")+".";
  }
- root.KeystoneReview={open:open,bindReview:bindReview,recordReview:recordReview,firstReviewText:firstReviewText,VERSION:1};
+ root.KeystoneReview={nextRecord:nextRecord,open:open,bindReview:bindReview,recordReview:recordReview,firstReviewText:firstReviewText,VERSION:1};
 })(window);

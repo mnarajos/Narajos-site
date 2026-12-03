@@ -6208,7 +6208,8 @@ function subjectShortcuts(code,current,paper){
   [sci?"#subject-"+sci.name.toLowerCase():"#","Topics","topics"],
   ["#practicals"+suffix,"Required practicals","practicals"],
   [paper?"#paperflash-"+paper:"#flashcards"+suffix,"Flashcards","flashcards"],
-  ["#papers"+suffix,"By paper","papers"]
+  ["#papers"+suffix,"By paper","papers"],
+  ["/dictionary/?course=gcse","Dictionary","dictionary"]
  ];
  return '<nav class="gcse-study-shortcuts" aria-label="Study resources">'+links.map(function(item){
   return '<a href="'+item[0]+'"'+(current===item[2]?' aria-current="page"':'')+'>'+item[1]+'</a>';

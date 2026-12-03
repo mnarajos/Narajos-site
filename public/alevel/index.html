@@ -6403,7 +6403,7 @@ var paperSummaries={p1:"Topics 1–4",p2:"Topics 5–8",p3:"Topics 1–8, data a
 function courseOverview(current){
  return '<h1>A-level Biology</h1><nav class="study-shortcuts course-overview-shortcuts" aria-label="Study shortcuts">'+
   studyShortcut("#flashcards","Flashcards","flashcards")+studyShortcut("#exam","Exam Skills","exam")+
-  studyShortcut("#papers","By paper","papers")+'</nav><nav class="course-content-tabs" aria-label="Course content">'+
+  studyShortcut("#papers","By paper","papers")+'<a href="/dictionary/?course=alevel-biology">Dictionary</a></nav><nav class="course-content-tabs" aria-label="Course content">'+
   [["topics","Topics"],["practicals","Required practicals"]].map(function(item){
    return '<a href="#'+item[0]+'"'+(item[0]===current?' aria-current="page"':'')+'>'+item[1]+'</a>';
   }).join("")+'</nav>';

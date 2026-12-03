@@ -211,6 +211,34 @@
       detail.replaceChildren(element("p", "vocabulary-meaning", entry.meaning));
       if (entry.here) detail.append(element("p", "vocabulary-context", entry.here));
       if (entry.example) detail.append(element("p", "vocabulary-example", entry.example));
+      if (entry.dictionaryCard) {
+        const [id, course] = entry.dictionaryCard;
+        const action = button("vocabulary-control", "Add flashcard");
+        const status = element("p", "vocabulary-context");
+        status.setAttribute("role", "status");
+        try {
+          const key = "narajos-dictionary-cards-v1";
+          const raw = localStorage.getItem(key);
+          const saved = raw ? JSON.parse(raw) : { version: 1, cards: [] };
+          if (saved.version !== 1 || !Array.isArray(saved.cards)) throw new Error("Invalid saved data");
+          const existing = saved.cards.some(card => card.id === id && card.course === course);
+          action.textContent = existing ? "Remove flashcard" : "Add flashcard";
+          action.addEventListener("click", () => {
+            try {
+              const currentRaw = localStorage.getItem(key);
+              const current = currentRaw ? JSON.parse(currentRaw) : { version: 1, cards: [] };
+              if (current.version !== 1 || !Array.isArray(current.cards)) throw new Error("Invalid saved data");
+              const index = current.cards.findIndex(card => card.id === id && card.course === course);
+              if (index >= 0) current.cards.splice(index, 1);
+              else current.cards.push({ id, course });
+              localStorage.setItem(key, JSON.stringify(current));
+              action.textContent = index >= 0 ? "Add flashcard" : "Remove flashcard";
+              status.textContent = index >= 0 ? "Flashcard removed." : "Flashcard saved on this device.";
+            } catch (_) { status.textContent = "Flashcard could not be saved on this device."; }
+          });
+          detail.append(action, status);
+        } catch (_) { status.textContent = "Flashcards are unavailable on this device."; detail.append(status); }
+      }
       if (excerpt) {
         const quote = element("blockquote", "vocabulary-excerpt", excerpt);
         quote.setAttribute("aria-label", "From the passage");

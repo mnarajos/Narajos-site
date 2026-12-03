@@ -1,0 +1,49 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { chromium } from 'playwright';
+import axe from 'axe-core';
+import { servePublic } from './browser-test-site.mjs';
+
+const data = JSON.parse(readFileSync(new URL('../public/dictionary/data.json', import.meta.url)));
+assert.equal(new Set(data.entries.map(e => e.id)).size, data.entries.length);
+assert.equal(data.entries.length, 1094);
+for (const e of data.entries) assert(e.term && e.definition && e.sense && e.courses.length);
+const browser = await chromium.launch();
+const { server, base } = await servePublic();
+try {
+  for (const width of [390, 1200]) {
+    const page = await browser.newPage({viewport:{width,height:850}});
+    await page.goto(base + '/dictionary/?course=gcse');
+    await page.locator('#search').fill('cell');
+    await page.getByText('electrochemical / electrical cell', {exact:false}).first().waitFor();
+    assert(await page.getByText('living organisms', {exact:false}).count());
+    await page.locator('#search').fill('diffusion');
+    const card = page.locator('article').filter({has: page.getByRole('heading', {name:'diffusion',exact:true})});
+    await card.getByRole('button', {name:'Add flashcard',exact:true}).click();
+    await page.reload();
+    await page.getByRole('button', {name:'My flashcards'}).click();
+    await page.getByRole('heading', {name:'diffusion',exact:true}).waitFor();
+    await page.getByRole('button', {name:'Vocabulary test'}).click();
+    await page.getByRole('button', {name:'Reveal answer'}).click();
+    assert(await page.getByText('Answer: diffusion').count());
+    await page.getByRole('button', {name:'Practise again'}).click();
+    await page.getByRole('button', {name:'Reveal answer'}).click();
+    await page.getByRole('button', {name:'Got it'}).click();
+    await page.getByRole('heading', {name:'Review complete'}).waitFor();
+    await page.getByRole('button', {name:'Return to flashcards'}).click();
+    await page.reload(); await page.getByRole('button', {name:'My flashcards'}).click();
+    assert(await page.getByText('Reviewed',{exact:true}).count());
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.addScriptTag({content:axe.source});
+    const results = await page.evaluate(() => window.axe.run(document, {runOnly:{type:'tag',values:['wcag2a','wcag2aa']}}));
+    assert.deepEqual(results.violations.map(v => v.id), []);
+    await page.close();
+  }
+  const page = await browser.newPage();
+  await page.addInitScript(() => { Storage.prototype.setItem = function() { throw new DOMException('Quota exceeded','QuotaExceededError'); }; });
+  await page.goto(base+'/dictionary/?course=gcse'); await page.locator('#search').fill('diffusion');
+  await page.locator('article').filter({has:page.getByRole('heading',{name:'diffusion',exact:true})}).getByRole('button',{name:'Add flashcard',exact:true}).click();
+  await page.getByText('Flashcards could not be saved.',{exact:false}).waitFor();
+  await page.close();
+  console.log('Science dictionary checks passed: search, senses, persistence, retry, layouts, accessibility and storage failure.');
+} finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }
