@@ -1379,6 +1379,31 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates additional authored static schematics used by lesson explanations and worked steps. The table records each distinct source figure; confirm which states are actually mounted and group any repeated placements. See Git history.
+
+| Source figure | Known context and purpose | Status |
+| --- | --- | --- |
+| `fairTest(0)` — shallow and steep ramps | KS3 fair tests; compare ramp angles with controls. | Not reviewed — inspect both panels. |
+| `fairTest(1)` — measuring distance | KS3 fair tests; show the measurement from ramp foot to stop. | Not reviewed — confirm placement. |
+| `fairTest(2)` — controls | KS3 fair tests; identify toy, surface and release point. | Not reviewed. |
+| `repeatedRuns()` | KS3 fair tests; compare repeat endpoints. | Not reviewed. |
+| `states(0)` — warming solid | KS3 states of matter; illustrate vibration at fixed positions. | Not reviewed. |
+| `states(1)` — liquid | KS3 states of matter; illustrate close moving particles. | Not reviewed. |
+| `states(2)` — liquid and gas | KS3 states of matter; compare spacing and compression. | Not reviewed — inspect both panels. |
+| Water-vapour particles | KS3 states of matter; illustrate movement in a gas. | Not reviewed. |
+| `warmingParticles()` | KS3 states of matter; compare particle speeds. | Not reviewed. |
+| `meltingGraph()` | KS3 states of matter; interpret a qualitative heating curve. | Not reviewed. |
+| `earthOrbit()` | KS3 space; compare rotation and orbit. | Not reviewed. |
+| `electromagnet()` | KS3 electricity; show a coil in a complete circuit. | Not reviewed. |
+| `neutralisation()` | KS3 acids and alkalis; interpret pH change. | Not reviewed. |
+| `breathing()` | KS3 respiration; distinguish breathing from cellular respiration. | Not reviewed. |
+| `humanFertilisation()` — flower and human | KS3 reproduction; compare fertilisation contexts. | Not reviewed — inspect both figures. |
+| `rockFormation()` — sedimentary and igneous | KS3 earth structure; compare formation routes. | Not reviewed — inspect both figures. |
+| `atomsRearranged()` | KS3 chemical reactions; track atoms before and after. | Not reviewed. |
+| `speedTimeline()` | KS3 speed; illustrate an average distance per second. | Not reviewed. |
+| `proteinForRepair()` — food energy and protein | KS3 health; distinguish food uses. | Not reviewed — inspect both figures. |
+| `plantGlucose()` | KS3 photosynthesis; show a simplified starch chain. | Not reviewed. |
+
 KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional diagrams from `ks3-lessons.js` using HTML/CSS and SVG. The following were confirmed visible in their Learn contexts; repeated worked uses share the same source. The comparisons in `ks3-explorations.js`, question references and other dynamic states need separate triage. Tables, decorative icons and the animated particle simulation are not counted as standalone diagrams. See Git history.
 
 | Generated diagram | Context and purpose | Status |
