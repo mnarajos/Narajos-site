@@ -2026,11 +2026,13 @@ F177 Challenge trial follow-up: enlarged the existing labels, wrapped the compar
 | `penetration` | `penetration`; compare radiation penetration. | Updated and verified — P1: corrected adjacent wording that implied gamma is completely stopped; small mobile labels remain deferred. |
 | `radtypes` | `radtypes`; compare alpha, beta and gamma radiation. | Deferred — P1: labels are very small on mobile. |
 | `contam` | `contam`; distinguish contamination and irradiation. | Deferred — P1: labels are very small on mobile. |
-| `states` | `states`, `states2`, `particles`; compare particle arrangements. | Not reviewed. |
-| `column` | `fd`; show fractional distillation. | Not reviewed. |
-| `chrom` | `chromatography`; interpret an Rf example. | Not reviewed. |
-| `dtgraph` | `dtgraph8`, `dtgraph11`; interpret a distance–time graph. | Not reviewed. |
-| `seesaw` | `moments8`; compare balanced moments. | Not reviewed. |
-| `ivgraphs` | `iv10`; compare I–V characteristics. | Not reviewed. |
+| `states` | `states`, `states2`, `particles`; compare particle arrangements. | Deferred — P1: small mobile labels; different particle counts alongside mass conservation warrant subject review. Check other card uses. |
+| `column` | `fd`; show fractional distillation. | Updated and verified — P1: moved outlet labels inside the viewBox; small mobile labels remain deferred. |
+| `chrom` | `chromatography`; interpret an Rf example. | Updated and verified — P1: corrected adjacent wording to include Rf = 1; small mobile labels remain deferred. |
+| `dtgraph` | `dtgraph8`, `dtgraph11`; interpret a distance–time graph. | Deferred — P1: graph labels are very small on mobile; check other card use. |
+| `seesaw` | `moments8`; compare balanced moments. | Deferred — P1: force and calculation labels are very small on mobile. |
+| `ivgraphs` | `iv10`; compare I–V characteristics. | Deferred — P1: axis and graph labels are very small on mobile. |
 
 Focused Questions atomic and radiation Reteach: used existing bank questions and the actual Reteach renderer in a local stage fixture; inspected the final reduced-motion states at 320 and 1280 px, and the penetration figure again at 768 px. The penetration drawing shows gamma continuing beyond the lead, but its adjacent memory-aid explanation incorrectly said every radiation type was stopped; it now says gamma is reduced, not completely stopped, matching the established key idea and drawing. Compared the teaching view before/after at all three widths. The figures' labels are very small at 320 px; isotope particles rely on colour for type, although the accompanying text and alternative state the numbers. The scattering paths have no directional arrowheads; defer clear direction cues and mobile layouts for individual verification. Site and diff checks passed. Other card uses, further tablet views, contrast, colour-vision, zoom, normal reveal animation and manual screen-reader checks remain. See Git history.
+
+Focused Questions particle, chemistry and physics Reteach: inspected one actual bank-question context for each remaining source in the same final-state fixture at 320 and 1280 px. The fractionating column's right-hand text was clipped; shortened the outlet leaders and moved labels left without changing the fractions. The chromatography memory aid excluded the valid boundary Rf = 1; corrected its wording while retaining the worked 0.5 example. Compared these teaching views before and after at 320, 768 and 1280 px. The other figures have very small mobile text; the particle figure also shows unequal counts beside a mass-conservation explanation, so defer a subject-reviewed representation rather than assume the samples are equivalent. Site and diff checks passed. Other card uses, tablet views of unchanged figures, contrast, colour-vision, browser zoom, normal reveal animation and manual screen-reader checks remain. See Git history.
