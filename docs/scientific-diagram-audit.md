@@ -208,6 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-cell-figures.js` — `hiv/0`, HIV model | A-level HIV `/alevel/#catchup-a2-hiv`, traps `/alevel/#catchup-a2-traps2`, and prokaryotes `/alevel/#catchup-a2-prok`; identify viral structures. | Updated and verified — P1: extended the capsid leader to the inner capsid instead of the envelope. |
+| `public/alevel/catchup-cell-figures.js` — `hiv-replication` | Same three contexts; outline viral RNA, DNA and integration. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-cell-figures.js` — `hiv/1` | A-level HIV lesson; illustrate loss of helper T cells. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-cell-figures.js` — `hiv/2` | Same lesson; illustrate one antigen-detection ELISA format. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-cell-figures.js` — `micro/0` | A-level microscopy `/alevel/#catchup-a2-micro`; compare resolved and unresolved detail. Also reused in Paper 1 wording. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-cell-figures.js` — `micro/2` | Same lesson; compare TEM and SEM. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-cell-figures.js` — `micro/3` | Same lesson; illustrate graticule calibration. | Reviewed — no change; no priority finding in checked use. |
@@ -308,7 +312,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
 
-A-level cell figures (partial): inspected three microscopy and two vaccine figures at 320 and 1280 px. Moved the passive-immunity arrow clear of its label, enlarged the memory-cell boundary and adjusted its arrows; inspected both results at 320, 768 and 1280 px. Visual-integrity and site checks passed. The resolution figure is also reused in Paper 1 wording; that context and other figures remain to check. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+A-level cell figures: inspected the four HIV figures at 320 and 1280 px in key ideas. Corrected the capsid leader to reach the inner capsid, inspected that result at 320, 768 and 1280 px in the HIV lesson and 320 and 1280 px in both known reused contexts, and checked its companion replication figure in those contexts. Also inspected the resolution figure in Paper 1 wording at 320 and 1280 px. Visual-integrity and site checks passed. The external micrographs in this module are excluded; additional dynamic uses, tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain to check. See Git history for this review.
+
+A-level cell figures (partial): inspected three microscopy and two vaccine figures at 320 and 1280 px. Moved the passive-immunity arrow clear of its label, enlarged the memory-cell boundary and adjusted its arrows; inspected both results at 320, 768 and 1280 px. Visual-integrity and site checks passed. The resolution figure is also reused in Paper 1 wording; that context was subsequently inspected as recorded above. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level cell figures (partial): also inspected chromosome replication, binary fission, root-tip preparation and the sample/cycle comparison at 320 and 1280 px. Added I and M to the chart segments, inspected the result at 320, 768 and 1280 px and grayscale at 320 px, and checked explicit reuse references. Visual-integrity and site checks passed. Additional figures remain in discovery. Tablet inspection of unchanged figures, other uses, contrast, further colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -957,7 +963,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cardiac-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-cell-figures.js` — Partially reviewed: `mitosis/0–2`, `mitindex/1–2`, `micro/0,2,3`, `vaccines/0–1` and `prok/1` recorded above; review HIV figures and outstanding uses.
+- [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
 - [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
