@@ -51,6 +51,10 @@ export const curriculum = {
         check("What happens to the particles when ice melts?", "They can move past each other.", "The particles can move past each other in liquid water.", [
           ["They become larger particles.", "The same particles move differently after melting. Each particle stays the same size."],
           ["They turn into a different substance.", "Ice and liquid water are the same substance in different states."]
+        ]),
+        check("Pure ice at its melting point is still being heated. Why does its temperature stay steady until it melts?", "The energy helps overcome attractions between particles rather than increasing their average kinetic energy.", "Energy is still supplied, but it helps particles move past each other instead of increasing their average kinetic energy.", [
+          ["The ice stops taking in energy until it has melted.", "Energy is still transferred to the ice. Think about what changes in the particle arrangement."],
+          ["The particles gain kinetic energy, but the thermometer cannot detect it.", "Temperature reflects average particle kinetic energy. During melting the supplied energy helps overcome attractions instead."]
         ])
       ],
       "Pure lauric acid, a solid used in laboratories, is heated at its melting point at constant pressure. Its temperature stays steady while it melts. Explain what the energy being supplied does.",
@@ -225,6 +229,10 @@ export const curriculum = {
         check("What can you tell from the lentil row?", "One food can supply several nutrients.", "Lentils supply protein, carbohydrate and fibre in this example.", [
           ["Lentils only supply protein.", "Read the whole row. It also lists carbohydrate and fibre."],
           ["A food and a nutrient are the same thing.", "Lentils are a food. They contain different substances that we call nutrients."]
+        ]),
+        check("How can starch from bread reach body cells after it is eaten?", "Digestion breaks it into sugars, which are absorbed into the blood in the small intestine.", "Small soluble sugar molecules pass through the small intestine wall into the blood, which carries them to cells.", [
+          ["Starch passes unchanged through the stomach wall directly into cells.", "Starch is broken into smaller soluble molecules first. These are absorbed through the small intestine wall into the blood."],
+          ["Digestion releases energy from starch in the intestine, and the blood carries the energy to cells.", "Digestion breaks starch into sugars. The blood carries these molecules to cells, where respiration can release energy."]
         ])
       ],
       "A pupil says bread and oil are enough for a balanced diet because both supply energy. Use the table to explain a problem with that reasoning. How could the body use protein from lentils for growth?",
