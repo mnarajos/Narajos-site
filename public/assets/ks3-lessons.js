@@ -105,7 +105,7 @@ export const curriculum = {
         ]),
         check("What takes oxygen from the lungs to the leg muscles?", "The blood", "The heart pumps blood through vessels, including the vessels that supply the muscle.", [
           ["The airways", "Airways get air to the lungs. Blood carries oxygen onwards."],
-          ["The digestive system", "The digestive system breaks down food. Oxygen is carried in the blood."]
+          ["The digestive system", "The digestive system breaks down food. Blood carries oxygen from the lungs to the muscle, where oxygen diffuses into cells."]
         ])
       ],
       "Why do breathing and heart rate rise during a run? Use the idea of oxygen supply.",
@@ -249,8 +249,8 @@ export const curriculum = {
           ["Argon", "Argon is in a different vertical column. Groups are vertical."]
         ]),
         check("What would you predict about argon from its group?", "It is very unreactive.", "Argon is a Group 0 gas, like helium and neon.", [
-          ["It reacts like sodium.", "Sodium is in Group 1, a group of reactive metals."],
-          ["It is a reactive metal.", "Group 0 elements are very unreactive gases."]
+          ["It reacts like sodium.", "Sodium is a reactive Group 1 metal. Argon is in Group 0 with helium and neon, which are very unreactive."],
+          ["It is a reactive metal.", "Group 0 elements are gases and are very unreactive. Use argon's own group rather than the properties of Group 1 metals."]
         ])
       ],
       "Rubidium appears directly below potassium in Group 1. Predict one of its chemical properties and explain the link to its position.",
@@ -320,7 +320,11 @@ export const curriculum = {
         ]),
         check("What happens when molten rock cools to make igneous rock?", "It solidifies and crystals can grow.", "The crystals can fit together as the molten material solidifies.", [
           ["It stays molten under less pressure.", "Cooling can make molten rock solidify. That is how igneous rock forms."],
-          ["It turns straight into loose sediment.", "Weathering can break rock into pieces later. Cooling makes solid igneous rock."]
+          ["It turns straight into loose sediment.", "Cooling solidifies molten rock. Weathering can break solid rock into sediment later; it is a separate process."]
+        ]),
+        check("An existing rock is changed by heat and pressure but stays solid. What kind of rock can form?", "Metamorphic rock", "Heat and pressure can change an existing rock while it remains solid, forming metamorphic rock.", [
+          ["Igneous rock, because the rock must melt first.", "Igneous rock forms when molten rock cools and solidifies. Here the rock stays solid as heat and pressure change it."],
+          ["Sedimentary rock, because heat and pressure always form layers of loose grains.", "Sedimentary rock can form when deposited grains are compacted and cemented. Here existing solid rock changes under heat and pressure."]
         ])
       ],
       "Two samples both have bands. In one, the bands contain rounded grains cemented together. In the other, the bands are made of interlocking crystals. Which do you have stronger evidence for calling sedimentary? Explain.",
