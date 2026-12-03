@@ -1791,22 +1791,22 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/human-biology/reproduction-simulation.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/human-biology/skills.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/human-biology/teaching.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/index.html` — Discovery complete: Navigation and decorative icons; no student-facing scientific figure.
 - [x] `public/ks3/adaptation/index.html` — Discovery complete: five inline or CSS-drawn teaching states are inventoried above. The guided and check questions use text rather than additional adaptation diagrams; the external HHMI pictures are excluded.
 - [x] `public/ks3/cells/index.html` — Discovery complete: the palisade and cheek SVGs and guided reuse are inventoried above. The credited micrographs and the annotated photograph overlay are excluded.
 - [ ] `public/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/ks3/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/ks3/particles/index.html` — Discovery complete: the shared gas-syringe diagram and guided compressed-gas reference are inventoried above. The animated gas-pressure canvas belongs to the simulation audit; its changing vessel and particles are not separate static diagrams.
-- [ ] `public/privacy/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/privacy/index.html` — Discovery complete: Privacy information and site logo; no scientific figure.
 - [ ] `public/science-catch-up/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/science-catch-up/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/science-practice/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/support/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/support/index.html` — Discovery complete: Support information and site logo; no scientific figure.
 - [ ] `public/teacher/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching-for-lasting-learning/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching-for-lasting-learning/index.html` — Discovery complete: Five teacher-facing pedagogy figures, not student-facing scientific diagrams, are outside this audit.
 - [x] `public/teaching/enzyme-investigations/alevel/index.html` — No original static scientific diagram found; only the decorative site logo. The linked full simulation is outside this audit.
 - [x] `public/teaching/enzyme-investigations/gcse/index.html` — No original static scientific diagram found; only the decorative site logo. The linked full simulation is outside this audit.
-- [ ] `public/teaching/enzyme-investigations/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/enzyme-investigations/index.html` — Discovery complete: Investigation index and site logo; linked KS3 investigation figures are recorded separately.
 - [x] `public/teaching/enzyme-investigations/ks3/index.html` — Initial figure and four generated pair states reviewed above.
 - [x] `public/teaching/focused-writing/alevel/index.html` — Discovery complete: Uses `glucose-cotransport.png` in the task; no editable source or provenance found, so the raster is excluded pending discovery of an editable source.
 - [x] `public/teaching/focused-writing/gcse/compare-bags/index.html` — Discovery complete: No authored scientific diagrams found: source provides numerical tables and text, plus a decorative favicon; writing helpers do not generate diagrams.
@@ -1819,14 +1819,14 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/teaching/focused-writing/index.html` — Discovery complete: Links to the three raster prompts and ramp SVG as decorative thumbnails; the instructional placements are recorded separately.
 - [x] `public/teaching/focused-writing/ks3/index.html` — Discovery complete: Uses `dye-spread.png` in the task; no editable source or provenance found, so the raster is excluded pending discovery of an editable source.
 - [x] `public/teaching/focused-writing/order/index.html` — Discovery complete: Uses the inventoried same-car ramp SVG and toy-ramp apparatus; the rock photographs are externally credited and excluded.
-- [ ] `public/teaching/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/index.html` — Discovery complete: Navigation cards and decorative icons; no scientific figure.
 - [ ] `public/teaching/simulations/bioenergetics/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/simulations/cardiac-cycle/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/simulations/enzyme-inhibition/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/simulations/enzyme-kinetics/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/simulations/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/simulations/index.html` — Discovery complete: Simulation links and decorative icons; linked simulations remain separately scoped.
 - [ ] `public/teaching/simulations/molecular-biology/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/terms/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/terms/index.html` — Discovery complete: Terms and site logo; no scientific figure.
 
 A-level pedigree teaching and assessment: inspected four teaching figures in the pedigree lesson and both X-linked figures again in the sex-linkage lesson at 320 and 1280 px; inspected the separate assessment evidence at 320, 768 and 1280 px. The stated penetrance assumptions and cross probabilities are preserved; the evidence state omits genotype and inheritance labels. The narrow practice reuse of the recessive example was previously checked at 320 px and remains deferred under the shared practice layout issue. No source changes. Tablet inspection of teaching figures, contrast, colour-vision, zoom, screen-reader and remaining Exam Skills uses remain to check. See Git history for this review.
 
