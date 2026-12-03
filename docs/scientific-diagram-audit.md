@@ -208,6 +208,11 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-conservation-details.js` — `speciation/2` | A-level speciation `/alevel/#catchup-a7-speciation`; illustrate random allele-frequency change. Also reused in `traps7/2`. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-conservation-details.js` — `ecosys/1` | A-level ecosystems `/alevel/#catchup-a7-ecosys`; interpret carrying capacity. | Updated and verified — P1: moved K clear of the population curve. |
+| `public/alevel/catchup-conservation-details.js` — `conserve/0` | A-level conservation `/alevel/#catchup-a7-conserve`; illustrate maintaining a succession stage. Also used in exam skills. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-conservation-details.js` — `conserve/1`, habitat management | Same lesson; compare four management methods. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-conservation-details.js` — `conserve/1`, human needs | Same lesson; consider shared-land decisions. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-context-molecules.js` — thermophile | A-level molecular context `/alevel/#catchup-a1-ctx1`; compare stabilising links. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-context-molecules.js` — sucrose hydrolysis | Same lesson; show glucose and fructose products. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-context-molecules.js` — substitution | Same lesson and mutation `/alevel/#catchup-a4-mutation`; illustrate a possible folding effect. | Updated and verified — P1: marked the changed unit with X as well as colour. |
@@ -279,6 +284,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level conservation details: inspected all five key-ideas figures at 320 and 1280 px. Moved K clear of the carrying-capacity graph's curve and inspected the result at 320, 768 and 1280 px. Call-site inspection found reuse of the unchanged chance and management figures in recap and exam skills; those contexts remain to check. Visual-integrity and site checks passed. The sticky header obscures the management heading in the desktop element capture; it was visible at mobile width. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level molecular context: inspected the three locally defined figures at 320 and 1280 px. Added an X and caption to identify the substituted unit without colour; inspected the result at 320, 768 and 1280 px, grayscale at 320 px, and its reused mutation-lesson context at 320 and 1280 px. Visual-integrity and site checks passed. This module also invokes a separate `catchup-figures.js` enzyme figure, which remains in discovery. Tablet inspection of unchanged figures, contrast, further colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -920,7 +927,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-cell-reuse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-compact-cells.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-conservation-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Not reviewed; identify relevant diagrams and contexts.
