@@ -210,7 +210,7 @@ function metals(reversed) {
       <path d="M80 85h160v48q0 14-15 14H95q-15 0-15-14Z" fill="${liquid}" stroke="${teal}"/>
       <path d="M141 29h22l12 106h-22Z" fill="${strip}" stroke="${ink}" stroke-width="2"/>
       ${showDeposit ? `<path d="M149 87l11 5 9-5 7 49-24 3Z" fill="#b96841" stroke="${rust}" stroke-width="2"/>`+
-        line(180,112,212,112,rust)+text(216,120,"Deposit",rust,17,"start") : ""}
+        line(170,112,243,112,rust)+text(247,120,"Deposit",rust,17,"start") : ""}
       ${text(216,27,reversed ? "Copper strip" : "Iron strip",ink,17)}`,320,161),
       reversed ? (index ? "No iron coating forms." : "Iron sulfate solution.") :
         showDeposit ? "Copper coats the part under the liquid." : "Copper sulfate solution.");
