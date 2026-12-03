@@ -208,6 +208,15 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-muscle-figures.js` — `a6/summation/0` summation | A-level summation `/alevel/#catchup-a6-summation`; compare spatial and temporal inputs. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-muscle-figures.js` — `a6/summation/0` inhibitory | Same lesson; show inhibitory ion movements. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-muscle-figures.js` — `a6/muscle/0` | A-level muscle `/alevel/#catchup-a6-muscle`; identify repeating sarcomeres. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-muscle-figures.js` — `a6/muscle/1` | Same lesson; compare filament overlap. Recap reuse remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-muscle-figures.js` — `a6/sliding/0` | A-level sliding filaments `/alevel/#catchup-a6-sliding` and `/alevel/#catchup-a6-sliding2`; show exposure of binding sites. | Reviewed — no change in checked uses. |
+| `public/alevel/catchup-muscle-figures.js` — `a6/sliding/1` | Same lessons; show the power stroke. Paper 2 reuse remains to check. | Reviewed — no change in checked uses. |
+| `public/alevel/catchup-muscle-figures.js` — `a6/sliding/2` | Same lessons; show ATP binding and myosin recocking. Paper 2 reuse remains to check. | Reviewed — no change in checked uses. |
+| `public/alevel/catchup-muscle-figures.js` — `a6/sliding/3` | Same lessons; show calcium return to storage. | Reviewed — no change in checked uses. |
+| `public/alevel/catchup-muscle-figures.js` — `a6/fibres/0` phosphocreatine | A-level muscle fibres `/alevel/#catchup-a6-fibres`; show rapid ATP regeneration. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-metabolism-practicals.js` — `a5/respiro/0` | A-level respiration practical `/alevel/#catchup-a5-respiro`; show a methylene-blue endpoint. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-metabolism-practicals.js` — `a5/substrates/0` | A-level respiratory substrates `/alevel/#catchup-a5-substrates`; follow lipid products. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-metabolism-practicals.js` — `a5/substrates/1` amino acids | Same lesson; show deamination. | Reviewed — no change in checked lesson. |
@@ -477,6 +486,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level muscle and summation (partial): inspected nine rendered diagrams at 320 and 1280 px, including both sliding-filament lesson contexts. The captions qualify the schematic models and distinguish ATP binding from hydrolysis; the sarcomere diagram retains the same A-band width and shows narrower I and H regions. No source changes. The locally defined slow/fast fibre comparison was not rendered in the checked lesson; establish whether it is reachable elsewhere. Check recap and Paper 2 reuses, tablet views, contrast, colour-vision, zoom and screen-reader accessibility. See Git history for this review.
 
 A-level metabolism and practicals (partial): inspected nine rendered lesson diagrams at 320 and 1280 px. Moved both ATP-synthase labels above their membrane lines and compared before/after; inspected the update at 320, 768 and 1280 px. Protein shapes, proton arrows and compartment labels remain unchanged. Visual-integrity and site checks and `git diff --check` passed. The locally defined chloroplast-extract figure is pre-empted in the checked DCPIP lesson by `ALevelChloroplastPreparation`; establish whether it is student-facing elsewhere before reviewing it. Further dynamic uses and tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1216,7 +1227,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-metabolism-practicals.js` — Nine figures recorded above; discover the pre-empted chloroplast figure and further uses, and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-muscle-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-muscle-figures.js` — Nine figures recorded above; discover the unrendered fibre comparison and further reuses, and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-processes.js` — Not reviewed; identify relevant diagrams and contexts.
