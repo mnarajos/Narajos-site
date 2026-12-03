@@ -122,7 +122,7 @@
       <g fill="#172e35" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="700">
         <text x="92" y="125">Soften and stain</text><text x="300" y="125">Squash on slide</text><text x="508" y="125">Focus and scan</text>
       </g>
-    </svg><figcaption>Original schematic of slide preparation and microscope use.</figcaption>`;
+    </svg><figcaption>Soften and stain → squash on slide → focus and scan.</figcaption>`;
     return figure;
   }
 
