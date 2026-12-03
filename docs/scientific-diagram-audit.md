@@ -1338,8 +1338,8 @@ The candidate lists below retain untriaged matches, including possible duplicate
 
 These source matches require triage; they are not a count of diagrams.
 
-- [ ] `public/404.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/about/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/404.html` — Discovery complete: only the decorative site favicon; no in-scope scientific diagram.
+- [x] `public/about/index.html` — Discovery complete: only the decorative site favicon; no in-scope scientific diagram.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — All thirteen locally defined figures recorded above; check additional dynamic uses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
