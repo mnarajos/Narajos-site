@@ -214,6 +214,12 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-practicals-figures.js` — `a5/dcpip/1` | A-level DCPIP `/alevel/#catchup-a5-dcpip`; compare oxidised and reduced dye. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-practicals-figures.js` — `a5/oxphos/0` | A-level oxidative phosphorylation `/alevel/#catchup-a5-oxphos`; show electron transfer and proton pumping. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-practicals-figures.js` — `a5/oxphos/1` | Same lesson; show proton flow and oxygen reduction. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-practicals-figures.js` — `a5/respiro/1` | A-level respirometry `/alevel/#catchup-a5-respiro`; trace marker movement with oxygen uptake. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-practicals-figures.js` — `a5/biomass/1` | A-level biomass `/alevel/#catchup-a5-biomass`; estimate energy using heated water. | Updated and verified — P1: moved the thermometer and its label clear of both labels. |
+| `public/alevel/catchup-practicals-figures.js` — `a5/productivity/0` | A-level productivity `/alevel/#catchup-a5-productivity`; relate gross and net production. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-practicals-figures.js` — `a5/fertil/1` | A-level fertilisers `/alevel/#catchup-a5-fertil`; explain eutrophication. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-practicals-figures.js` — `a6/loop/0` | A-level kidney loop `/alevel/#catchup-a6-loop`; show ion movement and medullary gradient. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-practicals-figures.js` — `a6/loop/1` | Same lesson; trace water movement and collecting-duct regulation. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-molecules-figures.js` — `a1/monopoly/1` | A-level monomers and polymers `/alevel/#catchup-a1-monopoly`; compare condensation and hydrolysis. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-molecules-figures.js` — `a1/sugars/0` | A-level sugars `/alevel/#catchup-a1-sugars`; identify a glycosidic bond. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-molecules-figures.js` — `a1/sugars/1` | Same lesson; compare alpha and beta glucose. | Reviewed — no change in checked lesson. |
@@ -1338,7 +1344,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-population-processes.js` — Nine locally defined figures recorded above; check repeated/reused placements and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-population-recap.js` — Locally defined diversity figure recorded above; check reused figures and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Both authored diagrams recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-practicals-figures.js` — Six figures recorded above; identify and inspect remaining diagrams, placements and accessibility verification.
+- [ ] `public/alevel/catchup-practicals-figures.js` — Twelve figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
@@ -1450,3 +1456,5 @@ A-level molecules third group: inspected six key-ideas figures at 320 and 1280 p
 A-level molecules and cells fourth group: inspected five key-ideas figures at 320 and 1280 px. Connected the transport-vesicle label to its vesicle and widened the three stimulated-cell outlines to clear their labels; inspected both before and after at 320 and 1280 px and after at 768 px. The fractionation captions qualify mixed fractions and the immunity caption explains stimulation rather than transformation. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level practicals first group: inspected six key-ideas figures at 320 and 1280 px. Smoothed the limiting-factor curve so its plateau does not dip; inspected before and after at 320 and 1280 px and after at 768 px. Chromatography distances begin at the origin, the dye states are labelled, and the oxidative phosphorylation captions qualify the simplified processes. Visual-integrity and site checks passed; tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+
+A-level practicals second group: inspected six key-ideas figures at 320 and 1280 px. Moved the thermometer and its label clear of the biomass figure’s water label; inspected before and after at 320 and 1280 px and after at 768 px. Respirometry notes the control and carbon-dioxide absorber; the nephron captions qualify the simplified model and regulated permeability. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
