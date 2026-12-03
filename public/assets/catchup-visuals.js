@@ -88,7 +88,7 @@ var diagrams={
  },
  condensation:{
   label:"Condensation and hydrolysis",
-  caption:"Condensation forms a covalent link and releases water; hydrolysis uses water to break that link.",
+  caption:"Condensation forms a covalent link and releases water; hydrolysis uses water to break that link. On narrow screens, scroll sideways to see each complete equation.",
   image:svg("Condensation: A-OH and H-B form A-B and water. Hydrolysis reverses the reaction.",
    box(18,20,444,76,"#e4f2ed")+text(240,42,"CONDENSATION",14,800,palettes.teal)+text(240,76,"A–OH + H–B   →   A–B + H₂O",20,700)+
    box(18,109,444,76,"#fff0e0")+text(240,131,"HYDROLYSIS",14,800,palettes.orange)+text(240,165,"A–B + H₂O   →   A–OH + H–B",20,700),
