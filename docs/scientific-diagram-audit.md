@@ -208,6 +208,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-solute-water-potential.js` — `a2/osmosis`, group 0 | A-level osmosis `/alevel/#catchup-a2-osmosis`; compare pure water and solution. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-transpiration-air.js` — `a3/xylem`, group 1 | A-level xylem `/alevel/#catchup-a3-xylem`; compare qualitative air conditions and water-vapour loss. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-quadrat-estimate.js` — `a7/fieldwork`, group 1 | A-level fieldwork `/alevel/#catchup-a7-fieldwork`; illustrate a population estimate. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-running-mean.js` — `a7/fieldwork`, group 0 | Same lesson; interpret a cumulative mean across samples. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-respirometer-control.js` — `a5/respiro`, group 1 | A-level respirometry `/alevel/#catchup-a5-respiro`; compare a matched control and displaced volume. | Reviewed — no change; no priority finding in this use. |
@@ -245,6 +247,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level water potential and transpiration: inspected both key-ideas figures at 320 and 1280 px. The water and solute symbols differ in shape, and the transpiration arrows pass through the open pores; captions qualify the schematic comparisons. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level fieldwork and respirometry: inspected the quadrat estimate, running-mean graph and respirometer control at 320 and 1280 px. Sample counts, graph coordinates and displayed calculations agree; captions qualify representativeness and the control. The sticky header obscures the top of the desktop quadrat element capture; it was visible at mobile width. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -910,13 +914,11 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-selection-frequency.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-single-cell-exchange.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-smooth-lysosome.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-solute-water-potential.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-sticky-ends.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-succession-competition.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-synapse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-synaptic-delay.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transcription-access.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-transpiration-air.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transport-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transport-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ultrafiltration.js` — Not reviewed; identify relevant diagrams and contexts.
