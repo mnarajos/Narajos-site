@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-phosphorus-decomposition.js` — `a5/phosphorus`, group 1 | A-level phosphorus cycle `/alevel/#catchup-a5-phosphorus`; connect decomposition, sediment and weathering. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-plant-fungus.js` — `a2/euk`, group 2 | A-level eukaryotic cells `/alevel/#catchup-a2-euk`; compare plant and yeast cell walls. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-plasmid-amplification.js` — `a8/invivo`, group 0 | A-level in-vivo amplification `/alevel/#catchup-a8-invivo`; follow a recombinant plasmid through cell division. | Updated and verified — P1: added tick markers and a key so the inserted gene is identifiable without colour. |
 | `public/alevel/catchup-niche-example.js` — `a7/ecosys`, group 0 | A-level ecosystems `/alevel/#catchup-a7-ecosys`; illustrate aspects of a bee's niche. | Updated and verified — P1: moved the temperature label and routed the example links clear of both labels. |
 | `public/alevel/catchup-osmosis-chain.js` — `a2/osmchain`, group 1 | A-level osmosis `/alevel/#catchup-a2-osmchain`; follow water movement and vacuole change. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-phloem-tracer.js` — `a3/phloem`, group 1 | A-level phloem `/alevel/#catchup-a3-phloem`; illustrate labelled-carbon tracing. | Reviewed — no change; no priority finding in this use. |
@@ -236,6 +239,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level phosphorus, plant and yeast walls, and plasmid amplification: inspected all three key-ideas figures at 320 and 1280 px. Added ticks and a key to distinguish inserted genes without colour and updated the SVG description; inspected the result at 320, 768 and 1280 px, plus grayscale at 320 px, and checked its render call site. Visual-integrity and site checks passed. Tablet inspection of the unchanged figures, further colour-vision, contrast, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level niche, osmosis and phloem tracer: inspected all three key-ideas figures at 320 and 1280 px. Moved the niche temperature label and rerouted its arrows to avoid collisions; inspected the result at 320, 768 and 1280 px and checked its render call site. The sticky page header obscures the top of the tall niche figure in the tablet and desktop element captures; remaining visibility can be checked by scrolling. Visual-integrity and site checks passed. Tablet inspection of the unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -879,9 +884,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-osmosis-practical.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-phloem-loading.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-phosphorus-decomposition.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-plant-fungus.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-plasmid-amplification.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-processes.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-recap.js` — Not reviewed; identify relevant diagrams and contexts.
