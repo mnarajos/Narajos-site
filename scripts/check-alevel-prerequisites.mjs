@@ -57,6 +57,21 @@ try {
   assert.equal(await page.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem('keystone-aqa-alevel-biology-v1')).best)),saved);
   await page.getByRole('link',{name:'Open Revise: Eukaryotic cell structure'}).press('Enter');
   assert.doesNotMatch(await page.locator('#qf legend').innerText(),/which part of a cell contains the genetic material/i);
+  // An incorrect response returns once without claiming there are two distinct questions.
+  await page.goto(base+'/alevel/#lesson-a2-euk?task=prerequisite-1');
+  const beforeRetry=await page.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem('keystone-aqa-alevel-biology-v1')).best));
+  const wrong=page.getByText('Cell membrane',{exact:true}).locator('..').locator('input');
+  await wrong.focus();await page.keyboard.press('Space');
+  await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
+  await page.getByRole('button',{name:'Continue',exact:true}).press('Enter');
+  assert.match(await page.locator('#qf h1').innerText(),/An earlier question/);
+  assert.equal(await page.getByRole('progressbar',{name:'Lesson progress'}).getAttribute('aria-valuemax'),'1');
+  await page.getByText('Nucleus',{exact:true}).locator('..').locator('input').focus();
+  await page.keyboard.press('Space');
+  await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
+  await page.getByRole('button',{name:'See results',exact:true}).press('Enter');
+  await page.getByRole('heading',{name:'Prerequisite check complete'}).waitFor();
+  assert.equal(await page.evaluate(()=>JSON.stringify(JSON.parse(localStorage.getItem('keystone-aqa-alevel-biology-v1')).best)),beforeRetry);
   await page.goto(base+'/alevel/#lesson-a5-chemios?task=proton-leak');
   assert.match(await page.locator('#qf legend').innerText(),/inner mitochondrial membrane leaky to protons/i);
   assert.deepEqual(errors,[]);await page.close();
