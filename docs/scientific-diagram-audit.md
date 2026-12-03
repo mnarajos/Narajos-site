@@ -1783,7 +1783,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/assets/toy-ramp.js` — Fixed apparatus frame and ruler inventoried above. Dynamic toy movement and experiment behaviour belong to the simulation audit.
 - [x] `public/diagram-practice/index.html` — Discovery complete: redirect shell only; authored activity states are inventoried under shared diagram practice.
 - [ ] `public/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/gcse/practicals/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/gcse/practicals/index.html` — Discovery complete: three practical reasoning activities use text and a results table; no original scientific diagram is defined on the page.
 - [ ] `public/human-biology/challenge.js` — Eleven active inline assessment figures and seven reused practice-SVG mappings are inventoried above; credited photographs and the unreferenced antibiotic fallback are excluded. Check remaining contexts and accessibility verification.
 - [ ] `public/human-biology/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/human-biology/membrane-components-revise.html` — Discovery complete: question shell loads the revision script; its four reused teaching figures are recorded separately.
@@ -1802,7 +1802,7 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/science-catch-up/lesson/index.html` — Discovery complete for the shell: loads the Year 9 lesson module and shared visual sources, inventoried separately.
 - [x] `public/science-practice/index.html` — Discovery complete: navigation and site logo; no inline scientific figure.
 - [x] `public/support/index.html` — Discovery complete: Support information and site logo; no scientific figure.
-- [ ] `public/teacher/index.html` — Discovery: twelve SVG sources used in classroom Reteach are inventoried above; trace actual question routes and review each in context, including repeated card uses.
+- [ ] `public/teacher/index.html` — Discovery: twelve SVG sources used in classroom Reteach are inventoried and each has been inspected in one bank-question context above; trace remaining question routes and repeated card uses, and complete the outstanding accessibility checks.
 - [x] `public/teaching-for-lasting-learning/index.html` — Discovery complete: Five teacher-facing pedagogy figures, not student-facing scientific diagrams, are outside this audit.
 - [x] `public/teaching/enzyme-investigations/alevel/index.html` — No original static scientific diagram found; only the decorative site logo. The linked full simulation is outside this audit.
 - [x] `public/teaching/enzyme-investigations/gcse/index.html` — No original static scientific diagram found; only the decorative site logo. The linked full simulation is outside this audit.
