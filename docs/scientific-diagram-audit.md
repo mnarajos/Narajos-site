@@ -208,6 +208,15 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-guided-figures.js` — `osmosis/0` | Exam Skills `/alevel/#exam-osmosis`, worked step 1; compare signed water potentials. | Reviewed — no change in checked step. |
+| `public/alevel/catchup-guided-figures.js` — `osmosis/1` | Same worked example, step 2; distinguish two-way water movement from net direction. | Reviewed — no change in checked step. |
+| `public/alevel/catchup-guided-figures.js` — `pressures/0` | Exam Skills `/alevel/#exam-pressures`, worked step 1; compare pressures at a one-way valve. | Reviewed — no change in checked step. |
+| `public/alevel/catchup-guided-figures.js` — `dihybrid/0` | Exam Skills `/alevel/#exam-dihybrid`, worked step 1; show parental alleles. | Reviewed — no change in checked step. |
+| `public/alevel/catchup-guided-figures.js` — `dihybrid/1` | Same worked example, step 2; enumerate unlinked gametes. | Reviewed — no change in checked step. |
+| `public/alevel/catchup-guided-figures.js` — `hardy/0` | Exam Skills `/alevel/#exam-hardy`, worked step 1; identify recessive genotype frequency. | Reviewed — no change in checked step. |
+| `public/alevel/catchup-guided-figures.js` — `hardy/1` | Same worked example, step 2; calculate q. | Reviewed — no change in checked step. |
+| `public/alevel/catchup-guided-figures.js` — `hardy/2` | Same worked example, step 3; calculate heterozygote frequency. | Reviewed — no change in checked step. |
+| `public/alevel/catchup-guided-figures.js` — `hardy/3` | Same worked example, step 4; check genotype frequencies total one. | Reviewed — no change in checked step. |
 | `public/alevel/catchup-variation-pool.js` — `a7/varsel/0` environment | A-level variation `/alevel/#catchup-a7-varsel`; illustrate environmental effects on phenotype. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-variation-pool.js` — `a7/varsel/0` fertilisation | Same lesson; follow two possible gamete combinations. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-variation-pool.js` — `a7/hardy/0` | A-level Hardy–Weinberg `/alevel/#catchup-a7-hardy`; count allele copies. | Reviewed — no change in checked lesson. |
@@ -453,6 +462,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level guided figures: navigated the four worked examples and inspected each of the nine authored states at 320 and 1280 px. Water-potential ordering and net direction, gamete combinations and Hardy–Weinberg calculations match the stated assumptions. The sticky header obscured headings in some desktop element captures; the headings were visible at mobile width. No source changes. Check key-idea reuses and tablet, contrast, colour-vision, zoom and screen-reader accessibility. These are worked supports, not independent assessment states. See Git history for this review.
 
 A-level variation, surface area and risk: inspected all six locally defined figures in their lessons at 320, 768 and 1280 px. Gamete combinations, allele counts and cube calculations match their captions; risk plots distinguish association from causation. The sticky header obscured the parental-genotypes heading in tablet and desktop element captures, but it was visible at mobile width. No source changes. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1179,7 +1190,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Locally defined cDNA figure recorded above; check reused figures, additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-techniques.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-genetics-figures.js` — All 27 locally defined figures recorded above; check remaining placements and uses and complete accessibility checks.
-- [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-guided-figures.js` — All nine locally defined worked states recorded above; check key-idea reuses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-metabolism-practicals.js` — Not reviewed; identify relevant diagrams and contexts.
