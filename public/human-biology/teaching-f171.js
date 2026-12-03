@@ -445,7 +445,7 @@
   comparison("airways", "Asthma and COPD",
     "Air flows through bronchioles to alveoli. Thin alveolar walls provide a large surface for diffusion.",
     ["Asthma involves inflamed, sensitive airways. Muscle tightening and mucus can narrow their openings, causing episodes of wheeze, cough or chest tightness. Air pollution can trigger symptoms in some people.",
-     "COPD produces persistent airflow obstruction. In emphysema, loss of alveolar walls also reduces surface area and elastic recoil. Smoking is a major risk factor; a smoking history alone cannot diagnose COPD."],
+     "COPD produces persistent airflow obstruction. In emphysema, loss of alveolar walls also reduces surface area and elastic recoil. Smoking and workplace dust exposure are risk factors for COPD. Risk is a probability, not a certain diagnosis: several factors can contribute. If exposed and unexposed groups differ in age or smoking, an observed difference alone cannot isolate the effect of dust."],
     "Both conditions can limit activity. Fluctuating symptoms may interrupt school or sport; persistent breathlessness may increase the need for help with shopping. Flare-ups can require healthcare.",
     ["A narrower airway offers greater resistance. At the same driving pressure less air moves through it.",
      "Reopening that airway can improve ventilation. It cannot replace destroyed alveolar walls."],

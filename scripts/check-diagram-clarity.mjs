@@ -7,7 +7,7 @@ import { servePublic } from './browser-test-site.mjs';
 const {server, base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 try {
-  for (const width of [320, 390, 1280]) {
+  for (const width of [300, 320, 390, 1280]) {
     const page = await browser.newPage({viewport:{width,height:850}});
     await page.goto(base + '/alevel/#catchup-a6-sliding2');
     const activity = page.locator('diagram-practice[topic="sarcomere"]');
@@ -38,7 +38,8 @@ try {
     await page.keyboard.press('ArrowUp');
     assert(await wrong.isChecked(), 'radio choices work with the keyboard');
     await page.evaluate(() => { document.body.style.zoom = '2'; });
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `zoom overflow at ${width}px`);
+    const zoomLayout = await page.evaluate(() => ({width: innerWidth, scroll: document.documentElement.scrollWidth, offenders: [...document.querySelectorAll('body *')].filter(e => e.getBoundingClientRect().right > innerWidth + 2).slice(0, 8).map(e => ({tag: e.tagName, class: String(e.className).slice(0, 80), text: e.textContent.trim().slice(0, 60), right: Math.round(e.getBoundingClientRect().right)}))}));
+    assert(zoomLayout.scroll <= zoomLayout.width + 2, `zoom overflow at ${width}px: ${JSON.stringify(zoomLayout)}`);
     await page.close();
   }
   // Shared renderer in representative KS3, GCSE and Human Biology activities.
