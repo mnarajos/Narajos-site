@@ -4271,9 +4271,9 @@ FIGS.circuitLab=function(){var g='<path class="f-ink" style="fill:none" d="M40 4
  circ(190,40,3,"f-e")+circ(225,40,3,"f-e")+'<line class="f-ink" x1="190" y1="40" x2="222" y2="24"/>'+
  '<rect class="f-cyto" x="80" y="151" width="40" height="18"/>'+lampSym(190,160);
  return svg("0 0 300 200","Circuit diagram of a series circuit with four components: a cell at the top left, an open switch at the top right, a lamp at the bottom right and a fixed resistor at the bottom left.",g);};
-FIGS.chainFig=function(){var a=' marker-end="url(#cha)"',g=arrowDef("cha");[["hawk",14],["blue tit",74],["caterpillar",134],["oak leaves",194]].forEach(function(o){g+=boxed(30,o[1],130,o[0]);});
+FIGS.chainFig=function(nl){var a=' marker-end="url(#cha)"',g=arrowDef("cha");[["hawk",14],["blue tit",74],["caterpillar",134],["oak leaves",194]].forEach(function(o){g+=boxed(30,o[1],130,o[0]);});
  [74,134,194].forEach(function(y){g+='<line class="f-ray" x1="95" y1="'+y+'" x2="95" y2="'+(y-24)+'"'+a+'/>';});
- return svg("0 0 300 230","Food chain drawn from the bottom up: oak leaves, then caterpillar, then blue tit, then hawk at the top. Arrows point upwards from each organism to the one that eats it.",g);};
+ return svg("0 0 300 230",nl?"Food chain drawn from the bottom up: oak leaves, then caterpillar, then blue tit, then hawk at the top. Arrows point upwards from each organism to the one that eats it. Position 1 is beside the hawk; position 2 is beside the blue tit; position 3 is beside the caterpillar; position 4 is beside the oak leaves.":"Food chain drawn from the bottom up: oak leaves, then caterpillar, then blue tit, then hawk at the top. Arrows point upwards from each organism to the one that eats it.",g);};
 FIGS.animalCell=function(){var g='<path class="f-cyto" d="M60 110Q52 50 130 38Q205 26 250 70Q278 110 252 160Q222 205 150 202Q80 200 64 160Q58 136 60 110Z"/>'+
  circ(125,115,26,"f-nuc")+'<ellipse class="f-mito" cx="205" cy="80" rx="13" ry="6"/><ellipse class="f-mito" cx="203" cy="158" rx="13" ry="6"/><ellipse class="f-mito" cx="95" cy="168" rx="13" ry="6"/>'+
  '<path class="f-thin" stroke-linecap="round" d="M197 80q3-5 5-1v2q2 4 4 0v-2q2-3 5 0m-16 79q3-5 5-1v2q2 4 4 0v-2q2-3 5 0m-122 11q3-5 5-1v2q2 4 4 0v-2q2-3 5 0"/>';
