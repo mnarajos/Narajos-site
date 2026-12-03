@@ -1387,9 +1387,9 @@ Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` crea
 | `osmosis(true)` | `osmosis` question; compare concentrations without movement arrows. | Deferred — P1: same particle-count ambiguity and small mobile labels; preserve assessment demand. |
 | `activeTransport()` — root hair | `active-transport`; locate uptake from soil. | Reviewed — no change in checked teaching state. |
 | `activeTransport()` — membrane | `active-transport`; show ions moving against a concentration difference. | Reviewed — no change in checked teaching state. |
-| `mitosis()` — copied DNA | `mitosis`; show an example chromosome after copying. | Not reviewed. |
-| `mitosis()` — separated copies | `mitosis`; show copies in two nuclei. | Not reviewed. |
-| `mitosis()` — two cells | `mitosis`; show two cells after division. | Not reviewed. |
+| `mitosis()` — copied DNA | `mitosis`; show an example chromosome after copying. | Reviewed — no change in checked teaching states. |
+| `mitosis()` — separated copies | `mitosis`; show copies in two nuclei. | Updated and verified — P1: retained the one-chromosome example qualification in this state. |
+| `mitosis()` — two cells | `mitosis`; show two cells after division. | Updated and verified — P1: retained the one-chromosome example qualification in this state. |
 | `atomicNumber()` — sodium-23 atom | `atomic-number`; show subatomic counts and electron shells. | Not reviewed. |
 | `atomicNumber()` — sodium-24 atom | `atomic-number`; compare an isotope. | Not reviewed. |
 | `atomicNumber()` — sodium ion | `atomic-number`; compare electron loss. | Not reviewed. |
@@ -1407,6 +1407,8 @@ Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` crea
 Year 9 osmosis models: inspected the teaching diagram and the actual step-2 question diagram at 320, 768 and 1280 px. The question intentionally omits the movement arrows; do not add answer cues. Both show equal volumes and equal numbers of water symbols despite different numbers of solute symbols. If interpreted as quantitative particle counts, this can obscure the intended difference in water concentration; the figure does not say the water symbols are illustrative. Defer a subject-reviewed representation or qualification, and preserve the assessment demand. The question labels are small on mobile. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Year 9 active transport: inspected both teaching panels at 320, 768 and 1280 px. The root hair extends into the soil; the adjacent membrane panel labels fewer and more ions, and its arrow crosses the protein toward the higher concentration. The caption states that energy from respiration is involved. The protein's overlap with the membrane is intentional. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+Year 9 mitosis sequence: inspected all three still states in the opening lesson and worked step at 320, 768 and 1280 px. The first state already says that one chromosome is shown as an example; added the same qualification to the separation and two-cell captions so a single pictured chromosome is not mistaken for the full chromosome complement. The diagram and scientific relationships are unchanged. Compared the opening states before/after and checked both rendered uses after the change, including keyboard state selection and pressed state. Catch-up scaffold, visual-integrity, site and diff checks passed. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Human Biology withdrawal-reflex sequence: `public/assets/science-sequences.js` also generates five static highlighted states used in `/human-biology/#catchup/f170/3.2.1` under “Trace a withdrawal reflex”. The pollen sequence is recorded separately above. Review the still states and their descriptions without changing sequence behaviour. See Git history.
 

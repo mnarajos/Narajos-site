@@ -102,10 +102,11 @@ function mitosis() {
       diagram("There is still one cell. Separate nuclei form, each around one copy of the chromosome.",
         `<ellipse cx="160" cy="80" rx="102" ry="53" fill="#e7f4eb" stroke="${teal}" stroke-width="2.5"/>`+
         nucleus(108,80)+nucleus(211,80)+chromosome(108,80,false)+chromosome(211,80,false)+text(160,158,"Two nuclei in one cell")),
-      "Each new nucleus has one copy.")],
+      "One chromosome is shown as an example. Each new nucleus has one copy.")],
     ["Divide the cell", () => picture("Two genetically identical cells",
       diagram("Two separate cells, each with one nucleus and one matching copy of the chromosome.",
-        cell(92,80,48)+cell(228,80,48)+nucleus(92,80)+nucleus(228,80)+chromosome(92,80,false)+chromosome(228,80,false)+text(160,156,"A full set of DNA in each cell")))]
+        cell(92,80,48)+cell(228,80,48)+nucleus(92,80)+nucleus(228,80)+chromosome(92,80,false)+chromosome(228,80,false)+text(160,156,"A full set of DNA in each cell")),
+      "One chromosome is shown as an example.")]
   ]);
 }
 
