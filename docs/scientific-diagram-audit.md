@@ -208,6 +208,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-single-cell-exchange.js` — `a3/insects/0` | A-level insect exchange `/alevel/#catchup-a3-insects`; show gas diffusion across a unicellular membrane. | Updated and verified — P1: placed the carbon-dioxide label beside its arrow, clear of the membrane. |
+| `public/alevel/catchup-transcription-access.js` — worked example | Exam Skills `/alevel/#exam-regulation`, first worked step; compare chromatin access and transcription. | Updated and verified — P1: moved regulatory-DNA text clear of the RNA arrow. |
 | `public/alevel/catchup-genetics-figures.js` — `dnachrom/1` | A-level DNA and chromosomes `/alevel/#catchup-a4-dnachrom`; identify a gene and its locus. Other placement remains to check. | Reviewed — no change in checked placement. |
 | `public/alevel/catchup-genetics-figures.js` — `chromut/1` | A-level chromosome mutations `/alevel/#catchup-a4-chromut`; count copies after fertilisation. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-genetics-figures.js` — `aseptic/0` | A-level aseptic practice `/alevel/#catchup-a4-aseptic`; show partial lid opening and loop. | Deferred — P2: loop leader crosses the lid; a clearer placement needs layout review. |
@@ -445,6 +447,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level single-cell exchange and transcription access: inspected the teaching diagram and first worked-example step at 320, 768 and 1280 px. The membrane crossed the carbon-dioxide label; split the label over two lines beside its outgoing arrow. The RNA arrow touched regulatory-DNA text; shifted the text away. Compared before/after renders and inspected both results at all three widths. The desktop and tablet captures of transcription access were obscured at the heading by the sticky header; the heading was visible at mobile width. Arrow directions and biological relationships are unchanged. Visual-integrity and site checks and `git diff --check` passed. The single-cell module also reuses a surface-area figure from another source; check that context separately. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level genetics (remaining locally defined figures): inspected gene loci, non-disjunction fertilisation, three aseptic-method diagrams, DNA-to-protein, reading-frame shift, exon/intron, two translation stages, mutagens and sample spread at 320 and 1280 px. Widened the second-gene box and shifted the ribosome label to clear boundaries; compared before/after and inspected each at 320, 768 and 1280 px. The aseptic loop leader crosses the raised lid: defer rearrangement until its endpoint and the method are preserved clearly. Visual-integrity and site checks and `git diff --check` passed. Other placements and dynamic reuses, tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1184,9 +1188,9 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-recap-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-risk-surface-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-single-cell-exchange.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-single-cell-exchange.js` — Locally defined figure recorded above; check reused surface-area figure, additional uses and accessibility.
 - [ ] `public/alevel/catchup-synapse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-transcription-access.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-transcription-access.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transport-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transport-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-variation-pool.js` — Not reviewed; identify relevant diagrams and contexts.
