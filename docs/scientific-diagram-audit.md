@@ -208,6 +208,11 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-foundation-gene-figures.js` — `a1/enzymes/1` | A-level enzymes `/alevel/#catchup-a1-enzymes`; illustrate induced fit. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-foundation-gene-figures.js` — `a4/transcription/0` | A-level transcription `/alevel/#catchup-a4-transcription`; compare template and RNA bases. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-foundation-gene-figures.js` — `a4/transcription/1` polymerase | Same lesson; show RNA nucleotide joining. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-foundation-gene-figures.js` — `a4/transcription/1` splicing | Same lesson; show removal of introns. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-foundation-gene-figures.js` — `a4/translation/0` | A-level translation `/alevel/#catchup-a4-translation`; compare codons and anticodons. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-population-recap.js` — `diversity` | A-level population context `/alevel/#catchup-a7-ctx7`; compare a hypothetical response to selection. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-guided-figures.js` — `osmosis/0` | Exam Skills `/alevel/#exam-osmosis`, worked step 1; compare signed water potentials. | Reviewed — no change in checked step. |
 | `public/alevel/catchup-guided-figures.js` — `osmosis/1` | Same worked example, step 2; distinguish two-way water movement from net direction. | Reviewed — no change in checked step. |
@@ -463,6 +468,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level foundation gene figures: inspected all five locally defined teaching figures at 320 and 1280 px. The template/RNA base pairs and reading directions agree, the splicing model uses lettered exon and intron regions, and induced fit is qualified as schematic. No source changes. This wrapper also reuses and replaces figures from other modules; check those contexts separately. Additional uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level population recap: inspected the locally defined selection-pressure example at 320, 768 and 1280 px. The variants are lettered as well as coloured and the caption qualifies the hypothetical outcome. No source changes. The module also reuses figures owned elsewhere; check those contexts separately. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1188,7 +1195,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-exchange-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-farming-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-foundation-gene-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-foundation-gene-figures.js` — Five locally defined figures recorded above; check replaced/reused figures and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-control-figures.js` — Locally defined figures recorded above; check further dynamic uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Locally defined cDNA figure recorded above; check reused figures, additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-techniques.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification.
