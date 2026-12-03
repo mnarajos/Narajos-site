@@ -1340,7 +1340,7 @@ These source matches require triage; they are not a count of diagrams.
 
 - [x] `public/404.html` — Discovery complete: only the decorative site favicon; no in-scope scientific diagram.
 - [x] `public/about/index.html` — Discovery complete: only the decorative site favicon; no in-scope scientific diagram.
-- [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/beetroot/index.html` — Discovery: generated lab bench, graphs and animated membrane/light panels belong to the interactive practical; six fixed-seed paired teaching comparisons also generate graphs and need contextual review. The AQA published example is externally sourced. Apply panels are a table and method list, not diagrams. Shared file is also changed by active PR #207; check its head before edits.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — All thirteen locally defined figures recorded above; check additional dynamic uses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
