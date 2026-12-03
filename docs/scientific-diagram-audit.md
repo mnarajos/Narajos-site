@@ -1422,7 +1422,11 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 | Particle arrangements — ice | KS3 `states-of-matter`; show an ordered solid. | Reviewed — no change in checked comparison. |
 | Particle arrangements — liquid | KS3 `states-of-matter`; show close, irregular particles. | Reviewed — no change in checked comparison. |
 | Particle arrangements — water vapour | KS3 `states-of-matter`; show widely spaced particles. | Reviewed — no change in checked comparison. |
-| Particle samples A–C | KS3 `atoms-and-compounds`; compare elements, compounds and mixtures. | Not reviewed — preserve question demand. |
+| Particle sample A | KS3 `atoms-and-compounds`; show identical X–X molecules. | Updated and verified — P1: increased separation between molecules. |
+| Particle sample B | KS3 `atoms-and-compounds`; show identical X–Y molecules. | Updated and verified — P1: increased separation between molecules. |
+| Particle sample C | KS3 `atoms-and-compounds`; compare X–X and X–Y molecules. | Updated and verified — P1: increased separation between molecules. |
+| Particle sample A after adding a pair | KS3 `atoms-and-compounds`; compare the resulting mixture. | Updated and verified — P1: increased separation between molecules. |
+| Particle sample D | KS3 `atoms-and-compounds` Revise question; classify the mixture. | Updated and verified — P1: increased separation between molecules without revealing the classification. |
 | Lamp energy bars — first lamp | KS3 `energy-transfers`; compare 3 J light and 7 J heating. | Reviewed — no change in checked teaching state. |
 | Lamp energy bars — second lamp | KS3 `energy-transfers`; compare 5 J light and 5 J heating. | Reviewed — no change in checked teaching state. |
 | Worked first-lamp bars (`school-catchup-ks3-scaffolds.js`) | KS3 `energy-transfers`; account for the 10 J input. | Reviewed — no change in checked worked state. |
@@ -1454,6 +1458,8 @@ KS3 day/night model: inspected all four quarter-turn stills in the `space` lesso
 KS3 particle arrangements: inspected the three-panel comparison in the `states-of-matter` lesson at 320, 768 and 1280 px. Each panel contains nine same-sized particles: ordered in the solid, close and irregular in the liquid, and spread through the gas. Titles and individual alternatives identify the states and arrangements. No source changes. Question and other reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The separate animated model is outside this audit. See Git history.
 
 KS3 indicator comparison: inspected both states at 320, 768 and 1280 px. The changed pH 5 reading had no swatch style and appeared as an uncoloured box, unlike the other indicator readings. Added a pale yellow pH 5 swatch with the existing spacing; the numeric pH labels remain available without colour. Compared both states before and after at all three widths, checked keyboard state selection and inspected the changed state with dark colour-scheme preference. Its text contrast is 9.44:1. KS3 route, explanation-visual, site and diff checks passed. Other uses, colour-vision simulation, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 bonded-particle samples: inspected samples A–C, the changed A and the actual sample D Revise question at 320, 768 and 1280 px. Increased the gap between separate molecule groups from 0.3 to 0.6 rem; atoms within each molecule still touch. Compared teaching and question renders before/after at all three widths. The question alternatives describe bonded X and Y atoms without classifying the sample; a correct response still receives its existing feedback. Catch-up scaffold, visual-integrity, site and diff checks passed. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixed scale and apparatus frame inside the interactive toy-ramp model on `/teaching/focused-writing/order/`. The toy, board, release point and stop are dynamic; the fixed scale and its caption can be reviewed without altering simulation behaviour. The separately authored static worked-example ramp SVG is already recorded above. See Git history.
 
