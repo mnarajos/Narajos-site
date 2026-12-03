@@ -208,6 +208,13 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-energy-mechanism-figures.js` — `a5/lightdep/0` | A-level light-dependent reactions `/alevel/#catchup-a5-lightdep`; locate light excitation. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-mechanism-figures.js` — `a5/lightdep/1` | Same lesson; follow photolysis products. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-mechanism-figures.js` — `a5/chemios/0` | A-level chemiosmosis `/alevel/#catchup-a5-chemios`; connect electron transfer to proton pumping. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-mechanism-figures.js` — `a5/chemios/1` | Same lesson; follow protons through ATP synthase. Recap and Paper 2 reuses remain to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-mechanism-figures.js` — `a6/speed/0` | A-level impulse speed `/alevel/#catchup-a6-speed`; show propagation between nodes. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-mechanism-figures.js` — `a6/adh/0` | A-level ADH `/alevel/#catchup-a6-adh`; show production and release. Recap reuse remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-mechanism-figures.js` — `a6/adh/1` | ADH lesson, recap `/alevel/#catchup-a6-traps6` and Paper 2 `/alevel/#catchup-a8-wordp2`; follow water out of the collecting duct. | Updated and verified — P1: moved the destination label clear of the duct boundary. |
 | `public/alevel/catchup-energy-mechanism-figures.js` — `a5/calvin/0` | A-level Calvin cycle `/alevel/#catchup-a5-calvin`; count carbons in fixation. | Reviewed — no change; no priority finding in checked lesson. |
 | `public/alevel/catchup-energy-mechanism-figures.js` — `a5/calvin/1` | Same lesson; follow reduction and regeneration. Also used in Exam Skills `/alevel/#exam-calvin` key idea and recap `/alevel/#catchup-a5-traps5`; recap remains to be checked. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-energy-mechanism-figures.js` — `a5/calvin/2` | Exam Skills `/alevel/#exam-calvin`, worked example steps 4–5; follow carbon through fixation and regeneration. | Reviewed — no change; no priority finding in checked step 4. |
@@ -369,6 +376,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level energy and response mechanisms: inspected light excitation, photolysis, electron transfer, ATP synthase, myelinated conduction and two ADH diagrams in the named lessons at 320 and 1280 px. The ADH water destination label touched the duct boundary; moved it right without changing the arrow or scientific content. Compared before and after in the ADH lesson and inspected the updated diagram in the lesson, recap and Paper 2 context at 320, 768 and 1280 px. Visual-integrity and site checks and `git diff --check` passed. Check other reuse contexts, tablet views for unchanged diagrams, contrast, colour-vision, zoom and screen-reader accessibility. See Git history for the audit commit.
 
 A-level energy mechanisms (partial): inspected fixation, reduction and regeneration, the link reaction and a Krebs cycle turn in their lesson contexts at 320 and 1280 px. Captions explain simplifications and the fixation carbon counts are consistent. No source changes. The `a5/calvin/2` variant is used in Exam Skills worked-example steps 4–5: inspected step 4 at 320 and 1280 px. Its carbon totals are consistent. The sticky header obscures the heading in the desktop capture. The reduction figure is also visible in the Exam Skills key idea at both widths; inspect its lesson recap reuse and the fifth worked step. Other module figures and uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1051,7 +1060,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Five figures recorded above; discover remaining figures and uses, then complete outstanding accessibility checks.
+- [ ] `public/alevel/catchup-energy-mechanism-figures.js` — All twelve locally defined figures recorded above; discover remaining uses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-exchange-extra-figures.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification. Figures invoked from other modules remain in discovery.
