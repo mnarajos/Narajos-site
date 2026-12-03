@@ -1390,7 +1390,10 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 | Worked first-lamp bars (`school-catchup-ks3-scaffolds.js`) | KS3 `energy-transfers`; account for the 10 J input. | Reviewed — no change in checked worked state. |
 | Two-lamp assessment bars (`school-catchup-ks3-scaffolds.js`) | KS3 `energy-transfers` Revise question; compare useful light output. | Reviewed — no change; assessment demand preserved. |
 | Indicator pH A–C | KS3 `acids-and-alkalis`; compare pH readings. | Not reviewed — inspect labels and colour independence. |
-| Earth day/night model | KS3 `space`; show illumination as Earth turns. | Not reviewed — inspect each static state without changing controls. |
+| Earth day/night — morning | KS3 `space`; location at the edge of the lit side. | Reviewed — no change in checked teaching state. |
+| Earth day/night — daytime | KS3 `space`; location faces the Sun. | Reviewed — no change in checked teaching state. |
+| Earth day/night — evening | KS3 `space`; location reaches the edge of the dark side. | Reviewed — no change in checked teaching state. |
+| Earth day/night — night | KS3 `space`; location faces away from the Sun. | Reviewed — no change in checked teaching state. |
 | Periodic group lists | KS3 `periodic-table`; compare groups 1 and 0. | Not reviewed — inspect uses and revealed comparison. |
 | Circuit A, open (`svgCircuit(false)`) | KS3 `electricity` Learn; identify a gap in the loop. | Reviewed — no change in checked teaching state. |
 | Circuit A, closed (`svgCircuit(true)`) | KS3 `electricity` Learn; show the loop after closing the switch. | Reviewed — no change in checked teaching state. |
@@ -1406,6 +1409,8 @@ KS3 circuit pair: inspected the open and closed teaching states and the actual f
 KS3 lamp energy bars: inspected both opening comparison states, the first-lamp worked figure and the two-lamp Revise question at 320, 768 and 1280 px. Bar lengths agree with their labelled joules, and each lamp's outputs total 10 J. Labels and values convey the categories without colour alone; the question leaves the usefulness judgement to the learner. No source changes. Contrast, colour-vision, browser zoom, manual screen-reader and additional reuse checks remain. See Git history.
 
 KS3 seesaw moments: inspected the three right-weight positions at 320, 768 and 1280 px. The displayed moments are 20 N m versus 10, 20 or 30 N m, and the illustrated lower end matches the larger turning effect; the adjacent status states the same information. Keyboard selection of each distance worked. No source changes or simulation-behaviour changes. Question and other reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 day/night model: inspected all four quarter-turn stills in the `space` lesson at 320, 768 and 1280 px. The lit side faces the Sun, the location moves through the labelled sequence, and a text status describes each position; the globe is marked decorative to assistive technology. No source changes or interaction changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixed scale and apparatus frame inside the interactive toy-ramp model on `/teaching/focused-writing/order/`. The toy, board, release point and stop are dynamic; the fixed scale and its caption can be reviewed without altering simulation behaviour. The separately authored static worked-example ramp SVG is already recorded above. See Git history.
 
