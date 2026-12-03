@@ -208,6 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-immunity-figures.js` — `a2/phago/1` | A-level phagocytosis `/alevel/#catchup-a2-phago`; sequence engulfment and digestion. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-immunity-figures.js` — `a2/humoral/0` | A-level humoral response `/alevel/#catchup-a2-humoral`; trace B-cell selection and differentiation. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-immunity-figures.js` — `a2/humoral/1` | Same lesson; identify antibody binding and agglutination. | Updated and verified — P2: removed the redundant internal title crowding the binding-site label. |
+| `public/alevel/catchup-immunity-figures.js` — `a2/humoral/2` | Same lesson; compare primary and secondary responses. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-exchange-figures.js` — `a3/sav/0` | A-level surface area to volume `/alevel/#catchup-a3-sav`; compare cube ratios. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-exchange-figures.js` — `a3/insects/0` | A-level insect exchange `/alevel/#catchup-a3-insects`; trace oxygen through tracheae. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-exchange-figures.js` — `a3/leafgas/0` | A-level leaf gas exchange `/alevel/#catchup-a3-leafgas`; trace carbon dioxide to a mesophyll cell. | Updated and verified — P1: extended the arrow to the cell, matching the caption. |
@@ -1295,7 +1299,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-gene-techniques.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-genetics-figures.js` — All 27 locally defined figures recorded above; check remaining placements and uses and complete accessibility checks.
 - [ ] `public/alevel/catchup-guided-figures.js` — All nine locally defined worked states recorded above; check key-idea reuses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-immunity-figures.js` — Four lesson figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Eight locally defined figures recorded above; check practice and recap reuses, narrow practice layout and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-metabolism-practicals.js` — Nine figures recorded above; discover the pre-empted chloroplast figure and further uses, and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
@@ -1405,3 +1409,5 @@ A-level exchange first group: inspected the five figures in their key-ideas less
 A-level exchange second group: inspected seven lesson figures at 320 and 1280 px. The shared qualitative haemoglobin curves crossed near the plateau, reversing the depicted affinity comparison; adjusted the dashed curve to approach without crossing, and inspected both comparisons after at 320, 768 and 1280 px. Solid and dashed styles distinguish curves without colour. Circulation arrows, ventilation directions and digestion descriptions were retained. Visual-integrity and site checks passed; other uses, tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level exchange third group: inspected eight lesson figures at 320 and 1280 px. Added a leader to the villus blood capillaries so identification does not depend on colour, and moved the villus label away from its boundary; inspected before and after at 320 and 1280 px and after at 768 px. The co-transport and lipid captions qualify the schematic routes; the pulmonary calculation and units agree. Visual-integrity and site checks passed; other uses, tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+
+A-level immunity: inspected four key-ideas figures at 320 and 1280 px. Removed the antibody diagram’s internal duplicate title to clear the binding-site label, retaining the figure heading, scientific labels and accessible description; inspected before and after at 320 and 1280 px and after at 768 px. The secondary response uses a dashed curve and the phagocytosis caption explains fusion. Checked render call sites; visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
