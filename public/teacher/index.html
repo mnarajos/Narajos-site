@@ -720,7 +720,7 @@ isotopes:`<svg viewBox="0 0 520 260" class="rt-svg" role="img" aria-label="Carbo
 scatter:`<svg viewBox="0 0 520 280" class="rt-svg" role="img" aria-label="Alpha particles fired at gold foil: most pass straight through, a few are deflected, a very few bounce back">
  <line x1="300" y1="20" x2="300" y2="260" class="foil"/><text x="292" y="16" class="lb" text-anchor="end">gold foil</text>
  ${[50,90,130,170,210,250].map(y=>`<circle cx="300" cy="${y}" r="5" class="nuc"/>`).join("")}
- ${[40,70,110,150,190,230].map((y,i)=>`<line x1="20" y1="${y}" x2="${i===2?292:500}" y2="${y}" class="ray pop d${i%3}"/>`).join("")}
+ ${[40,70,110,150,190,230].map((y,i)=>`<line x1="20" y1="${y}" x2="500" y2="${y}" class="ray pop d${i%3}"/>`).join("")}
  <polyline points="20,130 296,130 500,70" class="ray hlr pop d2"/><polyline points="20,170 292,170 60,250" class="ray hlr pop d3"/>
  <text x="505" y="32" class="lb" text-anchor="end">most go straight through</text><text x="505" y="136" class="lb hl" text-anchor="end">a few deflected</text><text x="70" y="275" class="lb hl">a very few bounce back</text>
 </svg>`,
