@@ -1387,12 +1387,13 @@ KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates 
 | `fairTest(1)` — measuring distance | KS3 fair tests; show the measurement from ramp foot to stop. | Not reviewed — confirm placement. |
 | `fairTest(2)` — controls | KS3 fair tests; identify toy, surface and release point. | Not reviewed. |
 | `repeatedRuns()` | KS3 fair tests; compare repeat endpoints. | Not reviewed. |
-| `states(0)` — warming solid | KS3 states of matter; illustrate vibration at fixed positions. | Not reviewed. |
-| `states(1)` — liquid | KS3 states of matter; illustrate close moving particles. | Not reviewed. |
-| `states(2)` — liquid and gas | KS3 states of matter; compare spacing and compression. | Not reviewed — inspect both panels. |
-| Water-vapour particles | KS3 states of matter; illustrate movement in a gas. | Not reviewed. |
-| `warmingParticles()` | KS3 states of matter; compare particle speeds. | Not reviewed. |
-| `meltingGraph()` | KS3 states of matter; interpret a qualitative heating curve. | Not reviewed. |
+| `states(0)` — warming solid | KS3 states of matter; illustrate vibration at fixed positions. | Reviewed — no change in checked explanation. |
+| `states(1)` — liquid motion | KS3 states of matter; illustrate close moving particles. | Reviewed — no change in checked explanation. |
+| `states(2)` — liquid | KS3 states of matter; show close particles. | Reviewed — no change in checked explanation. |
+| `states(2)` — gas | KS3 states of matter; show spaced particles. | Reviewed — no change in checked explanation. |
+| Water-vapour particles | KS3 states of matter; illustrate movement in a gas. | Reviewed — no change in checked explanation. |
+| `warmingParticles()` | KS3 states of matter; compare particle speeds. | Reviewed — no change in checked explanation. |
+| `meltingGraph()` | KS3 states of matter; interpret a qualitative heating curve. | Reviewed — no change in checked explanation. |
 | `earthOrbit()` | KS3 space; compare rotation and orbit. | Not reviewed. |
 | `electromagnet()` | KS3 electricity; show a coil in a complete circuit. | Not reviewed. |
 | `neutralisation()` | KS3 acids and alkalis; interpret pH change. | Not reviewed. |
@@ -1403,6 +1404,8 @@ KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates 
 | `speedTimeline()` | KS3 speed; illustrate an average distance per second. | Not reviewed. |
 | `proteinForRepair()` — food energy and protein | KS3 health; distinguish food uses. | Not reviewed — inspect both figures. |
 | `plantGlucose()` | KS3 photosynthesis; show a simplified starch chain. | Not reviewed. |
+
+KS3 states-of-matter explanation figures: inspected the solid-vibration, liquid-motion, liquid/gas spacing, water-vapour, warming-gas and heating-curve figures at 320, 768 and 1280 px. The captions and alternatives explain the arrows and model limitations; the qualitative curve has plateaus at melting and boiling. No source changes. Worked and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The animated particle model is outside this audit. See Git history.
 
 KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional diagrams from `ks3-lessons.js` using HTML/CSS and SVG. The following were confirmed visible in their Learn contexts; repeated worked uses share the same source. The comparisons in `ks3-explorations.js`, question references and other dynamic states need separate triage. Tables, decorative icons and the animated particle simulation are not counted as standalone diagrams. See Git history.
 
