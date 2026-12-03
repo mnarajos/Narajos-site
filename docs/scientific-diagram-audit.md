@@ -1785,7 +1785,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/exam-skills.js` — Discovery: locally generated calibration and pressure graphs, regulation and epistasis schematics, and causal-pathway variants require individual contextual inventory and review. Also reuses separately inventoried figures and drawing-bank states; distinguish data tables and decorative icons.
 - [ ] `public/alevel/glucose-calibration/index.html` — Five referenced fixed comparison pairs and two Apply graphs reviewed in context above; `ben` and `shake` pairs have no task references. Check outstanding placements and accessibility verification. The flawed-method Apply panel is text, while the live bench, chart and animation remain in the simulation audit. PR #207 changes this file; recheck before editing.
 - [x] `public/alevel/independent-practice/co-transport/index.html` — Discovery complete: seven shared question and answer SVGs and the refresher still state are recorded above. Animation behaviour is outside this audit.
-- [ ] `public/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/index.html` — Discovery in progress: 77 inline `FIGS` SVG sources referenced by live `DATA` questions are grouped by source below; nine table-only sources are excluded. Check authorship, question states and additional graph-sketch, Venn, dynamic-generated and non-`DATA` uses before completing discovery.
 - [x] `public/alevel/inheritance-carrier/index.html` and `inheritance-carrier/{page,tasks}.js` — Discovery complete: six optional related visuals are reused from the already inventoried `catchup-inheritance-details.js` (`genterms`, `codom`, `sexlink`, `dihybrid`), `catchup-pedigree-figures.js` (`pedigree`) and `catchup-population-figures.js` (`epistasis`). Their practice contexts and narrow-layout findings are recorded above; the page generates response fields and tables but no other original static scientific figure.
 - [x] `public/alevel/mitosis-pilot.js` — Discovery complete: the only figure is a credited public-domain onion micrograph, excluded as an externally sourced photograph. No original static scientific diagram is defined in this module.
 - [ ] `public/alevel/osmosis-pilot.js` — Two locally authored teaching figures recorded above; check other placements and accessibility verification.
@@ -1816,12 +1816,12 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/gcse/index.html` — Discovery in progress: 133 `FIGS` SVG sources referenced by the live `DATA` question objects are grouped by source and topic below; 85 table-only sources were excluded. Confirm provenance and review the actual question states; continue discovery of diagram-choice, circuit-symbol, graph-sketch, other dynamic families and question banks outside `DATA`.
 - [x] `public/gcse/practicals/index.html` — Discovery complete: three practical reasoning activities use text and a results table; no original scientific diagram is defined on the page.
 - [ ] `public/human-biology/challenge.js` — Eleven active inline assessment figures and seven reused practice-SVG mappings are inventoried above; credited photographs and the unreferenced antibiotic fallback are excluded. Check remaining contexts and accessibility verification.
-- [ ] `public/human-biology/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/human-biology/index.html` — Discovery complete for the shell: its only inline image is the decorative favicon; student-facing diagrams are supplied by the loaded Human Biology data, rendering and activity modules, inventoried separately. No standalone scientific diagram is authored in this shell.
 - [x] `public/human-biology/membrane-components-revise.html` — Discovery complete: question shell loads the revision script; its four reused teaching figures are recorded separately.
 - [x] `public/human-biology/membrane-components-revise.js` — Discovery complete: optional reteach uses the four inventoried receptor, cholesterol, membrane and vesicle SVGs; no additional authored figure is generated here.
 - [ ] `public/human-biology/reproduction-simulation.js` — Discovery: six stage-review states reuse four inventoried F175 stills; interactive anatomy and changing states belong to the separate simulation audit. Check other static overlays and contexts.
 - [ ] `public/human-biology/skills.js` — Discovery: five shared graph dataset families inventoried above, including teaching, generated skills, transplant and Challenge uses; check outstanding states and accessibility.
-- [ ] `public/human-biology/teaching.js` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/human-biology/teaching.js` — Discovery complete for the renderer: `illustration`, `teachingDiagram`, comparison, explanation and worked-step helpers place image sources and captions supplied by lesson data; photo helpers supply separately credited images. It does not define an original scientific drawing itself. Source diagrams and their teaching and assessment placements remain in the Human Biology inventories above; continue their outstanding reuse and accessibility checks.
 - [x] `public/index.html` — Discovery complete: Navigation and decorative icons; no student-facing scientific figure.
 - [x] `public/ks3/adaptation/index.html` — Discovery complete: five inline or CSS-drawn teaching states are inventoried above. The guided and check questions use text rather than additional adaptation diagrams; the external HHMI pictures are excluded.
 - [x] `public/ks3/cells/index.html` — Discovery complete: the palisade and cheek SVGs and guided reuse are inventoried above. The credited micrographs and the annotated photograph overlay are excluded.
@@ -2294,3 +2294,87 @@ The shared particle-states figure was inspected in its C2 liquid-identification,
 | `FIGS.solenoid` | `/gcse/#topic-p7` | Look at the electromagnet in the diagram. Which change would make it stronger? (1 known question use). | Updated and verified — P0: the coil comprised disconnected strokes and the cell terminals had gaps. Replaced the strokes with eight continuous turns and connected both leads to the cell, preserving the iron core and assessment. Compared at 320, 768 and 1280 px; the answer returns correct feedback. PR #198. |
 
 GCSE infrared and magnetism follow-up: reviewed each actual question context at 320, 768 and 1280 px. For the two changed figures, dark-theme 200% CSS enlargement was inspected; the sticky header partly covered the top of those captures. `check-gcse-infrared-magnet-diagrams.mjs` checks the answer-safe cube variant, unchanged detector variant, continuous eight-turn path, cell-lead endpoints and correct feedback. Site and diff checks passed. Colour-vision simulation, measured contrast, actual browser zoom and manual screen-reader checks remain. See Git history.
+
+## A-level revision generated question figures: initial inventory
+
+The following are distinct `FIGS` sources in `public/alevel/index.html` referenced by live `DATA` question objects. The topic codes identify `/alevel/#topic-{code}`; the example prompt establishes an assessment purpose and repeated uses are grouped by source. Extraction rendered each source and separated 77 SVGs from nine table-only sources. The source file was imported in `3d86cb7`; verify original authorship and exclude externally derived work where uncertain. These entries are **Not reviewed**: inspect actual assessment states, alternatives and responsive views without revealing answers. Dynamic figures, graph-sketch and Venn choices, question banks outside `DATA`, and any additional references still need discovery. See Git history.
+
+| Source figure | Topic | Example assessment and reuse | Status |
+| --- | --- | --- | --- |
+| `glucoseAB` | a1 | Look at the diagram. Which molecule is α-glucose? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `calibGraph` | a1,a6 | The calibration curve was made with known glucose concentrations. The treated liquid from an unknown sample gave an absorbance of… (4 uses). | Not reviewed — provenance and rendered states to check. |
+| `triglyc` | a1 | Label this triglyceride. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `triglycS` | a1 | Tap the unsaturated fatty acid. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `aminoAcid` | a1 | Label the general structure of an amino acid. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `dipeptide` | a1 | Tap the peptide bond. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `inhibGraph` | a1 | Look at the graph. Which line shows the reaction with a competitive inhibitor? (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `tangentGraph` | a1 | Use the tangent drawn at time 0. What is the initial rate of oxygen release? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `nucleotide` | a1 | Label this nucleotide. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `dnaLadder` | a1 | Tap a phosphodiester bond. (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `meselson` | a1 | Bacteria were grown on heavy ¹⁵N for many generations, then moved to light ¹⁴N for one round of replication. Which tube shows the… (3 uses). | Not reviewed — provenance and rendered states to check. |
+| `atpFig` | a1 | Label this diagram of ATP. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `atpS` | a1 | Tap the bond that is hydrolysed when ATP is converted to ADP. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `eukCell` | a2 | Label this animal cell, as seen with an electron microscope. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `prokA` | a2 | Label this prokaryotic cell. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `mitosisFig` | a2 | Look at the diagram. Put the cells in the order they would appear during mitosis. (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `fluidMosaic` | a2 | Label this diagram of the fluid-mosaic model. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `beetGraph` | a2 | Look at the graph. What does the rise in absorbance suggest about membrane permeability between 40 and 70 °C? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `diffGraph` | a2 | Look at the graph. Why does line B level off? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `wpConcentrationGraph` | a2 | Look at the graph. What is the concentration of sucrose that has the same water potential as the potato tissue? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `wpGraph` | a2,p3e | The graph shows the percentage change in mass of potato cylinders in solutions of different water potential. Which plotted point s… (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `antibodyFig` | a2 | Label this antibody. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `antibodyGraph` | a2 | Look at the graph. Why is the response to the second exposure to the antigen faster and larger? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `hivFig` | a2 | Label this diagram of HIV. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `gillFlow` | a3 | Look at the diagram. Which one shows the countercurrent system? (4 uses). | Not reviewed — provenance and rendered states to check. |
+| `leafFig` | a3 | Label the tissues in this leaf. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `lungsFig` | a3 | Label the human gas exchange system. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `spiroGraph` | a3 | Look at the spirometer trace. What is the tidal volume? (3 uses). | Not reviewed — provenance and rendered states to check. |
+| `polyChain` | a3 | This polypeptide is being digested. Tap a bond that an exopeptidase could hydrolyse. (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `dissocCurve` | a3 | Look at the graph. What is the percentage saturation of haemoglobin at 4 kPa on the low CO₂ curve? (8 uses). | Not reviewed — provenance and rendered states to check. |
+| `fetalCurve` | a3 | Look at the graph. How does the affinity of foetal haemoglobin compare with adult haemoglobin? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `mouseCurve` | a3 | A mouse has a dissociation curve to the right of a human’s curve. How does mouse haemoglobin compare? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `heartA` | a3 | Label the heart and its main blood vessels. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `cardiacGraph` | a3 | Look at the graph. At what time does the atrioventricular valve close? (5 uses). | Not reviewed — provenance and rendered states to check. |
+| `ebBP` | a3 | The ± 2 SD bars for mean systolic blood pressure overlap. Which answer describes what these bars support in a graph-based exam com… (1 use). | Not reviewed — provenance and rendered states to check. |
+| `ringFig` | a3 | Look at the diagram. A ring of bark, including the phloem, is removed and tissue swells above it. Which interpretation does this o… (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `dnaGraph` | a4 | Look at the graph. When does meiosis I end? (3 uses). | Not reviewed — provenance and rendered states to check. |
+| `crossOver` | a4 | Label the diagram of crossing over. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `dirSel` | a4 | Look at the graph. What type of selection does it show? (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `stabSel` | a4 | Look at the graph. What type of selection does it show? (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `plateFig` | a4 | Look at the plate. Which disc produced the largest zone of inhibition under these conditions? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `phyloTree` | a4 | Look at the phylogenetic tree. Which two species are most closely related? (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `chloroFig` | a5 | Label the chloroplast. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `calvinFig` | a5 | Label the Calvin cycle. (3 uses). | Not reviewed — provenance and rendered states to check. |
+| `limitGraph` | a5 | Look at the graph. On the 0.04% CO₂ line, what limits the rate at light intensity 2? (5 uses). | Not reviewed — provenance and rendered states to check. |
+| `chromFig` | a5 | Look at the chromatogram. Calculate the Rf value of spot C. (4 uses). | Not reviewed — provenance and rendered states to check. |
+| `dcpipGraph` | a5 | Look at the graph. What does the line for ‘In the dark’ show? (3 uses). | Not reviewed — provenance and rendered states to check. |
+| `krebsFig` | a5 | Label the link reaction and Krebs cycle. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `mitoFig` | a5 | Label the mitochondrion. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `nitroFig` | a5 | Look at the nitrogen cycle. Tap the arrow that shows denitrification. (3 uses). | Not reviewed — provenance and rendered states to check. |
+| `heartConduct` | a6 | Label the conducting tissue of the heart. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `neuroneFig` | a6 | Label the motor neurone. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `neuroneS` | a6 | Label the motor neurone. One of these labels is a word from mark schemes rather than the spec. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `apGraph` | a6 | Look at the graph. Tap the part of the graph where sodium ions are flooding into the axon. (7 uses). | Not reviewed — provenance and rendered states to check. |
+| `synapseFig` | a6 | Label the synapse. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `sarcomereFig` | a6 | Label the sarcomere. (3 uses). | Not reviewed — provenance and rendered states to check. |
+| `glucMeal` | a6 | Look at the graph. How long does it take the blood glucose of the person without diabetes to return to its starting level? (4 uses). | Not reviewed — provenance and rendered states to check. |
+| `nephronFig` | a6 | Label the nephron. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `predPrey` | a7 | In this model graph, lynx numbers peak after hare numbers. Which explanation fits this delay? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `pedRec` | a7 | Family tree A shows a fully penetrant autosomal trait with no new mutation. Tap the individual who, with his or her parents, shows… (4 uses). | Not reviewed — provenance and rendered states to check. |
+| `pedDom` | a7 | Family tree B shows a fully penetrant autosomal trait with no new mutation. Tap the individual who, with his or her parents, shows… (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `pedXrule` | a7 | Family tree C shows a recessive condition. Tap the individual who shows that the allele cannot be on the X chromosome. (3 uses). | Not reviewed — provenance and rendered states to check. |
+| `pedX` | a7 | Family tree D shows haemophilia, which is X-linked recessive. Tap the woman in generation II who must be a carrier. (4 uses). | Not reviewed — provenance and rendered states to check. |
+| `gelFig` | a8 | Look at the gel. Tap the suspect whose DNA matches the crime scene. (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `logPairW` | p3s | Graphs A and B show the same culture of bacteria. Which graph uses a log scale on the y-axis, and how can you tell? (4 uses). | Not reviewed — provenance and rendered states to check. |
+| `logTap300` | p3s | Tap where 300 goes on this log scale. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `logTap1000` | p3s | Tap where 5000 goes on this log scale. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `logMid` | p3s | A dot is marked exactly halfway between 100 and 1000 on this log scale. What value is it? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `logLadderW` | p3s | On this log scale a population rises from the start to the end. How many times larger is it? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `hivLogW` | p3s | The graph shows HIV particles per cm³ of blood on a log₁₀ scale. During drug treatment, the line falls from 10⁶ to 10³. By how man… (1 use). | Not reviewed — provenance and rendered states to check. |
+| `abLogW` | p3s | The graph shows a primary and a secondary antibody response on a log scale. The secondary response is thousands of times higher. W… (1 use). | Not reviewed — provenance and rendered states to check. |
+| `ebEnzyme` | p3e | Which is the best description of the trend in the graph? (5 uses). | Not reviewed — provenance and rendered states to check. |
+| `ebBand` | p3e | These observational data compare daily exercise with estimated risk of type 2 diabetes. Which evaluation uses both the plotted mea… (1 use). | Not reviewed — provenance and rendered states to check. |
+| `ebSeedlings` | p3e | Does the graph by itself establish that fertiliser increases seedling height? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `ebStomata` | p3e | What do the graph and its ± 2 SD bars show about mean stomatal density? (2 uses). | Not reviewed — provenance and rendered states to check. |
+| `ebScatter` | p3e | Which conclusion do these data support? (1 use). | Not reviewed — provenance and rendered states to check. |
+| `rateTemp` | p3e | A question asks: “Describe how the rate of reaction changes between 10 °C and 40 °C.” Which answer earns the marks? (1 use). | Not reviewed — provenance and rendered states to check. |
