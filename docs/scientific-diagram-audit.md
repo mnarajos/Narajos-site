@@ -208,10 +208,16 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `lipids/0` | A-level lipids `/alevel/#catchup-a1-lipids`; compare single and double bonds. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `enzfactors/1` | A-level enzyme factors `/alevel/#catchup-a1-enzfactors` and `/alevel/#catchup-a1-enzfactors2`; interpret an initial tangent. | Reviewed — no change in checked uses. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `tests/1` | A-level food tests `/alevel/#catchup-a1-tests`; read an illustrative calibration curve. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `water/0` heating and evaporation | A-level water `/alevel/#catchup-a1-water`; compare heating and evaporation. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `traps1/0` | A-level recap `/alevel/#catchup-a1-traps1`; compare biological bond types. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `traps1/2` | Same recap; compare test and control. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-biomolecule-extra-figures.js` — `monopoly/0` | A-level polymers `/alevel/#catchup-a1-monopoly`; compare a monomer with a chain. | Reviewed — no change in checked lesson. |
-| `public/alevel/catchup-biomolecule-extra-figures.js` — `monopoly/2` | Same lesson; show hydrolysis. Also used in `/alevel/#catchup-a1-water`, which remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `monopoly/2` | Same lesson; show hydrolysis. Also used in `/alevel/#catchup-a1-water`. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-biomolecule-extra-figures.js` — `enzymes/0` energy profile | A-level enzymes `/alevel/#catchup-a1-enzymes` and recap `/alevel/#catchup-a1-traps1`; compare activation energies. | Updated and verified — P1: separated the horizontal-axis label from the legend. |
-| `public/alevel/catchup-biomolecule-extra-figures.js` — `enzymes/0` enzyme–substrate | Same lesson and recap; show an active site and complex. | Reviewed — no change in checked lesson; recap remains to check. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `enzymes/0` enzyme–substrate | Same lesson, recap and Paper 1 wording `/alevel/#catchup-a4-wordp1`; show an active site and complex. | Reviewed — no change in checked uses. |
 | `public/alevel/catchup-biomolecule-extra-figures.js` — `replication/2` | A-level replication `/alevel/#catchup-a1-replication`; compare qualitative DNA density bands. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-biomolecule-extra-figures.js` — `sugars/1` | A-level sugars `/alevel/#catchup-a1-sugars`; compare three disaccharides. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-biomolecule-extra-figures.js` — `polysac/0` | A-level polysaccharides `/alevel/#catchup-a1-polysac`; compare glucose units and roles. | Reviewed — no change in checked lesson. |
@@ -405,6 +411,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level biomolecule extras (remaining figures): inspected lipid bonding, initial-rate tangent, calibration, heating and evaporation, biological bonds and control comparison at 320 and 1280 px. The calibration marker meets the line and the tangent is identified by line style. Also checked hydrolysis in water, enzyme–substrate in recap and Paper 1 wording, and tangent in the second enzyme-factors lesson at both widths. No source changes. Check additional dynamic uses and tablet, contrast, colour-vision, zoom and screen-reader accessibility. See Git history for this review.
 
 A-level biomolecule extras (partial): inspected polymer, hydrolysis, activation energy, enzyme–substrate complex, DNA density bands, disaccharides and polysaccharides in their named lessons at 320 and 1280 px. The activation-energy graph’s axis label crowded its legend; moved the label up without changing curves or their meaning. Compared before/after lesson renders and inspected the updated graph in both lesson and recap at 320, 768 and 1280 px. Visual-integrity and site checks and `git diff --check` passed. Review remaining module diagrams and reused contexts, plus tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader accessibility. See Git history for this review.
 
@@ -1097,7 +1105,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/404.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/about/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Seven figures recorded above; review remaining figures and reuses and complete outstanding accessibility checks.
+- [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — All thirteen locally defined figures recorded above; check additional dynamic uses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
