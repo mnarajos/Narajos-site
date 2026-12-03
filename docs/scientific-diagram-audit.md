@@ -1401,7 +1401,7 @@ KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates 
 | `humanFertilisation()` — flower and human | KS3 reproduction; compare fertilisation contexts. | Not reviewed — inspect both figures. |
 | `rockFormation()` — sedimentary and igneous | KS3 earth structure; compare formation routes. | Not reviewed — inspect both figures. |
 | `atomsRearranged()` | KS3 chemical reactions; track atoms before and after. | Not reviewed. |
-| `speedTimeline()` | KS3 speed; illustrate an average distance per second. | Not reviewed. |
+| `speedTimeline()` | KS3 `journey-speed` teaching; illustrate average distance per second. | Reviewed — no change. Rendered in the lesson at 320, 768 and 1280 px: labelled intervals and calculation agree, and the caption makes clear that actual speed need not be constant. |
 | `proteinForRepair()` — food energy and protein | KS3 health; distinguish food uses. | Not reviewed — inspect both figures. |
 | `plantGlucose()` | KS3 photosynthesis; show a simplified starch chain. | Not reviewed. |
 
@@ -1442,7 +1442,7 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 | Circuit A, closed (`svgCircuit(true)`) | KS3 `electricity` Learn; show the loop after closing the switch. | Reviewed — no change in checked teaching state. |
 | Circuit B, closed (`svgCircuit(true)`) | KS3 `electricity` Learn; compare a complete loop. | Reviewed — no change in checked teaching state. |
 | Neutral-lamp circuit pair (`svgCircuit(...,true)`) | KS3 `electricity` Revise question; infer which circuit can light. | Reviewed — no change; question demand preserved. |
-| Runner and cyclist distance bars | KS3 `journey-speed`; compare distances over the same time. | Not reviewed. |
+| Runner and cyclist distance bars | KS3 `journey-speed` teaching; compare distances over the same time. | Reviewed — no change. Rendered in context at 320, 768 and 1280 px: the labelled bars show the correct 1:2 distance ratio and remain legible. |
 | Seesaw moments — 1 m | KS3 `balanced-moments`; compare 20 N m left with 10 N m right. | Reviewed — no change in checked teaching state. |
 | Seesaw moments — 2 m | KS3 `balanced-moments`; compare equal moments. | Reviewed — no change in checked teaching state. |
 | Seesaw moments — 3 m | KS3 `balanced-moments`; compare 20 N m left with 30 N m right. | Reviewed — no change in checked teaching state. |
