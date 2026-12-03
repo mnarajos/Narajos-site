@@ -25,6 +25,13 @@ try {
   }
   await page.getByRole('button', {name:'Check', exact:true}).press('Enter');
   assert.match(await page.locator('#fb').innerText(), /Correct!/);
+  await page.evaluate(() => window.__k.ev('LIVE=null;RV=null;L.over=false;L.rvMode=false;L.t="c1";L.c=DATA.c1.byId.shells;L.queue=[L.c.qs.find(q=>q.q==="How many electrons does the atom in the diagram have?"),DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.corrections=new Set();L.answerReveals=new Set();L.past=[];L.phase="q";showQ()'));
+  const shellDescription = await page.locator('#qf svg[role="img"]').first().getAttribute('aria-label');
+  assert.match(shellDescription, /dots represent electrons.*inner ring.*left and right.*middle ring.*pair.*top, right, bottom and left.*outer ring.*top/i);
+  assert.doesNotMatch(shellDescription, /\b(?:2|8|11) electrons\b/i);
+  await page.locator('#qf input').first().fill('11');
+  await page.getByRole('button', {name:'Check', exact:true}).press('Enter');
+  assert.match(await page.locator('#fb').innerText(), /Correct!/);
   console.log('GCSE atom description and labelling checks passed.');
 } finally {
   await browser.close();
