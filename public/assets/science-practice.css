@@ -98,15 +98,18 @@
 .ks3-lesson .gas-result{margin:.5rem 0 0}
 
 .ks3-year-menu{max-width:52rem}
-.ks3-year-menu details,.ks3-year-link{border:1px solid #d7c5b7;border-radius:.8rem;background:#fffaf3;margin:.7rem 0}
-.ks3-year-menu summary,.ks3-year-link{padding:.9rem 1rem;min-height:48px;font-size:1.12rem;font-weight:700;cursor:pointer;color:#492c1d}
-.ks3-year-link{display:flex;justify-content:space-between;text-decoration:none}
-.ks3-year-menu summary:hover,.ks3-year-link:hover{background:#fcf0e7}
-.ks3-year-menu summary:focus-visible,.ks3-year-link:focus-visible,.ks3-topic-list a:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
-.ks3-topic-list{list-style:none;padding:0 1rem .5rem;margin:0}
-.ks3-topic-list li{border-top:1px solid #e5d9cf}
-.ks3-topic-list a{display:block;padding:.7rem .2rem;color:#35271f;text-decoration:none;min-height:44px}
-.ks3-topic-list a:hover strong{text-decoration:underline}
+.ks3-year-menu details{border:1px solid #e4d2c5;border-radius:.85rem;background:#fffaf6;margin:.8rem 0;overflow:visible}
+.ks3-year-menu summary{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.15rem;min-height:52px;border-radius:.8rem;background:#9c390d;color:#fff;font-size:1.12rem;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #632309}
+.ks3-year-menu summary::-webkit-details-marker{display:none}
+.ks3-year-menu summary::after{content:"＋";font-size:1.3rem;line-height:1}
+.ks3-year-menu details[open] summary::after{content:"−"}
+.ks3-year-menu summary:hover{background:#7e2d0a}
+.ks3-year-menu summary:active{transform:translateY(2px);box-shadow:0 1px 0 #632309}
+.ks3-year-menu summary:focus-visible,.ks3-topic-list a:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+.ks3-topic-list{list-style:none;padding:1rem;margin:0;display:grid;gap:.45rem}
+.ks3-topic-list a{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.7rem .85rem;border:1px solid #dbc5b6;border-radius:.6rem;background:#fff;color:#35271f;text-decoration:none;min-height:44px}
+.ks3-topic-list a::after{content:"→";color:#9c390d;font-weight:700}
+.ks3-topic-list a:hover{background:#fff0e6;border-color:#9c390d}
 .ks3-topic-list strong{display:block}
 .ks3-diagram{margin:0 0 .9rem;padding:.65rem;background:#f0f7f4;border-radius:8px}
 .ks3-diagram figcaption{font-weight:700;margin-bottom:.5rem}
