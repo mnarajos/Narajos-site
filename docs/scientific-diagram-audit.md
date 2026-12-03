@@ -1395,6 +1395,22 @@ Source: `public/ks3/adaptation/index.html`, `/ks3/adaptation/`. CSS-drawn and in
 | Initial population | Show four pale and four dark insects. | Reviewed — no change in checked lesson. |
 | Later population | Show two pale and six dark insects. | Reviewed — no change in checked lesson. |
 
+## Confirmed diagrams: KS3 guided question references
+
+Source: `public/assets/school-catchup-ks3-scaffolds.js`, shown in guided lesson steps and references. These are separate from the similarly themed teaching assets and interactive models already inventoried. Preserve the information intentionally omitted from question states. Inspect the actual placements, including worked versus reference versions. See Git history.
+
+| Source and state | Context and purpose | Status |
+| --- | --- | --- |
+| `compressedGas()` | KS3 particles guided question; compare the same gas before and after compression. | Not reviewed. |
+| `oxygenRoute(true)` | KS3 the-body worked example; trace diffusion and circulation. | Not reviewed. |
+| `oxygenRoute(false)` | KS3 the-body question reference; trace the route without process labels. | Not reviewed. |
+| `filterDiagram(false)` | KS3 separating-techniques question references; identify apparatus. | Not reviewed. |
+| `seesaw(10 N, 2 m, 10 N, 3 m)` | KS3 balanced-moments worked example. | Not reviewed. |
+| `seesaw(12 N, 1 m, 6 N, ? m)` | KS3 balanced-moments question reference; preserve the unknown. | Not reviewed. |
+| `seesaw(40 N, 1 m, 20 N, 2 m)` | KS3 balanced-moments question reference. | Not reviewed. |
+| `unequalForces()` | KS3 forces worked example; calculate the resultant on a moving cyclist. | Not reviewed. |
+| `reactivityLadder()` | KS3 metals worked example; order zinc, iron and copper. | Not reviewed. |
+
 ## Discovery still required
 
 KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates additional authored static schematics used by lesson explanations and worked steps. The table records each distinct source figure; confirm which states are actually mounted and group any repeated placements. See Git history.
@@ -1898,3 +1914,5 @@ KS3 explanation figures: also inspected the fair-test comparison, controls and r
 Focused Writing raster discovery: the dye-spread, osmosis-results and glucose-cotransport PNGs also appear as decorative thumbnails on the index. Repository history first adds them as PNGs in `fb0ab09`; no editable source or attribution was found by repository and workspace filename search. They are excluded under the brief’s editability/provenance rule, not counted as reviewed diagrams. Reopen discovery if editable sources are identified. See Git history.
 
 KS3 adaptation figures: inspected both bark panels and the individual panel selections, the parent/offspring figure and both population states in their lesson at 320, 768 and 1280 px. The population symbols and written totals agree; captions preserve inherited variation and do not say all pale insects die. Added the left/right description to distinguish the insects without colour alone; compared the bark panels before and after at all three widths and inspected both and the dark panel in grayscale at 320 px. Selection controls still report their existing observations. Catch-up scaffold and site checks passed. Other placements, colour-vision simulations, contrast, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 guided-reference discovery: `school-catchup-ks3-scaffolds.js` also reuses previously inventoried filtration and flower assets, cyclist stills, molecular groups, lamp bars, circuit diagrams and a work-done model. The authored reference and worked schematics unique to this file are listed above; named assessments must retain their missing information. External micrographs and tables are excluded. See Git history.
