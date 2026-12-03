@@ -1385,7 +1385,10 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 | --- | --- | --- |
 | Particle arrangements — ice, liquid, gas | KS3 `states-of-matter`; compare particle arrangements. | Not reviewed — inspect each panel and reuse. |
 | Particle samples A–C | KS3 `atoms-and-compounds`; compare elements, compounds and mixtures. | Not reviewed — preserve question demand. |
-| Lamp energy bars | KS3 `energy-transfers`; compare 3 J light and 7 J heating. | Not reviewed — inspect all uses. |
+| Lamp energy bars — first lamp | KS3 `energy-transfers`; compare 3 J light and 7 J heating. | Reviewed — no change in checked teaching state. |
+| Lamp energy bars — second lamp | KS3 `energy-transfers`; compare 5 J light and 5 J heating. | Reviewed — no change in checked teaching state. |
+| Worked first-lamp bars (`school-catchup-ks3-scaffolds.js`) | KS3 `energy-transfers`; account for the 10 J input. | Reviewed — no change in checked worked state. |
+| Two-lamp assessment bars (`school-catchup-ks3-scaffolds.js`) | KS3 `energy-transfers` Revise question; compare useful light output. | Reviewed — no change; assessment demand preserved. |
 | Indicator pH A–C | KS3 `acids-and-alkalis`; compare pH readings. | Not reviewed — inspect labels and colour independence. |
 | Earth day/night model | KS3 `space`; show illumination as Earth turns. | Not reviewed — inspect each static state without changing controls. |
 | Periodic group lists | KS3 `periodic-table`; compare groups 1 and 0. | Not reviewed — inspect uses and revealed comparison. |
@@ -1397,6 +1400,8 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 | Seesaw moments | KS3 `balanced-moments`; compare moments for three right-hand positions. | Not reviewed — inspect each static state without changing controls. |
 
 KS3 circuit pair: inspected the open and closed teaching states and the actual first Revise question at 320, 768 and 1280 px. The closed switch completes the loop; the open switch leaves a visible gap. Keyboard activation closes A and the status reports that its lamp lights. In the assessment both lamps remain neutral, so the student must interpret the circuit; the alternatives describe the switch positions rather than stating which lamp lights. No source changes. Contrast, colour-vision, browser zoom, manual screen-reader and additional reuse checks remain. See Git history.
+
+KS3 lamp energy bars: inspected both opening comparison states, the first-lamp worked figure and the two-lamp Revise question at 320, 768 and 1280 px. Bar lengths agree with their labelled joules, and each lamp's outputs total 10 J. Labels and values convey the categories without colour alone; the question leaves the usefulness judgement to the learner. No source changes. Contrast, colour-vision, browser zoom, manual screen-reader and additional reuse checks remain. See Git history.
 
 Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixed scale and apparatus frame inside the interactive toy-ramp model on `/teaching/focused-writing/order/`. The toy, board, release point and stop are dynamic; the fixed scale and its caption can be reviewed without altering simulation behaviour. The separately authored static worked-example ramp SVG is already recorded above. See Git history.
 
