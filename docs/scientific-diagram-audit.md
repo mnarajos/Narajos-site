@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-water-solvent.js` — `a1/water`, group 0 | A-level water `/alevel/#catchup-a1-water`; show water orientation around ions. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-selection-frequency.js` — `a7/varsel`, group 2 | A-level selection `/alevel/#catchup-a7-varsel`; calculate an illustrative allele-frequency change. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-sampling-choice.js` — `a4/sampling`, group 0 | A-level sampling `/alevel/#catchup-a4-sampling`; compare hypothetical random and convenience samples. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-xerophyte-roll.js` — `a3/leafgas`, group 1 | A-level leaf gas exchange `/alevel/#catchup-a3-leafgas`; illustrate a rolled leaf and humid pocket. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-xylem-water-potential.js` — `a3/xylem`, group 0 | A-level xylem `/alevel/#catchup-a3-xylem`; trace water and vapour after evaporation. | Updated and verified — P1: moved the vapour label away from its arrow. |
 | `public/alevel/catchup-vein-valves.js` — `a3/vessels`, group 1 | A-level vessels `/alevel/#catchup-a3-vessels`; compare forward flow with valve closure. | Reviewed — no change; no priority finding in this use. |
@@ -251,6 +254,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level water, selection and sampling: inspected the key-ideas figures at 320 and 1280 px. The water dipole orientations, allele counts and labelled sample selections agree with their descriptions. The selection figure's desktop capture obscures its heading under the sticky header; the heading was visible at mobile width. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level rolled leaf and xylem water potential: inspected both key-ideas figures at 320 and 1280 px. The rolled-leaf caption identifies omitted stomata. Moved the xylem vapour label off the arrow, inspected the result at 320, 768 and 1280 px, and checked its render call site. Visual-integrity and site checks passed. Tablet inspection of the unchanged figure, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -917,9 +922,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-risk-surface-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-sampling-choice.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-segment-changes.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-selection-frequency.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-single-cell-exchange.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-smooth-lysosome.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-sticky-ends.js` — Not reviewed; identify relevant diagrams and contexts.
@@ -931,7 +934,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-transport-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ultrafiltration.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-variation-pool.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-water-solvent.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/chromatography-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/chromatography/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/drawing-bank.js` — Not reviewed; identify relevant diagrams and contexts.
