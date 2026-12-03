@@ -101,7 +101,7 @@ function vacuum() {
     ${arrow(80,64,267,64,blue,3)}${text(164,57,"Light crosses",blue,17)}
     <rect x="268" y="55" width="12" height="18" rx="2" fill="#4a7e82"/>
     <path d="M51 100h10l9-7v21l-9-7H51Z" fill="#cdad8e" stroke="${rust}"/>
-    ${line(82,92,82,111,rust,3)}${text(185,109,"Sound stops at source",rust,17)}`,320,151),
+    ${line(82,92,82,111,rust,3)}${text(185,109,"Sound cannot cross",rust,17)}`,320,151),
     "Sound is passed on by particles. Light can travel through empty space.");
 }
 

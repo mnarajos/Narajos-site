@@ -1389,8 +1389,10 @@ KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies th
 | `flask(false,true)` | `chemical-reactions`; sealed system after fizzing. | Updated and verified — P1: enlarged the unchanged balance reading. |
 | `flask(true,false)` | `chemical-reactions`; open system before mixing. | Updated and verified — P1: enlarged the balance reading. |
 | `flask(true,true)` | `chemical-reactions`; open system after fizzing and gas escape. | Updated and verified — P1: enlarged the balance reading and gas-escape label. |
-| `lightningModel()` | `light-and-sound`; compare arrival of light and thunder in three stages. | Not reviewed — inspect all stages. |
-| `vacuum()` | `light-and-sound`; compare light and sound in an evacuated chamber. | Not reviewed — inspect changed state. |
+| `lightningModel()` — strike | `light-and-sound`; both signals start together. | Reviewed — no change. |
+| `lightningModel()` — flash | `light-and-sound`; light reaches the observer first. | Reviewed — no change. |
+| `lightningModel()` — thunder | `light-and-sound`; sound reaches the observer later. | Reviewed — no change. |
+| `vacuum()` | `light-and-sound`; compare light and sound in an evacuated chamber. | Updated and verified — P2: clarified that sound cannot cross, avoiding an implication that the source stops. |
 | `cart(2,false)` | `work-done`; a 10 N push over 2 m. | Reviewed — no change in checked teaching state. |
 | `cart(4,false)` | `work-done`; a 10 N push over 4 m. | Reviewed — no change in checked teaching state. |
 | `cart(1,true)` | `work-done`; a 10 N push over 1 m, showing 10 J. | Reviewed — no change in checked teaching state. |
@@ -1421,6 +1423,8 @@ KS3 evaporation: inspected the changed teaching state in `/ks3/lesson/?topic=sep
 KS3 respiration stills: inspected both muscle- and root-cell states in `/ks3/lesson/?topic=respiration` at 320, 768 and 1280 px. Oxygen and glucose arrows terminate at the drawn mitochondrion; the glucose arrow could imply glucose itself enters the mitochondrion for the entire process, whereas glycolysis begins in the cytoplasm. The small mobile product labels also need attention. Defer the scientific depiction for subject-reviewed revision rather than changing the model autonomously; the diagram remains unchanged. Check the muscle reuse in `the-body`, other uses, contrast, colour-vision, browser zoom and manual screen-reader behaviour. See Git history.
 
 KS3 respiration typography follow-up: enlarged the carbon-dioxide and water labels to 17 SVG units without moving arrows or changing the model. Compared both variants in the respiration lesson and the muscle reuse in `/ks3/lesson/?topic=the-body` before and after at 320, 768 and 1280 px; labels remain within the viewBox and separate from arrows. The potential scientific misconception described above remains deferred for subject review. KS3 explanation-visual, catch-up visual-integrity, site and diff checks passed. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 light and sound: inspected the three lightning stages and vacuum state in `/ks3/lesson/?topic=light-and-sound` at 320, 768 and 1280 px. The timing is labelled illustrative and both signals originate from the same strike; line labels and arrow lengths distinguish their arrival. Replaced the vacuum label “Sound stops at source” with “Sound cannot cross”, matching the existing alternative and caption without suggesting that the source stops vibrating. Compared vacuum before/after at all three widths and checked keyboard state selection. KS3 explanation-visual, catch-up visual-integrity, site and diff checks passed. Other placements, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Shared `public/assets/catchup-models.js` discovery: the drawing helpers support other separately inventoried modules; this file also defines the original air-sac schematic (basic, detailed and thicker-barrier variants) and a CSS periodic-table outline. Known uses include KS3 the-body, Year 9 gas-exchange and periodic-table catch-up, a Year 9 scaffold and GCSE respiration-exercise teaching. Group the shared source across contexts and inspect the still states without changing controls. See Git history.
 
