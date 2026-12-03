@@ -1774,12 +1774,12 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/assets/graph-series.js` — Shared rendering and label helper for live cardiac-cycle and enzyme-inhibition simulation plots; no standalone static diagram. Simulation behaviour and live plots are outside this audit.
 - [ ] `public/assets/ks3-catalogue.js` — Nine generated diagram families confirmed in Learn and inventoried above; triage `ks3-explorations.js`, question references and dynamic still states before completing discovery.
 - [ ] `public/assets/ks3-states.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/learning-feedback.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/science-practice.css` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/assets/learning-feedback.js` — Discovery complete: generates feedback icons and text, not scientific diagrams.
+- [x] `public/assets/science-practice.css` — Discovery complete: styles the inventoried KS3 catalogue, adaptation, enzyme-investigation and Focused Writing figures; interactive canvas states remain in the simulation audit. The old trolley CSS has no production markup reference.
 - [x] `public/assets/science-sequences.js` — Discovery complete: the four pollen and five reflex still states are recorded above. The shared controls are retained; animation or interaction behaviour is outside this audit.
-- [ ] `public/assets/simulation-shell.css` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/site.css` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/stretch.css` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/assets/simulation-shell.css` — Discovery complete: styles simulation controls and graph containers; it does not itself generate a static scientific diagram.
+- [x] `public/assets/site.css` — Discovery complete: site shell, cards, icons and decorative backgrounds; no scientific figure generated here.
+- [x] `public/assets/stretch.css` — Discovery complete: styles the decorative stretch icon and related layout; no scientific figure generated here.
 - [ ] `public/assets/toy-ramp.js` — Fixed apparatus frame and ruler inventoried above. Dynamic toy movement and experiment behaviour belong to the simulation audit.
 - [ ] `public/diagram-practice/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
