@@ -232,6 +232,15 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/osmosis-pilot.js` — `learn-water` | RP3 osmosis `/alevel/#practical-3?route=learn&task=learn-water`; show an illustrative water-potential comparison. | Reviewed — no change in checked teaching state. |
 | `public/alevel/osmosis-pilot.js` — `learn-graph` | RP3 osmosis `/alevel/#practical-3?route=learn&task=learn-graph`; estimate zero mass change using a simulated graph and equivalent table. | Reviewed — no change in checked teaching state. |
 | `public/alevel/water-potential/index.html` — `DIAG.bars` | RP3 water-potential simulation, Apply task 4; interpret mean mass change with standard-deviation bars. | Deferred — P1: graph axes and error bars are very small at 320 px; the adjacent data table remains legible. Preserve assessment demand in any enlargement. |
+| `public/alevel/glucose-calibration/index.html` — `PAIRS.ben` | RP11 glucose calibration; compare two Benedict’s methods. | Not reviewed — inspect paired graphs in context. |
+| `public/alevel/glucose-calibration/index.html` — `PAIRS.dil` | RP11 comparison; compare dilution errors. | Not reviewed — inspect paired graphs in context. |
+| `public/alevel/glucose-calibration/index.html` — `PAIRS.blank` | RP11 comparison; compare optical blanks. | Not reviewed — inspect paired graphs in context. |
+| `public/alevel/glucose-calibration/index.html` — `PAIRS.filt` | RP11 comparison; compare filter sensitivity. | Not reviewed — inspect paired graphs in context. |
+| `public/alevel/glucose-calibration/index.html` — `PAIRS.trans` | RP11 comparison; compare absorbance and transmission. | Not reviewed — inspect paired graphs in context. |
+| `public/alevel/glucose-calibration/index.html` — `PAIRS.line` | RP11 comparison; compare curve and straight-line fits. | Not reviewed — inspect paired graphs in context. |
+| `public/alevel/glucose-calibration/index.html` — `PAIRS.shake` | RP11 comparison; compare sampling technique. | Not reviewed — inspect paired graphs in context. |
+| `public/alevel/glucose-calibration/index.html` — `DIAG.cent` | RP11 Apply; interpret a supernatant calibration graph. | Not reviewed — preserve assessment demand. |
+| `public/alevel/glucose-calibration/index.html` — `DIAG.trans` | RP11 Apply; interpret a transmission graph. | Not reviewed — preserve assessment demand. |
 | `public/alevel/respiration/index.html` — `PAIRS.absorber` | RP9 Compare; compare respirometers with and without absorber. | Deferred — P1: apparatus and scale labels are small at 320 px; enlargement is available. |
 | `public/alevel/respiration/index.html` — `PAIRS.arrange` | RP9 Compare; compare two respirometer arrangements. | Deferred — P1: apparatus labels are small at 320 px; enlargement is available. |
 | `public/alevel/respiration/index.html` — `PAIRS.little` | RP9 Compare; distinguish reasons for little movement. | Updated and verified — P1: shortened the reduced-yeast label so its temperature unit is not clipped. Mobile labels remain small; enlargement is available. |
@@ -1445,7 +1454,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/drawing-worked.js` — Worked drawing recorded above; the source micrograph is credited and excluded. Check remaining placements and accessibility verification.
 - [x] `public/alevel/evidence/index.html` — Discovery complete: text and tables only; no original static scientific diagram in the page. Vocabulary and site-navigation scripts are not diagram sources.
 - [ ] `public/alevel/exam-skills.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/glucose-calibration/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/glucose-calibration/index.html` — Seven fixed comparison pairs and two Apply graphs inventoried above; inspect states in context. The flawed-method Apply panel is text, while the live bench, chart and animation remain in the simulation audit. PR #207 changes this file; recheck before editing.
 - [x] `public/alevel/independent-practice/co-transport/index.html` — Discovery complete: seven shared question and answer SVGs and the refresher still state are recorded above. Animation behaviour is outside this audit.
 - [ ] `public/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/inheritance-carrier/index.html` — Not reviewed; identify relevant diagrams and contexts.
