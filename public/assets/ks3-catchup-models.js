@@ -192,7 +192,7 @@ function leaf(dark) {
     <path d="M100 150l104-84 M146 115l3-30 M168 96l31 3" fill="none" stroke="${teal}" stroke-width="3"/>
     ${arrow(29,76,115,91,blue)}${text(60,40,"Carbon",blue,17)}${text(60,60,"dioxide",blue,17)}
     ${arrow(27,128,100,128,blue)}${text(56,149,"Water",blue,17)}
-    ${dark ? text(163,29,"No light reaches the leaf",rust,15) : arrow(163,27,163,55,rust)+text(163,22,"Light",rust)}
+    ${dark ? text(190,29,"No light reaches the leaf",rust,15) : arrow(163,27,163,55,rust)+text(163,22,"Light",rust)}
     ${dark ? "" : arrow(223,85,298,85,teal)+text(270,71,"Oxygen",teal,17)}
     ${text(163,183,dark ? "Photosynthesis stops" : "Glucose is made in the leaf",teal)}`,320,198),
     dark ? "There is no light energy for photosynthesis. Respiration continues." : "Light supplies energy for photosynthesis.");
