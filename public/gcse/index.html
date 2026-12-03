@@ -3957,7 +3957,7 @@ function lineChart(o){
  SER.forEach(function(S2,si){
   if(!o.nojoin)g+='<polyline class="'+(si?'f-line2':'f-line')+'" points="'+S2.pts.map(function(p){return X(p[0])+","+Y(p[1]);}).join(" ")+'"/>';
   S2.pts.forEach(function(p){var x=X(p[0]),y=Y(p[1]);g+=si?'<circle class="f-ink" cx="'+x+'" cy="'+y+'" r="4"/>':'<path class="f-ink" d="M'+(x-5)+' '+(y-5)+'L'+(x+5)+' '+(y+5)+'M'+(x+5)+' '+(y-5)+'L'+(x-5)+' '+(y+5)+'"/>';});
-  if(S2.name){var lp=S2.pts[S2.li!=null?S2.li:S2.pts.length-1];g+='<text class="f-txt" style="font-size:13px" x="'+(X(lp[0])+(S2.li!=null?8:-4))+'" y="'+(Y(lp[1])-9)+'" text-anchor="'+(S2.li!=null?'start':'end')+'">'+esc(S2.name)+'</text>';}
+  if(S2.name){var lp=S2.pts[S2.li!=null?S2.li:S2.pts.length-1];g+='<text class="f-txt" style="font-size:13px" x="'+(X(lp[0])+(S2.li!=null?8:-4))+'" y="'+(Y(lp[1])+(S2.labelDy!=null?S2.labelDy:-9))+'" text-anchor="'+(S2.li!=null?'start':'end')+'">'+esc(S2.name)+'</text>';}
  });
  g+='<line class="f-axis" x1="'+L+'" x2="'+L+'" y1="'+T+'" y2="'+(T+ph)+'"/><line class="f-axis" x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ph)+'" y2="'+(T+ph)+'"/>';
  g+='<text class="f-sm" x="'+(L+pw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+esc(o.xt)+'</text>';
@@ -4218,7 +4218,7 @@ FIGS.profileExo=function(){return svg("0 0 340 220","Reaction profile. The react
 FIGS.rateGraph=function(){return lineChart({label:"Line graph of volume of gas produced against time. The volume is 0 at 0 seconds, 30 at 20 seconds, 48 at 40 seconds, 57 at 60 seconds and 60 cubic centimetres at 80 and 100 seconds.",
   pts:[[0,0],[20,30],[40,48],[60,57],[80,60],[100,60]],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"});};
 FIGS.rateTwo=function(){return lineChart({label:"Line graph of volume of gas against time for two experiments. Experiment 1 rises steeply and levels off at 60 cubic centimetres after 40 seconds. Experiment 2 rises less steeply and reaches 60 cubic centimetres after 100 seconds.",
-  series:[{name:"Experiment 1",pts:[[0,0],[20,45],[40,60],[60,60],[80,60],[100,60]]},{name:"Experiment 2",pts:[[0,0],[20,22],[40,38],[60,49],[80,56],[100,60]]}],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"});};
+  series:[{name:"Experiment 1",li:2,pts:[[0,0],[20,45],[40,60],[60,60],[80,60],[100,60]]},{name:"Experiment 2",li:2,labelDy:20,pts:[[0,0],[20,22],[40,38],[60,49],[80,56],[100,60]]}],x0:0,x1:100,xs:20,xm:10,xd:0,y0:0,y1:70,ys:10,ym:10,xt:"Time (s)",yt:"Volume of gas (cm³)"}).replaceAll('style="font-size:13px"','style="font-size:15px"');};
 FIGS.rfFig=function(){return svg("0 0 300 240","A chromatogram. The solvent front is 10 centimetres above the start line. One spot is 6 centimetres above the start line.",
   '<rect class="f-cyto" x="60" y="10" width="110" height="215" rx="4"/><line class="f-zero" x1="60" x2="170" y1="30" y2="30"/><line class="f-thin" x1="60" x2="170" y1="200" y2="200"/>'+
   '<ellipse class="f-spot" cx="115" cy="98" rx="10" ry="7"/>'+
