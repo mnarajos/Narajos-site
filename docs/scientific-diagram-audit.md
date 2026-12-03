@@ -1407,6 +1407,31 @@ Source: `public/assets/school-catchup-ks3-scaffolds.js`, shown in guided lesson 
 | `unequalForces()` | KS3 forces worked example; calculate the resultant on a moving cyclist. | Reviewed — no change. |
 | `reactivityLadder()` | KS3 metals worked example; order zinc, iron and copper. | Reviewed — no change. |
 
+## Confirmed diagrams: shared catch-up supplements
+
+Source: `public/assets/catchup-visuals.js`; original generated teaching figures, reused through `KeystoneCatchupVisuals.render` in A-level and Human Biology. Each row groups the same source across its mounted contexts. The routes below were confirmed to render the named supplement; inspect each in context and verify reuse and assessment-sensitive states. External micrographs and video links are excluded. See Git history.
+
+| Source | Context and instructional purpose | Status |
+| --- | --- | --- |
+| `hiatus` | F171 `1.2.1.hiatus`; compare usual and sliding junction positions. | Not reviewed. |
+| `osmosis` | A-level `a2/osmosis`, `a2/membrane`; F170 `1.1.4`; explain net water movement. | Not reviewed. |
+| `chemiosmosis` | A-level `a5/chemios`, `a5/oxphos`; connect a proton gradient to ATP synthesis. | Not reviewed. |
+| `glucose` | A-level `a6/glucose`; F170 `3.1.1`; compare blood-glucose feedback pathways. | Not reviewed. |
+| `organisation` | F170 `1.2.1`; relate cells, tissues, organs and systems. | Not reviewed. |
+| `condensation` | A-level `a1/monopoly`; compare condensation and hydrolysis. | Not reviewed. |
+| `enzyme` | A-level `a1/enzymes`, `a1/enzfactors`, `a1/enzfactors2`; interpret an initial-rate curve. | Not reviewed. |
+| `dna` | A-level `a1/replication`; F170 `1.1.5`; F172 `a1`; show semi-conservative replication. | Not reviewed. |
+| `expression` | A-level `a4/transcription`, `a4/translation`; follow gene expression. | Not reviewed. |
+| `photosynthesis` | A-level `a5/lightdep`, `a5/calvin`; relate light-dependent reactions to the Calvin cycle. | Not reviewed. |
+| `respiration` | A-level `a5/glycolysis`, `a5/krebs`; locate stages of aerobic respiration. | Not reviewed. |
+| `heart` | A-level `a3/heart`, `a6/heartrate`; compare cardiac-cycle stages. | Not reviewed. |
+| `heartAnatomy` | F170 `2.1.2`; locate chambers and septum. | Not reviewed. |
+| `systems` | F170 `2.2.1`; connect organ systems through circulation. | Not reviewed. |
+| `alveolus` | F170 `2.1.3`; compare gas movement between alveolar air and blood. | Not reviewed. |
+| `reflex` | A-level `a6/reflex`; trace a reflex pathway. | Not reviewed. |
+| `vaccines` | A-level `a2/vaccines`; F171 `a3`, `3.2.2`; connect vaccination to immune memory. | Not reviewed. |
+| `reproduction` | F170 `3.3.1`; locate female reproductive structures. | Not reviewed. |
+
 ## Discovery still required
 
 KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates additional authored static schematics used by lesson explanations and worked steps. The table records each distinct source figure; confirm which states are actually mounted and group any repeated placements. See Git history.
@@ -1742,7 +1767,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/water-potential/index.html` — Discovery: the fixed `DIAG.bars` assessment graph is inventoried above; other `DIAG` entries are data tables. Live bench, plots and animated cell models remain in the separate simulation audit. Check static states and other contexts.
 - [ ] `public/assets/catchup-models.js` — Three shared air-sac variants and one CSS periodic-table outline inventoried above; inspect all contexts and states. Helpers are also used by other modules, which require separate discovery.
 - [ ] `public/assets/school-catchup-visuals.js` — Year 9 locally generated models and their distinct teaching/question states inventoried above; review each in context and resolve other reuses. Shared cell, air-sac and periodic sources are recorded separately.
-- [ ] `public/assets/catchup-visuals.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/catchup-visuals.js` — Discovery in progress: 18 mounted shared teaching schematics are inventoried above, grouped by source with confirmed lesson contexts; review each and check further uses and assessment-sensitive states.
 - [ ] `public/assets/diagram-practice.css` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/diagram-practice.js` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/assets/enzyme-investigation.js` — Four generated KS3 pair states and the initial HTML figure were reviewed above. The GCSE and A-level pages have no model host.
