@@ -208,6 +208,12 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-practicals-figures.js` — `a5/limiting/0` | A-level limiting factors `/alevel/#catchup-a5-limiting`; interpret an illustrative photosynthesis curve. | Updated and verified — P2: corrected the slight downturn at the stated plateau. |
+| `public/alevel/catchup-practicals-figures.js` — `a5/chromat/0` | A-level chromatography `/alevel/#catchup-a5-chromat`; prepare a pigment spot. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-practicals-figures.js` — `a5/chromat/1` | Same lesson; interpret spot and solvent-front distances. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-practicals-figures.js` — `a5/dcpip/1` | A-level DCPIP `/alevel/#catchup-a5-dcpip`; compare oxidised and reduced dye. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-practicals-figures.js` — `a5/oxphos/0` | A-level oxidative phosphorylation `/alevel/#catchup-a5-oxphos`; show electron transfer and proton pumping. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-practicals-figures.js` — `a5/oxphos/1` | Same lesson; show proton flow and oxygen reduction. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-molecules-figures.js` — `a1/monopoly/1` | A-level monomers and polymers `/alevel/#catchup-a1-monopoly`; compare condensation and hydrolysis. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-molecules-figures.js` — `a1/sugars/0` | A-level sugars `/alevel/#catchup-a1-sugars`; identify a glycosidic bond. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-molecules-figures.js` — `a1/sugars/1` | Same lesson; compare alpha and beta glucose. | Reviewed — no change in checked lesson. |
@@ -1332,7 +1338,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-population-processes.js` — Nine locally defined figures recorded above; check repeated/reused placements and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-population-recap.js` — Locally defined diversity figure recorded above; check reused figures and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Both authored diagrams recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-practicals-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-practicals-figures.js` — Six figures recorded above; identify and inspect remaining diagrams, placements and accessibility verification.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
@@ -1442,3 +1448,5 @@ A-level molecules second group: inspected six key-ideas figures at 320 and 1280 
 A-level molecules third group: inspected six key-ideas figures at 320 and 1280 px. Corrected the enzyme-rate curve to start at the origin and changed new DNA strands and their key to dashed lines so they do not rely on colour. Inspected both modified figures before and after at 320 and 1280 px and after at 768 px; inspected the graph alias at 320 and 1280 px and the replication figure in grayscale at 320 px. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, further colour-vision, contrast, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level molecules and cells fourth group: inspected five key-ideas figures at 320 and 1280 px. Connected the transport-vesicle label to its vesicle and widened the three stimulated-cell outlines to clear their labels; inspected both before and after at 320 and 1280 px and after at 768 px. The fractionation captions qualify mixed fractions and the immunity caption explains stimulation rather than transformation. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+
+A-level practicals first group: inspected six key-ideas figures at 320 and 1280 px. Smoothed the limiting-factor curve so its plateau does not dip; inspected before and after at 320 and 1280 px and after at 768 px. Chromatography distances begin at the origin, the dye states are labelled, and the oxidative phosphorylation captions qualify the simplified processes. Visual-integrity and site checks passed; tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.

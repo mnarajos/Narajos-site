@@ -6,7 +6,7 @@
    title:"Reading a limiting-factor curve",
    alt:"A schematic graph plots relative photosynthesis rate against light intensity. The line rises as light increases, then levels off. The graph has no numerical data and illustrates one set of conditions.",
    caption:"Read the rising section and the plateau. Under these conditions, increasing light no longer raises the rate at the plateau; another factor can limit it. This is a schematic, not experimental data.",
-   art:`<path d="M60 32v186h211" stroke="#344958" stroke-width="2" fill="none"/><path d="M61 218C79 180 96 110 125 72S181 50 264 50" stroke="#32776d" stroke-width="4" fill="none"/><text x="20" y="124" text-anchor="middle" transform="rotate(-90 20 124)">Relative rate</text><text x="168" y="249" text-anchor="middle">Light intensity →</text><text x="154" y="37" text-anchor="middle">Plateau</text><text x="150" y="279" text-anchor="middle">Other conditions held constant</text>`
+   art:`<path d="M60 32v186h211" stroke="#344958" stroke-width="2" fill="none"/><path d="M61 218C79 180 96 94 125 72C154 50 181 50 264 50" stroke="#32776d" stroke-width="4" fill="none"/><text x="20" y="124" text-anchor="middle" transform="rotate(-90 20 124)">Relative rate</text><text x="168" y="249" text-anchor="middle">Light intensity →</text><text x="154" y="37" text-anchor="middle">Plateau</text><text x="150" y="279" text-anchor="middle">Other conditions held constant</text>`
   },
   "a5/chromat/0": {
    title:"Preparing a leaf pigment spot",
