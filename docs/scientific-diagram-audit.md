@@ -1384,7 +1384,7 @@ Exam Skills local diagram discovery: `public/alevel/exam-skills.js` generates a 
 | Diagram source | Intended context and purpose | Status |
 | --- | --- | --- |
 | `public/alevel/exam-skills.js` — `graph()` | Osmosis Exam Skills `/alevel/#exam-osmosis`, worked steps 3–4; read a water-potential calibration. | Reviewed — no change in the checked worked states. |
-| `public/alevel/exam-skills.js` — `pressureGraph(step)` | Cardiac-pressure Exam Skills; compare pressure traces in worked and question states. | Not reviewed — inspect individual states and preserve assessment demand. |
+| `public/alevel/exam-skills.js` — `pressureGraph(step)` | Cardiac-pressure Exam Skills `/alevel/#exam-pressures`; compare pressure traces in worked and question states. | Deferred — P1: C label overlaps the ventricular trace; assessment state remains to inspect. |
 | `public/alevel/exam-skills.js` — `visual("regulation")` | Regulation Exam Skills; illustrate chromatin and transcription access. | Not reviewed — confirm mounted states and inspect. |
 | `public/alevel/exam-skills.js` — epistasis visual | Epistasis Exam Skills `/alevel/#exam-a7epistasis` key idea; explain masking between two genes. | Reviewed — no change in the checked key-idea context. |
 | `public/alevel/exam-skills.js` — `pathway(step)` | Enzyme and inhibition Exam Skills; illustrate directional relationships. | Not reviewed — enumerate and inspect mounted variants. |
@@ -1392,6 +1392,8 @@ Exam Skills local diagram discovery: `public/alevel/exam-skills.js` generates a 
 Exam Skills epistasis key idea: inspected the rendered model at 320, 768 and 1280 px. The model explicitly conditions black and brown on pigment being made, and says `ee` prevents pigment regardless of B; the caption and existing text alternative convey that masking. Labels remain separated at the checked widths. No source changes. Confirm worked-step reuse and check contrast, colour-vision, browser zoom and screen-reader behaviour. See Git history.
 
 Exam Skills osmosis graph: progressed through the worked example and inspected its graph in steps 3 and 4 at 320, 768 and 1280 px. The best-fit line and dashed guides intersect zero mass change at the labelled −400 kPa, as described in the worked text and alternative. Labels do not collide in the checked views and an enlargement control is present. No source change. Check other placements, enlargement interaction, contrast, colour-vision, browser zoom and screen-reader behaviour. See Git history.
+
+Exam Skills cardiac pressure graph: inspected the five worked graph states (steps 2–6) at 320 and 1280 px. The displayed crossover explanations follow the respective pressure comparisons, and line styles and key distinguish the three traces. The C label touches or overlaps the ventricular trace, including in the highlighted state; a local label adjustment must be checked across every worked and independent-question state before changing it. An enlargement control is available. No source changes. Independent question, tablet, enlargement interaction, contrast, colour-vision, browser zoom and screen-reader checks remain. See Git history.
 
 Discovery note: `f175-many-villi.svg` and `placental-exchange.svg` have no active use found; the latter is stored in an unconsumed deferred field. Existing catch-up checks assert neither is rendered in the placenta lesson. Recheck if activated.
 
