@@ -1993,3 +1993,17 @@ Human Biology Challenge cell, heart and neurone figures: used a local session fi
 Human Biology Challenge growth, alleles, blood film and glucose figures: selected the existing questions with a local session fixture and inspected their question states at 320, 768 and 1280 px. Enlarged the growth graph's axis labels and the chromosome diagram's existing not-to-scale note; moved B and its leader away from an unrelated red cell; enlarged glucose graph labels and extended its viewBox to separate the time title from tick labels. Compared before/after in context; graphs, marked structures and assessed questions are unchanged. Correct mobile responses received their existing feedback in all four. Human Challenge, site and diff checks passed. PR #213 edits another section of the shared file; integration, full contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Human Biology Challenge antibody, oviduct, brain and trial figures: inspected the existing questions selected through a local session fixture at 320, 768 and 1280 px. The antibody and brain pointers identify the intended regions without added answer cues. The oviduct figure's rounded tube ends visually meet the ovaries, which may imply direct continuity; defer a subject-reviewed correction that preserves the identification task. Trial-flow labels are very small at 320 px; defer a layout or enlargement that preserves the assessment demand. No source changes for these four. Contrast, colour-vision, zoom, feedback and manual screen-reader checks remain. See Git history.
+
+## Human Biology shared graph generator
+
+Source: `public/human-biology/skills.js`, `graphHTML(g)`. The same renderer plots distinct authored datasets in teaching and assessment; preserve each question's demand. Rows group reused datasets. Other placements and seeded variants remain to be traced.
+
+| Dataset | Context and purpose | Status |
+| --- | --- | --- |
+| F170 viable count | `/human-biology/#catchup/f170/4.1.4`; interpret phases and net change on a log₁₀ viable-count graph. | Deferred — P1: graph text is very small at 320 px; assess a readable shared layout. |
+| F170 glucose tolerance | `/human-biology/#catchup/f170/3.1.2` and `learn-glucose-guided` Challenge question; compare fictional glucose readings. | Deferred — P1: graph text is very small at 320 px; Challenge reuse remains to inspect. |
+| Seeded antibody response | Skills `graph` and `rate` worked and independent questions; read a value or calculate a rate. | Not reviewed. |
+| Kidney transplant creatinine | `kidney-evidence`, patient A guided graph; read fictional measurements. | Not reviewed. |
+| Cumulative heartbeat count | F171 `f171-method-time-rate`; calculate a rate from a fictional graph. | Not reviewed. |
+
+Shared graph initial teaching review: inspected the viable-count and glucose-tolerance worked examples at 320, 768 and 1280 px. Plotted points match the data and worked text; the values-table disclosure supplies an alternative. Axis and tick labels shrink to around 8 px on mobile. A shared change would affect assessment and transplant contexts, so defer until those uses are checked and a local, readable layout is verified. No source change. Other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history.
