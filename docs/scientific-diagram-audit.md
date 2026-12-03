@@ -1802,7 +1802,7 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/assets/stretch.css` — Discovery complete: styles the decorative stretch icon and related layout; no scientific figure generated here.
 - [ ] `public/assets/toy-ramp.js` — Fixed apparatus frame and ruler inventoried above. Dynamic toy movement and experiment behaviour belong to the simulation audit.
 - [x] `public/diagram-practice/index.html` — Discovery complete: redirect shell only; authored activity states are inventoried under shared diagram practice.
-- [ ] `public/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/gcse/index.html` — Discovery in progress: 133 `FIGS` SVG sources referenced by the live `DATA` question objects are grouped by source and topic below; 85 table-only sources were excluded. Confirm provenance and review the actual question states; continue discovery of diagram-choice, circuit-symbol, graph-sketch, other dynamic families and question banks outside `DATA`.
 - [x] `public/gcse/practicals/index.html` — Discovery complete: three practical reasoning activities use text and a results table; no original scientific diagram is defined on the page.
 - [ ] `public/human-biology/challenge.js` — Eleven active inline assessment figures and seven reused practice-SVG mappings are inventoried above; credited photographs and the unreferenced antibiotic fallback are excluded. Check remaining contexts and accessibility verification.
 - [ ] `public/human-biology/index.html` — Not reviewed; identify relevant diagrams and contexts.
@@ -2060,3 +2060,143 @@ Focused Questions isotope follow-up: added plus signs inside proton circles and 
 Focused Questions particle, chemistry and physics Reteach: inspected one actual bank-question context for each remaining source in the same final-state fixture at 320 and 1280 px. The fractionating column's right-hand text was clipped; shortened the outlet leaders and moved labels left without changing the fractions. The chromatography memory aid excluded the valid boundary Rf = 1; corrected its wording while retaining the worked 0.5 example. Compared these teaching views before and after at 320, 768 and 1280 px. The other figures have very small mobile text; the particle figure also shows unequal counts beside a mass-conservation explanation, so defer a subject-reviewed representation rather than assume the samples are equivalent. Site and diff checks passed. Other card uses, tablet views of unchanged figures, contrast, colour-vision, browser zoom, normal reveal animation and manual screen-reader checks remain. See Git history.
 
 Focused Questions scattering follow-up: one straight trajectory stopped just before the foil with no continuation or deflection, implying an unexplained outcome. Extended that line through the foil like the other straight paths. Compared the actual Reteach renderer's final reduced-motion state for question `r1b` before and after at 320, 768 and 1280 px. Existing crossing trajectories and absent direction markers, small mobile text, colour-vision and contrast checks, browser zoom, normal animation and manual screen-reader checks remain. See Git history.
+
+## GCSE revision generated question figures: initial inventory
+
+These are distinct `FIGS` source names in `public/gcse/index.html` referenced by the live `DATA` question objects. Each row groups repeated uses of one source; the topic route identifies the question bank, and the quoted prompt is one example of its assessment purpose. Counts include the displayed example. All are **Not reviewed**: source classification is not visual or scientific verification, and label/point overlays and each question state must be checked without revealing answers. The same extraction found 85 referenced table-only sources, excluded as tables. Dynamic diagram-choice, circuit-symbol, graph-sketch and other generated families, question banks outside `DATA`, and provenance or any further references still require discovery. See Git history for this inventory.
+
+| Figure source | Known GCSE topic(s) | Example assessment purpose and known uses | Status |
+| --- | --- | --- | --- |
+| `FIGS.plantCell` | `/gcse/#topic-b1` | The diagram shows a plant cell. Match each letter to the structure it points to. (2 known question uses). | Not reviewed. |
+| `FIGS.animalCell` | `/gcse/#topic-b1` | Label the parts of this animal cell. (1 known question use). | Not reviewed. |
+| `FIGS.rootProfile` | `/gcse/#topic-b1` | A student says this cell is an animal cell because it has a mitochondrion. Which label gives evidence against their claim? (2 known question uses). | Not reviewed. |
+| `FIGS.twoCells` | `/gcse/#topic-b1` | Look at the two cells in the diagram. Which one is a prokaryotic cell? (1 known question use). | Not reviewed. |
+| `FIGS.bactCell` | `/gcse/#topic-b1` | Label the parts of this bacterial cell. (1 known question use). | Not reviewed. |
+| `FIGS.microImage` | `/gcse/#topic-b1` | The drawing shows the image of a cell seen at a magnification of ×400. What is the real length of the cell in mm? (1 known question use). | Not reviewed. |
+| `FIGS.specCells` | `/gcse/#topic-b1` | The diagram shows three specialised cells, P, Q and R. Match each letter to the cell. (1 known question use). | Not reviewed. |
+| `FIGS.mitosisStage` | `/gcse/#topic-b1` | What is happening in the cell shown in the diagram? (1 known question use). | Not reviewed. |
+| `FIGS.mitosisBar` | `/gcse/#topic-b1` | The bar chart shows a count of 200 root tip cells. What percentage of the cells were in mitosis? (2 known question uses). | Not reviewed. |
+| `FIGS.particles` | `/gcse/#topic-b1` | The diagram shows particles of a gas in a box. There is no barrier in the middle. In which direction will there be a net movement of particles? (1 known question use). | Not reviewed. |
+| `FIGS.savBar` | `/gcse/#topic-b1` | The bar chart shows the surface area to volume ratio of cubes of different sizes. Which statement describes the pattern? (1 known question use). | Not reviewed. |
+| `FIGS.osmosisGraph` | `/gcse/#topic-b1` | The graph shows results from the osmosis practical. In which sugar solution did the potato gain the most mass? (3 known question uses). | Not reviewed. |
+| `FIGS.osmoAnom` | `/gcse/#topic-b1` | A student plotted her osmosis results. Tap the anomalous result. (2 known question uses). | Not reviewed. |
+| `FIGS.ionBar` | `/gcse/#topic-b1` | The bar chart shows the concentration of potassium ions in the soil and inside a root hair cell. Which process moves potassium ions into the root hair cell? (1 known question use). | Not reviewed. |
+| `FIGS.atomLi` | `/gcse/#topic-c1`, `/gcse/#topic-p4` | What is the atomic number of the atom in the diagram? (4 known question uses). | Not reviewed. |
+| `FIGS.chromatogram` | `/gcse/#topic-c1`, `/gcse/#topic-c8` | The chromatogram shows ink X and four dyes, A to D. Which two dyes are in ink X? (2 known question uses). | Not reviewed. |
+| `FIGS.chromaSetup` | `/gcse/#topic-c1`, `/gcse/#topic-c8` | Why is the start line on a chromatogram drawn in pencil? (3 known question uses). | Not reviewed. |
+| `FIGS.modelOrder` | `/gcse/#topic-c1` | The diagrams show three models of the atom, A, B and C. Which order shows them from the earliest to the latest? (1 known question use). | Not reviewed. |
+| `FIGS.alphaScatter` | `/gcse/#topic-c1` | In the alpha scattering experiment, most alpha particles passed straight through the gold foil. What did this show? (2 known question uses). | Not reviewed. |
+| `FIGS.isotopeBar` | `/gcse/#topic-c1` | The bar chart shows the two isotopes of chlorine and their abundance. Calculate the relative atomic mass of chlorine. (1 known question use). | Not reviewed. |
+| `FIGS.naShells` | `/gcse/#topic-c1`, `/gcse/#topic-c5` | How many electrons does the atom in the diagram have? (3 known question uses). | Not reviewed. |
+| `FIGS.g1Bar` | `/gcse/#topic-c1` | The bar chart shows the melting points of the first four Group 1 metals. Caesium is below rubidium. Predict the melting point of caesium. (1 known question use). | Not reviewed. |
+| `FIGS.springGraph` | `/gcse/#topic-p1`, `/gcse/#topic-p5` | Use the graph. Calculate the spring constant of the spring. Give your answer in N/m. (2 known question uses). | Not reviewed. |
+| `FIGS.shcGraph` | `/gcse/#topic-p1` | The graph shows the temperature of a metal block as it is heated. What was the temperature rise in the first 400 s? (2 known question uses). | Not reviewed. |
+| `FIGS.energyMix` | `/gcse/#topic-p1` | The bar chart shows where a country’s electricity comes from. Count bio-fuel as renewable. What percentage comes from renewable resources? (2 known question uses). | Not reviewed. |
+| `FIGS.sankey` | `/gcse/#topic-p1` | The diagram shows energy transfers in a lamp. Calculate its efficiency as a percentage. (1 known question use). | Not reviewed. |
+| `FIGS.ramp` | `/gcse/#topic-p1` | A 0.5 kg ball rolls from the top to the bottom of the ramp. Gravitational field strength is 9.8 N/kg. Calculate the gravitational potential energy it loses. (3 known question uses). | Not reviewed. |
+| `FIGS.statesFig` | `/gcse/#topic-c2`, `/gcse/#topic-p3` | Which box shows the particles in a liquid? (3 known question uses). | Not reviewed. |
+| `FIGS.dotCross` | `/gcse/#topic-c2` | The diagram shows the outer shells of a sodium atom and a chlorine atom. What happens when they react? (1 known question use). | Not reviewed. |
+| `FIGS.waterMissing` | `/gcse/#topic-c2` | The shared electron pairs are shown. What must be added to complete the dot-and-cross diagram? (1 known question use). | Not reviewed. |
+| `FIGS.alloyFig` | `/gcse/#topic-c2` | The diagram shows a pure metal and an alloy. Why is the alloy harder? (1 known question use). | Not reviewed. |
+| `FIGS.graphiteFig` | `/gcse/#topic-c2` | The diagram shows the structure of graphite. Why does graphite conduct electricity? (1 known question use). | Not reviewed. |
+| `FIGS.massGraph` | `/gcse/#topic-c3` | Marble chips (calcium carbonate) react with acid in an open flask. The graph shows the mass of the flask. Why does the mass decrease? (3 known question uses). | Not reviewed. |
+| `FIGS.limGraph` | `/gcse/#topic-c3` | Look at the graph. Why does the volume of hydrogen stop increasing when more than 0.3 g of magnesium is added? (1 known question use). | Not reviewed. |
+| `FIGS.reactFlow` | `/gcse/#topic-c4` | Use the reactivity series. Which metal can be extracted by heating its oxide with carbon? (1 known question use). | Not reviewed. |
+| `FIGS.saltFlow` | `/gcse/#topic-c4` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.phScale` | `/gcse/#topic-c4` | Which letter on the pH scale shows a neutral solution? (2 known question uses). | Not reviewed. |
+| `FIGS.electroCell` | `/gcse/#topic-c4` | In the diagram, which electrode do the positive ions move to? (3 known question uses). | Not reviewed. |
+| `FIGS.levelsFlow` | `/gcse/#topic-b2` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.enzymeGraph` | `/gcse/#topic-b2` | The graph shows the effect of pH on enzyme X. What is its optimum pH? (1 known question use). | Not reviewed. |
+| `FIGS.heartFig` | `/gcse/#topic-b2` | Which letter on the diagram shows the left ventricle? (3 known question uses). | Not reviewed. |
+| `FIGS.chdFlow` | `/gcse/#topic-b2` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.smokeBar` | `/gcse/#topic-b2` | Use the bar chart. Which conclusion do the data support? (1 known question use). | Not reviewed. |
+| `FIGS.leafFig` | `/gcse/#topic-b2` | Which letter on the leaf diagram shows the palisade mesophyll? (3 known question uses). | Not reviewed. |
+| `FIGS.transBar` | `/gcse/#topic-b2` | Use the bar chart. How does moving air affect the rate of transpiration, compared with still air? (1 known question use). | Not reviewed. |
+| `FIGS.malariaBar` | `/gcse/#topic-b3` | Use the bar chart. What happened to the number of malaria cases after mosquito nets were given out? (1 known question use). | Not reviewed. |
+| `FIGS.antibodyGraph` | `/gcse/#topic-b3` | The graph shows antibody levels after a vaccine on day 0 and an infection on day 30. Why is the second response faster and larger? (1 known question use). | Not reviewed. |
+| `FIGS.drugTrial` | `/gcse/#topic-b3` | Use the bar chart. In every 100 patients, how many more had less pain with the new drug than with the placebo? (2 known question uses). | Not reviewed. |
+| `FIGS.photoGraph` | `/gcse/#topic-b4` | The graph shows the rate of photosynthesis at different light intensities. Why does the rate stop increasing at high light intensity? (2 known question uses). | Not reviewed. |
+| `FIGS.pondweed` | `/gcse/#topic-b4` | In the pondweed practical, what is measured to find the rate of photosynthesis? (4 known question uses). | Not reviewed. |
+| `FIGS.twoLineGraph` | `/gcse/#topic-b4` | At the same high light intensity, why is the 0.1% CO_2 curve higher than the 0.04% CO_2 curve? (1 known question use). | Not reviewed. |
+| `FIGS.heartRateGraph` | `/gcse/#topic-b4` | Use the graph. By how much did the heart rate increase during exercise? (3 known question uses). | Not reviewed. |
+| `FIGS.homeoFlow` | `/gcse/#topic-b5` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.reflexArc` | `/gcse/#topic-b5` | Look at the flow diagram of a reflex arc. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.glands` | `/gcse/#topic-b5` | The diagram shows four endocrine glands, labelled A to D. Which gland releases insulin? (3 known question uses). | Not reviewed. |
+| `FIGS.glucoseGraph` | `/gcse/#topic-b5` | Look at the graph. Which person has diabetes? (1 known question use). | Not reviewed. |
+| `FIGS.ivfFlow` | `/gcse/#topic-b5` | Look at the flow diagram of IVF. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.thyGraph` | `/gcse/#topic-b5` | Look at the graph. What does it show about the control of thyroxine? (1 known question use). | Not reviewed. |
+| `FIGS.dnaFlow` | `/gcse/#topic-b6` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.nsFlow` | `/gcse/#topic-b6` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.sbFlow` | `/gcse/#topic-b6` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.geFlow` | `/gcse/#topic-b6` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.resGraph` | `/gcse/#topic-b6` | Look at the graph. Which action would help to slow down this rise? (1 known question use). | Not reviewed. |
+| `FIGS.classFlow` | `/gcse/#topic-b6` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.ecoFlow` | `/gcse/#topic-b7` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.predPrey` | `/gcse/#topic-b7` | Look at the graph. What happens to the number of lynx shortly after the number of hares increases? (2 known question uses). | Not reviewed. |
+| `FIGS.quadratGrids` | `/gcse/#topic-b7` | Required practical: a student estimates percentage cover with a quadrat split into 100 small squares, not 25. What is the advantage? (1 known question use). | Not reviewed. |
+| `FIGS.quadratField` | `/gcse/#topic-b7` | Why are quadrats placed at random? (1 known question use). | Not reviewed. |
+| `FIGS.foodWeb` | `/gcse/#topic-b7` | Look at the food web. Which organism is the producer? (2 known question uses). | Not reviewed. |
+| `FIGS.chainFig` | `/gcse/#topic-b7` | Label each level of this food chain. (1 known question use). | Not reviewed. |
+| `FIGS.carbonCycle` | `/gcse/#topic-b7` | Look at the diagram of the carbon cycle. Which process does arrow A show? (2 known question uses). | Not reviewed. |
+| `FIGS.speciesBar` | `/gcse/#topic-b7` | Use the bar chart. Which field has the greater biodiversity? (1 known question use). | Not reviewed. |
+| `FIGS.forestGraph` | `/gcse/#topic-b7` | Use the graph. By how much did the area of forest fall between 1990 and 2020? Give your answer in thousand km². (1 known question use). | Not reviewed. |
+| `FIGS.co2Graph` | `/gcse/#topic-b7`, `/gcse/#topic-c9` | Look at the graph. The level of another greenhouse gas is also rising because of human activities. Which gas? (3 known question uses). | Not reviewed. |
+| `FIGS.breedBar` | `/gcse/#topic-b7` | A breeding programme for an endangered bird began in 2000. Use the bar chart. By how many did the number of birds in the wild rise between 2000 and 2020? (1 known question use). | Not reviewed. |
+| `FIGS.cupCal` | `/gcse/#topic-c5` | In the practical, why is the reaction carried out in a polystyrene cup with a lid? (2 known question uses). | Not reviewed. |
+| `FIGS.profileExo` | `/gcse/#topic-c5` | Look at the reaction profile. What type of reaction does it show? (2 known question uses). | Not reviewed. |
+| `FIGS.profileEndo` | `/gcse/#topic-c5` | Look at the reaction profile. Which type of reaction does it show? (1 known question use). | Not reviewed. |
+| `FIGS.rateGraph` | `/gcse/#topic-c6` | Look at the graph. During which time period is the reaction fastest? (5 known question uses). | Not reviewed. |
+| `FIGS.gasCurve` | `/gcse/#topic-c6` | How is the rate of reaction at a particular time found from a curved graph? (2 known question uses). | Not reviewed. |
+| `FIGS.crossFlask` | `/gcse/#topic-c6` | Required practical: in the disappearing cross experiment, different students decide differently when the cross has gone. This makes the results less… (3 known question uses). | Not reviewed. |
+| `FIGS.rateTwo` | `/gcse/#topic-c6` | The graph shows the same reaction with two different concentrations of acid. Which line shows the more concentrated acid? (2 known question uses). | Not reviewed. |
+| `FIGS.alkane` | `/gcse/#topic-c7` | Look at the displayed formula. What is the name of this alkane? (2 known question uses). | Not reviewed. |
+| `FIGS.column` | `/gcse/#topic-c7` | Look at the fractionating column. From which outlet are the hydrocarbons with the lowest boiling points collected? (3 known question uses). | Not reviewed. |
+| `FIGS.rfFig` | `/gcse/#topic-c8` | Use the chromatogram. Calculate the R_f value of the spot. (1 known question use). | Not reviewed. |
+| `FIGS.airBar` | `/gcse/#topic-c9` | Use the bar chart. Which gas makes up most of the atmosphere? (1 known question use). | Not reviewed. |
+| `FIGS.atmosGraph` | `/gcse/#topic-c9` | Use the graph. About when did oxygen start to build up in the atmosphere? (2 known question uses). | Not reviewed. |
+| `FIGS.travelBar` | `/gcse/#topic-c9` | Use the bar chart. For each kilometre, how many grams less carbon dioxide does a passenger release by taking the train instead of a car? (1 known question use). | Not reviewed. |
+| `FIGS.waterFlow` | `/gcse/#topic-c10` | Look at the flow diagram of how fresh water is made potable. What happens at stage X? (1 known question use). | Not reviewed. |
+| `FIGS.sewFlow` | `/gcse/#topic-c10` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.aluBar` | `/gcse/#topic-c10` | Use the bar chart. How much less energy is needed to make 1 kg of aluminium from recycled metal than from ore? Give your answer in MJ. (1 known question use). | Not reviewed. |
+| `FIGS.symbols` | `/gcse/#topic-p2` | Match each letter in the diagram to the component it shows. (1 known question use). | Not reviewed. |
+| `FIGS.ammeterLoop` | `/gcse/#topic-p2` | An ammeter in a single-loop circuit reads 0.3 A just after the battery. What does a second ammeter read just before the battery? (2 known question uses). | Not reviewed. |
+| `FIGS.wireRes` | `/gcse/#topic-p2` | Required practical: the ammeter shows 0.01 A before the circuit is switched on. What should the student do? (4 known question uses). | Not reviewed. |
+| `FIGS.resFit` | `/gcse/#topic-p2` | A student drew three lines on her graph. Which line is the best line of best fit? (1 known question use). | Not reviewed. |
+| `FIGS.voltmeterPlace` | `/gcse/#topic-p2` | Tap where to connect a voltmeter to measure the potential difference across the resistor. (1 known question use). | Not reviewed. |
+| `FIGS.ivThree` | `/gcse/#topic-p2` | Match each I–V graph to the component. (1 known question use). | Not reviewed. |
+| `FIGS.circuitLab` | `/gcse/#topic-p2` | Label the components in this circuit. (1 known question use). | Not reviewed. |
+| `FIGS.circuitSeries` | `/gcse/#topic-p2` | Use the series circuit diagram. The battery supplies 12 V and there is 4 V across lamp 1. What is the potential difference across lamp 2? (1 known question use). | Not reviewed. |
+| `FIGS.circuitPar` | `/gcse/#topic-p2` | Use the parallel circuit diagram. The currents in the two branches are 0.2 A and 0.3 A. What is the current through the battery? (1 known question use). | Not reviewed. |
+| `FIGS.threeCore` | `/gcse/#topic-p2` | Look at the diagram of a mains cable. Match each wire to its name. (1 known question use). | Not reviewed. |
+| `FIGS.gridFlow` | `/gcse/#topic-p2` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.cylStone` | `/gcse/#topic-p3` | Required practical: when finding a stone’s volume by displacement, the student reads the measuring cylinder from above the water level each time. This causes… (2 known question uses). | Not reviewed. |
+| `FIGS.eurekaCan` | `/gcse/#topic-p3` | Required practical: why is a displacement (eureka) can used for an irregular stone? (2 known question uses). | Not reviewed. |
+| `FIGS.heatCurve` | `/gcse/#topic-p3` | Look at the heating graph for a substance. During which time period is it melting? (3 known question uses). | Not reviewed. |
+| `FIGS.pressGraph` | `/gcse/#topic-p3` | Look at the graph. The gas is in a sealed container of fixed volume. What happens to the pressure when the temperature rises? (1 known question use). | Not reviewed. |
+| `FIGS.modelFlow` | `/gcse/#topic-p4` | Look at the flow diagram. What is X? (1 known question use). | Not reviewed. |
+| `FIGS.penetration` | `/gcse/#topic-p4` | Look at the diagram. Match each letter to the type of radiation. (1 known question use). | Not reviewed. |
+| `FIGS.decayCurve` | `/gcse/#topic-p4` | Use the graph. What is the half-life of the sample? (3 known question uses). | Not reviewed. |
+| `FIGS.arrowsPQ` | `/gcse/#topic-p5` | Look at the diagram. Arrow P represents a force of 10 N. What force does arrow Q represent? (1 known question use). | Not reviewed. |
+| `FIGS.gBar` | `/gcse/#topic-p5` | Use the bar chart. Calculate the weight of a 10 kg mass on Mars. (1 known question use). | Not reviewed. |
+| `FIGS.forcesBox` | `/gcse/#topic-p5`, `/gcse/#topic-p7` | Look at the diagram. Calculate the size of the resultant force on the box. (5 known question uses). | Not reviewed. |
+| `FIGS.forces34` | `/gcse/#topic-p5` | Look at the diagram. The two forces act at right angles. A scale drawing is used to find the resultant force. What is its size? (1 known question use). | Not reviewed. |
+| `FIGS.springStand` | `/gcse/#topic-p5` | Required practical: a student reads the spring length to the nearest centimetre. Why would a ruler marked in millimetres be better? (4 known question uses). | Not reviewed. |
+| `FIGS.springAnom` | `/gcse/#topic-p5` | Tap the anomalous result on the graph. (2 known question uses). | Not reviewed. |
+| `FIGS.distTime` | `/gcse/#topic-p5` | Look at the distance–time graph. During which time period is the object stationary? (6 known question uses). | Not reviewed. |
+| `FIGS.dtCurve` | `/gcse/#topic-p5` | A distance–time graph is a curve that gets steeper. How do you find the speed at one particular time? (1 known question use). | Not reviewed. |
+| `FIGS.velTime` | `/gcse/#topic-p5` | Look at the velocity–time graph. During which time period is the object moving at a constant velocity? (7 known question uses). | Not reviewed. |
+| `FIGS.skyGraph` | `/gcse/#topic-p5` | Use the graph. What is the terminal velocity of the skydiver? (2 known question uses). | Not reviewed. |
+| `FIGS.forcesBal` | `/gcse/#topic-p5` | Look at the diagram. The box is already moving to the right. What happens to its velocity? (1 known question use). | Not reviewed. |
+| `FIGS.trolleyGates` | `/gcse/#topic-p5` | In the trolley practical, what provides the force that accelerates the trolley? (6 known question uses). | Not reviewed. |
+| `FIGS.faGraph` | `/gcse/#topic-p5` | Use the graph. Calculate the mass of the trolley. (1 known question use). | Not reviewed. |
+| `FIGS.bookTable` | `/gcse/#topic-p5` | A book rests on a table. The book pushes down on the table with a force of 5 N. Which force is its Newton’s third law pair? (3 known question uses). | Not reviewed. |
+| `FIGS.brakeBar` | `/gcse/#topic-p5` | Use the bar chart. How does a wet road affect the braking distance? (1 known question use). | Not reviewed. |
+| `FIGS.twoWaves` | `/gcse/#topic-p6` | Look at the diagram. Which wave is a longitudinal wave? (1 known question use). | Not reviewed. |
+| `FIGS.waveFig` | `/gcse/#topic-p6` | Match each letter on the wave diagram to what it shows. (2 known question uses). | Not reviewed. |
+| `FIGS.rippleTank` | `/gcse/#topic-p6` | Required practical: repeat measurements of a wavelength in a ripple tank are 2.1 cm, 2.3 cm and 2.2 cm. What is the result with its uncertainty? (5 known question uses). | Not reviewed. |
+| `FIGS.emGap` | `/gcse/#topic-p6` | Look at the diagram of the electromagnetic spectrum. Which type of wave is X? (2 known question uses). | Not reviewed. |
+| `FIGS.leslieCube` | `/gcse/#topic-p6` | Required practical: the student holds the infrared detector at a different distance from each face of the Leslie cube. Why does this make the results invalid? (3 known question uses). | Not reviewed. |
+| `FIGS.canBar` | `/gcse/#topic-p6` | Use the bar chart. Which surface is the best emitter of infrared radiation? (1 known question use). | Not reviewed. |
+| `FIGS.magnetsSN` | `/gcse/#topic-p7` | Look at the two magnets in the diagram. What happens? (1 known question use). | Not reviewed. |
+| `FIGS.magnetField` | `/gcse/#topic-p7` | Look at the diagram of a bar magnet. At which point is the magnetic field strongest? (1 known question use). | Not reviewed. |
+| `FIGS.solenoid` | `/gcse/#topic-p7` | Look at the electromagnet in the diagram. Which change would make it stronger? (1 known question use). | Not reviewed. |
