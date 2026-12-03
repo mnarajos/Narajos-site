@@ -208,6 +208,15 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-metabolism-practicals.js` — `a5/respiro/0` | A-level respiration practical `/alevel/#catchup-a5-respiro`; show a methylene-blue endpoint. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-metabolism-practicals.js` — `a5/substrates/0` | A-level respiratory substrates `/alevel/#catchup-a5-substrates`; follow lipid products. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-metabolism-practicals.js` — `a5/substrates/1` amino acids | Same lesson; show deamination. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-metabolism-practicals.js` — `a5/substrates/1` chemiosmosis | Same lesson; compare proton routes in chloroplasts and mitochondria. | Updated and verified — P1: moved both ATP-synthase labels clear of membrane lines. |
+| `public/alevel/catchup-metabolism-practicals.js` — `a5/biomass/0` | A-level biomass `/alevel/#catchup-a5-biomass`; relate photosynthesis and biomass. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-metabolism-practicals.js` — `a5/productivity/1` | A-level productivity `/alevel/#catchup-a5-productivity`; illustrate a consumer energy budget. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-metabolism-practicals.js` — `a5/fertil/0` | A-level fertilisers `/alevel/#catchup-a5-fertil`; show replacement of harvested nutrients. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-metabolism-practicals.js` — `a6/glucal/0` | A-level glucose calibration `/alevel/#catchup-a6-glucal`; show heated standards. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-metabolism-practicals.js` — `a6/glucal/1` | Same lesson; read a schematic calibration. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-foundation-gene-figures.js` — `a1/enzymes/1` | A-level enzymes `/alevel/#catchup-a1-enzymes`; illustrate induced fit. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-foundation-gene-figures.js` — `a4/transcription/0` | A-level transcription `/alevel/#catchup-a4-transcription`; compare template and RNA bases. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-foundation-gene-figures.js` — `a4/transcription/1` polymerase | Same lesson; show RNA nucleotide joining. | Reviewed — no change in checked lesson. |
@@ -468,6 +477,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level metabolism and practicals (partial): inspected nine rendered lesson diagrams at 320 and 1280 px. Moved both ATP-synthase labels above their membrane lines and compared before/after; inspected the update at 320, 768 and 1280 px. Protein shapes, proton arrows and compartment labels remain unchanged. Visual-integrity and site checks and `git diff --check` passed. The locally defined chloroplast-extract figure is pre-empted in the checked DCPIP lesson by `ALevelChloroplastPreparation`; establish whether it is student-facing elsewhere before reviewing it. Further dynamic uses and tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level foundation gene figures: inspected all five locally defined teaching figures at 320 and 1280 px. The template/RNA base pairs and reading directions agree, the splicing model uses lettered exon and intron regions, and induced fit is qualified as schematic. No source changes. This wrapper also reuses and replaces figures from other modules; check those contexts separately. Additional uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1203,7 +1214,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-guided-figures.js` — All nine locally defined worked states recorded above; check key-idea reuses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-metabolism-practicals.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-metabolism-practicals.js` — Nine figures recorded above; discover the pre-empted chloroplast figure and further uses, and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-muscle-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
