@@ -208,6 +208,14 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-regulation-figures.js` — `a6/homeo/1` | A-level homeostasis `/alevel/#catchup-a6-homeo`; compare feedback patterns. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-regulation-figures.js` — `a6/actionpot/2` | A-level action potentials `/alevel/#catchup-a6-actionpot`; compare peak frequency and size. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-regulation-figures.js` — `a6/glucose/1` | A-level blood glucose `/alevel/#catchup-a6-glucose`; show insulin signalling and glucose uptake. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-regulation-figures.js` — `a6/glucose/2` | Same lesson; compare glucagon and adrenaline effects. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-regulation-figures.js` — `a6/secondmsg/0` | A-level second messengers `/alevel/#catchup-a6-secondmsg`; show membrane signalling. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-regulation-figures.js` — `a6/secondmsg/1` | Same lesson; trace the intracellular cascade. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-regulation-figures.js` — `a6/diabetes/0` | A-level diabetes `/alevel/#catchup-a6-diabetes`; compare type I and type II mechanisms. | Updated and verified — P1: moved the tissue-response label clear of the cell outline. |
+| `public/alevel/catchup-regulation-figures.js` — `a6/loop/2` | A-level kidney loop `/alevel/#catchup-a6-loop`; compare loop lengths and water conservation. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-practicals-figures.js` — `a5/limiting/0` | A-level limiting factors `/alevel/#catchup-a5-limiting`; interpret an illustrative photosynthesis curve. | Updated and verified — P2: corrected the slight downturn at the stated plateau. |
 | `public/alevel/catchup-practicals-figures.js` — `a5/chromat/0` | A-level chromatography `/alevel/#catchup-a5-chromat`; prepare a pigment spot. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-practicals-figures.js` — `a5/chromat/1` | Same lesson; interpret spot and solvent-front distances. | Reviewed — no change in checked lesson. |
@@ -1345,7 +1353,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-population-recap.js` — Locally defined diversity figure recorded above; check reused figures and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Both authored diagrams recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practicals-figures.js` — Twelve figures recorded above; check remaining placements and accessibility verification.
-- [ ] `public/alevel/catchup-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-regulation-figures.js` — Eight figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-recap-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
@@ -1458,3 +1466,5 @@ A-level molecules and cells fourth group: inspected five key-ideas figures at 32
 A-level practicals first group: inspected six key-ideas figures at 320 and 1280 px. Smoothed the limiting-factor curve so its plateau does not dip; inspected before and after at 320 and 1280 px and after at 768 px. Chromatography distances begin at the origin, the dye states are labelled, and the oxidative phosphorylation captions qualify the simplified processes. Visual-integrity and site checks passed; tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level practicals second group: inspected six key-ideas figures at 320 and 1280 px. Moved the thermometer and its label clear of the biomass figure’s water label; inspected before and after at 320 and 1280 px and after at 768 px. Respirometry notes the control and carbon-dioxide absorber; the nephron captions qualify the simplified model and regulated permeability. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+
+A-level regulation: inspected eight key-ideas figures at 320 and 1280 px. Moved the type II tissue-response label below its cell outline and aligned the insulin label; inspected before and after at 320 and 1280 px and after at 768 px. Captions qualify schematic feedback, signalling, diabetes variation and kidney adaptations. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
