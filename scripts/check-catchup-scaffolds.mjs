@@ -75,7 +75,9 @@ export async function checkCatchupScaffolds(browser, base) {
         if (url.includes("topic=periodic-table")) {
           const grid = page.locator(".catchup-periodic").first();
           const cells = await grid.locator(":scope > span").evaluateAll(elements => elements.map(element => ({
-            symbol: element.textContent,
+            symbol: element.dataset.symbol,
+            atomicNumber: Number(element.dataset.atomicNumber),
+            seven: element.classList.contains("catchup-group-seven"),
             row: Number(getComputedStyle(element).gridRowStart),
             column: Number(getComputedStyle(element).gridColumnStart),
             iupacGroup: Number(element.dataset.iupacGroup),
@@ -83,16 +85,17 @@ export async function checkCatchupScaffolds(browser, base) {
             zero: element.classList.contains("catchup-group-zero")
           })));
           const positions = {H:[1,1],He:[1,18],Li:[2,1],Be:[2,2],B:[2,13],C:[2,14],N:[2,15],O:[2,16],F:[2,17],Ne:[2,18],Na:[3,1],Mg:[3,2],Al:[3,13],Si:[3,14],P:[3,15],S:[3,16],Cl:[3,17],Ar:[3,18],K:[4,1],Ca:[4,2]};
-          assert.equal(cells.length, 20, "The diagram shows precisely the first 20 elements");
+          assert.equal(cells.length, 118, "The diagram shows all 118 elements");
+          assert.deepEqual(cells.map(c => c.atomicNumber).sort((a,b) => a-b), Array.from({length:118}, (_,i) => i+1));
           for (const [symbol, expected] of Object.entries(positions)) {
             const cell = cells.find(item => item.symbol === symbol);
             assert(cell, `${symbol} is present`);
             assert.deepEqual([cell.row, cell.iupacGroup], expected, `${symbol} period and IUPAC group`);
-            assert.equal(cell.column, expected[1] > 2 ? expected[1] - 10 : expected[1], `${symbol}: displayed column`);
+            assert.equal(cell.column, symbol === "H" ? 9 : expected[1], `${symbol}: displayed column`);
             assert.equal(cell.one, ["Li", "Na", "K"].includes(symbol), `${symbol}: Group 1 highlighting`);
             assert.equal(cell.zero, ["He", "Ne", "Ar"].includes(symbol), `${symbol}: Group 0 highlighting`);
           }
-          assert.match(await grid.getAttribute("aria-label"), /Hydrogen.*above lithium.*not an alkali metal/);
+          assert.match(await grid.locator("..").locator("..").innerText(), /Hydrogen is shown separately.*not an alkali metal/);
           assert(await grid.getByText("H", {exact: true}).isVisible());
           assert(await grid.getByText("He", {exact: true}).isVisible());
         }
