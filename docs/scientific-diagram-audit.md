@@ -208,6 +208,13 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `monopoly/0` | A-level polymers `/alevel/#catchup-a1-monopoly`; compare a monomer with a chain. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `monopoly/2` | Same lesson; show hydrolysis. Also used in `/alevel/#catchup-a1-water`, which remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `enzymes/0` energy profile | A-level enzymes `/alevel/#catchup-a1-enzymes` and recap `/alevel/#catchup-a1-traps1`; compare activation energies. | Updated and verified — P1: separated the horizontal-axis label from the legend. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `enzymes/0` enzyme–substrate | Same lesson and recap; show an active site and complex. | Reviewed — no change in checked lesson; recap remains to check. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `replication/2` | A-level replication `/alevel/#catchup-a1-replication`; compare qualitative DNA density bands. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `sugars/1` | A-level sugars `/alevel/#catchup-a1-sugars`; compare three disaccharides. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-biomolecule-extra-figures.js` — `polysac/0` | A-level polysaccharides `/alevel/#catchup-a1-polysac`; compare glucose units and roles. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-diabetes-treatment.js` — `a6/diabetes/0` | A-level diabetes `/alevel/#catchup-a6-diabetes`; compare individual treatment approaches. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-response-recap-figures.js` — `cones` | A-level eye `/alevel/#catchup-a6-eye` and recap `/alevel/#catchup-a6-traps6`; compare schematic cone sensitivity. | Reviewed — no change in checked uses. |
 | `public/alevel/catchup-response-recap-figures.js` — `receptors` | A-level heart-rate control `/alevel/#catchup-a6-hrcontrol`; show receptors and signals to the medulla. | Updated and verified — P1: moved receptor-sites label clear of the arrows. |
@@ -398,6 +405,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level biomolecule extras (partial): inspected polymer, hydrolysis, activation energy, enzyme–substrate complex, DNA density bands, disaccharides and polysaccharides in their named lessons at 320 and 1280 px. The activation-energy graph’s axis label crowded its legend; moved the label up without changing curves or their meaning. Compared before/after lesson renders and inspected the updated graph in both lesson and recap at 320, 768 and 1280 px. Visual-integrity and site checks and `git diff --check` passed. Review remaining module diagrams and reused contexts, plus tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader accessibility. See Git history for this review.
 
 A-level diabetes treatment: inspected the teaching figure at 320, 768 and 1280 px. The text distinguishes insulin replacement in type 1 from individual options in type 2, and the caption qualifies the schematic. No source changes. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1088,7 +1097,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/404.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/about/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Seven figures recorded above; review remaining figures and reuses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
