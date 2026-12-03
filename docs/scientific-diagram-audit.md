@@ -1379,6 +1379,16 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+Human Biology withdrawal-reflex sequence: `public/assets/science-sequences.js` also generates five static highlighted states used in `/human-biology/#catchup/f170/3.2.1` under “Trace a withdrawal reflex”. The pollen sequence is recorded separately above. Review the still states and their descriptions without changing sequence behaviour. See Git history.
+
+| Sequence state | Teaching purpose | Status |
+| --- | --- | --- |
+| `reflex` — receptor | Identify a skin receptor detecting a stimulus. | Not reviewed. |
+| `reflex` — sensory neurone | Trace the impulse towards the spinal cord. | Not reviewed. |
+| `reflex` — relay neurone | Identify the signal's relay in the spinal cord. | Not reviewed. |
+| `reflex` — motor neurone | Trace the impulse towards the effector. | Not reviewed. |
+| `reflex` — effector muscle | Show the muscle response. | Not reviewed. |
+
 KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies the following original stills to `/ks3/lesson/?topic=<id>`; the pollen states and shared air sac/periodic outline are recorded separately. Credits for separate photographs remain outside this audit. Each paired or staged model needs contextual review, including its changed state and any assessment reuse. See Git history.
 
 | Shared model source | Lesson context and purpose | Status |
