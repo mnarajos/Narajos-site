@@ -3051,7 +3051,7 @@ DATA.p2={
    {"t":"match","tier":"F","q":"Match each letter in the diagram to the component it shows.","pairs":[["W","Cell"],["X","Lamp"],["Y","Resistor"],["Z","Voltmeter"]],"why":"A cell is a long and a short line; a lamp is a circle with a cross; a resistor is a rectangle; a voltmeter is a circle with V.","fig":"symbols"},
    {"t":"gen","tier":"F","g":"charge"},
    {"t":"match","tier":"F","q":"Match each quantity to its unit.","pairs":[["Charge","Coulomb (C)"],["Current","Ampere (A)"],["Potential difference","Volt (V)"],["Resistance","Ohm (Ω)"]],"why":"Q in coulombs, I in amperes, V in volts, R in ohms.","tp":true},
-   {"t":"two","tier":"F","fig":"ammeterLoop","q":"An ammeter in a single-loop circuit reads 0.3 A just after the battery. What does a second ammeter read just before the battery?","opts":["0.3 A","Less than 0.3 A","More than 0.3 A"],"a":0,"opts2":["The current is the same at every point in a loop","The lamps use up some of the current as it flows","Current builds up as it moves round the circuit","Current is larger near the positive terminal"],"a2":0,"why":"Charge is not used up. The current is the same all the way round a single loop."},
+   {"t":"two","tier":"F","fig":"ammeterLoop","q":"An ammeter in a single-loop circuit reads 0.3 A just after the cell. What does a second ammeter read just before the cell?","opts":["0.3 A","Less than 0.3 A","More than 0.3 A"],"a":0,"opts2":["The current is the same at every point in a loop","The lamps use up some of the current as it flows","Current builds up as it moves round the circuit","Current is larger near the positive terminal"],"a2":0,"why":"Charge is not used up. The current is the same all the way round a single loop."},
    {"t":"cloze","tier":"F","q":"Complete the sentences about current.","text":"Electric current is a flow of {charge}. Current is measured with a/an {ammeter}, which is connected in {series}.","extra":["parallel","voltmeter","energy"],"why":"Ammeters go in series."},
    {"t":"build","tier":"F","q":"Build the equation that links charge flow, current, and time.","tiles":["charge flow","=","current","×","time"],"extra":["÷","potential difference"],"chem":false,"why":"charge flow = current × time (Q = I t). Charge is in coulombs, current in amps, and time in seconds."},
    {"t":"gen","tier":"H","g":"charge","h":true}
@@ -4167,14 +4167,14 @@ FIGS.chromaSetup=function(){return svg("0 0 320 222","Paper chromatography. A st
  '<line style="stroke:#7d828a;stroke-width:1.5" x1="74" y1="156" x2="126" y2="156"/>'+[86,100,114].map(function(x,i){return '<circle cx="'+x+'" cy="156" r="3.5" style="fill:'+["#6b4bb5","#c2513b","#2a6fb0"][i]+'"/>';}).join("")+
  '<path class="f-thin" d="M128 80H176M126 156H176M150 184H176"/>'+
  ftx(182,84,"paper","start","f-txt")+ftx(182,160,"start line (pencil)","start","f-txt")+ftx(182,188,"solvent","start","f-txt")+ftx(100,216,"beaker","middle","f-txt"));};
-FIGS.wireRes=function(){return svg("0 0 320 200","A circuit to measure the resistance of a wire. A wire is taped along a metre ruler. One crocodile clip is at the zero end; a second crocodile clip can slide along the wire to change the length. A battery and an ammeter are in series with the wire. A voltmeter is connected across the length of wire between the clips.",
+FIGS.wireRes=function(){return svg("0 0 320 200","A circuit to measure the resistance of a wire. A wire is taped along a metre ruler. One crocodile clip is at the zero end; a second crocodile clip can slide along the wire to change the length. A cell and an ammeter are in series with the wire. A voltmeter is connected across the length of wire between the clips.",
  '<rect class="f-wood" x="30" y="130" width="260" height="18"/>'+[0,1,2,3,4,5,6,7,8,9,10].map(function(i){return '<line class="f-thin" x1="'+(40+i*24)+'" y1="130" x2="'+(40+i*24)+'" y2="137"/>';}).join("")+
  '<line style="stroke:#b87333;stroke-width:3" x1="40" y1="126" x2="280" y2="126"/><rect class="f-metal" x="34" y="116" width="12" height="12"/><rect class="f-metal" x="182" y="116" width="12" height="12"/>'+
- '<path class="f-ink" d="M40 116V40H110M150 40H220V116H188"/>'+cellSym(124,40)+meterSym(220,78,"A")+
- '<path class="f-ink" d="M40 116V96H100M140 96H188V116"/>'+meterSym(120,96,"V")+
- ftx(40,166,"0 cm","middle")+ftx(188,166,"length of wire","middle")+ftx(124,22,"battery","middle","f-txt")+ftx(160,196,"wire taped to a metre ruler","middle","f-txt"));};
-FIGS.ammeterLoop=function(){return svg("0 0 320 190","A single-loop series circuit. Going round the loop: the battery, ammeter A1, a lamp, a resistor, ammeter A2, and back to the battery.",
- '<rect class="f-ink" x="40" y="40" width="240" height="110" rx="2"/><rect x="150" y="26" width="20" height="28" style="fill:var(--card)"/>'+cellSym(156,40)+ftx(160,20,"battery","middle","f-txt")+
+ '<path class="f-ink" d="M40 116V40H124M132 40H220V116H188"/>'+cellSym(124,40)+meterSym(220,78,"A")+
+ '<path class="f-ink" d="M40 116V96H108M132 96H188V116"/>'+meterSym(120,96,"V")+
+ ftx(40,166,"0 cm","middle")+ftx(188,166,"length of wire","middle")+ftx(124,22,"cell","middle","f-txt")+ftx(160,196,"wire taped to a metre ruler","middle","f-txt"));};
+FIGS.ammeterLoop=function(){return svg("0 0 320 190","A single-loop series circuit. Going round the loop: the cell, ammeter A1, a lamp, a resistor, ammeter A2, and back to the cell.",
+ '<rect class="f-ink" x="40" y="40" width="240" height="110" rx="2"/><rect x="156" y="26" width="8" height="28" style="fill:var(--card)"/>'+cellSym(156,40)+ftx(160,20,"cell","middle","f-txt")+
  meterSym(240,40,"A1")+lampSym(280,95)+'<rect x="134" y="140" width="52" height="20" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>'+meterSym(40,95,"A2")+
  ftx(266,72,"lamp","end","f-txt")+ftx(160,180,"resistor","middle","f-txt"));};
 FIGS.dtCurve=function(){return lineChart({label:"Distance–time graph. The line is a curve that gets steeper as time goes on. A point on the curve at 4 seconds is marked.",
@@ -4231,7 +4231,7 @@ function cellSym(x,y){return '<line class="f-ink" x1="'+x+'" y1="'+(y-12)+'" x2=
 function lampSym(x,y){return '<circle class="f-cyto" cx="'+x+'" cy="'+y+'" r="12"/><path class="f-thin" d="M'+(x-8)+' '+(y-8)+'L'+(x+8)+' '+(y+8)+'M'+(x+8)+' '+(y-8)+'L'+(x-8)+' '+(y+8)+'"/>';}
 function meterSym(x,y,t){return '<circle class="f-cyto" cx="'+x+'" cy="'+y+'" r="12"/><text class="f-txt" x="'+x+'" y="'+(y+5)+'" text-anchor="middle" style="font-size:13px">'+t+'</text>';}
 FIGS.symbols=function(){var g="";[["W",50],["X",130],["Y",210],["Z",290]].forEach(function(p){g+='<line class="f-ink" x1="'+(p[1]-30)+'" y1="40" x2="'+(p[1]+30)+'" y2="40"/><text class="f-txt" x="'+p[1]+'" y="85" text-anchor="middle">'+p[0]+'</text>';});
-  g+='<rect x="44" y="26" width="16" height="28" style="fill:var(--card)"/>'+cellSym(48,40)+lampSym(130,40)+'<rect class="f-cyto" x="192" y="31" width="36" height="18"/>'+meterSym(290,40,"V");
+  g+='<rect x="48" y="26" width="8" height="28" style="fill:var(--card)"/>'+cellSym(48,40)+lampSym(130,40)+'<rect class="f-cyto" x="192" y="31" width="36" height="18"/>'+meterSym(290,40,"V");
   return svg("0 0 340 95","Four circuit symbols. W: a long thin line next to a short thick line. X: a circle with a cross inside. Y: a rectangle. Z: a circle with the letter V inside.",g);};
 FIGS.ivThree=function(){var g="";[["A",10,"M22 100L98 20"],["B",120,"M22 100C40 80 50 45 60 60 C70 75 80 40 98 20"],["C",230,"M22 60H64Q80 58 92 20"]].forEach(function(p,i){
    g+='<g transform="translate('+p[1]+' 0)"><line class="f-axis" x1="60" y1="10" x2="60" y2="110"/><line class="f-axis" x1="15" y1="60" x2="105" y2="60"/><text class="f-sm" x="64" y="18">I</text><text class="f-sm" x="98" y="74">V</text>'+
@@ -6447,7 +6447,7 @@ var CP2_TEACHING = {
    current: {
     F: [
      "What is an electric current?",
-     "An ammeter in a single-loop circuit reads 0.3 A just after the battery. What does a second ammeter read just before the battery?"
+     "An ammeter in a single-loop circuit reads 0.3 A just after the cell. What does a second ammeter read just before the cell?"
     ],
    },
    traps: {
