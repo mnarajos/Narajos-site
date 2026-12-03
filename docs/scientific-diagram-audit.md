@@ -208,6 +208,11 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-cell-reuse-figures.js` — `equal` | A-level osmosis chain `/alevel/#catchup-a2-osmchain`; show equal water potentials and no net flow. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-cell-reuse-figures.js` — `antibody` | A-level traps `/alevel/#catchup-a2-traps2` and wording `/alevel/#catchup-a4-wordp1`; show antibodies linking pathogens. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-cell-reuse-figures.js` — `antigen` | A-level phagocytosis `/alevel/#catchup-a2-phago`; illustrate specific recognition. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-cell-reuse-figures.js` — `gradient` | A-level diffusion `/alevel/#catchup-a2-diffusion`; compare net diffusion under different gradients. | Updated and verified — P1: extended equal-length membrane strokes so both flow arrows cross them. |
+| `public/alevel/catchup-cell-reuse-figures.js` — `attachment` | A-level cell context `/alevel/#catchup-a2-ctx2`; show viral attachment to a receptor. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-compact-cells.js` — `a2/euk/0`, animal cell | A-level eukaryotic cells `/alevel/#catchup-a2-euk`; identify organelles. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-compact-cells.js` — `a2/euk/0`, chloroplast | Same lesson; identify internal membrane stacks. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-compact-cells.js` — `a2/prok/0`, bacterial cell | A-level prokaryotes `/alevel/#catchup-a2-prok`; identify cell features. | Reviewed — no change; no priority finding in this use. |
@@ -291,6 +296,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level cell reuse figures: inspected all five locally defined figures at 320 and 1280 px, including the antibody's wording-lesson reuse. Extended the two equally sized membrane strokes in the gradient figure so the net-flow arrows cross them; inspected the result at 320, 768 and 1280 px. Visual-integrity and site checks passed. This module also invokes figures from `catchup-figures.js` and `catchup-guided-figures.js`; those remain in discovery. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level compact cells: inspected all six key-ideas figures at 320 and 1280 px. Moved the ileum-cell ATP label off the cell boundary and adjusted its leader; inspected the result at 320, 768 and 1280 px and checked the render call site. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -934,7 +941,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cardiac-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cell-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-cell-reuse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
