@@ -1686,7 +1686,7 @@ Shared `public/assets/catchup-models.js` discovery: the drawing helpers support 
 
 | Diagram source | Known context and instructional purpose | Status |
 | --- | --- | --- |
-| `public/assets/catchup-models.js` — `airSac(false,false)` | KS3 the-body model and Year 9 scaffold; show oxygen crossing from an air sac into blood. | Reviewed — no change in checked KS3 and Year 9 contexts. |
+| `public/assets/catchup-models.js` — `airSac(false,false)` | KS3 The Body key idea and Year 9 scaffold; pupils should notice oxygen moving from the air sac into capillary blood, before circulation carries it to muscle. The direct labels and arrow show the route without depending on colour. | Reviewed — no change after KS3 novice review at 320, 768 and 1280 px, in addition to the earlier Year 9 check. The schematic gap between the two outlines may need a subject-reviewed explanation or representation of the diffusion barrier; see the related thicker-barrier deferral. PR #198. |
 | `public/assets/catchup-models.js` — `airSac(true,false)` | Year 9 gas exchange and GCSE respiration-exercise teaching; show the air sac, capillary and blood flow. | Reviewed — no change in checked Year 9 and GCSE contexts. |
 | `public/assets/catchup-models.js` — `airSac(true,true)` | Year 9 gas exchange comparison; illustrate a longer diffusion path. | Updated and verified — P1: removed a redundant word crossing the capillary outline. Barrier depiction requires subject review. |
 | `public/assets/catchup-models.js` — `periodicOutline()` | Year 9 periodic-table catch-up; show the positions of groups 1 and 0. | Reviewed — no change in checked context. |
