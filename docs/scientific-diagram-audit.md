@@ -1383,7 +1383,9 @@ Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixe
 
 | Diagram component | Instructional purpose | Status |
 | --- | --- | --- |
-| Toy-ramp frame and ruler (`public/assets/toy-ramp.js`) | Focused Writing activity; provide the measurement scale for the ramp model. | Not reviewed — inspect actual states and adjacent accessible measurements. |
+| Toy-ramp frame and ruler (`public/assets/toy-ramp.js`) | Focused Writing activity; provide the measurement scale for the ramp model. | Deferred — P1: ruler numbers are very small at 320 px; the completed distance is available in status and run history. |
+
+Focused Writing toy-ramp frame: inspected the initial and completed static states at 320, 768 and 1280 px, using reduced motion to reach the completed state. The scale begins at the ramp foot and the indicated stop is consistent with the reported 89 cm example. At 320 px the ruler numbers are very small; an enlarged or reflowed scale needs a solution that does not disturb the model's pointer coordinates. The status and run history provide the distance in text, and the keyboard Roll action worked. No source changes; simulation motion and experiment behaviour remain outside this audit. Contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 enzyme investigation discovery: `/teaching/enzyme-investigations/ks3/` has an authored initial SVG and `public/assets/enzyme-investigation.js` generates four fixed visual states when students test the enzyme/substrate pairs. These are still diagrams within an activity; review their scientific simplification, labels and alternatives without changing its behaviour. The GCSE and A-level pages load the script but contain no `data-enzyme-model` host. See Git history.
 
