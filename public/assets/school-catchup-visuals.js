@@ -260,7 +260,7 @@ function conduction() {
       ${moving ? line(22,35,22,136,ink,5)+line(294,35,294,136,ink,5)+text(22,25,"+")+text(294,25,"−") : ""}
       ${points.map(([x,y],i) => circle(x,y,13,signs[i] ? "#e7b783" : "#cce4f1",signs[i] ? rust : blue) + text(x,y+5,signs[i] ? "+" : "−",ink,19)).join("")}
       ${moving ? arrow(117,151,264,151,rust)+arrow(202,161,55,161,blue) : text(160,154,"Vibrate in fixed positions",teal,20)}
-      `,320,179),moving ? "A voltage moves positive ions one way and negative ions the other." : "The ions have charge, but they cannot flow through the solid.");
+      `,320,179),moving ? "Positive ions move towards the negative electrode; negative ions move towards the positive electrode." : "The ions have charge, but they cannot flow through the solid.");
   }
   return compare(ions("Solid salt",solid,false),ions("Molten salt",liquid,true));
 }
