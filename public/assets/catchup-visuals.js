@@ -19,7 +19,7 @@ function arrow(x1,y1,x2,y2,color){
 var diagrams={
  hiatus:{
   label:"Sliding hiatus hernia",
-  caption:"The dashed bands show the diaphragm. Compare the black dots marking the gastro-oesophageal junction. In the sliding example the junction and part of the stomach are above the diaphragm.",
+  caption:"The dashed bands show the diaphragm. Compare the black dots marking the gastro-oesophageal junction. In the sliding example the junction and part of the stomach are above the diaphragm. On narrow screens, scroll sideways to compare both views.",
   image:svg("Two simplified side views. In the left view the oesophagus passes through the diaphragm and joins the stomach below it. In the right view the junction and the upper part of the stomach have slid above the diaphragm. The stomach still communicates with the oesophagus.",
    text(118,22,"Usual position",17,700)+text(356,22,"Sliding hiatus hernia",17,700)+
    '<path d="M240 36V222" stroke="#9aabba" stroke-width="1.5"/>'+
@@ -29,7 +29,7 @@ var diagrams={
    '<path d="M326 42H344V85Q360 77 370 92Q379 105 363 116Q396 135 393 166Q391 197 352 199Q329 201 309 191L286 203L280 190Q321 169 320 145Q316 130 320 111Q317 99 326 85Z"/>'+
    '</g><g fill="#192f3c"><circle cx="105" cy="131" r="5"/><circle cx="335" cy="87" r="5"/></g>'+
    text(145,65,"Oesophagus",13,600)+text(376,65,"Oesophagus",13,600)+
-   text(35,103,"Diaphragm",13,650)+text(281,103,"Diaphragm",13,650)+
+   text(50,103,"Diaphragm",13,650)+text(281,103,"Diaphragm",13,650)+
    text(144,168,"Stomach",15,650)+text(355,168,"Stomach",15,650),230)
  },
 

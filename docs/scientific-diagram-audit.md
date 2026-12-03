@@ -1413,7 +1413,7 @@ Source: `public/assets/catchup-visuals.js`; original generated teaching figures,
 
 | Source | Context and instructional purpose | Status |
 | --- | --- | --- |
-| `hiatus` | F171 `1.2.1.hiatus`; compare usual and sliding junction positions. | Not reviewed. |
+| `hiatus` | F171 `1.2.1.hiatus`; compare usual and sliding junction positions. | Updated and verified — P1: moved a clipped diaphragm label inside the figure and identified the narrow-screen scroll. |
 | `osmosis` | A-level `a2/osmosis`, `a2/membrane`; F170 `1.1.4`; explain net water movement. | Not reviewed. |
 | `chemiosmosis` | A-level `a5/chemios`, `a5/oxphos`; connect a proton gradient to ATP synthesis. | Not reviewed. |
 | `glucose` | A-level `a6/glucose`; F170 `3.1.1`; compare blood-glucose feedback pathways. | Not reviewed. |
@@ -1947,3 +1947,5 @@ KS3 comparison discovery: traced `ks3-explorations.js` through `explore()` and t
 KS3 inactive fallback reconciliation: traced every `renderIllustration()` and `labelledIllustration()` call in `ks3-catalogue.js`, and the opening/changed maps in `ks3-catchup-models.js`. `reaction-flask.svg`, `rock-samples.svg`, `photosynthesis.svg` and `displacement.svg` occur in the catalogue fallback mapping, but each corresponding active lesson has an opening model that takes precedence; the explicit explanation calls do not select these files. A repository search found no other production references. They are excluded as inactive rather than counted as reviewed; the replacement states remain in their own inventory entries. Recheck if the model map or fallback routing changes. See Git history.
 
 KS3 flower question follow-up: the previous mobile-label concern was caused by unused horizontal SVG margin. Tightened the viewBox around the existing artwork and widened its decorative frame slightly, leaving the scientific objects and text unchanged. The flower now uses the available question width; no additional answer cue was introduced. See Git history.
+
+Shared hiatus-hernia supplement: inspected the actual F171 worked example before and after at 320, 768 and 1280 px. The usual-position diaphragm label was clipped by the SVG edge; it now sits inside the viewBox, and the caption explains how to reach the second view on narrow screens. The junction markers and illustrated relationships are unchanged. The scroll region is focusable. Human catch-up, visual-integrity and site checks passed. Colour-vision simulation, browser zoom and manual screen-reader checks remain. See Git history for this change.
