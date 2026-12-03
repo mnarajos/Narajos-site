@@ -1379,6 +1379,31 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` creates the following original stills for `/science-catch-up/lesson/?topic=<id>`. Shared cell SVGs, the air-sac variants and periodic outline are recorded separately. Group repeat uses by source and inspect each still in its teaching and question context; the credited photographs elsewhere are excluded. See Git history.
+
+| Model and state | Lesson context and purpose | Status |
+| --- | --- | --- |
+| `osmosis(false)` | `osmosis`; compare movement across a partially permeable membrane. | Not reviewed. |
+| `osmosis(true)` | `osmosis` question; compare concentrations without movement arrows. | Not reviewed — preserve assessment demand. |
+| `activeTransport()` — root hair | `active-transport`; locate uptake from soil. | Not reviewed. |
+| `activeTransport()` — membrane | `active-transport`; show ions moving against a concentration difference. | Not reviewed. |
+| `mitosis()` — copied DNA | `mitosis`; show an example chromosome after copying. | Not reviewed. |
+| `mitosis()` — separated copies | `mitosis`; show copies in two nuclei. | Not reviewed. |
+| `mitosis()` — two cells | `mitosis`; show two cells after division. | Not reviewed. |
+| `atomicNumber()` — sodium-23 atom | `atomic-number`; show subatomic counts and electron shells. | Not reviewed. |
+| `atomicNumber()` — sodium-24 atom | `atomic-number`; compare an isotope. | Not reviewed. |
+| `atomicNumber()` — sodium ion | `atomic-number`; compare electron loss. | Not reviewed. |
+| `groups()` — lithium atom | `periodic-table`; compare outer electrons. | Not reviewed. |
+| `groups()` — sodium atom | `periodic-table`; compare outer electrons. | Not reviewed. |
+| `droppedBall()` — held, falling and at rest | `energy-stores`; show stages of an energy-transfer example. | Not reviewed — inspect each still. |
+| `power()` — seconds and totals | `energy-transfer`; compare power and total energy over time. | Not reviewed — inspect both states. |
+| `efficiencyNote()` | `energy-transfer`; illustrate useful energy as a fraction of input. | Not reviewed. |
+| `maintainedGradient()` — oxygen | `gas-exchange`; show ventilation and blood flow maintaining a difference. | Not reviewed. |
+| `maintainedGradient()` — air spaces | `gas-exchange`; compare surface area at equal total volume. | Not reviewed. |
+| `enzymes()` — cool, warm, heated | `enzymes`; compare substrate fit and temperature. | Not reviewed — inspect all three stills. |
+| `conduction()` — solid and molten | `ionic-conduction`; compare fixed and mobile ions. | Not reviewed — inspect both stills. |
+| `melting()` — ice and liquid water | `molecular-melting`; distinguish molecules from attractions between them. | Not reviewed — inspect both stills and question reuse. |
+
 Human Biology withdrawal-reflex sequence: `public/assets/science-sequences.js` also generates five static highlighted states used in `/human-biology/#catchup/f170/3.2.1` under “Trace a withdrawal reflex”. The pollen sequence is recorded separately above. Review the still states and their descriptions without changing sequence behaviour. See Git history.
 
 | Sequence state | Teaching purpose | Status |
@@ -1555,6 +1580,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/respiration/index.html` — Discovery: five fixed Compare pairs (`absorber`, `arrange`, `little`, `methods`, `radius`) and four Apply diagram sources (`utube`, `woodlice`, `syringe` including air variant, `btb`) are reviewed and recorded above; check remaining placements and accessibility verification. Live bench, plots and animated models remain in the separate simulation audit. PR #207 changes this shared file; recheck before edits.
 - [ ] `public/alevel/water-potential/index.html` — Discovery: the fixed `DIAG.bars` assessment graph is inventoried above; other `DIAG` entries are data tables. Live bench, plots and animated cell models remain in the separate simulation audit. Check static states and other contexts.
 - [ ] `public/assets/catchup-models.js` — Three shared air-sac variants and one CSS periodic-table outline inventoried above; inspect all contexts and states. Helpers are also used by other modules, which require separate discovery.
+- [ ] `public/assets/school-catchup-visuals.js` — Year 9 locally generated models and their distinct teaching/question states inventoried above; review each in context and resolve other reuses. Shared cell, air-sac and periodic sources are recorded separately.
 - [ ] `public/assets/catchup-visuals.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/diagram-practice.css` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/diagram-practice.js` — Not reviewed; identify relevant diagrams and contexts.
