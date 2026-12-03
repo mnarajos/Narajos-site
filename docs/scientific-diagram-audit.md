@@ -1784,12 +1784,12 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/diagram-practice/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/gcse/practicals/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/human-biology/challenge.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/human-biology/challenge.js` — Eleven active inline assessment figures and seven reused practice-SVG mappings are inventoried above; credited photographs and the unreferenced antibiotic fallback are excluded. Check remaining contexts and accessibility verification.
 - [ ] `public/human-biology/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/human-biology/membrane-components-revise.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/human-biology/membrane-components-revise.js` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/human-biology/membrane-components-revise.html` — Discovery complete: question shell loads the revision script; its four reused teaching figures are recorded separately.
+- [x] `public/human-biology/membrane-components-revise.js` — Discovery complete: optional reteach uses the four inventoried receptor, cholesterol, membrane and vesicle SVGs; no additional authored figure is generated here.
 - [ ] `public/human-biology/reproduction-simulation.js` — Discovery: six stage-review states reuse four inventoried F175 stills; interactive anatomy and changing states belong to the separate simulation audit. Check other static overlays and contexts.
-- [ ] `public/human-biology/skills.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/human-biology/skills.js` — Discovery: five shared graph dataset families inventoried above, including teaching, generated skills, transplant and Challenge uses; check outstanding states and accessibility.
 - [ ] `public/human-biology/teaching.js` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/index.html` — Discovery complete: Navigation and decorative icons; no student-facing scientific figure.
 - [x] `public/ks3/adaptation/index.html` — Discovery complete: five inline or CSS-drawn teaching states are inventoried above. The guided and check questions use text rather than additional adaptation diagrams; the external HHMI pictures are excluded.
