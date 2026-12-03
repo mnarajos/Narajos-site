@@ -4322,7 +4322,7 @@ FIGS.glucoseAB=function(){return svg("0 0 340 200","Two ring structures of gluco
 FIGS.aminoAcid=function(nl){var g=T_(105,105,"N")+Ln(95,95,78,80)+Ln(95,108,78,123)+T_(70,78,"H",{s:14})+T_(70,135,"H",{s:14})+Ln(117,100,158,100)+T_(170,105,"C")+Ln(170,90,170,62)+T_(170,55,"R")+Ln(170,110,170,138)+T_(170,152,"H",{s:14})+Ln(182,100,222,100)+T_(232,105,"C")+
  Ln(238,93,262,72)+Ln(232,90,256,69)+T_(268,66,"O")+Ln(242,103,270,118)+T_(290,128,"OH");
  if(nl)g+=Ln(60,105,30,150,"f-thin")+Ln(285,135,300,170,"f-thin")+Ln(178,50,230,24,"f-thin");
- return svg("0 0 340 200","Structural formula of an amino acid. A central carbon atom is bonded to an H, to an R group above it, to an N bonded to two H atoms on the left, and to a C on the right that is double bonded to an O and bonded to an OH.",g);};
+ return svg("0 0 340 200","Structural formula of an amino acid. A central carbon atom is bonded to an H, to an R above it, to an N bonded to two H atoms on the left, and to a C on the right that is double bonded to an O and bonded to an OH."+(nl?" Numbered leaders 1, 2 and 3 point respectively towards the N with H atoms, the C with O and OH, and the R above the central carbon.":""),g);};
 FIGS.dipeptide=function(){var y=110,xs=[30,85,140,195,250,305],g="";
  g+=T_(30,y+5,"H₂N")+Ln(48,y,73,y)+T_(85,y+5,"C")+Ln(97,y,128,y)+T_(140,y+5,"C")+Ln(152,y,183,y)+T_(195,y+5,"N")+Ln(207,y,238,y)+T_(250,y+5,"C")+Ln(262,y,293,y)+T_(305,y+5,"C")+Ln(317,y,330,y)+T_(345,y+5,"OH",{s:14});
  g+=Ln(85,y-10,85,y-38)+T_(85,y-44,"R₁")+Ln(85,y+10,85,y+38)+T_(85,y+54,"H",{s:14});
@@ -4330,14 +4330,14 @@ FIGS.dipeptide=function(){var y=110,xs=[30,85,140,195,250,305],g="";
  g+=Ln(195,y-10,195,y-38)+T_(195,y-44,"H",{s:14});
  g+=Ln(250,y-10,250,y-38)+T_(250,y-44,"R₂")+Ln(250,y+10,250,y+38)+T_(250,y+54,"H",{s:14});
  g+=Ln(301,y+10,301,y+36)+Ln(309,y+10,309,y+36)+T_(305,y+52,"O");
- return svg("0 0 370 200","Structural formula of a dipeptide, from left to right: H2N, a carbon with R1 above and H below, a carbon double bonded to O below it, an N with H above it, a carbon with R2 above and H below, and a carbon double bonded to O below it, ending in OH.",g);};
-FIGS.triglyc=function(nl){var g="";[50,110,170].forEach(function(y,i){g+=T_(42,y+5,i===1?"CH":"CH₂")+Ln(62,y,86,y)+T_(97,y+5,"O")+Ln(108,y,130,y)+T_(140,y+5,"C")+Ln(136,y-9,136,y-26)+Ln(144,y-9,144,y-26)+T_(140,y-30,"O",{s:13});
+ return svg("0 0 370 200","Structural formula of a dipeptide, from left to right: H2N, a carbon with R1 above and H below, a carbon double bonded to O below it, an N with H above it, a carbon with R2 above and H below, and a carbon double bonded to O below it, ending in OH. Positions 1 to 4 mark the four successive bonds from the first central carbon to the C double bonded to O, then to N, then to the second central carbon, then to the final C.",g);};
+FIGS.triglyc=function(nl,spot){var g="";[50,110,170].forEach(function(y,i){g+=T_(42,y+5,i===1?"CH":"CH₂")+Ln(62,y,86,y)+T_(97,y+5,"O")+Ln(108,y,130,y)+T_(140,y+5,"C")+Ln(136,y-9,136,y-26)+Ln(144,y-9,144,y-26)+T_(140,y-30,"O",{s:13});
   var d="M152 "+y;for(var k=0;k<9;k++){d+=" L"+(170+k*18)+" "+(y+(k%2?-8:8));}g+='<path class="f-ink" style="fill:none" d="'+d+'"/>';
   if(i===1){var x1=170+3*18,y1=y-8,dx=18,dy=16;g+='<line class="f-ink" x1="'+(x1+0.2*dx-4.5)+'" y1="'+(y1+0.2*dy+5)+'" x2="'+(x1+0.8*dx-4.5)+'" y2="'+(y1+0.8*dy+5)+'"/>';}});
  g+=Ln(42,62,42,96)+Ln(42,122,42,156);
  if(nl)g+=Ln(42,182,42,200,"f-thin")+Ln(122,176,180,202,"f-thin")+Ln(300,40,300,22,"f-thin");
- return svg("0 0 340 230","Structural formula of a triglyceride. On the left, a glycerol backbone of three carbons stacked vertically. Each carbon is joined through an O to a C that is double bonded to an O, then to a zigzag hydrocarbon chain. The top and bottom chains have only single bonds. The middle chain has one carbon to carbon double bond.",g);};
-FIGS.triglycS=function(){return FIGS.triglyc(false);};
+ return svg("0 0 340 230","Structural formula of a triglyceride. On the left, three carbons are stacked vertically. Each carbon is joined through an O to a C that is double bonded to an O, then to a zigzag hydrocarbon chain. The top and bottom chains have only single bonds. The middle chain has one carbon to carbon double bond."+(nl?" Numbered leaders 1, 2 and 3 point respectively to the left-hand carbon chain, an O-to-C link, and the top zigzag chain.":spot?" Positions 1, 2 and 3 mark the top, middle and bottom chains respectively.":""),g);};
+FIGS.triglycS=function(){return FIGS.triglyc(false,true);};
 FIGS.nucleotide=function(){var g=Ln(84,84,122,108)+Ln(178,110,215,110)+'<circle class="f-p" cx="70" cy="75" r="20"/>'+'<polygon class="f-cyto" points="150,82 178,102 168,136 132,136 122,102"/>'+'<circle cx="150" cy="82" r="7" style="fill:var(--card)"/>'+T_(150,86,"O",{s:11})+'<rect class="f-n" x="215" y="88" width="90" height="44" rx="6"/>';
  return svg("0 0 340 200","Diagram of a nucleotide: a circle joined to a five-sided ring containing an oxygen atom, which is joined to a rectangle.",g);};
 FIGS.gelFig=function(){var g='<rect x="20" y="22" width="300" height="160" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:2"/>',L=[["Marker",50,[40,58,76,94,112,130,148,166]],["Crime scene",110,[58,94,148]],["Suspect 1",170,[58,112,148]],["Suspect 2",230,[58,94,148]],["Suspect 3",290,[76,94,166]]];

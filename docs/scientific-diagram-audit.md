@@ -2297,16 +2297,18 @@ GCSE infrared and magnetism follow-up: reviewed each actual question context at 
 
 ## A-level revision generated question figures: initial inventory
 
-The following are distinct `FIGS` sources in `public/alevel/index.html` referenced by live `DATA` question objects. The topic codes identify `/alevel/#topic-{code}`; the example prompt establishes an assessment purpose and repeated uses are grouped by source. Extraction rendered each source and separated 77 SVGs from nine table-only sources. The source file was imported in `3d86cb7`; verify original authorship and exclude externally derived work where uncertain. These entries are **Not reviewed**: inspect actual assessment states, alternatives and responsive views without revealing answers. Dynamic figures, graph-sketch and Venn choices, question banks outside `DATA`, and any additional references still need discovery. See Git history.
+The following are distinct `FIGS` sources in `public/alevel/index.html` referenced by live `DATA` question objects. The topic codes identify `/alevel/#topic-{code}`; the example prompt establishes an assessment purpose and repeated uses are grouped by source. Extraction rendered each source and separated 77 SVGs from nine table-only sources. The source file was imported in `3d86cb7`; verify original authorship and exclude externally derived work where uncertain. Entries marked **Not reviewed** still need assessment-state, alternative and responsive inspection without revealing answers. Dynamic figures, graph-sketch and Venn choices, question banks outside `DATA`, and any additional references still need discovery. See Git history.
+
+A-level biomolecule follow-up: actual question renderer and questions were exercised in a local browser fixture, with correct label placement and spot-answer feedback checked by `scripts/check-alevel-biomolecule-diagrams.mjs`. Text-alternative changes do not alter the graphics or answers. Manual screen-reader use, actual browser zoom, colour-vision simulation and authorship provenance remain to check; a mobile peptide-target layout improvement is deferred. See Git history and PR #198.
 
 | Source figure | Topic | Example assessment and reuse | Status |
 | --- | --- | --- | --- |
 | `glucoseAB` | a1 | Look at the diagram. Which molecule is α-glucose? (1 use). | Not reviewed — provenance and rendered states to check. |
 | `calibGraph` | a1,a6 | The calibration curve was made with known glucose concentrations. The treated liquid from an unknown sample gave an absorbance of… (4 uses). | Not reviewed — provenance and rendered states to check. |
-| `triglyc` | a1 | Label this triglyceride. (1 use). | Not reviewed — provenance and rendered states to check. |
-| `triglycS` | a1 | Tap the unsaturated fatty acid. (1 use). | Not reviewed — provenance and rendered states to check. |
-| `aminoAcid` | a1 | Label the general structure of an amino acid. (1 use). | Not reviewed — provenance and rendered states to check. |
-| `dipeptide` | a1 | Tap the peptide bond. (1 use). | Not reviewed — provenance and rendered states to check. |
+| `triglyc` | a1 | Label this triglyceride. (1 use). | Updated and verified — P1: removed the answer from the alternative and mapped the numbered leaders to visible structures. Inspected the initial and correctly filled question at 320 and 1280 px. PR #198. |
+| `triglycS` | a1 | Tap the unsaturated fatty acid. (1 use). | Updated and verified — P1: mapped numbered targets to the three visible chains in the alternative without naming the answer. Inspected the mobile question and checked correct feedback. PR #198. |
+| `aminoAcid` | a1 | Label the general structure of an amino acid. (1 use). | Updated and verified — P1: removed an answer label from the alternative and mapped the numbered leaders to visible structures. Inspected the initial and correctly filled question at 320 and 1280 px. PR #198. |
+| `dipeptide` | a1 | Tap the peptide bond. (1 use). | Updated and verified — P1: mapped numbered targets to successive bonds in the alternative without naming the answer. Correct feedback checked. Deferred P1: on mobile, target circles crowd and obscure the formula; a roomier assessment layout needs careful target and interaction verification. PR #198. |
 | `inhibGraph` | a1 | Look at the graph. Which line shows the reaction with a competitive inhibitor? (2 uses). | Not reviewed — provenance and rendered states to check. |
 | `tangentGraph` | a1 | Use the tangent drawn at time 0. What is the initial rate of oxygen release? (1 use). | Not reviewed — provenance and rendered states to check. |
 | `nucleotide` | a1 | Label this nucleotide. (1 use). | Not reviewed — provenance and rendered states to check. |

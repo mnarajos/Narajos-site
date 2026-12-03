@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+const {server, base} = await servePublic();
+const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
+try {
+  for (const width of [320, 1280]) {
+    const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    // Expose only a test fixture; the real question renderer and data remain unchanged.
+    await page.route('**/alevel/', async route => {
+      const response = await route.fetch();
+      const html = (await response.text()).replace('if(window.name==="kstest")window.__k=',
+        'if(window.name==="kstest")window.__auditShow=(c,f)=>{const cc=DATA.a1.byId[c];startLesson("a1",cc);L.queue=[cc.qs.find(q=>q.fig===f),DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase="q";showQ()};if(window.name==="kstest")window.__k=');
+      await route.fulfill({response,body:html});
+    });
+    await page.addInitScript(() => { window.name = 'kstest'; });
+    await page.goto(base + '/alevel/');
+    async function load(concept, fig) {
+      await page.evaluate(([c,f]) => window.__auditShow(c,f),[concept,fig]);
+      return page.locator('svg[role="img"]').last();
+    }
+    let svg = await load('lipids','triglyc');
+    let alt = await svg.getAttribute('aria-label');
+    assert.doesNotMatch(alt, /glycerol|ester bond|fatty acid/i);
+    assert.match(alt, /Numbered leaders 1, 2 and 3/);
+    for (const [i,name] of ['glycerol','ester bond','fatty acid'].entries()) {
+      await page.getByRole('button',{name,exact:true}).click();
+      await page.getByRole('button',{name:`Position ${i+1}: empty`}).click();
+    }
+    await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    svg = await load('proteins','aminoAcid');
+    alt = await svg.getAttribute('aria-label');
+    assert.doesNotMatch(alt, /amine group|carboxyl group|R group/i);
+    assert.match(alt, /Numbered leaders 1, 2 and 3/);
+    for (const [i,name] of ['amine group','carboxyl group','R group'].entries()) {
+      await page.getByRole('button',{name,exact:true}).click();
+      await page.getByRole('button',{name:`Position ${i+1}: empty`}).click();
+    }
+    await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    svg = await load('lipids','triglycS');
+    assert.match(await svg.getAttribute('aria-label'), /Positions 1, 2 and 3 mark the top, middle and bottom/);
+    await page.getByRole('button',{name:'Position 2: empty'}).click();
+    await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    svg = await load('proteins','dipeptide');
+    assert.match(await svg.getAttribute('aria-label'), /Positions 1 to 4 mark the four successive bonds/);
+    await page.getByRole('button',{name:'Position 2: empty'}).click();
+    await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
+    await page.close();
+  }
+  console.log('A-level biomolecule figure alternatives and answer checks passed.');
+} finally {
+  await browser.close();
+  server.close();
+}
