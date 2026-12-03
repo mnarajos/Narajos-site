@@ -21,8 +21,8 @@ const extendedJourneys = {
   "states-of-matter": {
     practiceHint: "Watch the particles change neighbours. Do the circles change size?",
     teaching: [
-      ["Warm the solid", "Press Heat once. The particles vibrate faster around the same positions. The substance gets warmer and stays solid."],
-      ["Watch the particles slide", "A liquid can flow because its particles can move past each other. They stay close together. The same particles are present before and after melting."],
+      ["Warm the solid", "Press Heat once. The particles vibrate faster around the same positions. The substance gets warmer and stays solid. At its melting point, the temperature stops rising while it melts."],
+      ["Watch the particles slide", "While pure ice melts, energy supplied helps overcome attractions between water particles instead of increasing their average kinetic energy. The temperature stays steady until melting finishes. The same particles can then move past each other."],
       ["Compare a liquid and a gas", "Gas particles have much more space between them. When you squeeze a gas, they can move closer. A liquid changes very little in volume when squeezed."],
     ],
     transfer: question("In the model, you keep heating the liquid as it starts to boil. What happens to the temperature while liquid and gas are both present?",

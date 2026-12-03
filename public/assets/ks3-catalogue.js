@@ -460,6 +460,10 @@ function renderLesson(lesson, year, index) {
       explanation.append(media);
     }
   });
+  if (lesson.id === "health-and-lifestyle") {
+    const sequence = renderVisual({type: "flow", caption: "From food to cells", panels: ["Food is eaten", "Digestion breaks large molecules into small soluble molecules", "Small intestine absorbs nutrients into blood", "Blood carries nutrients to cells"]});
+    explanation.append(sequence);
+  }
   teaching.append(recallFor(lesson.id), explanation);
   if (fairTests) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),
