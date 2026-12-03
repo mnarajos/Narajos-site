@@ -208,6 +208,11 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-exchange-figures.js` — `a3/sav/0` | A-level surface area to volume `/alevel/#catchup-a3-sav`; compare cube ratios. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-exchange-figures.js` — `a3/insects/0` | A-level insect exchange `/alevel/#catchup-a3-insects`; trace oxygen through tracheae. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-exchange-figures.js` — `a3/leafgas/0` | A-level leaf gas exchange `/alevel/#catchup-a3-leafgas`; trace carbon dioxide to a mesophyll cell. | Updated and verified — P1: extended the arrow to the cell, matching the caption. |
+| `public/alevel/catchup-exchange-figures.js` — `a3/leafgas/1` | Same lesson; show water vapour leaving a sunken stoma. | Updated and verified — P2: moved the pore leader clear of its label. |
+| `public/alevel/catchup-exchange-figures.js` — `a3/haemo/1` | A-level haemoglobin `/alevel/#catchup-a3-haemo`; interpret a qualitative dissociation curve. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-pedigree-figures.js` — `a7/pedigree/0` | A-level pedigree lesson `/alevel/#catchup-a7-pedigree`; labelled autosomal-recessive example. Also a related visual in `/alevel/inheritance-carrier/#diagram`. | Deferred — P1: labels are small in the narrow practice context; lesson checked. Exam Skills key-ideas reuse remains to check. |
 | `public/alevel/catchup-pedigree-figures.js` — `a7/pedigree/1` | Same lesson; explain affected parents with an unaffected daughter under an autosomal-dominant model. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-pedigree-figures.js` — `a7/pedigree/2` father and daughter | Pedigree lesson and `/alevel/#catchup-a7-sexlink`; show why an unaffected father cannot pass the recessive X to an affected daughter under the stated model. | Reviewed — no change in checked lessons; Exam Skills worked-example reuse remains to check. |
@@ -1266,7 +1271,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — All thirteen locally defined figures recorded above; discover remaining placements and uses and complete accessibility checks.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-exchange-extra-figures.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification. Figures invoked from other modules remain in discovery.
-- [ ] `public/alevel/catchup-exchange-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-exchange-figures.js` — Five figures recorded above; identify and inspect remaining diagrams, placements and accessibility verification.
 - [ ] `public/alevel/catchup-farming-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-foundation-gene-figures.js` — Five locally defined figures recorded above; check replaced/reused figures and outstanding accessibility verification.
@@ -1379,3 +1384,5 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/terms/index.html` — Not reviewed; identify relevant diagrams and contexts.
 
 A-level pedigree teaching and assessment: inspected four teaching figures in the pedigree lesson and both X-linked figures again in the sex-linkage lesson at 320 and 1280 px; inspected the separate assessment evidence at 320, 768 and 1280 px. The stated penetrance assumptions and cross probabilities are preserved; the evidence state omits genotype and inheritance labels. The narrow practice reuse of the recessive example was previously checked at 320 px and remains deferred under the shared practice layout issue. No source changes. Tablet inspection of teaching figures, contrast, colour-vision, zoom, screen-reader and remaining Exam Skills uses remain to check. See Git history for this review.
+
+A-level exchange first group: inspected the five figures in their key-ideas lessons at 320 and 1280 px. Extended the carbon-dioxide arrow to the mesophyll cell and moved the sunken-stoma pore leader off its label; inspected both before and after at 320 and 1280 px and after at 768 px. The surface-to-volume ratios and qualitative saturation axes agree with the captions. Visual-integrity and site checks passed; other uses, tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
