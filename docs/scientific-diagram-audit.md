@@ -208,6 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-exchange-disease-figures.js` — `a2/membrane/1`, membrane components | A-level membranes `/alevel/#catchup-a2-membrane`; identify carbohydrates and cholesterol. | Updated and verified — P1: routed the cholesterol leader between lipid heads. |
+| `public/alevel/catchup-exchange-disease-figures.js` — `a2/membrane/1`, beetroot | Same lesson; illustrate a permeability comparison. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-exchange-disease-figures.js` — `a3/lungdata/1`, spirometer | A-level lung data `/alevel/#catchup-a3-lungdata`; read tidal volume from a trace. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-exchange-disease-figures.js` — `a3/lungdata/1`, disease comparison | Same lesson; compare gas-exchange changes. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-gene-control-figures.js` — `a8/invivo/0` | A-level in-vivo amplification `/alevel/#catchup-a8-invivo`; illustrate plasmid and fragment joining. | Updated and verified — P1: added a pointer and caption to identify the inserted fragment without colour. |
 | `public/alevel/catchup-gene-control-figures.js` — `a8/probes/0` | A-level probes `/alevel/#catchup-a8-probes`; illustrate complementary binding. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-gene-control-figures.js` — `a8/transfac/0` | A-level transcription factors `/alevel/#catchup-a8-transfac`; show a factor at a promoter. | Reviewed — no change; no priority finding in checked use. |
@@ -343,6 +347,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level exchange and disease: inspected all four locally defined figures at 320 and 1280 px. Rerouted the cholesterol leader through a gap between phospholipid heads and inspected the result at 320, 768 and 1280 px; checked its render call site. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level gene control: inspected the plasmid-joining and probe figures at 320 and 1280 px. Added a pointer and caption identifying the inserted fragment without colour; inspected the result at 320, 768 and 1280 px and grayscale at 320 px. Checked explicit reuse references; visual-integrity and site checks passed. Also inspected both unchanged epigenetics figures in `/alevel/#catchup-a8-ctx8` and `/alevel/#catchup-a8-traps8` at 320 and 1280 px. Tablet inspection of unchanged figures, contrast, further colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1016,7 +1022,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-exchange-disease-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-exchange-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-exchange-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-farming-figures.js` — Not reviewed; identify relevant diagrams and contexts.
