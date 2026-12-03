@@ -1379,6 +1379,12 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixed scale and apparatus frame inside the interactive toy-ramp model on `/teaching/focused-writing/order/`. The toy, board, release point and stop are dynamic; the fixed scale and its caption can be reviewed without altering simulation behaviour. The separately authored static worked-example ramp SVG is already recorded above. See Git history.
+
+| Diagram component | Instructional purpose | Status |
+| --- | --- | --- |
+| Toy-ramp frame and ruler (`public/assets/toy-ramp.js`) | Focused Writing activity; provide the measurement scale for the ramp model. | Not reviewed — inspect actual states and adjacent accessible measurements. |
+
 KS3 enzyme investigation discovery: `/teaching/enzyme-investigations/ks3/` has an authored initial SVG and `public/assets/enzyme-investigation.js` generates four fixed visual states when students test the enzyme/substrate pairs. These are still diagrams within an activity; review their scientific simplification, labels and alternatives without changing its behaviour. The GCSE and A-level pages load the script but contain no `data-enzyme-model` host. See Git history.
 
 | Diagram state | Instructional purpose | Status |
@@ -1635,7 +1641,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/assets/simulation-shell.css` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/site.css` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/stretch.css` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/toy-ramp.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/assets/toy-ramp.js` — Fixed apparatus frame and ruler inventoried above. Dynamic toy movement and experiment behaviour belong to the simulation audit.
 - [ ] `public/diagram-practice/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/gcse/practicals/index.html` — Not reviewed; identify relevant diagrams and contexts.
