@@ -1476,6 +1476,47 @@ additions.push({
  correctionHint:"Start with the gap in P. Is it level with the upper or lower chambers?",
  hintCue:"Look at which pair of chambers shares each gap."
 });
+additions.push({
+ id:"f171-route-evidence-transfer",unit:"f171",area:1,section:"1.3.1",catchup:"1.3.1.bacteria",type:"single",level:"apply",
+ stem:"A fictional report describes three exposures: A, bacteria pass between people when an infected wound touches broken skin; B, bacteria are inhaled in shared air; C, an infected tick bites a person. Which classification matches the evidence?",
+ options:["A direct contact; B air; C vector", "A air; B direct contact; C contaminated food", "A vector; B air; C direct contact", "A direct contact; B vector; C air"],correct:0,
+ model:"A is direct contact, B is airborne exposure and C involves a tick vector.",
+ explain:"Follow how the organism moves between sources and hosts. Broken skin is an entry portal in A and C; it does not make the routes identical.",
+ optionFeedback:["","The report describes touching in A and inhalation in B; no food exposure is described.","A involves touching, whereas C involves an organism carrying the pathogen.","B describes inhalation and C identifies a tick carrying infection."],
+ misconception:"A route of transmission and a portal of entry describe different parts of an exposure.",hintCue:"Find how the pathogen travels before identifying where it enters."
+},{
+ id:"f171-risk-evidence-transfer",unit:"f171",area:1,section:"1.2.2",catchup:"1.2.1.airways",type:"single",level:"apply",
+ stem:"In a fictional observational study, COPD was more common in a group exposed to workplace dust than in a group without that exposure. Smoking histories and ages were not recorded. Which conclusion is justified?",
+ options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the sole cause of every COPD case in the first group.","Smoking cannot affect COPD because dust exposure was measured.","The association proves that changing dust exposure will prevent every case."],correct:0,
+ model:"The groups show an association. The unmeasured differences prevent this comparison alone from establishing the size of a causal effect.",
+ explain:"A risk factor changes the probability of an outcome, not the certainty for an individual. COPD can involve multiple factors; an observational difference can also reflect differences between groups.",
+ optionFeedback:["","A group association does not establish a sole cause for each individual.","The study did not measure smoking, so it cannot rule out its contribution.","An association alone does not establish causation or guarantee prevention."],
+ misconception:"A risk factor is neither a certain diagnosis nor necessarily the only cause.",hintCue:"Consider what else might differ between the groups."
+},{
+ id:"f170-receptor-response-transfer",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
+ stem:"In a fictional experiment, cells exposed to a signalling molecule normally increase glucose uptake. A treatment blocks the molecule's binding to a surface receptor; uptake no longer rises. The cells still take up glucose without the signal. Which interpretation best fits?",
+ options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor must be the glucose channel because uptake changed.","The treatment stopped all glucose transport.","The signal must have passed through the lipid bilayer to bind DNA."],correct:0,
+ model:"Surface binding contributes to the response that increases uptake. Baseline uptake continues, and the experiment does not identify the glucose transporter.",
+ explain:"A receptor can relay a signal to processes inside the cell. A change in uptake after blocking binding does not establish that the receptor carries glucose across the membrane.",
+ optionFeedback:["","The response depends on binding, but the experiment does not identify the protein that transports glucose.","Baseline glucose uptake continues.","The stated observation concerns binding at the cell surface, not entry to the nucleus."],
+ misconception:"A membrane receptor can change transport without being the transporter.",hintCue:"Separate detection of the signal from movement of glucose."
+},{
+ id:"f170-cytokinesis-evidence-transfer",unit:"f170",area:1,section:"1.1.5",catchup:"1.1.5",type:"single",level:"apply",
+ stem:"A time-lapse of an animal cell shows separated chromosome groups, then two nuclei inside one boundary. Later a furrow closes and two cells are visible. What does the later change show?",
+ options:["Cytokinesis has divided the cytoplasm into two cells after nuclear division.","DNA replication has produced two nuclei without nuclear division.","The furrow is the separation of sister chromatids at anaphase.","Two nuclei prove that two cells existed before the furrow closed."],correct:0,
+ model:"The closing furrow divides the cytoplasm, completing cytokinesis and producing two cells.",
+ explain:"Chromosome separation and re-formation of nuclei are events of nuclear division. Cytokinesis separates the cell contents; two nuclei alone do not establish two separate cells.",
+ optionFeedback:["","DNA replication precedes nuclear division and does not itself form two nuclei.","Chromatids separated earlier. The furrow divides the cell's cytoplasm.","The observation describes one cell boundary around both nuclei before the furrow closes."],
+ misconception:"Nuclear division and division of the whole cell are distinguishable events.",hintCue:"Track the cell boundary as well as the nuclei."
+},{
+ id:"f171-tb-symptom-evidence-transfer",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.bacteria",type:"single",level:"apply",
+ stem:"A fictional patient reports a persistent cough and fatigue, and has a measured fever. A student concludes that these findings alone prove pulmonary tuberculosis. Which evaluation is best?",
+ options:["The findings can occur in TB but also have other causes; further investigation is needed.","Fever proves TB because it is measured rather than reported.","Fatigue rules out TB because it is a symptom rather than a sign.","A cough proves TB is present and infectious."],correct:0,
+ model:"The findings are compatible with TB but are not specific enough to establish the diagnosis.",
+ explain:"A measured fever is an observable sign; fatigue and cough are experienced or reported symptoms. These findings can prompt investigation, but other illnesses can produce them too.",
+ optionFeedback:["","An objective sign is not necessarily specific to one disease.","A symptom can be relevant evidence, even though it is not sufficient on its own.","Cough has several possible causes and cannot establish infectiousness by itself."],
+ misconception:"A genuine sign or symptom can be useful evidence without identifying one disease.",hintCue:"Consider whether the same findings could have another cause."
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
