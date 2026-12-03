@@ -1386,8 +1386,10 @@ Exam Skills local diagram discovery: `public/alevel/exam-skills.js` generates a 
 | `public/alevel/exam-skills.js` — `graph()` | Osmosis Exam Skills; read a water-potential calibration. | Not reviewed — confirm mounted states and inspect. |
 | `public/alevel/exam-skills.js` — `pressureGraph(step)` | Cardiac-pressure Exam Skills; compare pressure traces in worked and question states. | Not reviewed — inspect individual states and preserve assessment demand. |
 | `public/alevel/exam-skills.js` — `visual("regulation")` | Regulation Exam Skills; illustrate chromatin and transcription access. | Not reviewed — confirm mounted states and inspect. |
-| `public/alevel/exam-skills.js` — epistasis worked-step visual | Epistasis Exam Skills; explain masking between two genes. | Not reviewed — inspect in its worked context. |
+| `public/alevel/exam-skills.js` — epistasis visual | Epistasis Exam Skills `/alevel/#exam-a7epistasis` key idea; explain masking between two genes. | Reviewed — no change in the checked key-idea context. |
 | `public/alevel/exam-skills.js` — `pathway(step)` | Enzyme and inhibition Exam Skills; illustrate directional relationships. | Not reviewed — enumerate and inspect mounted variants. |
+
+Exam Skills epistasis key idea: inspected the rendered model at 320, 768 and 1280 px. The model explicitly conditions black and brown on pigment being made, and says `ee` prevents pigment regardless of B; the caption and existing text alternative convey that masking. Labels remain separated at the checked widths. No source changes. Confirm worked-step reuse and check contrast, colour-vision, browser zoom and screen-reader behaviour. See Git history.
 
 Discovery note: `f175-many-villi.svg` and `placental-exchange.svg` have no active use found; the latter is stored in an unconsumed deferred field. Existing catch-up checks assert neither is rendered in the placenta lesson. Recheck if activated.
 
