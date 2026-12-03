@@ -124,7 +124,7 @@ var diagrams={
  },
  expression:{
   label:"Gene expression in eukaryotes",
-  caption:"A DNA template is transcribed into pre-mRNA, introns are removed to make mature mRNA, and ribosomes translate its codons.",
+  caption:"A DNA template is transcribed into pre-mRNA, introns are removed to make mature mRNA, and ribosomes translate its codons. On narrow screens, scroll sideways to see the full sequence.",
   image:svg("Eukaryotic gene expression: DNA is transcribed to pre-mRNA, which is spliced to mRNA, which is translated to a polypeptide.",
    box(10,55,102,57,"#e9effb")+box(135,55,102,57,"#e7f5ee")+box(260,55,102,57,"#f8ebf8")+box(385,55,85,57,"#fff0df")+
    text(61,89,"DNA",19,800)+text(186,89,"pre-mRNA",15,700)+text(311,89,"mRNA",19,800)+text(427,89,"Protein",16,700)+
@@ -135,7 +135,7 @@ var diagrams={
  },
  photosynthesis:{
   label:"Two stages of photosynthesis",
-  caption:"Light-dependent reactions generate ATP and reduced NADP; these support carbon fixation in the Calvin cycle.",
+  caption:"Light-dependent reactions generate ATP and reduced NADP; these support carbon fixation in the Calvin cycle. On narrow screens, scroll sideways to see both stages.",
   image:svg("Light and water support light-dependent reactions in the thylakoid membranes, generating oxygen, ATP, and reduced NADP. ATP and reduced NADP support the Calvin cycle in the stroma where carbon dioxide is fixed.",
    box(16,65,198,88,"#e4f1fa")+box(266,65,198,88,"#e9f4e4")+
    text(115,90,"Light-dependent",18,700)+text(115,113,"reactions",18,700)+text(115,138,"Thylakoid membranes",13,500)+
