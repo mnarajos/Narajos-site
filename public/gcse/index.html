@@ -4035,8 +4035,8 @@ FIGS.shcGraph=function(){return lineChart({label:"Line graph of the temperature 
   pts:[[0,20],[100,25],[200,30],[300,35],[400,40],[500,45],[600,50]],x0:0,x1:600,xs:100,xm:50,xd:0,y0:10,y1:60,ys:10,ym:5,xt:"Time (s)",yt:"Temperature (°C)"});};
 FIGS.sankey=function(){return svg("0 0 340 190","Sankey diagram for a lamp. 100 joules of electrical energy goes in. 20 joules is transferred usefully as light. 80 joules is wasted, transferred to thermal stores.",
   '<rect class="f-bar" x="10" y="40" width="140" height="100"/><text class="f-in" x="80" y="95" text-anchor="middle">100 J in</text>'+
-  '<path class="f-use" d="M150 40H290V30L320 50L290 70V60H150Z"/><text class="f-txt" x="230" y="22" text-anchor="middle">20 J light (useful)</text>'+
-  '<path class="f-waste" d="M150 60H230V160H240L190 185L140 160H150Z"/><text class="f-txt" x="240" y="115">80 J thermal</text><text class="f-sm" x="240" y="132">(wasted)</text>');};
+  '<path class="f-use" style="stroke:var(--ink);stroke-width:1.5" d="M150 40H290V30L320 50L290 70V60H150Z"/><text class="f-txt" x="230" y="22" text-anchor="middle">20 J light (useful)</text>'+
+  '<path class="f-waste" d="M150 60H230V160H240L190 185L140 160H150Z"/><text class="f-txt" x="240" y="115">80 J thermal</text><text class="f-sm" style="font-size:15px" x="240" y="132">(wasted)</text>');};
 FIGS.ramp=function(){return svg("0 0 320 175","A ball at the top of a smooth ramp. The top of the ramp is 2.0 metres above the bottom.",
   '<line class="f-axis" x1="10" x2="310" y1="150" y2="150"/><path class="f-cyto" d="M70 40V150H295Z"/>'+circ(82,29,11,"f-ball")+
   '<line class="f-thin" x1="45" y1="42" x2="45" y2="148"/><path class="f-ink" d="M39 50l6-8 6 8M39 140l6 8 6-8"/><text class="f-txt" x="38" y="100" text-anchor="end">2.0 m</text>');};
