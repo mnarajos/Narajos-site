@@ -1397,7 +1397,7 @@ KS3 explanation-figure discovery: `public/assets/ks3-step-visuals.js` generates 
 | `earthOrbit()` | KS3 space; compare rotation and orbit. | Reviewed — no change in checked explanation. |
 | `electromagnet()` | KS3 electricity; show a coil in a complete circuit. | Reviewed — no change in checked explanation. |
 | `neutralisation()` | KS3 acids and alkalis; interpret pH change. | Reviewed — no change in checked explanation. |
-| `breathing()` | KS3 respiration; distinguish breathing from cellular respiration. | Not reviewed. |
+| `breathing()` | KS3 respiration; distinguish breathing from cellular respiration. | Updated and verified — P1: moved the in/out arrows into the depicted airway. |
 | `humanFertilisation()` — flower and human | KS3 reproduction; compare fertilisation contexts. | Not reviewed — inspect both figures. |
 | `rockFormation()` — sedimentary and igneous | KS3 earth structure; compare formation routes. | Not reviewed — inspect both figures. |
 | `atomsRearranged()` | KS3 chemical reactions; track atoms before and after. | Not reviewed. |
@@ -1412,6 +1412,8 @@ KS3 electromagnet explanation: inspected the closed-loop schematic at 320, 768 a
 KS3 rotation and orbit: inspected the space explanation at 320, 768 and 1280 px. The spin arrow and orbital path are distinct, their approximate periods are labelled, and the caption says sizes and distances are not to scale. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 pH change: inspected the alkali-addition explanation at 320, 768 and 1280 px. The linearly spaced readings move from pH 3 to pH 6, both below the labelled neutral value 7; the caption and alternative explain the outcome without requiring colour. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 breathing explanation: the two airflow arrows sat outside the central airway even though the alternative said both use it. Moved the arrows into the airway while retaining their directions, labels and the existing scientific description. Compared the rendered figure before and after at 320, 768 and 1280 px; the arrows remain distinct and clear of the outline. KS3 explanation-visual, catch-up visual-integrity, site and diff checks passed. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional diagrams from `ks3-lessons.js` using HTML/CSS and SVG. The following were confirmed visible in their Learn contexts; repeated worked uses share the same source. The comparisons in `ks3-explorations.js`, question references and other dynamic states need separate triage. Tables, decorative icons and the animated particle simulation are not counted as standalone diagrams. See Git history.
 
