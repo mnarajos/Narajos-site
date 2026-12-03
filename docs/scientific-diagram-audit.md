@@ -1772,10 +1772,10 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/human-biology/teaching.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/ks3/adaptation/index.html` — Discovery complete: five inline or CSS-drawn teaching states are inventoried above. The guided and check questions use text rather than additional adaptation diagrams; the external HHMI pictures are excluded.
-- [ ] `public/ks3/cells/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/ks3/cells/index.html` — Discovery complete: the palisade and cheek SVGs and guided reuse are inventoried above. The credited micrographs and the annotated photograph overlay are excluded.
 - [ ] `public/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/ks3/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/ks3/particles/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/ks3/particles/index.html` — Discovery complete: the shared gas-syringe diagram and guided compressed-gas reference are inventoried above. The animated gas-pressure canvas belongs to the simulation audit; its changing vessel and particles are not separate static diagrams.
 - [ ] `public/privacy/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/science-catch-up/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/science-catch-up/lesson/index.html` — Not reviewed; identify relevant diagrams and contexts.
