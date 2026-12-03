@@ -4097,7 +4097,7 @@ FIGS.rippleTank=function(){return svg("0 0 345 220","Side view of a ripple tank.
  '<path class="f-thin" style="stroke-dasharray:4 4" d="M152 36L70 118M168 36L250 118"/>'+
  '<rect class="f-water" x="50" y="110" width="220" height="16"/><path class="f-glass" d="M50 100V128H270V100"/>'+
  '<path class="f-dna" style="stroke:var(--acc);stroke-width:2" d="M80 110q8-6 16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0t16 0"/>'+
- '<rect class="f-metal" x="28" y="80" width="26" height="16" rx="3"/><line class="f-ink" x1="54" y1="96" x2="66" y2="112"/>'+ftx(8,74,"motor and bar","start","f-txt")+
+ '<rect class="f-metal" x="28" y="80" width="26" height="16" rx="3"/><line class="f-ink" x1="54" y1="96" x2="66" y2="112"/>'+ftx(8,62,"motor and bar","start","f-txt")+
  '<line class="f-thin" x1="70" y1="128" x2="70" y2="160"/><line class="f-thin" x1="250" y1="128" x2="250" y2="160"/>'+
  '<rect x="40" y="160" width="240" height="22" style="fill:#fff;stroke:var(--ink);stroke-width:1.3"/>'+
  [0,1,2,3,4,5,6,7,8,9,10].map(function(i){return '<rect x="'+(80+i*16)+'" y="162" width="7" height="18" style="fill:#5b6370"/>';}).join("")+
@@ -4259,7 +4259,7 @@ FIGS.distTime=function(){return lineChart({label:"Distance–time graph. The dis
 FIGS.velTime=function(){return lineChart({label:"Velocity–time graph. The velocity rises steadily from 0 to 20 metres per second in the first 4 seconds, stays at 20 from 4 to 10 seconds, then falls steadily to 0 at 12 seconds.",
   pts:[[0,0],[4,20],[10,20],[12,0]],x0:0,x1:12,xs:2,xm:1,xd:0,y0:0,y1:25,ys:5,ym:5,xt:"Time (s)",yt:"Velocity (m/s)"}).replaceAll('class="f-sm"','class="f-sm" style="font-size:15px"').replace('x="46" y="208"','x="40" y="208"').replace('x="52" y="220"','x="52" y="225"').replace('x="326" y="220"','x="326" y="225"');};
 FIGS.waveFig=function(nl){var d="M50 90";for(var i=0;i<3;i++){var x=50+i*90;d+="C"+(x+22.5)+" 10 "+(x+22.5)+" 10 "+(x+45)+" 90S"+(x+67.5)+" 170 "+(x+90)+" 90";}
-  return svg("0 0 340 190","A transverse wave drawn on a dashed middle line. Arrow A, at the left, goes vertically from the level of the middle line up to the level of the top of a crest. Arrow B goes horizontally from the top of one crest to the top of the next crest.",
+  return svg("0 0 340 190",nl?"A transverse wave drawn on a dashed middle line. Position 1 is beside a vertical arrow from the middle line to the height of a crest. Position 2 is on a horizontal arrow from one crest to the next.":"A transverse wave drawn on a dashed middle line. Arrow A, at the left, goes vertically from the level of the middle line up to the level of the top of a crest. Arrow B goes horizontally from the top of one crest to the top of the next crest.",
   '<line class="f-zero" x1="20" y1="90" x2="330" y2="90"/><path class="f-line" d="'+d+'"/>'+
   '<line class="f-zero" x1="20" y1="30" x2="72" y2="30"/><line class="f-thin" x1="30" y1="88" x2="30" y2="34"/><path class="f-ink" d="M25 42l5-8 5 8"/>'+(nl?'':'<text class="f-txt" x="10" y="66">A</text>')+
   '<line class="f-thin" x1="74" y1="18" x2="161" y2="18"/><path class="f-ink" d="M82 13l-8 5 8 5M153 13l8 5-8 5"/>'+(nl?'':'<text class="f-txt" x="117" y="12" text-anchor="middle" style="font-size:13px">B</text>'));};
