@@ -208,6 +208,14 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-population-figures.js` — `a7/genterms/1` | A-level genetic terms `/alevel/#catchup-a7-genterms`; illustrate a monohybrid cross. Other placement and Exam Skills reuse remain to check. | Reviewed — no change in checked placement. |
+| `public/alevel/catchup-population-figures.js` — `a7/codom/1` | A-level codominance `/alevel/#catchup-a7-codom`; compare ABO alleles and genotype. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-population-figures.js` — `a7/sexlink/2` | A-level sex linkage `/alevel/#catchup-a7-sexlink`; trace paternal sex chromosomes. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-population-figures.js` — `a7/epistasis/0` | A-level epistasis `/alevel/#catchup-a7-epistasis`; also related visual in `/alevel/inheritance-carrier/#epistasis`. | Deferred — P1: labels are small in the narrow practice context. |
+| `public/alevel/catchup-population-figures.js` — `a7/interact/1` | A-level interactions `/alevel/#catchup-a7-interact`; interpret a qualitative predator–prey cycle. Other placement and Exam Skills reuse remain to check. | Reviewed — no change in checked placement. |
+| `public/alevel/catchup-population-figures.js` — `a7/fieldwork/0` | A-level fieldwork `/alevel/#catchup-a7-fieldwork`; read quadrat coordinates. Recap and Exam Skills reuses remain to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-population-figures.js` — `a7/fieldwork/1` | Same lesson; show systematic transect sampling. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-population-figures.js` — `a7/mrrc/0` | A-level mark–recapture `/alevel/#catchup-a7-mrrc`; follow marked and unmarked animals. | Updated and verified — P1: added centre dots so marked animals are distinguishable without colour. |
 | `public/alevel/catchup-population-processes.js` — `a7/hardy/1` and alias `/2` | A-level Hardy–Weinberg `/alevel/#catchup-a7-hardy`; derive genotype frequencies. Other placements and recaps remain to check. | Reviewed — no change in checked placement. |
 | `public/alevel/catchup-population-processes.js` — `a7/linkage/0` | A-level linkage `/alevel/#catchup-a7-linkage`; show linked loci. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-population-processes.js` — `a7/linkage/1` | Same lesson; compare parental and recombinant combinations. Other placements and recaps remain to check. | Reviewed — no change in checked placement. |
@@ -511,6 +519,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level population figures: inspected all eight locally defined diagrams in their lessons at 320 and 1280 px. The mark–recapture model used pale fills to distinguish marked animals; added centre dots and a caption key without changing the example, compared before/after, and inspected the update at 320, 768 and 1280 px and in grayscale. The epistasis figure is small in the separately checked 320 px genetic-cross practice context; the shared layout issue is deferred as recorded above. Visual-integrity and site checks and `git diff --check` passed. Other repeated placements and reuses, tablet views of unchanged figures, contrast, colour-vision simulation, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level population processes: inspected all nine locally defined figures at 320 and 1280 px in their lessons. Wrapped the community label inside its boundary and shortened the mark–recapture C definition to fit without changing its meaning or the formula. Compared before/after in both lessons and their Exam Skills uses, then inspected the updated figures at 320, 768 and 1280 px. Visual-integrity and site checks and `git diff --check` passed. Several figures repeat in lessons or appear in recap and other worked contexts; check these placements. Tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1266,7 +1276,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-muscle-figures.js` — Nine figures recorded above; discover the unrendered fibre comparison and further reuses, and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-population-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-population-figures.js` — Eight locally defined figures recorded above; check remaining placements, reuses and accessibility verification.
 - [ ] `public/alevel/catchup-population-processes.js` — Nine locally defined figures recorded above; check repeated/reused placements and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-population-recap.js` — Locally defined diversity figure recorded above; check reused figures and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Both authored diagrams recorded above; check additional uses and outstanding accessibility verification.
