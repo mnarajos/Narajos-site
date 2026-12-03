@@ -1661,7 +1661,8 @@ try{
   await navPage.getByRole("heading",{name:"Check your understanding",exact:true}).waitFor();
   const originalChecks=navPage.locator(routedMotion ? ".ks3-checks [data-catchup-check]" : "[data-catchup-check]");
   const firstCheck=originalChecks.first();
-  const expectedChecks=new URL(path).searchParams.get("topic")==="fair-tests" ? 4 : /\/ks3\/(lesson|cells)\//.test(path) ? 3 : 2;
+  const topicId=new URL(path).searchParams.get("topic");
+  const expectedChecks=["fair-tests","states-of-matter","health-and-lifestyle"].includes(topicId) ? 4 : /\/ks3\/(lesson|cells)\//.test(path) ? 3 : 2;
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
   assert(await navPage.locator(".ks3-lesson .ks3-connection").first().isVisible(),"KS3 lesson is missing a recall cue");
