@@ -208,6 +208,12 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-response-core-figures.js` — `a6/taxes/0` taxis | A-level responses `/alevel/#catchup-a6-taxes`; illustrate directional taxis. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-response-core-figures.js` — `a6/taxes/0` kinesis | Same lesson; compare illustrative movement rates and turning. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-response-core-figures.js` — `a6/taxes/1` | Same lesson; interpret a choice chamber. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-response-core-figures.js` — `a6/speed/1` | A-level impulse speed `/alevel/#catchup-a6-speed`; show refractory and excitable regions. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-response-core-figures.js` — `a6/summation/1` junction | A-level synaptic summation `/alevel/#catchup-a6-summation`; trace a neuromuscular junction. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-response-core-figures.js` — `a6/summation/1` blocker | Same lesson; illustrate one receptor-blocking mechanism. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-regulation-figures.js` — `a6/homeo/1` | A-level homeostasis `/alevel/#catchup-a6-homeo`; compare feedback patterns. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-regulation-figures.js` — `a6/actionpot/2` | A-level action potentials `/alevel/#catchup-a6-actionpot`; compare peak frequency and size. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-regulation-figures.js` — `a6/glucose/1` | A-level blood glucose `/alevel/#catchup-a6-glucose`; show insulin signalling and glucose uptake. | Reviewed — no change in checked lesson. |
@@ -1354,7 +1360,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Both authored diagrams recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practicals-figures.js` — Twelve figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Eight figures recorded above; check remaining placements and accessibility verification.
-- [ ] `public/alevel/catchup-response-core-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-response-core-figures.js` — Six figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-recap-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-risk-surface-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
@@ -1468,3 +1474,5 @@ A-level practicals first group: inspected six key-ideas figures at 320 and 1280 
 A-level practicals second group: inspected six key-ideas figures at 320 and 1280 px. Moved the thermometer and its label clear of the biomass figure’s water label; inspected before and after at 320 and 1280 px and after at 768 px. Respirometry notes the control and carbon-dioxide absorber; the nephron captions qualify the simplified model and regulated permeability. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level regulation: inspected eight key-ideas figures at 320 and 1280 px. Moved the type II tissue-response label below its cell outline and aligned the insulin label; inspected before and after at 320 and 1280 px and after at 768 px. Captions qualify schematic feedback, signalling, diabetes variation and kidney adaptations. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+
+A-level response core: inspected six key-ideas figures at 320 and 1280 px. Movement paths are qualified as illustrative, the refractory region is named, and the drug caption distinguishes receptor blocking from other mechanisms. No source changes. Tablet, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
