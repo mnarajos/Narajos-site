@@ -40,13 +40,13 @@ const gas = [[58,42],[113,50],[188,39],[264,57],[83,113],[144,85],[214,109],[264
 
 function states(index) {
   if (index === 0) return particles("Particles in a warming solid", solid,
-    "The arrows show vibration around fixed positions; the circles stay the same size.",
-    "Eight particles in regular rows. Double arrows show vibration around fixed positions.",
-    `${arrow(119,39,141,39,rust,2)}${arrow(141,39,119,39,rust,2)}`);
+    "The double arrows show examples of vibration around fixed positions; the circles stay the same size.",
+    "Eight particles in regular rows. Double arrows above two particles show vibration around fixed positions.",
+    `${arrow(119,39,141,39,rust,2)}${arrow(141,39,119,39,rust,2)}${arrow(199,39,221,39,rust,2)}${arrow(221,39,199,39,rust,2)}`);
   if (index === 1) return particles("Particles in a liquid", liquid,
-    "The particles remain close but can move past their neighbours. The arrows indicate possible movement.",
-    "Eight close particles in an irregular arrangement. Arrows show neighbouring particles can move in different directions.",
-    `${arrow(108,74,125,74,rust,2)}${arrow(184,78,167,78,rust,2)}`);
+    "The particles remain close but can move past their neighbours. Arrows above two particles show example directions.",
+    "Eight close particles in an irregular arrangement. Arrows above two particles show example movements in different directions.",
+    `${arrow(119,79,101,79,rust,2)}${arrow(189,79,207,79,rust,2)}`);
   return compare(
     particles("Liquid", liquid, "Little space remains between particles.", "Liquid particles are close together with little space between them."),
     particles("Gas", gas, "More space between particles allows compression.", "Gas particles are spread out with more space between them."));
