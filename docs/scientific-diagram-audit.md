@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-diabetes-treatment.js` — `a6/diabetes/0` | A-level diabetes `/alevel/#catchup-a6-diabetes`; compare individual treatment approaches. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-response-recap-figures.js` — `cones` | A-level eye `/alevel/#catchup-a6-eye` and recap `/alevel/#catchup-a6-traps6`; compare schematic cone sensitivity. | Reviewed — no change in checked uses. |
 | `public/alevel/catchup-response-recap-figures.js` — `receptors` | A-level heart-rate control `/alevel/#catchup-a6-hrcontrol`; show receptors and signals to the medulla. | Updated and verified — P1: moved receptor-sites label clear of the arrows. |
 | `public/alevel/catchup-response-recap-figures.js` — `pct` | A-level kidney `/alevel/#catchup-a6-kidney`; trace proximal-tubule reabsorption. | Reviewed — no change in checked lesson. |
@@ -397,6 +398,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level diabetes treatment: inspected the teaching figure at 320, 768 and 1280 px. The text distinguishes insulin replacement in type 1 from individual options in type 2, and the caption qualifies the schematic. No source changes. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level response recap: inspected the three locally defined figures at 320 and 1280 px, including the cone graph reuse. Its line styles and labels distinguish the normalised schematic curves. Moved the receptor-sites label clear of the signalling arrows and compared before/after at 320 and 1280 px; inspected the update at 768 px. Arrow endpoints and content are unchanged. Visual-integrity and site checks and `git diff --check` passed. Additional reuses, tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1087,7 +1090,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
-- [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-diabetes-treatment.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — All twelve locally defined figures recorded above; discover remaining uses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — All thirteen locally defined figures recorded above; discover remaining placements and uses and complete accessibility checks.
