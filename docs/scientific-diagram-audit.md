@@ -344,7 +344,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
 
-A-level gene control: inspected the plasmid-joining and probe figures at 320 and 1280 px. Added a pointer and caption identifying the inserted fragment without colour; inspected the result at 320, 768 and 1280 px and grayscale at 320 px. Checked explicit reuse references; visual-integrity and site checks passed. Other uses of the unchanged epigenetics figures, tablet inspection of unchanged figures, contrast, further colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+A-level gene control: inspected the plasmid-joining and probe figures at 320 and 1280 px. Added a pointer and caption identifying the inserted fragment without colour; inspected the result at 320, 768 and 1280 px and grayscale at 320 px. Checked explicit reuse references; visual-integrity and site checks passed. Also inspected both unchanged epigenetics figures in `/alevel/#catchup-a8-ctx8` and `/alevel/#catchup-a8-traps8` at 320 and 1280 px. Tablet inspection of unchanged figures, contrast, further colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level gene control (partial): inspected the three transcription-factor and two epigenetics figures at 320 and 1280 px. Shortened the oestrogen figure's nucleus label to clear its outline, preserving the DNA-binding explanation in the caption; inspected the result at 320, 768 and 1280 px and in both known reused lessons at 320 and 1280 px. Visual-integrity and site checks passed. Remaining module figures and uses, tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1022,7 +1022,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-farming-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-foundation-gene-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-gene-control-figures.js` — Locally defined figures recorded above; check epigenetics recap uses and outstanding accessibility verification.
+- [ ] `public/alevel/catchup-gene-control-figures.js` — Locally defined figures recorded above; check further dynamic uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-techniques.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-genetics-figures.js` — Not reviewed; identify relevant diagrams and contexts.
