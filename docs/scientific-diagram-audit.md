@@ -208,6 +208,15 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-population-processes.js` — `a7/hardy/1` and alias `/2` | A-level Hardy–Weinberg `/alevel/#catchup-a7-hardy`; derive genotype frequencies. Other placements and recaps remain to check. | Reviewed — no change in checked placement. |
+| `public/alevel/catchup-population-processes.js` — `a7/linkage/0` | A-level linkage `/alevel/#catchup-a7-linkage`; show linked loci. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-population-processes.js` — `a7/linkage/1` | Same lesson; compare parental and recombinant combinations. Other placements and recaps remain to check. | Reviewed — no change in checked placement. |
+| `public/alevel/catchup-population-processes.js` — `a7/speciation/0` | A-level speciation `/alevel/#catchup-a7-speciation`; show divergence after separation. Other placements and recaps remain to check. | Reviewed — no change in checked placement. |
+| `public/alevel/catchup-population-processes.js` — `a7/speciation/1` | Same lesson; compare routes to reproductive separation. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-population-processes.js` — `a7/ecosys/0` | A-level ecosystems `/alevel/#catchup-a7-ecosys` and Exam Skills `/alevel/#exam-a7ecosystem`; distinguish nested levels. | Updated and verified — P1: wrapped the community label inside its boundary. |
+| `public/alevel/catchup-population-processes.js` — `a7/mrrc/1` | A-level mark–recapture `/alevel/#catchup-a7-mrrc` and Exam Skills `/alevel/#exam-a7recapture`; interpret variables. | Updated and verified — P1: shortened the clipped sample-2 definition. |
+| `public/alevel/catchup-population-processes.js` — `a7/varsel/1` | A-level variation and selection `/alevel/#catchup-a7-varsel`; compare qualitative distributions. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-population-processes.js` — `a7/interact/0` | A-level interactions `/alevel/#catchup-a7-interact`; compare competition. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-transport-details.js` — `a3/xylem/1` | A-level xylem `/alevel/#catchup-a3-xylem`; interpret a bubble potometer. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-transport-details.js` — `a3/phloem/1` | A-level phloem `/alevel/#catchup-a3-phloem`; interpret ringing evidence. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-practical-extra-figures.js` — `setup` | A-level dissection `/alevel/#catchup-a3-dissect`; show a safe cutting direction. | Updated and verified — P1: moved tissue label clear of the cutting arrow. |
@@ -502,6 +511,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level population processes: inspected all nine locally defined figures at 320 and 1280 px in their lessons. Wrapped the community label inside its boundary and shortened the mark–recapture C definition to fit without changing its meaning or the formula. Compared before/after in both lessons and their Exam Skills uses, then inspected the updated figures at 320, 768 and 1280 px. Visual-integrity and site checks and `git diff --check` passed. Several figures repeat in lessons or appear in recap and other worked contexts; check these placements. Tablet views of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level plant-transport practicals: inspected the bubble-potometer and ringing diagrams in their lessons at 320, 768 and 1280 px. The potometer bubble moves towards the shoot with its open end underwater; the caption distinguishes uptake from direct measurement of transpiration. The ringing caption qualifies the inference from swelling. No source changes. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1256,7 +1267,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-muscle-figures.js` — Nine figures recorded above; discover the unrendered fibre comparison and further reuses, and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-pedigree-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-population-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-population-processes.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-population-processes.js` — Nine locally defined figures recorded above; check repeated/reused placements and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-population-recap.js` — Locally defined diversity figure recorded above; check reused figures and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Both authored diagrams recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practicals-figures.js` — Not reviewed; identify relevant diagrams and contexts.
