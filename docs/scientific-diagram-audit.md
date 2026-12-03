@@ -208,6 +208,12 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-variation-pool.js` — `a7/varsel/0` environment | A-level variation `/alevel/#catchup-a7-varsel`; illustrate environmental effects on phenotype. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-variation-pool.js` — `a7/varsel/0` fertilisation | Same lesson; follow two possible gamete combinations. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-variation-pool.js` — `a7/hardy/0` | A-level Hardy–Weinberg `/alevel/#catchup-a7-hardy`; count allele copies. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-risk-surface-figures.js` — `a3/sav/2` | A-level surface area `/alevel/#catchup-a3-sav`; compare cube ratios and heat loss. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-risk-surface-figures.js` — `a3/cvd/0` | A-level cardiovascular risk `/alevel/#catchup-a3-cvd`; interpret an illustrative association. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-risk-surface-figures.js` — `a3/cvd/1` | Same lesson; illustrate a possible confounder. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-single-cell-exchange.js` — `a3/insects/0` | A-level insect exchange `/alevel/#catchup-a3-insects`; show gas diffusion across a unicellular membrane. | Updated and verified — P1: placed the carbon-dioxide label beside its arrow, clear of the membrane. |
 | `public/alevel/catchup-transcription-access.js` — worked example | Exam Skills `/alevel/#exam-regulation`, first worked step; compare chromatin access and transcription. | Updated and verified — P1: moved regulatory-DNA text clear of the RNA arrow. |
 | `public/alevel/catchup-genetics-figures.js` — `dnachrom/1` | A-level DNA and chromosomes `/alevel/#catchup-a4-dnachrom`; identify a gene and its locus. Other placement remains to check. | Reviewed — no change in checked placement. |
@@ -447,6 +453,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level variation, surface area and risk: inspected all six locally defined figures in their lessons at 320, 768 and 1280 px. Gamete combinations, allele counts and cube calculations match their captions; risk plots distinguish association from causation. The sticky header obscured the parental-genotypes heading in tablet and desktop element captures, but it was visible at mobile width. No source changes. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level single-cell exchange and transcription access: inspected the teaching diagram and first worked-example step at 320, 768 and 1280 px. The membrane crossed the carbon-dioxide label; split the label over two lines beside its outgoing arrow. The RNA arrow touched regulatory-DNA text; shifted the text away. Compared before/after renders and inspected both results at all three widths. The desktop and tablet captures of transcription access were obscured at the heading by the sticky header; the heading was visible at mobile width. Arrow directions and biological relationships are unchanged. Visual-integrity and site checks and `git diff --check` passed. The single-cell module also reuses a surface-area figure from another source; check that context separately. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1187,13 +1195,13 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-recap-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-risk-surface-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-risk-surface-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-single-cell-exchange.js` — Locally defined figure recorded above; check reused surface-area figure, additional uses and accessibility.
 - [ ] `public/alevel/catchup-synapse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transcription-access.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transport-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transport-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-variation-pool.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-variation-pool.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/chromatography-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/chromatography/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/drawing-bank.js` — Not reviewed; identify relevant diagrams and contexts.
