@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-sticky-ends.js` — `a8/invivo`, group 0 | A-level in-vivo amplification `/alevel/#catchup-a8-invivo`; explain a compatible DNA junction. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-succession-competition.js` — `a7/succession`, group 1 | A-level succession `/alevel/#catchup-a7-succession`; illustrate changing conditions and competition. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-synaptic-delay.js` — `a6/reflex`, group 1 | A-level reflexes `/alevel/#catchup-a6-reflex`; compare axonal conduction and synaptic steps. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-water-solvent.js` — `a1/water`, group 0 | A-level water `/alevel/#catchup-a1-water`; show water orientation around ions. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-selection-frequency.js` — `a7/varsel`, group 2 | A-level selection `/alevel/#catchup-a7-varsel`; calculate an illustrative allele-frequency change. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-sampling-choice.js` — `a4/sampling`, group 0 | A-level sampling `/alevel/#catchup-a4-sampling`; compare hypothetical random and convenience samples. | Reviewed — no change; no priority finding in this use. |
@@ -254,6 +257,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level sticky ends, succession and synaptic delay: inspected the key-ideas figures at 320 and 1280 px. The complementary strands and ligase role are described, succession is conditional, and the synapse identifies release, transmitter and receptor. The sticky header obscures part of the succession illustration in the desktop element capture; it was visible at mobile width. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level water, selection and sampling: inspected the key-ideas figures at 320 and 1280 px. The water dipole orientations, allele counts and labelled sample selections agree with their descriptions. The selection figure's desktop capture obscures its heading under the sticky header; the heading was visible at mobile width. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -925,10 +930,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-segment-changes.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-single-cell-exchange.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-smooth-lysosome.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-sticky-ends.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-succession-competition.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-synapse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-synaptic-delay.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transcription-access.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transport-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-transport-figures.js` — Not reviewed; identify relevant diagrams and contexts.
