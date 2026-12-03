@@ -234,7 +234,7 @@ export const curriculum = {
       { type: "periodic", caption: "Examples from two groups in the periodic table", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
       "Which elements are in the same column as neon?",
       ["Elements appear in a particular order in the periodic table. A vertical column is called a [group]. Elements in a group often have similar [chemical properties].",
-       "Lithium, sodium and potassium are reactive metals in Group 1. Helium, neon and argon are very unreactive gases in Group 0. In this GCSE layout, hydrogen is shown separately at the top centre. It is a non-metal and is not an alkali metal. A position in the table helps you make a prediction about an unfamiliar element."],
+       "Lithium, sodium and potassium are reactive metals in Group 1. Helium, neon and argon are very unreactive gases in Group 0. Hydrogen is shown above Group 1 in this table, but it is a non-metal and is not an alkali metal. A position in the table helps you make a prediction about an unfamiliar element."],
       [
         check("Which element shown is in the same group as lithium?", "Sodium", "Lithium and sodium are both in Group 1.", [
           ["Neon", "Neon is in Group 0. Look for an element directly below lithium."],
@@ -247,7 +247,7 @@ export const curriculum = {
       ],
       "Rubidium appears directly below potassium in Group 1. Predict one of its chemical properties and explain the link to its position.",
       "Rubidium is likely to be reactive. It belongs to the same group as lithium, sodium, and potassium, which are reactive metals."),
-    { unit: "Motion and Pressure", title: "Why is a bicycle pump harder to push when you block the outlet?", href: "/ks3/particles/" },
+    { unit: "Motion and Pressure", title: "Why can a balloon be difficult to inflate?", href: "/ks3/particles/" },
     { unit: "Adaptation and Inheritance", title: "How could darker tree bark make dark insects more common?", href: "/ks3/adaptation/" },
     lesson("separating-techniques", "Separating Techniques", "How can a filter catch sand but let dissolved salt through?",
       { type: "flow", caption: "Salt water containing sand passes through a filter", panels: ["Sand + salt water", "Filter paper", "Sand stays in the paper. Salt solution passes through."] },
