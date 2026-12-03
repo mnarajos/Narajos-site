@@ -14,6 +14,7 @@ Verification for the group: Chromium renders in the page at 320, 768 and 1280 CS
 
 | Diagram and source | Purpose and finding | Status |
 | --- | --- | --- |
+| Co-transport refresher, still state (`public/alevel/independent-practice/co-transport/index.html`) | Independent co-transport practice; introduce the carrier and transported substances. | Reviewed — no change in the reduced-motion still state; animated behaviour remains with the simulation audit. |
 | Ileum question (`public/alevel/independent-practice/co-transport/diagrams/ileum.svg`) | Worked sodium comparison and glucose gradient question; directions and supplied concentrations are consistent. | Reviewed — no change |
 | Ileum answer (`public/alevel/independent-practice/co-transport/diagrams/ileum-answer.svg`) | Revealed comparison of both gradients; consistent with the supplied values. | Reviewed — no change |
 | Kidney question (`public/alevel/independent-practice/co-transport/diagrams/kidney.svg`) | Apply co-transport to a kidney lining cell; arrows and concentrations support the question without revealing the explanation. | Reviewed — no change |
@@ -1422,7 +1423,7 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/alevel/evidence/index.html` — Discovery complete: text and tables only; no original static scientific diagram in the page. Vocabulary and site-navigation scripts are not diagram sources.
 - [ ] `public/alevel/exam-skills.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/glucose-calibration/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/independent-practice/co-transport/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/alevel/independent-practice/co-transport/index.html` — Discovery complete: seven shared question and answer SVGs and the refresher still state are recorded above. Animation behaviour is outside this audit.
 - [ ] `public/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/inheritance-carrier/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/mitosis-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
@@ -1555,3 +1556,5 @@ Biological drawing paper model: opened the paper task and its self-review model 
 RP7 comparison diagrams: followed the student Compare sequence through all five pairs and inspected each at 320 and 1280 px. Both measurement guides were drawn approximately 9 mm below their labels and the xanthophyll spot; corrected the shared coordinate origin while retaining the intentional edge-versus-centre choice. Inspected the corrected pair at 320, 768 and 1280 px and both enlarged views; checked other pairs for regression at 320 px. Added an automated geometry check for 67 mm, 64 mm and the spot centre. RP7 geometry, chromatography, journey and accessibility suites and the site check passed. Tablet inspection of unchanged pairs, accessible full descriptions, contrast, colour-vision and browser zoom remain. See Git history.
 
 RP7 Apply diagrams: followed six student questions and inspected the four distinct assessment diagrams at 320 and 1280 px, including both placements of the TLC and unknown diagrams. The flawed setup intentionally has an open tube, ink line, submerged origin and late front marking; moved its crossing leader lines without altering those assessed features, then inspected at 320, 768 and 1280 px. TLC labels and ruler text render at approximately 10 CSS px at 320 px; enlargement exists but compact legibility remains deferred. The autumn model’s faint pigment differences also need a non-colour treatment that preserves question demand. RP7 feedback and accessibility suites and the site check passed. Other placements, tablet checks for unchanged figures, colour-vision, browser zoom and screen-reader checks remain. PR #207 changes separate parts of the same file; recheck integration. See Git history.
+
+Co-transport refresher still state: inspected the rendered reduced-motion figure in its practice context at 320, 768 and 1280 px. Sodium and glucose have different shapes and text labels as well as colour; adjacent text explains the carrier sequence when motion is reduced. No source changes. Contrast, colour-vision, browser zoom and screen-reader checks remain; the moving simulation was not audited here. See Git history.
