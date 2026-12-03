@@ -1379,6 +1379,16 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
+Exam Skills local diagram discovery: `public/alevel/exam-skills.js` generates a water-potential calibration graph (`/alevel/#exam-osmosis`), a cardiac pressure graph with worked-step and independent-question states (`/alevel/#exam-pressures`), a chromatin-regulation schematic (`/alevel/#exam-regulation`), a worked epistasis model (`/alevel/#exam-a7epistasis`), and several causal-pathway variants in enzyme and inhibition questions. These are separate from the shared lesson figures already inventoried. Not reviewed — establish which states are actually mounted, then inspect each in context without revealing assessment answers. `visual()` also generates tables and reuses shared figures; classify those separately before counting. See Git history.
+
+| Diagram source | Intended context and purpose | Status |
+| --- | --- | --- |
+| `public/alevel/exam-skills.js` — `graph()` | Osmosis Exam Skills; read a water-potential calibration. | Not reviewed — confirm mounted states and inspect. |
+| `public/alevel/exam-skills.js` — `pressureGraph(step)` | Cardiac-pressure Exam Skills; compare pressure traces in worked and question states. | Not reviewed — inspect individual states and preserve assessment demand. |
+| `public/alevel/exam-skills.js` — `visual("regulation")` | Regulation Exam Skills; illustrate chromatin and transcription access. | Not reviewed — confirm mounted states and inspect. |
+| `public/alevel/exam-skills.js` — epistasis worked-step visual | Epistasis Exam Skills; explain masking between two genes. | Not reviewed — inspect in its worked context. |
+| `public/alevel/exam-skills.js` — `pathway(step)` | Enzyme and inhibition Exam Skills; illustrate directional relationships. | Not reviewed — enumerate and inspect mounted variants. |
+
 Discovery note: `f175-many-villi.svg` and `placental-exchange.svg` have no active use found; the latter is stored in an unconsumed deferred field. Existing catch-up checks assert neither is rendered in the placenta lesson. Recheck if activated.
 
 The candidate lists below retain untriaged matches, including possible duplicate uses, external assets, icons and simulation graphics. Promote only verified original student-facing static diagrams to individual records, group repeated uses by source, and record all affected contexts. The animated co-transport refresher is not one of the seven static figures; assess its static parts separately without changing animation. Search source references, generated markup, CSS drawings and editable raster sources, including files not matched by the original scan. Assess assessment and answer states separately. The absence of a candidate from the confirmed table is not evidence it is out of scope.
@@ -1440,7 +1450,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/drawing-bank.js` — Discovery: six specimen sources (onion, tomato leaf, buttercup root, artery, cheek cell and erythrocyte) generate a model and intentionally defective assessment alternatives in `/alevel/#exam-drawings`; all 18 candidate variants and the separate paper model are recorded above; check remaining placements, feedback and accessibility verification. The credited source micrographs are excluded.
 - [ ] `public/alevel/drawing-worked.js` — Worked drawing recorded above; the source micrograph is credited and excluded. Check remaining placements and accessibility verification.
 - [x] `public/alevel/evidence/index.html` — Discovery complete: text and tables only; no original static scientific diagram in the page. Vocabulary and site-navigation scripts are not diagram sources.
-- [ ] `public/alevel/exam-skills.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/exam-skills.js` — Discovery: locally generated calibration and pressure graphs, regulation and epistasis schematics, and causal-pathway variants require individual contextual inventory and review. Also reuses separately inventoried figures and drawing-bank states; distinguish data tables and decorative icons.
 - [ ] `public/alevel/glucose-calibration/index.html` — Five referenced fixed comparison pairs and two Apply graphs reviewed in context above; `ben` and `shake` pairs have no task references. Check outstanding placements and accessibility verification. The flawed-method Apply panel is text, while the live bench, chart and animation remain in the simulation audit. PR #207 changes this file; recheck before editing.
 - [x] `public/alevel/independent-practice/co-transport/index.html` — Discovery complete: seven shared question and answer SVGs and the refresher still state are recorded above. Animation behaviour is outside this audit.
 - [ ] `public/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
