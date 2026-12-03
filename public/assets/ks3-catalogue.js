@@ -8,6 +8,7 @@ import { addKS3Journey } from "./school-catchup-ks3.js";
 import { ks3CatchupModel } from "./ks3-catchup-models.js";
 import { separationOrder } from "./separation-order.js";
 import { ks3ExplanationVisuals } from "./ks3-step-visuals.js";
+import { particleAnimations } from "./ks3-particle-animations.js";
 
 const illustrations = {
   "fair-tests": ["ramps", "The same toy car on a low ramp and a higher ramp."],
@@ -454,6 +455,7 @@ function renderLesson(lesson, year, index) {
     explanation.append(scienceParagraph(text));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
+    if (lesson.id === "states-of-matter" && index === 0) explanation.append(particleAnimations());
     if (lesson.id === "health-and-lifestyle" && index === 0) {
       const media = element("lesson-media");
       media.setAttribute("resource", "food-energy");

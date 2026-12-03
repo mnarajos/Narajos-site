@@ -19,7 +19,7 @@ const flatten = node => [node, ...(node.children || []).flatMap(flatten)];
 function checkFigure(root, label) {
   const elements=flatten(root);
   const graphics=elements.filter(element=>element.innerHTML?.includes("<svg"));
-  const labelled=elements.filter(element=>element.role === "img" && element["aria-label"]?.length>=20);
+  const labelled=elements.filter(element=>element["aria-label"]?.length>=20 && (element.role === "img" || (element.role === "region" && flatten(element).some(child => child.className?.includes("catchup-periodic")))));
   assert.ok(graphics.length || labelled.length, `${label}: expected a diagram`);
   for(const graphic of graphics) assert.match(graphic.innerHTML, /role="img"\s+aria-label="[^"]{20,}"/, `${label}: diagram alternative`);
   assert.ok(elements.some(element=>element.tag==="figcaption" && (element.textContent || element.children.some(child=>child.textContent))), `${label}: missing caption`);

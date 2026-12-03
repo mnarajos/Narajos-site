@@ -51,6 +51,10 @@ export const curriculum = {
         check("What happens to the particles when ice melts?", "They can move past each other.", "The particles can move past each other in liquid water.", [
           ["They become larger particles.", "The same particles move differently after melting. Each particle stays the same size."],
           ["They turn into a different substance.", "Ice and liquid water are the same substance in different states."]
+        ]),
+        check("Pure ice at its melting point is still being heated at constant pressure. Why does its temperature stay steady until it melts?", "The energy helps overcome attractions between particles rather than increasing their average kinetic energy.", "Energy is still supplied, but it helps particles move past each other by overcoming attractions instead of increasing their average kinetic energy.", [
+          ["The ice stops taking in energy until it has melted.", "Energy is still transferred to the ice. Think about what changes in the particle arrangement."],
+          ["The particles gain kinetic energy, but the thermometer cannot detect it.", "A rise in average kinetic energy would raise the temperature. During melting the supplied energy helps overcome attractions instead."]
         ])
       ],
       "Pure lauric acid, a solid used in laboratories, is heated at its melting point at constant pressure. Its temperature stays steady while it melts. Explain what the energy being supplied does.",
@@ -101,7 +105,7 @@ export const curriculum = {
         ]),
         check("What takes oxygen from the lungs to the leg muscles?", "The blood", "The heart pumps blood through vessels, including the vessels that supply the muscle.", [
           ["The airways", "Airways get air to the lungs. Blood carries oxygen onwards."],
-          ["The digestive system", "The digestive system breaks down food. Oxygen is carried in the blood."]
+          ["The digestive system", "The digestive system breaks down food. Blood carries oxygen from the lungs to the muscle, where oxygen diffuses into cells."]
         ])
       ],
       "Why do breathing and heart rate rise during a run? Use the idea of oxygen supply.",
@@ -225,24 +229,28 @@ export const curriculum = {
         check("What can you tell from the lentil row?", "One food can supply several nutrients.", "Lentils supply protein, carbohydrate and fibre in this example.", [
           ["Lentils only supply protein.", "Read the whole row. It also lists carbohydrate and fibre."],
           ["A food and a nutrient are the same thing.", "Lentils are a food. They contain different substances that we call nutrients."]
+        ]),
+        check("How can starch from bread reach body cells after it is eaten?", "Digestion breaks it into sugars, which are absorbed into the blood in the small intestine.", "Small soluble sugar molecules pass through the small intestine wall into the blood, which carries them to cells.", [
+          ["Starch passes unchanged through the stomach wall directly into cells.", "Large starch molecules must be broken down into smaller soluble molecules before absorption through the small intestine wall into the blood."],
+          ["Digestion releases energy from starch in the intestine, and the blood carries the energy to cells.", "Digestion breaks starch into sugars. The blood carries these molecules to cells, where respiration can release energy."]
         ])
       ],
       "A pupil says bread and oil are enough for a balanced diet because both supply energy. Use the table to explain a problem with that reasoning. How could the body use protein from lentils for growth?",
       "The body needs more than energy. A balanced diet must supply enough protein for growth and repair, as well as other nutrients. Digestion breaks protein into smaller molecules which are absorbed into the blood and carried to cells. A wider selection of foods adds nutrients.",
       { title: "Explore how enzymes help digest food", href: "/teaching/simulations/enzyme-kinetics/" }),
     lesson("periodic-table", "The Periodic Table", "How can we predict how elements behave?",
-      { type: "periodic", caption: "Examples from two groups in the periodic table", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
+      { type: "periodic", caption: "Compare examples from three groups", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 7", values: ["F · fluorine", "Cl · chlorine", "Br · bromine"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
       "Which elements are in the same column as neon?",
-      ["Elements appear in a particular order in the periodic table. A vertical column is called a [group]. Elements in a group often have similar [chemical properties].",
-       "Lithium, sodium and potassium are reactive metals in Group 1. Helium, neon and argon are very unreactive gases in Group 0. Hydrogen is shown above Group 1 in this table, but it is a non-metal and is not an alkali metal. A position in the table helps you make a prediction about an unfamiliar element."],
+      ["Elements are ordered by atomic number in the periodic table. A horizontal row is a period and a vertical column is called a [group]. Elements in a group often have similar [chemical properties].",
+       "Lithium, sodium and potassium are reactive metals in Group 1. Fluorine, chlorine and bromine are reactive non-metals in Group 7 (IUPAC group 17). Helium, neon and argon are very unreactive gases in Group 0 (IUPAC group 18). Hydrogen is shown separately at the top of this table. It is a non-metal, not an alkali metal; some tables place it above lithium. A position in the table helps you make a prediction about an unfamiliar element."],
       [
         check("Which element shown is in the same group as lithium?", "Sodium", "Lithium and sodium are both in Group 1.", [
           ["Neon", "Neon is in Group 0. Look for an element directly below lithium."],
           ["Argon", "Argon is in a different vertical column. Groups are vertical."]
         ]),
         check("What would you predict about argon from its group?", "It is very unreactive.", "Argon is a Group 0 gas, like helium and neon.", [
-          ["It reacts like sodium.", "Sodium is in Group 1, a group of reactive metals."],
-          ["It is a reactive metal.", "Group 0 elements are very unreactive gases."]
+          ["It reacts like sodium.", "Sodium is a reactive Group 1 metal. Argon is in Group 0 with helium and neon, which are very unreactive."],
+          ["It is a reactive metal.", "Group 0 elements are gases and are very unreactive. Use argon's own group rather than the properties of Group 1 metals."]
         ])
       ],
       "Rubidium appears directly below potassium in Group 1. Predict one of its chemical properties and explain the link to its position.",
@@ -312,7 +320,11 @@ export const curriculum = {
         ]),
         check("What happens when molten rock cools to make igneous rock?", "It solidifies and crystals can grow.", "The crystals can fit together as the molten material solidifies.", [
           ["It stays molten under less pressure.", "Cooling can make molten rock solidify. That is how igneous rock forms."],
-          ["It turns straight into loose sediment.", "Weathering can break rock into pieces later. Cooling makes solid igneous rock."]
+          ["It turns straight into loose sediment.", "Cooling solidifies molten rock. Weathering can break solid rock into sediment later; it is a separate process."]
+        ]),
+        check("An existing rock is changed by heat and pressure but stays solid. What kind of rock can form?", "Metamorphic rock", "Heat and pressure can change an existing rock while it remains solid, forming metamorphic rock.", [
+          ["Igneous rock, because the rock must melt first.", "Igneous rock forms when molten rock cools and solidifies. Here the rock stays solid as heat and pressure change it."],
+          ["Sedimentary rock, because heat and pressure always form layers of loose grains.", "Sedimentary rock can form when deposited grains are compacted and cemented. Here existing solid rock changes under heat and pressure."]
         ])
       ],
       "Two samples both have bands. In one, the bands contain rounded grains cemented together. In the other, the bands are made of interlocking crystals. Which do you have stronger evidence for calling sedimentary? Explain.",

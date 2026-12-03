@@ -101,30 +101,48 @@ export function airSac(detailed = false, thick = false) {
         : "Oxygen passes from air in the lung into the nearby blood.");
 }
 
+// Element order and positions checked against the Royal Society of Chemistry table:
+// https://www.rsc.org/periodic-table
 export function periodicOutline() {
-  // Positions follow the IUPAC table; GCSE names the right-hand group Group 0.
-  // Showing the first 20 elements keeps this teaching model legible and avoids
-  // implying that omitted transition or inner-transition elements are absent.
-  const rows = [
-    [[1, "H"], [18, "He"]],
-    [[1, "Li"], [2, "Be"], [13, "B"], [14, "C"], [15, "N"], [16, "O"], [17, "F"], [18, "Ne"]],
-    [[1, "Na"], [2, "Mg"], [13, "Al"], [14, "Si"], [15, "P"], [16, "S"], [17, "Cl"], [18, "Ar"]],
-    [[1, "K"], [2, "Ca"]]
+  const periods = [
+    [[1,"H"],[18,"He"]],
+    [[1,"Li"],[2,"Be"],[13,"B"],[14,"C"],[15,"N"],[16,"O"],[17,"F"],[18,"Ne"]],
+    [[1,"Na"],[2,"Mg"],[13,"Al"],[14,"Si"],[15,"P"],[16,"S"],[17,"Cl"],[18,"Ar"]],
+    "K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr".split(" ").map((s,i)=>[i+1,s]),
+    "Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe".split(" ").map((s,i)=>[i+1,s]),
+    [[1,"Cs"],[2,"Ba"],[3,"La"],..."Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn".split(" ").map((s,i)=>[i+4,s])],
+    [[1,"Fr"],[2,"Ra"],[3,"Ac"],..."Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(" ").map((s,i)=>[i+4,s])]
   ];
+  const symbols = ("H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og").split(" ");
   const grid = node("div", "", "catchup-periodic");
-  grid.setAttribute("role", "img");
-  grid.setAttribute("aria-label", "The first 20 elements of the periodic table, with later elements and the transition-metal columns omitted. Period 1: hydrogen, helium. Period 2: lithium, beryllium, boron, carbon, nitrogen, oxygen, fluorine, neon. Period 3: sodium, magnesium, aluminium, silicon, phosphorus, sulfur, chlorine, argon. Period 4: potassium, calcium. Hydrogen is above lithium in the first column but is not an alkali metal. The highlighted Group 1 alkali metals are lithium, sodium and potassium. The highlighted Group 0 noble gases are helium, neon and argon.");
-  rows.forEach((row, index) => row.forEach(([group, symbol]) => {
-    const square = node("span", symbol);
-    square.style.gridArea = (index + 1) + " / " + (group > 2 ? group - 10 : group);
-    square.setAttribute("data-iupac-group", String(group));
-    if (group === 1 && symbol !== "H") square.className = "catchup-group-one";
-    if (group === 18) square.className = "catchup-group-zero";
-    grid.append(square);
-  }));
-  const key = node("div", "", "catchup-periodic-key");
-  key.append(node("span", "Group 1 · alkali metals"), node("span", "Group 0 · noble gases"));
+  grid.setAttribute("aria-label", "Periodic table with atomic numbers and symbols. Rows are periods; columns are groups. The two lower rows continue periods 6 and 7 after La and Ac.");
+  const add = (symbol, row, column, group) => {
+    const number = symbols.indexOf(symbol) + 1;
+    const cell = node("span", "", "catchup-element");
+    cell.style.gridArea = row + " / " + (symbol === "H" ? 9 : column);
+    cell.setAttribute("data-symbol", symbol);
+    cell.setAttribute("data-atomic-number", String(number));
+    if (group) cell.setAttribute("data-iupac-group", String(group));
+    if (group === 1 && symbol !== "H") cell.className += " catchup-group-one";
+    if (group === 17) cell.className += " catchup-group-seven";
+    if (group === 18) cell.className += " catchup-group-zero";
+    cell.append(node("small", String(number)), node("strong", symbol));
+    cell.setAttribute("aria-label", number + " " + symbol);
+    grid.append(cell);
+  };
+  periods.forEach((row, i) => row.forEach(([group, symbol]) => add(symbol, i+1, group, group)));
+  "Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu".split(" ").forEach((s,i)=>add(s,8,i+4));
+  "Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr".split(" ").forEach((s,i)=>add(s,9,i+4));
+  const scroller = node("div", "", "catchup-periodic-scroll");
+  scroller.setAttribute("role", "region");
+  scroller.setAttribute("aria-label", "Complete periodic table, scroll horizontally");
+  scroller.tabIndex = 0;
+  scroller.append(grid);
   const model = node("div");
-  model.append(node("p", "First 20 elements. Later elements, including the middle transition-metal columns, are omitted."), grid, key);
+  model.append(node("p", "Complete periodic table. Scroll sideways to see all columns."),
+    node("p", "Key: In each box, the number at the top is the atomic number and the letters below are the element symbol. For example, 6 is carbon’s atomic number and C is its symbol."),
+    scroller,
+    node("p", "The two lower rows continue periods 6 and 7 after La and Ac. Hydrogen is shown separately at the top. It is a non-metal, not an alkali metal; some tables place it above lithium."),
+    node("p", "Group 1: Li, Na, K, Rb, Cs, Fr (alkali metals). Group 7: F, Cl, Br, I, At, Ts (halogens; IUPAC group 17). Group 0: He, Ne, Ar, Kr, Xe, Rn, Og (noble gases; IUPAC group 18)."));
   return model;
 }

@@ -1,0 +1,20 @@
+# KS3 assessment quality: next batch
+
+Reviewed against main at `9ba95f9`, in the catalogue's teaching order. For each listed lesson the review read the core teaching, original checks and feedback, actual guided steps (including scaffold replacements and follow-ups), and written independent task and model. Retained checks are not a claim of complete coverage or a substitute for classroom testing. Topic IDs, step order, answer labels and written drafts are unchanged.
+
+| Year and lesson | Assessment decision and misconceptions | Remaining gaps |
+| --- | --- | --- |
+| 7 Atoms and compounds | Retained element, compound and mixture sequence. Guided scaffold replaces the second and final checks with B and D; the written task classifies a new bonded sample. Distinguishes types of atoms from types of substances. | Review diagram accessibility with #198. |
+| 7 Forces | Retained balanced then unbalanced cyclist, crate application and skateboard follow-up; checks resultant direction rather than the mere presence of friction. | Review the full route and other force contexts in a later batch. |
+| 7 The body | Retained lung-to-blood checks, guided diffusion application and exercise explanation. Expanded digestive-system feedback to complete the blood-to-cell mechanism. | Exercise answer does not assess carbon dioxide removal; consider only when assessing that objective. |
+| 7 Energy transfers | Retained light/heating comparisons, fan application and efficiency writing; energy spreading is not destruction. | Review its longer Learn/Revise route separately. |
+| 7 Reproduction | Retained pollination/fertilisation checks, pollen-without-fertilisation application and pollen-tube written explanation. | Diagram work belongs to #198. |
+| 7 Acids and alkalis | Retained pH classification, partial neutralisation and excess-alkali application. The final pH determines the result. | Review whether further evidence interpretation is needed. |
+| 7 Chemical reactions | Retained sealed-system atoms and mass checks, guided sealed-bottle prediction and written open-system explanation. Gas has mass even when it escapes the balance. | Review additional reaction types later. |
+| 8 Periodic table | Retained group and reactivity questions; clarified feedback contrasting Group 0 with Group 1. Guided question calls the element below sodium unfamiliar although potassium is already taught: revise the context with a progress-preserving migration in a later batch. | Review that guided context and further group predictions. |
+| 8 Separating techniques | Retained filtration, evaporation, scaffolded chalk/salt example and sand/sugar written application. Dissolved material passes through filter paper. | Guided and written sand/sugar applications are very similar; develop a genuinely fresh independent context without changing saved question responses. |
+| 8 Work done | Retained worked calculation, distance comparison and equal-work written comparison; the guided calculation specifies force in the direction of movement. | Review the longer Learn/Revise route separately. |
+| 8 Respiration | Retained reactant/product checks and seed application, with the written explanation distinguishing lungs from cellular respiration. | Guided and written seed contexts are similar; develop a fresh transfer without discarding saved responses. |
+| 8 Earth structure | Retained sediment and igneous checks and evidence-based sandstone transfer. Added one More practice check on solid-state metamorphism, distinguishing melting and deposited sediment. Improved cooling/weathering feedback. | The new check is additional practice, not a new guided stage. Review other rock evidence and diagrams separately. |
+
+Fair tests, cells, states of matter, nutrition and particle-pressure lessons are outside this batch; #220 covers the melting and digestion checks and #224 owns the particle presentation. Adaptation and later Year 8 lessons, all Year 9 assessments, other practicals and full course-wide accessibility and pedagogical review remain outstanding. #198 owns the diagram audit.
