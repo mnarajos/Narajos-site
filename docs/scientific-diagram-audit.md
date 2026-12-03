@@ -1446,7 +1446,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/practical-methods.js` — Four shared apparatus SVGs, two generated plots and the reusable endpoint tube states recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/practical-observations.js` — Root-tip sequence, zone ruler and two authored photograph-marker overlays recorded above. Unmarked credited photographs are excluded. Check remaining placements and accessibility verification.
 - [ ] `public/alevel/practical-simulations.js` — Choice-chamber setup and initial map backgrounds recorded above; dynamic behaviour is reserved for the separate simulation audit. Check remaining contexts and accessibility verification.
-- [ ] `public/alevel/respiration/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/respiration/index.html` — Discovery: five fixed Compare pairs (`absorber`, `arrange`, `little`, `methods`, `radius`) and four Apply diagram sources (`utube`, `woodlice`, `syringe` including air variant, `btb`) require individual contextual review. Live bench, plots and animated models remain in the separate simulation audit. PR #207 changes this shared file; recheck before edits.
 - [ ] `public/alevel/water-potential/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/catchup-models.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/catchup-visuals.js` — Not reviewed; identify relevant diagrams and contexts.
