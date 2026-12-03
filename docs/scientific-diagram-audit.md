@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-context-molecules.js` — thermophile | A-level molecular context `/alevel/#catchup-a1-ctx1`; compare stabilising links. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-context-molecules.js` — sucrose hydrolysis | Same lesson; show glucose and fructose products. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-context-molecules.js` — substitution | Same lesson and mutation `/alevel/#catchup-a4-mutation`; illustrate a possible folding effect. | Updated and verified — P1: marked the changed unit with X as well as colour. |
 | `public/alevel/catchup-genome-context.js` — `genome/0` | A-level genome `/alevel/#catchup-a8-genome`; translate a short hypothetical sequence. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-genome-context.js` — `genome/1` | Same lesson; compare expression in two cells. | Updated and verified — P2: separated crowded regulatory-DNA and gene labels. |
 | `public/alevel/catchup-genome-context.js` — `invivo/2` | A-level in-vivo amplification `/alevel/#catchup-a8-invivo`; illustrate transfer and expression. | Updated and verified — P1: added tick markers and a key to identify the inserted gene without colour. |
@@ -276,6 +279,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level molecular context: inspected the three locally defined figures at 320 and 1280 px. Added an X and caption to identify the substituted unit without colour; inspected the result at 320, 768 and 1280 px, grayscale at 320 px, and its reused mutation-lesson context at 320 and 1280 px. Visual-integrity and site checks passed. This module also invokes a separate `catchup-figures.js` enzyme figure, which remains in discovery. Tablet inspection of unchanged figures, contrast, further colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level genome context: inspected all four key-ideas figures at 320 and 1280 px. Spaced the expression labels and added tick markers and a key to the transferred gene; inspected both results at 320, 768 and 1280 px and the gene marker in grayscale at 320 px. The caption explains the marker, and render call sites were checked. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, contrast, further colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -916,7 +921,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-compact-cells.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-conservation-details.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-context-molecules.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Not reviewed; identify relevant diagrams and contexts.
