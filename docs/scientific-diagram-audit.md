@@ -1406,7 +1406,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-transport-details.js` — Both locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transport-figures.js` — Three active source figures recorded above; compact potometer and ringing overrides are inventoried separately. Check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-variation-pool.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/chromatography-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/alevel/chromatography-pilot.js` — Discovery complete: uses the shared `rp7-tlc.svg` in `/alevel/#practical-7?route=learn&task=learn-setup`; that figure and its narrow-layout P1 deferral are recorded above. No other original static diagram defined in this module.
 - [ ] `public/alevel/chromatography/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/drawing-bank.js` — Discovery: six specimen sources (onion, tomato leaf, buttercup root, artery, cheek cell and erythrocyte) generate a model and intentionally defective assessment alternatives in `/alevel/#exam-drawings`; all 18 candidate variants and the separate paper model are recorded above; check remaining placements, feedback and accessibility verification. The credited source micrographs are excluded.
 - [ ] `public/alevel/drawing-worked.js` — Worked drawing recorded above; the source micrograph is credited and excluded. Check remaining placements and accessibility verification.
