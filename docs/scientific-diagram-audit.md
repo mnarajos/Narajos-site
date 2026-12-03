@@ -1802,7 +1802,7 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/science-catch-up/lesson/index.html` — Discovery complete for the shell: loads the Year 9 lesson module and shared visual sources, inventoried separately.
 - [x] `public/science-practice/index.html` — Discovery complete: navigation and site logo; no inline scientific figure.
 - [x] `public/support/index.html` — Discovery complete: Support information and site logo; no scientific figure.
-- [ ] `public/teacher/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/teacher/index.html` — Discovery: twelve SVG sources used in classroom Reteach are inventoried above; trace actual question routes and review each in context, including repeated card uses.
 - [x] `public/teaching-for-lasting-learning/index.html` — Discovery complete: Five teacher-facing pedagogy figures, not student-facing scientific diagrams, are outside this audit.
 - [x] `public/teaching/enzyme-investigations/alevel/index.html` — No original static scientific diagram found; only the decorative site logo. The linked full simulation is outside this audit.
 - [x] `public/teaching/enzyme-investigations/gcse/index.html` — No original static scientific diagram found; only the decorative site logo. The linked full simulation is outside this audit.
@@ -2013,3 +2013,22 @@ Shared graph reuse: inspected the Skills graph/rate worked examples, patient A t
 F175 simulation-adjacent stage review: inspected all six `?stage=` review states at 320, 768 and 1280 px. They reuse the inventoried FSH/LH, oocyte-route, gamete-meeting and fertilisation/development diagrams; the last is reused for three later stages. The visible review text preserves the ovary–oviduct gap and conditional development. The gamete comparison is small on mobile, as previously deferred. The review figure and its caption appear before the stage's prediction question; this is explicitly labelled as review, so do not alter the figure or the task's demand without reviewing the intended support. The interactive model itself remains in the separate simulation audit. No source changes. Contrast, colour-vision, browser zoom and screen-reader checks remain. See Git history.
 
 F177 Challenge trial follow-up: enlarged the existing labels, wrapped the comparison and outcome labels, and separated the random-allocation label from its connector while preserving both groups, their outcomes, the existing alternative and the question. Compared before/after in the actual question at 320, 768 and 1280 px; a 320 px grayscale render retains text labels and the grouping, and a correct answer received the existing feedback. Text/background contrast for the four label colours is at least 5.50:1. Some mobile secondary text is still small; defer a larger responsive arrangement or enlargement. Human Challenge, site and diff checks passed. Other colour-vision simulation, actual browser zoom and manual screen-reader checks remain. PR #213 changes a separate section of the same file; integration remains to verify. See Git history.
+
+## Focused Questions classroom Reteach diagrams
+
+`public/teacher/index.html` defines twelve original SVG sources in `SVGS` and inserts them into the classroom Reteach view via `visHTML()` and `reteach()`. Although configured by a teacher, these are shown in the teaching stage and are within the student-facing audit. Each source is listed once; repeated `RT` card references are grouped. Ordered text steps, memory aids and decorative icons are not counted as diagrams. Confirm mounted question contexts and inspect final rendered states, including any reveal animation, without changing interaction behaviour.
+
+| Source | Reteach card(s) and intended purpose | Status |
+| --- | --- | --- |
+| `atom` | `atom`, `atomparts`; show nuclear and electron structure. | Not reviewed. |
+| `isotopes` | `isotopes`; compare numbers of neutrons. | Not reviewed. |
+| `scatter` | `scatter`; explain alpha scattering evidence. | Not reviewed. |
+| `penetration` | `penetration`; compare radiation penetration. | Not reviewed. |
+| `radtypes` | `radtypes`; compare alpha, beta and gamma radiation. | Not reviewed. |
+| `contam` | `contam`; distinguish contamination and irradiation. | Not reviewed. |
+| `states` | `states`, `states2`, `particles`; compare particle arrangements. | Not reviewed. |
+| `column` | `fd`; show fractional distillation. | Not reviewed. |
+| `chrom` | `chromatography`; interpret an Rf example. | Not reviewed. |
+| `dtgraph` | `dtgraph8`, `dtgraph11`; interpret a distance–time graph. | Not reviewed. |
+| `seesaw` | `moments8`; compare balanced moments. | Not reviewed. |
+| `ivgraphs` | `iv10`; compare I–V characteristics. | Not reviewed. |
