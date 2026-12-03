@@ -135,6 +135,7 @@ function svgCircuit(closed, neutralLamp = false) {
   }
   draw("path", { d: "M75 15H24V77H52 M69 77H136V57 M136 35V15H87 M75 1V29 M87 7V23", fill: "none", stroke: "currentColor", "stroke-width": 2 });
   draw("path", { d: closed ? "M52 77H69" : "M52 77L68 63", fill: "none", stroke: "currentColor", "stroke-width": 2 });
+  for (const cx of [52, 69]) draw("circle", { cx, cy: 77, r: 2.5, fill: "#fff", stroke: "currentColor", "stroke-width": 1.5 });
   draw("circle", { cx: 136, cy: 46, r: 11, fill: closed && !neutralLamp ? "#ffdf82" : "#f7faf8", stroke: "currentColor", "stroke-width": 2 });
   draw("path", { d: "M128 38L144 54 M128 54L144 38", fill: "none", stroke: "currentColor", "stroke-width": 2 });
   return svg;
