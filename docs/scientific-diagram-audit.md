@@ -1383,8 +1383,8 @@ Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` crea
 
 | Model and state | Lesson context and purpose | Status |
 | --- | --- | --- |
-| `osmosis(false)` | `osmosis`; compare movement across a partially permeable membrane. | Not reviewed. |
-| `osmosis(true)` | `osmosis` question; compare concentrations without movement arrows. | Not reviewed — preserve assessment demand. |
+| `osmosis(false)` | `osmosis`; compare movement across a partially permeable membrane. | Deferred — P1: equal water-symbol counts on equal volumes may conflict with the concentration explanation; subject review needed. |
+| `osmosis(true)` | `osmosis` question; compare concentrations without movement arrows. | Deferred — P1: same particle-count ambiguity and small mobile labels; preserve assessment demand. |
 | `activeTransport()` — root hair | `active-transport`; locate uptake from soil. | Not reviewed. |
 | `activeTransport()` — membrane | `active-transport`; show ions moving against a concentration difference. | Not reviewed. |
 | `mitosis()` — copied DNA | `mitosis`; show an example chromosome after copying. | Not reviewed. |
@@ -1403,6 +1403,8 @@ Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` crea
 | `enzymes()` — cool, warm, heated | `enzymes`; compare substrate fit and temperature. | Not reviewed — inspect all three stills. |
 | `conduction()` — solid and molten | `ionic-conduction`; compare fixed and mobile ions. | Not reviewed — inspect both stills. |
 | `melting()` — ice and liquid water | `molecular-melting`; distinguish molecules from attractions between them. | Not reviewed — inspect both stills and question reuse. |
+
+Year 9 osmosis models: inspected the teaching diagram and the actual step-2 question diagram at 320, 768 and 1280 px. The question intentionally omits the movement arrows; do not add answer cues. Both show equal volumes and equal numbers of water symbols despite different numbers of solute symbols. If interpreted as quantitative particle counts, this can obscure the intended difference in water concentration; the figure does not say the water symbols are illustrative. Defer a subject-reviewed representation or qualification, and preserve the assessment demand. The question labels are small on mobile. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Human Biology withdrawal-reflex sequence: `public/assets/science-sequences.js` also generates five static highlighted states used in `/human-biology/#catchup/f170/3.2.1` under “Trace a withdrawal reflex”. The pollen sequence is recorded separately above. Review the still states and their descriptions without changing sequence behaviour. See Git history.
 
