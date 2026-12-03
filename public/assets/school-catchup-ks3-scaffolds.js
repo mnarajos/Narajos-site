@@ -183,7 +183,7 @@ function seesaw(leftForce, leftDistance, rightForce, rightDistance) {
     ${arrow(left,41,left,78,blue,3)}${arrow(right,41,right,78,rust,3)}
     ${text(left,31,leftForce,blue,20)}${text(right,31,rightForce,rust,20)}
     ${line(left,98,145,98)}${line(175,98,right,98)}
-    ${text((left+145)/2,120,leftDistance,ink,20)}${text((175+right)/2,120,rightDistance,ink,20)}${text(160,151,"Pivot",teal,20)}`,320,165),
+    ${text((left+145)/2,128,leftDistance,ink,20)}${text((175+right)/2,128,rightDistance,ink,20)}${text(160,158,"Pivot",teal,20)}`,320,165),
     known ? "Compare each force and its distance from the pivot. The beam is shown level before any turning." : "The unknown distance is not drawn to scale; calculate it from the moments.");
 }
 

@@ -1405,9 +1405,9 @@ Source: `public/assets/school-catchup-ks3-scaffolds.js`, shown in guided lesson 
 | `oxygenRoute(true)` | KS3 the-body worked example; trace diffusion and circulation. | Reviewed — no change. |
 | `oxygenRoute(false)` | KS3 the-body question reference; trace the route without process labels. | Reviewed — no change. Inspected the actual question at 320, 768 and 1280 px. The process names are intentionally absent and the route remains legible. See Git history. |
 | `filterDiagram(false)` | KS3 separating-techniques question references; identify apparatus. | Updated and verified — P1: enlarged labels and repositioned leaders; compared both actual question placements before and after at 320, 768 and 1280 px. The contents and answer cues remain omitted. Catch-up scaffold, visual-integrity and site checks passed. See Git history. |
-| `seesaw(10 N, 2 m, 10 N, 3 m)` | KS3 balanced-moments worked example. | Reviewed — no change. |
-| `seesaw(12 N, 1 m, 6 N, ? m)` | KS3 balanced-moments question reference; preserve the unknown. | Not reviewed. |
-| `seesaw(40 N, 1 m, 20 N, 2 m)` | KS3 balanced-moments question reference. | Not reviewed. |
+| `seesaw(10 N, 2 m, 10 N, 3 m)` | KS3 balanced-moments worked example. | Updated and verified — shared label-spacing correction; the worked values and turning explanation are unchanged. |
+| `seesaw(12 N, 1 m, 6 N, ? m)` | KS3 balanced-moments question reference; preserve the unknown. | Updated and verified — P1: moved distance labels clear of the pivot; the distance remains unknown. |
+| `seesaw(40 N, 1 m, 20 N, 2 m)` | KS3 balanced-moments question reference. | Updated and verified — P1: moved distance labels clear of the pivot; values remain unchanged. |
 | `unequalForces()` | KS3 forces worked example; calculate the resultant on a moving cyclist. | Reviewed — no change. |
 | `reactivityLadder()` | KS3 metals worked example; order zinc, iron and copper. | Reviewed — no change. |
 
@@ -1918,3 +1918,5 @@ KS3 adaptation figures: inspected both bark panels and the individual panel sele
 KS3 guided-reference discovery: `school-catchup-ks3-scaffolds.js` also reuses previously inventoried filtration and flower assets, cyclist stills, molecular groups, lamp bars, circuit diagrams and a work-done model. The authored reference and worked schematics unique to this file are listed above; named assessments must retain their missing information. External micrographs and tables are excluded. See Git history.
 
 KS3 guided worked examples: inspected `oxygenRoute(true)`, the 10 N seesaw, unequal-force cyclist and reactivity ladder in their worked explanations at 320, 768 and 1280 px. Arrows and labels are clear; the route separates diffusion from circulation, the moments and resultant agree with the supplied values, and zinc–iron–copper is in the stated order. No source changes. Question-reference variants, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 moments guided figures: the 1 m distance label overlapped the pivot in both question references. Moved distance labels down and shifted the pivot caption to retain spacing. Compared both questions and the reused worked figure before and after at 320, 768 and 1280 px; the unknown remains unknown and correct feedback works for both questions. Catch-up scaffold, visual-integrity and site checks passed. Contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
