@@ -208,6 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-cell-figures.js` — `mitosis/0` | A-level mitosis `/alevel/#catchup-a2-mitosis`; compare chromatids before and after replication. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-cell-figures.js` — `mitosis/2` | Same lesson; illustrate bacterial binary fission. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-cell-figures.js` — `mitindex/1` | A-level mitotic index `/alevel/#catchup-a2-mitindex`; outline root-tip preparation. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-cell-figures.js` — `mitindex/2` | Same lesson; relate a hypothetical sample to cell-cycle proportions. | Updated and verified — P1: labelled the chart segments I and M so the comparison does not depend on colour. |
 | `public/alevel/catchup-cell-figures.js` — `mitosis/1` | A-level mitosis `/alevel/#catchup-a2-mitosis`; trace chromosome movement. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-cell-figures.js` — `prok/1` | A-level prokaryotes `/alevel/#catchup-a2-prok`; identify the bacterial envelope and peptidoglycan. | Updated and verified — P1: connected the flagellum leader to the flagellum. |
 | `public/alevel/catchup-cell-reuse-figures.js` — `equal` | A-level osmosis chain `/alevel/#catchup-a2-osmchain`; show equal water potentials and no net flow. | Reviewed — no change; no priority finding in this use. |
@@ -298,6 +302,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level cell figures (partial): also inspected chromosome replication, binary fission, root-tip preparation and the sample/cycle comparison at 320 and 1280 px. Added I and M to the chart segments, inspected the result at 320, 768 and 1280 px and grayscale at 320 px, and checked explicit reuse references. Visual-integrity and site checks passed. Additional figures remain in discovery. Tablet inspection of unchanged figures, other uses, contrast, further colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level cell figures (partial): inspected mitosis and bacterial envelope in key ideas at 320 and 1280 px. Connected the flagellum leader to its target, inspected the result at 320, 768 and 1280 px, and checked explicit render references. Visual-integrity and site checks passed. This module has additional figures still to identify and review; leave its discovery entry open. Tablet inspection of unchanged figures, other uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -944,7 +950,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/beetroot/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cardiac-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-cell-figures.js` — Partially reviewed: `mitosis/1` and `prok/1` recorded above; identify and review remaining figures and uses.
+- [ ] `public/alevel/catchup-cell-figures.js` — Partially reviewed: `mitosis/0–2`, `mitindex/1–2` and `prok/1` recorded above; identify and review remaining figures and uses.
 - [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
