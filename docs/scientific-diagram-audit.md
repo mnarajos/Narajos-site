@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-ecology-recap.js` — `epistasis` | A-level epistasis `/alevel/#catchup-a7-epistasis`; derive a hypothetical recessive-epistasis ratio. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-ecology-recap.js` — `abundance` | A-level fieldwork `/alevel/#catchup-a7-fieldwork`; compare count, cover and frequency. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-ecology-recap.js` — `nitrate` | A-level interactions `/alevel/#catchup-a7-interact`; link nitrate uptake to plant growth. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-biomolecule-extra-figures.js` — `lipids/0` | A-level lipids `/alevel/#catchup-a1-lipids`; compare single and double bonds. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-biomolecule-extra-figures.js` — `enzfactors/1` | A-level enzyme factors `/alevel/#catchup-a1-enzfactors` and `/alevel/#catchup-a1-enzfactors2`; interpret an initial tangent. | Reviewed — no change in checked uses. |
 | `public/alevel/catchup-biomolecule-extra-figures.js` — `tests/1` | A-level food tests `/alevel/#catchup-a1-tests`; read an illustrative calibration curve. | Reviewed — no change in checked lesson. |
@@ -411,6 +414,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level ecology recap: inspected the three locally defined diagrams in their lessons at 320, 768 and 1280 px. The epistasis genotypes agree with the qualified 9:3:4 ratio; fieldwork counts and percentages agree with the illustrations, and the nitrate caption qualifies intermediate steps. The sticky header obscured figure headings in tablet and desktop captures for the first two diagrams; headings were visible at mobile width. No source changes. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level biomolecule extras (remaining figures): inspected lipid bonding, initial-rate tangent, calibration, heating and evaporation, biological bonds and control comparison at 320 and 1280 px. The calibration marker meets the line and the tangent is identified by line style. Also checked hydrolysis in water, enzyme–substrate in recap and Paper 1 wording, and tangent in the second enzyme-factors lesson at both widths. No source changes. Check additional dynamic uses and tablet, contrast, colour-vision, zoom and screen-reader accessibility. See Git history for this review.
 
@@ -1108,7 +1113,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — All thirteen locally defined figures recorded above; check additional dynamic uses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-ecology-recap.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — All twelve locally defined figures recorded above; discover remaining uses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — All thirteen locally defined figures recorded above; discover remaining placements and uses and complete accessibility checks.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Locally defined figures recorded above; check additional uses and outstanding accessibility verification.
