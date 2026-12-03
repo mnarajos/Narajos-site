@@ -208,6 +208,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-protein-detail.js` — `a1/proteins`, secondary structures | A-level proteins `/alevel/#catchup-a1-proteins`; compare α-helix and β-sheet. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-protein-detail.js` — `a1/proteins`, disulfide bridge | Same lesson; identify the covalent link between cysteine side chains. | Updated and verified — P1: separated the S–S bridge from the backbone curve while retaining both attachments. |
 | `public/alevel/catchup-named-vessels.js` — `a3/circulation`, pulmonary route | A-level circulation `/alevel/#catchup-a3-circulation`; trace heart–lung vessels. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-named-vessels.js` — `a3/circulation`, body and kidney routes | Same lesson; trace systemic and renal vessels. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-smooth-lysosome.js` — `a2/euk`, group 1 | A-level eukaryotic cells `/alevel/#catchup-a2-euk`; illustrate smooth ER and lysosomal digestion. | Updated and verified — P1: moved two labels and expanded the cell outline so it no longer crosses them. |
@@ -270,6 +272,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level protein detail: inspected both key-ideas figures at 320 and 1280 px. Moved the disulfide bridge and its labels clear of the folded backbone while preserving the two side-chain attachments; inspected the result at 320, 768 and 1280 px and checked its render call site. Visual-integrity and site checks passed. Tablet inspection of the unchanged figure, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level named vessels: inspected both circulation key-ideas figures at 320 and 1280 px. The pulmonary, systemic and renal routes are labelled and directed consistently with their captions. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -937,7 +941,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-population-recap.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-practical-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-practicals-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-protein-detail.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
