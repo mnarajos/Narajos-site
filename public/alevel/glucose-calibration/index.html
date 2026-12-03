@@ -58,7 +58,7 @@ h3{font-size:1.06rem;margin:0 0 .4rem}
 .note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
 .gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
 .badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
-.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt{display:flex;align-items:flex-start;gap:.75rem;min-height:44px;box-sizing:border-box;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--tc)}
 .opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
 .opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
@@ -89,6 +89,7 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
 .chip .tick{color:var(--good);font-weight:800}.chip.sel .tick{color:inherit}
 .fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.scroll{max-width:100%;overflow-x:auto}.scroll:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
 .fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
 .fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
@@ -270,7 +271,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
         <h2 id="measurement-title" tabindex="-1">Calibration graph</h2>
         <p id="run-method"></p>
         <div id="calibration"></div>
-        <details><summary>Raw readings</summary><table><thead><tr><th scope="col">Standard / mmol dm⁻³</th><th scope="col">Absorbance</th></tr></thead><tbody id="standards"></tbody></table><p id="sample-reading"></p></details>
+        <details><summary>Raw readings</summary><div class="scroll" role="region" aria-label="Glucose standard readings" tabindex="0"><table><thead><tr><th scope="col">Standard / mmol&nbsp;dm⁻³</th><th scope="col">Absorbance</th></tr></thead><tbody id="standards"></tbody></table></div><p id="sample-reading"></p></details>
       </div>
       <div>
         <h2>Interpret the calibration</h2>
@@ -861,9 +862,9 @@ function renderResults(){if(!cr)return;const r=curRun();
  if(!r){$("#results").innerHTML='<p class="spec">Readings for this run appear as each tube is measured.</p>';return;}
  const showC=guides&&!guidesLocked()&&gLine!=="none"&&!r.live,T=gY==="T",rd=u=>{if(!showC)return"";const c=readOff(r,u.A,gLine,gY);return`<td class="n">${c==null?"not determined":c.toFixed(1)}</td>`;};
  $("#results").innerHTML=`${cRuns.length>1?`<div class="tsel"><label for="runsel">Show</label><select id="runsel">${opts}</select></div>`:""}<div class="res">
- <div class="fig"><div class="scroll"><table><caption>${r.live?"Measuring now: ":"Run "+r.id+": "}${esc(cshort(r.s))}. Simulated readings.</caption><thead><tr><th scope="col">Glucose / mmol dm⁻³</th><th scope="col">Absorbance</th>${T?'<th scope="col">Transmission / %</th>':""}</tr></thead>
+ <div class="fig"><div class="scroll" role="region" aria-label="Glucose results" tabindex="0"><table><caption>${r.live?"Measuring now: ":"Run "+r.id+": "}${esc(cshort(r.s))}. Simulated readings.</caption><thead><tr><th scope="col">Glucose / mmol&nbsp;dm⁻³</th><th scope="col">Absorbance</th>${T?'<th scope="col">Transmission / %</th>':""}</tr></thead>
  <tbody>${r.std.map(p=>`<tr><td class="n">${fmtC(p.c)}</td><td class="n">${p.A.toFixed(2).replace("-","−")}</td>${T?`<td class="n">${gT(p.A).toFixed(0)}</td>`:""}</tr>`).join("")}</tbody></table></div>${behind(r)}</div>
- <div class="fig"><div class="scroll"><table><caption>"Urine" samples (simulated).${showC?" Concentrations read from your "+({curve:"curve of best fit",straight:"straight line",dots:"joined points"}[gLine])+", as the construction lines show.":""}</caption><thead><tr><th scope="col">Sample</th><th scope="col">Absorbance</th>${T?'<th scope="col">Transmission / %</th>':""}${showC?'<th scope="col">Glucose / mmol dm⁻³</th>':""}</tr></thead>
+ <div class="fig"><div class="scroll" role="region" aria-label="Glucose results" tabindex="0"><table><caption>"Urine" samples (simulated).${showC?" Concentrations read from your "+({curve:"curve of best fit",straight:"straight line",dots:"joined points"}[gLine])+", as the construction lines show.":""}</caption><thead><tr><th scope="col">Sample</th><th scope="col">Absorbance</th>${T?'<th scope="col">Transmission / %</th>':""}${showC?'<th scope="col">Glucose / mmol&nbsp;dm⁻³</th>':""}</tr></thead>
  <tbody>${r.unk.map(u=>`<tr><td>${esc(u.n)}</td><td class="n">${u.A.toFixed(2).replace("-","−")}</td>${T?`<td class="n">${gT(u.A).toFixed(0)}</td>`:""}${rd(u)}</tr>`).join("")||'<tr><td colspan="3">Not measured yet.</td></tr>'}</tbody></table></div></div></div>`;
  const sel=$("#runsel"),at=activeTask();if(sel&&at&&at.m&&(at.type==="num"||at.type==="predict"||at.type==="control"||at.type==="run")&&taskRun(at)){sel.disabled=true;sel.title="The graph is linked to the current question’s run.";}else if(sel)sel.onchange=()=>{showRun=cRuns.find(x=>x.id===+sel.value)||null;gDraw();renderResults();save();};}
 

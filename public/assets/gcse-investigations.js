@@ -88,7 +88,7 @@ Object.assign(investigations, {
     ["A pupil tests the effect of force by adding new masses directly to the hanger. Identify the flaw and improve the test.","Both driving force and total mass increase. Transfer masses from trolley to hanger instead.","Increased mass opposes the acceleration increase expected from the larger force. The original method cannot isolate force.",["Repeat each run and keep adding new masses.","Repeats do not separate the two changing variables."]],
     ["Why use the same release procedure?","A push could change the measured motion.","Release without giving the trolley an extra force.",["It makes the trolley mass constant.","Mass depends on the apparatus and added loads."]]),
   "wave-measurement": investigation(11,"P6","Measuring waves across space and time","Wavelength measures the distance between successive points in phase. Frequency counts complete oscillations per second.",
-    ["A ripple tank viewed from above",["Observation","Reading"],[["First crest to fifth crest","24 cm"],["Oscillations at a fixed marker","10 in 5 s"]]],
+    ["A ripple tank viewed from above",["Observation","Reading"],[["First crest to fifth crest","24 cm"],["Oscillations at a fixed marker","10 in 5 s"]],"school-wave-evidence"],
     ["Measure across several crests in a still image with a calibrated scale. From first crest to fifth there are four intervals: wavelength = 24 ÷ 4 = 6 cm.",
     "Time several complete oscillations at one fixed point. Frequency = 10 ÷ 5 = 2 Hz. Wave speed = 2 × 0.06 = 0.12 m/s.",
     "Amplitude is the maximum displacement from equilibrium. A floating marker oscillates while the wave pattern moves across the tank."],

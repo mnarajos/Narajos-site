@@ -154,8 +154,8 @@ const kidney = {
  },{
   title: "Patient B · Independent table",
   intro: "These are fictional teaching data from a different patient after a kidney transplant.",
-  evidence: '<div class="k-skill-graph"><table><caption>Patient B · Blood creatinine after transplant</caption><thead><tr><th scope="col">Days after transplant</th><th scope="col">Blood creatinine concentration (µmol/L)</th></tr></thead><tbody>'+
-   [[3,260],[7,150],[14,110],[21,190]].map(([day,value])=>'<tr><th scope="row">'+day+'</th><td>'+value+'</td></tr>').join("")+'</tbody></table></div>',
+  evidence: '<div class="k-skill-graph"><div class="k-skill-table-scroll" role="region" tabindex="0" aria-label="Patient B blood creatinine"><table><caption>Patient B · Blood creatinine after transplant</caption><thead><tr><th scope="col">Days after transplant</th><th scope="col">Blood creatinine concentration (µmol/L)</th></tr></thead><tbody>'+
+   [[3,260],[7,150],[14,110],[21,190]].map(([day,value])=>'<tr><th scope="row">'+day+'</th><td>'+value+'</td></tr>').join("")+'</tbody></table></div></div>',
   steps: [{
    title: "Describe the whole period",
    prompt: "Describe how blood creatinine changed over the whole period. Use data.",

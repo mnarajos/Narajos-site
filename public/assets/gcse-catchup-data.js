@@ -2,7 +2,7 @@ import { investigations } from "./gcse-investigations.js";
 import { question } from "./school-catchup-journey.js";
 import { priorityCatchup, distanceWorkedGraph, velocityWorkedGraph } from "./gcse-catchup-priority.js";
 import { gcseStepVisuals } from "./gcse-step-visuals.js";
-import { moreGcseStepVisuals, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, plantPaths, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
+import { moreGcseStepVisuals, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 
 function lesson(year, code, title, hook, notice, idea, visual, stages, independent, retry, higher) {
@@ -684,30 +684,22 @@ gcseCatchup["circuit-resistance"].visual = ["custom", () => {
 // Preserve each original opening while placing a second, relevant explanation
 // next to concepts whose key idea includes another substantial process.
 const additionalOpeningFigures = {
-  "vaccine-memory": [gcseStepVisuals["vaccine-memory"][0], moreGcseStepVisuals["vaccine-memory"][1]],
+  "vaccine-memory": [moreGcseStepVisuals["vaccine-memory"][1]],
   "food-web-change": [moreGcseStepVisuals["food-web-change"][2]],
   "reaction-rate": [meanGasRate],
   "crude-oil": [alkene],
   "chromatography": [moreGcseStepVisuals["chromatography"][1]],
   "electromagnet-switch": [moreGcseStepVisuals["electromagnet-switch"][2]],
   "selection-and-variation": [moreGcseStepVisuals["selection-and-variation"][0]],
-  "amylase-endpoint": [gcseWorkedLineVisuals["amylase-endpoint"][0], gcseWorkedLineVisuals["amylase-endpoint"][1]],
   "quadrat-evidence": [moreGcseStepVisuals["food-web-change"][2]],
-  "reacting-masses": [gcseWorkedLineVisuals["reacting-masses"][0], gcseWorkedLineVisuals["reacting-masses"][1]],
-  "temperature-evidence": [gcseWorkedLineVisuals["temperature-evidence"][0], gcseWorkedLineVisuals["temperature-evidence"][1]],
-  "spring-evidence": [gcseWorkedLineVisuals["spring-evidence"][1]],
-  "trolley-evidence": [gcseWorkedLineVisuals["trolley-evidence"][1], gcseWorkedLineVisuals["trolley-evidence"][2]],
-  "wave-measurement": [gcseWorkedLineVisuals["wave-measurement"][0], gcseWorkedLineVisuals["wave-measurement"][1]],
-  "infrared-evidence": [gcseWorkedLineVisuals["infrared-evidence"][0], gcseWorkedLineVisuals["infrared-evidence"][2], infraredAbsorbEmit],
-  "domestic-electricity": [gcseWorkedLineVisuals["domestic-electricity"][0]],
-  "national-grid": [gridCurrentComparison, gridHeatingComparison],
-  "solution-concentration": [gcseWorkedLineVisuals["solution-concentration"][0], gcseWorkedLineVisuals["solution-concentration"][1]],
-  "current-potential-difference": [filamentCurrentGraph],
-  "ruler-drop": [gcseWorkedLineVisuals["ruler-drop"][0], gcseWorkedLineVisuals["ruler-drop"][1], gcseWorkedLineVisuals["ruler-drop"][2]],
+  "infrared-evidence": [infraredAbsorbEmit],
+  // Keep the original opening figures available to the worked steps below;
+  // the comparisons themselves are shown alongside their worked explanations.
+  "national-grid": [],
+  "current-potential-difference": [],
   "electrode-evidence": [ionsInElectrolytes],
   "potable-water": [waterTreatment],
-  "dynamic-equilibrium": [gcseWorkedLineVisuals["dynamic-equilibrium"][2]],
-  "plant-transport": [plantPaths, gcseWorkedLineVisuals["plant-transport"][2], gcseWorkedLineVisuals["plant-transport"][3]]
+  "dynamic-equilibrium": [gcseWorkedLineVisuals["dynamic-equilibrium"][2]]
 };
 const originalOpeningFigures = {};
 for (const [id, figures] of Object.entries(additionalOpeningFigures)) {

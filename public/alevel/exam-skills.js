@@ -71,9 +71,9 @@
   });
 
   function table(caption, headers, rows, highlights = [], paper = false, gene = false, compact = false) {
-    const wrap = node(paper ? "al-paper-scroll" : "div", null, "al-table"),
+    const wrap = node("al-paper-scroll", null, "al-table"),
       t = node("table");
-    if (paper) wrap.dataset.label = caption;
+    wrap.dataset.label = caption;
     const tableCaption = t.createCaption();
     tableCaption.textContent = caption;
     if (gene) tableCaption.classList.add("sr-only");

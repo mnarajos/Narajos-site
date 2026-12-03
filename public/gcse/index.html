@@ -205,6 +205,7 @@ footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}.settings.gear{p
 .modebar p{margin:0;font-size:.93rem}
 .snd{margin-left:auto;min-height:44px;padding:.3rem .7rem;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}
 .why-not{border-left:4px solid var(--bad);padding-left:.6rem}
+.question-table-scroll{max-width:100%;overflow-x:auto}.question-table-scroll:focus-visible{outline:3px solid var(--focus, #1f4fd1);outline-offset:2px}
 .fig{overflow-x:auto;margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem}
 .fig svg{display:block;width:100%;height:auto;max-width:28rem;margin:0 auto}
 .fig details{margin-top:.4rem;font-size:.9rem}
@@ -3927,8 +3928,8 @@ DATA.p7={
 
 /* ---------- Figures (inline SVG, themed by CSS) ---------- */
 function svg(vb,label,inner){return '<svg viewBox="'+vb+'" role="img" aria-label="'+esc(label)+'" focusable="false">'+inner+'</svg>';}
-function table(head,rows){return '<details><summary>Show data table</summary><table><thead><tr><th scope="col">'+head[0]+'</th><th scope="col">'+head[1]+'</th></tr></thead><tbody>'+
- rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join("")+'</tbody></table></details>';}
+function table(head,rows){return '<details><summary>Show data table</summary><div class="question-table-scroll" role="region" tabindex="0" aria-label="Graph data table"><table><thead><tr><th scope="col">'+head[0]+'</th><th scope="col">'+head[1]+'</th></tr></thead><tbody>'+
+ rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join("")+'</tbody></table></div></details>';}
 function barChart(o){
  var W=o.W||340,H=230,L=52,R=12,T=14,B=48,pw=W-L-R,ph=H-T-B,n=o.cats.length,g="";
  function y(v){return T+ph-(v/o.max)*ph;}
@@ -4038,7 +4039,7 @@ FIGS.sankey=function(){return svg("0 0 340 190","Sankey diagram for a lamp. 100 
 FIGS.ramp=function(){return svg("0 0 320 175","A ball at the top of a smooth ramp. The top of the ramp is 2.0 metres above the bottom.",
   '<line class="f-axis" x1="10" x2="310" y1="150" y2="150"/><path class="f-cyto" d="M70 40V150H295Z"/>'+circ(82,29,11,"f-ball")+
   '<line class="f-thin" x1="45" y1="42" x2="45" y2="148"/><path class="f-ink" d="M39 50l6-8 6 8M39 140l6 8 6-8"/><text class="f-txt" x="38" y="100" text-anchor="end">2.0 m</text>');};
-function htmlTable(cap,head,rows){return '<table><caption>'+cap+'</caption><thead><tr>'+head.map(function(h){return '<th scope="col">'+h+'</th>';}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(function(c){return '<td>'+c+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';}
+function htmlTable(cap,head,rows){return '<div class="question-table-scroll" role="region" tabindex="0" aria-label="Data table"><table><caption>'+cap+'</caption><thead><tr>'+head.map(function(h){return '<th scope="col">'+h+'</th>';}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(function(c){return '<td>'+c+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';}
 FIGS.statesFig=function(){var g="",i,j;
   [["A",10],["B",130],["C",250]].forEach(function(b){g+='<rect class="f-ink" x="'+b[1]+'" y="10" width="100" height="100" rx="4"/><text class="f-txt" x="'+(b[1]+50)+'" y="132" text-anchor="middle">Box '+b[0]+'</text>';});
   for(i=0;i<5;i++)for(j=0;j<5;j++)g+=circ(26+i*17,26+j*17,8,"f-dot");
@@ -4319,14 +4320,14 @@ var PT=[[1,"H","Hydrogen","1",1,1],[2,"He","Helium","4",1,18],
 var PTZ={},PTS={};PT.forEach(function(e){PTZ[e[0]]=e;PTS[e[1]]=e;});
 function ptGroup(e){var c=e[5];return c<=2?c:c>=13?(c===18?0:c-10):null;}
 function ptTile(e,big){return '<div class="pt-tile'+(big?' big':'')+'"><span class="pt-ar">'+e[3]+'</span><span class="pt-sym">'+e[1]+'</span>'+(big?'<span class="pt-name">'+e[2]+'</span>':'')+'<span class="pt-z">'+e[0]+'</span></div>';}
-function ptTable(){var g='<div class="pt-wrap" tabindex="0" aria-label="Periodic table (scroll sideways)"><table class="pt"><thead><tr><th></th>';
+function ptTable(){var g='<div class="pt-wrap" role="region" tabindex="0" aria-label="Periodic table (scroll sideways)"><table class="pt"><thead><tr><th></th>';
  var heads={1:"1",2:"2",13:"3",14:"4",15:"5",16:"6",17:"7",18:"0"};
  for(var c=1;c<=18;c++)g+='<th scope="col">'+(heads[c]||"")+'</th>';g+='</tr></thead><tbody>';
  for(var p=1;p<=7;p++){g+='<tr><th scope="row">'+p+'</th>';for(var c=1;c<=18;c++){var e=PT.filter(function(x){return x[4]===p&&x[5]===c;})[0];
   g+=e?'<td><button type="button" class="pt-cell'+(c>=3&&c<=12?' tm':'')+'" data-z="'+e[0]+'" aria-label="'+e[2]+', atomic number '+e[0]+', relative atomic mass '+e[3]+'"><span class="pt-ar">'+e[3]+'</span><span class="pt-sym">'+e[1]+'</span><span class="pt-z">'+e[0]+'</span></button></td>':'<td></td>';}
   g+='</tr>';}
  return g+'</tbody></table></div><p class="small">Key: relative atomic mass at the top, atomic (proton) number at the bottom. The lanthanides (58–71) and actinides (90–103) are left out, as on the AQA sheet. Tap an element to see it larger.</p><div id="pt-zoom" aria-live="polite"></div>';}
-function eqTable(){return '<table class="eqs-t"><tbody>'+EQS.map(function(e){return '<tr><th scope="row">'+esc(e[0])+'</th><td>'+fmt(e[1])+'</td></tr>';}).join("")+'</tbody></table><p class="small">In the exam, every equation is printed on the Physics Equations Sheet. HT = Higher tier only.</p>';}
+function eqTable(){return '<div class="question-table-scroll" role="region" tabindex="0" aria-label="Physics equations"><table class="eqs-t"><tbody>'+EQS.map(function(e){return '<tr><th scope="row">'+esc(e[0])+'</th><td>'+fmt(e[1])+'</td></tr>';}).join("")+'</tbody></table></div><p class="small">In the exam, every equation is printed on the Physics Equations Sheet. HT = Higher tier only.</p>';}
 var RES_CHEM=/atomic number|mass number|relative atomic|relative formula|A_r|M_r|\bmoles?\b|electron|proton|neutron|isotope|periodic table|\bgroup\b|\bperiod\b|\bions?\b|charge|formula|dot and cross|outer shell/i;
 function isSk(){return !!(L&&L.slop&&!L.slop.mix);}
 function resKind(q){var sci=(isSk()?L.slop.t:L.t||"").charAt(0);
@@ -4399,7 +4400,7 @@ function dcText(sp){if(sp.k==="tgt")return "Target: "+WSTGT_D[sp.n];if(sp.k==="a
  if(sp.k==="ionic")return sp.parts.map(dcText).join(" and ");return "Covalent molecule: "+sp.at.map(function(a){return a.s;}).join(", ")+"; bonds "+sp.b.map(function(b){return b[2];}).join(",")+(sp.nolp?"; no lone pairs on "+sp.at[0].s:"")+(sp.one?"; one electron in each bond":"");}
 function dcOptSvg(q,i){return dcSVG(q.dc[i])+'<span class="sr-only">'+esc(dcText(q.dc[i]))+'</span>';}
 
-function eqSheet(){return '<div class="fig eqs"><details><summary>Physics equations</summary><table><tbody>'+EQS.map(function(e){return '<tr><th scope="row">'+esc(e[0])+'</th><td>'+fmt(e[1])+'</td></tr>';}).join("")+'</tbody></table></details></div>';}
+function eqSheet(){return '<div class="fig eqs"><details><summary>Physics equations</summary><div class="question-table-scroll" role="region" tabindex="0" aria-label="Physics equations"><table><tbody>'+EQS.map(function(e){return '<tr><th scope="row">'+esc(e[0])+'</th><td>'+fmt(e[1])+'</td></tr>';}).join("")+'</tbody></table></div></details></div>';}
 var SKH={bond:"Bonding diagrams show only the outer shell. A metal ion has lost its outer electrons, so its outer shell is empty (or show the full shell of 8 underneath). A non-metal ion has 8 outer electrons, including the ones it gained. Each ion goes in square brackets with its charge.",ioncharge:"Groups 1, 2 and 3 lose electrons: charges 1+, 2+ and 3+. Groups 6 and 7 gain electrons: charges 2− and 1−. A Roman numeral gives the charge: iron(III) is Fe^3+. Learn: hydroxide OH^-, nitrate NO_3^-, sulfate SO_4^2-, carbonate CO_3^2-.",gastest:"Hydrogen: a burning splint gives a squeaky pop. Oxygen: a glowing splint relights. Carbon dioxide: limewater turns milky (cloudy). Chlorine: damp litmus paper is bleached white.",rxprod:"metal + acid → salt + hydrogen. acid + metal oxide or hydroxide → salt + water. acid + metal carbonate → salt + water + carbon dioxide. metal + oxygen → metal oxide. Group 1 metal + water → metal hydroxide + hydrogen. Complete combustion of a hydrocarbon → carbon dioxide + water.",circsym:"Lamp: circle with a cross. Resistor: rectangle. Fuse: rectangle with a line through. Diode: triangle and bar (LED adds arrows out). LDR: arrows pointing in. Thermistor: bent line. Ammeter A and voltmeter V in circles.",units:"Every quantity has an SI unit used in equations: metre (m), kilogram (kg), second (s), newton (N), joule (J), watt (W), ampere (A), volt (V), ohm (Ω), hertz (Hz), and units made from these such as m/s.",ptread:"On the AQA periodic table, the relative atomic mass is at the top and the atomic number at the bottom. The group is the column (outer-shell electrons); the period is the row (number of shells).",eqpick:"List what you are given and what you need to find. Choose the equation that links exactly those quantities.",dotx:"Electrons = atomic number (for an ion, take away the electrons lost or add the electrons gained). Fill the shells 2, 8, 8. Ions go in square brackets with the charge at the top right.",ions:"The total positive charge must equal the total negative charge.",prefix:"Convert to the base unit first. kilo = × 1000; centi = ÷ 100; milli = ÷ 1000. Higher: micro = × 10^-6; nano = × 10^-9; mega = × 10^6.",mag:"magnification = size of image ÷ size of real object",pct:"percentage change = change in mass ÷ starting mass × 100",sav:"A cube has 6 faces. Surface area = 6 × side × side. Volume = side × side × side.",
  pne:"Protons = atomic number. Neutrons = mass number − atomic number. In an atom, electrons = protons.",estruct:"Fill the shells in order: up to 2, then 8, then 8.",ram:"Multiply each mass number by its percentage, add the results, then divide by 100.",
  mr:"Add up the relative atomic masses of every atom in the formula.",conc:"concentration = mass ÷ volume. 1 dm³ = 1000 cm³.",moles:"moles = mass ÷ relative formula mass",rmass:"Change the mass to moles, use the ratio in the equation, then change back to mass.",
@@ -5983,8 +5984,8 @@ function vennFull(q){var cx=[62,170,278],h='<svg class="venn" viewBox="0 0 340 2
  [0,1,2].forEach(function(j){var lines=[];q.items.filter(function(it){return it[1]===j;}).forEach(function(it){lines=lines.concat(wrapTxt(it[0],j===1?15:12));lines.push("");});lines.pop();
   var y0=137-(lines.length-1)*5.75;lines.forEach(function(l,k){if(l)h+='<text x="'+cx[j]+'" y="'+(y0+k*11.5).toFixed(1)+'" text-anchor="middle" font-size="10">'+esc(l)+'</text>';});});
  return h+'</svg>';}
-function tickHTML(q){return '<p class="hint">Tick every box that is true. Some rows need more than one tick.</p><table class="ticks"><thead><tr><th scope="col"><span class="sr-only">Statement</span></th>'+q.cols.map(function(c){return '<th scope="col">'+fmt(c)+'</th>';}).join("")+'</tr></thead><tbody>'+
- shuffle(q.rows.map(function(_,k){return k;})).map(function(i){var r=q.rows[i];return '<tr data-r="'+i+'"><th scope="row">'+fmt(r[0])+'<span class="tmark"></span></th>'+q.cols.map(function(c,j){return '<td><label class="tbox"><input type="checkbox" data-r="'+i+'" data-c="'+j+'" aria-label="'+esc(plain(r[0]))+' – '+esc(plain(c))+'"><span></span></label></td>';}).join("")+'</tr>';}).join("")+'</tbody></table>';}
+function tickHTML(q){return '<p class="hint">Tick every box that is true. Some rows need more than one tick.</p><div class="question-table-scroll" role="region" tabindex="0" aria-label="Answer grid"><table class="ticks"><thead><tr><th scope="col"><span class="sr-only">Statement</span></th>'+q.cols.map(function(c){return '<th scope="col">'+fmt(c)+'</th>';}).join("")+'</tr></thead><tbody>'+
+ shuffle(q.rows.map(function(_,k){return k;})).map(function(i){var r=q.rows[i];return '<tr data-r="'+i+'"><th scope="row">'+fmt(r[0])+'<span class="tmark"></span></th>'+q.cols.map(function(c,j){return '<td><label class="tbox"><input type="checkbox" data-r="'+i+'" data-c="'+j+'" aria-label="'+esc(plain(r[0]))+' – '+esc(plain(c))+'"><span></span></label></td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div>';}
 function pairsHTML(q){var L1=shuffle(q.pairs.map(function(_,i){return i;})),R1=shuffle(q.pairs.map(function(_,i){return i;}));
  return '<p class="hint">Tap a box on the left, then the box on the right that goes with it.</p><div class="pairs" style="--n:'+q.pairs.length+'"><div class="pcol" role="group" aria-label="Left">'+L1.map(function(i){return '<button type="button" class="ptile" data-s="0" data-i="'+i+'">'+fmt(q.pairs[i][0])+'</button>';}).join("")+'</div><div class="pcol" role="group" aria-label="Right">'+
  R1.map(function(i){return '<button type="button" class="ptile" data-s="1" data-i="'+i+'">'+fmt(q.pairs[i][1])+'</button>';}).join("")+'</div></div>';}
@@ -6766,11 +6767,11 @@ function showHigherTierOnly(topic,concept,focus){
   '<h2 id="higher-tier-heading">Higher tier</h2><p>Choose Higher in Settings to open this material.</p></section>',focus);
 }
 function foodTestMethod(headingId="food-teaching-title"){
- return '<section class="key food-method" aria-labelledby="'+headingId+'"><h2 id="'+headingId+'">Learn the method</h2><table><caption class="sr-only">Food tests and positive results</caption><thead><tr><th scope="col">Food</th><th scope="col">Reagent / method</th><th scope="col">Positive result</th></tr></thead><tbody>'+
+ return '<section class="key food-method" aria-labelledby="'+headingId+'"><h2 id="'+headingId+'">Learn the method</h2><div class="question-table-scroll" role="region" tabindex="0" aria-label="Food tests"><table><caption class="sr-only">Food tests and positive results</caption><thead><tr><th scope="col">Food</th><th scope="col">Reagent / method</th><th scope="col">Positive result</th></tr></thead><tbody>'+
   '<tr><th scope="row">Reducing sugar</th><td>Benedict’s; heat in a water bath</td><td>Blue → green, yellow, orange or brick-red</td></tr>'+
   '<tr><th scope="row">Starch</th><td>Iodine</td><td>Orange-brown → blue-black</td></tr>'+
   '<tr><th scope="row">Protein</th><td>Biuret</td><td>Blue → purple</td></tr>'+
-  '<tr><th scope="row">Lipid</th><td>Shake with ethanol, then add water; keep away from flames</td><td>Cloudy white emulsion</td></tr></tbody></table>'+
+  '<tr><th scope="row">Lipid</th><td>Shake with ethanol, then add water; keep away from flames</td><td>Cloudy white emulsion</td></tr></tbody></table></div>'+
   '<p>Benedict’s detects reducing sugars such as glucose. If the test works, blue means none was detected; non-reducing sugars such as sucrose could still be present.</p>'+
   '<p>Test a known positive and a water negative control in the same way. If the positive control fails, a negative sample is inconclusive.</p></section>';
 }

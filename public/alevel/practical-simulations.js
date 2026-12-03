@@ -95,10 +95,10 @@
         <p data-time></p>
         <p class="sr-only" role="status" data-announcement></p>
         <p>Advance both the humidity and light trials at least eight intervals. Then use their recorded movement to compare the responses.</p>
-        <table class="rp-table">
+        <div class="rp-table-scroll" role="region" tabindex="0" aria-label="Movement observations"><table class="rp-table">
           <thead><tr><th scope="col">Observation</th><th scope="col" data-left></th><th scope="col" data-right></th></tr></thead>
           <tbody data-summary></tbody>
-        </table>
+        </table></div>
         <details>
           <summary>Track coordinates and model assumptions</summary>
           <p data-track></p>
@@ -109,10 +109,10 @@
       </div>
       <div class="rp-card" data-supported hidden>
         <h2>Explain the movement evidence</h2>
-        <table class="rp-table">
+        <div class="rp-table-scroll" role="region" tabindex="0" aria-label="Movement comparison"><table class="rp-table">
           <thead><tr><th scope="col">Trial (interval)</th><th scope="col">Distance per interval, left / right</th><th scope="col">Rightward intervals (%)</th></tr></thead>
           <tbody data-comparison></tbody>
-        </table>
+        </table></div>
       </div>
       <div class="rp-card" data-independent hidden><h2>Apply the distinction</h2></div>`;
 
@@ -357,10 +357,10 @@
         <p role="status" data-status>Collect your first observation.</p>
         <p data-density></p>
         <p data-field-total hidden></p>
-        <table class="rp-table" data-observations hidden>
+        <div class="rp-table-scroll" role="region" tabindex="0" aria-label="Quadrat observations" hidden><table class="rp-table" data-observations hidden>
           <thead><tr><th scope="col">Square</th><th scope="col">From path (m)</th><th scope="col">Soil moisture (%)</th><th scope="col">Daisies</th></tr></thead>
           <tbody></tbody>
-        </table>
+        </table></div>
         <details>
           <summary>Sampling rule and what counts as a repeat</summary>
           <p>Count plants rooted inside the frame. Include the top and left edges and the top-left corner. Exclude the bottom and right edges and the other three corners so neighbouring squares share no plants. This model stores one count per square. Soil moisture is water as a percentage of soil volume.</p>
@@ -406,6 +406,7 @@
           (show ? `<text x="${left + 17}" y="${top + 17}" text-anchor="middle" font-size="12" fill="#193c30">${count}</text>` : "");
       }).join("")).join("");
       table.hidden = sampled.length === 0;
+      table.parentElement.hidden = table.hidden;
       table.tBodies[0].innerHTML = sampled.map(({ name, distance, moisture, count }) =>
         `<tr><th scope="row">${name}</th><td>${distance}</td><td>${moisture}</td><td>${count}</td></tr>`).join("");
       const mean = sampled.length && sampled.reduce((sum, reading) => sum + reading.count, 0) / sampled.length;
