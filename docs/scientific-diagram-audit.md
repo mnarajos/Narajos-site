@@ -1564,7 +1564,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/assets/ks3-states.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/learning-feedback.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/science-practice.css` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/assets/science-sequences.js` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/assets/science-sequences.js` — Discovery complete: the four pollen and five reflex still states are recorded above. The shared controls are retained; animation or interaction behaviour is outside this audit.
 - [ ] `public/assets/simulation-shell.css` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/site.css` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/stretch.css` — Not reviewed; identify relevant diagrams and contexts.
