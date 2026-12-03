@@ -160,23 +160,23 @@ function speedTimeline() {
 function proteinForRepair() {
   const host = node("div");
   host.append(picture("Food supplies energy", diagram(
-    "Bread and oil represent sources of carbohydrate and lipid. After digestion and processing, their components can be used in respiration to transfer energy for activity.", `
+    "Bread and oil represent sources of carbohydrate and lipid. After digestion and processing, their components can be used in respiration to transfer energy for muscle activity.", `
     <path d="M22 61q8-27 42-19q27 7 22 32H22Z" fill="#e9c39a" stroke="${rust}" stroke-width="2"/>
     <path d="M104 42h17v8h6v27h-29V50h6Z" fill="#f1d889" stroke="${rust}" stroke-width="2"/>
     ${arrow(134,67,183,67,teal,2.5)}${text(158,26,"Digest, then",ink,17)}${text(158,46,"respire",ink,17)}
     <path d="M200 69q14-23 45-20 24 2 40 20-16 18-40 20-31 3-45-20Z" fill="#c4e0db" stroke="${teal}" stroke-width="2"/>
-    ${text(75,115,"Carbohydrate /",ink,17)}${text(75,135,"lipid",ink,17)}${text(241,125,"Activity",ink,17)}`,320,145),
-    "After digestion and processing, substances from food can be used in respiration to transfer energy for activity."));
+    ${text(75,125,"Bread / oil",ink,17)}${text(241,125,"Muscle activity",ink,17)}`,320,145),
+    "Bread supplies carbohydrate and oil supplies lipid. After digestion and processing, substances from food can be used in respiration to transfer energy for muscle activity."));
   host.append(picture("Protein provides building blocks", diagram(
-    "Protein in food is digested into amino acids. Cells use these building blocks to make proteins needed for growth and repair.", `
+    "Protein in lentils is digested into amino acids. Cells use these building blocks to make proteins needed for growth and repair. The circles are a simplified model, not to scale.", `
     <path d="M16 66q5 48 46 48t46-48Z" fill="#e9d1ad" stroke="${rust}" stroke-width="2"/>
     ${[[37,70],[56,66],[76,71],[50,81],[71,84]].map(([x,y])=>circle(x,y,5,"#b18c60",rust,1)).join("")}
     ${arrow(112,87,143,87,teal,2)}${text(128,59,"Digest",ink,17)}
     ${[[161,72],[179,86],[160,101]].map(([x,y])=>circle(x,y,6,"#d9c7e8",violet,1)).join("")}
-    ${arrow(192,87,216,87,teal,2)}
+    ${arrow(192,87,216,87,teal,2)}${text(220,40,"Cells make proteins",ink,15)}
     ${[[236,68],[260,68],[236,92],[260,92]].map(([x,y])=>circle(x,y,10,"#c4e0db",teal,1)).join("")}
-    ${text(57,145,"Food protein",ink,16)}${text(168,145,"Amino acids",ink,16)}${text(263,145,"Tissue",ink,16)}`,320,165),
-    "Follow protein from food to amino acids. Cells use these to build proteins for growth and repair."));
+    ${text(57,139,"Lentils",ink,16)}${text(57,158,"(protein)",ink,16)}${text(168,145,"Amino acids",ink,16)}${text(263,145,"Cells",ink,16)}`,320,175),
+    "Protein in lentils is digested into amino acids. Cells use these to build proteins for growth and repair. The circles are a simplified model, not to scale."));
   return host;
 }
 
