@@ -208,6 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-gene-techniques.js` — `mut8/0` | A-level mutation `/alevel/#catchup-a8-mut8` and Paper 2 links `/alevel/#catchup-a8-linkp2`; compare base changes. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-gene-techniques.js` — `mut8/1`, substitution | Same mutation lesson and `/alevel/#catchup-a4-mutation`; illustrate a silent substitution. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-gene-techniques.js` — `mut8/1`, deletion | Same two mutation lessons; illustrate a reading-frame shift. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-gene-techniques.js` — `mut8/2` | A-level mutation `/alevel/#catchup-a8-mut8`; illustrate a possible folding effect. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-gene-techniques.js` — `stemcells/0` | A-level stem cells `/alevel/#catchup-a8-stemcells`; illustrate early cell specialisation. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-gene-techniques.js` — `stemcells/1` | Same lesson; compare cell potency. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-gene-techniques.js` — `stemcells/2` | Same lesson; illustrate induced pluripotency. | Reviewed — no change; no priority finding in checked use. |
@@ -322,6 +326,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level gene techniques (partial): inspected four mutation figures at 320 and 1280 px, including their known Paper 2 and foundation mutation reuses. Sequences and codon groupings agree with the captions, and the folding outcome is conditional. No source changes. The remaining module figures and uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level gene techniques (partial): inspected the three stem-cell figures and the restriction-cut figure at 320 and 1280 px. Potency categories use distinct shapes, and the EcoRI cuts and complementary sequences are consistent. No source changes. The remaining module figures and uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -994,7 +1000,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-gene-control-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-gene-techniques.js` — Partially reviewed: `stemcells/0–2` and `fragments/0` recorded above; review remaining figures and uses.
+- [ ] `public/alevel/catchup-gene-techniques.js` — Partially reviewed: `stemcells/0–2`, `fragments/0` and `mut8/0–2` recorded above; review remaining figures and uses.
 - [ ] `public/alevel/catchup-genetics-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
