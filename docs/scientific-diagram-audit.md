@@ -1416,8 +1416,8 @@ Source: `public/ks3/adaptation/index.html`, `/ks3/adaptation/`. CSS-drawn and in
 | Pale bark comparison | Compare visibility of pale and dark insects. | Updated and verified — P1: added a nearby positional description so the two insects can be identified without colour alone. |
 | Dark bark comparison | Compare visibility of the same two insect appearances. | Updated and verified — P1: the same positional description applies. The low contrast of the camouflaged insect is the scientific relationship being illustrated. |
 | Dark parent and offspring | Illustrate inheritance without excluding pale survivors. | Updated and verified — P2: darkened the parent’s bark background to better match the existing dark-bark description; the insect retains 3.47:1 contrast against it. Compared the lesson figure before and after at 320, 768 and 1280 px. Inheritance, caption and alternative are unchanged. Catch-up scaffold and site checks passed. See Git history. |
-| Initial population | Show four pale and four dark insects. | Reviewed — no change in checked lesson. |
-| Later population | Show two pale and six dark insects. | Reviewed — no change in checked lesson. |
+| Initial population | KS3 Adaptation; pupils compare the starting four pale and four dark insects with a later population. Lettered symbols and written totals avoid relying on colour alone. | Updated and verified — P2: clarified that the comparison is with a population several generations later. Before and after lesson renders inspected at 320, 768 and 1280 px; numbers and assessment demand unchanged. Site and scaffold checks passed. See Git history. |
+| Later population | KS3 Adaptation; pupils should notice dark insects are more common after several generations while pale insects remain and individuals do not change colour. The 2:6 totals and adjacent explanation support that interpretation. | Updated and verified — the shared introduction now specifies the several-generation interval; inspected before and after at 320, 768 and 1280 px. See Git history. |
 
 ## Confirmed diagrams: KS3 guided question references
 
