@@ -208,7 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
-| `public/alevel/catchup-enzyme-denaturation.js` — `a1/enzfactors` and `a1/enzfactors2` | A-level enzyme factors key ideas, both lessons; compare complementary and altered active sites. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-glucose-standards.js` — `a1/tests`, group 1 | A-level biological tests `/alevel/#catchup-a1-tests`; illustrate a dilution series. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-herd-immunity.js` — `a2/vaccines`, group 0 | A-level vaccines `/alevel/#catchup-a2-vaccines`; compare hypothetical transmission paths. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-homeostasis-purpose.js` — `a6/homeo`, group 0, blood glucose | A-level homeostasis `/alevel/#catchup-a6-homeo`; explain glucose supply and a water-potential effect. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-enzyme-denaturation.js` — `a1/enzfactors` and `a1/enzfactors2`, also reused in `a6/homeo` | A-level enzyme factors and homeostasis key ideas; compare complementary and altered active sites. | Reviewed — no change; no priority finding in these uses. |
 | `public/alevel/catchup-fertiliser-release.js` — `a5/fertil`, group 0 | A-level fertilisers `/alevel/#catchup-a5-fertil`; compare examples of mineral-ion supply. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-fibre-oxygen.js` — `a6/fibres`, groups 0 and 1 | A-level muscle fibres `/alevel/#catchup-a6-fibres`; compare oxidative and glycolytic examples. | Reviewed — no change; no priority finding in these uses. |
 | `public/alevel/catchup-cellulose-structure.js` — `a1/polysac`, group 1 | A-level polysaccharides `/alevel/#catchup-a1-polysac`; show alternating orientations and bonds between chains. | Reviewed — no change; no priority finding in this use. |
@@ -224,6 +227,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level standards, vaccination and homeostasis: inspected each figure and the reused enzyme figure in their key-ideas contexts at 320 and 1280 px. The standards calculations agree with the stated stock and final volumes, transmission paths include letter labels, and the homeostasis caption qualifies water movement. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level enzyme denaturation, fertiliser release and muscle fibres: inspected each figure at 320 and 1280 px in key ideas, including both enzyme lessons and both fibre placements. Captions qualify the simplified enzyme, different fertiliser release rates and variability of fibre types; fibre symbols also differ in shape. The fibre figure is repeated alongside consecutive topics, which may be intentional reinforcement; defer any removal pending contextual teaching judgement. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -846,10 +851,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-gene-techniques.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-genetics-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-genome-context.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-glucose-standards.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-herd-immunity.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-homeostasis-purpose.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ileum-adaptations.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
