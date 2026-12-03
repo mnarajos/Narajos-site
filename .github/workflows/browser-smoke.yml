@@ -148,6 +148,8 @@ jobs:
         run: node scripts/check-gcse-c1-p1-routes.mjs
       - name: Test KS3 Speed and Moments learning routes
         run: node scripts/check-ks3-routes.mjs
+      - name: Test KS3 opening enquiries
+        run: node scripts/check-ks3-enquiries.mjs
       - name: Test KS3 Forces and Work done learning routes
         run: node scripts/check-ks3-forces-work-routes.mjs
       - name: Test KS3 Energy, Electricity and Light and sound routes

@@ -99,7 +99,7 @@ try{
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
  const year7Openings=await pilotPage.locator(".school-topic-list > li").evaluateAll(rows=>rows.map(row=>[row.querySelector("a").href,row.querySelector("p").textContent]));
  await pilotPage.getByRole("link",{name:"Science Skills",exact:true}).click();
- await pilotPage.getByRole("heading",{name:"How could you find out what makes a toy roll farther?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
+ await pilotPage.getByRole("heading",{name:"How do we plan experiments scientifically?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
   throw new Error("Science Skills opening missing at "+pilotPage.url()+": "+(await pilotPage.locator("main").innerText()).slice(0,420),{cause:error});
  });
  const workedRamp=pilotPage.getByRole("heading",{name:"Worked example · testing ramp angle"});
@@ -134,7 +134,7 @@ try{
   assert.equal(await pilotPage.locator(".school-opening-hook").textContent(),opening,path);
  }
  await pilotPage.goto(base+"/ks3/cells/");
- assert(await pilotPage.getByRole("heading",{name:"How could you spot a plant cell without a label?",exact:true}).isVisible());
+ assert(await pilotPage.getByRole("heading",{name:"What do cells look like?",exact:true}).isVisible());
  assert.match(await pilotPage.locator(".ks3-cell-functions").first().innerText(),/Mitochondria\s+are the site of aerobic respiration/);
  const cellsAnswer=pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true});
  await cellsAnswer.fill("A cell wall supports the leaf cell.");
