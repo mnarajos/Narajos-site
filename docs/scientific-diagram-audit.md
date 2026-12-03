@@ -1379,28 +1379,15 @@ Pollen model review: inspected the three model states and four sequence stages i
 
 ## Discovery still required
 
-Discovery note: `f175-many-villi.svg` has no production source reference in the current search; existing catch-up checks explicitly assert that it is not rendered. Keep it in discovery until generated or indirect uses have been ruled out.
+Discovery note: `f175-many-villi.svg` and `placental-exchange.svg` have no active use found; the latter is stored in an unconsumed deferred field. Existing catch-up checks assert neither is rendered in the placenta lesson. Recheck if activated.
 
 The candidate lists below retain untriaged matches, including possible duplicate uses, external assets, icons and simulation graphics. Promote only verified original student-facing static diagrams to individual records, group repeated uses by source, and record all affected contexts. The animated co-transport refresher is not one of the seven static figures; assess its static parts separately without changing animation. Search source references, generated markup, CSS drawings and editable raster sources, including files not matched by the original scan. Assess assessment and answer states separately. The absence of a candidate from the confirmed table is not evidence it is out of scope.
 
 ## Standalone SVG candidates
 
-- [ ] `public/assets/stretch.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/challenge-support-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/challenge-support-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/framework-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/framework-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/integrated-learning-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/integrated-learning-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/performance-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/performance-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/responsive-teaching-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/responsive-teaching-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/success-motivation-desktop.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/assets/teaching-for-lasting-learning/success-motivation-mobile.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/favicon.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/f175-many-villi.svg` — Not reviewed; purpose, contexts and provenance to establish.
-- [ ] `public/human-biology/placental-exchange.svg` — Not reviewed; purpose, contexts and provenance to establish.
+- [x] `public/assets/stretch.svg` and `public/favicon.svg` — Decorative icons, outside this scientific-diagram audit. `stretch.css` uses the former as a 24 px mask.
+- [x] `public/assets/teaching-for-lasting-learning/` desktop and mobile SVGs — Teacher-facing diagrams about pedagogy on `/teaching-for-lasting-learning/`, outside the student-facing scientific-diagram scope. The `framework` pair has no production reference found.
+- [x] `public/human-biology/f175-many-villi.svg` and `placental-exchange.svg` — No active student-facing use found: the former has no production reference and the latter occurs only as `deferredTeachingDiagram`, which has no consumer. Existing catch-up tests assert both are absent in the placenta lesson; its three replacement figures are separately inventoried. Recheck if those sources are activated.
 
 ## Possible embedded, referenced or generated graphics
 
@@ -1454,7 +1441,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/drawing-worked.js` — Worked drawing recorded above; the source micrograph is credited and excluded. Check remaining placements and accessibility verification.
 - [x] `public/alevel/evidence/index.html` — Discovery complete: text and tables only; no original static scientific diagram in the page. Vocabulary and site-navigation scripts are not diagram sources.
 - [ ] `public/alevel/exam-skills.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/glucose-calibration/index.html` — Seven fixed comparison pairs and two Apply graphs inventoried above; inspect states in context. The flawed-method Apply panel is text, while the live bench, chart and animation remain in the simulation audit. PR #207 changes this file; recheck before editing.
+- [ ] `public/alevel/glucose-calibration/index.html` — Five referenced fixed comparison pairs and two Apply graphs reviewed in context above; `ben` and `shake` pairs have no task references. Check outstanding placements and accessibility verification. The flawed-method Apply panel is text, while the live bench, chart and animation remain in the simulation audit. PR #207 changes this file; recheck before editing.
 - [x] `public/alevel/independent-practice/co-transport/index.html` — Discovery complete: seven shared question and answer SVGs and the refresher still state are recorded above. Animation behaviour is outside this audit.
 - [ ] `public/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/inheritance-carrier/index.html` — Not reviewed; identify relevant diagrams and contexts.
@@ -1465,7 +1452,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/practical-methods.js` — Four shared apparatus SVGs, two generated plots and the reusable endpoint tube states recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/practical-observations.js` — Root-tip sequence, zone ruler and two authored photograph-marker overlays recorded above. Unmarked credited photographs are excluded. Check remaining placements and accessibility verification.
 - [ ] `public/alevel/practical-simulations.js` — Choice-chamber setup and initial map backgrounds recorded above; dynamic behaviour is reserved for the separate simulation audit. Check remaining contexts and accessibility verification.
-- [ ] `public/alevel/respiration/index.html` — Discovery: five fixed Compare pairs (`absorber`, `arrange`, `little`, `methods`, `radius`) and four Apply diagram sources (`utube`, `woodlice`, `syringe` including air variant, `btb`) require individual contextual review. Live bench, plots and animated models remain in the separate simulation audit. PR #207 changes this shared file; recheck before edits.
+- [ ] `public/alevel/respiration/index.html` — Discovery: five fixed Compare pairs (`absorber`, `arrange`, `little`, `methods`, `radius`) and four Apply diagram sources (`utube`, `woodlice`, `syringe` including air variant, `btb`) are reviewed and recorded above; check remaining placements and accessibility verification. Live bench, plots and animated models remain in the separate simulation audit. PR #207 changes this shared file; recheck before edits.
 - [ ] `public/alevel/water-potential/index.html` — Discovery: the fixed `DIAG.bars` assessment graph is inventoried above; other `DIAG` entries are data tables. Live bench, plots and animated cell models remain in the separate simulation audit. Check static states and other contexts.
 - [ ] `public/assets/catchup-models.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/assets/catchup-visuals.js` — Not reviewed; identify relevant diagrams and contexts.
