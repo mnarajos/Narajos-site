@@ -4381,14 +4381,14 @@ FIGS.eukCell=function(){var g='<rect class="f-cyto" x="16" y="16" width="308" he
  g+='<ellipse class="f-mito" cx="200" cy="205" rx="30" ry="13"/><path class="f-ink" style="fill:none" d="M176 205l6-8 6 8 6-8 6 8 6-8 6 8 6-8"/>';
  g+='<circle class="f-p" cx="70" cy="205" r="10"/>';
  g+='<path class="f-thin" d="M92 106L42 54M214 66L292 40M248 152L300 108M222 212L292 236M62 212L36 238"/>';
- return svg("0 0 340 260","Diagram of an animal cell as seen with an electron microscope, with five lines ending in numbered circles. They point to: a dark round body inside the nucleus; stacks of membranes dotted with tiny granules; a stack of curved flattened sacs with small vesicles beside it; an oval organelle with a folded inner membrane; and a small round vesicle.",g);};
+ return svg("0 0 340 260","Diagram of an animal cell as seen with an electron microscope, with five lines ending in numbered circles. Positions 1 to 5 point, respectively, to: a dark round body inside the nucleus; stacks of membranes dotted with tiny granules; a stack of curved flattened sacs with small vesicles beside it; an oval organelle with a folded inner membrane; and a small round vesicle.",g);};
 FIGS.prokA=function(){var g='<rect x="38" y="46" width="248" height="108" rx="54" style="fill:var(--card);stroke:var(--ink);stroke-dasharray:5 4"/>'+
  '<rect class="f-cyto" x="52" y="60" width="220" height="80" rx="40" style="stroke-width:6"/><rect x="62" y="70" width="200" height="60" rx="30" style="fill:none;stroke:var(--ink)"/>'+
  '<path class="f-dna" d="M118 100c8-18 18 12 28-6s16 16 26 0 12 12 20-4c4-12-14-14-22-6s-20-12-30-2-18-4-22 18z"/>'+circ(228,88,6,"f-dna")+circ(240,112,5,"f-dna");
  [[90,84],[100,116],[205,80],[210,120],[250,96]].forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.2" style="fill:var(--ink)"/>';});
- g+='<path class="f-ink" style="fill:none" d="M286 100c10-10 18 10 28 0s18 10 28 0"/>';
+ g+=Ln(272,100,286,100)+'<path class="f-ink" style="fill:none" d="M286 100c10-10 18 10 28 0s18 10 28 0"/>';
  g+='<path class="f-thin" d="M96 48L78 18M196 61L206 18M330 104L330 160M232 94L246 178M140 104L96 180"/>';
- return svg("0 0 360 200","Diagram of a prokaryotic cell with five lines ending in numbered circles. They point to: a dashed outer layer around the whole cell; a thick layer inside it; a long whip-like tail on the right; a tiny ring of thread; and a long tangled loop of thread in the middle.",g);};
+ return svg("0 0 360 200","Diagram of a prokaryotic cell with five lines ending in numbered circles. Positions 1 to 5 point, respectively, to: a dashed outer layer around the whole cell; a thick layer inside it; a long whip-like tail on the right; a tiny ring of thread; and a long tangled loop of thread in the middle.",g);};
 FIGS.hivFig=function(){var g='<circle class="f-cyto" cx="150" cy="125" r="80" style="stroke-width:4"/>';
  for(var a=0;a<8;a++){var t=a*Math.PI/4,x1=150+80*Math.cos(t),y1=125+80*Math.sin(t),x2=150+96*Math.cos(t),y2=125+96*Math.sin(t);g+='<line class="f-ink" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/><circle class="f-p" cx="'+x2+'" cy="'+y2+'" r="6"/>';}
  g+='<polygon class="f-n" points="128,72 172,72 186,178 114,178"/><path class="f-dna" d="M138 90c10 8-10 16 0 24s-10 16 0 24 -10 16 0 24M162 90c10 8-10 16 0 24s-10 16 0 24 -10 16 0 24"/>'+circ(150,100,4,"f-p")+circ(150,160,4,"f-p");
@@ -4415,7 +4415,7 @@ FIGS.fluidMosaic=function(){var g="";for(var x=12;x<=330;x+=14){if((x>88&&x<132)
  g+='<path class="f-ink" style="fill:none" d="M292 64V44M292 50l-9-10M292 50l9-10"/>';
  g+='<rect class="f-mito" x="54" y="80" width="10" height="22" rx="3"/>';
  g+='<path class="f-thin" d="M111 168L111 196M59 102L44 196"/>';
- return svg("0 0 340 220","Diagram of the fluid-mosaic model: a phospholipid bilayer with phosphate heads on the outside. Lines and numbered circles point to: a branched chain attached to a protein that spans the membrane; a protein that spans the membrane with a pore through it; a small molecule among the fatty acid tails; and a branched chain attached to the head of a lipid. Another large protein spans the membrane.",g);};
+ return svg("0 0 340 220","Diagram of the fluid-mosaic model: a phospholipid bilayer with phosphate heads on the outside. Positions 1 to 4 point, respectively, to: a branched chain attached to a protein that spans the membrane; a protein that spans the membrane with a pore through it; a small molecule among the fatty acid tails; and a branched chain attached to the head of a lipid. Another large protein spans the membrane.",g);};
 FIGS.antibodyFig=function(){var w=' style="fill:none;stroke-linecap:round;stroke-width:9;stroke:';
  var g='<path'+w+'var(--acc)" d="M146 228V132L100 52M154 228V132L200 52"/>'+'<path'+w+'var(--good)" d="M124 116L84 54M176 116L216 54"/>';
  g+='<path'+w+'#c2410c" d="M112 72L100 52M188 72L200 52M96 76L84 54M204 76L216 54"/>';
