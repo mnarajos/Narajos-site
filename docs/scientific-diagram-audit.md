@@ -1967,3 +1967,23 @@ Shared condensation/hydrolysis supplement: inspected the generated equation figu
 Shared enzyme-rate and aerobic-respiration supplements: inspected all three A-level enzyme contexts and both glycolysis/Krebs contexts before and after at 320, 768 and 1280 px, including both ends of narrow figures. The rate curve starts at the origin and approaches a plateau at fixed enzyme concentration; the labelled respiration stages retain their stated locations. Added captions explaining scrolling to see the graph or all stages. Visual-integrity and site checks passed. Contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Shared cardiac-cycle, reflex, vaccination and female-reproductive supplements: rendered their seven mapped A-level and Human Biology lesson contexts before and after at 320, 768 and 1280 px; inspected representative full-width figures and both ends of their narrow views. The cardiac caption retains overlapping relaxation; the reflex labels show the receptor-to-motor pathway and effector; vaccine text qualifies memory formation; the anatomy retains the labelled cervix, canal, uterus, ovary, oviduct and vagina. Added narrow-screen scroll instructions. Visual-integrity and site checks passed. Contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+## Human Biology Challenge figure discovery
+
+`public/human-biology/challenge.js` generates these original assessment figures from `figure(name)`; the question banks associate the listed identifiers with the source. The direct Challenge route is `/human-biology/#challenge/<unit>/<question-id>`. Review the actual question and feedback without adding answer cues; verify route availability and reuse before closing discovery. The unused `antibiotic` branch has no production question reference in the Human Biology scripts and is not counted unless a use is found. Shared practice SVGs and credited photographs are already recorded separately.
+
+| Source figure | Question identifier and instructional purpose | Status |
+| --- | --- | --- |
+| `cell` | F170 `cell-identify-membrane`; identify labelled cell structure. | Not reviewed. |
+| `heart` | F170 `phys-heart-septum`; identify a heart structure. | Not reviewed. |
+| `neuron` | F170 `endo-ms-myelin`; interpret a damaged neurone. | Not reviewed. |
+| `growth` | F170 `micro-growth-curve`; interpret a growth phase. | Not reviewed. |
+| `antibody` | F171 `health-antibody`; identify an antibody region. | Not reviewed. |
+| `hb-alleles` | F172 `f172-diagram-alleles`; interpret chromosome labels. | Not reviewed. |
+| `hb-blood` | F173 `f173-diagram-blood`; identify a blood-film cell. | Not reviewed. |
+| `hb-glucose` | F174 `f174-diagram-glucose`; interpret a glucose curve. | Not reviewed. |
+| `hb-oviduct` | F175 `f175-diagram-oviduct`; identify a reproductive structure. | Not reviewed. |
+| `hb-brain` | F176 `f176-diagram-brain`; identify a brain region. | Not reviewed. |
+| `hb-trial` | F177 `f177-diagram-randomise`; interpret allocation in a trial. | Not reviewed. |
+
+Human Biology graph discovery: `skills.js` generates a shared graph from data, including seeded antibody-response practice, F170 teaching graphs, transplant activity evidence and the Challenge cumulative-heartbeat graph. Treat distinct datasets and their assessment or teaching contexts separately; trace and inventory them before counting as reviewed. See Git history.
