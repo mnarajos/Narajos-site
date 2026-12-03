@@ -208,6 +208,7 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-cell-organisation.js` — `a2/euk`, group 2 | A-level eukaryotic cells `/alevel/#catchup-a2-euk`; follow plant levels of organisation. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-conservation-details.js` — `speciation/2` | A-level speciation `/alevel/#catchup-a7-speciation`; illustrate random allele-frequency change. Also reused in `traps7/2`. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-conservation-details.js` — `ecosys/1` | A-level ecosystems `/alevel/#catchup-a7-ecosys`; interpret carrying capacity. | Updated and verified — P1: moved K clear of the population curve. |
 | `public/alevel/catchup-conservation-details.js` — `conserve/0` | A-level conservation `/alevel/#catchup-a7-conserve`; illustrate maintaining a succession stage. Also used in exam skills. | Reviewed — no change; no priority finding in checked use. |
@@ -284,6 +285,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level cell organisation: inspected the key-ideas figure at 320 and 1280 px. The example connects guard cell, epidermis, leaf and shoot system in order. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level conservation details: inspected all five key-ideas figures at 320 and 1280 px. Moved K clear of the carrying-capacity graph's curve and inspected the result at 320, 768 and 1280 px. Also inspected the unchanged chance figure in `/alevel/#catchup-a7-traps7` and the management figure in the `/alevel/#exam-a7conserve` worked example at 320 and 1280 px; the sticky header covers the desktop worked-example heading in the element capture. Visual-integrity and site checks passed. The sticky header obscures the management heading in the desktop element capture; it was visible at mobile width. Tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -923,7 +926,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cardiac-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cell-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-cell-organisation.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cell-reuse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-compact-cells.js` — Not reviewed; identify relevant diagrams and contexts.
