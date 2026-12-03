@@ -19,7 +19,9 @@ try {
     for (const [concept, fig, labels] of [
       ['euk','eukCell',['nucleolus','rough endoplasmic reticulum','Golgi apparatus','mitochondrion','lysosome']],
       ['prok','prokA',['capsule','cell wall','flagellum','plasmid','circular DNA']],
-      ['membrane','fluidMosaic',['glycoprotein','channel protein','cholesterol','glycolipid']]
+      ['membrane','fluidMosaic',['glycoprotein','channel protein','cholesterol','glycolipid']],
+      ['humoral','antibodyFig',['antigen-binding site','variable region','constant region','disulfide bridge']],
+      ['hiv','hivFig',['attachment protein','lipid envelope','capsid','RNA','reverse transcriptase']]
     ]) {
       await page.evaluate(([c,f]) => window.__auditShow(c,f),[concept,fig]);
       const svg = page.locator('svg[role="img"]').last();
@@ -31,6 +33,14 @@ try {
       }
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     }
+    await page.evaluate(() => window.__auditShow('osmosis','wpConcentrationGraph'));
+    const graph = page.locator('svg[role="img"]').last();
+    const graphAlt = await graph.getAttribute('aria-label');
+    assert.match(graphAlt, /0.2, −6% at 0.4/);
+    assert.doesNotMatch(graphAlt, /0.3/);
+    await page.getByLabel('Your answer',{exact:true}).fill('0.3');
+    await page.getByRole('button',{name:'Check',exact:true}).click();
+    await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     for (const index of [0,1]) {
       await page.evaluate(i => window.__auditShow('mitosis','mitosisFig',i),index);
       const svg = page.locator('svg[role="img"]').last();
