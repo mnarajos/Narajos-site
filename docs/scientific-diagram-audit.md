@@ -1430,7 +1430,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/inheritance-carrier/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/alevel/mitosis-pilot.js` — Discovery complete: the only figure is a credited public-domain onion micrograph, excluded as an externally sourced photograph. No original static scientific diagram is defined in this module.
 - [ ] `public/alevel/osmosis-pilot.js` — Two locally authored teaching figures recorded above; check other placements and accessibility verification.
-- [ ] `public/alevel/plant-transport/plant-transport.js` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/alevel/plant-transport/plant-transport.js` — Discovery complete: the two shared SVGs and their teaching and assessment placements are recorded above; this module adds no other static scientific diagram.
 - [ ] `public/alevel/practical-chromatography.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/practical-methods.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/practical-observations.js` — Not reviewed; identify relevant diagrams and contexts.
