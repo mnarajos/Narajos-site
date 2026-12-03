@@ -208,6 +208,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-light-electron-flow.js` — `a5/lightdep`, group 1 | A-level light-dependent reactions `/alevel/#catchup-a5-lightdep`; trace electrons and products. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-linked-crossover.js` — `a7/linkage`, group 1 | A-level linkage `/alevel/#catchup-a7-linkage`; trace chromatids through one crossover. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-osmosis-practical.js` — `a2/osmosis`, dilution series | A-level osmosis `/alevel/#catchup-a2-osmosis`; compare tissue samples under controlled conditions. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-osmosis-practical.js` — `a2/osmosis`, zero-change graph | Same lesson; interpret an illustrative tissue-water-potential estimate. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-microscope-comparison.js` — `a2/micro`, group 1 | A-level microscopy `/alevel/#catchup-a2-micro`; compare qualitative resolution. | Reviewed — no change; no priority finding in this use. |
@@ -264,6 +266,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level electron flow and linkage: inspected both key-ideas figures at 320 and 1280 px. Electron and product directions are labelled; the crossover's allele combinations agree with the stated one-event model. The sticky header obscures part of the tall crossover figure in the desktop element capture; it was visible at mobile width. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level osmosis practical, microscopy and phloem loading: inspected all four key-ideas figures at 320 and 1280 px. The graph labels the illustrative water-potential direction, microscopy describes a qualitative model, and the loading caption qualifies variation between species. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -916,8 +920,6 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-light-electron-flow.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-linked-crossover.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-metabolism-practicals.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-molecules-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-muscle-figures.js` — Not reviewed; identify relevant diagrams and contexts.
