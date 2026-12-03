@@ -118,7 +118,7 @@ export function periodicOutline() {
   rows.forEach((row, index) => row.forEach(([group, symbol]) => {
     const square = node("span", symbol);
     square.style.gridArea = (index + 1) + " / " + (group > 2 ? group - 10 : group);
-    square.dataset.iupacGroup = String(group);
+    square.setAttribute("data-iupac-group", String(group));
     if (group === 1 && symbol !== "H") square.className = "catchup-group-one";
     if (group === 18) square.className = "catchup-group-zero";
     grid.append(square);
