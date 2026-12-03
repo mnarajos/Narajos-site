@@ -116,10 +116,10 @@ var diagrams={
    '<path d="M130 54h20M130 72h20M130 90h20" stroke="#a8b8bf" stroke-width="2"/>'+
    arrow(122,116,80,149)+arrow(158,116,200,149)+text(140,174,"Two daughter molecules",18,700)+
    '<path d="M60 188V250M220 188V250" stroke="'+palettes.blue+'" stroke-width="8" stroke-linecap="round"/>'+
-   '<path d="M80 188V250M200 188V250" stroke="'+palettes.orange+'" stroke-width="8" stroke-linecap="round"/>'+
+   '<path d="M80 188V250M200 188V250" stroke="'+palettes.orange+'" stroke-width="2"/><path d="M80 188V250M200 188V250" stroke="'+palettes.orange+'" stroke-width="8" stroke-dasharray="8 6"/>'+
    '<path d="M60 200h20M60 218h20M60 236h20M200 200h20M200 218h20M200 236h20" stroke="#a8b8bf" stroke-width="2"/>'+
    '<path d="M58 280h27" stroke="'+palettes.blue+'" stroke-width="6"/>'+text(96,286,"Original strand",17,600,"#344958","start")+
-   '<path d="M58 311h27" stroke="'+palettes.orange+'" stroke-width="6"/>'+text(96,317,"New strand",17,600,"#344958","start"),
+   '<path d="M58 311h27" stroke="'+palettes.orange+'" stroke-width="2"/><path d="M58 311h27" stroke="'+palettes.orange+'" stroke-width="6" stroke-dasharray="8 6"/>'+text(96,317,"New strand",17,600,"#344958","start"),
    335,280)
  },
  expression:{
