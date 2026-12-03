@@ -4217,7 +4217,7 @@ FIGS.leafFig=function(nl){var g="",i;
   g+='<ellipse class="f-chl" cx="122" cy="175" rx="10" ry="7"/><ellipse class="f-chl" cx="146" cy="175" rx="10" ry="7"/>';
   if(!nl)g+=lab(282,23,296,23,"A")+lab(278,60,296,60,"B")+lab(258,130,296,130,"C")+lab(156,178,296,192,"D");
   g+='<text class="f-sm" x="134" y="204" text-anchor="middle">stoma</text>';
-  return svg("0 0 320 210","Cross-section of a leaf with four labels. A points to the thin layer of flat cells on the top surface. B points to a layer of tall, tightly packed cells full of chloroplasts. C points to a layer of rounded, loosely packed cells with air spaces between them. D points to one of the two cells on either side of a small gap (stoma) in the bottom surface.",g);};
+  return svg("0 0 320 210","Cross-section of a leaf with four labels. "+(nl?"Position 1":"A")+" points to the thin layer of flat cells on the top surface. "+(nl?"Position 2":"B")+" points to a layer of tall, tightly packed cells full of chloroplasts. "+(nl?"Position 3":"C")+" points to a layer of rounded, loosely packed cells with air spaces between them. "+(nl?"Position 4":"D")+" points to one of the two cells on either side of a small gap (stoma) in the bottom surface.",g);};
 FIGS.glucoseGraph=function(){return lineChart({label:"Line graph of blood glucose concentration against time after a meal for two people. Person A rises from 5 to 7 at 30 minutes and is back to 5 by 120 minutes. Person B rises from 5 to 12 at 60 minutes and is still at 10 after 180 minutes.",
   series:[{name:"Person B",pts:[[0,5],[30,9],[60,12],[90,12],[120,11],[150,10.5],[180,10]]},{name:"Person A",pts:[[0,5],[30,7],[60,6.5],[90,5.5],[120,5],[150,5],[180,5]]}],x0:0,x1:180,xs:30,xm:30,xd:0,y0:0,y1:14,ys:2,ym:1,xt:"Time after meal (minutes)",yt:"Blood glucose (mmol/dm³)"});};
 FIGS.punnett=function(){return htmlTable("Cross between two heterozygous mice (Bb × Bb). B = black fur (dominant). b = white fur (recessive). The top row and first column show the gametes.",["Gametes","B","b"],[["B","BB","Bb"],["b","Bb","bb"]]);};
@@ -4454,7 +4454,7 @@ FIGS.lungsFig=function(){var g='<ellipse cx="88" cy="150" rx="70" ry="80" style=
   [[0,0],[7,4],[-6,5],[2,9]].forEach(function(o){g+=circ(e[0]+o[0],e[1]+o[1]+4,5,"f-p");});});});
  g+='<path d="M14 246Q160 196 306 246" style="fill:none;stroke:#c2513b;stroke-width:6"/>';
  g+='<path class="f-thin" d="M166 30L236 22M200 113L268 96M76 146L20 128M228 176L296 196M100 230L60 252"/>';
- return svg("0 0 320 260","Diagram of the human gas exchange system with five lines ending in numbered circles. They point to: the tube with rings at the top; one of the two tubes it divides into; a narrow branch inside the left lung on the diagram; a small cluster of tiny air sacs at the end of a branch; and the curved sheet of muscle below the lungs.",g);};
+ return svg("0 0 320 260","Diagram of the human gas exchange system with five lines ending in numbered circles. Positions 1 to 5 point, respectively, to: the tube with rings at the top; one of the two tubes it divides into; a narrow branch inside the left lung on the diagram; a small cluster of tiny air sacs at the end of a branch; and the curved sheet of muscle below the lungs.",g);};
 FIGS.gillFlow=function(){var g="";
  function panel(y0,lab,w,b,wl,bl){var h=T_(16,y0+44,lab,{s:20,a:"start"});
   h+='<rect x="40" y="'+(y0+10)+'" width="290" height="32" rx="6" style="fill:#d6eaf8;stroke:var(--ink)"/><rect x="40" y="'+(y0+48)+'" width="290" height="32" rx="6" style="fill:#f3b4b4;stroke:var(--ink)"/>';
