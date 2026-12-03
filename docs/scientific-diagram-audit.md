@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-enzyme-denaturation.js` — `a1/enzfactors` and `a1/enzfactors2` | A-level enzyme factors key ideas, both lessons; compare complementary and altered active sites. | Reviewed — no change; no priority finding in these uses. |
+| `public/alevel/catchup-fertiliser-release.js` — `a5/fertil`, group 0 | A-level fertilisers `/alevel/#catchup-a5-fertil`; compare examples of mineral-ion supply. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-fibre-oxygen.js` — `a6/fibres`, groups 0 and 1 | A-level muscle fibres `/alevel/#catchup-a6-fibres`; compare oxidative and glycolytic examples. | Reviewed — no change; no priority finding in these uses. |
 | `public/alevel/catchup-cellulose-structure.js` — `a1/polysac`, group 1 | A-level polysaccharides `/alevel/#catchup-a1-polysac`; show alternating orientations and bonds between chains. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-chloroplast-preparation.js` — `a5/dcpip`, group 0 | A-level DCPIP practical `/alevel/#catchup-a5-dcpip`; outline an illustrative chloroplast preparation. | Updated and verified — P2: labelled the high-speed spin optional, consistent with the caption and example method. |
 | `public/alevel/catchup-colorimeter-preparation.js` — `a6/glucal`, group 1 | A-level glucose calibration `/alevel/#catchup-a6-glucal`; show liquid transfer, blanking and measurement. | Reviewed — no change; no priority finding in this use. |
@@ -221,6 +224,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level enzyme denaturation, fertiliser release and muscle fibres: inspected each figure at 320 and 1280 px in key ideas, including both enzyme lessons and both fibre placements. Captions qualify the simplified enzyme, different fertiliser release rates and variability of fibre types; fibre symbols also differ in shape. The fibre figure is repeated alongside consecutive topics, which may be intentional reinforcement; defer any removal pending contextual teaching judgement. No source changes. Tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level cellulose, chloroplast preparation and colorimetry: inspected the three figures in their key-ideas contexts at 320, 768 and 1280 px. The cellulose markers and bonds are labelled as schematic; the colorimeter steps identify the liquid and blank. Changed the chloroplast high-speed spin label to make clear that it is optional, consistent with its caption; inspected before and after at all three widths and checked render call sites. Visual-integrity and site checks passed. Contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -827,13 +832,10 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-enzyme-denaturation.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-exchange-disease-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-exchange-extra-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-exchange-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-farming-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-fertiliser-release.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-fibre-oxygen.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-forced-expiration.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-foundation-gene-figures.js` — Not reviewed; identify relevant diagrams and contexts.
