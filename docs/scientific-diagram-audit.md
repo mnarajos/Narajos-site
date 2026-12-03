@@ -208,6 +208,11 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-exchange-extra-figures.js` — `gill` | A-level fish `/alevel/#catchup-a3-fish`; show filaments and lamellae. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-exchange-extra-figures.js` — `counter` | Same lesson; illustrate a countercurrent gradient. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-exchange-extra-figures.js` — `parallel` | Same lesson; compare parallel flow. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-exchange-extra-figures.js` — `spiracle` | A-level insects `/alevel/#catchup-a3-insects`; show a closeable spiracle. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-exchange-extra-figures.js` — `tracheole` | Same lesson; illustrate water movement near a muscle. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-exchange-extra-figures.js` — `airway` | A-level lungs `/alevel/#catchup-a3-lungs` and surface area `/alevel/#catchup-a3-sav`; trace airway branches. | Updated and verified — P1: shortened the bronchiole leader so it terminates at the branch. |
 | `public/alevel/catchup-exchange-extra-figures.js` — `barrier` | Same lessons, including two lung-lesson placements; illustrate a short diffusion path. | Reviewed — no change; no priority finding in checked uses. |
 | `public/alevel/catchup-exchange-extra-figures.js` — `chambers` | A-level heart `/alevel/#catchup-a3-heart`; trace chambers and valves. | Reviewed — no change; no priority finding in checked use. |
@@ -351,6 +356,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level exchange extras (partial): inspected gill, countercurrent, parallel-flow, spiracle and tracheole figures at 320 and 1280 px. Flow directions and model values are labelled, and the captions qualify the examples. No source changes. Remaining module figures and uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level exchange extras (partial): inspected airway, alveolar barrier, heart chambers and cardiac-cycle figures at 320 and 1280 px, including the airway and barrier reuses. Shortened the airway's bronchiole leader to end at the branch; inspected the result at 320, 768 and 1280 px in lungs and at 320 and 1280 px in surface area. The barrier is repeated in the lung lesson; defer removal pending teaching-context judgement. The sticky header obscures the cardiac-cycle heading in the desktop element capture; it was visible at mobile width. Visual-integrity and site checks passed. Remaining module figures, tablet inspection of unchanged figures, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1028,7 +1035,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-exchange-extra-figures.js` — Partially reviewed: `airway`, `barrier`, `chambers` and `cycle` recorded above; review remaining figures and uses.
+- [ ] `public/alevel/catchup-exchange-extra-figures.js` — Partially reviewed: `airway`, `barrier`, `chambers`, `cycle`, `gill`, `counter`, `parallel`, `spiracle` and `tracheole` recorded above; review remaining figures and uses.
 - [ ] `public/alevel/catchup-exchange-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-farming-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-figures.js` — Not reviewed; identify relevant diagrams and contexts.
