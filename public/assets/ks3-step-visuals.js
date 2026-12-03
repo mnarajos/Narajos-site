@@ -9,9 +9,9 @@ function ramp(angle, label, measurement = false) {
       <rect x="${carX}" y="${carY}" width="32" height="10" rx="3" fill="#eab776" stroke="${rust}"/>
       ${circle(carX+6,carY+11,3,"#fff",ink)}${circle(carX+26,carY+11,3,"#fff",ink)}
     </g>
-    ${line(20,135,300,135,ink,2)}${text(180,178,"Ramp foot",teal,18)}
+    ${line(20,135,300,135,ink,2)}${line(145,160,180,135,teal,1.5)}${circle(180,135,2.5,teal,teal)}${text(115,178,"Ramp foot",teal,18)}
     ${measurement ? `${line(180,147,292,147,blue,2)}${arrow(180,147,292,147,blue,2)}${arrow(292,147,180,147,blue,2)}${line(292,131,292,153,blue,2)}${text(280,125,"Stop",blue,17)}` : ""}`;
-  return picture(label, diagram(`${label}: a toy starts near the top and rolls towards the ramp foot${measurement ? "; distance is measured from the foot to where the toy stops" : ""}.`, shape, 320, 190),
+  return picture(label, diagram(`${label}: a toy starts near the top and rolls towards the ramp foot, where the ramp meets the floor${measurement ? "; distance is measured from this junction to where the toy stops" : ""}.`, shape, 320, 190),
     measurement ? "Measure from the foot of the ramp to the stopping point." : "The same toy starts at the same release point on each ramp.");
 }
 
