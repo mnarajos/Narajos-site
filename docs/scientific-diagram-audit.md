@@ -209,9 +209,6 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
 | `public/alevel/catchup-figures.js` — `a2/membrane/0` | A-level membranes `/alevel/#catchup-a2-membrane`; identify bilayer components. | Reviewed — no change in checked lesson. |
-| `public/alevel/catchup-compact-cells.js` — `a2/active/1` | A-level active transport `/alevel/#catchup-a2-active`; trace ileum co-transport. | Reviewed — no change in checked lesson. |
-| `public/alevel/catchup-compact-cells.js` — `a2/prok/0` | A-level prokaryotic cells `/alevel/#catchup-a2-prok`; identify bacterial structures. | Reviewed — no change in checked lesson. |
-| `public/alevel/catchup-compact-cells.js` — `a2/diffusion/0` | A-level diffusion `/alevel/#catchup-a2-diffusion`; compare passive routes. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-transport-figures.js` — `a3/xylem/0` | A-level xylem `/alevel/#catchup-a3-xylem`; trace water through a leaf. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-transport-figures.js` — `a3/xylem/1` cohesion | Same lesson; distinguish cohesion from adhesion in a water column. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-transport-figures.js` — `a3/phloem/0` | A-level phloem `/alevel/#catchup-a3-phloem`; trace source-to-sink mass flow. | Deferred — P1: water labels are squeezed between vessel outlines; a wider layout should be tested without shrinking text. |
@@ -1499,3 +1496,5 @@ A-level catch-up base figures, first group: inspected four key-ideas figures at 
 A-level catch-up figures, second group: inspected four key-ideas figures at 320 and 1280 px. The DNA and RNA sequences, anticodons and silent substitution agree with their captions; exon and intron symbols supplement colour. The deletion title was absent in the apparent lesson placement and remains discovery work. No source changes. Tablet, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 Attribution correction: the active ileum, bacterial and diffusion figures come from `catchup-compact-cells.js`; the enzyme, transcription and translation figures come from `catchup-foundation-gene-figures.js`, and the substitution is selected from `catchup-gene-techniques.js`. Previously recorded rows for the latter two sources cover those same diagrams; duplicate base rows have been removed. The compact-cell diffusion figure was also inspected at 320 and 1280 px; its arrows and labelled routes are clear. Compact-cell other uses and tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this correction.
+
+Compact-cell inventory reconciliation: the ileum, bacterial and two-route diffusion figures already had individual rows; removed duplicate rows and retained the prior verified-update status for the ileum diagram. Rechecked the animal-cell, chloroplast and carrier-shape figures at 320 and 1280 px in their lesson contexts; no additional changes. See Git history.
