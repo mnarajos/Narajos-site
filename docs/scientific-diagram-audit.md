@@ -1391,7 +1391,7 @@ Source: `public/ks3/adaptation/index.html`, `/ks3/adaptation/`. CSS-drawn and in
 | --- | --- | --- |
 | Pale bark comparison | Compare visibility of pale and dark insects. | Updated and verified — P1: added a nearby positional description so the two insects can be identified without colour alone. |
 | Dark bark comparison | Compare visibility of the same two insect appearances. | Updated and verified — P1: the same positional description applies. The low contrast of the camouflaged insect is the scientific relationship being illustrated. |
-| Dark parent and offspring | Illustrate inheritance without excluding pale survivors. | Reviewed — no change in checked lesson. |
+| Dark parent and offspring | Illustrate inheritance without excluding pale survivors. | Updated and verified — P2: darkened the parent’s bark background to better match the existing dark-bark description; the insect retains 3.47:1 contrast against it. Compared the lesson figure before and after at 320, 768 and 1280 px. Inheritance, caption and alternative are unchanged. Catch-up scaffold and site checks passed. See Git history. |
 | Initial population | Show four pale and four dark insects. | Reviewed — no change in checked lesson. |
 | Later population | Show two pale and six dark insects. | Reviewed — no change in checked lesson. |
 
