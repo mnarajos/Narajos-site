@@ -97,20 +97,17 @@
 .gas-model button{min-height:44px;border:1px solid #276a62;border-radius:8px;background:#f0f7f4;color:#20564f;padding:.4rem .8rem;font:inherit;font-weight:650;cursor:pointer}
 .ks3-lesson .gas-result{margin:.5rem 0 0}
 
-.ks3-year-menu details{border-top:1px solid #d4dcd8;padding:.45rem 0}
-.ks3-year-menu summary{padding:.6rem 0;min-height:44px;font-size:1.12rem;font-weight:700;cursor:pointer}
-.ks3-year-menu summary:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
-.ks3-year-menu .practice-choices{grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
-.ks3-year-menu .practice-choices a {
-  border-inline-start: .25rem solid #a84a13;
-  border-radius: var(--narajos-panel-radius, .875rem);
-  background: #fffaf3;
-}
-.ks3-year-menu .practice-choices a:hover {
-  background: #fcf0e7;
-  border-color: #a84a13;
-}
-.ks3-year-menu .practice-choices a:hover strong { text-decoration: underline; }
+.ks3-year-menu{max-width:52rem}
+.ks3-year-menu details,.ks3-year-link{border:1px solid #d7c5b7;border-radius:.8rem;background:#fffaf3;margin:.7rem 0}
+.ks3-year-menu summary,.ks3-year-link{padding:.9rem 1rem;min-height:48px;font-size:1.12rem;font-weight:700;cursor:pointer;color:#492c1d}
+.ks3-year-link{display:flex;justify-content:space-between;text-decoration:none}
+.ks3-year-menu summary:hover,.ks3-year-link:hover{background:#fcf0e7}
+.ks3-year-menu summary:focus-visible,.ks3-year-link:focus-visible,.ks3-topic-list a:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+.ks3-topic-list{list-style:none;padding:0 1rem .5rem;margin:0}
+.ks3-topic-list li{border-top:1px solid #e5d9cf}
+.ks3-topic-list a{display:block;padding:.7rem .2rem;color:#35271f;text-decoration:none;min-height:44px}
+.ks3-topic-list a:hover strong{text-decoration:underline}
+.ks3-topic-list strong{display:block}
 .ks3-diagram{margin:0 0 .9rem;padding:.65rem;background:#f0f7f4;border-radius:8px}
 .ks3-diagram figcaption{font-weight:700;margin-bottom:.5rem}
 .ks3-diagram-panels{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
