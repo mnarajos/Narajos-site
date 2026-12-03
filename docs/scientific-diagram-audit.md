@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-cellulose-structure.js` — `a1/polysac`, group 1 | A-level polysaccharides `/alevel/#catchup-a1-polysac`; show alternating orientations and bonds between chains. | Reviewed — no change; no priority finding in this use. |
+| `public/alevel/catchup-chloroplast-preparation.js` — `a5/dcpip`, group 0 | A-level DCPIP practical `/alevel/#catchup-a5-dcpip`; outline an illustrative chloroplast preparation. | Updated and verified — P2: labelled the high-speed spin optional, consistent with the caption and example method. |
+| `public/alevel/catchup-colorimeter-preparation.js` — `a6/glucal`, group 1 | A-level glucose calibration `/alevel/#catchup-a6-glucal`; show liquid transfer, blanking and measurement. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-calvin-supply.js` — `ALevelCalvinSupply`, first Calvin worked state | A-level exam skills `/alevel/#exam-calvin`; relate light-dependent products to the Calvin cycle. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-antigen-bonds.js` — `a4/linkp1/1`, antigen change | A-level Paper 1 links `/alevel/#catchup-a4-linkp1`; compare one possible mutation outcome. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-antigen-bonds.js` — `a4/linkp1/1`, recurring bonds | Same lesson; compare simplified glycosidic, ester, peptide and hydrogen bonds. | Reviewed — no change; no priority finding. |
@@ -218,6 +221,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level cellulose, chloroplast preparation and colorimetry: inspected the three figures in their key-ideas contexts at 320, 768 and 1280 px. The cellulose markers and bonds are labelled as schematic; the colorimeter steps identify the liquid and blank. Changed the chloroplast high-speed spin label to make clear that it is optional, consistent with its caption; inspected before and after at all three widths and checked render call sites. Visual-integrity and site checks passed. Contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level Calvin supply: inspected the first worked-example figure in its exam-skills context at 320, 768 and 1280 px. The arrows identify ATP and reduced NADP supply, and the caption qualifies the schematic. No source changes. Contrast, colour-vision, zoom, screen-reader and other potential uses remain to check. See Git history for this review.
 
@@ -813,10 +818,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-cell-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cell-organisation.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-cell-reuse-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-cellulose-structure.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-chisq-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-chloroplast-preparation.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-colorimeter-preparation.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-compact-cells.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-conservation-details.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-context-molecules.js` — Not reviewed; identify relevant diagrams and contexts.
