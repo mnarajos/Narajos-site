@@ -64,7 +64,23 @@ try {
     await heading('A-level Biology');
     await capture('course');
     await checkAccessibility();
-    assert.deepEqual(await hashes(shortcuts.getByRole('link')),['#flashcards','#exam','#papers']);
+    const shortcutLinks=shortcuts.getByRole('link');
+    assert.deepEqual(await shortcutLinks.evaluateAll(links=>links.map(a=>[a.textContent.trim(),a.getAttribute('href')])),[
+      ['Flashcards','#flashcards'],['Exam Skills','#exam'],['By paper','#papers'],
+      ['Dictionary','/dictionary/?course=alevel-biology']
+    ]);
+    if(!touch) {
+      await shortcutLinks.first().focus();
+      for(let index=1;index<4;index++) {
+        await page.keyboard.press('Tab');
+        assert(await shortcutLinks.nth(index).evaluate(el=>el===document.activeElement),'Shortcuts must follow their visible keyboard order');
+      }
+      await page.keyboard.press('Enter');
+    } else await shortcuts.getByRole('link',{name:'Dictionary',exact:true}).tap();
+    await page.waitForURL(base+'/dictionary/?course=alevel-biology');
+    await page.getByRole('heading',{name:'Science Dictionary',exact:true}).waitFor();
+    await page.waitForFunction(()=>document.querySelector('#course')?.value==='alevel-biology');
+    await home();
     assert.deepEqual(await hashes(courseTabs.getByRole('link')),['#topics','#practicals']);
     await courseTabs.locator('[aria-current="page"]').getByText('Topics',{exact:true}).waitFor();
     assert.equal(await main.locator('.topics a').count(),8);
