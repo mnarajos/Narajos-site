@@ -34,6 +34,13 @@ try {
     await section.locator("summary").click();
     await page.waitForFunction(element => element.querySelectorAll('img[src$="-still.png"]').length === 4, await section.elementHandle());
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    await page.goto(`${base}/ks3/lesson/?topic=states-of-matter&guided=1`);
+    const guided = page.locator("details").filter({ has: page.getByText("Watch particle motion", { exact: true }) });
+    await guided.locator("summary").click();
+    await guided.getByRole("button", { name: "Play liquid" }).click();
+    assert(await guided.getByRole("button", { name: "Stop liquid" }).isVisible());
+    await guided.getByRole("button", { name: "Stop liquid" }).click();
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2));
     await page.close();
   }
   console.log("KS3 particle animation controls passed at phone, tablet and desktop widths.");
