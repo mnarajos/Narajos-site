@@ -4142,9 +4142,9 @@ FIGS.quadratGrids=function(){var grid=function(x,n,lab){var s=100/n,g='<rect cla
 FIGS.pondweed=function(){return svg("0 0 345 190","A lamp shines on pondweed in a boiling tube of water. A ruler measures the distance between the lamp and the pondweed. Bubbles of gas rise from the cut end of the pondweed.",
  '<circle class="f-lamp" cx="40" cy="90" r="16"/><rect class="f-metal" x="16" y="106" width="48" height="10"/>'+ftx(40,64,"lamp","middle","f-txt")+
  '<rect class="f-water" x="212" y="40" width="40" height="120"/><path class="f-glass" d="M210 26V156q0 12 22 12q22 0 22-12V26"/>'+
- '<path class="f-chl" style="fill:none;stroke:#3f8a37;stroke-width:4" d="M232 150V70M232 120l-12-10M232 100l12-10M232 84l-10-8"/>'+[54,44,34].map(function(y,i){return '<circle class="f-thin" style="fill:#fff" cx="'+(232+(i%2?4:-3))+'" cy="'+y+'" r="3"/>';}).join("")+
+ '<path class="f-chl" style="fill:none;stroke:var(--good);stroke-width:4" d="M232 150V70M232 120l-12-10M232 100l12-10M232 84l-10-8"/>'+[54,44,34].map(function(y,i){return '<circle class="f-thin" style="fill:#fff" cx="'+(232+(i%2?4:-3))+'" cy="'+y+'" r="3"/>';}).join("")+
  '<rect class="f-wood" x="40" y="176" width="192" height="8"/>'+[0,1,2,3,4,5,6,7,8,9].map(function(i){return '<line class="f-thin" x1="'+(40+i*19)+'" y1="176" x2="'+(40+i*19)+'" y2="182"/>';}).join("")+
- '<path class="f-ink" d="M44 166H228M50 161l-6 5 6 5M222 161l6 5-6 5"/>'+ftx(136,160,"distance","middle")+ftx(262,100,"pondweed","start","f-txt")+ftx(262,48,"bubbles","start","f-txt"));};
+ '<path class="f-ink" d="M44 166H228M50 161l-6 5 6 5M222 161l6 5-6 5"/>'+ftx(136,160,"distance","middle","f-txt")+ftx(262,100,"pondweed","start","f-txt")+ftx(262,48,"bubbles","start","f-txt"));};
 FIGS.cupCal=function(){return svg("0 0 340 200","A polystyrene cup with a lid stands inside a glass beaker for support. A thermometer goes through a hole in the lid into the solution in the cup.",
  '<path class="f-glass" d="M80 70V184H240V70"/><path class="f-poly" d="M110 76L120 180H200L210 76Z"/><path class="f-water" d="M114 110L120 176H200L206 110Z"/><rect class="f-poly" x="104" y="66" width="112" height="10" rx="2"/>'+
  '<rect class="f-glassfill" x="156" y="18" width="8" height="150" rx="4"/><circle style="fill:#c2513b" cx="160" cy="166" r="6"/><line style="stroke:#c2513b;stroke-width:3" x1="160" y1="166" x2="160" y2="96"/>'+
