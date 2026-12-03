@@ -1503,6 +1503,7 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 
 | Generated diagram | Context and purpose | Status |
 | --- | --- | --- |
+| Food to cells flow (`public/assets/ks3-catalogue.js`) | KS3 Health and Lifestyle key idea; pupils follow eating, digestion, absorption into blood and delivery to cells. | Updated and verified — P1: on a phone the horizontal arrows wrapped onto separate rows and obscured the sequence. Scoped a vertical layout with downward arrows to this figure. Compared before/after at 320, 768 and 1280 px in the lesson; the text and reading order remain unchanged, no horizontal overflow was observed, and KS3 visual-integrity and site checks passed. Further contrast, colour-vision and actual zoom checks remain. PR #198. |
 | Particle arrangements — ice | KS3 `states-of-matter`; show an ordered solid. | Reviewed — no change in checked comparison. |
 | Particle arrangements — liquid | KS3 `states-of-matter`; show close, irregular particles. | Reviewed — no change in checked comparison. |
 | Particle arrangements — water vapour | KS3 `states-of-matter`; show widely spaced particles. | Reviewed — no change in checked comparison. |

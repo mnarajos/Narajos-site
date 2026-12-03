@@ -464,6 +464,7 @@ function renderLesson(lesson, year, index) {
   });
   if (lesson.id === "health-and-lifestyle") {
     const sequence = renderVisual({type: "flow", caption: "From food to cells", panels: ["Food is eaten", "Digestion breaks large molecules into small soluble molecules", "Small intestine absorbs nutrients into blood", "Blood carries nutrients to cells"]});
+    sequence.classList.add("ks3-food-flow");
     explanation.append(sequence);
   }
   teaching.append(recallFor(lesson.id), explanation);
