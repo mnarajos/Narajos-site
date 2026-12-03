@@ -1428,7 +1428,7 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/alevel/independent-practice/co-transport/index.html` — Discovery complete: seven shared question and answer SVGs and the refresher still state are recorded above. Animation behaviour is outside this audit.
 - [ ] `public/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/inheritance-carrier/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/mitosis-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/alevel/mitosis-pilot.js` — Discovery complete: the only figure is a credited public-domain onion micrograph, excluded as an externally sourced photograph. No original static scientific diagram is defined in this module.
 - [ ] `public/alevel/osmosis-pilot.js` — Two locally authored teaching figures recorded above; check other placements and accessibility verification.
 - [ ] `public/alevel/plant-transport/plant-transport.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/practical-chromatography.js` — Not reviewed; identify relevant diagrams and contexts.
