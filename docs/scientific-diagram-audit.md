@@ -208,6 +208,15 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-genetics-figures.js` — `meiosisvar/0` | A-level meiosis variation `/alevel/#catchup-a4-meiosisvar`; compare independent orientations. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `crossing` | Same lesson; show exchanged chromatid segments. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `meiosisvar/1` | Same lesson; compare possible gamete pairings. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `taxonomy/0` | A-level taxonomy `/alevel/#catchup-a4-taxonomy`, two placements; show nested groups. | Updated and verified — P1: enlarged the inner circle so its label clears the boundary. |
+| `public/alevel/catchup-genetics-figures.js` — `taxonomy/2` | Same lesson; interpret a phylogenetic tree. Recap use remains to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `natsel/0` | A-level natural selection `/alevel/#catchup-a4-natsel`; show selection of existing variation. Other placements remain to check. | Reviewed — no change in checked placement. |
+| `public/alevel/catchup-genetics-figures.js` — `selection/0` | A-level selection `/alevel/#catchup-a4-selection`; compare qualitative selection curves. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `investdiv/0` | A-level diversity investigation `/alevel/#catchup-a4-investdiv`; compare example sequences. Other uses remain to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-genetics-figures.js` — `biodiv/0` | A-level biodiversity `/alevel/#catchup-a4-biodiv`; compare richness and evenness. Other placements remain to check. | Reviewed — no change in checked placement. |
 | `public/alevel/catchup-genetics-figures.js` — `dnachrom/0` | A-level DNA and chromosomes `/alevel/#catchup-a4-dnachrom`; compare cell types. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-genetics-figures.js` — `code/0` | A-level genetic code `/alevel/#catchup-a4-code`; illustrate degeneracy. Recap uses remain to check. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-genetics-figures.js` — `rnas/1` | A-level RNA `/alevel/#catchup-a4-rnas`; locate the anticodon and attachment site. | Updated and verified — P1: removed a redundant 3′ label that collided with the strand; the attachment-site label remains. |
@@ -424,6 +433,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level genetics and diversity (partial): inspected segregation, crossing over, gamete combinations, nested taxa, phylogeny, natural and directional/stabilising selection, sequence comparison and biodiversity at 320 and 1280 px. The inner taxon label touched its circle, so enlarged that circle within the mammal group without changing the nested relationship. Compared before/after and inspected both taxonomy-lesson placements at 320, 768 and 1280 px. Several other diagrams repeat or recur in recap contexts; check those placements and defer removing repetitions pending teaching-context judgement. Visual-integrity and site checks and `git diff --check` passed. Remaining module figures, tablet views for unchanged diagrams, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level genetics (partial): inspected DNA organisation, genetic code, tRNA, meiosis-I non-disjunction and two meiosis diagrams in their lessons at 320 and 1280 px. Moved the meiosis-II label clear of arrowheads; removed a redundant 3′ label touching the tRNA strand while retaining the attachment-site description in the diagram and text alternative. Compared before/after lesson renders and inspected the updates at 320, 768 and 1280 px. The chromosome patterns and scientific relationships remain unchanged. Visual-integrity and site checks and `git diff --check` passed. Review remaining figures, reuses and outstanding tablet, contrast, colour-vision, zoom and screen-reader checks. See Git history for this review.
 
@@ -1141,7 +1152,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-gene-control-figures.js` — Locally defined figures recorded above; check further dynamic uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Locally defined cDNA figure recorded above; check reused figures, additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-gene-techniques.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-genetics-figures.js` — Six figures recorded above; discover remaining figures and uses and complete accessibility checks.
+- [ ] `public/alevel/catchup-genetics-figures.js` — Fifteen figures recorded above; discover remaining figures and uses and complete accessibility checks.
 - [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-inheritance-details.js` — Not reviewed; identify relevant diagrams and contexts.
