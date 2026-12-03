@@ -1427,7 +1427,8 @@ KS3 catalogue discovery: `public/assets/ks3-catalogue.js` generates additional d
 | Lamp energy bars — second lamp | KS3 `energy-transfers`; compare 5 J light and 5 J heating. | Reviewed — no change in checked teaching state. |
 | Worked first-lamp bars (`school-catchup-ks3-scaffolds.js`) | KS3 `energy-transfers`; account for the 10 J input. | Reviewed — no change in checked worked state. |
 | Two-lamp assessment bars (`school-catchup-ks3-scaffolds.js`) | KS3 `energy-transfers` Revise question; compare useful light output. | Reviewed — no change; assessment demand preserved. |
-| Indicator pH A–C | KS3 `acids-and-alkalis`; compare pH readings. | Not reviewed — inspect labels and colour independence. |
+| Indicator pH A–C — before alkali | KS3 `acids-and-alkalis`; compare pH 3, 7 and 10. | Reviewed — no change in checked teaching state. |
+| Indicator pH A–C — after alkali | KS3 `acids-and-alkalis`; compare pH 5, 7 and 10. | Updated and verified — P1: added the missing pH 5 swatch style; numeric readings remain explicit. |
 | Earth day/night — morning | KS3 `space`; location at the edge of the lit side. | Reviewed — no change in checked teaching state. |
 | Earth day/night — daytime | KS3 `space`; location faces the Sun. | Reviewed — no change in checked teaching state. |
 | Earth day/night — evening | KS3 `space`; location reaches the edge of the dark side. | Reviewed — no change in checked teaching state. |
@@ -1451,6 +1452,8 @@ KS3 seesaw moments: inspected the three right-weight positions at 320, 768 and 1
 KS3 day/night model: inspected all four quarter-turn stills in the `space` lesson at 320, 768 and 1280 px. The lit side faces the Sun, the location moves through the labelled sequence, and a text status describes each position; the globe is marked decorative to assistive technology. No source changes or interaction changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 particle arrangements: inspected the three-panel comparison in the `states-of-matter` lesson at 320, 768 and 1280 px. Each panel contains nine same-sized particles: ordered in the solid, close and irregular in the liquid, and spread through the gas. Titles and individual alternatives identify the states and arrangements. No source changes. Question and other reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The separate animated model is outside this audit. See Git history.
+
+KS3 indicator comparison: inspected both states at 320, 768 and 1280 px. The changed pH 5 reading had no swatch style and appeared as an uncoloured box, unlike the other indicator readings. Added a pale yellow pH 5 swatch with the existing spacing; the numeric pH labels remain available without colour. Compared both states before and after at all three widths, checked keyboard state selection and inspected the changed state with dark colour-scheme preference. Its text contrast is 9.44:1. KS3 route, explanation-visual, site and diff checks passed. Other uses, colour-vision simulation, browser zoom and manual screen-reader checks remain. See Git history.
 
 Focused Writing toy-ramp discovery: `public/assets/toy-ramp.js` generates a fixed scale and apparatus frame inside the interactive toy-ramp model on `/teaching/focused-writing/order/`. The toy, board, release point and stop are dynamic; the fixed scale and its caption can be reviewed without altering simulation behaviour. The separately authored static worked-example ramp SVG is already recorded above. See Git history.
 

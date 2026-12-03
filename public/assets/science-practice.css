@@ -125,8 +125,9 @@
 .ks3-atom-a{background:#50a380}
 .ks3-atom-b{background:#b387c7}
 .ks3-element-box{margin-top:.3rem;padding:.2rem .45rem;border:1px solid #a1b5af;border-radius:4px;text-align:left}
-.ks3-ph-3,.ks3-ph-7,.ks3-ph-10{padding:.25rem .6rem;border-radius:4px;margin-top:.3rem}
+.ks3-ph-3,.ks3-ph-5,.ks3-ph-7,.ks3-ph-10{padding:.25rem .6rem;border-radius:4px;margin-top:.3rem}
 .ks3-ph-3{background:#f6c3a2}
+.ks3-ph-5{background:#f4d897}
 .ks3-ph-7{background:#c2e6ba}
 .ks3-ph-10{background:#d6ccf7}
 .ks3-bar-rows{display:grid;gap:.4rem;width:min(100%,22rem)}
