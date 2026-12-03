@@ -208,6 +208,14 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-energy-neural-figures.js` — `a5/glycolysis/0` | A-level glycolysis `/alevel/#catchup-a5-glycolysis`; count carbons and phosphate groups. | Updated and verified — P1: marked phosphate groups P so colour is not required. |
+| `public/alevel/catchup-energy-neural-figures.js` — `a5/glycolysis/1` | Same lesson; follow splitting and oxidation. | Reviewed — no change in checked lesson; duplicate placement needs review. |
+| `public/alevel/catchup-energy-neural-figures.js` — `a5/anaerobic/0` | A-level anaerobic respiration `/alevel/#catchup-a5-anaerobic`; compare pathways that regenerate NAD. Other recap uses remain to check. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-neural-figures.js` — `a5/nitrogen/0` | A-level nitrogen cycle `/alevel/#catchup-a5-nitrogen`; show ammonification. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-neural-figures.js` — `a5/nitrogen/1` | Same lesson; show nitrification and fixation. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-neural-figures.js` — `a5/nitrogen/2` | Same lesson; show denitrification. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-neural-figures.js` — `a5/phosphorus/0` | A-level phosphorus `/alevel/#catchup-a5-phosphorus`; follow phosphate from rock. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-energy-neural-figures.js` — `a5/phosphorus/1` | Same lesson; show mycorrhizal exchange. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-energy-recap-figures.js` — `glasshouse` | A-level limiting factors `/alevel/#catchup-a5-limiting`; relate inputs and yield. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-energy-recap-figures.js` — `atpYield` | A-level anaerobic respiration `/alevel/#catchup-a5-anaerobic`; compare illustrative ATP yields. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-energy-recap-figures.js` — `carriers` | A-level recap `/alevel/#catchup-a5-traps5`; compare carrier roles. | Reviewed — no change in checked lesson. |
@@ -381,6 +389,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level pathways (partial): inspected glycolysis, anaerobic NAD regeneration, nitrogen and phosphorus figures in the named lessons at 320 and 1280 px. The first glycolysis model relied on colour to distinguish carbons from phosphate: added P inside phosphate circles and explained the markers in the caption. Compared before/after at 320 and 1280 px and inspected the updated figure at 768 px and in grayscale; the carbon count and underlying model are unchanged. Visual-integrity and site checks and `git diff --check` passed. The splitting figure is repeated in the glycolysis lesson; defer removal pending teaching-context judgement. Check additional reuses and remaining figures, plus contrast, colour-vision simulation, zoom and screen-reader accessibility. See Git history for this review.
 
 A-level energy recap: inspected all five locally defined figures at 320 and 1280 px. The ATP yields are qualified as approximate and the efficiency bars and calculation agree with the illustrative values. Also inspected the reduction and regeneration figure in the recap and ATP synthase in the energy context at those widths; the sticky header obscured the reduction figure heading in the desktop element capture. No source changes. Other reuses and tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1068,7 +1078,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-ecology-recap.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — All twelve locally defined figures recorded above; discover remaining uses and complete outstanding accessibility checks.
-- [ ] `public/alevel/catchup-energy-neural-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-energy-neural-figures.js` — Eight figures recorded above; discover remaining figures and uses and complete accessibility checks.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-exchange-extra-figures.js` — Locally defined figures recorded above; check additional dynamic uses and outstanding accessibility verification. Figures invoked from other modules remain in discovery.
 - [ ] `public/alevel/catchup-exchange-figures.js` — Not reviewed; identify relevant diagrams and contexts.
