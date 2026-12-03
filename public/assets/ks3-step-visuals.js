@@ -205,7 +205,7 @@ function warmingParticles() {
     <rect x="22" y="35" width="122" height="92" rx="6" fill="#f5fafb" stroke="${teal}" stroke-width="2"/>
     <rect x="176" y="35" width="122" height="92" rx="6" fill="#f5fafb" stroke="${teal}" stroke-width="2"/>
     ${[[47,58],[82,98],[115,62],[199,58],[234,98],[267,62]].map(([x,y])=>circle(x,y,6,"#cce4f1",blue,2)).join("")}
-    ${arrow(52,58,65,58,rust,2)}${arrow(87,98,100,98,rust,2)}${arrow(204,58,228,58,rust,2)}${arrow(239,98,263,98,rust,2)}
+    ${arrow(52,58,65,58,rust,2)}${arrow(77,98,64,98,rust,2)}${arrow(204,58,228,58,rust,2)}${arrow(229,98,205,98,rust,2)}
     ${text(83,24,"Cooler",ink,17)}${text(237,24,"Warmer",ink,17)}${text(160,151,"Longer arrows:",rust,17)}${text(160,173,"greater speed",rust,17)}`,320,190),
     "For a gas, warming increases average particle kinetic energy. The particles are unchanged; arrow lengths show movement, not particle size.");
 }
