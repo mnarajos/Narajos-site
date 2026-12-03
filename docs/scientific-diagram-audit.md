@@ -1419,7 +1419,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/chromatography/index.html` — Five fixed comparison pairs and four assessment diagram sources recorded above; check remaining placements and outstanding accessibility verification. Live model and animated close-up are part of the separate simulation audit. PR #207 changes separate parts of this file; recheck integration.
 - [ ] `public/alevel/drawing-bank.js` — Discovery: six specimen sources (onion, tomato leaf, buttercup root, artery, cheek cell and erythrocyte) generate a model and intentionally defective assessment alternatives in `/alevel/#exam-drawings`; all 18 candidate variants and the separate paper model are recorded above; check remaining placements, feedback and accessibility verification. The credited source micrographs are excluded.
 - [ ] `public/alevel/drawing-worked.js` — Worked drawing recorded above; the source micrograph is credited and excluded. Check remaining placements and accessibility verification.
-- [ ] `public/alevel/evidence/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/alevel/evidence/index.html` — Discovery complete: text and tables only; no original static scientific diagram in the page. Vocabulary and site-navigation scripts are not diagram sources.
 - [ ] `public/alevel/exam-skills.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/glucose-calibration/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/independent-practice/co-transport/index.html` — Not reviewed; identify relevant diagrams and contexts.
