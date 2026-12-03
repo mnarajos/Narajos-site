@@ -11,21 +11,24 @@ export async function checkExistingRoutes(browser, base) {
   const route = hash => page.goto(base + "/alevel/#" + hash);
   const main = page.locator("main");
   try {
-    for (const mode of ["Core", "Core + Stretch"]) {
+    await route("settings");
+    let fullSetSize;
+    for (const oldTier of ["F", "FH"]) {
+      await page.evaluate(tier => localStorage.setItem("keystone-aqa-alevel-biology-v1", JSON.stringify({tier, tierSet:true, big:true})), oldTier);
       await route("settings");
-      await page.getByRole("radio", { name: mode, exact: true }).check();
       await page.reload();
-      assert(await page.getByRole("radio", { name: mode, exact: true }).isChecked());
-      if (mode === "Core") await page.getByRole("checkbox", { name: "Larger text" }).check();
+      assert.equal(await page.locator('input[name="tier"]').count(), 0);
+      assert(await page.getByRole("checkbox", { name: "Larger text" }).isChecked());
       assert(await page.locator("html").evaluate(el => el.classList.contains("big")));
       await route("exam");
       await main.getByRole("heading", { name: "Exam Skills", exact: true }).waitFor();
       assert.equal(await main.locator(".al-catalogue-row").count(), 17);
       await route("lesson-a1-monopoly");
       await main.locator(".ltop").waitFor();
-      assert.match(await main.innerText(), /starch is a large molecule/);
-      // Direct navigation starts a fresh document after the existing lesson exit guard.
-      await page.goto(base + "/alevel/?check=" + encodeURIComponent(mode) + "#topic-a1");
+      const size = await main.getByRole("progressbar", { name: "Lesson progress" }).getAttribute("aria-valuemax");
+      if (fullSetSize === undefined) fullSetSize = size;
+      else assert.equal(size, fullSetSize, "old tier settings use the same question set");
+      await page.goto(base + "/alevel/?check=" + oldTier + "#topic-a1");
       await main.getByRole("heading", { name: /Biological molecules/, level: 1 }).waitFor();
     }
     for (const n of [1, 2, 3]) {
