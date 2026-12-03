@@ -35,7 +35,7 @@ var diagrams={
 
  osmosis:{
   label:"Osmosis and water potential",
-  caption:"At equal pressure, the solution with more dissolved solute has a lower water potential. Water moves in both directions; the net movement is towards the lower water potential.",
+  caption:"At equal pressure, the solution with more dissolved solute has a lower water potential. Water moves in both directions; the net movement is towards the lower water potential. On narrow screens, scroll sideways to see both solutions.",
   image:svg("Two solutions at equal pressure separated by a partially permeable membrane; the left has fewer solute particles and higher water potential. Net water movement is left to right, towards lower water potential.",
    box(12,48,215,118,"#eaf5fb")+box(253,48,215,118,"#f8eaf4")+
    '<path d="M240 35V173" stroke="#45677c" stroke-width="7" stroke-dasharray="9 9"/>'+

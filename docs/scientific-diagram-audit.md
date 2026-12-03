@@ -1414,9 +1414,9 @@ Source: `public/assets/catchup-visuals.js`; original generated teaching figures,
 | Source | Context and instructional purpose | Status |
 | --- | --- | --- |
 | `hiatus` | F171 `1.2.1.hiatus`; compare usual and sliding junction positions. | Updated and verified — P1: moved a clipped diaphragm label inside the figure and identified the narrow-screen scroll. |
-| `osmosis` | A-level `a2/osmosis`, `a2/membrane`; F170 `1.1.4`; explain net water movement. | Not reviewed. |
+| `osmosis` | A-level `a2/osmosis`, `a2/membrane`; F170 `1.1.4`; explain net water movement. | Updated and verified — P1: identified horizontal scrolling needed to see both solutions on narrow screens. |
 | `chemiosmosis` | A-level `a5/chemios`, `a5/oxphos`; connect a proton gradient to ATP synthesis. | Not reviewed. |
-| `glucose` | A-level `a6/glucose`; F170 `3.1.1`; compare blood-glucose feedback pathways. | Not reviewed. |
+| `glucose` | A-level `a6/glucose`; F170 `3.1.1`; compare blood-glucose feedback pathways. | Reviewed — no change in checked teaching contexts. |
 | `organisation` | F170 `1.2.1`; relate cells, tissues, organs and systems. | Not reviewed. |
 | `condensation` | A-level `a1/monopoly`; compare condensation and hydrolysis. | Not reviewed. |
 | `enzyme` | A-level `a1/enzymes`, `a1/enzfactors`, `a1/enzfactors2`; interpret an initial-rate curve. | Not reviewed. |
@@ -1949,3 +1949,7 @@ KS3 inactive fallback reconciliation: traced every `renderIllustration()` and `l
 KS3 flower question follow-up: the previous mobile-label concern was caused by unused horizontal SVG margin. Tightened the viewBox around the existing artwork and widened its decorative frame slightly, leaving the scientific objects and text unchanged. The flower now uses the available question width; no additional answer cue was introduced. See Git history.
 
 Shared hiatus-hernia supplement: inspected the actual F171 worked example before and after at 320, 768 and 1280 px. The usual-position diaphragm label was clipped by the SVG edge; it now sits inside the viewBox, and the caption explains how to reach the second view on narrow screens. The junction markers and illustrated relationships are unchanged. The scroll region is focusable. Human catch-up, visual-integrity and site checks passed. Colour-vision simulation, browser zoom and manual screen-reader checks remain. See Git history for this change.
+
+Shared osmosis supplement: inspected F170 1.1.4 at 320, 768 and 1280 px and A-level osmosis and membrane contexts at 320 and 1280 px; inspected both ends of the narrow diagram and its caption after the change. The direction and relative solute counts agree with the equal-pressure explanation, and the two solutions are identified by text as well as colour. Added a narrow-screen scroll instruction, which duplicates an existing Human Biology-only hint but makes the A-level view discoverable. Keyboard focus and repeated right-arrow presses reached the far edge in both courses. A-level tablet, contrast, colour-vision, browser zoom and manual screen-reader checks remain. Human catch-up, visual-integrity and site checks passed. See Git history.
+
+Shared blood-glucose feedback supplement: inspected F170 3.1.1 at 320, 768 and 1280 px and A-level a6/glucose at 320 and 1280 px. The two labelled pathways are separated, describe glucose returning towards its usual range and remain readable in the checked views. No source changes. Check A-level tablet, assessment-sensitive visibility, contrast, colour-vision, browser zoom and manual screen-reader behaviour. See Git history.
