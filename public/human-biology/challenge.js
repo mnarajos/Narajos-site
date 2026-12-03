@@ -275,10 +275,8 @@ function intro(unit,mode="learn",areaCode){
  const shortcuts=knowledge?[
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"]
  ]:[
-  [f170?"flashcards":"flashcards/f171","Flashcards"],
   ...(ladders?[[prefix+"build","Build Understanding"]]:[]),
   [prefix+"weak","Fix mistakes"],[prefix+"all","Quick mix"],
-  ...(skills?[["skills/"+unit,"Skills Practice"]]:[]),
   ...(f170?[["practice","Explanation practice"]]:[[prefix+"clinical","Clinical case questions"]]),
   [prefix+"sam","Exam-style focus"]
  ];
@@ -305,6 +303,7 @@ function intro(unit,mode="learn",areaCode){
    h+='<div class="hb-route-start"><p>'+purpose+'</p><a class="button primary learning-primary" href="#'+prefix+scope+'">'+action+'</a></div>';
   }
  }
+ if(!area&&!knowledge)h+='<p class="hb-model-link"><a href="#'+(f170?"flashcards":"flashcards/f171")+'">Flashcards</a>'+(skills?' · <a href="#skills/'+unit+'">Skills Practice</a>':'')+'</p>';
  if(!area)h+='<section class="hb-unit-topics" aria-labelledby="hb-topics-heading"><h2 id="hb-topics-heading">Topics</h2>'+
   '<ul class="hb-link-list">'+areas.map(item=>unitRow(learningLocation(unit,mode,item.code),item.title,item.code.slice(1))).join("")+'</ul></section>';
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';

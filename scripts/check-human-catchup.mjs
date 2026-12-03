@@ -271,7 +271,7 @@ export async function checkHumanCatchup(browser, base) {
       await page.getByRole("link", {name: "Reteach", exact: true}).press("Enter");
       await page.locator("#leave-confirm").press("Enter");
       await page.locator("[data-hb-model-step]:not([hidden])").waitFor({state: "visible"});
-      await page.getByRole("link", {name: "Return to your unfinished question set", exact: true}).press("Enter");
+      await page.getByRole("link", {name: "Resume question set", exact: true}).press("Enter");
       await page.getByText(diagnosis).waitFor();
     }
 
@@ -447,7 +447,7 @@ export async function checkHumanCatchup(browser, base) {
     await page.locator("#leave-confirm").click();
     await page.getByRole("heading", { name: "Microscopy and cell measurements", exact: true }).waitFor();
     assert(await page.locator("[data-hb-model-step]:not([hidden])").isVisible());
-    await page.getByRole("link", { name: "Return to your unfinished question set" }).click();
+    await page.getByRole("link", { name: "Resume question set" }).click();
     await page.locator("[data-help-content]").waitFor({state: "visible"});
 
     await open("catchup/f171/4.2.1");
@@ -597,7 +597,7 @@ export async function checkHumanCatchup(browser, base) {
     assert(await checkpoint.evaluate(select => document.activeElement === select));
     await guide.getByText("Review this stage", { exact: true }).press("Enter");
     await guide.getByText(/finger-like fimbriae help receive/).first().waitFor();
-    await page.getByRole("link", { name: "Return to your unfinished question set" }).press("Enter");
+    await page.getByRole("link", { name: "Resume question set" }).press("Enter");
     await transportFeedback.waitFor();
     assert.equal(new URL(page.url()).hash, "#" + transportRoute);
     assert.equal((await saved(practiceKey + "-topic-f175/f175-transport")).outcomes[0], "incorrect");
@@ -663,7 +663,7 @@ export async function checkHumanCatchup(browser, base) {
     await page.locator('[data-hb-model-step="2"] [aria-current="step"]').waitFor();
     assert(await page.getByText(/Random allocation reduces systematic differences/).isVisible());
     assert.equal(await page.locator('a[href="#' + f177Route + '"]').count(), 1, "Show just one return to the same question");
-    await page.getByRole("link", { name: "Return to your unfinished question set" }).press("Enter");
+    await page.getByRole("link", { name: "Resume question set" }).press("Enter");
     await page.getByRole("heading", { name: "Not yet" }).waitFor();
     assert.equal((await saved(f177Key)).outcomes[0], "incorrect");
 
@@ -1707,7 +1707,7 @@ export async function checkHumanCatchup(browser, base) {
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/3.2.1");
     const reflexExplain = page.locator(".hb-teach-explain");
-    for (const [text, file] of [["Electrical signals travel along neurones", "reflex-pathway.svg"], ["Myelin insulates sections of an axon", "myelinated-axon.svg"]]) {
+    for (const [text, file] of [["In a reflex pathway, a sensory neurone", "reflex-pathway.svg"], ["Myelin insulates sections of an axon", "myelinated-axon.svg"]]) {
       const paragraph = reflexExplain.getByText(text, {exact: false});
       assert(await paragraph.evaluate((element, file) => element.nextElementSibling?.querySelector(`img[src$="/${file}"]`) != null, file), `Figure follows ${text}`);
     }

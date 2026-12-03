@@ -40,7 +40,16 @@ export async function checkLearningNavigation(browser, base) {
       assert.equal(await more.getAttribute("open"), null);
       await more.locator("summary").press("Enter");
       assert((await more.getByRole("link").count()) >= (exam ? 3 : 2));
-      if (exam) assert(await more.getByRole("link", { name: "Flashcards", exact: true }).isVisible());
+      if (exam) {
+        const flashcards = main.getByRole("link", { name: "Flashcards", exact: true });
+        const skills = main.getByRole("link", { name: "Skills Practice", exact: true });
+        assert.equal(await flashcards.count(), 1);
+        assert.equal(await skills.count(), 1);
+        assert(await flashcards.isVisible());
+        assert(await skills.isVisible());
+        assert.equal(await more.getByRole("link", { name: "Flashcards", exact: true }).count(), 0);
+        assert.equal(await more.getByRole("link", { name: "Skills Practice", exact: true }).count(), 0);
+      }
       assert.equal(await main.getByRole("link", { name: "Open simulation", exact: true }).count(), unit === "f175" ? 1 : 0);
       await overview.press("Enter");
     }

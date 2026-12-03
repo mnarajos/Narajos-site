@@ -58,7 +58,7 @@ h3{font-size:1.06rem;margin:0 0 .4rem}
 .note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
 .gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
 .badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
-.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt{display:flex;align-items:flex-start;gap:.75rem;min-height:44px;box-sizing:border-box;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--tc)}
 .opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
 .opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
@@ -722,7 +722,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
    return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
@@ -797,7 +797,7 @@ function renderTasks(scroll){if(!cr)return;coreView();const hub=ST.area==="explo
  const at=activeTask();syncTaskView(at);let h="";
  if(hub)h=hubHTML();else{const sec=SECTIONS[ST.sec],i=at?sec.tasks.indexOf(at):sec.tasks.length,help=sec.help;
   h=`<div class="sechead">${sec.area==="explore"?`<div class="row"><button type="button" class="btn small" data-act="hub">← Investigate further</button></div>`:""}<p class="phase">${sec.area==="core"?"Core investigation":AREAS.find(a=>a[0]===sec.area)[1]}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p>`;
-  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Set up the starting conditions</button></div>`;
+  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Set starting conditions</button></div>`;
   h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
   h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
   const doneT=sec.tasks.filter(t=>ST.adv[t.id]);

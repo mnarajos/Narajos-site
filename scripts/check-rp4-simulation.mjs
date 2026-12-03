@@ -31,7 +31,7 @@ try {
   assert.equal(await page.getByRole('link', { name: /Back to required practical 4/ }).getAttribute('href'), '/alevel/#practical-4');
   assert.equal(await page.getByRole('link', { name: 'Models and simulations' }).getAttribute('href'), '/teaching/simulations/');
   assert.equal(await page.getByRole('link', { name: 'Review membrane structure and permeability' }).getAttribute('href'), '/alevel/#catchup-a2-membrane');
-  assert.equal(await page.getByRole('link', { name: 'Independent Practice: work with practical evidence' }).getAttribute('href'), '/alevel/#practical-4-practice');
+  assert.equal(await page.getByRole('link', { name: 'Independent Practice' }).getAttribute('href'), '/alevel/#practical-4-practice');
   const destinations = await browser.newPage();
   await destinations.goto(base + '/alevel/#catchup-a2-membrane');
   await destinations.getByRole('heading', { name: /fluid-mosaic model and membrane permeability/i }).waitFor();
@@ -61,6 +61,9 @@ try {
     assert.match(await page.locator('#result-plot').innerText(),/Absorbance at 520 nm/);
     await page.locator('#raw summary').click();
     assert.equal(await page.locator('#results tbody tr').count(),6);
+    const resultsRegion=page.locator('#results .beetroot-table-scroll');
+    assert.equal(await resultsRegion.getAttribute('tabindex'),'0');
+    assert.equal(await resultsRegion.evaluate(el=>getComputedStyle(el).overflowX),'auto');
     await page.locator('#calibration summary').click();
     await page.getByRole('radio',{name:'Straight line',exact:true}).check();
     await page.locator('#gguide').click();

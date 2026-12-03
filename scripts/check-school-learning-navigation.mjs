@@ -79,7 +79,7 @@ try {
   await fitsPhone();
 
   await page.goto(base + "/ks3/");
-  const ks3Topics = await page.locator("[data-ks3-topics] a").evaluateAll(links => links.map(a => a.href));
+  const ks3Topics = await page.locator("[data-ks3-year] a").evaluateAll(links => links.map(a => a.href));
   assert.equal(new Set(ks3Topics).size, 25);
   for (const href of ks3Topics) {
     await page.goto(href);

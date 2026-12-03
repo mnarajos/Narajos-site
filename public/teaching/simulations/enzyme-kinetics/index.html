@@ -214,7 +214,10 @@
   .guided-task p{font-size:1rem;line-height:1.5;margin:0 0 .45rem}
   .guided-task a{display:inline-flex;align-items:center;min-height:44px;color:#145f5b;font-weight:700}
   .graph-readout summary{cursor:pointer;min-height:38px;padding-block:8px;font-size:.875rem;font-weight:700}
+  .graph-table-scroll{max-width:100%;overflow-x:auto}
+  .graph-table-scroll:focus-visible{outline:3px solid #145f5b;outline-offset:2px}
   .graph-readout table{border-collapse:collapse;width:100%;font-size:.875rem}
+  .graph-readout th,.graph-readout td{padding:.3rem .45rem;border-bottom:1px solid var(--line);text-align:left}
   .conditions-detail{font-size:.875rem;color:var(--muted);margin-top:6px;line-height:1.5}
   @media(max-width:900px),(max-height:480px){
     html:has(body.enzyme-simulation){scroll-padding-block-start:4rem}
@@ -339,7 +342,7 @@
       <canvas id="graph" role="img" aria-label="Reaction rate over time. Open the table for the recorded rates."></canvas>
       <details class="graph-readout"><summary>How to read the graph</summary><div class="gcap"><b>Height</b> = rate of reaction in arbitrary units, where <b>1.00 AU</b> is the rate under standard conditions (20 substrate, 4 matching enzymes, 37 °C, optimum pH). <b>Left to right</b> = time since Start. The rate builds as products first form, can fluctuate, and falls as substrate is used up.</div></details>
       <details class="graph-readout" id="graph-readout"><summary>Recorded rates as a table</summary>
-        <table><thead><tr><th scope="col">Sample</th><th scope="col">Rate / AU</th></tr></thead><tbody id="rate-rows"></tbody></table>
+        <div class="graph-table-scroll" role="region" tabindex="0" aria-label="Recorded reaction rates"><table><thead><tr><th scope="col">Sample</th><th scope="col">Rate / AU</th></tr></thead><tbody id="rate-rows"></tbody></table></div>
       </details>
     </div>
 

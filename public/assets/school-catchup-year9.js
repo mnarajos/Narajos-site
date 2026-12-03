@@ -28,7 +28,7 @@ export const year9 = {
   osmosis: lesson("B1", "Osmosis",
     "Why might a piece of potato gain mass in water?",
     "Trace the arrows through the membrane. Which way do more water molecules cross?",
-    "Osmosis is the net movement of water molecules through a partially permeable membrane from a more dilute to a more concentrated solution.",
+    "Osmosis is the net movement of water molecules through a partially permeable membrane from a more dilute to a more concentrated solution. In pure water, net water movement into potato cells can increase the potato’s mass.",
     ["A simple membrane model", ["Side A", "Partially permeable membrane", "Side B"], [
       ["More dilute solution", "Water can cross in both directions", "More concentrated solution"],
       ["Net movement starts here", "Net water movement →", "Net movement is towards this side"]]],
@@ -138,7 +138,7 @@ export const year9 = {
   "gas-exchange": lesson("B2", "Gas exchange",
     "Why does a lung have millions of tiny air sacs?",
     "Trace oxygen across the air-sac wall and through the bloodstream.",
-    "Gas exchange is faster over a short distance, across a large surface and when differences in concentration are maintained.",
+    "Millions of tiny air sacs give the lungs a large surface area for diffusion. Gas exchange is faster over a short distance and when differences in concentration are maintained.",
     ["Follow oxygen from air to a muscle", ["Where", "What happens"], [
       ["Air sac in a lung", "Oxygen concentration is higher in the air than in nearby arriving blood"],
       ["Air-sac and capillary walls", "Oxygen diffuses across the thin barrier"],
@@ -153,9 +153,9 @@ export const year9 = {
     q("A different organism has a gas exchange surface folded many times. How could folding help?", "It gives more surface area for diffusion.", "More area is available for gases to cross at the same time.", "It turns diffusion into respiration.", "It removes the need for a difference in concentration.")),
 
   enzymes: lesson("B2", "Enzymes and temperature",
-    "Why can gentle warming help an enzyme while stronger heat stops it working?",
+    "Why can gentle warming help an enzyme while stronger heat can stop it working?",
     "Compare the active site before and after strong heating.",
-    "An enzyme is a biological catalyst. Its substrate fits its active site. High temperatures can change the active site’s shape, so fewer substrates bind.",
+    "An enzyme is a biological catalyst. Gentle warming makes enzyme and substrate particles move faster, so successful collisions happen more often. At high temperatures the active site can change shape, so fewer substrates bind and the reaction slows.",
     ["A model of enzyme action", ["State", "Active site", "Result"], [
       ["At a suitable temperature", "Shape is complementary to the substrate", "Substrates can bind and react"],
       ["After denaturation by high heat", "Shape has changed", "Fewer substrates can bind"]]],

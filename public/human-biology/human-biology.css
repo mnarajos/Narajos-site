@@ -233,6 +233,8 @@ main[tabindex="-1"]:focus{outline:none}
 .k-skill-graph{margin:1rem 0;max-width:580px}
 .k-skill-graph svg{display:block;width:100%;height:auto;font:16px system-ui,sans-serif;color:#283b3a}
 .k-skill-graph summary{cursor:pointer;font-size:1rem;padding:.55rem 0}
+.k-skill-table-scroll{max-width:100%;overflow-x:auto}
+.k-skill-table-scroll:focus-visible{outline:3px solid #175466;outline-offset:2px}
 .k-skill-graph table{border-collapse:collapse;width:100%;font-size:1rem}
 .k-skill-graph th,.k-skill-graph td{border:1px solid #ccd5d3;padding:.55rem;text-align:left}
 .hb-transplant-skill-links{margin-block-start:1rem}

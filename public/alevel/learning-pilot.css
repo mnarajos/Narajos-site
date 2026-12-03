@@ -45,6 +45,7 @@ body:has(:is(#osmosis-theory-pilot, #osmosis-pilot, #mitosis-pilot, #chromatogra
 .osm-figure img { display: block; max-width: 100%; height: auto; }
 .osm-figure figcaption, .osm-storage { color: var(--muted, #586677); font-size: .875rem; }
 .osm-table-wrap { max-width: 100%; overflow-x: auto; margin: 1rem 0; }
+.osm-table-wrap:focus-visible { outline: 3px solid var(--focus, #1f4fd1); outline-offset: 2px; }
 .osm-table-wrap table { border-collapse: collapse; min-width: 18rem; max-width: 100%; text-align: left; }
 .osm-table-wrap caption { text-align: left; font-weight: 600; margin-bottom: .5rem; }
 .osm-table-wrap th, .osm-table-wrap td { border: 1px solid var(--osm-line); padding: .5rem .75rem; }

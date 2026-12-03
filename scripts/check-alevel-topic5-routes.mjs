@@ -68,7 +68,8 @@ try{
   const prompt=student.locator('#qf legend');
   const progress=student.getByRole('progressbar',{name:'Lesson progress'});
   const warmup=await prompt.innerText();
-  assert.match(warmup,/which organelle carries out photosynthesis/i);
+  assert.doesNotMatch(warmup,/which organelle carries out photosynthesis/i);
+  assert(warmup.length > 0, "practice starts with a question");
   const fullSetSize=Number(await progress.getAttribute('aria-valuemax'));
 
   await student.goto(app+'#topic-a5');
@@ -82,7 +83,7 @@ try{
   await student.reload();
   await leakPrompt.waitFor();
   assert.equal(await progress.getAttribute('aria-valuenow'),'0');
-  assert.equal(Number(await progress.getAttribute('aria-valuemax')),fullSetSize+(coreOnly?1:0));
+  assert.equal(Number(await progress.getAttribute('aria-valuemax')),fullSetSize);
   const prediction=student.getByRole('radio',{name:/^It decreases/});
   const reason=student.getByRole('radio',{name:/^Some protons return to the matrix without passing through ATP synthase.*smaller proton gradient slows ATP production by oxidative phosphorylation/i});
   const feedback=student.locator('#fb');

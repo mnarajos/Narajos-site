@@ -20,7 +20,8 @@ permissions:
 jobs:
   chromium-checks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    # The full route suite and fresh browser installation can exceed 18 minutes.
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -36,6 +37,10 @@ jobs:
         run: node scripts/check-diagram-clarity.mjs
       - name: Check instructional layouts
         run: node scripts/check-instructional-layout.mjs
+      - name: Check practical table layouts
+        run: node scripts/check-practical-table-layout.mjs
+      - name: Check revision table layouts
+        run: node scripts/check-revision-table-layout.mjs
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
       - name: Test A-level Topic 2 learning routes
@@ -50,6 +55,8 @@ jobs:
         run: node scripts/check-alevel-topic5-routes.mjs
       - name: Test A-level Topic 7 learning routes
         run: node scripts/check-alevel-topic7-routes.mjs
+      - name: Check topic skills disclosure
+        run: node scripts/check-topic-skills-disclosure.mjs
       - name: Test embedded lesson videos
         run: node scripts/check-lesson-media.mjs
       - name: Test PhET Neuron links
@@ -74,6 +81,12 @@ jobs:
           node scripts/check-rp4-simulation.mjs
       - name: Test A-level course and paper navigation
         run: node scripts/check-alevel-course-navigation.mjs
+      - name: Test sixth-form selection and links
+        run: |
+          node scripts/check-sixth-form-improvements.mjs
+          node scripts/check-alevel-prerequisites.mjs
+      - name: Test A-level statistical reasoning on mobile
+        run: node scripts/check-alevel-statistics-browser.mjs
       - name: Test paper-scoped A-level exam and maths skills
         run: node scripts/check-alevel-paper-exam-skills.mjs
       - name: Test GCSE respiration revision
@@ -135,6 +148,10 @@ jobs:
         run: node scripts/check-gcse-c1-p1-routes.mjs
       - name: Test KS3 Speed and Moments learning routes
         run: node scripts/check-ks3-routes.mjs
+      - name: Test KS3 opening enquiries
+        run: node scripts/check-ks3-enquiries.mjs
+      - name: Test KS3 year browsing
+        run: node scripts/check-ks3-year-browse.mjs
       - name: Test KS3 Forces and Work done learning routes
         run: node scripts/check-ks3-forces-work-routes.mjs
       - name: Test KS3 Energy, Electricity and Light and sound routes
@@ -195,6 +212,8 @@ jobs:
         run: node scripts/check-browser.mjs
       - name: Test genetic crosses practice
         run: node scripts/check-genetic-crosses.mjs
+      - name: Test Learn presentation and support
+        run: node scripts/check-pedagogical-pilots.mjs
       - name: Retain viewport screenshots for visual review
         if: always()
         uses: actions/upload-artifact@v4

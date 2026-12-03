@@ -68,7 +68,7 @@
     alternative.innerHTML = `
       <summary>Read the photographic evidence</summary>
       <p>The pencil baseline defines zero. The front is about 760 image units above it at the left lane.</p>
-      <table class="rp-table">
+      <div class="rp-table-scroll" role="region" tabindex="0" aria-label="Photographic evidence measurements"><table class="rp-table">
         <thead><tr><th scope="col">Lane</th><th scope="col">Feature</th><th scope="col">Approximate height above baseline in image units</th></tr></thead>
         <tbody>
           <tr><th scope="row">Basswood</th><td>Highest clearly separated spot, green</td><td>560</td></tr>
@@ -76,12 +76,12 @@
           <tr><th scope="row">Basswood</th><td>Lowest of the three clearly separated spots, yellow</td><td>430</td></tr>
           <tr><th scope="row">Copperleaf</th><td>Large round red spot</td><td>About 0</td></tr>
         </tbody>
-      </table>`;
+      </table></div>`;
     const photoLink = document.createElement("a");
     photoLink.href = photograph;
     photoLink.target = "_blank";
     photoLink.rel = "noopener";
-    photoLink.textContent = "Open full-size photograph in a new tab";
+    photoLink.textContent = "Open full-size photo (new tab)";
     const credit = document.createElement("p");
     credit.innerHTML = `Photograph by Adiga, Chandra P, Kikkeri, Praveen and Senapati, <a href="${study}">Figure 2C</a>, <a href="${license}">CC BY 4.0</a>. Cropped from the original figure.`;
     const task = document.createElement("p");

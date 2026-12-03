@@ -59,7 +59,7 @@ h3{font-size:1.06rem;margin:0 0 .4rem}
 .note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
 .gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
 .badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
-.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt{display:flex;align-items:flex-start;gap:.75rem;min-height:44px;box-sizing:border-box;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:border-color .15s,background .15s}
 .opt:hover{border-color:var(--tc)}
 .opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
 .opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
@@ -627,7 +627,7 @@ function refSVG(o){o=o||{};const W=360,H=270,x0=56,x1=W-16,y0=14,y1=H-44,lo=-360
  return g;}
 function rDraw(){const r=curRun(),gl=guidesLocked(),z=r&&!r.live&&gLine!=="none"?zeroOf(r,gLine):null,show=guides&&!gl&&z!=null;$("#rsvg").innerHTML=refSVG({c:show?z:null});
  $("#rnote").textContent=show?`Construction lines: from ${z.toFixed(2)} mol dm⁻³ up to the curve, then across: the tissue's water potential is about ${neg(String(Math.round(psiOf(z)/10)*10))} kPa.`:"The concentration where your graph crosses zero has the same water potential as the tissue. Read its water potential from this curve or the table.";}
-$("#rtab").innerHTML=`<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>Water potential of sucrose solutions (standard reference values)</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Water potential / kPa</th></tr></thead><tbody>${REF.map(([c,p])=>`<tr><td class="n">${c.toFixed(2)}</td><td class="n">${neg(String(p))}</td></tr>`).join("")}</tbody></table></div>`;
+$("#rtab").innerHTML=`<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>Water potential of sucrose solutions (standard reference values)</caption><thead><tr><th scope="col">Sucrose / mol&nbsp;dm⁻³</th><th scope="col">Water potential / kPa</th></tr></thead><tbody>${REF.map(([c,p])=>`<tr><td class="n">${c.toFixed(2)}</td><td class="n">${neg(String(p))}</td></tr>`).join("")}</tbody></table></div>`;
 
 /* ---------- results ---------- */
 function hidePct(){const t=typeof activeTask==="function"?activeTask():null;return!!(t&&t.hidePct&&!ST.res[t.id]);}
@@ -638,8 +638,8 @@ function renderResults(){if(!cr)return;let r=curRun();if(cr.status==="cutting"||
  const rows=r.rows.flatMap(row=>row.cyl.map((c,j)=>`<tr><td class="n">${j?"":row.c.toFixed(1)}</td><td class="n">${j+1}${c.skin&&c.m0!=null?" †":""}</td><td class="n">${c.m0==null?"":c.m0.toFixed(2)}</td><td class="n">${c.m1==null?"":c.m1.toFixed(2)}</td><td class="n">${c.m1==null||c.m0==null?"":hp?"?":sgn1(pctOf(c.m0,c.m1))}</td></tr>`)).join("");
  const S=runStats(r),srows=S.map(s=>`<tr><td class="n">${s.c.toFixed(1)}</td><td class="n">${hp?"?":sgn1(s.mean)}</td>${many?`<td class="n">${hp?"?":sgn1(s.min)} to ${hp?"?":sgn1(s.max)}</td>`:""}${showSD?`<td class="n">${hp||s.sd==null?"—":f1(s.sd)}</td>`:""}</tr>`).join("");
  $("#results").innerHTML=`${cRuns.length>1?`<div class="tsel"><label for="runsel">Show</label><select id="runsel">${opts}</select></div>`:""}<div class="res">
- <div class="fig"><div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>${r.live?"Weighing now: ":"Run "+r.id+": "}${esc(cshort(r.s))}. Simulated masses.</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Cylinder</th><th scope="col">Initial mass / g</th><th scope="col">Final mass / g</th><th scope="col">Change in mass / %</th></tr></thead><tbody>${rows}</tbody></table></div>${skinAny?'<p class="spec">† peel left on one end of this cylinder.</p>':""}${hp?'<p class="spec">The percentage changes are hidden until you have calculated one yourself.</p>':""}</div>
- <div class="fig"><div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>Summary${many?(showSD?": mean, range and standard deviation of the repeats":": mean and range of the repeats"):""}.</caption><thead><tr><th scope="col">Sucrose / mol dm⁻³</th><th scope="col">Mean change / %</th>${many?'<th scope="col">Range / %</th>':""}${showSD?'<th scope="col">Standard deviation / %</th>':""}</tr></thead><tbody>${srows||`<tr><td colspan="${2+(many?1:0)+(showSD?1:0)}">Not reweighed yet.</td></tr>`}</tbody></table></div></div></div>`;
+ <div class="fig"><div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>${r.live?"Weighing now: ":"Run "+r.id+": "}${esc(cshort(r.s))}. Simulated masses.</caption><thead><tr><th scope="col">Sucrose / mol&nbsp;dm⁻³</th><th scope="col">Cylinder</th><th scope="col">Initial mass / g</th><th scope="col">Final mass / g</th><th scope="col">Change in mass / %</th></tr></thead><tbody>${rows}</tbody></table></div>${skinAny?'<p class="spec">† peel left on one end of this cylinder.</p>':""}${hp?'<p class="spec">The percentage changes are hidden until you have calculated one yourself.</p>':""}</div>
+ <div class="fig"><div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>Summary${many?(showSD?": mean, range and standard deviation of the repeats":": mean and range of the repeats"):""}.</caption><thead><tr><th scope="col">Sucrose / mol&nbsp;dm⁻³</th><th scope="col">Mean change / %</th>${many?'<th scope="col">Range / %</th>':""}${showSD?'<th scope="col">Standard deviation / %</th>':""}</tr></thead><tbody>${srows||`<tr><td colspan="${2+(many?1:0)+(showSD?1:0)}">Not reweighed yet.</td></tr>`}</tbody></table></div></div></div>`;
  const sel=$("#runsel");if(sel)sel.onchange=()=>{showRun=cRuns.find(x=>x.id===+sel.value)||null;gDraw();rDraw();renderResults();};}
 
 /* ================= Cell close-up (schematic) =================
@@ -781,7 +781,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+`<p>${t.text}</p>${R?`<div class="fb good${nw(t.id)}"><p>${t.res(R)}</p></div>`+nextBtn(t):needLine(t,help)}</div>`;}
  if(t.type==="predict"){const L=t.id in ST.lock,res=ST.res[t.id],r=ST.seen[t.id];
   if(!r){h+=`<fieldset class="q"><legend>${t.q}</legend>${optList(t,t.id+"o",t.out,t.id+"o",L)}</fieldset><fieldset class="q"><legend class="sub">Why? Choose the best reason.</legend>${optList(t,t.id+"r",t.why,t.id+"r",L)}</fieldset>`;
-   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock in my prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+   if(!L)return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="lock" data-id="${t.id}">Lock prediction and reason</button></div><p class="msg" id="m-${t.id}"></p></div>`;
    return h+`<p class="gate">Locked in. Now observe: run the method with this set-up.</p>${needLine(t,help)}</div>`;}
   const oo=t.out[ST.pick[t.id+"o"]],rr=t.why[ST.pick[t.id+"r"]];
   h+=`<p class="obs"><b>Observed</b> (run ${r.id}): ${t.res(r)}</p>`;
@@ -860,7 +860,7 @@ function renderTasks(scroll){if(!cr)return;coreView();const hub=ST.area==="explo
  const at=activeTask();syncTaskView(at);let h="";
  if(hub)h=hubHTML();else{const sec=SECTIONS[ST.sec],i=at?sec.tasks.indexOf(at):sec.tasks.length,help=sec.help;
   h=`<div class="sechead">${sec.area==="explore"?`<div class="row"><button type="button" class="btn small" data-act="hub">← Investigate further</button></div>`:""}<p class="phase">${sec.area==="core"?"Core investigation":AREAS.find(a=>a[0]===sec.area)[1]}</p><h2>${sec.name}</h2><p class="spec">${sec.intro}</p>`;
-  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Set up the starting conditions</button></div>`;
+  if(sec.start&&at)h+=`<div class="row"><button type="button" class="btn small" data-act="start">Set starting conditions</button></div>`;
   h+=`<p class="prog">Task ${Math.min(i+1,sec.tasks.length)} of ${sec.tasks.length}</p><div class="pbar"><span style="width:${(i/sec.tasks.length*100).toFixed(0)}%"></span></div></div>`;
   h+=at?renderTask(at,help):sectionSummary(sec,ST.sec);
   const doneT=sec.tasks.filter(t=>ST.adv[t.id]);

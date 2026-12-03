@@ -5,6 +5,28 @@ import { runInNewContext } from "node:vm";
 export function checkALevelStatistics() {
   const html = readFileSync(new URL("../public/alevel/index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /accept the null hypothesis|null hypothesis is accepted|overlap means the difference is not significant/i);
+  const statsLesson = html.slice(html.indexOf('{id:"stats",title:"Statistical tests'), html.indexOf('{id:"bstats",title:'));
+  const written = [...statsLesson.matchAll(/\{"t":"short","tier":"H","noAnswerHints":true,"nomnem":true,"q":"([^"\n]+)","marks":(\[[^\n]+?\])(?:,"criticalValues":\[[^\n]+?\])?\}/g)];
+  assert.equal(written.length, 7);
+  for (const [, prompt, criteria] of written) {
+    assert(prompt.length > 40);
+    assert(JSON.parse(criteria).length >= 1);
+  }
+  for (const [index, categories, statistic, rejected] of [[3, 4, 9.1, true], [4, 3, 5.1, false]]) {
+    const task = JSON.parse(written[index][0]);
+    const df = categories - 1;
+    const critical = task.criticalValues.find(row => row[0] === df)[1];
+    assert.equal(statistic > critical, rejected);
+    if (index === 3) {
+      const onePercent = task.criticalValues.find(row => row[0] === df)[2];
+      assert(statistic < onePercent);
+      assert(task.marks.join(" ").includes("0.01 < P < 0.05"));
+    }
+    assert(task.q.includes(String(statistic)));
+    assert(task.marks.join(" ").includes(String(critical)));
+    assert.match(task.marks.join(" "), rejected ? /is rejected/ : /not rejected/);
+  }
+  assert(html.includes('q.t==="short"&&!q.noAnswerHints'));
   const generators = html.slice(html.indexOf("GEN.pval=function"), html.indexOf("GEN.chi=function"));
   assert(generators.includes("GEN.sdbar=function"));
   let seed = 18;
@@ -34,10 +56,12 @@ export function checkALevelStatistics() {
     assert.equal(question.a, 160 * count / 16);
   }
   const seen = new Set();
+  let sawBoundary = false;
   for (let i = 0; i < 500; i++) {
     const test = GEN.pval(i % 2 === 0);
     const chi = test.q.match(/gives ([\d.]+)\. Its upper critical value .* is ([\d.]+)\./);
-    const significant = chi ? +chi[1] > +chi[2] : +test.q.match(/P = ([\d.]+)\./)[1] < 0.05;
+    const significant = chi ? +chi[1] > +chi[2] : +test.q.match(/P = ([\d.]+)\./)[1] <= 0.05;
+    if (!chi && test.q.includes("P = 0.05.")) { sawBoundary = true; assert.match(test.why, /equal to/); }
     assert.match(test.opts[test.a], significant ? /^Reject/ : /^There is insufficient evidence/);
     if (!significant) assert.match(test.why, /does not establish that the null hypothesis is true/);
     assert.equal(test.fb.length, test.opts.length);
@@ -64,6 +88,7 @@ export function checkALevelStatistics() {
     }
   }
   assert.equal(seen.size, 8);
+  assert(sawBoundary, "P equal to the significance threshold is exercised");
   // Exercise every authored Hardy–Weinberg value and both question types at each level.
   const hwVariants = new Set();
   for (let i = 0; i < 500; i++) {

@@ -57,7 +57,12 @@
       body.append(line);
     });
     grid.append(node("caption", caption), top, body);
-    host.append(grid);
+    const region = node("div", null, "rp-table-scroll");
+    region.setAttribute("role", "region");
+    region.setAttribute("aria-label", caption);
+    region.tabIndex = 0;
+    region.append(grid);
+    host.append(region);
   }
 
   function disclosure(host, label, paragraphs) {

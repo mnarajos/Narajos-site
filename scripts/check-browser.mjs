@@ -99,7 +99,7 @@ try{
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
  const year7Openings=await pilotPage.locator(".school-topic-list > li").evaluateAll(rows=>rows.map(row=>[row.querySelector("a").href,row.querySelector("p").textContent]));
  await pilotPage.getByRole("link",{name:"Science Skills",exact:true}).click();
- await pilotPage.getByRole("heading",{name:"How could you find out what makes a toy roll farther?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
+ await pilotPage.getByRole("heading",{name:"How do we plan experiments scientifically?",exact:true}).waitFor({timeout:10000}).catch(async error=>{
   throw new Error("Science Skills opening missing at "+pilotPage.url()+": "+(await pilotPage.locator("main").innerText()).slice(0,420),{cause:error});
  });
  const workedRamp=pilotPage.getByRole("heading",{name:"Worked example · testing ramp angle"});
@@ -134,7 +134,7 @@ try{
   assert.equal(await pilotPage.locator(".school-opening-hook").textContent(),opening,path);
  }
  await pilotPage.goto(base+"/ks3/cells/");
- assert(await pilotPage.getByRole("heading",{name:"How could you spot a plant cell without a label?",exact:true}).isVisible());
+ assert(await pilotPage.getByRole("heading",{name:"What do cells look like?",exact:true}).isVisible());
  assert.match(await pilotPage.locator(".ks3-cell-functions").first().innerText(),/Mitochondria\s+are the site of aerobic respiration/);
  const cellsAnswer=pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true});
  await cellsAnswer.fill("A cell wall supports the leaf cell.");
@@ -470,7 +470,10 @@ try{
   await card.click();
   await desktop.waitForURL(base+route);
   assert(await desktop.locator("main h1").first().isVisible(),`${name} destination did not render`);
-  if(route==="/ks3/") assert.equal(await desktop.getByRole("link",{name:"Science lessons for Years 7–11"}).getAttribute("href"),"/science-catch-up/");
+  if(route==="/ks3/") {
+   assert(await desktop.locator("#year-7 summary").isVisible());
+   assert(await desktop.locator("#year-8 summary").isVisible());
+  }
   await desktop.goto(base+"/");
  }
  assert(await desktop.getByRole("heading",{name:"Models and simulations",exact:true}).isVisible());
@@ -803,7 +806,7 @@ try{
  await desktop.goto(base+"/human-biology/#challenge/f171/a3",{waitUntil:"load"});
  await desktop.locator(".k-question-view").waitFor({state:"visible"});
  const count=await desktop.evaluate(()=>window.KeystoneHumanChallenge?.questionCount);
- assert.equal(count,597,"Live engine did not load all questions");
+ assert.equal(count,602,"Live engine did not load all questions");
  assert((await desktop.locator("main").innerText()).length>90,"Question activity is blank");
  await desktop.locator("#site-home").click();
  const dialog=desktop.locator("#leave-dialog");
@@ -1372,7 +1375,7 @@ try{
  await dyeDraft.fill("The dye spread further in the warm water because its particles moved faster.");
  await ks3Sentence.getByRole("button",{name:"Check my sentence",exact:true}).click();
  await ks3Sentence.getByRole("status").filter({hasText:"Possible reasoning link found."}).waitFor();
- await ks3Sentence.getByText("Compare your first and latest sentences",{exact:true}).click();
+ await ks3Sentence.getByText("Compare sentence versions",{exact:true}).click();
  assert((await ks3Sentence.locator("[data-first-sentence]").innerText()).includes("more particles"));
 
  const outline=navPage.getByLabel("Supporting note 1",{exact:true});
@@ -2028,7 +2031,7 @@ try{
   assert(await modelExplanation.isVisible(),"A plausible attempt should unlock model feedback: "+attempt);
  }
  await navPage.reload();
- await explanation.getByText("Help me write my explanation",{exact:true}).click();
+ await explanation.getByText("Help with explanation",{exact:true}).click();
  await explanation.getByRole("button",{name:"I explained it aloud"}).press("Enter");
  assert(await modelExplanation.isVisible());
  for(const width of [320,768,1366]){
