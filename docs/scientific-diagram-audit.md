@@ -1383,7 +1383,8 @@ KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies th
 
 | Shared model source | Lesson context and purpose | Status |
 | --- | --- | --- |
-| `cyclist(false/true)` | `forces`; compare balanced and unbalanced forces on a moving cyclist. | Not reviewed — inspect both states and any assessment reuse. |
+| `cyclist(false)` | `forces`; show equal opposite forces on a moving cyclist. | Reviewed — no change in checked Learn and Revise uses. |
+| `cyclist(true)` | `forces`; show a smaller forward force on a moving cyclist. | Reviewed — no change in checked Learn and Revise uses. |
 | `flask(false,false)` | `chemical-reactions`; sealed system before mixing. | Updated and verified — P1: enlarged the balance reading. |
 | `flask(false,true)` | `chemical-reactions`; sealed system after fizzing. | Updated and verified — P1: enlarged the unchanged balance reading. |
 | `flask(true,false)` | `chemical-reactions`; open system before mixing. | Updated and verified — P1: enlarged the balance reading. |
@@ -1406,6 +1407,8 @@ KS3 reaction-flask comparison: inspected all four stills in `/ks3/lesson/?topic=
 KS3 leaf comparison: inspected light and darkness stills in `/ks3/lesson/?topic=photosynthesis` at 320, 768 and 1280 px. The darkness label crowded the carbon-dioxide label; moved it right within the existing viewBox and compared before/after at all three widths. The inputs, outputs and accessible descriptions are unchanged; the caption states that respiration continues in darkness. Keyboard Enter switches states and the pressed state updates. KS3 explanation-visual, catch-up visual-integrity, site and diff checks passed. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 metal-displacement comparison: inspected all four stills in `/ks3/lesson/?topic=metals` at 320, 768 and 1280 px. Iron forms a copper coating in copper sulfate; copper forms no iron coating in iron sulfate, as stated by the captions. In the iron-after image, the deposit leader stopped short of the coating and the label crossed the beaker outline. Extended the leader to the coating and moved the label outside the beaker, preserving both the illustration and teaching content. Compared the changed image before and after at all three widths and inspected the other states. Keyboard Enter switches the comparison and updates pressed state. KS3 explanation-visual, catch-up visual-integrity, site and diff checks passed. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+KS3 cyclist forces: inspected both Learn comparisons and both Revise questions at 320, 768 and 1280 px. The force magnitudes and arrow directions show zero resultant in the first state and a 20 N backward resultant in the second; the separate travel arrow points forward. Learn captions explain the outcomes, while the Revise versions omit those explanations and retain the intended question demand. No source changes. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Shared `public/assets/catchup-models.js` discovery: the drawing helpers support other separately inventoried modules; this file also defines the original air-sac schematic (basic, detailed and thicker-barrier variants) and a CSS periodic-table outline. Known uses include KS3 the-body, Year 9 gas-exchange and periodic-table catch-up, a Year 9 scaffold and GCSE respiration-exercise teaching. Group the shared source across contexts and inspect the still states without changing controls. See Git history.
 
