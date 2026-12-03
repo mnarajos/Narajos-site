@@ -208,6 +208,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-transport-details.js` — `a3/xylem/1` | A-level xylem `/alevel/#catchup-a3-xylem`; interpret a bubble potometer. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-transport-details.js` — `a3/phloem/1` | A-level phloem `/alevel/#catchup-a3-phloem`; interpret ringing evidence. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-practical-extra-figures.js` — `setup` | A-level dissection `/alevel/#catchup-a3-dissect`; show a safe cutting direction. | Updated and verified — P1: moved tissue label clear of the cutting arrow. |
 | `public/alevel/catchup-practical-extra-figures.js` — `drawing` | Same lesson; demonstrate a labelled scientific drawing. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-inheritance-details.js` — `a7/genterms/0` | A-level genetic terms `/alevel/#catchup-a7-genterms`; also related visual in guided genetic-cross practice `/alevel/inheritance-carrier/`. | Deferred — P1: diagram labels become small and crowded in narrow practice layout. |
@@ -500,6 +502,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level plant-transport practicals: inspected the bubble-potometer and ringing diagrams in their lessons at 320, 768 and 1280 px. The potometer bubble moves towards the shoot with its open end underwater; the caption distinguishes uptake from direct measurement of transpiration. The ringing caption qualifies the inference from swelling. No source changes. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level dissection extras: inspected both authored diagrams at 320, 768 and 1280 px; the separately credited specimen photograph is excluded. The cutting-direction arrow crossed the tissue label, so moved the label to the side with a short leader, preserving the arrow. Compared before/after and inspected the updated figure at all three widths. Visual-integrity and site checks and `git diff --check` passed. Additional uses, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -1264,7 +1268,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-single-cell-exchange.js` — Locally defined figure recorded above; check reused surface-area figure, additional uses and accessibility.
 - [ ] `public/alevel/catchup-synapse-figures.js` — Four locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transcription-access.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-transport-details.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-transport-details.js` — Both locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transport-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-variation-pool.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/chromatography-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
