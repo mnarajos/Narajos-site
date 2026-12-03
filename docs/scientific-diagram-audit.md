@@ -208,6 +208,9 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-transport-figures.js` — `a3/xylem/0` | A-level xylem `/alevel/#catchup-a3-xylem`; trace water through a leaf. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-transport-figures.js` — `a3/xylem/1` cohesion | Same lesson; distinguish cohesion from adhesion in a water column. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-transport-figures.js` — `a3/phloem/0` | A-level phloem `/alevel/#catchup-a3-phloem`; trace source-to-sink mass flow. | Deferred — P1: water labels are squeezed between vessel outlines; a wider layout should be tested without shrinking text. |
 | `public/alevel/catchup-response-figures.js` — `a6/pacinian/0` | A-level pressure receptors `/alevel/#catchup-a6-pacinian`; identify the ending and lamellae. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-response-figures.js` — `a6/pacinian/1` | Same lesson; trace pressure to an electrical signal. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-response-figures.js` — `a6/eye/0` and `/1` alias | A-level eye `/alevel/#catchup-a6-eye`; compare rod and cone pathways. | Reviewed — no change in checked placement; alias reuse remains to check. |
@@ -1374,7 +1377,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-synapse-figures.js` — Four locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transcription-access.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transport-details.js` — Both locally defined figures recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-transport-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-transport-figures.js` — Three active source figures recorded above; compact potometer and ringing overrides are inventoried separately. Check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-variation-pool.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/chromatography-pilot.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/chromatography/index.html` — Not reviewed; identify relevant diagrams and contexts.
@@ -1484,3 +1487,5 @@ A-level regulation: inspected eight key-ideas figures at 320 and 1280 px. Moved 
 A-level response core: inspected six key-ideas figures at 320 and 1280 px. Movement paths are qualified as illustrative, the refractory region is named, and the drug caption distinguishes receptor blocking from other mechanisms. No source changes. Tablet, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level response figures: inspected six key-ideas figures at 320 and 1280 px. Shortened an IAA marker clear of the shoot label and connected glycogenolysis to the breakdown arrow; inspected before and after at 320 and 1280 px and after at 768 px. Pressure signalling states the threshold condition, and retinal circuitry and neurone lengths are qualified as simplified. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements including the eye alias, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+
+A-level transport diagrams: inspected the three active local figures at 320 and 1280 px. Captions qualify the simplified leaf and hydrogen-bond models; the mass-flow arrows and source/sink directions agree with the description. Its water labels crowd the vessel boundaries, so wider arrangement is deferred. The potometer and ringing placements use compact overrides inventoried separately. No source changes. Tablet, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
