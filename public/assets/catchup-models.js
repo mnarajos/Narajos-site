@@ -103,29 +103,29 @@ export function airSac(detailed = false, thick = false) {
 }
 
 export function periodicOutline() {
+  // Positions follow the IUPAC table; GCSE names the right-hand group Group 0.
+  // Showing the first 20 elements keeps this teaching model legible and avoids
+  // implying that omitted transition or inner-transition elements are absent.
+  const rows = [
+    [[1, "H"], [18, "He"]],
+    [[1, "Li"], [2, "Be"], [13, "B"], [14, "C"], [15, "N"], [16, "O"], [17, "F"], [18, "Ne"]],
+    [[1, "Na"], [2, "Mg"], [13, "Al"], [14, "Si"], [15, "P"], [16, "S"], [17, "Cl"], [18, "Ar"]],
+    [[1, "K"], [2, "Ca"]]
+  ];
   const grid = node("div", "", "catchup-periodic");
   grid.setAttribute("role", "img");
-  grid.setAttribute("aria-label", "GCSE periodic-table outline. Hydrogen is shown separately at the top centre. Group 1 is the left-hand column, starting with lithium. Group 0 is the right-hand column, starting with helium.");
-  for (let period = 1; period <= 7; period++) {
-    for (let group = 1; group <= 18; group++) {
-      if (period === 1 && group !== 1 && group !== 18) continue;
-      if ((period === 2 || period === 3) && group > 2 && group < 13) continue;
-      const square = node("span");
-      square.style.gridArea = period + " / " + group;
-      if (period === 1 && group === 1) {
-        square.style.gridArea = "1 / 9 / 2 / 11";
-        square.className = "catchup-hydrogen";
-        square.textContent = "H";
-      }
-      if (period === 1 && group === 18) square.textContent = "He";
-      if (group === 1 && period > 1) square.className = "catchup-group-one";
-      if (group === 18) square.className = period === 1 ? "catchup-group-zero catchup-helium" : "catchup-group-zero";
-      grid.append(square);
-    }
-  }
+  grid.setAttribute("aria-label", "The first 20 elements of the periodic table, with later elements and the transition-metal columns omitted. Period 1: hydrogen, helium. Period 2: lithium, beryllium, boron, carbon, nitrogen, oxygen, fluorine, neon. Period 3: sodium, magnesium, aluminium, silicon, phosphorus, sulfur, chlorine, argon. Period 4: potassium, calcium. Hydrogen is above lithium in the first column but is not an alkali metal. The highlighted Group 1 alkali metals are lithium, sodium and potassium. The highlighted Group 0 noble gases are helium, neon and argon.");
+  rows.forEach((row, index) => row.forEach(([group, symbol]) => {
+    const square = node("span", symbol);
+    square.style.gridArea = (index + 1) + " / " + (group > 2 ? group - 10 : group);
+    square.setAttribute("data-iupac-group", String(group));
+    if (group === 1 && symbol !== "H") square.className = "catchup-group-one";
+    if (group === 18) square.className = "catchup-group-zero";
+    grid.append(square);
+  }));
   const key = node("div", "", "catchup-periodic-key");
-  key.append(node("span", "Group 1 · left"), node("span", "Group 0 · right"));
+  key.append(node("span", "Group 1 · alkali metals"), node("span", "Group 0 · noble gases"));
   const model = node("div");
-  model.append(grid, key);
+  model.append(node("p", "First 20 elements. Later elements, including the middle transition-metal columns, are omitted."), grid, key);
   return model;
 }
