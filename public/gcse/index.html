@@ -4023,8 +4023,8 @@ FIGS.chromatogram=function(){var cols=[["X",[93,39]],["A",[93]],["B",[54]],["C",
   cols.forEach(function(c,i){var x=55+i*50;g+='<text class="f-txt" x="'+x+'" y="232" text-anchor="middle">'+c[0]+'</text>';c[1].forEach(function(h){g+='<ellipse class="f-spot" cx="'+x+'" cy="'+(185-h)+'" rx="9" ry="6"/>';});});
   return svg("0 0 300 240","Chromatogram. Heights of spots above the start line: ink X has two spots, at 9.3 cm and 3.9 cm. Dye A has one spot at 9.3 cm. Dye B has one spot at 5.4 cm. Dye C has one spot at 3.9 cm. Dye D has one spot at 12.4 cm.",g);};
 FIGS.alphaScatter=function(){var g='<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-head"/></marker></defs>'+
-  '<rect class="f-cyto" x="6" y="72" width="48" height="36" rx="4"/><text class="f-sm" x="30" y="94" text-anchor="middle">source</text>'+
-  '<rect class="f-gold" x="200" y="18" width="9" height="144"/><text class="f-sm" x="205" y="176" text-anchor="middle">gold foil</text>';
+  '<rect class="f-cyto" x="6" y="72" width="48" height="36" rx="4"/><text class="f-sm" style="font-size:14px" x="30" y="94" text-anchor="middle">source</text>'+
+  '<rect class="f-gold" x="200" y="18" width="9" height="144"/><text class="f-txt" x="205" y="176" text-anchor="middle">gold foil</text>';
   [36,58,80,124,146].forEach(function(y){g+='<line class="f-ray" x1="56" y1="'+y+'" x2="300" y2="'+y+'" marker-end="url(#ah)"/>';});
   g+='<polyline class="f-ray" points="56,100 204,100 300,58" marker-end="url(#ah)"/><polyline class="f-ray" points="56,112 202,112 70,160" marker-end="url(#ah)"/>';
   return svg("0 0 320 185","Alpha particles are fired from a source at a thin sheet of gold foil. Most pass straight through. One is deflected at an angle, and one bounces back towards the source.",g);};
