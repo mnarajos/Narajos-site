@@ -208,6 +208,10 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-gene-techniques.js` — `stemcells/0` | A-level stem cells `/alevel/#catchup-a8-stemcells`; illustrate early cell specialisation. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-gene-techniques.js` — `stemcells/1` | Same lesson; compare cell potency. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-gene-techniques.js` — `stemcells/2` | Same lesson; illustrate induced pluripotency. | Reviewed — no change; no priority finding in checked use. |
+| `public/alevel/catchup-gene-techniques.js` — `fragments/0` | A-level gene fragments `/alevel/#catchup-a8-fragments`; show staggered EcoRI cuts. | Reviewed — no change; no priority finding in checked use. |
 | `public/alevel/catchup-gene-synthesis.js` — `a8/fragments`, group 0 | A-level gene fragments `/alevel/#catchup-a8-fragments`; illustrate chemical synthesis from a known sequence. | Updated and verified — P1: widened the synthesiser display to clear its label. |
 | `public/alevel/catchup-cardiac-figures.js` — `a6/heartrate/0` | A-level heartbeat `/alevel/#catchup-a6-heartrate` and recap `/alevel/#catchup-a6-traps6`; show SAN activity. | Reviewed — no change; no priority finding in these uses. |
 | `public/alevel/catchup-cardiac-figures.js` — `a6/heartrate/1` | Same contexts; trace AVN delay and ventricular conduction. | Updated and verified — P1: moved the non-conducting-layer label clear of the signal line. |
@@ -318,6 +322,8 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 | `public/alevel/catchup-antagonistic-muscles.js` — extension | Same lesson; compare muscle actions at a straightened elbow. | Reviewed — no change; no priority finding. |
 | `public/alevel/catchup-adh-receptor.js` — `ALevelADHReceptor`, `a6/adh`, group 1 | A-level ADH key ideas `/alevel/#catchup-a6-adh`; trace receptor action and negative feedback. | Reviewed — no change; no priority finding in this use. |
 | `public/alevel/catchup-abo-dominance.js` — `ALevelABODominance`, `a7/codom`, group 1 | A-level codominance key knowledge `/alevel/#catchup-a7-codom`; compare genotype and ABO antigens. | Reviewed — no change; no priority finding in this use. |
+
+A-level gene techniques (partial): inspected the three stem-cell figures and the restriction-cut figure at 320 and 1280 px. Potency categories use distinct shapes, and the EcoRI cuts and complementary sequences are consistent. No source changes. The remaining module figures and uses, tablet, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level gene synthesis: inspected the key-ideas figure before and after at 320 and 1280 px and the revised figure at 768 px. Widened the sequence display to avoid text touching its border; the two labelled short sequences still match the illustrative sequence. Checked the render call site; visual-integrity and site checks passed. Contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
@@ -988,7 +994,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-gene-control-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-recap-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-gene-regulation-figures.js` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/alevel/catchup-gene-techniques.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-gene-techniques.js` — Partially reviewed: `stemcells/0–2` and `fragments/0` recorded above; review remaining figures and uses.
 - [ ] `public/alevel/catchup-genetics-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-guided-figures.js` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/alevel/catchup-immunity-figures.js` — Not reviewed; identify relevant diagrams and contexts.
