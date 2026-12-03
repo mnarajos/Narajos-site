@@ -20,6 +20,7 @@ try {
     await page.locator('#search').fill('diffusion');
     const card = page.locator('article').filter({has: page.getByRole('heading', {name:'diffusion',exact:true})});
     await card.getByRole('button', {name:'Add flashcard',exact:true}).click();
+    await card.getByRole('button', {name:'Remove flashcard',exact:true}).waitFor();
     await page.reload();
     await page.getByRole('button', {name:'My flashcards'}).click();
     await page.getByRole('heading', {name:'diffusion',exact:true}).waitFor();
@@ -39,11 +40,82 @@ try {
     assert.deepEqual(results.violations.map(v => v.id), []);
     await page.close();
   }
+  // Two tabs and Word help must update the same collection without replacing
+  // a newer snapshot or losing review history from another tab.
+  {
+    const context = await browser.newContext();
+    const first = await context.newPage(), second = await context.newPage(), lesson = await context.newPage();
+    await first.goto(base + '/dictionary/?course=gcse');
+    await second.goto(base + '/dictionary/?course=gcse');
+    await lesson.goto(base + '/science-catch-up/lesson/?topic=enzymes');
+    const article = (page, term) => page.locator('article').filter({has: page.getByRole('heading',{name:term,exact:true})});
+    await first.locator('#search').fill('diffusion');
+    await second.locator('#search').fill('osmosis');
+    await article(first,'diffusion').getByRole('button',{name:'Add flashcard',exact:true}).click();
+    await article(first,'diffusion').getByRole('button',{name:'Remove flashcard',exact:true}).waitFor();
+    await article(second,'osmosis').getByRole('button',{name:'Add flashcard',exact:true}).click();
+    await article(second,'osmosis').getByRole('button',{name:'Remove flashcard',exact:true}).waitFor();
+    const snapshot = () => first.evaluate(() => JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
+    assert.deepEqual((await snapshot()).map(c=>c.id).sort(),['SCI-0253','SCI-0622']);
+    await first.getByRole('button',{name:'My flashcards'}).click();
+    await first.getByRole('button',{name:'Review flashcards'}).click();
+    await first.getByRole('button',{name:'Reveal answer'}).click();
+    await first.getByRole('button',{name:'Got it'}).click();
+    await first.getByRole('heading',{name:'osmosis',exact:true}).waitFor();
+    const history=(await snapshot()).find(c=>c.id==='SCI-0253').review;
+    assert.equal(history.seen,1);
+    await lesson.locator('[data-vocabulary-term="gcse-enzyme"]').first().press('Enter');
+    const panel=lesson.locator('dialog.vocabulary-panel[open]');
+    await panel.getByRole('button',{name:'Add flashcard',exact:true}).click();
+    await panel.getByText('Flashcard saved on this device.').waitFor();
+    await article(second,'osmosis').getByRole('button',{name:'Remove flashcard',exact:true}).click();
+    await article(second,'osmosis').getByRole('button',{name:'Add flashcard',exact:true}).waitFor();
+    let saved=await snapshot();
+    assert.deepEqual(saved.map(c=>c.id).sort(),['SCI-0253','SCI-0323']);
+    assert.deepEqual(saved.find(c=>c.id==='SCI-0253').review,history);
+    // Removing a card during an active review must not resurrect it.
+    await first.getByRole('button',{name:'Reveal answer'}).click();
+    await first.getByRole('button',{name:'Got it'}).click();
+    await first.getByText('This flashcard was removed in another tab, so this review was not saved.').waitFor();
+    assert(!(await snapshot()).some(c=>c.id==='SCI-0622'));
+    // A second review must advance the latest history, not the stale queued card.
+    await second.locator('#search').fill('diffusion');
+    await second.getByRole('button',{name:'My flashcards'}).click();
+    await second.getByRole('button',{name:'Review flashcards'}).click();
+    await second.getByRole('button',{name:'Reveal answer'}).click();
+    await second.getByRole('button',{name:'Got it'}).click();
+    await second.getByRole('heading',{name:'enzyme',exact:true}).waitFor();
+    saved=await snapshot();
+    assert.equal(saved.find(c=>c.id==='SCI-0253').review.seen,2);
+    assert(saved.some(c=>c.id==='SCI-0323'));
+    // Simultaneous reviews of the same card both count, even across tabs.
+    for (const tab of [first,second]) {
+      await tab.reload();
+      await tab.getByRole('button',{name:'My flashcards'}).click();
+      await tab.getByRole('button',{name:'Review flashcards'}).click();
+      await tab.getByRole('heading',{name:'diffusion',exact:true}).waitFor();
+      await tab.getByRole('button',{name:'Reveal answer'}).click();
+    }
+    await Promise.all([first,second].map(tab=>tab.getByRole('button',{name:'Got it'}).click()));
+    await Promise.all([first,second].map(tab=>tab.getByRole('heading',{name:'enzyme',exact:true}).waitFor()));
+    saved=await snapshot();
+    assert.equal(saved.find(c=>c.id==='SCI-0253').review.seen,4);
+    assert(saved.some(c=>c.id==='SCI-0323'));
+    await context.close();
+  }
   const page = await browser.newPage();
   await page.addInitScript(() => { Storage.prototype.setItem = function() { throw new DOMException('Quota exceeded','QuotaExceededError'); }; });
   await page.goto(base+'/dictionary/?course=gcse'); await page.locator('#search').fill('diffusion');
   await page.locator('article').filter({has:page.getByRole('heading',{name:'diffusion',exact:true})}).getByRole('button',{name:'Add flashcard',exact:true}).click();
   await page.getByText('Flashcards could not be saved.',{exact:false}).waitFor();
   await page.close();
+  const unavailable = await browser.newPage();
+  await unavailable.addInitScript(() => { Object.defineProperty(navigator, 'locks', {value: undefined}); });
+  await unavailable.goto(base+'/dictionary/?course=gcse');
+  await unavailable.locator('#search').fill('diffusion');
+  await unavailable.locator('article').filter({has:unavailable.getByRole('heading',{name:'diffusion',exact:true})}).getByRole('button',{name:'Add flashcard',exact:true}).click();
+  await unavailable.getByText('Flashcards could not be saved.',{exact:false}).waitFor();
+  assert.equal(await unavailable.evaluate(() => localStorage.getItem('narajos-dictionary-cards-v1')),null);
+  await unavailable.close();
   console.log('Science dictionary checks passed: search, senses, persistence, retry, layouts, accessibility and storage failure.');
 } finally { await browser.close(); await new Promise(resolve => server.close(resolve)); }

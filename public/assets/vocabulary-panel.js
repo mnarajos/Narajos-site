@@ -223,18 +223,22 @@
           if (saved.version !== 1 || !Array.isArray(saved.cards)) throw new Error("Invalid saved data");
           const existing = saved.cards.some(card => card.id === id && card.course === course);
           action.textContent = existing ? "Remove flashcard" : "Add flashcard";
-          action.addEventListener("click", () => {
+          action.addEventListener("click", async () => {
+            const shouldAdd = action.textContent === "Add flashcard";
+            action.disabled = true;
             try {
-              const currentRaw = localStorage.getItem(key);
-              const current = currentRaw ? JSON.parse(currentRaw) : { version: 1, cards: [] };
-              if (current.version !== 1 || !Array.isArray(current.cards)) throw new Error("Invalid saved data");
-              const index = current.cards.findIndex(card => card.id === id && card.course === course);
-              if (index >= 0) current.cards.splice(index, 1);
-              else current.cards.push({ id, course });
-              localStorage.setItem(key, JSON.stringify(current));
-              action.textContent = index >= 0 ? "Add flashcard" : "Remove flashcard";
-              status.textContent = index >= 0 ? "Flashcard removed." : "Flashcard saved on this device.";
+              const storage = await import("/assets/dictionary-storage.js");
+              const result = await storage.change(cards => {
+                const index = cards.findIndex(card => card.id === id && card.course === course);
+                if (shouldAdd && index < 0) cards.push({ id, course });
+                else if (!shouldAdd && index >= 0) cards.splice(index, 1);
+                else return false;
+              });
+              const present = result.cards.some(card => card.id === id && card.course === course);
+              action.textContent = present ? "Remove flashcard" : "Add flashcard";
+              status.textContent = present ? "Flashcard saved on this device." : "Flashcard removed.";
             } catch (_) { status.textContent = "Flashcard could not be saved on this device."; }
+            finally { action.disabled = false; }
           });
           detail.append(action, status);
         } catch (_) { status.textContent = "Flashcards are unavailable on this device."; detail.append(status); }
