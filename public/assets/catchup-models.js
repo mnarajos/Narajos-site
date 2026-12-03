@@ -114,7 +114,7 @@ export function periodicOutline() {
   ];
   const grid = node("div", "", "catchup-periodic");
   grid.setAttribute("role", "img");
-  grid.setAttribute("aria-label", "The first 20 elements of the periodic table, with later elements and the transition-metal columns omitted. Hydrogen is above lithium in the first column but is not an alkali metal. The highlighted Group 1 alkali metals are lithium, sodium and potassium. The highlighted Group 0 noble gases are helium, neon and argon.");
+  grid.setAttribute("aria-label", "The first 20 elements of the periodic table, with later elements and the transition-metal columns omitted. Period 1: hydrogen, helium. Period 2: lithium, beryllium, boron, carbon, nitrogen, oxygen, fluorine, neon. Period 3: sodium, magnesium, aluminium, silicon, phosphorus, sulfur, chlorine, argon. Period 4: potassium, calcium. Hydrogen is above lithium in the first column but is not an alkali metal. The highlighted Group 1 alkali metals are lithium, sodium and potassium. The highlighted Group 0 noble gases are helium, neon and argon.");
   rows.forEach((row, index) => row.forEach(([group, symbol]) => {
     const square = node("span", symbol);
     square.style.gridArea = (index + 1) + " / " + (group > 2 ? group - 10 : group);
