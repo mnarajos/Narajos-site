@@ -1759,17 +1759,17 @@ These source matches require triage; they are not a count of diagrams.
 - [x] `public/teaching/enzyme-investigations/gcse/index.html` — No original static scientific diagram found; only the decorative site logo. The linked full simulation is outside this audit.
 - [ ] `public/teaching/enzyme-investigations/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [x] `public/teaching/enzyme-investigations/ks3/index.html` — Initial figure and four generated pair states reviewed above.
-- [ ] `public/teaching/focused-writing/alevel/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/focused-writing/alevel/index.html` — Discovery complete: Uses `glucose-cotransport.png` in the task; no editable source or provenance found, so the raster is excluded pending discovery of an editable source.
 - [x] `public/teaching/focused-writing/gcse/compare-bags/index.html` — Discovery complete: No authored scientific diagrams found: source provides numerical tables and text, plus a decorative favicon; writing helpers do not generate diagrams.
 - [x] `public/teaching/focused-writing/gcse/compare-insulation/index.html` — Discovery complete: Uses the shared insulation diagram already inventoried above; no additional inline scientific figure found.
-- [ ] `public/teaching/focused-writing/gcse/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/focused-writing/gcse/index.html` — Discovery complete: Uses `osmosis-results.png` in the task; no editable source or provenance found, so the raster is excluded pending discovery of an editable source.
 - [x] `public/teaching/focused-writing/gcse/light-and-photosynthesis/index.html` — Discovery complete: No authored scientific diagrams found: source provides a table and text, plus a decorative favicon; writing helpers do not generate diagrams.
 - [x] `public/teaching/focused-writing/gcse/meadow-biodiversity/index.html` — Discovery complete: Uses the shared quadrats diagram already inventoried above; no additional inline scientific figure found.
 - [x] `public/teaching/focused-writing/gcse/temperature-change-method/index.html` — Discovery complete: One inline insulated-cup figure promoted to the confirmed inventory above.
 - [x] `public/teaching/focused-writing/gcse/trolley-acceleration/index.html` — Discovery complete: Uses the shared trolley diagram already inventoried above; no additional inline scientific figure found.
-- [ ] `public/teaching/focused-writing/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/focused-writing/ks3/index.html` — Not reviewed; identify relevant diagrams and contexts.
-- [ ] `public/teaching/focused-writing/order/index.html` — Not reviewed; identify relevant diagrams and contexts.
+- [x] `public/teaching/focused-writing/index.html` — Discovery complete: Links to the three raster prompts and ramp SVG as decorative thumbnails; the instructional placements are recorded separately.
+- [x] `public/teaching/focused-writing/ks3/index.html` — Discovery complete: Uses `dye-spread.png` in the task; no editable source or provenance found, so the raster is excluded pending discovery of an editable source.
+- [x] `public/teaching/focused-writing/order/index.html` — Discovery complete: Uses the inventoried same-car ramp SVG and toy-ramp apparatus; the rock photographs are externally credited and excluded.
 - [ ] `public/teaching/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/simulations/bioenergetics/index.html` — Not reviewed; identify relevant diagrams and contexts.
 - [ ] `public/teaching/simulations/cardiac-cycle/index.html` — Not reviewed; identify relevant diagrams and contexts.
@@ -1882,3 +1882,5 @@ RP3 water-potential Apply graph: followed the first three numeric questions to t
 KS3 explanation discovery progress: inspected the fair-test ramp, controls and repeat-run figures, flower and human fertilisation, sedimentary and igneous rock, atom rearrangement and starch figures in their actual lesson at 320 px. Wider layouts, worked or assessment reuses and remaining criteria still need review before marking these complete. The protein-building figure was subsequently corrected by spacing the enlarged labels. See Git history.
 
 KS3 explanation figures: also inspected the fair-test comparison, controls and repeated runs; both fertilisation and rock-formation figures; atom rearrangement; and starch formation at 768 and 1280 px, following the 320 px inspection above. Labels and arrows are clear in these lesson placements, atom counts are conserved, and captions describe key simplifications. No changes. Other placements, contrast, colour-vision, browser zoom and manual screen-reader checks remain. The separately generated fair-test measurement figure was subsequently checked in worked step 2. See Git history.
+
+Focused Writing raster discovery: the dye-spread, osmosis-results and glucose-cotransport PNGs also appear as decorative thumbnails on the index. Repository history first adds them as PNGs in `fb0ab09`; no editable source or attribution was found by repository and workspace filename search. They are excluded under the brief’s editability/provenance rule, not counted as reviewed diagrams. Reopen discovery if editable sources are identified. See Git history.
