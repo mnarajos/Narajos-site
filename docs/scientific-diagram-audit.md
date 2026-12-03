@@ -1433,7 +1433,7 @@ Source: `public/assets/school-catchup-ks3-scaffolds.js`, shown in guided lesson 
 | `seesaw(12 N, 1 m, 6 N, ? m)` | KS3 balanced-moments question reference; preserve the unknown. | Updated and verified — P1: moved distance labels clear of the pivot; the distance remains unknown. |
 | `seesaw(40 N, 1 m, 20 N, 2 m)` | KS3 balanced-moments question reference. | Updated and verified — P1: moved distance labels clear of the pivot; values remain unchanged. |
 | `unequalForces()` | KS3 Forces worked example; pupils should notice the opposite 35 N and 25 N forces give a 10 N resultant to the right, in the cyclist’s direction of travel. Arrow directions and lengths, force labels and the separate travel arrow support the calculation; adjacent explanation connects the resultant to speeding up. | Reviewed — no change after novice review in the actual worked example at 320, 768 and 1280 px. The accessible description gives the same values and directions. See Git history. |
-| `reactivityLadder()` | KS3 metals worked example; order zinc, iron and copper. | Reviewed — no change. |
+| `reactivityLadder()` | KS3 Metals worked example; pupils should use the displacement evidence to order zinc, iron and copper from more to less reactive. Named boxes and a labelled upward arrow make the comparison explicit; the adjacent steps explain how the order follows from the reactions. | Reviewed — no change after novice review in the actual worked example at 320, 768 and 1280 px. The accessible description gives the same order. See Git history. |
 
 ## Confirmed diagrams: shared catch-up supplements
 
