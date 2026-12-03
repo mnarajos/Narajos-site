@@ -208,6 +208,12 @@ Circuit follow-up: the base circuit is used with interactive markers in `/gcse/?
 
 | Source and identifier | Context and purpose | Status |
 | --- | --- | --- |
+| `public/alevel/catchup-response-figures.js` — `a6/pacinian/0` | A-level pressure receptors `/alevel/#catchup-a6-pacinian`; identify the ending and lamellae. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-response-figures.js` — `a6/pacinian/1` | Same lesson; trace pressure to an electrical signal. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-response-figures.js` — `a6/eye/0` and `/1` alias | A-level eye `/alevel/#catchup-a6-eye`; compare rod and cone pathways. | Reviewed — no change in checked placement; alias reuse remains to check. |
+| `public/alevel/catchup-response-figures.js` — `a6/resting/0` | A-level resting potential `/alevel/#catchup-a6-resting`; locate myelin and nodes. | Reviewed — no change in checked lesson. |
+| `public/alevel/catchup-response-figures.js` — `a6/tropisms/1` | A-level tropisms `/alevel/#catchup-a6-tropisms`; compare IAA effects in root and shoot. | Updated and verified — P2: shortened a marker clear of the elongation label. |
+| `public/alevel/catchup-response-figures.js` — `a6/glucose/0` | A-level blood glucose `/alevel/#catchup-a6-glucose`; distinguish glycogenesis, glycogenolysis and gluconeogenesis. | Updated and verified — P1: linked glycogenolysis to the breakdown arrow to distinguish it from the nearby gluconeogenesis arrow. |
 | `public/alevel/catchup-response-core-figures.js` — `a6/taxes/0` taxis | A-level responses `/alevel/#catchup-a6-taxes`; illustrate directional taxis. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-response-core-figures.js` — `a6/taxes/0` kinesis | Same lesson; compare illustrative movement rates and turning. | Reviewed — no change in checked lesson. |
 | `public/alevel/catchup-response-core-figures.js` — `a6/taxes/1` | Same lesson; interpret a choice chamber. | Reviewed — no change in checked lesson. |
@@ -1361,7 +1367,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-practicals-figures.js` — Twelve figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Eight figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Six figures recorded above; check remaining placements and accessibility verification.
-- [ ] `public/alevel/catchup-response-figures.js` — Not reviewed; identify relevant diagrams and contexts.
+- [ ] `public/alevel/catchup-response-figures.js` — Six source figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-response-recap-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-risk-surface-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-single-cell-exchange.js` — Locally defined figure recorded above; check reused surface-area figure, additional uses and accessibility.
@@ -1476,3 +1482,5 @@ A-level practicals second group: inspected six key-ideas figures at 320 and 1280
 A-level regulation: inspected eight key-ideas figures at 320 and 1280 px. Moved the type II tissue-response label below its cell outline and aligned the insulin label; inspected before and after at 320 and 1280 px and after at 768 px. Captions qualify schematic feedback, signalling, diabetes variation and kidney adaptations. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
 
 A-level response core: inspected six key-ideas figures at 320 and 1280 px. Movement paths are qualified as illustrative, the refractory region is named, and the drug caption distinguishes receptor blocking from other mechanisms. No source changes. Tablet, other placements, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
+
+A-level response figures: inspected six key-ideas figures at 320 and 1280 px. Shortened an IAA marker clear of the shoot label and connected glycogenolysis to the breakdown arrow; inspected before and after at 320 and 1280 px and after at 768 px. Pressure signalling states the threshold condition, and retinal circuitry and neurone lengths are qualified as simplified. Visual-integrity and site checks passed. Tablet inspection of unchanged figures, other placements including the eye alias, contrast, colour-vision, zoom and screen-reader checks remain. See Git history for this review.
