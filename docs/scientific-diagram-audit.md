@@ -1415,7 +1415,7 @@ Source: `public/assets/catchup-visuals.js`; original generated teaching figures,
 | --- | --- | --- |
 | `hiatus` | F171 `1.2.1.hiatus`; compare usual and sliding junction positions. | Updated and verified — P1: moved a clipped diaphragm label inside the figure and identified the narrow-screen scroll. |
 | `osmosis` | A-level `a2/osmosis`, `a2/membrane`; F170 `1.1.4`; explain net water movement. | Updated and verified — P1: identified horizontal scrolling needed to see both solutions on narrow screens. |
-| `chemiosmosis` | A-level `a5/chemios`, `a5/oxphos`; connect a proton gradient to ATP synthesis. | Not reviewed. |
+| `chemiosmosis` | A-level `a5/chemios`, `a5/oxphos`; connect a proton gradient to ATP synthesis. | Updated and verified — P1: moved and enlarged the enzyme label clear of the proton arrow; identified narrow-screen scrolling. |
 | `glucose` | A-level `a6/glucose`; F170 `3.1.1`; compare blood-glucose feedback pathways. | Reviewed — no change in checked teaching contexts. |
 | `organisation` | F170 `1.2.1`; relate cells, tissues, organs and systems. | Updated and verified — P1: identified narrow-screen scrolling needed to see all levels. |
 | `condensation` | A-level `a1/monopoly`; compare condensation and hydrolysis. | Not reviewed. |
@@ -1427,7 +1427,7 @@ Source: `public/assets/catchup-visuals.js`; original generated teaching figures,
 | `heart` | A-level `a3/heart`, `a6/heartrate`; compare cardiac-cycle stages. | Not reviewed. |
 | `heartAnatomy` | F170 `2.1.2`; locate chambers and septum. | Updated and verified — P1: identified narrow-screen scrolling needed to see both sides. |
 | `systems` | F170 `2.2.1`; connect organ systems through circulation. | Updated and verified — P1: identified narrow-screen scrolling needed to see all systems. |
-| `alveolus` | F170 `2.1.3`; compare gas movement between alveolar air and blood. | Not reviewed. |
+| `alveolus` | F170 `2.1.3`; compare gas movement between alveolar air and blood. | Updated and verified — P1: identified narrow-screen scrolling needed to see both gas arrows. |
 | `reflex` | A-level `a6/reflex`; trace a reflex pathway. | Not reviewed. |
 | `vaccines` | A-level `a2/vaccines`; F171 `a3`, `3.2.2`; connect vaccination to immune memory. | Not reviewed. |
 | `reproduction` | F170 `3.3.1`; locate female reproductive structures. | Not reviewed. |
@@ -1955,3 +1955,5 @@ Shared osmosis supplement: inspected F170 1.1.4 at 320, 768 and 1280 px and A-le
 Shared blood-glucose feedback supplement: inspected F170 3.1.1 at 320, 768 and 1280 px and A-level a6/glucose at 320 and 1280 px. The two labelled pathways are separated, describe glucose returning towards its usual range and remain readable in the checked views. No source changes. Check A-level tablet, assessment-sensitive visibility, contrast, colour-vision, browser zoom and manual screen-reader behaviour. See Git history.
 
 Human Biology shared organisation, heart-chamber and organ-systems supplements: inspected each F170 lesson context before and after at 320, 768 and 1280 px, including both ends of the scrollable mobile figures. The hierarchy, anatomical orientation and labelled chamber connections, and non-directional systems links are clear in the checked views. Each mobile view hides part of the diagram, so its caption now identifies the need to scroll; no figure or assessed answer changed. Visual-integrity and site checks passed. Colour-vision, contrast, browser zoom and manual screen-reader checks remain. See Git history.
+
+Shared chemiosmosis and alveolus supplements: inspected the A-level chemiosmosis and oxidative-phosphorylation contexts and F170 2.1.3 before and after at 320, 768 and 1280 px, including both ends of the narrow diagrams. The ATP-synthase label previously sat beneath the proton arrow in very small type; it now has a larger dark label and short leader to the same enzyme. Proton direction and structures are unchanged. The alveolus arrows retain their labelled opposite directions. Both captions now explain narrow-screen scrolling. Human catch-up, visual-integrity and site checks passed. Full colour-vision, contrast, browser zoom and manual screen-reader checks remain. See Git history.
