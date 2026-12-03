@@ -140,7 +140,7 @@ function respiration(root) {
     ${text(67,26,"Oxygen",blue)}${text(250,26,"Glucose",teal)}
     ${arrow(78,35,139,93,blue)}${arrow(239,35,183,93,teal)}
     ${arrow(134,117,63,175,blue)}${arrow(186,118,251,176,teal)}
-    ${text(69,199,"Carbon dioxide",blue,14)}${text(249,199,"Water",teal,15)}
+    ${text(69,199,"Carbon dioxide",blue,17)}${text(249,199,"Water",teal,17)}
     `,320,245),
     root ? "Oxygen reaches the root cell from the soil. Aerobic respiration transfers energy for the cell’s activities."
       : "Oxygen arrives in the blood. Aerobic respiration transfers energy for muscle cell activities.");
