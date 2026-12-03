@@ -1393,8 +1393,8 @@ Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` crea
 | `atomicNumber()` — sodium-23 atom | `atomic-number`; show subatomic counts and electron shells. | Reviewed — no change in checked teaching states. |
 | `atomicNumber()` — sodium-24 atom | `atomic-number`; compare an isotope. | Reviewed — no change in checked teaching state. |
 | `atomicNumber()` — sodium ion | `atomic-number`; compare electron loss. | Reviewed — no change in checked teaching state. |
-| `groups()` — lithium atom | `periodic-table`; compare outer electrons. | Not reviewed. |
-| `groups()` — sodium atom | `periodic-table`; compare outer electrons. | Not reviewed. |
+| `groups()` — lithium atom | `periodic-table`; compare outer electrons. | Reviewed — no change in checked teaching state. |
+| `groups()` — sodium atom | `periodic-table`; compare outer electrons. | Reviewed — no change in checked teaching state. |
 | `droppedBall()` — held, falling and at rest | `energy-stores`; show stages of an energy-transfer example. | Not reviewed — inspect each still. |
 | `power()` — seconds and totals | `energy-transfer`; compare power and total energy over time. | Not reviewed — inspect both states. |
 | `efficiencyNote()` | `energy-transfer`; illustrate useful energy as a fraction of input. | Not reviewed. |
@@ -1411,6 +1411,8 @@ Year 9 active transport: inspected both teaching panels at 320, 768 and 1280 px.
 Year 9 mitosis sequence: inspected all three still states in the opening lesson and worked step at 320, 768 and 1280 px. The first state already says that one chromosome is shown as an example; added the same qualification to the separation and two-cell captions so a single pictured chromosome is not mistaken for the full chromosome complement. The diagram and scientific relationships are unchanged. Compared the opening states before/after and checked both rendered uses after the change, including keyboard state selection and pressed state. Catch-up scaffold, visual-integrity, site and diff checks passed. Other uses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Year 9 atomic-number comparisons: inspected the sodium-23 atom against sodium-24 and against the sodium ion at 320, 768 and 1280 px. Each has 11 protons; the atoms show 12 and 13 neutrons respectively, and the ion shows ten electrons and charge +1. The crossed-out outer electron indicates the removed electron; counts and captions distinguish the states without colour alone. No source changes. Worked and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
+
+Year 9 periodic-group atoms: inspected the lithium and sodium teaching figures at 320, 768 and 1280 px. Their proton counts and 2,1 and 2,8,1 electron arrangements match the labels, and both identify one outer electron in text. No source changes. Worked and question reuses, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
 
 Human Biology withdrawal-reflex sequence: `public/assets/science-sequences.js` also generates five static highlighted states used in `/human-biology/#catchup/f170/3.2.1` under “Trace a withdrawal reflex”. The pollen sequence is recorded separately above. Review the still states and their descriptions without changing sequence behaviour. See Git history.
 
