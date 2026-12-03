@@ -175,7 +175,7 @@ function proteinForRepair() {
     ${[[161,72],[179,86],[160,101]].map(([x,y])=>circle(x,y,6,"#d9c7e8",violet,1)).join("")}
     ${arrow(192,87,216,87,teal,2)}
     ${[[236,68],[260,68],[236,92],[260,92]].map(([x,y])=>circle(x,y,10,"#c4e0db",teal,1)).join("")}
-    ${text(62,145,"Food protein",ink,14)}${text(172,145,"Amino acids",ink,14)}${text(252,145,"Tissue",ink,14)}`,320,165),
+    ${text(57,145,"Food protein",ink,16)}${text(168,145,"Amino acids",ink,16)}${text(263,145,"Tissue",ink,16)}`,320,165),
     "Follow protein from food to amino acids. Cells use these to build proteins for growth and repair."));
   return host;
 }
