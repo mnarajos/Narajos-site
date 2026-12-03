@@ -4209,7 +4209,7 @@ FIGS.predPrey=function(){return lineChart({label:"Line graph of the numbers of h
   series:[{name:"Hares",pts:[[0,20],[1,40],[2,70],[3,80],[4,50],[5,25],[6,20],[7,40],[8,70],[9,80],[10,50],[11,25],[12,20]]},{name:"Lynx",pts:[[0,10],[1,10],[2,20],[3,35],[4,40],[5,25],[6,12],[7,10],[8,20],[9,35],[10,40],[11,25],[12,12]]}],x0:0,x1:12,xs:2,xm:1,xd:0,y0:0,y1:100,ys:20,ym:10,xt:"Time (years)",yt:"Number of animals (thousands)"});};
 FIGS.profileExo=function(){return svg("0 0 340 220","Reaction profile. The reactants start at a higher energy level. The curve rises to a peak, then falls to the products at a lower energy level. Arrow A goes from the reactants level up to the peak. Arrow B goes from the reactants level down to the products level.",
   '<line class="f-axis" x1="40" y1="12" x2="40" y2="195"/><line class="f-axis" x1="40" y1="195" x2="330" y2="195"/>'+
-  '<text class="f-sm" transform="translate(16 105) rotate(-90)" text-anchor="middle">Energy</text><text class="f-sm" x="185" y="213" text-anchor="middle">Progress of reaction</text>'+
+  '<text class="f-sm" style="font-size:15px" transform="translate(16 105) rotate(-90)" text-anchor="middle">Energy</text><text class="f-sm" style="font-size:15px" x="185" y="213" text-anchor="middle">Progress of reaction</text>'+
   '<path class="f-line" d="M55 100H120C150 100 150 30 180 30C215 30 210 160 250 160H320"/>'+
   '<text class="f-txt" x="58" y="92">Reactants</text><text class="f-txt" x="250" y="180">Products</text>'+
   '<line class="f-zero" x1="120" y1="100" x2="315" y2="100"/>'+
@@ -4784,7 +4784,7 @@ function showPracticals(focus,code){
 /* Extra figures */
 FIGS.profileEndo=function(){return svg("0 0 340 220","Reaction profile. The reactants start at a lower energy level. The curve rises to a peak, then falls a little to the products, which are at a higher energy level than the reactants.",
  '<line class="f-axis" x1="40" y1="12" x2="40" y2="195"/><line class="f-axis" x1="40" y1="195" x2="330" y2="195"/>'+
- '<text class="f-sm" transform="translate(16 105) rotate(-90)" text-anchor="middle">Energy</text><text class="f-sm" x="185" y="213" text-anchor="middle">Progress of reaction</text>'+
+ '<text class="f-sm" style="font-size:15px" transform="translate(16 105) rotate(-90)" text-anchor="middle">Energy</text><text class="f-sm" style="font-size:15px" x="185" y="213" text-anchor="middle">Progress of reaction</text>'+
  '<path class="f-line" d="M55 160H120C150 160 150 30 180 30C215 30 210 90 250 90H320"/>'+
  '<text class="f-txt" x="58" y="180">Reactants</text><text class="f-txt" x="250" y="82">Products</text>');};
 function boxed(x,y,w,t){return '<rect class="f-cyto" x="'+x+'" y="'+y+'" width="'+w+'" height="30" rx="6"/><text class="f-txt" x="'+(x+w/2)+'" y="'+(y+20)+'" text-anchor="middle">'+t+'</text>';}
