@@ -54,7 +54,7 @@ try {
     await p.locator('main h1').filter({hasText:/eukaryotic/i}).waitFor();
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Learn reflows');
     await p.getByRole('link',{name:'Revise',exact:true}).press('Enter');
-    const answer=p.getByText('Nucleus',{exact:true}).locator('..').locator('input');
+    const answer=p.getByText('Chitin',{exact:true}).locator('..').locator('input');
     await answer.focus(); await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
@@ -95,7 +95,7 @@ try {
     // The legacy osmosis questions use targeted teaching with a return to the draft.
     await p.goto(app+'#lesson-a2-osmosis');
     await p.locator('#go').press('Enter');
-    const water=p.getByText('Water',{exact:true}).locator('..').locator('input');
+    const water=p.getByText('From where there is more free water to where there is less free water',{exact:true}).locator('..').locator('input');
     await water.focus(); await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
@@ -109,7 +109,7 @@ try {
     // Nested RP4 teaching must preserve both the pilot answer and the original lesson.
     await p.goto(app+'#lesson-a2-membrane');
     await p.locator('#go').press('Enter');
-    const outer=p.getByText('Controls what enters and leaves the cell',{exact:true}).locator('..').locator('input');
+    const outer=p.getByText('The phospholipids can move',{exact:true}).locator('..').locator('input');
     await outer.focus(); await p.keyboard.press('Space');
     await p.locator('#act').press('Enter');
     await p.locator('#fb').waitFor({state:'visible'});
