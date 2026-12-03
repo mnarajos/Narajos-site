@@ -1402,14 +1402,14 @@ Source: `public/assets/school-catchup-ks3-scaffolds.js`, shown in guided lesson 
 | Source and state | Context and purpose | Status |
 | --- | --- | --- |
 | `compressedGas()` | KS3 particles guided question; compare the same gas before and after compression. | Updated and verified — P1: enlarged before/after labels. Compared the actual question at 320, 768 and 1280 px; six particles remain in each container and the narrower box depicts compression. The question still withholds the pressure explanation and gives its existing correct feedback. Catch-up scaffold, visual-integrity and site checks passed. See Git history. |
-| `oxygenRoute(true)` | KS3 the-body worked example; trace diffusion and circulation. | Not reviewed. |
+| `oxygenRoute(true)` | KS3 the-body worked example; trace diffusion and circulation. | Reviewed — no change. |
 | `oxygenRoute(false)` | KS3 the-body question reference; trace the route without process labels. | Not reviewed. |
 | `filterDiagram(false)` | KS3 separating-techniques question references; identify apparatus. | Not reviewed. |
-| `seesaw(10 N, 2 m, 10 N, 3 m)` | KS3 balanced-moments worked example. | Not reviewed. |
+| `seesaw(10 N, 2 m, 10 N, 3 m)` | KS3 balanced-moments worked example. | Reviewed — no change. |
 | `seesaw(12 N, 1 m, 6 N, ? m)` | KS3 balanced-moments question reference; preserve the unknown. | Not reviewed. |
 | `seesaw(40 N, 1 m, 20 N, 2 m)` | KS3 balanced-moments question reference. | Not reviewed. |
-| `unequalForces()` | KS3 forces worked example; calculate the resultant on a moving cyclist. | Not reviewed. |
-| `reactivityLadder()` | KS3 metals worked example; order zinc, iron and copper. | Not reviewed. |
+| `unequalForces()` | KS3 forces worked example; calculate the resultant on a moving cyclist. | Reviewed — no change. |
+| `reactivityLadder()` | KS3 metals worked example; order zinc, iron and copper. | Reviewed — no change. |
 
 ## Discovery still required
 
@@ -1916,3 +1916,5 @@ Focused Writing raster discovery: the dye-spread, osmosis-results and glucose-co
 KS3 adaptation figures: inspected both bark panels and the individual panel selections, the parent/offspring figure and both population states in their lesson at 320, 768 and 1280 px. The population symbols and written totals agree; captions preserve inherited variation and do not say all pale insects die. Added the left/right description to distinguish the insects without colour alone; compared the bark panels before and after at all three widths and inspected both and the dark panel in grayscale at 320 px. Selection controls still report their existing observations. Catch-up scaffold and site checks passed. Other placements, colour-vision simulations, contrast, browser zoom and manual screen-reader checks remain. See Git history.
 
 KS3 guided-reference discovery: `school-catchup-ks3-scaffolds.js` also reuses previously inventoried filtration and flower assets, cyclist stills, molecular groups, lamp bars, circuit diagrams and a work-done model. The authored reference and worked schematics unique to this file are listed above; named assessments must retain their missing information. External micrographs and tables are excluded. See Git history.
+
+KS3 guided worked examples: inspected `oxygenRoute(true)`, the 10 N seesaw, unequal-force cyclist and reactivity ladder in their worked explanations at 320, 768 and 1280 px. Arrows and labels are clear; the route separates diffusion from circulation, the moments and resultant agree with the supplied values, and zinc–iron–copper is in the stated order. No source changes. Question-reference variants, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See Git history.
