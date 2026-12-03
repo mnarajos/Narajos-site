@@ -4065,7 +4065,7 @@ FIGS.graphiteFig=function(){var g="";function hex(cx,cy){var p=[];for(var k=0;k<
   g+='<line class="f-zero" x1="10" x2="330" y1="62" y2="62"/><line class="f-zero" x1="10" x2="330" y1="127" y2="127"/>';
   g+='<text class="f-sm" x="170" y="77" text-anchor="middle">weak forces between layers</text>';
   return svg("0 0 340 185","Structure of graphite: three flat layers, each made of carbon atoms joined in hexagonal rings. There are only weak forces between the layers.",g);};
-FIGS.massGraph=function(){return lineChart({label:"Line graph of the mass of the flask against time. Mass falls from 150.0 grams at 0 seconds to 149.4 at 60 seconds, 149.0 at 120 seconds, 148.9 at 180 seconds, then stays at 148.8 grams from 240 seconds.",
+FIGS.massGraph=function(){return lineChart({label:"Line graph of the mass of the flask against time. The plotted points are joined by straight segments. Time in seconds and mass in grams: 0 and 150.0; 60 and 149.4; 120 and 149.0; 180 and 148.9; 240 and 148.8; 300 and 148.8.",
   pts:[[0,150.0],[60,149.4],[120,149.0],[180,148.9],[240,148.8],[300,148.8]],x0:0,x1:300,xs:60,xm:30,xd:0,y0:148.5,y1:150.0,ys:0.5,ym:0.1,xt:"Time (s)",yt:"Mass of flask (g)"});};
 FIGS.repeatsTable=function(){return htmlTable("Time for the reaction to finish",["Repeat","1","2","3","4"],[["Time (s)","21.0","22.0","23.0","22.0"]]);};
 FIGS.displaceTable=function(){return htmlTable("Adding each metal to solutions of the others’ sulfates. ✓ = a reaction happened. ✗ = no reaction. – = not tested.",["Metal","X sulfate","Y sulfate","Z sulfate"],
@@ -5962,7 +5962,7 @@ function eqNorm(t,chem){var j=t.join(" ").replace(/\s+/g," ").trim(),sp=chem?(j.
 function sameEq(a,b,chem){var x=eqNorm(a,chem);return x!==null&&x===eqNorm(b,chem);}
 function wireTap(q){var f=$("#qf");L.cur.place=q.labels?q.labels.map(function(){return -1;}):[];L.cur.chip=-1;
  function lab(l){return l<q.labels.length?q.labels[l]:q.extra[l-q.labels.length];}
- function draw(){$$(".tgt",f).forEach(function(b){var k=+b.dataset.k,l=L.cur.place[k];b.classList.toggle("full",l>=0);b.innerHTML=l>=0?fmt(lab(l)):String(k+1);b.setAttribute("aria-label","Position "+(k+1)+": "+(l>=0?plain(lab(l))+". Tap to remove.":"empty"));});
+ function draw(){if(q.mode==="spot")return;$$(".tgt",f).forEach(function(b){var k=+b.dataset.k,l=L.cur.place[k];b.classList.toggle("full",l>=0);b.innerHTML=l>=0?fmt(lab(l)):String(k+1);b.setAttribute("aria-label","Position "+(k+1)+": "+(l>=0?plain(lab(l))+". Tap to remove.":"empty"));});
   $$(".chip",f).forEach(function(c){var l=+c.dataset.l,u=L.cur.place.indexOf(l)>=0;c.classList.toggle("used",u);c.disabled=u;c.classList.toggle("sel",l===L.cur.chip);c.setAttribute("aria-pressed",l===L.cur.chip?"true":"false");});}
  $$(".chip",f).forEach(function(c){c.onclick=function(){var l=+c.dataset.l;L.cur.chip=L.cur.chip===l?-1:l;draw();$("#msg").textContent="";};});
  $$(".tgt",f).forEach(function(b){b.onclick=function(){if(L.phase!=="q")return;var k=+b.dataset.k;
