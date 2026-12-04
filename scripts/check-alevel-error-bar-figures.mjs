@@ -3,8 +3,8 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const cases=[['ebSeedlings',0],['ebStomata',0],['ebStomata',1],['ebBP',0],['ebBand',0]];
-const captions={ebSeedlings:['Left: Without fertiliser; Right: With fertiliser','Vertical axis: Mean height (cm)','Error bars: ± 2 standard deviations'],ebStomata:['Left: Upper surface; Right: Lower surface','Vertical axis: Mean stomata per mm²','Error bars: ± 2 standard deviations'],ebBP:['Left: Group A; Right: Group B','Vertical axis: Mean blood pressure (kPa)','Error bars: ± 2 standard deviations'],ebBand:['Horizontal axis: Exercise (minutes per day)','Vertical axis: Relative risk of type 2 diabetes','Solid line: mean; dashed lines: ± 2 standard deviations']};
+const cases=[['ebSeedlings',0],['ebStomata',0],['ebStomata',1],['ebBP',0],['ebBand',0],['ebScatter',0]];
+const captions={ebSeedlings:['Left: Without fertiliser; Right: With fertiliser','Vertical axis: Mean height (cm)','Error bars: ± 2 standard deviations'],ebStomata:['Left: Upper surface; Right: Lower surface','Vertical axis: Mean stomata per mm²','Error bars: ± 2 standard deviations'],ebBP:['Left: Group A; Right: Group B','Vertical axis: Mean blood pressure (kPa)','Error bars: ± 2 standard deviations'],ebBand:['Horizontal axis: Exercise (minutes per day)','Vertical axis: Relative risk of type 2 diabetes','Solid line: mean; dashed lines: ± 2 standard deviations'],ebScatter:['Horizontal axis: Cups of coffee per day','Vertical axis: Resting heart rate (beats per minute)','The vertical axis starts at 50']};
 const {server,base}=await servePublic();let browser;
 try {
   const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium');

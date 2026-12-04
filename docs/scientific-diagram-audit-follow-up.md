@@ -228,6 +228,14 @@ Four sources in `public/alevel/index.html` serve five assessment contexts. The c
 
 Inspected all five actual question contexts at 320 px and a representative risk graph at 768 px; compared phone before/after views. `check-alevel-error-bar-figures.mjs` checks captions, document-flow actions, keyboard responses and correct feedback for all five contexts, including both stages of the two-part questions, at 320 and 1280 px. Enzyme-error-bar, rate-temperature, logarithm, site and diff checks passed. Phone tick values and ranges remain small; defer a roomier assessment-sensitive layout. Other tablet and desktop views, dark theme, measured contrast, colour-vision, actual zoom and manual screen-reader checks remain. See corresponding commit in PR #230.
 
+## A-level correlation scatterplot
+
+| Source and context | Outcome |
+| --- | --- |
+| `FIGS.ebScatter`, `/alevel/#topic-p3e`: evaluate coffee and resting-heart-rate association | Updated and verified for layout — P1: phone captions name both existing axes and identify the displayed nonzero vertical origin; Check no longer covers choices. The points and assessed answer remain unchanged. The correlation annotation is still too small on phones. |
+
+Important dependency: draft PR #198 independently corrects the graph and feedback correlation coefficient from 0.82 to 0.97 for the plotted points. This follow-up is based on main and deliberately does not duplicate that correction; its scatterplot work must be integrated with PR #198 before delivery. Compared the corrected PR #198 phone question with the follow-up layout. Rendered the clean local merge of both branches at 320, 768 and 1280 px and confirmed the 0.97 annotation is retained alongside the updated layout. `check-alevel-error-bar-figures.mjs` checks the caption, keyboard selection and feedback at 320 and 1280 px; related enzyme, rate-temperature, site and diff checks passed. A larger or separately readable statistical annotation, dark theme, contrast, colour-vision, actual zoom and manual screen-reader checks remain. The separate `FIGS.ebFour` definition has no reference found outside its definition in the public source; it is not counted as a student-facing figure unless activated. See PRs #198 and #230.
+
 ## Human Biology shared graph axes
 
 Continuation of the five `graphHTML` datasets inventoried and rendered in draft PR #198. The same source in `public/human-biology/skills.js` serves teaching, seeded skills, transplant evidence and Challenge questions. The plotted values, table disclosure and assessment answers are unchanged.
