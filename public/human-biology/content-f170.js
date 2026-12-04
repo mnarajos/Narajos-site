@@ -421,11 +421,14 @@ window.KeystoneHumanData={
         {
           "id": "2.1.1",
           "title": "What physiologists study",
-          "summary": "Human physiology studies the functions of organs and organ systems in health, exercise, and disease.",
+          "summary": "Human physiology is the applied study of how organs and organ systems function in health, activity and disease.",
           "points": [
-            "Anatomy describes structure; physiology investigates function and regulation.",
-            "Physiologists use measurements to characterise responses to exercise, illness, treatment, or ageing.",
-            "Measurements need context: a result may change with activity, hydration, or time of day."
+            "Anatomy describes structure; physiology investigates function and regulation. For example, locating the heart valves is anatomy; measuring blood flow through them investigates function.",
+            "A physiologist applies knowledge of body systems by measuring function and interpreting results in context. For example, pulse rate may differ at rest and after activity.",
+            "Measurements need context: pulse rate may change with activity, hydration or time of day. Record the conditions and compare readings taken under suitable conditions.",
+            "In health and social care, physiologists can measure heart or lung function and share findings with the care team to support assessment or monitor change. Results can help staff plan support for a person's activities; roles depend on the service and the practitioner's training.",
+            "In a general wellbeing clinic, an exercise physiologist might assess fitness and use the findings and the person's circumstances to help plan suitable physical activity. In sport, a physiologist might monitor responses to training and discuss adjustments with the athlete and coach.",
+            "The same type of measurement can serve different purposes. A heart-rate response could help guide activity for wellbeing or help a sports team review training. One reading alone does not explain every cause or provide a complete assessment."
           ],
           "cards": [
             {
@@ -460,6 +463,41 @@ window.KeystoneHumanData={
                 "To improve reliability"
               ],
               "explain": ""
+            },
+            {
+              "id": "2.1.1-05",
+              "q": "Give one measurement a physiologist could make for a health or care team and explain how it could be used.",
+              "a": "They could measure lung function or record the heart's electrical activity, then share the result to support assessment or monitor change.",
+              "aliases": [],
+              "explain": "Name a relevant measurement and its use. Other suitable examples include heart rate or blood pressure. A result contributes evidence to the team; it does not by itself explain every possible cause."
+            },
+            {
+              "id": "2.1.1-06",
+              "q": "How could an exercise physiologist contribute to a general wellbeing clinic?",
+              "a": "They could assess a person's fitness or response to activity and use this, with the person's circumstances, to help plan suitable physical activity.",
+              "aliases": [],
+              "explain": "For example, they might measure a response to exercise or review changes over time. The aim is suitable support for that person, not a claim that one exercise plan fits everyone."
+            },
+            {
+              "id": "2.1.1-07",
+              "q": "How might a sports physiologist use measurements to support training?",
+              "a": "They could compare an athlete's response to a standard activity over time and discuss training adjustments with the athlete and coach.",
+              "aliases": [],
+              "explain": "Heart-rate response or recovery after exercise are possible measures. Explain both the measurement and how it informs training; responses differ between people."
+            },
+            {
+              "id": "2.1.1-08",
+              "q": "A wellbeing clinic and a sports team both measure heart rate during activity. Suggest a different purpose for each.",
+              "a": "The clinic could use it to help plan suitable activity for wellbeing; the sports team could use it to review training or performance.",
+              "aliases": [],
+              "explain": "The measurement can be similar while the immediate purpose differs. Other sensible examples that distinguish health support from training support are valid; the settings can also overlap."
+            },
+            {
+              "id": "2.1.1-09",
+              "q": "A person's lung-function results fall over several visits. What could a physiologist contribute, and why do the results alone not establish the cause?",
+              "a": "The physiologist could compare and share the results with the care team to support monitoring. Different causes may affect lung function, so further information is needed to identify why it fell.",
+              "aliases": [],
+              "explain": "A trend is evidence of a change, not proof of its cause. Consider whether the tests were comparable as well as what other information the team needs."
             }
           ],
           "scenario": {
