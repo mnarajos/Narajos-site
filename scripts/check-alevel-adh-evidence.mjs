@@ -22,6 +22,10 @@ async function tableTextFits(page,selector){
   return bad;
  }));assert.deepEqual(broken,[],`${selector}: words and signed values remain intact`);
 }
+async function tableTextIsEnlarged(page,selector){
+ const sizes=await page.locator(selector+', '+selector+' th, '+selector+' td').evaluateAll(elements=>elements.map(el=>parseFloat(getComputedStyle(el).fontSize)));
+ assert(sizes.length>1&&sizes.every(size=>size>=24),`${selector}: table and cell text is at least 24px (got ${sizes.join(', ')})`);
+}
 async function keyboardScroll(page,selector,needsOverflow=true){
  const region=page.locator(selector);assert.equal(await region.getAttribute('tabindex'),'0');
  const describedBy=await region.getAttribute('aria-describedby');assert(describedBy);assert.match(await page.locator('#'+describedBy).innerText(),/scroll sideways.*arrow keys/i);
@@ -88,11 +92,12 @@ try {
  }
  const enlarged=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
  try{
-  await enlarged.goto(app+'#challenge-a6-adh?route=challenge&task=challenge-response');await enlarged.addStyleTag({content:'html{font-size:150% !important}'});
+  await enlarged.goto(app+'#challenge-a6-adh?route=challenge&task=challenge-response');await enlarged.addStyleTag({content:'html{font-size:150% !important} body{font-size:24px !important}'});
   const captionBox=await enlarged.locator('#adh-evidence-pilot .adh-table-caption').boundingBox();assert(captionBox&&captionBox.x>=0&&captionBox.x+captionBox.width<=320,'table explanation remains visible');
   assert.equal(await enlarged.getByRole('table',{name:/ADH.*urine rate/}).count(),1,'the table keeps its accessible caption');
-  await tableTextFits(enlarged,'#adh-evidence-pilot table');await keyboardScroll(enlarged,'#adh-evidence-pilot .adh-table-scroll');await audit(enlarged,'#adh-evidence-pilot','enlarged Challenge');
-  await enlarged.goto(ip);await enlarged.addStyleTag({content:'html{font-size:150% !important}'});
+  await tableTextIsEnlarged(enlarged,'#adh-evidence-pilot table');await tableTextFits(enlarged,'#adh-evidence-pilot table');await keyboardScroll(enlarged,'#adh-evidence-pilot .adh-table-scroll');await audit(enlarged,'#adh-evidence-pilot','enlarged Challenge');
+  await enlarged.goto(ip);await enlarged.addStyleTag({content:'html{font-size:150% !important} body{font-size:24px !important}'});
+  await tableTextIsEnlarged(enlarged,'#ducts table');await tableTextIsEnlarged(enlarged,'#followup table');
   await tableTextFits(enlarged,'#ducts table');await tableTextFits(enlarged,'#followup table');
   await keyboardScroll(enlarged,'#ducts .table-scroll');await keyboardScroll(enlarged,'#followup .table-scroll',false);await audit(enlarged,'main','enlarged assignment');
  }finally{await enlarged.close();}
