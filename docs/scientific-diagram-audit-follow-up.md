@@ -193,6 +193,14 @@ A-level normal/log pair follow-up: the lower graph’s time-axis text crossed th
 
 A-level fixed logarithm question follow-up: the existing HIV and logarithm-ladder lesson questions used the same figures as generated practice, but at 1280 px the sticky Check button covered the last option. Scoped those two fixed figures to document-flow actions. Compared both questions before/after at 1280 px and inspected updated phone and tablet layouts. The graph, ladder, options and answers are unchanged. `check-alevel-log-figures.mjs` now exercises both fixed questions with keyboard selection and correct feedback at 320 and 1280 px; doubling, graph-choice, site and diff checks passed. Also inspected the separate fixed midpoint and 1000–10,000 tap questions at 1280 px; their Check controls did not cover their visible figures or choices. A bounding-box probe flagged edge extents on several generated graph labels and antibody headings; inspected representative HIV and antibody renders at phone and desktop widths and found no clear visible clipping to justify automatic movement. Small phone axis text, remaining fixed-tap contexts, dark theme, contrast, colour-vision, actual zoom and manual screen-reader checks remain. See corresponding commit in PR #230.
 
+## A-level rate–temperature assessment graph
+
+| Source and context | Outcome |
+| --- | --- |
+| `FIGS.rateTemp`, `/alevel/#topic-p3e` → `wordp3`, exam-wording assessment | Updated and verified — P1: added phone captions for the two existing axis names and units, and moved Check into document flow so it does not cover options. The plotted values, data table, question and answer choices are unchanged. |
+
+Compared the actual assessment before/after at 320 px and inspected updated 768 and 1280 px views. The graph still rises to 2.4 at 30 °C and remains level to 40 °C. `check-alevel-rate-temperature-figure.mjs` checks caption visibility, keyboard access to the existing data table, keyboard selection and correct feedback at all three widths; logarithm, graph-choice, doubling, site and diff checks passed. Tick labels and plotted values remain small on phones; a more spacious assessment-sensitive graph layout is deferred. Dark theme, measured contrast, colour-vision, actual zoom and manual screen-reader checks remain. The same source file is changed by draft PR #198; see the merge check and corresponding commit in PR #230.
+
 ## Human Biology shared graph axes
 
 Continuation of the five `graphHTML` datasets inventoried and rendered in draft PR #198. The same source in `public/human-biology/skills.js` serves teaching, seeded skills, transplant evidence and Challenge questions. The plotted values, table disclosure and assessment answers are unchanged.
