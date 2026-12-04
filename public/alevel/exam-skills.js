@@ -445,7 +445,12 @@
       }
       announcement.textContent = "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
       const relevantVisual = workedStepVisual(family, index);
-      if (family.id === "a7selection" && relevantVisual) {
+      if (family.id === "a7pedigree" && relevantVisual) {
+        // The first figure uses a different cross; the second matches this worked example.
+        relevantVisual.querySelector("figure")?.remove();
+        const diagram = relevantVisual.querySelector(".kc-visual-art-compact svg");
+        if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+      } else if (family.id === "a7selection" && relevantVisual) {
         relevantVisual.prepend(node("p", "This diagram shows a separate diploid population, not the bacteria in the worked example."));
       } else if (family.id === "a7fieldwork" && relevantVisual) {
         relevantVisual.prepend(node("p", "This coordinate diagram shows a separate 4 m by 4 m habitat, not the 100 m² field in the worked example."));
