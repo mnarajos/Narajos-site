@@ -30,6 +30,10 @@ try {
  for(let i=0;i<3;i++){await page.locator('#snext').click();await page.waitForFunction(()=>!window.__mc.A.play,null,{timeout:10000});}
  assert.equal(await page.evaluate(()=>window.__mc.A.k),3);
  assert((await page.evaluate(()=>window.__mc.runs())).some(r=>r.s.ev==='A3'));
+ // The normal stopping sequence recycles choline, not both hydrolysis products.
+ await page.evaluate(()=>window.__mc.aStepTo(8,1));
+ assert.match(await page.locator('#scap').innerText(),/Choline can be taken back into the neurone and reused to make ACh/);
+ assert.doesNotMatch(await page.locator('#scap').innerText(),/products diffuse back/);
  await page.reload();
  assert((await page.evaluate(()=>window.__mc.runs())).some(r=>r.s.ev==='A3'));
  await page.locator('#nav [data-area="revise"]').click();
@@ -40,6 +44,32 @@ try {
  assert.match(await page.locator('#tasks').innerText(),/Spot on!/);
  await page.locator('#nav [data-area="challenge"]').click();
  assert.match(await page.locator('#tasks').innerText(),/Rigor mortis/);
+ await page.getByRole('radio',{name:/Ca²⁺ exposes binding sites so heads attach/}).check();
+ await page.locator('#task-h1 [data-act="check"]').click();
+ await page.locator('#task-h1 [data-act="adv"]').click();
+ const inhibitor=page.locator('#task-h2');
+ assert.match(await inhibitor.innerText(),/mammalian neuromuscular junction/);
+ assert.equal(await inhibitor.getByRole('radio').count(),3);
+ await inhibitor.getByRole('radio',{name:/No ACh is released/}).check();
+ await inhibitor.getByRole('button',{name:'Check',exact:true}).click();
+ assert.match(await inhibitor.innerText(),/does not necessarily prevent ACh release/);
+ await inhibitor.getByRole('button',{name:'Try this one again'}).click();
+ await inhibitor.getByRole('radio',{name:/Ca²⁺ cannot be pumped back/}).check();
+ await inhibitor.getByRole('button',{name:'Check',exact:true}).click();
+ assert.match(await inhibitor.innerText(),/named target is acetylcholinesterase, not the SR calcium pump/);
+ await inhibitor.getByRole('button',{name:'Try this one again'}).click();
+ await page.setViewportSize({width:320,height:800});
+ const correct=inhibitor.getByRole('radio',{name:/ACh is hydrolysed more slowly/});
+ await correct.scrollIntoViewIfNeeded();await correct.focus();await page.keyboard.press('Space');
+ assert(await correct.isChecked());
+ await inhibitor.getByRole('button',{name:'Check',exact:true}).click();
+ assert.match(await inhibitor.innerText(),/prolong depolarisation/);
+ assert.match(await inhibitor.innerText(),/does not prove that the muscle keeps contracting/);
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.reload();
+ assert.match(await page.locator('#task-h2').innerText(),/does not prove that the muscle keeps contracting/);
+ assert.equal(await page.evaluate(()=>window.__mc.st().res.h2),'sup');
+ await page.setViewportSize({width:1280,height:900});
  await page.locator('#vlive [data-v="A"]').click();
  const neuron=page.getByRole('button',{name:'Stimulate the motor neurone: one impulse'});
  assert(await neuron.isVisible());
@@ -87,6 +117,14 @@ try {
  await page.waitForTimeout(300);
  const darkAudit=await page.evaluate(async()=>(await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa"]}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
  assert.deepEqual(darkAudit,[]);assert.deepEqual(errors,[]);
+ // A result saved before the wording change still refers to the same keyed option.
+ const saved=await browser.newPage();
+ await saved.addInitScript(()=>localStorage.setItem('nj-muscle-v1',JSON.stringify({st:{area:'challenge',sec:5,res:{h1:'ind',h2:'ind'},adv:{h1:true},pick:{'h2:0':0}},runs:[],cid:0})));
+ await saved.goto(base+'/alevel/muscle-contraction/');
+ assert(await saved.locator('#task-h2').getByRole('radio',{name:/ACh is hydrolysed more slowly/}).isChecked());
+ assert.match(await saved.locator('#task-h2').innerText(),/prolong depolarisation/);
+ assert.equal(await saved.evaluate(()=>window.__mc.st().res.h2),'ind');
+ await saved.close();
  const blocked=await browser.newPage();await blocked.addInitScript(()=>{Storage.prototype.setItem=function(){throw Error('blocked');};});
  await blocked.goto(base+'/alevel/muscle-contraction/');assert(await blocked.locator('#save-warning').isVisible());await blocked.close();
  console.log('Muscle topic links, step model, saved observations, questions, live stimulation, mobile, accessibility and storage warning passed.');
