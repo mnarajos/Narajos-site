@@ -10,3 +10,19 @@ New review outcomes and changes belong here until the original inventory is avai
 | Remaining generated and dynamic diagram families | GCSE and A-level question banks and other learning routes. | Not reviewed. PR #198's inventory records discovery still needed for generated choices, graph sketches, and references outside the extracted `DATA` banks. Group reused sources and distinguish instructional figures from simulation behaviour. |
 
 KS3 flow discovery on main: in the body, reproduction, light and sound, separating techniques, respiration, photosynthesis and metals lessons, checked the initial and changed comparison states at 320 px in both standard and `guided=1` routes. None mounted a `ks3-flow` figure; the comparison controls mounted other models. Source inspection shows generic flow definitions remain in the lesson and comparison data. This checks those states only: later question and fallback paths still need tracing before declaring the definitions unreachable. No diagram was changed or counted as reviewed. See follow-up commit in PR #230.
+
+## GCSE generated graph-choice sets
+
+Discovery on main: `gSvg` in `public/gcse/index.html` draws four static graph options for each question from its `graphs` data. Each row is one distinct assessment set, grouped by question; the SVGs are hidden from assistive technology and each option exposes a text description. The source-level inventory is not a visual or scientific review. Check each displayed choice, the accessible descriptions and question feedback without adding cues that disclose the answer. Other generated families and banks outside `DATA` remain to discover.
+
+| Assessment set | Course location and purpose | Status |
+| --- | --- | --- |
+| Enzyme temperature graph choices | GCSE B2 `enzymes`; interpret the effect of temperature on reaction rate. | Not reviewed. |
+| Photosynthesis light-intensity graph choices | GCSE B4 `rate`; identify a limiting-factor curve. | Not reviewed. |
+| Magnesium and acid gas-volume graph choices | GCSE C6 `rate`; interpret gas production over time. | Not reviewed. |
+| Filament-lamp I–V graph choices | GCSE P2 `components`; recognise a filament-lamp characteristic. | Not reviewed. |
+| Melting ice temperature graph choices | GCSE P3 `states`; interpret heating through a change of state. | Not reviewed. |
+| Radioactive count-rate graph choices | GCSE P4 `halflife`; recognise radioactive decay over time. | Not reviewed. |
+| Spring force–extension graph choices | GCSE P5 `springs`; identify proportional behaviour. | Not reviewed. |
+| Distance–time graph choices | GCSE P5 `dtgraph`; identify constant speed. | Not reviewed. |
+| Velocity–time graph choices | GCSE P5 `vtgraph`; identify constant acceleration from rest. | Not reviewed. |
