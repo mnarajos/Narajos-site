@@ -522,3 +522,14 @@ Inspected the listed worked figures and surrounding explanations at 320 px, and 
 | `f177-preclinical-evidence.svg`, `/human-biology/#catchup/f177/a3`, worked step 1 | Reviewed — no change in this reuse. The schematic and caption distinguish a laboratory model response from an as-yet unknown patient benefit. |
 
 Inspected the listed worked states and surrounding explanations at 320 px, fracture treatment at 768 px, and pressure and preclinical evidence at 1280 px on the PR #198 branch. Used existing controls to advance; no source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+## Human Biology infection and genetics worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `f171-histoplasma-exposure.svg`, `/human-biology/#catchup/f171/1.3.1.fungi`, worked step 1 | Reviewed — no change in this reuse. A labelled inhalation route and caption make clear that exposure alone does not prove infection. |
+| `f171-hydatid-ingestion.svg`, `/human-biology/#catchup/f171/1.3.1.worms`, worked step 2 | Reviewed — no change in this reuse. The labelled hand-to-mouth sequence presents a possible route and states that not every dog carries the parasite. |
+| `meiosis.svg`, `/human-biology/#catchup/f172/a1`, worked step 1 | Reviewed — no change in this reuse. R and r label the homologues and each replicated pair of sisters; the nearby step explains the copying represented. |
+| `genetic-test.svg`, `/human-biology/#catchup/f172/a3`, worked steps 1–2 | Reviewed — no change in these reuses. The labelled sites and boxes distinguish the tested variant from the untested variant; the caption explains that the dots represent sites, not results. |
+
+Inspected the listed worked states and explanations at 320 px, and the genetic-test placement at 1280 px on the PR #198 branch. Full phone page views show the figures within the lesson column; used existing controls to advance. No source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
