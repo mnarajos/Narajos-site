@@ -188,11 +188,42 @@ async function numericVariant(width,index){
  }finally{await context.close();}
 }
 
+async function passageChoice(width){
+ const {context,page}=await newPage(width),lesson=lessons[0];
+ const setPassage=async(open)=>{
+  const changed=await page.locator('#psg').evaluate((details,open)=>new Promise(resolve=>{
+   if(details.open===open){resolve(details.open);return;}
+   details.addEventListener('toggle',()=>resolve(details.open),{once:true});
+   details.querySelector('summary').click();
+  }),open);
+  assert.equal(changed,open);
+ };
+ try{
+  await openLesson(page,lesson.route);await answer(page,lesson.warmAnswer);await check(page);await next(page);
+  await page.locator('#psg').waitFor();
+  const q2=await page.locator('#qf legend').innerText();
+  const chosen=await answer(page,lesson.secondAnswer);await check(page);
+  const feedback=await page.locator('#fb').innerText();await next(page);
+  await page.locator('#psg').waitFor();
+  const q3=await page.locator('#qf legend').innerText(),draft=await saveDraft(page);
+  await setPassage(false);await page.locator('#qback').press('Enter');await expectQuestion(page,q2);
+  assert.equal(await page.locator('#psg').evaluate(d=>d.open),false,'Back keeps the latest closed passage');
+  assert(await chosen.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);
+  await setPassage(true);await next(page);await expectQuestion(page,q3);
+  assert.equal(await page.locator('#psg').evaluate(d=>d.open),true,'forward keeps the latest open passage');
+  await assertDraft(page,draft);
+  await setPassage(false);await browserBack(page,q2);
+  assert.equal(await page.locator('#psg').evaluate(d=>d.open),false,'browser Back keeps the latest passage choice');
+  assert(await chosen.isChecked());assert.equal(await page.locator('#fb').innerText(),feedback);
+ }finally{await context.close();}
+}
+
 try{
  for(const width of [320,1280]){
   for(const lesson of lessons){await ordinaryReturns(width,lesson);await wrongReteachAndRetry(width,lesson);}
   for(const index of [0,1])await numericVariant(width,index);
+  await passageChoice(width);
  }
  assert.deepEqual(errors,[],'no page errors');
- console.log('Topic 6 lesson returns: checked/unchecked, browser Back, quick reteach, retries, both numeric variants and stored progress passed at 320/1280px.');
+ console.log('Topic 6 lesson returns: answers, passage disclosure, browser Back, quick reteach, retries, numeric variants and stored progress passed at 320/1280px.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

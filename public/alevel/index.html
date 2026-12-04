@@ -7149,6 +7149,8 @@ function restoreTopicOneQuestion(){
  if(!view||view.q0!==L.queue[L.i])return false;
  delete L.questionViews[L.i];L.cur=view.cur;L.phase=view.phase;L.reteachQ=view.reteachQ;L.reteachHint=view.reteachHint;
  main.replaceChildren(view.nodes);document.body.classList.add("inl");document.body.setAttribute("data-tc",L.t);
+ // A passage's latest open/closed choice applies across questions, including cached views.
+ var passage=topic6AnswerReturn(L)&&$("#psg",main);if(passage&&typeof L.psgOpen==="boolean")passage.open=L.psgOpen;
  resumeTopicOneHint();
  main.querySelectorAll("[data-feedback-animate]").forEach(function(el){el.removeAttribute("data-feedback-animate");});
  var heading=$("h1",main);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}window.scrollTo(0,0);
