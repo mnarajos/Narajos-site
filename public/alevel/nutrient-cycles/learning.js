@@ -53,7 +53,7 @@
       model: "Fungal hyphae can reach more soil and transfer phosphate to the plant, helping it obtain phosphate for molecules such as ATP. The plant supplies carbohydrate to the fungus. The size of the benefit depends on the conditions and organisms.", next: null
     },
     "learn-transfer": {
-      route: "learn", concept: "fertil", title: "Apply pathways to changing soil",
+      route: "learn", concept: "nitrogen", title: "Apply pathways to changing soil",
       intro: `<p>In one field, soil is waterlogged and low in oxygen. It later drains and becomes more aerated. The field contains ammonium, nitrate and microorganisms. Neither uptake by organisms nor nitrate losses were measured.</p>`,
       prompt: "Suggest how greater aeration could affect nitrification and denitrification. Explain why the nitrate concentration cannot be predicted with certainty from this information alone.", kind: "written",
       hints: ["Compare each pathway's oxygen conditions, then consider what else can change the nitrate pool."],
