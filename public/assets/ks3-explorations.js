@@ -36,7 +36,7 @@ const comparisons = {
   },
   "acids-and-alkalis": {
     original: "Before adding alkali", change: "Add a little alkali to A",
-    prompt: "If the pH of A rises, must the liquid have become alkaline? Look at its new position relative to 7.",
+    prompt: "If the pH of A rises, must the liquid have become alkaline? Compare its new reading with 7.",
     visual: {type: "ph", caption: "New reading for A and the unchanged comparison solutions", panels: [{label: "A", value: 5}, {label: "B", value: 7}, {label: "C", value: 10}]},
     notice: "A has moved closer to 7. It is less acidic and still has a pH below 7."
   },
@@ -106,7 +106,7 @@ const comparisons = {
   },
   "journey-speed": {
     original: "Same time", change: "Compare journeys of equal distance",
-    prompt: "When the distance is the same, does the shorter or longer time mean a higher average speed?",
+    prompt: "Select “Compare journeys of equal distance”. Does a shorter or longer time mean a higher average speed?",
     visual: table("Times to travel the same distance", ["Journey", "Distance", "Time"], ["A", "20 m", "5 s"], ["B", "20 m", "4 s"]),
     notice: "Both journeys cover 20 m. B covers the same distance in less time, so its average speed is higher."
   }

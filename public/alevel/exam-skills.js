@@ -373,6 +373,10 @@
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = topic7[0].render("a7", topic7[1], topic7[2]);
+      if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7chisq", "a7ecosystem", "a7interact", "a7conserve", "a7familytrees"].includes(family.id)) {
+        const diagram = box.querySelector(".kc-visual-art-compact svg");
+        if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+      }
       return box.firstElementChild ? box : null;
     }
     const maps = {
@@ -441,6 +445,20 @@
       }
       announcement.textContent = "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
       const relevantVisual = workedStepVisual(family, index);
+      if (family.id === "a7pedigree" && relevantVisual) {
+        // The first figure uses a different cross; the second matches this worked example.
+        relevantVisual.querySelector("figure")?.remove();
+        const diagram = relevantVisual.querySelector(".kc-visual-art-compact svg");
+        if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+      } else if (family.id === "a7selection" && relevantVisual) {
+        relevantVisual.prepend(node("p", "This diagram shows a separate diploid population, not the bacteria in the worked example."));
+      } else if (family.id === "a7fieldwork" && relevantVisual) {
+        relevantVisual.prepend(node("p", "This coordinate diagram shows a separate 4 m by 4 m habitat, not the 100 m² field in the worked example."));
+      } else if (family.id === "a7codom" && relevantVisual) {
+        relevantVisual.prepend(node("p", "The diagram illustrates codominance in flowers; the worked cross uses ABO blood groups."));
+      } else if (family.id === "a7mono" && relevantVisual) {
+        relevantVisual.prepend(node("p", "The diagram uses A and a for the same cross pattern as T and t in the worked example."));
+      }
       art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
       previous.disabled = index === 0 && !backToIdea;
       previous.textContent = index === 0 && backToIdea ? "Key idea" : "Previous step";
@@ -528,7 +546,11 @@
             inheritance.innerHTML = window.ALevelVariationPool.render("a7", "varsel", 0);
             const fertilisation = Array.from(inheritance.querySelectorAll("figure"))
               .find(figure => figure.querySelector("strong")?.textContent === "From parental genotypes to offspring");
-            if (fertilisation) panel.append(fertilisation);
+            if (fertilisation) {
+              const diagram = fertilisation.querySelector(".kc-visual-art-compact svg");
+              if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+              panel.append(fertilisation);
+            }
           }
           if (family.id === "osmosis") {
             const membrane = workedStepVisual(family, 1);

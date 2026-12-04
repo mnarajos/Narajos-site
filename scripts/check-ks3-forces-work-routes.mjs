@@ -18,6 +18,13 @@ try {
       ['work-done', '50 N', '150 J']
     ]) {
       await page.goto(url(id));
+      if (id === 'work-done') {
+        const worked = page.locator('.school-worked-example').filter({hasText: 'Find the work done on Cart A'});
+        assert.match(await worked.innerText(), /Both carts are pushed with 10 N/);
+        assert.match(await worked.innerText(), /Cart A · 2 m/);
+        assert.match(await worked.innerText(), /Cart B · 4 m/);
+        assert.doesNotMatch(await worked.innerText(), /1 m travelled/);
+      }
       const routes = page.getByRole('navigation', {name: 'Learning routes'});
       assert.equal(await routes.getByRole('link', {name: 'Learn', exact: true}).getAttribute('aria-current'), 'page');
       for (const name of ['Learn', 'Revise', 'Challenge (in development)']) {
@@ -81,6 +88,12 @@ try {
     assert.match(await card.innerText(), /compare|subtract|direction/i);
     assert.equal(await card.locator('[data-learning-feedback=correct]').count(), 0);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), 'phone layout fits');
+    await card.getByRole('button', {name: 'Reteach', exact: true}).press('Enter');
+    const separateExample = page.locator('.school-worked-example').filter({hasText: 'A different unequal-force example'});
+    assert.match(await separateExample.innerText(), /35 N.*25 N.*10 N/i);
+    await page.getByRole('button', {name: 'Return to question', exact: true}).first().press('Enter');
+    assert.match(await card.getByRole('heading').first().innerText(), /forward force drops to 20 N/i);
+    assert.equal(await card.locator('[data-learning-feedback=correct]').count(), 0);
 
     // A checked cart response survives Learn, Reteach and Back. Focus moves to
     // the relevant heading when navigating via keyboard.
