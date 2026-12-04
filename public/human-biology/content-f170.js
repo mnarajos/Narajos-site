@@ -67,7 +67,7 @@ window.KeystoneHumanData={
           "title": "Microscopy and cell measurements",
           "summary": "Microscopy methods reveal different scales of organisation; image size and actual size must use consistent units.",
           "points": [
-            "A light microscope can examine live cells; electron microscopes offer much greater resolution but require extensive specimen preparation.",
+            "A light microscope uses a light source, stage, objective lens, eyepiece and focus controls. It can examine suitable living cells; electron microscopes offer much greater resolution but require extensive specimen preparation.",
             "TEM reveals thin internal sections; SEM provides detailed images of surfaces.",
             "Preparation affects the evidence. Thin sections help transmitted light pass through and reduce overlap. Stains increase contrast. Observations of living motion need a preparation that preserves cell activity.",
             "Magnification = image size ÷ actual size. Differential centrifugation separates components by sedimentation; a haemocytometer estimates cell concentration from a known chamber volume."
@@ -108,6 +108,41 @@ window.KeystoneHumanData={
                 "1,000"
               ],
               "explain": ""
+            },
+            {
+              "id": "1.1.2-05",
+              "q": "Which part of a light microscope supports the slide?",
+              "a": "Stage",
+              "aliases": ["Microscope stage"],
+              "explain": "The stage supports the slide; the objective lens is positioned close to the specimen."
+            },
+            {
+              "id": "1.1.2-06",
+              "q": "How do the objective lens and eyepiece each contribute to a microscope image?",
+              "a": "The objective forms an enlarged image of the specimen; the eyepiece magnifies that image further.",
+              "aliases": [],
+              "explain": "The objective is near the specimen. The eyepiece is the lens the observer looks through."
+            },
+            {
+              "id": "1.1.2-07",
+              "q": "A specimen is nearly sharp after selecting a higher-power objective. Which focus control is suitable, and why?",
+              "a": "Fine focus: it makes small adjustments to sharpen the image without a large movement towards the slide.",
+              "aliases": [],
+              "explain": "Coarse focus makes larger adjustments. At higher power, fine focus helps reduce the risk of the objective contacting the slide."
+            },
+            {
+              "id": "1.1.2-08",
+              "q": "Why begin with a low-power objective when searching for cells on a slide?",
+              "a": "It usually gives a wider field of view, making the cells easier to locate and centre.",
+              "aliases": [],
+              "explain": "A higher-power view covers a smaller area. Start by finding the specimen before looking at it in greater detail."
+            },
+            {
+              "id": "1.1.2-09",
+              "q": "A compound microscope uses a ×10 eyepiece and a ×40 objective. What is its total optical magnification?",
+              "a": "×400",
+              "aliases": ["400", "400x", "x400"],
+              "explain": "Multiply the two lens magnifications: 10 × 40 = 400. This is separate from measuring an image and its actual size."
             }
           ],
           "scenario": {

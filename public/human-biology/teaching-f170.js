@@ -162,12 +162,14 @@ window.KeystoneHumanLessons = {
       revision: 1,
       explanationTargets: ["comparison", "fractionation"],
       further: [["challenge/f170/cell-microscope-method", "Choose a microscopy method"], ["challenge/f170/f170-microscopy-preparation-transfer", "Choose a preparation for living cells"], ["challenge/f170/f170-fractionation-guided", "Practise separating cell fractions"], ["challenge/f170/f170-fractionation-transfer", "Apply fractionation to a fresh sample"]],
-      goal: "Use microscopy measurements and explain how cell components can be separated into fractions.",
+      goal: "Use light microscopy and measurements, and explain how cell components can be separated into fractions.",
       activate: ["Quick check: how many µm are in 1 mm?", "1 mm = 1,000 µm and 1 µm = 1,000 nm. Convert to the same unit before dividing two lengths."],
       explain: [
         "A scale bar labels a known actual length. The structure and bar are measured on the same image, so resizing both together preserves their ratio.",
         "Magnification is image size ÷ actual size. Resolution is the ability to distinguish two nearby points. Enlarging a blurred image spreads out the same information.",
-        "In transmitted light microscopy, a thin specimen lets light pass through and reduces overlapping layers. A microtome cuts thin sections of prepared tissue. In a temporary wet mount the slide supports the specimen and the coverslip holds it flat in the liquid. A stain can improve contrast, but a preparation that kills cells cannot show their motion."
+        "In transmitted light microscopy, a thin specimen lets light pass through and reduces overlapping layers. A microtome cuts thin sections of prepared tissue. In a temporary wet mount the slide supports the specimen and the coverslip holds it flat in the liquid. A stain can improve contrast, but a preparation that kills cells cannot show their motion.",
+        "In a compound light microscope, the stage supports the slide and light passes through the specimen. The objective lens near the specimen makes an enlarged image; the eyepiece magnifies it further. Focus controls adjust the relative distance between the slide and objective. Coarse focus makes larger adjustments, while fine focus makes smaller ones.",
+        "Start with the lowest-power objective to find and centre the specimen in a wider field of view. If more magnification is needed, select a higher-power objective and use fine focus to sharpen the image without an abrupt large movement towards the slide. More magnification does not necessarily reveal more detail."
       ],
       afterComparison: {
         heading: "Cell fractionation",
