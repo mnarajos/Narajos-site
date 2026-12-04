@@ -491,3 +491,14 @@ Inspected the listed worked states and captions at 320 px and the myelin view at
 | `f175-baseline-pressure.svg`, `/human-biology/#catchup/f175/2.1`, worked step 2 | Reviewed — no change in this reuse. One plotted point and a question mark for the later measurement support the text that one reading cannot establish a trend. |
 
 Inspected each listed worked state and its explanatory text at 320 px, and the nociception placement at 1280 px on the PR #198 branch. Used existing controls to advance; no source or assessment changed. Deferred P2: both nervous-system lessons repeat the same diagram immediately before and within worked steps, increasing scrolling and visual repetition; deciding which placement to remove requires checking the shared teaching and step-reveal design. Other wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+## Human Biology immunity worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `f171-immune-targets.svg`, `/human-biology/#catchup/f171/3.2.1`, worked step 1 | Reviewed — no change in this reuse. The labelled targets distinguish weakened defence, self tissue, a usually harmless antigen and donor tissue; line style also marks weaker defence. |
+| `f171-graft-immune-tradeoff.svg`, same worked example, steps 2–3 | Reviewed — no change in these reuses. The two labelled branches communicate possible reduced graft damage and weaker pathogen defence, without presenting either outcome as certain. |
+| `f171-vaccine-delivery.svg`, `/human-biology/#catchup/f171/3.2.2`, worked step 2 | Reviewed — no change in this reuse. Separate labelled rows distinguish antigen made by recipient cells from direct antigen supply; the caption identifies the model as simplified. |
+| `f171-immune-effectors.svg`, `/human-biology/#catchup/f171/a3`, worked step 3 | Reviewed — no change in this reuse. Labelled rows distinguish antibody secretion, phagocytosis and killing of a recognised infected cell. |
+
+Inspected all listed worked states and explanations at 320 px, and the vaccine-delivery placement at 1280 px on the PR #198 branch. Full phone page views confirmed that the figures themselves are not cropped by the narrower lesson column. Used existing controls to advance; no source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
