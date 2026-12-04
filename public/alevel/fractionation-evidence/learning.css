@@ -1,0 +1,7 @@
+.fraction-table-scroll{max-width:100%;overflow-x:auto;margin:1rem 0}
+.fraction-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:1rem}
+.fraction-table caption{text-align:left;font-weight:700;padding:.4rem 0}
+.fraction-table th,.fraction-table td{padding:.4rem .5rem;border:1px solid var(--osm-line,#cbd7d3);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.fraction-table th:first-child{width:60%}.fraction-table thead{background:var(--acc-soft,#e6f2ef)}
+.fraction-table-scroll:focus-visible{outline:3px solid var(--focus,#1f4fd1);outline-offset:2px}
+.fraction-pilot .osm-routes>a{min-width:0;padding-inline:.15rem;white-space:nowrap;overflow-wrap:normal}

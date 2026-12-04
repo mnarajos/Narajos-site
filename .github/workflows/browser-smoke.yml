@@ -57,6 +57,8 @@ jobs:
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
+      - name: Test A-level fractionation evidence
+        run: node scripts/check-alevel-fractionation-evidence.mjs
       - name: Check mitotic-index assumptions
         run: node scripts/check-mitotic-assumptions.mjs
       - name: Test A-level Topic 3 learning routes
