@@ -512,3 +512,13 @@ Inspected all listed worked states and explanations at 320 px, and the vaccine-d
 | `f171-movement-pathways.svg`, `/human-biology/#catchup/f171/1.2.1.movement`, worked steps 1–2 | Reviewed — no change in these reuses. The two labelled schematic pathways distinguish affected motor-neurone signalling from disrupted brain movement circuits; the caption notes symptoms and progression vary. |
 
 Inspected the listed worked figures and surrounding explanations at 320 px, and the hiatus figure at 1280 px on the PR #198 branch. Full phone page views show the figures within the lesson column; used existing controls to advance. No source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+## Human Biology treatment and evidence worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `f171-fracture-treatment.svg`, `/human-biology/#catchup/f171/2.1`, worked step 2 | Reviewed — no change in this reuse. Labelled simplified side views distinguish support from an external cast and internal fixation; the adjacent explanation notes surgical risks. |
+| `f171-pressure-readings.svg`, `/human-biology/#catchup/f171/4.2.2`, worked steps 1–3 | Reviewed — no change in these reuses. Individual fictional readings, conditions and the missing visit-3 reading are explicitly identified, supporting comparison without inventing a value. |
+| `f177-preclinical-evidence.svg`, `/human-biology/#catchup/f177/a3`, worked step 1 | Reviewed — no change in this reuse. The schematic and caption distinguish a laboratory model response from an as-yet unknown patient benefit. |
+
+Inspected the listed worked states and surrounding explanations at 320 px, fracture treatment at 768 px, and pressure and preclinical evidence at 1280 px on the PR #198 branch. Used existing controls to advance; no source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
