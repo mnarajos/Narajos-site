@@ -26,6 +26,7 @@ try {
     assert.deepEqual(await pilot.locator('.osm-routes a').allTextContents(),['Learn','Revise','Challenge']);
     assert.equal(await pilot.getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),'#lesson-a8-probes');
     assert(await pilot.locator('figure svg[aria-label]').count(), 'the existing probe figure is reused');
+    assert.match(await pilot.innerText(),/only short parts of the strands/i);
     await page.screenshot({path:`/tmp/probe-learn-${width}.png`,fullPage:true});
     await pilot.getByRole('radio',{name:'3′–AGTC–5′'}).check();
     await pilot.getByRole('button',{name:'Check answer'}).press('Enter');

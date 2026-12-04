@@ -11,13 +11,13 @@
   const tasks = {
     'learn-binding': {
       route:'learn', title:'How does a probe find DNA?',
-      intro:`<div class="osm-explanation"><div><p>A DNA probe is a short, single-stranded DNA sequence with a detectable label. After the sample DNA strands have been separated, a complementary probe can bind to a target by base pairing. This is <strong>hybridisation</strong>.</p><p><strong>Worked example:</strong> a probe written 5′–ATGC–3′ pairs with a target written 3′–TACG–5′. A pairs with T, C with G, and the strands run in opposite directions.</p></div>${figure}</div>`,
-      prompt:'Which target strand is complementary and antiparallel to the probe 5′–AGTC–3′?', kind:'choice',
+      intro:`<div class="osm-explanation"><div><p>A DNA probe is a short, single-stranded DNA sequence with a detectable label. After the sample DNA strands have been separated, a complementary probe can bind to a target by base pairing. This is <strong>hybridisation</strong>.</p><p><strong>Worked example:</strong> a probe written 5′–ATGC–3′ pairs with a target written 3′–TACG–5′. A pairs with T, C with G, and the strands run in opposite directions. These four bases show only short parts of the strands; a practical assay needs a sufficiently specific probe.</p></div>${figure}</div>`,
+      prompt:'Which target fragment is complementary and antiparallel to the probe fragment 5′–AGTC–3′?', kind:'choice',
       choices:[['match','3′–TCAG–5′'],['same','3′–AGTC–5′'],['wrong','3′–ACTG–5′']], answer:'match',
       hints:['Compare each base with the base opposite it: A pairs with T and C pairs with G.'],
-      correct:'The bases of 3′–TCAG–5′ pair with 5′–AGTC–3′, and the strands run in opposite directions.',
+      correct:'The bases of 3′–TCAG–5′ pair with 5′–AGTC–3′, and the fragments run in opposite directions.',
       retry:'Check each opposing pair and the 5′ and 3′ labels, then try again.',
-      model:'The target is 3′–TCAG–5′. Each base pairs with its complement in the oppositely directed strand.', next:'learn-signal'
+      model:'The target fragment is 3′–TCAG–5′. Each base pairs with its complement in the oppositely directed strand.', next:'learn-signal'
     },
     'learn-signal': {
       route:'learn', title:'From binding to a signal',

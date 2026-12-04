@@ -29,6 +29,7 @@ clinical advice.
   Q8.1–8.5, informed the demands: describe a single-stranded complementary probe,
   explain making target DNA single-stranded, and interpret a reference. These
   materials were not copied; the new scenarios, sequences and data are original.
+- The four-base examples represent short fragments; a usable probe needs sufficient specificity.
 - A probe detects a complementary sequence under specified assay conditions;
   a retained signal supports binding rather than infallibly proving an allele.
   Controls, interpretation and uncertainty are explicitly separated. A negative
@@ -62,7 +63,7 @@ existing pilot; answers and feedback are restored by its session storage.
 `/alevel/independent-practice/probe-screening/` provides five fresh sections,
 ten book-work questions, each with its own criteria and model answer. The suggested 25–45 minutes
 is an estimate, not a measured completion time. This assignment uses a distinct
-sequence and numerical dataset. The complementary probe opposite target
+sequence and numerical dataset. The complementary probe fragment opposite target
 5′–GACT–3′ is 3′–CTGA–5′, equivalently 5′–AGTC–3′. Its simulated validation
 matrix has 12 true positive, 3 false negative, 4 false positive and 56 true
 negative results: 3/15 = 20% missed among known target-containing samples;
