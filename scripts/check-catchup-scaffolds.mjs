@@ -104,13 +104,24 @@ export async function checkCatchupScaffolds(browser, base) {
           const teaching = page.locator(".ks3-lesson");
           const firstCheck = teaching.locator("[data-catchup-check]").first();
           assert(await firstCheck.isVisible(), `${url}: inline check`);
-          await firstCheck.getByRole("radio").first().press("Enter");
+          const wrong = firstCheck.locator('button[data-feedback]:not([data-correct])').first();
+          const wrongText = await wrong.innerText(), expectedFeedback = await wrong.getAttribute("data-feedback");
+          await wrong.focus(); await page.keyboard.press("Enter");
           await firstCheck.getByRole("button", {name: "Check", exact: true}).press("Enter");
-          assert((await firstCheck.locator(".ks3-feedback").innerText()).trim(), `${url}: feedback`);
+          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim(), expectedFeedback.trim(), `${url}: specific feedback`);
+          await page.reload();
+          assert.equal(await firstCheck.getByRole("radio", {name: wrongText, exact: true}).getAttribute("aria-checked"), "true", `${url}: response survives reload`);
+          assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim(), expectedFeedback.trim(), `${url}: feedback survives reload`);
           await narrow(teaching, `${url} teaching`);
           await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise", exact: true}).click();
           const question = page.locator(".school-check-inline");
           assert(await question.getByRole("radio").count(), `${url}: direct Revise choices`);
+          const reviseChoice = question.getByRole("radio").first();
+          const reviseValue = await reviseChoice.getAttribute("value");
+          await reviseChoice.check();
+          await question.getByRole("button", {name: "Reteach", exact: true}).click();
+          await page.getByRole("button", {name: "Return to question", exact: true}).first().click();
+          assert.equal(await question.locator('input[name="answer"]:checked').getAttribute("value"), reviseValue, `${url}: Reteach restores the response`);
           await narrow(question, `${url} Revise`);
           continue;
         }

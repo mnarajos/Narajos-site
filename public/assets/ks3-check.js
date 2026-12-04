@@ -33,16 +33,19 @@
         if (attr === "aria-checked") button.tabIndex = button === choice ? 0 : -1;
       }
       if (changed) status.textContent = "";
+      question.dispatchEvent(new Event("ks3-check-change"));
       return;
     }
 
     const selected = question.querySelector('button[data-feedback][aria-pressed="true"], button[data-feedback][aria-checked="true"]');
     if (!selected) {
       status.textContent = "Choose an answer before checking.";
+      question.dispatchEvent(new Event("ks3-check-change"));
       return;
     }
     if (!selected.hasAttribute("data-correct")) {
       status.textContent = selected.dataset.feedback;
+      question.dispatchEvent(new Event("ks3-check-change"));
       return;
     }
     status.innerHTML = window.KeystoneFeedback?.markup("correct", {
@@ -51,6 +54,7 @@
     }) ?? "Correct.";
     status.append(" ", selected.dataset.feedback);
     solved.add(question);
+    question.dispatchEvent(new Event("ks3-check-change"));
   });
 
   document.addEventListener("keydown", event => {

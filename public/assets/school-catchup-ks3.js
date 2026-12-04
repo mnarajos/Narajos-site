@@ -62,21 +62,17 @@ function addInlineSupport(model, hints, lessonId) {
         feedback.textContent = typeof saved.feedback === "string" ? saved.feedback : "";
       }
     } catch (_) { /* The check still works in memory when storage is unavailable. */ }
-    card.addEventListener("click", event => {
-      if (!event.target.closest("button[data-feedback], button.ks3-check-button")) return;
-      // The shared checker handles the same click at document level.
-      setTimeout(() => {
-        const choice = choices.find(button => button.getAttribute("aria-checked") === "true");
-        try { sessionStorage.setItem(key, JSON.stringify({prompt: heading.textContent, answer: choice?.textContent || "", feedback: feedback.textContent})); }
-        catch (_) {
-          if (!model.querySelector("[data-inline-storage-warning]")) {
-            const warning = document.createElement("p");
-            warning.dataset.inlineStorageWarning = ""; warning.setAttribute("role", "status");
-            warning.textContent = "Your answers cannot be saved in this tab. Keep this page open to retain them.";
-            model.prepend(warning);
-          }
+    card.addEventListener("ks3-check-change", () => {
+      const choice = choices.find(button => button.getAttribute("aria-checked") === "true");
+      try { sessionStorage.setItem(key, JSON.stringify({prompt: heading.textContent, answer: choice?.textContent || "", feedback: feedback.textContent})); }
+      catch (_) {
+        if (!model.querySelector("[data-inline-storage-warning]")) {
+          const warning = document.createElement("p");
+          warning.dataset.inlineStorageWarning = ""; warning.setAttribute("role", "status");
+          warning.textContent = "Your answers cannot be saved in this tab. Keep this page open to retain them.";
+          model.prepend(warning);
         }
-      }, 0);
+      }
     });
     const hint = document.createElement("details"), summary = document.createElement("summary");
     summary.textContent = "Hint";
