@@ -137,7 +137,7 @@ understanding and does not demonstrate hands-on competence.
 | 8 Chloroplast dehydrogenase | `#practical-8-simulation`, controls, blank and `dcpip` questions | Differentiate electron-transfer proxy from carbon fixation; inspect fresh progressive application. |
 | 9 Single-cell respiration | `/alevel/respiration/`, methylene-blue method and Apply tasks | Map existing harder items and use an appropriate fresh capillary/CO₂ reasoning item in energy work. |
 | 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Preserve both; check taxis/kinesis, controls, ethics and assignable task scope. |
-| 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Preserve both Benedict's methods and their assay-specific relationships, blanks and filters. The direct `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) already supply harder application; do not duplicate them. The `#practical-11-practice` link labelled Independent Practice currently opens the practical teaching page. Apply is separately linkable but its written review requires typed text; book-only suitability and its duration need further work. |
+| 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Both Benedict's methods and their assay-specific relationships, blanks and filters remain unchanged. The practical Challenge route links the existing `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) in new tabs, keeping the practical open. `#practical-11-practice` still opens the original worked teaching, now labelled Worked practice. Apply is an online activity: its written review requires typed text and the earlier questions require on-screen responses; its book-only suitability and duration remain unverified. |
 | 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | Preserve both; check clustered sampling, alternative explanations and assignment scope. |
 
 ## Implementation and quality-assurance log
@@ -149,7 +149,21 @@ rendered desktop/mobile/keyboard checks, PR and commit, plus unresolved gaps.
 State explicitly whether results are source review, local tests, preview or
 production. Do not describe an unreviewed placeholder as completed teaching.
 
-**Topic 6 precision and provision review — local work, awaiting integration.**
+**RP11 Challenge routes — local work, awaiting integration.** AQA 7402 §3.6.4
+and RP11: the practical now offers its existing calibration-design and
+unfamiliar-data activities as distinct Challenge choices. Both and Open
+simulation use a new tab so the original practical remains open. The legacy
+`#practical-11-practice` bookmark still reaches the worked teaching and is
+labelled Worked practice. Neither simulator content nor its saved-state or
+answer-checking engine changed. Local Chromium checks cover the checked practical
+response and draft through each new-tab journey, direct links, browser history,
+simulator resume, blocked storage, keyboard and 320/1280 px layouts; the
+existing RP11 simulation, catch-up and course practical checks also passed.
+The simulator's breadcrumb opens a fresh practical page; return to the original
+tab to continue its work. A book-only assignment and its duration remain
+unverified. Remote CI and production have not been checked for this local work.
+
+**Topic 6 precision and provision review — [PR #260](https://github.com/mnarajos/Narajos-site/pull/260), awaiting integration.**
 The myelination questions now distinguish local current spreading beneath myelin
 from action potentials being regenerated at nodes; AChE questions and the
 existing synapse diagram activity distinguish prolonged availability in the

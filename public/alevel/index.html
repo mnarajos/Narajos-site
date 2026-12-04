@@ -4823,6 +4823,7 @@ var leavePractical=null,leaveOsmosisPilot=null,leavePlantTransport=null,viewedRo
 var rp11CatchupWork=null,rp11LastFocus=null;
 function practicalPracticeLink(number){
  if(number===6)return '<p class="rp-independent"><a href="/alevel/independent-practice/antimicrobial-evidence/" target="_blank" rel="noopener noreferrer" aria-describedby="rp6-practice-new-tab">Independent Practice</a> <span id="rp6-practice-new-tab">(opens in a new tab)</span></p>';
+ if(number===11)return '<p class="rp-independent"><a href="#practical-11-practice">Worked practice</a></p>';
  return '<p class="rp-independent"><a href="#practical-'+number+'-practice">Independent Practice</a></p>';
 }
 function addPilotPracticeLink(host,number){
@@ -4832,7 +4833,7 @@ function addPilotPracticeLink(host,number){
 function practicalResources(number){
  var r=RPS[number-1],sim=RP_SIMULATIONS[number];
  var concept=DATA[r[2]].byId[r[3]];
- var newTab=number===3||number===4||number===7||number===9||number===12;
+ var newTab=number===3||number===4||number===7||number===9||number===11||number===12;
  var secondary=number===3?"Osmosis theory":"Review key ideas";
  return '<div class="rp-resources">'+
   (sim?'<a href="'+sim+'"'+(newTab?' target="_blank" rel="noopener noreferrer" aria-describedby="rp-simulation-new-tab"':'')+'>Open simulation</a>'+
@@ -4858,7 +4859,13 @@ function legacyPracticalRoute(hash){
 function practicalLearningRoutes(number,current){
  return courseLearningRoutes({
   learn:practicalRoute(number,"learn"),revise:number===12?"#lesson-a7-fieldwork":practicalRoute(number,"revise"),challenge:practicalRoute(number,"challenge")
- },current,number===6?null:"challenge");
+ },current,number===6||number===11?null:"challenge");
+}
+function rp11ChallengeChoices(){
+ return '<section class="osmosis-pilot" aria-labelledby="rp11-challenge-heading"><div class="osm-task">'+
+  '<h2 id="rp11-challenge-heading">Challenge activities</h2><p id="rp11-challenge-new-tab">Activities open in a new tab. Return to this tab to continue your practical.</p>'+
+  '<p><a class="btn" href="/alevel/glucose-calibration/?activity=chal" target="_blank" rel="noopener noreferrer" aria-describedby="rp11-challenge-new-tab">Design a calibration</a><br>Choose standards and a dilution.</p>'+
+  '<p><a class="btn" href="/alevel/glucose-calibration/?activity=apply" target="_blank" rel="noopener noreferrer" aria-describedby="rp11-challenge-new-tab">Unfamiliar data</a><br>Interpret results and methods.</p></div></section>';
 }
 function practicalReviseIntro(r){
  var concept=DATA[r[2]].byId[r[3]];
@@ -4875,7 +4882,7 @@ function syncPracticalMode(number,mode){
  var rp6Teaching=rp6&&mode==='learn'&&rp6.task==='learn-reteach';
  learn.hidden=mode!=="learn"||!!rp6Teaching;
  if(learn.hidden)learn.querySelectorAll("[data-feedback-animate]").forEach(function(node){node.removeAttribute("data-feedback-animate");});
- choice.innerHTML=number===6&&(mode==='challenge'||rp6Teaching)?'<div id="rp6-evidence-pilot"></div>':mode==="revise"?practicalReviseIntro(RPS[number-1]):
+ choice.innerHTML=number===6&&(mode==='challenge'||rp6Teaching)?'<div id="rp6-evidence-pilot"></div>':number===11&&mode==="challenge"?rp11ChallengeChoices():mode==="revise"?practicalReviseIntro(RPS[number-1]):
   mode==="challenge"?routeInDevelopment("Challenge activities for this practical are in development.",practicalRoute(number,"revise"),"Open Revise"):"";
  var nav=main.querySelector(".learning-routes");
  if(nav)nav.outerHTML=practicalLearningRoutes(number,mode);

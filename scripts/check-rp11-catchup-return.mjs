@@ -118,10 +118,15 @@ try {
     await catchup(simulation);
     await back(simulation);
     assert.equal(await simulation.locator("#rp-activity input[type=text]").first().inputValue(), "4");
-    await simulation.getByRole("link", { name: "Open simulation", exact: true }).click();
-    await simulation.getByRole("link", { name: "Resume method practice" }).click();
-    await simulation.locator("#in-c2").waitFor();
-    assert.equal(await simulation.locator("#in-c2").inputValue(), "0.8");
+    const [reopened] = await Promise.all([
+      simulation.waitForEvent("popup"),
+      simulation.getByRole("link", { name: "Open simulation", exact: true }).click()
+    ]);
+    await reopened.getByRole("link", { name: "Resume method practice" }).click();
+    await reopened.locator("#in-c2").waitFor();
+    assert.equal(await reopened.locator("#in-c2").inputValue(), "0.8");
+    assert.equal(await simulation.locator("#rp-activity input[type=text]").first().inputValue(), "4");
+    await reopened.close();
   } finally { await simulation.close(); }
 
   assert.deepEqual(errors, []);
