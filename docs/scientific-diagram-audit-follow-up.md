@@ -299,7 +299,7 @@ Inspected the worked isotope comparison at 320 and 768 px and the ion comparison
 
 Inspected the worked example with its surrounding explanation at 320, 768 and 1280 px on the PR #198 branch. The later first question supplies a table of arrangements and leaves the comparison to the pupil; keyboard selection and correct feedback passed at 320 and 1280 px. The full shared periodic table appears in both lesson and worked example, resulting in a long mobile page; defer deciding whether to reduce this repetition until its teaching role and shared contexts are assessed. No source changed. Contrast, colour-vision simulation, actual zoom, screen-reader and other reuse checks remain. See PRs #198 and #230; the shared periodic-table repairs remain owned by their existing work.
 
-Further discovery, **Not reviewed**: source references in `school-catchup-year9-scaffolds.js` identify candidate stills for folded exchange surfaces, concentrated-brine cell, lamp efficiency, dissolved ions and tissue growth. Confirm that each state actually mounts, group any reused sources, and inspect teaching and assessment contexts before assigning outcomes; this list is not visual or scientific verification. See PR #230.
+Further discovery, **Not reviewed**: source references in `school-catchup-year9-scaffolds.js` identify candidate stills for concentrated-brine cell, lamp efficiency and tissue growth. Confirm that each state actually mounts, group any reused sources, and inspect teaching and assessment contexts before assigning outcomes; this list is not visual or scientific verification. See PR #230.
 
 
 ## Year 9 cell-structure scaffold diagrams
@@ -323,3 +323,13 @@ Inspected the animal-cell state at 320 px, muscle state at 320 and 768 px, and p
 | `gutTransport()` / `concentrationPanel()` in the same file, active-transport step 3 | Reviewed — no change. The labelled lumen and cell, particle counts, carrier and direction arrow illustrate a lower-to-higher concentration example. The caption identifies energy from respiration; the carrier intentionally intersects the membrane. |
 
 Inspected both step-1 panels at 320 and 768 px and the gut panel at 320 and 1280 px in the actual lesson journey on the PR #198 branch. Inspected the step-3 question at 320 px: its separate assessment diagram supplies the concentration comparison without naming the process; the teaching panel is behind the question overlay. All three initial questions accepted keyboard responses and advanced with positive feedback at 320, 768 and 1280 px. No diagram or assessment content changed. Other width/state inspections, colour-vision, measured contrast, actual zoom, manual screen-reader and additional reuse checks remain. See PRs #198 and #230.
+
+
+## Year 9 exchange surfaces and dissolved ions
+
+| Source and context | Outcome |
+| --- | --- |
+| `exchangeSurface()` in `public/assets/school-catchup-year9-scaffolds.js`, `/science-catch-up/lesson/?topic=gas-exchange`, guided question | Reviewed — no change. A flat surface and a folded surface have the same overall width; the longer folded boundary supports the comparison. The text alternative describes the forms without stating the assessed effect. The small width caption repeats the question at phone size. |
+| `dissolvedIons()` in the same file, `/science-catch-up/lesson/?topic=ionic-conduction`, worked example | Reviewed — no change for the new salt-solution figure. Charge signs and arrows show each ion moving toward the oppositely charged electrode; the caption says water molecules are omitted. The separately inventoried solid and molten figures also appear in this example. |
+
+Inspected the actual guided question and the worked example at 320, 768 and 1280 px on the PR #198 branch; the relevant questions were answered with keyboard and positive feedback at all three widths. The solution and molten figures place electrode polarities on opposite sides, but each uses explicit signs and correct arrow directions; consider consistent orientation as a P2 follow-up only if it helps comparison without changing meaning. The shared air-sac and molten-salt sources remain recorded in PR #198. Colour-vision simulation, measured contrast, actual zoom, manual screen-reader and additional reuse checks remain. No source changes. See PRs #198 and #230.
