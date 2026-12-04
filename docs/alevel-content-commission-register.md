@@ -348,7 +348,9 @@ removed from deletion feedback. All original keyed positions, answer
 indices and gel graphic remain; probe resources are unchanged. The mixed PCR
 question adds a targeted Reteach link to the existing fragment recap. The shared
 spot renderer now retains the existing named targets, including the three
-suspects, for assistive technology. Action-potential spots remain generically
+suspects, for assistive technology. The gel legend is a separate readable
+caption, clear of the spot controls; band and target positions and the diagram’s
+accessible description are unchanged. Action-potential spots remain generically
 named to avoid disclosing the answer; label-placement targets are unchanged.
 
 Local Chromium checks at 320 and 1280 CSS px used Poppins fixtures and keyboard
