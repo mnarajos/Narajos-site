@@ -118,6 +118,7 @@ try {
   await audit(page,'#fingerprint-pilot',`Challenge ${width}`);
   await page.screenshot({path:`/tmp/fingerprint-challenge-${width}.png`,fullPage:true});
   await pilot.getByRole('link',{name:/Continue: Evaluate a reported match/}).press('Enter');
+  await pilot.getByRole('heading',{name:'Evaluate a reported match'}).waitFor();
   assert.match(await pilot.innerText(),/negative control prepared without sample or reference DNA/i);
   await pilot.locator('textarea').fill('The control needs investigation and a match cannot establish presence.');
   await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
