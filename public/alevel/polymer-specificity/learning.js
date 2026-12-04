@@ -85,10 +85,11 @@
     'challenge-predict':{learn:'learn-linkages'},'challenge-data':{learn:'learn-transfer'},'challenge-limits':{learn:'learn-transfer'},'challenge-design':{learn:'learn-transfer'}
   };
   const pilots = {};
+  const sharedMemory = Object.create(null);
   for (const concept of ['polysac','enzymes']) {
     pilots[concept] = window.NarajosLearningPilot.create({
       practicalId:`polymer-${concept}`,pageHeadingId:'polymer-heading',topicHref:'#topic-a1',showTopicLink:false,
-      storagePrefix:'narajos.alevel.polymer-evidence.v1.',tasks,previousTask,modeMatches,singleReteach:true,
+      storagePrefix:'narajos.alevel.polymer-evidence.v1.',memory:sharedMemory,tasks,previousTask,modeMatches,singleReteach:true,
       routeInfo:{learn:{title:'Learn',description:'Compare unfamiliar carbohydrate structures and connect them to enzyme specificity.',first:'learn-structure'},challenge:{title:'Challenge',description:'Apply the comparison and evaluate enzyme evidence.',first:'challenge-predict'}},
       targetedTeaching:()=>teaching,reteachTarget:()=> 'learn-specificity'
     });

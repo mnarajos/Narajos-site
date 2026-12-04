@@ -14,7 +14,8 @@
     const { tasks, previousTask = {}, hintTerms = {}, wordHelpTargets = {}, routeInfo,
       practicalId, pageHeadingId, topicHref = "#topic-a2", showTopicLink = true } = config;
     const PREFIX = config.storagePrefix;
-    const memory = Object.create(null);
+    // Callers sharing one activity may opt in to the same in-memory draft cache.
+    const memory = config.memory || Object.create(null);
     const href = (id) => `#${practicalId}?route=${tasks[id].route}&task=${id}`;
     function read(key) {
       if (memory[key]) return { ...memory[key] };

@@ -188,11 +188,50 @@ try {
     await dark.goto(app+'#polymer-polysac?route=challenge&task=challenge-data');
     await audit(dark,'#polymer-pilot','dark Challenge');
   } finally {await dark.close();}
+  // Both concept entrances address the same task and must share the newest
+  // draft in both directions while the same application document stays open.
+  const shared=await browser.newPage({viewport:{width:320,height:850}});
+  try{
+    const polysac=app+'#polymer-polysac?route=challenge&task=challenge-data';
+    const enzymes=app+'#polymer-enzymes?route=challenge&task=challenge-data';
+    await shared.goto(polysac);
+    await shared.evaluate(()=>{window.polymerDraftSentinel=true;});
+    await shared.locator('#polymer-pilot textarea').fill('Draft A from polysaccharides');
+    await shared.getByRole('button',{name:'Review answer'}).press('Enter');
+    await shared.goto(enzymes);
+    assert(await shared.evaluate(()=>window.polymerDraftSentinel),'concept switch retains the same document');
+    assert.equal(await shared.locator('#polymer-pilot textarea').inputValue(),'Draft A from polysaccharides');
+    assert.match(await shared.locator('#polymer-pilot .osm-feedback').innerText(),/site has not marked/i,'review follows the shared draft');
+    await shared.locator('#polymer-pilot textarea').fill('Draft B from enzymes');
+    await shared.goto(polysac);
+    assert.equal(await shared.locator('#polymer-pilot textarea').inputValue(),'Draft B from enzymes','enzyme edit appears through polysaccharides');
+    assert.equal(await shared.locator('#polymer-pilot .osm-feedback').innerText(),'','editing clears the old review in both entrances');
+    await shared.getByRole('button',{name:'Review answer'}).press('Enter');
+    await shared.locator('#polymer-pilot textarea').fill('Draft C from polysaccharides');
+    await shared.goto(enzymes);
+    assert.equal(await shared.locator('#polymer-pilot textarea').inputValue(),'Draft C from polysaccharides','polysaccharide edit appears through enzymes');
+    assert.equal(await shared.locator('#polymer-pilot .osm-feedback').innerText(),'','reverse edit also clears the old review');
+    await shared.reload();
+    assert.equal(await shared.locator('#polymer-pilot textarea').inputValue(),'Draft C from polysaccharides','latest shared draft survives reload with session storage');
+  } finally {await shared.close();}
   const unavailable=await browser.newPage({viewport:{width:320,height:850}});
   try{
     await unavailable.addInitScript(()=>{Object.defineProperty(window,'sessionStorage',{get(){throw new DOMException('Unavailable','SecurityError');}})});
-    await unavailable.goto(app+'#polymer-polysac?route=learn');
+    const polysac=app+'#polymer-polysac?route=challenge&task=challenge-data';
+    const enzymes=app+'#polymer-enzymes?route=challenge&task=challenge-data';
+    await unavailable.goto(polysac);
     assert.match(await unavailable.locator('#polymer-pilot .osm-storage').innerText(),/kept on this page only/i);
+    await unavailable.locator('#polymer-pilot textarea').fill('Unsaved A');
+    await unavailable.goto(enzymes);
+    assert.equal(await unavailable.locator('#polymer-pilot textarea').inputValue(),'Unsaved A');
+    await unavailable.locator('#polymer-pilot textarea').fill('Unsaved B');
+    await unavailable.goto(polysac);
+    assert.equal(await unavailable.locator('#polymer-pilot textarea').inputValue(),'Unsaved B');
+    await unavailable.locator('#polymer-pilot textarea').fill('Unsaved C');
+    await unavailable.goto(enzymes);
+    assert.equal(await unavailable.locator('#polymer-pilot textarea').inputValue(),'Unsaved C');
+    await unavailable.reload();
+    assert.equal(await unavailable.locator('#polymer-pilot textarea').inputValue(),'','unavailable storage does not claim reload persistence');
   } finally {await unavailable.close();}
   assert.deepEqual(errors,[],'no runtime errors');
   console.log('Polymer Learn, Challenge and Independent Practice: desktop/320px, calculations, support, returns, axe and reflow passed.');
