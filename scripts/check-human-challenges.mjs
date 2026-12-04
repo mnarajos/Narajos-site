@@ -148,6 +148,24 @@ function route(hash){location.hash="#"+hash;events.hashchange();
  const modal=elem("leave-dialog");
  if(!modal.hidden&&typeof elem("leave-confirm").onclick==="function"){elem("leave-confirm").onclick();events.hashchange();}
 }
+// Unit Revise must combine retrieval and application without selecting stretch.
+for (const unit of ["f170", "f171"]) {
+ for (let i=0; i<10; i++) {
+  app.discard(); app.route("challenge/"+unit+"/unit-revise", html=>{main.innerHTML=html;});
+  const state=JSON.parse(data.get("narajos-human-challenge-v2-session"));
+  const questions=state.queue.map(id=>db.questions.find(q=>q.id===id));
+  assert(questions.some(q=>q.level==="core"),unit+" unit Revise lacks retrieval");
+  assert(questions.some(q=>q.level==="apply"),unit+" unit Revise lacks application");
+  assert(questions.every(q=>q.level!=="stretch"),unit+" unit Revise selected stretch");
+  assert(questions.every((q,index)=>!index || (questions[index-1].level!=="apply" || q.level==="apply")),unit+" application should follow retrieval");
+ }
+ app.discard();
+}
+app.route("challenge/f170/core", html=>{main.innerHTML=html;});
+const legacyCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
+app.route("challenge/f170/core", html=>{main.innerHTML=html;});
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,legacyCore.queue,"Existing core session should resume unchanged");
+app.discard();
 route("challenge/f170");
 assert(main.innerHTML.includes("Exam-style focus")&&main.innerHTML.includes("Fix mistakes"),"F170 mode chooser missing");
 route("challenge/f170/all");
