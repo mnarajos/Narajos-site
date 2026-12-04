@@ -42,6 +42,9 @@ assert.deepEqual(mixed.items[4], ['Many enzymes are proteins with a specific ter
 assert.match(mixed.why, /shape and chemical interactions.*more than one related substrate/i);
 assert.equal(traps[2].alt, mixed.alt); assert.match(traps[2].why, /not living things/i);
 assert.doesNotMatch(traps[2].why, /enzymes are proteins/i);
+const boiledControl = traps.find(q => q.q === 'A student tests whether an enzyme in apple juice causes it to turn brown. Which is the best control?');
+assert(boiledControl); assert.equal(boiledControl.a, 0);
+assert.match(boiledControl.why, /may also change other components.*supports enzyme involvement but does not prove it/is);
 const modelSource = readFileSync('public/teaching/simulations/enzyme-kinetics/index.html', 'utf8');
 assert.match(modelSource, /In this model, each enzyme matches one of the substrates shown/);
 assert.match(modelSource, /some enzymes act on more than one related substrate/i);

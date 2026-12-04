@@ -160,7 +160,7 @@ positions and keys remain. In `a1-enzymes` positions 6 and 10 and the
 `a1-traps1` enzyme-sorting variants, specificity no longer asserts that every
 enzyme has exactly one substrate; the notes explain the role of shape and
 chemical interactions, distinguish binding from catalysis, and acknowledge that
-many enzymes are proteins. The kinetics model retains its existing choices and
+many enzymes are proteins. The boiled-juice control explains that heating may change other components and that a difference supports, but does not prove, enzyme involvement. The kinetics model retains its existing choices and
 mechanism, with its one-to-one matching identified as a model. Existing
 teaching, RP1, question sets and model routes remain in place.
 
