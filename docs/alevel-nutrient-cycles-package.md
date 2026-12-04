@@ -1,6 +1,6 @@
 # Topic 5: nutrient cycles and eutrophication
 
-**Status:** isolated content and focused checks on the `c16cbd1d` baseline; not yet wired into the course page, reviewed in its final shell, or deployed. The estimated 25–45 minutes for Independent Practice has not been measured with learners.
+**Status:** integrated locally on the Topic 5/RP6 stack; not merged or deployed. The estimated 25–45 minutes for Independent Practice has not been measured with learners. Confirm final-head CI and preview after the parent branches integrate.
 
 ## Scope and existing provision
 
@@ -14,8 +14,8 @@ The new module uses the shared learning pilot and the existing nitrogen, phospho
 
 | Route | Tasks and educational purpose |
 | --- | --- |
-| Learn | `learn-decomposition`, `learn-oxygen`, `learn-phosphorus`, `learn-transfer`, `learn-water`: extracellular digestion and ammonification; conditions for nitrogen pathways; mycorrhizal exchange; a changed-soil application; fertiliser, algal growth and oxygen reasoning. |
-| Challenge | `challenge-tracer`, `challenge-tracer-interpret`, `challenge-fungi`, `challenge-water`: percentage points and labelled nitrogen; a limited end-point inference; experimental comparison of phosphate movement; evaluation of stream evidence. |
+| Learn | Nitrogen: `learn-decomposition`, `learn-oxygen`, `learn-transfer`; phosphorus: `learn-phosphate-flow`, `learn-phosphorus`; fertiliser and eutrophication: `learn-fertiliser`, `learn-water`. These develop decomposition, nutrient transfer and oxygen reasoning within each selected subtopic. |
+| Challenge | Nitrogen: `challenge-tracer`, `challenge-tracer-interpret`; phosphorus: `challenge-fungi-predict`, `challenge-fungi`; fertiliser and eutrophication: `challenge-water-predict`, `challenge-water`. Each sequence moves from prediction or calculation to interpretation of evidence and its limitations. |
 | Independent Practice | `/alevel/independent-practice/nutrient-cycles/`: nine book-work questions, with an individually revealed self-review for each, covering soil evidence, tracer design, mycorrhizae, harvesting and drainage. The time is an estimate. |
 
 The three existing topic-specific question banks remain Revise. The new data and investigations are original, explicitly **simulated**, and are not published observations. Written answers use self-review; they are not automatically marked. Existing diagrams are reused in context rather than redrawn.
@@ -34,9 +34,9 @@ Assessment skills were checked against the legitimately accessible [June 2023 AQ
 
 ## Integration and remaining verification
 
-- Wait for the coordinator's #242 baseline and overlapping Topic 5/RP6 work to integrate; then rebase against current main. Do not overwrite the parallel `index.html`, shared pilot or browser workflow changes.
-- Load the existing shared pilot, `catchup-energy-neural-figures.js` and `catchup-fertiliser-release.js` before `nutrient-cycles/learning.js`. Wire the new hash contract into the real course shell, connect the relevant topic entrances, preserve old catch-up aliases and all existing Revise questions, and register the focused check in regular browser CI.
-- Make route transitions and Revise returns preserve the original response, feedback and context. Confirm direct entry, existing links and Independent Practice returns in the actual shell; the isolated fixture cannot prove those journeys.
-- Run the focused test and the applicable full site/browser checks on the integrated final head. Review actual desktop and narrow layouts again, including the full shell and screen-reader navigation where available. Check the calculations and teaching in an independent subject review.
+- The course shell loads the existing shared pilot and figures before `nutrient-cycles/learning.js`. Each subtopic has its own `#nutrient-nitrogen`, `#nutrient-phosphorus` or `#nutrient-fertil` Learn and Challenge routes. Existing `#catchup-a5-*` links remain available as key ideas and existing `#lesson-a5-*` banks remain Revise. The focused test is registered in browser CI.
+- The shared pilot's `singleReteach` option prevents duplicate support controls. The course retains a checked topic question while the learner moves through the matching Learn and Challenge and offers a return to that same question.
+- Local real-shell Chromium and scoped axe checks at 320, 390 and 1280 CSS pixels covered all three topic entries, relevant route switches, checked-question selection and feedback returns, Hint/Help timing and individual self-review. The site validation passed. These are CSS viewport emulations, not physical-phone or manual screen-reader tests.
+- Rebase on the corrected Topic 5 energy head without losing its table-layout fix. Run focused and relevant wider checks on the resulting commit and review its desktop and narrow rendered layouts. The challenge-prediction additions and final route integration need independent review. Manual screen-reader use, physical-device testing and learner timing have not been carried out.
 
 No claim is made here that student learning, the suggested completion time or the full integrated course journey has been empirically validated.
