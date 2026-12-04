@@ -108,9 +108,9 @@ details identify real provision or a remaining verification task.
 | Biomass, productivity and farming · 3.5.3 | L/R `biomass`, `productivity`, `farming`; mixed `ctx5`, `pass5b`, and `#practice-prodeff`. Inspect quantitative application and coherent IP. | U |
 | Nutrient cycles and eutrophication · 3.5.4 | Baseline L/R `nitrogen`, `phosphorus`, `fertil` and existing figures lacked the inspected worked/guided transfer and sustained Challenge/IP. The fertiliser overstatement was corrected in #242; [#246](https://github.com/mnarajos/Narajos-site/pull/246) supplies the three teaching/Challenge journeys and assignment. | P1 at baseline; reassess remaining scope |
 | **6. Responses, receptors and cardiac control** · 3.6.1 / RP10 | L/R `tropisms`, `taxes`, `reflex`, `pacinian`, `eye`, `heartrate`, `hrcontrol`; preserve choice-chamber and cardiac models. Assess progressive reasoning and IP. | U |
-| Neurones, synapses and summation · 3.6.2 | L/R `resting`, `actionpot`, `speed`, `synapse`, `summation`; `ctx6` and `pass6` offer application. Check causal sequencing, alternative explanations and assignment. | U |
+| Neurones, synapses and summation · 3.6.2 | L/R `resting`, `actionpot`, `speed`, `synapse`, `summation`; the synapse Learn includes a diagram activity and supported checks. `ctx6`, `pass6`, `pass6b`, `#exam-causal`, `#exam-mechanisms` and `#exam-passages` already offer harder application; preserve them. A sustained direct Challenge and substantial separately assignable neurone/synapse practice were not found in the inspected A-level resources. | P2? |
 | Muscle contraction and fibres · 3.6.3 | L/R `muscle`, `sliding`, `sliding2`, `fibres`; preserve corrected ATP feedback and `/alevel/muscle-contraction/`, which already includes Learn, Revise and Challenge. Check separate assignment coverage. | U |
-| Glucose, kidney and feedback · 3.6.4 / RP11 | L/R `homeo`, `glucose`, `secondmsg`, `diabetes`, `glucal`, `kidney`, `loop`, `adh`; glucose-calibration and co-transport activities. Check mechanism transfer and assay-specific interpretation before adding IP. | U |
+| Glucose, kidney and feedback · 3.6.4 / RP11 | L/R `homeo`, `glucose`, `secondmsg`, `diabetes`, `glucal`, `kidney`, `loop`, `adh`; `ctx6`, `traps6` and `#exam-interpret` include application. `/alevel/independent-practice/co-transport/#kidney` covers kidney co-transport, not the full ADH/medullary-gradient objective. A substantial separate feedback/osmoregulation assignment and a progressive challenge comparing alternative explanations were not found in the inspected resources. Preserve RP11 activities below. | P2? for feedback/osmoregulation; kidney co-transport P3? |
 | **7. Genetic crosses and probability** · 3.7.1 | L/R `genterms`, `codom`, `sexlink`, `dihybrid`, `linkage`, `epistasis`, `chisq`; substantial `/alevel/inheritance-carrier/` IP, including conditional probability and higher-demand application. Preserve it; check direct Challenge access. | P3? |
 | Population genetics and speciation · 3.7.2–3.7.3 | L/R `hardy`, `varsel`, `speciation`; Hardy–Weinberg practice already includes the commission's 0.09 and 0.04 examples. Check assumptions, drift and independent ecological assignment. | U |
 | Ecology, sampling and conservation · 3.7.4 / RP12 | L/R `ecosys`, `interact`, `fieldwork`, `mrrc`, `succession`, `conserve`; both moisture-gradient and sun/shade models and existing fieldwork IP. Check longer independent evidence and assumptions. | U |
@@ -137,7 +137,7 @@ understanding and does not demonstrate hands-on competence.
 | 8 Chloroplast dehydrogenase | `#practical-8-simulation`, controls, blank and `dcpip` questions | Differentiate electron-transfer proxy from carbon fixation; inspect fresh progressive application. |
 | 9 Single-cell respiration | `/alevel/respiration/`, methylene-blue method and Apply tasks | Map existing harder items and use an appropriate fresh capillary/CO₂ reasoning item in energy work. |
 | 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Preserve both; check taxis/kinesis, controls, ethics and assignable task scope. |
-| 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Distinguish both Benedict's methods, their opposite relationships, blank/filter and dilution assumptions. |
+| 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Preserve both Benedict's methods and their assay-specific relationships, blanks and filters. The direct `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) already supply harder application; do not duplicate them. The `#practical-11-practice` link labelled Independent Practice currently opens the practical teaching page. Apply is separately linkable but its written review requires typed text; book-only suitability and its duration need further work. |
 | 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | Preserve both; check clustered sampling, alternative explanations and assignment scope. |
 
 ## Implementation and quality-assurance log
@@ -148,6 +148,27 @@ links, scientific and numerical review, relevant exam references, tests and
 rendered desktop/mobile/keyboard checks, PR and commit, plus unresolved gaps.
 State explicitly whether results are source review, local tests, preview or
 production. Do not describe an unreviewed placeholder as completed teaching.
+
+**Topic 6 precision and provision review — local work, awaiting integration.**
+The myelination questions now distinguish local current spreading beneath myelin
+from action potentials being regenerated at nodes; AChE questions and the
+existing synapse diagram activity distinguish prolonged availability in the
+cleft from an individual molecule remaining bound or guaranteed continued firing.
+The fasting question uses a qualified simplified comparison. Question order,
+keys and existing resources are retained. [AQA 7402 §3.6.2 and §3.6.4](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/organisms-respond-to-changes-in-their-internal-and-external-environments-a-level-only),
+the [Michigan State University action-potential explanation](https://openbooks.lib.msu.edu/neuroscience/chapter/action-potentials/),
+a [study of AChE inhibition and prolonged endplate potentials](https://pmc.ncbi.nlm.nih.gov/articles/PMC9826304/)
+and [Nussey and Whitehead, The endocrine pancreas](https://www.ncbi.nlm.nih.gov/books/NBK30/)
+were checked. AQA June 2023 Paper 2 examiner report Q2.1 and Q6.1–6.3
+(reference 3 above) informed the provision audit; no examination questions were
+reproduced. The assessed rankings remain provisional, not a full Topic 6 audit.
+Local verification passed the focused Topic 6 precision and route checks,
+scientific precision, nervous-diagram and diagram-clarity checks, and the site
+validation set. The focused browser check exercised wrong and correct feedback,
+teaching and Back returns, the synapse model and self-review with keyboard input
+at 320 and 1280 CSS pixels; the views were inspected. Remote CI and production
+have not been checked for this local work. A Challenge/assignment development
+package remains separate; RP11 Apply's independent-work duration is unverified.
 
 **Scientific correction merged in [PR #242](https://github.com/mnarajos/Narajos-site/pull/242) — Topic 8 bee passage.** Source audit of
 `#lesson-a8-pass8b` found a claim that all queens and workers in a colony share
