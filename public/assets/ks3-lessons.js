@@ -16,7 +16,8 @@ export const curriculum = {
           ["Ramp surface", "Smooth plastic", "Smooth plastic"], ["Release point", "Near the top", "Near the top"],
           ["Distance from the ramp foot", "45 cm", "130 cm"]] },
       "Look across each row. Which setting changes and which settings stay the same?",
-      ["Change one factor on purpose. This is the [independent variable]. Here it is the ramp angle. Measure how far the toy rolls from the foot of the ramp to where it stops. This is the [dependent variable].",
+      ["Change the ramp angle on purpose. The factor you change is the [independent variable].",
+       "Measure how far the toy rolls from the foot of the ramp to where it stops. The result you measure is the [dependent variable].",
        "Keep other factors that could affect the result the same. These are [control variables|control variable]. Use the same toy and load, the same ramp surface and the same release point. Let go without pushing.",
        "A clear method lets someone else repeat the test. Use the foot of the ramp as 0 cm each time. Repeat each setup and check whether the readings are similar. To plan scientifically, choose what to change and measure, control other relevant factors, and write a repeatable method."],
       [
@@ -38,11 +39,11 @@ export const curriculum = {
     { unit: "Cells", title: "What do cells look like?", href: "/ks3/cells/" },
     lesson("states-of-matter", "Particles and their Behaviour", "Why doesn’t ice get warmer while it’s melting?",
       { type: "particles", caption: "Particle model of water", panels: [{ label: "Ice", layout: "solid" }, { label: "Liquid water", layout: "liquid" }, { label: "Water vapour", layout: "gas" }] },
-      "Where are the particles close together? Where are they spread out?",
-      ["Use a [particle model] to explain the pictures. Solid particles [vibrate] in fixed positions. In a liquid they are still close together, but they can move past each other.",
-       "A liquid is almost [incompressible]. Its particles are already packed close together, so squeezing it hardly changes its volume.",
-       "As ice warms, its particles have more [kinetic energy] on average. At normal atmospheric pressure, at its melting point, pure ice continues to take in energy, but its temperature stays steady until it has melted. The energy helps overcome attractions between water particles, allowing them to move past each other instead of increasing their average kinetic energy.",
-       "In a [change of state], the arrangement or motion of the particles changes. Gas particles move quickly and spread through the container. Ice, liquid water and water vapour are the same substance."],
+      "Watch the ice warm and melt. What happens to the particles and the temperature?",
+      ["The model represents water particles. In ice they [vibrate] around fixed positions. As ice warms, they vibrate faster.",
+       "At constant pressure, pure ice still takes in energy at its melting point. Its temperature stays steady until it has melted. The energy helps overcome attractions between water particles. It does not increase their average [kinetic energy], the energy of their motion.",
+       "In liquid water the same particles stay close together, but can move past each other. Melting is a [change of state]: the substance is still water.",
+       "Gas particles spread through their container. A liquid is almost [incompressible]: its particles are already close together, so squeezing it hardly changes its volume."],
       [
         check("Which statement describes the particles in ice?", "They vibrate in fixed positions.", "The particles move back and forth around their positions.", [
           ["They never move.", "Particles in ice still vibrate. They stay in fixed positions overall."],
@@ -216,7 +217,7 @@ export const curriculum = {
   8: [
     lesson("health-and-lifestyle", "Health and Lifestyle", "How do we gain nutrition from food?",
       { caption: "Some nutrients in typical foods", headers: ["Food", "Some nutrients it supplies"], rows: [["Wholemeal bread", "Carbohydrate, fibre"], ["Lentils", "Protein, carbohydrate, fibre"], ["Sunflower oil", "Lipid"]] },
-      "Look at the foods. Find one that supplies more than one kind of nutrient.",
+      "These foods contain nutrients. What happens to food after you eat it?",
       ["A [nutrient] is a substance in food that the body uses. A [carbohydrate] or a [lipid] can supply energy. [Protein] supplies building blocks for growth and repair.",
        "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs.",
        "Food travels through the digestive system. Digestion breaks large food molecules into smaller soluble molecules; for example, starch is broken down into sugars. These small molecules are absorbed through the wall of the small intestine into the blood.",
@@ -233,6 +234,10 @@ export const curriculum = {
         check("How can starch from bread reach body cells after it is eaten?", "Digestion breaks it into sugars, which are absorbed into the blood in the small intestine.", "Small soluble sugar molecules pass through the small intestine wall into the blood, which carries them to cells.", [
           ["Starch passes unchanged through the stomach wall directly into cells.", "Large starch molecules must be broken down into smaller soluble molecules before absorption through the small intestine wall into the blood."],
           ["Digestion releases energy from starch in the intestine, and the blood carries the energy to cells.", "Digestion breaks starch into sugars. The blood carries these molecules to cells, where respiration can release energy."]
+        ]),
+        check("Glucose has entered the blood. How can it help a muscle cell?", "Blood carries it to the cell, where respiration releases energy.", "Blood transports glucose. Respiration in cells releases energy from glucose.", [
+          ["It releases energy in the blood before it reaches the cell.", "The blood transports glucose. Cells use it in respiration."],
+          ["It travels through an airway into the muscle.", "Airways carry air to the lungs. Blood transports absorbed glucose to cells."]
         ])
       ],
       "A pupil says bread and oil are enough for a balanced diet because both supply energy. Use the table to explain a problem with that reasoning. How could the body use protein from lentils for growth?",
@@ -241,12 +246,18 @@ export const curriculum = {
     lesson("periodic-table", "The Periodic Table", "How can we predict how elements behave?",
       { type: "periodic", caption: "Compare examples from three groups", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 7", values: ["F · fluorine", "Cl · chlorine", "Br · bromine"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
       "Which elements are in the same column as neon?",
-      ["Elements are ordered by atomic number in the periodic table. A horizontal row is a period and a vertical column is called a [group]. Elements in a group often have similar [chemical properties].",
-       "Lithium, sodium and potassium are reactive metals in Group 1. Fluorine, chlorine and bromine are reactive non-metals in Group 7 (IUPAC group 17). Helium, neon and argon are very unreactive gases in Group 0 (IUPAC group 18). Hydrogen is shown separately at the top of this table. It is a non-metal, not an alkali metal; some tables place it above lithium. A position in the table helps you make a prediction about an unfamiliar element."],
+      ["Elements are ordered by atomic number. A horizontal row is a period. A vertical column is a [group]. Elements in a group often have similar [chemical properties].",
+       "Lithium and sodium are reactive metals in Group 1. Potassium is in the same group. Hydrogen is a non-metal, not an alkali metal. Some tables place it above lithium.",
+       "Fluorine, chlorine and bromine are reactive non-metals in Group 7 (IUPAC group 17). An unfamiliar element in this group is likely to be a reactive non-metal too.",
+       "Helium and neon are very unreactive gases in Group 0 (IUPAC group 18). Argon is in the same group. Use this to predict how argon behaves."],
       [
-        check("Which element shown is in the same group as lithium?", "Sodium", "Lithium and sodium are both in Group 1.", [
-          ["Neon", "Neon is in Group 0. Look for an element directly below lithium."],
-          ["Argon", "Argon is in a different vertical column. Groups are vertical."]
+        check("Potassium is below sodium in Group 1. What would you predict?", "It is a reactive metal.", "Potassium is in the same group as lithium and sodium, which are reactive metals.", [
+          ["It is a very unreactive gas.", "That describes Group 0. Potassium is in Group 1."],
+          ["It is a reactive non-metal.", "Look at the properties of the other Group 1 elements."]
+        ]),
+        check("Iodine is in Group 7 below bromine. What would you predict?", "It is a reactive non-metal.", "Group 7 elements are reactive non-metals.", [
+          ["It is an unreactive gas.", "That describes Group 0. Iodine is in Group 7."],
+          ["It is a reactive metal.", "Group 7 elements are non-metals."]
         ]),
         check("What would you predict about argon from its group?", "It is very unreactive.", "Argon is a Group 0 gas, like helium and neon.", [
           ["It reacts like sodium.", "Sodium is a reactive Group 1 metal. Argon is in Group 0 with helium and neon, which are very unreactive."],
@@ -255,7 +266,7 @@ export const curriculum = {
       ],
       "Rubidium appears directly below potassium in Group 1. Predict one of its chemical properties and explain the link to its position.",
       "Rubidium is likely to be reactive. It belongs to the same group as lithium, sodium, and potassium, which are reactive metals."),
-    { unit: "Motion and Pressure", title: "Why can a balloon be difficult to inflate?", href: "/ks3/particles/" },
+    { unit: "Motion and Pressure", title: "Why is a blocked bicycle pump harder to push?", href: "/ks3/particles/" },
     { unit: "Adaptation and Inheritance", title: "How could darker tree bark make dark insects more common?", href: "/ks3/adaptation/" },
     lesson("separating-techniques", "Separating Techniques", "How can a filter catch sand but let dissolved salt through?",
       { type: "flow", caption: "Salt water containing sand passes through a filter", panels: ["Sand + salt water", "Filter paper", "Sand stays in the paper. Salt solution passes through."] },

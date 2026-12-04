@@ -15,25 +15,26 @@ try {
     const wrong = question.locator("button[data-feedback]:not([data-correct])").first();
     const correct = question.locator("button[data-feedback][data-correct]").first();
     const check = question.getByRole("button", { name: "Check", exact: true });
-    const status = question.getByRole("status");
+    const status = question.locator(".ks3-feedback");
+    const stateAttribute = await wrong.getAttribute("role") === "radio" ? "aria-checked" : "aria-pressed";
     const wrongExplanation = await wrong.getAttribute("data-feedback");
     const correctExplanation = await correct.getAttribute("data-feedback");
 
     // Keyboard selection and a check are separate actions.
     await wrong.focus();
     await page.keyboard.press("Space");
-    assert.equal(await wrong.getAttribute("aria-pressed"), "true", path);
+    assert.equal(await wrong.getAttribute(stateAttribute), "true", path);
     assert.equal((await status.innerText()).trim(), "", `${path}: selection checked the answer`);
     await check.press("Enter");
     assert((await status.innerText()).includes(wrongExplanation), `${path}: missing specific incorrect feedback`);
-    assert.equal(await wrong.getAttribute("aria-pressed"), "true", `${path}: retry lost the response`);
+    assert.equal(await wrong.getAttribute(stateAttribute), "true", `${path}: retry lost the response`);
     assert.equal(await status.locator('[data-learning-feedback="correct"]').count(), 0);
 
     // Selecting a new response must not check it; checking it gives the same
     // shared praise and scientific explanation as a first-attempt success.
     await correct.tap();
-    assert.equal(await correct.getAttribute("aria-pressed"), "true");
-    assert.equal(await wrong.getAttribute("aria-pressed"), "false");
+    assert.equal(await correct.getAttribute(stateAttribute), "true");
+    assert.equal(await wrong.getAttribute(stateAttribute), "false");
     assert.equal(await status.locator('[data-learning-feedback="correct"]').count(), 0);
     await check.tap();
     const praise = status.locator('[data-learning-feedback="correct"]');

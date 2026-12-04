@@ -142,6 +142,16 @@ class ToyRamp extends HTMLElement {
     const point = setup.querySelector("[data-point]");
     const paint = setup.querySelector("[data-paint]");
     const load = setup.querySelector("[data-load]");
+    if (this.hasAttribute("data-guided-angle")) {
+      const extra = document.createElement("details");
+      extra.className = "tr-extra";
+      const summary = document.createElement("summary");
+      summary.textContent = "Explore other settings";
+      extra.append(summary, setup.querySelector(".tr-toys"), setup.querySelector(".tr-placement"),
+        surface.closest("label"), point.closest("label"), setup.querySelector(".tr-extra"));
+      setup.append(extra);
+      this.querySelector(".tr-model > p").textContent = "Roll the car. Change the ramp angle, then roll it again.";
+    }
     const apparatus = this.querySelector(".tr-apparatus svg");
     const support = apparatus.querySelector("[data-support]");
     const board = apparatus.querySelector("[data-board]");

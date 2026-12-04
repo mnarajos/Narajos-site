@@ -19,6 +19,7 @@
   const label = model.querySelector("[data-gas-step]");
   const prompt = model.querySelector("[data-gas-prompt]");
   const output = model.querySelector("#gas-result");
+  output.tabIndex = -1;
   const particleCount = model.querySelector("#gas-particle-count");
   const particleReading = model.querySelector("[data-gas-particles]");
   const volumeReading = model.querySelector("[data-gas-volume]");
@@ -43,9 +44,7 @@
 
   const observations = [
     {before: "Press Start motion. Watch for an outlined dot when a particle hits a wall."},
-    {before: "Keep the box the same size. Predict what happens to pressure when you warm the gas.",
-     action: "Warm the gas", condition: "warm", after: "Look at the pressure bar. Compare it with the starting pressure."},
-    {before: "The gas is back at its starting temperature. Predict what happens to pressure in a smaller box.",
+    {before: "Predict what happens to pressure when the same gas is squeezed into a smaller box.",
      action: "Make the box smaller", condition: "small", after: "Compare box sizes. Watch how often particles hit the moving wall."}
   ];
   let step = 0;
@@ -337,7 +336,7 @@
     change.hidden = freeMode || step === 0 || observed;
     next.hidden = freeMode || !observed || step === observations.length - 1;
     back.hidden = freeMode || step === 0;
-    comparePanel.hidden = !freeMode && !(step === 2 && observed);
+    comparePanel.hidden = !freeMode && !(step === 1 && observed);
   }
 
   function goToStep(index) {
@@ -358,7 +357,7 @@
     selectCondition(observations[step].condition);
     observed = true;
     guideControls();
-    (next.hidden ? compareButton : next).focus();
+    (next.hidden ? output : next).focus();
   });
   free.addEventListener("click", () => {
     freeMode = !freeMode;

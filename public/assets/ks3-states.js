@@ -137,10 +137,22 @@ class KS3StatesModel extends HTMLElement {
     this.innerHTML = `
       <section class="ks3-states-model" aria-labelledby="${heading}">
         <h3 id="${heading}">What changes as a substance warms?</h3>
-        <p>Press Heat once. Watch the solid before it melts.</p>
+        <p>Press Heat once to warm the ice. Press it again to see melting. Compare the particles with the graph each time.</p>
         <figure>
           <canvas width="600" height="332" aria-hidden="true"></canvas>
           <figcaption role="status" data-particle-state></figcaption>
+        </figure>
+        <figure class="ks3-heating-curve">
+          <svg viewBox="0 0 260 155" role="img" aria-labelledby="${heading}-curve-title" aria-describedby="${heading}-curve-desc">
+            <title id="${heading}-curve-title">Heating ice and water</title>
+            <desc id="${heading}-curve-desc">A schematic graph rises as ice warms, stays flat while it melts, then rises as the water warms. A marker shows the current model stage through warming liquid. It is not a scale graph.</desc>
+            <path d="M35 15 V122 H240" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M40 110 L90 65 H170 L220 28" fill="none" stroke="currentColor" stroke-width="3"/>
+            <circle data-curve-marker cx="40" cy="110" r="6" fill="white" stroke="currentColor" stroke-width="3"/>
+            <text x="38" y="12">Temperature</text><text x="90" y="145">Energy supplied →</text>
+            <text x="97" y="55">Melting</text><text x="97" y="83">steady</text>
+          </svg>
+          <figcaption data-curve-caption>Ice warms: the temperature rises. The graph is a model, not a scale graph.</figcaption>
         </figure>
         <div class="ks3-model-controls">
           <button type="button" class="ks3-model-button" data-motion>Play motion</button>
@@ -159,6 +171,8 @@ class KS3StatesModel extends HTMLElement {
     const heat = this.querySelector("[data-heat]");
     const cool = this.querySelector("[data-cool]");
     const trace = this.querySelector("[data-trace]");
+    const marker = this.querySelector("[data-curve-marker]");
+    const curveCaption = this.querySelector("[data-curve-caption]");
     let level = 0;
     let particles = makeParticles(stages[level].phases);
     let clock = 0;
@@ -194,6 +208,19 @@ class KS3StatesModel extends HTMLElement {
     function updateState(direction) {
       const stage = stages[level];
       caption.textContent = (stage.label || (direction > 0 ? stage.heating : stage.cooling)) + ". " + stage.note;
+      const point = [[40,110], [90,65], [130,65], [170,65], [220,28]][level];
+      marker.hidden = !point;
+      marker.style.display = point ? "" : "none";
+      if (point) {
+        marker.setAttribute("cx", point[0]); marker.setAttribute("cy", point[1]);
+      }
+      curveCaption.textContent = [
+        "Ice warms: the temperature rises.",
+        "The ice has reached its melting point.",
+        "The flat part shows melting: energy is supplied while temperature stays steady.",
+        "Melting is complete. The water is still at the melting point.",
+        "The liquid water warms: the temperature rises."
+      ][level] || "The graph shows only warming and melting. The particle model now shows a later stage.";
       heat.setAttribute("aria-disabled", String(level === stages.length - 1));
       cool.setAttribute("aria-disabled", String(level === 0));
       draw();

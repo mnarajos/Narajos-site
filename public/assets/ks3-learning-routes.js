@@ -128,7 +128,7 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
     morePractice.append(...extras);
     continueAfterTeaching.before(morePractice);
   }
-  const topic = el("a", "Return to KS3 topics", "school-secondary"); topic.href = "/ks3/";
+  const topic = el("a", "Return to KS3 topics", "school-secondary ks3-route-topic"); topic.href = "/ks3/";
   shell.append(topic);
   function persist() {
     try { sessionStorage.setItem(key, JSON.stringify(states)); storageAvailable = true; }

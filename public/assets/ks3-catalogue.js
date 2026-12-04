@@ -7,7 +7,7 @@ import { fairTestPractice, fairTestPlan } from "./ks3-fair-tests.js";
 import { addKS3Journey } from "./school-catchup-ks3.js";
 import { ks3CatchupModel } from "./ks3-catchup-models.js";
 import { separationOrder } from "./separation-order.js";
-import { ks3ExplanationVisuals } from "./ks3-step-visuals.js";
+import { ks3ExplanationVisuals, ks3StepVisuals } from "./ks3-step-visuals.js";
 import { particleAnimations } from "./ks3-particle-animations.js";
 
 const illustrations = {
@@ -155,13 +155,21 @@ function renderIllustration(id) {
 // Map explanations to the existing evidence that actually shows the idea.
 // A model shown elsewhere on the page is not a substitute for a nearby figure.
 function explanationVisual(lesson, index) {
+  if (lesson.id === "fair-tests") {
+    return index < 3 ? ks3StepVisuals["fair-tests"][index]() : ks3ExplanationVisuals["fair-tests"][2]();
+  }
+  if (lesson.id === "states-of-matter") {
+    // The interactive graph and particles above supply the melting evidence.
+    // Do not use the legacy index mapping after resequencing these paragraphs.
+    return index === 0 ? ks3StepVisuals["states-of-matter"][0]() :
+      index === 2 ? ks3StepVisuals["states-of-matter"][1]() :
+      index === 3 ? ks3StepVisuals["states-of-matter"][2]() : null;
+  }
+  if (lesson.id === "health-and-lifestyle") {
+    return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() : null;
+  }
   const at = {
     "atoms-and-compounds": {1: () => renderVisual({...lesson.visual, reference: true})},
-    "states-of-matter": {3: () => {
-      const figures = element("div");
-      figures.append(renderVisual({...lesson.visual, reference: true}), ks3ExplanationVisuals["states-of-matter"][3]());
-      return figures;
-    }},
     forces: {0: () => ks3CatchupModel("forces"), 1: () => ks3CatchupModel("forces", true)},
     "the-body": {0: () => ks3CatchupModel("the-body", true), 1: () => {
       const figures = element("div");
@@ -174,10 +182,11 @@ function explanationVisual(lesson, index) {
     "chemical-reactions": {1: () => ks3CatchupModel("chemical-reactions")},
     "light-and-sound": {0: () => ks3CatchupModel("light-and-sound"), 1: () => ks3CatchupModel("light-and-sound", true)},
     space: {0: () => renderVisual(lesson.visual)},
-    "health-and-lifestyle": {1: () => ks3CatchupModel("health-and-lifestyle")},
     "journey-speed": {1: () => renderVisual({...lesson.visual, reference: true})},
     "balanced-moments": {1: () => renderVisual(lesson.visual)},
-    "periodic-table": {1: () => ks3CatchupModel("periodic-table")},
+    "periodic-table": Object.fromEntries([1, 2, 3].map(index => [index, () => renderVisual({
+      type: "periodic", caption: "One vertical group from the periodic table", panels: [lesson.visual.panels[index - 1]]
+    })])),
     "separating-techniques": {1: () => labelledIllustration("separating-techniques", "Follow the sand and the dissolved salt through the filter.")},
     "work-done": {1: () => ks3CatchupModel("work-done", true)},
     respiration: {1: () => ks3CatchupModel("respiration")},
@@ -414,6 +423,16 @@ function renderLesson(lesson, year, index) {
   const cue = element("p");
   cue.append(element("strong", "Start here. "), lesson.notice);
   const fairTests = lesson.id === "fair-tests";
+  let pilotExploration = null;
+  // Pilot lessons place each check alongside the explanation it depends on.
+  // Other lessons retain their existing sequence during the pilot.
+  const inlineChecks = {
+    "fair-tests": [0, 1, 2],
+    "states-of-matter": [0, 2, 1],
+    "health-and-lifestyle": [0, 1, 2, 3],
+    "periodic-table": [1, 2, 3]
+  }[lesson.id];
+  if (inlineChecks) teaching.append(element("h2", lesson.title, "school-opening-hook"));
   const explanation = element("section", "", "ks3-explanation");
   explanation.append(element("h3", fairTests ? "Worked example · testing ramp angle" : "The key idea"));
   if (fairTests) {
@@ -421,6 +440,7 @@ function renderLesson(lesson, year, index) {
     aim.append(element("strong", rampAngleQuestion));
     const ramp = element("toy-ramp");
     ramp.id = "fair-test-ramp";
+    ramp.dataset.guidedAngle = "";
     ramp.dataset.catchupFirstEvidence = "";
     ramp.tabIndex = -1;
     const setup = element("p", "Release a toy from a ramp. It keeps rolling along the floor. Use the ruler to measure how far it goes from the foot of the ramp.", "ks3-ramp-setup");
@@ -439,34 +459,53 @@ function renderLesson(lesson, year, index) {
       const original = [];
       const model = ks3CatchupModel(lesson.id);
       if (model) {
-        original.push(model);
         if (lesson.id === "periodic-table") original.push(renderVisual(lesson.visual));
+        original.push(model);
         if (lesson.visual.headers || lesson.id === "work-done") {
-          original.push(disclosure(lesson.id === "work-done" ? "Compare the measured distances" : "Read the table", renderVisual(lesson.visual)));
+          original.push(lesson.id === "health-and-lifestyle" ? renderVisual(lesson.visual) :
+            disclosure(lesson.id === "work-done" ? "Compare the measured distances" : "Read the table", renderVisual(lesson.visual)));
         }
       } else {
         if (illustrations[lesson.id]) original.push(renderIllustration(lesson.id));
         if (!illustrations[lesson.id] || lesson.visual.headers) original.push(renderVisual(lesson.visual));
       }
-      teaching.append(...explore(lesson, original, renderVisual));
+      if (["health-and-lifestyle", "periodic-table"].includes(lesson.id)) {
+        pilotExploration = original.map(node => node.cloneNode(true));
+        teaching.append(...original);
+      } else teaching.append(...explore(lesson, original, renderVisual));
     }
   }
   lesson.explain.forEach((text, index) => {
+    const headings = {
+      "fair-tests": ["Change the angle", "Measure the distance", "Keep the test fair", "Repeat the test"],
+      "states-of-matter": ["Warm the ice", "Melting at a steady temperature", "After melting", "Compare liquid and gas"],
+      "health-and-lifestyle": ["Nutrients in food", "A varied diet", "Break food down", "From blood to cells"],
+      "periodic-table": ["Rows and groups", "Group 1", "Group 7", "Group 0"]
+    }[lesson.id];
+    if (headings?.[index]) explanation.append(element("h3", headings[index]));
     explanation.append(scienceParagraph(text));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
-    if (lesson.id === "states-of-matter" && index === 0) explanation.append(particleAnimations());
+    if (lesson.id === "states-of-matter" && index === 3) explanation.append(particleAnimations());
     if (lesson.id === "health-and-lifestyle" && index === 0) {
       const media = element("lesson-media");
       media.setAttribute("resource", "food-energy");
       explanation.append(media);
     }
+    if (lesson.id === "health-and-lifestyle" && index === 2) {
+      const sequence = renderVisual({type: "flow", caption: "From food to cells", panels: ["Food is eaten", "Digestion breaks large molecules into small soluble molecules", "Small intestine absorbs nutrients into blood", "Blood carries nutrients to cells", "Cells use nutrients"]});
+      sequence.classList.add("ks3-food-flow");
+      explanation.append(sequence);
+    }
+    if (lesson.id === "health-and-lifestyle" && index === 1) {
+      explanation.append(renderVisual({caption: "Lentils", headers: lesson.visual.headers, rows: [lesson.visual.rows[1]]}));
+    }
+    if (inlineChecks) lesson.questions.forEach((question, questionIndex) => {
+      if (inlineChecks[questionIndex] === index) {
+        explanation.append(renderQuestion(question, questionIndex + 1, questionIndex));
+      }
+    });
   });
-  if (lesson.id === "health-and-lifestyle") {
-    const sequence = renderVisual({type: "flow", caption: "From food to cells", panels: ["Food is eaten", "Digestion breaks large molecules into small soluble molecules", "Small intestine absorbs nutrients into blood", "Blood carries nutrients to cells"]});
-    sequence.classList.add("ks3-food-flow");
-    explanation.append(sequence);
-  }
   teaching.append(recallFor(lesson.id), explanation);
   if (fairTests) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),
@@ -482,19 +521,22 @@ function renderLesson(lesson, year, index) {
   }
   const checks = element("section", "", "ks3-checks");
   checks.append(element("h2", "Check your understanding"));
-  for (const [number, question] of lesson.questions.entries()) {
+  if (!inlineChecks) for (const [number, question] of lesson.questions.entries()) {
     checks.append(renderQuestion(question, number + 1, index + number));
   }
-  if (fairTests) checks.append(...fairTestPractice());
+  const extraPractice = [];
+  if (fairTests) extraPractice.push(...fairTestPractice());
   const extra = extraChecks[lesson.id];
   if (extra) {
     const [prompt, answer, correctFeedback, distractors] = extra;
     const number = lesson.questions.length + 1;
-    checks.append(renderQuestion({prompt, answer, correctFeedback, distractors}, number, index + number));
+    extraPractice.push(renderQuestion({prompt, answer, correctFeedback, distractors}, number, index + number));
   }
+  if (!inlineChecks) checks.append(...extraPractice);
   const transfer = element("article", "", "practice-card");
   transfer.dataset.ks3Transfer = "";
   transfer.append(element("h3", "Try it yourself"), element("p", lesson.transfer));
+  if (lesson.id === "health-and-lifestyle") transfer.append(renderVisual(lesson.visual));
   if (fairTests) transfer.append(fairTestPlan("sugar-investigation-plan", "Write your plan"));
   transfer.append(disclosure("Compare your answer", element("p", lesson.model)));
   const follow = linkForward(lesson.id);
@@ -511,6 +553,8 @@ function renderLesson(lesson, year, index) {
   }
   if (lesson.id === "separating-techniques") checks.append(separationOrder());
   checks.append(transfer);
+  if (inlineChecks && extraPractice.length) checks.append(disclosure("More practice", ...extraPractice));
+  if (pilotExploration) checks.append(disclosure("Explore another example", ...explore(lesson, pilotExploration, renderVisual)));
   if (externalModels[lesson.id]) checks.append(externalActivity(lesson.id));
   if (lesson.related) {
     const more = element("p");

@@ -32,6 +32,98 @@ const extendedJourneys = {
   }
 };
 
+// Inline pilot checks remain mounted when a learner changes route, so their
+// choices and support stay in place when they return to the teaching.
+function addInlineSupport(model, hints, lessonId) {
+  if (!hints) return;
+  model.querySelectorAll("[data-catchup-check]").forEach((card, index) => {
+    const answer = card.querySelector("button[data-correct]");
+    if (!answer || !hints[index]) return;
+    const choices = [...card.querySelectorAll("button[data-feedback]")];
+    const feedback = card.querySelector(".ks3-feedback");
+    const group = card.querySelector(".ks3-choices");
+    group.setAttribute("role", "radiogroup");
+    group.setAttribute("aria-labelledby", card.querySelector("h3").id);
+    choices.forEach((choice, i) => {
+      choice.parentElement.setAttribute("role", "none");
+      choice.setAttribute("role", "radio"); choice.setAttribute("aria-checked", "false");
+      choice.removeAttribute("aria-pressed"); choice.tabIndex = i === 0 ? 0 : -1;
+    });
+    const heading = card.querySelector("h3");
+    const key = `narajos.ks3.inline.${lessonId}.${heading?.id || index}`;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key) || "null");
+      const selected = saved?.prompt === heading.textContent ? choices.findIndex(choice => choice.textContent === saved.answer) : -1;
+      if (selected >= 0) {
+        choices.forEach((choice, i) => {
+          choice.setAttribute("aria-checked", String(i === selected));
+          choice.tabIndex = i === selected ? 0 : -1;
+        });
+        feedback.textContent = typeof saved.feedback === "string" ? saved.feedback : "";
+      }
+    } catch (_) { /* The check still works in memory when storage is unavailable. */ }
+    card.addEventListener("click", event => {
+      if (!event.target.closest("button[data-feedback], button.ks3-check-button")) return;
+      // The shared checker handles the same click at document level.
+      setTimeout(() => {
+        const choice = choices.find(button => button.getAttribute("aria-checked") === "true");
+        try { sessionStorage.setItem(key, JSON.stringify({prompt: heading.textContent, answer: choice?.textContent || "", feedback: feedback.textContent})); }
+        catch (_) {
+          if (!model.querySelector("[data-inline-storage-warning]")) {
+            const warning = document.createElement("p");
+            warning.dataset.inlineStorageWarning = ""; warning.setAttribute("role", "status");
+            warning.textContent = "Your answers cannot be saved in this tab. Keep this page open to retain them.";
+            model.prepend(warning);
+          }
+        }
+      }, 0);
+    });
+    const hint = document.createElement("details"), summary = document.createElement("summary");
+    summary.textContent = "Hint";
+    const clue = document.createElement("p"); clue.textContent = hints[index];
+    const help = document.createElement("details"), helpSummary = document.createElement("summary");
+    helpSummary.textContent = "Help (shows the answer and explanation)";
+    const explanation = document.createElement("p");
+    explanation.textContent = answer.textContent + " " + answer.dataset.feedback;
+    help.append(helpSummary, explanation); help.hidden = true;
+    const status = document.createElement("span");
+    status.className = "school-visually-hidden"; status.setAttribute("role", "status");
+    hint.append(summary, clue, help, status);
+    let opened = false;
+    hint.addEventListener("toggle", () => {
+      if (!hint.open || opened) return;
+      opened = true;
+      setTimeout(() => { help.hidden = false; status.textContent = "Help is available."; }, 10000);
+    });
+    card.append(hint);
+    // The explanation stays on the page. Link back to its nearest heading
+    // without replacing the check or its selected response.
+    let previous = card.previousElementSibling, teachHeading = null;
+    while (previous && !teachHeading) {
+      if (!previous.matches("[data-catchup-check]")) {
+        teachHeading = previous.matches("h2, h3") ? previous : previous.querySelector("h2, h3");
+      }
+      previous = previous.previousElementSibling;
+    }
+    if (teachHeading) {
+      teachHeading.id ||= `ks3-teaching-${lessonId}-${index}`;
+      const reteach = document.createElement("a");
+      reteach.href = `#${teachHeading.id}`; reteach.textContent = "Reteach";
+      reteach.setAttribute("aria-label", `Reteach: ${teachHeading.textContent}`);
+      card.append(reteach);
+    }
+  });
+}
+
+const pilotHints = {
+  "fair-tests": ["Which setting do you change on purpose?", "Find the ruler's zero at the foot of the ramp.", "What else could affect the distance?"],
+  "states-of-matter": ["Look at how the solid particles move.", "Does the supplied energy increase average kinetic energy during melting?", "Compare the particle motion in the solid and liquid."],
+  "health-and-lifestyle": ["Which nutrient supplies building blocks?", "Read every nutrient in the lentil row.", "Follow food through digestion and absorption.", "What carries glucose to cells, and what happens inside them?"],
+  "periodic-table": ["Compare potassium's group with lithium and sodium.", "Look at the properties of the other Group 7 elements.", "Find argon's group and its other members."],
+  cells: ["Which boundary controls movement into the cell?", "Which tiny structures make proteins?", "Look at the outside of the leaf-cell diagram.", "Can all plant cells be expected to have chloroplasts?", "Are nuclei and straight edges found only in plant cells?"],
+  particles: ["Watch what happens when a dot reaches a wall.", "What changes about the distance between wall collisions?"]
+};
+
 const topics = {
   "fair-tests": [
     "Use the ramp to compare two angles with the same toy.",
@@ -265,6 +357,13 @@ export function addKS3Journey(model, lesson, year, renderVisual) {
   if (lesson.id === "light-and-sound") {
     scaffolded[0].reference = {label: "The two signals", render: () => renderVisual({...lesson.visual, reference: true})};
   }
+  if (["fair-tests", "states-of-matter", "health-and-lifestyle", "periodic-table"].includes(lesson.id)) {
+    // The pilot's teaching and checks already sit together in the model.
+    // Keep that scrollable content mounted while route navigation changes.
+    addInlineSupport(model, pilotHints[lesson.id], lesson.id);
+    mountKS3LearningRoutes(model, lesson, [scaffolded.at(-1)], undefined, () => {});
+    return;
+  }
   if (["journey-speed", "balanced-moments", "forces", "work-done", "energy-transfers", "electricity", "light-and-sound"].includes(lesson.id)) {
     mountKS3LearningRoutes(model, lesson, scaffolded, ks3FollowUps[lesson.id]);
     return;
@@ -294,14 +393,39 @@ for (const host of document.querySelectorAll("[data-school-catchup-topic]")) {
   const model = host.querySelector(".ks3-lesson");
   if (!item || !model) continue;
   const [hint, transfer] = item;
-  const guided = [...host.querySelectorAll("[data-catchup-check]")].map(fromCard).filter(Boolean);
+  // Keep the established specialist revision tasks in their original order;
+  // the new inline teaching checks do not replace those direct tasks.
+  const guided = [...host.querySelectorAll("#catchup-q1, #catchup-q2")]
+    .map(heading => fromCard(heading.closest("[data-catchup-check]"))).filter(Boolean);
   if (guided.length < 2) continue;
   const year = id === "cells" ? 7 : 8;
   const lesson = curriculum[year].find(topic => topic.href === "/ks3/" + id + "/");
   if (!lesson) continue;
   addPracticeAnswer(host.querySelector("[data-ks3-transfer]"), year + "." + id);
   const steps = withKS3Scaffolds(id, [{...guided[0], notice: hint}, {...guided[1], hint}, question(...transfer)]);
+  if (id === "cells") {
+    const microscope = model.querySelector("[data-catchup-first-evidence]");
+    model.querySelector("h2").after(microscope);
+    const lists = model.querySelectorAll(".ks3-cell-functions");
+    lists[2].after(host.querySelector("#catchup-q1").closest("article"), host.querySelector("#catchup-q2").closest("article"), host.querySelector("#catchup-q3").closest("article"));
+  } else if (id === "particles") {
+    const check = host.querySelector("#catchup-q2").closest("article");
+    model.querySelector("[data-gas-core]").after(check);
+    const exploration = document.createElement("details"), summary = document.createElement("summary");
+    exploration.className = "gas-exploration";
+    summary.textContent = "Explore the model further";
+    const gas = model.querySelector("[data-gas-pressure]");
+    exploration.append(summary, gas.querySelector(".gas-conditions"), gas.querySelector(".gas-options"),
+      gas.querySelector(".gas-sound-note"), gas.querySelector(".gas-compare"), gas.querySelector(".gas-count"));
+    check.after(exploration);
+    model.querySelector("[data-gas-other]").append(host.querySelector("#catchup-q1").closest("article"));
+  }
+  addInlineSupport(model, pilotHints[id], id);
   mountKS3LearningRoutes(model, {...lesson, id}, [steps.at(-1)], undefined, () => {
-    mountJourney(model, model, {id, year, hook: lesson.title, steps});
+    // Keep the pilot's checks together with its teaching. Other specialist
+    // lessons retain their existing guided journey.
+    if (!["cells", "particles"].includes(id)) {
+      mountJourney(model, model, {id, year, hook: lesson.title, steps});
+    }
   });
 }
