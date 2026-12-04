@@ -31,6 +31,8 @@ try {
       assert.equal(await axes.isVisible(),width===320);
       assert.equal(await axes.locator('span').nth(0).innerText(),'Horizontal axis: '+q.ax[0]);
       assert.equal(await axes.locator('span').nth(1).innerText(),'Vertical axis: '+q.ax[1]);
+      assert.equal(await axes.locator('span').count(),entry.concept==='osmosis'?3:2);
+      if(entry.concept==='osmosis') assert.equal(await axes.locator('span').nth(2).innerText(),'Horizontal line: zero on the vertical axis');
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
       for(let i=0;i<4;i++) {
         const label=page.locator(`label.gopt[data-i="${i}"]`);

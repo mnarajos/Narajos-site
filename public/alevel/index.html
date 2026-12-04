@@ -7137,7 +7137,7 @@ function showQ(){
  if(q.t==="mcq"||q.t==="multi"){
   var type=q.t==="mcq"?"radio":"checkbox";
   var ord=/steps from (his|her|the|their|a) method/i.test(q.q)?q.opts.map(function(_,i){return i;}):orderOpts(q.opts,q.fixed);
-  if(q.graphs)body='<p class="hint">Tap the graph with the right shape. The axes are the same on all four.</p><p class="graph-axes"><span>Horizontal axis: '+esc(q.ax[0])+'</span><span>Vertical axis: '+esc(q.ax[1])+'</span></p><div class="ggrid">'+ord.map(function(oi){
+  if(q.graphs)body='<p class="hint">Tap the graph with the right shape. The axes are the same on all four.</p><p class="graph-axes"><span>Horizontal axis: '+esc(q.ax[0])+'</span><span>Vertical axis: '+esc(q.ax[1])+'</span>'+(q.graphs.every(function(k){return /^m_/.test(k);})?'<span>Horizontal line: zero on the vertical axis</span>':'')+'</p><div class="ggrid">'+ord.map(function(oi){
    return '<label class="opt gopt" data-i="'+oi+'"><input type="radio" name="a" value="'+oi+'">'+sketchSVG(q.graphs[oi],q.ax)+'<span class="otext sr-only">'+fmt(q.opts[oi])+'</span><span class="mark"></span></label>';}).join("")+'</div>';
   else body=(q.t==="multi"?'<p class="hint">Select '+q.n+'.</p>':'')+ord.map(function(oi){
    return '<label class="opt" data-i="'+oi+'"><input type="'+type+'" name="a" value="'+oi+'"><span class="otext">'+fmt(q.opts[oi])+'</span><span class="mark"></span></label>';}).join("");
