@@ -65,6 +65,18 @@ Covalent accessibility follow-up: Chromium’s accessibility tree exposed each c
 
 Atomic and ion accessibility follow-up: Chromium exposed duplicate radio names for atomic-model, atom and ion choices because both their SVG and adjacent text were named. Hid those choice SVGs from assistive technology while retaining the complete adjacent description; direct drawing diagrams, other choice families, visual graphics and answers are unchanged. Actual accessibility-tree snapshots before/after showed one name instead of two in both atomic-model contexts and representative oxide and ion-pair contexts. `check-gcse-atomic-choice-descriptions.mjs` checks all options in both atomic-model questions, and the ion-choice regression checks the affected representative options, keyboard selection and feedback at 320 and 1280 px. Covalent, selection, site and diff checks passed. Manual screen-reader use and other diagram-choice families remain to review. See corresponding commit in PR #230.
 
+## GCSE generated dot-and-cross feedback
+
+`dxAnswer` in `public/gcse/index.html` creates revealed answer figures for `/gcse/#practice-dotx` and `/gcse/#practice-bond`; the interactive construction itself remains outside this static audit. The same renderer is used by the separately reviewed diagram choices. These states show the answer only after the learner asks for help or answers incorrectly. Other generated elements, bonding combinations, placements and feedback states remain to review.
+
+| Generated source / representative state | Purpose and outcome |
+| --- | --- |
+| Atom feedback, oxygen | Show a completed 2,6 arrangement. Updated and verified — P1: the image description now includes the marks shown in each shell. |
+| Whole-ion feedback, chloride and calcium | Show complete shell counts and brackets/charge, including the gained dot in chloride. Updated and verified — P1: the description now distinguishes dots from crosses. |
+| Outer-shell bonding feedback, sodium chloride and magnesium oxide | Show the bracketed ions and the one or two gained dots. Updated and verified — P1: the description now reports the marks and identifies the metal as having no shells drawn, instead of announcing an empty electron count. |
+
+Inspected the actual rendered feedback using deterministic question fixtures and the existing “I don’t know” journey: representative 320 px atom, chloride and ion-pair states, and ion-pair layouts at 768 and 1280 px. Compared the displayed figures before and after; only their accessible descriptions changed. The nearby explanations, electrons, brackets, charges, question and construction controls are unchanged. `check-gcse-dot-cross-feedback.mjs` checks the five representative alternatives and next-question control at 320 and 1280 px; the ion-choice regression verifies the adjacent choice path. Electron marks are small at phone width; compare a larger feedback presentation before altering the shared layout. Contrast, colour-vision, actual browser zoom and manual screen-reader checks remain. See corresponding commit in PR #230.
+
 ## GCSE working-scientifically targets
 
 Discovery: `tgtSVG` in `public/gcse/index.html` generates four static choices in level 2 of `/gcse/#practice-ws`. The question may request any of the four combinations of accuracy and precision; the same four drawings are reused each time. This was discovered outside the `DATA` question banks. The generated circuit-symbol choices in `LEVELS.circsym` also reuse `dcSVG`; their review is recorded below.

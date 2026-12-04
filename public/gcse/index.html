@@ -5592,10 +5592,12 @@ function dxCheck(q,f){if(q.mode==="outer")return dxCheckOuter(q,f);var st=L.cur.
  $$("button,input",f).forEach(function(x){if(x.id!=="act")x.disabled=true;});
  var ok=!probs.length;
  return {ok:ok,head:ok?"":"✗ Not quite",note:ok?(tips.length?"✓ The electrons are right. Tip: "+tips.join(" "):""):probs.concat(tips).join(" ")};}
-function dxAnswer(q){if(q.mode==="outer"){var A=dxOuterAns(q);return '<p><strong>Answer:</strong> '+q.parts.map(function(p){return capF(dxIonName(p[0],p[1]))+(p[1]>0?': no outer electrons (or the full shell of 8)':': 8 outer electrons, '+(-p[1])+' gained')+', in square brackets, charge '+DX_CH[String(p[1])];}).join('; ')+'.</p><div class="dx-ans">'+dcSVG(A.length>1?{k:"ionic",parts:A}:{k:"atom",sym:A[0].sym,sh:A[0].sh,br:1,ch:A[0].ch})+'</div>';}
+function dxFeedbackText(sp){if(sp.k==="ionic")return sp.parts.map(dxFeedbackText).join(" and ");if(!sp.sh.length)return (sp.br?"Ion ":"Atom ")+sp.sym+", no electron shells shown"+(sp.br?", in brackets, charge "+(sp.ch||"none"):"");return dcChoiceText(sp);}
+function dxFeedbackSVG(sp){return dcSVG(sp,dxFeedbackText(sp));}
+function dxAnswer(q){if(q.mode==="outer"){var A=dxOuterAns(q);return '<p><strong>Answer:</strong> '+q.parts.map(function(p){return capF(dxIonName(p[0],p[1]))+(p[1]>0?': no outer electrons (or the full shell of 8)':': 8 outer electrons, '+(-p[1])+' gained')+', in square brackets, charge '+DX_CH[String(p[1])];}).join('; ')+'.</p><div class="dx-ans">'+dxFeedbackSVG(A.length>1?{k:"ionic",parts:A}:{k:"atom",sym:A[0].sym,sh:A[0].sh,br:1,ch:A[0].ch})+'</div>';}
  var T=dxTarget(q),e=T.e,sh=T.counts.map(function(n){return "x".repeat(n);});
  if(q.ion<0){var g=-q.ion,l=sh.length-1;sh[l]="x".repeat(T.counts[l]-g)+"o".repeat(g);}
- return '<p><strong>Answer:</strong> '+T.counts.join(",")+(q.ion?", in square brackets with a charge of "+T.ch:"")+'.</p><div class="dx-ans">'+dcSVG({k:"atom",sym:e[1],sh:sh,br:q.ion?1:0,ch:T.ch})+'</div>';}
+ return '<p><strong>Answer:</strong> '+T.counts.join(",")+(q.ion?", in square brackets with a charge of "+T.ch:"")+'.</p><div class="dx-ans">'+dxFeedbackSVG({k:"atom",sym:e[1],sh:sh,br:q.ion?1:0,ch:T.ch})+'</div>';}
 LEVELS.dotx=[
  {name:"Atoms 1 to 10",gen:function(){var q=dxQ(pick([1,2,3,4,5,6,7,8,9,10]),0);q.hint="The atomic number is the number of electrons in the atom. Up to 2 go in the first shell, then up to 8.";return q;}},
  {name:"Atoms 11 to 20",gen:function(){var q=dxQ(pick([11,12,13,14,15,16,17,18,19,20]),0);q.hint="Fill the shells 2, then 8, then 8, then the rest.";return q;}},
