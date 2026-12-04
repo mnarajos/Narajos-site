@@ -1,6 +1,6 @@
 # Specific responses and antibody evidence: package record
 
-Status: local implementation on the coordinated Topic 2 stack; no hosted preview, production release or measured learning outcome is claimed.
+Status: [PR #258](https://github.com/mnarajos/Narajos-site/pull/258) merged as `c73d06cb1cbba2cc81f49f8692651781aef62aa3` and deployed. Production Learn, Challenge and Independent Practice journeys passed at 375 and 1280 CSS-pixel emulated widths. The browser bypassed the environment proxy certificate; no measured learning outcome, physical-device or manual screen-reader result is claimed.
 
 ## Scope and sources
 
@@ -22,4 +22,4 @@ Written responses use self-review rather than automatic marking. Assay controls 
 
 ## Verification and limitations
 
-The focused real-shell browser check is `scripts/check-alevel-immunity-learning.mjs`; it covers the new routes, worked and guided tasks, original question returns, the distinct ELISA formats, timed support, self-review, numerical interpretations and desktop/320 CSS-pixel accessibility and layout with the repository Poppins fixture. `scripts/check-alevel-immunity-precision.mjs` retains the scientific-correction regression. Verify CI, integrated-head checks and release separately; an emulated narrow viewport is not a physical-phone or manual screen-reader test.
+The focused real-shell browser check is `scripts/check-alevel-immunity-learning.mjs`; it covers the new routes, worked and guided tasks, original question returns, the distinct ELISA formats, timed support, self-review, numerical interpretations and desktop/320 CSS-pixel accessibility and layout with the repository Poppins fixture. `scripts/check-alevel-immunity-precision.mjs` retains the scientific-correction regression. All final-head PR checks passed before merge. An emulated narrow viewport is not a physical-phone or manual screen-reader test.
