@@ -1774,7 +1774,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-population-figures.js` — Eight locally defined figures recorded above; check remaining placements, reuses and accessibility verification.
 - [ ] `public/alevel/catchup-population-processes.js` — Nine locally defined figures recorded above; check repeated/reused placements and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-population-recap.js` — Locally defined diversity figure recorded above; check reused figures and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-practical-extra-figures.js` — Both authored diagrams recorded above; check additional uses and outstanding accessibility verification.
+- [ ] `public/alevel/catchup-practical-extra-figures.js` — Both authored diagrams and their direct dissection-lesson use traced below; the credited specimen photograph is excluded. Check indirect uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-practicals-figures.js` — Twelve figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-regulation-figures.js` — Eight figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Six figures recorded above; check remaining placements and accessibility verification.
@@ -3432,3 +3432,7 @@ Traced the direct `ALevelRiskSurfaceFigures.render` call in `public/alevel/index
 ### A-level response-recap figure context follow-up
 
 Traced the direct `ALevelResponseRecapFigures.render` call in `public/alevel/index.html`. Its three locally authored figures occur in eye, heart-rate control and kidney lessons; the cone figure also occurs in the Topic 6 recap. The other mappings delegate to separately inventoried neural, regulation, synapse, practical, muscle, cardiac, response and energy-mechanism sources. Revisited all four local-figure placements at 320, 768 and 1280 px. The cone curves use distinct line styles and labels as well as colour and are explicitly schematic; the receptor figure identifies sites and signals to the medulla; and the proximal-tubule figure distinguishes co-transport, the ATP-driven sodium pump and water movement. **Reviewed — no further change.** Actual zoom, contrast, colour-vision simulation, manual screen-reader behaviour and possible indirect or future uses remain. PR #230.
+
+### A-level dissection teaching figures: context follow-up
+
+Traced the direct `ALevelPracticalExtraFigures.render` call in `public/alevel/index.html`. Both original schematics appear once in `/alevel/#catchup-a3-dissect`; the credited specimen photograph is externally sourced and excluded from this audit. Revisited both figures in the lesson at 320, 768 and 1280 px. The dissection setup labels tissue, scalpel and body position, with a separate arrow pointing away from the body. The simplified drawing uses unshaded continuous outlines and separate straight leaders; its caption asks for scale or magnification from a real measurement. **Reviewed — no further change.** Indirect or future uses, measured contrast, colour-vision simulation, actual zoom and manual screen-reader checks remain. PR #230.
