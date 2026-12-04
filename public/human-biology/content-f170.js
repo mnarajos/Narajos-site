@@ -1331,7 +1331,7 @@ window.KeystoneHumanData={
           "points": [
             "Virions contain genetic material (DNA or RNA) inside a protein capsid; some also have a lipid envelope and glycoprotein spikes.",
             "Viruses lack ribosomes and independent metabolic machinery, so they depend on living cells to reproduce.",
-            "Bacteriophages infect bacteria, often with specialised structures for attachment and genome delivery."
+            "Most viruses are smaller than bacteria, although their size ranges can overlap. Bacteriophages infect bacteria; some have tails for attachment and genome delivery."
           ],
           "cards": [
             {
@@ -1368,6 +1368,48 @@ window.KeystoneHumanData={
                 "They require host machinery"
               ],
               "explain": ""
+            },
+            {
+              "id": "4.1.5-05",
+              "q": "How do the sizes of most viruses compare with bacteria?",
+              "a": "Most viruses are smaller than bacteria, although the size ranges can overlap.",
+              "aliases": [],
+              "explain": "Do not assume that every virus is smaller than every bacterium; use the measurements given for particular examples."
+            },
+            {
+              "id": "4.1.5-06",
+              "q": "How can glycoprotein spikes help some viruses infect a host cell?",
+              "a": "They can bind suitable molecules on the host-cell surface, helping the virus attach.",
+              "aliases": [],
+              "explain": "Attachment depends on compatible viral and host features. Not every virus has the same envelope or spikes."
+            },
+            {
+              "id": "4.1.5-07",
+              "q": "In a tailed bacteriophage, how do tail structures help infection?",
+              "a": "They can attach to a suitable bacterial cell and help deliver the viral genome into it.",
+              "aliases": [],
+              "explain": "A bacteriophage infects bacteria. Tailed phages are one group; phages do not all have the same shape."
+            },
+            {
+              "id": "4.1.5-08",
+              "q": "Why can viral genetic information not by itself make capsid protein in an empty test tube?",
+              "a": "Making protein also needs suitable protein-synthesis machinery, including ribosomes and materials.",
+              "aliases": [],
+              "explain": "The genome supplies information. In an infected cell, host ribosomes provide the machinery for making viral proteins."
+            },
+            {
+              "id": "4.1.5-09",
+              "q": "A virus and a bacterium are drawn the same width, but at different scales. What information is needed to compare their actual sizes?",
+              "a": "Use stated actual dimensions or scale information for both drawings; displayed widths alone are insufficient.",
+              "aliases": [],
+              "explain": "Images at different scales can make objects of different actual sizes look the same width."
+            },
+            {
+              "id": "4.1.5-10",
+              "q": "What is the role of a viral capsid?",
+              "a": "It encloses and helps protect the viral genetic material.",
+              "aliases": [],
+              "explain": "The capsid is made of protein. Some viruses also have a lipid envelope outside it."
             }
           ],
           "scenario": {
