@@ -366,3 +366,11 @@ PR #198 inventories the twelve `SVGS` sources in `public/teacher/index.html`. A 
 | `dtgraph` / `dtgraph11`, `fc8_3`: find speed at a point on a curve | Deferred — P1: the shared graph has straight segments and no curve or tangent, although the card describes the tangent method. A separate worked graph needs an assessment-aware teaching design. The wording “curving upwards = accelerating” also needs subject review for its intended meaning. |
 
 Inspected all five representative 320 px final reduced-motion Reteach states in the actual renderer with existing bank-question fixtures, and representative `dtgraph11` at 768 px and `states2` at 1280 px. No source or interaction changed. Other question reuses, normal reveal animation, colour-vision, measured contrast, browser zoom and manual screen-reader checks remain; see PRs #198 and #230.
+
+## Molecular-biology activity: gene-expression overview
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| Gene-expression overview canvas in `public/teaching/simulations/molecular-biology/index.html`, `/teaching/simulations/molecular-biology/`, Gene expression → Overview | Deferred — P1: the fixed overview contains a cell, nucleus, chromatin, gene, mRNA and ribosome, with numbered control points; its embedded labels and right-hand explanation become unreadably small at 320 px. A compact canvas arrangement or accessible alternative needs coordinated work with the separate simulation audit because the drawn regions are selectable. |
+
+Inspected the initial overview at 320, 768 and 1280 px and the selected epigenetic-control state at 320 px on the PR #198 branch. Keyboard activation of the first numbered control produced a readable description outside the canvas at all three widths; other control states remain to inspect. The canvas subtitle says the cell carries the same genes as “every other cell”; defer subject review of that unqualified generalisation and of the epigenetic description, rather than changing the underlying model here. Contrast, colour-vision, actual zoom and manual screen-reader checks remain. No simulation behaviour or source changed. The initial states of the other five process tabs were discovered through the activity; determine whether any contain independently reviewable static reference components before closing that discovery. See PRs #198 and #230.
