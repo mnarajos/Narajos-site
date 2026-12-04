@@ -282,3 +282,11 @@ Compared rendered phone before/after views of the photosynthesis question and th
 | `graph()` in `public/alevel/exam-skills.js`, `/alevel/#exam-osmosis`, worked step 3 | Reviewed — no change. The graph and its zero-change intercept are inventoried in PR #198; no source change was made here. |
 
 Opened the actual worked example on the PR #198 branch and used Chromium's browser control to reach 200% zoom in a 1200 px-wide browser window. The graph labels and −400 kPa intercept were enlarged and readable; vertical scrolling was needed to see the whole graph and adjacent explanation. This does not establish phone zoom, other graph states, colour-vision or manual screen-reader behaviour. The broader Exam Skills discovery and the separately documented mobile causal-pathway wrapping remain open. See PRs #198 and #230.
+
+## Year 9 sodium diagrams: worked-example reuse
+
+| Shared source and context | Follow-up outcome |
+| --- | --- |
+| `atomicNumber()` in `public/assets/school-catchup-visuals.js`, `/science-catch-up/lesson/?topic=atomic-number`, worked example | Reviewed — no change. The same sodium-23 atom, sodium-24 atom and sodium-23 ion models inventoried in PR #198 also appear in the worked example. Their labelled proton, neutron and electron counts agree with the adjoining explanation; the crossed-out electron identifies the ion comparison without relying on colour alone. |
+
+Inspected the worked isotope comparison at 320 and 768 px and the ion comparison at 320 and 1280 px on the PR #198 branch. At 320 and 1280 px, keyboard activation switched the worked comparison and updated its pressed state; continuing to the first check, selecting the existing correct radio response and checking it produced correct feedback. That question supplies a table of particle counts rather than another diagram; the worked explanation remains visible above it as intentional teaching support. No product source changed. Other question and route reuses, contrast, colour-vision simulation, actual zoom and manual screen-reader checks remain. See PRs #198 and #230.
