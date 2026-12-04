@@ -79,7 +79,7 @@ are unverified.
 | Probes and screening evidence | Gene technology and genetic screening; 3.8.4.2 | P1; [PR #248](https://github.com/mnarajos/Narajos-site/pull/248) merged | Worked and guided Learn, progressive Challenge and a separately assignable activity reuse existing teaching, figure and Revise. See the probe package note and its checks; production verification is not claimed here. |
 | Energy mechanisms | Linked photosynthesis, chemiosmosis and respiration; 3.5.1–3.5.2, RP7–RP9 | Candidate P2; see [PR #244](https://github.com/mnarajos/Narajos-site/pull/244) | Two progressive Challenge sequences and a fresh assignable activity retain `ctx5`, `pass5`, the proton-leak teaching, Calvin questions and RP7–RP9. Consult the PR for current integration and checks. |
 | RP6 antimicrobial evidence | Asepsis, zones, measurements and interpretation; 3.4.4 / RP6 | P2 candidate before delivery; [PR #243](https://github.com/mnarajos/Narajos-site/pull/243) merged | Four practical Challenge tasks and one separately assignable activity retain the existing photograph, measurements, questions and practice hash. Production was checked at 375 and 1280 CSS px emulated widths. |
-| Unfamiliar polymer and enzyme evidence | Structure, substrate specificity and interpretation; 3.1.1–3.1.2 / 3.1.4.2 | P1 at baseline; locally implemented | Four Learn tasks, four Challenge tasks and a separate book-work assignment connect to the existing recaps, lactose and chitin questions, enzyme factors and inhibition, causal skills and RP1. See the local package record below; no release is claimed. |
+| Unfamiliar polymer and enzyme evidence | Structure, substrate specificity and interpretation; 3.1.1–3.1.2 / 3.1.4.2 | P1 at baseline; [PR #265](https://github.com/mnarajos/Narajos-site/pull/265) merged and deployed | Four Learn tasks, four Challenge tasks and a separate book-work assignment connect to the existing recaps, lactose and chitin questions, enzyme factors and inhibition, causal skills and RP1. Production journeys were checked at 375 and 1280 CSS-pixel emulated widths. |
 | Recombinant-DNA experimental evidence | Design and interpret fragment production, transformation and expression; 3.8.4.1 | **P1 for this evidence objective**; unallocated | Existing notes, figures and individual PCR, marker and cloning questions cover parts of the work. Add a worked-to-independent evidence sequence, progressive Challenge and an assignable reviewed task; preserve the separate probe package. |
 | Fingerprint evidence | Interpreting unfamiliar DNA profiles and gel data; 3.8.4.3 | P1 at baseline; locally implemented | Worked and guided Learn, progressive Challenge and a separate conservation assignment retain the existing gel and question bank. See the fingerprint package record below; no release is claimed. |
 | Topic 8 passage correction | Genetic variation, regulation and inference; 3.8.2 | Scientific correction merged in [PR #242](https://github.com/mnarajos/Narajos-site/pull/242) | The queen/worker genome claim was qualified, methylation effects depend on context and invented data are labelled simulated; the activity and evaluation remain. |
@@ -113,7 +113,7 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 
 | Objective and AQA scope | Existing provision and decision to verify | Priority |
 |---|---|---|
-| **1. Unfamiliar polymer and enzyme specificity** · 3.1.1–3.1.2 / 3.1.4.2 | At baseline, `polysac` and `enzymes` explained known structures and active sites; `polysac`, `ctx1` and `pass1` supplied chitin, invertase and lactose application, but the inspected worked-to-independent comparison, sustained evidence sequence and separate assignment were incomplete. The local package adds these while retaining the existing resources and `#exam-causal`. | P1 at baseline; reassess remaining scope |
+| **1. Unfamiliar polymer and enzyme specificity** · 3.1.1–3.1.2 / 3.1.4.2 | At baseline, `polysac` and `enzymes` explained known structures and active sites; `polysac`, `ctx1` and `pass1` supplied chitin, invertase and lactose application, but the inspected worked-to-independent comparison, sustained evidence sequence and separate assignment were incomplete. The deployed package adds these while retaining the existing resources and `#exam-causal`. | P1 at baseline; reassess remaining scope |
 | Molecular bonds, sugars and tests · 3.1.1–3.1.2 | L/R `monopoly`, `sugars`, `polysac`, `tests` and the existing figures. RP11 and `/alevel/glucose-calibration/` teach standards and both Benedict's methods; their seven calibration-design and nine Apply tasks already provide substantial evidence practice, linked from the practical Challenge in [#261](https://github.com/mnarajos/Narajos-site/pull/261). `#lesson-a1-tests` includes mixed sugars. Check further qualitative-test evidence and whether a separate book-work assignment is needed; its timing is unverified. | P2? for qualitative-test evidence; U otherwise |
 | Lipids · 3.1.3 | L/R `lipids`, with ester/bilayer/oxidation figures and a hot-spring membrane question. RP4 Challenge and practice apply membrane ideas but are mainly practical evidence, not a demonstrated lipid-structure assignment. Check wider matching work before ranking. | U |
 | Protein structure and function · 3.1.4.1 | L/R `proteins` and `ctx1`; `pass1b` has eight spider-silk questions after its warm-up, including calculations, structure–function reasoning and evaluation. `#exam-essaywriting` includes a guided protein comparison. Preserve these and `#exam-causal`; check the passage's suitability and duration as an assignment before adding work. | U; P3? if further assignment is needed |
@@ -365,7 +365,7 @@ figure’s visible caption and accessible description were checked. The Topic 8
 route, probe-integration, doubling-practice and website checks passed locally. CI, production, physical-phone, manual
 screen-reader and learner-outcome evidence are not established.
 
-**Unfamiliar carbohydrate and enzyme evidence — local work, not yet released.**
+**Unfamiliar carbohydrate and enzyme evidence — [PR #265](https://github.com/mnarajos/Narajos-site/pull/265), merged and deployed.**
 The objective is to interpret supplied monosaccharide and glycosidic-linkage
 information, relate a local substrate arrangement to a protein enzyme’s active
 site and induced fit, and evaluate what product evidence can establish. The
@@ -415,11 +415,13 @@ and practical navigation, and the website check passed. The shared pilot keeps r
 response is kept on the current page only. The existing course reset handler
 clears its main local-storage records but does not clear tab-scoped pilot drafts
 or their in-memory copies. This pre-existing shared limitation also applies to
-the new pilot and is separate from this content package. CI, production,
-physical-phone, manual screen-reader and learner-outcome evidence are not
-established.
+the new pilot and is separate from this content package. Final-head CI passed;
+production Learn, Challenge draft sharing and assignment review were checked at
+375 and 1280 CSS-pixel emulated widths. The browser bypassed the environment
+proxy certificate. Physical-phone, manual screen-reader and learner-outcome
+evidence are not established.
 
-**Topic 1 accuracy and focused provision review — [PR #263](https://github.com/mnarajos/Narajos-site/pull/263), awaiting integration.**
+**Topic 1 accuracy and focused provision review — [PR #263](https://github.com/mnarajos/Narajos-site/pull/263), merged and deployed.**
 In `a1-lipids` source positions 6, 7 and 14, energy transfer is attributed to
 overall fatty-acid oxidation, while the high C–H-to-carbon comparison, question
 positions and keys remain. In `a1-enzymes` positions 6 and 10 and the
@@ -439,9 +441,10 @@ unfamiliar-polymer recommendation; no examination material was copied. Local
 checks cover keys, distractor feedback, teaching returns, keyboard use and the
 model at 320 and 1280 CSS pixels, using a local Poppins font fixture; the existing
 Topic 1 route suite, scientific-precision and website checks also passed. These
-checks are not evidence of learner timing, comprehensive screen-reader use,
-remote CI or production deployment. The new P1 teaching and assignment remain
-separate work.
+checks are not evidence of learner timing or comprehensive screen-reader use.
+Final-head CI passed, and production lipid and enzyme feedback and teaching
+returns were checked at 375 and 1280 CSS-pixel emulated widths. The new P1
+teaching and assignment were delivered separately in #265.
 
 **RP11 Challenge routes — [PR #261](https://github.com/mnarajos/Narajos-site/pull/261).** AQA 7402 §3.6.4
 and RP11: the practical now offers its existing calibration-design and
