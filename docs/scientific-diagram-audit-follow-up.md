@@ -438,3 +438,13 @@ Second-stage visual follow-up: inspected the transpiration, malaria and species 
 | Replication, Meselson–Stahl, transcription, splicing and translation canvases in `public/teaching/simulations/molecular-biology/index.html`, `/teaching/simulations/molecular-biology/` | Deferred — P1: the initial 320 px canvases have very small embedded text and details. These five views are timeline-driven simulation states, rather than separately rendered static reference components; responsive treatment should be coordinated with the simulation audit. |
 
 Inspected each initial paused view in its actual tab at 320 px and the Meselson–Stahl initial view at 1280 px. The accompanying cue and key points are outside the canvas, but do not make every embedded label legible. Source tracing found each canvas connected to the common timeline state, step controls and process drawing; this does not establish that all later states or views have been audited. No simulation behaviour or drawings changed. Defer subject review of the splicing key-point claims that only exons code for a polypeptide and that prokaryotes have no introns: noncoding exon regions and exceptions need appropriate qualification. Tablet, later-step, contrast, colour-vision, browser zoom and manual screen-reader checks remain. See PR #230 and the separate simulation audit.
+
+## Human Biology gamete worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `f175-fsh-lh.svg` and `f175-oocyte-route.svg`, `/human-biology/#catchup/f175/a1`, worked steps 1–2 | Reviewed — no change to these reuses. The follicle remains in the ovary while the released oocyte is shown moving towards the fimbriae; the captions identify the simplification. |
+| `f175-gamete-meeting.svg`, same worked example, step 3 | Deferred — P2: the existing narrow figure makes labels small; the two cases and their conditional captions remain distinguishable. The prior mobile-layout finding in PR #198 still applies. |
+| `f175-fertilisation-development.svg`, same worked example, step 4 | Reviewed — no change to this reuse. The figure makes fertilisation and implantation conditional and identifies the stages as schematic. |
+
+Inspected all four worked steps and their adjacent explanations at 320 px, the follicle and oocyte-route step at 768 px, and the meeting and development steps at 1280 px on the PR #198 branch. Advanced through the existing worked steps using the page controls. No source, assessment or interaction changed. Other wide step views, colour-vision, measured contrast, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of diagrams already inventoried in PR #198, not four newly discovered sources. See PRs #198 and #230.
