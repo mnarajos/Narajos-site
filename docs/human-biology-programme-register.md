@@ -12,6 +12,12 @@ Supplied 4 December: the three archives contain readable PDFs for F170 January a
 
 Additional evidence supplied 4 December: examiner reports for F170 January and June 2026 and F171 June 2026; candidate-style answers for F170 and F171; and F170 summer 2026 candidate exemplars. All six PDFs opened and yielded extractable text. Their substantive commentary and any image-based candidate work remain to be reviewed; use them internally to inform response precision and feedback without reproducing live assessment content or candidate responses.
 
+## Live assessment calibration · internal use
+
+The supplied F170 January and June 2026 papers and mark schemes and the corrected F171 June paper and mark scheme were inspected for structure, not copied into student content. Extracted tariffs sum to 60 marks in each paper: F170 January uses 1–3-mark parts, F170 June 1–4-mark parts, and F171 June includes 1–3-, 6- and 9-mark parts. These observations describe these papers only and do not predict future topic frequency or guarantee future tariffs.
+
+Both F170 papers use concise knowledge and linked explanatory responses alongside diagram interpretation and calculation; the F171 paper includes data interpretation and extended analysis/discussion. Retain precise, short F170 recall and explanations alongside visual and mathematical application. In F171 teach how to connect evidence, biological knowledge and a qualified judgement, then practise it independently. The mark schemes distinguish accepted alternatives from answers that do not earn credit; feedback should explain the scientific distinction without requiring verbatim wording. Continue to check figures visually, numerical methods and every item against the current specification: extracted text and tariff counts are not a complete paper analysis or evidence of measured question difficulty. Do not reproduce the papers' scenarios, images, datasets or mark-scheme language on the public site.
+
 ## Ownership and first batches
 
 | Owner | First batch | Status and dependency |
