@@ -274,3 +274,11 @@ Trialled moving the callouts into the right side of each cell and moving the B l
 | `FIGS.co2Graph`, `/gcse/#topic-b7` and `/gcse/#topic-c9`: three questions about atmospheric carbon dioxide | Updated and verified — P1: readable phone captions repeat the existing axis titles and units; actions remain in document flow. No plotted values or answers were added. |
 
 Compared rendered phone before/after views of the photosynthesis question and the carbon-dioxide calculation; inspected a tablet carbon-dioxide question and desktop photosynthesis question. `check-gcse-carbon-dioxide-graphs.mjs` exercises all four question contexts at 320, 768 and 1280 px, including keyboard access to the existing data table, answer entry and feedback. Heart-rate, ion-choice, site and diff checks passed. The phone tick values remain small; defer a roomier assessment-sensitive graph layout. Inspected the photosynthesis and calculation questions at 320 px in dark theme and in grayscale; the solid and dashed series remain distinguishable. The caption text contrasts 14.68:1 in light and 14.22:1 in dark against the figure background, calculated from browser-computed colours. Other question screenshots, colour-vision simulations, actual zoom and manual screen-reader checks remain to inspect. See the corresponding commit in PR #230.
+
+## A-level water-potential graph: browser zoom
+
+| Source and context | Follow-up outcome |
+| --- | --- |
+| `graph()` in `public/alevel/exam-skills.js`, `/alevel/#exam-osmosis`, worked step 3 | Reviewed — no change. The graph and its zero-change intercept are inventoried in PR #198; no source change was made here. |
+
+Opened the actual worked example on the PR #198 branch and used Chromium's browser control to reach 200% zoom in a 1200 px-wide browser window. The graph labels and −400 kPa intercept were enlarged and readable; vertical scrolling was needed to see the whole graph and adjacent explanation. This does not establish phone zoom, other graph states, colour-vision or manual screen-reader behaviour. The broader Exam Skills discovery and the separately documented mobile causal-pathway wrapping remain open. See PRs #198 and #230.
