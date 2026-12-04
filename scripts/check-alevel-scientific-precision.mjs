@@ -152,5 +152,17 @@ export function checkALevelScientificPrecision() {
   assert.match(fertiliserLeaching.q, /identical soil.*heavy rain/i);
   assert.match(fertiliserLeaching.opts[fertiliserLeaching.a], /already dissolved/i);
   assert.match(fertiliserLeaching.why, /manure or compost can also contain readily available ions and can leach/i);
+  assert.equal(fertiliserLeaching.staticActions, true);
+
+  // A one-word correction must not contain several independently wrong claims.
+  const meiosisError = topicQuestion("A student wrote this about meiosis from a diploid starting cell");
+  assert.equal(meiosisError.text, "Meiosis normally produces two haploid cells from one diploid cell.");
+  assert.equal(meiosisError.asks[0][1], "two");
+  assert.match(meiosisError.why, /four haploid cells from one diploid/i);
+  const meiosisKey = lines.find(line => line.includes('id:"meiosis",title:"Meiosis"'));
+  assert.match(meiosisKey, /generate <b>genetic variation<\/b>/i);
+  assert.match(meiosisKey, /same chromosome number as the parent cell/i);
+  const meiosisComparison = topicQuestion("Starting with a diploid cell, give two differences");
+  assert.match(meiosisComparison.why, /individual gametes may share the same combination/i);
   console.log("A-level scientific precision: measurement, inference and gradient safeguards verified.");
 }
