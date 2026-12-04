@@ -3,8 +3,8 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const cases=[['airBar',0],['travelBar',0],['aluBar',0]];
-const captions={airBar:['Horizontal axis: Gas — nitrogen, oxygen, other gases','Vertical axis: Percentage of dry air (%)'],travelBar:['Horizontal axis: Way of travelling — car, bus, train, bicycle (made-up data)','Vertical axis: Carbon dioxide (g per km)'],aluBar:['Horizontal axis: Source of the aluminium — from ore, from recycled metal (made-up data)','Vertical axis: Energy needed (MJ per kg)']};
+const cases=[['airBar',0],['travelBar',0],['aluBar',0],['isotopeBar',0],['g1Bar',0],['energyMix',0],['energyMix',1]];
+const captions={airBar:['Horizontal axis: Gas — nitrogen, oxygen, other gases','Vertical axis: Percentage of dry air (%)'],travelBar:['Horizontal axis: Way of travelling — car, bus, train, bicycle (made-up data)','Vertical axis: Carbon dioxide (g per km)'],aluBar:['Horizontal axis: Source of the aluminium — from ore, from recycled metal (made-up data)','Vertical axis: Energy needed (MJ per kg)'],isotopeBar:['Horizontal axis: Isotope — chlorine-35, chlorine-37','Vertical axis: Abundance (%)'],g1Bar:['Horizontal axis: Group 1 metal — lithium, sodium, potassium, rubidium','Vertical axis: Melting point (°C)'],energyMix:['Horizontal axis: Energy resource — gas, wind, nuclear, bio-fuel, solar, hydro, coal (made-up data)','Vertical axis: Share of electricity (%)']};
 const {server,base}=await servePublic();let browser;
 try {
   const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium');
