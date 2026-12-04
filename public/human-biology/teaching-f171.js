@@ -292,7 +292,7 @@
       explain: ["Check units, conditions and equipment before inferring change. Small differences can reflect normal variation. A missing value is unknown. A consistent instrument offset can remain even when you take many readings."],
       compare: { caption: "What can each monitoring method tell us?", head: ["Method", "Using the evidence"], rows: [
         ["Clinical scores", "The Disease Activity Score for 28 joints (DAS28) summarises rheumatoid arthritis activity. A higher value indicates more activity. The Unified Parkinson’s Disease Rating Scale (UPDRS) covers features including movement and daily function. Compare the same scale or section over time. Scores from the two scales have different meanings."],
-        ["Electronic monitoring", "A wearable glucose sensor can capture changes between clinic visits. A gap when the sensor is off leaves that period unknown. Review the record alongside symptoms and other measurements."],
+        ["Electronic monitoring", "A continuous glucose sensor can capture changes between clinic visits. It measures glucose in fluid beneath the skin; a finger-prick test samples blood. A gap in the sensor record leaves that period unknown. Review results alongside symptoms and other measurements."],
         ["Reagent strips", "A urine glucose strip gives a quick indication of glucose in that sample. A single strip cannot trace changes through the night or give a current blood glucose concentration."],
         ["Choosing a method", "Home urine protein strips give quick results between visits. A laboratory test can add detail. Results from either sample leave the time between samples unknown."]
       ]},
