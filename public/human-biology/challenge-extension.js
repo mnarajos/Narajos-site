@@ -1536,6 +1536,25 @@ additions.push({
  hintCue:"What changed in the readings and how comparable are the attempts?",
  levelsNote:"Connect observations to their implications, qualify the causal claim and justify a practical way to improve the evidence. Other scientifically sound responses may be valid.",samAligned:false
 });
+
+// Original measurement practice; calculations use supplied values and formulae.
+additions.push({
+ id:"f170-vessel-section-area",unit:"f170",area:2,section:"2.1.2",type:"number",level:"apply",
+ stem:"A small blood vessel has a circular cross-section with a diameter of 0.60 mm. Estimate its cross-sectional area in mm² to 2 significant figures. Use area = πr² and π = 3.14.",
+ correct:0.28,answerUnit:"mm²",tolerance:0.001,
+ model:"0.28 mm²",
+ explain:"The radius is half the diameter: 0.60 ÷ 2 = 0.30 mm. Area = 3.14 × 0.30² = 0.2826 mm², which is 0.28 mm² to 2 significant figures.",
+ misconception:"Using the diameter as the radius makes the estimated area four times too large. Square the radius, not the diameter.",
+ hintCue:"Find the radius from the stated diameter before using the formula; round at the end."
+},{
+ id:"f171-monitoring-faulty-reading",unit:"f171",area:4,section:"4.2.2",type:"written",level:"apply",
+ stem:"Three pulse measurements are 72, 75 and 90 beats per minute. The observer recorded that the person moved during the last measurement; the first two were taken at rest. Explain how to handle the readings before reporting a mean resting pulse.",
+ model:"Keep all three readings with their conditions recorded. Repeat after the person has rested under the same conditions as the first two. The first two average 73.5 beats per minute; the movement reading is not directly comparable as a resting measurement. A repeat is needed before relying on the summary.",
+ explain:"A reading is not discarded just because it is high. Here there is a recorded change of conditions, so retain and label it, repeat under comparable conditions and state which readings are included in any mean.",
+ markPoints:["Record the movement and retain the original measurement.","Repeat the pulse measurement after rest under comparable conditions.","Explain that the movement reading cannot be treated as directly comparable with the resting readings; identify the readings included in any mean."],
+ misconception:"An unusual value alone does not prove an error; a changed condition limits the comparison.",
+ hintCue:"Separate a recorded difference in conditions from a proven instrument error, and consider what a comparable repeat would add."
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
