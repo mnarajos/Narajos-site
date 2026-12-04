@@ -55,7 +55,7 @@ substitute for checking a current task against its cited sources.
 | Nutrient-cycle evidence | Nitrogen, phosphorus and eutrophication; 3.5.4 | **Next: P1**, source and rendered review at baseline | Existing notes, figures and Revise questions are real; the inspected Learn lacks a worked/guided transfer, and no sustained Challenge or assignable IP was found. Resolve the manure/leaching overstatement. Sequence after active Topic 5 work to avoid collisions. Reclassify if equivalent material is found later. |
 | Probes and screening evidence | Gene technology and genetic screening; 3.8.4.2 | **Next: P1**, source and rendered review at baseline | Existing probe teaching, figure, Revise and mixed risk question must be reused. The inspected Learn lacks worked/guided interpretation, the Challenge route is a holding page, and no sustained alternative or assignable gene-technology activity was found. Reclassify if equivalent material is found later. |
 | Energy mechanisms | Linked photosynthesis, chemiosmosis and respiration; 3.5.1–3.5.2, RP7–RP9 | **In implementation**; Topic 5 workstream; candidate P2 pending review | Preserve `ctx5`, `pass5`, the existing proton-leak teaching, Calvin questions and RP7–RP9. Connect a progressive Challenge and create fresh assignable evidence work only where absent. Each data value, interpretation, original item ID, link, visual and self-review must be independently checked. |
-| RP6 antimicrobial evidence | Asepsis, zones, measurements and interpretation; 3.4.4 / RP6 | **In implementation**; practicals workstream; candidate P2 pending review | Preserve existing plate photo, measurements and questions. Correct any overclaim about solvent controls. Build on the existing activity with meaningful progressive application and independently reviewable fresh practice; no at-home culturing. |
+| RP6 antimicrobial evidence | Asepsis, zones, measurements and interpretation; 3.4.4 / RP6 | **Locally implemented; integration review**, practicals workstream; candidate P2 | Four new practical Challenge tasks and one separately assignable activity retain the existing photograph, measurements, questions and practice hash. See the implementation log; final CI and deployment remain pending. |
 | Topic 8 passage correction | Genetic variation, regulation and inference; 3.8.2 | **In review**; coordinating workstream; scientific correction, separate from the gap ranking | Correct the claim that a queen and workers have identical genomes. Qualify methylation effects and identify illustrative data as simulated while preserving gene-expression and evaluation practice. |
 | Cells: fractionation and microscopy | Preparation, interpretation and scale; 3.2.1 | **Queued for detailed equivalence check**, candidate P2 | Preserve the developed `a2fractionation` teaching and RP2. Check existing microscopy assignments and marker questions before choosing additional content. The commission's marker dataset needs explicitly comparable measurements before an enrichment inference. |
 | Immunity and evidence | Specific responses, vaccines and interpretation; 3.2.4 | **Queued for detailed equivalence check**, candidate P2 | Preserve existing cell-response visuals and ELISA work; check mixed/exam resources before authoring antibody-versus-protection evidence questions. |
@@ -183,3 +183,20 @@ different, and describe mitosis in relation to the parent cell's chromosome
 number. Scientific-precision, site and Topic 4 route checks passed; the corrected
 item and feedback were also checked by keyboard at 375 px and 1280 px. No
 deployment is claimed.
+
+**RP6 antimicrobial evidence — locally implemented; awaiting PR CI.**
+`#practical-6?route=challenge` provides `challenge-control`, `challenge-area`,
+`challenge-compare` and `challenge-design`; the existing practical teaching,
+photograph, questions and `#practical-6-practice` remain available. The
+separately assignable `/alevel/independent-practice/antimicrobial-evidence/`
+uses new simulated measurements and book-work self-review. Its 25–35 minute
+duration is an untested estimate. Existing question feedback was qualified so
+that a solvent-only control is not presented as proving a unique cause.
+`rp6-antimicrobial-pilot.js`, its original schematic, assignment and focused
+browser test are documented in [the RP6 package note](required-practicals-rp6-evidence.md),
+including AQA assessment references and area calculations. The implementation
+branch reported focused 320/1280 px, keyboard, timed support, return, scoped
+axe, broader practical and Topic 4 checks; no manual screen-reader, physical
+phone or learner-timing study was performed. Confirm checks on the integrated
+head and record the PR before reporting a release. Topic-level aseptic Challenge
+remains in development; this practical task does not cover every aseptic objective.

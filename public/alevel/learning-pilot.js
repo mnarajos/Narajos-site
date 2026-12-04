@@ -170,7 +170,7 @@
         const explanation = document.createElement("p");
         explanation.textContent = "Help: " + task.model;
         hints.append(explanation);
-        if (route !== "revise") {
+        if (route !== "revise" && !config.singleReteach) {
           const reteach = document.createElement("a");
           reteach.textContent = "Reteach";
           reteach.href = reteachURL();
@@ -245,7 +245,7 @@
           } else {
             feedback.textContent = "Not quite. " + task.retry;
           }
-          if (outcome === "retry" && route !== "revise") {
+          if (outcome === "retry" && route !== "revise" && !config.singleReteach) {
             const link = document.createElement("a");
             link.href = reteachURL();
             link.textContent = "Reteach";
