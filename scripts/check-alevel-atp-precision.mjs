@@ -21,12 +21,13 @@ assert.equal(essay.length, 7);
 const phosphorylation = atp[6], swab = atp[12], comparison = contexts[11];
 const synthase = essay[5];
 assert.equal(phosphorylation.q, 'What does it mean to phosphorylate a compound?');
-assert.equal(phosphorylation.a, 0);
+assert.equal(phosphorylation.a, 0); assert.equal(phosphorylation.staticActions, true);
 assert.match(phosphorylation.opts[0], /add a phosphate group/i);
 assert.match(phosphorylation.fb[2], /phosphorylation adds a phosphate group.*ATP formation.*ADP and Pi/i);
 assert.doesNotMatch(phosphorylation.fb[2], /does not hydrolyse ATP/i);
 assert.match(swab.q, /ATP-dependent luciferase test.*within its validated range.*more ATP detected gives more light.*comparable test conditions/i);
 assert.equal(swab.a, 0); assert.equal(swab.staticActions, true); assert.match(swab.opts[0], /more ATP was detected/i);
+assert.match(swab.fb[1], /reading does not identify the source of the ATP/i);
 assert.match(swab.why, /microbes or food residues.*swab recovery.*does not establish a bacterial count/i);
 assert.match(swab.fb[3], /does not count viable bacteria/i);
 assert.equal(comparison.a, 0); assert.equal(comparison.staticActions, true); assert.match(comparison.opts[0], /food as well as microbes.*swab recovery/i);
@@ -66,6 +67,22 @@ async function layout(page) {
   const clipped = await page.locator('#qf legend, #qf label, #fb').evaluateAll(nodes => nodes.filter(n => n.clientWidth && n.scrollWidth > n.clientWidth + 2).map(n => n.innerText));
   assert.deepEqual(clipped, [], 'question, choices and feedback fit');
 }
+async function checkedChoiceViewport(page, width, outcome) {
+  const choices = page.locator('#qf label.opt');
+  assert.equal(await choices.count(), 4, 'all phosphorylation choices remain present');
+  const last = choices.last();
+  await last.evaluate(el => el.scrollIntoView({block:'center'}));
+  const visible = await last.evaluate(el => {
+    const r = el.getBoundingClientRect();
+    const a = document.querySelector('#qf > .actions').getBoundingClientRect();
+    const x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2;
+    const overlap = r.left < a.right && a.left < r.right && r.top < a.bottom && a.top < r.bottom;
+    return {within: x >= 0 && x < innerWidth && y >= 0 && y < innerHeight,
+      unobscured: el.contains(document.elementFromPoint(x, y)), overlap};
+  });
+  assert(visible.within && visible.unobscured && !visible.overlap, 'last checked choice is visible and not covered by the action');
+  await page.screenshot({path:`/tmp/narajos-atp-phosphorylation-${outcome}-viewport-${width}.png`});
+}
 async function returnFromLearn(page, selected, expectedFeedback, method = 'link') {
   const prompt = await page.locator('#qf legend').innerText();
   await page.getByRole('link', {name:'Learn', exact:true}).press('Enter');
@@ -104,6 +121,7 @@ try {
         let feedback = await check(page);
         assert.match(feedback, wrongPattern, `${name}: informative wrong-answer feedback`);
         assert(!await page.locator('#fb [data-learning-feedback="correct"]').count(), `${name}: wrong answer not accepted`);
+        if (name === 'phosphorylation') await checkedChoiceViewport(page, width, 'wrong');
         await layout(page); await returnFromLearn(page, selected, feedback, 'browser');
         await page.screenshot({path:`/tmp/narajos-atp-${name}-wrong-${width}.png`, fullPage:true});
 
@@ -113,6 +131,7 @@ try {
         assert(await page.locator('#fb [data-learning-feedback="correct"]').count(), `${name}: correct answer accepted`);
         if (name === 'swab') assert.match(feedback, /more ATP detected.*microbes or food residues.*swab recovery.*does not establish a bacterial count/i);
         if (name === 'comparison') assert.match(feedback, /not bacterial identity or count.*swab recovery.*microbiological testing/i);
+        if (name === 'phosphorylation') await checkedChoiceViewport(page, width, 'right');
         await layout(page); await returnFromLearn(page, selected, feedback, 'browser');
         await page.screenshot({path:`/tmp/narajos-atp-${name}-right-${width}.png`, fullPage:true});
       }

@@ -190,7 +190,8 @@ production. Do not describe an unreviewed placeholder as completed teaching.
 They distinguish detectable ATP from a bacterial count, including food/microbial
 sources and swab recovery; the existing static-action option keeps the longer
 choices and feedback unobscured. `atp.qs[6]` phosphorylation feedback no longer
-claims ATP synthase cannot hydrolyse ATP. The directly related
+claims ATP synthase cannot hydrolyse ATP and uses the same static action to keep
+checked choices unobscured. The directly related
 `#lesson-p3w-efix2` item `qs[5]` is qualified to ATP production by oxidative
 phosphorylation, preserving both keys `0`. The [FDA](https://www.fda.gov/food/current-good-manufacturing-practices-cgmps-food-and-dietary-supplements/good-manufacturing-practices-21st-century-food-processing-2004-study-appendix-annotated-bibliography)
 describes ATP tests detecting food residue and microorganisms; [ATP synthase
