@@ -205,11 +205,12 @@ try{
  try{
   await enlarged.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
   for(const [url,selector,label] of [[app+'#challenge-a2-fract?route=challenge&task=challenge-enrichment','.fraction-table-scroll','Challenge'],[ip,'.table-scroll','Independent Practice']]){
-   await enlarged.goto(url);await enlarged.addStyleTag({content:'html{font-size:150%}'});
+   await enlarged.goto(url);await enlarged.addStyleTag({content:'html{font-size:150%}body{font-size:24px !important}'});
    const region=enlarged.locator(selector);await region.waitFor();
+   assert(parseFloat(await region.locator('table').evaluate(el=>getComputedStyle(el).fontSize))>=24,`${label}: enlarged table text`);
    assert.equal(await region.getAttribute('tabindex'),'0',`${label}: keyboard focus`);
    assert(await enlarged.getByText('Scroll the table sideways if needed.',{exact:true}).isVisible(),`${label}: scroll cue`);
-   const broken=await region.locator('th,td').evaluateAll(cells=>cells.flatMap(cell=>{
+   const broken=await region.locator('caption,th,td').evaluateAll(cells=>cells.flatMap(cell=>{
     const walk=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT),bad=[];let node;
     while((node=walk.nextNode()))for(const word of node.data.matchAll(/\S+/g)){
      const range=document.createRange();range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
