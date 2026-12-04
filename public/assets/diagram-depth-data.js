@@ -24,7 +24,7 @@ export const depthTopics={
   written("Explain why skin can go pale in a cold environment.",["Vasoconstriction reduces blood flow near the skin surface.","Less blood near the surface can make the skin appear paler and reduce heat loss."])
  ]),
  cycle:topic("Human Biology F170","Hormone patterns across the menstrual cycle","Compare the narrow mid-cycle LH peak with the broader progesterone rise after ovulation.",[
-  ["cycle-curves","Illustrative cycle","Solid orange shows LH, dashed blue shows FSH, solid green shows oestrogen and dashed purple shows progesterone. Cycle length and timing can vary.","Typical relative hormone patterns across 28 illustrative days. Orange peaks sharply around day 14, green peaks earlier and dashed purple peaks later."]
+  ["cycle-curves","Illustrative cycle","Solid orange shows LH, dotted blue shows FSH, solid green shows oestrogen and dashed purple shows progesterone. Cycle length and timing can vary.","Illustrative relative hormone patterns over 28 days. Oestrogen rises before a sharp LH surge near day 14; progesterone peaks later. FSH has smaller peaks early and near day 14."]
  ],{
   A:part(311,62,"Sharp orange peak close to day 14","LH surge","Triggers ovulation."),
   B:part(268,124,"Green curve peaking just before day 14","Oestrogen rise","Oestrogen supports the rebuilding of the uterine lining."),
@@ -66,9 +66,9 @@ export const depthTopics={
  refraction:topic("KS3","Trace light through a glass block","Compare the angle between the ray and the dashed normal at each surface.",[
   ["glass-ray","Air, glass, air","The ray bends towards the normal entering glass and away from it leaving glass. The emerging ray is parallel to the incoming ray.","A red ray passes into a glass block between air regions. It is nearer the vertical normal inside the block."]
  ],{
-  A:part(224,99,"Ray in air before it reaches the block","Incident ray","Approaches the first surface."),
-  B:part(304,193,"Ray within the glass","Refracted ray","Travels at a smaller angle to the normal in glass."),
-  C:part(421,305,"Ray in air after it leaves the block","Emergent ray","Leaves the second surface."),
+  A:part(240,110,"Ray in air before it reaches the block","Incident ray","Approaches the first surface."),
+  B:part(294,173,"Ray within the glass","Refracted ray","Travels at a smaller angle to the normal in glass."),
+  C:part(450,325,"Ray in air after it leaves the block","Emergent ray","Leaves the second surface."),
   D:part(272,160,"Dashed line perpendicular to the first surface","Normal","Angles of incidence and refraction are measured from this line.")
  },[
   label(["A","B","C","D"],"Follow the arrows and distinguish the dashed reference line."),
@@ -80,7 +80,7 @@ export const depthTopics={
   ["synapse-rest","Impulse arrives","An action potential opens voltage-gated calcium channels in the presynaptic membrane.","A presynaptic terminal has vesicles. Receptors below it face a narrow gap."],
   ["synapse-release","Transmitter crosses","Calcium entry triggers vesicle fusion. Released acetylcholine diffuses across the cleft and binds to receptors.","Neurotransmitter moves across a narrow space towards receptors."]
  ],{
-  A:part(116,116,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
+  A:part(139,109,"Round sac inside the terminal","Synaptic vesicle","Contains acetylcholine."),
   B:part(179,203,"Space between the two membranes","Synaptic cleft","Acetylcholine diffuses through it."),
   C:part(181,227,"Shape in the receiving membrane","Postsynaptic receptor","Binds acetylcholine.")
  },[

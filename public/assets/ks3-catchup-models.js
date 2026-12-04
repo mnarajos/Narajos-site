@@ -19,7 +19,7 @@ export function cyclist(reduced, {showExplanation = true} = {}) {
 }
 
 function flower(missed, tube = false) {
-  const pollen = missed ? arrow(86,77,32,52,rust,3.5) : arrow(88,77,146,47,rust,3.5);
+  const pollen = missed ? arrow(86,77,28,70,rust,3.5) : arrow(88,77,146,47,rust,3.5);
   return picture(tube ? "Fertilisation can happen in the ovule" : missed ? "Pollen misses the stigma" : "Pollination",
     diagram(tube ? "A pollen tube grows down the style to the ovule. A male sex cell can reach the female sex cell."
       : missed ? "Pollen moves away from the anther without reaching the stigma." : "Pollen moves from an anther to the stigma.", `
@@ -51,10 +51,10 @@ function flask(open, after) {
     ${open ? line(135,26,185,26,teal,3) : `<rect x="134" y="19" width="52" height="14" rx="3" fill="#a57e60" stroke="${rust}"/>`}
     ${after ? [[148,94,4],[164,76,5],[176,58,4],[155,48,3],[136,124,4],[180,130,4]].map(([x,y,r])=>circle(x,y,r,"white",blue)).join("") :
       '<path d="M133 100l15 29h24l15-29" fill="#e8ddbd" stroke="#8d7754" stroke-width="2"/>'}
-    ${after && open ? arrow(160,26,160,4,blue,2.5)+text(223,17,"Gas escapes",blue,15) : ""}
+    ${after && open ? arrow(160,26,160,4,blue,2.5)+text(223,17,"Gas escapes",blue,18) : ""}
     <rect x="76" y="152" width="168" height="45" rx="8" fill="#d6e4e4" stroke="${ink}" stroke-width="2"/>
     <rect x="121" y="163" width="78" height="24" rx="3" fill="white" stroke="${ink}" stroke-width="1.5"/>
-    ${text(160,181,open && after ? "130 g" : "132 g")}`,320,205);
+    ${text(160,181,open && after ? "130 g" : "132 g",ink,20)}`,320,205);
 }
 
 function reaction(open) {
@@ -101,7 +101,7 @@ function vacuum() {
     ${arrow(80,64,267,64,blue,3)}${text(164,57,"Light crosses",blue,17)}
     <rect x="268" y="55" width="12" height="18" rx="2" fill="#4a7e82"/>
     <path d="M51 100h10l9-7v21l-9-7H51Z" fill="#cdad8e" stroke="${rust}"/>
-    ${line(82,92,82,111,rust,3)}${text(185,109,"Sound stops at source",rust,17)}`,320,151),
+    ${line(82,92,82,111,rust,3)}${text(185,109,"Sound cannot cross",rust,17)}`,320,151),
     "Sound is passed on by particles. Light can travel through empty space.");
 }
 
@@ -140,7 +140,7 @@ function respiration(root) {
     ${text(67,26,"Oxygen",blue)}${text(250,26,"Glucose",teal)}
     ${arrow(78,35,139,93,blue)}${arrow(239,35,183,93,teal)}
     ${arrow(134,117,63,175,blue)}${arrow(186,118,251,176,teal)}
-    ${text(69,199,"Carbon dioxide",blue,14)}${text(249,199,"Water",teal,15)}
+    ${text(69,199,"Carbon dioxide",blue,17)}${text(249,199,"Water",teal,17)}
     `,320,245),
     root ? "Oxygen reaches the root cell from the soil. Aerobic respiration transfers energy for the cell’s activities."
       : "Oxygen arrives in the blood. Aerobic respiration transfers energy for muscle cell activities.");
@@ -192,7 +192,7 @@ function leaf(dark) {
     <path d="M100 150l104-84 M146 115l3-30 M168 96l31 3" fill="none" stroke="${teal}" stroke-width="3"/>
     ${arrow(29,76,115,91,blue)}${text(60,40,"Carbon",blue,17)}${text(60,60,"dioxide",blue,17)}
     ${arrow(27,128,100,128,blue)}${text(56,149,"Water",blue,17)}
-    ${dark ? text(163,29,"No light reaches the leaf",rust,15) : arrow(163,27,163,55,rust)+text(163,22,"Light",rust)}
+    ${dark ? text(190,29,"No light reaches the leaf",rust,15) : arrow(163,27,163,55,rust)+text(163,22,"Light",rust)}
     ${dark ? "" : arrow(223,85,298,85,teal)+text(270,71,"Oxygen",teal,17)}
     ${text(163,183,dark ? "Photosynthesis stops" : "Glucose is made in the leaf",teal)}`,320,198),
     dark ? "There is no light energy for photosynthesis. Respiration continues." : "Light supplies energy for photosynthesis.");
@@ -210,7 +210,7 @@ function metals(reversed) {
       <path d="M80 85h160v48q0 14-15 14H95q-15 0-15-14Z" fill="${liquid}" stroke="${teal}"/>
       <path d="M141 29h22l12 106h-22Z" fill="${strip}" stroke="${ink}" stroke-width="2"/>
       ${showDeposit ? `<path d="M149 87l11 5 9-5 7 49-24 3Z" fill="#b96841" stroke="${rust}" stroke-width="2"/>`+
-        line(180,112,212,112,rust)+text(216,120,"Deposit",rust,17,"start") : ""}
+        line(170,112,243,112,rust)+text(247,120,"Deposit",rust,17,"start") : ""}
       ${text(216,27,reversed ? "Copper strip" : "Iron strip",ink,17)}`,320,161),
       reversed ? (index ? "No iron coating forms." : "Iron sulfate solution.") :
         showDeposit ? "Copper coats the part under the liquid." : "Copper sulfate solution.");

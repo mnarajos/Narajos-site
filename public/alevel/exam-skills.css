@@ -310,6 +310,11 @@ button.al-secondary {
 }
 .al-edge-label { font-size: .85rem; }
 
+@media (max-width: 400px) {
+  .al-causal-double .al-causal-node { padding-inline: .35rem; }
+  .al-causal-double .al-causal-edge { padding-inline: .15rem; }
+}
+
 .al-drawing-example { margin-block: 1rem; }
 .al-drawing-example > summary {
   display: list-item;

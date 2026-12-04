@@ -824,7 +824,8 @@ const PAIRS={
 let curPair=null;
 const pairRun=x=>x.pub?PUB:simRun(x.s,x.seed);
 function pairCard(P,x,L){const r=pairRun(x),o={mini:true,w:230,h:200,Y:P.Y||"E",aria:"Example "+L+": "+(P.g==="cal"?"calibration graph":"results graph")+(x.pub?", published AQA example":", "+cdesc(x.s))};
- return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${P.g==="cal"?calSVG(r,o):resSVG(r,o)}</div><p class="pres">${x.txt}</p>${x.pub?"":`<button type="button" class="btn small" data-load="${L}">Make this in the model</button>`}</article>`;}
+ const outside=P.g==="res"&&o.Y==="E"&&r.samp.some(p=>p.A!=null&&readE(r,p.A,o.line)==null);
+ return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${P.g==="cal"?calSVG(r,o):resSVG(r,o)}</div>${outside?'<p class="pres">? = outside the fitted calibration range.</p>':""}<p class="pres">${x.txt}</p>${x.pub?"":`<button type="button" class="btn small" data-load="${L}">Make this in the model</button>`}</article>`;}
 function pairHTML(id){const P=PAIRS[id];return`<p class="spec">${P.same} ${P.a.pub?"":"Simulated."}</p><div class="pair">${pairCard(P,P.a,"A")}${pairCard(P,P.b,"B")}</div>`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;const x=b.dataset.load==="A"?P.a:P.b;cApply(x.s);gY=P.g==="cal"?"cal":"res";gSync();setPanel("lab");});
 const TDATA=[[-20,.62],[0,.08],[20,.06],[40,.15],[60,.85],[80,1.12]];

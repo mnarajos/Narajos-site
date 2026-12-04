@@ -14,8 +14,8 @@
   </svg>`;
 
   const reflex = `<svg viewBox="0 0 360 238" role="img" aria-label="A pathway from a skin receptor along a sensory neurone to a relay neurone in the spinal cord, then along a motor neurone to an arm muscle">
-    <rect class="ks-sequence-organ" x="228" y="37" width="116" height="172" rx="14"/>
-    <text x="286" y="61" text-anchor="middle">Spinal cord</text>
+    <rect class="ks-sequence-organ" x="228" y="37" width="124" height="172" rx="14"/>
+    <text x="290" y="61" text-anchor="middle">Spinal cord</text>
     <path class="ks-sequence-path" data-stage="1" d="M55 93H267M258 88L267 93L258 98"/>
     <path class="ks-sequence-path" data-stage="2" d="M276 99V145M271 136L276 145L281 136"/>
     <path class="ks-sequence-path" data-stage="3" d="M270 154H59M68 149L59 154L68 159"/>

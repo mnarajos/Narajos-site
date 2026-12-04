@@ -9,9 +9,9 @@ function ramp(angle, label, measurement = false) {
       <rect x="${carX}" y="${carY}" width="32" height="10" rx="3" fill="#eab776" stroke="${rust}"/>
       ${circle(carX+6,carY+11,3,"#fff",ink)}${circle(carX+26,carY+11,3,"#fff",ink)}
     </g>
-    ${line(20,135,300,135,ink,2)}${text(180,178,"Ramp foot",teal,18)}
+    ${line(20,135,300,135,ink,2)}${line(145,160,180,135,teal,1.5)}${circle(180,135,2.5,teal,teal)}${text(115,178,"Ramp foot",teal,18)}
     ${measurement ? `${line(180,147,292,147,blue,2)}${arrow(180,147,292,147,blue,2)}${arrow(292,147,180,147,blue,2)}${line(292,131,292,153,blue,2)}${text(280,125,"Stop",blue,17)}` : ""}`;
-  return picture(label, diagram(`${label}: a toy starts near the top and rolls towards the ramp foot${measurement ? "; distance is measured from the foot to where the toy stops" : ""}.`, shape, 320, 190),
+  return picture(label, diagram(`${label}: a toy starts near the top and rolls towards the ramp foot, where the ramp meets the floor${measurement ? "; distance is measured from this junction to where the toy stops" : ""}.`, shape, 320, 190),
     measurement ? "Measure from the foot of the ramp to the stopping point." : "The same toy starts at the same release point on each ramp.");
 }
 
@@ -40,13 +40,13 @@ const gas = [[58,42],[113,50],[188,39],[264,57],[83,113],[144,85],[214,109],[264
 
 function states(index) {
   if (index === 0) return particles("Particles in a warming solid", solid,
-    "The arrows show vibration around fixed positions; the circles stay the same size.",
-    "Eight particles in regular rows. Double arrows show vibration around fixed positions.",
-    `${arrow(119,39,141,39,rust,2)}${arrow(141,39,119,39,rust,2)}`);
+    "The double arrows show examples of vibration around fixed positions; the circles stay the same size.",
+    "Eight particles in regular rows. Double arrows above two particles show vibration around fixed positions.",
+    `${arrow(119,39,141,39,rust,2)}${arrow(141,39,119,39,rust,2)}${arrow(199,39,221,39,rust,2)}${arrow(221,39,199,39,rust,2)}`);
   if (index === 1) return particles("Particles in a liquid", liquid,
-    "The particles remain close but can move past their neighbours. The arrows indicate possible movement.",
-    "Eight close particles in an irregular arrangement. Arrows show neighbouring particles can move in different directions.",
-    `${arrow(108,74,125,74,rust,2)}${arrow(184,78,167,78,rust,2)}`);
+    "The particles remain close but can move past their neighbours. Arrows above two particles show example directions.",
+    "Eight close particles in an irregular arrangement. Arrows above two particles show example movements in different directions.",
+    `${arrow(119,79,101,79,rust,2)}${arrow(189,79,207,79,rust,2)}`);
   return compare(
     particles("Liquid", liquid, "Little space remains between particles.", "Liquid particles are close together with little space between them."),
     particles("Gas", gas, "More space between particles allows compression.", "Gas particles are spread out with more space between them."));
@@ -95,11 +95,11 @@ function neutralisation() {
 
 function breathing() {
   return picture("Breathing moves air", diagram(
-    "Air moves in through the airway to the lungs when a person breathes in. Air moves out through the same airway when they breathe out.", `
+    "The left arrow points down the airway as air enters the lungs. The right arrow points up the same airway as air leaves the lungs. These happen at different times.", `
     <path d="M148 60V24h24v36M148 60Q115 49 90 83Q70 111 87 139Q109 160 136 129V78M172 60Q205 49 230 83Q250 111 233 139Q211 160 184 129V78" fill="#d6eaf2" stroke="${teal}" stroke-width="3"/>
-    ${arrow(135,28,135,68,blue,3)}${arrow(185,68,185,28,rust,3)}
+    ${arrow(154,28,154,68,blue,3)}${arrow(166,68,166,28,rust,3)}
     ${text(69,30,"Air in",blue,17)}${text(251,30,"Air out",rust,17)}${text(160,165,"Lungs",ink,17)}`,320,180),
-    "Follow air in and out. Oxygen can pass from the air in the lungs into the blood; respiration occurs in cells.");
+    "The left arrow shows air in; the right arrow shows air out at a different time. Oxygen can pass from the air in the lungs into the blood; respiration occurs in cells.");
 }
 
 function humanFertilisation() {
@@ -160,23 +160,23 @@ function speedTimeline() {
 function proteinForRepair() {
   const host = node("div");
   host.append(picture("Food supplies energy", diagram(
-    "Bread and oil represent sources of carbohydrate and lipid. After digestion and processing, their components can be used in respiration to transfer energy for activity.", `
+    "Bread and oil represent sources of carbohydrate and lipid. After digestion and processing, their components can be used in respiration to transfer energy for muscle activity.", `
     <path d="M22 61q8-27 42-19q27 7 22 32H22Z" fill="#e9c39a" stroke="${rust}" stroke-width="2"/>
     <path d="M104 42h17v8h6v27h-29V50h6Z" fill="#f1d889" stroke="${rust}" stroke-width="2"/>
     ${arrow(134,67,183,67,teal,2.5)}${text(158,26,"Digest, then",ink,17)}${text(158,46,"respire",ink,17)}
     <path d="M200 69q14-23 45-20 24 2 40 20-16 18-40 20-31 3-45-20Z" fill="#c4e0db" stroke="${teal}" stroke-width="2"/>
-    ${text(75,119,"Carbohydrate / lipid",ink,14)}${text(241,119,"Activity",ink,14)}`,320,145),
-    "After digestion and processing, substances from food can be used in respiration to transfer energy for activity."));
+    ${text(75,125,"Bread / oil",ink,17)}${text(241,125,"Muscle activity",ink,17)}`,320,145),
+    "Bread supplies carbohydrate and oil supplies lipid. After digestion and processing, substances from food can be used in respiration to transfer energy for muscle activity."));
   host.append(picture("Protein provides building blocks", diagram(
-    "Protein in food is digested into amino acids. Cells use these building blocks to make proteins needed for growth and repair.", `
+    "Protein in lentils is digested into amino acids. Cells use these building blocks to make proteins needed for growth and repair. The circles are a simplified model, not to scale.", `
     <path d="M16 66q5 48 46 48t46-48Z" fill="#e9d1ad" stroke="${rust}" stroke-width="2"/>
     ${[[37,70],[56,66],[76,71],[50,81],[71,84]].map(([x,y])=>circle(x,y,5,"#b18c60",rust,1)).join("")}
     ${arrow(112,87,143,87,teal,2)}${text(128,59,"Digest",ink,17)}
     ${[[161,72],[179,86],[160,101]].map(([x,y])=>circle(x,y,6,"#d9c7e8",violet,1)).join("")}
-    ${arrow(192,87,216,87,teal,2)}
+    ${arrow(192,87,216,87,teal,2)}${text(220,40,"Cells make proteins",ink,15)}
     ${[[236,68],[260,68],[236,92],[260,92]].map(([x,y])=>circle(x,y,10,"#c4e0db",teal,1)).join("")}
-    ${text(62,145,"Food protein",ink,14)}${text(172,145,"Amino acids",ink,14)}${text(252,145,"Tissue",ink,14)}`,320,165),
-    "Follow protein from food to amino acids. Cells use these to build proteins for growth and repair."));
+    ${text(57,139,"Lentils",ink,16)}${text(57,158,"(protein)",ink,16)}${text(168,145,"Amino acids",ink,16)}${text(263,145,"Cells",ink,16)}`,320,175),
+    "Protein in lentils is digested into amino acids. Cells use these to build proteins for growth and repair. The circles are a simplified model, not to scale."));
   return host;
 }
 
@@ -205,7 +205,7 @@ function warmingParticles() {
     <rect x="22" y="35" width="122" height="92" rx="6" fill="#f5fafb" stroke="${teal}" stroke-width="2"/>
     <rect x="176" y="35" width="122" height="92" rx="6" fill="#f5fafb" stroke="${teal}" stroke-width="2"/>
     ${[[47,58],[82,98],[115,62],[199,58],[234,98],[267,62]].map(([x,y])=>circle(x,y,6,"#cce4f1",blue,2)).join("")}
-    ${arrow(52,58,65,58,rust,2)}${arrow(87,98,100,98,rust,2)}${arrow(204,58,228,58,rust,2)}${arrow(239,98,263,98,rust,2)}
+    ${arrow(52,58,65,58,rust,2)}${arrow(77,98,64,98,rust,2)}${arrow(204,58,228,58,rust,2)}${arrow(229,98,205,98,rust,2)}
     ${text(83,24,"Cooler",ink,17)}${text(237,24,"Warmer",ink,17)}${text(160,151,"Longer arrows:",rust,17)}${text(160,173,"greater speed",rust,17)}`,320,190),
     "For a gas, warming increases average particle kinetic energy. The particles are unchanged; arrow lengths show movement, not particle size.");
 }

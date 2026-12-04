@@ -118,16 +118,22 @@
 .ks3-diagram-box strong{display:block}
 .ks3-flow .ks3-diagram-box{flex:1 1 6rem}
 .ks3-flow-arrow,.ks3-force{font-weight:700;color:#20564f}
+@media (max-width:38rem){
+  .ks3-food-flow .ks3-flow{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .ks3-food-flow .ks3-diagram-box{flex:none}
+  .ks3-food-flow .ks3-flow-arrow{align-self:center;line-height:1;transform:rotate(90deg)}
+}
 .ks3-particle-box{position:relative;width:5rem;height:4.6rem;margin:.35rem auto 0;border:1px solid #779b92;background:#f5faf8;border-radius:4px}
 .ks3-particle-box span{position:absolute;background:#26786e;width:.64rem;height:.64rem;border-radius:50%;transform:translate(-50%,-50%)}
-.ks3-molecule-groups{display:grid;gap:.3rem;grid-template-columns:repeat(2,auto);padding:.35rem .2rem}
+.ks3-molecule-groups{display:grid;gap:.6rem;grid-template-columns:repeat(2,auto);padding:.35rem .2rem}
 .ks3-molecule{display:flex}
 .ks3-atom{width:.86rem;height:.86rem;border-radius:50%;border:1px solid #24343b}
 .ks3-atom-a{background:#50a380}
 .ks3-atom-b{background:#b387c7}
 .ks3-element-box{margin-top:.3rem;padding:.2rem .45rem;border:1px solid #a1b5af;border-radius:4px;text-align:left}
-.ks3-ph-3,.ks3-ph-7,.ks3-ph-10{padding:.25rem .6rem;border-radius:4px;margin-top:.3rem}
+.ks3-ph-3,.ks3-ph-5,.ks3-ph-7,.ks3-ph-10{padding:.25rem .6rem;border-radius:4px;margin-top:.3rem}
 .ks3-ph-3{background:#f6c3a2}
+.ks3-ph-5{background:#f4d897}
 .ks3-ph-7{background:#c2e6ba}
 .ks3-ph-10{background:#d6ccf7}
 .ks3-bar-rows{display:grid;gap:.4rem;width:min(100%,22rem)}

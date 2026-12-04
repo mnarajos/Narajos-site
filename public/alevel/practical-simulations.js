@@ -57,7 +57,7 @@
                 <text x="229" y="94">Damp cotton wool</text>
               </g>
             </svg>
-            <figcaption>Original side-view schematic. The dry gauze separates the animals from the materials that set humidity. To compare light, shade one side with an opaque cover and keep the humidity and temperature the same on both sides.</figcaption>
+            <figcaption>Animals enter through the central hole. Dry gauze separates them from the drying agent and damp cotton wool below. To compare light, shade one side with an opaque cover and keep humidity and temperature the same on both sides.</figcaption>
           </figure>
         </details>
         <details>

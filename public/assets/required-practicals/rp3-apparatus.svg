@@ -23,7 +23,7 @@
     <text x="365" y="28" font-weight="700">Reweigh</text>
     <text x="366" y="116" font-size="16">2.60 g</text>
     <text x="74" y="160">Stock + water</text>
-    <text x="181" y="68" font-size="12">A</text><text x="213" y="68" font-size="12">B</text><text x="245" y="68" font-size="12">C</text>
+    <text x="181" y="56" font-size="16">A</text><text x="213" y="56" font-size="16">B</text><text x="245" y="56" font-size="16">C</text>
     <text x="213" y="160">Equal time</text>
     <text x="365" y="151">Before: 2.50 g</text>
     <text x="365" y="171">After blotting</text>

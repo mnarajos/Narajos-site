@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="280" height="365" viewBox="0 0 280 365" role="img" aria-labelledby="title desc">
 <title id="title">A fictional gene therapy comparison</title><desc id="desc">Before treatment, four simplified target cells each make a small amount of functional protein. After treatment, two cells receive and express a functional copy and make more protein, while the other two were not reached and still make little. The cells and protein dots illustrate an example, not a measured response.</desc>
 <rect width="280" height="365" rx="12" fill="#f5faf9"/>
-<g font-family="system-ui,sans-serif" font-size="16" fill="#243e49" text-anchor="middle">
+<g font-family="system-ui,sans-serif" font-size="18" fill="#243e49" text-anchor="middle">
  <text x="140" y="25" font-weight="700">Fictional target cells</text>
  <text x="140" y="55">Before treatment</text>
  <g fill="#f0f1ed" stroke="#7b8b88" stroke-width="2"><circle cx="35" cy="91" r="23"/><circle cx="105" cy="91" r="23"/><circle cx="175" cy="91" r="23"/><circle cx="245" cy="91" r="23"/></g>

@@ -8,7 +8,7 @@ const molecules = (label, groups) => ({type: "molecules", caption: "Joined circl
 
 export const ks3Scaffolds = {
   cells: [
-    {image: ["/assets/ks3-diagrams/palisade-cell.svg", "Leaf cell with a thick outer boundary and a thin line just inside it. The labelled diagram shows a nucleus, chloroplasts and other structures."]},
+    {image: ["/assets/ks3-diagrams/palisade-cell.svg", "Palisade cell with a cell wall, cell membrane, cytoplasm, vacuole, ribosomes, chloroplasts, mitochondria and a nucleus containing DNA."]},
     {...q("Which visible feature in this micrograph is the best evidence that it shows leaf tissue rather than cheek tissue?",
       "Small green structures inside the cells", "The green structures are chloroplasts. Cheek cells do not contain chloroplasts.",
       ["Straight-looking cell edges", "Some animal cells have straight-looking edges. Look for a structure inside the cell."],
@@ -122,7 +122,7 @@ export const ks3Scaffolds = {
     {guide: "Trace an imaginary path from the cell. A single gap breaks the whole path."}
   ],
   reproduction: [
-    {image: ["/assets/ks3-diagrams/flower.svg", "Flower cross-section. The anther is to the left of the central stigma. The ovule is lower down, inside the ovary."]},
+    {image: ["/assets/ks3-diagrams/flower.svg", "Flower cross-section: pollen moves from the anther to the central stigma. An ovule is lower down, inside the ovary."]},
     {guide: "Look for a process that happens after the male and female sex cells can meet."}
   ],
   "journey-speed": [
@@ -151,7 +151,7 @@ function compressedGas() {
   const box = (x, width) => `<rect x="${x}" y="26" width="${width}" height="77" rx="4" fill="#e3f1f4" stroke="${teal}" stroke-width="2"/>` +
     [[.19,39],[.64,44],[.32,57],[.86,68],[.23,82],[.72,87]].map(([fraction,y]) => circle(x+width*fraction,y,3.5,"#b7cee5",blue)).join("");
   return picture("The same gas at the same temperature", diagram("Two containers contain six equally sized gas particles each. The right container has less space between its walls.", `
-    ${box(10,129)}${box(214,96)}${arrow(154,64,198,64,ink)}${text(75,123,"Before")}${text(262,123,"After")}`,320,134));
+    ${box(10,129)}${box(214,96)}${arrow(154,64,198,64,ink)}${text(75,123,"Before",ink,20)}${text(262,123,"After",ink,20)}`,320,134));
 }
 
 function filterDiagram(workedExample = false) {
@@ -167,9 +167,9 @@ function filterDiagram(workedExample = false) {
     <path d="M82 31H226L170 100V122H138V100Z" fill="#dceeea" stroke="${teal}" stroke-width="2.5"/>
     <path d="M96 41H212L154 93Z" fill="#fcf2df" stroke="${rust}" stroke-width="2"/>
     <path d="M107 118V169Q107 177 115 177H193Q201 177 201 169V118" fill="none" stroke="${ink}" stroke-width="2.5"/>
-    ${arrow(154,99,154,161,blue)}${text(75,20,"Filter paper",rust)}${line(89,23,120,43,rust)}
-    ${text(262,79,"Funnel",teal)}${line(234,77,195,67,teal)}
-    ${text(245,155,"Beaker")}${line(218,151,203,151)}`,320,184));
+    ${arrow(154,99,154,161,blue)}${text(75,20,"Filter paper",rust,20)}${line(130,27,120,43,rust)}
+    ${text(273,79,"Funnel",teal,20)}${line(240,77,195,67,teal)}
+    ${text(255,155,"Beaker",ink,20)}${line(218,151,203,151)}`,320,184));
 }
 
 function seesaw(leftForce, leftDistance, rightForce, rightDistance) {
@@ -183,7 +183,7 @@ function seesaw(leftForce, leftDistance, rightForce, rightDistance) {
     ${arrow(left,41,left,78,blue,3)}${arrow(right,41,right,78,rust,3)}
     ${text(left,31,leftForce,blue,20)}${text(right,31,rightForce,rust,20)}
     ${line(left,98,145,98)}${line(175,98,right,98)}
-    ${text((left+145)/2,120,leftDistance,ink,20)}${text((175+right)/2,120,rightDistance,ink,20)}${text(160,151,"Pivot",teal,20)}`,320,165),
+    ${text((left+145)/2,128,leftDistance,ink,20)}${text((175+right)/2,128,rightDistance,ink,20)}${text(160,158,"Pivot",teal,20)}`,320,165),
     known ? "Compare each force and its distance from the pivot. The beam is shown level before any turning." : "The unknown distance is not drawn to scale; calculate it from the moments.");
 }
 

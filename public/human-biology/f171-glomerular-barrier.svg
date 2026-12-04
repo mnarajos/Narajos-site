@@ -19,7 +19,7 @@
   <circle cx="85" cy="252" r="10" fill="#d98576" stroke="#a65f5b" stroke-width="2"/>
   <circle cx="170" cy="252" r="9" fill="#f1dfc6" stroke="#a5792e" stroke-width="2"/><text x="170" y="257" font-size="12">P</text>
   <path d="M17 275h49m39 0h42m46 0h70" stroke="#a65f5b" stroke-width="4"/>
-  <path d="M85 264v31M170 263v32" stroke="#344958" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M85 264v31" stroke="#344958" stroke-width="2" marker-end="url(#arrow)"/><path d="M170 263v32" stroke="#344958" stroke-width="2" marker-end="url(#arrow)"/>
   <text x="33" y="318" font-size="13">Filtrate</text><circle cx="85" cy="312" r="10" fill="#d98576" stroke="#a65f5b" stroke-width="2"/>
   <circle cx="170" cy="312" r="9" fill="#f1dfc6" stroke="#a5792e" stroke-width="2"/><text x="170" y="317" font-size="12">P</text>
   <text x="140" y="346" font-size="14">Cells or protein may leak</text>

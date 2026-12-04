@@ -8,7 +8,7 @@
 <path d="M140 56v98m-6-8 6 8 6-8" fill="none" stroke="#98451e" stroke-width="3"/>
 <text x="140" y="181" font-weight="700">Tubule cell</text><text x="140" y="205">Na⁺ gradient supports</text><text x="140" y="227">glucose uptake</text>
 <rect x="61" y="244" width="54" height="20" rx="5" fill="#f4d8ad" stroke="#98451e" stroke-width="2"/><rect x="165" y="244" width="54" height="20" rx="5" fill="#f4d8ad" stroke="#98451e" stroke-width="2"/>
-<path d="M88 231v56m-6-8 6 8 6-8M192 231v56m-6-8 6 8 6-8" fill="none" stroke="#98451e" stroke-width="3"/>
+<path d="M88 237v50m-6-8 6 8 6-8M192 237v50m-6-8 6 8 6-8" fill="none" stroke="#98451e" stroke-width="3"/>
 <text x="88" y="309">Na⁺ pump</text><text x="88" y="330">uses ATP</text><text x="192" y="309">Glucose</text><text x="192" y="330">leaves cell</text>
 <text x="140" y="367">Tissue fluid → blood</text>
 </g></svg>

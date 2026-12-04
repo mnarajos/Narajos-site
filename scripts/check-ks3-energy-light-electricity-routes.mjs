@@ -23,7 +23,7 @@ try {
       assert.equal(await routes.getByRole('link', {name: 'Learn', exact: true}).getAttribute('aria-current'), 'page', `${id}: Learn default`);
       if (id === 'electricity') {
         const teachingB = page.locator('#catchup-evidence .ks3-circuit').filter({hasText: 'Circuit B'}).first();
-        assert.equal(await teachingB.locator('circle').getAttribute('fill'), '#ffdf82', 'Learn shows the closed-circuit lamp lit');
+        assert.equal(await teachingB.locator('circle[cx="136"]').getAttribute('fill'), '#ffdf82', 'Learn shows the closed-circuit lamp lit');
       }
       for (const name of ['Learn', 'Revise', 'Challenge (in development)']) {
         assert.equal(new URL(await routes.getByRole('link', {name, exact: true}).getAttribute('href')).searchParams.get('guided'), '1');
@@ -75,8 +75,9 @@ try {
       const accessible = await figure.ariaSnapshot();
       assert.match((await figure.innerText()) + ' ' + accessible, diagram, `${id} task ${task}: diagram context`);
       if (id === 'electricity') {
-        const lamps = await figure.locator('.ks3-circuit circle').evaluateAll(circles => circles.map(circle => circle.getAttribute('fill')));
+        const lamps = await figure.locator('.ks3-circuit circle[cx="136"]').evaluateAll(circles => circles.map(circle => circle.getAttribute('fill')));
         assert.deepEqual(lamps, ['#f7faf8', '#f7faf8'], 'question diagram does not reveal which lamp lights');
+        assert.equal(await figure.locator('.ks3-circuit circle[cy="77"]').count(), 4, 'both switch states retain visible contacts');
       }
     }
 

@@ -5,8 +5,8 @@ function cells() {
   const host = node("div");
   const comparison = node("div", "", "school-cell-comparison");
   const views = [
-    ["Cheek cell", "cheek", "Labelled cheek cell. Its mitochondria are small ovals with folded interiors."],
-    ["Palisade cell", "palisade", "Labelled leaf cell. Its chloroplasts contain small stacks, distinct from the folds in its mitochondria."]
+    ["Cheek cell", "cheek", "Cheek cell with a cell membrane, cytoplasm, ribosomes, mitochondria and a nucleus containing DNA. Mitochondria are ovals with folded interiors."],
+    ["Palisade cell", "palisade", "Palisade cell with a cell wall, cell membrane, cytoplasm, vacuole, ribosomes, chloroplasts, mitochondria and a nucleus containing DNA. Chloroplasts have stacks; mitochondria have folds."]
   ].map(([title, file, alt]) => {
     const figure = node("figure");
     const image = node("img");
@@ -102,10 +102,11 @@ function mitosis() {
       diagram("There is still one cell. Separate nuclei form, each around one copy of the chromosome.",
         `<ellipse cx="160" cy="80" rx="102" ry="53" fill="#e7f4eb" stroke="${teal}" stroke-width="2.5"/>`+
         nucleus(108,80)+nucleus(211,80)+chromosome(108,80,false)+chromosome(211,80,false)+text(160,158,"Two nuclei in one cell")),
-      "Each new nucleus has one copy.")],
+      "One chromosome is shown as an example. Each new nucleus has one copy.")],
     ["Divide the cell", () => picture("Two genetically identical cells",
       diagram("Two separate cells, each with one nucleus and one matching copy of the chromosome.",
-        cell(92,80,48)+cell(228,80,48)+nucleus(92,80)+nucleus(228,80)+chromosome(92,80,false)+chromosome(228,80,false)+text(160,156,"A full set of DNA in each cell")))]
+        cell(92,80,48)+cell(228,80,48)+nucleus(92,80)+nucleus(228,80)+chromosome(92,80,false)+chromosome(228,80,false)+text(160,156,"A full set of DNA in each cell")),
+      "One chromosome is shown as an example.")]
   ]);
 }
 
@@ -259,7 +260,7 @@ function conduction() {
       ${moving ? line(22,35,22,136,ink,5)+line(294,35,294,136,ink,5)+text(22,25,"+")+text(294,25,"−") : ""}
       ${points.map(([x,y],i) => circle(x,y,13,signs[i] ? "#e7b783" : "#cce4f1",signs[i] ? rust : blue) + text(x,y+5,signs[i] ? "+" : "−",ink,19)).join("")}
       ${moving ? arrow(117,151,264,151,rust)+arrow(202,161,55,161,blue) : text(160,154,"Vibrate in fixed positions",teal,20)}
-      `,320,179),moving ? "A voltage moves positive ions one way and negative ions the other." : "The ions have charge, but they cannot flow through the solid.");
+      `,320,179),moving ? "Positive ions move towards the negative electrode; negative ions move towards the positive electrode." : "The ions have charge, but they cannot flow through the solid.");
   }
   return compare(ions("Solid salt",solid,false),ions("Molten salt",liquid,true));
 }

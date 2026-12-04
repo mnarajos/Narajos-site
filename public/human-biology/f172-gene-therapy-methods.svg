@@ -3,7 +3,7 @@
 <style>text{font:18px system-ui,sans-serif;fill:#203c49}.head{font-weight:700}.small{font-size:16px}.arrow{stroke:#286d70;stroke-width:3;fill:none;marker-end:url(#a)}</style>
 <defs><marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0v6l6-3z" fill="#286d70"/></marker></defs>
 <text x="140" y="24" text-anchor="middle" class="head">Delivery and editing</text>
-<text x="140" y="57" text-anchor="middle" class="head">Deliver a gene copy</text>
+<text x="140" y="48" text-anchor="middle" class="head">Deliver a gene copy</text>
 <circle cx="55" cy="104" r="25" fill="#e6f2ee" stroke="#397b6f" stroke-width="2"/><path d="M39 104h32" stroke="#a55b32" stroke-width="5"/><text x="55" y="149" text-anchor="middle" class="small">Copy</text>
 <path class="arrow" d="M89 104h55"/><circle cx="205" cy="104" r="47" fill="#e7f1f6" stroke="#39718b" stroke-width="2"/><circle cx="205" cy="104" r="20" fill="#fff" stroke="#39718b" stroke-width="2"/><path d="M189 104h32" stroke="#a55b32" stroke-width="5"/><text x="205" y="166" text-anchor="middle" class="small">Target cell</text>
 <path d="M15 185h250" stroke="#bdcfce" stroke-width="1"/><text x="140" y="213" text-anchor="middle" class="head">Edit an existing sequence</text>

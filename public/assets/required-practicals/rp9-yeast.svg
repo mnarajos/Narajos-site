@@ -6,7 +6,7 @@
     <text x="104" y="70">Cooler bath</text>
     <text x="258" y="70">Warmer bath</text>
     <text x="419" y="175">Timer</text>
-    <text x="250" y="217">Record first observation without visible blue</text>
+    <text x="250" y="217">Right warm tube: heat-killed control</text>
   </g>
   <g fill="#d3e8f4" stroke="#49768e" stroke-width="3">
     <path d="M33 102v68q0 11 11 11h120q11 0 11-11v-68"/>
