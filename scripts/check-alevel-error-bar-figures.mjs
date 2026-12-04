@@ -24,6 +24,18 @@ try {
       const caption=page.locator('.rate-axis-caption');assert.equal(await caption.isVisible(),width===320);
       assert.deepEqual(await caption.locator(':scope > span').allTextContents(),captions[fig]);
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
+      if(fig==='ebScatter'){
+        const svg=page.locator('#qf > figure svg').first();
+        const label=svg.locator('text').filter({hasText:'r ='});
+        assert.equal(await label.count(),1);
+        assert.equal(await label.evaluate(e=>getComputedStyle(e).fontSize),width===320?'18px':'12px');
+        const box=await label.boundingBox(), bounds=await svg.boundingBox();
+        assert.ok(box.x>=bounds.x&&box.y>=bounds.y&&box.x+box.width<=bounds.x+bounds.width&&box.y+box.height<=bounds.y+bounds.height);
+        for(const point of await svg.locator('circle').all()){
+          const p=await point.boundingBox();
+          assert.ok(!(box.x<p.x+p.width&&p.x<box.x+box.width&&box.y<p.y+p.height&&p.y<box.y+box.height),'statistic must not cover plotted points');
+        }
+      }
       if(q.t==='num')await page.locator('#numin').fill(String(q.a));
       else {const scope=q.t==='two'?'#p1 ':'';await page.locator(`${scope}label.opt[data-i="${q.a}"] input`).focus();await page.keyboard.press('Space');}
       await page.locator('#act').focus();await page.keyboard.press('Enter');
