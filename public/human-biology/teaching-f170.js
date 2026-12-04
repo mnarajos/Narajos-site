@@ -136,6 +136,47 @@ window.KeystoneHumanLessons = {
         0, [["X usually stains purple and Y usually stains pink; the shared shape does not make their envelopes alike.", ""], ["Both should stain purple because both are rods.", "Gram staining depends on envelope structure rather than cell shape."], ["X usually stains pink because thick peptidoglycan makes it Gram-negative.", "Thick peptidoglycan favours retention of the purple stain in a typical Gram-positive envelope."]],
         "Use both observations about layers. Cell shape is a separate feature.")
     },
+    "f170/4.2": {
+      revision: 1,
+      goal: "Explain distinct benefits of the gut microbiota and assess claims about interventions.",
+      activate: ["What is a microbiota?", "A community of microorganisms living at a particular site, such as the gut."],
+      explain: [
+        "Microbiota at different body sites can contain bacteria and fungi. Communities differ between sites and people. Some microorganisms are beneficial; others may be harmless in one situation but harmful in another.",
+        "Some gut bacteria make vitamins, including vitamin K. Resident microbes can also compete with potential pathogens for nutrients and space, making establishment harder. Some produce substances that inhibit or kill other microbes. These are different ways of limiting pathogens; neither guarantees protection from infection.",
+        "Some gut microbes ferment dietary fibre, producing substances such as butyrate that colon cells can use for energy. Microorganisms and their products also interact with the immune system and can help its development and responses. This does not mean every microbe or product will improve every immune response.",
+        "A probiotic food or product contains live microorganisms intended to provide a health benefit in an adequate amount. Some may survive passage through the gut and remain or grow for a time, adding microorganisms or changing the abundance of residents. A product might increase the variety detected if it adds a group not previously detected. Effects vary with the product, person and outcome measured; an increase is not guaranteed or necessarily lasting.",
+        "Faecal microbiota transplantation (FMT) transfers a community from screened donor material to a recipient's gut, sometimes by a rectal route. It is a clinical option for selected recurrent C. difficile infections. Donor screening reduces infection risks but cannot make them zero. Using FMT to treat obesity remains under investigation; it is not an established cure."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/f170-microbiota-sites.svg",width:280,height:420,compact:true,alt:"A schematic body marks the mouth, skin, gut and genital tract as examples of sites with microbiota.",caption:"Communities vary between sites and people; the markers are examples, not measurements of microbial numbers."}],
+        1: [{src:"/human-biology/f170-microbiota-benefits.svg",width:280,height:395,compact:true,alt:"A schematic shows resident microbes competing with a pathogen for nutrients and space near the gut lining. A second panel shows a bacterium making a vitamin.",caption:"Compare competition with vitamin synthesis. The symbols do not show measured populations or a guarantee of protection."}],
+        2: [{src:"/human-biology/f170-microbial-metabolites.svg",width:280,height:385,compact:true,alt:"A schematic shows some microbes fermenting dietary fibre to make short-chain fatty acids such as butyrate. Colon cells can use butyrate for energy, and microbial products can influence immune responses.",caption:"Follow one example of a microbial product. The effects vary and not every microbe carries out this pathway."}],
+        4: [{src:"/human-biology/f170-microbiota-interventions.svg",width:280,height:480,compact:true,alt:"A schematic compares a probiotic containing live microbes with a faecal microbiota transplant using screened donor material. It identifies selected recurrent C. difficile infection as a clinical use and obesity as investigational.",caption:"Both approaches involve microorganisms, but their materials, evidence and clinical uses differ."}]
+      },
+      table: {caption:"Separate the contribution from the evidence",head:["Contribution or intervention","What it can mean"],rows:[
+        ["Competition","Residents use space or nutrients a pathogen might otherwise use."],
+        ["Inhibitory substances","Some residents make substances that inhibit or kill other microbes."],
+        ["Probiotic","A particular live-microbe product is intended to benefit health; check evidence for that product and outcome."],
+        ["FMT","A screened donor community is transferred; evidence and safety must be assessed for the intended condition."]
+      ]},
+      modelTitle:"What does a change in microbes establish?",
+      nodes:["Identify the observation", "Separate the health claim"],
+      model:[
+        "Imagine a study detects a greater variety of gut microbes after a particular probiotic food. This is an observation about the community in that study; it does not show that every probiotic has the same effect.",
+        "If the researchers did not assess a health outcome, the microbial observation alone cannot establish that people's health improved. To assess that claim, compare an appropriate health outcome with a suitable comparison group."
+      ],
+      guided: choice("In a laboratory, a resident gut bacterium releases a substance that kills a susceptible pathogen. Which mechanism is illustrated?",1,
+        [["Competition for space alone.","Competition concerns shared resources or space; the observation here is of a released substance."],["Direct inhibition or killing by a microbial product.",""],["Human cells producing antibodies.","The observation describes a substance released by a bacterium, not an antibody made by a human cell."]],
+        "A product of the resident bacterium kills the susceptible pathogen. This is distinct from competition for a limited resource."),
+      apply: written("After a fictional treatment, the numbers of two resident bacterial groups fall. One normally competes with a pathogen for nutrients; the other makes a substance that inhibits it. Explain two ways this change could make pathogen establishment more likely, and why infection is not certain.",
+        ["Less competition may leave more nutrients available to the pathogen.","Less of the inhibitory substance may allow more pathogen survival or growth.","Establishment or infection also depends on other conditions, so a greater likelihood is not a guarantee."],
+        "With fewer competitors, more nutrients may be available. With fewer producers, less inhibitory substance may be present, so the pathogen may survive or grow more readily. Other microbes and host defences still matter. Credit other linked, scientifically sound explanations; the change alone does not prove infection will occur.",
+        ["Trace each resident group's usual activity to a possible effect on the pathogen."]),
+      followup: choice("A resident bacterial group remains numerous but no longer produces its usual pathogen-inhibiting substance. What is a reasonable prediction?",1,
+        [["Pathogens must disappear because resident numbers are unchanged.","The resident count alone does not establish whether its inhibitory activity still occurs."],["A susceptible pathogen may survive more readily, although other factors still matter.",""],["Every pathogen will certainly cause infection.","A possible loss of inhibition does not make infection certain."]],
+        "The abundance of residents and the activity they perform are different observations. Loss of inhibition may allow a susceptible pathogen to survive more readily."),
+      further:[["challenge/f170/p-micro-microbiota","Practise evaluating microbiota claims"]]
+    },
     "f170/4.1.4": {
       revision: 1,
       goal: "Read a supplied microbial population graph and explain net change from the direction of the curve.",
