@@ -47,8 +47,12 @@ jobs:
         run: node scripts/check-alevel-topic2-routes.mjs
       - name: Test A-level immunity accuracy and returns
         run: node scripts/check-alevel-immunity-precision.mjs
+      - name: Test A-level specific immunity learning and evidence
+        run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
+      - name: Check mitotic-index assumptions
+        run: node scripts/check-mitotic-assumptions.mjs
       - name: Test A-level Topic 3 learning routes
         run: node scripts/check-alevel-topic3-routes.mjs
       - name: Test A-level Topic 4 learning routes
