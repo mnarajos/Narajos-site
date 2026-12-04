@@ -352,3 +352,17 @@ Compared the brine lesson before and after at 320 px and inspected the updated t
 | `efficiencyExample()` in `public/assets/school-catchup-year9-scaffolds.js`, `/science-catch-up/lesson/?topic=energy-transfer`, guided worked example | Reviewed — no change. The useful 30 J portion occupies one quarter of the 120 J bar, the remaining 90 J completes the input, and the labels and calculation give the same 25% result without relying on colour. |
 
 Inspected the worked figure in its actual lesson at 320, 768 and 1280 px on the PR #198 branch. The following guided question uses a separate motor example with different values; keyboard selection and positive feedback passed at all three widths. No source changes. Contrast, colour-vision simulation, actual zoom, manual screen-reader and further reuse checks remain. See PRs #198 and #230.
+
+## Focused Questions Reteach reuse contexts
+
+PR #198 inventories the twelve `SVGS` sources in `public/teacher/index.html`. A live-bank extraction confirms that three sources are also used by the following distinct Reteach cards; these are teaching views reached after questions, not the assessment figures themselves.
+
+| Reused source / card and representative question | Follow-up outcome |
+| --- | --- |
+| `atom` / `atomparts`, `c1a`: name the three atomic particles | Reviewed — no change to this reuse. The lithium model and nearby key identify particles and charges; the small mobile diagram labels remain deferred under PR #198. |
+| `states` / `states2`, `k2mat_5`: whether dissolved sugar disappears | Deferred — P2: the solid/liquid/gas arrangements illustrate states but not the dissolving process discussed by the card. A purpose-specific model or card treatment needs pedagogical design; the shared diagram also serves other questions. |
+| `states` / `particles`, `mp1_0`: describe liquid particles | Deferred — P1: the static comparison conveys arrangement but not motion, and its labels are very small on phones. The existing unequal-count concern remains recorded in PR #198; do not duplicate the separately owned KS3 particle-animation work. |
+| `dtgraph` / `dtgraph8`, `mp6_5`: interpret a downward-sloping line | Deferred — P2: the shown graph has rising and flat sections but no downward section, so the pupil must infer the relationship from the text. The meaning of “distance” relative to the start also needs explicit subject-aware treatment. |
+| `dtgraph` / `dtgraph11`, `fc8_3`: find speed at a point on a curve | Deferred — P1: the shared graph has straight segments and no curve or tangent, although the card describes the tangent method. A separate worked graph needs an assessment-aware teaching design. The wording “curving upwards = accelerating” also needs subject review for its intended meaning. |
+
+Inspected all five representative 320 px final reduced-motion Reteach states in the actual renderer with existing bank-question fixtures, and representative `dtgraph11` at 768 px and `states2` at 1280 px. No source or interaction changed. Other question reuses, normal reveal animation, colour-vision, measured contrast, browser zoom and manual screen-reader checks remain; see PRs #198 and #230.
