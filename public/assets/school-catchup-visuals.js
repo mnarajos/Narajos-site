@@ -155,8 +155,7 @@ function droppedBall() {
     <rect x="17" y="145" width="286" height="16" fill="#c4d6d4"/>${line(17,145,303,145,teal,2)}
     ${circle(160,y,13,"#e7aa64",rust,2.5)}
     ${index===0 ? '<path d="M20 64H144q10 0 10-9h-10V49H20" fill="#ebd3c3" stroke="#9d6a53" stroke-width="2"/>' : ""}
-    ${index===1 ? arrow(198,72,198,126,blue,3.5) : ""}
-    ${index===2 ? arrow(142,144,101,144,rust)+arrow(178,144,219,144,rust) : ""}`,320,174),note)));
+    ${index===1 ? arrow(198,72,198,126,blue,3.5) : ""}`,320,174),note)));
 }
 
 function power() {

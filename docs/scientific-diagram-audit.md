@@ -1588,7 +1588,7 @@ Year 9 generated-model discovery: `public/assets/school-catchup-visuals.js` crea
 | `groups()` — sodium atom | `periodic-table`; compare outer electrons. | Reviewed — no change in checked teaching state. |
 | `droppedBall()` — held | `energy-stores`; show the ball before release. | Reviewed — no change in checked teaching state. |
 | `droppedBall()` — falling | `energy-stores`; show the ball gaining kinetic energy. | Reviewed — no change in checked teaching state. |
-| `droppedBall()` — at rest | `energy-stores`; describe energy transfer after impact. | Deferred — P2: the two arrows along the floor have no explicit meaning. |
+| `droppedBall()` — at rest | `energy-stores`; describe energy transfer after impact. | Updated and verified — P2: removed ambiguous floor arrows; caption retains the thermal and sound transfers. |
 | `power()` — seconds | `energy-transfer`; compare energy transferred in each second. | Reviewed — no change in checked teaching state. |
 | `power()` — totals | `energy-transfer`; compare total energy over time. | Reviewed — no change in checked teaching state. |
 | `efficiencyNote()` | `energy-transfer`; illustrate useful energy as a fraction of input. | Reviewed — no change in checked teaching state. |
@@ -3593,3 +3593,7 @@ The Forces Revise question asks about a cyclist with 40 N backwards and 20 N for
 ### Year 9 power worked-figure context
 
 Revisited `power()` in the worked example at `/science-catch-up/lesson/?topic=energy-transfer`. Pupils should compare energy transferred each second with total energy over different durations. The A/B labels and block counts agree with 100 W for 2 s = 200 J and 50 W for 10 s = 500 J; block height and written values distinguish rate, and the reveal gives the totals. **Reviewed — no change.** Captured the initial and revealed worked states at 320, 768 and 1280 px, inspected the phone views and activated the reveal with Enter at each width. The separate lamp-efficiency worked model and motor question remain documented above. Actual zoom, measured contrast, colour-vision simulation and manual screen-reader checks remain. PR #230.
+
+### Year 9 dropped-ball final state
+
+**Updated and verified — P2:** removed the two unlabelled arrows along the floor in the at-rest still. They could be read as motion and were not explained; the ball remains at rest and the caption retains the thermal and sound transfers. Compared the actual lesson before and after at 320, 768 and 1280 px and inspected phone, tablet and desktop views in the sequence. The held and falling states, scientific text and alternatives are unchanged. Year 7–9 scaffold, catch-up visual-integrity, site and diff checks passed. Actual zoom, colour-vision simulation and manual screen-reader checks remain. PR #230.
