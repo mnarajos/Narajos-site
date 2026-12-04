@@ -63,6 +63,14 @@ address biomass, productivity and evidence; [2021 7402/3 Q2.1–2.2](https://fil
 and its [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74023-MS-NOV21.PDF)
 cover HIV replication and treatment evidence. These examples do not establish frequency.
 
+The Topic 1 source review used the AQA [biological-molecules specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules),
+[2021 7402/1 Q1.2–1.4 and Q9.3](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74021-QP-MQP18A4-NOV21-CR.PDF)
+and the [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74021-MS-NOV21.PDF),
+plus [2017 7401/1 Q8.1–8.4](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2017/june/AQA-74011-W-MS-JUN17.PDF).
+No confirmed P1 was found in the remaining scoped Topic 1 objectives. The review
+is source-level, not a full site audit; learner timing and assignment suitability
+are unverified.
+
 ## Allocated work and dependencies
 
 | Package | Objective / specification | Status and owner | Dependencies and acceptance |
@@ -108,10 +116,10 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 | **1. Unfamiliar polymer and enzyme specificity** · 3.1.1–3.1.2 / 3.1.4.2 | At baseline, `polysac` and `enzymes` explained known structures and active sites; `polysac`, `ctx1` and `pass1` supplied chitin, invertase and lactose application, but the inspected worked-to-independent comparison, sustained evidence sequence and separate assignment were incomplete. The local package adds these while retaining the existing resources and `#exam-causal`. | P1 at baseline; reassess remaining scope |
 | Molecular bonds, sugars and tests · 3.1.1–3.1.2 | L/R `monopoly`, `sugars`, `polysac`, `tests` and the existing figures. RP11 and `/alevel/glucose-calibration/` teach standards and both Benedict's methods; their seven calibration-design and nine Apply tasks already provide substantial evidence practice, linked from the practical Challenge in [#261](https://github.com/mnarajos/Narajos-site/pull/261). `#lesson-a1-tests` includes mixed sugars. Check further qualitative-test evidence and whether a separate book-work assignment is needed; its timing is unverified. | P2? for qualitative-test evidence; U otherwise |
 | Lipids · 3.1.3 | L/R `lipids`, with ester/bilayer/oxidation figures and a hot-spring membrane question. RP4 Challenge and practice apply membrane ideas but are mainly practical evidence, not a demonstrated lipid-structure assignment. Check wider matching work before ranking. | U |
-| Protein structure and function · 3.1.4.1 | L/R `proteins` and `ctx1`; `pass1b` is an eight-question progressive spider-silk passage with calculation and evaluation. `#exam-essaywriting` includes a guided protein comparison. Keep these; a substantial separately assignable molecular-structure activity and its timing remain unverified. | P2? |
+| Protein structure and function · 3.1.4.1 | L/R `proteins` and `ctx1`; `pass1b` has eight spider-silk questions after its warm-up, including calculations, structure–function reasoning and evaluation. `#exam-essaywriting` includes a guided protein comparison. Preserve these and `#exam-causal`; check the passage's suitability and duration as an assignment before adding work. | U; P3? if further assignment is needed |
 | Enzyme rates and inhibition · 3.1.4.2 / RP1 | L/R `enzymes`, `enzfactors`, `enzfactors2`, `#exam-causal`, RP1 and the enzyme model. `ctx1`, the lactose passage and `#exam-investigations` provide demanding applications. The RP1 practice hash opens an in-page application and `/teaching/enzyme-investigations/alevel/` offers a saturation model; neither is established as the longer book-work assignment. Check progressive inhibitor-data evidence and assignment scope before adding work. | P2? |
-| DNA/RNA and replication · 3.1.5 | L/R `nucleic`, `replication`; molecular-biology replication and Meselson–Stahl animations, density-tube questions, base-frequency and GC applications. The probe-screening IP applies base pairing but is not a replication assignment. Inspect equivalence of further evidence activities before ranking. | U; P1? for replication evidence |
-| ATP, water and ions · 3.1.6–3.1.8 | L/R `atp`, `water` and their diagrams; `ctx1` includes luciferase. `#energy-practice` and `/alevel/independent-practice/co-transport/` already cover ATP synthesis and sodium/ATP gradients respectively, not every water-property objective. Inspect separate objectives and cross-topic applications before ranking. | U |
+| DNA/RNA and replication · 3.1.5 | L/R `nucleic`, `replication`; the latter includes first- and second-generation density bands, a conservative-model comparison and a written explanation. `/teaching/simulations/molecular-biology/` models replication and Meselson–Stahl; `#practice-chromo` applies DNA mass. The probe assignment applies base pairing but is not a replication assignment. Preserve these; a progressive comparison of alternative replication models and a coherent evidence assignment remain unverified. | P2?/U for evidence evaluation |
+| ATP, water and ions · 3.1.6–3.1.8 | L/R `atp`, `water` and their diagrams include thermal properties, cohesion and ion roles. `#energy-practice` applies ATP synthesis; `/alevel/independent-practice/co-transport/` applies ATP and sodium gradients; nutrient practice uses phosphate, and plant transport applies cohesion. The ATP and `ctx1` swab questions now distinguish detected ATP from bacterial counts. Preserve these; check whether water-property comparison needs further coherent assignment work. | U |
 | **2. Cell structure, microscopy and fractionation** · 3.2.1 | L/R `euk`, `prok`, `micro`, `fract`; `a2fractionation` has worked marker evidence, guided supernatant and a fresh comparison; `#lesson-a2-fract` supplies preparation and method practice. Challenge exists in part within Learn and `ctx2`, but lacks a sustained sequence, and a separate substantial fractionation assignment was not found. Microscopy has resolution visuals, worked magnification, questions, `#practice-magu`, the RP2 model's measuring tasks and `#exam-drawings`; its assignable coverage and timing need checking. | P2 fractionation; P2? microscopy |
 | Cell cycle, mitosis and root-tip evidence · 3.2.2 / RP2 | L/R `mitosis`, `mitindex`; `#practical-2?route=challenge` evaluates field selection and root counts. `/alevel/root-tip-mitosis/` pools three fields, offers measurement and sampling investigations, and has eight fresh Apply tasks. Preserve these rather than duplicating the pooled-count example. `#practical-2-practice` opens the full activity and Apply is selected within it; suitability and duration as an assignment are unverified. | U; P3? if further assignment is needed |
 | Membranes, diffusion and osmosis · 3.2.3 / RP3–4 | L/R `membrane`, `diffusion` include saturation; `#exam-mechanisms` and the co-transport IP apply transport. `#theory-a2-osmosis?route=challenge`, `#practical-3?route=challenge` and `/alevel/water-potential/` Apply cover water potential, interpolation, spread and evaluation. RP4 Challenge links beetroot design/evaluation; `/alevel/beetroot/?activity=data` has fresh data and `?activity=change` uses the learner's run. Preserve these; check each Apply area's assignability and coverage before adding practice. | U |
@@ -174,6 +182,26 @@ links, scientific and numerical review, relevant exam references, tests and
 rendered desktop/mobile/keyboard checks, PR and commit, plus unresolved gaps.
 State explicitly whether results are source review, local tests, preview or
 production. Do not describe an unreviewed placeholder as completed teaching.
+
+**ATP assay and synthase precision — local correction.** On base
+`58c51a8c36e42f6857eebfb35426f72e1317320e`, `#lesson-a1-atp` and
+`#lesson-a1-ctx1` retain their swab questions at zero-based `atp.qs[12]` and
+`ctx1.qs[11]`, both keyed `0`.
+They distinguish detectable ATP from a bacterial count, including food/microbial
+sources and swab recovery; the existing static-action option keeps the longer
+choices and feedback unobscured. `atp.qs[6]` phosphorylation feedback no longer
+claims ATP synthase cannot hydrolyse ATP. The directly related
+`#lesson-p3w-efix2` item `qs[5]` is qualified to ATP production by oxidative
+phosphorylation, preserving both keys `0`. The [FDA](https://www.fda.gov/food/current-good-manufacturing-practices-cgmps-food-and-dietary-supplements/good-manufacturing-practices-21st-century-food-processing-2004-study-appendix-annotated-bibliography)
+describes ATP tests detecting food residue and microorganisms; [ATP synthase
+reverse activity](https://pmc.ncbi.nlm.nih.gov/articles/PMC10183817/) supports
+removing the absolute statement. This is a correction, not a new assignment or
+a claim of production release. `check-alevel-atp-precision.mjs` checks keys,
+feedback, keyboard, saved progress, teaching and browser returns, and 320/1280
+CSS-pixel layouts; the focused Topic 1 precision, Topic 1 routes, polymer and
+site checks also passed locally. Phone and desktop screenshots were inspected.
+The new regression is registered in the Chromium workflow; hosted CI and full
+assistive-technology testing remain unverified.
 
 **Topics 7–8 provision and precision audit — source review only.** The audit
 inspected main `c73d06cb1cbba2cc81f49f8692651781aef62aa3` and checked the
