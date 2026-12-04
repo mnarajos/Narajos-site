@@ -13,15 +13,15 @@ try {
   await page.getByText('What do cells look like?',{exact:true}).first().waitFor();
   await page.getByText('Why doesn’t ice get warmer while it’s melting?',{exact:true}).first().waitFor();
   await page.goto(base+'/science-catch-up/?year=8');
-  for (const text of ['How do we gain nutrition from food?','How can we predict how elements behave?','Why can a balloon be difficult to inflate?']) await page.getByText(text,{exact:true}).first().waitFor();
+  for (const text of ['How do we gain nutrition from food?','How can we predict how elements behave?','Why is a blocked bicycle pump harder to push?']) await page.getByText(text,{exact:true}).first().waitFor();
   await page.goto(base+'/ks3/lesson/?topic=states-of-matter&guided=1');
-  assert.match(await page.locator('main').innerText(),/normal atmospheric pressure[\s\S]*melting point[\s\S]*attractions between water particles/);
+  assert.match(await page.locator('main').innerText(),/constant pressure[\s\S]*melting point[\s\S]*attractions between water particles/);
   await page.goto(base+'/ks3/lesson/?topic=health-and-lifestyle&guided=1');
   assert.match(await page.locator('main').innerText(),/Digestion breaks large food molecules[\s\S]*small intestine[\s\S]*blood/);
   await page.goto(base+'/ks3/lesson/?topic=respiration&guided=1');
   assert.match(await page.locator('main').innerText(),/germinating seed needs energy for growth[\s\S]*before leaves develop/);
   await page.goto(base+'/ks3/particles/?guided=1');
-  assert.match(await page.locator('main').innerText(),/outside air pressure[\s\S]*rubber’s inward pull[\s\S]*does not model stretching rubber/);
+  assert.match(await page.locator('main').innerText(),/bicycle pump[\s\S]*traps air[\s\S]*particles[\s\S]*collid/i);
   await page.goto(base+'/ks3/cells/?guided=1');
   assert.match(await page.locator('main').innerText(),/What do cells look like\?/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`overflow at ${width}`);

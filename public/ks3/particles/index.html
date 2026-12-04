@@ -57,17 +57,30 @@
   <div class="page-hero">
    <nav class="breadcrumb" aria-label="Topic navigation"><a href="/ks3/">KS3 topics</a><span aria-hidden="true">·</span><a href="/science-catch-up/?year=8">← Year 8 topics</a></nav>
    <h1>Particles and gas pressure</h1>
-   <p class="lead">Why can a balloon be difficult to inflate? Air inside must exert enough pressure to overcome the outside air pressure and the rubber’s inward pull. The model below explores pressure from particle collisions; it does not model stretching rubber.</p>
+   <p class="lead">Why is a blocked bicycle pump harder to push?</p>
 
   </div>
   <section class="practice-card ks3-lesson" aria-labelledby="catchup-lesson">
    <h2 id="catchup-lesson">Gas pressure model</h2>
-   <p>Why is a bicycle pump harder to push when you block the outlet? The trapped air is squeezed into a smaller space. Use the model to investigate how this changes the pressure.</p>
+   <p>Blocking the outlet traps air inside. Use the model to investigate what happens when the air is squeezed.</p>
+   <figure class="gas-pump-diagram">
+    <svg viewBox="0 0 340 135" role="img" aria-labelledby="pump-title pump-desc">
+     <title id="pump-title">Blocked bicycle pump</title>
+     <desc id="pump-desc">An arrow shows the piston pushed towards the blocked outlet, squeezing the trapped air into a smaller space.</desc>
+     <path d="M42 35 H260 V105 H42" fill="#f4f9f8" stroke="#244e59" stroke-width="3"/>
+     <path d="M62 39 V101 M14 70 H62 M12 49 V91" fill="none" stroke="#244e59" stroke-width="4"/>
+     <path d="M260 60 H292 M260 80 H292 M292 53 V87" fill="none" stroke="#244e59" stroke-width="4"/>
+     <path d="M20 19 H85 M85 19 l-9 -6 M85 19 l-9 6" fill="none" stroke="#244e59" stroke-width="2"/>
+     <text x="16" y="13">Push</text><text x="93" y="66">Trapped air</text>
+     <text x="55" y="128">Piston</text><text x="205" y="128">Blocked outlet</text>
+    </svg>
+    <figcaption>The piston squeezes the trapped air. The outlet is blocked.</figcaption>
+   </figure>
    <p>Picture air inside a sealed box. The air particles are always moving. Each time a particle hits a wall, it pushes on it. We call that hit a <strong data-ks3-term="collision">collision</strong>. <strong data-ks3-term="pressure">Pressure</strong> is the force on each unit of area. The box’s <strong data-ks3-term="volume">volume</strong> is the space inside it.</p>
    <div class="gas-model" data-gas-pressure hidden>
     <div class="gas-guide">
      <div id="gas-instructions" class="reading-copy" aria-live="polite" aria-atomic="true">
-      <strong data-gas-step>Observation 1 of 3</strong>
+      <strong data-gas-step>Observation 1 of 2</strong>
       <p data-gas-prompt>Press Start motion. Watch for an outlined dot when a particle hits a wall.</p>
      </div>
     </div>
@@ -129,15 +142,26 @@
      <p data-gas-count-status role="status"></p>
     </details>
    </div>
-   <div data-ks3-recall="particles"></div>
-   <details open>
-    <summary>Read the explanation</summary>
-    <ul>
-     <li><strong>Warm the gas in the same box.</strong> Particles move faster on average. They hit the walls more often and push harder overall, so the pressure rises.</li>
-     <li><strong>Add particles to the same box at the same temperature.</strong> There are more particles to hit the walls each second, so the pressure rises.</li>
-     <li><strong>Squeeze the gas at the same temperature.</strong> Average particle speed stays the same. The same particles have less space and hit the walls more often, so the pressure rises.</li>
+   <article class="practice-card" data-catchup-check aria-labelledby="gas-collision-check">
+    <h3 id="gas-collision-check">What causes pressure on the walls in the model?</h3>
+    <ul class="ks3-choices">
+     <li><button type="button" aria-pressed="false" data-correct data-feedback="Moving particles collide with the walls and exert forces on them.">Particles collide with the walls.</button></li>
+     <li><button type="button" aria-pressed="false" data-feedback="The particles move and collide with the walls. They do not need to stick to them.">Particles stick to the walls.</button></li>
+     <li><button type="button" aria-pressed="false" data-feedback="The walls are pushed by moving particles; the particles do not grow.">Particles grow bigger.</button></li>
     </ul>
-    <p>In the blocked pump, compressing the trapped air makes particles collide with the walls and piston more often. The increased pressure pushes back on the piston, so a greater force is needed to continue pushing. Compression can also warm the air, increasing pressure further.</p>
+    <p class="ks3-feedback" role="status"></p>
+   </article>
+   <div data-ks3-recall="particles"></div>
+   <section data-gas-core>
+    <h3>Explain the blocked pump</h3>
+    <p>In the model, the box represents the space holding air in the pump. The moving wall represents the piston.</p>
+    <p>Squeezing the gas into a smaller space is called <strong>compression</strong>. At the same temperature, the particles move at the same average speed. They reach the walls more often, so the pressure rises.</p>
+    <p>In the pump, the increased pressure pushes back on the piston. You need a greater force to keep pushing. Compression can also warm the air, increasing pressure further.</p>
+   </section>
+   <details data-gas-other>
+    <summary>Explore other changes</summary>
+    <p>Warm gas particles move faster on average. They hit the walls more often and push harder overall, so pressure rises.</p>
+    <p>Adding particles at the same temperature gives more collisions with the walls, so pressure rises.</p>
    </details>
    <details>
     <summary>Explore further with PhET</summary>
@@ -168,8 +192,8 @@
    </article>
    <article class="practice-card" data-ks3-transfer>
     <h3>Try it yourself</h3>
-    <p>The gas in a sealed, rigid container cools down. Explain why its pressure falls.</p>
-    <details><summary>Compare your explanation</summary><p>The particles move more slowly on average. They hit the walls less often and push less hard overall. The force on each unit of area falls, so the pressure goes down.</p></details>
+    <p>A syringe contains air. Its tip is sealed. Explain why it gets harder to push the plunger in.</p>
+    <details><summary>Compare your explanation</summary><p>The air is compressed into a smaller space. Its particles hit the walls and plunger more often, increasing the pressure. The greater pressure pushes back on the plunger.</p></details>
    </article>
   </section>
   <div data-ks3-home="gas-pressure"></div>

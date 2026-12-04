@@ -44,14 +44,24 @@ try {
     await page.reload();
     await journey.getByText('Guided checks complete').first().waitFor();
     for (const task of [
-      {id:'the-body', prompt:'What takes oxygen from the lungs', choice:'The digestive system', feedback:'oxygen diffuses into cells'},
-      {id:'periodic-table', prompt:'What would you predict about argon', choice:'It reacts like sodium.', feedback:'Argon is in Group 0'}
+      {id:'the-body', prompt:'What takes oxygen from the lungs', choice:'The digestive system', feedback:'oxygen diffuses into cells', role:'button'},
+      {id:'periodic-table', prompt:'What would you predict about argon', choice:'It reacts like sodium.', feedback:'Argon is in Group 0', role:'radio', correct:'It is very unreactive.'}
     ]) {
       await page.goto(base+'/ks3/lesson/?topic='+task.id);
       const question=page.locator('[data-catchup-check]').filter({hasText:task.prompt});
-      await question.getByRole('button',{name:task.choice,exact:true}).click();
-      await question.getByRole('button',{name:'Check',exact:true}).click();
-      assert((await question.getByRole('status').innerText()).includes(task.feedback));
+      const choice=question.getByRole(task.role,{name:task.choice,exact:true});
+      await choice.focus(); await page.keyboard.press('Enter');
+      await question.getByRole('button',{name:'Check',exact:true}).press('Enter');
+      assert((await question.locator('.ks3-feedback').innerText()).includes(task.feedback));
+      if(task.role==='radio') {
+        await page.reload();
+        assert.equal(await question.getByRole('radio',{name:task.choice,exact:true}).getAttribute('aria-checked'),'true');
+        assert((await question.locator('.ks3-feedback').innerText()).includes(task.feedback));
+        await question.getByRole('radio',{name:task.correct,exact:true}).press('Enter');
+        await question.getByRole('button',{name:'Check',exact:true}).press('Enter');
+        assert((await question.locator('.ks3-feedback').innerText()).includes('Argon is a Group 0 gas'));
+        assert.equal(await question.locator('[data-learning-feedback="correct"]').count(),1);
+      }
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
     }
     await page.close();

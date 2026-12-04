@@ -44,8 +44,8 @@
 .ks3-choices{display:grid;gap:.45rem;margin:0;padding:0;list-style:none}
 .ks3-choices button{display:flex;align-items:center;gap:.6rem;width:100%;min-height:44px;text-align:left;background:var(--narajos-choice-fill,#eff5f4);color:#24343b;border:1px solid var(--narajos-choice-line,#78938f);border-radius:8px;padding:.5rem .75rem;font:inherit;cursor:pointer}
 .ks3-choices button::before{content:"";width:1.05rem;height:1.05rem;flex:none;border:1.5px solid #547a73;border-radius:50%}
-.ks3-choices button:hover,.ks3-choices button[aria-pressed=true]{background:var(--narajos-choice-selected,#dceeea);border-color:#478d83}
-.ks3-choices button[aria-pressed=true]::before{background:#146c69;box-shadow:inset 0 0 0 3px #dceeea}
+.ks3-choices button:hover,.ks3-choices button[aria-pressed=true],.ks3-choices button[aria-checked=true]{background:var(--narajos-choice-selected,#dceeea);border-color:#478d83}
+.ks3-choices button[aria-pressed=true]::before,.ks3-choices button[aria-checked=true]::before{background:#146c69;box-shadow:inset 0 0 0 3px #dceeea}
 .ks3-choices button:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
 .ks3-try-practice textarea{background:#f6faf9;margin-bottom:.65rem}
 .ks3-try-practice label span[aria-hidden="true"]{margin-inline-end:.3rem;color:#175466}
@@ -90,11 +90,11 @@
 .practice-card .gas-conditions label{display:flex;align-items:center;gap:.4rem;min-height:44px;border:1px solid #a1b5af;border-radius:8px;margin:0;padding:.35rem .55rem;cursor:pointer}
 .gas-conditions label:has(:checked){background:#e3f2ed;border-color:#276a62}
 .gas-conditions input{accent-color:#276a62}
-.gas-conditions label:has(:focus-visible),.gas-model button:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+.gas-conditions label:has(:focus-visible),.gas-model button:focus-visible,.gas-exploration button:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
 .gas-visual{margin:.7rem 0}
 .gas-visual canvas{width:min(100%,368px);height:auto;display:block}
 .gas-visual figcaption{color:#485a60;font-size:.9rem}
-.gas-model button{min-height:44px;border:1px solid #276a62;border-radius:8px;background:#f0f7f4;color:#20564f;padding:.4rem .8rem;font:inherit;font-weight:650;cursor:pointer}
+.gas-model button,.gas-exploration button{min-height:44px;border:1px solid #276a62;border-radius:8px;background:#f0f7f4;color:#20564f;padding:.4rem .8rem;font:inherit;font-weight:650;cursor:pointer}
 .ks3-lesson .gas-result{margin:.5rem 0 0}
 
 .ks3-year-menu{max-width:52rem}
@@ -215,10 +215,10 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 .ks3-lesson [data-gas-prompt] { margin-block: .25rem; }
 .gas-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
 .gas-options { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .65rem; }
-.gas-model [data-gas-free] { background: transparent; }
-.gas-model [data-gas-sound][aria-pressed="true"] { background: #20564f; color: #fff; }
+.gas-model [data-gas-free],.gas-exploration [data-gas-free] { background: transparent; }
+.gas-model [data-gas-sound][aria-pressed="true"],.gas-exploration [data-gas-sound][aria-pressed="true"] { background: #20564f; color: #fff; }
 .ks3-lesson .gas-sound-note { margin: .35rem 0 0; }
-.gas-model [hidden] { display: none; }
+.gas-model [hidden],.gas-exploration [hidden] { display: none; }
 
 .gas-count { margin-top: .65rem; }
 .gas-count dl { display: grid; gap: .35rem; max-width: 24rem; }
@@ -331,8 +331,12 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 
 .ks3-states-model { border: 1px solid #b7cdd5; border-radius: .65rem; padding: .65rem; background: #fbfdfd; }
 .ks3-states-model h3 { margin-top: 0; }
+.gas-pump-diagram { margin: .75rem 0; }
+.gas-pump-diagram svg { display: block; width: min(100%, 26rem); height: auto; }
+.gas-pump-diagram svg text { font: 17px system-ui, sans-serif; }
 .ks3-states-model figure { margin: .55rem 0; }
 .ks3-states-model canvas { display: block; width: min(100%, 32rem); height: auto; border: 2px solid #416273; border-radius: .25rem; }
+.ks3-heating-curve svg { display: block; width: min(100%, 24rem); height: auto; }
 .ks3-states-model figcaption { margin-top: .4rem; max-width: 65ch; }
 .ks3-states-model button[aria-disabled="true"] { opacity: .6; cursor: default; }
 .ks3-states-model .ks3-tracer { display: flex; min-height: 44px; align-items: center; gap: .4rem; margin: .28rem 0 0; width: fit-content; }
