@@ -26,7 +26,7 @@ try {
   assert.ok(geometry, 'A continuous curve is present');
   geometry.ys.forEach((y,i) => assert.ok(Math.abs(y-(204-4.75*i*i))<0.15, `Curve passes through point ${i}`));
   assert.ok(Math.abs(geometry.left-geometry.right)<0.05, 'The marked point has a continuous tangent');
-  await page.getByText('Show the data as a table').press('Enter');
+  await page.locator('#qf summary').filter({hasText: /Show (?:the data as a table|data table)/}).press('Enter');
   assert.match(await page.locator('#qf table').innerText(), /16/);
   await page.getByText('Draw a tangent at that time and find its gradient', {exact:true}).click();
   await page.getByRole('button',{name:'Check',exact:true}).click();
