@@ -150,8 +150,8 @@ Deferred science review: the DNA/RNA sorting question presents two strands as DN
 
 | Source / diagram | Student-facing purpose and reuse | Status |
 | --- | --- | --- |
-| `FIGS.dblBact` | Binary fission doubling, initial and worked logarithm-practice questions; starting-one and starting-many variants. | Not reviewed. |
-| `FIGS.dblDNA` | PCR doubling, initial and worked logarithm-practice questions. | Not reviewed. |
+| `FIGS.dblBact` | Binary fission doubling, initial and worked logarithm-practice questions; starting-one and starting-many variants. | Updated and verified — P1: the three-generation question repeated the adjacent diagram’s displayed answer; the generated starting-one range now begins at four. Check no longer covers the question. Further placements and phone label size remain. |
+| `FIGS.dblDNA` | PCR doubling, initial and worked logarithm-practice questions. | Updated and verified — P1: the three-cycle question repeated the adjacent diagram’s displayed answer; generated questions now start at four cycles. Check no longer covers the question. Further placements and phone label size remain. |
 | `tapAxisFig` via `logReadQ` | Read a marked value on a generated logarithmic axis. Other pointer-state uses are recorded in PR #198. | Not reviewed. |
 | `ladderFig` via generated `GEN.logs` ladder question | Compare two powers of ten; shares the figure source with `FIGS.logLadderW` in PR #198. | Not reviewed. |
 | `pairFig` via generated `GEN.logs` pair questions | Compare normal and logarithmic displays of a bacterial culture; shares its source with `FIGS.logPairW` in PR #198. | Not reviewed. |
@@ -160,3 +160,6 @@ Deferred science review: the DNA/RNA sorting question presents two strands as DN
 | `yeastFig` via generated `GEN.logs` questions | Interpret the rate or change in yeast population on a logarithmic graph. | Not reviewed. |
 
 Continue tracing dynamically created figures, worked-example placements and uses outside `DATA`; this is not yet an exhaustive inventory.
+
+
+A-level doubling follow-up: in the level 1 questions, both figures show counts through generation/cycle 3, including eight; the generated question could ask for that exact count. Excluded only the three-step case from the starting-one binary-fission and PCR question ranges, retaining the same doubling model, worked scaffold, answer types and existing 4–10-step cases. The separate starting-many case remains unchanged. The sticky Check action covered the question and worked example, so it now follows the question in document flow when either doubling figure is used. Compared representative level 1 question renders before and after at 320, 768 and 1280 px. `check-alevel-doubling-practice.mjs` exercises both diagrams, the 4 and 10 boundaries, multiple-choice and numeric levels, alternatives, keyboard response and feedback at 320 and 1280 px. Graph-choice, Venn, question-interpretation, site and diff checks passed. Deferred P1: figure labels are small on phones. Deferred P2: the same figure appears both above the question and inside its worked example; consider removing the duplicate after checking the shared worked-example flow. Starting-many and other worked-example placements, dark theme, colour-vision, contrast, actual zoom and manual screen-reader checks remain. See the corresponding commit in PR #230.
