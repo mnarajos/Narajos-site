@@ -721,8 +721,8 @@ isotopes:`<svg viewBox="0 0 520 260" class="rt-svg" role="img" aria-label="Carbo
 scatter:`<svg viewBox="0 0 520 280" class="rt-svg" role="img" aria-label="Alpha particles fired at gold foil: most pass straight through, a few are deflected, a very few bounce back">
  <line x1="300" y1="20" x2="300" y2="260" class="foil"/><text x="292" y="16" class="lb" text-anchor="end">gold foil</text>
  ${[50,90,130,170,210,250].map(y=>`<circle cx="300" cy="${y}" r="5" class="nuc"/>`).join("")}
- ${[40,70,110,150,190,230].map((y,i)=>`<line x1="20" y1="${y}" x2="500" y2="${y}" class="ray pop d${i%3}"/>`).join("")}
- <polyline points="20,130 296,130 500,70" class="ray hlr pop d2"/><polyline points="20,170 292,170 60,250" class="ray hlr pop d3"/>
+ ${[40,70,110,150,190,230].map((y,i)=>`<g class="ray pop d${i%3}"><line x1="20" y1="${y}" x2="500" y2="${y}"/><path d="M140 ${y-7}l10 7-10 7"/></g>`).join("")}
+ <g class="ray hlr pop d2"><polyline points="20,130 296,130 500,70"/><path d="M140 123l10 7-10 7M389 97l11 2-8 8"/></g><g class="ray hlr pop d3"><polyline points="20,170 292,170 60,250"/><path d="M140 163l10 7-10 7M191 211l-11-2 8-8"/></g>
  <text x="505" y="32" class="lb" text-anchor="end">most go straight through</text><text x="505" y="136" class="lb hl" text-anchor="end">a few deflected</text><text x="70" y="275" class="lb hl">a very few bounce back</text>
 </svg>`,
 penetration:`<svg viewBox="0 0 560 260" class="rt-svg" role="img" aria-label="Alpha is stopped by paper, beta by a thin sheet of aluminium, gamma is reduced by thick lead">
