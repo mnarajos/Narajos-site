@@ -128,6 +128,8 @@ jobs:
         run: node scripts/check-site-vocabulary.mjs
       - name: Test science dictionary and personal flashcards
         run: node scripts/check-science-dictionary.mjs
+      - name: Test reviewed dictionary Word help mappings
+        run: node scripts/check-dictionary-word-mappings.mjs
       - name: Test GCSE answer selection and checking
         run: node scripts/check-gcse-selection.mjs
       - name: Test GCSE question support
