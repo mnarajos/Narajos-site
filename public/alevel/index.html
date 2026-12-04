@@ -263,7 +263,7 @@ details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sc
 .fb.bad h2{color:var(--bad)}
 .fb p,.fb ol{margin:.35rem 0}
 .actions{position:sticky;bottom:0;padding:.75rem 0 calc(.75rem + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
-#qf:has(.ggrid)>.actions{position:static;background:none}
+#qf:has(.ggrid,.vennfig)>.actions{position:static;background:none}
 .endbtns{display:grid;gap:.6rem;margin-top:1.25rem}
 .score{font-size:1.15rem}
 footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}
@@ -6084,7 +6084,7 @@ function renderExtra(q){
  }
  if(q.t==="sort"){
   var sro=q.fixed?q.items.map(function(_,i){return i;}):shuffle(q.items.map(function(_,i){return i;}));
-  if(q.venn)return vennSVG(q,null)+'<p class="hint">Tap where each one goes on the diagram.</p><ul class="sortl venn">'+sro.map(function(i){var it=q.items[i];return '<li class="srow" data-i="'+i+'"><span class="stext">'+fmt(it[0])+'</span><span class="sopts vopts" role="radiogroup" aria-label="'+esc(plain(it[0]))+'">'+q.cats.map(function(c,j){return '<label class="schip"><input type="radio" name="s'+i+'" value="'+j+'"><span>'+(j===1?'Both':fmt(q.venn[j?1:0]))+'</span></label>';}).join("")+'</span><span class="gmark"></span></li>';}).join("")+'</ul>';
+  if(q.venn)return vennSVG(q,null)+'<p class="hint">Choose a group for each item below.</p><ul class="sortl venn">'+sro.map(function(i){var it=q.items[i];return '<li class="srow" data-i="'+i+'"><span class="stext">'+fmt(it[0])+'</span><span class="sopts vopts" role="radiogroup" aria-label="'+esc(plain(it[0]))+'">'+q.cats.map(function(c,j){return '<label class="schip"><input type="radio" name="s'+i+'" value="'+j+'"><span>'+(j===1?'Both':fmt(q.venn[j?1:0]))+'</span></label>';}).join("")+'</span><span class="gmark"></span></li>';}).join("")+'</ul>';
   return '<p class="hint">Choose the right group for each one.</p><ul class="sortl">'+sro.map(function(i){var it=q.items[i];return '<li class="srow" data-i="'+i+'"><span class="stext">'+fmt(it[0])+'</span><span class="sopts" role="radiogroup" aria-label="'+esc(plain(it[0]))+'">'+q.cats.map(function(c,j){return '<label class="schip"><input type="radio" name="s'+i+'" value="'+j+'"><span>'+fmt(c)+'</span></label>';}).join("")+'</span><span class="gmark"></span></li>';}).join("")+'</ul>';
  }
  if(q.t==="pick"){
@@ -7260,7 +7260,7 @@ function vennSVG(q,filled){
  var mx=Math.max(4,lines[0].length,lines[1].length,lines[2].length),r=Math.max(88,mx*6.5+28),H=2*r+34,cy=r+28,cx=[120,220],xs=[cx[0]-r/2+6,170,cx[1]+r/2-6];
  var t='<svg class="vennfig" viewBox="0 0 340 '+H+'" role="img" aria-label="Venn diagram: '+esc(q.venn[0])+' on the left, '+esc(q.venn[1])+' on the right, both in the overlap'+(filled?'. '+[0,1,2].map(function(j){return q.cats[j]+': '+(g[j].join(", ")||"none");}).join(". "):'')+'">'+
   '<circle cx="'+cx[0]+'" cy="'+cy+'" r="'+r+'" fill="var(--acc)" fill-opacity=".10" stroke="var(--acc)" stroke-width="2"/><circle cx="'+cx[1]+'" cy="'+cy+'" r="'+r+'" fill="var(--amb)" fill-opacity=".10" stroke="var(--amb)" stroke-width="2"/>'+
-  '<text x="'+xs[0]+'" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">'+esc(q.venn[0])+'</text><text x="'+xs[2]+'" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">'+esc(q.venn[1])+'</text>';
+  '<text x="20" y="18" text-anchor="start" font-size="13" font-weight="700" fill="var(--ink)">'+esc(q.venn[0])+'</text><text x="320" y="18" text-anchor="end" font-size="13" font-weight="700" fill="var(--ink)">'+esc(q.venn[1])+'</text>';
  if(!filled)t+='<text x="170" y="'+(cy+4)+'" text-anchor="middle" font-size="11" fill="var(--muted)">Both</text>';
  else lines.forEach(function(ls,j){var y0=cy-(ls.length-1)*6.5;ls.forEach(function(l,k){if(l)t+='<text x="'+xs[j]+'" y="'+(y0+k*13+4)+'" text-anchor="middle" font-size="10.5" fill="var(--ink)">'+esc(l)+'</text>';});});
  return t+'</svg>';
