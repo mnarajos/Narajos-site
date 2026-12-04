@@ -79,7 +79,7 @@
     },
     'challenge-contamination': {
       route:'challenge',title:'Evaluate a reported match',
-      intro:'<p>A simulated run compares a trace and a reference at four separately analysed autosomal loci in diploid people. Fragment lengths measured by the same methods agree, but a negative control that should contain no DNA also produces a band. The reference was collected separately; there is no information about how the trace was deposited.</p>',
+      intro:'<p>A simulated run compares a trace and a reference at four separately analysed autosomal loci in diploid people. Fragment lengths measured by the same methods agree, but a negative control prepared without sample or reference DNA also produces a band. The reference was collected separately; there is no information about how the trace was deposited.</p>',
       prompt:'Evaluate the statement “The trace proves the reference donor was at the scene.” Give a practical next step.',kind:'written',
       hints:['Consider both the failed negative control and what matching lengths can tell you about deposition.'],
       criteria:'Identify the unexpected control band as possible contamination and a reason to investigate the run; distinguish compatibility from proof of identity or presence; suggest an independently collected reference and/or repeat with valid controls and more loci, plus other evidence.',

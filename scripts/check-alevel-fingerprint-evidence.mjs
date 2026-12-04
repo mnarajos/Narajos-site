@@ -118,6 +118,7 @@ try {
   await audit(page,'#fingerprint-pilot',`Challenge ${width}`);
   await page.screenshot({path:`/tmp/fingerprint-challenge-${width}.png`,fullPage:true});
   await pilot.getByRole('link',{name:/Continue: Evaluate a reported match/}).press('Enter');
+  assert.match(await pilot.innerText(),/negative control prepared without sample or reference DNA/i);
   await pilot.locator('textarea').fill('The control needs investigation and a match cannot establish presence.');
   await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
   assert.match(await pilot.locator('.osm-feedback').innerText(),/possible contamination/i);
@@ -136,6 +137,7 @@ try {
     await pilot.getByRole('heading',{name:'Read an unfamiliar gel'}).waitFor();
     await page.getByRole('link',{name:'Review key ideas and diagrams'}).press('Enter');
     await page.waitForURL('**/#catchup-a8-fingerprint');
+    await pilot.waitFor({state:'detached'}); // The hash changes before the recap has rendered.
     await page.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
     await page.waitForURL('**/#lesson-a8-fingerprint'); await q.waitFor();
     if(checked) await page.locator('#fb').waitFor({state:'visible'});
@@ -149,6 +151,7 @@ try {
   // Evaluate the independent assignment using its actual table, not a copied key.
   await page.goto(course+'independent-practice/fingerprint-evidence/');
   assert.match(await page.locator('main').innerText(),/25–45 minutes/);
+  assert.match(await page.locator('main').innerText(),/negative control prepared without sample or reference DNA/i);
   assert.equal(await page.locator('details.answer').count(),10);
   assert.match(await page.locator('#diversity').innerText(),/For the nursery profiles in the table below, assume each sample is single-source and complete/i);
   const breeding=await page.locator('#breeding').innerText();
