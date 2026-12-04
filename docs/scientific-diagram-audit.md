@@ -1780,7 +1780,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-response-core-figures.js` — Six figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-response-figures.js` — Six source figures recorded above; check remaining placements and accessibility verification.
 - [ ] `public/alevel/catchup-response-recap-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-risk-surface-figures.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
+- [ ] `public/alevel/catchup-risk-surface-figures.js` — Three locally defined figures recorded above; direct uses traced to the surface-area and cardiovascular-risk lessons (see follow-up below). Check indirect uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-single-cell-exchange.js` — Locally defined figure recorded above; check reused surface-area figure, additional uses and accessibility.
 - [ ] `public/alevel/catchup-synapse-figures.js` — Four locally defined figures recorded above; check additional uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-transcription-access.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
@@ -3424,3 +3424,7 @@ Reconciled the original Exam Skills causal-pathway entries with the later PR #23
 ### A-level farming figure context follow-up
 
 Traced `ALevelFarmingFigures.render` to its direct call in `public/alevel/index.html`: the three locally authored figures appear once each in `/alevel/#catchup-a5-farming`. Revisited the lesson at 320, 768 and 1280 px. The crop figure distinguishes routes to people and pests; the competition figure labels both plants and their shared resources; the livestock figure labels feed, growth, waste and respiratory transfers and states that arrows are not quantitative. Captions qualify simplified pathways and welfare considerations. **Reviewed — no further change.** Calculated contrast against white is 11.26:1 for text, 9.38:1 for arrows and at least 3.38:1 for the crop and weed outlines. Indirect or future reuse, colour-vision simulation, actual zoom and manual screen-reader checks remain. PR #230.
+
+### A-level surface area and risk-figure context follow-up
+
+Traced the direct `ALevelRiskSurfaceFigures.render` call in `public/alevel/index.html` and revisited its three figures in `/alevel/#catchup-a3-sav` and `/alevel/#catchup-a3-cvd` at 320, 768 and 1280 px. The cube area, volume and ratios agree with sides 1 and 2, and the caption qualifies the heat-loss analogy. The risk graph is explicitly illustrative and shows a positive, scattered association; the confounder figure distinguishes its two directional links from a dashed observed association and qualifies causation. **Reviewed — no further change.** Against the white figure background, calculated contrast is 11.26:1 for text, 9.38:1 for directional arrows, 5.26:1 for graph points and 6.78:1 for the dashed association. Indirect or future uses, colour-vision simulation, actual zoom and manual screen-reader checks remain. PR #230.
