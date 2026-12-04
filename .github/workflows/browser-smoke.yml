@@ -119,6 +119,8 @@ jobs:
         run: node scripts/check-plant-transport-pilot.mjs
       - name: Test A-level Topic 8 learning routes
         run: node scripts/check-alevel-topic8-routes.mjs
+      - name: Check A-level Topic 8 gene-technology precision
+        run: node scripts/check-alevel-topic8-precision.mjs
       - name: Test muscle contraction simulation
         run: node scripts/check-muscle-contraction.mjs
       - name: Test required-practical navigation
