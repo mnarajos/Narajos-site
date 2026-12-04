@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import axe from 'axe-core';
 import { servePublic } from './browser-test-site.mjs';
@@ -174,5 +174,44 @@ try {
   assert.deepEqual(errors,[],`no page errors at ${width}`);
   await page.close();
  }
- console.log('Topic 5 Challenge and Independent Practice: desktop and narrow journeys, paper self-review, state, accessibility and existing written-pilot safeguards passed.');
+ // The live font is wider than common fallback fonts. Use repository fixtures so
+ // a blocked or cached Google Fonts request cannot hide clipping in CI.
+ const fontCSS = [600,700].map(weight => {
+  const font = readFileSync(`scripts/fixtures/poppins/Poppins-${weight}-latin.woff2`).toString('base64');
+  return `@font-face{font-family:Poppins;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:${weight}}`;
+ }).join('\n');
+ const tableRoutes = [
+  ['challenge-a5-chemios?route=challenge&task=resp-compare', 'respiration'],
+  ['challenge-a5-chemios?route=challenge&task=resp-transfer', 'anaerobic'],
+  ['challenge-a5-calvin?route=challenge&task=photo-data', 'photosynthesis'],
+  ['energy-practice?route=practice&task=ip-compartments', 'assignment']
+ ];
+ for (const width of [320,1280]) {
+  for (const mode of ['fallback','poppins']) {
+   for (const [route, name] of tableRoutes) {
+   const page = await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route=>route.abort());
+   await page.goto(app+'#'+route);
+   if(mode==='poppins')await page.addStyleTag({content:fontCSS});
+   await page.evaluate(()=>document.fonts.ready);
+   if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(font=>font.family==='Poppins'&&font.weight==='700'&&font.status==='loaded')),'Poppins fixture loaded');
+   const table=page.locator('.osm-table-wrap');
+   assert(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+2),`${name}: ${mode} table fits at ${width}px`);
+   const cells=await table.locator('th,td,caption').evaluateAll(elements=>elements.map(el=>({text:el.innerText, clipped:el.scrollWidth>el.clientWidth+2, size:parseFloat(getComputedStyle(el).fontSize)})));
+   assert(cells.every(cell=>!cell.clipped&&cell.size>=16),`${name}: table labels and values remain legible at ${width}px`);
+   if(route.startsWith('challenge')){
+    const nav=page.locator('#energy-challenge .learning-routes');
+    const links=await nav.locator('a').evaluateAll(elements=>elements.map(el=>{const range=document.createRange();range.selectNodeContents(el);const box=el.getBoundingClientRect();return {name:el.textContent.trim(),lines:range.getClientRects().length,width:box.width,height:box.height,size:parseFloat(getComputedStyle(el).fontSize)};}));
+    assert.deepEqual(links.map(link=>link.name),['Learn','Revise','Challenge']);
+    assert(links.every(link=>link.lines===1&&link.height>=44&&link.size>=14),`${name}: ${mode} route labels fit and retain touch targets at ${width}px`);
+    assert(Math.max(...links.map(link=>link.width))-Math.min(...links.map(link=>link.width))<2,`${name}: route controls remain equal`);
+    await nav.getByRole('link',{name:'Challenge',exact:true}).focus();
+    assert(await nav.getByRole('link',{name:'Challenge',exact:true}).evaluate(el=>el.matches(':focus-visible')&&parseFloat(getComputedStyle(el).outlineWidth)>=3),`${name}: route focus remains visible`);
+   }
+   if(width===320||name==='anaerobic')await page.screenshot({path:`/tmp/narajos-energy-${name}-${mode}-${width}.png`,fullPage:true});
+   await page.close();
+   }
+  }
+ }
+ console.log('Topic 5 Challenge and Independent Practice: desktop and narrow journeys, paper self-review, state, accessibility, and Poppins table and route layouts passed.');
 } finally { await browser.close(); server.close(); }

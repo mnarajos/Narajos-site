@@ -13,7 +13,7 @@
     'ip-cycle': photoTeaching,
     'ip-compare': respiratoryTeaching + photoTeaching
   };
-  const table = (caption, headings, rows) => `<div class="osm-table-wrap" role="region" tabindex="0" aria-label="${caption}"><table style="min-width:0;width:100%"><caption>${caption}</caption><thead><tr>${headings.map(x => `<th scope="col" style="padding:.5rem .35rem">${x}</th>`).join("")}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((x, i) => i ? `<td style="padding:.5rem .35rem">${x}</td>` : `<th scope="row" style="padding:.5rem .35rem">${x}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const table = (caption, headings, rows) => `<div class="osm-table-wrap" role="region" tabindex="0" aria-label="${caption}"><table style="min-width:0;width:100%"><caption>${caption}</caption><thead><tr>${headings.map(x => `<th scope="col" style="padding:.5rem .2rem">${x}</th>`).join("")}</tr></thead><tbody>${rows.map(row => `<tr>${row.map((x, i) => i ? `<td style="padding:.5rem .2rem">${x}</td>` : `<th scope="row" style="padding:.5rem .2rem">${x}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   const respData = table("Simulated measurements relative to the untreated control (100)", ["Measurement", "A", "B", "C"], [["Oxygen uptake", "12", "22", "180"], ["Proton gradient", "8", "145", "10"], ["ATP synthesis", "5", "3", "4"]]);
   const photoData = table("Simulated amounts in arbitrary units", ["Substance", "Before", "After"], [["GP", "40", "72"], ["RuBP", "65", "28"], ["Triose phosphate", "32", "15"]]);
   const respiratoryTasks = {
