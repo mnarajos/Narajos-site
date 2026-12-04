@@ -33,6 +33,14 @@ Graph-choice label follow-up: increased the shared SVG label font from 8 to 10 u
 
 In `public/gcse/index.html`, source inspection of the 38 `GEN` generator definitions from `var GEN={}` to `genQ` found no figure, diagram-choice, SVG or canvas fields. These generated calculation questions are not additional diagram sources; this is a discovery finding, not a visual or scientific review of the questions. The separate `LEVELS` practice generators include the already inventoried accuracy targets and circuit symbols; continue tracing other dynamic routes and helper-supplied figures. See follow-up history in PR #230.
 
+## GCSE heart-rate graph
+
+| Source and context | Outcome |
+| --- | --- |
+| `FIGS.heartRateGraph`, `/gcse/#topic-b4`: calculate change during exercise; explain recovery; explain oxygen and glucose delivery (three question uses) | Updated and verified — P1: added readable phone captions for the existing axes and the meaning of the two dashed event lines. Check now follows the controls instead of covering choices. The plotted values, event positions and assessed answers are unchanged. |
+
+Compared the three question renders before/after at 320 px and inspected representative 768 and 1280 px views. `check-gcse-heart-rate-graph.mjs` checks the captions, keyboard data-table access, numeric or choice responses and correct feedback in all three contexts at 320, 768 and 1280 px. GCSE selection, ion-choice, site and diff checks passed. Tick values and plotted points remain small on phones; defer a roomier assessment-sensitive graph. Dark theme, contrast, colour-vision, actual zoom and manual screen-reader checks remain. See corresponding commit in PR #230.
+
 ## GCSE generated diagram-choice sets
 
 Discovery on main: 18 `DATA` questions pass four diagrams each to `dcOptSvg` / `dcSVG` in `public/gcse/index.html`. The atomic-model set is reused for C1 and P4 with different questions; the other entries are distinct question-specific configurations of shared drawing code. This is source-level discovery, not visual, scientific or assessment verification. The separate atomic-model ordering figure inventoried in PR #198 uses `amodG` as well and must be considered before changing that shared drawing. Other generated question banks remain to discover.

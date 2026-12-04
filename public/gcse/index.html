@@ -277,7 +277,7 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 .gopts{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 /* Picture options (15 November fix): keep all four in view. Smaller on short screens, four across on wide screens,
    and the Check button sits after the options instead of floating over them. */
-.actions.flow{position:static;background:none}
+.actions.flow{position:static;background:none}.hr-axis-caption{display:none}@media(max-width:42rem){.hr-axis-caption{display:grid;gap:.2rem;margin:.4rem 0;line-height:1.35}}
 .question-help{margin-top:.25rem}.question-help summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--acc)}
 .question-help summary::before{content:"▸";margin-right:.45rem}.question-help[open] summary::before{content:"▾"}
 .actions .help-hint{min-height:44px;padding:.4rem .7rem;font:inherit;font-weight:700;color:var(--acc);background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:pointer}
@@ -4283,7 +4283,7 @@ FIGS.bactCell=function(){var g='<rect class="f-cyto" x="50" y="56" width="240" h
  '<path class="f-dna" d="M118 100c8-18 18 12 28-6s16 16 26 0 12 12 20-4c4-12-14-14-22-6s-20-12-30-2-18-4-22 18z"/>'+circ(240,88,6,"f-dna")+circ(254,112,5,"f-dna");
  g+='<path class="f-thin" d="M118 57L90 18M200 68L232 18M139 100L62 182M224 112L180 184M257 117L298 182"/>';
  return svg("0 0 340 200","Diagram of a rod-shaped bacterial cell with five lines pointing to its parts, each line ending in a numbered circle: the thick outer layer; a thin layer just inside it; a long tangled loop of thread in the middle; the material filling the cell; and one of two tiny rings.",g);};
-function figHTML(name,nl){return FIGS[name]?'<figure class="fig">'+FIGS[name](nl)+'</figure>':"";}
+function figHTML(name,nl){if(!FIGS[name])return "";var f=FIGS[name](nl);if(name==="heartRateGraph")f=f.replace("</svg>",'</svg><figcaption class="hr-axis-caption"><span>Horizontal axis: Time (minutes)</span><span>Vertical axis: Heart rate (beats per minute)</span><span>Dashed lines: exercise starts, then stops</span></figcaption>');return '<figure class="fig">'+f+'</figure>';}
 
 /* ---------- Exam navigation: papers, required practicals, equations; hints; extra figures ---------- */
 var PAPERS=[
@@ -7021,7 +7021,7 @@ function showQ(){
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+(!learnPair?teachingForQuestion(q,q0):''):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Need help?</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Show a hint</button><button type="button" class="dkbtn" id="dk">I don’t know – show me</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="question-learn" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
+  '<div class="actions'+(q.graphs||q.dc||q.fig==='heartRateGraph'?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Help (reveals and explains the answer)</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Need help?</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Show a hint</button><button type="button" class="dkbtn" id="dk">I don’t know – show me</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="question-learn" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  var vocabPolicy={
