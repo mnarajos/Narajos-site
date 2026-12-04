@@ -4616,7 +4616,7 @@ FIGS.glucMeal=function(){return lineChart({label:"Graph of blood glucose concent
 FIGS.woodTable=function(){return htmlTable("Number of woodlice on each side of a choice chamber (10 woodlice in total).",["Time (minutes)","Damp side","Dry side"],[["0","5","5"],["5","7","3"],["10","9","1"],["15","9","1"]]);};
 FIGS.iaaTable=function(){return htmlTable("IAA collected in agar blocks from the two sides of shoot tips (arbitrary units).",["Treatment","Block from lit side","Block from shaded side"],[["Light from one side","24","57"],["Kept in the dark","41","40"]]);};
 
-function figHTML(name,nl){return FIGS[name]?'<figure class="fig">'+FIGS[name](nl)+'</figure>':"";}
+function figHTML(name,nl){return FIGS[name]?'<figure class="fig">'+FIGS[name](nl)+(name==="dblBact"?'<figcaption>Example: doubling from one bacterium.</figcaption>':'')+'</figure>':"";}
 
 /* ---------- Exam navigation: papers, required practicals, equations; hints; extra figures ---------- */
 var PAPERS=[

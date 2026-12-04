@@ -15,7 +15,7 @@ try {
       const response=await route.fetch();let body=await response.text();
       const marker='if(window.name==="kstest")window.__k=';
       assert.ok(body.includes(marker));
-      body=body.replace(marker,`if(window.name==="kstest")window.__auditShow=(kind,edge,level)=>{var sk=SKILLS.filter(s=>s.id==='logs')[0];startSlop(sk);L.lv=level;L.phase='q';var save=Math.random,seq=[kind==='bacteria'?.01:.55,edge];Math.random=function(){return seq.length?seq.shift():.5};var q=GEN.logs(false);Math.random=save;if(level===1)q=toMC(q,'logs');q.lv=level;L.queue=[q];L.i=0;L.first=new Map();L.retried=new Set();showQ();return L.cur.q};${marker}`);
+      body=body.replace(marker,`if(window.name==="kstest")window.__auditShow=(kind,edge,level)=>{var sk=SKILLS.filter(s=>s.id==='logs')[0];startSlop(sk);L.lv=level;L.phase='q';var save=Math.random,seq=[kind==='many'?.99:kind==='bacteria'?.01:.55,edge];Math.random=function(){return seq.length?seq.shift():.5};var q=GEN.logs(false);Math.random=save;if(level===1)q=toMC(q,'logs');q.lv=level;L.queue=[q];L.i=0;L.first=new Map();L.retried=new Set();showQ();return L.cur.q};${marker}`);
       await route.fulfill({response,body});
     });
     await page.addInitScript(()=>{window.name='kstest';});
@@ -32,6 +32,16 @@ try {
       assert.ok(!(await figure.getAttribute('aria-label')).includes(String(answer)));
       if(level===1){await page.locator(`label.opt[data-i="${q.a}"] input`).focus();await page.keyboard.press('Space');}
       else await page.locator('#numin').fill(String(answer));
+      await page.locator('#act').focus();await page.keyboard.press('Enter');
+      assert.ok((await page.locator('#fb').innerText()).includes('Correct'));
+    }
+    for(const level of [1,2]) {
+      const q=await page.evaluate(l=>window.__auditShow('many',0,l),level);
+      assert.ok(q.q.includes('starts with 5 bacteria'));
+      assert.equal(q.fig,'dblBact');
+      assert.equal(await page.locator('#qf > figure figcaption').innerText(),'Example: doubling from one bacterium.');
+      if(level===1){await page.locator(`label.opt[data-i="${q.a}"] input`).focus();await page.keyboard.press('Space');}
+      else await page.locator('#numin').fill(String(q.a));
       await page.locator('#act').focus();await page.keyboard.press('Enter');
       assert.ok((await page.locator('#fb').innerText()).includes('Correct'));
     }
