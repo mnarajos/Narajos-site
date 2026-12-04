@@ -157,6 +157,34 @@ window.KeystoneHumanData={
               "a": "Exocytosis",
               "aliases": [],
               "explain": ""
+            },
+            {
+              "id": "1.1.3-05",
+              "q": "How can smooth ER contribute to the formation of organelle membranes?",
+              "a": "It makes lipids, including phospholipids used in membranes.",
+              "aliases": [],
+              "explain": "Smooth ER lacks attached ribosomes; lipid production and protein synthesis on rough ER are different contributions."
+            },
+            {
+              "id": "1.1.3-06",
+              "q": "How do folds of the mitochondrial inner membrane support ATP production?",
+              "a": "Cristae provide a large surface area for aerobic ATP production.",
+              "aliases": [],
+              "explain": "The folds increase the area of the inner membrane; mitochondria do not make ATP in the nucleus."
+            },
+            {
+              "id": "1.1.3-07",
+              "q": "How can a change in nuclear gene expression affect mitochondria?",
+              "a": "Many mitochondrial proteins are encoded by nuclear genes, made on cytoplasmic ribosomes and imported into mitochondria.",
+              "aliases": [],
+              "explain": "Mitochondrial DNA encodes only a small fraction of mitochondrial proteins, so unchanged mitochondrial DNA does not guarantee unchanged function."
+            },
+            {
+              "id": "1.1.3-08",
+              "q": "How do Golgi apparatus and lysosomes work together in intracellular digestion?",
+              "a": "The Golgi sorts hydrolytic enzymes for delivery to lysosomes, where they break down material.",
+              "aliases": [],
+              "explain": "The Golgi sorts the enzymes; the lysosome provides the acidic compartment in which they act."
             }
           ],
           "scenario": {
