@@ -265,3 +265,12 @@ Compared the existing teaching and representative Skills, transplant and Challen
 | `screening-grid.svg`, shared diagram-practice overlay; F171 `/human-biology/#catchup/f171/4.2.1` and `/human-biology/#catchup/f171/a4` | Deferred — P1: the 44 px question targets obscure table values at phone width. PR #198 records the original review; its changes to neighbouring shared callouts are preserved. |
 
 Trialled moving the callouts into the right side of each cell and moving the B leader endpoint within its original positive/condition-absent cell. Inspected the rendered teaching and label-question states at 320 and 768 px. Although the 28 px teaching markers separated, the actual 44 px question markers still touched or obscured values and a further shift would cross cell boundaries. Reverted the trial; no product files changed. A wider or reflowed question view needs a coordinated design and keyboard/drag verification. The original log records the other question context and enlargement; actual zoom and manual screen-reader checks remain. See PR #230 history.
+
+## GCSE carbon-dioxide graphs
+
+| Source and assessment context | Outcome |
+| --- | --- |
+| `FIGS.twoLineGraph`, `/gcse/#topic-b4`: compare photosynthesis rates at two carbon-dioxide concentrations | Updated and verified — P1: phone captions repeat the existing axis labels and solid/dashed line key; the Check control no longer obscures choices. The curves and question remain unchanged. |
+| `FIGS.co2Graph`, `/gcse/#topic-b7` and `/gcse/#topic-c9`: three questions about atmospheric carbon dioxide | Updated and verified — P1: readable phone captions repeat the existing axis titles and units; actions remain in document flow. No plotted values or answers were added. |
+
+Compared rendered phone before/after views of the photosynthesis question and the carbon-dioxide calculation; inspected a tablet carbon-dioxide question and desktop photosynthesis question. `check-gcse-carbon-dioxide-graphs.mjs` exercises all four question contexts at 320, 768 and 1280 px, including keyboard access to the existing data table, answer entry and feedback. Heart-rate, ion-choice, site and diff checks passed. The phone tick values remain small; defer a roomier assessment-sensitive graph layout. Other question screenshots, dark theme, measured contrast, colour-vision, actual zoom and manual screen-reader checks remain to inspect. See the corresponding commit in PR #230.
