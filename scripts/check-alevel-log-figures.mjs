@@ -25,7 +25,7 @@ try {
     await page.route('**/alevel/',async route=>{
       const response=await route.fetch();let body=await response.text();
       const marker='if(window.name==="kstest")window.__k=';assert.ok(body.includes(marker));
-      body=body.replace(marker,`if(window.name==="kstest")window.__auditLogs=(seq)=>{var sk=SKILLS.filter(s=>s.id==='logs')[0];startSlop(sk);L.lv=5;L.phase='q';var save=Math.random,values=seq.slice();Math.random=function(){return values.length?values.shift():.5};var q=GEN.logs(true);Math.random=save;q.lv=5;L.queue=[q];L.i=0;L.first=new Map();L.retried=new Set();showQ();return L.cur.q};window.__auditAxis=(v)=>{var sk=SKILLS.filter(s=>s.id==='logs')[0];startSlop(sk);L.lv=3;L.phase='q';var save=Math.random,first=true;Math.random=function(){if(first){first=false;return v}return .5};var q=GEN.logs(false);Math.random=save;q.lv=3;L.queue=[q];L.i=0;L.first=new Map();L.retried=new Set();showQ();return L.cur.q};window.__auditStatic=()=>{var c=DATA.p3s.byId.logscale;startLesson('p3s',c);L.queue=[c.qs.filter(q=>q.fig==='abLogW')[0],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q};${marker}`);
+      body=body.replace(marker,`if(window.name==="kstest")window.__auditLogs=(seq)=>{var sk=SKILLS.filter(s=>s.id==='logs')[0];startSlop(sk);L.lv=5;L.phase='q';var save=Math.random,values=seq.slice();Math.random=function(){return values.length?values.shift():.5};var q=GEN.logs(true);Math.random=save;q.lv=5;L.queue=[q];L.i=0;L.first=new Map();L.retried=new Set();showQ();return L.cur.q};window.__auditAxis=(v)=>{var sk=SKILLS.filter(s=>s.id==='logs')[0];startSlop(sk);L.lv=3;L.phase='q';var save=Math.random,first=true;Math.random=function(){if(first){first=false;return v}return .5};var q=GEN.logs(false);Math.random=save;q.lv=3;L.queue=[q];L.i=0;L.first=new Map();L.retried=new Set();showQ();return L.cur.q};window.__auditPairStatic=(i)=>{var c=DATA.p3s.byId.logscale;startLesson("p3s",c);L.queue=[c.qs.filter(q=>q.fig==="logPairW")[i],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase="q";showQ();return L.cur.q};window.__auditStatic=()=>{var c=DATA.p3s.byId.logscale;startLesson('p3s',c);L.queue=[c.qs.filter(q=>q.fig==='abLogW')[0],DATA.a1.byId.sugars.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();return L.cur.q};${marker}`);
       await route.fulfill({response,body});
     });
     await page.addInitScript(()=>{window.name='kstest';});
@@ -36,12 +36,20 @@ try {
       assert.ok(values[0].left>=0&&values[1].right<=340&&values[0].right+2<values[1].left);
       assert.ok(values.every(v=>v.bottom<30));
     }
+    async function checkPairAxis(){
+      const svg=page.locator('#qf > figure svg').first();
+      const labels=svg.locator('text').filter({hasText:'Time / hours'});
+      assert.equal(await labels.count(),2);
+      const bottom=await labels.nth(1).boundingBox(), bounds=await svg.boundingBox();
+      assert.ok(bottom.y+bottom.height<=bounds.y+bounds.height+.5,'lower time label must remain inside the SVG');
+    }
     for(const entry of cases){
       const q=await page.evaluate(seq=>window.__auditLogs(seq),entry.seq);
       assert.equal(q.a,entry.answer,entry.kind);
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
       const svg=page.locator('#qf > figure svg').first();assert.ok(await svg.getAttribute('aria-label'));
       if(entry.kind==='antibody')await checkAntibodyHeadings();
+      if(entry.kind==='pair')await checkPairAxis();
       await page.locator('#numin').fill(String(entry.answer));
       await page.locator('#act').focus();await page.keyboard.press('Enter');
       assert.ok((await page.locator('#fb').innerText()).includes('Correct'),entry.kind);
@@ -54,6 +62,14 @@ try {
       if(kind==='ladder'){assert.equal(axis.t,'num');await page.locator('#numin').fill(String(axis.a));}
       await page.locator('#act').focus();await page.keyboard.press('Enter');
       assert.ok((await page.locator('#fb').innerText()).includes('Correct'),kind);
+    }
+    for(let i=0;i<4;i++){
+      const q=await page.evaluate(i=>window.__auditPairStatic(i),i);
+      await checkPairAxis();
+      assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
+      await page.locator(`label.opt[data-i="${q.a}"] input`).focus();await page.keyboard.press('Space');
+      await page.locator('#act').focus();await page.keyboard.press('Enter');
+      assert.ok((await page.locator('#fb').innerText()).includes('Correct'));
     }
     const q=await page.evaluate(()=>window.__auditStatic());
     assert.equal(q.fig,'abLogW');await checkAntibodyHeadings();
