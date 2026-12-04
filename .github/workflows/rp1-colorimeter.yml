@@ -1,0 +1,25 @@
+name: RP1 colorimeter regression
+on:
+  push:
+    branches: [main]
+    paths: ['public/alevel/enzyme-rate/colorimeter/**', 'scripts/check-rp1-colorimeter*.mjs', '.github/workflows/rp1-colorimeter.yml']
+  pull_request:
+    paths: ['public/alevel/enzyme-rate/colorimeter/**', 'scripts/check-rp1-colorimeter*.mjs', '.github/workflows/rp1-colorimeter.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  colorimeter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - run: node scripts/check-rp1-colorimeter.mjs
+      - run: node scripts/check-rp1-colorimeter-a11y.mjs
