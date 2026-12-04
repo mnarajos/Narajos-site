@@ -200,6 +200,32 @@ try{
   await dark.screenshot({path:'/tmp/narajos-fractionation-challenge-dark-320.png',fullPage:true});
   await dark.goto(ip);await audit(dark,'main','dark Independent Practice');
  }finally{await dark.close();}
+ // Enlarged text must not split numbers or words inside the data tables.
+ const enlarged=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
+ try{
+  await enlarged.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
+  for(const [url,selector,label] of [[app+'#challenge-a2-fract?route=challenge&task=challenge-enrichment','.fraction-table-scroll','Challenge'],[ip,'.table-scroll','Independent Practice']]){
+   await enlarged.goto(url);await enlarged.addStyleTag({content:'html{font-size:150%}'});
+   const region=enlarged.locator(selector);await region.waitFor();
+   assert.equal(await region.getAttribute('tabindex'),'0',`${label}: keyboard focus`);
+   assert(await enlarged.getByText('Scroll the table sideways if needed.',{exact:true}).isVisible(),`${label}: scroll cue`);
+   const broken=await region.locator('th,td').evaluateAll(cells=>cells.flatMap(cell=>{
+    const walk=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT),bad=[];let node;
+    while((node=walk.nextNode()))for(const word of node.data.matchAll(/\S+/g)){
+     const range=document.createRange();range.setStart(node,word.index);range.setEnd(node,word.index+word[0].length);
+     if(new Set([...range.getClientRects()].filter(r=>r.width).map(r=>Math.round(r.top))).size>1)bad.push(word[0]);
+    }
+    return bad;
+   }));
+   assert.deepEqual(broken,[],`${label}: no split words or values`);
+   assert(await enlarged.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${label}: page fits viewport`);
+   if(await region.evaluate(el=>el.scrollWidth>el.clientWidth+1)){
+    await region.focus();await enlarged.keyboard.press('ArrowRight');
+    await enlarged.waitForFunction(el=>el.scrollLeft>0,await region.elementHandle());
+   }
+   await enlarged.screenshot({path:`/tmp/narajos-fractionation-large-${label.replaceAll(' ','-')}.png`,fullPage:true});
+  }
+ }finally{await enlarged.close();}
  assert.deepEqual(errors,[],'no browser runtime errors');
  console.log('Fractionation evidence: calculations, controls, five Challenge tasks, ten assignment reviews, keyboard, returns, blocked storage, 320/375/1280 and axe passed.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
