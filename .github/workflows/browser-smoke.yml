@@ -53,6 +53,10 @@ jobs:
         run: node scripts/check-alevel-topic4-routes.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
+      - name: Test A-level energy transfers practice
+        run: node scripts/check-alevel-energy-transfers.mjs
+      - name: Test A-level nutrient-cycle learning and practice
+        run: node scripts/check-alevel-nutrient-cycles.mjs
       - name: Test A-level Topic 7 learning routes
         run: node scripts/check-alevel-topic7-routes.mjs
       - name: Check topic skills disclosure
@@ -100,7 +104,9 @@ jobs:
       - name: Test muscle contraction simulation
         run: node scripts/check-muscle-contraction.mjs
       - name: Test required-practical navigation
-        run: node scripts/check-practical-navigation.mjs
+        run: |
+          node scripts/check-practical-navigation.mjs
+          node scripts/check-rp6-evidence.mjs
       - name: Test RP7 chromatography simulation
         run: |
           node scripts/check-rp7-chromatography.mjs

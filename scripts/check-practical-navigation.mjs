@@ -40,6 +40,15 @@ try {
         for (const [route,href] of [['Learn','#practical-4'],['Revise','#practical-4?route=revise'],['Challenge','#practical-4?route=challenge']]) {
           assert.equal(await routes.getByRole('link',{name:new RegExp('^'+route)}).getAttribute('href'),href);
         }
+      } else if (number===6) {
+        const routes=page.getByRole('navigation',{name:'Learning routes'});
+        assert.equal(await routes.getByRole('link').count(),3);
+        assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Learn');
+        assert.equal(await routes.getByRole('link',{name:'Challenge',exact:true}).count(),1);
+        await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+        await page.getByRole('heading',{name:'Interpret the control'}).waitFor();
+        await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+        await page.waitForURL('**/#practical-6');
       } else {
         const routes=page.getByRole('navigation',{name:'Learning routes'});
         assert.equal(await routes.getByRole('link').count(),3);
@@ -73,10 +82,10 @@ try {
       }
       const practiceLink=page.getByRole('link',{name:'Independent Practice',exact:true});
       await practiceLink.waitFor();
-      assert.equal(await practiceLink.getAttribute('href'),`#practical-${number}-practice`);
+      assert.equal(await practiceLink.getAttribute('href'),number===6?'/alevel/independent-practice/antimicrobial-evidence/':`#practical-${number}-practice`);
       await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
-      await practiceLink.focus();
-      await page.keyboard.press('Enter');
+      if(number===6) await page.goto(base+'/alevel/#practical-6-practice');
+      else {await practiceLink.focus();await page.keyboard.press('Enter');}
       await page.waitForFunction(()=>document.activeElement?.matches('[data-rp-practice] h2'));
       assert.notEqual(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'none');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`RP${number} overflow at ${width}`);

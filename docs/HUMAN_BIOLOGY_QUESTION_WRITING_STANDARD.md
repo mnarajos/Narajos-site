@@ -44,7 +44,7 @@ Use the answer format that reveals the targeted understanding:
 | Explain a mechanism in scientific language | Short response with an explicit self-assessment model |
 | Evaluate an unfamiliar claim | Brief provided evidence plus a constrained conclusion |
 
-Keep a short lesson to around 6–12 purposeful questions. Never require long typed essays inside the app; for longer responses, use a short written answer, model points and pupil self-check without AI marking or invented OCR marks.
+Keep a short lesson to around 6–12 purposeful questions. For extended responses, allow working on paper as well as any existing written-response interface. Provide a model and self-review without automatic marking of unrestricted prose or invented OCR marks.
 
 ## 5. Hints that genuinely help
 
@@ -111,3 +111,25 @@ Check the scientific mechanism and qualifiers, exact question demand, plausibili
 For extended writing, use **Write → Compare → Identify missing reasoning → Revise → Finish review**. A model analysis explains relationships in the supplied information. A model discussion weighs applicable evidence and reaches a qualified judgement. Show why a plausible alternative is weaker. Use question-specific criteria to support self-review of the whole response. The original, review choices and revision stay available during the activity. The app records self-review separately from objective accuracy and assigns no automatic OCR marks.
 
 A response following a hint is supported. A reveal alone is a study action. An F171 flashcard learner can type an answer or indicate that they retrieved it mentally before seeing the model. Revealing with a blank response offers another attempt. Saved card identifiers retain their scheduled review history.
+
+
+## 11. Exam demand and route allocation
+
+Use the current OCR specification, its breadth, depth and exclusions to decide eligibility. Official sample assessments and guides establish assessment expectations; the supplied live papers and reports are internal calibration evidence, not public source material. Do not copy or closely paraphrase their questions, scenarios, diagrams, datasets, candidate responses or marking wording. A few series do not support predictions of topic frequency. F170 needs concise, precise knowledge and linked application; F171 places greater emphasis on contextual analysis and justified extended reasoning.
+
+**Learn** supplies the knowledge, models and guided practice needed before independent application. **Revise** samples independent written retrieval and ordinary exam-standard application alongside diagnostic choice, visual, mathematical and practical tasks. **Challenge** targets the upper end of exam demand and a little beyond, within the specification. A legacy `stretch` label alone does not establish demand; examine the actual task and support. Keep useful exceptional Stretch activities optional without adding controls.
+
+Use [Cambridge Assessment's CRAS overview](https://www.cambridgeassessment.org.uk/insights/using-the-cras-framework/) and its [evaluation and recommendations](https://www.cambridgeassessment.org.uk/Images/470116-evaluating-the-cras-framework-development-and-recommendations.pdf) to describe individual questions qualitatively and comparatively:
+
+| Dimension | Question for the reviewer |
+| --- | --- |
+| Complexity | How many biological ideas or operations must be linked, and how demanding are those links? |
+| Resources | Which relevant knowledge, data or evidence must the learner retrieve, generate or select? |
+| Abstractness | How far must the learner reason with abstract concepts rather than directly observable phenomena? |
+| Strategy | How independently must the learner choose and organise a method and construct a response? |
+
+For each substantially new Challenge question record its specification objective, an examination-standard comparator, the intended increase in one or two substantive dimensions, the supplied context, accepted alternatives and feedback. For example, compare a supported explanation of organelle function with a fresh, short prediction linking ATP supply to secretion: the intended increases are linked biological reasoning and independent response construction. The example does not establish a student's actual difficulty. The dimensions interact and judgements depend on the learner; CRAS is not a numerical calibration or a measure of whole-paper difficulty. Student response evidence is needed before claiming measured difficulty.
+
+Keep the biological reasoning demanding and the language clear. Supply unfamiliar facts, avoid excessive reading, ambiguous diagrams, trick wording, hidden assumptions and extraneous clinical detail. Make distractors meaningful. Where mathematical method selection is assessed, do not provide the complete method in the stem; show accurate intermediate working and units in feedback. Visual questions should progress from supported teaching to unfamiliar representation and evidence-based identification, with answer-safe alternative text and technically valid scales.
+
+For F171 extended work, model the connection between biological knowledge, case evidence and reasoning, then withdraw support. A six- or nine-mark practice prompt may be completed on paper; use existing self-review and model-answer functionality. Levels-based indicative content illustrates valid routes and is not an exhaustive list of compulsory points. Do not award automatic marks to unrestricted prose or equate self-assessment with independently verified accuracy.
