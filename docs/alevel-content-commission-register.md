@@ -488,7 +488,7 @@ self-reported pain as invalid. The question slots, answer indices, alternate
 group `p6pct` and numerical answers (68.3% and 75%) are retained. AChE
 inhibition can prolong endplate potentials, with muscle effects depending on
 conditions: see the [experimental study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9826304/)
-and [organophosphate neuromuscular review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11147452/).
+and [organophosphate neuromuscular study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11147452/).
 The [placebo-controlled cervical dystonia study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7850472/)
 provides context for controls, not a source for the hypothetical figures.
 
