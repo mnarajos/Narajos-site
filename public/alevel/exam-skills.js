@@ -373,6 +373,10 @@
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = topic7[0].render("a7", topic7[1], topic7[2]);
+      if (family.id === "a7selection") {
+        const diagram = box.querySelector(".kc-visual-art-compact svg");
+        if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+      }
       return box.firstElementChild ? box : null;
     }
     const maps = {
@@ -441,6 +445,9 @@
       }
       announcement.textContent = "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
       const relevantVisual = workedStepVisual(family, index);
+      if (family.id === "a7selection" && relevantVisual) {
+        relevantVisual.prepend(node("p", "This diagram shows a separate diploid population, not the bacteria in the worked example."));
+      }
       art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
       previous.disabled = index === 0 && !backToIdea;
       previous.textContent = index === 0 && backToIdea ? "Key idea" : "Previous step";
@@ -522,13 +529,7 @@
           panel.append(visual("pathway", 0));
         } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
           const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : 0);
-          if (example) {
-            if (family.id === "a7selection") {
-              const diagram = example.querySelector(".kc-visual-art-compact svg");
-              if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
-            }
-            panel.append(example);
-          }
+          if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
             const inheritance = node("div", null, "al-guided-visual");
             inheritance.innerHTML = window.ALevelVariationPool.render("a7", "varsel", 0);

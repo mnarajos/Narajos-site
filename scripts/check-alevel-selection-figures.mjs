@@ -29,6 +29,18 @@ try {
         await worked.focus();
         await page.keyboard.press('Enter');
         assert.ok(await page.getByRole('heading', { name: 'Worked example', exact: true }).isVisible());
+        for (let step = 0; step < 4; step++) {
+          assert.ok(await page.getByText('This diagram shows a separate diploid population, not the bacteria in the worked example.', { exact: true }).isVisible());
+          const workedFigure = page.locator('figure').filter({ hasText: 'Selection can change allele frequency' }).first();
+          assert.ok((await workedFigure.locator('svg').boundingBox()).width <= 320);
+          if (step < 3) {
+            await page.getByRole('button', { name: 'Next step', exact: true }).focus();
+            await page.keyboard.press('Enter');
+          }
+        }
+        await page.getByRole('button', { name: 'Previous step', exact: true }).focus();
+        await page.keyboard.press('Enter');
+        assert.ok(await page.getByText('3 of 4', { exact: true }).isVisible());
       }
       assert.deepEqual(errors, []);
       await page.close();
