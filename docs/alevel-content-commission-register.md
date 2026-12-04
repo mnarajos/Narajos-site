@@ -79,9 +79,9 @@ are unverified.
 | Probes and screening evidence | Gene technology and genetic screening; 3.8.4.2 | P1; [PR #248](https://github.com/mnarajos/Narajos-site/pull/248) merged | Worked and guided Learn, progressive Challenge and a separately assignable activity reuse existing teaching, figure and Revise. See the probe package note and its checks; production verification is not claimed here. |
 | Energy mechanisms | Linked photosynthesis, chemiosmosis and respiration; 3.5.1–3.5.2, RP7–RP9 | Candidate P2; see [PR #244](https://github.com/mnarajos/Narajos-site/pull/244) | Two progressive Challenge sequences and a fresh assignable activity retain `ctx5`, `pass5`, the proton-leak teaching, Calvin questions and RP7–RP9. Consult the PR for current integration and checks. |
 | RP6 antimicrobial evidence | Asepsis, zones, measurements and interpretation; 3.4.4 / RP6 | P2 candidate before delivery; [PR #243](https://github.com/mnarajos/Narajos-site/pull/243) merged | Four practical Challenge tasks and one separately assignable activity retain the existing photograph, measurements, questions and practice hash. Production was checked at 375 and 1280 CSS px emulated widths. |
-| Unfamiliar polymer and enzyme evidence | Structure, substrate specificity and interpretation; 3.1.1–3.1.2 / 3.1.4.2 | P1 at baseline; locally implemented | Four Learn tasks, four Challenge tasks and a separate book-work assignment connect to the existing recaps, lactose and chitin questions, enzyme factors and inhibition, causal skills and RP1. See the local package record below; no release is claimed. |
+| Unfamiliar polymer and enzyme evidence | Structure, substrate specificity and interpretation; 3.1.1–3.1.2 / 3.1.4.2 | P1 at baseline; [PR #265](https://github.com/mnarajos/Narajos-site/pull/265) merged and deployed | Four Learn tasks, four Challenge tasks and a separate book-work assignment connect to the existing recaps, lactose and chitin questions, enzyme factors and inhibition, causal skills and RP1. Production journeys were checked at 375 and 1280 CSS-pixel emulated widths. |
 | Recombinant-DNA experimental evidence | Design and interpret fragment production, transformation and expression; 3.8.4.1 | **P1 for this evidence objective**; unallocated | Existing notes, figures and individual PCR, marker and cloning questions cover parts of the work. Add a worked-to-independent evidence sequence, progressive Challenge and an assignable reviewed task; preserve the separate probe package. |
-| Genetic-fingerprint evidence | Interpret profiles and justify conclusions; 3.8.4.3 | **P1 for this evidence objective**; unallocated | Preserve the VNTR and gel explanations and existing match, deletion and forensic questions. Develop progressive profile interpretation and an assignable reviewed task; one coherent gene-technology assignment may span related objectives if it covers both adequately. |
+| Fingerprint evidence | Interpreting unfamiliar DNA profiles and gel data; 3.8.4.3 | P1 at baseline; locally implemented | Worked and guided Learn, progressive Challenge and a separate conservation assignment retain the existing gel and question bank. See the fingerprint package record below; no release is claimed. |
 | Topic 8 passage correction | Genetic variation, regulation and inference; 3.8.2 | Scientific correction merged in [PR #242](https://github.com/mnarajos/Narajos-site/pull/242) | The queen/worker genome claim was qualified, methylation effects depend on context and invented data are labelled simulated; the activity and evaluation remain. |
 | Cells: fractionation and microscopy | Preparation, interpretation and scale; 3.2.1 | **P2 for fractionation; microscopy P2 candidate**, focused audit | Preserve the developed `a2fractionation` worked and fresh marker tasks, microscope explanations, RP2 and its full model. Fractionation Challenge and a substantial assignable fractionation task remain incomplete. Microscopy has useful demanding activities elsewhere; an integrated assignment's suitability and timing remain unverified. Any new marker data need comparable assay conditions and units. |
 | Immunity and evidence | Specific immune responses and antibody evidence; 3.2.4 | P1 at baseline; [PR #258](https://github.com/mnarajos/Narajos-site/pull/258) merged and deployed | Five Learn tasks, four Challenge tasks and a separate assignment reuse the original figures and question banks. Indirect-ELISA questions link to worked support; the distinct sandwich example remains. Production Learn, Challenge and assignment were checked at 375 and 1280 CSS-pixel emulated widths. See [the package record](alevel-immunity-evidence-package.md). |
@@ -113,7 +113,7 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 
 | Objective and AQA scope | Existing provision and decision to verify | Priority |
 |---|---|---|
-| **1. Unfamiliar polymer and enzyme specificity** · 3.1.1–3.1.2 / 3.1.4.2 | At baseline, `polysac` and `enzymes` explained known structures and active sites; `polysac`, `ctx1` and `pass1` supplied chitin, invertase and lactose application, but the inspected worked-to-independent comparison, sustained evidence sequence and separate assignment were incomplete. The local package adds these while retaining the existing resources and `#exam-causal`. | P1 at baseline; reassess remaining scope |
+| **1. Unfamiliar polymer and enzyme specificity** · 3.1.1–3.1.2 / 3.1.4.2 | At baseline, `polysac` and `enzymes` explained known structures and active sites; `polysac`, `ctx1` and `pass1` supplied chitin, invertase and lactose application, but the inspected worked-to-independent comparison, sustained evidence sequence and separate assignment were incomplete. The deployed package adds these while retaining the existing resources and `#exam-causal`. | P1 at baseline; reassess remaining scope |
 | Molecular bonds, sugars and tests · 3.1.1–3.1.2 | L/R `monopoly`, `sugars`, `polysac`, `tests` and the existing figures. RP11 and `/alevel/glucose-calibration/` teach standards and both Benedict's methods; their seven calibration-design and nine Apply tasks already provide substantial evidence practice, linked from the practical Challenge in [#261](https://github.com/mnarajos/Narajos-site/pull/261). `#lesson-a1-tests` includes mixed sugars. Check further qualitative-test evidence and whether a separate book-work assignment is needed; its timing is unverified. | P2? for qualitative-test evidence; U otherwise |
 | Lipids · 3.1.3 | L/R `lipids`, with ester/bilayer/oxidation figures and a hot-spring membrane question. RP4 Challenge and practice apply membrane ideas but are mainly practical evidence, not a demonstrated lipid-structure assignment. Check wider matching work before ranking. | U |
 | Protein structure and function · 3.1.4.1 | L/R `proteins` and `ctx1`; `pass1b` has eight spider-silk questions after its warm-up, including calculations, structure–function reasoning and evaluation. `#exam-essaywriting` includes a guided protein comparison. Preserve these and `#exam-causal`; check the passage's suitability and duration as an assignment before adding work. | U; P3? if further assignment is needed |
@@ -151,7 +151,7 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 | **8. Mutation, stem cells and gene regulation** · 3.8.1–3.8.2 | L/R `mut8`, `stemcells`, `transfac`, `epigen`, `rnai`, `cancer`; `#exam-regulation` has an assignable worked, guided and independent gene-expression investigation, including substantial unfamiliar data and self-review. Its timing is unverified. Preserve it and the corrected bee passage; assess direct Challenge access and the distinct stem-cell/cancer scope separately. | U; P4? for regulation route access |
 | Genome projects, PCR and gene technologies · 3.8.3–3.8.4.1 | `#catchup-a8-genome`, `#catchup-a8-fragments` and `#catchup-a8-invivo` retain sequence, EcoRI, PCR, sticky-end, plasmid, marker and expression figures. Revise includes cDNA, ideal PCR, an ampicillin/vector question and a written PCR–cloning comparison. For interpreting recombinant experiments, L lacks a worked-to-guided evidence journey, C has useful individual items but no sustained sequence, and substantial coherent IP was not found in the inspected sources. Develop a fresh design/interpretation task distinguishing vector uptake, insert and expression; link from `#challenge-a8-fragments` and `#challenge-a8-invivo`. Preserve #248. The broader genome-project scope remains U. | **P1 for recombinant experimental evidence** |
 | Probes, genetic screening and evidence · 3.8.4.2 | Baseline L/R `probes`, probe figure and `ctx8` risk evaluation; inspected Learn lacked worked/guided interpretation, Challenge was a development state, and no sustained equivalent assignment was found. [#248](https://github.com/mnarajos/Narajos-site/pull/248) connects new Learn, Challenge and book-work while retaining those resources. | P1 at baseline; reassess remaining scope |
-| Genetic fingerprinting · 3.8.4.3 | `#catchup-a8-fingerprint` has VNTR and electrophoresis schematics but no worked-to-guided profile interpretation. Revise has a simple suspect-match gel, a deletion/shorter-band item and a useful warning that a match does not prove a crime; these are partial C rather than a sustained evidence sequence. The direct Challenge is in development and no substantial assignable profile-interpretation activity was found. #248 tests probe pairing, controls and screening, not multilocus profiles. Preserve those resources and develop progressive profile/relationship interpretation plus independently reviewed practice from `#challenge-a8-fingerprint`; an assignment can span gene technologies if it genuinely covers each objective. | **P1 for profile-evidence interpretation** |
+| Genetic fingerprinting · 3.8.4.3 | Baseline `#catchup-a8-fingerprint` has VNTR and gel schematics; `#lesson-a8-fingerprint` has a simple gel and short family/forensic questions. `ctx8` is mixed practice and the #248 assignment concerns probes. The inspected objective lacked a worked-to-independent multilocus journey, sustained direct Challenge and a substantial separately assignable fingerprint activity. The local package fills this bounded gap; retain the existing material. | P1 at baseline; reassess remaining scope |
 
 ## Required practicals: existing provision and next check
 
@@ -365,7 +365,7 @@ figure’s visible caption and accessible description were checked. The Topic 8
 route, probe-integration, doubling-practice and website checks passed locally. CI, production, physical-phone, manual
 screen-reader and learner-outcome evidence are not established.
 
-**Unfamiliar carbohydrate and enzyme evidence — local work, not yet released.**
+**Unfamiliar carbohydrate and enzyme evidence — [PR #265](https://github.com/mnarajos/Narajos-site/pull/265), merged and deployed.**
 The objective is to interpret supplied monosaccharide and glycosidic-linkage
 information, relate a local substrate arrangement to a protein enzyme’s active
 site and induced fit, and evaluate what product evidence can establish. The
@@ -415,11 +415,13 @@ and practical navigation, and the website check passed. The shared pilot keeps r
 response is kept on the current page only. The existing course reset handler
 clears its main local-storage records but does not clear tab-scoped pilot drafts
 or their in-memory copies. This pre-existing shared limitation also applies to
-the new pilot and is separate from this content package. CI, production,
-physical-phone, manual screen-reader and learner-outcome evidence are not
-established.
+the new pilot and is separate from this content package. Final-head CI passed;
+production Learn, Challenge draft sharing and assignment review were checked at
+375 and 1280 CSS-pixel emulated widths. The browser bypassed the environment
+proxy certificate. Physical-phone, manual screen-reader and learner-outcome
+evidence are not established.
 
-**Topic 1 accuracy and focused provision review — [PR #263](https://github.com/mnarajos/Narajos-site/pull/263), awaiting integration.**
+**Topic 1 accuracy and focused provision review — [PR #263](https://github.com/mnarajos/Narajos-site/pull/263), merged and deployed.**
 In `a1-lipids` source positions 6, 7 and 14, energy transfer is attributed to
 overall fatty-acid oxidation, while the high C–H-to-carbon comparison, question
 positions and keys remain. In `a1-enzymes` positions 6 and 10 and the
@@ -439,9 +441,10 @@ unfamiliar-polymer recommendation; no examination material was copied. Local
 checks cover keys, distractor feedback, teaching returns, keyboard use and the
 model at 320 and 1280 CSS pixels, using a local Poppins font fixture; the existing
 Topic 1 route suite, scientific-precision and website checks also passed. These
-checks are not evidence of learner timing, comprehensive screen-reader use,
-remote CI or production deployment. The new P1 teaching and assignment remain
-separate work.
+checks are not evidence of learner timing or comprehensive screen-reader use.
+Final-head CI passed, and production lipid and enzyme feedback and teaching
+returns were checked at 375 and 1280 CSS-pixel emulated widths. The new P1
+teaching and assignment were delivered separately in #265.
 
 **RP11 Challenge routes — [PR #261](https://github.com/mnarajos/Narajos-site/pull/261).** AQA 7402 §3.6.4
 and RP11: the practical now offers its existing calibration-design and
@@ -611,3 +614,67 @@ fields, answered c12 by keyboard, checked the model caveat and retained
 feedback after reload. The RP2 pilot, Topic 2 routes, scientific-precision and
 site checks passed locally. CI, production, physical-phone, manual screen-reader
 and learner outcome evidence are not claimed here.
+
+
+**Fingerprint evidence — local package, 7402 §3.8.4.3.** The exact AQA
+objective is to “interpret data showing the results of gel electrophoresis to
+separate DNA fragments”. The [specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only)
+also includes principles, relationships, genetic variability and uses in
+forensics, diagnosis and breeding. Baseline Learn and Revise retained useful
+VNTR/electrophoresis schematics, a three-band gel and short paternity/forensic
+items; no connected worked → guided → independent multilocus interpretation,
+sustained Challenge route or substantial separately assignable activity for
+this objective was found. The separately assignable probe activity from #248
+is not counted as equivalent. This is an objective-level P1 judgement, not a
+claim that every gene-technology resource has been audited.
+
+Four new Learn tasks at `#theory-a8-fingerprint?route=learn` are
+`learn-travel`, `learn-worked`, `learn-guided` and `learn-independent`. Five
+Challenge tasks at `?route=challenge` are `challenge-length`,
+`challenge-parents`, `challenge-mixture`, `challenge-incomplete` and
+`challenge-contamination`; each is directly linkable with `&task=ID`. The
+old `#challenge-a8-fingerprint` maps to the new Challenge. Related links reuse
+the probe assignment, Topic 7 crosses and gene-regulation investigation. The existing
+`#catchup-a8-fingerprint`, numbered recap, `#lesson-a8-fingerprint`,
+`#exam-regulation`, Topic 7 crosses and probe activities remain. The new
+Learn uses the existing `a8/fingerprint/1` electrophoresis schematic, not a
+duplicate. Original simulated tables supply accessible profile data; no
+answer is embedded in an assessment image. The separate
+`/alevel/independent-practice/fingerprint-evidence/` has ten book-work
+questions and independent criteria/models. Its plant-conservation context
+adds marker reading, allele frequency and sampled variation; 25–45 minutes
+is an estimate, not learner-tested.
+
+Calibration: [AQA June 2019 Paper 2 Q8.4–8.5](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2019/june/AQA-74022-QP-JUN19.PDF)
+uses a reference lane and asks students to interpret fragment sizes; [June
+2023 Paper 2 Q9.4](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-QP-JUN23.PDF)
+and its [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-MS-JUN23.PDF)
+connect fragment length and negative charge to electrophoresis. The [June
+2024 Paper 2 mark scheme Q4.1 and Q10.4](https://www.aqa.org.uk/files/sample-papers-and-mark-schemes.2024.June.AQA-74022-MS-JUN24_PDF)
+uses bands to interpret alleles and compare genetic groups. These sources
+calibrate demand; all added wording and data are original.
+
+The models state diploidy, autosomal loci, matching methods, same-locus
+comparisons and complete detection unless a task explicitly changes these
+conditions. Equal-length co-migration, missing alleles, rare mutation,
+reference quality and alternative sources limit inference. A compatible few
+loci do not establish unique identity, parentage probability, presence or
+deposition. The six plant samples were selected for demonstration, not
+randomly, and the diversity claim is restricted to these sampled individuals
+and loci. Marker reading uses an observed equal distance; no linear
+interpolation or statistical significance is assumed. The checks independently
+recalculate the family compatibility, mixture unions, marker match, allele
+frequency (4/6 ≈ 66.7%) and distinct-length counts (2 versus 3 at each
+locus), as well as the associated answer keys.
+
+Local Chromium checks exercised all nine new tasks, individual reviews,
+checked and unchecked existing-question returns, direct/numbered legacy
+routes, Hint/Help timing, Reteach, failed storage, keyboard scrolling and
+scoped axe checks at 320 and 1280 CSS px, with real Poppins weights and
+fallback at 320. Dark mode and enlarged text were
+inspected locally; horizontal tables have named, keyboard-focusable local
+scroll regions. Topic 8 routes, probe integration, gene-expression
+investigation, assessment journeys and integrity, and site validation passed locally.
+These checks do not establish physical-device or manual screen-reader
+accessibility, a classroom outcome, full specification coverage or production
+deployment. The time estimate needs learner validation.

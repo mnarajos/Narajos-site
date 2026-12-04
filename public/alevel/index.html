@@ -550,6 +550,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/required-practicals.css">
 <link rel="stylesheet" href="/alevel/learning-pilot.css">
 <link rel="stylesheet" href="/alevel/probe-screening-pilot.css">
+<link rel="stylesheet" href="/alevel/fingerprint-evidence.css">
 <link rel="stylesheet" href="/alevel/immunity/learning.css">
 <link rel="stylesheet" href="/alevel/polymer-specificity/learning.css">
 <link rel="stylesheet" href="/alevel/energy-transfers/activities.css">
@@ -623,6 +624,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/required-practicals.js"></script>
 <script src="/alevel/learning-pilot.js"></script>
 <script src="/alevel/probe-screening-pilot.js"></script>
+<script src="/alevel/fingerprint-evidence.js"></script>
 <script src="/alevel/immunity/learning.js"></script>
 <script src="/alevel/polymer-specificity/learning.js"></script>
 <script src="/alevel/rp6-antimicrobial-pilot.js"></script>
@@ -6614,9 +6616,10 @@ function isPlantConcept(t,c){return t==='a3'&&!!c&&(c.id==='xylem'||c.id==='phlo
 function isEnergyConcept(t,c){return t==='a5'&&!!c&&['chemios','oxphos','lightdep','calvin'].includes(c.id);}
 function isNutrientConcept(t,c){return t==='a5'&&!!c&&['nitrogen','phosphorus','fertil'].includes(c.id);}
 function isProbeConcept(t,c){return t==='a8'&&!!c&&c.id==='probes';}
+function isFingerprintConcept(t,c){return t==='a8'&&!!c&&c.id==='fingerprint';}
 function isImmunityConcept(t,c){return t==='a2'&&!!c&&['cellmed','humoral','vaccines'].includes(c.id);}
 function isPolymerConcept(t,c){return t==='a1'&&!!c&&['polysac','enzymes'].includes(c.id);}
-function topicLearnHref(t,c){return t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
+function topicLearnHref(t,c){return t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isFingerprintConcept(t,c)?'#theory-a8-fingerprint?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
 function courseLearningRoutes(links,current,unavailable){
  return '<nav class="learning-routes osm-routes" aria-label="Learning routes">'+
   [["learn","Learn"],["revise","Revise"],["challenge","Challenge"]].map(function(pair){
@@ -6636,6 +6639,7 @@ function topicChallengeHref(t,c){
  if(isPlantConcept(t,c))return "#plant-transport?route=challenge";
  if(isNutrientConcept(t,c))return "#nutrient-"+c.id+"?route=challenge";
  if(isProbeConcept(t,c))return "#theory-a8-probes?route=challenge";
+ if(isFingerprintConcept(t,c))return "#theory-a8-fingerprint?route=challenge";
  if(isImmunityConcept(t,c))return "#immunity-"+c.id+"?route=challenge";
  if(isPolymerConcept(t,c))return "#polymer-"+c.id+"?route=challenge";
  return "#challenge-"+t+"-"+c.id;
@@ -6709,10 +6713,11 @@ function showTopic(t,focus){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
     h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel||'Questions')+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
-   if(t==='a2'&&c.id==='osmosis'||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProbeConcept(t,c)||isImmunityConcept(t,c)||isPolymerConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
+   if(t==='a2'&&c.id==='osmosis'||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isPolymerConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(isEnergyConcept(t,c))h+='<a class="al-quiet-link" href="#energy-practice">Independent Practice<span class="sr-only">: energy transfers</span></a>';
    if(isNutrientConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice<span class="sr-only">: nutrient cycles</span></a>';
    if(isProbeConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/">Independent Practice<span class="sr-only">: DNA probes and screening</span></a>';
+   if(isFingerprintConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/">Independent Practice<span class="sr-only">: genetic fingerprint evidence</span></a>';
    if(isImmunityConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/immunity-evidence/">Independent Practice<span class="sr-only">: specific immunity and evidence</span></a>';
    if(isPolymerConcept(t,c))h+='<a class="al-quiet-link" href="#polymer-'+c.id+'?route=learn">Unfamiliar polymers: Learn</a><a class="al-quiet-link" href="/alevel/independent-practice/polymer-evidence/">Independent Practice<span class="sr-only">: carbohydrate structure and enzyme evidence</span></a>';
    if(t==='a2'&&c.id==='active')h+='<a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice<span class="sr-only">: co-transport, same direction, different gradients</span></a>';
@@ -6984,6 +6989,7 @@ function showCatchup(t,c,step,focus,returnRoute){
  if(isEnergyConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="#energy-practice">Independent Practice: energy transfers</a></p>';
  if(isNutrientConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice: nutrient cycles</a></p>';
  if(isProbeConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
+ if(isFingerprintConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isImmunityConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="#immunity-'+c.id+'?route=learn">Specific response: Learn</a> · <a class="al-quiet-link" href="/alevel/independent-practice/immunity-evidence/">Independent Practice</a></p>';
  if(t==='a2'&&c.id==='hiv')practicalAction+='<p><a class="al-quiet-link" href="#immunity-hiv?route=learn&amp;task=learn-elisa">Worked indirect ELISA</a></p>';
  // RP4 teaching can be opened from a specific Revise question. Keep that
@@ -7985,6 +7991,15 @@ function showProbeScreening(params,focus){
  leaveOsmosisPilot=window.ALevelProbePilot.mount(host,{route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
+function showFingerprintEvidence(params,focus){
+ L=null;window._tc="a8";
+ var route=params.get("route")==="challenge"?"challenge":"learn";
+ var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a8-fingerprint";
+ render('<p class="crumb"><a href="#topic-a8">← Topic 8: The control of gene expression</a></p><h1 id="fingerprint-heading">Genetic fingerprinting</h1><p class="spec">AQA A-level Biology · '+(route==='challenge'?'Challenge':'Learn')+'</p>'+(returning?'<p><a href="#lesson-a8-fingerprint">Return to your question</a></p>':'')+'<div id="fingerprint-pilot"></div><p><a href="#catchup-a8-fingerprint">Review key ideas and diagrams</a> · <a href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p><p>Related resources (open in new tabs): <a href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">DNA probes and screening</a> · <a href="/alevel/inheritance-carrier/" target="_blank" rel="noopener noreferrer">Genetic crosses</a> · <a href="#exam-regulation" target="_blank" rel="noopener noreferrer">Gene regulation investigation</a></p>',focus);
+ var host=$("#fingerprint-pilot");
+ leaveOsmosisPilot=window.ALevelFingerprintEvidence.mount(host,{route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
 function showEnergyChallenge(concept,params,focus){
  L=null;window._tc="a5";
  var c=DATA.a5.byId[concept],activities=window.ALevelEnergyActivities;
@@ -8036,6 +8051,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isEnergyConcept(lesson.t,lesson.c)&&/^energy-practice(?:\?|$)/.test(hash))return true;
  if(isNutrientConcept(lesson.t,lesson.c)&&new RegExp('^(?:nutrient-|challenge-a5-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(isProbeConcept(lesson.t,lesson.c)&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
+ if(isFingerprintConcept(lesson.t,lesson.c)&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
  if(isPolymerConcept(lesson.t,lesson.c)&&new RegExp('^(?:polymer-|challenge-a1-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if((isImmunityConcept(lesson.t,lesson.c)||lesson.t==='a2'&&lesson.c.id==='hiv'&&lesson.cur?.q?.teaching==='#'+hash)&&new RegExp('^immunity-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(hash==="catchup-"+concept&&subtopicHasLearn(lesson.t,lesson.c))return true;
@@ -8056,6 +8072,7 @@ function suspendedPracticalMatches(saved,hash){
  if(/^lesson-a5-(?:nitrogen|phosphorus|fertil)$/.test(saved.lesson)&&
    new RegExp('^(?:nutrient-|challenge-a5-)'+concept.replace(/^a5-/, '')+'(?:\\?|$)').test(hash))return true;
  if(saved.lesson==='lesson-a8-probes'&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
+ if(saved.lesson==='lesson-a8-fingerprint'&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
  if(/^lesson-a1-(?:polysac|enzymes)$/.test(saved.lesson)&&new RegExp('^(?:polymer-|challenge-a1-)'+saved.lesson.slice('lesson-a1-'.length)+'(?:\\?|$)').test(hash))return true;
  if(/^lesson-a2-(?:cellmed|humoral|vaccines|hiv)$/.test(saved.lesson)&&new RegExp('^immunity-'+saved.lesson.slice('lesson-a2-'.length)+'(?:\\?|$)').test(hash))return true;
  if(/^lesson-a2-(?:cellmed|humoral|vaccines)$/.test(saved.lesson)&&/^immunity-/.test(saved.teaching)&&hash==='catchup-a2-hiv')return true;
@@ -8188,6 +8205,8 @@ function route(focus){
  if((m=/^immunity-(cellmed|humoral|vaccines|hiv)(?:\?(.*))?$/.exec(h)))return showImmunityLearning(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a8-probes(?:\?(.*))?$/.exec(h))){var probeChallengeParams=new URLSearchParams(m[1]||'');probeChallengeParams.set('route','challenge');return showProbeScreening(probeChallengeParams,focus);}
  if((m=/^theory-a8-probes(?:\?(.*))?$/.exec(h)))return showProbeScreening(new URLSearchParams(m[1]||''),focus);
+ if((m=/^challenge-a8-fingerprint(?:\?(.*))?$/.exec(h))){var fingerprintChallengeParams=new URLSearchParams(m[1]||'');fingerprintChallengeParams.set('route','challenge');return showFingerprintEvidence(fingerprintChallengeParams,focus);}
+ if((m=/^theory-a8-fingerprint(?:\?(.*))?$/.exec(h)))return showFingerprintEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a5-(nitrogen|phosphorus|fertil)(?:\?(.*))?$/.exec(h))){var nutrientParams=new URLSearchParams(m[2]||'');nutrientParams.set('route','challenge');return showNutrientCycles(m[1],nutrientParams,focus);}
  if((m=/^nutrient-(nitrogen|phosphorus|fertil)(?:\?(.*))?$/.exec(h)))return showNutrientCycles(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a5-(chemios|oxphos|lightdep|calvin)(?:\?(.*))?$/.exec(h)))return showEnergyChallenge(m[1],new URLSearchParams(m[2]||''),focus);
