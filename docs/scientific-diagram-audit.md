@@ -1751,7 +1751,7 @@ These source matches require triage; they are not a count of diagrams.
 - [ ] `public/alevel/catchup-biomolecule-extra-figures.js` — All thirteen locally defined figures recorded above; check additional dynamic uses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-cell-figures.js` — Locally defined scientific figures recorded above; check additional dynamic reuse and outstanding accessibility verification. External micrographs excluded.
 - [ ] `public/alevel/catchup-diabetes-treatment.js` — Figure recorded above; check additional uses and outstanding accessibility verification.
-- [ ] `public/alevel/catchup-ecology-recap.js` — Three locally defined figures recorded above; check additional uses and outstanding accessibility verification.
+- [ ] `public/alevel/catchup-ecology-recap.js` — Three locally defined figures recorded above; direct renderer use traced to the farming lesson (see follow-up below). Check indirect uses and outstanding accessibility verification.
 - [ ] `public/alevel/catchup-energy-mechanism-figures.js` — All twelve locally defined figures recorded above; discover remaining uses and complete outstanding accessibility checks.
 - [ ] `public/alevel/catchup-energy-neural-figures.js` — All thirteen locally defined figures recorded above; discover remaining placements and uses and complete accessibility checks.
 - [ ] `public/alevel/catchup-energy-recap-figures.js` — Locally defined figures recorded above; check additional uses and outstanding accessibility verification.
@@ -3420,3 +3420,7 @@ In the Speed lesson, pupils should notice that the runner and cyclist are compar
 ### Audit inventory reconciliation
 
 Reconciled the original Exam Skills causal-pathway entries with the later PR #230 mobile-layout repair recorded above: single relationships now stack coherently on narrow screens, while the double-inhibition chain retains its separate layout. Updated the discovery checklist to reflect diagrams already inventoried rather than implying they have not been reviewed. Re-ran the seven-state causal-layout regression and site and diff checks; all passed. Remaining accessibility, provenance and context checks stay open. PR #230.
+
+### A-level farming figure context follow-up
+
+Traced `ALevelFarmingFigures.render` to its direct call in `public/alevel/index.html`: the three locally authored figures appear once each in `/alevel/#catchup-a5-farming`. Revisited the lesson at 320, 768 and 1280 px. The crop figure distinguishes routes to people and pests; the competition figure labels both plants and their shared resources; the livestock figure labels feed, growth, waste and respiratory transfers and states that arrows are not quantitative. Captions qualify simplified pathways and welfare considerations. **Reviewed — no further change.** Calculated contrast against white is 11.26:1 for text, 9.38:1 for arrows and at least 3.38:1 for the crop and weed outlines. Indirect or future reuse, colour-vision simulation, actual zoom and manual screen-reader checks remain. PR #230.
