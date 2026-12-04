@@ -615,6 +615,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/investigation-practice.js"></script>
 <script src="/alevel/required-practicals.js"></script>
 <script src="/alevel/learning-pilot.js"></script>
+<script src="/alevel/rp6-antimicrobial-pilot.js"></script>
 <script src="/alevel/osmosis-pilot.js"></script>
 <script src="/alevel/osmosis-theory-pilot.js"></script>
 <script src="/alevel/mitosis-pilot.js"></script>
@@ -1975,7 +1976,7 @@ DATA.a4={
    {"t":"two","tier":"F","q":"Which is the odd one out?","opts":["Opening the Petri dish fully","Flaming the inoculating loop","Disinfecting the bench","Working near a Bunsen flame"],"a":0,"q2":"Why is it the odd one out?","opts2":["It is the only one that risks contamination","It is the only one that uses heat","It is the only one done after incubation","It is the only one that kills bacteria"],"a2":0,"why":"The other three are aseptic techniques."},
    {"t":"two","tier":"H","q":"Two antibiotics give equal inhibition zones at the same concentration. X diffuses through the agar more slowly than Y. What can the zone sizes alone establish?","opts":["The test gave equal zone diameters","X killed more bacteria","Y is more effective"],"a":0,"q2":"Why can these zones alone not rank the two antibiotics?","opts2":["Zone size reflects diffusion and the effect on visible growth","Faster diffusion always means more growth inhibition","Zone size depends only on effectiveness","A control disc tells us which antibiotic is better"],"a2":0,"why":"Equal diameters describe equal distances to visible growth in this test. A zone depends on diffusion and does not show whether the bacteria in it were killed.","fixed":true},
    {"t":"two","tier":"H","q":"A question asks: “Describe how you would use aseptic technique to spread bacteria on an agar plate.” (3 marks) Which answer would score more marks?","cards":["Disinfect the bench and work near a Bunsen flame. Flame the neck of the bottle. Lift the lid only slightly and spread the bacteria with a sterile spreader.","Wipe the bench with disinfectant, open the lid of the Petri dish fully to spread the bacteria evenly, then seal the lid all the way round with tape before incubating."],"opts":["Answer A","Answer B","They would score the same"],"fixed":true,"a":0,"q2":"What is the best reason?","opts2":["B opens the lid fully and seals it completely","B does not mention disinfecting the bench","A mentions a Bunsen flame, which earns all three marks","B is longer, so it has more marking points"],"a2":0,"why":"Lift the lid only slightly; tape the lid but do not seal it all the way round (to avoid anaerobic conditions).","hint":"Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."},
-   {"t":"mcq","tier":"H","q":"Paper discs soaked in three antibiotics are placed on a lawn of bacteria. Which is the best control?","opts":["A disc soaked in the solvent only, with no antibiotic","An area of the plate with no paper disc on it at all","A disc soaked in a fourth antibiotic that is stronger","A disc soaked in nutrient solution to feed the bacteria"],"a":0,"fb":[null,"That would not show whether the disc or the solvent affects the bacteria.","That is another test, not a control.","That adds a new variable."],"why":"The control differs in only one way: no antibiotic. The control shows that any clear zone is caused by the antibiotic, not by the paper or the solvent."},
+   {"t":"mcq","tier":"H","q":"Paper discs soaked in three antibiotics are placed on a lawn of bacteria. Which is the best control?","opts":["A disc soaked in the solvent only, with no antibiotic","An area of the plate with no paper disc on it at all","A disc soaked in a fourth antibiotic that is stronger","A disc soaked in nutrient solution to feed the bacteria"],"a":0,"fb":[null,"That would not show whether the disc or the solvent affects the bacteria.","That is another test, not a control.","That adds a new variable."],"why":"The solvent-only disc helps assess whether the disc and solvent produce a visible zone under these conditions. It strengthens the comparison but does not by itself rule out every other cause of a difference."},
    {"t":"num","tier":"F","q":"A circular zone has a total diameter of 30 mm, measured across the disc. Calculate the total zone area including the disc. Use π = 3.14.","a":706.5,"unit":"mm²","why":"Radius = 15 mm. Area = 3.14 × 15² = 706.5 mm².","tol":1,"alt":"a4-aseptic-4"},
    {"t":"mcq","tier":"F","q":"Required practical 6: a student opens the Petri dish lid fully while adding the bacteria. What is the effect?","opts":["Microbes from the air may contaminate the plate","The bacteria escape from the dish and die before they grow","The agar melts in the warm air, so the bacteria cannot grow","The antibiotic discs fall off the surface of the agar"],"a":0,"fb":[null,"The bacteria are on the agar; the risk is other microbes getting in.","Room air does not melt agar.","The discs are not added yet, and opening the lid does not move them."],"why":"Lift the lid only slightly and briefly, near a Bunsen flame, to reduce contamination."},
    {"t":"mcq","tier":"F","q":"Required practical 6: why are the plates incubated at no more than 25 °C in a school?","opts":["To reduce the chance of growing human pathogens","Bacteria cannot grow at higher temperatures","Antibiotics only work at 25 °C","The agar would melt at 37 °C"],"a":0,"fb":[null,"Many bacteria grow well at 37 °C; that is the problem.","Antibiotics work at a range of temperatures.","Agar stays solid at 37 °C."],"why":"Many human-associated bacteria grow well near body temperature, so a lower temperature reduces the risk."}
@@ -4812,6 +4813,7 @@ var leavePractical=null,leaveOsmosisPilot=null,leavePlantTransport=null,viewedRo
 // same activity only for its Catch up round trip; no browser storage is needed.
 var rp11CatchupWork=null,rp11LastFocus=null;
 function practicalPracticeLink(number){
+ if(number===6)return '<p class="rp-independent"><a href="/alevel/independent-practice/antimicrobial-evidence/" target="_blank" rel="noopener noreferrer" aria-describedby="rp6-practice-new-tab">Independent Practice</a> <span id="rp6-practice-new-tab">(opens in a new tab)</span></p>';
  return '<p class="rp-independent"><a href="#practical-'+number+'-practice">Independent Practice</a></p>';
 }
 function addPilotPracticeLink(host,number){
@@ -4834,13 +4836,20 @@ function practicalRoute(number,mode){
  return "#practical-"+number+(mode==="learn"?"":"?route="+mode);
 }
 function legacyPracticalRoute(hash){
+ // RP6 Challenge has shareable task and return URLs. The original practice
+ // hash still opens the existing in-page activity.
+ if(/^practical-6\?/.test(hash)){
+  var params=new URLSearchParams(hash.slice(hash.indexOf('?')+1)),mode=params.get('route');
+  if(['learn','revise','challenge'].indexOf(mode)<0)mode='learn';
+  return {number:6,mode:mode,task:params.get('task'),returnTask:params.get('return')};
+ }
  var match=/^practical-(1[0-2]|[1-9])(?:(?:-(simulation|practice))|(?:\?route=(learn|revise|challenge)))?$/.exec(hash);
  return match?{number:Number(match[1]),jump:match[2],mode:match[3]||"learn"}:null;
 }
 function practicalLearningRoutes(number,current){
  return courseLearningRoutes({
   learn:practicalRoute(number,"learn"),revise:number===12?"#lesson-a7-fieldwork":practicalRoute(number,"revise"),challenge:practicalRoute(number,"challenge")
- },current,"challenge");
+ },current,number===6?null:"challenge");
 }
 function practicalReviseIntro(r){
  var concept=DATA[r[2]].byId[r[3]];
@@ -4848,15 +4857,25 @@ function practicalReviseIntro(r){
   '<p>Use the existing questions on '+esc(concept.title.replace(/ \(RP\d+\)$/,""))+'.</p>'+
   '<p><a class="btn primary" href="#lesson-'+r[2]+'-'+r[3]+'">Open questions</a></p></div></section>';
 }
+var leaveRP6Pilot=null;
 function syncPracticalMode(number,mode){
  var learn=main.querySelector("#rp-learn"), choice=main.querySelector("#rp-route-work");
  if(!learn||!choice)return;
- learn.hidden=mode!=="learn";
+ if(leaveRP6Pilot){leaveRP6Pilot();leaveRP6Pilot=null;}
+ var rp6=number===6?legacyPracticalRoute(location.hash.slice(1)):null;
+ var rp6Teaching=rp6&&mode==='learn'&&rp6.task==='learn-reteach';
+ learn.hidden=mode!=="learn"||!!rp6Teaching;
  if(learn.hidden)learn.querySelectorAll("[data-feedback-animate]").forEach(function(node){node.removeAttribute("data-feedback-animate");});
- choice.innerHTML=mode==="revise"?practicalReviseIntro(RPS[number-1]):
+ choice.innerHTML=number===6&&(mode==='challenge'||rp6Teaching)?'<div id="rp6-evidence-pilot"></div>':mode==="revise"?practicalReviseIntro(RPS[number-1]):
   mode==="challenge"?routeInDevelopment("Challenge activities for this practical are in development.",practicalRoute(number,"revise"),"Open Revise"):"";
  var nav=main.querySelector(".learning-routes");
  if(nav)nav.outerHTML=practicalLearningRoutes(number,mode);
+ if(number===6&&(mode==='challenge'||rp6Teaching)){
+  var host=choice.querySelector('#rp6-evidence-pilot');
+  leaveRP6Pilot=window.RP6EvidencePilot.mount(host,{route:mode,task:rp6&&rp6.task,returnTask:rp6&&rp6.returnTask});
+  // The practical already supplies the complete three-route navigation.
+  host.querySelector('.osm-routes')?.remove();
+ }
 }
 function practicalJump(number,mode){
  var target=mode==="simulation"?main.querySelector('#rp-activity'):main.querySelector('[data-rp-practice]');
@@ -4886,7 +4905,7 @@ function showPractical(number,focus,pilot){
   (number===3?'<p class="spec">A-level Biology · Required practical 3 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
    number===2?'<p class="spec">A-level Biology · Required practical 2 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="mitosis-page-heading">Mitosis in root tips</h1>':
    number===7?'<p class="spec">A-level Biology · Required practical 7 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="chromatography-page-heading">Chromatography of leaf pigments</h1>':
-   '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
+   '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1'+(number===6?' id="rp6-page-heading"':'')+'>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
   '<p class="lead">'+esc(RP_DETAILS[number-1][1])+'</p>'+
   (isPilot?
    '<div id="'+(number===3?'osmosis':number===2?'mitosis':'chromatography')+'-pilot"></div>'+
@@ -6933,6 +6952,7 @@ function showCatchup(t,c,step,focus,returnRoute){
  var rp4Return=t==='a2'&&c.id==='membrane'&&/^practical-4\?route=revise&task=(revise-(?:barriers|method|evidence|transfer))$/.exec(returnRoute||'');
  if(rp4Return)practicalAction='<p><a class="btn" href="'+membranePracticalHref(rp4Return[1])+'">Explore the practical</a></p>';
  if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/" aria-label="Independent Practice: Co-transport">Independent Practice</a> · approximately 20–25 minutes</p>';
+ if(t==='a4'&&c.id==='aseptic')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/antimicrobial-evidence/" target="_blank" rel="noopener noreferrer" aria-describedby="a4-rp6-practice-new-tab" aria-label="Independent Practice: Antimicrobial evidence">Independent Practice</a> <span id="a4-rp6-practice-new-tab">(opens in a new tab)</span> · approximately 25–35 minutes</p>';
  var crossStep={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
  var crossTitle={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
  if(t==='a7'&&crossStep[c.id])practicalAction+='<p><a class="al-quiet-link" href="/alevel/inheritance-carrier/?return='+encodeURIComponent(c.id)+'#'+crossStep[c.id]+'" target="_blank" rel="opener" aria-label="Independent Practice: genetic crosses — '+esc(crossTitle[c.id])+' (opens in a new tab)">Independent Practice (opens in a new tab)</a></p>';
@@ -7998,6 +8018,7 @@ function route(focus){
  }
  if(typeof leaveOsmosisPilot==="function")leaveOsmosisPilot();
  leaveOsmosisPilot=null;
+ if(leaveRP6Pilot){leaveRP6Pilot();leaveRP6Pilot=null;}
  if(typeof leavePlantTransport==="function")leavePlantTransport();
  leavePlantTransport=null;
  var rp11Catchup=/^catchup-a6-glucal(?:-\d+)?(?:\?|$)/.test(nextHash);
