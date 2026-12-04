@@ -299,7 +299,7 @@ Inspected the worked isotope comparison at 320 and 768 px and the ion comparison
 
 Inspected the worked example with its surrounding explanation at 320, 768 and 1280 px on the PR #198 branch. The later first question supplies a table of arrangements and leaves the comparison to the pupil; keyboard selection and correct feedback passed at 320 and 1280 px. The full shared periodic table appears in both lesson and worked example, resulting in a long mobile page; defer deciding whether to reduce this repetition until its teaching role and shared contexts are assessed. No source changed. Contrast, colour-vision simulation, actual zoom, screen-reader and other reuse checks remain. See PRs #198 and #230; the shared periodic-table repairs remain owned by their existing work.
 
-Further discovery, **Not reviewed**: source references in `school-catchup-year9-scaffolds.js` identify candidate stills for lamp efficiency. Confirm that each state actually mounts, group any reused sources, and inspect teaching and assessment contexts before assigning outcomes; this list is not visual or scientific verification. See PR #230.
+Discovery progress: the locally defined scientific stills in `school-catchup-year9-scaffolds.js` have now been matched to their mounted teaching or question contexts and recorded in this follow-up. Shared Year 9 models and the palisade asset remain grouped under their existing sources. Further route reuses and the accessibility checks noted in each entry remain open; table-only references are excluded. See PR #230.
 
 
 ## Year 9 cell-structure scaffold diagrams
@@ -343,3 +343,12 @@ Inspected the actual guided question and the worked example at 320, 768 and 1280
 | `mitosisInTissues()` in the same file, `/science-catch-up/lesson/?topic=mitosis`, step 3 | Reviewed — no change. The simplified skin and root-tip examples connect the separately inventoried mitosis model to repair and growth, with captions identifying both contexts. |
 
 Compared the brine lesson before and after at 320 px and inspected the updated teaching view at 768 and 1280 px. The labels remain inside their respective areas and clear of the two arrows; the separate question contains no added answer cue. Inspected the tissue-growth example at 320, 768 and 1280 px on the PR #198 branch. For both journeys the first three questions accepted keyboard answers and advanced with positive feedback at 320, 768 and 1280 px. Catch-up visual-integrity, site and diff checks passed. The brine diagram still scales down on phones; further enlargement, measured contrast, colour-vision, actual zoom, manual screen-reader and additional reuse checks remain. The earlier separate particle-count ambiguity in the main osmosis model remains deferred in PR #198. See PRs #198 and #230.
+
+
+## Year 9 lamp-efficiency worked diagram
+
+| Source and context | Outcome |
+| --- | --- |
+| `efficiencyExample()` in `public/assets/school-catchup-year9-scaffolds.js`, `/science-catch-up/lesson/?topic=energy-transfer`, guided worked example | Reviewed — no change. The useful 30 J portion occupies one quarter of the 120 J bar, the remaining 90 J completes the input, and the labels and calculation give the same 25% result without relying on colour. |
+
+Inspected the worked figure in its actual lesson at 320, 768 and 1280 px on the PR #198 branch. The following guided question uses a separate motor example with different values; keyboard selection and positive feedback passed at all three widths. No source changes. Contrast, colour-vision simulation, actual zoom, manual screen-reader and further reuse checks remain. See PRs #198 and #230.
