@@ -4376,7 +4376,7 @@ function amodG(n,cx,cy){var g="",r=46;
 FIGS.modelOrder=function(){var ord=[["A","nuclear"],["B","sphere"],["C","plum"]];return '<svg viewBox="0 0 360 140" class="fig" role="img" aria-label="Three diagrams of the atom. A: '+AMOD.nuclear+'. B: '+AMOD.sphere+'. C: '+AMOD.plum+'.">'+ord.map(function(o,i){var cx=60+i*120;return amodG(o[1],cx,62)+'<text x="'+cx+'" y="132" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">'+o[0]+'</text>';}).join("")+'</svg>';};
 function dcSVG(sp){
  if(sp.k==="tgt")return tgtSVG(sp.n);
- if(sp.k==="amod")return '<svg class="dcsvg" viewBox="0 0 120 120" role="img" aria-label="'+esc(AMOD[sp.n])+'">'+amodG(sp.n,60,60)+'</svg>';
+ if(sp.k==="amod")return '<svg class="dcsvg" viewBox="0 0 120 120" role="img" aria-label="'+esc(amodChoiceText(sp.n))+'">'+amodG(sp.n,60,60)+'</svg>';
  if(sp.k==="sym")return csSVG(sp.n);
  if(sp.k==="atom"){var a=dcAtomG(sp,0,0,1),h=a.w;return '<svg class="dcsvg" viewBox="'+(-h/2)+' '+(-h/2)+' '+(h+14)+' '+h+'" role="img" aria-label="'+esc(dcText(sp))+'">'+a.g+'</svg>';}
  if(sp.k==="ionic"){var x=0,g='',H=0;sp.parts.forEach(function(p,i){var t=dcAtomG(p,0,0,1);H=Math.max(H,t.w);});
@@ -4396,7 +4396,8 @@ function dcSVG(sp){
   g+='<text class="dc-sym" x="'+xs[i]+'" y="'+(ys[i]+5)+'" text-anchor="middle">'+esc(a.s)+'</text>';});
  var x0=Math.min.apply(null,xs)-r-8,x1=Math.max.apply(null,xs)+r+8,y0=Math.min.apply(null,ys)-r-8,y1=Math.max.apply(null,ys)+r+8;
  return '<svg class="dcsvg" viewBox="'+x0+' '+y0+' '+(x1-x0)+' '+(y1-y0)+'" role="img" aria-label="'+esc(dcText(sp))+'">'+g+'</svg>';}
-function dcText(sp){if(sp.k==="tgt")return "Target: "+WSTGT_D[sp.n];if(sp.k==="amod")return "Diagram: "+AMOD[sp.n];if(sp.k==="sym")return "Circuit symbol: "+CS[sp.n][1];if(sp.k==="atom")return (sp.br?"Ion ":"Atom ")+sp.sym+", electrons "+sp.sh.map(function(s){return s.length;}).join(",")+(sp.br?", in brackets, charge "+(sp.ch||"none"):"");
+function amodChoiceText(n){return n==="nuclear"?"A small dark centre with four minus-marked circles around it inside a dashed outline":AMOD[n];}
+function dcText(sp){if(sp.k==="tgt")return "Target: "+WSTGT_D[sp.n];if(sp.k==="amod")return "Diagram: "+amodChoiceText(sp.n);if(sp.k==="sym")return "Circuit symbol: "+CS[sp.n][1];if(sp.k==="atom")return (sp.br?"Ion ":"Atom ")+sp.sym+", electrons "+sp.sh.map(function(s){return s.length;}).join(",")+(sp.br?", in brackets, charge "+(sp.ch||"none"):"");
  if(sp.k==="ionic")return sp.parts.map(dcText).join(" and ");return "Covalent molecule: "+sp.at.map(function(a){return a.s;}).join(", ")+"; bonds "+sp.b.map(function(b){return b[2];}).join(",")+(sp.nolp?"; no lone pairs on "+sp.at[0].s:"")+(sp.one?"; one electron in each bond":"");}
 function dcOptSvg(q,i){return dcSVG(q.dc[i])+'<span class="sr-only">'+esc(dcText(q.dc[i]))+'</span>';}
 

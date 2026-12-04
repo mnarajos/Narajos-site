@@ -35,7 +35,7 @@ Discovery on main: 18 `DATA` questions pass four diagrams each to `dcOptSvg` / `
 
 | Set / reuse | Question context | Status |
 | --- | --- | --- |
-| Atomic models | C1 `model`: plum pudding; P4 `model`: nuclear model. | Not reviewed. |
+| Atomic models | C1 `model`: plum pudding; P4 `model`: nuclear model. | Updated and verified — P1: the nuclear choice alternative now describes the visible dark centre, minus-marked circles and dashed outline instead of asserting an unmarked positive charge. Both the SVG label and option text agree; the separate model-order figure retains its original description. Compared representative question renders at 320 and 1280 px and inspected 768 px; both contexts’ accessible options, keyboard selection and correct feedback pass at 320 and 1280 px. `check-site.mjs` and `git diff --check` passed. Drawings and assessment answers are unchanged. Colour-vision, contrast, zoom and manual screen-reader checks remain. See follow-up commit in PR #230. |
 | Sodium atom shells | C1 `shells`. | Not reviewed. |
 | Chlorine atom shells | C1 `shells`. | Not reviewed. |
 | Oxygen atom shells | C1 `shells`. | Not reviewed. |
