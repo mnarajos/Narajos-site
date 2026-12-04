@@ -244,9 +244,24 @@ window.KeystoneHumanLessons = {
     "f170/2.1.2": {
       revision: 1,
       explanationTargets: ["septum"],
-      goal: "Use chamber pressure to explain blood flow and trace how circulation delivers oxygen in different situations.",
+      goal: "Use chamber pressure to explain blood flow, trace oxygen delivery and explain how a heartbeat is coordinated.",
       activate: ["What makes blood flow through an open valve?", "Blood moves from higher to lower pressure. A valve opens when its upstream pressure exceeds its downstream pressure."],
-      explain: ["The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.", "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood."],
+      explain: [
+        "The right heart pumps to the lungs. The left heart pumps to the body. The ventricular septum separates the ventricles, keeping their blood from flowing directly between them. An opening can let blood cross: when left ventricular pressure is higher, flow from left to right can increase blood flow to the lungs.",
+        "Ventilation moves air, diffusion moves oxygen across the exchange surface, and circulation carries oxygen in blood.",
+        "The heart has specialised cells that normally generate and conduct their own electrical signals. The sinoatrial (SA) node in the right atrium normally starts each heartbeat. The signal spreads through the atria, causing them to contract and help fill the ventricles.",
+        "The signal reaches the atrioventricular (AV) node, where it is briefly delayed. It then travels through the bundle of His and Purkinje fibres to the ventricular muscle, which contracts. The delay helps atrial contraction occur before ventricular contraction. The conduction pathway carries an electrical signal; valves respond to pressure differences and control blood flow.",
+        "The autonomic nervous system adjusts the heart's rate. Sympathetic activity tends to increase the rate; parasympathetic activity tends to decrease it. These nerves change the rate of the heart's own pacemaker rather than supplying every initiating signal."
+      ],
+      compare: {caption: "Follow the electrical signal in a normal heartbeat", head: ["Where", "What happens"], rows: [
+        ["SA node", "Normally starts the electrical signal."],
+        ["Atria", "The signal spreads and the atria contract."],
+        ["AV node", "Conduction is briefly delayed before reaching the ventricles."],
+        ["Bundle of His and Purkinje fibres", "The signal reaches ventricular muscle, which contracts."]
+      ]},
+      afterComparison: {heading: "What if the signal is delayed?", lines: [
+        "Suppose the signal still passes through the AV node but takes longer there. If the other intervals stay the same, ventricular contraction follows atrial contraction after a longer interval. The change is in electrical timing, not necessarily in the direction of blood flow."
+      ]},
       modelTitle: "Follow a red cell from the right ventricle",
       nodes: ["Right ventricle", "Lung capillaries", "Left heart and body"],
       model: [
