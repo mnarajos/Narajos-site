@@ -377,3 +377,11 @@ Inspected the initial overview at 320, 768 and 1280 px and the selected epigenet
 
 
 Gene-expression overview wording follow-up — **Updated and verified, P2**: changed the canvas subtitle and corresponding fallback description from an unqualified “every cell” claim to “most body cells” sharing the same genes. This preserves the intended gene-expression comparison while allowing for exceptions. Compared the rendered overview before and after at 1280 px and inspected the updated 320 and 768 px views; only the wording changed. A browser check exercised all three control-point buttons and all nine part buttons by keyboard at 320, 768 and 1280 px, confirming their pressed states and descriptions, with no page errors; the site and diff checks passed. The unreadably small phone canvas labels remain deferred for coordinated simulation-layout work, as do subject review of the epigenetic wording, colour-vision, contrast, actual zoom and manual screen-reader checks. See PR #230.
+
+## GCSE electromagnetic-spectrum assessment
+
+| Source and context | Outcome |
+| --- | --- |
+| `FIGS.emGap`, `public/gcse/index.html`, `/gcse/#topic-p6`: identify X and compare wave frequencies (two questions) | Updated and verified — P1: added a readable phone caption repeating the existing long-to-short wavelength sequence with X still unnamed. The Check control follows the question rather than covering choices. The original plot, alternative, options and answers remain unchanged. |
+
+Compared the two actual question contexts before and after at 320 px and inspected representative 768 and 1280 px views; checked the updated phone view in dark theme and grayscale. The caption uses the same text and background colours previously measured for the shared GCSE graph captions: 14.68:1 in light and 14.22:1 in dark. `check-gcse-spectrum-caption.mjs` checks both questions at 320, 768 and 1280 px, verifies X remains unnamed in the figure and caption, and exercises keyboard selection and correct feedback. Carbon-dioxide graph, GCSE selection, site and diff checks passed. The SVG labels themselves remain very small on phones; colour-vision simulation, actual zoom, manual screen-reader and additional reuse checks remain. See PRs #198 and #230.
