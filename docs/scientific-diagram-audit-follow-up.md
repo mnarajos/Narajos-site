@@ -28,3 +28,27 @@ Discovery on main: `gSvg` in `public/gcse/index.html` draws four static graph op
 | Velocity–time graph choices | GCSE P5 `vtgraph`; identify constant acceleration from rest. | Updated and verified — P1: shared axis labels enlarged; further phone enlargement remains deferred. Inspected the question at 320, 768 and 1280 px: a rising straight line from zero is distinguishable from the horizontal, falling and curved alternatives. Accessible names describe those shapes; keyboard selection and correct explanatory feedback pass at 320 and 1280 px. Contrast, colour-vision, zoom and manual screen-reader use remain. The GCSE file is shared with PR #198. See follow-up commit in PR #230. |
 
 Graph-choice label follow-up: increased the shared SVG label font from 8 to 10 units and shifted vertical titles to fit the viewBox. Compared all nine 320 px question renders before/after, inspected representative 768 and 1280 px views and phone dark mode, and checked all SVG text bounds at 320, 768 and 1280 px. All nine accessible-name, keyboard-selection and correct-feedback checks passed at 320 and 1280 px. Light-theme label contrast against the option background is approximately 7.3:1 from computed colours. `check-site.mjs` and `git diff --check` passed. Text is still small at narrow widths; further enlargement, dark-theme measured contrast, colour-vision simulation, actual browser zoom and manual screen-reader testing remain. This does not change curves or answer demand. See follow-up commit in PR #230.
+
+## GCSE generated diagram-choice sets
+
+Discovery on main: 18 `DATA` questions pass four diagrams each to `dcOptSvg` / `dcSVG` in `public/gcse/index.html`. The atomic-model set is reused for C1 and P4 with different questions; the other entries are distinct question-specific configurations of shared drawing code. This is source-level discovery, not visual, scientific or assessment verification. The separate atomic-model ordering figure inventoried in PR #198 uses `amodG` as well and must be considered before changing that shared drawing. Other generated question banks remain to discover.
+
+| Set / reuse | Question context | Status |
+| --- | --- | --- |
+| Atomic models | C1 `model`: plum pudding; P4 `model`: nuclear model. | Not reviewed. |
+| Sodium atom shells | C1 `shells`. | Not reviewed. |
+| Chlorine atom shells | C1 `shells`. | Not reviewed. |
+| Oxygen atom shells | C1 `shells`. | Not reviewed. |
+| Calcium atom shells | C1 `shells`. | Not reviewed. |
+| Sodium ion shells | C2 `ionic`. | Not reviewed. |
+| Chloride ion shells | C2 `ionic`. | Not reviewed. |
+| Magnesium ion shells | C2 `ionic`. | Not reviewed. |
+| Oxide ion shells | C2 `ionic2`. | Not reviewed. |
+| Sodium chloride ion pair | C2 `ionic2`. | Not reviewed. |
+| Magnesium oxide ion pair | C2 `ionic2`. | Not reviewed. |
+| Water dot-and-cross options | C2 `covalent2`. | Not reviewed. |
+| Ammonia dot-and-cross options | C2 `covalent2`. | Not reviewed. |
+| Methane dot-and-cross options | C2 `covalent2`. | Not reviewed. |
+| Hydrogen chloride dot-and-cross options | C2 `covalent2`. | Not reviewed. |
+| Chlorine dot-and-cross options | C2 `covalent2`. | Not reviewed. |
+| Oxygen dot-and-cross options | C2 `covalent2`. | Not reviewed. |
