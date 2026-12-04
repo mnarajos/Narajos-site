@@ -4,6 +4,8 @@ import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
 const ids = ['euk','prok','micro','fract','mitosis','mitindex','membrane','diffusion','active','phago','cellmed','humoral','vaccines','hiv','ctx2','osmchain'];
+const immunityIds = new Set(['cellmed','humoral','vaccines']);
+const learnHref = id => immunityIds.has(id) ? `#immunity-${id}?route=learn` : `#catchup-a2-${id}`;
 const {server,base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 const app = base+'/alevel/';
@@ -12,10 +14,10 @@ try {
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(app+'#topic-a2');
-  const rendered = await page.locator('.concept-links a[href^="#catchup-a2-"]').evaluateAll(links => links.filter(a => a.textContent.trim().startsWith('Learn')).map(a => a.getAttribute('href').slice('#catchup-a2-'.length)).sort());
-  assert.deepEqual(rendered,[...ids].sort(),'all ordinary Learn mappings are covered');
+  const rendered = await page.locator('.concept-links a').evaluateAll(links => links.filter(a => a.textContent.trim().startsWith('Learn') && a.getAttribute('href') !== '#theory-a2-osmosis').map(a => a.getAttribute('href')).sort());
+  assert.deepEqual(rendered,ids.map(learnHref).sort(),'all ordinary Learn mappings are covered');
   for(const id of ids){
-    const learn='#catchup-a2-'+id, revise='#lesson-a2-'+id;
+    const learn=learnHref(id), revise='#lesson-a2-'+id;
     const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
     assert.equal(await card.count(),1,`${id}: concept card`);
     await card.locator('h3 a').waitFor({state:'attached'});
