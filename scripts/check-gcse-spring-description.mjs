@@ -13,7 +13,7 @@ try {
   const description = await page.locator('#qf svg[role="img"]').first().getAttribute('aria-label');
   assert.match(description, /0 and 0; 2 and 4; 4 and 8; 6 and 12; 8 and 19; 10 and 30/);
   assert.doesNotMatch(description, /straight line.*up to 6|proportional.*6/i);
-  await page.getByText('Show the data as a table').press('Enter');
+  await page.locator('#qf summary').filter({hasText: /Show (?:the data as a table|data table)/}).press('Enter');
   assert.match(await page.locator('#qf table').innerText(), /19/);
   await page.getByText('6 N', {exact:true}).click();
   await page.getByRole('button', {name:'Check', exact:true}).press('Enter');
