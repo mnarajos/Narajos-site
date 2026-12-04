@@ -1295,6 +1295,18 @@ additions.push({
  misconception:"Having its own DNA does not make a mitochondrion independent of nuclear gene expression.",
  hintCue:"Separate where the protein is encoded from where it acts."
 },{
+ id:"f170-organelle-export-evidence",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3",type:"written",level:"stretch",
+ stem:"Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Suggest a better explanation and explain why the observations do not identify the exact cause.",
+ markPoints:[
+  "The unchanged production rate does not support the claim that ribosomes stopped making this protein.",
+  "A later step in processing or export could be affected; for example, fewer vesicles may leave the Golgi, so protein could accumulate there and less reach the cell surface.",
+  "The observations do not directly measure the individual transport steps. Another problem affecting Golgi processing or export could also contribute; further evidence would be needed."
+ ],
+ model:"The protein is still made at the same rate, so the evidence does not support stopped ribosomes. A later step could be affected: for example, fewer transport vesicles could leave the Golgi, allowing protein to accumulate there while less reaches the surface for release. The measurements do not show each step or identify the cause, so a different problem in Golgi processing or export is also possible. Other biologically sound explanations consistent with the observations may be valid.",
+ explain:"Use both observations: production is unchanged, but the protein's location and release differ. A plausible mechanism is not the same as a proven cause.",
+ misconception:"A failure to release a protein does not necessarily mean that its synthesis stopped.",
+ hintCue:"Which observation concerns production, and which concerns what happens afterwards?",samAligned:false
+},{
  id:"f170-microvilli-transfer",unit:"f170",area:1,section:"1.1.1",type:"single",level:"apply",
  stem:"Two fictional epithelial samples have the same number of cells and the same footprint. In sample P the exposed cell membranes have many short projections. In sample Q the membranes are relatively flat. With similar transporter density per unit of membrane, which prediction is most reasonable?",
  options:["P could transfer solute faster because more exposed membrane is available for transport.","P could transfer solute faster because the projections pump liquid along the surface.","Both must transfer solute at the same rate because cell number and footprint match.","Q could transfer solute faster because a flat surface provides more membrane per cell."],
