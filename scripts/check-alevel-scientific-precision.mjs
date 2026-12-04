@@ -141,5 +141,16 @@ export function checkALevelScientificPrecision() {
   const beePercentage = topicQuestion("simulated repeat, 63 of 90");
   assert.equal(beePercentage.a, 100 * 63 / 90);
   assert.match(beePercentage.q, /simulated/i);
+
+  // Fertiliser properties and losses depend on the material and conditions.
+  const fertiliserSort = topicQuestion("these two example fertilisers");
+  assert.match(fertiliserSort.cats[0], /manure containing organic matter/i);
+  assert.match(fertiliserSort.cats[1], /labelled nitrate solution/i);
+  assert.match(fertiliserSort.why, /manure can also contain readily available ions/i);
+  const fertiliserLeaching = topicQuestion("compost with little soluble nitrate");
+  assert.match(fertiliserLeaching.q, /same total amount of nitrogen/i);
+  assert.match(fertiliserLeaching.q, /identical soil.*heavy rain/i);
+  assert.match(fertiliserLeaching.opts[fertiliserLeaching.a], /already dissolved/i);
+  assert.match(fertiliserLeaching.why, /manure or compost can also contain readily available ions and can leach/i);
   console.log("A-level scientific precision: measurement, inference and gradient safeguards verified.");
 }

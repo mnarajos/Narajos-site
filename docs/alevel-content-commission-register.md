@@ -158,3 +158,15 @@ regression passed; Chromium at 375 px and 1280 px displayed the passage, and
 checking the gene-expression answer showed the corrected feedback. The Check
 action was made non-sticky for passage questions after visual inspection found
 it could overlap answer choices. No deployment is claimed.
+
+**Scientific correction under review — fertiliser comparison.** The existing
+`#lesson-a5-fertil` sorting and two-stage questions treated all manure as
+slow-release and all manufactured fertiliser as more prone to leaching. That
+contradicted the existing teaching, which notes both readily available ions in
+manure and variable release rates. The locally revised items compare clearly
+specified materials and conditions, and explain that either may leach. See
+[AHDB's guidance on manure and pollution risk](https://ahdb.org.uk/faqs-for-farming-rules-for-water-frfw-statutory-guidance-update).
+The question slots and answer formats are retained. The scientific-precision
+and site checks passed, and keyboard interaction through both reasoning stages
+showed the qualified feedback in Chromium at 375 px and 1280 px. The larger
+nutrient-cycle P1 candidate remains open; no deployment is claimed.
