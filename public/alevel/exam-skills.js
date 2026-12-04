@@ -528,7 +528,11 @@
             inheritance.innerHTML = window.ALevelVariationPool.render("a7", "varsel", 0);
             const fertilisation = Array.from(inheritance.querySelectorAll("figure"))
               .find(figure => figure.querySelector("strong")?.textContent === "From parental genotypes to offspring");
-            if (fertilisation) panel.append(fertilisation);
+            if (fertilisation) {
+              const diagram = fertilisation.querySelector(".kc-visual-art-compact svg");
+              if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+              panel.append(fertilisation);
+            }
           }
           if (family.id === "osmosis") {
             const membrane = workedStepVisual(family, 1);
