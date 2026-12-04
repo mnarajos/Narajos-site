@@ -20,7 +20,10 @@ window.KeystoneF171Recall = [
     ["What is the purpose of measuring the same health variable over time?", "To detect a trend or change, for example in disease progression or response to treatment."],
     ["Why use the same measurement procedure at each monitoring visit?", "So differences in the readings are less likely to be caused by differences in technique."],
     ["Why is an unreported home measurement different from a normal result?", "The value is unknown, so it cannot establish that the person's health is stable."],
-    ["Two identical readings are both above the true value. What does this illustrate?", "A measurement can be repeatable while still being inaccurate."]
+    ["Two identical readings are both above the true value. What does this illustrate?", "A measurement can be repeatable while still being inaccurate."],
+    ["At two arthritis visits, Jo’s DAS28 falls. What does that suggest, and what would you ask before concluding Jo can use their hands more easily?", "The score suggests lower rheumatoid arthritis activity. Ask whether a task such as fastening buttons has become easier. The score alone does not establish that change in everyday function."],
+    ["A Parkinson’s clinic records a higher UPDRS motor score, indicating greater difficulty. Why repeat the same section at a similar time after medication?", "The same section measures the same movement features. Medication timing can affect movement, so comparable timing helps distinguish a persistent change from a temporary difference in treatment effect."],
+    ["A glucose sensor stopped recording overnight. A morning urine glucose strip is negative. Can the clinic conclude glucose stayed stable overnight? Explain.", "The sensor left a gap. The strip tests one urine sample and cannot reconstruct overnight glucose levels. Reviewing a complete overnight sensor record would address the missing period."]
   ]]
 ,
   ["1.1", "Signs, symptoms and risk", [
@@ -57,7 +60,10 @@ window.KeystoneF171Recall = [
   ["4.2.1", "Screening and diagnostic assessment", [
     ["How does the purpose of screening differ from diagnostic assessment?", "Screening flags people who may need assessment. Diagnostic assessment investigates whether the condition is present."],
     ["Which group is the denominator for the proportion of positive screens that were false positives?", "Everyone who screened positive.", ["all positive screens", "all people who screened positive"]],
-    ["What does repeatability tell you about a set of readings?", "How closely the readings agree under the same measurement conditions."]
+    ["What does repeatability tell you about a set of readings?", "How closely the readings agree under the same measurement conditions."],
+    ["A factory finds declining hearing in workers exposed to loud machinery. Why review noise controls as well as arranging individual follow-up?", "Follow-up assesses each worker’s hearing. Several changes among exposed workers give reason to check whether controls protect the group. The pattern alone cannot establish the cause of each hearing change."],
+    ["A child’s height is within the usual range today. Why might a clinic still review their growth record?", "Earlier heights show how the child has grown over time. A sustained change from their previous growth pattern can warrant assessment even when the latest height is within the usual range."],
+    ["An older man feels well but accepts an AAA screening invitation. A scan finds a small aneurysm. Why do later scans serve a different purpose?", "The invitation targets a group at higher risk of an asymptomatic aneurysm. Once an aneurysm is known, repeat scans track its diameter. Enlargement can prompt a review of follow-up or treatment."]
   ]],
   ["5.2", "Research and evidence", [
     ["What makes a variable a confounder in an observational comparison?", "It is related to both the exposure and the outcome and may explain part of their association."],
