@@ -56,7 +56,7 @@ try{
     await page.goto(app+'#topic-a8');
    }
    await page.goto(app+'#recombinant-fragments?route=learn&task=learn-primer');await loadFont(page);
-   assert.match(await pilot.innerText(),/5′–C T G A–3′.*3′–G A C T–5′/s);
+   assert.match(await pilot.innerText(),/5′–CTGA–3′.*3′–GACT–5′/s);
    assert.match(await pilot.innerText(),/second primer.*opposite template strand.*towards it/is);
    assert(await pilot.locator('svg[role="img"]').count(),'existing restriction figure reused');
    const routes=await pilot.locator('.osm-routes a').evaluateAll(xs=>xs.map(x=>({text:x.textContent.trim(),height:x.getBoundingClientRect().height,clipped:x.scrollWidth>x.clientWidth+1})));
@@ -98,6 +98,7 @@ try{
    assert.match(await pilot.locator('textarea').inputValue(),/16 and 8/);assert.match(await pilot.locator('.osm-feedback').innerText(),/site has not marked/i);
    for(const [id,model] of reviewTasks){
     await page.goto(app+`#recombinant-fragments?route=challenge&task=${id}`);
+    if(id==='challenge-control')assert.match(await pilot.innerText(),/no-template control contains all PCR reagents, including DNA primers, but no added template DNA/i);
     if(id==='challenge-evidence'){
      const observations=await pilot.locator('table tbody tr').evaluateAll(rows=>rows.map(row=>Array.from(row.querySelectorAll('td'),x=>x.textContent.trim())));
      assert.deepEqual(observations,[['No G insert','2'],['Matches G','18'],['Does not match G','3']]);
@@ -159,8 +160,16 @@ try{
     await review.press('Enter');assert.equal(await page.locator('details.answer[open]').count(),1);assert.match(await review.locator('..').innerText(),/Check:.*Model:/s);await review.press('Enter');
    }
    assert.match(await page.locator('#selection').innerText(),/12 selected colonies.*9 match/is);
-   await page.getByLabel('Review answer 4',{exact:true}).press('Enter');assert.match(await page.locator('details.answer[open]').innerText(),/9 ÷ 12 × 100 = 75%.*does not measure transformation efficiency/is);await page.getByLabel('Review answer 4',{exact:true}).press('Enter');
+   await page.getByLabel('Review answer 4',{exact:true}).press('Enter');assert.match(await page.locator('details.answer[open]').innerText(),/9 ÷ 12 × 100 = 75%.*viable yeast cells after treatment.*does not measure the proportion of viable treated cells/is);await page.getByLabel('Review answer 4',{exact:true}).press('Enter');
    await page.getByLabel('Review answer 6',{exact:true}).press('Enter');assert.match(await page.locator('details.answer[open]').innerText(),/21 units.*4\.8%.*61\.9%/is);await page.getByLabel('Review answer 6',{exact:true}).press('Enter');
+   for(const id of [7,9]){
+    const review=page.getByLabel(`Review answer ${id}`,{exact:true});await review.press('Enter');
+    assert.match(await page.locator('details.answer[open]').innerText(),/In a real experiment,.*unequal recovery/is);await review.press('Enter');
+   }
+   assert.match(await page.locator('#investigate').innerText(),/among yeast cells viable after treatment.*each vector-bearing colony-forming unit also forms a colony on selective medium/is);
+   await page.getByLabel('Review answer 10',{exact:true}).press('Enter');
+   assert.match(await page.locator('details.answer[open]').innerText(),/same treated suspension.*non-selective.*selective.*fraction of viable colony-forming units after treatment.*not give the fraction of cells before treatment/is);
+   await page.getByLabel('Review answer 10',{exact:true}).press('Enter');
    assert.match(await page.locator('#protein').innerText(),/one culture.*simulated/is);
    assert.match(await page.locator('#investigate').textContent(),/does not by itself show the molecular route of release/i);
    for(const region of await page.locator('.table-scroll').all())assert.equal(await region.getAttribute('tabindex'),'0');
@@ -175,6 +184,35 @@ try{
   await dark.goto(app+'#recombinant-fragments?route=challenge&task=challenge-evidence');await audit(dark,'#recombinant-pilot','dark Challenge');
   await dark.screenshot({path:'/tmp/recombinant-challenge-dark-320.png',fullPage:true});
  }finally{await dark.close();}
+ // The worked DNA strands must pair base by base without clipping or
+ // horizontal scrolling, including at intermediate phone width.
+ for(const width of [320,375,1280]){
+  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+  try{
+   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,r=>r.abort());
+   await page.goto(app+'#recombinant-fragments?route=learn&task=learn-primer');await loadFont(page);
+   const group=page.getByRole('img',{name:'Primer: 5 prime C T G A 3 prime, with an arrow pointing right from the 3 prime end. Template: 3 prime G A C T 5 prime. Each base is paired with its complement.',exact:true});
+   const figure=page.locator('.recomb-figure');assert.equal(await group.count(),1);
+   const data=await group.evaluate(el=>{
+    const box=el.getBoundingClientRect();
+    const strands=[...el.querySelectorAll('.recomb-strand')].map(strand=>{
+     const text=strand.querySelector('.recomb-bases').firstChild,letters=[];
+     for(let i=0;i<text.length;i++){const range=document.createRange();range.setStart(text,i);range.setEnd(text,i+1);const r=range.getBoundingClientRect();letters.push({base:text.data[i],x:r.x+r.width/2,top:r.top,bottom:r.bottom});}
+     const r=strand.getBoundingClientRect();return {text:strand.textContent.replaceAll('\u2060',''),left:r.left,right:r.right,top:r.top,bottom:r.bottom,letters};
+    });
+    return {left:box.left,right:box.right,width:el.clientWidth,scrollWidth:el.scrollWidth,font:getComputedStyle(el).fontFamily,strands};
+   });
+   assert.match(data.font,/mono/i);assert(data.scrollWidth<=data.width+1,`alignment fits ${width}`);
+   assert.deepEqual(data.strands.map(s=>s.text),['5′–CTGA–3′ →','3′–GACT–5′']);
+   assert.equal(data.strands[0].letters.map(x=>x.base).join(''),'CTGA');
+   assert.equal(data.strands[1].letters.map(x=>x.base).join(''),'GACT');
+   assert(data.strands[0].bottom<=data.strands[1].top,`strands do not overlap ${width}`);
+   for(let i=0;i<4;i++)assert(Math.abs(data.strands[0].letters[i].x-data.strands[1].letters[i].x)<1,`base ${i+1} lines up at ${width}`);
+   assert(data.strands.every(s=>s.left>=data.left-1&&s.right<=data.right+1),`strands stay inside figure at ${width}`);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`page reflows at ${width}`);
+   await figure.scrollIntoViewIfNeeded();await page.screenshot({path:`/tmp/recombinant-primer-${width}.png`});
+  }finally{await page.close();}
+ }
  // Both entrances address one activity and share its newest in-tab draft.
  for(const storageAvailable of [true,false]){
   const page=await browser.newPage({viewport:{width:320,height:850}});

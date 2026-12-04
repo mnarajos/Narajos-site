@@ -1,5 +1,6 @@
 .recomb-figure{margin:1rem 0;padding:.8rem 1rem;border-left:3px solid var(--osm-accent,#14766f);background:var(--acc-soft,#e6f2ef)}
 .recomb-figure figcaption{font-weight:700}.recomb-figure p{margin:.55rem 0}
+.recomb-alignment{display:grid;grid-template-columns:max-content max-content;gap:.3rem .5rem;margin:.55rem 0;max-width:100%;font:500 .9rem/1.5 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-variant-ligatures:none}.recomb-strand{white-space:nowrap}
 .recomb-table-scroll{max-width:100%;overflow-x:auto;margin:1rem 0}
 .recomb-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:1rem}
 .recomb-table caption{text-align:left;font-weight:700;padding:.4rem 0}

@@ -394,17 +394,24 @@ questions with individual criteria and models, estimated at 25–45 minutes;
 the estimate is not learner-tested. The assignment uses a fresh yeast
 protein-distribution comparison and a two-flank primer representation. Under
 the stated model, 9/12 = 75% of sampled selected colonies have the checked
-insert; it is not transformation efficiency. The corrected protein readings
-are A 20 and 1, B 8 and 13 units per million viable cells. Both measured totals
+insert; it is not the fraction of viable cells after treatment with a vector.
+Selective/non-selective counts estimate post-treatment viable colony-forming
+units under the stated assumptions, not survival from before treatment. The
+corrected protein readings are A 20 and 1, B 8 and 13 units per million viable cells. Both measured totals
 are 21; the medium fractions are 4.8% and 61.9% respectively. Equal endpoint
 totals do not establish equal production rates or a secretion mechanism.
+Unequal recovery is identified as an additional real-experiment limitation,
+not as a feature of the stated equal-recovery model. The no-template PCR control
+contains primers but no added template DNA.
 
 Local Chromium checks at 320 and 1280 CSS px exercised each new task and
 individual review, both original concept entrances and teaching returns,
 including the mixed-PCR question’s recap detour, keyboard, Hint/Help, matched
 Challenge/Learn routes, a two-way shared draft, storage-unavailable behavior,
-reflow and scoped axe. Poppins fixtures, a 320 px dark-mode check and
-representative rendered screenshots were inspected. The Topic 8 route and
+reflow and scoped axe. The paired-primer figure was checked for base alignment,
+correct direction, legible names and reflow at 320, 375 and 1280 CSS px.
+Poppins fixtures, a 320 px dark-mode check and representative rendered
+screenshots were inspected. The Topic 8 route and
 precision, probe-integration and probe-screening checks and site validation
 passed locally. The shared pilot keeps drafts in session storage and memory;
 the existing course reset does not clear those tab-scoped drafts or in-memory
