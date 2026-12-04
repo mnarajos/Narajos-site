@@ -1,0 +1,30 @@
+# Topic 5: energy-transfer mechanisms
+
+Base: main `dca9b03e44dae1ccfffa9de1e3440e77b979c7be`. This is a focused package for AQA 7402 §§3.5.1–3.5.2, not a complete Topic 5 audit. The integrated mechanisms objective was a provisional priority 2: teaching existed, the topic Challenge route was a development state, and no coherent mechanisms-wide assignment had been found. RP7 and RP9 Independent Practice are real and remain separate; the duration of the new assignment has not been tested with learners.
+
+## What already existed
+
+- `#catchup-a5-lightdep`, `#catchup-a5-chemios`, `#catchup-a5-calvin` and `#catchup-a5-oxphos` teach the core processes; `#lesson-a5-*` includes retrieval and application. The Calvin questions already ask about GP after light is removed and RuBP after CO₂ falls. `#lesson-a5-chemios?task=proton-leak`, `#lesson-a5-ctx5` and `#lesson-a5-pass5` already apply proton leaks and inhibition; they are retained, not counted as missing.
+- Existing `catchup-energy-mechanism-figures.js` supports the distinction between proton pumping and return through ATP synthase. RP7–RP9, `#practical-7-practice`, `#practical-9-practice`, the bioenergetics model and Paper 3 investigation exercises remain intact. RP9's methylene-blue activity and the respirometer extension have different measurements; neither is presented as identical to the other's apparatus.
+
+## Added
+
+- Direct Challenge routes `#challenge-a5-chemios`, `#challenge-a5-oxphos`, `#challenge-a5-lightdep`, `#challenge-a5-calvin` reuse two short progressive sequences. IDs `resp-predict`, `resp-compare`, `resp-transfer` follow reduced electron transfer, compare three simulated interventions and interpret NAD regeneration when oxygen is unavailable. IDs `photo-predict`, `photo-data`, `photo-dcpip` follow coupled reactions, a simulated initial response, and DCPIP evidence. Each task has a relevant hint and in-place Reteach; written questions use criteria and a model, never keyword marking. Simulated measurements are labelled. The three-intervention table goes beyond simply identifying an intervention by requiring a combined, qualified causal explanation. The existing bacterial passage (`#lesson-a5-pass5`) remains linked for its proton-leak and ATP/oxygen questions; the new final respiration task instead considers lactate and glycolysis.
+- The directly assignable `#energy-practice` has six linked tasks: `ip-membrane`, `ip-compartments`, `ip-respirometer`, `ip-cycle`, `ip-pigments` and `ip-compare`. Learners may write in a book or enter a draft and compare it with criteria and a model. The mitochondrial-preparation task compares substrates and compartmentalisation rather than repeating the bacterial passage's ATP/oxygen ratio. The pigment task compares the same extracts in two solvents rather than merely repeating an Rf calculation. The cycle task evaluates a proposed cause and considers a later time. It is a single assignment, not a fourth learning route. A 25–45 minute use is an editorial aim only; there is no learner timing evidence.
+- The standard pilot renderer gains opt-in paper review. Default tasks still require an answer before review; paper-mode review is explicitly not automatic marking and survives same-tab navigation/reload. A separate opt-in uses one inline Reteach disclosure after Hint/Help and an incorrect answer.
+
+## Scientific and numerical review
+
+- The three relative-rate profiles are invented illustrative steady-state results, not measured evidence. They assume comparable mitochondria, available oxygen/substrates and an intact membrane except for the stated leak. A lowered gradient and ATP with high oxygen uptake is consistent with uncoupling under these conditions, not proof of a unique target. ATP-synthase inhibition can allow the gradient to rise and oppose further electron transfer.
+- GP/RuBP/TP values are invented initial measurements; later behaviour may differ. DCPIP is an artificial electron acceptor, not a direct measure of carbon fixation. Pigment identification requires more than matching Rf and colour, and comparisons of distances are made within matched runs.
+- Self-review keys: mitochondrial substrate responses above baseline `4 − 3 = 1` and `68 − 3 = 65` relative units; respirometer `0.16 × 3/4 = 0.12 cm³`, `0.12/6 = 0.020 cm³ min⁻¹`; DCPIP decrease `0.30/50 = 0.006` and `0.15/50 = 0.003` absorbance units s⁻¹; pigment solvent A `48/80 = 0.60` for each spot; solvent B `18/60 = 0.30`, `42/60 = 0.70`.
+
+## Evidence used
+
+- [AQA 7402 specification, energy transfers §§3.5.1–3.5.2](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only): locations, electron transfer, proton movement and practical expectations. Topic 5 is A-level-only; 7401 AS papers cannot directly calibrate its specialist content.
+- [AQA June 2023 7402 Paper 2](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-QP-JUN23.PDF), [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-MS-JUN23.PDF) and [examiner report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF), Q1: distinguishing method from explaining different movement in different solvents. The new scenarios and numerical values are original.
+- The commission cites a third-party transcription of the 2025 Paper 3 examiner report for bacterial ATP synthase. The official AQA report was not independently retrieved here; that citation is not treated as a verified official source or as evidence of examination frequency.
+
+## Remaining work
+
+These two sequences are not a complete Topic 5 Challenge or a complete replacement for Learn. The linked practicals retain their own scope; further instruction and independent transfer may be warranted for glycolysis/Krebs, ecological productivity and nutrient cycles after a question-level audit. No student learning impact, empirical question difficulty, assignment timing or full screen-reader validation is claimed.
