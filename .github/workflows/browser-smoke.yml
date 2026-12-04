@@ -100,7 +100,9 @@ jobs:
       - name: Test muscle contraction simulation
         run: node scripts/check-muscle-contraction.mjs
       - name: Test required-practical navigation
-        run: node scripts/check-practical-navigation.mjs
+        run: |
+          node scripts/check-practical-navigation.mjs
+          node scripts/check-rp6-evidence.mjs
       - name: Test RP7 chromatography simulation
         run: |
           node scripts/check-rp7-chromatography.mjs
