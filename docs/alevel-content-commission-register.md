@@ -478,6 +478,30 @@ at 320 and 1280 CSS pixels; the views were inspected. Consult the PR for its
 current CI and deployment status. A Challenge/assignment development
 package remains separate; RP11 Apply's independent-work duration is unverified.
 
+**Topic 6 shared precision follow-up — local correction.** The nerve-agent
+card and keyed question in `#lesson-p3w-ebeyond` now describe slower ACh
+hydrolysis and potentially prolonged stimulation, without guaranteeing a
+particular contraction. In `#lesson-a6-pass6`, the 60/41 and alternate 48/36
+trial figures are explicitly hypothetical; the evaluation says a placebo
+group is not reported, rather than asserting that none existed or treating
+self-reported pain as invalid. The question slots, answer indices, alternate
+group `p6pct` and numerical answers (68.3% and 75%) are retained. AChE
+inhibition can prolong endplate potentials, with muscle effects depending on
+conditions: see the [experimental study](https://pmc.ncbi.nlm.nih.gov/articles/PMC9826304/)
+and [organophosphate neuromuscular review](https://pmc.ncbi.nlm.nih.gov/articles/PMC11147452/).
+The [placebo-controlled cervical dystonia study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7850472/)
+provides context for controls, not a source for the hypothetical figures.
+
+On unmodified main `0cf07ea774258820a2b11d30e182a5be9f28eeaa`, and on this
+correction, a checked-answer return limitation was reproduced at 320 CSS px in
+both `#lesson-p3w-ebeyond` and `#lesson-a6-pass6`: select the keyed answer,
+Check, Continue, then Back. The same question returns with its selection and
+feedback cleared. This predates the correction; the shared router is unchanged
+and a broader answer-restoration fix remains separate. Local tests covered the
+corrected keys, distractors, both percentage variants, checked forward journeys,
+keyboard and 320/1280 px rendering. Manual screen-reader and hosted CI checks
+are not established.
+
 **Scientific correction merged in [PR #242](https://github.com/mnarajos/Narajos-site/pull/242) — Topic 8 bee passage.** Source audit of
 `#lesson-a8-pass8b` found a claim that all queens and workers in a colony share
 an identical genome, and treated methylation as an unconditional off switch.
