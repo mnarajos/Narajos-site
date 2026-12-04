@@ -373,7 +373,7 @@
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = topic7[0].render("a7", topic7[1], topic7[2]);
-      if (family.id === "a7selection") {
+      if (["a7selection", "a7fieldwork"].includes(family.id)) {
         const diagram = box.querySelector(".kc-visual-art-compact svg");
         if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
       }
@@ -447,6 +447,8 @@
       const relevantVisual = workedStepVisual(family, index);
       if (family.id === "a7selection" && relevantVisual) {
         relevantVisual.prepend(node("p", "This diagram shows a separate diploid population, not the bacteria in the worked example."));
+      } else if (family.id === "a7fieldwork" && relevantVisual) {
+        relevantVisual.prepend(node("p", "This coordinate diagram shows a separate 4 m by 4 m habitat, not the 100 m² field in the worked example."));
       }
       art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
       previous.disabled = index === 0 && !backToIdea;
