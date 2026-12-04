@@ -471,3 +471,13 @@ Gene-therapy placement discovery: in `/human-biology/#catchup/f172/a4`, the thre
 | `f171-pulse-oximetry.svg`, `/human-biology/#catchup/f171/4.1`, worked step 3 | Reviewed — no change in this reuse. The labelled light path and sensor support the caption distinguishing an oxygen-saturation estimate from airflow. |
 
 Inspected these worked steps and surrounding explanations at 320 px, the study chart at 768 px, and the vessel and pulse-oximetry figures at 1280 px on the PR #198 branch. Advanced using the page's existing controls; no source, assessment or interaction changed. Other wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+## Human Biology tissue and infection worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `f171-myelin-change.svg`, `/human-biology/#catchup/f171/1.2.1.tissues`, worked step 2 | Reviewed — no change in this reuse. The intact and damaged segments and arrow styles distinguish the states, while the caption says signalling may slow or be blocked. |
+| `f171-node-biopsy-evidence.svg`, `/human-biology/#catchup/f171/1.2.1.hodgkin`, worked step 3 | Reviewed — no change in this reuse. The node-to-sample-to-laboratory sequence and caption preserve the distinction between a nonspecific sign and tissue evidence. |
+| `f171-tick-bacterium.svg`, `/human-biology/#catchup/f171/1.3.1.bacteria`, worked steps 1–2 | Reviewed — no change in these reuses. Separate shapes and labels identify the vector and bacterium, and the text says not every tick carries it. The accompanying credited photograph is outside the diagram audit. |
+
+Inspected the listed worked states and captions at 320 px and the myelin view at 1280 px on the PR #198 branch; checked full phone page views to distinguish capture cropping from actual clipping. Used the existing page controls to advance. No source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
