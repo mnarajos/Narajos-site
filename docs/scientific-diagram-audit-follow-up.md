@@ -17,7 +17,7 @@ Discovery on main: `gSvg` in `public/gcse/index.html` draws four static graph op
 
 | Assessment set | Course location and purpose | Status |
 | --- | --- | --- |
-| Enzyme temperature graph choices | GCSE B2 `enzymes`; interpret the effect of temperature on reaction rate. | Not reviewed. |
+| Enzyme temperature graph choices | GCSE B2 `enzymes`; interpret the effect of temperature on reaction rate. | Deferred — P1: the repeated axis labels are very small at 320 px; the shared graph-choice layout needs a responsive treatment tested across all sets. Inspected the actual question at 320, 768 and 1280 px: the four curves represent the stated alternatives, including a rise to an optimum then a steep fall. The accessible radio names describe each curve; keyboard selection and correct explanatory feedback pass at 320 and 1280 px. Contrast, colour-vision, zoom, screen-reader use and the other graph sets remain to check. No source change; shared GCSE file is also in PR #198. See follow-up commit in PR #230. |
 | Photosynthesis light-intensity graph choices | GCSE B4 `rate`; identify a limiting-factor curve. | Not reviewed. |
 | Magnesium and acid gas-volume graph choices | GCSE C6 `rate`; interpret gas production over time. | Not reviewed. |
 | Filament-lamp I–V graph choices | GCSE P2 `components`; recognise a filament-lamp characteristic. | Not reviewed. |
