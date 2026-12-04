@@ -64,6 +64,8 @@ demand; they do not establish topic frequency or the snapshot-time assumption.
 | Energy mechanisms | Linked photosynthesis, chemiosmosis and respiration; 3.5.1–3.5.2, RP7–RP9 | Candidate P2; see [PR #244](https://github.com/mnarajos/Narajos-site/pull/244) | Two progressive Challenge sequences and a fresh assignable activity retain `ctx5`, `pass5`, the proton-leak teaching, Calvin questions and RP7–RP9. Consult the PR for current integration and checks. |
 | RP6 antimicrobial evidence | Asepsis, zones, measurements and interpretation; 3.4.4 / RP6 | P2 candidate before delivery; [PR #243](https://github.com/mnarajos/Narajos-site/pull/243) merged | Four practical Challenge tasks and one separately assignable activity retain the existing photograph, measurements, questions and practice hash. Production was checked at 375 and 1280 CSS px emulated widths. |
 | Unfamiliar polymer and enzyme evidence | Structure, substrate specificity and interpretation; 3.1.2 / 3.1.4.2 | P1; content package not yet allocated | Existing carbohydrate and enzyme recaps, lactose passage, mixed questions, causal skills and RP1 cover parts of the objective. Develop the missing worked-to-independent comparison, progressive evidence application and substantial fresh-context assignment without replacing those resources. The separate Topic 1 accuracy correction does not deliver this package. |
+| Recombinant-DNA experimental evidence | Design and interpret fragment production, transformation and expression; 3.8.4.1 | **P1 for this evidence objective**; unallocated | Existing notes, figures and individual PCR, marker and cloning questions cover parts of the work. Add a worked-to-independent evidence sequence, progressive Challenge and an assignable reviewed task; preserve the separate probe package. |
+| Genetic-fingerprint evidence | Interpret profiles and justify conclusions; 3.8.4.3 | **P1 for this evidence objective**; unallocated | Preserve the VNTR and gel explanations and existing match, deletion and forensic questions. Develop progressive profile interpretation and an assignable reviewed task; one coherent gene-technology assignment may span related objectives if it covers both adequately. |
 | Topic 8 passage correction | Genetic variation, regulation and inference; 3.8.2 | Scientific correction merged in [PR #242](https://github.com/mnarajos/Narajos-site/pull/242) | The queen/worker genome claim was qualified, methylation effects depend on context and invented data are labelled simulated; the activity and evaluation remain. |
 | Cells: fractionation and microscopy | Preparation, interpretation and scale; 3.2.1 | **P2 for fractionation; microscopy P2 candidate**, focused audit | Preserve the developed `a2fractionation` worked and fresh marker tasks, microscope explanations, RP2 and its full model. Fractionation Challenge and a substantial assignable fractionation task remain incomplete. Microscopy has useful demanding activities elsewhere; an integrated assignment's suitability and timing remain unverified. Any new marker data need comparable assay conditions and units. |
 | Immunity and evidence | Specific immune responses and antibody evidence; 3.2.4 | P1; locally implemented, integration verification | Five Learn tasks, four Challenge tasks and a separate assignment reuse the original figures and question banks. Indirect-ELISA questions link to worked support; the distinct sandwich example remains. See [the package record](alevel-immunity-evidence-package.md); no release is claimed. |
@@ -116,13 +118,13 @@ details identify real provision or a remaining verification task.
 | Neurones, synapses and summation · 3.6.2 | L/R `resting`, `actionpot`, `speed`, `synapse`, `summation`; the synapse Learn includes a diagram activity and supported checks. `ctx6`, `pass6`, `pass6b`, `#exam-causal`, `#exam-mechanisms` and `#exam-passages` already offer harder application; preserve them. A sustained direct Challenge and substantial separately assignable neurone/synapse practice were not found in the inspected A-level resources. | P2? |
 | Muscle contraction and fibres · 3.6.3 | L/R `muscle`, `sliding`, `sliding2`, `fibres`; preserve corrected ATP feedback and `/alevel/muscle-contraction/`, which already includes Learn, Revise and Challenge. Check separate assignment coverage. | U |
 | Glucose, kidney and feedback · 3.6.4 / RP11 | L/R `homeo`, `glucose`, `secondmsg`, `diabetes`, `glucal`, `kidney`, `loop`, `adh`; `ctx6`, `traps6` and `#exam-interpret` include application. `/alevel/independent-practice/co-transport/#kidney` covers kidney co-transport, not the full ADH/medullary-gradient objective. A substantial separate feedback/osmoregulation assignment and a progressive challenge comparing alternative explanations were not found in the inspected resources. Preserve RP11 activities below. | P2? for feedback/osmoregulation; kidney co-transport P3? |
-| **7. Genetic crosses and probability** · 3.7.1 | L/R `genterms`, `codom`, `sexlink`, `dihybrid`, `linkage`, `epistasis`, `chisq`; substantial `/alevel/inheritance-carrier/` IP, including conditional probability and higher-demand application. Preserve it; check direct Challenge access. | P3? |
-| Population genetics and speciation · 3.7.2–3.7.3 | L/R `hardy`, `varsel`, `speciation`; Hardy–Weinberg practice already includes the commission's 0.09 and 0.04 examples. Check assumptions, drift and independent ecological assignment. | U |
-| Ecology, sampling and conservation · 3.7.4 / RP12 | L/R `ecosys`, `interact`, `fieldwork`, `mrrc`, `succession`, `conserve`; both moisture-gradient and sun/shade models and existing fieldwork IP. Check longer independent evidence and assumptions. | U |
-| **8. Mutation, stem cells and gene regulation** · 3.8.1–3.8.2 | L/R `mut8`, `stemcells`, `transfac`, `epigen`, `rnai`, `cancer`; `#exam-regulation` has a data-rich worked/guided/independent investigation. Preserve; assess Challenge access and scope. | P3? |
-| Genome projects, PCR and gene technologies · 3.8.3–3.8.4.1 | L/R `genome`, `fragments`, `invivo`, mixed `ctx8`; inspect experimental interpretation, visual evidence and separate IP. | U |
+| **7. Genetic crosses and probability** · 3.7.1 | L/R `genterms`, `codom`, `sexlink`, `dihybrid`, `linkage`, `epistasis`, `chisq`; `/alevel/inheritance-carrier/` is substantial assignable practice with conditional probability and three integrated Challenge tasks. The direct topic Challenge pages remain in development, but demanding work exists inside the assignment. Preserve the developed activity, Topic 7 scientific corrections, worked teaching, navigation and question returns; assess route access separately. | P4? for navigation; no new crosses assignment indicated |
+| Population genetics and speciation · 3.7.2–3.7.3 | L/R `hardy`, `varsel`, `speciation` include worked, guided and fresh checks in `#exam-hardy` and the Topic 7 teaching families. The 0.09 and 0.04 Hardy–Weinberg examples, selection, founder effect and assumption questions already exist; `#lesson-a7-pass7b` connects selection, a qualified equilibrium model and succession. Preserve these. A sustained comparison of evidence for selection versus drift and a coherent population-model assignment were not found in the inspected sources; check wider provision and timing. | U; P2? for comparing selection and drift evidence |
+| Ecology, sampling and conservation · 3.7.4 / RP12 | L/R `ecosys`, `interact`, `fieldwork`, `mrrc`, `succession`, `conserve` include worked/guided teaching; `#lesson-a7-pass7` and `#exam-investigations` apply conservation and interpretation. Both RP12 models are retained. `/alevel/species-distribution/` offers an Apply section with population estimates, test choice, correlation and a reviewed evaluation; it may be assigned by directing students to select Apply. The older `#practical-12-practice` jumps to two short tasks in the moisture model. Verify the longer activity's suitability and duration before proposing another assignment. | U |
+| **8. Mutation, stem cells and gene regulation** · 3.8.1–3.8.2 | L/R `mut8`, `stemcells`, `transfac`, `epigen`, `rnai`, `cancer`; `#exam-regulation` has an assignable worked, guided and independent gene-expression investigation, including substantial unfamiliar data and self-review. Its timing is unverified. Preserve it and the corrected bee passage; assess direct Challenge access and the distinct stem-cell/cancer scope separately. | U; P4? for regulation route access |
+| Genome projects, PCR and gene technologies · 3.8.3–3.8.4.1 | `#catchup-a8-genome`, `#catchup-a8-fragments` and `#catchup-a8-invivo` retain sequence, EcoRI, PCR, sticky-end, plasmid, marker and expression figures. Revise includes cDNA, ideal PCR, an ampicillin/vector question and a written PCR–cloning comparison. For interpreting recombinant experiments, L lacks a worked-to-guided evidence journey, C has useful individual items but no sustained sequence, and substantial coherent IP was not found in the inspected sources. Develop a fresh design/interpretation task distinguishing vector uptake, insert and expression; link from `#challenge-a8-fragments` and `#challenge-a8-invivo`. Preserve #248. The broader genome-project scope remains U. | **P1 for recombinant experimental evidence** |
 | Probes, genetic screening and evidence · 3.8.4.2 | Baseline L/R `probes`, probe figure and `ctx8` risk evaluation; inspected Learn lacked worked/guided interpretation, Challenge was a development state, and no sustained equivalent assignment was found. [#248](https://github.com/mnarajos/Narajos-site/pull/248) connects new Learn, Challenge and book-work while retaining those resources. | P1 at baseline; reassess remaining scope |
-| Genetic fingerprinting · 3.8.4.3 | L/R `fingerprint` and mixed `ctx8`; assess representations, inference and whether a broader gene-technology assignment already covers it. | U |
+| Genetic fingerprinting · 3.8.4.3 | `#catchup-a8-fingerprint` has VNTR and electrophoresis schematics but no worked-to-guided profile interpretation. Revise has a simple suspect-match gel, a deletion/shorter-band item and a useful warning that a match does not prove a crime; these are partial C rather than a sustained evidence sequence. The direct Challenge is in development and no substantial assignable profile-interpretation activity was found. #248 tests probe pairing, controls and screening, not multilocus profiles. Preserve those resources and develop progressive profile/relationship interpretation plus independently reviewed practice from `#challenge-a8-fingerprint`; an assignment can span gene technologies if it genuinely covers each objective. | **P1 for profile-evidence interpretation** |
 
 ## Required practicals: existing provision and next check
 
@@ -143,7 +145,7 @@ understanding and does not demonstrate hands-on competence.
 | 9 Single-cell respiration | `/alevel/respiration/`, methylene-blue method and Apply tasks | Map existing harder items and use an appropriate fresh capillary/CO₂ reasoning item in energy work. |
 | 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Preserve both; check taxis/kinesis, controls, ethics and assignable task scope. |
 | 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Both Benedict's methods and their assay-specific relationships, blanks and filters remain unchanged. The practical Challenge route links the existing `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) in new tabs, keeping the practical open. `#practical-11-practice` still opens the original worked teaching, now labelled Worked practice. Apply is an online activity: its written review requires typed text and the earlier questions require on-screen responses; its book-only suitability and duration remain unverified. |
-| 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | Preserve both; check clustered sampling, alternative explanations and assignment scope. |
+| 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | Preserve both. The latter's Apply section includes estimates, test choice, correlation and a reviewed evaluation; its assignment suitability and learner timing remain unverified. The old practice hash opens two shorter moisture-model tasks. |
 
 ## Implementation and quality-assurance log
 
@@ -153,6 +155,71 @@ links, scientific and numerical review, relevant exam references, tests and
 rendered desktop/mobile/keyboard checks, PR and commit, plus unresolved gaps.
 State explicitly whether results are source review, local tests, preview or
 production. Do not describe an unreviewed placeholder as completed teaching.
+
+**Topics 7–8 provision and precision audit — source review only.** The audit
+inspected main `c73d06cb1cbba2cc81f49f8692651781aef62aa3` and checked the
+relevant Topic 7–8 source against this register's base `1d06f5c75620ac7f0e81c693cd8a81189487acf7`.
+It examined [topic questions and routes](../public/alevel/index.html),
+[teaching families](../public/alevel/teaching-data.js),
+[investigation practice](../public/alevel/investigation-practice.js), the
+[crosses assignment](../public/alevel/inheritance-carrier/tasks.js), both
+RP12 models and the [probe assignment](../public/alevel/independent-practice/probe-screening/index.html).
+The two P1 decisions above concern **experimental inference**, not absence of
+all teaching or questions in 3.8.4.1 or 3.8.4.3. Neither a complete website
+inventory nor rendered journeys, learner duration, accessibility or production
+were verified. In particular, the RP12 Apply and gene-regulation investigation
+are relevant assignable online work, but their duration is not established.
+Prioritise the confirmed P1 objectives before lower-ranked candidates.
+
+Scope was checked against [AQA 7402 §3.7](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetics-populations-evolution-and-ecosystems-a-level-only)
+and [§3.8](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only).
+The [June 2023 7402/2 paper](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-QP-JUN23.PDF),
+[mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-MS-JUN23.PDF)
+and [examiner report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74022-WRE-JUN23.PDF),
+Q9.1–9.4, inform recognition-sequence, primer, amplification and fragment
+property demands; this single paper does not establish a frequency trend.
+Keep new contexts original and data labelled simulated.
+
+Three precision findings need separate correction before new evidence tasks.
+The following `qs` positions are zero-based source-array positions and have
+no explicit task IDs. The referenced multiple-choice questions each have
+answer key `a: 0`; `invivo.qs[1]` is an ordered list rather than an MCQ.
+
+- In [Topic 8 `ctx8.qs[4]`](../public/alevel/index.html#L3524), the feedback
+  says a primer binds the 3′ end of each template strand. For general PCR,
+  primers bind complementary flanking sequences on opposite strands; DNA
+  polymerase extends the **primer's** 3′ end toward the target. Correct the
+  confirmed endpoint error while retaining the intended key. The
+  [NHGRI genome methods chapter, p. 5](https://www.genome.gov/sites/default/files/media/files/2024-08/Green_MMBID_2001.pdf)
+  describes primers and synthesis toward one another; [NHGRI sequencing teaching](https://www.genome.gov/25019980/online-education-kit-sequencing-reactions-transcript)
+  explains extension at the growing 3′ end.
+- In [`fingerprint.qs[7]`](../public/alevel/index.html#L3467), the paternity
+  stem and explanation say a non-maternal band **must** be paternal, although
+  its mutation distractor feedback acknowledges rare exceptions. The absolute
+  claim is incorrect: a de novo repeat change can alter a child's profile.
+  Qualify the ordinary inference with an explicit no-new-mutation and reliable
+  sample assumption, retaining its key. The
+  [paternity STR study](https://pmc.ncbi.nlm.nih.gov/articles/PMC3839336/) and
+  [four-generation STR/VNTR study](https://pmc.ncbi.nlm.nih.gov/articles/PMC11326147/)
+  document repeat mutations. Keep the adjacent forensic-match limitation.
+- The [`invivo` notes and `qs[1]`/`qs[3]`](../public/alevel/index.html#L3432)
+  imply a marker establishes uptake of the desired gene, while the existing
+  ampicillin question `qs[7]` correctly distinguishes vector uptake from an
+  insert. This wording is overbroad for a vector-resistance marker, not a
+  claim that all marker systems work the same way: an insertional reporter can
+  distinguish an insert. Clarify the scenario and preserve the key and the
+  later contrast. [OpenStax Microbiology §12.1](https://openstax.org/books/microbiology/pages/12-1-microbes-and-the-tools-of-genetic-engineering)
+  describes both resistance selection and insertional screening.
+
+At review, [#248](https://github.com/mnarajos/Narajos-site/pull/248) was
+merged. Open [#260](https://github.com/mnarajos/Narajos-site/pull/260),
+[#261](https://github.com/mnarajos/Narajos-site/pull/261) and
+[#263](https://github.com/mnarajos/Narajos-site/pull/263) share the topic file
+and register but address Topic 6, RP11 and Topic 1 respectively, with #261
+and #263 stacked. Reconcile live heads before future work. Register checks
+verified the cited source positions and keys against the base, checked the
+relevant source differences and passed `git diff --check`. No content,
+learner-facing route, test or release was changed by this audit.
 
 **Topics 3–4 provision audit — source review only.** The audit used main
 `02b278e06d9d467586e0b92d09e641f54bf37d8c`, then checked the relevant source
