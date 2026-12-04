@@ -23,7 +23,7 @@
   </g>
   <path d="m287 88-3-13 10-10-4-12m4 12 13-4" fill="none" stroke="#3c6a50" stroke-width="3"/>
   <g fill="#bed3af" stroke="#31593d" stroke-width="2"><circle cx="284" cy="75" r="4"/><circle cx="294" cy="65" r="4"/><circle cx="290" cy="53" r="4"/><circle cx="307" cy="61" r="4"/></g>
-  <g font-family="system-ui,sans-serif" fill="#1c3041" font-size="16" font-weight="600">
+  <g font-family="system-ui,sans-serif" fill="#1c3041" font-size="20" font-weight="600">
     <text x="16" y="24">Extracellular fluid</text><text x="16" y="218">Cytoplasm</text>
     <text x="16" y="70">1</text><text x="128" y="70">2</text><text x="331" y="55">3</text><text x="150" y="204">4</text>
   </g>

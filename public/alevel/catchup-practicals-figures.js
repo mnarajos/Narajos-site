@@ -6,7 +6,7 @@
    title:"Reading a limiting-factor curve",
    alt:"A schematic graph plots relative photosynthesis rate against light intensity. The line rises as light increases, then levels off. The graph has no numerical data and illustrates one set of conditions.",
    caption:"Read the rising section and the plateau. Under these conditions, increasing light no longer raises the rate at the plateau; another factor can limit it. This is a schematic, not experimental data.",
-   art:`<path d="M60 32v186h211" stroke="#344958" stroke-width="2" fill="none"/><path d="M61 218C79 180 96 110 125 72S181 50 264 50" stroke="#32776d" stroke-width="4" fill="none"/><text x="20" y="124" text-anchor="middle" transform="rotate(-90 20 124)">Relative rate</text><text x="168" y="249" text-anchor="middle">Light intensity →</text><text x="154" y="37" text-anchor="middle">Plateau</text><text x="150" y="279" text-anchor="middle">Other conditions held constant</text>`
+   art:`<path d="M60 32v186h211" stroke="#344958" stroke-width="2" fill="none"/><path d="M61 218C79 180 96 94 125 72C154 50 181 50 264 50" stroke="#32776d" stroke-width="4" fill="none"/><text x="20" y="124" text-anchor="middle" transform="rotate(-90 20 124)">Relative rate</text><text x="168" y="249" text-anchor="middle">Light intensity →</text><text x="154" y="37" text-anchor="middle">Plateau</text><text x="150" y="279" text-anchor="middle">Other conditions held constant</text>`
   },
   "a5/chromat/0": {
    title:"Preparing a leaf pigment spot",
@@ -48,7 +48,7 @@
    title:"Estimating energy in dry biomass",
    alt:"A dry biomass sample burns beneath a container of a known mass of water. A thermometer measures the water temperature rise. Heating of the surroundings means not all released energy reaches the water.",
    caption:"Follow heat from the burning dry sample to the water. Measure the water mass and temperature rise; heat loss means this is an estimate of the sample's energy store.",
-   art:`<path d="M73 61v104q0 16 77 16t77-16V61Z" fill="#e3f1f6" stroke="#537a94" stroke-width="3"/><path d="M74 95h152" stroke="#537a94" stroke-width="2"/><path d="M176 34v93" stroke="#a76125" stroke-width="5"/><circle cx="176" cy="131" r="7" fill="#a76125"/><path d="M150 248q-28-20 0-50q28 30 0 50Z" fill="#e6a65f" stroke="#a76125" stroke-width="2"/><path d="M116 253h68" stroke="#596a68" stroke-width="3"/><text x="130" y="120" text-anchor="middle">Known mass</text><text x="130" y="141" text-anchor="middle">of water</text><text x="225" y="43" text-anchor="middle">Thermometer</text><text x="150" y="278" text-anchor="middle">Burn dry sample</text>`
+   art:`<path d="M73 61v104q0 16 77 16t77-16V61Z" fill="#e3f1f6" stroke="#537a94" stroke-width="3"/><path d="M74 95h152" stroke="#537a94" stroke-width="2"/><path d="M198 34v93" stroke="#a76125" stroke-width="5"/><circle cx="198" cy="131" r="7" fill="#a76125"/><path d="M150 248q-28-20 0-50q28 30 0 50Z" fill="#e6a65f" stroke="#a76125" stroke-width="2"/><path d="M116 253h68" stroke="#596a68" stroke-width="3"/><text x="130" y="120" text-anchor="middle">Known mass</text><text x="130" y="141" text-anchor="middle">of water</text><text x="225" y="24" text-anchor="middle">Thermometer</text><text x="150" y="278" text-anchor="middle">Burn dry sample</text>`
   },
   "a5/productivity/0": {
    title:"Gross and net production",

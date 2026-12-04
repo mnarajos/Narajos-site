@@ -80,7 +80,7 @@ function plantCellJobs() {
   const image = node("img");
   image.className = "catchup-photo";
   image.src = "/assets/ks3-diagrams/palisade-cell.svg";
-  image.alt = "Palisade cell with chloroplasts, nucleus, mitochondria and a cell wall labelled.";
+  image.alt = "Palisade cell with a cell wall, cell membrane, cytoplasm, vacuole, ribosomes, chloroplasts, mitochondria and a nucleus containing DNA.";
   image.width = 360;
   image.height = 280;
   leaf.append(image, node("figcaption", "Palisade cell: chloroplasts absorb light for photosynthesis."));

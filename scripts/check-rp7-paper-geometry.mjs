@@ -25,5 +25,24 @@ try {
  assert.equal((330-measured.origin)/2.5,20);
  assert.equal((measured.origin-measured.front)/2.5,run.front);
  assert.deepEqual(measured.spots,run.spots.filter(s=>s.visible).map(s=>280-s.d*2.5));
- console.log('Paper geometry stable across removal; measurement paper dimensions verified.');
+ await page.getByText('More simulation questions and saved work',{exact:true}).click();
+ await page.getByRole('button',{name:'Compare Paired examples'}).click();
+ for (const answer of [
+  'The Rf is similar; the longer run separates these spots.',
+  'Compare matched solvents and paper: partitioning affects Rf.',
+  'B has a stronger chlorophyll b spot in these model specimens.',
+  "In this model, poor solubility limits the red pigment's movement."
+ ]) {
+  await page.getByText(answer,{exact:true}).click();
+  await page.getByRole('button',{name:'Check',exact:true}).click();
+  await page.getByRole('button',{name:'Next task'}).click();
+ }
+ const examples=page.locator('#p-task .pcard svg');
+ assert.equal(await examples.count(),2);
+ for (const [i,mm] of [67,64].entries()) {
+  const plotted=await examples.nth(i).evaluate(svg=>({origin:+svg.querySelector('.c-pencil').getAttribute('y1'),guide:+svg.querySelector('.c-guide').getAttribute('y1'),centre:+svg.querySelectorAll('ellipse')[1].getAttribute('cy')}));
+  assert.ok(Math.abs((plotted.origin-plotted.guide)/1.6-mm)<0.01,`Example ${i+1} guide must match its labelled distance`);
+  if (i===1) assert.ok(Math.abs(plotted.guide-plotted.centre)<0.3,'Centre guide must meet the xanthophyll spot');
+ }
+ console.log('Paper geometry and comparison measurement guides verified.');
 } finally {await browser.close();server.close();}

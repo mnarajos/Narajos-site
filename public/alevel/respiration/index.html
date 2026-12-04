@@ -625,7 +625,7 @@ function miniGas(s,lab){const d=towards(s,5),p=clampP(START-d),Xm=mm=>72+mm*1.15
  for(let mm=0;mm<=120;mm+=20)g+=`<line class="f-thin" x1="${Xm(mm)}" y1="16" x2="${Xm(mm)}" y2="22"/><text class="f-sm" style="font-size:9px" x="${Xm(mm)}" y="32" text-anchor="middle">${mm}</text>`;
  g+=`<text class="f-sm" style="font-size:10px" x="92" y="52">${s.abs?"CO₂ absorber in":"No CO₂ absorber"}</text>`;
  g+=`<text class="f-sm" style="font-size:10px" x="92" y="66">${an?"Nitrogen, oil layer":"Air in the tube"}</text>`;
- g+=`<text class="f-sm" style="font-size:10px" x="92" y="80">${s.amt&&s.amt<1?"One-tenth of the yeast":"Yeast in glucose"}, ${s.temp} °C</text>`;
+ g+=`<text class="f-sm" style="font-size:10px" x="92" y="80">${s.amt&&s.amt<1?"One-tenth yeast":"Yeast in glucose"}, ${s.temp} °C</text>`;
  g+=`<text class="f-sm" style="font-size:10px" x="92" y="94">Capillary radius ${s.r} mm</text>`;
  return`<svg viewBox="0 0 220 150" role="img" aria-label="${esc(lab+": "+gdesc(s))}">${g}</svg>`;}
 function miniMB(temp){const t=mbEndOf(temp);
@@ -642,7 +642,7 @@ const PAIRS={
  radius:{a:{type:"gas",s:{...STD,temp:35}},b:{type:"gas",s:{...STD,temp:35,r:1}},same:"Same yeast, same conditions; only the capillary differs."}};
 function pairCard(x,L){if(x.type==="gas"){const d=towards(x.s,5),v=netV(x.s,5);
   return`<article class="pcard"><h4>Example ${L}</h4>${miniGas(x.s,"Example "+L)}<p class="pres"><b>Simulated reading after 5 minutes:</b> ${Math.abs(d)<1?"moved less than 1 mm":`moved ${Math.round(Math.abs(d))} mm ${d>0?"towards":"away from"} the yeast`}.</p><button type="button" class="btn small" data-load="${L}">Run example ${L} in the respirometer</button></article>`;}
- if(x.type==="mb"){const t=mbEndOf(x.temp);return`<article class="pcard"><h4>Example ${L}</h4>${miniMB(x.temp)}<p class="pres"><b>Simulated reading:</b> end point (no blue left) after about ${Math.round(t)} s. 1/time = ${sf(1/t,2)} s⁻¹.</p><button type="button" class="btn small" data-load="${L}">Try example ${L} in the methylene blue model</button></article>`;}
+ if(x.type==="mb"){const t=mbEndOf(x.temp);return`<article class="pcard"><h4>Example ${L}</h4>${miniMB(x.temp)}<p class="pres">The tube is shown before the end point.</p><p class="pres"><b>Simulated reading:</b> end point (no blue left) after about ${Math.round(t)} s. 1/time = ${sf(1/t,2)} s⁻¹.</p><button type="button" class="btn small" data-load="${L}">Try example ${L} in the methylene blue model</button></article>`;}
  return`<article class="pcard"><h4>Example ${L}</h4>${DIAG[x.d]()}</article>`;}
 function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same}</p>`:""}<div class="pair">${pairCard(P.a,"A")}${pairCard(P.b,"B")}</div>${P.info?`<p class="info"><b>Information:</b> ${P.info}</p>`:""}`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;const x=b.dataset.load==="A"?P.a:P.b;

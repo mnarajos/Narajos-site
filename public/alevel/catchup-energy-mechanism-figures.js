@@ -73,7 +73,7 @@
    title: "ADH changes water permeability",
    alt: "ADH in blood acts on cells of the collecting duct. More ADH increases water permeability, so more water moves by osmosis from the duct toward the surrounding tissue and blood. Urine volume falls and the urine is more concentrated.",
    caption: "Follow the water from the duct towards blood. ADH changes permeability; water moves by osmosis, rather than being pumped by ADH.",
-   art: `<text x="150" y="25" text-anchor="middle">More ADH in blood</text><path d="M150 34v25m-6-7 6 7 6-7" stroke="#344958" stroke-width="3" fill="none"/><text x="150" y="84" text-anchor="middle">Collecting duct</text><path d="M84 101v119M205 101v119" stroke="#537a94" stroke-width="5"/><text x="145" y="135" text-anchor="middle">Duct fluid</text><path d="M154 157h96m-7-7 7 7-7 7" stroke="#32776d" stroke-width="3" fill="none"/><text x="231" y="140" text-anchor="middle">Water</text><text x="236" y="187" text-anchor="middle">To blood</text><text x="150" y="250" text-anchor="middle">Less urine · more concentrated</text>`
+   art: `<text x="150" y="25" text-anchor="middle">More ADH in blood</text><path d="M150 34v25m-6-7 6 7 6-7" stroke="#344958" stroke-width="3" fill="none"/><text x="150" y="84" text-anchor="middle">Collecting duct</text><path d="M84 101v119M205 101v119" stroke="#537a94" stroke-width="5"/><text x="145" y="135" text-anchor="middle">Duct fluid</text><path d="M154 157h96m-7-7 7 7-7 7" stroke="#32776d" stroke-width="3" fill="none"/><text x="231" y="140" text-anchor="middle">Water</text><text x="246" y="187" text-anchor="middle">To blood</text><text x="150" y="250" text-anchor="middle">Less urine · more concentrated</text>`
   }
  };
  window.ALevelEnergyMechanismFigures = {render(topic,id,group) {

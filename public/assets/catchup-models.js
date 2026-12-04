@@ -92,8 +92,7 @@ export function airSac(detailed = false, thick = false) {
     ${text(160, 108, "Oxygen", blue, 20)}
     ${arrow(160, 117, 160, 174 + offset, blue, 3)}
     ${text(160, 250 + offset, "Blood in the capillary", rust, 20)}
-    ${detailed ? arrow(187, 179 + offset, 236, 169 + offset, rust) + text(255, 215 + offset, "Blood flow", rust, 20) : ""}
-    ${thick ? text(245, 165, "Thicker", rust, 20) : ""}`;
+    ${detailed ? arrow(187, 179 + offset, 236, 169 + offset, rust) + text(255, 215 + offset, "Blood flow", rust, 20) : ""}`;
   return picture(thick ? "Thicker barrier" : "An air sac and its capillary",
     diagram(thick ? "Oxygen crosses a longer path from the air sac to the capillary because the barrier is thicker."
       : "An oxygen arrow crosses from air inside one alveolus, through its wall and the capillary wall, into blood.", drawing, 320, 270 + offset),

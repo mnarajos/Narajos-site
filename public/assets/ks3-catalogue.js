@@ -11,8 +11,8 @@ import { ks3ExplanationVisuals } from "./ks3-step-visuals.js";
 import { particleAnimations } from "./ks3-particle-animations.js";
 
 const illustrations = {
-  "fair-tests": ["ramps", "A green toy car on a low ramp and a blue car on a higher ramp."],
-  "the-body": ["oxygen-route", "Arrows run from a pair of lungs to a blood vessel, then to muscle cells."],
+  "fair-tests": ["ramps", "The same toy car on a low ramp and a higher ramp."],
+  "the-body": ["oxygen-route", "Oxygen passes from the lungs into the blood, which carries it to muscle cells."],
   reproduction: ["flower", "Cross-section of a flower showing pollen moving from an anther to a stigma, with an ovule below."],
   "chemical-reactions": ["reaction-flask", "A flask with a stopper in place before mixing and while gas bubbles form. Both pictures show a closed flask."],
   "separating-techniques": ["filtration", "A mixture of sand and salt water is poured through filter paper. Sand collects in the paper. The salt solution passes through into the beaker."],
@@ -136,6 +136,7 @@ function svgCircuit(closed, neutralLamp = false) {
   }
   draw("path", { d: "M75 15H24V77H52 M69 77H136V57 M136 35V15H87 M75 1V29 M87 7V23", fill: "none", stroke: "currentColor", "stroke-width": 2 });
   draw("path", { d: closed ? "M52 77H69" : "M52 77L68 63", fill: "none", stroke: "currentColor", "stroke-width": 2 });
+  for (const cx of [52, 69]) draw("circle", { cx, cy: 77, r: 2.5, fill: "#fff", stroke: "currentColor", "stroke-width": 1.5 });
   draw("circle", { cx: 136, cy: 46, r: 11, fill: closed && !neutralLamp ? "#ffdf82" : "#f7faf8", stroke: "currentColor", "stroke-width": 2 });
   draw("path", { d: "M128 38L144 54 M128 54L144 38", fill: "none", stroke: "currentColor", "stroke-width": 2 });
   return svg;
@@ -463,12 +464,13 @@ function renderLesson(lesson, year, index) {
   });
   if (lesson.id === "health-and-lifestyle") {
     const sequence = renderVisual({type: "flow", caption: "From food to cells", panels: ["Food is eaten", "Digestion breaks large molecules into small soluble molecules", "Small intestine absorbs nutrients into blood", "Blood carries nutrients to cells"]});
+    sequence.classList.add("ks3-food-flow");
     explanation.append(sequence);
   }
   teaching.append(recallFor(lesson.id), explanation);
   if (fairTests) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),
-      element("p", "The drawing uses two colours to show the setups. In your test, use the same toy in both runs.")));
+      element("p", "In your test, use the same toy in both runs.")));
   }
   if (lesson.id === "states-of-matter") {
     teaching.append(disclosure("Compare the three arrangements", renderVisual(lesson.visual)));

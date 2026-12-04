@@ -90,7 +90,7 @@ export const topics = {
     parts: {
       A: part(243, 118, "Band around the upper arm", "Inflatable cuff", "Applies pressure around the arm."),
       B: part(385, 183, "Red vessel drawn beneath the skin", "Artery", "Carries blood away from the heart."),
-      C: part(474, 271, "Two numbers on the display", "Blood pressure reading", "Shows systolic pressure above diastolic pressure in mmHg.")
+      C: part(510, 290, "Display with two numbers", "Blood pressure reading", "Shows systolic pressure first and diastolic pressure second, in mmHg.")
     },
     questions: [
       label(["A", "B", "C"], "Follow the tube from the inflatable cuff to the monitor."),
@@ -124,7 +124,7 @@ export const topics = {
     parts: {
       A: part(156, 91, "Tip of the left arm of the Y", "Antigen-binding site", "Its shape and chemical properties allow specific binding."),
       B: part(143, 44, "Separate shape above the arm", "Antigen", "A target recognised by the antibody."),
-      C: part(301, 266, "Lower stem of the Y", "Constant region", "Can interact with other immune components.")
+      C: part(326, 266, "Lower stem of the Y", "Constant region", "Can interact with other immune components.")
     },
     questions: [
       label(["A", "B", "C"], "The antigen and antibody are different molecules. The site on the antibody binds the antigen."),
@@ -217,7 +217,7 @@ export const topics = {
     cue: "Follow the arrow from outside air to the air spaces. Compare the densely packed upper cells with the lower layer.",
     states: [["leaf", "Leaf cross-section", "The upper cells receive light. Carbon dioxide can pass through a stoma into the air spaces. This diagram shows selected tissues in one section.", "A cuticle covers the upper surface. Closely packed cells containing many chloroplasts are above a layer with open spaces. A pore interrupts the lower surface."]],
     parts: { A: part(183, 189, "Column of cells with many small green bodies", "Palisade mesophyll", "Contains many chloroplasts for photosynthesis."),
-      B: part(313, 249, "Gap between the irregular cells", "Air space", "Lets gases diffuse within the leaf."),
+      B: part(360, 266, "Gap between the irregular cells", "Air space", "Lets gases diffuse within the leaf."),
       C: part(302, 293, "Opening between two curved cells", "Stoma", "Allows gases to move between the leaf and outside air."),
       D: part(428, 91, "Thin waterproof layer at the top", "Waxy cuticle", "Reduces water loss at the surface.") },
     questions: [
@@ -299,7 +299,7 @@ export const topics = {
     cue: "Compare the two patches and the size and spread of the squares used to sample them.",
     states: [["quadrats", "Sampling two meadow patches", "Each drawn grid is one quadrat of the same area. The drawing shows sampling positions. Use the supplied counts, rather than counting drawing marks.", "Two adjacent meadow patches. Six equal square grids sample locations in each patch."]],
     parts: { A: part(120, 123, "Square grid in the left patch", "Quadrat", "Defines a standard area to sample."),
-      B: part(268, 204, "Area around the grids on the left", "Patch A", "Mown weekly in this example."),
+      B: part(255, 250, "Area around the grids on the left", "Patch A", "Mown weekly in this example."),
       C: part(520, 83, "Area around the grids on the right", "Patch B", "Mown once a term in this example.") },
     questions: [
       point("Which item defines the area used for one sample?", "A", "A quadrat gives a fixed area for each sample."),

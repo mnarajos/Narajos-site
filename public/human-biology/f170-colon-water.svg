@@ -7,7 +7,7 @@
 <g fill="#67a6bf"><circle cx="90" cy="77" r="6"/><circle cx="140" cy="77" r="6"/><circle cx="190" cy="77" r="6"/></g>
 <path d="M30 100h220v48H30z" fill="#e8d8eb" stroke="#806195" stroke-width="2"/>
 <path d="M66 100v48m37-48v48m37-48v48m37-48v48m37-48v48" stroke="#a98ab5" stroke-width="1.5"/>
-<text x="140" y="130" font-size="15">Colon lining</text>
+<path d="M140 148v5" stroke="#243e49" stroke-width="1.5"/><text x="140" y="166" font-size="15">Colon lining</text>
 <path d="M90 84v90m-6-7 6 7 6-7M190 84v90m-6-7 6 7 6-7" fill="none" stroke="#286b73" stroke-width="2.5"/>
 <text x="140" y="195" font-size="15">Tissue fluid</text>
 <rect x="35" y="212" width="210" height="42" rx="21" fill="#f2d5d0" stroke="#ad6a63" stroke-width="2"/>

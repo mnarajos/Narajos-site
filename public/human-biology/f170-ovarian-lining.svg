@@ -11,7 +11,7 @@
 <path d="M25 188h230" stroke="#b4cbce"/>
 <text x="140" y="213" font-size="15">After ovulation: lining supported</text>
 <circle cx="52" cy="261" r="25" fill="#f7ddc8" stroke="#a86e47" stroke-width="2"/><path d="M42 249q12 6 0 12t0 12M61 249q-12 6 0 12t0 12" fill="none" stroke="#a86e47" stroke-width="2"/>
-<path d="M83 260h74m-8-6 8 6-8 6" fill="none" stroke="#286b73" stroke-width="2.5"/><text x="120" y="248" font-size="15">Progesterone</text>
+<path d="M83 260h74m-8-6 8 6-8 6" fill="none" stroke="#286b73" stroke-width="2.5"/><text x="120" y="232" font-size="15">Progesterone</text>
 <rect x="171" y="240" width="80" height="40" fill="#eed0d6" stroke="#a7667e" stroke-width="2"/><path d="M171 250h80M186 250v18m17-18v14m17-14v18m17-18v14" stroke="#a7667e" stroke-width="2"/>
 <text x="52" y="307" font-size="15">Corpus</text><text x="52" y="327" font-size="15">luteum</text><text x="211" y="307" font-size="15">Lining is</text><text x="211" y="327" font-size="15">maintained</text>
 <text x="140" y="353" font-size="15">Selected roles; model not to scale.</text>

@@ -16,7 +16,7 @@
 <ellipse cx="235" cy="186" rx="22" ry="10" fill="#d8c7e4" stroke="#69447f" stroke-width="2"/>
 <path d="M26 78l6 8M90 146l6-15M229 50l-8 6M257 194l-8-6" stroke="#98451e" stroke-width="1.5" fill="none"/>
 <g fill="#98451e" font-weight="700"><text x="14" y="78">1</text><text x="81" y="157">2</text><text x="229" y="48">3</text><text x="259" y="202">4</text></g>
-<path d="M153 75v101m-6-8 6 8 6-8" fill="none" stroke="#23558c" stroke-width="2.5"/><text x="153" y="68" text-anchor="middle" >O₂</text>
+<path d="M159 75v110m-6-8 6 8 6-8" fill="none" stroke="#23558c" stroke-width="2.5"/><text x="159" y="68" text-anchor="middle" >O₂</text>
 <path d="M42 76h70m-8-6 8 6-8 6M78 81v5" fill="none" stroke="#23558c" stroke-width="2"/><text x="77" y="58" text-anchor="middle">Lipids move</text>
 <text x="140" y="220" text-anchor="middle">Cytoplasm</text>
 <text x="18" y="248">1 Head faces water</text><text x="18" y="274">2 Cholesterol among tails</text><text x="18" y="300">3 Outer carbohydrate chain</text><text x="18" y="326">4 Peripheral protein</text>
