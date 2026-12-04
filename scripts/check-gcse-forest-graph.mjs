@@ -22,6 +22,12 @@ try {
       });
       assert.ok(rects[0].right < rects[1].left,'100 tick must clear the first plotted mark');
       assert.ok(rects[2].right < rects[0].left,'axis title must clear tick labels');
+      assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
+      const inputBox=await page.locator('#numin').boundingBox();
+      const checkBox=await page.locator('#act').boundingBox();
+      assert.ok(inputBox.y+inputBox.height <= checkBox.y,'Check must not cover the answer field');
+      await page.locator('#numin').click();
+      assert.equal(await page.locator('#numin').evaluate(e=>document.activeElement===e),true);
       await page.getByText('Show data table',{exact:true}).focus();await page.keyboard.press('Enter');assert.ok(await page.locator('table').isVisible());
       await page.locator('#numin').fill(String(q.a));await page.locator('#act').focus();await page.keyboard.press('Enter');
       assert.ok((await page.locator('#fb').innerText()).includes('Correct'));
