@@ -19,6 +19,8 @@ try {
       await page.keyboard.press('Enter');
       const svg = page.locator('.scenario figure svg').first();
       assert.ok(await svg.isVisible());
+      if (id === 'epistasis') assert.ok(await page.getByText('The visual shows a separate two-enzyme pathway. Its enzymes A and B are not the E and B alleles in this question.').isVisible());
+      if (id === 'dihybrid') assert.ok(await page.getByText('The visual shows an AaBb parent as a separate example; use the parents given in this question.').isVisible());
       assert.ok((await svg.boundingBox()).width >= (width === 320 ? 235 : 299));
       assert.ok(await svg.getAttribute('aria-label'));
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
