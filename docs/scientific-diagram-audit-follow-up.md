@@ -101,3 +101,35 @@ Inspected all 14 generated choice questions at 320 px, representative tablet and
 Circuit-symbol standalone and function-context follow-up: inspected all 14 “Name the symbol” figures and all 12 available “What does it do?” figures in their generated 320 px question contexts. The drawings use the same source as the previously reviewed choices, and their alternatives describe the visible geometry without naming the component. The paired questions display their text choices and Check control; no visual source change was made. `check-gcse-symbol-figures.mjs` checks all 26 generated contexts, their exposed alternatives, keyboard selection and correct feedback at 320 and 1280 px; the site and diff checks passed. Representative choice layouts at 768 and 1280 px were inspected in the preceding review. Remaining: inspect standalone figures at tablet and desktop widths, actual browser zoom, colour-vision and manual screen-reader behaviour.
 
 Deferred P1 — function-question ambiguity: generated thermistor questions can offer both “Its resistance decreases as temperature increases” and “Has a fixed resistance at a constant temperature”. A learner could reasonably consider the latter true under constant conditions. One such generated question was reproduced; whether and how to exclude that distractor needs subject review so the intended assessment demand is preserved. The diagram and question generator are unchanged. See the corresponding commit in PR #230.
+
+## A-level generated graph choices and Venn diagrams
+
+Discovery: extracted live `DATA` question objects from `public/alevel/index.html`. Four-graph choices are drawn by `sketchSVG` from shared `GSH` curves; Venn sorting diagrams are drawn by `vennSVG` and also have a filled feedback state. Each row is a distinct assessment context; sources and repeated shapes are shared. These entries are **Not reviewed** until their actual question and feedback states, visual layout and scientific meaning are checked. Other generated question banks and uses outside `DATA` remain to discover.
+
+| Diagram set | Assessment location and purpose | Status |
+| --- | --- | --- |
+| Graph choices: a1/enzfactors question 5 | `/alevel/#topic-a1`; Which graph shows how the rate of an enzyme-controlled reaction changes as substrate concentration increases (enzyme concentration fixed)? | Not reviewed. |
+| Graph choices: a1/enzfactors question 11 | `/alevel/#topic-a1`; Which graph shows how the rate of an enzyme-controlled reaction changes as temperature increases? | Not reviewed. |
+| Venn sort: a1/nucleic question 16 | `/alevel/#topic-a1`; Tap where each feature goes: DNA only, both, or RNA only. | Not reviewed. |
+| Venn sort: a2/prok question 16 | `/alevel/#topic-a2`; Tap where each feature goes: prokaryotic cells only, both, or eukaryotic cells only. | Not reviewed. |
+| Graph choices: a2/diffusion question 14 | `/alevel/#topic-a2`; Which graph shows how the rate of facilitated diffusion changes as the concentration gradient increases? | Not reviewed. |
+| Graph choices: a2/osmosis question 16 | `/alevel/#topic-a2`; Potato cylinders are left in sucrose solutions of different concentrations. Which graph shows the percentage change in mass? | Not reviewed. |
+| Graph choices: a3/haemo question 17 | `/alevel/#topic-a3`; Which graph shows the oxyhaemoglobin dissociation curve? | Not reviewed. |
+| Graph choices: a3/heart question 18 | `/alevel/#topic-a3`; Which graph shows the pressure in the left ventricle during one cardiac cycle? | Not reviewed. |
+| Venn sort: a4/meiosis question 17 | `/alevel/#topic-a4`; Tap where each feature goes: mitosis only, both, or meiosis only. | Not reviewed. |
+| Graph choices: a4/meiosis question 18 | `/alevel/#topic-a4`; Which graph shows the mass of DNA in a cell before and during meiosis? | Not reviewed. |
+| Venn sort: a5/chemios question 12 | `/alevel/#topic-a5`; Tap where each feature goes: chloroplast only, both, or mitochondrion only. | Not reviewed. |
+| Graph choices: a5/limiting question 13 | `/alevel/#topic-a5`; Which graph shows how the rate of photosynthesis changes as light intensity increases (other factors constant)? | Not reviewed. |
+| Graph choices: a5/respiro question 12 | `/alevel/#topic-a5`; Germinating seeds take up oxygen at a steady rate over a short interval in a respirometer. Which graph shows the total volume of oxygen taken up in that interval? | Not reviewed. |
+| Venn sort: a6/eye question 13 | `/alevel/#topic-a6`; Tap where each feature goes: rods only, both, or cones only. | Not reviewed. |
+| Graph choices: a6/actionpot question 18 | `/alevel/#topic-a6`; Which graph shows the membrane potential at one point on an axon as an action potential passes? | Not reviewed. |
+| Venn sort: a6/fibres question 10 | `/alevel/#topic-a6`; Tap where each feature goes: slow skeletal muscle fibres only, both, or fast skeletal muscle fibres only. | Not reviewed. |
+| Graph choices: a6/glucose question 15 | `/alevel/#topic-a6`; Which graph shows the blood glucose concentration of a healthy person after a meal containing carbohydrate? | Not reviewed. |
+| Venn sort: a7/speciation question 11 | `/alevel/#topic-a7`; Tap where each feature goes: natural selection only, both, or genetic drift only. | Not reviewed. |
+| Venn sort: a7/speciation question 12 | `/alevel/#topic-a7`; Tap where each feature goes: allopatric speciation only, both, or sympatric speciation only. | Not reviewed. |
+| Graph choices: a7/interact question 9 | `/alevel/#topic-a7`; Field counts show repeated prey peaks. Predator numbers rise after each prey peak and fall as food becomes scarce. Which graph fits the predator counts? | Not reviewed. |
+| Graph choices: a7/interact question 10 | `/alevel/#topic-a7`; A model assumes a small rabbit population grows rapidly once established and then approaches a constant carrying capacity. Which graph fits the model? | Not reviewed. |
+| Venn sort: a7/traps7 question 13 | `/alevel/#topic-a7`; Sort each assumption: Hardy–Weinberg principle, mark–release–recapture, or both? | Not reviewed. |
+| Graph choices: a8/fragments question 13 | `/alevel/#topic-a8`; Which graph shows the number of copies of a DNA fragment over the first few cycles of the polymerase chain reaction? | Not reviewed. |
+| Venn sort: a8/invivo question 10 | `/alevel/#topic-a8`; Tap where each feature goes: in vivo cloning only, both, or the polymerase chain reaction (PCR) only. | Not reviewed. |
+| Venn sort: p3s/controls question 7 | `/alevel/#topic-p3s`; Tap where each feature goes: control variable only, both, or control experiment only. | Not reviewed. |
