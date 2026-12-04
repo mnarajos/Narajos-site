@@ -30,6 +30,10 @@ Each unit chat starts a separate branch from freshly fetched main, owns only uni
 
 At main `66de79e0`, `public/human-biology/challenge.js` selects unit-level examined-unit Revise with `core` only; area Revise includes all non-`stretch` levels, including `apply`. Lesson and area Challenge select `stretch` alone, and unit Challenge also selects `stretch`. Thus availability of ordinary application varies by entry route, and a legacy label is not evidence of upper-end demand. Existing direct question routes and resumed queues must continue to work. Audit actual items and their comparators before reallocation; do not relabel the entire bank by assumption. Next shared change should establish explicit evidence-based allocation, include ordinary application in unit-level Revise, preserve useful optional Stretch, and verify route selections, family rotation, session recovery and progress across old and new data. This is an observed selection gap, not a completed whole-bank difficulty audit.
 
+## Reviewed progression items
+
+The final items `p-cell-protein-route-challenge` and `p-f171-monitoring-repeats-challenge` ask for short explanations of a specified transport failure or a measurement offset. These are useful ordinary examination-style applications, rather than established upper-end tasks. Their route level is `apply`; their IDs, wording, sequence stage and saved progress remain unchanged. New higher-demand candidates in #264 and #257 supply more independent evidence selection and reasoning, subject to review and integration. This is a two-item decision, not a whole-bank calibration; all other legacy labels remain to be reviewed.
+
 ## Examined-unit bank baseline · 4 December 2026
 
 At main `c1204614`, the loaded fixed bank (bank, extensions, question families and generated progression items; excluding generated skills, lesson checks and flashcards) contains the following. `Level` is the authored legacy label, not a verified difficulty or exclusive route; variants are counted as separate questions. Family totals count only explicitly tagged families and additional variants beyond the first in each family, not distinct specification objectives.

@@ -1138,7 +1138,12 @@ function route(r,renderer){
   var relatedScope=(byId[scope]?.unit===unit||ladders?.get(scope)?.unit===unit)&&(window.KeystoneHumanLessons?.[unit+"/"+source[2]]?.further||[]).some(function(item){return item[0]==="challenge/"+unit+"/"+scope;});
   var buildScope=window.KeystoneHumanCatchup?.practiceScope(unit,source[2])===scope;
   var reproductionTransfer=unit==="f175"&&source[2]==="a1"&&scope==="f175-transport";
-  if(source[1]!==unit||(!lessonScope&&!relatedScope&&!buildScope&&!reproductionTransfer)||!filter(unit,scope).length)return intro(unit);
+  // An existing lesson Challenge may contain an item whose reviewed route level
+  // has since changed. Let that exact saved session finish, even if no new set
+  // can currently be started for the lesson.
+  const savedLesson=challengeLesson&&restore(topicKey(unit,scope));
+  const resumeLesson=savedLesson&&savedLesson.unit===unit&&savedLesson.scope===scope&&savedLesson.route===r&&savedLesson.returnTo===origin;
+  if(source[1]!==unit||(!lessonScope&&!relatedScope&&!buildScope&&!reproductionTransfer)||(!filter(unit,scope).length&&!resumeLesson))return intro(unit);
  }
  var learning=scopedLearning(scope);
  if(learning&&(!studyArea(unit,learning[1])||!filter(unit,scope).length)){

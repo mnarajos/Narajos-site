@@ -5,6 +5,9 @@
 var db=window.KeystoneHumanChallenges;if(!db)return;
 var byId={};db.questions.forEach(function(q){byId[q.id]=q;});
 var points=[];
+// These reviewed final sequence items ask ordinary examination-style application.
+// Their sequence stage and IDs stay unchanged; the level controls mixed-route allocation.
+var ordinaryApplication=new Set(["p-cell-protein-route-challenge","p-f171-monitoring-repeats-challenge"]);
 function C(stem,options,explain){return {type:"single",stem:stem,options:options,correct:0,model:options[0],explain:explain};}
 function W(stem,markPoints,explain){return {type:"written",stem:stem,markPoints:markPoints,model:markPoints.join(" "),explain:explain};}
 function N(stem,correct,answerUnit,explain){return {type:"number",stem:stem,correct:correct,answerUnit:answerUnit,tolerance:1e-6,model:correct+" "+answerUnit,explain:explain};}
@@ -14,6 +17,7 @@ function T(anchor,statement,cue,foundation,diagnostic,challenge){
  var id="p-"+anchor,stages=["foundation","diagnostic","challenge"],levels=["warmup","core","stretch"],newIds=[];
  [foundation,diagnostic,challenge].forEach(function(q,i){
   Object.assign(q,{id:id+"-"+stages[i],unit:a.unit,area:a.area,section:a.section,point:id,stage:stages[i],level:levels[i],objective:statement,misconception:diagnostic.explain,hintCue:cue});
+  if(ordinaryApplication.has(q.id))q.level="apply";
   if(i===0){q.warmup=true;q.onRamp=true;}
   db.questions.push(q);byId[q.id]=q;newIds.push(q.id);
  });
