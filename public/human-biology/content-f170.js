@@ -507,6 +507,48 @@ window.KeystoneHumanData={
               "a": "Pancreas",
               "aliases": [],
               "explain": ""
+            },
+            {
+              "id": "2.1.2-05",
+              "q": "Which structure normally starts the heartbeat's electrical signal?",
+              "a": "Sinoatrial node",
+              "aliases": ["SA node", "SAN", "Sino-atrial node", "Natural pacemaker", "Pacemaker"],
+              "explain": "The SA node is normally the heart's pacemaker; autonomic nerves adjust its rate."
+            },
+            {
+              "id": "2.1.2-06",
+              "q": "What does the AV node do before the signal reaches the ventricles?",
+              "a": "It briefly delays conduction, helping the atria contract before the ventricles.",
+              "aliases": [],
+              "explain": "The AV node conducts an electrical signal. It is not an atrioventricular valve."
+            },
+            {
+              "id": "2.1.2-07",
+              "q": "Name the conducting pathway from the AV node into ventricular muscle.",
+              "a": "Bundle of His, then Purkinje fibres",
+              "aliases": ["Bundle of His and Purkinje fibres", "AV bundle and Purkinje fibres", "Bundle of His and Purkyne fibres"],
+              "explain": "These specialised fibres distribute electrical activity to the ventricles; they are not blood vessels."
+            },
+            {
+              "id": "2.1.2-08",
+              "q": "Which chambers normally contract first after the SA node fires?",
+              "a": "The atria",
+              "aliases": ["Atria", "Both atria", "Right and left atria", "Left and right atria"],
+              "explain": "The signal spreads through the atria before ventricular contraction."
+            },
+            {
+              "id": "2.1.2-09",
+              "q": "Compare sympathetic and parasympathetic effects on heart rate.",
+              "a": "Sympathetic activity tends to increase heart rate; parasympathetic activity tends to decrease it.",
+              "aliases": [],
+              "explain": "These autonomic signals adjust the rate of the heart's own pacemaker."
+            },
+            {
+              "id": "2.1.2-10",
+              "q": "The atria receive an electrical signal, but it cannot travel through the bundle of His. Explain how atrial and ventricular activation may differ.",
+              "a": "The atria can still be activated, but their usual signal cannot reach the ventricular fibres through that pathway; normal ventricular timing may be disrupted.",
+              "aliases": [],
+              "explain": "Atria can still receive the original signal. Other pacemaker activity or a different route may activate ventricles, so the observation alone does not prove they stop."
             }
           ],
           "scenario": {
