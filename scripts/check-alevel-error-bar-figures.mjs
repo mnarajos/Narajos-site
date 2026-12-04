@@ -24,6 +24,12 @@ try {
       const caption=page.locator('.rate-axis-caption');assert.equal(await caption.isVisible(),width===320);
       assert.deepEqual(await caption.locator(':scope > span').allTextContents(),captions[fig]);
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
+      if(fig==='ebStomata'){
+        const label=await page.locator('#qf > figure svg').first().getAttribute('aria-label');
+        assert.match(label,/Upper surface: 40, range 28 to 52/);
+        assert.match(label,/Lower surface: 180, range 160 to 200/);
+        assert.doesNotMatch(label,/overlap|separated/i);
+      }
       if(fig==='ebScatter'){
         const svg=page.locator('#qf > figure svg').first();
         const label=svg.locator('text').filter({hasText:'r ='});
