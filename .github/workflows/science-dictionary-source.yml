@@ -1,0 +1,35 @@
+name: Check science dictionary source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/science-dictionary/**'
+      - 'public/dictionary/data.json'
+      - 'scripts/import-science-dictionary.py'
+      - 'scripts/check-science-dictionary-source.py'
+      - '.github/workflows/science-dictionary-source.yml'
+  pull_request:
+    paths:
+      - 'data/science-dictionary/**'
+      - 'public/dictionary/data.json'
+      - 'scripts/import-science-dictionary.py'
+      - 'scripts/check-science-dictionary-source.py'
+      - '.github/workflows/science-dictionary-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install workbook reader
+        run: python -m pip install openpyxl==3.1.5
+      - name: Check approved source reproduces published data
+        run: python scripts/check-science-dictionary-source.py
