@@ -36,7 +36,7 @@ const comparisons = {
   },
   "acids-and-alkalis": {
     original: "Before adding alkali", change: "Add a little alkali to A",
-    prompt: "If the pH of A rises, must the liquid have become alkaline? Look at its new position relative to 7.",
+    prompt: "If the pH of A rises, must the liquid have become alkaline? Compare its new reading with 7.",
     visual: {type: "ph", caption: "New reading for A and the unchanged comparison solutions", panels: [{label: "A", value: 5}, {label: "B", value: 7}, {label: "C", value: 10}]},
     notice: "A has moved closer to 7. It is less acidic and still has a pH below 7."
   },
