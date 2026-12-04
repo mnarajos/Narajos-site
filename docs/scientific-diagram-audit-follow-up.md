@@ -299,7 +299,7 @@ Inspected the worked isotope comparison at 320 and 768 px and the ion comparison
 
 Inspected the worked example with its surrounding explanation at 320, 768 and 1280 px on the PR #198 branch. The later first question supplies a table of arrangements and leaves the comparison to the pupil; keyboard selection and correct feedback passed at 320 and 1280 px. The full shared periodic table appears in both lesson and worked example, resulting in a long mobile page; defer deciding whether to reduce this repetition until its teaching role and shared contexts are assessed. No source changed. Contrast, colour-vision simulation, actual zoom, screen-reader and other reuse checks remain. See PRs #198 and #230; the shared periodic-table repairs remain owned by their existing work.
 
-Further discovery, **Not reviewed**: source references in `school-catchup-year9-scaffolds.js` identify candidate stills for folded exchange surfaces, concentrated-brine cell, transport comparisons, gut transport, lamp efficiency, dissolved ions and tissue growth. Confirm that each state actually mounts, group any reused sources, and inspect teaching and assessment contexts before assigning outcomes; this list is not visual or scientific verification. See PR #230.
+Further discovery, **Not reviewed**: source references in `school-catchup-year9-scaffolds.js` identify candidate stills for folded exchange surfaces, concentrated-brine cell, lamp efficiency, dissolved ions and tissue growth. Confirm that each state actually mounts, group any reused sources, and inspect teaching and assessment contexts before assigning outcomes; this list is not visual or scientific verification. See PR #230.
 
 
 ## Year 9 cell-structure scaffold diagrams
@@ -313,3 +313,13 @@ These stills in `public/assets/school-catchup-year9-scaffolds.js` appear in succ
 | `plantCellJobs()` — compare a palisade cell with a root hair cell | Reviewed — no change for the new root-hair schematic. Its leader identifies the extension and the caption relates it to absorption. The palisade SVG and its small phone labels are tracked in PR #198. |
 
 Inspected the animal-cell state at 320 px, muscle state at 320 and 768 px, and plant comparison at 320 and 1280 px, in their actual lesson journey on the PR #198 branch. The first three associated questions were reached and answered with keyboard controls and positive feedback at 320, 768 and 1280 px. The teaching illustrations remain visible when each check opens, as deliberate scaffolding; no new assessment cues or source changes were added. Other width/state inspections, contrast, colour-vision, actual zoom, manual screen-reader and further reuse checks remain. See PRs #198 and #230.
+
+
+## Year 9 transport scaffold diagrams
+
+| Source and teaching context | Outcome |
+| --- | --- |
+| `transportComparison()` / `concentrationPanel()` in `public/assets/school-catchup-year9-scaffolds.js`, `/science-catch-up/lesson/?topic=active-transport`, step 1 | Reviewed — no change. The two panels compare net diffusion from higher to lower concentration with carrier-mediated movement from lower to higher; particle counts and labels distinguish the sides. The diffusion caption limits the illustration to particles that can cross the membrane. |
+| `gutTransport()` / `concentrationPanel()` in the same file, active-transport step 3 | Reviewed — no change. The labelled lumen and cell, particle counts, carrier and direction arrow illustrate a lower-to-higher concentration example. The caption identifies energy from respiration; the carrier intentionally intersects the membrane. |
+
+Inspected both step-1 panels at 320 and 768 px and the gut panel at 320 and 1280 px in the actual lesson journey on the PR #198 branch. Inspected the step-3 question at 320 px: its separate assessment diagram supplies the concentration comparison without naming the process; the teaching panel is behind the question overlay. All three initial questions accepted keyboard responses and advanced with positive feedback at 320, 768 and 1280 px. No diagram or assessment content changed. Other width/state inspections, colour-vision, measured contrast, actual zoom, manual screen-reader and additional reuse checks remain. See PRs #198 and #230.
