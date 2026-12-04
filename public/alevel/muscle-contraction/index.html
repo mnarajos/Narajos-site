@@ -105,7 +105,7 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .f-zero{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
 .f-dot{fill:var(--acc)}.f-dot2{fill:var(--ink)}
 /* Page-specific: task cards, apparatus, controls */
-.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow)}
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow);overflow-wrap:anywhere}
 .task.done{border-left-color:var(--good)}
 .task p{margin:.3rem 0}
 .task .need{font-size:.93rem;margin:.5rem 0}
@@ -281,7 +281,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .ordl{padding-left:1.6rem}.ordl li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border:1.5px solid var(--line);border-radius:10px;padding:.35rem .5rem;margin:.3rem 0;background:var(--card)}.ordl li.wrong{border-color:var(--bad)}.ordl li.right{border-color:var(--good)}.ordl .ob{display:flex;gap:.25rem;flex:none}.ordl .ob .btn{min-width:44px}
 @media (prefers-reduced-motion:reduce){.a-ap{stroke-dasharray:none}}
 /* Allow header and section controls to wrap on phones, including with enlarged text. */
-@media (max-width:480px){.top-inner{flex-wrap:wrap}.phases{flex-wrap:wrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}}
+@media (max-width:480px){.top-inner{flex-wrap:wrap}.phases{flex-wrap:wrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}.task .opt{gap:.4rem;padding:.5rem}.task .opt .mark:empty{display:none}}
 .player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:nowrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
 @media (max-width:480px){.player .ws{display:none}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem}}
 

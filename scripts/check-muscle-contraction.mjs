@@ -171,7 +171,29 @@ try {
  await large.getByRole('radio',{name:/Ca²⁺ exposes binding sites so heads attach/}).tap();
  await large.locator('#task-h1 [data-act="check"]').tap();
  assert.match(await large.locator('#task-h1 .fb.good').innerText(),/without ATP they cannot detach/);
- assert(await largeFits());await largeContext.close();
+ await large.locator('#task-h1 [data-act="adv"]').tap();
+ const longTask=large.locator('#task-h2');
+ const textFits=selector=>large.evaluate(selector=>{
+  const parent=document.querySelector(selector),box=parent.getBoundingClientRect(),walker=document.createTreeWalker(parent,NodeFilter.SHOW_TEXT);let node;
+  while((node=walker.nextNode())){if(!node.textContent.trim())continue;const range=document.createRange();range.selectNodeContents(node);
+   for(const r of range.getClientRects())if(r.left<box.left-1||r.right>Math.min(box.right,innerWidth)+1)return false;}
+  return parent.scrollWidth<=parent.clientWidth+1;
+ },selector);
+ assert(await largeFits());assert(await textFits('#task-h2 legend'));
+ assert(await large.evaluate(()=>[...document.querySelectorAll('#task-h2 .opt')].every(e=>e.getBoundingClientRect().height>=44)));
+ assert(await large.evaluate(()=>['hydrolysed','stimulate'].every(word=>{
+  const span=[...document.querySelectorAll('#task-h2 .otext')].find(e=>e.textContent.includes(word)),node=span.firstChild,start=node.textContent.indexOf(word),range=document.createRange();
+  range.setStart(node,start);range.setEnd(node,start+word.length);return range.getClientRects().length===1;
+ })));
+ await longTask.getByRole('radio',{name:/Ca²⁺ cannot be pumped back/}).tap();
+ await longTask.getByRole('button',{name:'Check',exact:true}).tap();
+ assert.match(await longTask.locator('.fb.bad').innerText(),/acetylcholinesterase/);
+ assert(await largeFits());assert(await textFits('#task-h2 legend'));assert(await textFits('#task-h2 .fb.bad'));
+ await longTask.getByRole('button',{name:'Try this one again'}).tap();
+ const largeCorrect=longTask.getByRole('radio',{name:/ACh is hydrolysed more slowly/});await largeCorrect.focus();await large.keyboard.press('Space');
+ const largeCheck=longTask.getByRole('button',{name:'Check',exact:true});await largeCheck.focus();await large.keyboard.press('Enter');
+ assert.match(await longTask.locator('.fb.good').innerText(),/prolong depolarisation/);assert(await largeFits());assert(await textFits('#task-h2 .fb.good'));
+ await largeContext.close();
  // A result saved before the wording change still refers to the same keyed option.
  const saved=await browser.newPage();
  await saved.addInitScript(()=>localStorage.setItem('nj-muscle-v1',JSON.stringify({st:{area:'challenge',sec:5,res:{h1:'ind',h2:'ind'},adv:{h1:true},pick:{'h2:0':0}},runs:[],cid:0})));
