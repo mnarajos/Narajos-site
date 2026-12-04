@@ -373,7 +373,7 @@
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = topic7[0].render("a7", topic7[1], topic7[2]);
-      if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession"].includes(family.id)) {
+      if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono"].includes(family.id)) {
         const diagram = box.querySelector(".kc-visual-art-compact svg");
         if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
       }
@@ -451,6 +451,8 @@
         relevantVisual.prepend(node("p", "This coordinate diagram shows a separate 4 m by 4 m habitat, not the 100 m² field in the worked example."));
       } else if (family.id === "a7codom" && relevantVisual) {
         relevantVisual.prepend(node("p", "The diagram illustrates codominance in flowers; the worked cross uses ABO blood groups."));
+      } else if (family.id === "a7mono" && relevantVisual) {
+        relevantVisual.prepend(node("p", "The diagram uses A and a for the same cross pattern as T and t in the worked example."));
       }
       art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
       previous.disabled = index === 0 && !backToIdea;
