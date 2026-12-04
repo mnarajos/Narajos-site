@@ -75,6 +75,7 @@ try {
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       await pilot.getByRole('link',{name:/Continue: Connect structure/}).press('Enter');
       await pilot.getByRole('heading',{name:'Connect structure to enzyme action'}).waitFor();
+      assert.match(await pilot.innerText(),/starch test.*no-enzyme tube.*blue-black iodine results.*could miss partial breakdown/is);
       await pilot.getByRole('radio',{name:/active site can be complementary/}).check();
       await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
       await pilot.getByRole('link',{name:/Continue: Look beyond/}).press('Enter');
@@ -156,10 +157,15 @@ try {
       assert.match(await page.locator('main').innerText(),/25–45 minutes/);
       assert.equal(await page.locator('details.answer').count(),10);
       assert.equal(await page.locator('details.answer[open]').count(),0);
-      const ipRows=await page.locator('#assay table tbody tr').evaluateAll(xs=>xs.map(tr=>Array.from(tr.querySelectorAll('td'),x=>Number(x.textContent))));
-      assert.deepEqual(ipRows.map(([active,blank])=>active-blank),[12,3]);
-      assert.deepEqual(ipRows.map(([active,blank])=>(active-blank)/6),[2,0.5]);
-      assert.equal((ipRows[1][0]-ipRows[1][1])/(ipRows[0][0]-ipRows[0][1])*100,25);
+      const ipRows=await page.locator('#time-course table tbody tr').evaluateAll(xs=>xs.map(tr=>[Number(tr.querySelector('th').textContent),...Array.from(tr.querySelectorAll('td'),x=>Number(x.textContent))]));
+      assert.deepEqual(ipRows,[[0,100,100,100],[5,99,80,95],[10,98,65,90],[15,97,55,86]]);
+      assert.equal((ipRows[0][2]-ipRows[1][2])/5,4,'X decreases by four percentage points per minute over 0–5 min');
+      assert.equal((ipRows[2][2]-ipRows[3][2])/5,2,'X decreases by two percentage points per minute over 10–15 min');
+      const bufferLoss=ipRows[0][1]-ipRows[3][1];
+      assert.deepEqual([ipRows[0][2]-ipRows[3][2]-bufferLoss,ipRows[0][3]-ipRows[3][3]-bufferLoss],[42,11],'background-corrected decreases');
+      assert.match(await page.locator('#time-course').innerText(),/large-fragment fraction.*does not identify the smaller products/is);
+      assert.match(await page.locator('#interpret').textContent(),/assay estimates M remaining in large fragments, not free xylose/i);
+      assert.match(await page.locator('#design').innerText(),/untreated X, heat-treated X and a buffer control.*60%, 94% and 97%/is);
       for(let i=1;i<=10;i++){
         const review=page.getByLabel(`Review answer ${i}`,{exact:true});
         assert.equal(await review.count(),1);
@@ -168,10 +174,13 @@ try {
         assert.match(await review.locator('..').innerText(),/Check:.*Model:/s);
         await review.press('Enter');
       }
-      await page.getByLabel('Review answer 3',{exact:true}).press('Enter');
-      assert.match(await page.locator('details.answer[open]').innerText(),/12 µmol.*2 µmol min⁻¹.*3 µmol.*0.5 µmol min⁻¹/s);
-      await textFits(page,'#assay table th, #assay table td, #assay table caption',`Assignment table ${width}`);
-      assert(await page.locator('#assay .table-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'assignment table fits without clipping');
+      await page.getByLabel('Review answer 4',{exact:true}).press('Enter');
+      assert.match(await page.locator('details.answer[open]').innerText(),/4 percentage points min⁻¹.*2 percentage points min⁻¹/s);
+      await page.getByLabel('Review answer 4',{exact:true}).press('Enter');
+      await page.getByLabel('Review answer 5',{exact:true}).press('Enter');
+      assert.match(await page.locator('details.answer[open]').innerText(),/42 percentage points.*11 percentage points/s);
+      await textFits(page,'#time-course table th, #time-course table td, #time-course table caption',`Assignment table ${width}`);
+      assert(await page.locator('#time-course .table-scroll').evaluate(el=>el.scrollWidth<=el.clientWidth+1),'assignment table fits without clipping');
       await audit(page,'main',`Independent Practice ${width}`);
       await page.screenshot({path:`/tmp/polymer-practice-${width}.png`,fullPage:true});
       for(const hash of ['#lesson-a1-pass1','#lesson-a1-ctx1','#exam-causal','#practical-1']){

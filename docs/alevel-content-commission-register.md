@@ -284,18 +284,22 @@ The [learning module](../public/alevel/polymer-specificity/learning.js),
 [assignment](../public/alevel/independent-practice/polymer-evidence/index.html)
 and [focused browser check](../scripts/check-alevel-polymer-evidence.mjs)
 contain the maintained tasks and tests.
-The worked assay averages are 17/5 = 3.4 and 1/5 = 0.2 µmol min⁻¹; the
-assignment averages are 12/6 = 2 and 3/6 = 0.5 µmol min⁻¹, with a 4:1 ratio and
-25% comparison. The models identify these as interval averages, not necessarily
-initial rates, and qualify binding and exclusive-specificity claims.
+The worked assay averages are 17/5 = 3.4 and 1/5 = 0.2 µmol min⁻¹. The
+assignment instead uses a simulated plant-wall time course: X falls by 4 and
+2 percentage points min⁻¹ over the stated intervals; after subtracting the
+buffer decrease, the 15-minute decreases are 42 and 11 percentage points for
+X and Y. Its large-fragment measurement does not identify free xylose. Models
+distinguish interval averages from initial rates and qualify binding claims.
 
 Local Chromium checks at 320 and 1280 CSS px covered the real course shell,
 all eight new tasks, the original teaching and question returns (checked and
 unchecked), route switching and restored drafts, Hint/Help, simulated data,
 calculation keys, each independent review, scoped axe checks and table reflow.
+A two-way same-tab check also verifies that both concept entrances share the latest draft and
+review state, including the in-memory fallback when storage is unavailable.
 Poppins fixtures, a narrow dark-mode check and representative desktop and
-narrow screenshots were inspected. Topic 1 route and precision suites, course and practical navigation, and the
-website check passed. The shared pilot keeps responses in this browser tab via
+narrow screenshots were inspected. Topic 1 route and precision suites, course
+and practical navigation, and the website check passed. The shared pilot keeps responses in this browser tab via
 `sessionStorage` and in memory; if storage is blocked, the page reports that the
 response is kept on the current page only. The existing course reset handler
 clears its main local-storage records but does not clear tab-scoped pilot drafts
