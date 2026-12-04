@@ -81,8 +81,10 @@ jobs:
         run: node scripts/check-alevel-family-trees.mjs
       - name: Test A-level Topic 7 navigation journeys
         run: node scripts/check-alevel-topic7-navigation.mjs
-      - name: Test A-level Topic 6 learning routes
-        run: node scripts/check-alevel-topic6-routes.mjs
+      - name: Test A-level Topic 6 learning routes and precision
+        run: |
+          node scripts/check-alevel-topic6-routes.mjs
+          node scripts/check-alevel-topic6-precision.mjs
       - name: Test A-level pilot transfers
         run: node scripts/check-alevel-pilot-transfer.mjs
       - name: Test A-level practical activities
