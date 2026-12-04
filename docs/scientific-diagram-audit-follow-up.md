@@ -533,3 +533,13 @@ Inspected the listed worked states and surrounding explanations at 320 px, fract
 | `genetic-test.svg`, `/human-biology/#catchup/f172/a3`, worked steps 1–2 | Reviewed — no change in these reuses. The labelled sites and boxes distinguish the tested variant from the untested variant; the caption explains that the dots represent sites, not results. |
 
 Inspected the listed worked states and explanations at 320 px, and the genetic-test placement at 1280 px on the PR #198 branch. Full phone page views show the figures within the lesson column; used existing controls to advance. No source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+## Human Biology inheritance, glucose and trial worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `punnett-cross.svg`, `/human-biology/#catchup/f172/a2`, worked steps 1–2 | Reviewed — no change in these reuses. The gamete headings and four combinations agree with the equally likely Rr × Rr example; the completed grid is part of a worked explanation. |
+| `f174-glucose-feedback.svg`, `/human-biology/#catchup/f174/a3`, worked step 3 | Reviewed — no change in this reuse. The two labelled, simplified pathways distinguish insulin-associated uptake and storage from glucagon-associated liver glucose release. |
+| `f177-random-blind.svg`, `/human-biology/#catchup/f177/a2`, worked steps 2–3 | Reviewed — no change in these reuses. Labels and arrows distinguish chance allocation, the two groups and an assessor hidden from group identity; icons are explicitly not counts. |
+
+Inspected the listed worked states and explanations at 320 px, the inheritance grid at 768 px, and the glucose and trial views at 1280 px on the PR #198 branch. The full phone glucose view keeps both pathways in the lesson column. Used existing controls to advance; no source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
