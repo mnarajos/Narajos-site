@@ -63,7 +63,7 @@ Atomic and ion accessibility follow-up: Chromium exposed duplicate radio names f
 
 ## GCSE working-scientifically targets
 
-Discovery: `tgtSVG` in `public/gcse/index.html` generates four static choices in level 2 of `/gcse/#practice-ws`. The question may request any of the four combinations of accuracy and precision; the same four drawings are reused each time. This was discovered outside the `DATA` question banks. Separately, the generated circuit-symbol choices in `LEVELS.circsym` also reuse `dcSVG`; they remain **Not reviewed** in this follow-up and need their own question-context, science and accessibility review.
+Discovery: `tgtSVG` in `public/gcse/index.html` generates four static choices in level 2 of `/gcse/#practice-ws`. The question may request any of the four combinations of accuracy and precision; the same four drawings are reused each time. This was discovered outside the `DATA` question banks. The generated circuit-symbol choices in `LEVELS.circsym` also reuse `dcSVG`; their review is recorded below.
 
 | Diagram | Purpose and review outcome |
 | --- | --- |
@@ -73,3 +73,26 @@ Discovery: `tgtSVG` in `public/gcse/index.html` generates four static choices in
 | Spread hits away from the centre (`nn`) | Reviewed — no change. The group is spread and displaced from the true value. |
 
 Compared the actual generated question before and after at 320, 768 and 1280 px. The two adjusted groups remain close to their original mean positions and are distinguishable from the spread groups; the centre marker remains visible. The SVGs in answer choices are now hidden from assistive technology because the adjacent description already supplies the same information; the radio names describe positions without stating the assessed accuracy or precision. `check-gcse-science-targets.mjs` exercises all four generated prompts, unique radio names, five marks per option, keyboard selection and correct feedback at 320 and 1280 px. The existing covalent-choice, GCSE selection, site and diff checks passed. Inspected a 320 px grayscale capture; the cross shape and central marker remain distinguishable. Crosses have 6.54:1 contrast against the white targets by calculation. Other colour-vision simulations, dark theme, actual browser zoom and manual screen-reader checks remain. See the corresponding commit in PR #230.
+
+## GCSE generated circuit symbols
+
+Discovery: the 14 `CS` / `csSVG` drawings in `public/gcse/index.html` appear in `/gcse/#practice-circsym`. The same source is used as a standalone figure for “Name the symbol” and “What does it do?” questions, and as one of four choices for “Tap the symbol”. The latter includes similar distractors. These generated questions were not included in the `DATA` figure extraction. Assessment descriptions identify visible shapes rather than the answer.
+
+| Symbol source | Audit outcome |
+| --- | --- |
+| `cell` | Updated and verified — P1: removed the repeated choice announcement. The single long and short lines remain distinct. |
+| `battery` | Updated and verified — P1: removed the repeated choice announcement. Deferred P2: obtain subject review of whether the dashed connection between the depicted cells is sufficiently clear as a battery convention. |
+| `open switch` | Updated and verified — P1: removed the repeated choice announcement. The visible lever leaves a gap. |
+| `closed switch` | Updated and verified — P1: removed the repeated choice announcement. The lever meets the second contact. |
+| `lamp` | Updated and verified — P1: removed the repeated choice announcement. The cross distinguishes it from the lettered meters. |
+| `resistor` | Updated and verified — P1: removed the repeated choice announcement. The unmarked rectangle distinguishes it from the fuse and adjustable forms. |
+| `variable resistor` | Updated and verified — P1: removed the repeated choice announcement. The diagonal arrow distinguishes it from the thermistor. |
+| `fuse` | Updated and verified — P1: removed the repeated choice announcement. The line through the rectangle distinguishes it from the fixed resistor. |
+| `diode` | Updated and verified — P1: removed the repeated choice announcement. The triangle and bar remain distinct from the LED's additional outward arrows. |
+| `LED` | Updated and verified — P1: removed the repeated choice announcement. Outward arrows distinguish it from the plain diode and inward-arrow LDR. |
+| `LDR` | Updated and verified — P1: removed the repeated choice announcement. The inward arrows and circle distinguish it from adjustable resistors and the LED. |
+| `thermistor` | Updated and verified — P1: removed the repeated choice announcement. Its bent diagonal line differs from the variable resistor's arrow. |
+| `ammeter` | Updated and verified — P1: removed the repeated choice announcement. The A distinguishes it from the voltmeter and lamp. |
+| `voltmeter` | Updated and verified — P1: removed the repeated choice announcement. The V distinguishes it from the ammeter and lamp. |
+
+Inspected all 14 generated choice questions at 320 px, representative tablet and desktop contexts, and the 320 px standalone LDR figure question. Compared representative choice views before/after at 320 and 1280 px; drawings and answers are unchanged. The standalone figure still exposes its shape description. The symbols use shape and line direction rather than colour alone; inspected an LED choice in dark theme, and calculated ink/background contrast of 13.30:1 in light and 12.49:1 in dark. `check-gcse-symbol-choice-descriptions.mjs` exercises all 14 choice questions, their unique radio names, keyboard selection and feedback at 320 and 1280 px, plus the standalone-figure accessibility path. Accuracy-target, GCSE selection, site and diff checks passed. Further standalone and function-question contexts, browser zoom, colour-vision simulation and manual screen-reader checks remain. See the corresponding commit in PR #230.
