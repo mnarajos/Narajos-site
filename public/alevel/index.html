@@ -554,6 +554,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/immunity/learning.css">
 <link rel="stylesheet" href="/alevel/polymer-specificity/learning.css">
 <link rel="stylesheet" href="/alevel/fractionation-evidence/learning.css">
+<link rel="stylesheet" href="/alevel/adh-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/energy-transfers/activities.css">
 <link rel="stylesheet" href="/alevel/nutrient-cycles/learning.css">
 <link rel="stylesheet" href="/alevel/plant-transport/plant-transport.css">
@@ -629,6 +630,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/immunity/learning.js"></script>
 <script src="/alevel/polymer-specificity/learning.js"></script>
 <script src="/alevel/fractionation-evidence/learning.js"></script>
+<script src="/alevel/adh-evidence/learning.js"></script>
 <script src="/alevel/rp6-antimicrobial-pilot.js"></script>
 <script src="/alevel/osmosis-pilot.js"></script>
 <script src="/alevel/osmosis-theory-pilot.js"></script>
@@ -2927,7 +2929,7 @@ DATA.a6={
    {"t":"two","tier":"H","q":"A desert mammal has a much longer loop of Henle than a beaver. How does its urine compare?","opts":["More concentrated","More dilute","The same concentration"],"a":0,"q2":"Which is the best reason?","opts2":["More ions enter the medulla, so more water leaves the duct by osmosis","More water is pumped out of the collecting duct by active transport of water","A longer loop filters more water out of the blood at the glomerulus","A longer loop makes more ADH, so more water is reabsorbed"],"a2":0,"why":"A longer loop makes the water potential deep in the medulla more negative. Water moves out by osmosis – water is never actively transported."}
   ]},
 
- {id:"adh",title:"ADH and the control of blood water potential",spec:"3.6.4.3",needs:["loop"],key:["The <b>hypothalamus</b> detects that the water potential of the blood has become more negative. ADH is made in the hypothalamus.","The <b>posterior pituitary</b> releases more <b>antidiuretic hormone (ADH)</b> into the blood.","ADH binds to receptors on cells of the <b>distal convoluted tubule</b> and <b>collecting duct</b>, making their membranes more permeable to water.","More water is reabsorbed by osmosis, so a small volume of concentrated urine is produced. When blood water potential becomes less negative, less ADH is released (negative feedback)."],gate:"ADH changes permeability, not pumping. More ADH → more permeable to water → more water reabsorbed. (The detail of osmoreceptors and aquaporins is in Beyond Spec, in the Essay section.)",st:3,
+ {id:"adh",title:"ADH and the control of blood water potential",spec:"3.6.4.3",needs:["loop"],key:["The <b>hypothalamus</b> detects that the water potential of the blood has become more negative. ADH is made in the hypothalamus.","The <b>posterior pituitary</b> releases more <b>antidiuretic hormone (ADH)</b> into the blood.","ADH binds to receptors on cells of the <b>distal convoluted tubule</b> and <b>collecting duct</b>, making their membranes more permeable to water.","More water is reabsorbed by osmosis, so a small volume of concentrated urine is produced. When blood water potential becomes less negative, less ADH is released (negative feedback). The medulla needs a lower water potential than the duct fluid for net water reabsorption. The loop of Henle helps establish this gradient; ADH changes duct permeability."],gate:"ADH changes permeability, not pumping. More ADH → more permeable to water → more water reabsorbed. (The detail of osmoreceptors and aquaporins is in Beyond Spec, in the Essay section.)",st:3,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: which hormone controls how much water the kidneys reabsorb?","opts":["ADH","Insulin","Adrenaline","Oestrogen"],"a":0,"why":"ADH is released when the blood is too concentrated. ADH makes the kidneys reabsorb more water."},
    {"t":"order","tier":"F","q":"Put these in order to describe what happens after sweating a lot.","items":["The water potential of the blood becomes more negative","The hypothalamus detects this","The posterior pituitary releases more ADH","ADH binds to receptors on collecting duct cells","The collecting duct becomes more permeable to water","More water is reabsorbed, and a small volume of concentrated urine is produced"],"why":"Low water potential → hypothalamus → posterior pituitary releases ADH → collecting duct more permeable → more reabsorption."},
@@ -6621,6 +6623,7 @@ function isProbeConcept(t,c){return t==='a8'&&!!c&&c.id==='probes';}
 function isFingerprintConcept(t,c){return t==='a8'&&!!c&&c.id==='fingerprint';}
 function isImmunityConcept(t,c){return t==='a2'&&!!c&&['cellmed','humoral','vaccines'].includes(c.id);}
 function isFractionationConcept(t,c){return t==='a2'&&!!c&&c.id==='fract';}
+function isADHEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='adh';}
 function isPolymerConcept(t,c){return t==='a1'&&!!c&&['polysac','enzymes'].includes(c.id);}
 function topicLearnHref(t,c){return t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isFingerprintConcept(t,c)?'#theory-a8-fingerprint?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
 function courseLearningRoutes(links,current,unavailable){
@@ -6661,7 +6664,7 @@ function topicRouteNav(t,c,current){
  var challenge=topicChallengeHref(t,c);
  var hasLearn=subtopicHasLearn(t,c), unavailable=[];
  if(!hasLearn)unavailable.push("learn");
- if(challenge.startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c))unavailable.push("challenge");
+ if(challenge.startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isADHEvidenceConcept(t,c))unavailable.push("challenge");
  return courseLearningRoutes({
   learn:hasLearn?topicLearnHref(t,c):"#learn-"+t+"-"+c.id,revise:"#lesson-"+t+"-"+c.id,challenge:challenge
  },current,unavailable)+
@@ -6716,13 +6719,14 @@ function showTopic(t,focus){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
     h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel||'Questions')+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
-   if(t==='a2'&&c.id==='osmosis'||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isPolymerConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
+   if(t==='a2'&&c.id==='osmosis'||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(isEnergyConcept(t,c))h+='<a class="al-quiet-link" href="#energy-practice">Independent Practice<span class="sr-only">: energy transfers</span></a>';
    if(isNutrientConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice<span class="sr-only">: nutrient cycles</span></a>';
    if(isProbeConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/">Independent Practice<span class="sr-only">: DNA probes and screening</span></a>';
    if(isFingerprintConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/">Independent Practice<span class="sr-only">: genetic fingerprint evidence</span></a>';
    if(isImmunityConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/immunity-evidence/">Independent Practice<span class="sr-only">: specific immunity and evidence</span></a>';
    if(isFractionationConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/fractionation-evidence/">Independent Practice<span class="sr-only">: cell fractionation evidence</span></a>';
+   if(isADHEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/adh-evidence/">Independent Practice<span class="sr-only">: ADH and water balance evidence</span></a>';
    if(isPolymerConcept(t,c))h+='<a class="al-quiet-link" href="#polymer-'+c.id+'?route=learn">Unfamiliar polymers: Learn</a><a class="al-quiet-link" href="/alevel/independent-practice/polymer-evidence/">Independent Practice<span class="sr-only">: carbohydrate structure and enzyme evidence</span></a>';
    if(t==='a2'&&c.id==='active')h+='<a class="al-quiet-link" href="/alevel/independent-practice/co-transport/">Independent Practice<span class="sr-only">: co-transport, same direction, different gradients</span></a>';
    var crossStep={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
@@ -6970,7 +6974,7 @@ function catchupChunks(notes,synapse,topic,concept){
  }
  return h;
 }
-function showCatchup(t,c,step,focus,returnRoute,fractionationReturn){
+function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  L=null;
  // Numbered links from earlier sessions still resolve to this complete recap.
  var notes=Array.isArray(c.key)?c.key:[];
@@ -6979,6 +6983,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn){
  var mapped=subtopicHasRoutes(t,c)&&subtopicHasLearn(t,c)&&!(t==='a2'&&(returnRoute||c.id==='osmosis'))&&!isPlantConcept(t,c);
  var h=mapped?'<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code)+': '+esc(DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1><p class="spec">A-level Biology · '+esc(DATA[t].code)+' · Learn</p>'+topicRouteNav(t,c,'learn'):'<p class="crumb"><a href="#topic-'+t+'">← '+esc(DATA[t].code+': '+DATA[t].title)+'</a></p><h1>'+esc(c.title)+'</h1>';
  if(fractionationReturn)h+='<p><a href="#challenge-a2-fract?route=challenge&amp;task='+esc(fractionationReturn)+'">Return to your Challenge question</a></p>';
+ if(adhReturn)h+='<p><a href="#challenge-a6-adh?route=challenge&amp;task='+esc(adhReturn)+'">Return to your Challenge question</a></p>';
  if(mapped){
   ready=true;
   if(!suspendedA1Lesson)c.qs.forEach(function(q){
@@ -6997,6 +7002,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn){
  if(isFingerprintConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isImmunityConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="#immunity-'+c.id+'?route=learn">Specific response: Learn</a> · <a class="al-quiet-link" href="/alevel/independent-practice/immunity-evidence/">Independent Practice</a></p>';
  if(isFractionationConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fractionation-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
+ if(isADHEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/adh-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(t==='a2'&&c.id==='hiv')practicalAction+='<p><a class="al-quiet-link" href="#immunity-hiv?route=learn&amp;task=learn-elisa">Worked indirect ELISA</a></p>';
  // RP4 teaching can be opened from a specific Revise question. Keep that
  // destination when the learner chooses the practical from this teaching.
@@ -7994,6 +8000,14 @@ function showImmunityLearning(concept,params,focus){
  leaveOsmosisPilot=window.ALevelImmunityLearning.mount(host,{concept:concept,route:route,task:params.get("task"),returnTask:params.get("return"),modeFrom:params.get("from"),modeOverview:params.get("overview")==="1"});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
+function showADHEvidence(params,focus){
+ L=null;window._tc="a6";
+ var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a6-adh";
+ render('<p class="crumb"><a href="#topic-a6">← Topic 6: Responses and homeostasis</a></p><h1 id="adh-evidence-heading">ADH and water-balance evidence</h1><p class="spec">AQA A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a6-adh">Return to your question</a></p>':'')+'<div id="adh-evidence-pilot"></div><p><a href="/alevel/independent-practice/adh-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a> · <a href="#catchup-a6-loop">Review the loop of Henle</a> · <a href="#exam-interpret">Exam interpretation</a></p>',focus);
+ var host=$("#adh-evidence-pilot");
+ leaveOsmosisPilot=window.ALevelADHEvidence.mount(host,{task:params.get("task")});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
 function showFractionationEvidence(params,focus){
  L=null;window._tc="a2";
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a2-fract";
@@ -8073,6 +8087,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isProbeConcept(lesson.t,lesson.c)&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(isFingerprintConcept(lesson.t,lesson.c)&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
  if(isFractionationConcept(lesson.t,lesson.c)&&/^challenge-a2-fract(?:\?|$)/.test(hash))return true;
+ if(isADHEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-adh(?:\?|$)/.test(hash))return true;
  if(isPolymerConcept(lesson.t,lesson.c)&&new RegExp('^(?:polymer-|challenge-a1-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if((isImmunityConcept(lesson.t,lesson.c)||lesson.t==='a2'&&lesson.c.id==='hiv'&&lesson.cur?.q?.teaching==='#'+hash)&&new RegExp('^immunity-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(hash==="catchup-"+concept&&subtopicHasLearn(lesson.t,lesson.c))return true;
@@ -8095,6 +8110,7 @@ function suspendedPracticalMatches(saved,hash){
  if(saved.lesson==='lesson-a8-probes'&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a8-fingerprint'&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a2-fract'&&(/^(?:challenge-a2-fract)(?:\?|$)/.test(hash)||/^catchup-a2-fract\?from-fractionation=challenge-(?:transfer|enrichment|recovery|decision|design)$/.test(hash)))return true;
+ if(saved.lesson==='lesson-a6-adh'&&(/^challenge-a6-adh(?:\?|$)/.test(hash)||/^catchup-a6-adh\?from-adh=challenge-(?:feedback|response|interpret|gradient|design)$/.test(hash)))return true;
  if(/^lesson-a1-(?:polysac|enzymes)$/.test(saved.lesson)&&new RegExp('^(?:polymer-|challenge-a1-)'+saved.lesson.slice('lesson-a1-'.length)+'(?:\\?|$)').test(hash))return true;
  if(/^lesson-a2-(?:cellmed|humoral|vaccines|hiv)$/.test(saved.lesson)&&new RegExp('^immunity-'+saved.lesson.slice('lesson-a2-'.length)+'(?:\\?|$)').test(hash))return true;
  if(/^lesson-a2-(?:cellmed|humoral|vaccines)$/.test(saved.lesson)&&/^immunity-/.test(saved.teaching)&&hash==='catchup-a2-hiv')return true;
@@ -8213,6 +8229,7 @@ function route(focus){
  if((m=/^catchup-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showCatchupTopic(m[1],focus);
  if((m=/^catchup-a2-membrane\?return=rp4-(revise-(?:barriers|method|evidence|transfer))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.membrane,null,focus,"practical-4?route=revise&task="+m[1]);
  if((m=/^catchup-a2-fract\?from-fractionation=(challenge-(?:transfer|enrichment|recovery|decision|design))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.fract,null,focus,null,m[1]);
+ if((m=/^catchup-a6-adh\?from-adh=(challenge-(?:feedback|response|interpret|gradient|design))$/.exec(h)))return showCatchup("a6",DATA.a6.byId.adh,null,focus,null,null,m[1]);
  if((m=/^catchup-([a-z0-9]+)-([a-z0-9]+)(?:-(\d+))?(?:\?return=(exam-[a-z0-9-]+|catchup-[a-z0-9]+-[a-z0-9]+))?$/.exec(h))&&DATA[m[1]]){
   var cc=DATA[m[1]].byId[m[2]],back=m[4],parts=back&&back.split("-");
   if(parts){
@@ -8225,6 +8242,7 @@ function route(focus){
  if((m=/^challenge-a1-(polysac|enzymes)(?:\?(.*))?$/.exec(h))){var polymerChallengeParams=new URLSearchParams(m[2]||'');polymerChallengeParams.set('route','challenge');return showPolymerEvidence(m[1],polymerChallengeParams,focus);}
  if((m=/^polymer-(polysac|enzymes)(?:\?(.*))?$/.exec(h)))return showPolymerEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a2-fract(?:\?(.*))?$/.exec(h)))return showFractionationEvidence(new URLSearchParams(m[1]||''),focus);
+ if((m=/^challenge-a6-adh(?:\?(.*))?$/.exec(h)))return showADHEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a2-(cellmed|humoral|vaccines)(?:\?(.*))?$/.exec(h))){var immunityChallengeParams=new URLSearchParams(m[2]||'');immunityChallengeParams.set('route','challenge');return showImmunityLearning(m[1],immunityChallengeParams,focus);}
  if((m=/^immunity-(cellmed|humoral|vaccines|hiv)(?:\?(.*))?$/.exec(h)))return showImmunityLearning(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a8-probes(?:\?(.*))?$/.exec(h))){var probeChallengeParams=new URLSearchParams(m[1]||'');probeChallengeParams.set('route','challenge');return showProbeScreening(probeChallengeParams,focus);}

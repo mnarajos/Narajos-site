@@ -59,6 +59,8 @@ jobs:
         run: node scripts/check-alevel-fractionation.mjs
       - name: Test A-level fractionation evidence
         run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test A-level ADH evidence
+        run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions
         run: node scripts/check-mitotic-assumptions.mjs
       - name: Test A-level Topic 3 learning routes
