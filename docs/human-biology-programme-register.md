@@ -24,7 +24,7 @@ Both F170 papers use concise knowledge and linked explanatory responses alongsid
 | --- | --- | --- |
 | F170 chat | Organelle teaching and recall, plus further small topic batches. | PR #232 merged at `548304bd`: five cards and organelle teaching; further drafts #236–#241 overlap and need serial integration and fresh-main validation. Independent upper-demand and unfamiliar micrograph practice remain incomplete. |
 | F171 chat | Screening, diagnosis and monitoring teaching and application. | PR #233 merged at `7a10c22c`: comparison teaching and 12 recall cards. The combined F170/F171 bank and session checks and hosted checks passed. Extended monitoring-method Challenge, longer care-episode comparisons and teacher/screen-reader review remain open. |
-| Coordinator | Shared engine, route allocation, cross-unit standard, inventories and integration. | PR #235 merged; refreshed shared test accepts card additions and checks displayed totals. #254 addresses unit Revise selection and awaits independent review; #269 proposes a shared flashcard reflow fix. Whole-bank demand and objective audits remain open. |
+| Coordinator | Shared engine, route allocation, cross-unit standard, inventories and integration. | PR #235 merged; refreshed shared test accepts card additions and checks displayed totals. #254 addresses unit Revise selection and awaits independent review; #269 merged and its reflow CSS is served in production. The fix preserves card data and saved progress; full screen-reader review remains open. Whole-bank demand and objective audits remain open. |
 
 ## Shared design and integration rules
 
