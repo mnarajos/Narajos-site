@@ -168,6 +168,7 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .rt-svg .isotope-charge{font:700 17px var(--body);fill:#1f2937;text-anchor:middle}
 .rt-svg .lb{font:17px var(--body);fill:var(--ink)}.rt-svg .b{font-weight:700}.rt-svg .c{text-anchor:middle}.rt-svg .hl{fill:var(--warn);font-weight:700}
 .rt-radtypes .lb{font-size:21px}
+.rt-contam .lb{font-size:22px}
 .rt-seesaw .sm{font-size:24px}.rt-seesaw .lb{font-size:24px}
 .rt-svg .foil{stroke:var(--gold);stroke-width:4}.rt-svg .ray{stroke:var(--brand);stroke-width:3;fill:none}.rt-svg .hlr{stroke:var(--warn)}.rt-svg .dash{stroke-dasharray:6 6}
 .rt-svg .bar1{fill:#e8dcc0}.rt-svg .bar2{fill:#b9c3c8}.rt-svg .bar3{fill:#6d7478}
@@ -743,15 +744,15 @@ radtypes:`<svg viewBox="0 0 560 285" class="rt-svg rt-radtypes" role="img" aria-
  <g class="pop d2"><path d="M410 103 q10 -30 20 0 t20 0 t20 0 t20 0 t20 0" class="wave"/>
  <text x="460" y="170" class="lb b c">gamma (γ)</text><text x="460" y="202" class="lb c">electromagnetic</text><text x="460" y="234" class="lb c">radiation</text></g>
 </svg>`,
-contam:`<svg viewBox="0 0 560 250" class="rt-svg" role="img" aria-label="Contamination: radioactive atoms are on or in you. Irradiation: exposure to radiation without radioactive material being deposited">
+contam:`<svg viewBox="0 0 560 300" class="rt-svg rt-contam" role="img" aria-label="Contamination: radioactive atoms are on or in you. Irradiation: exposure to radiation without radioactive material being deposited">
  <g class="pop"><text x="140" y="28" class="lb b c">Contamination</text>
  <circle cx="140" cy="80" r="22" class="body"/><rect x="115" y="104" width="50" height="80" rx="18" class="body"/>
  ${[[128,120],[150,140],[136,160],[158,112],[124,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" class="dot"/>`).join("")}
- <text x="140" y="215" class="lb c">radioactive atoms on or in you</text><text x="140" y="238" class="lb c hl">they keep decaying</text></g>
+ <text x="140" y="216" class="lb c">radioactive atoms</text><text x="140" y="245" class="lb c">on or in you</text><text x="140" y="277" class="lb c hl">they keep decaying</text></g>
  <g class="pop d1"><text x="420" y="28" class="lb b c">Irradiation</text>
  <rect x="300" y="105" width="26" height="26" class="src"/>${[95,118,141].map(y=>`<line x1="330" y1="${y}" x2="388" y2="${y+(118-y)*0.2}" class="ray"/>`).join("")}
  <circle cx="420" cy="80" r="22" class="body"/><rect x="395" y="104" width="50" height="80" rx="18" class="body"/>
- <text x="420" y="215" class="lb c">exposed to radiation</text><text x="420" y="238" class="lb c hl">no material deposited</text></g>
+ <text x="420" y="216" class="lb c">exposed to</text><text x="420" y="245" class="lb c">radiation</text><text x="420" y="277" class="lb c hl">no material deposited</text></g>
 </svg>`,
 states:`<svg viewBox="0 0 560 220" class="rt-svg" role="img" aria-label="Solid: particles touching in a regular pattern. Liquid: touching, random. Gas: far apart, random">
  ${["solid","liquid","gas"].map((n,k)=>`<g class="pop d${k}"><rect x="${20+k*185}" y="20" width="150" height="140" rx="8" class="box"/><text x="${95+k*185}" y="190" class="lb b c">${n}</text></g>`).join("")}
