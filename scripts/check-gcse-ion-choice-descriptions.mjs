@@ -28,6 +28,8 @@ try {
       const label = page.locator(`label.opt[data-i="${q.a}"]`);
       const alt = await label.locator('svg').getAttribute('aria-label');
       assert.equal(await label.locator('.sr-only').innerText(), alt);
+      assert.equal(await label.locator('svg').getAttribute('aria-hidden'), 'true');
+      assert.equal(await page.getByRole('radio', {name:alt, exact:true}).count(), 1);
       for (const fragment of entry.fragments) assert.ok(alt.includes(fragment), `${q.q}: ${fragment}`);
       await label.locator('input').focus();
       await page.keyboard.press('Space');
