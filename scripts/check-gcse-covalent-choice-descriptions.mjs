@@ -24,6 +24,8 @@ try {
         const alt = await label.locator('svg').getAttribute('aria-label');
         assert.equal(alt, q.opts[i]);
         assert.equal(await label.locator('.sr-only').innerText(), alt);
+        assert.equal(await label.locator('svg').getAttribute('aria-hidden'), 'true');
+        assert.equal(await page.getByRole('radio', {name:alt, exact:true}).count(), 1);
         alternatives.push(alt);
       }
       assert.equal(new Set(alternatives).size, q.dc.length, q.q);
