@@ -3,6 +3,7 @@ import {checkTopic,findQuestion,checkQuestionReturns} from './alevel-pairs-route
 
 await checkTopic({
   topic:'a8', concepts:'mut8 stemcells transfac epigen rnai cancer genome fragments invivo probes fingerprint'.split(' '),
+  learnOverrides:{probes:'#theory-a8-probes?route=learn'},
   mixed:['traps8','ctx8','linkp2','wordp2'],passages:['pass8','pass8b'],
   targets:[['#catchup-a6-secondmsg',/second messenger/i], ['#practice-logs',/logarithm/i],
     ['#practice-pct',/percentage change/i], ['#exam-regulation',/Regulate gene expression/i]]
