@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import axe from "axe-core";
+import {readFileSync} from "node:fs";
+
+const baselineLessons = JSON.parse(readFileSync(new URL("./fixtures/human-catchup-baseline.json", import.meta.url), "utf8"));
 
 export async function checkHumanCatchup(browser, base) {
   const page = await browser.newPage({ viewport: { width: 320, height: 780 } });
@@ -68,7 +71,8 @@ export async function checkHumanCatchup(browser, base) {
     await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).press("Enter");
     assert.match(page.url(), /#catchup\/f171\/1\.2\.1\.hiatus$/);
     const chapters = await page.evaluate(() => Object.entries(window.KeystoneHumanLessons));
-    assert.equal(chapters.length, 75, "Retain the existing lessons and add the F170 cirrhosis lesson");
+    const chapterKeys = new Set(chapters.map(([key]) => key));
+    for (const key of baselineLessons) assert(chapterKeys.has(key), "Existing catch-up lesson missing: " + key);
     assert.equal(new Set(chapters.map(([key]) => key.split("/")[0])).size, 8);
     for (const [key, lesson] of chapters) {
       await page.evaluate(key => localStorage.removeItem(key), localPractice);
