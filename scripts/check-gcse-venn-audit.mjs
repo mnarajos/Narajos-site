@@ -18,6 +18,10 @@ try {
         assert.ok(q.items.some(it=>it[0]==='New cells are usually genetically different'&&it[1]===2));
         assert.ok((await page.evaluate(()=>window.__k.ev('DATA.b6.byId.meiosis.key[1]'))).includes('usually <b>genetically different</b>'));
       }
+      if(i===7) {
+        assert.deepEqual(q.items.find(it=>it[0].includes('lowers total resistance')),['Adding another path for current lowers total resistance',2]);
+        assert.ok(q.why.includes('adding another path for current lowers the total resistance'));
+      }
       if(i===8) {
         assert.deepEqual(q.items.find(it=>it[0].includes('aluminium')),['Passes through paper; stopped by a few mm of aluminium',2]);
         assert.ok(q.items.some(it=>it[0]==='Stopped by a sheet of paper'&&it[1]===0));
