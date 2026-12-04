@@ -311,33 +311,57 @@ learner-facing content was changed.
 The [AQA 7402 specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only)
 sets recombinant DNA technology, PCR, vectors and marker genes in 3.8.4.1 and
 genetic fingerprinting in 3.8.4.3. In `#lesson-a8-invivo`, question positions
-1, 3 and 7 (zero-based in the source) now distinguish vector uptake from the
+1, 3 and 7 (zero-based in the source) distinguish vector uptake from the
 desired insert. A separately carried antibiotic-resistance marker selects for
 the plasmid under the stated assumptions; marker designs differ and some can
-screen for an insert. The plate question explicitly excludes other sources of
-resistance in its simplified model. [Addgene’s cloning-screening guide](https://blog.addgene.org/plasmids-101-plasmid-screening-strategies)
-explains the difference between selection and screening.
+screen for an insert. The order item names a subsequent insert check. The plate
+model excludes new resistance, contamination and susceptible growth near
+resistant colonies. Its explanation notes that resistant colonies can break
+down nearby ampicillin, allowing susceptible colonies to grow. The longer plate
+item uses the existing static action layout so choices are not covered at
+320 px. [Addgene’s cloning-screening guide](https://blog.addgene.org/plasmids-101-plasmid-screening-strategies)
+explains selection and screening; this [study of satellite colonies](https://pubmed.ncbi.nlm.nih.gov/26505830/)
+reports local antibiotic breakdown.
 
-In `#lesson-a8-ctx8`, position 4 now places primers on opposite strands at the
+In `#lesson-a8-ctx8`, position 4 places primers on opposite strands at the
 target’s sides and extension at each **primer’s** 3′ end; the linked existing
 `#catchup-a8-fragments` also names that end. The [NCBI PCR guide](https://www.ncbi.nlm.nih.gov/probe/docs/techpcr/)
-explains polymerase’s 3′-OH requirement, and this [PCR protocol](https://pubmed.ncbi.nlm.nih.gov/21390842/)
-describes the flanking primers. In `#lesson-a8-fingerprint`, position 7 states
-the simplified inheritance, detection and no-new-mutation assumptions, while
-feedback acknowledges mutation and technical explanations for mismatches.
-A [published parentage case](https://pubmed.ncbi.nlm.nih.gov/9378139/) reports
-repeat-locus mismatches consistent with mutations; it is not a VNTR-specific
-mutation-rate estimate. All original keyed positions and answer indices remain;
-probe resources are unchanged. The mixed PCR question adds a targeted Reteach
-link to the existing fragment recap.
+explains polymerase’s 3′-OH requirement and limits on reaction efficiency;
+this [PCR protocol](https://pubmed.ncbi.nlm.nih.gov/21390842/) describes the
+flanking primers. The `fragments` and `ctx8` recaps, graph question, two fixed
+copy-count items, generated PCR and logarithm variants, hints and doubling
+figure now state the ideal-doubling assumption rather than implying it is
+always achieved. Formulae and numeric keys are unchanged.
+
+In `#lesson-a8-fingerprint`, position 7 states the simplified inheritance,
+detection and no-new-mutation assumptions; feedback acknowledges mutation and
+technical explanations for mismatches. A [published parentage case](https://pubmed.ncbi.nlm.nih.gov/9378139/)
+reports repeat-locus mismatches consistent with mutations; it is not a
+VNTR-specific mutation-rate estimate. The warm-up, recap, VNTR feedback and
+three-band comparison now qualify identification by the tested loci, their
+frequencies and sample quality; matching displayed bands is not proof of a
+person’s identity or presence. [NHGRI’s forensic overview](https://www.genome.gov/dna-day/15-ways/enhanced-forensics)
+describes profiles, mixtures and interpretative limits. VNTR distractor
+feedback avoids saying all VNTRs are non-coding: a [human study](https://pubmed.ncbi.nlm.nih.gov/33501449/)
+reports examples in protein-coding exons. An unsourced examiner claim was
+removed from deletion feedback. All original keyed positions, answer
+indices and gel graphic remain; probe resources are unchanged. The mixed PCR
+question adds a targeted Reteach link to the existing fragment recap. The shared
+spot renderer now retains the existing named targets, including the three
+suspects, for assistive technology. Action-potential spots remain generically
+named to avoid disclosing the answer; label-placement targets are unchanged.
 
 Local Chromium checks at 320 and 1280 CSS px used Poppins fixtures and keyboard
-controls to exercise each corrected answer and a representative distractor,
-checked and unchecked teaching returns, the in-vivo ordering item, reflow and
-scoped axe. The source check also covers the remaining distractor feedback.
-The Topic 8 route, probe-integration and website checks passed locally. CI,
-production, physical-phone, manual screen-reader and learner-outcome evidence
-are not established.
+controls to exercise corrected answers and representative distractors, checked
+and unchecked teaching returns, the in-vivo ordering item, reflow and scoped
+axe. Suspect names, keyboard selection and pressed state were checked; gel,
+biomolecule, logarithm, action-potential and nervous-system diagram regressions
+also exercise generic and label-placement targets. Independent integer checks
+cover both fixed keys and all 40 generated copy variants, 14 simple logarithm
+variants and 4,005 minimum-cycle variants across the applicable levels; the
+figure’s visible caption and accessible description were checked. The Topic 8
+route, probe-integration, doubling-practice and website checks passed locally. CI, production, physical-phone, manual
+screen-reader and learner-outcome evidence are not established.
 
 **Unfamiliar carbohydrate and enzyme evidence — local work, not yet released.**
 The objective is to interpret supplied monosaccharide and glycosidic-linkage
