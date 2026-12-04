@@ -52,7 +52,7 @@ substitute for checking a current task against its cited sources.
 
 | Package | Objective / specification | Status and owner | Dependencies and acceptance |
 |---|---|---|---|
-| Nutrient-cycle evidence | Nitrogen, phosphorus and eutrophication; 3.5.4 | **Next: P1**, source and rendered review at baseline | Existing notes, figures and Revise questions are real; the inspected Learn lacks a worked/guided transfer, and no sustained Challenge or assignable IP was found. Resolve the manure/leaching overstatement. Sequence after active Topic 5 work to avoid collisions. Reclassify if equivalent material is found later. |
+| Nutrient-cycle evidence | Nitrogen, phosphorus and eutrophication; 3.5.4 | **Locally implemented; integration review**, P1 | Three topic-specific Learn and Challenge sequences and a separate assignment reuse existing explanations, figures and Revise. The manure/leaching overstatement was corrected in the earlier package. Verify the final integrated head and retain all three prior Topic 5/RP6 packages. |
 | Probes and screening evidence | Gene technology and genetic screening; 3.8.4.2 | **Next: P1**, source and rendered review at baseline | Existing probe teaching, figure, Revise and mixed risk question must be reused. The inspected Learn lacks worked/guided interpretation, the Challenge route is a holding page, and no sustained alternative or assignable gene-technology activity was found. Reclassify if equivalent material is found later. |
 | Energy mechanisms | Linked photosynthesis, chemiosmosis and respiration; 3.5.1–3.5.2, RP7–RP9 | **Locally implemented; integration review**, Topic 5 workstream; candidate P2 | Two progressive Challenge sequences and a fresh assignable activity retain `ctx5`, `pass5`, the proton-leak teaching, Calvin questions and RP7–RP9. See the implementation log; final CI and deployment remain pending. |
 | RP6 antimicrobial evidence | Asepsis, zones, measurements and interpretation; 3.4.4 / RP6 | **Locally implemented; integration review**, practicals workstream; candidate P2 | Four new practical Challenge tasks and one separately assignable activity retain the existing photograph, measurements, questions and practice hash. See the implementation log; final CI and deployment remain pending. |
@@ -172,7 +172,8 @@ specified materials and conditions, and explain that either may leach. See
 The question slots and answer formats are retained. The scientific-precision
 and site checks passed, and keyboard interaction through both reasoning stages
 showed the qualified feedback in Chromium at 375 px and 1280 px. The larger
-nutrient-cycle P1 candidate remains open; no deployment is claimed.
+nutrient-cycle P1 package is now locally implemented as described below; no
+deployment is claimed.
 
 **Scientific correction under review — meiosis.** A one-word error question in
 `#lesson-a4-meiosis` contained three incorrect claims but accepted only one.
@@ -217,3 +218,19 @@ The implementation branch reported 320/1280 px, keyboard, return, self-review,
 existing-pilot and scoped axe checks; final integrated-head CI, learner timing
 and manual screen-reader checks remain outstanding. These sequences do not make
 the rest of Topic 5 complete.
+
+**Nutrient cycles and eutrophication — locally implemented; integration review.**
+`#nutrient-nitrogen`, `#nutrient-phosphorus` and `#nutrient-fertil` each offer
+their own worked/guided Learn and progressively demanding Challenge, with
+explicit cross-route matches and the maintained `#lesson-a5-*` banks as Revise.
+The separately assignable `/alevel/independent-practice/nutrient-cycles/`
+combines nine book-work tasks and individual self-review. Its estimated 25–45
+minutes is not learner-tested. Existing catch-up URLs, figures and nitrate-skill
+work remain available. Original task IDs, numerical keys, simulated data,
+scientific sources and assessment references are recorded in [the package
+note](alevel-nutrient-cycles-package.md). Local real-shell Chromium and scoped
+axe checks at 320, 390 and 1280 CSS pixels covered the three topic entries,
+route switches, checked-answer and feedback returns, Hint/Help, individual
+self-review and desktop/narrow presentation. This is not a claim of release,
+manual screen-reader testing or measured learner outcomes; repeat on the final
+integrated head after the parent branches merge.
