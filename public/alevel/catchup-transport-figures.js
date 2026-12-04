@@ -3,7 +3,7 @@
  "use strict";
  function figure(title, alt, caption, art, height, width = 600) {
   const compact = width === 300;
-  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${title}</strong></div><div class="kc-visual-art${compact ? ' kc-visual-art-compact' : ''}"${compact ? '' : ' tabindex="0" role="region" aria-label="Scrollable science diagram"'}><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg" style="font:15px system-ui,sans-serif; fill:#233e4c">${art}</svg></div><figcaption>${caption}</figcaption></figure>`;
+  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${title}</strong></div>${compact ? "" : "<p>If the diagram is cut off, scroll sideways or focus it and use the arrow keys.</p>"}<div class="kc-visual-art${compact ? ' kc-visual-art-compact' : ''}"${compact ? '' : ' tabindex="0" role="region" aria-label="Scrollable science diagram"'}><svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${alt}" xmlns="http://www.w3.org/2000/svg" style="font:15px system-ui,sans-serif; fill:#233e4c">${art}</svg></div><figcaption>${caption}</figcaption></figure>`;
  }
  const xylemRoute = figure(
   "Water movement through a leaf",

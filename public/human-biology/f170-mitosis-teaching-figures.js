@@ -10,8 +10,8 @@
   if (!lesson) return;
   const figure = (file,height,alt,caption) => ({src:'/human-biology/'+file+'.svg',width:280,height,compact:true,alt,caption});
   const sisters = figure('f170-sister-chromatids',335,
-    'One replicated chromosome consists of two sister chromatids joined around the centromere region. Each chromatid runs from one tip through the centromere region to its other tip.',
-    'Trace each coloured sister from one end to the other. The short and long arms on one side belong to the same chromatid; the drawing is schematic.');
+    'One replicated chromosome consists of two sister chromatids joined around the centromere region. Each chromatid runs from one tip through the centromere region to its other tip; a dashed centre line marks one sister.',
+    'Trace each sister from one end to the other; a dashed centre line marks one. The short and long arms on one side belong to the same chromatid; the drawing is schematic.');
   const counts = figure('f170-mitosis-count',415,
     'A model cell with four unduplicated chromosomes has four DNA molecules. After S phase the four chromosomes have eight DNA molecules. After mitosis and cytokinesis, each daughter cell has four chromosomes and four DNA molecules.',
     'Count chromosomes before and after S phase, then compare each daughter cell. An X represents one duplicated chromosome with two DNA molecules; the model uses four chromosomes.');

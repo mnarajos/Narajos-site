@@ -43,10 +43,10 @@ function waterLeavingCell() {
     "A plant cell is surrounded by concentrated brine. Water crosses the cell membrane in both directions, with more moving out of the cell.", `
     <rect x="14" y="25" width="292" height="132" rx="10" fill="#f5f0e5" stroke="${rust}" stroke-width="2"/>
     <rect x="70" y="47" width="130" height="90" rx="8" fill="#e2f3f0" stroke="${teal}" stroke-width="3"/>
-    ${text(135,75,"Cell contents",teal,15)}${text(135,96,"more dilute",teal,14)}
-    ${text(253,54,"Brine",rust,15)}${text(253,72,"more",rust,14)}${text(253,90,"concentrated",rust,14)}
+    ${text(135,75,"Cell contents",teal,17)}${text(135,96,"more dilute",teal,17)}
+    ${text(253,54,"Brine",rust,17)}${text(253,73,"more",rust,17)}${text(253,92,"concentrated",rust,15)}
     ${arrow(168,110,243,110,blue,4)}${arrow(243,126,168,126,blue,1.5)}
-    ${text(241,148,"Water",blue,14)}`,320,174),
+    ${text(241,151,"Water",blue,17)}`,320,174),
     "Follow the thicker arrow: more water crosses out than back in. The boundary represents the partially permeable cell membrane.");
 }
 
