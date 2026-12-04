@@ -1,0 +1,9 @@
+.recomb-figure{margin:1rem 0;padding:.8rem 1rem;border-left:3px solid var(--osm-accent,#14766f);background:var(--acc-soft,#e6f2ef)}
+.recomb-figure figcaption{font-weight:700}.recomb-figure p{margin:.55rem 0}
+.recomb-table-scroll{max-width:100%;overflow-x:auto;margin:1rem 0}
+.recomb-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:1rem}
+.recomb-table caption{text-align:left;font-weight:700;padding:.4rem 0}
+.recomb-table th,.recomb-table td{padding:.4rem .5rem;border:1px solid var(--osm-line,#cbd7d3);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.recomb-table thead{background:var(--acc-soft,#e6f2ef)}
+.recomb-table-scroll:focus-visible{outline:3px solid var(--focus,#1f4fd1);outline-offset:2px}
+.recomb-pilot .osm-routes>a{min-width:0;padding-inline:.15rem;white-space:nowrap;overflow-wrap:normal}
