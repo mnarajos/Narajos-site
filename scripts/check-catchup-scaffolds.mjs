@@ -70,7 +70,8 @@ export async function checkCatchupScaffolds(browser, base) {
           await narrow(question, url);
           continue;
         }
-        await page.locator(".school-opening-hook").waitFor();
+        const pilot = /\/ks3\/lesson\/\?topic=(?:fair-tests|states-of-matter|health-and-lifestyle|periodic-table)(?:&|$)|\/ks3\/(?:cells|particles)\//.test(url);
+        if (!pilot) await page.locator(".school-opening-hook").waitFor();
         await page.locator("#catchup-evidence").waitFor();
         if (url.includes("topic=periodic-table")) {
           const grid = page.locator(".catchup-periodic").first();
@@ -99,6 +100,20 @@ export async function checkCatchupScaffolds(browser, base) {
           assert(await grid.getByText("H", {exact: true}).isVisible());
           assert(await grid.getByText("He", {exact: true}).isVisible());
         }
+        if (pilot) {
+          const teaching = page.locator(".ks3-lesson");
+          const firstCheck = teaching.locator("[data-catchup-check]").first();
+          assert(await firstCheck.isVisible(), `${url}: inline check`);
+          await firstCheck.getByRole("radio").first().press("Enter");
+          await firstCheck.getByRole("button", {name: "Check", exact: true}).press("Enter");
+          assert((await firstCheck.locator(".ks3-feedback").innerText()).trim(), `${url}: feedback`);
+          await narrow(teaching, `${url} teaching`);
+          await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise", exact: true}).click();
+          const question = page.locator(".school-check-inline");
+          assert(await question.getByRole("radio").count(), `${url}: direct Revise choices`);
+          await narrow(question, `${url} Revise`);
+          continue;
+        }
         await check.press("Enter");
         await dialog.getByRole("radio").first().waitFor();
         for (const image of await dialog.locator("img").all()) {
@@ -115,8 +130,7 @@ export async function checkCatchupScaffolds(browser, base) {
 
     // These teaching-stage mappings must stay adjacent to their notes when a
     // learner resumes a later step, not just on the opening evidence panel.
-    for (const [year, id] of [[7, "fair-tests"], [7, "states-of-matter"],
-      [9, "cell-structures"], [9, "osmosis"], [9, "active-transport"], [9, "mitosis"]]) {
+    for (const [year, id] of [[9, "cell-structures"], [9, "osmosis"], [9, "active-transport"], [9, "mitosis"]]) {
       for (let step = 0; step < 3; step++) {
         await page.evaluate(({year, id, step}) => localStorage.setItem(`narajos.catchup.v1.${year}.${id}`, JSON.stringify({step})), {year, id, step});
         const route = year === 7 ? `/ks3/lesson/?topic=${id}&guided=1` : `/science-catch-up/lesson/?topic=${id}`;
@@ -287,7 +301,8 @@ export async function checkCatchupScaffolds(browser, base) {
     }
     await page.setViewportSize({width: 320, height: 780});
     await page.goto(base + "/ks3/particles/");
-    const gas = page.locator("[data-gas-pressure]");
+    const gas = page.locator(".ks3-lesson");
+    await gas.getByText("Explore the model further", {exact: true}).click();
     await gas.getByRole("button", {name: "Explore freely"}).click();
     await gas.getByLabel("Number of gas particles").selectOption("28");
     assert.equal(await gas.locator("[data-gas-pressure-value]").textContent(), "2.0×");
