@@ -201,6 +201,7 @@ details.sci summary{display:flex;justify-content:space-between;align-items:cente
 details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sci[open]{padding-bottom:.6rem}
 .sortl{list-style:none;padding:0;margin:.4rem 0}
 .fctop{border:2px solid var(--acc);border-radius:14px;padding:.6rem 1rem .4rem;margin:.6rem 0 1.2rem;background:color-mix(in srgb,var(--acc) 7%,transparent)}.fctop h2{margin-top:.2rem}.fctog{margin:.4rem 0 1rem}.sklinks .btn .small{margin-left:.35em;font-weight:500}.fcg h2{margin-top:1.2rem}
+.graph-axes{display:none}@media(max-width:42rem){.graph-axes{display:grid;gap:.2rem;margin:.4rem 0 .7rem;line-height:1.35}}
 .ggrid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.gopt{display:block;position:relative;padding:.4rem;margin:0;text-align:center}.gopt .gsk{display:block;width:100%;height:auto;color:var(--ink)}.gopt input{position:absolute;opacity:0}.gopt:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}.gopt .mark{display:block;font-size:.8rem;min-height:0}
 .vennfig{display:block;width:100%;max-width:420px;margin:.4rem auto}.vopts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4rem}.vopts .schip span{display:block;text-align:center}
 .ticktab{width:100%;border-collapse:separate;border-spacing:0;margin:.5rem 0;font-size:.95rem}.ticktab th,.ticktab td{padding:.45rem .35rem;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}.ticktab thead th{font-size:.82rem;line-height:1.2}.ticktab tbody th{text-align:left;font-weight:500}
@@ -7136,7 +7137,7 @@ function showQ(){
  if(q.t==="mcq"||q.t==="multi"){
   var type=q.t==="mcq"?"radio":"checkbox";
   var ord=/steps from (his|her|the|their|a) method/i.test(q.q)?q.opts.map(function(_,i){return i;}):orderOpts(q.opts,q.fixed);
-  if(q.graphs)body='<p class="hint">Tap the graph with the right shape. The axes are the same on all four.</p><div class="ggrid">'+ord.map(function(oi){
+  if(q.graphs)body='<p class="hint">Tap the graph with the right shape. The axes are the same on all four.</p><p class="graph-axes"><span>Horizontal axis: '+esc(q.ax[0])+'</span><span>Vertical axis: '+esc(q.ax[1])+'</span></p><div class="ggrid">'+ord.map(function(oi){
    return '<label class="opt gopt" data-i="'+oi+'"><input type="radio" name="a" value="'+oi+'">'+sketchSVG(q.graphs[oi],q.ax)+'<span class="otext sr-only">'+fmt(q.opts[oi])+'</span><span class="mark"></span></label>';}).join("")+'</div>';
   else body=(q.t==="multi"?'<p class="hint">Select '+q.n+'.</p>':'')+ord.map(function(oi){
    return '<label class="opt" data-i="'+oi+'"><input type="'+type+'" name="a" value="'+oi+'"><span class="otext">'+fmt(q.opts[oi])+'</span><span class="mark"></span></label>';}).join("");
