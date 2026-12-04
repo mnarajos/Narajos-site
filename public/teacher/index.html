@@ -167,6 +167,7 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .rt-svg .sm{font:700 14px var(--body);fill:#fff;text-anchor:middle}
 .rt-svg .isotope-charge{font:700 17px var(--body);fill:#1f2937;text-anchor:middle}
 .rt-svg .lb{font:17px var(--body);fill:var(--ink)}.rt-svg .b{font-weight:700}.rt-svg .c{text-anchor:middle}.rt-svg .hl{fill:var(--warn);font-weight:700}
+.rt-seesaw .sm{font-size:24px}.rt-seesaw .lb{font-size:24px}
 .rt-svg .foil{stroke:var(--gold);stroke-width:4}.rt-svg .ray{stroke:var(--brand);stroke-width:3;fill:none}.rt-svg .hlr{stroke:var(--warn)}.rt-svg .dash{stroke-dasharray:6 6}
 .rt-svg .bar1{fill:#e8dcc0}.rt-svg .bar2{fill:#b9c3c8}.rt-svg .bar3{fill:#6d7478}
 .rt-svg .wave{fill:none;stroke:var(--brand);stroke-width:3}.rt-svg .body{fill:var(--brand-soft);stroke:var(--line);stroke-width:2}
@@ -2398,12 +2399,12 @@ dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distan
  <polyline points="200,175 330,175" class="ray pop d1"/><text x="215" y="160" class="lb b pop d1">stationary</text>
  <polyline points="330,175 410,45" class="ray hlr pop d2"/><text x="420" y="85" class="lb b hl pop d2">steeper = faster</text>
 </svg>`,
-seesaw:`<svg viewBox="0 0 560 280" class="rt-svg" role="img" aria-label="Balanced see-saw: 300 N at 1 m on the left, 150 N at 2 m on the right; both moments are 300 Nm">
+seesaw:`<svg viewBox="0 0 560 280" class="rt-svg rt-seesaw" role="img" aria-label="Balanced see-saw: 300 N at 1 m on the left, 150 N at 2 m on the right; both moments are 300 Nm">
  <rect x="70" y="140" width="440" height="12" rx="4" class="body"/><polygon points="280,152 255,200 305,200" class="nuc"/>
- <g class="pop d0"><rect x="150" y="90" width="60" height="50" rx="6" class="bar3"/><text x="180" y="122" class="sm">300 N</text>
- <line x1="180" y1="175" x2="280" y2="175" class="ray dash"/><text x="230" y="195" class="lb c b">1 m</text></g>
- <g class="pop d1"><rect x="447" y="100" width="56" height="40" rx="6" class="bar3"/><text x="475" y="128" class="sm">150 N</text>
- <line x1="280" y1="175" x2="475" y2="175" class="ray dash"/><text x="380" y="195" class="lb c b">2 m</text></g>
+ <g class="pop d0"><rect x="135" y="90" width="90" height="50" rx="6" class="bar3"/><text x="180" y="124" class="sm">300 N</text>
+ <line x1="180" y1="175" x2="280" y2="175" class="ray dash"/><text x="218" y="210" class="lb c b">1 m</text></g>
+ <g class="pop d1"><rect x="430" y="90" width="90" height="50" rx="6" class="bar3"/><text x="475" y="124" class="sm">150 N</text>
+ <line x1="280" y1="175" x2="475" y2="175" class="ray dash"/><text x="380" y="210" class="lb c b">2 m</text></g>
  <text x="150" y="245" class="lb c pop d2">300 N × 1 m = 300 Nm</text><text x="420" y="245" class="lb c pop d2">150 N × 2 m = 300 Nm</text>
  <text x="280" y="272" class="lb c b hl pop d3">Equal moments → balanced</text>
 </svg>`
