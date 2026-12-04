@@ -47,7 +47,7 @@ At main `c1204614`, the loaded fixed bank (bank, extensions, question families a
 
 For route interpretation see the shared route audit above: unit Revise currently selects core; area Revise uses non-stretch; Challenge uses stretch; direct, mixed and case routes overlap these pools. These are not disjoint route inventories. Total distinct assessed objectives are **not yet established**: different families and untagged questions can overlap in purpose, and teaching, visual, generated-skill and self-review coverage need item-level review. #257 proposes one additional F171 written Challenge objective but is not in this baseline. Recount against actual main after each merged batch, and record distinct objectives only after mapping them.
 
-After #232, main `548304bd` has 117 F170 cards (up five) and 42 F171 cards. The fixed question-bank baseline above is unchanged by that teaching batch. #232 records nine organelle cards and nine local retrieval objectives; these are not a unit-wide distinct-objective count. Saved sessions and the 75 existing Catch-up routes were checked on the PR; hosted checks passed. Production availability should be verified separately from merge status.
+After #232, main `548304bd` has 117 F170 cards (up five) and 42 F171 cards. The fixed question-bank baseline above is unchanged by that teaching batch. #232 records nine organelle cards and nine local retrieval objectives; these are not a unit-wide distinct-objective count. Saved sessions and the 75 existing Catch-up routes were checked on the PR; hosted checks passed. The live site served all five new card IDs after merge; this verifies availability of the data, not the full production student journey.
 
 ## Outstanding programme work
 
