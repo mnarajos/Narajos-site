@@ -15,12 +15,19 @@ async function audit(page,scope,label){
  assert.deepEqual(violations,[],`${label}: axe`);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`${label}: reflow`);
 }
 async function rows(page,selector){return page.locator(selector+' tbody tr').evaluateAll(rs=>rs.map(r=>[...r.querySelectorAll('td')].map(c=>c.textContent.trim())));}
-async function tableWordsFit(page,selector){
+async function tableTextFits(page,selector){
  const broken=await page.locator(selector+' th, '+selector+' td').evaluateAll(cells=>cells.flatMap(cell=>{
   const walk=document.createTreeWalker(cell,NodeFilter.SHOW_TEXT),bad=[];let node;
-  while((node=walk.nextNode()))for(const match of node.data.matchAll(/[A-Za-z]{3,}/g)){const r=document.createRange();r.setStart(node,match.index);r.setEnd(node,match.index+match[0].length);if(r.getClientRects().length>1)bad.push(match[0]);}
+  while((node=walk.nextNode()))for(const match of node.data.matchAll(/[A-Za-z]{3,}|[−+-]?\d+(?:\.\d+)?/g)){const r=document.createRange();r.setStart(node,match.index);r.setEnd(node,match.index+match[0].length);if(r.getClientRects().length>1)bad.push(match[0]);}
   return bad;
- }));assert.deepEqual(broken,[],`${selector}: words remain readable`);
+ }));assert.deepEqual(broken,[],`${selector}: words and signed values remain intact`);
+}
+async function keyboardScroll(page,selector,needsOverflow=true){
+ const region=page.locator(selector);assert.equal(await region.getAttribute('tabindex'),'0');
+ const describedBy=await region.getAttribute('aria-describedby');assert(describedBy);assert.match(await page.locator('#'+describedBy).innerText(),/scroll sideways.*arrow keys/i);
+ const overflowing=await region.evaluate(el=>el.scrollWidth>el.clientWidth);if(needsOverflow)assert(overflowing,`${selector}: scrolls at enlarged text`);
+ await region.focus();assert(await region.evaluate(el=>document.activeElement===el));
+ if(overflowing){await page.keyboard.press('ArrowRight');await page.waitForFunction(sel=>document.querySelector(sel).scrollLeft>0,selector);}
 }
 async function select(scope,name){const radio=scope.getByRole('radio',{name,exact:true});await radio.focus();await radio.press('Space');assert(await radio.isChecked());}
 try {
@@ -45,36 +52,50 @@ try {
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');await select(pilot,'More ADH is released and more water is reabsorbed');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
    assert.match(await pilot.locator('.osm-feedback').innerText(),/more negative.*more ADH.*permeability/is);
    await pilot.getByRole('link',{name:/Continue: Calculate a response/}).press('Enter');await pilot.getByRole('heading',{name:'Calculate a response'}).waitFor();
+   assert.match(await pilot.innerText(),/ADH analogue.*acts like ADH on collecting-duct cells.*no post-analogue endogenous ADH reading or untreated time control/is);
    assert.deepEqual(await rows(page,'#adh-evidence-pilot table'),[['8','0.8','0.7'],['1','3.0','0.9'],['8','3.2','3.0']]);
-   assert.equal((3-.9)/3*100,70);assert.equal(await pilot.locator('.adh-table-scroll').getAttribute('tabindex'),'0');await tableWordsFit(page,'#adh-evidence-pilot table');
+   assert.equal((3-.9)/3*100,70);assert.equal(await pilot.locator('.adh-table-scroll').getAttribute('tabindex'),'0');await tableTextFits(page,'#adh-evidence-pilot table');
    await pilot.locator('#osmosis-answer').fill('7');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/3.0 − 0.9/);
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');await pilot.locator('#osmosis-answer').fill('70');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/70%/);
    await audit(page,'#adh-evidence-pilot',`table ${width}`);await page.screenshot({path:`/tmp/adh-evidence-challenge-${width}.png`,fullPage:true});
    await pilot.getByRole('link',{name:/Continue: Interpret the analogue/}).press('Enter');await pilot.getByRole('heading',{name:'Interpret the analogue'}).waitFor();
    await pilot.locator('textarea').fill('Low measured ADH and a response in X; Y needs more evidence.');
    for(const reviewed of [false,true]){
-    if(reviewed){await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/weaker medullary gradient.*already near its maximum.*does not by itself explain the higher urine rate.*cannot distinguish/is);}
+    if(reviewed){await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/consistent with.*response.*no-analogue time control.*cannot be attributed solely.*weaker medullary gradient.*already near its maximum.*does not by itself explain the higher urine rate.*cannot distinguish/is);}
     await pilot.getByRole('link',{name:'Learn',exact:true}).press('Enter');await page.waitForURL('**/#catchup-a6-adh?from-adh=challenge-interpret');await pilot.waitFor({state:'detached'});await page.getByRole('link',{name:'Return to your Challenge question'}).press('Enter');await pilot.getByRole('heading',{name:'Interpret the analogue'}).waitFor();
     assert.match(await pilot.locator('textarea').inputValue(),/^Low measured/);assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),reviewed?'review':null);
    }
    await pilot.getByRole('link',{name:/Continue: Change the gradient/}).press('Enter');await pilot.getByRole('heading',{name:'Change the gradient'}).waitFor();
    await select(pilot,'It is slower because the water-potential difference is smaller');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/600 to 300 kPa.*slower/is);
    await pilot.getByRole('link',{name:/Continue: Separate the explanations/}).press('Enter');await pilot.getByRole('heading',{name:'Separate the explanations'}).waitFor();await pilot.locator('textarea').fill('Compare duct response at the same gradient; measure the medulla separately.');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
-   assert.match(await pilot.locator('.osm-feedback').innerText(),/same luminal and surrounding water potentials.*medullary water potential.*independent repeats/is);
+   assert.match(await pilot.locator('.osm-feedback').innerText(),/same luminal and surrounding water potentials.*medullary water potential.*no-analogue time control.*independent repeats/is);
    await page.goto(ip);assert.match(await page.locator('main').innerText(),/25–45 minutes.*simulated/is);
+   const setupText=await page.locator('#ducts > p').first().innerText();
+   assert.match(setupText,/ADH analogue.*acts like ADH on collecting-duct cells/i);
+   assert.match(setupText,/aquaporins are water-channel proteins.*assay compares their abundance at the duct-facing cell surface/i);
    assert.match(await page.locator('#ducts').innerText(),/one preparation was measured for each column/i);
    assert.equal(await page.locator('details.answer').count(),10);assert.equal(await page.locator('details.answer[open]').count(),0);
    assert.deepEqual(await rows(page,'#ducts table'),[['No','Yes','Yes'],['−700','−700','−400'],['4','12','12'],['0.4','1.2','0.6']]);
    assert.deepEqual(await rows(page,'#followup table'),[['12','5'],['1.2','0.5'],['−700','−400']]);
    assert.equal(-100-(-700),600);assert.equal(-100-(-400),300);assert(Math.abs(1.2/.4-3)<1e-10);assert.equal(1.2*20,24);assert.equal(.6*20,12);
-   const patterns=[/hypothalamus.*posterior pituitary.*collecting-duct.*osmosis/is,/600 kPa.*higher water potential/is,/3 times.*same initial water-potential difference.*does not pump water/is,/600 kPa.*300 kPa.*smaller/is,/24 µL.*12 µL.*not whole-kidney urine volumes/is,/no net osmosis.*both directions/is,/rises by 8.*1 in Z.*same imposed gradient.*do not.*receptor/is,/600 kPa.*300 kPa.*initial net osmosis/is,/smaller measured duct response.*less negative medullary.*cannot identify a unique cause/is,/independent replicate.*matched.*water potentials.*medullary water potential/is];
+   const patterns=[/hypothalamus.*posterior pituitary.*collecting-duct.*osmosis/is,/600 kPa.*higher water potential/is,/3 times.*same initial water-potential difference.*does not pump water/is,/600 kPa.*300 kPa.*smaller/is,/24 µL.*12 µL.*not whole-kidney urine volumes/is,/no net osmosis.*both directions/is,/rises by 8.*1 in Z.*same imposed gradient.*do not.*receptor/is,/600 kPa.*300 kPa.*initial net osmosis/is,/smaller measured duct response.*less negative medullary.*do not measure whole-kidney water loss.*cannot identify a unique cause/is,/independent replicate.*matched.*water potentials.*medullary water potential/is];
    for(let i=1;i<=10;i++){const review=page.getByLabel(`Review answer ${i}`,{exact:true});assert.equal(await review.count(),1);await review.press('Enter');assert.equal(await page.locator('details.answer[open]').count(),1);const text=await review.locator('..').innerText();assert.match(text,/Check:.*Model:/s);assert.match(text,patterns[i-1]);await review.press('Enter');}
-   for(const region of await page.locator('.table-scroll').all())assert.equal(await region.getAttribute('tabindex'),'0');await tableWordsFit(page,'#ducts table');await tableWordsFit(page,'#followup table');
+   for(const region of await page.locator('.table-scroll').all())assert.equal(await region.getAttribute('tabindex'),'0');await tableTextFits(page,'#ducts table');await tableTextFits(page,'#followup table');
    await audit(page,'main',`assignment ${width}`);await page.screenshot({path:`/tmp/adh-evidence-practice-${width}.png`,fullPage:true});
    await page.locator('#ducts table').scrollIntoViewIfNeeded();await page.screenshot({path:`/tmp/adh-evidence-practice-viewport-${width}.png`});
    for(const hash of ['#catchup-a6-kidney','#catchup-a6-loop','#exam-interpret','#practical-11']){await page.goto(app+hash);assert((await page.locator('main').innerText()).length>100,`${hash} remains available`);}
   }finally{await page.close();}
  }
+ const enlarged=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
+ try{
+  await enlarged.goto(app+'#challenge-a6-adh?route=challenge&task=challenge-response');await enlarged.addStyleTag({content:'html{font-size:150% !important}'});
+  const captionBox=await enlarged.locator('#adh-evidence-pilot .adh-table-caption').boundingBox();assert(captionBox&&captionBox.x>=0&&captionBox.x+captionBox.width<=320,'table explanation remains visible');
+  assert.equal(await enlarged.getByRole('table',{name:/ADH.*urine rate/}).count(),1,'the table keeps its accessible caption');
+  await tableTextFits(enlarged,'#adh-evidence-pilot table');await keyboardScroll(enlarged,'#adh-evidence-pilot .adh-table-scroll');await audit(enlarged,'#adh-evidence-pilot','enlarged Challenge');
+  await enlarged.goto(ip);await enlarged.addStyleTag({content:'html{font-size:150% !important}'});
+  await tableTextFits(enlarged,'#ducts table');await tableTextFits(enlarged,'#followup table');
+  await keyboardScroll(enlarged,'#ducts .table-scroll');await keyboardScroll(enlarged,'#followup .table-scroll',false);await audit(enlarged,'main','enlarged assignment');
+ }finally{await enlarged.close();}
  for(const width of [320,1280]){
   const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));
   try{
