@@ -21,13 +21,14 @@ try {
       const q=await page.evaluate(i=>window.__auditAP(i),i);assert.equal(q.fig,'apGraph');
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
       const summary=page.getByText('Show data table',{exact:true});await summary.focus();await page.keyboard.press('Enter');assert.ok(await page.locator('figure table').isVisible());
+      const caption=page.locator('figure .rate-axis-caption');
+      assert.equal(await caption.isVisible(),width===320);
+      assert.deepEqual(await caption.locator(':scope > span').allTextContents(),['Horizontal axis: Time (ms)','Vertical axis: Membrane potential (mV)']);
+      assert.equal(await page.locator('figure figcaption').count(),1);
       if(q.t==='tap') {
         assert.deepEqual(await page.locator('button.tgt').evaluateAll(es=>es.map(e=>e.getAttribute('aria-label'))),['Position 1','Position 2','Position 3','Position 4']);
         await page.locator(`button.tgt[data-k="${q.a}"]`).focus();await page.keyboard.press('Space');
       } else {
-        const caption=page.locator('figure .rate-axis-caption');
-        assert.equal(await caption.isVisible(),width===320);
-        assert.deepEqual(await caption.locator(':scope > span').allTextContents(),['Horizontal axis: Time (ms)','Vertical axis: Membrane potential (mV)']);
         await page.locator('#numin').fill(String(q.a));
       }
       await page.locator('#act').focus();await page.keyboard.press('Enter');
