@@ -106,7 +106,7 @@ const comparisons = {
   },
   "journey-speed": {
     original: "Same time", change: "Compare journeys of equal distance",
-    prompt: "When the distance is the same, does the shorter or longer time mean a higher average speed?",
+    prompt: "Select “Compare journeys of equal distance”. Does a shorter or longer time mean a higher average speed?",
     visual: table("Times to travel the same distance", ["Journey", "Distance", "Time"], ["A", "20 m", "5 s"], ["B", "20 m", "4 s"]),
     notice: "Both journeys cover 20 m. B covers the same distance in less time, so its average speed is higher."
   }
