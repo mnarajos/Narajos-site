@@ -71,11 +71,11 @@
     },
     'challenge-incomplete': {
       route:'challenge',title:'A missing band',
-      intro:`<p>A simulated trace gives a complete profile at A but is known to be incomplete at B because the B sample control failed. A and B are separately analysed autosomal loci in diploid people; the numbers are fragment lengths in bp. Reference R is a reliable, complete single-source profile measured by the same methods.</p>${table('Trace and reference: fragment lengths (bp)', ['Locus','Trace','Reference R'], [['A','100, 140','100, 140'],['B','200 detected; profile incomplete','200, 240']])}`,
+      intro:`<p>A simulated trace gives a complete profile at A. The B sample control failed, so whether the B profile is complete is unknown. A and B are separately analysed autosomal loci in diploid people; the numbers are fragment lengths in bp. Reference R is a reliable, complete single-source profile measured by the same methods.</p>${table('Trace and reference: fragment lengths (bp)', ['Locus','Trace','Reference R'], [['A','100, 140','100, 140'],['B','200 detected; completeness unknown','200, 240']])}`,
       prompt:'A student says “R is excluded because the trace has no 240 bp band at B.” Evaluate the claim and suggest a next step.',kind:'written',
       hints:['Is the trace known to show every allele at B?'],
-      criteria:'Recognise that the failed B control means the apparent missing 240 bp cannot exclude R; state that A is compatible but does not establish a full match; suggest checking sample quality and repeating B or obtaining a fresh sample.',
-      model:'R cannot be excluded on the absent B band because the B trace is incomplete. The A lengths agree, but B is not a reliable full comparison. Investigate the failed control and repeat B or obtain another suitable sample.',next:'challenge-contamination'
+      criteria:'Recognise that the failed B control means the profile may be incomplete, so the undetected 240 bp cannot exclude R; state that A is compatible but does not establish a full match; suggest checking sample quality and repeating B or obtaining a fresh sample.',
+      model:'R cannot be excluded on the basis of the undetected 240 bp band: the failed control means the allele could have been missed. Whether the B profile is complete is unknown. The A lengths agree, but they do not establish a full match. Investigate the failed control and repeat B or obtain another suitable sample.',next:'challenge-contamination'
     },
     'challenge-contamination': {
       route:'challenge',title:'Evaluate a reported match',
