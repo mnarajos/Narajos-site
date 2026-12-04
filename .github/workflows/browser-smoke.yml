@@ -43,12 +43,18 @@ jobs:
         run: node scripts/check-revision-table-layout.mjs
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
+      - name: Check A-level Topic 1 scientific precision
+        run: node scripts/check-alevel-topic1-precision.mjs
       - name: Test A-level Topic 2 learning routes
         run: node scripts/check-alevel-topic2-routes.mjs
       - name: Test A-level immunity accuracy and returns
         run: node scripts/check-alevel-immunity-precision.mjs
+      - name: Test A-level specific immunity learning and evidence
+        run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
+      - name: Check mitotic-index assumptions
+        run: node scripts/check-mitotic-assumptions.mjs
       - name: Test A-level Topic 3 learning routes
         run: node scripts/check-alevel-topic3-routes.mjs
       - name: Test A-level Topic 4 learning routes
@@ -77,8 +83,10 @@ jobs:
         run: node scripts/check-alevel-family-trees.mjs
       - name: Test A-level Topic 7 navigation journeys
         run: node scripts/check-alevel-topic7-navigation.mjs
-      - name: Test A-level Topic 6 learning routes
-        run: node scripts/check-alevel-topic6-routes.mjs
+      - name: Test A-level Topic 6 learning routes and precision
+        run: |
+          node scripts/check-alevel-topic6-routes.mjs
+          node scripts/check-alevel-topic6-precision.mjs
       - name: Test A-level pilot transfers
         run: node scripts/check-alevel-pilot-transfer.mjs
       - name: Test A-level practical activities
@@ -134,6 +142,8 @@ jobs:
         run: node scripts/check-rp11-simulation.mjs
       - name: Test RP11 Catch up return
         run: node scripts/check-rp11-catchup-return.mjs
+      - name: Test RP11 Challenge and practice routes
+        run: node scripts/check-rp11-challenge-routes.mjs
       - name: Test A-level vocabulary support
         run: node scripts/check-alevel-vocabulary.mjs
       - name: Test vocabulary across courses
