@@ -543,3 +543,11 @@ Inspected the listed worked states and explanations at 320 px, and the genetic-t
 | `f177-random-blind.svg`, `/human-biology/#catchup/f177/a2`, worked steps 2–3 | Reviewed — no change in these reuses. Labels and arrows distinguish chance allocation, the two groups and an assessor hidden from group identity; icons are explicitly not counts. |
 
 Inspected the listed worked states and explanations at 320 px, the inheritance grid at 768 px, and the glucose and trial views at 1280 px on the PR #198 branch. The full phone glucose view keeps both pathways in the lesson column. Used existing controls to advance; no source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+## A-level causal pathways on narrow screens
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| Single-relationship `pathway()` lines, `public/alevel/exam-skills.js` and `exam-skills.css`, `/alevel/#exam-causal`, worked and independent enzyme and neural contexts | Updated and verified — P1: on phones, source, relationship and target previously wrapped onto disconnected rows. A scoped narrow layout stacks each single relationship, rotates the existing promotion/inhibition symbol towards its target and retains the verbal label. The A–B–C double-inhibition chain is excluded and retains PR #198's separate layout. |
+
+Compared the worked views before and after at 320 and 1280 px; inspected the updated neural view at 768 px. Compared the enzyme and neural question views before and after at 320 px and inspected the updated double-inhibition question. The words, reading order, assessed evidence and answers are unchanged. `check-alevel-causal-layout.mjs` checks the seven worked states at 320, 768 and 1280 px, including ordered single relationships, existing verbal labels and unchanged double-chain layout. The A-level Exam Skills browser suite, site and diff checks passed. A temporary integration with PR #198 passed the focused layout check; the combined enzyme, neural and double-inhibition phone question views were also inspected. Remaining: actual browser zoom, measured contrast, colour-vision simulation and manual screen-reader checks. See PRs #198 and #230.

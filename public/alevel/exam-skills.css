@@ -839,3 +839,16 @@ html:has(.al-revision, .al-completed-review[open]) {
   overflow-wrap: normal;
   white-space: nowrap;
 }
+
+/* Keep single causal relationships together on narrow screens. */
+@media (max-width: 400px) {
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    justify-content: start;
+  }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-node:first-child { grid-area: 1 / 1; }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-edge { grid-area: 2 / 1; justify-self: center; transform: rotate(90deg); }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-edge-label { grid-area: 2 / 2; }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-node:last-child { grid-area: 3 / 1; }
+}
