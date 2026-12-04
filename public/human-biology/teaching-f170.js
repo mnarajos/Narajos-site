@@ -146,9 +146,9 @@ window.KeystoneHumanLessons = {
         ["Closing the pore can help isolate the damaged compartment and limit the spread of damage.","Movement of substances such as molecules or ions through that pore is reduced or prevented."],
         "Closing the pore can limit movement between the affected and neighbouring compartments, helping to isolate damage. It also prevents substances using that pore to pass between them. The outcome depends on the fungus and the damage; other routes or compartments may still function.",
         ["Think separately about isolation and the movement that an open pore permits."]),
-      followup: choice("A cross-wall remains in place, but its pore is blocked. Which normal function of the pore is directly reduced?",1,
-        [["Providing the main chitin-containing outer wall.","The septal pore is not the hypha's outer wall."],["Passage of substances between the compartments it connects.",""],["Forming an entire branching mycelium in one step.","A septum is one part of a hypha, not the whole network."]],
-        "The pore provides a route through a cross-wall. Blocking it reduces passage through that route."),
+      followup: choice("Three hyphal compartments lie in a line: A–B–C. The pore between A and B is closed, while the pore between B and C is open. Which movement is still possible through one of these pores?",1,
+        [["From A to B through their closed pore.","A closed pore blocks passage through that connection."],["Between B and C through their open pore.",""],["From A to C through both pores without passing B.","The compartments are in a line, and the A–B pore is closed."]],
+        "The open pore connects B and C. Closing the A–B pore does not mean that every other pore has closed."),
       further:[["challenge/f170/p-micro-hypha","Practise fungal structure and nutrition"]]
     },
     "f170/4.1.1": {
