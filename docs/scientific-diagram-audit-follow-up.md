@@ -460,3 +460,14 @@ Inspected all four worked steps and their adjacent explanations at 320 px, the f
 Inspected the worked nutrition steps and captions at 320 px, representative meal comparison at 768 px and intake evidence at 1280 px on the PR #198 branch. Used the page's existing controls to advance. No source, assessment or interaction changed. Other wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These reuse existing inventoried sources; see PRs #198 and #230.
 
 Gene-therapy placement discovery: in `/human-biology/#catchup/f172/a4`, the three worked steps currently mount `f172-gene-expression-comparison.svg` and, in the third step, `f172-somatic-target.svg`, rather than `gene-delivery.svg`. The latter still appears in the teaching section. Inspected the first worked-step placement at 320 and 1280 px and confirmed the full figure is visible; the apparent crop in an element-only screenshot was a capture artefact. Other placements and the teaching/model relationship remain to trace; this is not a new source review.
+
+## Human Biology oxygen and evidence worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `f171-sickle-vessel.svg`, `/human-biology/#catchup/f171/1.2.1.oxygen`, worked step 1 | Reviewed — no change in this reuse. The contrasting vessel routes and arrows illustrate possible reduced flow, with schematic and conditional wording. |
+| `f171-sleep-study-bars.svg`, `/human-biology/#catchup/f171/a5`, worked step 1 | Reviewed — no change in this reuse. Labelled fictional means and the observed difference are accompanied by the warning that the comparison does not isolate an effect. |
+| `f171-sleep-study-confounding.svg`, same worked example, step 2 | Reviewed — no change in this reuse. The two paths from motivation are labelled possible influences rather than proof. The prior small mobile text concern remains. |
+| `f171-pulse-oximetry.svg`, `/human-biology/#catchup/f171/4.1`, worked step 3 | Reviewed — no change in this reuse. The labelled light path and sensor support the caption distinguishing an oxygen-saturation estimate from airflow. |
+
+Inspected these worked steps and surrounding explanations at 320 px, the study chart at 768 px, and the vessel and pulse-oximetry figures at 1280 px on the PR #198 branch. Advanced using the page's existing controls; no source, assessment or interaction changed. Other wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
