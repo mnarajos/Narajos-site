@@ -1296,7 +1296,7 @@ additions.push({
  hintCue:"Separate where the protein is encoded from where it acts."
 },{
  id:"f170-organelle-export-evidence",unit:"f170",area:1,section:"1.1.3",catchup:"1.1.3",type:"written",level:"stretch",
- stem:"Cells make a secretory protein at the same rate before and after a treatment. After treatment, more protein is found in the Golgi and less is released. A student says the ribosomes have stopped working. Suggest a better explanation and explain why the observations do not identify the exact cause.",
+ stem:"Before and after a treatment, cells make a secretory protein at the same rate. After treatment, more of that protein is found in the Golgi of these cells and less is released per hour. A student says the ribosomes have stopped working. Suggest a better explanation and explain why the observations do not identify the exact cause.",
  markPoints:[
   "The unchanged production rate does not support the claim that ribosomes stopped making this protein.",
   "A later step in processing or export could be affected; for example, fewer vesicles may leave the Golgi, so protein could accumulate there and less reach the cell surface.",
