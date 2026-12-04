@@ -1,8 +1,8 @@
 # DNA probes and screening evidence: package record
 
-Status: staged in an isolated branch on coordinating commit `c16cbd1d`. The
-new pilot is **not yet connected** to the course router, and the current Revise
-bank has not yet been edited. Do not count the fixture as a production journey.
+Status: locally integrated on the coordinated Topic 5/RP6 stack. The new pilot
+is connected to course routes; production, a hosted preview and learner outcomes
+are not claimed by this record.
 
 ## Purpose and existing provision
 
@@ -70,33 +70,22 @@ negative results: 3/15 = 20% missed among known target-containing samples;
 12/16 = 75% true among all positive signals. The fraction among positives
 should not be transferred to a differently composed population without support.
 
-## Pending integration and precise Revise fixes
+## Course integration and Revise corrections
 
-After the prerequisite PRs have been integrated:
+The topic's Learn and Challenge enter `#theory-a8-probes` with `route=learn`
+or `route=challenge`; tasks also have individual URLs. The earlier
+`#challenge-a8-probes` alias opens the new Challenge, while the existing
+`#catchup-a8-probes` and numbered recap links continue to open their original
+teaching. `#lesson-a8-probes` remains the Revise bank. Links connect the
+separately assignable practice and existing key ideas, while a suspended
+question retains its answer and feedback during the teaching detour.
 
-1. Rebase the branch on current main; load the new CSS and JS without changing
-   existing direct links, saved lesson state or shared pilot behaviour. Wire
-   `#catchup-a8-probes` and the existing `#challenge-a8-probes` entrance to the
-   corresponding pilot routes, retaining Revise at `#lesson-a8-probes` and
-   linking the separately assignable activity. Preserve targeted Reteach and the
-   exact originating question, response and feedback when returning. Agree final
-   route aliases against the current router rather than assuming fixture hashes
-   are already recognised.
-2. In the existing probe/primer/marker-gene matching item, replace the unsourced
-   “47%” performance claim with: “A probe detects a complementary target
-   sequence; a primer gives DNA polymerase a starting point; a marker gene
-   helps identify cells carrying a vector.” Keep the matching item and labels.
-3. In the existing probe cloze, replace “any remaining label shows the target is
-   present” with: “Washing removes unbound probe. A retained label supports
-   probe binding under the stated assay conditions; controls help interpret the
-   result.” Also qualify the core key-idea and ordering feedback where they
-   currently equate any signal with proof. Keep question identifiers and the
-   existing question set.
-4. Run the full app journeys: direct Learn/Revise/Challenge, switch routes,
-   checked and unchecked Revise → targeted teaching → same question and
-   feedback, deep links, Independent Practice, storage-failure behaviour,
-   desktop, 320 px, keyboard and appropriate repository checks. Add the focused
-   browser check to the normal CI workflow only when it tests real integration.
+The existing probe/primer/marker-gene matching question and labels remain,
+with its unsupported “47%” claim replaced by a comparison of their roles.
+Its cloze, key idea and ordering explanation now say that a retained signal
+supports binding under stated conditions and that controls help interpretation.
+The question set and task slots remain in place. The ordering item's final
+step now says the signal checks for an allele instead of proving its presence.
 
 ## Verification so far
 
@@ -110,7 +99,11 @@ the check uses the repository's Poppins 600/700 fixture and a font fallback
 with Playwright's CI Chromium; it inspects table-cell text and label clipping,
 font size and equal, unwrapped route controls, as well as page overflow. Desktop
 and narrow screenshots were inspected; route controls and table headings were
-adjusted so their text remains readable. `node scripts/check-site.mjs` passed (60 pages,
-21 inline scripts and 396 local links). This is a local fixture and not a physical
-phone, integrated-app, screen-reader or live-site test. No hosted preview,
-PR, production deployment, or measured student learning is claimed.
+adjusted so their text remains readable. The real-shell
+`check-alevel-probe-integration.mjs` checked direct and legacy routes, checked
+and unchecked question returns through multiple pilot tasks and the original
+recap, Hint/Help, distinct accessible reviews, scoped axe checks and unavailable
+session storage at desktop and 320 px. Real-shell Poppins and fallback checks
+also caught and fixed a split control label. These are local emulated-width
+checks, not physical-phone, manual screen-reader or live-site tests. No hosted
+preview, production deployment, or measured student learning is claimed.

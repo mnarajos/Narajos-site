@@ -87,7 +87,7 @@
     challenge:{title:'Challenge',description:'Use controls and evidence to interpret a screening result.',first:'challenge-controls'}
   };
   const pilot = window.NarajosLearningPilot.create({
-    practicalId:'theory-a8-probes', pageHeadingId:'probe-screening-heading', topicHref:'#topic-a8', singleReteach:true,
+    practicalId:'theory-a8-probes', pageHeadingId:'probe-screening-heading', topicHref:'#topic-a8', showTopicLink:false, singleReteach:true,
     storagePrefix:'narajos.probe-screening.pilot.v1.', tasks, previousTask, routeInfo,
     targetedTeaching:(route,id) => id==='challenge-rate'||id==='challenge-evidence' ? proportion+interpretation : id==='learn-control'||id==='challenge-controls'||id==='challenge-method' ? controls : basic+interpretation,
     reteachTarget:(id) => id==='challenge-rate'||id==='challenge-evidence' ? 'learn-interpret' : id==='challenge-controls'||id==='challenge-method' ? 'learn-control' : 'learn-binding'
