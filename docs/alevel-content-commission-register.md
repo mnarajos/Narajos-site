@@ -307,6 +307,38 @@ source routes and assessment references, the base comparison, Topic 3–4 table
 fields and resource identifiers, six plant sets and `git diff --check`; no
 learner-facing content was changed.
 
+**Topic 8 gene-technology accuracy — local correction, not yet released.**
+The [AQA 7402 specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only)
+sets recombinant DNA technology, PCR, vectors and marker genes in 3.8.4.1 and
+genetic fingerprinting in 3.8.4.3. In `#lesson-a8-invivo`, question positions
+1, 3 and 7 (zero-based in the source) now distinguish vector uptake from the
+desired insert. A separately carried antibiotic-resistance marker selects for
+the plasmid under the stated assumptions; marker designs differ and some can
+screen for an insert. The plate question explicitly excludes other sources of
+resistance in its simplified model. [Addgene’s cloning-screening guide](https://blog.addgene.org/plasmids-101-plasmid-screening-strategies)
+explains the difference between selection and screening.
+
+In `#lesson-a8-ctx8`, position 4 now places primers on opposite strands at the
+target’s sides and extension at each **primer’s** 3′ end; the linked existing
+`#catchup-a8-fragments` also names that end. The [NCBI PCR guide](https://www.ncbi.nlm.nih.gov/probe/docs/techpcr/)
+explains polymerase’s 3′-OH requirement, and this [PCR protocol](https://pubmed.ncbi.nlm.nih.gov/21390842/)
+describes the flanking primers. In `#lesson-a8-fingerprint`, position 7 states
+the simplified inheritance, detection and no-new-mutation assumptions, while
+feedback acknowledges mutation and technical explanations for mismatches.
+A [published parentage case](https://pubmed.ncbi.nlm.nih.gov/9378139/) reports
+repeat-locus mismatches consistent with mutations; it is not a VNTR-specific
+mutation-rate estimate. All original keyed positions and answer indices remain;
+probe resources are unchanged. The mixed PCR question adds a targeted Reteach
+link to the existing fragment recap.
+
+Local Chromium checks at 320 and 1280 CSS px used Poppins fixtures and keyboard
+controls to exercise each corrected answer and a representative distractor,
+checked and unchecked teaching returns, the in-vivo ordering item, reflow and
+scoped axe. The source check also covers the remaining distractor feedback.
+The Topic 8 route, probe-integration and website checks passed locally. CI,
+production, physical-phone, manual screen-reader and learner-outcome evidence
+are not established.
+
 **Unfamiliar carbohydrate and enzyme evidence — local work, not yet released.**
 The objective is to interpret supplied monosaccharide and glycosidic-linkage
 information, relate a local substrate arrangement to a protein enzyme’s active
@@ -319,8 +351,9 @@ specificity, induced fit and RP1 at 3.1.4.2. The official AS 2023 7401/2
 and [examiner report, Q02.2 and Q03.1–03.3](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74012-WRE-JUN23.PDF)
 support the need to apply supplied polymer information and name the active site.
 This is evidence about these questions, not an inferred examination frequency.
-The new questions and schematic fragments are original; P, Q, M, N, K and H
-and their results are hypothetical or simulated, as labelled for students.
+The new questions and schematic fragments are original; P, Q, M, N, K and
+preparations X and Y are hypothetical, and results are simulated, as labelled
+for students.
 
 `#polymer-polysac?route=learn` and `#polymer-enzymes?route=learn` provide
 `learn-structure`, `learn-specificity`, `learn-linkages` and `learn-transfer`;
