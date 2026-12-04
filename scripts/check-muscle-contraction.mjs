@@ -30,10 +30,27 @@ try {
  for(let i=0;i<3;i++){await page.locator('#snext').click();await page.waitForFunction(()=>!window.__mc.A.play,null,{timeout:10000});}
  assert.equal(await page.evaluate(()=>window.__mc.A.k),3);
  assert((await page.evaluate(()=>window.__mc.runs())).some(r=>r.s.ev==='A3'));
- // The normal stopping sequence recycles choline, not both hydrolysis products.
+ assert.equal(await page.locator('#asvg path.i-ach').count(),9);
+ assert.equal(await page.locator('#asvg .i-acetate, #asvg .i-cho').count(),0);
+ // Trace both hydrolysis products through the actual drawn step sequence.
+ const products=()=>page.evaluate(()=>({
+  choline:[...document.querySelectorAll('#asvg circle.i-cho')].map(e=>({x:+e.getAttribute('cx'),y:+e.getAttribute('cy')})),
+  acetate:[...document.querySelectorAll('#asvg rect.i-acetate')].map(e=>({x:+e.getAttribute('x')+(+e.getAttribute('width'))/2,y:+e.getAttribute('y')+(+e.getAttribute('height'))/2}))
+ }));
+ await page.evaluate(()=>window.__mc.aStepTo(8,.5));const start=await products();
+ await page.evaluate(()=>window.__mc.aStepTo(8,1));const end=await products();
+ assert.equal(start.choline.length,9);assert.equal(start.acetate.length,9);
+ assert.equal(end.choline.length,9);assert.equal(end.acetate.length,9);
+ end.choline.forEach((p,i)=>{assert(p.y<127);assert(p.y<start.choline[i].y);});
+ end.acetate.forEach((p,i)=>{assert(p.y>=140);assert(Math.abs(p.x-start.acetate[i].x)>25);});
+ await page.evaluate(()=>window.__mc.aStepTo(9,1));const next=await products();
+ assert.deepEqual(next,end);
  await page.evaluate(()=>window.__mc.aStepTo(8,1));
  assert.match(await page.locator('#scap').innerText(),/Choline can be taken back into the neurone and reused to make ACh/);
+ assert.match(await page.locator('#scap').innerText(),/acetate spreads into the surrounding fluid/);
  assert.doesNotMatch(await page.locator('#scap').innerText(),/products diffuse back/);
+ assert.match(await page.locator('#fA .key').innerText(),/Intact ACh.*Choline → neurone.*Acetate → fluid/s);
+ assert.match(await page.locator('#asvg').getAttribute('aria-label'),/choline can return.*acetate moves into the surrounding fluid/i);
  await page.reload();
  assert((await page.evaluate(()=>window.__mc.runs())).some(r=>r.s.ev==='A3'));
  await page.locator('#nav [data-area="revise"]').click();
@@ -53,6 +70,7 @@ try {
  await inhibitor.getByRole('radio',{name:/No ACh is released/}).check();
  await inhibitor.getByRole('button',{name:'Check',exact:true}).click();
  assert.match(await inhibitor.innerText(),/does not necessarily prevent ACh release/);
+ assert.equal(await inhibitor.locator('.fb.bad.new').evaluate(el=>getComputedStyle(el).animationName),'none');
  await inhibitor.getByRole('button',{name:'Try this one again'}).click();
  await inhibitor.getByRole('radio',{name:/Ca²⁺ cannot be pumped back/}).check();
  await inhibitor.getByRole('button',{name:'Check',exact:true}).click();
@@ -65,6 +83,7 @@ try {
  await inhibitor.getByRole('button',{name:'Check',exact:true}).click();
  assert.match(await inhibitor.innerText(),/prolong depolarisation/);
  assert.match(await inhibitor.innerText(),/does not prove that the muscle keeps contracting/);
+ assert.equal(await inhibitor.locator('.fb.good.new').evaluate(el=>getComputedStyle(el).animationName),'none');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  await page.reload();
  assert.match(await page.locator('#task-h2').innerText(),/does not prove that the muscle keeps contracting/);
@@ -82,6 +101,12 @@ try {
  const firstCount=await page.evaluate(()=>window.__mc.BL().aps.length);
  await neuron.click();
  assert((await page.evaluate(()=>window.__mc.BL().aps.length))>firstCount);
+ // In the live animation, only choline crosses into the terminal; acetate stays outside.
+ await page.waitForFunction(()=>[...document.querySelectorAll('#asvg g')].some(g=>{
+  const choline=g.querySelector('circle.i-cho'),acetate=g.querySelector('rect.i-acetate');
+  if(!choline||!acetate)return false;
+  return +choline.getAttribute('cy')<127&&+acetate.getAttribute('y')+(+acetate.getAttribute('height'))/2>=140&&+g.getAttribute('opacity')>=.9;
+ }),null,{timeout:5000});
  await page.locator('#lone').click();
  await page.waitForFunction(()=>window.__mc.BL().aps.length>0,null,{timeout:5000});
  assert.match(await page.locator('#chart').getAttribute('aria-label'),/Attached cross-bridges/);
@@ -109,7 +134,12 @@ try {
  assert.match(await page.locator('#lplay').innerText(),/Play/);
  await page.setViewportSize({width:320,height:800});
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ assert(await page.evaluate(()=>[...document.querySelectorAll('.top-inner a,#nav button')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.width>=44&&r.height>=44;})));
  assert(await page.evaluate(()=>document.querySelector('#fA').getBoundingClientRect().top < document.querySelector('#tasks').getBoundingClientRect().top));
+ const key=page.locator('#fA .key');await key.scrollIntoViewIfNeeded();
+ const overlap=await page.evaluate(()=>Math.max(0,document.querySelector('#fA .key').getBoundingClientRect().bottom-document.querySelector('#livebox').getBoundingClientRect().top+20));
+ if(overlap)await page.evaluate(y=>window.scrollBy(0,y),overlap);
+ assert(await page.evaluate(()=>{const k=document.querySelector('#fA .key').getBoundingClientRect(),b=document.querySelector('#livebox').getBoundingClientRect();return k.top>=0&&k.bottom<=innerHeight&&k.bottom<=b.top;}));
  await page.addScriptTag({content:axe.source});
  const audit=await page.evaluate(async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa']}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>n.target)})));
  assert.deepEqual(audit,[]);
@@ -117,6 +147,31 @@ try {
  await page.waitForTimeout(300);
  const darkAudit=await page.evaluate(async()=>(await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa"]}})).violations.map(v=>({id:v.id,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))})));
  assert.deepEqual(darkAudit,[]);assert.deepEqual(errors,[]);
+ // Keep normal feedback animations when the user has not requested reduced motion.
+ const motion=await browser.newPage({reducedMotion:'no-preference'});
+ await motion.goto(base+'/alevel/muscle-contraction/');
+ await motion.locator('#nav [data-area="challenge"]').click();
+ const rigorTask=motion.locator('#task-h1');
+ await rigorTask.getByRole('radio',{name:/Without ATP, all the heads detach/}).check();
+ await rigorTask.getByRole('button',{name:'Check',exact:true}).click();
+ assert.equal(await rigorTask.locator('.fb.bad.new').evaluate(el=>getComputedStyle(el).animationName),'nudge');
+ await rigorTask.getByRole('button',{name:'Try this one again'}).click();
+ await rigorTask.getByRole('radio',{name:/Ca²⁺ exposes binding sites so heads attach/}).check();
+ await rigorTask.getByRole('button',{name:'Check',exact:true}).click();
+ assert.equal(await rigorTask.locator('.fb.good.new').evaluate(el=>getComputedStyle(el).animationName),'pop');
+ await motion.close();
+ // Enlarged text must wrap the header and route buttons without hiding their controls.
+ const largeContext=await browser.newContext({viewport:{width:320,height:900},reducedMotion:'reduce',colorScheme:'dark',hasTouch:true});
+ const large=await largeContext.newPage();await large.goto(base+'/alevel/muscle-contraction/');
+ await large.addStyleTag({content:'html {font-size:150%}'});
+ const largeFits=()=>large.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.querySelectorAll('.top-inner a,#nav button')].every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.width>=44&&r.height>=44;}));
+ assert(await largeFits());
+ const challenge=large.locator('#nav [data-area="challenge"]');await challenge.focus();await large.keyboard.press('Enter');
+ assert.equal(await challenge.getAttribute('aria-current'),'page');assert(await largeFits());
+ await large.getByRole('radio',{name:/Ca²⁺ exposes binding sites so heads attach/}).tap();
+ await large.locator('#task-h1 [data-act="check"]').tap();
+ assert.match(await large.locator('#task-h1 .fb.good').innerText(),/without ATP they cannot detach/);
+ assert(await largeFits());await largeContext.close();
  // A result saved before the wording change still refers to the same keyed option.
  const saved=await browser.newPage();
  await saved.addInitScript(()=>localStorage.setItem('nj-muscle-v1',JSON.stringify({st:{area:'challenge',sec:5,res:{h1:'ind',h2:'ind'},adv:{h1:true},pick:{'h2:0':0}},runs:[],cid:0})));
