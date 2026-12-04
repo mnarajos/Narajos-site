@@ -73,6 +73,10 @@ assert.equal(db.questions.filter(q=>q.unit==="f170").length,278);
 assert.equal(db.questions.filter(q=>q.unit==="f171").length,240);
 for(const u of ["f172","f173","f174","f175","f176","f177"])assert.equal(db.questions.filter(q=>q.unit===u).length,u==="f175"?15:["f172","f173","f176","f177"].includes(u)?14:13,u+" knowledge bank missing");
 assert.deepEqual([...new Set(db.questions.map(q=>q.type))].sort(),["best","diagram","match","multi","number","order","short","single","sort","written"].sort());
+for(const id of ["p-cell-protein-route-challenge","p-f171-monitoring-repeats-challenge"]){
+ const q=db.questions.find(q=>q.id===id);
+ assert(q&&q.level==="apply"&&q.stage==="challenge",id+" must retain its sequence stage and use the reviewed application level");
+}
 const ids=new Set();
 const validUnits=new Set(["f170","f171","f172","f173","f174","f175","f176","f177"]);
 const map=window.KeystoneHumanData.areas.flatMap(a=>a.sections.map(s=>s.id));
@@ -167,6 +171,21 @@ const legacyCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 app.route("challenge/f170/core", html=>{main.innerHTML=html;});
 assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,legacyCore.queue,"Existing core session should resume unchanged");
 app.discard();
+// A saved lesson Challenge remains recoverable after a question is reallocated.
+for(const [unit,section,id] of [["f170","1.1.3","p-cell-protein-route-challenge"],["f171","4.2.2","p-f171-monitoring-repeats-challenge"]]){
+ app.discard();
+ const scope="lesson-"+section+"-challenge",origin="catchup/"+unit+"/"+section;
+ const routePath="challenge/"+unit+"/"+scope+"?from="+origin;
+ const key="narajos-human-challenge-v2-session-topic-"+unit+"/"+scope;
+ const previous={unit,scope,route:routePath,returnTo:origin,topicContext:true,queue:[id],index:0,phase:"ask",answers:{[id]:{text:"Draft retained"}},first:{},outcomes:{},objectiveFirst:{},evidenceVersion:2,correctFirst:0,guidedFirst:0,hintsUsed:{},retries:{},complete:false,started:Date.now()};
+ data.set(key,JSON.stringify(previous));
+ app.route(routePath,html=>{main.innerHTML=html;});
+ const resumed=JSON.parse(data.get(key));
+ assert.deepEqual(resumed.queue,[id],"Reallocated lesson Challenge queue must survive");
+ assert.equal(resumed.answers[id].text,"Draft retained","Reallocated lesson draft must survive");
+ assert(main.innerHTML.includes("k-written"),"Saved written lesson question must render");
+ app.discard();
+}
 route("challenge/f170");
 assert(main.innerHTML.includes("Exam-style focus")&&main.innerHTML.includes("Fix mistakes"),"F170 mode chooser missing");
 route("challenge/f170/all");
@@ -529,7 +548,8 @@ for(const point of ladders.points){
   assert.deepEqual(second.queue,first.queue,"Fixed sequences must keep all scenarios in order");
  }else{
   assert.notEqual(second.queue[2],first.queue[2],"Repeat must rotate the same-idea core question");
-  assert.equal(db.questions.find(q=>q.id===second.queue[3]).level,"stretch");
+  const expectedLevel=["p-cell-protein-route-challenge","p-f171-monitoring-repeats-challenge"].includes(second.queue[3])?"apply":"stretch";
+  assert.equal(db.questions.find(q=>q.id===second.queue[3]).level,expectedLevel);
  }
  assert.equal(db.questions.find(q=>q.id===second.queue[0]).stage,"foundation");
 }
