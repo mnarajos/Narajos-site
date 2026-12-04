@@ -20,6 +20,9 @@ try {
       assert.ok(rects[0].right<rects[2].left,'vertical zero clears marker');
       assert.ok(rects[1].top>rects[2].bottom,'horizontal zero clears marker');
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
+      const caption=page.locator('.gcse-graph-caption');
+      assert.equal(await caption.isVisible(),width===320);
+      assert.deepEqual(await caption.locator(':scope > span').allTextContents(),['Horizontal axis: Force (N)', 'Vertical axis: Extension (cm)']);
       await page.locator('#qf summary').filter({hasText:/Show (?:the data as a table|data table)/}).press('Enter');
       assert.ok(await page.locator('#qf table').isVisible());
       if(q.t==='num') await page.locator('#numin').fill(String(q.a));

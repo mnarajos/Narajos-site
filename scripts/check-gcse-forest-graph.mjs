@@ -23,6 +23,9 @@ try {
       assert.ok(rects[0].right < rects[1].left,'100 tick must clear the first plotted mark');
       assert.ok(rects[2].right < rects[0].left,'axis title must clear tick labels');
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
+      const caption=page.locator('.gcse-graph-caption');
+      assert.equal(await caption.isVisible(),width===320);
+      assert.deepEqual(await caption.locator(':scope > span').allTextContents(),['Horizontal axis: Year (made-up data)', 'Vertical axis: Forest area (thousand km²)']);
       const inputBox=await page.locator('#numin').boundingBox();
       const checkBox=await page.locator('#act').boundingBox();
       assert.ok(inputBox.y+inputBox.height <= checkBox.y,'Check must not cover the answer field');
