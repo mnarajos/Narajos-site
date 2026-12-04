@@ -3085,3 +3085,9 @@ The four `glucMeal` assessment uses now repeat the existing axis titles and iden
 ### A-level predator–prey graph follow-up
 
 The `predPrey` assessment graph now repeats its existing axis titles and identifies the already-labelled solid/cross and dashed/circle traces at readable phone size. Check follows the answer controls instead of covering them. Compared the question before and after at 320, 768 and 1280 px; the model values, question and answers are unchanged. `check-alevel-predator-graph.mjs` verifies the caption, keyboard access to the data table and correct feedback at all three widths. The glucose graph and site checks and `git diff --check` passed. Small SVG tick labels on phones, model provenance, measured contrast, colour-vision simulation, actual zoom and manual screen-reader checks remain for follow-up. PR #230.
+
+### A-level chromatogram assessment follow-up
+
+Reviewed the shared `chromFig` used by four Rf calculations in `/alevel/#topic-a5`. The phone Check control covered the input guidance; it now follows the question content. Compared the spot C phone question before and after, and inspected the spot A tablet and spot D desktop questions. `check-alevel-chromatogram.mjs` exercises all four numeric answers and keyboard feedback at 320, 768 and 1280 px; the predator graph, site and diff checks also passed. The drawing and assessment answers are unchanged.
+
+Deferred — P1: the scale has only whole-centimetre marks but feedback expects spot distances to tenths of a centimetre and the answer tolerance requires substantial precision. This makes accurate visual measurement uncertain, particularly on phones. Assess a graduated, legible scale and appropriate tolerance together without changing the intended calculation demand. Labels also remain small on phones. Provenance, colour-vision, measured contrast, actual zoom and manual screen-reader checks remain. PR #230.
