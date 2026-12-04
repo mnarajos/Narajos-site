@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
 // The package is intentionally not wired into the shared course router yet.
 // Exercise the real pilot and site styles in a fixture on the same origin.
-const fixture = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Probe pilot fixture</title><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/alevel/learning-pilot.css"><link rel="stylesheet" href="/alevel/probe-screening-pilot.css"></head><body><main id="main" class="wrap"><h1 id="probe-screening-heading">DNA probes and genetic screening</h1><div id="probe-screening-pilot"></div></main><script src="/alevel/learning-pilot.js"></script><script src="/alevel/catchup-gene-control-figures.js"></script><script src="/alevel/probe-screening-pilot.js"></script><script>
+const fixture = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Probe pilot fixture</title><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/home-link.css"><link rel="stylesheet" href="/alevel/learning-pilot.css"><link rel="stylesheet" href="/alevel/probe-screening-pilot.css"></head><body><main id="main" class="wrap"><h1 id="probe-screening-heading">DNA probes and genetic screening</h1><div id="probe-screening-pilot"></div></main><script src="/alevel/learning-pilot.js"></script><script src="/alevel/catchup-gene-control-figures.js"></script><script src="/alevel/probe-screening-pilot.js"></script><script>
 let stop;
 function show(){ const host=document.getElementById('probe-screening-pilot'); const pieces=location.hash.slice(1).split('?'); const p=new URLSearchParams(pieces[1]||''); if(stop)stop(); if(pieces[0].startsWith('lesson-')){host.textContent='Existing Revise question set';return;} stop=window.ALevelProbePilot.mount(host,{route:p.get('route')||'learn',task:p.get('task'),returnTask:p.get('return'),modeFrom:p.get('from'),modeOverview:p.has('overview')}); }
 addEventListener('hashchange',show);show();</script></body></html>`;
@@ -110,6 +110,7 @@ try {
     assert(await page.getByRole('heading',{name:'DNA probes and screening evidence'}).isVisible());
     assert.equal(await page.locator('details[open]').count(),0,'independent models start concealed');
     assert.equal(await page.locator('.homework details.answer').count(),10,'each question has a separate self-review');
+    assert.deepEqual(await page.locator('.homework details.answer summary').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('aria-label'))),Array.from({length:10},(_,i)=>`Review answer ${i+1}`),'each review control has a distinct accessible name');
     const review7=page.getByLabel('Review answer 7');
     const review8=page.getByLabel('Review answer 8');
     await review7.press('Enter');
@@ -125,5 +126,41 @@ try {
     assert.deepEqual(errors,[]);
     await page.close();
   }
-  console.log('Probe pilot fixture and independent practice: desktop and 320px keyboard, controls, scoring, reviews and returns passed.');
+  // Match the repository’s real Poppins weights as well as a blocked-font
+  // fallback. Check individual words and route controls, not just page width.
+  const fontCSS=[600,700].map(weight=>`@font-face{font-family:Poppins;src:url(data:font/woff2;base64,${readFileSync(`scripts/fixtures/poppins/Poppins-${weight}-latin.woff2`).toString('base64')}) format('woff2');font-weight:${weight}}`).join('\n');
+  for (const mode of ['fallback','poppins']) {
+    const page=await browser.newPage({viewport:{width:320,height:880},reducedMotion:'reduce'});
+    await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
+    await page.route('**/__probe-fixture',route=>route.fulfill({status:200,contentType:'text/html',body:fixture}));
+    await page.goto(`${base}/__probe-fixture#theory-a8-probes?route=challenge&task=challenge-controls`);
+    if(mode==='poppins')await page.addStyleTag({content:fontCSS});
+    await page.evaluate(()=>document.fonts.ready);
+    if(mode==='poppins')assert(await page.evaluate(()=>[...document.fonts].some(f=>f.family==='Poppins'&&f.weight==='700'&&f.status==='loaded')),'Poppins fixture loaded');
+    const checkCells=async selector=>{
+      const cells=await page.locator(selector).evaluateAll(elements=>elements.map(el=>{
+        const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); const broken=[];
+        for(let node;node=walker.nextNode();){for(const match of node.textContent.matchAll(/[A-Za-z]{2,}/g)){
+          const range=document.createRange();range.setStart(node,match.index);range.setEnd(node,match.index+match[0].length);
+          if(range.getClientRects().length>1)broken.push(match[0]);
+        }}
+        return {text:el.innerText,clipped:el.scrollWidth>el.clientWidth+1,size:parseFloat(getComputedStyle(el).fontSize),broken};
+      }));
+      assert(cells.length&&cells.every(c=>!c.clipped&&c.size>=16&&c.broken.length===0),`${mode}: table text must remain legible: ${JSON.stringify(cells)}`);
+    };
+    await checkCells('.probe-table th,.probe-table td');
+    const nav=page.locator('#probe-screening-pilot .osm-routes');
+    const links=await nav.locator('a').evaluateAll(els=>els.map(el=>{const range=document.createRange();range.selectNodeContents(el);const box=el.getBoundingClientRect();return {name:el.textContent.trim(),lines:range.getClientRects().length,width:box.width,height:box.height,size:parseFloat(getComputedStyle(el).fontSize),clipped:el.scrollWidth>el.clientWidth+1};}));
+    assert.deepEqual(links.map(l=>l.name),['Learn','Revise','Challenge']);
+    assert(links.every(l=>l.lines===1&&l.height>=44&&l.size>=14&&!l.clipped),`${mode}: route labels fit and remain usable: ${JSON.stringify(links)}`);
+    assert(Math.max(...links.map(l=>l.width))-Math.min(...links.map(l=>l.width))<2,`${mode}: route controls remain equal`);
+    await page.screenshot({path:`/tmp/probe-controls-${mode}-320.png`,fullPage:true});
+    await page.goto(base+'/alevel/independent-practice/probe-screening/');
+    if(mode==='poppins')await page.addStyleTag({content:fontCSS});
+    await page.evaluate(()=>document.fonts.ready);
+    await checkCells('.data th,.data td');
+    await page.screenshot({path:`/tmp/probe-independent-${mode}-320.png`,fullPage:true});
+    await page.close();
+  }
+  console.log('Probe pilot fixture and independent practice: desktop, 320px, font, keyboard, controls, scoring, reviews and returns passed.');
 } finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}

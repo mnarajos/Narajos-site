@@ -102,11 +102,15 @@ After the prerequisite PRs have been integrated:
 
 `node scripts/check-alevel-probe-screening.mjs` passed against the actual shared
 pilot, site styles and new Independent Practice at 320 and 1280 CSS pixels.
-It checked all eight tasks, the single Reteach access, wrong/correct answer, Back and route-switch restoration,
-Hint followed by delayed Help, neutral Help, numeric checking, written
-self-review, control tables, keyboard disclosure, per-question answer isolation and page overflow. Desktop and
-narrow screenshots were inspected; the tables were revised so their control
-columns remain visible at 320 px. `node scripts/check-site.mjs` passed (60 pages,
+It checked all eight tasks, the single Reteach access, wrong/correct answer,
+Back and route-switch restoration, Hint followed by delayed Help, neutral Help,
+numeric checking, written self-review, control tables, keyboard disclosure,
+distinct accessible review labels and per-question answer isolation. At 320 px,
+the check uses the repository's Poppins 600/700 fixture and a font fallback
+with Playwright's CI Chromium; it inspects table-cell text and label clipping,
+font size and equal, unwrapped route controls, as well as page overflow. Desktop
+and narrow screenshots were inspected; route controls and table headings were
+adjusted so their text remains readable. `node scripts/check-site.mjs` passed (60 pages,
 21 inline scripts and 396 local links). This is a local fixture and not a physical
 phone, integrated-app, screen-reader or live-site test. No hosted preview,
 PR, production deployment, or measured student learning is claimed.
