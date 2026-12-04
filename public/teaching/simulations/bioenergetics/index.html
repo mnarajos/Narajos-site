@@ -1753,24 +1753,24 @@ function updateAna(dt){ const A=ana(), ST=anaSteps(), sp=S.speed*0.7, cfg=anaCfg
   for(let i=0;i<A.queue.length;i++){ const q=A.queue[i], t=anaSlot(i);
     q.x+=(t[0]-q.x)*Math.min(1,dt*sp*2.0); q.y+=(t[1]-q.y)*Math.min(1,dt*sp*2.4); }
   for(const c of A.curls) c.age+=dt*sp*1.4; A.curls=A.curls.filter(c=>c.age<1); }
-function drawAnaPanel(){ const P=AG.panel;
+function drawAnaPanel(cfg){ const P=AG.panel;
   ctx.save();ctx.fillStyle="rgba(10,20,28,.9)";ctx.strokeStyle="#3d5262";ctx.lineWidth=1.5;
   ctx.beginPath();ctx.roundRect(P.x,P.y,P.w,P.h,10);ctx.fill();ctx.stroke();
   ctx.textAlign="left";ctx.textBaseline="middle";
   ctx.fillStyle="#9fb8c9";ctx.font="800 11.5px system-ui";ctx.fillText("\u{1F6AB}  NO OXYGEN",P.x+14,P.y+16);
   ctx.font="600 10px system-ui";ctx.fillStyle="#c3d4e0";
-  ["No electron transport chain,",
-   "so reduced NAD cannot be",
-   "reoxidised there. Pyruvate",
-   "accepts the hydrogen instead.",
-   "NAD regenerated \u2192 more ATP."].forEach((t,i)=>ctx.fillText(t,P.x+14,P.y+34+i*13));
+  ["Without oxygen, electron",
+   "transport cannot reoxidise",
+   "reduced NAD. " + (cfg.co2 ? "Ethanal" : "Pyruvate"),
+   "accepts hydrogen instead.",
+   "NAD is regenerated."].forEach((t,i)=>ctx.fillText(t,P.x+14,P.y+34+i*13));
   ctx.restore(); }
 function anaLead(){ const A=ana(); return anaAt(anaElapsed()/anaTotalTime()); }
 function drawAna(){
   const A=ana(), cfg=anaCfg(), I=anaIdx(), isP=cfg.co2, RY=AG.railY, MY=AG.molY;
   const lead=anaLead();
   title(cfg.title,"Cytosol \u00b7 substrate-level phosphorylation in glycolysis \u00b7 regeneration of NAD");
-  drawAnaPanel();
+  drawAnaPanel(cfg);
   // this whole first section, glucose through to pyruvate, IS glycolysis
   ctx.save();ctx.strokeStyle="#7a6a3a";ctx.lineWidth=1.6;
   ctx.beginPath();ctx.moveTo(60,154);ctx.lineTo(60,146);ctx.lineTo(640,146);ctx.lineTo(640,154);ctx.stroke();

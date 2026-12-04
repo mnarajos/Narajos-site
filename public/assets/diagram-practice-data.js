@@ -214,7 +214,7 @@ export const topics = {
   },
   leaf: {
     group: "GCSE Combined Science", title: "Leaf structure and gas exchange",
-    cue: "Follow the arrow from outside air to the air spaces. Compare the densely packed upper cells with the lower layer.",
+    cue: "The upward arrow from below shows carbon dioxide entering the leaf; the downward arrow above shows light. Compare the densely packed upper cells with the lower layer.",
     states: [["leaf", "Leaf cross-section", "The upper cells receive light. Carbon dioxide can pass through a stoma into the air spaces. This diagram shows selected tissues in one section.", "A cuticle covers the upper surface. Closely packed cells containing many chloroplasts are above a layer with open spaces. A pore interrupts the lower surface."]],
     parts: { A: part(183, 189, "Column of cells with many small green bodies", "Palisade mesophyll", "Contains many chloroplasts for photosynthesis."),
       B: part(360, 266, "Gap between the irregular cells", "Air space", "Lets gases diffuse within the leaf."),

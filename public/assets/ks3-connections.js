@@ -12,7 +12,7 @@ const connections = {
     next: ["atoms-and-compounds", "Keep using particle pictures. The next step is to read what the different particles are made of."]
   },
   "atoms-and-compounds": {
-    recall: ["A particle picture is a model of matter. Use the colours here to distinguish types of atom.", "states-of-matter"],
+    recall: ["A particle picture is a model of matter. Use the letters X and Y to distinguish types of atom.", "states-of-matter"],
     next: ["chemical-reactions", "Use the same atom model to explain where the mass goes in a reaction."]
   },
   forces: {

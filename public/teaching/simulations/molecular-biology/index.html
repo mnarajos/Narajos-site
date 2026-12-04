@@ -1484,7 +1484,7 @@ function gxOverText(){
   if(q===2) return "2. TRANSCRIPTIONAL CONTROL, at the promoter. Transcription factors decide whether RNA polymerase can begin transcribing the gene. Hormones such as oestrogen act here too.";
   if(q===3) return "3. POST-TRANSCRIPTIONAL CONTROL, in the cytoplasm. mRNA that has already been made can be cut up before it is ever translated.";
   if(typeof q==="string"&&GXPARTS[q]) return GXPARTS[q].n.toUpperCase()+" \u2014 "+GXPARTS[q].d;
-  return "Every cell carries the same genes but expresses only some of them. Choose a numbered control point or a part of the cell.";
+  return "Most body cells carry the same genes but express only some of them. Choose a numbered control point or a part of the cell.";
 }
 /* A nucleosome. The DNA is drawn as a spiral that drifts sideways as it turns, so the
    two turns can be told apart, and the front of the coil is semi-transparent so the
@@ -1700,7 +1700,7 @@ function gxPanel(){
 function gxDrawOverview(st,f,t){
   const q=gx().sel;
   GXHIT=[];
-  title("Where gene expression is controlled","One cell \u00b7 it carries the same genes as every other cell");
+  title("Where gene expression is controlled","Most body cells share the same genes");
   ctx.save();
   ctx.fillStyle="rgba(18,34,46,.45)"; ctx.strokeStyle="#5d7a8c"; ctx.lineWidth=2.4;
   ctx.beginPath(); ctx.roundRect(48,110,500,400,24); ctx.fill(); ctx.stroke();

@@ -39,9 +39,9 @@ try {
     for (const [index,position] of [[0,2],[1,3],[2,4]]) {
       await page.evaluate(i => window.__auditShow('actionpot','apGraph',i),index);
       const names = await page.locator('.tgt.spot').evaluateAll(bs => bs.map(b => b.getAttribute('aria-label')));
-      assert.deepEqual(names,['Position 1: empty','Position 2: empty','Position 3: empty','Position 4: empty']);
+      assert.deepEqual(names,['Position 1','Position 2','Position 3','Position 4']);
       assert.match(await page.locator('svg[role="img"]').last().getAttribute('aria-label'), /Positions 1 to 4 mark, respectively/);
-      await page.getByRole('button',{name:`Position ${position}: empty`,exact:true}).click();
+      await page.getByRole('button',{name:`Position ${position}`,exact:true}).click();
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     }
     await page.close();

@@ -832,9 +832,9 @@ function drawPVloop(w,h){
   gx.fillStyle="rgba(192,51,77,.07)";gx.fill();
   // current point
   const m=model(S.phi);dot(gx,pxX(m.vol),pyY(m.pv),"#111e2b");
-  gx.fillStyle="#39485a";gx.font="700 9px system-ui,sans-serif";gx.textAlign="left";gx.textBaseline="middle";
-  gx.fillText("← filling",pxX(120),pyY(6));
-  gx.fillText("ejection →",pxX(95),pyY(110));
+  gx.fillStyle="#39485a";gx.font="700 9px system-ui,sans-serif";gx.textAlign="center";gx.textBaseline="middle";
+  gx.fillText("filling →",pxX(100),pyY(12));
+  gx.fillText("← ejection",pxX(95),pyY(110));
   gx.textAlign="center";gx.fillText("area of loop = work done by the ventricle",(L+w-R)/2,T+6);
 }
 
@@ -1168,7 +1168,15 @@ function setECG(on){
 }
 document.getElementById("btn-ecg").addEventListener("click",()=>setECG(!S.ecg));
 document.getElementById("hide-ecg").addEventListener("click",()=>{setECG(false);document.getElementById("btn-ecg").focus();});
+function updateGraphDescription(){
+  const loop=S.pvloop && S.level>=3;
+  document.getElementById("graph-title").textContent=loop?"Ventricular pressure against volume":"Pressure & volume against time";
+  graph.setAttribute("aria-label",loop
+    ? "Ventricular pressure against volume during one cardiac cycle. Volume increases during filling and decreases during ejection."
+    : "Cardiac pressure and volume traces. Each line has a distinct pattern and a label.");
+}
 function applyLevel(){
+  updateGraphDescription();
   const n=S.level;
   document.querySelectorAll(".lvl2").forEach(el=>el.style.display=n>=2?"":"none");
   document.querySelectorAll(".lvl3").forEach(el=>el.style.display=n>=3?"":"none");
@@ -1246,7 +1254,7 @@ const bind=(id,prop,fn)=>{const el=document.getElementById(id);if(el)el.addEvent
 bind("t-labels","mLabels");bind("t-flow","flow");bind("t-press","pressOnHeart");
 bind("t-sound","audio",()=>{if(S.audio){try{if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();actx.resume();}catch(e){}}});
 bind("t-whoosh","whoosh",()=>{if(S.whoosh)ensureWhoosh(); else updateWhoosh(0);});
-bind("t-pvloop","pvloop");
+bind("t-pvloop","pvloop",updateGraphDescription);
 bind("l-pv","showPV");bind("l-ao","showAo");bind("l-atr","showAtr");bind("l-vol","showVol");bind("l-mark","showMarkers");
 bind("e-labels","eLabels");
 document.getElementById("e-block").addEventListener("change",e=>{S.block=e.target.checked;if(!S.block)S.ventPhi=S.phi;});
