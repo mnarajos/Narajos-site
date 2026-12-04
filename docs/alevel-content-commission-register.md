@@ -54,7 +54,7 @@ substitute for checking a current task against its cited sources.
 |---|---|---|---|
 | Nutrient-cycle evidence | Nitrogen, phosphorus and eutrophication; 3.5.4 | **Next: P1**, source and rendered review at baseline | Existing notes, figures and Revise questions are real; the inspected Learn lacks a worked/guided transfer, and no sustained Challenge or assignable IP was found. Resolve the manure/leaching overstatement. Sequence after active Topic 5 work to avoid collisions. Reclassify if equivalent material is found later. |
 | Probes and screening evidence | Gene technology and genetic screening; 3.8.4.2 | **Next: P1**, source and rendered review at baseline | Existing probe teaching, figure, Revise and mixed risk question must be reused. The inspected Learn lacks worked/guided interpretation, the Challenge route is a holding page, and no sustained alternative or assignable gene-technology activity was found. Reclassify if equivalent material is found later. |
-| Energy mechanisms | Linked photosynthesis, chemiosmosis and respiration; 3.5.1–3.5.2, RP7–RP9 | **In implementation**; Topic 5 workstream; candidate P2 pending review | Preserve `ctx5`, `pass5`, the existing proton-leak teaching, Calvin questions and RP7–RP9. Connect a progressive Challenge and create fresh assignable evidence work only where absent. Each data value, interpretation, original item ID, link, visual and self-review must be independently checked. |
+| Energy mechanisms | Linked photosynthesis, chemiosmosis and respiration; 3.5.1–3.5.2, RP7–RP9 | **Locally implemented; integration review**, Topic 5 workstream; candidate P2 | Two progressive Challenge sequences and a fresh assignable activity retain `ctx5`, `pass5`, the proton-leak teaching, Calvin questions and RP7–RP9. See the implementation log; final CI and deployment remain pending. |
 | RP6 antimicrobial evidence | Asepsis, zones, measurements and interpretation; 3.4.4 / RP6 | **Locally implemented; integration review**, practicals workstream; candidate P2 | Four new practical Challenge tasks and one separately assignable activity retain the existing photograph, measurements, questions and practice hash. See the implementation log; final CI and deployment remain pending. |
 | Topic 8 passage correction | Genetic variation, regulation and inference; 3.8.2 | **In review**; coordinating workstream; scientific correction, separate from the gap ranking | Correct the claim that a queen and workers have identical genomes. Qualify methylation effects and identify illustrative data as simulated while preserving gene-expression and evaluation practice. |
 | Cells: fractionation and microscopy | Preparation, interpretation and scale; 3.2.1 | **Queued for detailed equivalence check**, candidate P2 | Preserve the developed `a2fractionation` teaching and RP2. Check existing microscopy assignments and marker questions before choosing additional content. The commission's marker dataset needs explicitly comparable measurements before an enrichment inference. |
@@ -200,3 +200,20 @@ axe, broader practical and Topic 4 checks; no manual screen-reader, physical
 phone or learner-timing study was performed. Confirm checks on the integrated
 head and record the PR before reporting a release. Topic-level aseptic Challenge
 remains in development; this practical task does not cover every aseptic objective.
+
+**Energy-transfer mechanisms — locally implemented; awaiting PR CI.**
+`#challenge-a5-chemios` and `#challenge-a5-oxphos` share the `resp-predict`,
+`resp-compare`, `resp-transfer` sequence; `#challenge-a5-lightdep` and
+`#challenge-a5-calvin` share `photo-predict`, `photo-data`, `photo-dcpip`.
+The separate `#energy-practice` assignment offers six written, self-reviewed
+tasks (`ip-membrane`, `ip-compartments`, `ip-respirometer`, `ip-cycle`,
+`ip-pigments`, `ip-compare`) and permits work in a book. Its 25–45 minute
+duration is an untested estimate. Existing proton-leak, passage and Calvin
+activities were retained; a near-duplicate ATP/oxygen ratio task was replaced
+during review with a fresh compartment-and-substrate comparison. Invented
+results are labelled simulated. Original IDs, reviewed arithmetic and AQA
+sources are recorded in [the Topic 5 package note](alevel-energy/topic5-mechanisms.md).
+The implementation branch reported 320/1280 px, keyboard, return, self-review,
+existing-pilot and scoped axe checks; final integrated-head CI, learner timing
+and manual screen-reader checks remain outstanding. These sequences do not make
+the rest of Topic 5 complete.
