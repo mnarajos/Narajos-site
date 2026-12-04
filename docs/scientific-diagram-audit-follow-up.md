@@ -215,6 +215,19 @@ Compared the actual assessment before/after at 320 px and inspected updated 768 
 
 Inspected all five actual question contexts at 320 px, and representative 768 and 1280 px contexts. Compared the trend and written-description questions before/after at 320 px; inspected the trend question in phone dark mode. `check-alevel-enzyme-error-bars.mjs` checks captions, action position, keyboard responses and correct feedback, including both stages of the two-part questions, at 320 and 1280 px. Rate-temperature, logarithm, graph-choice, site and diff checks passed. Tick values and bars remain small on phones; a more spacious assessment-sensitive graph is deferred. Measured contrast, colour-vision, actual zoom, other tablet/desktop question states and manual screen-reader checks remain. See corresponding commit in PR #230.
 
+## A-level comparison and risk error bars
+
+Four sources in `public/alevel/index.html` serve five assessment contexts. The captions repeat only the existing graph labels and keys; no values, comparisons or answers have been added.
+
+| Diagram and question purpose | Outcome |
+| --- | --- |
+| `ebSeedlings`, `/alevel/#topic-p3e`: evaluate a fertiliser claim | Updated and verified — P1: phone labels identify both groups, height units and error bars. Both answer stages remain unchanged. |
+| `ebStomata`, `/alevel/#topic-p3e`: compare surfaces and interpret a t-test (two questions) | Updated and verified — P1: phone labels identify the left and right surfaces, density units and error bars. The plotted comparisons and both question demands remain unchanged. |
+| `ebBP`, `/alevel/#topic-a3`: interpret overlapping blood-pressure ranges | Updated and verified — P1: readable phone group and axis labels; Check no longer covers choices. |
+| `ebBand`, `/alevel/#topic-p3e`: evaluate exercise and estimated diabetes risk | Updated and verified — P1: readable phone axis and solid/dashed key; Check no longer covers choices. |
+
+Inspected all five actual question contexts at 320 px and a representative risk graph at 768 px; compared phone before/after views. `check-alevel-error-bar-figures.mjs` checks captions, document-flow actions, keyboard responses and correct feedback for all five contexts, including both stages of the two-part questions, at 320 and 1280 px. Enzyme-error-bar, rate-temperature, logarithm, site and diff checks passed. Phone tick values and ranges remain small; defer a roomier assessment-sensitive layout. Other tablet and desktop views, dark theme, measured contrast, colour-vision, actual zoom and manual screen-reader checks remain. See corresponding commit in PR #230.
+
 ## Human Biology shared graph axes
 
 Continuation of the five `graphHTML` datasets inventoried and rendered in draft PR #198. The same source in `public/human-biology/skills.js` serves teaching, seeded skills, transplant evidence and Challenge questions. The plotted values, table disclosure and assessment answers are unchanged.
