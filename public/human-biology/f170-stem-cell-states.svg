@@ -3,7 +3,7 @@
 <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5 0 10Z" fill="#285f68"/></marker></defs><rect width="280" height="420" rx="12" fill="#f4f9f8"/>
 <g font-family="system-ui,sans-serif" fill="#243e49" text-anchor="middle" font-size="15"><text x="140" y="24" font-weight="700">Stem-cell states</text><text x="140" y="50">Adult stem cell example</text>
 <circle cx="53" cy="98" r="19" fill="#cbded9" stroke="#397d75" stroke-width="2"/><circle cx="53" cy="98" r="7" fill="#67877e"/>
-<path d="M78 98h50" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/><text x="103" y="80" font-size="13">Local signal</text>
+<path d="M78 98h50" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/><text x="103" y="70" font-size="13">Local signal</text>
 <circle cx="151" cy="88" r="15" fill="#cbded9" stroke="#397d75" stroke-width="2"/><circle cx="151" cy="88" r="6" fill="#67877e"/><circle cx="151" cy="119" r="15" fill="#cbded9" stroke="#397d75" stroke-width="2"/><circle cx="151" cy="119" r="6" fill="#67877e"/>
 <path d="M166 119L204 108" stroke="#285f68" stroke-width="2" fill="none" marker-end="url(#arr)"/><circle cx="225" cy="104" r="19" fill="#e8b79e" stroke="#a35d43" stroke-width="2"/><circle cx="225" cy="104" r="6" fill="#a35d43"/>
 <text x="53" y="150" font-size="14">Quiescent</text><text x="151" y="150" font-size="14">Division</text><text x="225" y="150" font-size="14">Specialised</text><text x="225" y="167" font-size="14">descendant</text>
