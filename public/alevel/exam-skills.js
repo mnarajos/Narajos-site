@@ -373,7 +373,7 @@
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = topic7[0].render("a7", topic7[1], topic7[2]);
-      if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage"].includes(family.id)) {
+      if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation"].includes(family.id)) {
         const diagram = box.querySelector(".kc-visual-art-compact svg");
         if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
       }
