@@ -260,7 +260,7 @@
       compare: { caption: "Who needs a check, and why?", head: ["Context", "Purpose"], rows: [
         ["Acute illness and chronic disease", "A ward tracks oxygen saturation during an acute illness to detect deterioration promptly. An asthma clinic compares peak flow and symptoms over time. A diabetes clinic reviews glucose records to judge how well management is working."],
         ["Child development", "Plot successive heights on an age-appropriate growth chart. A change in growth pattern can prompt assessment even when one height alone would raise little concern."],
-        ["Occupational health", "Repeated hearing checks can detect changes in workers exposed to hazardous noise and prompt a review of exposure controls. Legal health-surveillance duties depend on the risk. A contract may also require a fitness check for a particular role."],
+        ["Occupational health", "Repeated hearing checks can detect changes in workers exposed to hazardous noise and prompt a review of exposure controls. Some workers with significant lead exposure need medical surveillance by an HSE-appointed doctor. A contract may also require a fitness check for a particular role."],
         ["Abdominal aortic aneurysm (AAA)", "Older men have a higher risk of AAA. Ultrasound can find a widened aorta before symptoms appear. Its diameter helps determine follow-up."],
         ["Breast and cervical screening", "Breast cancer risk rises with age. Mammography can identify suspicious changes in the invited age group. Cervical screening targets eligible people with a cervix and checks for high-risk HPV. Follow-up can detect cell changes before cancer develops."]
       ]},
@@ -293,7 +293,8 @@
       compare: { caption: "What can each monitoring method tell us?", head: ["Method", "Using the evidence"], rows: [
         ["Clinical scores", "The Disease Activity Score for 28 joints (DAS28) summarises rheumatoid arthritis activity. A higher value indicates more activity. The Unified Parkinson’s Disease Rating Scale (UPDRS) covers features including movement and daily function. Compare the same scale or section over time. Scores from the two scales have different meanings."],
         ["Electronic monitoring", "A wearable glucose sensor can capture changes between clinic visits. A gap when the sensor is off leaves that period unknown. Review the record alongside symptoms and other measurements."],
-        ["Reagent strips", "A urine glucose strip gives a quick indication of glucose in that sample. A single strip cannot trace changes through the night or give a current blood glucose concentration."]
+        ["Reagent strips", "A urine glucose strip gives a quick indication of glucose in that sample. A single strip cannot trace changes through the night or give a current blood glucose concentration."],
+        ["Choosing a method", "Home urine protein strips give quick results between visits. A laboratory test can add detail. Results from either sample leave the time between samples unknown."]
       ]},
       writing: {
         title: "Practise explaining a change in a clinical score",
