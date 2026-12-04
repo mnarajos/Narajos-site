@@ -502,3 +502,13 @@ Inspected each listed worked state and its explanatory text at 320 px, and the n
 | `f171-immune-effectors.svg`, `/human-biology/#catchup/f171/a3`, worked step 3 | Reviewed — no change in this reuse. Labelled rows distinguish antibody secretion, phagocytosis and killing of a recognised infected cell. |
 
 Inspected all listed worked states and explanations at 320 px, and the vaccine-delivery placement at 1280 px on the PR #198 branch. Full phone page views confirmed that the figures themselves are not cropped by the narrower lesson column. Used existing controls to advance; no source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+## Human Biology digestive, renal and movement worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `f171-hiatus-position.svg` and `f171-intestinal-absorption.svg`, `/human-biology/#catchup/f171/1.2.1.digestive`, worked steps 1–2 | Reviewed — no change in these reuses. The junction dot and dashed diaphragm distinguish positions, while the separate absorption comparison labels its arrows illustrative rather than measurements. |
+| `f171-kidney-cysts.svg`, `/human-biology/#catchup/f171/1.2.1.renal` step 2 and `/human-biology/#catchup/f171/1.2.1.pkd` step 1 | Reviewed — no change in these reuses. The labelled cyst comparison and captions qualify the possible effect on functioning tissue; the renal step distinguishes a scan from a function assessment. |
+| `f171-movement-pathways.svg`, `/human-biology/#catchup/f171/1.2.1.movement`, worked steps 1–2 | Reviewed — no change in these reuses. The two labelled schematic pathways distinguish affected motor-neurone signalling from disrupted brain movement circuits; the caption notes symptoms and progression vary. |
+
+Inspected the listed worked figures and surrounding explanations at 320 px, and the hiatus figure at 1280 px on the PR #198 branch. Full phone page views show the figures within the lesson column; used existing controls to advance. No source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
