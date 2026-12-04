@@ -87,7 +87,7 @@
     challenge:{title:'Challenge',description:'Use controls and evidence to interpret a screening result.',first:'challenge-controls'}
   };
   const pilot = window.NarajosLearningPilot.create({
-    practicalId:'theory-a8-probes', pageHeadingId:'probe-screening-heading', topicHref:'#topic-a8',
+    practicalId:'theory-a8-probes', pageHeadingId:'probe-screening-heading', topicHref:'#topic-a8', singleReteach:true,
     storagePrefix:'narajos.probe-screening.pilot.v1.', tasks, previousTask, routeInfo,
     targetedTeaching:(route,id) => id==='challenge-rate'||id==='challenge-evidence' ? proportion+interpretation : id==='learn-control'||id==='challenge-controls'||id==='challenge-method' ? controls : basic+interpretation,
     reteachTarget:(id) => id==='challenge-rate'||id==='challenge-evidence' ? 'learn-interpret' : id==='challenge-controls'||id==='challenge-method' ? 'learn-control' : 'learn-binding'
@@ -101,16 +101,7 @@
       const revise = document.createElement('a');
       revise.href = '#lesson-a8-probes'; revise.textContent = 'Revise';
       nav.insertBefore(revise, nav.querySelector('a:nth-child(2)'));
-      // The shared pilot already provides an immediately available Reteach
-      // disclosure. Keep that one access point when checked feedback changes.
-      const feedback = host.querySelector('.osm-feedback');
-      const removeDuplicate = () => feedback.querySelectorAll('a').forEach(a => {
-        if (a.textContent === 'Reteach') a.closest('p')?.remove();
-      });
-      const observer = new MutationObserver(removeDuplicate);
-      observer.observe(feedback, {childList:true, subtree:true});
-      removeDuplicate();
-      return () => { observer.disconnect(); stop(); };
+      return stop;
     }
   };
 })();
