@@ -108,9 +108,15 @@ try {
     await page.goto(base+'/alevel/independent-practice/probe-screening/');
     assert(await page.getByRole('heading',{name:'DNA probes and screening evidence'}).isVisible());
     assert.equal(await page.locator('details[open]').count(),0,'independent models start concealed');
-    await page.locator('#validation summary').press('Enter');
-    assert.match(await page.locator('#validation details').innerText(),/20%/);
-    assert.match(await page.locator('#validation details').innerText(),/80%/);
+    assert.equal(await page.locator('.homework details.answer').count(),10,'each question has a separate self-review');
+    const review7=page.getByLabel('Review answer 7');
+    const review8=page.getByLabel('Review answer 8');
+    await review7.press('Enter');
+    assert.match(await review7.locator('..').innerText(),/20%/);
+    assert.equal(await review8.locator('..').getAttribute('open'),null,'reviewing question 7 does not expose question 8');
+    assert.doesNotMatch(await review7.locator('..').innerText(),/75%/);
+    await review8.press('Enter');
+    assert.match(await review8.locator('..').innerText(),/75%/);
     assert.equal(await page.getByRole('columnheader').count(),6);
     for(const table of await page.locator('.table-scroll').all()) assert.equal(await table.evaluate(el=>el.scrollWidth<=el.clientWidth+1),true,'all independent table columns fit on screen');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,'independent activity reflows');

@@ -60,13 +60,13 @@ existing pilot; answers and feedback are restored by its session storage.
 ## Independent Practice
 
 `/alevel/independent-practice/probe-screening/` provides five fresh sections,
-ten book-work questions and separate self-review. The suggested 25–45 minutes
+ten book-work questions, each with its own criteria and model answer. The suggested 25–45 minutes
 is an estimate, not a measured completion time. This assignment uses a distinct
 sequence and numerical dataset. The complementary probe opposite target
 5′–GACT–3′ is 3′–CTGA–5′, equivalently 5′–AGTC–3′. Its simulated validation
-matrix has 12 true positive, 3 false negative, 3 false positive and 57 true
+matrix has 12 true positive, 3 false negative, 4 false positive and 56 true
 negative results: 3/15 = 20% missed among known target-containing samples;
-12/15 = 80% true among all positive signals. The fraction among positives
+12/16 = 75% true among all positive signals. The fraction among positives
 should not be transferred to a differently composed population without support.
 
 ## Pending integration and precise Revise fixes
@@ -103,7 +103,7 @@ After the prerequisite PRs have been integrated:
 pilot, site styles and new Independent Practice at 320 and 1280 CSS pixels.
 It checked all eight tasks, the single Reteach access, wrong/correct answer, Back and route-switch restoration,
 Hint followed by delayed Help, neutral Help, numeric checking, written
-self-review, control tables, keyboard disclosure and page overflow. Desktop and
+self-review, control tables, keyboard disclosure, per-question answer isolation and page overflow. Desktop and
 narrow screenshots were inspected; the tables were revised so their control
 columns remain visible at 320 px. `node scripts/check-site.mjs` passed (60 pages,
 21 inline scripts and 396 local links). This is a local fixture and not a physical

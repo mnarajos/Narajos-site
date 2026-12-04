@@ -65,7 +65,7 @@
     },
     'challenge-rate': {
       route:'challenge',title:'Choose the denominator',
-      intro:'<p>In an illustrative validation set, an independent method establishes that 40 samples contain the target. The probe test gives a signal for 36 of them. Other samples are tested too.</p>',
+      intro:'<p>In a simulated validation set, an independent method establishes that 40 samples contain the target. The probe test gives a signal for 36 of them. Other samples are tested too.</p>',
       prompt:'What percentage of the 40 known target-containing samples gave a signal? Enter a number.',kind:'number',answer:90,tolerance:0.05,unitLabel:'%',
       hints:['Divide the detected target-containing samples by all samples independently known to contain the target, then multiply by 100.'],
       correct:'36 ÷ 40 × 100 = 90%. This describes detection among the target-containing samples in this validation set.',
