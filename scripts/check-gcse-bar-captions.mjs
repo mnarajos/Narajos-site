@@ -15,7 +15,7 @@ try {
     await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/gcse/',{waitUntil:'domcontentloaded'});
     for(const [fig,i] of cases){
       const q=await page.evaluate(([fig,i])=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='${fig}')found.push([t,c,q])})));var [t,c,q]=found[${i}];startLesson(t,c);L.queue=[q,DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();L.cur.q`),[fig,i]);
-      assert.equal(q.fig,fig);const caption=page.locator('.gcse-graph-caption');
+      assert.equal(q.fig,fig);if(fig==='smokeBar'){assert.equal(await page.locator('figure.fig figcaption').count(),1);assert.equal(await page.locator('figure.fig figcaption').innerText(),'Lung cancer deaths');}const caption=page.locator('.gcse-graph-caption');
       assert.equal(await caption.isVisible(),width===320);
       assert.deepEqual(await caption.locator(':scope > span').allTextContents(),captions[fig]);
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
