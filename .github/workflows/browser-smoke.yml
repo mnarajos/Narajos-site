@@ -43,6 +43,8 @@ jobs:
         run: node scripts/check-revision-table-layout.mjs
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
+      - name: Check A-level Topic 1 scientific precision
+        run: node scripts/check-alevel-topic1-precision.mjs
       - name: Test A-level Topic 2 learning routes
         run: node scripts/check-alevel-topic2-routes.mjs
       - name: Test A-level immunity accuracy and returns
