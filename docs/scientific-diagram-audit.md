@@ -3237,3 +3237,14 @@ Revisited `public/assets/ks3-diagrams/ramps.svg` in the open “Compare the two 
 Compared SVG basenames under `public/` with this log. The only unmatched non-icon SVGs found were twelve desktop/mobile variants under `public/assets/teaching-for-lasting-learning/` (six learning-framework illustrations). Their referenced page is a teacher-facing article about classroom and website-assisted learning, rather than a student science lesson, so they are outside this scientific-diagram inventory. This filename check does not discover inline SVG, CSS or canvas sources.
 
 A separate basename scan found 57 unmatched PNG, JPEG or WebP files. These include site icons and social graphics, photographs and micrographs, plus four KS3 particle-animation stills owned by the separate particle work. Several `drawing-*.webp` micrographs are credited source photographs for the already inventoried authored drawing models; they are not those models' editable source. **Not reviewed:** confirm provenance, editability and student-facing use for the remaining unmatched rasters individually before ruling out an original editable scientific diagram. Dynamic and inline discovery also remains open. PR #230.
+
+### Raster candidate classification
+
+Reviewed the 57 unmatched raster files from the preceding scan as contact sheets and traced representative uses and source records. No additional original static science diagram was identified in this set:
+
+- `public/assets/micrographs/` (30): microscope photographs or photographic composites, including `drawing-*` source images; their separately drawn teaching and assessment models are already inventoried.
+- `public/assets/required-practicals/` (5), `catchup-photos/` (9), and the two rock images in `writing-prompts/`: photographs, including credited practical specimens and observational evidence. The original practical photograph overlays are separately inventoried above. Source records include `docs/required-practicals-observations.md` and `docs/required-practicals-chromatography.md`.
+- `public/apple-touch-icon.png` and six `public/assets/social/` images: branding, outside scope.
+- Four `public/assets/ks3-diagrams/particles/*-still.png` files: stills from the separately owned particle-animation work; do not duplicate #222/#224.
+
+This classification concerns the scanned raster files, not a review of their photographs or a claim that generated, inline or future diagram discovery is complete. PR #230.
