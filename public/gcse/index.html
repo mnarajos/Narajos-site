@@ -288,7 +288,7 @@ table.ticks tr.right th,table.ticks tr.right td{border-color:var(--good)}table.t
 .dcopts .opt{min-height:0}
 @media (min-width:700px){.gopts:not(.wide){grid-template-columns:repeat(4,1fr)}.gopts.dcopts.wide{grid-template-columns:1fr 1fr}}.gopts .opt{flex-direction:column;align-items:stretch;padding:.4rem}
 .gopts .otext{display:block}.gsk{display:block;width:100%;height:auto}.gsk .ax{stroke:var(--ink);stroke-width:1.4;fill:none}.gsk .ln{stroke:var(--acc);stroke-width:2.4;fill:none;stroke-linejoin:round;stroke-linecap:round}
-.gsk text{font-size:8px;fill:var(--muted);font-family:inherit}
+.gsk text{font-size:10px;fill:var(--muted);font-family:inherit}
 .feedback-key summary{width:fit-content;min-height:44px;padding:.55rem 0;cursor:pointer;color:var(--acc);font-weight:600}
 .qcb{display:inline-block;font-size:.8rem;font-weight:700;color:var(--acc-ink);background:var(--acc);border-radius:99px;padding:.15rem .6rem;vertical-align:middle}
 .dkbtn{display:block;margin:.6rem auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:.95rem;text-decoration:underline;cursor:pointer;min-height:44px}
@@ -6000,7 +6000,7 @@ function pairLines(f){var P=f&&$(".pairs",f);if(!P)return;var sv=$(".plines",P);
 function gPath(pts){return pts.map(function(p,i){return (i?"L":"M")+(16+p[0]*9.6).toFixed(1)+" "+(74-p[1]*6.6).toFixed(1);}).join(" ");}
 function gSvg(q,i){var g=q.graphs[i],ln=(g[0]&&typeof g[0][0]==="object")?g:[g];
  return '<svg class="gsk" viewBox="0 0 120 90" aria-hidden="true"><path class="ax" d="'+(q.axc?'M16 39 H116 M66 4 V74':'M16 4 V74 H116')+'"/>'+ln.map(function(l){return '<path class="ln" d="'+gPath(l)+'"/>';}).join("")+
-  '<text x="66" y="86" text-anchor="middle">'+esc(q.ax[0])+'</text><text x="8" y="40" text-anchor="middle" transform="rotate(-90 8 40)">'+esc(q.ax[1])+'</text></svg><span class="sr-only">'+fmt(q.opts[i])+'</span>';}
+  '<text x="66" y="86" text-anchor="middle">'+esc(q.ax[0])+'</text><text x="12" y="40" text-anchor="middle" transform="rotate(-90 12 40)">'+esc(q.ax[1])+'</text></svg><span class="sr-only">'+fmt(q.opts[i])+'</span>';}
 function renderExtra(q){
  if(q.t==="tick")return tickHTML(q);
  if(q.t==="dotx")return dxHTML(q);
