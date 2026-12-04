@@ -160,10 +160,10 @@ window.KeystoneHumanData={
             },
             {
               "id": "1.1.3-05",
-              "q": "How can smooth ER contribute to the formation of organelle membranes?",
-              "a": "It makes lipids, including phospholipids used in membranes.",
+              "q": "A cell makes new membranes and exports enzymes. How do smooth and rough ER contribute differently?",
+              "a": "Smooth ER makes lipids for membranes. Ribosomes on rough ER make proteins such as enzymes for secretion.",
               "aliases": [],
-              "explain": "Smooth ER lacks attached ribosomes; lipid production and protein synthesis on rough ER are different contributions."
+              "explain": "Both are connected membrane networks. Smooth ER lacks attached ribosomes; lipid production and protein synthesis on rough ER are different contributions."
             },
             {
               "id": "1.1.3-06",
@@ -185,6 +185,13 @@ window.KeystoneHumanData={
               "a": "The Golgi sorts hydrolytic enzymes for delivery to lysosomes, where they break down material.",
               "aliases": [],
               "explain": "The Golgi sorts the enzymes; the lysosome provides the acidic compartment in which they act."
+            },
+            {
+              "id": "1.1.3-09",
+              "q": "A cell exports a protein. Vesicle transport needs ATP. If ATP supply falls, what could happen to secretion, even if the protein is still made?",
+              "a": "Vesicle transport may slow, so less protein reaches the cell surface for release.",
+              "aliases": [],
+              "explain": "A fall in ATP can affect an energy-requiring step after synthesis. Making a protein and releasing it are different processes."
             }
           ],
           "scenario": {
