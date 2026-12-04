@@ -170,7 +170,7 @@ window.KeystoneHumanData={
               "q": "How do folds of the mitochondrial inner membrane support ATP production?",
               "a": "Cristae provide a large surface area for aerobic ATP production.",
               "aliases": [],
-              "explain": "The folds increase the area of the inner membrane; mitochondria do not make ATP in the nucleus."
+              "explain": "The folds increase the area of the inner membrane. Aerobic respiration transfers energy to ATP; it does not create energy."
             },
             {
               "id": "1.1.3-07",
