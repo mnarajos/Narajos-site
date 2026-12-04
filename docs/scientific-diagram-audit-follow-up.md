@@ -299,7 +299,7 @@ Inspected the worked isotope comparison at 320 and 768 px and the ion comparison
 
 Inspected the worked example with its surrounding explanation at 320, 768 and 1280 px on the PR #198 branch. The later first question supplies a table of arrangements and leaves the comparison to the pupil; keyboard selection and correct feedback passed at 320 and 1280 px. The full shared periodic table appears in both lesson and worked example, resulting in a long mobile page; defer deciding whether to reduce this repetition until its teaching role and shared contexts are assessed. No source changed. Contrast, colour-vision simulation, actual zoom, screen-reader and other reuse checks remain. See PRs #198 and #230; the shared periodic-table repairs remain owned by their existing work.
 
-Further discovery, **Not reviewed**: source references in `school-catchup-year9-scaffolds.js` identify candidate stills for concentrated-brine cell, lamp efficiency and tissue growth. Confirm that each state actually mounts, group any reused sources, and inspect teaching and assessment contexts before assigning outcomes; this list is not visual or scientific verification. See PR #230.
+Further discovery, **Not reviewed**: source references in `school-catchup-year9-scaffolds.js` identify candidate stills for lamp efficiency. Confirm that each state actually mounts, group any reused sources, and inspect teaching and assessment contexts before assigning outcomes; this list is not visual or scientific verification. See PR #230.
 
 
 ## Year 9 cell-structure scaffold diagrams
@@ -333,3 +333,13 @@ Inspected both step-1 panels at 320 and 768 px and the gut panel at 320 and 1280
 | `dissolvedIons()` in the same file, `/science-catch-up/lesson/?topic=ionic-conduction`, worked example | Reviewed — no change for the new salt-solution figure. Charge signs and arrows show each ion moving toward the oppositely charged electrode; the caption says water molecules are omitted. The separately inventoried solid and molten figures also appear in this example. |
 
 Inspected the actual guided question and the worked example at 320, 768 and 1280 px on the PR #198 branch; the relevant questions were answered with keyboard and positive feedback at all three widths. The solution and molten figures place electrode polarities on opposite sides, but each uses explicit signs and correct arrow directions; consider consistent orientation as a P2 follow-up only if it helps comparison without changing meaning. The shared air-sac and molten-salt sources remain recorded in PR #198. Colour-vision simulation, measured contrast, actual zoom, manual screen-reader and additional reuse checks remain. No source changes. See PRs #198 and #230.
+
+
+## Year 9 brine and tissue-growth diagrams
+
+| Source and context | Outcome |
+| --- | --- |
+| `waterLeavingCell()` in `public/assets/school-catchup-year9-scaffolds.js`, `/science-catch-up/lesson/?topic=osmosis`, step 3 | Updated and verified — P1: enlarged the small cell, brine and water labels, keeping the arrows and boundary in their original positions. The thicker outward arrow represents greater water movement out, as the caption states. The simplified boundary is identified as the partially permeable membrane. |
+| `mitosisInTissues()` in the same file, `/science-catch-up/lesson/?topic=mitosis`, step 3 | Reviewed — no change. The simplified skin and root-tip examples connect the separately inventoried mitosis model to repair and growth, with captions identifying both contexts. |
+
+Compared the brine lesson before and after at 320 px and inspected the updated teaching view at 768 and 1280 px. The labels remain inside their respective areas and clear of the two arrows; the separate question contains no added answer cue. Inspected the tissue-growth example at 320, 768 and 1280 px on the PR #198 branch. For both journeys the first three questions accepted keyboard answers and advanced with positive feedback at 320, 768 and 1280 px. Catch-up visual-integrity, site and diff checks passed. The brine diagram still scales down on phones; further enlargement, measured contrast, colour-vision, actual zoom, manual screen-reader and additional reuse checks remain. The earlier separate particle-count ambiguity in the main osmosis model remains deferred in PR #198. See PRs #198 and #230.
