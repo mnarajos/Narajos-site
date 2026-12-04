@@ -97,7 +97,7 @@ function showHome(section){
  const units=window.KeystoneHumanCatchup?.unitList||[
   {id:"f170",title:"Fundamentals of human biology"},{id:"f171",title:"Health and disease"}];
  var h='<div class="k-wrap hb-overview"><section class="k-home-hero"><span class="k-eyebrow">Cambridge OCR AAQ</span><h1>Human Biology</h1></section>';
- h+=continueLearning()+unitLinks(units);
+ h+='<p><a href="/dictionary/?course=aaq">Science Dictionary</a></p>'+continueLearning()+unitLinks(units);
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.markup;
  h+='<p class="k-privacy-small">Your progress stays in this browser. <button class="k-local-reset" id="clear-human-bio" type="button">Clear progress on this device</button></p></div>';
  render(h);

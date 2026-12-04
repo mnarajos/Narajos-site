@@ -351,7 +351,16 @@
     const route = location.hash.split("?")[0];
     const catchup = (!policy || policy.completed) && entry.catchup && entry.catchup !== route
       ? (profile.catchupHref ? profile.catchupHref(entry.catchup, routeContext()) : page.sectional ? "/alevel/" + entry.catchup : entry.catchup) : undefined;
-    panel.showDefinition({ ...entry, catchup }, { origin, excerpt });
+    // Reviewed mappings only: never infer a meaning from the word alone.
+    const mappings = {
+      "ks3-independent-variable": ["SCI-0453", "ks3"], "ks3-diffusion": ["SCI-0253", "ks3"],
+      "ks3-enzyme": ["SCI-0323", "ks3"], "gcse-independent-variable": ["SCI-0453", "gcse"],
+      "gcse-diffusion": ["SCI-0253", "gcse"], "gcse-osmosis": ["SCI-0622", "gcse"],
+      "gcse-enzyme": ["SCI-0323", "gcse"], "gcse-quadrat": ["SCI-0727", "gcse"],
+      "aaq-diffusion": ["SCI-0253", "aaq"]
+    };
+    const card = (!policy || policy.completed) ? mappings[entry.id] : undefined;
+    panel.showDefinition({ ...entry, catchup, dictionaryCard: card }, { origin, excerpt });
   }
 
   function open(entry, origin, block) {

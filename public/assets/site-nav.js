@@ -36,6 +36,7 @@
     </div>
     <div class="site-dropdown-group">
      <a href="/teaching/simulations/">Models and simulations</a>
+     <a href="/dictionary/">Science Dictionary</a>
     </div>
     <div class="site-dropdown-group" role="group" aria-labelledby="nav-years">
      <p id="nav-years">Browse by year</p>

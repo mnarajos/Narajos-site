@@ -21,6 +21,8 @@ export async function checkAboutNavigation(browser, base) {
   assert.deepEqual(await courses.getByRole("link").evaluateAll(links=>links.map(a=>a.getAttribute("href"))),["/ks3/","/gcse/","/alevel/","/human-biology/"]);
   const models=learning.getByRole("link",{name:"Models and simulations",exact:true});
   assert.equal(await models.getAttribute("href"),"/teaching/simulations/");
+  const dictionary=learning.getByRole("link",{name:"Science Dictionary",exact:true});
+  assert.equal(await dictionary.getAttribute("href"),"/dictionary/");
   const years=learning.getByRole("group",{name:"Browse by year"});
   assert.deepEqual(await years.getByRole("link").allTextContents(),["Year 7","Year 8","Year 9","Year 10","Year 11"]);
   const last=years.getByRole("link",{name:"Year 11",exact:true});
@@ -36,8 +38,21 @@ export async function checkAboutNavigation(browser, base) {
   assert(!(await learning.evaluate(el=>el.open)) && await summary.evaluate(el=>el===document.activeElement),"Escape must close the menu and restore focus");
   if(!touch){
    await summary.press("Enter");
-   for(let i=0;i<10;i++) await page.keyboard.press("Tab");
-   assert(await last.evaluate(el=>el===document.activeElement),"Tab should reach every link in order");
+   const expectedLinks=[
+    ["KS3 Science","/ks3/"],["GCSE Science","/gcse/"],["A-level Biology","/alevel/"],
+    ["Human Biology","/human-biology/"],["Models and simulations","/teaching/simulations/"],
+    ["Science Dictionary","/dictionary/"],["Year 7","/science-catch-up/?year=7"],
+    ["Year 8","/science-catch-up/?year=8"],["Year 9","/science-catch-up/?year=9"],
+    ["Year 10","/science-catch-up/?year=10"],["Year 11","/science-catch-up/?year=11"]
+   ];
+   for(const [name,href] of expectedLinks){
+    await page.keyboard.press("Tab");
+    const link=learning.getByRole("link",{name,exact:true});
+    assert(await link.evaluate(el=>el===document.activeElement),`Tab should focus ${name} in order`);
+    assert.equal(await link.getAttribute("href"),href);
+   }
+   await page.keyboard.press("Shift+Tab");
+   assert(await years.getByRole("link",{name:"Year 10",exact:true}).evaluate(el=>el===document.activeElement),"Shift+Tab should return to the preceding link");
    await page.keyboard.press("Escape");
   }
   if(width===390){

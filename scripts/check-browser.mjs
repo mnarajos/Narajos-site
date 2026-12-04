@@ -497,8 +497,8 @@ try{
  }
  await homeMenu.locator("summary").press("Enter");
  const navTargets=await desktop.locator(".site-nav a").evaluateAll(links=>links.map(a=>[a.getAttribute("href"),a.textContent]));
- assert.deepEqual(navTargets.slice(0,10).map(([route])=>route),[
-  "/ks3/", "/gcse/", "/alevel/", "/human-biology/", "/teaching/simulations/",
+ assert.deepEqual(navTargets.slice(0,11).map(([route])=>route),[
+  "/ks3/", "/gcse/", "/alevel/", "/human-biology/", "/teaching/simulations/", "/dictionary/",
   ...[7,8,9,10,11].map(year=>"/science-catch-up/?year="+year)
  ]);
  for(const path of ["/teaching/","/privacy/","/about/","/teaching/simulations/","/science-catch-up/?year=8","/teaching/focused-writing/"]){
