@@ -12,13 +12,19 @@ Supplied 4 December: the three archives contain readable PDFs for F170 January a
 
 Additional evidence supplied 4 December: examiner reports for F170 January and June 2026 and F171 June 2026; candidate-style answers for F170 and F171; and F170 summer 2026 candidate exemplars. All six PDFs opened and yielded extractable text. Their substantive commentary and any image-based candidate work remain to be reviewed; use them internally to inform response precision and feedback without reproducing live assessment content or candidate responses.
 
+## Live assessment calibration · internal use
+
+The supplied F170 January and June 2026 papers and mark schemes and the corrected F171 June paper and mark scheme were inspected for structure, not copied into student content. Extracted tariffs sum to 60 marks in each paper: F170 January uses 1–3-mark parts, F170 June 1–4-mark parts, and F171 June includes 1–3-, 6- and 9-mark parts. These observations describe these papers only and do not predict future topic frequency or guarantee future tariffs.
+
+Both F170 papers use concise knowledge and linked explanatory responses alongside diagram interpretation and calculation; the F171 paper includes data interpretation and extended analysis/discussion. Retain precise, short F170 recall and explanations alongside visual and mathematical application. In F171 teach how to connect evidence, biological knowledge and a qualified judgement, then practise it independently. The mark schemes distinguish accepted alternatives from answers that do not earn credit; feedback should explain the scientific distinction without requiring verbatim wording. Continue to check figures visually, numerical methods and every item against the current specification: extracted text and tariff counts are not a complete paper analysis or evidence of measured question difficulty. Do not reproduce the papers' scenarios, images, datasets or mark-scheme language on the public site.
+
 ## Ownership and first batches
 
 | Owner | First batch | Status and dependency |
 | --- | --- | --- |
-| F170 chat | Organelle teaching and recall, plus further small topic batches. | Draft PR #232; further drafts #236–#241. They overlap each other and need serial integration and fresh-main validation. #232 reports missing upper-demand organelle practice. |
-| F171 chat | Screening, diagnosis and monitoring teaching and application. | Draft PR #233 adds teaching and 12 recall cards; extended monitoring-method Challenge remains a shared dependency. Reconcile ledger statuses after review and integration. |
-| Coordinator | Shared engine, route allocation, cross-unit standard, inventories and integration. | PR #235 merged; refreshed shared test accepts card additions and checks displayed totals. Review and integrate unit drafts against current main. Whole-unit inventory and route allocation remain open. |
+| F170 chat | Organelle teaching and recall, plus further small topic batches. | PR #232 merged at `548304bd`: five cards and organelle teaching; further drafts #236–#241 overlap and need serial integration and fresh-main validation. Independent upper-demand and unfamiliar micrograph practice remain incomplete. |
+| F171 chat | Screening, diagnosis and monitoring teaching and application. | PR #233 merged at `7a10c22c`: comparison teaching and 12 recall cards. The combined F170/F171 bank and session checks and hosted checks passed. Extended monitoring-method Challenge, longer care-episode comparisons and teacher/screen-reader review remain open. |
+| Coordinator | Shared engine, route allocation, cross-unit standard, inventories and integration. | PR #235 merged; refreshed shared test accepts card additions and checks displayed totals. #254 addresses unit Revise selection and awaits independent review; #269 proposes a shared flashcard reflow fix. Whole-bank demand and objective audits remain open. |
 
 ## Shared design and integration rules
 
@@ -28,7 +34,7 @@ Each unit chat starts a separate branch from freshly fetched main, owns only uni
 
 ## F170 organelle Challenge candidate
 
-`f170-organelle-export-evidence` adds one original self-reviewed written question (one reasoning objective, overlapping existing secretion knowledge; no variants) on using production, location and release evidence to propose a post-synthesis defect and qualify its cause. Comparator: `p-cell-protein-route-challenge`, an existing short written question on consequences of a specified vesicle-fusion failure. The intended increases are complexity (combine production and localisation evidence) and strategy (select a plausible later step and distinguish explanation from proof). These are qualitative intentions, not measured difficulty. The prompt supplies all fictional information needed; valid alternatives consistent with the observations are accepted. It is independent of and does not reproduce the supplied live examination material. The existing labelled `stretch` comparator remains useful ordinary application; its route reallocation is a separate unresolved shared task. Related teaching in #232 must be integrated and checked before release.
+`f170-organelle-export-evidence` adds one original self-reviewed written question (one reasoning objective, overlapping existing secretion knowledge; no variants) on using production, location and release evidence to propose a post-synthesis defect and qualify its cause. Comparator: `p-cell-protein-route-challenge`, an existing short written question on consequences of a specified vesicle-fusion failure. The intended increases are complexity (combine production and localisation evidence) and strategy (select a plausible later step and distinguish explanation from proof). These are qualitative intentions, not measured difficulty. The prompt supplies all fictional information needed; valid alternatives consistent with the observations are accepted. It is independent of and does not reproduce the supplied live examination material. The existing labelled `stretch` comparator remains useful ordinary application; its route reallocation is a separate unresolved shared task. Related teaching in #232 has merged; check the integrated practice against current main before release.
 
 ## Shared route audit · 4 December 2026
 
@@ -44,6 +50,23 @@ At main `c1204614`, the loaded fixed bank (bank, extensions, question families a
 | F171 | 240 | 36 / 61 / 103 / 40 | 122 single, 6 order, 4 diagram, 13 multi, 9 number, 16 match, 68 written, 2 best | 43 / 86 | 42 |
 
 For route interpretation see the shared route audit above: unit Revise currently selects core; area Revise uses non-stretch; Challenge uses stretch; direct, mixed and case routes overlap these pools. These are not disjoint route inventories. Total distinct assessed objectives are **not yet established**: different families and untagged questions can overlap in purpose, and teaching, visual, generated-skill and self-review coverage need item-level review. #257 proposes one additional F171 written Challenge objective but is not in this baseline. Recount against actual main after each merged batch, and record distinct objectives only after mapping them.
+
+After #232, main `548304bd` has 117 F170 cards (up five) and 42 F171 cards. The fixed question-bank baseline above is unchanged by that teaching batch. #232 records nine organelle cards and nine local retrieval objectives; these are not a unit-wide distinct-objective count. Saved sessions and the 75 existing Catch-up routes were checked on the PR; hosted checks passed. The live site served all five new card IDs after merge; this verifies availability of the data, not the full production student journey.
+
+After #233, main `7a10c22c` has 117 F170 and 54 F171 cards. The F171 addition comprises 12 recall cards; the fixed question-bank baseline above remains unchanged. Existing F171 card IDs and prior review records were checked, and scratch integration with #232 passed Human Biology, question-bank, skills and site checks. Production availability must be verified separately.
+
+## Visual-literacy learning audit · initial sample
+
+This records learning and assessment demands, not a second anatomical-accuracy audit; see #230 and the unit ledgers for figure quality and statement-level evidence. References below establish examples, not exhaustive unit coverage.
+
+| Unit and progression | Existing evidence | Remaining assessment gap |
+| --- | --- | --- |
+| F170: interpret tissue structure using visible evidence | Lesson `3.3.1` models tissue features; `cell-testis-photo-evidence` uses a credited micrograph and asks students to select an interpretation supported by its spatial arrangement, with feedback on alternatives. | Establish whether students independently transfer the same criteria to a genuinely unfamiliar field and can generate their own justification; a selected option is not equivalent evidence of an independent written explanation. |
+| F170: organelles and other micrographs | Lesson `1.1.3` includes an ER drawing and pancreatic TEM; ledger row `1.1.2-r07` identifies further unfamiliar-image gaps. | Audit independent recognition and visible evidence for other required organelles and anatomical sections, including comparison between representations; do not infer this from the presence of a teaching image. |
+| F170: size and measurement | The curriculum register links the red-cell scale-bar teaching example and `p-cell-actual-width-diagnostic`; existing skills practice provides generated calculations. | Check transfer to unfamiliar scales, unit selection and measurement conditions, including responsive or printable validity; record which tasks require method selection rather than supplied substitution. |
+| F171: compare evidence across conditions | `f171-rested-pressure-interpret` requires comparison of a tabulated set of readings and conditions; feedback distinguishes a missing measurement from zero and association from cause. | Audit independent interpretation of graphs and physiological traces, trends and uncertainty in unfamiliar but accessible clinical contexts; tabular interpretation alone does not establish coverage. |
+
+For both units audit the full progression from labelled teaching to independent recognition, localisation, evidence-based identification, comparison, scale and model limitations. Record any new visual's provenance, licence and accessibility in its existing figure documentation; retain uncued representations and do not rely on colour alone.
 
 ## Outstanding programme work
 
