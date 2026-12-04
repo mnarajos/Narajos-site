@@ -89,7 +89,15 @@ export async function checkHumanCatchup(browser, base) {
         if (key === "f170/1.1.1") {
           await page.getByText("Related learning and practice", {exact:true}).press("Enter");
         }
-        const buildLink = key === "f170/1.1.1"
+        const authoredPractice = {
+          "f170/4.1.2": ["Practise fungal structure and nutrition", "p-micro-hypha"],
+          "f170/4.1.5": ["Practise viral dependence on host cells", "p-micro-virus"],
+          "f170/4.2": ["Practise evaluating microbiota claims", "p-micro-microbiota"]
+        }[key];
+        if (authoredPractice) await page.getByText("Related learning and practice", {exact: true}).press("Enter");
+        const buildLink = authoredPractice
+          ? page.getByRole("link", {name: authoredPractice[0], exact: true})
+          : key === "f170/1.1.1"
           ? page.getByRole("link", { name: "Explore stem cells and differentiation", exact: true })
           : key === "f170/3.1.2"
           ? page.getByRole("link", { name: "Explore type 1 diabetes and insulin replacement", exact: true })
@@ -99,6 +107,7 @@ export async function checkHumanCatchup(browser, base) {
         const href = await buildLink.getAttribute("href");
         assert(href.endsWith("?from=catchup/" + key), key);
         const pointId = href.split("?")[0].split("/").at(-1);
+        if (authoredPractice) assert.equal(pointId, authoredPractice[1], key);
         const pointUnit = await page.evaluate(id => window.KeystoneHumanProgressions.get(id)?.unit, pointId);
         assert.equal(pointUnit, key.split("/")[0], key);
       }
@@ -889,6 +898,19 @@ export async function checkHumanCatchup(browser, base) {
       ["f171/a1/1", "A disease may have infectious or non-infectious causes. Risk factors increase the chance of a condition but do not prove it will occur.", ["f171-disease-cause-examples.svg", "f171-risk-probability.svg"]]
     ]) {
       await open("catchup/" + route);
+      if (route === "f170/4.2/0" && chapterKeys.has("f170/4.2")) {
+        const explanation = page.locator(".hb-teach-explain");
+        for (const [phrase, image] of [
+          ["Microbiota at different body sites", "f170-microbiota-sites.svg"],
+          ["Some gut bacteria make vitamins", "f170-microbiota-benefits.svg"],
+          ["Some gut microbes ferment dietary fibre", "f170-microbial-metabolites.svg"]
+        ]) {
+          const paragraph = explanation.locator("p").filter({hasText: phrase});
+          assert.equal(await paragraph.count(), 1, phrase);
+          assert(await paragraph.locator(`xpath=following-sibling::*[1]`).locator(`img[src$="/${image}"]`).isVisible(), image + " stays with its explanation");
+        }
+        continue;
+      }
       const groups = page.locator(".k-recap-group");
       assert.equal(await groups.count(), figures.length);
       assert.equal((await groups.locator(".k-catchup-text").allTextContents()).join(" "), text);
