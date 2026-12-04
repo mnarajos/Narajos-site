@@ -38,7 +38,7 @@ const block=question(traps,'A drug blocks the receptors for acetylcholine at the
 assert.equal(block.a,0);assert.match(block.fb[1],/does not guarantee continuous contraction/i);
 const synapsePrompt='An inhibitor acts only on acetylcholinesterase at a cholinergic synapse. What can happen after acetylcholine is released?';
 const inhibitor=question(synapse,synapsePrompt);
-assert.equal(inhibitor.a,0);assert.match(inhibitor.opts[inhibitor.a],/postsynaptic stimulation can last longer/i);
+assert.equal(inhibitor.a,0);assert.match(inhibitor.opts[inhibitor.a],/stimulation may last longer/i);
 assert.match(inhibitor.why,/slows hydrolysis.*available in the cleft longer.*continue binding.*depolarising stimulation can last longer/is);
 assert.doesNotMatch(inhibitor.why,/keeps firing|stays bound/i);
 const summationPrompt='A drug inhibits acetylcholinesterase. After acetylcholine is released, what can happen to stimulation of the postsynaptic membrane?';
@@ -101,7 +101,7 @@ try {
    await page.screenshot({path:`/tmp/narajos-a6-inhibition-wrong-${width}.png`,fullPage:true});
 
    await seek(page,'synapse',synapsePrompt);
-   const right=await select(page,'Postsynaptic stimulation can last longer');
+   const right=await select(page,'Stimulation may last longer');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
    fb=await page.locator('#fb').innerText();
    assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'correct choice receives shared praise');
