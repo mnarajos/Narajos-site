@@ -201,6 +201,20 @@ A-level fixed logarithm question follow-up: the existing HIV and logarithm-ladde
 
 Compared the actual assessment before/after at 320 px and inspected updated 768 and 1280 px views. The graph still rises to 2.4 at 30 °C and remains level to 40 °C. `check-alevel-rate-temperature-figure.mjs` checks caption visibility, keyboard access to the existing data table, keyboard selection and correct feedback at all three widths; logarithm, graph-choice, doubling, site and diff checks passed. Tick labels and plotted values remain small on phones; a more spacious assessment-sensitive graph layout is deferred. Dark theme, measured contrast, colour-vision, actual zoom and manual screen-reader checks remain. The same source file is changed by draft PR #198; see the merge check and corresponding commit in PR #230.
 
+## A-level enzyme-rate error bars
+
+`FIGS.ebEnzyme` in `public/alevel/index.html` is shared by five `/alevel/#topic-p3e` assessment questions. The plotted means and ±2 SD bars match the existing alternative; the updated phone captions repeat only axis titles and the existing error-bar key.
+
+| Assessment context | Outcome |
+| --- | --- |
+| Describe the trend | Updated and verified — P1: readable phone axis/key captions; Check no longer obscures options. |
+| Read the mean at 30 °C | Updated and verified — shared captions and document-flow action; the value remains to be read from the graph. |
+| Calculate percentage increase | Updated and verified — shared captions and action; no computed values added. |
+| Evaluate the exact optimum | Updated and verified — shared captions and action; both response steps retain their demand. |
+| Compare two written descriptions | Updated and verified — shared captions and action; both response steps remain unchanged. |
+
+Inspected all five actual question contexts at 320 px, and representative 768 and 1280 px contexts. Compared the trend and written-description questions before/after at 320 px; inspected the trend question in phone dark mode. `check-alevel-enzyme-error-bars.mjs` checks captions, action position, keyboard responses and correct feedback, including both stages of the two-part questions, at 320 and 1280 px. Rate-temperature, logarithm, graph-choice, site and diff checks passed. Tick values and bars remain small on phones; a more spacious assessment-sensitive graph is deferred. Measured contrast, colour-vision, actual zoom, other tablet/desktop question states and manual screen-reader checks remain. See corresponding commit in PR #230.
+
 ## Human Biology shared graph axes
 
 Continuation of the five `graphHTML` datasets inventoried and rendered in draft PR #198. The same source in `public/human-biology/skills.js` serves teaching, seeded skills, transplant evidence and Challenge questions. The plotted values, table disclosure and assessment answers are unchanged.
