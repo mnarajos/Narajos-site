@@ -107,12 +107,43 @@ try {
       assert.equal(await pilot.getByText("Reteach", { exact: true }).count(), 1, "Help leaves one Reteach control");
       await page.clock.resume();
 
+      await go("nitrogen", "route=learn&task=learn-transfer");
+      await pilot.getByRole("heading", { name: "Apply pathways to changing soil" }).waitFor();
+      await pilot.getByLabel(/Suggest how greater aeration/).fill("Nitrification may rise and denitrification fall, but uptake and leaching also change the nitrate pool.");
+      await pilot.getByRole("button", { name: "Review answer" }).press("Enter");
+      assert.match(await pilot.locator(".osm-feedback").innerText(), /uptake and losses/i);
+
+      await go("phosphorus", "route=learn&task=learn-phosphate-flow");
+      await pilot.getByRole("radio", { name: /Making new DNA containing phosphate/ }).check();
+      await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
+      assert.match(await pilot.locator(".osm-feedback").innerText(), /DNA contains phosphate/i);
+      await pilot.getByRole("link", { name: /Continue: Follow phosphate and the fungus/ }).press("Enter");
+      await pilot.getByLabel(/Explain how the fungus and the plant/).fill("The hyphae help the plant obtain phosphate; the plant supplies carbohydrates to the fungus.");
+      await pilot.getByRole("button", { name: "Review answer" }).press("Enter");
+      assert.match(await pilot.locator(".osm-feedback").innerText(), /transfer phosphate to the plant/i);
+      await go("phosphorus", "route=challenge&task=challenge-fungi-predict");
+      await pilot.getByRole("radio", { name: /More labelled phosphorus in plants when hyphae can cross/ }).check();
+      await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
+      await pilot.getByRole("link", { name: /Continue: Evaluate a phosphate pathway/ }).press("Enter");
+      await pilot.getByLabel(/Use the results to explain how hyphae/).fill("The plants contain more label; independent repeats could help check the finding.");
+      await pilot.getByRole("button", { name: "Review answer" }).press("Enter");
+      assert.match(await pilot.locator(".osm-feedback").innerText(), /2\.0 mg.*1\.2 mg/s);
+
+      await go("fertil", "route=challenge&task=challenge-water-predict");
+      await pilot.getByRole("radio", { name: /It may fall because aerobic respiration uses oxygen/ }).check();
+      await pilot.getByRole("button", { name: "Check answer" }).press("Enter");
+      assert.match(await pilot.locator(".osm-feedback").innerText(), /respiration uses oxygen/i);
+      await pilot.getByRole("link", { name: /Continue: Evaluate a water-quality claim/ }).press("Enter");
+      await pilot.getByLabel(/A student concludes that fertiliser/).fill("The measurements are consistent with the claim but do not establish the source or cause.");
+      await pilot.getByRole("button", { name: "Review answer" }).press("Enter");
+      assert.match(await pilot.locator(".osm-feedback").innerText(), /2\.2 mg L⁻¹ higher.*2\.8 mg L⁻¹ lower/s);
+
       // Each topic keeps its own Learn, Revise and Challenge; check both entry
       // directions from an answered original question, across pilot task changes.
-      for (const [concept, title, initialLearn, initialChallenge, answerText] of [
-        ["nitrogen", "The nitrogen cycle", "From dead material to ammonium", "Compare labelled nitrogen", "Proteins"],
-        ["phosphorus", "The phosphorus cycle and mycorrhizae", "Follow phosphate through organisms", "Predict a phosphate transfer", "Roots"],
-        ["fertil", "Fertilisers, leaching, and eutrophication", "Replace nutrients after harvest", "Predict an oxygen change", "To provide mineral ions for crop growth"]
+      for (const [concept, title, initialLearn, initialChallenge, answerText, legacyTask, legacyHeading] of [
+        ["nitrogen", "The nitrogen cycle", "From dead material to ammonium", "Compare labelled nitrogen", "Proteins", "challenge-tracer-interpret", "Interpret the tracer evidence"],
+        ["phosphorus", "The phosphorus cycle and mycorrhizae", "Follow phosphate through organisms", "Predict a phosphate transfer", "Roots", "challenge-fungi", "Evaluate a phosphate pathway"],
+        ["fertil", "Fertilisers, leaching, and eutrophication", "Replace nutrients after harvest", "Predict an oxygen change", "To provide mineral ions for crop growth", "challenge-water", "Evaluate a water-quality claim"]
       ]) {
         await page.goto(`${base}/alevel/#topic-a5`);
         const card = page.locator(".concept").filter({ has: page.locator(`h3 a[href="#nutrient-${concept}?route=learn"]`) });
@@ -149,6 +180,12 @@ try {
         await page.goto(`${base}/alevel/#catchup-a5-${concept}`);
         assert.equal(await page.locator("main h1").first().innerText(), title, `${concept}: old catch-up URL remains meaningful`);
         assert((await page.locator("main").innerText()).length > 200, `${concept}: existing teaching remains available`);
+        await page.goto(`${base}/alevel/#challenge-a5-${concept}`);
+        await pilot.getByRole("heading", { name: initialChallenge }).waitFor();
+        assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(), "Challenge", `${concept}: old Challenge URL opens its activity`);
+        await page.goto(`${base}/alevel/#challenge-a5-${concept}?task=${legacyTask}`);
+        await pilot.getByRole("heading", { name: legacyHeading }).waitFor();
+        assert.equal(new URL(page.url()).hash, `#challenge-a5-${concept}?task=${legacyTask}`, `${concept}: old Challenge URL retains a direct task`);
       }
 
       await page.goto(`${base}/alevel/independent-practice/nutrient-cycles/`);
@@ -156,14 +193,27 @@ try {
       assert.match(await page.locator("main").innerText(), /25–45 minutes/);
       assert.match(await page.locator("main").innerText(), /simulated/i);
       assert.equal(await page.locator(".question details").count(), 9);
+      // Chromium exposes native summary controls as DisclosureTriangle rather
+      // than the ARIA button role; inspect their actual accessibility tree.
+      const ax = await page.context().newCDPSession(page);
+      await ax.send("Accessibility.enable");
+      const reviewNodes = async () => (await ax.send("Accessibility.getFullAXTree")).nodes.filter(node => node.role?.value === "DisclosureTriangle" && node.name?.value?.startsWith("Review answer to question "));
+      const reviews = await reviewNodes();
+      assert.deepEqual(reviews.map(node => node.name.value).sort(), Array.from({ length: 9 }, (_, index) => `Review answer to question ${index + 1}`).sort(), "review disclosures have distinct accessible names");
+      assert(reviews.every(node => node.properties?.find(property => property.name === "expanded")?.value.value === false), "all review disclosures begin collapsed");
       assert(await page.locator('table.soil').evaluate(table => table.scrollWidth <= table.parentElement.clientWidth + 1), "soil data fits without horizontal scrolling");
       assert.equal(await page.locator(".question details[open]").count(), 0, "answers start concealed");
       await page.locator("#question-3 summary").press("Enter");
       assert.match(await page.locator("#question-3 details").innerText(), /\+9.*−17/s);
       assert.equal(await page.locator("#question-2 details[open]").count(), 0, "review opens only the chosen answer");
+      const openedReviews = await reviewNodes();
+      const expanded = number => openedReviews.find(node => node.name.value === `Review answer to question ${number}`).properties.find(property => property.name === "expanded").value.value;
+      assert.equal(expanded(3), true, "opened review reports expanded");
+      assert.equal(expanded(2), false, "another review remains collapsed");
       await page.locator("#question-8 summary").press("Enter");
       assert.match(await page.locator("#question-8 details").innerText(), /0\.3.*1\.7.*1\.4/s);
       await audit(page, `Independent Practice ${viewport.width}`);
+      await ax.detach();
     } finally { await page.close(); }
   }
   assert.deepEqual(failures, [], "no browser errors");
@@ -171,5 +221,57 @@ try {
   const practice = readFileSync("public/alevel/independent-practice/nutrient-cycles/index.html", "utf8");
   assert(learning.includes("answer: 16") && learning.includes("24 − 8 = 16"));
   assert(practice.includes("18 − 9") && practice.includes("8 − 25") && practice.includes("2.4 − 0.7"));
+  // Test the production Poppins weights as well as offline fallback fonts. A
+  // narrow layout can pass with fallback text but clip when Poppins is loaded.
+  const fontCSS = [600, 700].map(weight => {
+    const font = readFileSync(`scripts/fixtures/poppins/Poppins-${weight}-latin.woff2`).toString("base64");
+    return `@font-face{font-family:Poppins;src:url(data:font/woff2;base64,${font}) format('woff2');font-weight:${weight}}`;
+  }).join("\n");
+  const views = [
+    ["/alevel/#nutrient-nitrogen?route=learn&task=learn-decomposition", "learn"],
+    ["/alevel/#nutrient-nitrogen?route=challenge&task=challenge-tracer", "nitrogen"],
+    ["/alevel/#nutrient-phosphorus?route=challenge&task=challenge-fungi", "phosphorus"],
+    ["/alevel/#nutrient-fertil?route=challenge&task=challenge-water", "water"],
+    ["/alevel/independent-practice/nutrient-cycles/", "practice"]
+  ];
+  for (const width of [320, 1280]) for (const mode of ["fallback", "poppins"]) for (const [path, label] of views) {
+    const page = await browser.newPage({ viewport: { width, height: 850 }, reducedMotion: "reduce" });
+    try {
+      await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
+      await page.goto(base + path);
+      if (mode === "poppins") await page.addStyleTag({ content: fontCSS });
+      await page.evaluate(() => document.fonts.ready);
+      if (mode === "poppins") assert(await page.evaluate(() => [...document.fonts].some(font => font.family === "Poppins" && font.weight === "700" && font.status === "loaded")), "Poppins fixture loaded");
+      const tables = page.locator(label === "practice" ? ".data-wrap" : "#nutrient-cycles-pilot .osm-table-wrap");
+      for (const table of await tables.all()) {
+        assert(await table.evaluate(el => el.scrollWidth <= el.clientWidth + 2), `${label}: ${mode} table fits at ${width}px`);
+        const cells = await table.locator("th, td, caption").evaluateAll(elements => elements.map(el => ({ text: el.innerText, clipped: el.scrollWidth > el.clientWidth + 2, size: parseFloat(getComputedStyle(el).fontSize) })));
+        assert(cells.every(cell => !cell.clipped && cell.size >= 16), `${label}: ${mode} table labels are legible at ${width}px`);
+      }
+      if (label === "water") {
+        assert.equal(await page.getByRole("columnheader", { name: "Site A, upstream" }).count(), 1);
+        assert.equal(await page.getByRole("columnheader", { name: "Site B, downstream" }).count(), 1);
+        const dissolved = page.getByRole("rowheader", { name: /Dissolved oxygen/ });
+        assert(await dissolved.evaluate(el => {
+          const range = document.createRange(); range.setStart(el.firstChild, 0); range.setEnd(el.firstChild, "Dissolved".length);
+          return range.getClientRects().length === 1;
+        }), `${mode}: Dissolved is not split mid-word at ${width}px`);
+      }
+      if (label !== "practice") {
+        const nav = page.locator("#nutrient-cycles-pilot .osm-routes");
+        const links = await nav.locator("a").evaluateAll(elements => elements.map(el => {
+          const range = document.createRange(); range.selectNodeContents(el); const box = el.getBoundingClientRect();
+          return { name: el.textContent.trim(), lines: range.getClientRects().length, width: box.width, height: box.height, size: parseFloat(getComputedStyle(el).fontSize) };
+        }));
+        assert.deepEqual(links.map(link => link.name), ["Learn", "Revise", "Challenge"]);
+        assert(links.every(link => link.lines === 1 && link.height >= 44 && link.size >= 14), `${label}: ${mode} route labels fit at ${width}px`);
+        assert(Math.max(...links.map(link => link.width)) - Math.min(...links.map(link => link.width)) < 2, `${label}: equal route controls at ${width}px`);
+        await nav.getByRole("link", { name: "Challenge", exact: true }).focus();
+        assert(await nav.getByRole("link", { name: "Challenge", exact: true }).evaluate(el => el.matches(":focus-visible") && parseFloat(getComputedStyle(el).outlineWidth) >= 3), `${label}: visible route focus`);
+      }
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${label}: no page overflow at ${width}px`);
+      if (width === 320 || mode === "poppins") await page.screenshot({ path: `/tmp/narajos-nutrients-${label}-${mode}-${width}.png`, fullPage: true });
+    } finally { await page.close(); }
+  }
   console.log("Nutrient-cycle learning and Independent Practice checks passed at 320, 390 and 1280 CSS pixels.");
 } finally { await browser.close(); server.close(); }

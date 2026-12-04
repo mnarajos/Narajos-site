@@ -548,6 +548,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/required-practicals.css">
 <link rel="stylesheet" href="/alevel/learning-pilot.css">
 <link rel="stylesheet" href="/alevel/energy-transfers/activities.css">
+<link rel="stylesheet" href="/alevel/nutrient-cycles/learning.css">
 <link rel="stylesheet" href="/alevel/plant-transport/plant-transport.css">
 <link rel="stylesheet" href="/alevel/practical-simulations.css">
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
@@ -7977,7 +7978,7 @@ function isLessonTeachingRoute(lesson,hash){
  var concept=lesson.t+"-"+lesson.c.id;
  if(subtopicHasRoutes(lesson.t,lesson.c)&&(hash==="challenge-"+concept||hash==="learn-"+concept))return true;
  if(isEnergyConcept(lesson.t,lesson.c)&&/^energy-practice(?:\?|$)/.test(hash))return true;
- if(isNutrientConcept(lesson.t,lesson.c)&&new RegExp('^nutrient-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
+ if(isNutrientConcept(lesson.t,lesson.c)&&new RegExp('^(?:nutrient-|challenge-a5-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(hash==="catchup-"+concept&&subtopicHasLearn(lesson.t,lesson.c))return true;
  if(!topicLearnAvailable(lesson.t,lesson.c))return false;
  if(lesson.t==="a2"&&lesson.c.id==="osmosis"&&/^theory-a2-osmosis(?:\?|$)/.test(hash))return true;
@@ -7994,7 +7995,7 @@ function suspendedPracticalMatches(saved,hash){
  if(/^lesson-a5-(?:chemios|oxphos|lightdep|calvin)$/.test(saved.lesson)&&
    (new RegExp('^challenge-'+concept+'(?:\\?|$)').test(hash)||/^energy-practice(?:\?|$)/.test(hash)))return true;
  if(/^lesson-a5-(?:nitrogen|phosphorus|fertil)$/.test(saved.lesson)&&
-   new RegExp('^nutrient-'+concept.replace(/^a5-/, '')+'(?:\\?|$)').test(hash))return true;
+   new RegExp('^(?:nutrient-|challenge-a5-)'+concept.replace(/^a5-/, '')+'(?:\\?|$)').test(hash))return true;
  // An Exam Skills question can open its own recap while the Topic 7 answer is paused.
  if((saved.teaching==="exam-hardy"||saved.teaching==="exam-dihybrid")&&
     hash==="catchup-a7-"+saved.teaching.slice(5)+"?return="+saved.teaching)return true;
@@ -8118,6 +8119,7 @@ function route(focus){
   if(cc)return showCatchup(m[1],cc,m[3],focus,back);
  }
  if((m=/^topic-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showTopic(m[1],focus);
+ if((m=/^challenge-a5-(nitrogen|phosphorus|fertil)(?:\?(.*))?$/.exec(h))){var nutrientParams=new URLSearchParams(m[2]||'');nutrientParams.set('route','challenge');return showNutrientCycles(m[1],nutrientParams,focus);}
  if((m=/^nutrient-(nitrogen|phosphorus|fertil)(?:\?(.*))?$/.exec(h)))return showNutrientCycles(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a5-(chemios|oxphos|lightdep|calvin)(?:\?(.*))?$/.exec(h)))return showEnergyChallenge(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^energy-practice(?:\?(.*))?$/.exec(h)))return showEnergyPractice(new URLSearchParams(m[1]||''),focus);
