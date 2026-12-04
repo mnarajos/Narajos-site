@@ -150,6 +150,10 @@ try {
   await page.goto(course+'independent-practice/fingerprint-evidence/');
   assert.match(await page.locator('main').innerText(),/25–45 minutes/);
   assert.equal(await page.locator('details.answer').count(),10);
+  assert.match(await page.locator('#diversity').innerText(),/For the nursery profiles in the table below, assume each sample is single-source and complete/i);
+  const breeding=await page.locator('#breeding').innerText();
+  assert.match(breeding,/For questions 5 and 6, assume there is no mutation or sample error/i);
+  assert.match(breeding,/In a separate case, another seedling/i);
   assert.deepEqual(await page.locator('details.answer summary').evaluateAll(els=>els.map(el=>el.getAttribute('aria-label'))),Array.from({length:10},(_,i)=>`Review answer ${i+1}`));
   assert.equal(await page.locator('details.answer[open]').count(),0);
   const marker=await rows(page,'Simulated size marker');
