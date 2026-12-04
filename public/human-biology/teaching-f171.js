@@ -257,6 +257,13 @@
       goal: "Classify four screening outcomes from a table and use the relevant group to interpret the results.",
       activate: ["Quick check: which result is the screen and which is the comparison?", "The screen reports positive or negative. For this exercise, a separate diagnostic assessment establishes whether the condition is present."],
       explain: ["Read the screen row first. Then use the diagnostic column. A screen result is true when it agrees with the diagnostic assessment and false when it disagrees."],
+      compare: { caption: "Who needs a check, and why?", head: ["Context", "Purpose"], rows: [
+        ["Acute illness and chronic disease", "A ward tracks oxygen saturation during an acute illness to detect deterioration promptly. An asthma clinic compares peak flow and symptoms over time. A diabetes clinic reviews glucose records to judge how well management is working."],
+        ["Child development", "Plot successive heights on an age-appropriate growth chart. A change in growth pattern can prompt assessment even when one height alone would raise little concern."],
+        ["Occupational health", "Repeated hearing checks can detect changes in workers exposed to hazardous noise and prompt a review of exposure controls. Some workers with significant lead exposure need medical surveillance by an HSE-appointed doctor. A contract may also require a fitness check for a particular role."],
+        ["Abdominal aortic aneurysm (AAA)", "Older men have a higher risk of AAA. Ultrasound can find a widened aorta before symptoms appear. Its diameter helps determine follow-up."],
+        ["Breast and cervical screening", "Breast cancer risk rises with age. Mammography can identify suspicious changes in the invited age group. Cervical screening targets eligible people with a cervix and checks for high-risk HPV. Follow-up can detect cell changes before cancer develops."]
+      ]},
       table: screening,
       focusCells: [["0:0"], ["0:1"], ["1:0"], ["1:1"]],
       nodes: ["True positive", "False positive", "False negative", "True negative"],
@@ -283,6 +290,19 @@
       goal: "Use repeated measurements and their conditions to judge whether an apparent trend is credible.",
       activate: ["Quick check: how do repeatability and accuracy differ?", "Repeated measurements may agree with one another but still differ from a trusted reference. That would show good repeatability and poor accuracy."],
       explain: ["Check units, conditions and equipment before inferring change. Small differences can reflect normal variation. A missing value is unknown. A consistent instrument offset can remain even when you take many readings."],
+      compare: { caption: "What can each monitoring method tell us?", head: ["Method", "Using the evidence"], rows: [
+        ["Clinical scores", "The Disease Activity Score for 28 joints (DAS28) summarises rheumatoid arthritis activity. A higher value indicates more activity. The Unified Parkinson’s Disease Rating Scale (UPDRS) covers features including movement and daily function. Compare the same scale or section over time. Scores from the two scales have different meanings."],
+        ["Electronic monitoring", "A continuous glucose sensor can capture changes between clinic visits. It measures glucose in fluid beneath the skin; a finger-prick test samples blood. A gap in the sensor record leaves that period unknown. Review results alongside symptoms and other measurements."],
+        ["Reagent strips", "A urine glucose strip gives a quick indication of glucose in that sample. A single strip cannot trace changes through the night or give a current blood glucose concentration."],
+        ["Choosing a method", "Home urine protein strips give quick results between visits. A laboratory test can add detail. Results from either sample leave the time between samples unknown."]
+      ]},
+      writing: {
+        title: "Practise explaining a change in a clinical score",
+        prompt: "At a Parkinson’s review, Kim has a lower motor score than last time. Both assessments used the same scale and medication timing.",
+        choose: "Which explanation uses what the clinic actually measured?",
+        responses: [["A", "Kim showed fewer movement difficulties during this assessment."], ["B", "Kim’s underlying disease has stopped progressing."]],
+        compare: ["A lower motor score indicates better observed movement on that occasion. Comparable timing makes the visits easier to compare. Two observations cannot establish that the underlying disease has stopped progressing."]
+      },
       table: readings,
       focusCells: [["0:0", "0:1", "0:2", "1:0", "1:1", "1:2"], ["0:3", "1:3"], ["2:0", "2:1", "2:2", "2:3"]],
       nodes: ["Compare values", "Check measurement conditions", "Use comparable readings"],

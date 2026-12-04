@@ -88,7 +88,7 @@ export const depthTopics={
   point("Where does acetylcholine bind after release?","C","Receptors in the postsynaptic membrane bind it."),
   order("Order the events leading to postsynaptic depolarisation.",["Action potential reaches the terminal","Voltage-gated calcium channels open","Calcium entry triggers vesicle fusion","Acetylcholine binds to receptors and sodium enters"],"Calcium acts at the presynaptic terminal and sodium entry depolarises the receiving membrane."),
   choice("Presynaptic calcium channels are blocked. What happens to transmitter release?",["It decreases","It increases","It stays the same because the arriving action potential remains"],0,"Less calcium entry leads to less vesicle fusion."),
-  written("Explain why inhibiting acetylcholinesterase can prolong the response.",["Acetylcholine is broken down more slowly.","It can bind to receptors for longer.","Sodium entry and depolarisation may persist."])
+  written("Explain why inhibiting acetylcholinesterase can prolong the response.",["Acetylcholine is broken down more slowly.","It remains available in the cleft longer and can continue to bind receptors.","Sodium entry and depolarising stimulation may last longer."])
  ]),
  trolley:topic("Focused Writing","A fair test of force and acceleration","Trace the string to the hanging mass. Locate the device used to measure motion.",[
   ["trolley-force","Trolley, pulley and hanging mass","Transferring masses from the trolley to the hanger varies the weight of the hanger while keeping the total moving mass constant.","A trolley on a track is connected over a pulley to a hanging mass. A motion sensor faces the trolley."]

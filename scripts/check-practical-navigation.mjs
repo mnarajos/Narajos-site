@@ -40,6 +40,26 @@ try {
         for (const [route,href] of [['Learn','#practical-4'],['Revise','#practical-4?route=revise'],['Challenge','#practical-4?route=challenge']]) {
           assert.equal(await routes.getByRole('link',{name:new RegExp('^'+route)}).getAttribute('href'),href);
         }
+      } else if (number===6) {
+        const routes=page.getByRole('navigation',{name:'Learning routes'});
+        assert.equal(await routes.getByRole('link').count(),3);
+        assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Learn');
+        assert.equal(await routes.getByRole('link',{name:'Challenge',exact:true}).count(),1);
+        await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+        await page.getByRole('heading',{name:'Interpret the control'}).waitFor();
+        await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+        await page.waitForURL('**/#practical-6');
+      } else if (number===11) {
+        const routes=page.getByRole('navigation',{name:'Learning routes'});
+        assert.equal(await routes.getByRole('link').count(),3);
+        assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Learn');
+        await routes.getByRole('link',{name:'Challenge',exact:true}).press('Enter');
+        await page.getByRole('heading',{name:'Challenge activities'}).waitFor();
+        assert.equal(await routes.locator('[aria-current="page"]').innerText(),'Challenge');
+        assert.equal(await page.getByRole('link',{name:'Design a calibration'}).getAttribute('href'),'/alevel/glucose-calibration/?activity=chal');
+        assert.equal(await page.getByRole('link',{name:'Unfamiliar data'}).getAttribute('href'),'/alevel/glucose-calibration/?activity=apply');
+        await routes.getByRole('link',{name:'Learn',exact:true}).press('Enter');
+        await page.waitForURL('**/#practical-11');
       } else {
         const routes=page.getByRole('navigation',{name:'Learning routes'});
         assert.equal(await routes.getByRole('link').count(),3);
@@ -71,12 +91,12 @@ try {
           await page.waitForURL(`**/#practical-${number}`);
         }
       }
-      const practiceLink=page.getByRole('link',{name:'Independent Practice',exact:true});
+      const practiceLink=page.getByRole('link',{name:number===11?'Worked practice':'Independent Practice',exact:true});
       await practiceLink.waitFor();
-      assert.equal(await practiceLink.getAttribute('href'),`#practical-${number}-practice`);
+      assert.equal(await practiceLink.getAttribute('href'),number===6?'/alevel/independent-practice/antimicrobial-evidence/':`#practical-${number}-practice`);
       await page.locator('#rp-activity:not([aria-busy]) h2').first().waitFor();
-      await practiceLink.focus();
-      await page.keyboard.press('Enter');
+      if(number===6) await page.goto(base+'/alevel/#practical-6-practice');
+      else {await practiceLink.focus();await page.keyboard.press('Enter');}
       await page.waitForFunction(()=>document.activeElement?.matches('[data-rp-practice] h2'));
       assert.notEqual(await page.evaluate(()=>getComputedStyle(document.activeElement).outlineStyle),'none');
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),`RP${number} overflow at ${width}`);
@@ -131,8 +151,8 @@ try {
       await page.getByRole('link',{name:/Back to Learn/}).click();
       assert.equal(new URL(page.url()).hash,`#catchup-${topic}`);
     }
-    // Full RP7 and RP9 simulations open separately so the practical stays available.
-    for(const [number,path,label] of [[7,'chromatography','Open simulation'],[9,'respiration','Open simulation']]) {
+    // Full RP7, RP9 and RP11 simulations open separately so the practical stays available.
+    for(const [number,path,label] of [[7,'chromatography','Open simulation'],[9,'respiration','Open simulation'],[11,'glucose-calibration','Open simulation']]) {
       await page.goto(base+`/alevel/#practical-${number}`);
       const link=page.getByRole('link',{name:label,exact:true}).first();
       assert.equal(await link.getAttribute('target'),'_blank');
@@ -204,7 +224,7 @@ try {
 
     for(const [number,path] of [[7,'chromatography'],[9,'respiration'],[11,'glucose-calibration']]) {
       await page.goto(base+`/alevel/${path}/`);
-      const link=page.getByRole('link',{name:number===11?'Independent Practice: work with practical evidence':'Independent Practice',exact:true});
+      const link=page.getByRole('link',{name:number===11?'Worked practice':'Independent Practice',exact:true});
       assert.equal(await link.getAttribute('href'),`/alevel/#practical-${number}-practice`);
       if(number===7) for(const route of ['Learn','Revise','Challenge']) assert(await page.getByRole('navigation',{name:'RP7 learning routes'}).getByRole('link',{name:route,exact:true}).isVisible());
       await link.click();

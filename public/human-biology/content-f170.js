@@ -157,6 +157,41 @@ window.KeystoneHumanData={
               "a": "Exocytosis",
               "aliases": [],
               "explain": ""
+            },
+            {
+              "id": "1.1.3-05",
+              "q": "A cell makes new membranes and exports enzymes. How do smooth and rough ER contribute differently?",
+              "a": "Smooth ER makes lipids for membranes. Ribosomes on rough ER make proteins such as enzymes for secretion.",
+              "aliases": [],
+              "explain": "Both are connected membrane networks. Smooth ER lacks attached ribosomes; lipid production and protein synthesis on rough ER are different contributions."
+            },
+            {
+              "id": "1.1.3-06",
+              "q": "How do folds of the mitochondrial inner membrane support ATP production?",
+              "a": "Cristae provide a large surface area for aerobic ATP production.",
+              "aliases": [],
+              "explain": "The folds increase the area of the inner membrane. Aerobic respiration transfers energy to ATP; it does not create energy."
+            },
+            {
+              "id": "1.1.3-07",
+              "q": "How can a change in nuclear gene expression affect mitochondria?",
+              "a": "Many mitochondrial proteins are encoded by nuclear genes, made on cytoplasmic ribosomes and imported into mitochondria.",
+              "aliases": [],
+              "explain": "Mitochondrial DNA encodes only a small fraction of mitochondrial proteins, so unchanged mitochondrial DNA does not guarantee unchanged function."
+            },
+            {
+              "id": "1.1.3-08",
+              "q": "How do Golgi apparatus and lysosomes work together in intracellular digestion?",
+              "a": "The Golgi sorts hydrolytic enzymes for delivery to lysosomes, where they break down material.",
+              "aliases": [],
+              "explain": "The Golgi sorts the enzymes; the lysosome provides the acidic compartment in which they act."
+            },
+            {
+              "id": "1.1.3-09",
+              "q": "A cell exports a protein. Vesicle transport needs ATP. If ATP supply falls, what could happen to secretion, even if the protein is still made?",
+              "a": "Vesicle transport may slow, so less protein reaches the cell surface for release.",
+              "aliases": [],
+              "explain": "A fall in ATP can affect an energy-requiring step after synthesis. Making a protein and releasing it are different processes."
             }
           ],
           "scenario": {
