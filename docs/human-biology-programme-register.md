@@ -22,9 +22,9 @@ Both F170 papers use concise knowledge and linked explanatory responses alongsid
 
 | Owner | First batch | Status and dependency |
 | --- | --- | --- |
-| F170 chat | Organelle teaching and recall, plus further small topic batches. | Draft PR #232; further drafts #236–#241. They overlap each other and need serial integration and fresh-main validation. #232 reports missing upper-demand organelle practice. |
-| F171 chat | Screening, diagnosis and monitoring teaching and application. | Draft PR #233 adds teaching and 12 recall cards; extended monitoring-method Challenge remains a shared dependency. Reconcile ledger statuses after review and integration. |
-| Coordinator | Shared engine, route allocation, cross-unit standard, inventories and integration. | PR #235 merged; refreshed shared test accepts card additions and checks displayed totals. Review and integrate unit drafts against current main. Whole-unit inventory and route allocation remain open. |
+| F170 chat | Organelle teaching and recall, plus further small topic batches. | PR #232 merged at `548304bd`: five cards and organelle teaching; further drafts #236–#241 overlap and need serial integration and fresh-main validation. Independent upper-demand and unfamiliar micrograph practice remain incomplete. |
+| F171 chat | Screening, diagnosis and monitoring teaching and application. | PR #233 is ready for review and adds teaching and 12 recall cards; hosted Chromium checks remain pending. Extended monitoring-method Challenge remains a shared dependency. Reconcile ledger statuses after integration. |
+| Coordinator | Shared engine, route allocation, cross-unit standard, inventories and integration. | PR #235 merged; refreshed shared test accepts card additions and checks displayed totals. #254 addresses unit Revise selection and awaits independent review; #269 proposes a shared flashcard reflow fix. Whole-bank demand and objective audits remain open. |
 
 ## Shared design and integration rules
 
@@ -46,6 +46,21 @@ At main `c1204614`, the loaded fixed bank (bank, extensions, question families a
 | F171 | 240 | 36 / 61 / 103 / 40 | 122 single, 6 order, 4 diagram, 13 multi, 9 number, 16 match, 68 written, 2 best | 43 / 86 | 42 |
 
 For route interpretation see the shared route audit above: unit Revise currently selects core; area Revise uses non-stretch; Challenge uses stretch; direct, mixed and case routes overlap these pools. These are not disjoint route inventories. Total distinct assessed objectives are **not yet established**: different families and untagged questions can overlap in purpose, and teaching, visual, generated-skill and self-review coverage need item-level review. #257 proposes one additional F171 written Challenge objective but is not in this baseline. Recount against actual main after each merged batch, and record distinct objectives only after mapping them.
+
+After #232, main `548304bd` has 117 F170 cards (up five) and 42 F171 cards. The fixed question-bank baseline above is unchanged by that teaching batch. #232 records nine organelle cards and nine local retrieval objectives; these are not a unit-wide distinct-objective count. Saved sessions and the 75 existing Catch-up routes were checked on the PR; hosted checks passed. The live site served all five new card IDs after merge; this verifies availability of the data, not the full production student journey.
+
+## Visual-literacy learning audit · initial sample
+
+This records learning and assessment demands, not a second anatomical-accuracy audit; see #230 and the unit ledgers for figure quality and statement-level evidence. References below establish examples, not exhaustive unit coverage.
+
+| Unit and progression | Existing evidence | Remaining assessment gap |
+| --- | --- | --- |
+| F170: interpret tissue structure using visible evidence | Lesson `3.3.1` models tissue features; `cell-testis-photo-evidence` uses a credited micrograph and asks students to select an interpretation supported by its spatial arrangement, with feedback on alternatives. | Establish whether students independently transfer the same criteria to a genuinely unfamiliar field and can generate their own justification; a selected option is not equivalent evidence of an independent written explanation. |
+| F170: organelles and other micrographs | Lesson `1.1.3` includes an ER drawing and pancreatic TEM; ledger row `1.1.2-r07` identifies further unfamiliar-image gaps. | Audit independent recognition and visible evidence for other required organelles and anatomical sections, including comparison between representations; do not infer this from the presence of a teaching image. |
+| F170: size and measurement | The curriculum register links the red-cell scale-bar teaching example and `p-cell-actual-width-diagnostic`; existing skills practice provides generated calculations. | Check transfer to unfamiliar scales, unit selection and measurement conditions, including responsive or printable validity; record which tasks require method selection rather than supplied substitution. |
+| F171: compare evidence across conditions | `f171-rested-pressure-interpret` requires comparison of a tabulated set of readings and conditions; feedback distinguishes a missing measurement from zero and association from cause. | Audit independent interpretation of graphs and physiological traces, trends and uncertainty in unfamiliar but accessible clinical contexts; tabular interpretation alone does not establish coverage. |
+
+For both units audit the full progression from labelled teaching to independent recognition, localisation, evidence-based identification, comparison, scale and model limitations. Record any new visual's provenance, licence and accessibility in its existing figure documentation; retain uncued representations and do not rely on colour alone.
 
 ## Outstanding programme work
 
