@@ -23,7 +23,7 @@ Both F170 papers use concise knowledge and linked explanatory responses alongsid
 | Owner | First batch | Status and dependency |
 | --- | --- | --- |
 | F170 chat | Organelle teaching and recall, plus further small topic batches. | PR #232 merged at `548304bd`: five cards and organelle teaching; further drafts #236–#241 overlap and need serial integration and fresh-main validation. Independent upper-demand and unfamiliar micrograph practice remain incomplete. |
-| F171 chat | Screening, diagnosis and monitoring teaching and application. | PR #233 is ready for review and adds teaching and 12 recall cards; hosted Chromium checks remain pending. Extended monitoring-method Challenge remains a shared dependency. Reconcile ledger statuses after integration. |
+| F171 chat | Screening, diagnosis and monitoring teaching and application. | PR #233 merged at `7a10c22c`: comparison teaching and 12 recall cards. The combined F170/F171 bank and session checks and hosted checks passed. Extended monitoring-method Challenge, longer care-episode comparisons and teacher/screen-reader review remain open. |
 | Coordinator | Shared engine, route allocation, cross-unit standard, inventories and integration. | PR #235 merged; refreshed shared test accepts card additions and checks displayed totals. #254 addresses unit Revise selection and awaits independent review; #269 proposes a shared flashcard reflow fix. Whole-bank demand and objective audits remain open. |
 
 ## Shared design and integration rules
@@ -48,6 +48,8 @@ At main `c1204614`, the loaded fixed bank (bank, extensions, question families a
 For route interpretation see the shared route audit above: unit Revise currently selects core; area Revise uses non-stretch; Challenge uses stretch; direct, mixed and case routes overlap these pools. These are not disjoint route inventories. Total distinct assessed objectives are **not yet established**: different families and untagged questions can overlap in purpose, and teaching, visual, generated-skill and self-review coverage need item-level review. #257 proposes one additional F171 written Challenge objective but is not in this baseline. Recount against actual main after each merged batch, and record distinct objectives only after mapping them.
 
 After #232, main `548304bd` has 117 F170 cards (up five) and 42 F171 cards. The fixed question-bank baseline above is unchanged by that teaching batch. #232 records nine organelle cards and nine local retrieval objectives; these are not a unit-wide distinct-objective count. Saved sessions and the 75 existing Catch-up routes were checked on the PR; hosted checks passed. The live site served all five new card IDs after merge; this verifies availability of the data, not the full production student journey.
+
+After #233, main `7a10c22c` has 117 F170 and 54 F171 cards. The F171 addition comprises 12 recall cards; the fixed question-bank baseline above remains unchanged. Existing F171 card IDs and prior review records were checked, and scratch integration with #232 passed Human Biology, question-bank, skills and site checks. Production availability must be verified separately.
 
 ## Visual-literacy learning audit · initial sample
 
