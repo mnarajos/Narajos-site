@@ -2743,6 +2743,9 @@ Inspected the animal-cell state at 320 px, muscle state at 320 and 768 px, and p
 Inspected both step-1 panels at 320 and 768 px and the gut panel at 320 and 1280 px in the actual lesson journey on the PR #198 branch. Inspected the step-3 question at 320 px: its separate assessment diagram supplies the concentration comparison without naming the process; the teaching panel is behind the question overlay. All three initial questions accepted keyboard responses and advanced with positive feedback at 320, 768 and 1280 px. No diagram or assessment content changed. Other width/state inspections, colour-vision, measured contrast, actual zoom, manual screen-reader and additional reuse checks remain. See PRs #198 and #230.
 
 
+Year 9 transport comparison follow-up: inspected both step-1 panels together in the 1280 px lesson, completing the earlier width coverage, and inspected a 320 px grayscale rendering. Headings, counts, arrows and carrier shape distinguish the two processes without colour; the intentional protein–membrane overlap remains clear. Calculated contrast against the panel background is 10.67:1 for text, 6.33:1 for membrane outlines and 7.26:1 for arrows; particle outline to fill is 3.60:1 and carrier outline to fill is 5.02:1. **Reviewed — no change.** Additional colour-vision simulations, actual browser zoom, manual screen-reader use and other reuse contexts remain to check. PR #230.
+
+
 ## Year 9 exchange surfaces and dissolved ions
 
 | Source and context | Outcome |
