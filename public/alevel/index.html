@@ -7118,7 +7118,7 @@ document.addEventListener("keydown",function(e){
  if(tag==="TEXTAREA"){if(!(e.ctrlKey||e.metaKey))return;}
  else if(tag==="INPUT"){var ty=(t.type||"").toLowerCase();if(ty!=="radio"&&ty!=="checkbox")return;}
  else if(tag==="A"||tag==="SUMMARY"||tag==="SELECT")return;
- else if(tag==="BUTTON"&&t!==act&&(!t.closest(".opt,.tile,.chip,.ptile,.cell,.vbtn,.tkcell,.sortrow,.chips,.opts")||t.classList.contains("tgt")))return;
+ else if(tag==="BUTTON"&&t!==act&&(!t.closest(".opt,.tile,.chip,.ptile,.cell,.vbtn,.tkcell,.sortrow,.chips,.opts")||t.classList.contains("tgt")||t.classList.contains("chip")))return;
  if(t===act)return;
  e.preventDefault();act.click();
 });

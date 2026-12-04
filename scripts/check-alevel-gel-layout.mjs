@@ -33,7 +33,7 @@ try {
     await page.evaluate(()=>window.__auditNeuron());
     await page.waitForFunction(()=>!!document.querySelector('.tgt')?.onclick);
     for (const [i,name] of ['cell body','myelin sheath','node of Ranvier','axon'].entries()) {
-      const chip=page.getByRole('button',{name,exact:true});await chip.press('Space');
+      const chip=page.getByRole('button',{name,exact:true});await chip.press(i === 0 ? 'Space' : 'Enter');
       assert.equal(await chip.getAttribute('aria-pressed'),'true');
       const target=page.getByRole('button',{name:`Position ${i+1}: empty`});await target.press('Enter');
       assert.ok((await page.locator('.tgt').nth(i).getAttribute('aria-label')).includes(name));
