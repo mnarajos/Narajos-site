@@ -12,7 +12,7 @@ reviewed. Keep unfinished objectives visible until inspected.
   coherent Independent Practice activity (IP). Priority 1 means all three are
   absent or substantively incomplete; 2 means two; 3 means one; 4 means all
   three are adequate but need an evidenced refinement. **U** means the evidence
-  is insufficient to rank. `P2?` and `P3?` are provisional candidates, not
+  is insufficient to rank. `P1?`, `P2?` and `P3?` are provisional candidates, not
   confirmed absence. Revise, practicals and models are also reviewed and
   retained; they are not counted as IP just because they are interactive.
 - A Challenge development page is a navigation finding, not proof that no
@@ -51,8 +51,11 @@ substitute for checking a current task against its cited sources.
 
 | Package | Objective / specification | Status and owner | Dependencies and acceptance |
 |---|---|---|---|
+| Nutrient-cycle evidence | Nitrogen, phosphorus and eutrophication; 3.5.4 | **Next: verify P1 candidate**, source audit; rendered journey and equivalence checks pending | Existing notes, figures and Revise questions are real; the inspected Learn has limited modelling/guided transfer, and no sustained Challenge or assignable IP was found. Verify existing resources and resolve the manure/leaching overstatement. Sequence after active Topic 5 work to avoid collisions. |
+| Probes and screening evidence | Gene technology and genetic screening; 3.8.4.2 | **Next: verify P1 candidate**, source audit; rendered journey and equivalence checks pending | Existing probe teaching, figure, Revise and mixed risk question must be reused. Check for equivalent worked interpretation, progressive Challenge and an assignable gene-technology activity before authoring. |
 | Energy mechanisms | Linked photosynthesis, chemiosmosis and respiration; 3.5.1–3.5.2, RP7–RP9 | **In implementation**; Topic 5 workstream; candidate P2 pending review | Preserve `ctx5`, `pass5`, the existing proton-leak teaching, Calvin questions and RP7–RP9. Connect a progressive Challenge and create fresh assignable evidence work only where absent. Each data value, interpretation, original item ID, link, visual and self-review must be independently checked. |
 | RP6 antimicrobial evidence | Asepsis, zones, measurements and interpretation; 3.4.4 / RP6 | **In implementation**; practicals workstream; candidate P2 pending review | Preserve existing plate photo, measurements and questions. Correct any overclaim about solvent controls. Build on the existing activity with meaningful progressive application and independently reviewable fresh practice; no at-home culturing. |
+| Topic 8 passage correction | Genetic variation, regulation and inference; 3.8.2 | **In review**; coordinating workstream; scientific correction, separate from the gap ranking | Correct the claim that a queen and workers have identical genomes. Qualify methylation effects and identify illustrative data as simulated while preserving gene-expression and evaluation practice. |
 | Cells: fractionation and microscopy | Preparation, interpretation and scale; 3.2.1 | **Queued for detailed equivalence check**, candidate P2 | Preserve the developed `a2fractionation` teaching and RP2. Check existing microscopy assignments and marker questions before choosing additional content. The commission's marker dataset needs explicitly comparable measurements before an enrichment inference. |
 | Immunity and evidence | Specific responses, vaccines and interpretation; 3.2.4 | **Queued for detailed equivalence check**, candidate P2 | Preserve existing cell-response visuals and ELISA work; check mixed/exam resources before authoring antibody-versus-protection evidence questions. |
 | All other groups below | Across 7401/7402 | **Unallocated pending objective-level review** | Assess rendered teaching and existing Challenge-demand/IP experiences, not just route existence. Promote any genuinely higher-priority objective when established. |
@@ -62,7 +65,8 @@ topic-specific wiring and RP6 owns practical-specific wiring. Integrate in
 sequence against current main, retain both sets of tests, and re-review shared
 navigation and current-session restoration. No package is complete until its
 scientific, pedagogical, numerical, browser and automated checks are recorded.
-The current source-level audit did **not** establish a P1 objective.
+Two P1 candidates were identified after the first packages began; verify them
+and advance confirmed P1 work before allocating further lower-priority work.
 
 ## Substantial learning objectives
 
@@ -94,16 +98,19 @@ details identify real provision or a remaining verification task.
 | Biodiversity, diversity and sampling · 3.4.6–3.4.7 | L/R `biodiv`, `investdiv`, `sampling`; `ctx4`, `pass4b` and statistical skills. Assess models, mathematical methods and assignment scope. | U |
 | **5. Photosynthesis and linked reactions** · 3.5.1 / RP7–8 | L/R `lightdep`, `calvin`, `limiting`, `chromat`, `dcpip`; light-off and CO₂-change questions already exist. RP7 has three routes; preserve RP8 controls and simulator. Integrated package underway. | P2? |
 | Respiratory stages and chemiosmosis · 3.5.1–3.5.2 / RP9 | L/R `glycolysis`, `krebs`, `oxphos`, `chemios`, `anaerobic`; existing `ctx5`, `pass5`, proton-leak teaching and RP9 practice. Connect or extend without repeating these. | P2? |
-| Ecosystem productivity and nutrient cycles · 3.5.3–3.5.4 | L/R `biomass`, `productivity`, `farming`, `nitrogen`, `phosphorus`, `fertil`; mixed `ctx5` and passage `pass5b`. Inspect quantitative application and coherent IP. | U |
+| Biomass, productivity and farming · 3.5.3 | L/R `biomass`, `productivity`, `farming`; mixed `ctx5`, `pass5b`, and `#practice-prodeff`. Inspect quantitative application and coherent IP. | U |
+| Nutrient cycles and eutrophication · 3.5.4 | L/R `nitrogen`, `phosphorus`, `fertil` and existing figures; source review found limited worked/guided transfer, no sustained related Challenge, and no separately assignable coherent IP. `#lesson-a5-fertil` also overgeneralises fertiliser release and leaching. Confirm with rendered journeys and a wider equivalence search. | P1? |
 | **6. Responses, receptors and cardiac control** · 3.6.1 / RP10 | L/R `tropisms`, `taxes`, `reflex`, `pacinian`, `eye`, `heartrate`, `hrcontrol`; preserve choice-chamber and cardiac models. Assess progressive reasoning and IP. | U |
 | Neurones, synapses and summation · 3.6.2 | L/R `resting`, `actionpot`, `speed`, `synapse`, `summation`; `ctx6` and `pass6` offer application. Check causal sequencing, alternative explanations and assignment. | U |
-| Muscle contraction and fibres · 3.6.3 | L/R `muscle`, `sliding`, `sliding2`, `fibres`; preserve corrected ATP feedback and muscle model. Check unfamiliar evidence and assignment. | U |
+| Muscle contraction and fibres · 3.6.3 | L/R `muscle`, `sliding`, `sliding2`, `fibres`; preserve corrected ATP feedback and `/alevel/muscle-contraction/`, which already includes Learn, Revise and Challenge. Check separate assignment coverage. | U |
 | Glucose, kidney and feedback · 3.6.4 / RP11 | L/R `homeo`, `glucose`, `secondmsg`, `diabetes`, `glucal`, `kidney`, `loop`, `adh`; glucose-calibration and co-transport activities. Check mechanism transfer and assay-specific interpretation before adding IP. | U |
 | **7. Genetic crosses and probability** · 3.7.1 | L/R `genterms`, `codom`, `sexlink`, `dihybrid`, `linkage`, `epistasis`, `chisq`; substantial `/alevel/inheritance-carrier/` IP, including conditional probability and higher-demand application. Preserve it; check direct Challenge access. | P3? |
 | Population genetics and speciation · 3.7.2–3.7.3 | L/R `hardy`, `varsel`, `speciation`; Hardy–Weinberg practice already includes the commission's 0.09 and 0.04 examples. Check assumptions, drift and independent ecological assignment. | U |
 | Ecology, sampling and conservation · 3.7.4 / RP12 | L/R `ecosys`, `interact`, `fieldwork`, `mrrc`, `succession`, `conserve`; both moisture-gradient and sun/shade models and existing fieldwork IP. Check longer independent evidence and assumptions. | U |
 | **8. Mutation, stem cells and gene regulation** · 3.8.1–3.8.2 | L/R `mut8`, `stemcells`, `transfac`, `epigen`, `rnai`, `cancer`; `#exam-regulation` has a data-rich worked/guided/independent investigation. Preserve; assess Challenge access and scope. | P3? |
-| Genome projects and gene technologies · 3.8.3–3.8.4 | L/R `genome`, `fragments`, `invivo`, `probes`, `fingerprint`, mixed `ctx8`; inspect experimental interpretation, visual evidence and separate IP. | U |
+| Genome projects, PCR and gene technologies · 3.8.3–3.8.4.1 | L/R `genome`, `fragments`, `invivo`, mixed `ctx8`; inspect experimental interpretation, visual evidence and separate IP. | U |
+| Probes, genetic screening and evidence · 3.8.4.2 | L/R `probes` and a probe figure; `ctx8` has a risk-evaluation question. Source review found limited modelled/guided interpretation and no sustained Challenge or assignable screening activity. Confirm in rendered journeys and existing exam resources. | P1? |
+| Genetic fingerprinting · 3.8.4.3 | L/R `fingerprint` and mixed `ctx8`; assess representations, inference and whether a broader gene-technology assignment already covers it. | U |
 
 ## Required practicals: existing provision and next check
 
@@ -128,9 +135,26 @@ understanding and does not demonstrate hands-on competence.
 
 ## Implementation and quality-assurance log
 
-No package is recorded as delivered yet. For each completed package add the
+For each completed package add the
 objective, rank and evidence, original item IDs, retained/changed files and
 links, scientific and numerical review, relevant exam references, tests and
 rendered desktop/mobile/keyboard checks, PR and commit, plus unresolved gaps.
 State explicitly whether results are source review, local tests, preview or
 production. Do not describe an unreviewed placeholder as completed teaching.
+
+**Scientific correction under review — Topic 8 bee passage.** Source audit of
+`#lesson-a8-pass8b` found a claim that all queens and workers in a colony share
+an identical genome, and treated methylation as an unconditional off switch.
+Individual honeybees can differ genetically: see the primary honeybee colony
+genetics study [Eynard et al. (2022)](https://pmc.ncbi.nlm.nih.gov/articles/PMC9796407/).
+The effect of methylation depends on its context; see the primary honeybee
+methylation study [Liu et al. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7438783/)
+and [AQA 7402 §3.8](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/the-control-of-gene-expression-a-level-only).
+The locally corrected passage retains the existing activity and question slots,
+states the selected-promoter assumption and labels its invented results as
+simulated. The evaluation must not treat those results as evidence about real
+bees. Static scientific-precision and site checks passed. The Topic 8 route
+regression passed; Chromium at 375 px and 1280 px displayed the passage, and
+checking the gene-expression answer showed the corrected feedback. The Check
+action was made non-sticky for passage questions after visual inspection found
+it could overlap answer choices. No deployment is claimed.
