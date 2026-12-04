@@ -45,6 +45,8 @@ jobs:
         run: node scripts/check-alevel-topic1-routes.mjs
       - name: Check A-level Topic 1 scientific precision
         run: node scripts/check-alevel-topic1-precision.mjs
+      - name: Check A-level ATP assay and synthase precision
+        run: node scripts/check-alevel-atp-precision.mjs
       - name: Test A-level polymer and enzyme evidence
         run: node scripts/check-alevel-polymer-evidence.mjs
       - name: Test A-level Topic 2 learning routes
