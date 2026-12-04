@@ -111,6 +111,50 @@ window.KeystoneHumanLessons = {
         [["Protein production or entry into the RER.", ""], ["Fusion of Golgi-derived vesicles at the surface.", "A late fault cannot explain a missing protein at the start."], ["Secretion into the space outside the cell.", "Use the first missing compartment."]],
         "Check production or the earliest delivery step before investigating later transport.")
     },
+    "f170/1.2.3": {
+      revision: 1,
+      goal: "Explain how human cells are cultured and evaluate what different models can show.",
+      activate: ["What does in vitro mean?", "It describes work carried out outside a living body, under controlled laboratory conditions."],
+      explain: [
+        "A human tissue sample can provide cells for a primary culture. Cells may be separated from the tissue, or small pieces may be placed in a suitable vessel. A nutrient medium supplies materials the cells need. Different cell types need different conditions, and not all cells readily divide in culture.",
+        "Aseptic handling reduces the chance of contamination by unwanted microorganisms. The laboratory controls conditions such as temperature and pH, checks the cells and replaces medium as needed. If a culture contains cells that can multiply, some may be transferred to a fresh vessel to give them space and nutrients. Aseptic care reduces contamination; it does not guarantee that contamination is impossible.",
+        "Stem cells can be grown and encouraged to develop into specialised cell types for research. Researchers can use them to study development, model disease mechanisms or investigate how cells respond to candidate substances. Under suitable conditions, some form organoids: three-dimensional structures that organise themselves and reproduce selected tissue features. An organoid is not a complete miniature person or necessarily a complete organ; different organoids have different structures.",
+        "Human cultures can reveal responses in human cells and may reduce animal use. They do not reproduce every interaction among circulation, immunity and other organs. An animal model can show interactions in a whole living body, but its biology may differ from a human's and its use has welfare implications. Neither model alone establishes a treatment's effects in patients."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/cell-culture-vessel.svg",width:280,height:365,compact:true,
+          alt:"A schematic covered vessel contains cells and medium. Labels indicate that temperature and medium pH are controlled to suit the culture.",
+          caption:"Locate the cells and medium. Suitable conditions and aseptic handling help maintain a culture; the setup is simplified."}],
+        2: [{src:"/human-biology/organoid-structure.svg",width:280,height:280,compact:true,
+          alt:"A schematic section through one three-dimensional organoid shows a layer of cells around a lumen. Other organoids have different structures.",
+          caption:"This section shows one organised cell layer around a lumen. Not every organoid has this shape."}],
+        3: [{src:"/human-biology/organoid-context.svg",width:280,height:290,compact:true,
+          alt:"A simplified organoid represents selected tissue features, while a body has interconnected systems. Models vary and do not reproduce the whole body.",
+          caption:"Compare selected tissue features with whole-body context. Some organoids include vascular or immune components, but no organoid reproduces an entire body's physiology."}]
+      },
+      compare: {caption:"Choose evidence for the question",head:["Model","What it can add and what it misses"],rows:[
+        ["Human cell culture", "Can show responses of human cells under controlled conditions. A simple culture omits many interactions with other tissues."],
+        ["Human organoid", "Can reproduce selected three-dimensional tissue features. It still omits some whole-body interactions."],
+        ["Animal model", "Can provide evidence about interacting organs in a living body. Species differences and animal welfare must be considered."]
+      ]},
+      modelTitle: "Choose evidence about a substance",
+      model: [
+        "A laboratory wants to see how human intestinal cells respond to a substance. Human cells provide relevant cell-level evidence, and the concentration and conditions can be controlled.",
+        "An intestinal organoid may reproduce selected three-dimensional features of the lining. It does not by itself show all effects in other organs or a complete immune response.",
+        "An animal model can add evidence about interactions in a whole body, but a different species may respond differently. Further evidence is needed before predicting what happens in patients."
+      ],
+      guided: choice("Cells in a culture have too little available nutrient because the medium was not refreshed. The temperature and pH are suitable. Which change most directly addresses the stated problem?", 0,
+        [["Replace the depleted medium with suitable fresh medium.", ""], ["Raise the temperature above the cells' suitable range.", "The stated problem is nutrient availability. Unsuitable temperature can harm cells."], ["Leave the vessel open for longer during handling.", "Opening a vessel does not replace depleted nutrients and can increase contamination risk."]],
+        "Suitable fresh medium replenishes materials the cells need. The other controlled conditions should still be maintained.", ["Which condition has been identified as the problem?"]),
+      apply: written("Two cultures start with the same number of cells from one donor. After a week, culture B has fewer living cells. Both had the same temperature and starting medium, but B's medium was replaced less often. A learner concludes that B's cells must be genetically different. Explain why this is not established and suggest one condition to standardise in a repeat comparison.",
+        ["The different medium-replacement schedule is a possible non-genetic explanation for the difference.", "Less frequent replacement can change nutrient availability or allow waste products to accumulate.", "Use the same replacement schedule in both cultures; another relevant controlled condition may also be valid."],
+        "The cultures experienced different maintenance: less frequent medium replacement could alter nutrients or waste products. The observation alone does not establish a genetic difference. A repeat could use the same medium-replacement schedule in both vessels while keeping other relevant conditions comparable.",
+        ["Compare the cultures' maintenance before deciding what caused the result."]),
+      followup: choice("Two vessels use the same type of cells, medium and temperature. One becomes cloudy after handling without aseptic care. What is a reasonable next step?", 1,
+        [["Conclude that the cells must have acquired a genetic change.", "Cloudiness does not establish a genetic cause."], ["Investigate possible microbial contamination; cloudiness alone does not prove it.", ""], ["Assume contamination cannot occur in a vessel used for cell culture.", "Unwanted microorganisms can enter during handling."]],
+        "Handling can introduce microorganisms, but cloudiness is not by itself proof of contamination. Further checking is needed."),
+      further: [["catchup/f170/1.2.3/1", "Review organoid structure"], ["catchup/f170/1.2.3/2", "Review model limitations"], ["cards/1.2.3", "Recall culture and organoid ideas"]]
+    },
     "f170/4.1.1": {
       goal: "Use the arrangement of cell-envelope layers to distinguish Gram-positive and Gram-negative bacteria.",
       activate: ["What is a cell envelope?", "It is the set of layers surrounding the cell contents. Compare the layers from inside to outside."],
