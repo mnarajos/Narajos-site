@@ -481,3 +481,13 @@ Inspected these worked steps and surrounding explanations at 320 px, the study c
 | `f171-tick-bacterium.svg`, `/human-biology/#catchup/f171/1.3.1.bacteria`, worked steps 1–2 | Reviewed — no change in these reuses. Separate shapes and labels identify the vector and bacterium, and the text says not every tick carries it. The accompanying credited photograph is outside the diagram audit. |
 
 Inspected the listed worked states and captions at 320 px and the myelin view at 1280 px on the PR #198 branch; checked full phone page views to distinguish capture cropping from actual clipping. Used the existing page controls to advance. No source, assessment or interaction changed. Other tablet and wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
+
+## Human Biology nervous-system and baseline worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `sensory-motor-route.svg`, `/human-biology/#catchup/f176/a1`, worked steps 1–2 | Reviewed — no change in these reuses. Labelled arrows distinguish sensory input to the CNS from motor output to muscle. |
+| `nociception-pathway.svg`, `/human-biology/#catchup/f176/a3`, worked steps 1–2 | Reviewed — no change in these reuses. Separate labelled branches distinguish withdrawal from brain processing; the caption qualifies pain as an experience. |
+| `f175-baseline-pressure.svg`, `/human-biology/#catchup/f175/2.1`, worked step 2 | Reviewed — no change in this reuse. One plotted point and a question mark for the later measurement support the text that one reading cannot establish a trend. |
+
+Inspected each listed worked state and its explanatory text at 320 px, and the nociception placement at 1280 px on the PR #198 branch. Used existing controls to advance; no source or assessment changed. Deferred P2: both nervous-system lessons repeat the same diagram immediately before and within worked steps, increasing scrolling and visual repetition; deciding which placement to remove requires checking the shared teaching and step-reveal design. Other wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of existing inventoried sources; see PRs #198 and #230.
