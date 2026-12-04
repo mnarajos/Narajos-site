@@ -97,7 +97,13 @@ try {
    let fb=await page.locator('#fb').innerText();
    assert.match(fb,/inhibiting the enzyme slows hydrolysis/i);
    assert.match(fb,/remains available in the cleft longer.*continue binding/is);
-   await reflows(page);await detourAndReturn(page,wrong,fb);
+   await reflows(page);
+   if(width===320){
+    const correct=page.locator('#qf label.opt.right');
+    const positions=await correct.evaluate(el=>{const text=el.querySelector('.otext').getBoundingClientRect(),mark=el.querySelector('.mark').getBoundingClientRect(),box=el.getBoundingClientRect();return {textBottom:text.bottom,markTop:mark.top,markRight:mark.right,boxRight:box.right};});
+    assert(positions.markTop>=positions.textBottom-1 && positions.markRight<=positions.boxRight, 'correct-answer label wraps below the option at narrow width');
+   }
+   await detourAndReturn(page,wrong,fb);
    await page.screenshot({path:`/tmp/narajos-a6-inhibition-wrong-${width}.png`,fullPage:true});
 
    await seek(page,'synapse',synapsePrompt);

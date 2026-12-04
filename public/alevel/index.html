@@ -121,6 +121,7 @@ fieldset.q legend{font-size:1.18rem;font-weight:700;line-height:1.4;margin-botto
 .opt .otext{flex:1}
 .mark{font-weight:700;font-size:.9rem}
 .opt .mark{white-space:nowrap}
+@media(max-width:400px){#qf .opt:not(.gopt){display:grid;grid-template-columns:1.3rem minmax(0,1fr);gap:.25rem .75rem}#qf .opt:not(.gopt) .otext{min-width:0;overflow-wrap:anywhere}#qf .opt:not(.gopt) .mark:not(:empty){grid-column:2;white-space:normal}#qf .opt:not(.gopt) .mark:empty{display:none}}
 .opt.right,.mrow.right,.oitem.right{border-color:var(--good);background:var(--good-soft)}
 .opt.wrong,.mrow.wrong,.oitem.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .right .mark{color:var(--good)}
