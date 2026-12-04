@@ -13,6 +13,10 @@ try {
     await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/gcse/',{waitUntil:'domcontentloaded'});
     for(let i=0;i<10;i++) {
       const q=await page.evaluate(i=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.venn)found.push([t,c,q])})));var [t,c,q]=found[${i}];startLesson(t,c);L.queue=[q,DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();L.cur.q`),i);
+      if(i===8) {
+        assert.deepEqual(q.items.find(it=>it[0].includes('aluminium')),['Passes through paper; stopped by a few mm of aluminium',2]);
+        assert.ok(q.items.some(it=>it[0]==='Stopped by a sheet of paper'&&it[1]===0));
+      }
       assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
       const initial=await page.locator('svg.venn').getAttribute('aria-label');
       assert.ok(initial.includes(q.venn[0])&&initial.includes(q.venn[1]));
