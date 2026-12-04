@@ -3248,3 +3248,9 @@ Reviewed the 57 unmatched raster files from the preceding scan as contact sheets
 - Four `public/assets/ks3-diagrams/particles/*-still.png` files: stills from the separately owned particle-animation work; do not duplicate #222/#224.
 
 This classification concerns the scanned raster files, not a review of their photographs or a claim that generated, inline or future diagram discovery is complete. PR #230.
+
+### Plant-transport compact and fallback discovery
+
+Traced `ALevelTransportDetails.render` through `ALevelTransportFigures.render` and its two `public/alevel/index.html` call sites. The compact potometer is selected for xylem group 1; the compact ringing figure for phloem group 1. The `transport` binding in `catchup-exchange-extra-figures.js` has no call. The normal `/alevel/#catchup-a3-xylem` and `/alevel/#catchup-a3-phloem` lessons each mounted the corresponding compact figure once at 320, 768 and 1280 px. Inspected both in context at those widths: the potometer arrow points towards the shoot and its caption qualifies uptake as an estimate; the ringing model retains continuous xylem and qualifies the evidence. **Reviewed — no further change** to the compact figures.
+
+If `catchup-transport-details.js` fails to load, the same renderer falls back to the older 600-unit `potometer` and `ringing` figures in `public/alevel/catchup-transport-figures.js`. With that dependency deliberately blocked, inspected both actual lesson fallbacks at 320, 768 and 1280 px. **Deferred — P1:** at 320 px the initial viewport shows only part of each wide figure; the wrapper is a labelled focusable scroll region, but scrolling discoverability and keyboard/screen-reader access have not been verified. Both are visible at wider widths. No source or interaction changed. Contrast, colour-vision, actual zoom and other failure states remain to check. PR #230.
