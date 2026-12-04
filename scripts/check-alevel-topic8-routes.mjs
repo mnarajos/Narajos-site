@@ -52,4 +52,18 @@ await checkTopic({
   assert.equal(await p.locator('#qf a[href^="#catchup-"]').count(),0);
   assert.equal(await p.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a8-stemcells');
 
+  // The bee passage is a teaching model, not a claim that a real colony has
+  // one genome or that the simulated result establishes causation.
+  const beeQuestion = p.locator('#qf legend').filter({hasText:'queens and workers share many genes'});
+  await findQuestion(p,course + '#lesson-a8-pass8b',beeQuestion);
+  const passage = p.locator('#psg');
+  if (await passage.getAttribute('open') === null) await passage.locator('summary').press('Enter');
+  assert.match(await passage.innerText(),/individual genomes can differ/i);
+  assert.match(await passage.innerText(),/experimental results are simulated/i);
+  assert.equal(await p.locator('#qf > .actions').evaluate(el => getComputedStyle(el).position),'static');
+  const beeAnswer = p.getByText('Differences in which genes are expressed',{exact:true}).locator('..').locator('input');
+  await beeAnswer.press('Space');
+  await p.locator('#act').press('Enter');
+  assert.match(await p.locator('#fb').innerText(),/does not mean individual bees have identical genomes/i);
+
 });
