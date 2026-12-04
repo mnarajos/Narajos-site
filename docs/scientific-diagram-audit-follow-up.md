@@ -563,3 +563,12 @@ Compared both question views before and after at 320 px, inspected one at 768 px
 ## Integration with merged PR #198
 
 PR #198 merged as `86d98fd`; main was merged into this follow-up without conflicts. The combined smoking chart had two `figcaption` elements: the original lung-cancer title and the follow-up phone axes. Kept the original title as the figure caption and changed only the phone axis text container to a `div`, preserving its visible text and styling. Compared the actual phone question before and after and inspected the updated tablet and desktop views. The smoking-chart regression, all bar-caption cases (now also asserting one smoking figure caption), heating graph, carbon-dioxide graphs, motion curve, A-level causal layout, A-level logarithm, site and diff checks passed on the combined branch. The unrelated scientific and assessment content is unchanged. PR #230.
+
+## GCSE enzyme and photosynthesis graphs
+
+| Source and assessment context | Outcome |
+| --- | --- |
+| `FIGS.enzymeGraph`, `/gcse/#topic-b2`: identify an optimum pH | Updated and verified — P1: phone captions repeat the existing axis titles at readable size; Check no longer covers answer choices. |
+| `FIGS.photoGraph`, `/gcse/#topic-b4`: explain the plateau and identify a limiting factor (two questions) | Updated and verified — P1: phone captions repeat the axis titles; Check no longer covers choices. Shifted the vertical-axis tick labels slightly left so the zero tick clears the origin cross. |
+
+Compared all three actual first-stage questions before and after at 320 px, inspected a photosynthesis view at 768 px and the enzyme view at 1280 px, and inspected the photosynthesis second stage in phone light and dark themes. The captions add no plotted values or conclusions; curves, question demand and answer choices remain unchanged. `check-gcse-bar-captions.mjs` checks all three contexts at 320, 768 and 1280 px, including data-table keyboard access, both stages where applicable, feedback and the photosynthesis origin spacing. Heating-graph, carbon-dioxide graph, site and diff checks passed. Caption colours use the shared figure colours previously measured at 14.68:1 in light and 14.22:1 in dark. Tick labels remain small on phones; further enlargement, colour-vision simulation, actual browser zoom and manual screen-reader checks remain. PR #230.
