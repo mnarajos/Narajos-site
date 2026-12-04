@@ -385,3 +385,13 @@ Gene-expression overview wording follow-up — **Updated and verified, P2**: cha
 | `FIGS.emGap`, `public/gcse/index.html`, `/gcse/#topic-p6`: identify X and compare wave frequencies (two questions) | Updated and verified — P1: added a readable phone caption repeating the existing long-to-short wavelength sequence with X still unnamed. The Check control follows the question rather than covering choices. The original plot, alternative, options and answers remain unchanged. |
 
 Compared the two actual question contexts before and after at 320 px and inspected representative 768 and 1280 px views; checked the updated phone view in dark theme and grayscale. The caption uses the same text and background colours previously measured for the shared GCSE graph captions: 14.68:1 in light and 14.22:1 in dark. `check-gcse-spectrum-caption.mjs` checks both questions at 320, 768 and 1280 px, verifies X remains unnamed in the figure and caption, and exercises keyboard selection and correct feedback. Carbon-dioxide graph, GCSE selection, site and diff checks passed. The SVG labels themselves remain very small on phones; colour-vision simulation, actual zoom, manual screen-reader and additional reuse checks remain. See PRs #198 and #230.
+
+## GCSE atmosphere, transport and recycling bar charts
+
+| Source and question context | Outcome |
+| --- | --- |
+| `FIGS.airBar`, `/gcse/#topic-c9`: identify the most abundant gas | Updated and verified — P1: readable phone axis and category labels; Check no longer covers choices. |
+| `FIGS.travelBar`, `/gcse/#topic-c9`: calculate a passenger-emissions difference | Updated and verified — P1: readable phone axis and category labels retain the made-up-data qualifier. |
+| `FIGS.aluBar`, `/gcse/#topic-c10`: calculate an aluminium-production energy difference | Updated and verified — P1: readable phone axis and category labels retain the made-up-data qualifier. |
+
+Compared all three actual questions before and after at 320 px, inspected the transport question at 768 px and the air question at 1280 px, and inspected the updated air question in phone dark mode. Captions repeat existing chart titles and categories without adding bar values or calculated answers. `check-gcse-bar-captions.mjs` checks all three question contexts at 320, 768 and 1280 px, including keyboard access to the existing data table, answer entry and correct feedback. Spectrum, carbon-dioxide graph, site and diff checks passed. The captions use the shared GCSE figure colours previously measured at 14.68:1 in light and 14.22:1 in dark. Bar values and ticks remain small on phones; a more spacious assessment-sensitive graph, colour-vision, actual zoom, manual screen-reader and additional reuse checks remain. See PRs #198 and #230.

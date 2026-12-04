@@ -1,0 +1,31 @@
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+import { servePublic } from './browser-test-site.mjs';
+
+const cases=[['airBar',0],['travelBar',0],['aluBar',0]];
+const captions={airBar:['Horizontal axis: Gas — nitrogen, oxygen, other gases','Vertical axis: Percentage of dry air (%)'],travelBar:['Horizontal axis: Way of travelling — car, bus, train, bicycle (made-up data)','Vertical axis: Carbon dioxide (g per km)'],aluBar:['Horizontal axis: Source of the aluminium — from ore, from recycled metal (made-up data)','Vertical axis: Energy needed (MJ per kg)']};
+const {server,base}=await servePublic();let browser;
+try {
+  const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium');
+  browser=await chromium.launch({headless:true,...(systemChromium?{executablePath:'/usr/bin/chromium'}:{})});
+  for(const width of [320,768,1280]){
+    const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+    const errors=[];page.on('pageerror',e=>errors.push(e.message));
+    await page.addInitScript(()=>{window.name='kstest';});await page.goto(base+'/gcse/',{waitUntil:'domcontentloaded'});
+    for(const [fig,i] of cases){
+      const q=await page.evaluate(([fig,i])=>window.__k.ev(`var found=[];Object.keys(DATA).forEach(t=>(DATA[t].concepts||[]).forEach(c=>(c.qs||[]).forEach(q=>{if(q.fig==='${fig}')found.push([t,c,q])})));var [t,c,q]=found[${i}];startLesson(t,c);L.queue=[q,DATA.b1.byId.cells.qs[0]];L.i=0;L.total=2;L.first=new Map();L.retried=new Set();L.phase='q';showQ();L.cur.q`),[fig,i]);
+      assert.equal(q.fig,fig);const caption=page.locator('.gcse-graph-caption');
+      assert.equal(await caption.isVisible(),width===320);
+      assert.deepEqual(await caption.locator(':scope > span').allTextContents(),captions[fig]);
+      assert.equal(await page.locator('#qf > .actions').evaluate(e=>getComputedStyle(e).position),'static');
+      const summary=page.getByText('Show data table',{exact:true});await summary.focus();await page.keyboard.press('Enter');assert.ok(await page.locator('table').isVisible());
+      if(q.t==='num')await page.locator('#numin').fill(String(q.a));
+      else {await page.locator(`label.opt[data-i="${q.a}"] input`).focus();await page.keyboard.press('Space');}
+      await page.locator('#act').focus();await page.keyboard.press('Enter');
+      assert.ok((await page.locator('#fb').innerText()).includes('Correct'),q.q);
+    }
+    assert.deepEqual(errors,[]);await page.close();
+  }
+  console.log('GCSE bar-chart captions, table and keyboard feedback passed.');
+} finally {await browser?.close();await new Promise(resolve=>server.close(resolve));}
