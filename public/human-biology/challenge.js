@@ -457,8 +457,14 @@ function makeSession(unit,scope,route,origin){
   function stage(q){return q.warmup||q.level==="warmup"?0:q.level==="core"?1:q.level==="apply"?2:3;}
   selected.forEach(function(q){buckets[stage(q)].push(q);});
   buckets=buckets.map(shuffle);
-  quota.forEach(function(n,i){for(var j=0;j<n&&buckets[i].length;j++)arr.push(buckets[i].shift());});
-  for(var b=0;b<buckets.length&&arr.length<size;b++)while(buckets[b].length&&arr.length<size)arr.push(buckets[b].shift());
+  function take(i){
+   if(scope==="unit-revise")buckets[i].sort(function(a,b){
+    return arr.filter(function(q){return q.area===a.area;}).length-arr.filter(function(q){return q.area===b.area;}).length;
+   });
+   return buckets[i].shift();
+  }
+  quota.forEach(function(n,i){for(var j=0;j<n&&buckets[i].length;j++)arr.push(take(i));});
+  for(var b=0;b<buckets.length&&arr.length<size;b++)while(buckets[b].length&&arr.length<size)arr.push(take(b));
   ids=arr.sort(function(a,b){return stage(a)-stage(b);}).map(function(q){return q.id;});
  }else ids=shuffle(chosen).map(function(x){return x.id;});
  session={unit:unit,scope:scope,route:route,queue:ids,index:0,first:{},outcomes:{},objectiveFirst:{},evidenceVersion:2,correctFirst:0,guidedFirst:0,phase:"ask",answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,quickMixVersion:scope==="all"?2:null,quickMixBase:scope==="all"?ids.slice():null,quickMixFinalId:scope==="all"?ids[ids.length-1]:null,quickMixAdjusted:false,complete:false,started:Date.now()};

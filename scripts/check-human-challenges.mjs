@@ -157,6 +157,7 @@ for (const unit of ["f170", "f171"]) {
   assert(questions.some(q=>q.level==="core"),unit+" unit Revise lacks retrieval");
   assert(questions.some(q=>q.level==="apply"),unit+" unit Revise lacks application");
   assert(questions.every(q=>q.level!=="stretch"),unit+" unit Revise selected stretch");
+  assert(new Set(questions.map(q=>q.area)).size>=3,unit+" unit Revise lacks topic breadth");
   assert(questions.every((q,index)=>!index || (questions[index-1].level!=="apply" || q.level==="apply")),unit+" application should follow retrieval");
  }
  app.discard();
