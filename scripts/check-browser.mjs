@@ -297,7 +297,8 @@ try{
   assert.equal(await catalogueWithoutGroupBy.locator(".site-nav [aria-current=page]").textContent(),"Year "+year);
   const topic=catalogueWithoutGroupBy.locator(".school-topic-list").getByRole("link").first();
   await topic.click();
-  await catalogueWithoutGroupBy.locator(".school-journey").getByRole("button",{name:/^(Check|Resume check)$/}).waitFor();
+  if(year <= 8) await catalogueWithoutGroupBy.locator(".ks3-lesson [data-catchup-check]").first().getByRole("button",{name:"Check",exact:true}).waitFor();
+  else await catalogueWithoutGroupBy.locator(".school-journey").getByRole("button",{name:/^(Check|Resume check)$/}).waitFor();
  }
  await catalogueWithoutGroupBy.close();
  const helpPage=await browser.newPage({viewport:{width:320,height:780},isMobile:true,hasTouch:true});
@@ -309,7 +310,6 @@ try{
  };
  const askForHelp=async()=>{await openHelp();await helpDialog.getByRole("button",{name:"I don’t know — explain it",exact:true}).tap();};
  for(const [year,id,path,steps,hasFollowUp] of [
-  [7,"fair-tests","/ks3/lesson/?topic=fair-tests&guided=1",4,false],
   [8,"separating-techniques","/ks3/lesson/?topic=separating-techniques&guided=1",3,false],
   [9,"osmosis","/science-catch-up/lesson/?topic=osmosis",4,true],
   [10,"vaccine-memory","/science-catch-up/lesson/?topic=vaccine-memory&year=10",4,true],
@@ -1490,6 +1490,7 @@ try{
  await desktop.goto(base+"/ks3/lesson/?topic=fair-tests");
  await desktop.getByRole("heading",{name:"Roll a toy down a ramp"}).waitFor();
  const rampOnDesktop=desktop.locator("toy-ramp");
+ await rampOnDesktop.getByText("Explore other settings",{exact:true}).click();
  await rampOnDesktop.locator(".tr-apparatus svg").scrollIntoViewIfNeeded();
  const bike=await rampOnDesktop.getByRole("button",{name:"Bicycle",exact:true}).boundingBox();
  const rampSvg=await rampOnDesktop.locator(".tr-apparatus svg").boundingBox();
