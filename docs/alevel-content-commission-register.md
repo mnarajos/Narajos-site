@@ -55,6 +55,22 @@ for fractionation and [2022 7401/1 mark scheme, Q3.2–3.4](https://filestore.aq
 for microscopy comparisons, resolution and size calculations. These guide task
 demand; they do not establish topic frequency or the snapshot-time assumption.
 
+The focused remaining Topic 2 and 5 review used the AQA [Cells specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells)
+and [energy-transfer specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only).
+For task demand, [2017 7402/2 Q5.3–5.5](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2017/june/AQA-74022-QP-JUN17.PDF)
+and its [examiner report](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2017/june/AQA-74022-WRE-JUN17.PDF)
+address biomass, productivity and evidence; [2021 7402/3 Q2.1–2.2](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74023-QP-NOV21.PDF)
+and its [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74023-MS-NOV21.PDF)
+cover HIV replication and treatment evidence. These examples do not establish frequency.
+
+The Topic 1 source review used the AQA [biological-molecules specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules),
+[2021 7402/1 Q1.2–1.4 and Q9.3](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74021-QP-MQP18A4-NOV21-CR.PDF)
+and the [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74021-MS-NOV21.PDF),
+plus [2017 7401/1 Q8.1–8.4](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2017/june/AQA-74011-W-MS-JUN17.PDF).
+No confirmed P1 was found in the remaining scoped Topic 1 objectives. The review
+is source-level, not a full site audit; learner timing and assignment suitability
+are unverified.
+
 ## Allocated work and dependencies
 
 | Package | Objective / specification | Status and owner | Dependencies and acceptance |
@@ -84,20 +100,31 @@ question routes above unless a full path is shown. L/R indicate inspected
 representative teaching/questions, not a complete quality judgement. C/IP
 details identify real provision or a remaining verification task.
 
+The bounded Topic 2/5 source review inspected main `c73d06cb1cbba2cc81f49f8692651781aef62aa3`
+and the relevant material at `3a6f4dab020d44e9db65c8dbd90517191d787e59`;
+this register update is based on `476e2f5d3170294864792953d7122ea51a09273d`.
+Within the remaining scoped objectives, it found no **additional confirmed** P1
+or P2. Existing assignment suitability and learner durations remain unverified;
+the source check is not an exhaustive rendered-site audit. Sources include the
+[topic lessons](../public/alevel/index.html), [immunity tasks](../public/alevel/immunity/learning.js),
+[energy tasks](../public/alevel/energy-transfers/activities.js), [RP2 model](../public/alevel/root-tip-mitosis/index.html),
+[RP3 model](../public/alevel/water-potential/index.html), [RP4 model](../public/alevel/beetroot/index.html),
+[RP7 model](../public/alevel/chromatography/index.html) and [RP9 model](../public/alevel/respiration/index.html).
+
 | Objective and AQA scope | Existing provision and decision to verify | Priority |
 |---|---|---|
 | **1. Unfamiliar polymer and enzyme specificity** · 3.1.1–3.1.2 / 3.1.4.2 | At baseline, `polysac` and `enzymes` explained known structures and active sites; `polysac`, `ctx1` and `pass1` supplied chitin, invertase and lactose application, but the inspected worked-to-independent comparison, sustained evidence sequence and separate assignment were incomplete. The local package adds these while retaining the existing resources and `#exam-causal`. | P1 at baseline; reassess remaining scope |
 | Molecular bonds, sugars and tests · 3.1.1–3.1.2 | L/R `monopoly`, `sugars`, `polysac`, `tests` and the existing figures. RP11 and `/alevel/glucose-calibration/` teach standards and both Benedict's methods; their seven calibration-design and nine Apply tasks already provide substantial evidence practice, linked from the practical Challenge in [#261](https://github.com/mnarajos/Narajos-site/pull/261). `#lesson-a1-tests` includes mixed sugars. Check further qualitative-test evidence and whether a separate book-work assignment is needed; its timing is unverified. | P2? for qualitative-test evidence; U otherwise |
 | Lipids · 3.1.3 | L/R `lipids`, with ester/bilayer/oxidation figures and a hot-spring membrane question. RP4 Challenge and practice apply membrane ideas but are mainly practical evidence, not a demonstrated lipid-structure assignment. Check wider matching work before ranking. | U |
-| Protein structure and function · 3.1.4.1 | L/R `proteins` and `ctx1`; `pass1b` is an eight-question progressive spider-silk passage with calculation and evaluation. `#exam-essaywriting` includes a guided protein comparison. Keep these; a substantial separately assignable molecular-structure activity and its timing remain unverified. | P2? |
+| Protein structure and function · 3.1.4.1 | L/R `proteins` and `ctx1`; `pass1b` has eight spider-silk questions after its warm-up, including calculations, structure–function reasoning and evaluation. `#exam-essaywriting` includes a guided protein comparison. Preserve these and `#exam-causal`; check the passage's suitability and duration as an assignment before adding work. | U; P3? if further assignment is needed |
 | Enzyme rates and inhibition · 3.1.4.2 / RP1 | L/R `enzymes`, `enzfactors`, `enzfactors2`, `#exam-causal`, RP1 and the enzyme model. `ctx1`, the lactose passage and `#exam-investigations` provide demanding applications. The RP1 practice hash opens an in-page application and `/teaching/enzyme-investigations/alevel/` offers a saturation model; neither is established as the longer book-work assignment. Check progressive inhibitor-data evidence and assignment scope before adding work. | P2? |
-| DNA/RNA and replication · 3.1.5 | L/R `nucleic`, `replication`; molecular-biology replication and Meselson–Stahl animations, density-tube questions, base-frequency and GC applications. The probe-screening IP applies base pairing but is not a replication assignment. Inspect equivalence of further evidence activities before ranking. | U; P1? for replication evidence |
-| ATP, water and ions · 3.1.6–3.1.8 | L/R `atp`, `water` and their diagrams; `ctx1` includes luciferase. `#energy-practice` and `/alevel/independent-practice/co-transport/` already cover ATP synthesis and sodium/ATP gradients respectively, not every water-property objective. Inspect separate objectives and cross-topic applications before ranking. | U |
+| DNA/RNA and replication · 3.1.5 | L/R `nucleic`, `replication`; the latter includes first- and second-generation density bands, a conservative-model comparison and a written explanation. `/teaching/simulations/molecular-biology/` models replication and Meselson–Stahl; `#practice-chromo` applies DNA mass. The probe assignment applies base pairing but is not a replication assignment. Preserve these; a progressive comparison of alternative replication models and a coherent evidence assignment remain unverified. | P2?/U for evidence evaluation |
+| ATP, water and ions · 3.1.6–3.1.8 | L/R `atp`, `water` and their diagrams include thermal properties, cohesion and ion roles. `#energy-practice` applies ATP synthesis; `/alevel/independent-practice/co-transport/` applies ATP and sodium gradients; nutrient practice uses phosphate, and plant transport applies cohesion. The ATP and `ctx1` swab questions now distinguish detected ATP from bacterial counts. Preserve these; check whether water-property comparison needs further coherent assignment work. | U |
 | **2. Cell structure, microscopy and fractionation** · 3.2.1 | L/R `euk`, `prok`, `micro`, `fract`; `a2fractionation` has worked marker evidence, guided supernatant and a fresh comparison; `#lesson-a2-fract` supplies preparation and method practice. Challenge exists in part within Learn and `ctx2`, but lacks a sustained sequence, and a separate substantial fractionation assignment was not found. Microscopy has resolution visuals, worked magnification, questions, `#practice-magu`, the RP2 model's measuring tasks and `#exam-drawings`; its assignable coverage and timing need checking. | P2 fractionation; P2? microscopy |
-| Cell cycle, mitosis and root-tip evidence · 3.2.2 / RP2 | L/R `mitosis`, `mitindex` and the RP2 three-route pilot; the full model pools three fields, offers measuring and sampling investigations, and has an eight-task Apply sequence. Preserve these rather than duplicating the pooled-count example. The old `#practical-2-practice` opens the full activity, not a separate long assignment; the model's Apply area is selected within it and its suitability/timing as an assignment are unverified. | U; P3? if further assignment is needed |
-| Membranes, diffusion and osmosis · 3.2.3 / RP3–4 | L/R `membrane`, `diffusion`; `#theory-a2-osmosis`, `#practical-3` and beetroot each have real learning activities. Preserve pilots; assess coverage and IP before additions. | U |
-| Active transport and co-transport · 3.2.3 | L/R `active`; existing `/alevel/independent-practice/co-transport/` spans ileum, kidney and leaf, estimated 20–25 min. Retain it; check Challenge and whether any extension is warranted. | U |
-| Immune mechanisms and evidence · 3.2.4 | Baseline L/R `phago`, `cellmed`, `humoral`, `vaccines`, `hiv`; existing figures and mixed questions retained. The deployed [specific-response package](alevel-immunity-evidence-package.md) adds worked-to-independent Learn, progressive Challenge and a substantial assignment; assess other immunity objectives separately. | P1 at baseline; reassess remaining scope |
+| Cell cycle, mitosis and root-tip evidence · 3.2.2 / RP2 | L/R `mitosis`, `mitindex`; `#practical-2?route=challenge` evaluates field selection and root counts. `/alevel/root-tip-mitosis/` pools three fields, offers measurement and sampling investigations, and has eight fresh Apply tasks. Preserve these rather than duplicating the pooled-count example. `#practical-2-practice` opens the full activity and Apply is selected within it; suitability and duration as an assignment are unverified. | U; P3? if further assignment is needed |
+| Membranes, diffusion and osmosis · 3.2.3 / RP3–4 | L/R `membrane`, `diffusion` include saturation; `#exam-mechanisms` and the co-transport IP apply transport. `#theory-a2-osmosis?route=challenge`, `#practical-3?route=challenge` and `/alevel/water-potential/` Apply cover water potential, interpolation, spread and evaluation. RP4 Challenge links beetroot design/evaluation; `/alevel/beetroot/?activity=data` has fresh data and `?activity=change` uses the learner's run. Preserve these; check each Apply area's assignability and coverage before adding practice. | U |
+| Active transport and co-transport · 3.2.3 | L/R `active`; `/alevel/independent-practice/co-transport/` spans ileum, kidney and leaf. Retain it; check Challenge and whether any extension is warranted. Duration is unverified. | U |
+| Immune mechanisms and evidence · 3.2.4 | L/R `phago`, `cellmed`, `humoral`, `vaccines`, `hiv` and existing figures are retained. `phago` includes phagosome–lysosome digestion and an error task; `hiv` teaches entry, reverse transcription, integration and helper T-cell consequences. `#lesson-a2-ctx2` and `#lesson-a2-pass2b` apply viral entry and phage therapy. The deployed [specific-response package](alevel-immunity-evidence-package.md) covers antigen presentation, immune responses and ELISA, not a sustained HIV-replication assignment. Check the existing passage and mixed work before considering a progressive entry-versus-reverse-transcription case and linked reviewed assignment from `#catchup-a2-hiv`; preserve #258 and phagocytosis work. | P1 at baseline for specific response, delivered; HIV evidence P2?/U; phagocytosis U |
 | **3. Exchange surfaces and countercurrent** · 3.3.1–3.3.2 | L/R `sav`, `insects`, `fish`, `leafgas`; `#exam-countercurrent` has a worked comparison, guided practice and fresh transfer. Retain these; assess whether an integrated exchange assignment covers the remaining application. | U |
 | Ventilation and pulmonary data · 3.3.2 | L/R `lungs`, `ventilation`, `lungdata`; `#lesson-a3-pass3` applies ventilation and haemoglobin in geese, and `#practice-ventco` supports calculations. Check wider application and assignment scope. | U |
 | Dissection: transfer to an unfamiliar view · 3.3.2 / 3.3.4 / RP5 | L/R `dissect` and `#practical-5` include a credited heart photograph, worked orientation, wall/cord comparison and observation questions. `#practical-5-practice` jumps to this same short activity; `#exam-drawings` offers substantial drawing practice but no dissection body-plan exercise. Challenge and separately assignable practice for transferring the observation to another dissected view are incomplete. At `#practical-5?route=challenge`, develop a clearly oriented, appropriately sourced view, evidence limits and structure–function reasoning; link a fresh reviewed assignment from `#catchup-a3-dissect`. Preserve the original photo and drawing work; online observation does not establish hands-on competence. | **P2 for this transfer objective** |
@@ -112,7 +139,7 @@ details identify real provision or a remaining verification task.
 | Biodiversity, diversity and sampling · 3.4.6–3.4.7 | L/R `biodiv`, `investdiv`, `sampling` already compare richness and evenness; `ctx4`, `#practice-indiv` and `#practice-sdbar` provide calculations and spread interpretation. `#exam-investigations` has a meadow-evidence task, while RP12 and `#catchup-a7-fieldwork` support sampling. A coherent multi-species index/evidence assignment and progressive application remain candidates: connect richness, abundance, sampling, variation and a conservation decision from `#catchup-a4-biodiv`, `#catchup-a4-sampling` and `#challenge-a4-biodiv`, retaining the existing drills and RP12. Check wider provision before confirming rank. | P2? |
 | **5. Photosynthesis and linked reactions** · 3.5.1 / RP7–8 | L/R `lightdep`, `calvin`, `limiting`, `chromat`, `dcpip`; light-off and CO₂-change questions already exist. RP7 has three routes; preserve RP8 controls and simulator. See [#244](https://github.com/mnarajos/Narajos-site/pull/244) for the related Challenge and assignment. | P2? before #244; reassess remaining scope |
 | Respiratory stages and chemiosmosis · 3.5.1–3.5.2 / RP9 | L/R `glycolysis`, `krebs`, `oxphos`, `chemios`, `anaerobic`; existing `ctx5`, `pass5`, proton-leak teaching and RP9 practice. See [#244](https://github.com/mnarajos/Narajos-site/pull/244) for the related Challenge and assignment. | P2? before #244; reassess remaining scope |
-| Biomass, productivity and farming · 3.5.3 | L/R `biomass`, `productivity`, `farming`; mixed `ctx5`, `pass5b`, and `#practice-prodeff`. Inspect quantitative application and coherent IP. | U |
+| Biomass, productivity and farming · 3.5.3 | L/R `biomass`, `productivity`, `farming`; `#lesson-a5-productivity` already includes producer and consumer budgets, transfer efficiencies and a temperature/NPP application. `#lesson-a5-farming` considers welfare; `#practice-prodeff`, `ctx5`, `pass5b`, energy and nutrient work provide related practice. A sustained unfamiliar budget/evaluation sequence and a coherent assignment spanning producer and consumer productivity remain unverified. Check existing assignment suitability first; if needed, connect `#catchup-a5-productivity` and `#catchup-a5-farming` to a progressive Challenge at `#challenge-a5-productivity` and a fresh reviewed farm-data task with explicit units, denominators and evidence limits. Preserve existing drills and #244/#246. | P2?/U |
 | Nutrient cycles and eutrophication · 3.5.4 | Baseline L/R `nitrogen`, `phosphorus`, `fertil` and existing figures lacked the inspected worked/guided transfer and sustained Challenge/IP. The fertiliser overstatement was corrected in #242; [#246](https://github.com/mnarajos/Narajos-site/pull/246) supplies the three teaching/Challenge journeys and assignment. | P1 at baseline; reassess remaining scope |
 | **6. Responses, receptors and cardiac control** · 3.6.1 / RP10 | L/R `tropisms`, `taxes`, `reflex`, `pacinian`, `eye`, `heartrate`, `hrcontrol`; preserve choice-chamber and cardiac models. Assess progressive reasoning and IP. | U |
 | Neurones, synapses and summation · 3.6.2 | L/R `resting`, `actionpot`, `speed`, `synapse`, `summation`; the synapse Learn includes a diagram activity and supported checks. `ctx6`, `pass6`, `pass6b`, `#exam-causal`, `#exam-mechanisms` and `#exam-passages` already offer harder application; preserve them. A sustained direct Challenge and substantial separately assignable neurone/synapse practice were not found in the inspected A-level resources. | P2? |
@@ -140,9 +167,9 @@ understanding and does not demonstrate hands-on competence.
 | 4 Membrane permeability | Challenge investigations and `/alevel/beetroot/` with temperature, ethanol and detergent | Preserve tonoplast/cell-surface membrane and absorbance limitations; assess assignment scope. |
 | 5 Dissection | Credited photo, worked observation, drawing link and question bank | P2 for transfer to an unfamiliar dissected view: retain these, then develop progressive Challenge and separately assignable reviewed practice. |
 | 6 Antimicrobials | Agar-plate photo, ruler/zone activity, controls and question bank | #243 added practical Challenge and assignable evidence practice; check other aseptic objectives separately. |
-| 7 Chromatography | Three-route pilot and `/alevel/chromatography/` Apply tasks | Check assignability and interpretation before adding Rf questions. |
-| 8 Chloroplast dehydrogenase | `#practical-8-simulation`, controls, blank and `dcpip` questions | Differentiate electron-transfer proxy from carbon fixation; inspect fresh progressive application. |
-| 9 Single-cell respiration | `/alevel/respiration/`, methylene-blue method and Apply tasks | Map existing harder items and use an appropriate fresh capillary/CO₂ reasoning item in energy work. |
+| 7 Chromatography | Three-route pilot and `/alevel/chromatography/` fresh Apply tasks; `#energy-practice?task=ip-pigments` compares two solvents within the energy assignment | Preserve these; check Apply assignability and duration before adding Rf questions. |
+| 8 Chloroplast dehydrogenase | `#practical-8-simulation` with controls and blank; `#challenge-a5-lightdep?task=photo-dcpip` applies rates, controls and interpretation | DCPIP is an electron-transfer proxy, not a direct measurement of carbon fixation. Check whether a further RP8-specific assignment is needed alongside the broader energy assignment. |
+| 9 Single-cell respiration | `/alevel/respiration/` includes the yeast indicator method and fresh Apply tasks; `#energy-practice?task=ip-respirometer` supplies a control/rate item | Check Apply assignability and duration. The respirometer cross-practice does not replace RP9's investigation of a named variable in a single-celled culture. |
 | 10 Animal responses | `#practical-10-simulation` and `/alevel/choice-chamber/` | Preserve both; check taxis/kinesis, controls, ethics and assignable task scope. |
 | 11 Glucose calibration | `/alevel/glucose-calibration/` and relevant theory | Both Benedict's methods and their assay-specific relationships, blanks and filters remain unchanged. The practical Challenge route links the existing `?activity=chal` (seven design tasks) and `?activity=apply` (nine unfamiliar-method tasks) in new tabs, keeping the practical open. `#practical-11-practice` still opens the original worked teaching, now labelled Worked practice. Apply is an online activity: its written review requires typed text and the earlier questions require on-screen responses; its book-only suitability and duration remain unverified. |
 | 12 Species distribution | Original moisture-gradient model plus `/alevel/species-distribution/` | Preserve both. The latter's Apply section includes estimates, test choice, correlation and a reviewed evaluation; its assignment suitability and learner timing remain unverified. The old practice hash opens two shorter moisture-model tasks. |
@@ -155,6 +182,31 @@ links, scientific and numerical review, relevant exam references, tests and
 rendered desktop/mobile/keyboard checks, PR and commit, plus unresolved gaps.
 State explicitly whether results are source review, local tests, preview or
 production. Do not describe an unreviewed placeholder as completed teaching.
+
+**ATP assay and synthase precision — local correction.** On base
+`58c51a8c36e42f6857eebfb35426f72e1317320e`, `#lesson-a1-atp` and
+`#lesson-a1-ctx1` retain their swab questions at zero-based `atp.qs[12]` and
+`ctx1.qs[11]`, both keyed `0`.
+They distinguish detectable ATP from a bacterial count, including food/microbial
+sources and swab recovery; the existing static-action option keeps the longer
+choices and feedback unobscured. `atp.qs[6]` phosphorylation feedback no longer
+claims ATP synthase cannot hydrolyse ATP and uses the same static action to keep
+checked choices unobscured. The directly related
+`#lesson-p3w-efix2` item `qs[5]` is qualified to ATP production by oxidative
+phosphorylation, preserving both keys `0`. The [FDA](https://www.fda.gov/food/current-good-manufacturing-practices-cgmps-food-and-dietary-supplements/good-manufacturing-practices-21st-century-food-processing-2004-study-appendix-annotated-bibliography)
+describes ATP tests detecting food residue and microorganisms; [ATP synthase
+reverse activity](https://pmc.ncbi.nlm.nih.gov/articles/PMC10183817/) supports
+removing the absolute statement. [Meter comparisons](https://pmc.ncbi.nlm.nih.gov/articles/PMC4062432/)
+show that assay ranges and interference matter; a [luciferase comparison](https://pmc.ncbi.nlm.nih.gov/articles/PMC2875389/)
+distinguishes ATP-dependent firefly luciferase from other systems. The swab item
+states an increasing response within a validated range, without assuming
+linearity. This is a correction, not a new assignment or
+a claim of production release. `check-alevel-atp-precision.mjs` checks keys,
+feedback, keyboard, saved progress, teaching and browser returns, and 320/1280
+CSS-pixel layouts; the focused Topic 1 precision, Topic 1 routes, polymer and
+site checks also passed locally. Phone and desktop screenshots were inspected.
+The new regression is registered in the Chromium workflow; hosted CI and full
+assistive-technology testing remain unverified.
 
 **Topics 7–8 provision and precision audit — source review only.** The audit
 inspected main `c73d06cb1cbba2cc81f49f8692651781aef62aa3` and checked the
