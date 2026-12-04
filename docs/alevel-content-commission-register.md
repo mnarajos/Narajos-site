@@ -63,7 +63,7 @@ demand; they do not establish topic frequency or the snapshot-time assumption.
 | Probes and screening evidence | Gene technology and genetic screening; 3.8.4.2 | P1; [PR #248](https://github.com/mnarajos/Narajos-site/pull/248) merged | Worked and guided Learn, progressive Challenge and a separately assignable activity reuse existing teaching, figure and Revise. See the probe package note and its checks; production verification is not claimed here. |
 | Energy mechanisms | Linked photosynthesis, chemiosmosis and respiration; 3.5.1–3.5.2, RP7–RP9 | Candidate P2; see [PR #244](https://github.com/mnarajos/Narajos-site/pull/244) | Two progressive Challenge sequences and a fresh assignable activity retain `ctx5`, `pass5`, the proton-leak teaching, Calvin questions and RP7–RP9. Consult the PR for current integration and checks. |
 | RP6 antimicrobial evidence | Asepsis, zones, measurements and interpretation; 3.4.4 / RP6 | P2 candidate before delivery; [PR #243](https://github.com/mnarajos/Narajos-site/pull/243) merged | Four practical Challenge tasks and one separately assignable activity retain the existing photograph, measurements, questions and practice hash. Production was checked at 375 and 1280 CSS px emulated widths. |
-| Unfamiliar polymer and enzyme evidence | Structure, substrate specificity and interpretation; 3.1.2 / 3.1.4.2 | P1 at baseline; content package in development | Existing carbohydrate and enzyme recaps, lactose passage, mixed questions, causal skills and RP1 cover parts of the objective. Develop the missing worked-to-independent comparison, progressive evidence application and substantial fresh-context assignment without replacing those resources. The separate Topic 1 accuracy correction does not deliver this package. |
+| Unfamiliar polymer and enzyme evidence | Structure, substrate specificity and interpretation; 3.1.1–3.1.2 / 3.1.4.2 | P1 at baseline; locally implemented | Four Learn tasks, four Challenge tasks and a separate book-work assignment connect to the existing recaps, lactose and chitin questions, enzyme factors and inhibition, causal skills and RP1. See the local package record below; no release is claimed. |
 | Recombinant-DNA experimental evidence | Design and interpret fragment production, transformation and expression; 3.8.4.1 | **P1 for this evidence objective**; unallocated | Existing notes, figures and individual PCR, marker and cloning questions cover parts of the work. Add a worked-to-independent evidence sequence, progressive Challenge and an assignable reviewed task; preserve the separate probe package. |
 | Genetic-fingerprint evidence | Interpret profiles and justify conclusions; 3.8.4.3 | **P1 for this evidence objective**; unallocated | Preserve the VNTR and gel explanations and existing match, deletion and forensic questions. Develop progressive profile interpretation and an assignable reviewed task; one coherent gene-technology assignment may span related objectives if it covers both adequately. |
 | Topic 8 passage correction | Genetic variation, regulation and inference; 3.8.2 | Scientific correction merged in [PR #242](https://github.com/mnarajos/Narajos-site/pull/242) | The queen/worker genome claim was qualified, methylation effects depend on context and invented data are labelled simulated; the activity and evaluation remain. |
@@ -86,7 +86,7 @@ details identify real provision or a remaining verification task.
 
 | Objective and AQA scope | Existing provision and decision to verify | Priority |
 |---|---|---|
-| **1. Unfamiliar polymer and enzyme specificity** · 3.1.2 / 3.1.4.2 | L is partial: `polysac` and `enzymes` explain known structures and active sites but do not develop an unfamiliar-polymer comparison through worked, guided and independent steps. C is partial: `polysac` includes cellulose/amylase and chitin items, `ctx1` includes invertase and chitin, and `pass1` provides a progressive lactose passage; a sustained unfamiliar-polymer evidence sequence was not found. A substantial, separately assignable matching IP was not found. Keep all these resources and `#exam-causal`. | P1 |
+| **1. Unfamiliar polymer and enzyme specificity** · 3.1.1–3.1.2 / 3.1.4.2 | At baseline, `polysac` and `enzymes` explained known structures and active sites; `polysac`, `ctx1` and `pass1` supplied chitin, invertase and lactose application, but the inspected worked-to-independent comparison, sustained evidence sequence and separate assignment were incomplete. The local package adds these while retaining the existing resources and `#exam-causal`. | P1 at baseline; reassess remaining scope |
 | Molecular bonds, sugars and tests · 3.1.1–3.1.2 | L/R `monopoly`, `sugars`, `polysac`, `tests` and the existing figures. RP11 and `/alevel/glucose-calibration/` teach standards and both Benedict's methods; their seven calibration-design and nine Apply tasks already provide substantial evidence practice, linked from the practical Challenge in [#261](https://github.com/mnarajos/Narajos-site/pull/261). `#lesson-a1-tests` includes mixed sugars. Check further qualitative-test evidence and whether a separate book-work assignment is needed; its timing is unverified. | P2? for qualitative-test evidence; U otherwise |
 | Lipids · 3.1.3 | L/R `lipids`, with ester/bilayer/oxidation figures and a hot-spring membrane question. RP4 Challenge and practice apply membrane ideas but are mainly practical evidence, not a demonstrated lipid-structure assignment. Check wider matching work before ranking. | U |
 | Protein structure and function · 3.1.4.1 | L/R `proteins` and `ctx1`; `pass1b` is an eight-question progressive spider-silk passage with calculation and evaluation. `#exam-essaywriting` includes a guided protein comparison. Keep these; a substantial separately assignable molecular-structure activity and its timing remain unverified. | P2? |
@@ -254,6 +254,55 @@ legibility concern at 320 px remains deferred in the
 source routes and assessment references, the base comparison, Topic 3–4 table
 fields and resource identifiers, six plant sets and `git diff --check`; no
 learner-facing content was changed.
+
+**Unfamiliar carbohydrate and enzyme evidence — local work, not yet released.**
+The objective is to interpret supplied monosaccharide and glycosidic-linkage
+information, relate a local substrate arrangement to a protein enzyme’s active
+site and induced fit, and evaluate what product evidence can establish. The
+[AQA biological molecules specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules)
+sets condensation and hydrolysis at 3.1.1, carbohydrates at 3.1.2, and enzyme
+specificity, induced fit and RP1 at 3.1.4.2. The official AS 2023 7401/2
+[paper, Q03.1–03.3](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74012-QP-JUN23.PDF),
+[mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74012-MS-JUN23.PDF)
+and [examiner report, Q02.2 and Q03.1–03.3](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74012-WRE-JUN23.PDF)
+support the need to apply supplied polymer information and name the active site.
+This is evidence about these questions, not an inferred examination frequency.
+The new questions and schematic fragments are original; P, Q, M, N, K and H
+and their results are hypothetical or simulated, as labelled for students.
+
+`#polymer-polysac?route=learn` and `#polymer-enzymes?route=learn` provide
+`learn-structure`, `learn-specificity`, `learn-linkages` and `learn-transfer`;
+the Challenge route provides `challenge-predict`, `challenge-data`,
+`challenge-limits` and `challenge-design`. The concept context selects the
+matching Revise destination; the original numbered `#catchup-a1-polysac` and
+`#catchup-a1-enzymes` anchors remain and link to the new sequence. The original
+`#lesson-a1-pass1`, `#lesson-a1-ctx1`, enzyme-factor recaps, `#exam-causal` and
+`#practical-1` remain available. The separate
+`/alevel/independent-practice/polymer-evidence/` has ten book-work questions,
+individual review and an estimated 25–45 minutes; timing is not learner-tested.
+The [learning module](../public/alevel/polymer-specificity/learning.js),
+[assignment](../public/alevel/independent-practice/polymer-evidence/index.html)
+and [focused browser check](../scripts/check-alevel-polymer-evidence.mjs)
+contain the maintained tasks and tests.
+The worked assay averages are 17/5 = 3.4 and 1/5 = 0.2 µmol min⁻¹; the
+assignment averages are 12/6 = 2 and 3/6 = 0.5 µmol min⁻¹, with a 4:1 ratio and
+25% comparison. The models identify these as interval averages, not necessarily
+initial rates, and qualify binding and exclusive-specificity claims.
+
+Local Chromium checks at 320 and 1280 CSS px covered the real course shell,
+all eight new tasks, the original teaching and question returns (checked and
+unchecked), route switching and restored drafts, Hint/Help, simulated data,
+calculation keys, each independent review, scoped axe checks and table reflow.
+Poppins fixtures, a narrow dark-mode check and representative desktop and
+narrow screenshots were inspected. Topic 1 route and precision suites, course and practical navigation, and the
+website check passed. The shared pilot keeps responses in this browser tab via
+`sessionStorage` and in memory; if storage is blocked, the page reports that the
+response is kept on the current page only. The existing course reset handler
+clears its main local-storage records but does not clear tab-scoped pilot drafts
+or their in-memory copies. This pre-existing shared limitation also applies to
+the new pilot and is separate from this content package. CI, production,
+physical-phone, manual screen-reader and learner-outcome evidence are not
+established.
 
 **Topic 1 accuracy and focused provision review — [PR #263](https://github.com/mnarajos/Narajos-site/pull/263), awaiting integration.**
 In `a1-lipids` source positions 6, 7 and 14, energy transfer is attributed to
