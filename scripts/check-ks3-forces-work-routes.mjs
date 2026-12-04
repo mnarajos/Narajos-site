@@ -88,6 +88,12 @@ try {
     assert.match(await card.innerText(), /compare|subtract|direction/i);
     assert.equal(await card.locator('[data-learning-feedback=correct]').count(), 0);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), 'phone layout fits');
+    await card.getByRole('button', {name: 'Reteach', exact: true}).press('Enter');
+    const separateExample = page.locator('.school-worked-example').filter({hasText: 'A different unequal-force example'});
+    assert.match(await separateExample.innerText(), /35 N.*25 N.*10 N/i);
+    await page.getByRole('button', {name: 'Return to question', exact: true}).first().press('Enter');
+    assert.match(await card.getByRole('heading').first().innerText(), /forward force drops to 20 N/i);
+    assert.equal(await card.locator('[data-learning-feedback=correct]').count(), 0);
 
     // A checked cart response survives Learn, Reteach and Back. Focus moves to
     // the relevant heading when navigating via keyboard.
