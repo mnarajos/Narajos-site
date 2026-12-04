@@ -448,3 +448,15 @@ Inspected each initial paused view in its actual tab at 320 px and the Meselson�
 | `f175-fertilisation-development.svg`, same worked example, step 4 | Reviewed — no change to this reuse. The figure makes fertilisation and implantation conditional and identifies the stages as schematic. |
 
 Inspected all four worked steps and their adjacent explanations at 320 px, the follicle and oocyte-route step at 768 px, and the meeting and development steps at 1280 px on the PR #198 branch. Advanced through the existing worked steps using the page controls. No source, assessment or interaction changed. Other wide step views, colour-vision, measured contrast, actual zoom, keyboard and manual screen-reader checks remain. These are reuses of diagrams already inventoried in PR #198, not four newly discovered sources. See PRs #198 and #230.
+
+## Human Biology nutrition worked-model reuse
+
+| Source and instructional context | Outcome |
+| --- | --- |
+| `meals-energy-iron.svg`, `/human-biology/#catchup/f174/a1`, worked steps 1–2 | Reviewed — no change in this reuse. Equal energy bars are explicitly fictional and illustrative; their accompanying labels distinguish the meals' iron sources without implying measured values. |
+| `f174-intake-biomarker.svg`, `/human-biology/#catchup/f174/a4`, worked steps 2–3 | Reviewed — no change in these reuses. Parallel intake records lead to different blood measurements, with absorption and use identified as possible influences and symbols identified as illustrative. |
+| `f174-bmi-composition.svg`, same worked example, step 1 | Reviewed — no change in this reuse. Equal totals and labelled portions support the text that equal BMI does not determine the relative amounts of muscle and fat. |
+
+Inspected the worked nutrition steps and captions at 320 px, representative meal comparison at 768 px and intake evidence at 1280 px on the PR #198 branch. Used the page's existing controls to advance. No source, assessment or interaction changed. Other wide views, contrast, colour-vision, actual zoom, keyboard and manual screen-reader checks remain. These reuse existing inventoried sources; see PRs #198 and #230.
+
+Gene-therapy placement discovery: in `/human-biology/#catchup/f172/a4`, the three worked steps currently mount `f172-gene-expression-comparison.svg` and, in the third step, `f172-somatic-target.svg`, rather than `gene-delivery.svg`. The latter still appears in the teaching section. Inspected the first worked-step placement at 320 and 1280 px and confirmed the full figure is visible; the apparent crop in an element-only screenshot was a capture artefact. Other placements and the teaching/model relationship remain to trace; this is not a new source review.
