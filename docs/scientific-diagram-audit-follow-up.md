@@ -143,3 +143,20 @@ Deferred P2: the early-PCR copy-number choice uses a smooth exponential sketch f
 A-level Venn follow-up: inspected all 11 empty and correctly filled question states at 320 px, and representative DNA/RNA, rod/cone, Hardy–Weinberg and control diagrams at 768 and 1280 px. The mark–release–recapture heading previously extended beyond the SVG; moved both headings to opposite in-bounds anchors, preserving font size. Compared the affected heading and sorting layout before/after on phone; inspected the updated views at tablet and desktop widths. The sticky Check action previously covered sorting rows, so it now follows the rows in document flow for Venn questions, as already done for graph choices. Changed the hint to “Choose a group for each item below” to match the actual controls. The items, circle relationships, answer ordering and descriptions are unchanged. `check-alevel-venn-audit.mjs` checks both headings stay in bounds and separate, alternatives, keyboard selection and correct feedback in all 11 contexts at 320 and 1280 px; graph-choice, question-interpretation, site and diff checks passed. Filled-view text is still very small on phones and some long terms cross circle boundaries; a roomier presentation is deferred. Other tablet/desktop contexts, dark theme, colour-vision, contrast, actual zoom, incorrect-response feedback and manual screen-reader checks remain. See the corresponding commit in PR #230.
 
 Deferred science review: the DNA/RNA sorting question presents two strands as DNA-only without qualifying exceptions such as double-stranded RNA and single-stranded DNA; the prokaryote/eukaryote sorting question presents plasmids as prokaryote-only despite plasmids occurring in some eukaryotes. The rods/cones explanation says each cone has its own bipolar neurone, which needs qualification outside the fovea. The muscle-fibre item “Thicker myosin filaments” also needs subject verification. The control-experiment explanation says the control shows the change is caused by the independent variable; consider whether the causal claim needs qualification. These assessment items and scientific models were not changed.
+
+## A-level logarithms: generated-question discovery
+
+`GEN.logs` in `public/alevel/index.html` generates logarithm practice at `/alevel/#practice-logs`, outside the `DATA` inventory. The following rows group the shared source and known question variants; generated values and worked-example use must be checked in context. The separately reviewed `logTapQ` generated pointer state is already recorded in draft PR #198, including its alternative-text correction; do not duplicate that change here.
+
+| Source / diagram | Student-facing purpose and reuse | Status |
+| --- | --- | --- |
+| `FIGS.dblBact` | Binary fission doubling, initial and worked logarithm-practice questions; starting-one and starting-many variants. | Not reviewed. |
+| `FIGS.dblDNA` | PCR doubling, initial and worked logarithm-practice questions. | Not reviewed. |
+| `tapAxisFig` via `logReadQ` | Read a marked value on a generated logarithmic axis. Other pointer-state uses are recorded in PR #198. | Not reviewed. |
+| `ladderFig` via generated `GEN.logs` ladder question | Compare two powers of ten; shares the figure source with `FIGS.logLadderW` in PR #198. | Not reviewed. |
+| `pairFig` via generated `GEN.logs` pair questions | Compare normal and logarithmic displays of a bacterial culture; shares its source with `FIGS.logPairW` in PR #198. | Not reviewed. |
+| `hivFig` via generated `GEN.logs` questions | Interpret changes in HIV particle count; shares its source with `FIGS.hivLogW` in PR #198. | Not reviewed. |
+| `abFig` via generated `GEN.logs` questions | Compare the peaks of two antibody responses; shares its source with `FIGS.abLogW` in PR #198. | Not reviewed. |
+| `yeastFig` via generated `GEN.logs` questions | Interpret the rate or change in yeast population on a logarithmic graph. | Not reviewed. |
+
+Continue tracing dynamically created figures, worked-example placements and uses outside `DATA`; this is not yet an exhaustive inventory.
