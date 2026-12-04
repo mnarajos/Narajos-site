@@ -195,7 +195,11 @@ claims ATP synthase cannot hydrolyse ATP. The directly related
 phosphorylation, preserving both keys `0`. The [FDA](https://www.fda.gov/food/current-good-manufacturing-practices-cgmps-food-and-dietary-supplements/good-manufacturing-practices-21st-century-food-processing-2004-study-appendix-annotated-bibliography)
 describes ATP tests detecting food residue and microorganisms; [ATP synthase
 reverse activity](https://pmc.ncbi.nlm.nih.gov/articles/PMC10183817/) supports
-removing the absolute statement. This is a correction, not a new assignment or
+removing the absolute statement. [Meter comparisons](https://pmc.ncbi.nlm.nih.gov/articles/PMC4062432/)
+show that assay ranges and interference matter; a [luciferase comparison](https://pmc.ncbi.nlm.nih.gov/articles/PMC2875389/)
+distinguishes ATP-dependent firefly luciferase from other systems. The swab item
+states an increasing response within a validated range, without assuming
+linearity. This is a correction, not a new assignment or
 a claim of production release. `check-alevel-atp-precision.mjs` checks keys,
 feedback, keyboard, saved progress, teaching and browser returns, and 320/1280
 CSS-pixel layouts; the focused Topic 1 precision, Topic 1 routes, polymer and

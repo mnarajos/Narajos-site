@@ -25,6 +25,7 @@ assert.equal(phosphorylation.a, 0);
 assert.match(phosphorylation.opts[0], /add a phosphate group/i);
 assert.match(phosphorylation.fb[2], /phosphorylation adds a phosphate group.*ATP formation.*ADP and Pi/i);
 assert.doesNotMatch(phosphorylation.fb[2], /does not hydrolyse ATP/i);
+assert.match(swab.q, /ATP-dependent luciferase test.*within its validated range.*more ATP detected gives more light.*comparable test conditions/i);
 assert.equal(swab.a, 0); assert.equal(swab.staticActions, true); assert.match(swab.opts[0], /more ATP was detected/i);
 assert.match(swab.why, /microbes or food residues.*swab recovery.*does not establish a bacterial count/i);
 assert.match(swab.fb[3], /does not count viable bacteria/i);
