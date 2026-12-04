@@ -1654,6 +1654,7 @@ KS3 generated-model discovery: `public/assets/ks3-catchup-models.js` supplies th
 | `cart(4,false)` | `work-done`; a 10 N push over 4 m. | Reviewed — no change in checked teaching state. |
 | `cart(1,true)` | `work-done`; a 10 N push over 1 m, showing 10 J. | Reviewed — no change in checked teaching state. |
 | `cart(2,true)` | `work-done`; a 10 N push over 2 m, showing 20 J. | Reviewed — no change in checked teaching state. |
+| Work-done Cart A/B bars (`school-catchup-ks3-scaffolds.js`) | `work-done` worked example and question reference; compare 2 m and 4 m under the same 10 N force. | Updated and verified — P1: reused the labelled question data in the worked example; see follow-up. |
 | `respiration(false)` | `respiration` and `the-body`; relate respiration inputs and products in muscle cells. | Updated and verified — P1: enlarged product labels. Deferred P1: glucose arrow may imply direct mitochondrial entry. |
 | `respiration(true)` | `respiration`; relate respiration inputs and products in root cells. | Updated and verified — P1: enlarged product labels. Deferred P1: glucose arrow may imply direct mitochondrial entry. |
 | `rocks(true)` | `earth-structure`; show solid rock changed by heat and pressure. | Reviewed — no change in checked teaching state; credited rock photographs excluded. |
@@ -3580,3 +3581,7 @@ Revisited the light and darkness states in `/ks3/lesson/?topic=photosynthesis`, 
 ### KS3 photosynthesis label follow-up
 
 **Updated and verified — P2:** split the longer darkness and glucose labels over two lines, enlarged them and the dark-state outcome, and added vertical space in the existing viewBox. The leaf, arrows, captions and alternatives are unchanged. Compared both opening states before and after at 320, 768 and 1280 px; inspected the phone views, a tablet view and a grayscale phone rendering. The changed teal and rust text contrasts 6.27:1 and 6.16:1 against the figure background by calculation. KS3 explanation-visual, catch-up scaffold and visual-integrity, site and diff checks passed. Actual browser zoom, additional colour-vision simulation and manual screen-reader checks remain. PR #230.
+
+### KS3 work-done worked-example correction
+
+In `/ks3/lesson/?topic=work-done`, the worked example asks for Cart A at 2 m and the related question compares Cart B at 4 m, but its previous visual showed unlabelled 1 m and 2 m teaching examples. **Updated and verified — P1:** replaced that worked visual with the existing labelled A/B distance bars from the question reference. Both carts retain a 10 N push, the worked 20 J calculation and the 40 J assessment remain unchanged. Compared the worked lesson before and after at 320, 768 and 1280 px and inspected phone and tablet views. `check-ks3-forces-work-routes.mjs` verifies the worked labels and exercises question feedback, keyboard navigation and return; Year 7–9 scaffold, visual-integrity, site and diff checks passed. The bar values provide a non-colour distinction. Actual zoom, measured contrast, colour-vision simulation and manual screen-reader checks remain. PR #230.

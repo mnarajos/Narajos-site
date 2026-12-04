@@ -18,6 +18,13 @@ try {
       ['work-done', '50 N', '150 J']
     ]) {
       await page.goto(url(id));
+      if (id === 'work-done') {
+        const worked = page.locator('.school-worked-example').filter({hasText: 'Find the work done on Cart A'});
+        assert.match(await worked.innerText(), /Both carts are pushed with 10 N/);
+        assert.match(await worked.innerText(), /Cart A · 2 m/);
+        assert.match(await worked.innerText(), /Cart B · 4 m/);
+        assert.doesNotMatch(await worked.innerText(), /1 m travelled/);
+      }
       const routes = page.getByRole('navigation', {name: 'Learning routes'});
       assert.equal(await routes.getByRole('link', {name: 'Learn', exact: true}).getAttribute('aria-current'), 'page');
       for (const name of ['Learn', 'Revise', 'Challenge (in development)']) {

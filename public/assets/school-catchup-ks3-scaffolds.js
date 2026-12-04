@@ -227,7 +227,7 @@ export function withKS3Scaffolds(id, steps, renderVisual) {
         "energy-transfers": () => renderVisual({...figure, reference: true}),
         forces: index === 0 ? () => cyclist(false) : unequalForces,
         "balanced-moments": () => seesaw("10 N", "2 m", "10 N", "3 m"),
-        "work-done": () => ks3CatchupModel("work-done", true),
+        "work-done": () => renderVisual({...figure, reference: true}),
         "separating-techniques": filtrationWorked
       };
       if (map[id]) result.worked = {...result.worked, visual: map[id]};
