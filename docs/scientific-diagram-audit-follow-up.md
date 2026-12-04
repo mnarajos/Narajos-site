@@ -598,3 +598,22 @@ Compared the loop before and after in the actual activity at 320, 768 and 1280 p
 | `drawAnaPanel()` in `public/teaching/simulations/bioenergetics/index.html`, Anaerobic respiration → In animals / In plants & fungi | Updated and verified — P0: the shared static panel incorrectly named pyruvate as the hydrogen acceptor in the plants-and-fungi pathway, contradicting its adjacent explanation and the illustrated ethanal-to-ethanol step. The panel now names ethanal there and retains pyruvate in the animal pathway. It also states that electron transport cannot reoxidise reduced NAD without oxygen rather than implying the chain is absent. Simulation processes and controls are unchanged. |
 
 Compared the rendered plant panel before and after at 320 px and the animal panel at 1280 px; inspected the updated plant panel at 768 and 1280 px and its wider lesson context. `check-bioenergetics-anaerobic-panel.mjs` checks both variants and their adjacent explanations at 320, 768 and 1280 px. A-level Topic 6 routes, site and diff checks passed. Deferred P1: the canvas and its panel are unreadably small on phones; the adjacent text explanation is separate, but a responsive canvas or equivalent alternative needs coordinated simulation work. Other timeline states, contrast, colour-vision, actual zoom and manual screen-reader checks remain. The glycolysis reference finding remains in PR #198. PR #230.
+
+## GCSE Venn sorting diagrams: discovery and shared accessibility
+
+Ten live `DATA` questions use the shared `vennHead()` and `vennFull()` drawings in `public/gcse/index.html`; each row below is one assessment context with empty and completed states. The discovery and shared repair do not constitute an individual scientific or pedagogical review.
+
+| Question context and intended comparison | Status and next action |
+| --- | --- |
+| B1 `cells`: plant and animal cell structures | Not reviewed — inspect both states and the classification in context. |
+| B1 `pro`: eukaryotic and prokaryotic cell features | Not reviewed — inspect both states; subject review should consider plasmids in some eukaryotes. |
+| C2 `metallic`: metallic and ionic properties | Not reviewed — inspect both states and the generality of the properties. |
+| B4 `resp`: aerobic and muscle anaerobic respiration | Not reviewed — inspect both states and the specified conditions. |
+| B5 `endocrine`: nervous and hormonal coordination | Not reviewed — inspect both states and the classification. |
+| B6 `meiosis`: mitosis and meiosis | Not reviewed — inspect both states and the classification. |
+| B6 `breeding`: natural selection and selective breeding | Not reviewed — inspect both states; subject review should consider the wording of environmental selection. |
+| P2 `series`: series and parallel circuits | Not reviewed — inspect both states and the classification. |
+| P4 `decay`: alpha and beta radiation | Not reviewed — inspect both states and the classification. |
+| P6 `types`: transverse and longitudinal waves | Not reviewed — inspect both states; subject review should consider that surface water waves combine longitudinal and transverse motion. |
+
+Shared repair — **Updated and verified, P1**: the sticky Check control obscured sorting rows on a phone, and the completed diagram's alternative only said “Completed Venn diagram”. The Check control now follows the sorting rows, and the completed alternative names each group's displayed items; the empty alternative and assessment answers are unchanged. Compared the actual waves question before/after at 320 px and inspected the completed waves and breeding phone states. `check-gcse-venn-audit.mjs` checks all ten questions at 320, 768 and 1280 px for an answer-free initial alternative, keyboard selection, correct feedback, grouped completed alternatives and the scoped action layout; it also verifies a non-Venn question retains its previous sticky action. The GCSE graph-caption, site and diff checks passed. Completed diagram text is small on phones; defer a roomier layout pending individual review. Further visual inspection, incorrect/help states, contrast, colour-vision, actual zoom and manual screen-reader checks remain. PR #230.
