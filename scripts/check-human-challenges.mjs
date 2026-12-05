@@ -181,7 +181,18 @@ for(const savedRoute of ["challenge/f170/core","challenge/f170/unit-revise","cha
 app.pause();
 app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
 assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170")).queue,f170Revise.queue,"F170 mixed revision must resume after F171 starts");
+app.discard();
+assert(!data.has("narajos-human-challenge-v2-session-unit-revise-f170"),"Discard should remove the active F170 mixed queue");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f171")).queue,f171Revise.queue,"Discarding F170 must retain F171 mixed revision");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Discarding F170 must retain the legacy core draft");
+app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
+const replacementF170=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170"));
 app.pause();
+app.route("challenge/f171/unit-revise", html=>{main.innerHTML=html;});
+app.discard();
+assert(!data.has("narajos-human-challenge-v2-session-unit-revise-f171"),"Discard should remove the active F171 mixed queue");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170")).queue,replacementF170.queue,"Discarding F171 must retain F170 mixed revision");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Discarding F171 must retain the legacy core draft");
 app.route("challenge/f170/core", html=>{main.innerHTML=html;});
 const restoredCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.deepEqual(restoredCore.queue,legacyCore.queue,"Existing core session should resume unchanged");
