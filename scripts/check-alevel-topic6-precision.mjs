@@ -14,7 +14,48 @@ function questions(start,end){
 }
 function question(list,text){const found=list.filter(q=>q.q===text);assert.equal(found.length,1,text);return found[0];}
 const speed=questions('speed','synapse'), synapse=questions('synapse','summation'), summation=questions('summation','muscle');
+const actionKey=source.slice(source.indexOf('{id:"actionpot"'),source.indexOf('\n  qs:[',source.indexOf('{id:"actionpot"')));
+assert.match(actionKey,/voltage-gated K⁺ channels close.*potential returns towards rest.*pump maintains the ion gradients/i);
+assert.doesNotMatch(actionKey,/pump restores the resting potential/i);
+const synapseKey=source.slice(source.indexOf('{id:"synapse"'),source.indexOf('\n  qs:[',source.indexOf('{id:"synapse"')));
+assert.match(synapseKey,/acetylcholine is released from the presynaptic knob and binds to receptors on the postsynaptic membrane/i);
+assert.doesNotMatch(synapseKey,/receptors only|vesicles are only/i);
+const directionPrompt='Why does the signal cross this cholinergic synapse in one direction?';
+const direction=question(synapse,directionPrompt);
+assert.equal(direction.opts[direction.a],'Acetylcholine is released from the presynaptic terminal');
+assert.equal(direction.opts2[direction.a2],'Acetylcholine binds to receptors on the postsynaptic membrane');
+assert.match(direction.why,/In this model.*presynaptic.*postsynaptic/i);
+
 const traps=questions('traps6','ctx6'), ctx=questions('ctx6','pass6');
+const summationKey=source.slice(source.indexOf('{id:"summation"'),source.indexOf('\n  qs:[',source.indexOf('{id:"summation"')));
+assert.match(summationKey,/if Cl⁻ enters or K⁺ leaves.*can become.*hyperpolarised.*depends on the gradients/is);
+const inhibitionPrompt='In a model inhibitory synapse, opening chloride channels makes the inside more negative. What happens to the postsynaptic membrane?';
+const inhibition=question(summation,inhibitionPrompt);
+assert.equal(inhibition.opts[inhibition.a],'It is hyperpolarised');
+assert.equal(inhibition.opts2[inhibition.a2],'Cl⁻ moves into the cell');
+assert.match(inhibition.why,/In this model.*chloride entry.*hyperpolarises/i);
+const synapseMatch=synapse.find(q=>q.t==='pairs'&&q.pairs.some(pair=>pair[0]==='Inhibitory synapse'));
+assert.equal(synapseMatch.pairs.find(pair=>pair[0]==='Inhibitory synapse')[1],'Makes an action potential in the postsynaptic neurone less likely');
+const inhibitionCloze=question(summation,'Complete the sentences about summation.');
+assert.match(inhibitionCloze.text,/Some inhibitory synapses cause \{hyperpolarisation\}/);
+const correctedPick=summation.find(q=>q.t==='pick'&&q.asks[0][1]==='sodium');
+assert.match(correctedPick.q,/model.*an ion moves into.*more negative/i);
+assert.match(correctedPick.why,/In this model.*chloride ions enter/i);
+const chlorideQuestion=question(summation,'In a model inhibitory synapse, chloride ions enter and make the inside more negative. Why does this make an action potential less likely?');
+assert.match(chlorideQuestion.opts[chlorideQuestion.a],/hyperpolarised/i);
+const essayKey=source.slice(source.indexOf('{id:"ewhy"'),source.indexOf('\n  qs:[',source.indexOf('{id:"ewhy"')));
+assert.match(essayKey,/acetylcholinesterase is inhibited after acetylcholine is released.*potentially prolonging postsynaptic stimulation/is);
+assert.doesNotMatch(essayKey,/keeps being depolarised/i);
+const essayQuestions=questions('ewhy','elink');
+const essayMatch=question(essayQuestions,'Match each Why? prompt to an example.');
+assert.match(essayMatch.pairs.find(pair=>pair[0]==='What would happen if it stopped?')[1],/After acetylcholine is released.*inhibiting acetylcholinesterase can prolong postsynaptic stimulation/i);
+const essayMechanism=question(essayQuestions,'How: “Acetylcholinesterase hydrolyses acetylcholine in the synaptic cleft.” Which Why? uses prompt 2 (what if it stopped)?');
+assert.match(essayMechanism.opts[essayMechanism.a],/After acetylcholine is released.*inhibiting the enzyme can prolong postsynaptic stimulation/i);
+const junctionSort=question(summation,'Sort each feature: neuromuscular junction, cholinergic synapse between neurones, or both?');
+assert.equal(junctionSort.why,'Both are cholinergic; the neuromuscular junction links a motor neurone to a muscle.');
+const muscleFigures=readFileSync('public/alevel/catchup-muscle-figures.js','utf8');
+assert.match(muscleFigures,/In this model, chloride enters and potassium leaves.*depend on the ion gradients/is);
+
 const two=question(speed,'Why does myelination increase the speed of conduction?');
 assert.equal(two.opts[two.a],'Action potentials are regenerated at nodes');
 assert.equal(two.opts2[two.a2],'Local current spreads beneath myelin to the next node');
@@ -124,6 +165,41 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
   try {
+   // Read the two corrected Learn explanations, and exercise both parts of
+   // the existing synapse question with the keyboard at both widths.
+   await page.goto(`${base}/alevel/#catchup-a6-actionpot`);
+   await page.getByText(/As voltage-gated K⁺ channels close/).waitFor();
+   assert.match(await page.locator('main').innerText(),/pump maintains the ion gradients/i);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'action potential Learn reflows');
+   await page.screenshot({path:`/tmp/narajos-a6-action-recovery-${width}.png`,fullPage:true});
+   await page.goto(`${base}/alevel/#catchup-a6-synapse`);
+   await page.getByText(/At this synapse, acetylcholine is released/).waitFor();
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'synapse Learn reflows');
+   await page.screenshot({path:`/tmp/narajos-a6-synapse-direction-${width}.png`,fullPage:true});
+   await page.goto(`${base}/alevel/#catchup-a6-summation`);
+   await page.getByText(/The direction of ion movement depends on the gradients/).waitFor();
+   assert.match(await page.locator('main').innerText(),/In this model, chloride enters and potassium leaves/i);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'summation Learn reflows');
+   await page.screenshot({path:`/tmp/narajos-a6-inhibition-model-${width}.png`,fullPage:true});
+   await seek(page,'summation',inhibitionPrompt);
+   await select(page,inhibition.opts[inhibition.a]);
+   await page.locator('#act').press('Enter');await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,inhibition.opts2[inhibition.a2]);
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/In this model.*chloride entry.*hyperpolarises/is);
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'inhibitory model answer is accepted');
+   await reflows(page);
+   await seek(page,'synapse',directionPrompt);
+   await select(page,direction.opts[direction.a]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,direction.opts2[direction.a2]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/presynaptic terminal.*postsynaptic membrane/is);
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'correct synapse direction is accepted');
+   await reflows(page);
+
    // Wrong response: diagnose the chosen distractor and preserve it and its
    // feedback through both teaching and Back, using the real lesson controls.
    await seek(page,'synapse',synapsePrompt);
