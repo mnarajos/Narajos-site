@@ -55,6 +55,10 @@ After #285, main `6aa0144b` has 117 F170 and 56 F171 cards. It adds two F171 rec
 
 After #238, main `e60fb730` has 123 F170 and 56 F171 cards. The virus batch adds six F170 cards, explicit teaching and guided practice, with no new fixed-bank questions or variants. Its section records eight broad overlapping editorial objective clusters, not a count of distinct unit objectives. The revised diagram callouts were independently inspected; all hosted checks and an independent 76-route Catch-up regression passed. A scratch combination with #285 passed the content, question-bank, skills and site checks. The live F170 card file served all six new IDs; this verifies data availability, not a complete production journey.
 
+## F171 priority batch integration · 5 December 2026
+
+PRs #296, #299, #302, #304, #308 and #319 were independently reviewed and merged serially through `cb9b26d6`. They add health terminology, renal-management and innate-defence teaching, an analytics workflow, and self-reviewed immune-dysfunction and airway extended responses. The first four batches add 12 cards: the combined bank now has 123 F170 and 68 F171 cards; the two written follow-ups add no bank cards. Existing IDs were preserved. Each scratch integration passed Human Biology, question-bank, generated-skills and site checks, and its affected lesson was opened at 320 and 1280 CSS pixels. Hosted checks passed on the reviewed heads. Cloudflare confirmed builds through #304; production builds for #308 and #319 were queued at this update. These batches do not complete the F171 statement-level audit or establish unit-wide distinct-objective counts. Full assistive-technology testing is deferred until the majority of the website is complete.
+
 ## Visual-literacy learning audit · initial sample
 
 This records learning and assessment demands, not a second anatomical-accuracy audit; see #230 and the unit ledgers for figure quality and statement-level evidence. References below establish examples, not exhaustive unit coverage.
