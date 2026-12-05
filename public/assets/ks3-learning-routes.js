@@ -18,8 +18,8 @@ const questionHints = {
     "Subtract the 30 N friction from the 70 N pull, then compare the resultant with the crate’s direction of travel."
   ],
   "work-done": [
-    "The push is 10 N in the direction of movement. Multiply it by Cart B’s distance and give the energy transferred in joules.",
-    "Both carts are pushed with the same force in the direction of movement. Compare the distances moved.",
+    "The push is 10 N in the direction of movement. Multiply it by Trolley B’s distance and give the energy transferred in joules.",
+    "Both trolleys are pushed with the same force in the direction of movement. Compare the distances moved.",
     "The 12 N force acts in the direction of movement. Multiply 12 N by 5 m and give the energy transferred in joules."
   ],
   "energy-transfers": [
@@ -107,7 +107,7 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
       guided.setAttribute("aria-labelledby", heading.id);
       guided.append(el("h2", isFollowUp ? "Follow-up practice" : "Guided practice"), heading);
       if (step.guide) guided.append(el("p", step.guide, "school-guided-prompt"));
-      if (!isFollowUp && lesson.id === "work-done" && index === 0) guided.append(el("p", "Each 10 N push acts in the direction the cart moves. Cart A moves 2 m; Cart B moves 4 m."));
+      if (!isFollowUp && lesson.id === "work-done" && index === 0) guided.append(el("p", "Each 10 N push acts in the direction the trolley moves. Trolley A moves 2 m; Trolley B moves 4 m."));
       if (step.reference) guided.append(step.reference.render());
       if (step.image) { const img = el("img"); [img.src, img.alt] = step.image; guided.append(img); }
       const choices = el("ul", "", "ks3-choices");
@@ -204,7 +204,7 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
       if (q.worked?.visual) panel.append(q.worked.visual());
     }
     if (lesson.id === "work-done" && task <= 2) {
-      panel.append(el("p", "Each 10 N push acts in the direction the cart moves. Cart A moves 2 m; Cart B moves 4 m."));
+      panel.append(el("p", "Each 10 N push acts in the direction the trolley moves. Trolley A moves 2 m; Trolley B moves 4 m."));
     }
     if (q.image) { const img = el("img"); [img.src, img.alt] = q.image; panel.append(img); }
     else if (q.reference) panel.append(q.reference.render());

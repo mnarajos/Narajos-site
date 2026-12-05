@@ -19,10 +19,10 @@ try {
     ]) {
       await page.goto(url(id));
       if (id === 'work-done') {
-        const worked = page.locator('.school-worked-example').filter({hasText: 'Find the work done on Cart A'});
-        assert.match(await worked.innerText(), /Both carts are pushed with 10 N/);
-        assert.match(await worked.innerText(), /Cart A · 2 m/);
-        assert.match(await worked.innerText(), /Cart B · 4 m/);
+        const worked = page.locator('.school-worked-example').filter({hasText: 'Find the work done on Trolley A'});
+        assert.match(await worked.innerText(), /Both trolleys are pushed with 10 N/);
+        assert.match(await worked.innerText(), /Trolley A · 2 m/);
+        assert.match(await worked.innerText(), /Trolley B · 4 m/);
         assert.doesNotMatch(await worked.innerText(), /1 m travelled/);
       }
       const routes = page.getByRole('navigation', {name: 'Learning routes'});
@@ -125,7 +125,7 @@ try {
     assert(await answer.isChecked());
     assert.equal(await card.locator('.school-check-feedback').innerText(), feedback);
     await card.getByRole('button', {name: 'Continue', exact: true}).press('Enter');
-    assert.match(await card.innerText(), /10 N.*direction.*Cart A moves 2 m.*Cart B moves 4 m/i, 'direct cart comparison retains context');
+    assert.match(await card.innerText(), /10 N.*direction.*Trolley A moves 2 m.*Trolley B moves 4 m/i, 'direct cart comparison retains context');
     assert(await card.locator('figure').first().isVisible(), 'cart comparison keeps diagram');
     await card.getByRole('button', {name: 'Back', exact: true}).press('Enter');
     assert(await answer.isChecked());
@@ -138,7 +138,7 @@ try {
       'journey-speed': [/15 m distance/i, /taking less time/i, /20 ÷ 4/i],
       'balanced-moments': [/distance from the pivot/i, /left moment/i, /40 × 1/i],
       forces: [/zero resultant/i, /20 N forwards.*40 N backwards/i, /30 N friction.*70 N pull/i],
-      'work-done': [/Cart B.s distance.*joules/i, /same force.*distances/i, /12 N.*5 m.*joules/i]
+      'work-done': [/Trolley B.s distance.*joules/i, /same force.*distances/i, /12 N.*5 m.*joules/i]
     };
     for (const [id, hints] of Object.entries(expectedHints)) {
       for (const [index, expected] of hints.entries()) {

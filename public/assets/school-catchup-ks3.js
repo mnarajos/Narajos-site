@@ -131,10 +131,10 @@ const topics = {
   ],
   cells: [
     "Trace one cell boundary and look for structures inside it.",
-    ["A new image shows a dark nucleus and sections of straight cell edge. You cannot identify a wall or chloroplasts. What can you conclude?",
-      "The visible evidence is insufficient to decide between a plant and an animal cell.",
+    ["A new microscope image shows a dark nucleus. Some cell edges look straight. You cannot see a cell wall or chloroplasts. What can you conclude?",
+      "There is not enough evidence to decide whether it is a plant cell or an animal cell.",
       "Both kinds of cell can contain nuclei. A straight outline alone does not identify a cell wall.",
-      ["It is plant tissue because of the line.", "The appearance of a line alone does not identify a wall."],
+      ["It is plant tissue because some edges look straight.", "A straight edge alone does not show a cell wall. Some animal cells have straight edges too."],
       ["It is animal tissue because you see a nucleus.", "Plant cells can have visible nuclei too."]]
   ],
   "states-of-matter": [
@@ -147,11 +147,11 @@ const topics = {
   ],
   "atoms-and-compounds": [
     "Read the letters. Check whether each bonded group is the same.",
-    ["Every particle in a sample has one red atom bonded to two blue atoms. What kind of sample is it?",
+    ["Every particle in a sample is one X atom bonded to two Y atoms. What kind of sample is it?",
       "A compound, because different kinds of atom are bonded in every identical group.",
       "Only one substance is present, and its particles contain chemically bonded atoms of two elements.",
       ["An element, because all groups are alike.", "Look at the kinds of atom inside each group, as well as whether the groups match."],
-      ["A mixture, because there are two colours.", "Each group has the same bonded combination, so there is one substance."]]
+      ["A mixture, because there are two types of atom.", "Each group has the same bonded combination, so there is one substance."]]
   ],
   forces: [
     "Compare the two force arrows before predicting what happens to the motion.",
@@ -164,7 +164,7 @@ const topics = {
   "the-body": [
     "On the visual, follow the arrows from an air sac into a blood vessel, then to a muscle cell.",
     ["Blood flows past a working muscle. How does oxygen get from the blood into the muscle cells?",
-      "It diffuses from the blood where its concentration is higher into the cells.",
+      "It diffuses from the blood, where its concentration is higher, into the cells.",
       "Circulation brings oxygen near the muscle. Diffusion moves oxygen across the short distance to the cells.",
       ["It travels from the lungs through a tube directly to the foot.", "Airways reach the lungs. Blood carries oxygen around the body."],
       ["The muscle makes oxygen during respiration.", "Aerobic respiration uses oxygen supplied by the blood."]]
@@ -181,8 +181,8 @@ const topics = {
     "Trace where the pollen lands, then follow the route towards the ovule.",
     ["Pollen lands on a stigma, but no male nucleus reaches an ovule. Which process has occurred?",
       "Pollination has occurred. Fertilisation has not occurred.",
-      "Pollen reached the stigma, but the male and female gamete nuclei did not fuse.",
-      ["Both processes happen as soon as pollen lands.", "Landing is pollination. Fertilisation requires gamete nuclei to fuse."],
+      "Pollen reached the stigma, but the nuclei of the male and female gametes (sex cells) did not join.",
+      ["Both processes happen as soon as pollen lands.", "Landing on the stigma is pollination. Fertilisation needs the nuclei of two gametes to join."],
       ["Neither has occurred because there is no seed.", "Pollination can happen even if no seed later develops."]]
   ],
   "acids-and-alkalis": [
@@ -194,7 +194,7 @@ const topics = {
       ["It is neutral because the pH increased.", "A rise towards 7 is different from reaching 7."]]
   ],
   "chemical-reactions": [
-    "Compare the boundaries of the open and sealed apparatus.",
+    "Compare the open flask with the sealed flask. Where can the gas go in each one?",
     ["A tablet reacts in a sealed bottle. Bubbles appear. What happens to the total mass of the sealed bottle and its contents?",
       "It stays the same because the gas remains in the bottle.",
       "The atoms are rearranged into products. All the products, including gas, remain on the balance.",
@@ -207,10 +207,10 @@ const topics = {
       "The light is still visible. The sound from the alarm becomes much harder to hear.",
       "Light can travel through empty space. Sound needs vibrating particles of a medium.",
       ["Both signals stop because both need air.", "Light can also reach you through a vacuum."],
-      ["Sound stays equally loud because it travels faster than light.", "Sound moves through vibrations in a medium. There is less air to transmit them."]]
+      ["Sound stays equally loud because it travels faster than light.", "Sound is much slower than light, not faster. It also needs a medium, such as air, to carry its vibrations. With less air, less sound gets out."]]
   ],
   space: [
-    "Keep the lamp still in the model and trace which way a point on Earth faces.",
+    "The Sun stays still in the model. Turn Earth and follow which way the dot faces.",
     ["Earth turns so a town faces away from the Sun. Why is it night there?",
       "Earth’s rotation has moved the town onto the side facing away from the Sun.",
       "The sunlight reaches the side facing the Sun. Rotation brings locations in and out of that light.",
@@ -246,7 +246,7 @@ const topics = {
     ["Some plants inherit thicker waxy coatings, which reduce water loss. During a long dry period, how could the coating become more common?",
       "More plants with the thicker coating could survive and reproduce, passing it on.",
       "Differences already exist. Over generations, inherited features of organisms that reproduce more can become more common.",
-      ["Each plant chooses to grow a coating because the soil dries.", "The question concerns an inherited difference in a population over generations."],
+      ["Each plant chooses to grow a coating because the soil dries.", "A plant cannot choose its inherited features. Some plants already had thicker coatings. They were more likely to survive and pass the feature on."],
       ["The plants without a coating all change immediately.", "The proportions can change over generations as some individuals leave more offspring."]]
   ],
   "separating-techniques": [
@@ -266,7 +266,7 @@ const topics = {
       ["12 J, because the force stays the same.", "The distance travelled also affects the work done."]]
   ],
   respiration: [
-    "Identify where respiration happens and what an aerobic cell uses.",
+    "Find where respiration happens. Then find the two substances a cell uses for aerobic respiration.",
     ["A seed germinates in darkness and has a supply of oxygen. Can its cells respire aerobically?",
       "Yes. The cells can use oxygen and glucose from the seed’s food stores.",
       "Aerobic respiration transfers energy from glucose. It does not require light.",
@@ -307,9 +307,9 @@ const topics = {
   ],
   "journey-speed": [
     "Compare the distances travelled in equal time intervals.",
-    ["Two pupils' distance–time lines are straight. P reaches 20 m in 4 s. Q reaches 20 m in 5 s. Who is faster?",
+    ["Two pupils each run at a steady speed. P runs 20 m in 4 s. Q runs 20 m in 5 s. Who is faster?",
       "P, because P covers the same distance in less time.",
-      "P’s line has the greater gradient. P travels 5 m/s and Q travels 4 m/s.",
+      "P travels 20 ÷ 4 = 5 m/s. Q travels 20 ÷ 5 = 4 m/s.",
       ["Q, because the clock shows a bigger number.", "For the same distance, more time means a lower speed."],
       ["They are equally fast because both cover 20 m.", "Speed also depends on how long the distance takes."]]
   ],
@@ -322,6 +322,55 @@ const topics = {
       ["No. The forces must act at the same distance.", "Balance depends on equal opposing moments. Force and distance can differ."]]
   ]
 };
+
+// Question-specific first clues for the guided checks. Without these, the
+// shared journey falls back to generic clues ("Look for the option that fits
+// the change in the question") or reuses a step instruction that does not
+// match the question. Each clue points to the evidence without giving the answer.
+const journeyClues = {
+  "atoms-and-compounds": ["Read the letter in every circle. How many types of atom are there?"],
+  "the-body": ["Follow the arrows from the air you breathe in. Where does oxygen first meet the blood?",
+    "Find the long middle part of the route. What flows through vessels around the body?"],
+  reproduction: ["Pollen has moved. Have any nuclei joined yet?",
+    "In both humans and plants, what happens to the nuclei of the male and female sex cells?",
+    "Answer two questions separately. Did pollen reach the stigma? Did a male nucleus reach the ovule?"],
+  "acids-and-alkalis": ["Alkaline means a pH above 7. Which reading is above 7?",
+    "Compare the final pH with 7. Is 6 below 7, at 7 or above 7?",
+    "Use only the final reading. Is pH 6 below 7, at 7 or above 7?"],
+  "chemical-reactions": ["Look at the stopper. Can the gas leave the sealed flask?",
+    "Count the X and Y atoms before and after. Have any atoms been lost or added?",
+    "The bottle is sealed. Can the gas leave the balance?"],
+  space: ["Each day, does the Sun travel around Earth, or does Earth spin?",
+    "Compare Earth’s spin with its path around the Sun. Which one takes longer?",
+    "Sunlight reaches one side of Earth. Which side is the town on now?"],
+  adaptation: ["If birds spot an insect more easily, is it more or less likely to be eaten?",
+    "On dark bark, which colour do birds spot more easily? Which insects then leave more offspring?",
+    "The coating is inherited. Which plants are more likely to survive the dry period and reproduce?"],
+  "separating-techniques": ["Which substance does not dissolve in water?",
+    "Chalk does not dissolve. Salt does. Which one can pass through the paper with the water?"],
+  respiration: ["Aerobic respiration happens in cells and uses oxygen. Which statement says that?",
+    "Products are the substances made. Oxygen and glucose go in. What comes out?",
+    "What does aerobic respiration use: light, or oxygen and glucose?"],
+  "earth-structure": ["Grains in layers come from sediment. What holds loose grains together?",
+    "Think about a liquid turning into a solid. What grows as molten rock cools?",
+    "Start with loose grains. What has to happen before they become solid rock?"],
+  photosynthesis: ["Find the arrows going into the leaf. Light is energy, not a substance.",
+    "Carbon dioxide and water are substances. What else reaches the leaf?",
+    "Which process needs light? Does respiration need light?"],
+  metals: ["Which metal took the other metal’s place in the compound?",
+    "The metal that displaces another is more reactive. Place P using both results."]
+};
+
+function withJourneyClues(id, steps, notice) {
+  const clues = journeyClues[id] || [];
+  return steps.map((step, index) => {
+    if (!clues[index]) return step;
+    const result = {...step, clue: clues[index]};
+    // A step instruction reused as a hint does not match the question.
+    if (result.hint === notice) delete result.hint;
+    return result;
+  });
+}
 
 function fromLesson(source) {
   return question(source.prompt, source.answer, source.correctFeedback, ...source.distractors);
@@ -346,7 +395,7 @@ export function addKS3Journey(model, lesson, year, renderVisual) {
     steps[1].hint = extension.practiceHint;
     steps.push(extension.transfer);
   }
-  const scaffolded = withKS3Scaffolds(lesson.id, steps, renderVisual);
+  const scaffolded = withJourneyClues(lesson.id, withKS3Scaffolds(lesson.id, steps, renderVisual), hint);
   // The first light question refers to the observed arrival order, already
   // given in the prompt. Keep that context without showing the teaching
   // model's answer-explaining stages during retrieval.
@@ -398,7 +447,7 @@ for (const host of document.querySelectorAll("[data-school-catchup-topic]")) {
   const lesson = curriculum[year].find(topic => topic.href === "/ks3/" + id + "/");
   if (!lesson) continue;
   addPracticeAnswer(host.querySelector("[data-ks3-transfer]"), year + "." + id);
-  const steps = withKS3Scaffolds(id, [{...guided[0], notice: hint}, {...guided[1], hint}, question(...transfer)]);
+  const steps = withJourneyClues(id, withKS3Scaffolds(id, [{...guided[0], notice: hint}, {...guided[1], hint}, question(...transfer)]), hint);
   if (id === "cells") {
     const microscope = model.querySelector("[data-catchup-first-evidence]");
     model.querySelector("h2").after(microscope);

@@ -48,7 +48,7 @@ const comparisons = {
   },
   "light-and-sound": {
     original: "Lightning through air", change: "Light and sound in empty space",
-    prompt: "If a light flash and a vibration began together where there was no air or any other matter, which could cross the space?",
+    prompt: "Imagine a flash of light and a vibration start together in empty space, with no air. Which one can cross the space?",
     visual: flow("What crosses the space?", "A flash of light", "Travels through a vacuum"),
     notice: "Light reaches a distant observer. A sound wave needs matter to carry the vibration."
   },
@@ -88,7 +88,7 @@ const comparisons = {
   },
   "earth-structure": {
     original: "Compare two rock samples", change: "Heat and press solid rock",
-    prompt: "If a rock changes under heat and pressure but stays solid, could it have formed by molten rock cooling?",
+    prompt: "Solid rock is heated and squeezed, but it does not melt. Is the changed rock formed by molten rock cooling?",
     visual: flow("A model of how metamorphic rock can form", "Existing solid rock", "Heat and pressure change it", "A changed solid rock"),
     notice: "The rock stayed solid. Cooling from molten rock is a different route."
   },

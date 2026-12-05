@@ -67,11 +67,11 @@ try {
   const directPage = await browser.newPage({reducedMotion: 'reduce'});
   for (const [path, expected] of [
     [paths[0], 'rough and smooth ramps'],
-    [paths[1], 'A new image shows a dark nucleus'],
+    [paths[1], 'A new microscope image shows a dark nucleus'],
     [paths[2], 'starts to boil'],
     [paths[3], 'Two lunches provide the same amount of energy'],
     [paths[4], 'directly below sodium'],
-    [paths[5], 'sealed piston']
+    [paths[5], 'cylinder with a piston']
   ]) {
     const url = new URL(base + path);
     url.searchParams.set('route', 'revise'); url.searchParams.set('task', '1');

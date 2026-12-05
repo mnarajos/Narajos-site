@@ -97,7 +97,7 @@ export const curriculum = {
     lesson("the-body", "The Body", "How does oxygen from one breath reach the muscles in your feet?",
       { type: "flow", caption: "Follow oxygen through the body", panels: ["Air in the lungs", "Blood", "Muscle cells"] },
       "Follow the arrows. What carries oxygen from the lungs to a muscle?",
-      ["When you breathe in, air reaches tiny air sacs in the lungs. Particles of oxygen pass into the nearby blood by [diffusion].",
+      ["When you breathe in, air reaches tiny air sacs in the lungs. Particles of oxygen pass into the nearby blood by [diffusion]. In diffusion, particles spread from where they are more concentrated (crowded) to where they are less concentrated. The air in the air sacs has more oxygen than the blood arriving at the lungs.",
        "The blood carries oxygen to muscle cells. The cells use oxygen in [aerobic respiration], which transfers energy for their activity."],
       [
         check("Where does oxygen enter the blood?", "At the air sacs in the lungs", "Oxygen diffuses from air in the air sacs into the blood nearby.", [
@@ -113,7 +113,7 @@ export const curriculum = {
       "Working muscles need more oxygen for aerobic respiration. Faster breathing helps bring in more oxygen and a faster heartbeat helps carry it to muscles more quickly."),
     lesson("energy-transfers", "Energy", "Why does a lamp get warm when its job is to give light?",
       { type: "bars", caption: "Energy transferred by a lamp in one second", max: 10, bars: [["By light", 3, "J"], ["By heating", 7, "J"]] },
-      "Which transfer is bigger? Add the two values.",
+      "Compare the two bars. Which is bigger? Then add the two values.",
       ["The lamp transfers energy to the surroundings by light and by heating. An [energy transfer] is useful if it helps with the job. Light is useful for lighting a room.",
        "The lamp receives 10 J in this example. The total is [conserved]. Energy can *spread into the surroundings*, where it is harder to use, but all 10 J are still accounted for."],
       [
@@ -132,7 +132,7 @@ export const curriculum = {
       { type: "flow", caption: "A flowering plant forms seeds", panels: ["Pollen reaches a stigma", "A male sex cell reaches an ovule", "Sex cells join", "A seed develops"] },
       "Follow the pollen from anther to stigma. Then see how a sex cell reaches the ovule.",
       ["[Pollination] moves pollen from an anther to a stigma. Wind or an animal can move the pollen.",
-       "[Fertilisation] is the joining of male and female sex cells. In a flowering plant this can happen in an [ovule]. In humans a sperm cell and an egg cell join."],
+       "[Fertilisation] is when the nuclei of a male and a female sex cell join. Sex cells are also called gametes. In a flowering plant, fertilisation happens inside an [ovule]. In humans, a sperm cell and an egg cell join."],
       [
         check("A bee carries pollen from an anther to a stigma. What has taken place?", "Pollination", "Pollen has reached a stigma. The sex cells have not yet joined in this step.", [
           ["Fertilisation", "Fertilisation is the joining of sex cells. A bee transferring pollen is pollination."],
@@ -183,7 +183,7 @@ export const curriculum = {
       { type: "flow", caption: "Two signals from the same lightning strike", panels: ["Lightning strike", "Light reaches you", "Thunder reaches you later"] },
       "Start both signals at the strike. Step through to see which reaches you first.",
       ["Light and sound both transfer energy. Compare the light and sound from the same lightning strike. The light travels much faster through air.",
-       "Sound travels as a [vibration] passed through matter, such as air. Light can also travel through *empty space*, a [vacuum]. That is how sunlight reaches Earth."],
+       "Sound travels as a [vibration] passed through matter, such as air, water or a solid. The matter that carries a sound is called a medium. Light does not need a medium. It can travel through *empty space*, a [vacuum]. That is how sunlight reaches Earth."],
       [
         check("Why do you see the flash first?", "Light travels faster than sound in air.", "In the same time light can travel much further.", [
           ["Thunder is blocked by air.", "Sound does travel through air. It just takes longer than the light to arrive."],
@@ -248,8 +248,8 @@ export const curriculum = {
       "Which elements are in the same column as neon?",
       ["Elements are ordered by atomic number. A horizontal row is a period. A vertical column is a [group]. Elements in a group often have similar [chemical properties].",
        "Lithium and sodium are reactive metals in Group 1. Potassium is in the same group. Hydrogen is a non-metal, not an alkali metal. Some tables place it above lithium.",
-       "Fluorine, chlorine and bromine are reactive non-metals in Group 7 (IUPAC group 17). An unfamiliar element in this group is likely to be a reactive non-metal too.",
-       "Helium and neon are very unreactive gases in Group 0 (IUPAC group 18). Argon is in the same group. Use this to predict how argon behaves."],
+       "Fluorine, chlorine and bromine are reactive non-metals in Group 7. An unfamiliar element in this group is likely to be a reactive non-metal too.",
+       "Helium and neon are very unreactive gases in Group 0. Argon is in the same group. Use this to predict how argon behaves."],
       [
         check("Potassium is below sodium in Group 1. What would you predict?", "It is a reactive metal.", "Potassium is in the same group as lithium and sodium, which are reactive metals.", [
           ["It is a very unreactive gas.", "That describes Group 0. Potassium is in Group 1."],
@@ -286,17 +286,17 @@ export const curriculum = {
       "You have a mixture of sand and sugar. Describe how to recover both solids using water, a filter and evaporation.",
       "Dissolve the sugar in water. Filter the mixture to collect the sand in the paper. Gently evaporate some water from the sugar solution and allow crystals to form."),
     lesson("work-done", "Energy", "If you push two trolleys equally hard, do you always transfer the same energy?",
-      { type: "bars", caption: "Same 10 N push in the direction of movement on two carts", max: 4, bars: [["Cart A moved", 2, "m"], ["Cart B moved", 4, "m"]] },
-      "Which cart is pushed further? Is the force the same?",
+      { type: "bars", caption: "Same 10 N push in the direction of movement on two trolleys", max: 4, bars: [["Trolley A moved", 2, "m"], ["Trolley B moved", 4, "m"]] },
+      "Which trolley is pushed further? Is the force the same?",
       ["A push or pull transfers energy when it moves an object in the direction of the force. The energy transferred is called [work done].",
        "Here the force acts along the movement. Multiply force by distance to find the work done. A larger force or a longer distance means more work is done when the other factor is the same."],
       [
-        check("How much work does the push do on Cart B?", "40 J", "10 N × 4 m = 40 J.", [
-          ["20 J", "20 J is for 2 m. Use 4 m for Cart B."],
+        check("How much work does the push do on Trolley B?", "40 J", "10 N × 4 m = 40 J.", [
+          ["20 J", "20 J is for 2 m. Use 4 m for Trolley B."],
           ["4 J", "4 m is the distance. Multiply it by the 10 N force."]
         ]),
-        check("Why is more work done on Cart B?", "The same force acts over a longer distance.", "Doubling distance with the same force doubles the work done.", [
-          ["A larger force is used for Cart B.", "Both pushes are 10 N. The distance is different."],
+        check("Why is more work done on Trolley B?", "The same force acts over a longer distance.", "Doubling distance with the same force doubles the work done.", [
+          ["A larger force is used for Trolley B.", "Both pushes are 10 N. The distance is different."],
           ["The unit for force changes to joules.", "Newtons measure force. Joules measure work done, an energy transfer."]
         ])
       ],
@@ -342,7 +342,7 @@ export const curriculum = {
       "The rounded, cemented grains are stronger evidence for sedimentary rock. Grains settle in layers and can become compacted and cemented. The bands of interlocking crystals need a different explanation or more evidence."),
     lesson("photosynthesis", "Photosynthesis", "Can a plant make glucose in the dark if it has plenty of water?",
       { type: "flow", caption: "A leaf exposed to light", panels: ["Carbon dioxide + water", "Leaf in light", "Glucose + oxygen"] },
-      "Point to the arrows for what reaches the leaf and what leaves it. Find the substance made in the leaf.",
+      "Find the arrows for what goes into the leaf and what comes out. Find the substance made in the leaf.",
       ["[Photosynthesis] uses energy transferred by light to make [glucose] from carbon dioxide and water. The process also makes oxygen.",
        "[Chlorophyll] in chloroplasts absorbs light. The plant can use the glucose in respiration or to build other substances. Plants still respire when it is dark."],
       [
@@ -414,7 +414,7 @@ export const motionLessons = [
     "Both average 2 m/s. The second pupil goes further, but also takes proportionally longer."),
   lesson("balanced-moments", "Motion and Pressure · Moments", "How could a lighter pupil balance a heavier pupil on a seesaw?",
     { type: "moments", caption: "A simple seesaw with equal weights and a movable load" },
-    "Keep both weights the same. Predict what happens when you move the right weight further from the pivot.",
+    "Both weights are 10 N. Predict what happens if you move the right weight further from the pivot. Then move it.",
     ["A force can turn an object about a [pivot]. The *turning effect*, called a [moment], depends on the force and its perpendicular distance from the pivot.",
      "Both forces in the model act downwards. Moving one outwards increases its moment. The seesaw balances when the moments acting in opposite directions are equal."],
     [
@@ -457,7 +457,7 @@ export const extraChecks = {
     ]
   ],
   "atoms-and-compounds": [
-    "A diagram shows each red particle bonded to a blue one. Every pair is identical. What does the diagram show?",
+    "A diagram shows each X atom bonded to a Y atom. Every pair is the same. What does the diagram show?",
     "A pure compound",
     "Two elements are chemically joined in each identical pair.",
     [
@@ -467,14 +467,14 @@ export const extraChecks = {
       ],
       [
         "A pure element",
-        "The two colours represent different kinds of atom."
+        "The letters X and Y stand for different types of atom."
       ]
     ]
   ],
   "forces": [
     "A bicycle moves at a steady speed along a straight, flat road. What must be true of its horizontal forces?",
     "The forward and backward forces balance",
-    "Its velocity is steady, so the horizontal resultant is zero.",
+    "Its speed and direction stay the same, so the horizontal resultant force is zero.",
     [
       [
         "The forward force must be bigger",
@@ -487,9 +487,9 @@ export const extraChecks = {
     ]
   ],
   "the-body": [
-    "Which sequence takes oxygen from inhaled air to an active muscle?",
+    "Which route takes oxygen from the air you breathe in to a working muscle?",
     "Air in lungs → blood → muscle cells",
-    "Oxygen crosses a gas exchange surface and is carried in the blood.",
+    "Oxygen diffuses from the air sacs into the blood. The blood carries it to the muscle cells.",
     [
       [
         "Air in lungs → stomach → muscle cells",
@@ -518,8 +518,8 @@ export const extraChecks = {
   ],
   "reproduction": [
     "A pollen grain lands on the stigma. Why is that not yet fertilisation?",
-    "The male and female nuclei have yet to fuse",
-    "Pollination moves pollen. Fertilisation occurs after delivery of the male nucleus to the ovule.",
+    "The male and female nuclei have not joined yet",
+    "Pollination moves pollen. Fertilisation happens later, when the male nucleus reaches the ovule and joins the female nucleus.",
     [
       [
         "The flower must first make a fruit",
@@ -667,7 +667,7 @@ export const extraChecks = {
     ]
   ],
   "earth-structure": [
-    "Which label should go on the inward side of the mantle?",
+    "Which layer of Earth is just inside the mantle, towards the centre?",
     "Core",
     "The core lies inside the mantle, towards Earth's centre.",
     [
@@ -744,7 +744,7 @@ export const extraChecks = {
   "balanced-moments": [
     "A 20 N load acts 1 m to the left of a pivot. Where should a 10 N load act to balance it?",
     "2 m to the right",
-    "Both moments have magnitude 20 N m in opposite directions.",
+    "Both moments are 20 N m, in opposite directions.",
     [
       [
         "1 m to the right",

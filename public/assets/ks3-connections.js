@@ -95,7 +95,7 @@ const specialPaths = { cells: "/ks3/cells/", particles: "/ks3/particles/", adapt
 
 const names = {
   "fair-tests": "Science Skills",
-  cells: "Cells and microscopes",
+  cells: "Cells",
   "states-of-matter": "Particles and their Behaviour",
   "atoms-and-compounds": "Atoms, Elements, and Compounds",
   forces: "Forces",
