@@ -430,7 +430,17 @@
         "Evidence of reduced defence supports immunodeficiency. Identify what the immune response does less effectively.", ["Ask whether defence is reduced or redirected at a target."]),
       apply: written("A fictional transplant recipient has less graft inflammation while receiving an immunosuppressive medicine, but develops an infection. Explain how one effect of the medicine can account for both outcomes.",
         ["Lower immune activity can reduce immune damage to donor tissue.", "Reduced activity can also weaken the response to pathogens.", "Infection involves a pathogen; rejection involves an immune attack on donor tissue."],
-        "Suppressing immune responses can protect a donor graft while weakening defence against infection. These different outcomes share a change in immune activity but have different targets.")
+        "Suppressing immune responses can protect a donor graft while weakening defence against infection. These different outcomes share a change in immune activity but have different targets."),
+      followup: {
+        ...written("A trainee says that further suppressing immune activity would address both patients' problems. Evaluate this claim using the records. Explain what the observations cannot establish. You may plan a six-mark-style response on paper before reviewing it here.",
+          ["Contrast an immune response directed at self with weakened defence due to acquired immune deficiency.", "Use Mina's lower inflammation score and explain how suppression can reduce immune damage while also increasing infection risk.", "Use Kai's infection counts and explain why further suppression does not follow as a general answer to reduced immune defence.", "Recognise that timing alone does not prove what caused a change; the records do not identify the cause of each infection or establish a treatment plan.", "Reach a qualified judgement. Other scientifically justified interpretations of the limited records may be valid."],
+          "Mina's confirmed autoimmunity involves an immune response against self tissue. The lower score shows less inflammation on the scale used; suppressing immune activity can reduce such damage but can also weaken defence against infection. The timing alone does not prove the medicine caused the change. Kai has reduced T-cell defence and more recorded infections in equal periods. Further suppression could weaken defence rather than address that problem; the counts do not identify the organism or cause of each infection. The same response to both does not follow from these records, and clinical decisions would need more information.",
+          ["For each person, identify whether the problem is the target of the response or its effectiveness."]),
+        table: {caption:"Fictional clinic records",head:["Person", "Immune finding", "Observations"],rows:[
+          ["Mina", "Confirmed autoimmune arthritis; taking an immune-suppressing medicine", "Joint inflammation score fell from 8 to 4; lower means less inflammation"],
+          ["Kai", "Acquired helper T-cell deficiency after a viral infection", "Recorded infections rose from 1 to 3 in successive three-month periods"]
+        ]}
+      }
     },
     "f171/3.2.2": {
       goal: "Compare vaccine types by what they deliver and explain how they prepare adaptive immunity.",
