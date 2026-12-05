@@ -49,15 +49,17 @@ const reviewedStretchCase="case-visual-cast-comparison";
 function contextualKey(skillId){return SK+"-catchup-"+skillId;}
 function topicKey(unit,scope){return SK+"-topic-"+unit+"/"+scope;}
 function reviseKey(unit,scope){return SK+"-revise-"+unit+"/"+scope;}
+function unitReviseKey(unit){return SK+"-unit-revise-"+unit;}
 function sessionKey(item){
  if(item&&item.scope==="methods")return methodKey;
+ if(item&&item.scope==="unit-revise")return unitReviseKey(item.unit);
  if(item&&item.route?.startsWith("revise/f170/"))return reviseKey(item.unit,item.scope);
  if(item&&(item.topicContext||scopedLearning(item.scope)))return topicKey(item.unit,item.scope);
  return item&&item.skillId&&item.returnTo?contextualKey(item.skillId):SK;
 }
 function localSessionKeys(){
  var keys=[CK,methodKey].concat(skills?skills.definitions.map(function(skill){return contextualKey(skill.id);}):[]);
- try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-")||key.startsWith(SK+"-revise-"))keys.push(key);}}catch(_){}
+ try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-")||key.startsWith(SK+"-revise-")||key.startsWith(SK+"-unit-revise-"))keys.push(key);}}catch(_){}
  return keys;
 }
 var saveFailed=false,pausedSession=null,pendingReteachSession=null,reteachReturn=null;
@@ -1144,7 +1146,7 @@ function route(r,renderer){
  if(learning&&(!studyArea(unit,learning[1])||!filter(unit,scope).length)){
   visible=false;return intro(unit,learning[2],learning[1]);
  }
- var key=entry?reviseKey(unit,scope):scope==="methods"?methodKey:(origin||learning)?topicKey(unit,scope):SK;
+ var key=entry?reviseKey(unit,scope):scope==="methods"?methodKey:scope==="unit-revise"?unitReviseKey(unit):(origin||learning)?topicKey(unit,scope):SK;
  var old=sessionKey(session)===key?session:null;
  old=old||restore(key);
  if(origin&&!old&&!entry)old=restore();
