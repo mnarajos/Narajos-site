@@ -785,3 +785,7 @@ AQA 7401/7402 §3.1.4.2: existing inhibitor graphs and questions are retained. T
 ### Retina pathway precision
 
 Topic 6 rods and cones: the simplified separate-cone pathway is explicitly scoped to the foveal model, acknowledging variation across the retina. An examination statistic referring to a different question has been removed. Local feedback and desktop/narrow checks passed; CI and production remain unverified.
+
+### HIV intervention evidence
+
+AQA 7401/7402 §3.2.4: existing HIV teaching, question bank, phage passage, worked ELISA and immunity assignment remain. A new three-stage Challenge compares simulated entry and viral-DNA measurements, and a separate seven-question self-reviewed assignment uses fresh data. Measurements support possible explanations rather than proving drug targets or clinical effectiveness. Assessment demand was informed by [AQA 2021 Paper 3 Q2](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74023-QP-NOV21.PDF#page=6), without reproducing its scenario. Local Chromium checks cover support timing, checked-question returns, arithmetic, keyboard disclosures, accessibility and 320/1280 CSS-pixel layouts. CI, production, manual screen-reader and learner-duration checks remain outstanding.
