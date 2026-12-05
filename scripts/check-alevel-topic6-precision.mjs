@@ -27,6 +27,28 @@ assert.equal(direction.opts2[direction.a2],'Acetylcholine binds to receptors on 
 assert.match(direction.why,/In this model.*presynaptic.*postsynaptic/i);
 
 const traps=questions('traps6','ctx6'), ctx=questions('ctx6','pass6');
+const summationKey=source.slice(source.indexOf('{id:"summation"'),source.indexOf('\n  qs:[',source.indexOf('{id:"summation"')));
+assert.match(summationKey,/if Cl⁻ enters or K⁺ leaves.*can become.*hyperpolarised.*depends on the gradients/is);
+const inhibitionPrompt='In a model inhibitory synapse, opening chloride channels makes the inside more negative. What happens to the postsynaptic membrane?';
+const inhibition=question(summation,inhibitionPrompt);
+assert.equal(inhibition.opts[inhibition.a],'It is hyperpolarised');
+assert.equal(inhibition.opts2[inhibition.a2],'Cl⁻ moves into the cell');
+assert.match(inhibition.why,/In this model.*chloride entry.*hyperpolarises/i);
+const synapseMatch=synapse.find(q=>q.t==='pairs'&&q.pairs.some(pair=>pair[0]==='Inhibitory synapse'));
+assert.equal(synapseMatch.pairs.find(pair=>pair[0]==='Inhibitory synapse')[1],'Makes an action potential in the postsynaptic neurone less likely');
+const inhibitionCloze=question(summation,'Complete the sentences about summation.');
+assert.match(inhibitionCloze.text,/Some inhibitory synapses cause \{hyperpolarisation\}/);
+const correctedPick=summation.find(q=>q.t==='pick'&&q.asks[0][1]==='sodium');
+assert.match(correctedPick.q,/model.*an ion moves into.*more negative/i);
+assert.match(correctedPick.why,/In this model.*chloride ions enter/i);
+const chlorideQuestion=question(summation,'In a model inhibitory synapse, chloride ions enter and make the inside more negative. Why does this make an action potential less likely?');
+assert.match(chlorideQuestion.opts[chlorideQuestion.a],/hyperpolarised/i);
+const essayKey=source.slice(source.indexOf('{id:"ewhy"'),source.indexOf('\n  qs:[',source.indexOf('{id:"ewhy"')));
+assert.match(essayKey,/acetylcholinesterase is inhibited after acetylcholine is released.*potentially prolonging postsynaptic stimulation/is);
+assert.doesNotMatch(essayKey,/keeps being depolarised/i);
+const muscleFigures=readFileSync('public/alevel/catchup-muscle-figures.js','utf8');
+assert.match(muscleFigures,/In this model, chloride enters and potassium leaves.*depend on the ion gradients/is);
+
 const two=question(speed,'Why does myelination increase the speed of conduction?');
 assert.equal(two.opts[two.a],'Action potentials are regenerated at nodes');
 assert.equal(two.opts2[two.a2],'Local current spreads beneath myelin to the next node');
@@ -147,6 +169,19 @@ try {
    await page.getByText(/At this synapse, acetylcholine is released/).waitFor();
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'synapse Learn reflows');
    await page.screenshot({path:`/tmp/narajos-a6-synapse-direction-${width}.png`,fullPage:true});
+   await page.goto(`${base}/alevel/#catchup-a6-summation`);
+   await page.getByText(/The direction of ion movement depends on the gradients/).waitFor();
+   assert.match(await page.locator('main').innerText(),/In this model, chloride enters and potassium leaves/i);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'summation Learn reflows');
+   await page.screenshot({path:`/tmp/narajos-a6-inhibition-model-${width}.png`,fullPage:true});
+   await seek(page,'summation',inhibitionPrompt);
+   await select(page,inhibition.opts[inhibition.a]);
+   await page.locator('#act').press('Enter');await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,inhibition.opts2[inhibition.a2]);
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/In this model.*chloride entry.*hyperpolarises/is);
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'inhibitory model answer is accepted');
+   await reflows(page);
    await seek(page,'synapse',directionPrompt);
    await select(page,direction.opts[direction.a]);
    await page.locator('#act').press('Enter');
