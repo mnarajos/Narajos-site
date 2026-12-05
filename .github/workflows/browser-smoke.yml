@@ -91,6 +91,7 @@ jobs:
         run: |
           node scripts/check-alevel-topic6-routes.mjs
           node scripts/check-alevel-topic6-precision.mjs
+          node scripts/check-alevel-topic6-answer-returns.mjs
       - name: Test A-level pilot transfers
         run: node scripts/check-alevel-pilot-transfer.mjs
       - name: Test A-level practical activities
