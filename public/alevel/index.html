@@ -632,6 +632,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/fractionation-evidence/learning.js"></script>
 <script src="/alevel/adh-evidence/learning.js"></script>
 <script src="/alevel/rp6-antimicrobial-pilot.js"></script>
+<script src="/alevel/rp5-heart-evidence.js"></script>
 <script src="/alevel/osmosis-pilot.js"></script>
 <script src="/alevel/osmosis-theory-pilot.js"></script>
 <script src="/alevel/mitosis-pilot.js"></script>
@@ -4832,6 +4833,7 @@ var leavePractical=null,leaveOsmosisPilot=null,leavePlantTransport=null,viewedRo
 // same activity only for its Catch up round trip; no browser storage is needed.
 var rp11CatchupWork=null,rp11LastFocus=null;
 function practicalPracticeLink(number){
+ if(number===5)return '<p class="rp-independent"><a href="/alevel/independent-practice/heart-dissection-evidence/">Independent Practice</a> · <a href="#practical-5-practice">Worked practice</a></p>';
  if(number===6)return '<p class="rp-independent"><a href="/alevel/independent-practice/antimicrobial-evidence/" target="_blank" rel="noopener noreferrer" aria-describedby="rp6-practice-new-tab">Independent Practice</a> <span id="rp6-practice-new-tab">(opens in a new tab)</span></p>';
  if(number===11)return '<p class="rp-independent"><a href="#practical-11-practice">Worked practice</a></p>';
  return '<p class="rp-independent"><a href="#practical-'+number+'-practice">Independent Practice</a></p>';
@@ -4858,10 +4860,10 @@ function practicalRoute(number,mode){
 function legacyPracticalRoute(hash){
  // RP6 Challenge has shareable task and return URLs. The original practice
  // hash still opens the existing in-page activity.
- if(/^practical-6\?/.test(hash)){
+ if(/^practical-(5|6)\?/.test(hash)){
   var params=new URLSearchParams(hash.slice(hash.indexOf('?')+1)),mode=params.get('route');
   if(['learn','revise','challenge'].indexOf(mode)<0)mode='learn';
-  return {number:6,mode:mode,task:params.get('task'),returnTask:params.get('return')};
+  return {number:Number(hash.match(/^practical-(5|6)/)[1]),mode:mode,task:params.get('task'),returnTask:params.get('return')};
  }
  var match=/^practical-(1[0-2]|[1-9])(?:(?:-(simulation|practice))|(?:\?route=(learn|revise|challenge)))?$/.exec(hash);
  return match?{number:Number(match[1]),jump:match[2],mode:match[3]||"learn"}:null;
@@ -4869,7 +4871,7 @@ function legacyPracticalRoute(hash){
 function practicalLearningRoutes(number,current){
  return courseLearningRoutes({
   learn:practicalRoute(number,"learn"),revise:number===12?"#lesson-a7-fieldwork":practicalRoute(number,"revise"),challenge:practicalRoute(number,"challenge")
- },current,number===6||number===11?null:"challenge");
+ },current,number===5||number===6||number===11?null:"challenge");
 }
 function rp11ChallengeChoices(){
  return '<section class="osmosis-pilot" aria-labelledby="rp11-challenge-heading"><div class="osm-task">'+
@@ -4888,17 +4890,18 @@ function syncPracticalMode(number,mode){
  var learn=main.querySelector("#rp-learn"), choice=main.querySelector("#rp-route-work");
  if(!learn||!choice)return;
  if(leaveRP6Pilot){leaveRP6Pilot();leaveRP6Pilot=null;}
- var rp6=number===6?legacyPracticalRoute(location.hash.slice(1)):null;
- var rp6Teaching=rp6&&mode==='learn'&&rp6.task==='learn-reteach';
- learn.hidden=mode!=="learn"||!!rp6Teaching;
+ var rpEvidence=(number===5||number===6)?legacyPracticalRoute(location.hash.slice(1)):null;
+ var evidenceTeaching=rpEvidence&&mode==='learn'&&rpEvidence.task==='learn-reteach';
+ learn.hidden=mode!=="learn"||!!evidenceTeaching;
  if(learn.hidden)learn.querySelectorAll("[data-feedback-animate]").forEach(function(node){node.removeAttribute("data-feedback-animate");});
- choice.innerHTML=number===6&&(mode==='challenge'||rp6Teaching)?'<div id="rp6-evidence-pilot"></div>':number===11&&mode==="challenge"?rp11ChallengeChoices():mode==="revise"?practicalReviseIntro(RPS[number-1]):
+ choice.innerHTML=(number===5||number===6)&&(mode==='challenge'||evidenceTeaching)?'<div id="rp'+number+'-evidence-pilot"></div>':number===11&&mode==="challenge"?rp11ChallengeChoices():mode==="revise"?practicalReviseIntro(RPS[number-1]):
   mode==="challenge"?routeInDevelopment("Challenge activities for this practical are in development.",practicalRoute(number,"revise"),"Open Revise"):"";
  var nav=main.querySelector(".learning-routes");
  if(nav)nav.outerHTML=practicalLearningRoutes(number,mode);
- if(number===6&&(mode==='challenge'||rp6Teaching)){
-  var host=choice.querySelector('#rp6-evidence-pilot');
-  leaveRP6Pilot=window.RP6EvidencePilot.mount(host,{route:mode,task:rp6&&rp6.task,returnTask:rp6&&rp6.returnTask});
+ if((number===5||number===6)&&(mode==='challenge'||evidenceTeaching)){
+  var host=choice.querySelector('#rp'+number+'-evidence-pilot');
+  var evidencePilot=number===5?window.RP5HeartEvidence:window.RP6EvidencePilot;
+  leaveRP6Pilot=evidencePilot.mount(host,{route:mode,task:rpEvidence&&rpEvidence.task,returnTask:rpEvidence&&rpEvidence.returnTask});
   // The practical already supplies the complete three-route navigation.
   host.querySelector('.osm-routes')?.remove();
  }
@@ -4931,7 +4934,7 @@ function showPractical(number,focus,pilot){
   (number===3?'<p class="spec">A-level Biology · Required practical 3 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="osmosis-page-heading">Osmosis and water potential</h1>':
    number===2?'<p class="spec">A-level Biology · Required practical 2 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="mitosis-page-heading">Mitosis in root tips</h1>':
    number===7?'<p class="spec">A-level Biology · Required practical 7 · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1 id="chromatography-page-heading">Chromatography of leaf pigments</h1>':
-   '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1'+(number===6?' id="rp6-page-heading"':'')+'>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
+   '<p class="spec">A-level Biology · Required practical '+number+' · '+esc(DATA[t].code+': '+DATA[t].title)+'</p><h1'+(number===5?' id="rp5-page-heading"':number===6?' id="rp6-page-heading"':'')+'>'+esc(RP_DETAILS[number-1][0])+'</h1>')+
   '<p class="lead">'+esc(RP_DETAILS[number-1][1])+'</p>'+
   (isPilot?
    '<div id="'+(number===3?'osmosis':number===2?'mitosis':'chromatography')+'-pilot"></div>'+
@@ -7009,6 +7012,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  var rp4Return=t==='a2'&&c.id==='membrane'&&/^practical-4\?route=revise&task=(revise-(?:barriers|method|evidence|transfer))$/.exec(returnRoute||'');
  if(rp4Return)practicalAction='<p><a class="btn" href="'+membranePracticalHref(rp4Return[1])+'">Explore the practical</a></p>';
  if(t==='a2'&&c.id==='active')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/co-transport/" aria-label="Independent Practice: Co-transport">Independent Practice</a> · approximately 20–25 minutes</p>';
+ if(t==='a3'&&c.id==='dissect')practicalAction+='<p><a href="/alevel/independent-practice/heart-dissection-evidence/">Independent Practice: heart dissection</a></p>';
  if(t==='a4'&&c.id==='aseptic')practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/antimicrobial-evidence/" target="_blank" rel="noopener noreferrer" aria-describedby="a4-rp6-practice-new-tab" aria-label="Independent Practice: Antimicrobial evidence">Independent Practice</a> <span id="a4-rp6-practice-new-tab">(opens in a new tab)</span> · approximately 25–35 minutes</p>';
  var crossStep={genterms:'mono',codom:'codominance',sexlink:'sex-linkage',dihybrid:'dihybrid',linkage:'linkage',epistasis:'epistasis',pedigree:'diagram',chisq:'evaluate'};
  var crossTitle={genterms:'Build a cross from evidence',codom:'Map alleles to a phenotype',sexlink:'Keep sex and phenotype together',dihybrid:'Combine independent gametes',linkage:'Predict linked gamete frequencies',epistasis:'Map genotype classes before ratios',pedigree:'Construct a complete diagram',chisq:'Evaluate an inheritance claim'};
