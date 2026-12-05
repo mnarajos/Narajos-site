@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {chromium} from 'playwright';
+import axe from 'axe-core';
+import {servePublic} from './browser-test-site.mjs';
+const {server,base}=await servePublic();
+const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
+try{
+ for(const width of [320,1280]){
+  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'/alevel/');
+  await page.addScriptTag({url:base+'/alevel/replication-evidence/learning.js'});
+  const science=await page.evaluate(()=>window.ALevelReplicationEvidence.tasks);
+  assert.equal(science['challenge-third'].answer,2);
+  assert.match(science['challenge-first'].model,/Both other models/);
+  assert.match(science['challenge-second'].model,/25% heavy and 75% light.*25% heavy/s);
+  await page.evaluate(()=>{document.querySelector('main').innerHTML='<h1 id="replication-evidence-heading">DNA replication</h1><div id="pilot"></div>';window.__unmount=window.ALevelReplicationEvidence.mount(document.getElementById('pilot'),{});});
+  let pilot=page.locator('#pilot');
+  await pilot.getByRole('heading',{name:'Predict before measuring'}).waitFor();
+  await pilot.getByRole('radio',{name:'Separate heavy and light bands'}).focus();await page.keyboard.press('Space');
+  await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+  assert.match(await pilot.locator('.osm-feedback').innerText(),/original heavy molecule remains intact/i);
+  await page.evaluate(()=>{window.__unmount();window.__unmount=window.ALevelReplicationEvidence.mount(document.getElementById('pilot'),{task:'challenge-third'});});
+  await pilot.getByRole('heading',{name:'Predict a later generation'}).waitFor();
+  await pilot.locator('#osmosis-answer').fill('2');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
+  assert.match(await pilot.locator('.osm-feedback').innerText(),/two molecules.*six are light/is);
+  await page.evaluate(()=>{window.__unmount();window.__unmount=window.ALevelReplicationEvidence.mount(document.getElementById('pilot'),{task:'challenge-second'});});
+  await pilot.getByRole('heading',{name:'Compare the predictions'}).waitFor();
+  await pilot.locator('textarea').fill('Compare predicted bands with both observations.');await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
+  assert.match(await pilot.locator('.osm-feedback').innerText(),/50% intermediate and 50% light.*25% heavy and 75% light/is);
+  await page.evaluate(()=>{window.__unmount();window.__unmount=window.ALevelReplicationEvidence.mount(document.getElementById('pilot'),{task:'challenge-second'});});
+  assert.equal(await pilot.locator('textarea').inputValue(),'Compare predicted bands with both observations.');
+  assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
+  await page.screenshot({path:`/tmp/replication-challenge-${width}.png`,fullPage:true});
+  await page.addScriptTag({content:axe.source});
+  const violations=await page.evaluate(async()=>(await window.axe.run('#pilot',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(x=>x.id));
+  assert.deepEqual(violations,[]);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await page.goto(base+'/alevel/independent-practice/replication-evidence/');
+  assert.match(await page.locator('main').innerText(),/simulated/i);
+  assert.equal(await page.locator('.question details').count(),7);assert.equal(await page.locator('.question details[open]').count(),0);
+  const rows=await page.locator('tbody tr').evaluateAll(rs=>rs.map(r=>Array.from(r.querySelectorAll('td'),x=>Number(x.textContent))));
+  assert.deepEqual(rows,[[100,0,0],[0,100,0],[0,50,50],[0,25,75]]);
+  await page.locator('#question-5 summary').focus();await page.keyboard.press('Enter');assert.match(await page.locator('#question-5 details').innerText(),/25%.*12\.5%/s);
+  assert.match(await page.locator('#question-6 details').textContent(),/one heavy-labelled strand that already existed.*one newly made/s);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+  await page.addScriptTag({content:axe.source});const ipViolations=await page.evaluate(async()=>(await window.axe.run('main',{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(x=>x.id));assert.deepEqual(ipViolations,[]);
+  await page.screenshot({path:`/tmp/replication-practice-${width}.png`,fullPage:true});
+  assert.deepEqual(errors,[]);await page.close();
+ }
+ console.log('Replication evidence pilot and independent practice passed.');
+}finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
