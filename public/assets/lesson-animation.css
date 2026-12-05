@@ -1,0 +1,59 @@
+/* Looping lesson animations. See lesson-animation.js. */
+lesson-animation {
+  display: block;
+  margin-block: 1rem;
+}
+
+lesson-animation .lesson-animation {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 0;
+}
+
+/* The picture keeps the video's own proportions, so nothing moves as it loads. */
+lesson-animation .lesson-animation-picture {
+  overflow: hidden;
+  border: 1px solid var(--line, #d4dcd8);
+  border-radius: .875rem;
+  background: #fff;
+}
+
+lesson-animation video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+}
+
+lesson-animation .lesson-animation-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: .5rem .875rem;
+  margin-block-start: .5rem;
+}
+
+lesson-animation .lesson-animation-toggle {
+  flex: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .5rem .875rem;
+  border-radius: .55rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+lesson-animation figcaption {
+  flex: 1 1 16rem;
+  min-width: 0;
+  margin: 0;
+  color: var(--muted, inherit);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+@media print {
+  lesson-animation .lesson-animation-toggle { display: none; }
+}
