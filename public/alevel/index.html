@@ -562,6 +562,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/productivity-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/population-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/neural-evidence/learning.css">
+<link rel="stylesheet" href="/alevel/auxin-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/plant-transport/plant-transport.css">
 <link rel="stylesheet" href="/alevel/practical-simulations.css">
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
@@ -652,6 +653,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/population-evidence/challenge.js"></script>
 <script src="/alevel/replication-evidence/learning.js"></script>
 <script src="/alevel/neural-evidence/learning.js"></script>
+<script src="/alevel/auxin-evidence/learning.js"></script>
 <script src="/alevel/membrane-pilot.js"></script>
 <script src="/alevel/plant-transport/plant-transport.js"></script>
 <script src="/alevel/essay-practice.js"></script>
@@ -2578,13 +2580,13 @@ DATA.a6={
  title:"Organisms respond to changes in their internal and external environments",code:"Topic 6",paper:"Paper 2",
  note:"Core questions cover each specification statement. Stretch questions apply the same ideas to unfamiliar contexts, data, and evaluation, as in the harder exam questions.",
  concepts:[
- {id:"tropisms",title:"Tropisms and IAA",spec:"3.6.1.1",needs:[],key:["Organisms increase their chance of survival by responding to changes in their environment.","In flowering plants, specific growth factors move from growing regions to other tissues, where they regulate growth in response to directional stimuli.","<b>Indoleacetic acid (IAA)</b> is a growth factor. In <b>shoots</b>, light causes IAA to move to the shaded side, where it causes <b>cell elongation</b>, so the shoot bends towards the light (positive phototropism).","In <b>roots</b>, IAA <b>inhibits</b> cell elongation. Gravity causes IAA to collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism).","A <b>tropism</b> is a growth response towards (positive) or away from (negative) a directional stimulus."],gate:"IAA has opposite effects in shoots and roots. Always say which tissue, and whether IAA causes or inhibits elongation.",st:1,
+ {id:"tropisms",title:"Tropisms and IAA",spec:"3.6.1.1",needs:[],key:["Organisms increase their chance of survival by responding to changes in their environment.","In flowering plants, specific growth factors move from growing regions to other tissues, where they regulate growth in response to directional stimuli.","<b>Indoleacetic acid (IAA)</b> is a growth factor. In <b>shoots</b>, light causes IAA to move to the shaded side, where it causes <b>cell elongation</b>, so the shoot bends towards the light (positive phototropism).","In the relevant concentration range in <b>roots</b>, more IAA can <b>inhibit</b> cell elongation. Gravity causes IAA to collect on the lower side, so the upper side grows more and the root bends downwards (positive gravitropism).","A <b>tropism</b> is a growth response towards (positive) or away from (negative) a directional stimulus."],gate:"IAA responses depend on concentration and tissue. State the relevant range and compare growth with a control.",st:1,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: a plant on a windowsill grows towards…","opts":["the light","the dark","the cold","the door"],"a":0,"why":"Shoots grow towards light. This growth response is called phototropism."},
    {"t":"mcq","tier":"F","q":"What is a tropism?","opts":["A growth response to a directional stimulus","A movement of a whole animal towards a stimulus","A reflex response in a plant","A change in the rate of random movement"],"a":0,"fb":[null,"That is a taxis.","Plants do not have reflex arcs.","That is a kinesis."],"why":"Tropisms are growth responses in plants, towards or away from the stimulus."},
    {"t":"order","tier":"F","q":"Put these in order to explain positive phototropism in a shoot.","items":["Light shines on one side of the shoot","IAA moves to the shaded side","Cells on the shaded side elongate more","The shoot bends towards the light"],"why":"IAA collects on the shaded side and causes elongation there."},
-   {"t":"sort","tier":"F","q":"Sort each statement: shoots or roots?","cats":["Shoots","Roots"],"items":[["IAA causes cell elongation",0],["Show positive phototropism",0],["Show negative gravitropism",0],["IAA inhibits cell elongation",1],["Show positive gravitropism",1]],"why":"IAA promotes elongation in shoots but inhibits it in roots."},
-   {"t":"mcq","tier":"F","fixed":true,"q":"Look at the table. Which conclusion is supported by the results?","opts":["Light moves IAA to the shaded side","Light destroys IAA on the lit side of the shoot","IAA is only made in the dark","Light increases the total amount of IAA"],"a":0,"fb":[null,"The total is similar in light (81) and dark (81), so IAA is not destroyed.","IAA is collected in both conditions.","The totals are about the same."],"why":"The total stays about the same, but in light more is found on the shaded side.","fig":"iaaTable"},
+   {"t":"sort","tier":"F","q":"Sort each statement: shoots or roots?","cats":["Shoots","Roots"],"items":[["IAA promotes elongation in shoots in the relevant concentration range",0],["Show positive phototropism",0],["Show negative gravitropism",0],["IAA inhibits root elongation in the relevant concentration range",1],["Show positive gravitropism",1]],"why":"In the relevant concentration range, IAA promotes shoot elongation but inhibits root elongation."},
+   {"t":"mcq","tier":"F","fixed":true,"q":"Look at the table. Which conclusion is supported by the results?","opts":["More IAA is measured on the shaded side in light","Light destroys IAA on the lit side of the shoot","IAA is only made in the dark","Light increases the total amount of IAA"],"a":0,"fb":[null,"The similar totals do not establish whether any IAA was destroyed or made.","IAA is collected in both conditions.","The totals are about the same."],"why":"The measured total is similar and more is found on the shaded side in light. These endpoint measurements are consistent with redistribution but do not by themselves show movement or exclude other processes.","fig":"iaaTable"},
    {"t":"num","tier":"F","q":"Look at the table. What is the total amount of IAA collected from the shoot kept in light from one side?","a":81,"unit":"arbitrary units","why":"24 + 57 = 81.","fig":"iaaTable","alt":"fx26"},
    {"t":"num","tier":"F","q":"In a repeat experiment, a shoot lit from one side gave 18 units of IAA from the lit side and 49 units from the shaded side. What is the total amount of IAA collected?","a":67,"unit":"arbitrary units","why":"18 + 49 = 67.","alt":"fx26"},
    {"t":"two","tier":"F","q":"A root is placed on its side. On which side does IAA collect?","opts":["The lower side","The upper side","Both sides equally"],"a":0,"q2":"Which is the best reason?","opts2":["It moves down and inhibits elongation","IAA moves upwards, away from gravity","Light pulls the IAA up to the top side","IAA on the lower side is destroyed by gravity"],"a2":0,"why":"More IAA on the lower side inhibits elongation there, so the upper side grows faster and the root bends down.","fixed":true},
@@ -2593,7 +2595,7 @@ DATA.a6={
    {"t":"two","tier":"H","q":"A question asks: “Explain why a shoot bends towards light.” (3 marks) Which answer would score more marks?","cards":["Light causes IAA to move to the shaded side. The shaded side then grows more, so the shoot bends towards the light.","IAA moves to the shaded side, where it causes cell elongation. The shaded side grows faster, so the shoot bends towards the light."],"opts":["Answer A","Answer B","They would score the same"],"fixed":true,"a":1,"q2":"What is the best reason?","opts2":["B gives the effect of IAA on cells – elongation – which A leaves out","B mentions light moving the IAA, which A does not","B is longer, so it must contain more marking points","A only describes the bending, but B explains the bending using a hormone"],"a2":0,"why":"Both get the mark for IAA moving to the shaded side. Only B gets the mark for cell elongation. ‘Grows more’ is too vague.","hint":"Mark each answer against what the question asks for. Look for correct key terms used in the right way, and for points that are linked together."},
    {"t":"two","teaching":"#catchup-a6-tropisms","teachingLabel":"Related teaching: IAA and cell elongation","tier":"H","q":"A shoot is placed on its side in the dark. What happens to its direction of growth?","opts":["It bends upwards","It bends downwards","It keeps growing sideways"],"a":0,"q2":"Which is the best reason?","opts2":["More IAA on the lower side causes elongation","IAA inhibits cell elongation on the lower side of the shoot","Light is needed for any response","IAA moves to the upper side"],"a2":0,"why":"Shoots show negative gravitropism: more IAA on the lower side causes more elongation there.","fixed":true},
    {"t":"pairs","tier":"H","q":"Match each term to its meaning.","pairs":[["IAA","Indoleacetic acid"],["Tropism","Growth towards or away from a directional stimulus"],["Taxis","A whole organism moves towards or away from a directional stimulus"],["Kinesis","Speed of movement or rate of turning changes, but not direction"]],"decoys":["Growth that is not affected by the direction of a stimulus"],"why":"Plants respond by growth (tropisms). Simple organisms respond by movement: taxis is directional; kinesis is not."},
-   {"t":"mcq","tier":"H","q":"A high concentration of IAA is applied to roots. They grow more slowly than untreated roots, but still get longer. Which statement is correct?","opts":["IAA has inhibited cell elongation in the roots","IAA has made the root cells shrink in length","IAA has stopped all growth in the roots","IAA has killed the cells at the root tip"],"a":0,"fb":[null,"Inhibition means slower growth, not shrinking.","The roots still got longer.","Dead cells would not elongate at all."],"why":"Inhibited growth is still growth, just slower. In roots, a high IAA concentration inhibits cell elongation; in shoots a high IAA concentration stimulates cell elongation."},
+   {"t":"mcq","tier":"H","q":"A high concentration of IAA is applied to roots. They grow more slowly than untreated roots, but still get longer. Which statement is correct?","opts":["IAA has inhibited cell elongation in the roots","IAA has made the root cells shrink in length","IAA has stopped all growth in the roots","IAA has killed the cells at the root tip"],"a":0,"fb":[null,"Inhibition means slower growth, not shrinking.","The roots still got longer.","Dead cells would not elongate at all."],"why":"Inhibited growth is still growth, just slower. In roots, a high IAA concentration inhibits cell elongation; in shoots, the effect also depends on concentration: some concentrations promote elongation while sufficiently high concentrations can inhibit it."},
    {"t":"pick","err":true,"tier":"H","q":"A student wrote this about shoots. Tap the word that is wrong.","text":"IAA moves to the shaded side of the shoot, where it causes cell division. The shoot bends towards the light.","asks":[["Tap the word that is wrong.","division"]],"why":"IAA causes cell elongation. The cells on the shaded side elongate more, so the shoot bends towards the light."}
   ]},
 
@@ -6636,6 +6638,7 @@ function isGeneExpressionConcept(t,c){return t==='a4'&&!!c&&['code','transcripti
 function isPlantConcept(t,c){return t==='a3'&&!!c&&(c.id==='xylem'||c.id==='phloem');}
 function isEnergyConcept(t,c){return t==='a5'&&!!c&&['chemios','oxphos','lightdep','calvin'].includes(c.id);}
 function isNutrientConcept(t,c){return t==='a5'&&!!c&&['nitrogen','phosphorus','fertil'].includes(c.id);}
+function isAuxinEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='tropisms';}
 function isNeuralEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='synapse';}
 function isReplicationEvidenceConcept(t,c){return t==='a1'&&!!c&&c.id==='replication';}
 function isPopulationEvidenceConcept(t,c){return t==='a7'&&!!c&&['varsel','speciation'].includes(c.id);}
@@ -6647,7 +6650,7 @@ function isHaemoglobinConcept(t,c){return t==='a3'&&!!c&&['haemo','bohr'].includ
 function isFractionationConcept(t,c){return t==='a2'&&!!c&&c.id==='fract';}
 function isADHEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='adh';}
 function isPolymerConcept(t,c){return t==='a1'&&!!c&&['polysac','enzymes'].includes(c.id);}
-function topicLearnHref(t,c){return t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isFingerprintConcept(t,c)?'#theory-a8-fingerprint?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
+function topicLearnHref(t,c){return isAuxinEvidenceConcept(t,c)?'#auxin-evidence?route=learn':t==='a2'&&c.id==='osmosis'?'#theory-a2-osmosis':isPlantConcept(t,c)?'#plant-transport?route=learn&task=learn-'+c.id:isNutrientConcept(t,c)?'#nutrient-'+c.id+'?route=learn':isProbeConcept(t,c)?'#theory-a8-probes?route=learn':isFingerprintConcept(t,c)?'#theory-a8-fingerprint?route=learn':isImmunityConcept(t,c)?'#immunity-'+c.id+'?route=learn':'#catchup-'+t+'-'+c.id;}
 function courseLearningRoutes(links,current,unavailable){
  return '<nav class="learning-routes osm-routes" aria-label="Learning routes">'+
   [["learn","Learn"],["revise","Revise"],["challenge","Challenge"]].map(function(pair){
@@ -6664,6 +6667,7 @@ function routeInDevelopment(message,returnHref,returnLabel){
 }
 function topicChallengeHref(t,c){
  if(t==="a2"&&c.id==="osmosis")return "#theory-a2-osmosis?route=challenge";
+ if(isAuxinEvidenceConcept(t,c))return "#auxin-evidence?route=challenge";
  if(isGeneExpressionConcept(t,c))return "#gene-expression-"+c.id+"?route=challenge";
  if(isPlantConcept(t,c))return "#plant-transport?route=challenge";
  if(isNutrientConcept(t,c))return "#nutrient-"+c.id+"?route=challenge";
@@ -6694,6 +6698,13 @@ function topicRouteNav(t,c,current){
  },current,unavailable)+
  ((osmosis||isPlantConcept(t,c))&&current==="revise"?'<p><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Reteach</a></p>':'') +
  (t==='a6'&&['muscle','sliding','sliding2'].includes(c.id)&&current==='revise'?'<p><a class="al-quiet-link" href="/alevel/muscle-contraction/" target="_blank" rel="noopener noreferrer">Open muscle contraction model (opens in a new tab)</a></p>':'');
+}
+function showAuxinEvidence(params,focus){
+ var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a6-tropisms';
+ L=null;window._tc='a6';
+ render('<p class="crumb"><a href="#topic-a6">← Topic 6</a></p><h1 id="auxin-evidence-heading">IAA and growth</h1><p class="spec">AQA A-level Biology</p>'+(returning?'<p><a href="#lesson-a6-tropisms">Return to your question</a></p>':'')+'<div id="auxin-evidence-pilot"></div><p><a href="#catchup-a6-tropisms">Tropisms recap</a> · <a href="/alevel/independent-practice/auxin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
+ var host=$('#auxin-evidence-pilot');leaveOsmosisPilot=window.ALevelAuxinEvidence.mount(host,{route:params.get('route'),task:params.get('task'),returnTask:params.get('return'),modeFrom:params.get('from'),modeOverview:params.get('overview')==='1'});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
 function showNeuralEvidence(params,focus){
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a6-synapse';
@@ -6764,10 +6775,11 @@ function showTopic(t,focus){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
     h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel||'Questions')+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
-   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isReplicationEvidenceConcept(t,c)||isNeuralEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
+   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isReplicationEvidenceConcept(t,c)||isNeuralEvidenceConcept(t,c)||isAuxinEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(isGeneExpressionConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/gene-expression-evidence/">Independent Practice<span class="sr-only">: DNA and protein evidence</span></a>';
    if(isEnergyConcept(t,c))h+='<a class="al-quiet-link" href="#energy-practice">Independent Practice<span class="sr-only">: energy transfers</span></a>';
    if(isNutrientConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice<span class="sr-only">: nutrient cycles</span></a>';
+   if(isAuxinEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/auxin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: IAA evidence, opens in a new tab</span></a>';
    if(isNeuralEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: neural signalling, opens in a new tab</span></a>';
    if(isReplicationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: replication evidence, opens in a new tab</span></a>';
    if(isPopulationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/population-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: population evidence, opens in a new tab</span></a>';
@@ -8163,6 +8175,7 @@ function isLessonTeachingRoute(lesson,hash){
  var concept=lesson.t+"-"+lesson.c.id;
  if(subtopicHasRoutes(lesson.t,lesson.c)&&(hash==="challenge-"+concept||hash==="learn-"+concept))return true;
  if(isGeneExpressionConcept(lesson.t,lesson.c)&&new RegExp('^gene-expression-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
+ if(isAuxinEvidenceConcept(lesson.t,lesson.c)&&/^auxin-evidence(?:\?|$)/.test(hash))return true;
  if(isNeuralEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-synapse(?:\?|$)/.test(hash))return true;
  if(isReplicationEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a1-replication(?:\?|$)/.test(hash))return true;
  if(isPopulationEvidenceConcept(lesson.t,lesson.c)&&new RegExp('^challenge-a7-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
@@ -8190,6 +8203,7 @@ function suspendedPracticalMatches(saved,hash){
  var concept=saved.lesson.replace(/^lesson-/,"");
  if(hash==="challenge-"+concept||hash==="learn-"+concept||hash==="catchup-"+concept)return true;
  if(/^lesson-a4-(?:code|transcription|translation|mutation)$/.test(saved.lesson)&&(new RegExp('^gene-expression-'+saved.lesson.slice('lesson-a4-'.length)+'(?:\\?|$)').test(hash)||(/^catchup-a4-(?:code|transcription|translation|mutation)$/.test(saved.teaching)&&new RegExp('^gene-expression-'+saved.teaching.slice('catchup-a4-'.length)+'(?:\\?|$)').test(hash))))return true;
+ if(saved.lesson==='lesson-a6-tropisms'&&/^auxin-evidence(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a6-synapse'&&(/^(?:challenge-a6-synapse|catchup-a6-synapse\?from-neural=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a1-replication'&&(/^(?:challenge-a1-replication|catchup-a1-replication\?from-replication=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(/^lesson-a7-(?:varsel|speciation)$/.test(saved.lesson)&&(new RegExp('^challenge-'+concept+'(?:\\?|$)').test(hash)||new RegExp('^catchup-'+concept+'\\?from-population=challenge-(?:pattern|evaluate|design)$').test(hash)))return true;
@@ -8352,6 +8366,8 @@ function route(focus){
  if((m=/^theory-a8-probes(?:\?(.*))?$/.exec(h)))return showProbeScreening(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a8-fingerprint(?:\?(.*))?$/.exec(h))){var fingerprintChallengeParams=new URLSearchParams(m[1]||'');fingerprintChallengeParams.set('route','challenge');return showFingerprintEvidence(fingerprintChallengeParams,focus);}
  if((m=/^theory-a8-fingerprint(?:\?(.*))?$/.exec(h)))return showFingerprintEvidence(new URLSearchParams(m[1]||''),focus);
+ if((m=/^auxin-evidence(?:\?(.*))?$/.exec(h)))return showAuxinEvidence(new URLSearchParams(m[1]||''),focus);
+ if((m=/^challenge-a6-tropisms(?:\?(.*))?$/.exec(h))){var auxinParams=new URLSearchParams(m[1]||'');auxinParams.set('route','challenge');return showAuxinEvidence(auxinParams,focus);}
  if((m=/^challenge-a6-synapse(?:\?(.*))?$/.exec(h)))return showNeuralEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a1-replication(?:\?(.*))?$/.exec(h)))return showReplicationEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a7-(varsel|speciation)(?:\?(.*))?$/.exec(h)))return showPopulationEvidence(m[1],new URLSearchParams(m[2]||''),focus);
