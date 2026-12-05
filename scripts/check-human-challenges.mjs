@@ -68,9 +68,12 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   app.discard();
  }
 }
-assert.equal(db.questions.length,602);
-assert.equal(db.questions.filter(q=>q.unit==="f170").length,278);
-assert.equal(db.questions.filter(q=>q.unit==="f171").length,240);
+const baselineIds=JSON.parse(readFileSync(new URL("./fixtures/human-question-baseline.json",import.meta.url),"utf8"));
+const loadedIds=new Set(db.questions.map(q=>q.id));
+for(const id of baselineIds)assert(loadedIds.has(id),"Existing question missing: "+id);
+assert(db.questions.length>=baselineIds.length,"Question bank unexpectedly reduced");
+assert(db.questions.filter(q=>q.unit==="f170").length>=278,"F170 question bank unexpectedly reduced");
+assert(db.questions.filter(q=>q.unit==="f171").length>=240,"F171 question bank unexpectedly reduced");
 for(const u of ["f172","f173","f174","f175","f176","f177"])assert.equal(db.questions.filter(q=>q.unit===u).length,u==="f175"?15:["f172","f173","f176","f177"].includes(u)?14:13,u+" knowledge bank missing");
 assert.deepEqual([...new Set(db.questions.map(q=>q.type))].sort(),["best","diagram","match","multi","number","order","short","single","sort","written"].sort());
 const ids=new Set();
@@ -282,7 +285,7 @@ assert(!main.innerHTML.includes('data-k-action="skip"'),"An immediate answer rev
 mainEvents.click({target:{closest(selector){return selector==="[data-k-action]"?{dataset:{kAction:"hint"}}:null;}}});
 assert(main.innerHTML.includes('data-hint-content'),"A learner-controlled hint should appear");
 assert(JSON.parse(data.get("narajos-human-challenge-v2-session")).hintsUsed[record.queue[0]]===1,"Hint use should be recorded on the local session");
-assert.equal(window.KeystoneHumanChallenge.questionCount,602);
+assert.equal(window.KeystoneHumanChallenge.questionCount,db.questions.length,"App question count differs from loaded bank");
 // Verify the entire deterministic answer flow, not merely presence of new item types.
 function forcedQuestion(id){
  const q=db.questions.find(x=>x.id===id);assert(q,"Unknown forced test item: "+id);
