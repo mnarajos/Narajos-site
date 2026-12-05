@@ -82,6 +82,10 @@ jobs:
         run: node scripts/check-alevel-productivity-precision.mjs
       - name: Test productivity and farming evidence
         run: node scripts/check-alevel-productivity-evidence.mjs
+      - name: Test transect evidence
+        run: |
+          node scripts/check-alevel-transect-evidence.mjs
+          node scripts/check-transect-integration.mjs
       - name: Test auxin concentration evidence
         run: |
           node scripts/check-alevel-auxin-evidence.mjs
