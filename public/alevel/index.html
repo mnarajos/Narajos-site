@@ -555,6 +555,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/immunity/learning.css">
 <link rel="stylesheet" href="/alevel/polymer-specificity/learning.css">
 <link rel="stylesheet" href="/alevel/fractionation-evidence/learning.css">
+<link rel="stylesheet" href="/alevel/haemoglobin-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/adh-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/energy-transfers/activities.css">
 <link rel="stylesheet" href="/alevel/nutrient-cycles/learning.css">
@@ -636,6 +637,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/immunity/learning.js"></script>
 <script src="/alevel/polymer-specificity/learning.js"></script>
 <script src="/alevel/fractionation-evidence/learning.js"></script>
+<script src="/alevel/haemoglobin-evidence/learning.js"></script>
 <script src="/alevel/adh-evidence/learning.js"></script>
 <script src="/alevel/rp6-antimicrobial-pilot.js"></script>
 <script src="/alevel/rp5-heart-evidence.js"></script>
@@ -1025,7 +1027,7 @@ DATA.a2={
    {"t":"sort","tier":"F","q":"Tap where each feature goes: prokaryotic cells only, both, or eukaryotic cells only.","venn":["Prokaryotic","Eukaryotic"],"cats":["Prokaryotic only","Both","Eukaryotic only"],"items":[["Plasmids",0],["Capsule",0],["Murein cell wall",0],["Ribosomes",1],["Cell-surface membrane",1],["Nucleus",2],["Mitochondria",2]],"why":"Both have ribosomes and a cell-surface membrane. Prokaryotic cells can have plasmids, a capsule and a murein cell wall; eukaryotic cells have a nucleus and membrane-bound organelles such as mitochondria.","alt":"a2-prok-2"}
   ]},
 
- {id:"micro",title:"Microscopes and magnification",spec:"3.2.1.3",needs:["euk"],key:["<b>Magnification</b> = size of image ÷ size of real object.","<b>Resolution</b> is the minimum distance apart two objects can be for them to be seen as separate.","Optical microscopes use light. Light has a long wavelength, so resolution is low: you cannot see ribosomes or the inside of mitochondria.","Electron microscopes use a beam of electrons, which has a much shorter wavelength, so resolution is much higher.","A <b>transmission electron microscope</b> passes electrons through a thin specimen: very high resolution, 2-D image. A <b>scanning electron microscope</b> scans electrons across the surface: 3-D image, lower resolution than a transmission electron microscope.","Electron microscopes need a vacuum, so specimens must be dead. Preparation can create <b>artefacts</b>.","An <b>eyepiece graticule</b> is calibrated with a <b>stage micrometer</b> so that cells can be measured."],gate:"Magnification calculations with mm, µm and nm appear on almost every Paper 1.",st:4,
+ {id:"micro",title:"Microscopes and magnification",spec:"3.2.1.3",needs:["euk"],key:["<b>Magnification</b> = size of image ÷ size of real object.","<b>Resolution</b> is the minimum distance apart two objects can be for them to be seen as separate.","Optical microscopes use light. Light has a long wavelength, so resolution is low: you cannot see ribosomes or the inside of mitochondria.","Electron microscopes use a beam of electrons, which has a much shorter wavelength, so resolution is much higher.","A <b>transmission electron microscope</b> passes electrons through a thin specimen: very high resolution, 2-D image. A <b>scanning electron microscope</b> scans electrons across the surface: 3-D image, lower resolution than a transmission electron microscope.","Electron microscopes need a vacuum, so specimens must be dead. Preparation can create <b>artefacts</b>.","An <b>eyepiece graticule</b> is calibrated with a <b>stage micrometer</b> so that cells can be measured."],gate:"Use consistent units when calculating magnification.",st:4,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"prerequisiteOnly":true,"q":"From GCSE: what is a microscope used for?","opts":["To see things that are too small to see by eye","To measure the mass of cells","To count the number of organisms in a field","To make cells grow more quickly"],"a":0,"why":"A microscope magnifies small objects, such as cells."},
    {"t":"mcq","tier":"F","q":"In simple words, what does resolution mean?","opts":["How close two points can be and still be seen as two separate points","How many times bigger the image looks than the real object when seen through the lens","How bright and clear the image looks","How much of the specimen can be seen at once"],"a":0,"fb":[null,"That is magnification.","Brightness does not decide whether two points can be told apart.","That is the field of view."],"why":"High resolution means you can tell apart two points that are very close together."},
@@ -1552,7 +1554,7 @@ DATA.a3={
    {"t":"mcq","tier":"F","q":"Which graph shows the oxyhaemoglobin dissociation curve?","ax":["Partial pressure of oxygen","Saturation with oxygen"],"opts":["S-shaped (sigmoid) curve","Rises steeply from the start, then levels off","Rises steadily in a straight line","Rises more and more steeply"],"graphs":["sig","plat","lin","expo"],"a":0,"fb":[null,"The first oxygen binds with difficulty, so the curve starts shallow before it becomes steep.","Saturation cannot keep rising in a straight line; it levels off as haemoglobin nears 100%.","Saturation levels off near 100%, so the curve cannot keep getting steeper."],"why":"Binding the first oxygen is difficult; it changes the shape of haemoglobin so the next ones bind more easily (steep middle). As saturation approaches 100%, fewer binding sites remain available, so the curve levels off: an S shape."}
   ]},
 
- {id:"bohr",title:"The Bohr effect and different haemoglobins",spec:"3.3.4.1",needs:["haemo"],key:["The <b>Bohr effect</b>: a higher concentration of carbon dioxide lowers the affinity of haemoglobin for oxygen. The curve shifts to the <b>right</b>, so more oxygen is unloaded in respiring tissues.","Carbon dioxide forms an acid in the blood, lowering the pH. This changes the shape of the haemoglobin.","Different organisms have different types of haemoglobin with different oxygen transport properties.","A curve to the <b>left</b> (higher affinity) suits a <b>foetus</b> or an animal in a <b>low-oxygen environment</b>. A curve to the <b>right</b> (lower affinity) suits a small, active animal with a high metabolic rate."],gate:"Left = loads more easily. Right = unloads more easily. Every curve question reduces to this.",st:3,
+ {id:"bohr",title:"The Bohr effect and different haemoglobins",spec:"3.3.4.1",needs:["haemo"],key:["The <b>Bohr effect</b>: a higher concentration of carbon dioxide lowers the affinity of haemoglobin for oxygen. The curve shifts to the <b>right</b>, so more oxygen is unloaded in respiring tissues.","Carbon dioxide forms an acid in the blood, lowering the pH. This changes the shape of the haemoglobin.","Different organisms have different types of haemoglobin with different oxygen transport properties.","A curve to the <b>left</b> (higher affinity) suits a <b>foetus</b> or an animal in a <b>low-oxygen environment</b>. A curve to the <b>right</b> (lower affinity) suits a small, active animal with a high metabolic rate."],gate:"At the same oxygen partial pressure, a left shift means higher affinity. Compare lung and tissue saturations to judge unloading.",st:3,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"prerequisiteOnly":true,"q":"From GCSE: which gas is produced by respiring cells?","opts":["Carbon dioxide","Oxygen","Nitrogen","Hydrogen"],"a":0,"why":"Respiring cells produce carbon dioxide. This lesson is about how carbon dioxide affects haemoglobin."},
    {"t":"mcq","tier":"F","fixed":true,"q":"Look at the graph. Which curve shows the blood in an actively respiring muscle?","opts":["High CO₂","Low CO₂","Both curves","Neither curve"],"a":0,"fb":[null,"Respiring muscle produces CO₂, so the CO₂ concentration is high.","The two curves show different CO₂ concentrations; only one matches muscle.","One of the curves matches the conditions in a respiring muscle."],"why":"Respiring cells release CO₂. The high CO₂ curve is shifted to the right: the Bohr effect.","fig":"dissocCurve"},
@@ -6638,6 +6640,7 @@ function isProductivityConcept(t,c){return t==='a5'&&!!c&&['productivity','farmi
 function isProbeConcept(t,c){return t==='a8'&&!!c&&c.id==='probes';}
 function isFingerprintConcept(t,c){return t==='a8'&&!!c&&c.id==='fingerprint';}
 function isImmunityConcept(t,c){return t==='a2'&&!!c&&['cellmed','humoral','vaccines'].includes(c.id);}
+function isHaemoglobinConcept(t,c){return t==='a3'&&!!c&&['haemo','bohr'].includes(c.id);}
 function isFractionationConcept(t,c){return t==='a2'&&!!c&&c.id==='fract';}
 function isADHEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='adh';}
 function isPolymerConcept(t,c){return t==='a1'&&!!c&&['polysac','enzymes'].includes(c.id);}
@@ -6665,6 +6668,7 @@ function topicChallengeHref(t,c){
  if(isFingerprintConcept(t,c))return "#theory-a8-fingerprint?route=challenge";
  if(isImmunityConcept(t,c))return "#immunity-"+c.id+"?route=challenge";
  if(isPolymerConcept(t,c))return "#polymer-"+c.id+"?route=challenge";
+ if(isHaemoglobinConcept(t,c))return "#challenge-a3-"+c.id;
  return "#challenge-"+t+"-"+c.id;
 }
 function examTechniqueSet(c){
@@ -6681,7 +6685,7 @@ function topicRouteNav(t,c,current){
  var challenge=topicChallengeHref(t,c);
  var hasLearn=subtopicHasLearn(t,c), unavailable=[];
  if(!hasLearn)unavailable.push("learn");
- if(challenge.startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isReplicationEvidenceConcept(t,c))unavailable.push("challenge");
+ if(challenge.startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isReplicationEvidenceConcept(t,c))unavailable.push("challenge");
  return courseLearningRoutes({
   learn:hasLearn?topicLearnHref(t,c):"#learn-"+t+"-"+c.id,revise:"#lesson-"+t+"-"+c.id,challenge:challenge
  },current,unavailable)+
@@ -6750,7 +6754,7 @@ function showTopic(t,focus){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
     h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel||'Questions')+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
-   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isReplicationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
+   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isReplicationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(isGeneExpressionConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/gene-expression-evidence/">Independent Practice<span class="sr-only">: DNA and protein evidence</span></a>';
    if(isEnergyConcept(t,c))h+='<a class="al-quiet-link" href="#energy-practice">Independent Practice<span class="sr-only">: energy transfers</span></a>';
    if(isNutrientConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice<span class="sr-only">: nutrient cycles</span></a>';
@@ -6760,6 +6764,7 @@ function showTopic(t,focus){
    if(isProbeConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/">Independent Practice<span class="sr-only">: DNA probes and screening</span></a>';
    if(isFingerprintConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/">Independent Practice<span class="sr-only">: genetic fingerprint evidence</span></a>';
    if(isImmunityConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/immunity-evidence/">Independent Practice<span class="sr-only">: specific immunity and evidence</span></a>';
+   if(isHaemoglobinConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/haemoglobin-evidence/">Independent Practice<span class="sr-only">: oxygen supply and exchange</span></a>';
    if(isFractionationConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/fractionation-evidence/">Independent Practice<span class="sr-only">: cell fractionation evidence</span></a>';
    if(isADHEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/adh-evidence/">Independent Practice<span class="sr-only">: ADH and water balance evidence</span></a>';
    if(isPolymerConcept(t,c))h+='<a class="al-quiet-link" href="#polymer-'+c.id+'?route=learn">Unfamiliar polymers: Learn</a><a class="al-quiet-link" href="/alevel/independent-practice/polymer-evidence/">Independent Practice<span class="sr-only">: carbohydrate structure and enzyme evidence</span></a>';
@@ -7040,6 +7045,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(isProbeConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isFingerprintConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isImmunityConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="#immunity-'+c.id+'?route=learn">Specific response: Learn</a> · <a class="al-quiet-link" href="/alevel/independent-practice/immunity-evidence/">Independent Practice</a></p>';
+ if(isHaemoglobinConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/haemoglobin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isFractionationConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fractionation-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isADHEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/adh-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(t==='a2'&&c.id==='hiv')practicalAction+='<p><a class="al-quiet-link" href="#immunity-hiv?route=learn&amp;task=learn-elisa">Worked indirect ELISA</a></p>';
@@ -7064,7 +7070,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(!returnRoute&&t==='a7'&&c.id==='fieldwork'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a4-sampling'&&window.ALevelRunningMean)
   h+=window.ALevelRunningMean.render('a7','fieldwork',0);
  if(returnRoute){
-  h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← Return to your question</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
+  h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← '+(/^challenge-a3-(?:haemo|bohr)/.test(returnRoute)?'Return to your Challenge question':'Return to your question')+'</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
    catchupChunks(notes,synapse,t,c.id)+'</section>';
   if(window.KeystoneCatchupVisuals)h+=window.KeystoneCatchupVisuals.render(t,c.id);
   if(rp4Return&&suspendedA1Lesson&&suspendedA1Lesson.teaching==="catchup-a2-membrane")h+='<p><a class="al-quiet-link" href="#catchup-a2-membrane">Return to Topic 2 teaching</a></p>';
@@ -8063,6 +8069,13 @@ function showADHEvidence(params,focus){
  leaveOsmosisPilot=window.ALevelADHEvidence.mount(host,{task:params.get("task")});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
+function showHaemoglobinEvidence(concept,params,focus){
+ L=null;window._tc="a3";
+ var returning=suspendedA1Lesson&&/^lesson-a3-(?:haemo|bohr)$/.test(suspendedA1Lesson.lesson);
+ render('<p class="crumb"><a href="#topic-a3">← Topic 3: Exchange and transport</a></p><h1 id="haemo-heading">Haemoglobin evidence</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>':'')+'<div id="haemo-pilot"></div><p><a href="/alevel/independent-practice/haemoglobin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a> · <a href="#lesson-a3-pass3">Geese passage practice</a> · <a href="#exam-extended">Extended answers</a></p>',focus);
+ var host=$("#haemo-pilot");leaveOsmosisPilot=window.ALevelHaemoglobinEvidence.mount(host,{task:params.get("task"),integrated:true,concept:concept});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
 function showFractionationEvidence(params,focus){
  L=null;window._tc="a2";
  var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==="lesson-a2-fract";
@@ -8145,6 +8158,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isProductivityConcept(lesson.t,lesson.c)&&new RegExp('^productivity-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(isProbeConcept(lesson.t,lesson.c)&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(isFingerprintConcept(lesson.t,lesson.c)&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
+ if(isHaemoglobinConcept(lesson.t,lesson.c)&&/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash))return true;
  if(isFractionationConcept(lesson.t,lesson.c)&&/^challenge-a2-fract(?:\?|$)/.test(hash))return true;
  if(isADHEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-adh(?:\?|$)/.test(hash))return true;
  if(isPolymerConcept(lesson.t,lesson.c)&&new RegExp('^(?:polymer-|challenge-a1-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
@@ -8172,6 +8186,7 @@ function suspendedPracticalMatches(saved,hash){
  if(/^lesson-a5-(?:productivity|farming)$/.test(saved.lesson)&&new RegExp('^(?:(?:productivity-|challenge-a5-)'+concept.replace(/^a5-/, '')+'(?:\\?|$)|catchup-a5-'+concept.replace(/^a5-/, '')+'\\?from-productivity=)').test(hash))return true;
  if(saved.lesson==='lesson-a8-probes'&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a8-fingerprint'&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
+ if(/^lesson-a3-(?:haemo|bohr)$/.test(saved.lesson)&&(/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash)||/^catchup-a3-(?:haemo|bohr)\?from-haemo=challenge-(?:affinity|unload|altitude|low-oxygen|evaluate)$/.test(hash)))return true;
  if(saved.lesson==='lesson-a2-fract'&&(/^(?:challenge-a2-fract)(?:\?|$)/.test(hash)||/^catchup-a2-fract\?from-fractionation=challenge-(?:transfer|enrichment|recovery|decision|design)$/.test(hash)))return true;
  if(saved.lesson==='lesson-a6-adh'&&(/^challenge-a6-adh(?:\?|$)/.test(hash)||/^catchup-a6-adh\?from-adh=challenge-(?:feedback|response|interpret|gradient|design)$/.test(hash)))return true;
  if(/^lesson-a1-(?:polysac|enzymes)$/.test(saved.lesson)&&new RegExp('^(?:polymer-|challenge-a1-)'+saved.lesson.slice('lesson-a1-'.length)+'(?:\\?|$)').test(hash))return true;
@@ -8291,6 +8306,7 @@ function route(focus){
  if(h==="catchup")return showCatchupIndex(focus);
  if((m=/^catchup-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showCatchupTopic(m[1],focus);
  if((m=/^catchup-a2-membrane\?return=rp4-(revise-(?:barriers|method|evidence|transfer))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.membrane,null,focus,"practical-4?route=revise&task="+m[1]);
+ if((m=/^catchup-a3-(haemo|bohr)\?from-haemo=(challenge-(?:affinity|unload|altitude|low-oxygen|evaluate))$/.exec(h)))return showCatchup('a3',DATA.a3.byId[m[1]],null,focus,'challenge-a3-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-fract\?from-fractionation=(challenge-(?:transfer|enrichment|recovery|decision|design))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.fract,null,focus,null,m[1]);
  if((m=/^catchup-a6-adh\?from-adh=(challenge-(?:feedback|response|interpret|gradient|design))$/.exec(h)))return showCatchup("a6",DATA.a6.byId.adh,null,focus,null,null,m[1]);
  if((m=/^catchup-a1-replication\?from-replication=(challenge-(?:prediction|first|second|third|evaluate))$/.exec(h)))return showCatchup('a1',DATA.a1.byId.replication,null,focus,'challenge-a1-replication?task='+m[1]);
@@ -8312,6 +8328,7 @@ function route(focus){
  if((m=/^gene-expression-(code|transcription|translation|mutation)(?:\?(.*))?$/.exec(h)))return showGeneExpression(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a1-(polysac|enzymes)(?:\?(.*))?$/.exec(h))){var polymerChallengeParams=new URLSearchParams(m[2]||'');polymerChallengeParams.set('route','challenge');return showPolymerEvidence(m[1],polymerChallengeParams,focus);}
  if((m=/^polymer-(polysac|enzymes)(?:\?(.*))?$/.exec(h)))return showPolymerEvidence(m[1],new URLSearchParams(m[2]||''),focus);
+ if((m=/^challenge-a3-(haemo|bohr)(?:\?(.*))?$/.exec(h)))return showHaemoglobinEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a2-fract(?:\?(.*))?$/.exec(h)))return showFractionationEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a6-adh(?:\?(.*))?$/.exec(h)))return showADHEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a2-(cellmed|humoral|vaccines)(?:\?(.*))?$/.exec(h))){var immunityChallengeParams=new URLSearchParams(m[2]||'');immunityChallengeParams.set('route','challenge');return showImmunityLearning(m[1],immunityChallengeParams,focus);}
