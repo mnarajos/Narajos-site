@@ -49,6 +49,8 @@ assert.doesNotMatch(essayKey,/keeps being depolarised/i);
 const essayQuestions=questions('ewhy','elink');
 const essayMatch=question(essayQuestions,'Match each Why? prompt to an example.');
 assert.match(essayMatch.pairs.find(pair=>pair[0]==='What would happen if it stopped?')[1],/After acetylcholine is released.*inhibiting acetylcholinesterase can prolong postsynaptic stimulation/i);
+const essayMechanism=question(essayQuestions,'How: “Acetylcholinesterase hydrolyses acetylcholine in the synaptic cleft.” Which Why? uses prompt 2 (what if it stopped)?');
+assert.match(essayMechanism.opts[essayMechanism.a],/After acetylcholine is released.*inhibiting the enzyme can prolong postsynaptic stimulation/i);
 const junctionSort=question(summation,'Sort each feature: neuromuscular junction, cholinergic synapse between neurones, or both?');
 assert.equal(junctionSort.why,'Both are cholinergic; the neuromuscular junction links a motor neurone to a muscle.');
 const muscleFigures=readFileSync('public/alevel/catchup-muscle-figures.js','utf8');
