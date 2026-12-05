@@ -1,5 +1,6 @@
 import { appendTransfer } from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
+import { removeRepeatedFigures } from "./figure-dedupe.js";
 import { seniorHints } from "./school-catchup-senior-hints.js";
 
 // One-page layout for the Year 9, 10 and 11 lessons. Teaching and questions
@@ -146,6 +147,9 @@ export function mountInlineJourney(host, model, lesson) {
     extra.append(questionCard(retry, hints.retry || retry.clue || retry.hint, steps.length + 1, "Extra question", id, lastTeachId));
     add(extra);
   }
+
+  // A figure repeated in the notes and the worked example is shown once.
+  removeRepeatedFigures(model);
 
   const sessionKey = "narajos.catchup.inline." + progressKey;
   let saved = {};

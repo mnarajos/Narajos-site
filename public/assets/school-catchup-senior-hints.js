@@ -305,4 +305,14 @@ export const seniorHints = {
     "A small reading error is a smaller fraction of a long distance. What does that mean for accuracy?",
     "Distinguish the marker, which moves up and down, from the pattern, which travels along the rope."
   ], retry: "Divide the distance by the number of wavelengths between the first and fourth crests."},
+  "infrared-evidence": {steps: [
+    "Reread what the detector measures. It does not measure temperature of the cube’s inside.",
+    "Radiation spreads out as it travels. What would a different distance do to the amount reaching the detector?",
+    "Change one thing only: the surface finish. Which conditions must stay the same?"
+  ], retry: "The detector distance and angle must be the same for both faces."},
+  "plant-transport": {steps: [
+    "Reread the key idea. Which tissue carries dissolved sugars?",
+    "Compare the humidity inside the leaf with the air outside. What happens to the difference when outside humidity rises?",
+    "The bulb has no leaves. Which tissue carries sugar, and where does the sugar come from?"
+  ], retry: "Sugars made in the leaves travel to the tuber. Which tissue carries them?"},
 };

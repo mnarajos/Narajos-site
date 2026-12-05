@@ -3,6 +3,10 @@
 // Usage: node scripts/audit-senior-text.mjs [--all]
 import { year9 } from "../public/assets/school-catchup-year9.js";
 import { gcseCatchup } from "../public/assets/gcse-catchup-data.js";
+import { seniorHints } from "../public/assets/school-catchup-senior-hints.js";
+
+// These three keep their own native flows and hints.
+const native = new Set(["photosynthesis-limits", "salt-electrolysis", "respiration-exercise"]);
 
 const all = {...year9, ...gcseCatchup};
 const words = text => text.trim().split(/\s+/).filter(Boolean).length;
@@ -15,7 +19,7 @@ for (const [id, lesson] of Object.entries(all)) {
   lesson.steps.forEach((step, i) => {
     texts.push([`step${i + 1} prompt`, step.prompt], [`step${i + 1} reasoning`, step.reasoning]);
     if (step.teach) texts.push([`step${i + 1} teach`, step.teach[1]]);
-    if (!step.hint && !step.clue) issues.push(`step${i + 1} has no question-specific hint`);
+    if (!native.has(id) && !seniorHints[id]?.steps?.[i]) issues.push(`step${i + 1} has no question-specific hint`);
   });
   texts.push(["retry prompt", lesson.retry.prompt]);
   for (const [name, text] of texts) {
@@ -23,7 +27,7 @@ for (const [id, lesson] of Object.entries(all)) {
     for (const sentence of long(text)) issues.push(`${name}: ${words(sentence)} words: ${sentence.slice(0, 90)}`);
   }
   if (/\?/.test(lesson.notice)) issues.push("notice is a question");
-  if (!lesson.steps.some(step => step.teach)) issues.push("no teaching before the questions");
+  if (!lesson.steps.some(step => step.teach || step.worked)) issues.push("no teaching before the questions");
   const imperative = /^(find|trace|compare|look|read|use|press|choose)/i.test(lesson.notice);
   rows.push([id, lesson.year, lesson.code, lesson.steps.length, imperative ? "instr" : "other", issues]);
 }

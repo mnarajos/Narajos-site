@@ -1,3 +1,4 @@
+import { applyNotices } from "./school-catchup-notices.js";
 import { investigations } from "./gcse-investigations.js";
 import { question } from "./school-catchup-journey.js";
 import { priorityCatchup, distanceWorkedGraph, velocityWorkedGraph } from "./gcse-catchup-priority.js";
@@ -829,3 +830,5 @@ for (const lesson of Object.values(gcseCatchup)) for (const step of lesson.steps
   const render = step.worked.visual;
   step.worked.visual = () => readableGcseFigure(render);
 }
+
+applyNotices(gcseCatchup);
