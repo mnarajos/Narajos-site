@@ -124,6 +124,8 @@ jobs:
         run: node scripts/check-alevel-topic8-precision.mjs
       - name: Test A-level genetic fingerprint evidence
         run: node scripts/check-alevel-fingerprint-evidence.mjs
+      - name: Test A-level recombinant-DNA evidence
+        run: node scripts/check-alevel-recombinant-evidence.mjs
       - name: Test muscle contraction simulation
         run: node scripts/check-muscle-contraction.mjs
       - name: Test required-practical navigation
