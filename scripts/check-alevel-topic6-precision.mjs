@@ -54,15 +54,51 @@ const fasting=question(ctx,fastPrompt);
 assert.equal(fasting.t,'short');assert.equal(fasting.marks.length,4);
 assert.match(fasting.marks.join(' '),/could fall lower.*glucagon response.*glycogen.*gluconeogenesis/is);
 assert.doesNotMatch(fasting.marks.join(' '),/would fall below normal/i);
+const passSource=source.slice(source.indexOf('{id:"pass6"'),source.indexOf('{id:"pass6b"'));
+const passage=JSON.parse(passSource.match(/passage:(\{[^\n]+\}),st:/)[1]);
+assert.equal(passage.lines.length,12);
+assert.match(passage.src,/trial results.*hypothetical/i);
+assert.match(passage.lines[10],/hypothetical trial.*60 patients/i);
+assert.match(passage.lines[11],/41 of them.*pain was less severe/i);
+const pass=questions('pass6','pass6b'),percentages=pass.filter(q=>q.alt==='p6pct');
+assert.equal(percentages.length,2);
+assert.equal(pass[4],percentages[0]);assert.equal(pass[5],percentages[1]);
+assert.equal(percentages[0].a,68.3);assert(Math.abs(41/60*100-percentages[0].a)<.06);
+assert.match(percentages[0].q,/Lines 11–12/);assert.match(percentages[0].why,/41 ÷ 60 × 100 = 68\.3%/);
+assert.equal(percentages[1].a,75);assert.equal(36/48*100,percentages[1].a);
+assert.match(percentages[1].q,/second hypothetical trial.*36 of 48/i);
+assert.match(percentages[1].why,/36 ÷ 48 × 100 = 75%/);
+const evaluation=question(pass,'The company says the trial in lines 11–12 proves that the toxin relieves neck pain. Which is the best evaluation?');
+assert.equal(pass[7],evaluation);
+assert.equal(evaluation.a,0);assert.match(evaluation.opts[evaluation.a],/does not report a placebo group/i);
+assert.match(evaluation.why,/does not say whether a placebo group was used/i);
+assert.doesNotMatch(evaluation.opts[0]+' '+evaluation.why,/no group was given|without a placebo group|self-reported.*invalid/i);
+assert.match(evaluation.fb[1],/does not show the toxin caused/i);
+assert.match(evaluation.fb[2],/could reduce pain/i);
+const beyond=source.slice(source.indexOf('{id:"ebeyond"'),source.indexOf('\nvar CARDS='));
+const beyondKey=beyond.slice(0,beyond.indexOf('\n  qs:['));
+assert.match(beyondKey,/Organophosphates.*inhibit acetylcholinesterase.*hydrolysed more slowly.*can remain available longer.*prolong stimulation/is);
+assert.match(beyondKey,/severe exposure.*can cause.*may lead/is);
+assert.doesNotMatch(beyondKey,/acetylcholine is not hydrolysed|membrane stays depolarised/i);
+const beyondQuestions=beyond.split('\n').map(line=>line.trim()).filter(line=>line.startsWith('{"t":')).map(line=>JSON.parse(line.replace(/,$/,'')));
+const nervePrompt='Using card 1: how can nerve agents prolong stimulation at a neuromuscular junction?';
+const nerve=question(beyondQuestions,nervePrompt);
+assert.equal(beyondQuestions[2],nerve);
+assert.equal(nerve.a,0);assert.match(nerve.opts[nerve.a],/hydrolysed more slowly.*stimulate receptors for longer/i);
+assert.match(nerve.why,/available longer.*continue to bind receptors.*prolong depolarising stimulation/is);
+assert.match(nerve.why,/effect on contraction depends on the conditions/i);
+assert.match(nerve.fb[1],/receptor blocking.*not inhibition/i);
+assert.match(nerve.fb[2],/reduced transmitter release.*not inhibition/i);
+assert.match(nerve.fb[3],/slows.*acetylcholine hydrolysis/i);
 
 const {server,base}=await servePublic();
 const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium');
 const browser=await chromium.launch(systemChromium?{executablePath:'/usr/bin/chromium'}:{});
 const errors=[];
-async function seek(page,id,prompt){
+async function seek(page,id,prompt,topic='a6'){
  await page.goto(`${base}/alevel/`);
  await page.evaluate(()=>{localStorage.clear();sessionStorage.clear();});
- await findQuestion(page,`${base}/alevel/#lesson-a6-${id}`,page.locator('#qf legend').filter({hasText:prompt}));
+ await findQuestion(page,`${base}/alevel/#lesson-${topic}-${id}`,page.locator('#qf legend').filter({hasText:prompt}));
 }
 async function select(page,text){
  const input=page.locator('#qf').getByText(text,{exact:true}).locator('..').locator('input');
@@ -185,8 +221,68 @@ try {
    assert.match(await page.locator('#fb').innerText(),/written response self-reviewed/i);
    assert.equal(await page.locator('#fb [data-learning-feedback="correct"]').count(),0,'self-review is not claimed as checked success');
    await reflows(page);await page.screenshot({path:`/tmp/narajos-a6-fasting-${width}.png`,fullPage:true});
+
+   // The essay card and its real question retain the key and explain the
+   // direct effect without claiming a guaranteed contraction outcome.
+   await seek(page,'ebeyond',nervePrompt,'p3w');
+   await select(page,'Nerve agents block acetylcholine receptors, so no depolarisation can occur at all');
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/receptor blocking.*not inhibition of acetylcholinesterase/is);
+   assert.match(await page.locator('#fb').innerText(),/available longer.*prolong depolarising stimulation/is);
+   await reflows(page);
+   await seek(page,'ebeyond',nervePrompt,'p3w');
+   await select(page,'Acetylcholine is hydrolysed more slowly, so it can stimulate receptors for longer');
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'nerve-agent answer is accepted');
+   const nerveFeedback=await page.locator('#fb').innerText();
+   assert.match(nerveFeedback,/effect on contraction depends on the conditions/i);
+   await reflows(page);
+   await page.screenshot({path:`/tmp/narajos-a6-nerve-agent-${width}.png`,fullPage:true});
+   await page.locator('#act').press('Enter');await page.locator('#qf legend').waitFor();
+
+   // The hypothetical passage does not establish whether a control existed.
+   await seek(page,'pass6','The company says the trial');
+   assert.match(await page.locator('#psg').textContent(),/hypothetical trial.*60 patients.*41 of them/is);
+   assert.match(await page.locator('#psg .psrc').innerText(),/trial results.*hypothetical/i);
+   await select(page,'41 of 60 is over two thirds of the patients, so this proves the toxin works');
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/high proportion does not show the toxin caused the improvement/i);
+   assert.match(await page.locator('#fb').innerText(),/does not say whether a placebo group was used/i);
+   await reflows(page);
+   await seek(page,'pass6','The company says the trial');
+   await select(page,'The passage does not report a placebo group, so the result alone cannot show the cause');
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'evidence evaluation is accepted');
+   const evaluationFeedback=await page.locator('#fb').innerText();
+   assert.match(evaluationFeedback,/does not say whether a placebo group was used/i);
+   assert.match(evaluationFeedback,/suitable control group would help test/i);
+   assert.doesNotMatch(evaluationFeedback,/self-reported.*invalid|without a placebo group/i);
+   await reflows(page);
+   await page.screenshot({path:`/tmp/narajos-a6-trial-evaluation-${width}.png`,fullPage:true});
+   await page.locator('#act').press('Enter');await page.locator('#qf legend').waitFor();
+
+   // Each rotating percentage version is rendered and checked in its actual
+   // lesson, using separate pages to select the two existing variants.
+   for(const [index,q] of percentages.entries()){
+    const variant=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+    variant.on('pageerror',e=>errors.push(e.message));
+    await variant.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
+    try{
+     await variant.addInitScript(value=>{Math.random=()=>value;},index===0?0:.999);
+     const prompt=index===0?'calculate the percentage of patients whose pain was less severe':'In a second hypothetical trial, 36 of 48 patients';
+     await findQuestion(variant,`${base}/alevel/#lesson-a6-pass6`,variant.locator('#qf legend').filter({hasText:prompt}));
+     assert.match(await variant.locator('#psg').textContent(),/hypothetical trial/i);
+     assert.match(await variant.locator('#psg .psrc').innerText(),/trial results.*hypothetical/i);
+     await variant.locator('#numin').fill(String(q.a));await variant.locator('#act').press('Enter');
+     await variant.locator('#fb').waitFor({state:'visible'});
+     assert(await variant.locator('#fb [data-learning-feedback="correct"]').count(),`percentage variant ${index+1} is accepted`);
+     assert.match(await variant.locator('#fb').innerText(),index===0?/41 ÷ 60 × 100 = 68\.3%/:/36 ÷ 48 × 100 = 75%/);
+     await reflows(variant);
+     await variant.screenshot({path:`/tmp/narajos-a6-trial-percent-${index+1}-${width}.png`,fullPage:true});
+    }finally{await variant.close();}
+   }
   } finally {await page.close();}
  }
  assert.deepEqual(errors,[],'no page errors');
- console.log('Topic 6 precision: keyed variants, wrong/correct feedback, teaching/Back restoration, model self-review and 320/1280px passed.');
+ console.log('Topic 6 precision: keyed variants, wrong/correct feedback, synapse teaching/Back restoration, model self-review and 320/1280px passed.');
 } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
