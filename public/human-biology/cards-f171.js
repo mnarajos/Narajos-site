@@ -86,5 +86,11 @@ window.KeystoneF171Recall = [
     ["What can random allocation reduce when comparing treatments?", "Systematic differences between groups at the start, including differences due to selection."],
     ["Why does very short follow-up limit a safety claim?", "Late harms may occur after the observation period."],
     ["What does an association establish about cause?", "It establishes a relationship in the observed data. Further evidence is needed to infer causation."]
+  ]],
+  ["5.1.2", "Health data analytics", [
+    ["What is the usual order of a simple health data analytics workflow?", "Collect observations; extract relevant records; transform them into a suitable form; analyse patterns; interpret the findings; report them."],
+    ["Two clinics record the same measurement in different units; some values are blank. What should happen before the values are combined?", "Check the source units and convert valid measurements to a consistent unit. Flag blank values as missing and document how they are handled; do not turn them into zero."],
+    ["How do descriptive, diagnostic, predictive and prescriptive analytics differ?", "Descriptive analytics summarise what happened; diagnostic analytics investigate possible reasons; predictive analytics estimate what may happen; prescriptive analytics suggest actions. The results do not guarantee a cause or future outcome."],
+    ["A fictional clinic has 40 appointment records: 20 confirmed attended, 10 confirmed did not attend and 10 have missing status. Report a finding and a limitation.", "20 of 40 records, or 50%, are confirmed as attended. Ten records have unknown status, so the actual attendance proportion could be higher; they must not all be counted as non-attendance. This summary does not establish why people attended or missed appointments."]
   ]]
 ];

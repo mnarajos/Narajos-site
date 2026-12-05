@@ -447,7 +447,19 @@
       revision: 1,
       goal: "Use outcomes, group differences and uncertainty to decide what a fictional study supports about cause.",
       activate: ["Quick check: what is a confounding variable?", "A difference linked to both the group someone is in and the outcome. It can help explain a difference even if the intervention has no effect."],
-      explain: ["Identify the outcome and compare the groups. Then ask how the groups were formed, what else differed and how much uncertainty remains. Random allocation helps reduce systematic differences. A modest sample or short follow-up still limits the conclusion."],
+      explain: [
+        "Identify the outcome and compare the groups. Then ask how the groups were formed, what else differed and how much uncertainty remains. Random allocation helps reduce systematic differences. A modest sample or short follow-up still limits the conclusion.",
+        "An analytics workflow collects observations, extracts relevant records, transforms them into a consistent usable form, analyses patterns, interprets their meaning and reports the findings. Check units and missing values during preparation: a blank is unknown, not zero.",
+        "Descriptive analytics summarise what happened; diagnostic analytics investigate possible reasons; predictive analytics estimate what may happen; prescriptive analytics suggest actions. A prediction is uncertain, and looking for an explanation does not by itself prove a cause."
+      ],
+      compare: {caption:"Follow a fictional clinic data workflow",head:["Stage", "Example"],rows:[
+        ["Collect", "Record attendance at appointments."],
+        ["Extract", "Select records for the period being studied."],
+        ["Transform", "Use consistent categories and flag missing status."],
+        ["Analyse", "Calculate the proportion confirmed to have attended."],
+        ["Interpret", "Explain what the proportion can and cannot show."],
+        ["Report", "Communicate the finding and its limitations."]
+      ]},
       table: study,
       focusCells: [["0:1", "1:1"], [], ["0:0", "1:0"]],
       nodes: ["Compare the outcome", "Find another explanation", "Qualify the conclusion"],
