@@ -1305,7 +1305,9 @@ window.ALevelTeachingFamilies.a2fractionation = {
   model:[
     "Homogenise tissue in a cold, isotonic, buffered solution and filter. Spin the filtrate: retain the pellet separately and transfer the supernatant (the liquid above it) to the next, faster spin. Water crosses membranes in both directions in an isotonic solution, with no net movement when water potentials are equal.",
     "The table compares two fractions. Marker activity is measured per mg of total protein; one unit (U) converts 1 µmol of substrate per minute under the assay conditions. The mitochondrial marker is an enzyme associated with mitochondria; the lysosomal marker is associated with lysosomes.",
-    "Fraction B has a higher mitochondrial marker activity per mg protein than A (8 versus 2 U mg⁻¹), which supports mitochondrial enrichment in B relative to A. B also has lysosomal marker activity (1 U mg⁻¹): these measurements do not establish that it contains only mitochondria."
+    "Fraction B has a higher mitochondrial marker activity per mg protein than A (8 versus 2 U mg⁻¹), which supports mitochondrial enrichment in B relative to A. B also has lysosomal marker activity (1 U mg⁻¹): these measurements do not establish that it contains only mitochondria.",
+    "Now suppose pellet B contains 3 mg of total protein. Its total mitochondrial marker activity is 3 mg × 8 U mg⁻¹ = 24 U. If the starting homogenate had 60 U, the percentage recovered in B is 24 ÷ 60 × 100 = 40%. This is activity recovered, not the percentage of mitochondria.",
+    "If that starting homogenate contained 30 mg protein, its specific mitochondrial marker activity was 60 ÷ 30 = 2 U mg⁻¹. B has 8 ÷ 2 = 4 times this activity per mg protein. This compares the same marker in the two samples; neither calculation proves purity or intactness."
   ],
   evidence:["Worked comparison: pellet marker activity per mg total protein",["Pellet","Mitochondrial marker (U mg⁻¹)","Lysosomal marker (U mg⁻¹)"],[["A","2","6"],["B","8","1"]]],
   tasks:[

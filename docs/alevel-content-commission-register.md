@@ -54,6 +54,9 @@ The focused Cells audit also used the AS [2017 7401/1 mark scheme, Q7.1](https:/
 for fractionation and [2022 7401/1 mark scheme, Q3.2–3.4](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74011-MS-JUN22.PDF)
 for microscopy comparisons, resolution and size calculations. These guide task
 demand; they do not establish topic frequency or the snapshot-time assumption.
+The fractionation package also uses [2022 7402/1 mark scheme Q7.2](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2022/june/AQA-74021-MS-JUN22.PDF#page=20)
+for the staged-spin and pellet/supernatant assessment context; the new data are
+original simulated teaching, not AQA questions.
 
 The focused remaining Topic 2 and 5 review used the AQA [Cells specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/cells)
 and [energy-transfer specification](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/energy-transfers-in-and-between-organisms-a-level-only).
@@ -83,7 +86,7 @@ are unverified.
 | Recombinant-DNA experimental evidence | Design and interpret fragment production, transformation and expression; 3.8.4.1 | **P1 for this evidence objective**; unallocated | Existing notes, figures and individual PCR, marker and cloning questions cover parts of the work. Add a worked-to-independent evidence sequence, progressive Challenge and an assignable reviewed task; preserve the separate probe package. |
 | Fingerprint evidence | Interpreting unfamiliar DNA profiles and gel data; 3.8.4.3 | P1 at baseline; locally implemented | Worked and guided Learn, progressive Challenge and a separate conservation assignment retain the existing gel and question bank. See the fingerprint package record below; no release is claimed. |
 | Topic 8 passage correction | Genetic variation, regulation and inference; 3.8.2 | Scientific correction merged in [PR #242](https://github.com/mnarajos/Narajos-site/pull/242) | The queen/worker genome claim was qualified, methylation effects depend on context and invented data are labelled simulated; the activity and evaluation remain. |
-| Cells: fractionation and microscopy | Preparation, interpretation and scale; 3.2.1 | **P2 for fractionation; microscopy P2 candidate**, focused audit | Preserve the developed `a2fractionation` worked and fresh marker tasks, microscope explanations, RP2 and its full model. Fractionation Challenge and a substantial assignable fractionation task remain incomplete. Microscopy has useful demanding activities elsewhere; an integrated assignment's suitability and timing remain unverified. Any new marker data need comparable assay conditions and units. |
+| Cells: fractionation and microscopy | Preparation, interpretation and scale; 3.2.1 | **Fractionation P2 at baseline; locally implemented. Microscopy P2 candidate** | Worked marker activity/recovery, a progressive Challenge and a separate fractionation assignment retain the existing `a2fractionation` tasks, microscopy, RP2 and its model. Microscopy assignment suitability and timing remain unverified. See the local package log; no release is claimed. |
 | Immunity and evidence | Specific immune responses and antibody evidence; 3.2.4 | P1 at baseline; [PR #258](https://github.com/mnarajos/Narajos-site/pull/258) merged and deployed | Five Learn tasks, four Challenge tasks and a separate assignment reuse the original figures and question banks. Indirect-ELISA questions link to worked support; the distinct sandwich example remains. Production Learn, Challenge and assignment were checked at 375 and 1280 CSS-pixel emulated widths. See [the package record](alevel-immunity-evidence-package.md). |
 | All other groups below | Across 7401/7402 | **Unallocated pending objective-level review** | Assess rendered teaching and existing Challenge-demand/IP experiences, not just route existence. Promote any genuinely higher-priority objective when established. |
 
@@ -120,7 +123,7 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 | Enzyme rates and inhibition · 3.1.4.2 / RP1 | L/R `enzymes`, `enzfactors`, `enzfactors2`, `#exam-causal`, RP1 and the enzyme model. `ctx1`, the lactose passage and `#exam-investigations` provide demanding applications. The RP1 practice hash opens an in-page application and `/teaching/enzyme-investigations/alevel/` offers a saturation model; neither is established as the longer book-work assignment. Check progressive inhibitor-data evidence and assignment scope before adding work. | P2? |
 | DNA/RNA and replication · 3.1.5 | L/R `nucleic`, `replication`; the latter includes first- and second-generation density bands, a conservative-model comparison and a written explanation. `/teaching/simulations/molecular-biology/` models replication and Meselson–Stahl; `#practice-chromo` applies DNA mass. The probe assignment applies base pairing but is not a replication assignment. Preserve these; a progressive comparison of alternative replication models and a coherent evidence assignment remain unverified. | P2?/U for evidence evaluation |
 | ATP, water and ions · 3.1.6–3.1.8 | L/R `atp`, `water` and their diagrams include thermal properties, cohesion and ion roles. `#energy-practice` applies ATP synthesis; `/alevel/independent-practice/co-transport/` applies ATP and sodium gradients; nutrient practice uses phosphate, and plant transport applies cohesion. The ATP and `ctx1` swab questions now distinguish detected ATP from bacterial counts. Preserve these; check whether water-property comparison needs further coherent assignment work. | U |
-| **2. Cell structure, microscopy and fractionation** · 3.2.1 | L/R `euk`, `prok`, `micro`, `fract`; `a2fractionation` has worked marker evidence, guided supernatant and a fresh comparison; `#lesson-a2-fract` supplies preparation and method practice. Challenge exists in part within Learn and `ctx2`, but lacks a sustained sequence, and a separate substantial fractionation assignment was not found. Microscopy has resolution visuals, worked magnification, questions, `#practice-magu`, the RP2 model's measuring tasks and `#exam-drawings`; its assignable coverage and timing need checking. | P2 fractionation; P2? microscopy |
+| **2. Cell structure, microscopy and fractionation** · 3.2.1 | L/R `euk`, `prok`, `micro`, `fract`; `a2fractionation` retains its worked and fresh marker tasks and adds a worked recovery/enrichment calculation. `#lesson-a2-fract` and `ctx2` retain their questions. The local `#challenge-a2-fract` compares methods and recovery; `/alevel/independent-practice/fractionation-evidence/` investigates a distinct fraction balance. Microscopy has resolution visuals, worked magnification, `#practice-magu`, RP2 and `#exam-drawings`; its assignment suitability and timing need checking. | P2 fractionation at baseline; P2? microscopy |
 | Cell cycle, mitosis and root-tip evidence · 3.2.2 / RP2 | L/R `mitosis`, `mitindex`; `#practical-2?route=challenge` evaluates field selection and root counts. `/alevel/root-tip-mitosis/` pools three fields, offers measurement and sampling investigations, and has eight fresh Apply tasks. Preserve these rather than duplicating the pooled-count example. `#practical-2-practice` opens the full activity and Apply is selected within it; suitability and duration as an assignment are unverified. | U; P3? if further assignment is needed |
 | Membranes, diffusion and osmosis · 3.2.3 / RP3–4 | L/R `membrane`, `diffusion` include saturation; `#exam-mechanisms` and the co-transport IP apply transport. `#theory-a2-osmosis?route=challenge`, `#practical-3?route=challenge` and `/alevel/water-potential/` Apply cover water potential, interpolation, spread and evaluation. RP4 Challenge links beetroot design/evaluation; `/alevel/beetroot/?activity=data` has fresh data and `?activity=change` uses the learner's run. Preserve these; check each Apply area's assignability and coverage before adding practice. | U |
 | Active transport and co-transport · 3.2.3 | L/R `active`; `/alevel/independent-practice/co-transport/` spans ileum, kidney and leaf. Retain it; check Challenge and whether any extension is warranted. Duration is unverified. | U |
@@ -182,6 +185,32 @@ links, scientific and numerical review, relevant exam references, tests and
 rendered desktop/mobile/keyboard checks, PR and commit, plus unresolved gaps.
 State explicitly whether results are source review, local tests, preview or
 production. Do not describe an unreviewed placeholder as completed teaching.
+
+**Fractionation marker evidence — local package.** On base
+`5a948e7c20fa48abbd14bb89be3fa35dd1235750`, the existing
+`#catchup-a2-fract` worked and guided journey gains an activity/recovery example;
+the original figures, tasks, `#lesson-a2-fract`, `ctx2`, RP2 and
+`#exam-investigations` remain. `#challenge-a2-fract` adds five linked tasks:
+`challenge-transfer`, `challenge-enrichment`, `challenge-recovery`,
+`challenge-decision` and `challenge-design`. The distinct ten-question
+`/alevel/independent-practice/fractionation-evidence/` is a 25–45 minute
+target, not an observed duration. Each includes original simulated data,
+within-marker comparisons, assay and recovery assumptions, and limits on
+purity and intactness. In Challenge, A/B total activities are 48/64 U from
+100 U starting activity; in Independent Practice, P2 is 60 U and 50% of the
+120 U starting activity, 2.5-fold by activity per mg. Total recovered
+mitochondrial and lysosomal activities are 106 U of 120 U and 74 U of 90 U.
+[Autophagy assay guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC4835977/)
+discusses organelle marker recovery, enrichment and contamination. Adjacent
+`fract.qs[5]` and `ctx2.qs[10]` retain their keys but state that hypotonic
+swelling can cause rupture, rather than guaranteeing it. The focused Chromium
+regression checks the data, keys and feedback, keyboard and axe, checked and
+draft returns, blocked storage, and 320/375/1280 CSS-pixel layouts; it is
+registered in CI. Existing fractionation, Topic 2 route, immunity, scientific
+precision, fingerprint, recombinant and site checks passed locally. Narrow and
+desktop renders were inspected, including the assignment table and checked
+hypotonic answers. Review is local, with no hosted CI, release or learner
+timing claimed. Microscopy assignment coverage remains uncertain.
 
 **ATP assay and synthase precision — local correction.** On base
 `58c51a8c36e42f6857eebfb35426f72e1317320e`, `#lesson-a1-atp` and
