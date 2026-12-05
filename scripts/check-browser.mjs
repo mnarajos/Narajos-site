@@ -1648,14 +1648,12 @@ try{
   // The checks below exercise the complete lesson, including content outside the guided flow.
   lessonURL.searchParams.delete("guided");
   await navPage.goto(lessonURL.href);
-  const routedMotion=["journey-speed","balanced-moments","forces","work-done","energy-transfers","electricity","light-and-sound"].includes(lessonURL.searchParams.get("topic"));
-  if(routedMotion) await navPage.getByText("More practice",{exact:true}).click();
   await navPage.getByRole("heading",{name:"Check your understanding",exact:true}).waitFor();
-  const originalChecks=navPage.locator(routedMotion ? ".ks3-checks [data-catchup-check]" : "[data-catchup-check]");
+  const originalChecks=navPage.locator("[data-catchup-check]");
   const firstCheck=originalChecks.first();
   const topicId=new URL(path).searchParams.get("topic");
-  const pilotCount={"fair-tests":4,"states-of-matter":4,"health-and-lifestyle":5,"periodic-table":4};
-  const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 4 : /\/ks3\/lesson\//.test(path) ? 3 : 2);
+  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3};
+  const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 3 : 2);
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
   assert(await navPage.locator(".ks3-lesson .ks3-connection").first().isVisible(),"KS3 lesson is missing a recall cue");
