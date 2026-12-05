@@ -1536,6 +1536,15 @@ additions.push({
  hintCue:"What changed in the readings and how comparable are the attempts?",
  levelsNote:"Connect observations to their implications, qualify the causal claim and justify a practical way to improve the evidence. Other scientifically sound responses may be valid.",samAligned:false
 });
+additions.push({
+ id:"f170-phage-entry-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"written",level:"stretch",
+ stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Does this establish that type B attached less well? Suggest an observation that would help distinguish possible explanations.",
+ model:"No. The result does not show whether fewer type B particles attached or whether attached particles delivered less genetic material. Compare how many particles of each type are bound to bacterial surfaces under comparable conditions. Less binding would support an attachment explanation; similar binding would make a later delivery problem more plausible. Neither observation alone proves a unique cause.",
+ explain:"The evidence concerns material detected inside cells. Attachment and delivery are different steps, and the result does not measure attachment directly. Other valid observations that distinguish the steps can also be credited.",
+ markPoints:["Explain that less genetic material inside cells does not by itself establish less attachment.","Identify another possible explanation, such as reduced delivery after attachment.","Suggest a comparable observation of particles bound to the bacterial surfaces, or another valid way to distinguish the steps, and explain how it would help."],
+ misconception:"A result after several steps does not on its own identify which earlier step differed.",
+ hintCue:"Which step has actually been measured? What could be observed before genetic material enters?"
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
