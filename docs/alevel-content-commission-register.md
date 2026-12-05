@@ -781,3 +781,7 @@ Topic 2 phage therapy passage: the displayed example now identifies its host ran
 ### Enzyme inhibition precision
 
 AQA 7401/7402 §3.1.4.2: existing inhibitor graphs and questions are retained. Their explanations now distinguish patterns consistent with a simplified inhibition model from proof of a binding mechanism, and avoid implying all inhibitors prevent substrate binding. Local key, feedback and desktop/narrow checks passed; CI and production remain unverified. Existing RP1 and colorimeter resources remain available.
+
+### Retina pathway precision
+
+Topic 6 rods and cones: the simplified separate-cone pathway is explicitly scoped to the foveal model, acknowledging variation across the retina. An examination statistic referring to a different question has been removed. Local feedback and desktop/narrow checks passed; CI and production remain unverified.
