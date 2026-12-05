@@ -777,3 +777,7 @@ AQA 7402 §3.7.4 and RP12: the existing fieldwork teaching, mark–recapture, pa
 ### Phage passage precision
 
 Topic 2 phage therapy passage: the displayed example now identifies its host range and burst as example-specific; receptor binding is described as one requirement for infection. Feedback distinguishes lack of ribosomes from absence of viral enzymes, and makes immune memory conditional. Existing question positions and numerical variants are retained. Focused local checks cover the key, feedback and desktop/narrow layout; CI and production remain unverified.
+
+### Enzyme inhibition precision
+
+AQA 7401/7402 §3.1.4.2: existing inhibitor graphs and questions are retained. Their explanations now distinguish patterns consistent with a simplified inhibition model from proof of a binding mechanism, and avoid implying all inhibitors prevent substrate binding. Local key, feedback and desktop/narrow checks passed; CI and production remain unverified. Existing RP1 and colorimeter resources remain available.
