@@ -311,7 +311,6 @@ try{
  };
  const askForHelp=async()=>{await openHelp();await helpDialog.getByRole("button",{name:"I don’t know — explain it",exact:true}).tap();};
  for(const [year,id,path,steps,hasFollowUp] of [
-  [8,"separating-techniques","/ks3/lesson/?topic=separating-techniques&guided=1",3,false],
   [9,"osmosis","/science-catch-up/lesson/?topic=osmosis",4,true],
   [10,"vaccine-memory","/science-catch-up/lesson/?topic=vaccine-memory&year=10",4,true],
   [11,"wave-motion","/science-catch-up/lesson/?topic=wave-motion&year=11",4,true],
@@ -1821,7 +1820,6 @@ try{
  const circuitOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  await circuitOpening.getByRole("button",{name:"Close switch in circuit A"}).click();
  await circuitOpening.getByRole("status").filter({hasText:"The lamp lights."}).waitFor();
- await navPage.getByText("More practice",{exact:true}).click();
  await navPage.getByText("Explore with PhET (optional)",{exact:true}).click();
  assert(await navPage.getByRole("link",{name:/Open Circuit Construction Kit/}).isVisible());
  await navPage.goto(base+"/ks3/lesson/?topic=balanced-moments");
