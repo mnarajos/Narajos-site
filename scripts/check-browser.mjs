@@ -793,8 +793,9 @@ try{
 
  await desktop.goto(base+"/human-biology/#challenge/f171/a3",{waitUntil:"load"});
  await desktop.locator(".k-question-view").waitFor({state:"visible"});
- const count=await desktop.evaluate(()=>window.KeystoneHumanChallenge?.questionCount);
- assert.equal(count,602,"Live engine did not load all questions");
+ const counts=await desktop.evaluate(()=>({engine:window.KeystoneHumanChallenge?.questionCount,bank:window.KeystoneHumanChallenges?.questions.length}));
+ assert(counts.bank>=602,"Live question bank unexpectedly reduced");
+ assert.equal(counts.engine,counts.bank,"Live engine did not load the complete question bank");
  assert((await desktop.locator("main").innerText()).length>90,"Question activity is blank");
  await desktop.locator("#site-home").click();
  const dialog=desktop.locator("#leave-dialog");
