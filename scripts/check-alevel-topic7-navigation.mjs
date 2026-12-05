@@ -28,7 +28,7 @@ try {
   }
   const nav=page.getByRole('navigation',{name:'Topic 7 specification sections'}); await nav.getByRole('link',{name:/3.7.4/}).press('Enter'); assert.equal(await page.evaluate(()=>document.activeElement.id),'st3');
   await page.goto(after.base+'/alevel/#lesson-a7-genterms'); await page.locator('#qf').waitFor();
-  const question=await page.locator('#qf legend').innerText(); const radio=page.locator('#qf input[type=radio]').first(); await radio.check();
+  const question=await page.locator('#qf legend').innerText(); assert.match(question,/different versions of the same gene/); const radio=page.locator('#qf').getByText('gametes',{exact:true}).locator('..').locator('input'); await radio.check();
   for(const checked of [false,true]) {
    if(checked) {await page.locator('#act').click();await page.locator('#fb').waitFor({state:'visible'});}
    const feedback=checked?await page.locator('#fb').innerText():'';

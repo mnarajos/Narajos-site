@@ -57,14 +57,51 @@ jobs:
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
+      - name: Test A-level fractionation evidence
+        run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test A-level ADH evidence
+        run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions
         run: node scripts/check-mitotic-assumptions.mjs
+      - name: Test A-level haemoglobin evidence
+        run: node scripts/check-haemoglobin-evidence.mjs
+      - name: Test A-level haemoglobin route returns
+        run: node scripts/check-haemoglobin-integrated.mjs
       - name: Test A-level Topic 3 learning routes
         run: node scripts/check-alevel-topic3-routes.mjs
       - name: Test A-level Topic 4 learning routes
         run: node scripts/check-alevel-topic4-routes.mjs
+      - name: Test Topic 4 strand-to-protein learning and evidence
+        run: |
+          node scripts/check-gene-expression-learn.mjs
+          node scripts/check-gene-expression-challenge.mjs
+          node scripts/check-gene-expression-integration.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
+      - name: Check A-level productivity scientific precision
+        run: node scripts/check-alevel-productivity-precision.mjs
+      - name: Test productivity and farming evidence
+        run: node scripts/check-alevel-productivity-evidence.mjs
+      - name: Test enzyme-rate evidence
+        run: |
+          node scripts/check-alevel-enzyme-evidence.mjs
+          node scripts/check-enzyme-integration.mjs
+      - name: Test HIV intervention evidence
+        run: node scripts/check-alevel-hiv-evidence.mjs
+      - name: Check retina scientific precision
+        run: node scripts/check-alevel-retina-precision.mjs
+      - name: Check inhibitor scientific precision
+        run: node scripts/check-alevel-inhibitor-precision.mjs
+      - name: Check phage scientific precision
+        run: node scripts/check-alevel-phage-precision.mjs
+      - name: Test transect evidence
+        run: |
+          node scripts/check-alevel-transect-evidence.mjs
+          node scripts/check-transect-integration.mjs
+      - name: Test auxin concentration evidence
+        run: |
+          node scripts/check-alevel-auxin-evidence.mjs
+          node scripts/check-auxin-integration.mjs
       - name: Test A-level energy transfers practice
         run: node scripts/check-alevel-energy-transfers.mjs
       - name: Test A-level nutrient-cycle learning and practice
@@ -73,8 +110,16 @@ jobs:
         run: |
           node scripts/check-alevel-probe-screening.mjs
           node scripts/check-alevel-probe-integration.mjs
+      - name: Test population evidence practice
+        run: node scripts/check-alevel-population-evidence.mjs
+      - name: Test replication evidence practice
+        run: node scripts/check-alevel-replication-evidence.mjs
+      - name: Test neural signalling evidence practice
+        run: node scripts/check-alevel-neural-evidence.mjs
       - name: Test A-level Topic 7 learning routes
         run: node scripts/check-alevel-topic7-routes.mjs
+      - name: Test A-level speciation precision
+        run: node scripts/check-alevel-speciation-precision.mjs
       - name: Check topic skills disclosure
         run: node scripts/check-topic-skills-disclosure.mjs
       - name: Test embedded lesson videos
@@ -130,6 +175,8 @@ jobs:
         run: |
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
+      - name: Test RP5 heart-dissection evidence
+        run: node scripts/check-rp5-heart-evidence.mjs
       - name: Test RP7 chromatography simulation
         run: |
           node scripts/check-rp7-chromatography.mjs
