@@ -7122,7 +7122,8 @@ document.addEventListener("keydown",function(e){
  var a=$("#act");if(a&&!a.disabled&&a.offsetParent&&!/^Check/.test(a.textContent.trim())){e.preventDefault();a.click();}});
 // Keep live question controls and their event handlers while navigating this lesson.
 // This also retains unsubmitted inputs, checked feedback and generated question values.
-function questionViewRestorable(activity){return topicLessonRestorable(activity)||!!(activity&&activity.slop&&suspendedA1Lesson&&suspendedA1Lesson.practice);}
+function topic6AnswerReturn(activity){return !!(activity&&!activity.slop&&activity.c&&((activity.t==="a6"&&activity.c.id==="pass6")||(activity.t==="p3w"&&activity.c.id==="ebeyond")));}
+function questionViewRestorable(activity){return topicLessonRestorable(activity)||topic6AnswerReturn(activity)||!!(activity&&activity.slop&&suspendedA1Lesson&&suspendedA1Lesson.practice);}
 function saveTopicOneQuestion(){
  if(!questionViewRestorable(L)||!$("#qf"))return;
  var nodes=document.createDocumentFragment();while(main.firstChild)nodes.appendChild(main.firstChild);
@@ -7154,12 +7155,17 @@ function restoreTopicOneQuestion(){
  if(!view||view.q0!==L.queue[L.i])return false;
  delete L.questionViews[L.i];L.cur=view.cur;L.phase=view.phase;L.reteachQ=view.reteachQ;L.reteachHint=view.reteachHint;
  main.replaceChildren(view.nodes);document.body.classList.add("inl");document.body.setAttribute("data-tc",L.t);
+ // A passage's latest open/closed choice applies across questions, including cached views.
+ var passage=topic6AnswerReturn(L)&&$("#psg",main);if(passage&&typeof L.psgOpen==="boolean")passage.open=L.psgOpen;
  resumeTopicOneHint();
  main.querySelectorAll("[data-feedback-animate]").forEach(function(el){el.removeAttribute("data-feedback-animate");});
  var heading=$("h1",main);if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}window.scrollTo(0,0);
  return true;
 }
-function goBack(){if(!L)return;var wasReteach=L.phase==="rt";saveTopicOneQuestion();L.reteachQ=null;if(wasReteach&&topicLessonRestorable(L)){if(!restoreTopicOneQuestion())showQ();}else if(L.i>0){L.i--;L.phase="q";L.rev=L.i;if(!restoreTopicOneQuestion())showQ();}else if(!L.slop){L.phase="intro";showIntro();}}
+function goBack(){if(!L)return;var wasReteach=L.phase==="rt",view=L.questionViews&&L.questionViews[L.i];
+ // The two added lessons return from quick reteach only to their own cached wrong answer.
+ var cachedReteach=wasReteach&&topic6AnswerReturn(L)&&view&&view.phase==="fb"&&view.q0===L.queue[L.i]&&view.cur&&view.reteachQ===view.cur.q;
+ saveTopicOneQuestion();L.reteachQ=null;if(wasReteach&&(topicLessonRestorable(L)||cachedReteach)){if(!restoreTopicOneQuestion())showQ();}else if(L.i>0){L.i--;L.phase="q";L.rev=L.i;if(!restoreTopicOneQuestion())showQ();}else if(!L.slop){L.phase="intro";showIntro();}}
 
 function introCues(c){if(typeof MNEM==="undefined"||c.passage)return "";var txt=c.title+" "+c.key.join(" ").replace(/<[^>]+>/g," "),seen=[];
  MNEM.forEach(function(m){if(seen.length>=3||!m.t||(m.t.indexOf("*")<0&&m.t.indexOf(L.t)<0))return;try{if(new RegExp(m.k,"i").test(txt))seen.push(m.m);}catch(e){}});
