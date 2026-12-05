@@ -103,6 +103,9 @@ export async function checkStudentJourney(page, base, touch = false) {
   assert.match(await labels.getByRole("status").innerText(),/You corrected your mistake!/);
   await fits(page,"diagram");
 
+  // The distillation practice is optional extension work in a closed section.
+  const further = page.locator("details").filter({has:page.locator(':scope > summary', {hasText:"Going further"})}).first();
+  if (await further.count() && !(await further.evaluate(el=>el.open))) await activate(further.locator(":scope > summary"));
   const steps = page.locator("diagram-practice .dp-question").filter({has:page.locator(".dp-order")});
   await activate(steps.locator(":scope > summary"));
   const stepChoice = id => steps.locator('[data-item="'+id+'"]');
@@ -115,6 +118,7 @@ export async function checkStudentJourney(page, base, touch = false) {
   await activate(steps.getByRole("button",{name:"Later · step 1",exact:true}));
   await activate(steps.getByRole("button",{name:"Remove · step "+numberOfSteps,exact:true}));
   await page.reload();
+  if (await further.count() && !(await further.evaluate(el=>el.open))) await activate(further.locator(":scope > summary"));
   await activate(steps.locator(":scope > summary"));
   assert.equal(await steps.locator(".dp-order li").count(),numberOfSteps-1);
   await activate(stepChoice(numberOfSteps-1));
