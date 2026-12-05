@@ -90,7 +90,7 @@ try {
   }
   await page.goto(base + "/ks3/lesson/?topic=fair-tests&guided=1&route=revise");
   const question = page.locator(".school-check-inline");
-  const wrong = question.getByRole("radio", {name: /same wings|Ramp surface and distance rolled/});
+  const wrong = question.getByRole("radio", {name: /test is unfair because the numbers are different/});
   await wrong.press("Space");
   await question.getByRole("button", {name: "Check", exact: true}).press("Enter");
   const feedback = await question.locator(".school-check-feedback").innerText();
