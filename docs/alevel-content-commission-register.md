@@ -805,3 +805,5 @@ This is a working checkpoint, not a claim that every objective has been fully au
 | Topic 7 inheritance and ecology | Genetic crosses Independent Practice and existing RP12 models are retained. Speciation precision #297 is deployed; population evidence #305 and transect evidence #312 await integration. Further assignment suitability and learner timing are not established. |
 
 PR references are not claims that pending content has been deployed. Topic 8 content work is paused separately.
+
+A focused RP11 source check found existing glucose-calibration tasks on dilution into range, multiplying back to the original concentration, unreliable measurement and why a urine result alone does not diagnose diabetes. Preserve these rather than duplicating that practical reasoning. Topic 6's existing glucose questions also teach post-meal negative feedback and reduced response to insulin. Whether an assignable activity provides a sustained comparison of unfamiliar glucose/insulin data remains unverified; do not infer a missing whole topic from that narrower gap.
