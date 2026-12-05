@@ -6668,7 +6668,7 @@ function topicChallengeHref(t,c){
  if(isFingerprintConcept(t,c))return "#theory-a8-fingerprint?route=challenge";
  if(isImmunityConcept(t,c))return "#immunity-"+c.id+"?route=challenge";
  if(isPolymerConcept(t,c))return "#polymer-"+c.id+"?route=challenge";
- if(isHaemoglobinConcept(t,c))return "#challenge-a3-haemo";
+ if(isHaemoglobinConcept(t,c))return "#challenge-a3-"+c.id;
  return "#challenge-"+t+"-"+c.id;
 }
 function examTechniqueSet(c){
@@ -7070,7 +7070,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(!returnRoute&&t==='a7'&&c.id==='fieldwork'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a4-sampling'&&window.ALevelRunningMean)
   h+=window.ALevelRunningMean.render('a7','fieldwork',0);
  if(returnRoute){
-  h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← '+(/^challenge-a3-haemo/.test(returnRoute)?'Return to your Challenge question':'Return to your question')+'</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
+  h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← '+(/^challenge-a3-(?:haemo|bohr)/.test(returnRoute)?'Return to your Challenge question':'Return to your question')+'</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
    catchupChunks(notes,synapse,t,c.id)+'</section>';
   if(window.KeystoneCatchupVisuals)h+=window.KeystoneCatchupVisuals.render(t,c.id);
   if(rp4Return&&suspendedA1Lesson&&suspendedA1Lesson.teaching==="catchup-a2-membrane")h+='<p><a class="al-quiet-link" href="#catchup-a2-membrane">Return to Topic 2 teaching</a></p>';
@@ -8069,11 +8069,11 @@ function showADHEvidence(params,focus){
  leaveOsmosisPilot=window.ALevelADHEvidence.mount(host,{task:params.get("task")});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
-function showHaemoglobinEvidence(params,focus){
+function showHaemoglobinEvidence(concept,params,focus){
  L=null;window._tc="a3";
  var returning=suspendedA1Lesson&&/^lesson-a3-(?:haemo|bohr)$/.test(suspendedA1Lesson.lesson);
  render('<p class="crumb"><a href="#topic-a3">← Topic 3: Exchange and transport</a></p><h1 id="haemo-heading">Haemoglobin evidence</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#'+suspendedA1Lesson.lesson+'">Return to your question</a></p>':'')+'<div id="haemo-pilot"></div><p><a href="/alevel/independent-practice/haemoglobin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a> · <a href="#lesson-a3-pass3">Geese passage practice</a> · <a href="#exam-extended">Extended answers</a></p>',focus);
- var host=$("#haemo-pilot");leaveOsmosisPilot=window.ALevelHaemoglobinEvidence.mount(host,{task:params.get("task"),integrated:true,reviseConcept:returning?suspendedA1Lesson.lesson.slice(10):"haemo"});
+ var host=$("#haemo-pilot");leaveOsmosisPilot=window.ALevelHaemoglobinEvidence.mount(host,{task:params.get("task"),integrated:true,concept:concept});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
 function showFractionationEvidence(params,focus){
@@ -8158,7 +8158,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isProductivityConcept(lesson.t,lesson.c)&&new RegExp('^productivity-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(isProbeConcept(lesson.t,lesson.c)&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(isFingerprintConcept(lesson.t,lesson.c)&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
- if(isHaemoglobinConcept(lesson.t,lesson.c)&&/^challenge-a3-haemo(?:\?|$)/.test(hash))return true;
+ if(isHaemoglobinConcept(lesson.t,lesson.c)&&/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash))return true;
  if(isFractionationConcept(lesson.t,lesson.c)&&/^challenge-a2-fract(?:\?|$)/.test(hash))return true;
  if(isADHEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-adh(?:\?|$)/.test(hash))return true;
  if(isPolymerConcept(lesson.t,lesson.c)&&new RegExp('^(?:polymer-|challenge-a1-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
@@ -8186,7 +8186,7 @@ function suspendedPracticalMatches(saved,hash){
  if(/^lesson-a5-(?:productivity|farming)$/.test(saved.lesson)&&new RegExp('^(?:(?:productivity-|challenge-a5-)'+concept.replace(/^a5-/, '')+'(?:\\?|$)|catchup-a5-'+concept.replace(/^a5-/, '')+'\\?from-productivity=)').test(hash))return true;
  if(saved.lesson==='lesson-a8-probes'&&/^theory-a8-probes(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a8-fingerprint'&&/^theory-a8-fingerprint(?:\?|$)/.test(hash))return true;
- if(/^lesson-a3-(?:haemo|bohr)$/.test(saved.lesson)&&(/^challenge-a3-haemo(?:\?|$)/.test(hash)||/^catchup-a3-(?:haemo|bohr)\?from-haemo=challenge-(?:affinity|unload|altitude|low-oxygen|evaluate)$/.test(hash)))return true;
+ if(/^lesson-a3-(?:haemo|bohr)$/.test(saved.lesson)&&(/^challenge-a3-(?:haemo|bohr)(?:\?|$)/.test(hash)||/^catchup-a3-(?:haemo|bohr)\?from-haemo=challenge-(?:affinity|unload|altitude|low-oxygen|evaluate)$/.test(hash)))return true;
  if(saved.lesson==='lesson-a2-fract'&&(/^(?:challenge-a2-fract)(?:\?|$)/.test(hash)||/^catchup-a2-fract\?from-fractionation=challenge-(?:transfer|enrichment|recovery|decision|design)$/.test(hash)))return true;
  if(saved.lesson==='lesson-a6-adh'&&(/^challenge-a6-adh(?:\?|$)/.test(hash)||/^catchup-a6-adh\?from-adh=challenge-(?:feedback|response|interpret|gradient|design)$/.test(hash)))return true;
  if(/^lesson-a1-(?:polysac|enzymes)$/.test(saved.lesson)&&new RegExp('^(?:polymer-|challenge-a1-)'+saved.lesson.slice('lesson-a1-'.length)+'(?:\\?|$)').test(hash))return true;
@@ -8306,7 +8306,7 @@ function route(focus){
  if(h==="catchup")return showCatchupIndex(focus);
  if((m=/^catchup-([a-z0-9]+)$/.exec(h))&&DATA[m[1]])return showCatchupTopic(m[1],focus);
  if((m=/^catchup-a2-membrane\?return=rp4-(revise-(?:barriers|method|evidence|transfer))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.membrane,null,focus,"practical-4?route=revise&task="+m[1]);
- if((m=/^catchup-a3-(haemo|bohr)\?from-haemo=(challenge-(?:affinity|unload|altitude|low-oxygen|evaluate))$/.exec(h)))return showCatchup('a3',DATA.a3.byId[m[1]],null,focus,'challenge-a3-haemo?task='+m[2]);
+ if((m=/^catchup-a3-(haemo|bohr)\?from-haemo=(challenge-(?:affinity|unload|altitude|low-oxygen|evaluate))$/.exec(h)))return showCatchup('a3',DATA.a3.byId[m[1]],null,focus,'challenge-a3-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-fract\?from-fractionation=(challenge-(?:transfer|enrichment|recovery|decision|design))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.fract,null,focus,null,m[1]);
  if((m=/^catchup-a6-adh\?from-adh=(challenge-(?:feedback|response|interpret|gradient|design))$/.exec(h)))return showCatchup("a6",DATA.a6.byId.adh,null,focus,null,null,m[1]);
  if((m=/^catchup-a1-replication\?from-replication=(challenge-(?:prediction|first|second|third|evaluate))$/.exec(h)))return showCatchup('a1',DATA.a1.byId.replication,null,focus,'challenge-a1-replication?task='+m[1]);
@@ -8328,7 +8328,7 @@ function route(focus){
  if((m=/^gene-expression-(code|transcription|translation|mutation)(?:\?(.*))?$/.exec(h)))return showGeneExpression(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a1-(polysac|enzymes)(?:\?(.*))?$/.exec(h))){var polymerChallengeParams=new URLSearchParams(m[2]||'');polymerChallengeParams.set('route','challenge');return showPolymerEvidence(m[1],polymerChallengeParams,focus);}
  if((m=/^polymer-(polysac|enzymes)(?:\?(.*))?$/.exec(h)))return showPolymerEvidence(m[1],new URLSearchParams(m[2]||''),focus);
- if((m=/^challenge-a3-haemo(?:\?(.*))?$/.exec(h)))return showHaemoglobinEvidence(new URLSearchParams(m[1]||''),focus);
+ if((m=/^challenge-a3-(haemo|bohr)(?:\?(.*))?$/.exec(h)))return showHaemoglobinEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a2-fract(?:\?(.*))?$/.exec(h)))return showFractionationEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a6-adh(?:\?(.*))?$/.exec(h)))return showADHEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a2-(cellmed|humoral|vaccines)(?:\?(.*))?$/.exec(h))){var immunityChallengeParams=new URLSearchParams(m[2]||'');immunityChallengeParams.set('route','challenge');return showImmunityLearning(m[1],immunityChallengeParams,focus);}
