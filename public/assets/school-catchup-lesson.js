@@ -1,4 +1,5 @@
 import { identifyCatchupYear, mountJourney } from "./school-catchup-journey.js";
+import { mountInlineJourney } from "./school-catchup-inline.js";
 import { createWritingPractice, year9Writing } from "./school-catchup-writing.js";
 import { year9 } from "./school-catchup-year9.js";
 import { year9OpeningSupplement, year9Visual } from "./school-catchup-visuals.js";
@@ -182,7 +183,10 @@ function loadLesson() {
   const title = document.createElement("h2");
   title.textContent = "Lesson notes";
   const notice = document.createElement("p");
-  notice.textContent = lesson.notice;
+  notice.className = "ks3-instruction";
+  const noticeLabel = document.createElement("strong");
+  noticeLabel.textContent = "Start here: ";
+  notice.append(noticeLabel, lesson.notice);
   const idea = document.createElement("p");
   const label = document.createElement("strong");
   label.textContent = "The key idea. ";
@@ -253,6 +257,7 @@ function loadLesson() {
   let targetedExplanation;
   if (lesson.higher) {
     const extension = document.createElement("details");
+    extension.className = "school-higher-tier";
     // A targeted question opens the relevant existing Higher Tier note while
     // keeping the lesson heading and orientation at the top of the page.
     const lightDistance = id === "photosynthesis-limits" && params.get("focus") === "light-distance";
@@ -304,7 +309,10 @@ function loadLesson() {
     revise.searchParams.delete("task");
     completion = [{label: "Revise: Respiration and exercise", href: revise.pathname + revise.search}];
   }
-  mountJourney(model, model, {...lesson, id, completion});
+  const journey = {...lesson, id, completion};
+  // The pilot and the two native-route lessons keep their own flows.
+  if (nativeModes || lesson.commonSupportPilot) mountJourney(model, model, journey);
+  else mountInlineJourney(model, model, journey);
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.
   if (targetedExplanation) targetedExplanation.scrollIntoView({block: "start"});
