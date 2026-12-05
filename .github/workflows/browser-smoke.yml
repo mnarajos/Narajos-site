@@ -94,6 +94,8 @@ jobs:
         run: node scripts/check-alevel-population-evidence.mjs
       - name: Test replication evidence practice
         run: node scripts/check-alevel-replication-evidence.mjs
+      - name: Test neural signalling evidence practice
+        run: node scripts/check-alevel-neural-evidence.mjs
       - name: Test A-level Topic 7 learning routes
         run: node scripts/check-alevel-topic7-routes.mjs
       - name: Test A-level speciation precision
