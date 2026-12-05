@@ -807,3 +807,7 @@ This is a working checkpoint, not a claim that every objective has been fully au
 PR references are not claims that pending content has been deployed. Topic 8 content work is paused separately.
 
 A focused RP11 source check found existing glucose-calibration tasks on dilution into range, multiplying back to the original concentration, unreliable measurement and why a urine result alone does not diagnose diabetes. Preserve these rather than duplicating that practical reasoning. Topic 6's existing glucose questions also teach post-meal negative feedback and reduced response to insulin. Whether an assignable activity provides a sustained comparison of unfamiliar glucose/insulin data remains unverified; do not infer a missing whole topic from that narrower gap.
+
+### Enzyme-rate evidence
+
+AQA 7401/7402 §3.1.4.2 and RP1: existing enzyme teaching, polymer practice, causal skills and the colorimeter remain. A new Challenge compares inhibitor-rate patterns without inferring a binding mechanism from rates alone; a separate eight-question assignment uses fresh endpoint data to compare reciprocal time and initial rate. Local checks cover calculations, support, self-review, chosen subtopic, checked-question returns and 320/1280 CSS-pixel views. CI, deployment, manual screen-reader and learner-duration checks remain outstanding.
