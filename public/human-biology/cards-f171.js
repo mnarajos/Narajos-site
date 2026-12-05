@@ -42,7 +42,9 @@ window.KeystoneF171Recall = [
   ["2.2", "Management therapies", [
     ["What can supportive treatment achieve when the underlying disease persists?", "It can relieve symptoms, improve function or support quality of life."],
     ["What is the difference between a treatment with curative intent and a supportive treatment?", "Curative intent aims to resolve the condition. Supportive treatment aims to relieve its effects."],
-    ["Why can better walking after Parkinson's treatment be a benefit without showing that disease progression slowed?", "Walking measures function. Disease progression is a different outcome."]
+    ["Why can better walking after Parkinson's treatment be a benefit without showing that disease progression slowed?", "Walking measures function. Disease progression is a different outcome."],
+    ["Why can dialysis help a person with kidney failure without curing polycystic kidney disease?", "Dialysis removes some wastes and excess fluid from the blood, replacing part of kidney function. It does not remove the cysts or restore the diseased kidneys."],
+    ["A fictional person with polycystic kidney disease has kidney failure. After dialysis, a blood waste result falls and they report less nausea. They miss a weekly activity because travel and treatment take time. On paper, explain the benefits and limitations of management in this case.", "Dialysis can remove some waste and excess fluid. The lower blood waste result and reduced nausea are encouraging outcomes, but their timing alone does not prove what caused each change. The result concerns the measured substance and times; it does not show that the kidneys have recovered or that the cysts have gone. Less nausea can benefit the person, while travel and treatment can restrict participation. A care team can discuss these trade-offs and review the plan with the person. Other justified priorities may be valid."]
   ]],
   ["3.1", "Specific immune responses", [
     ["What is an antigen?", "A feature or substance specifically recognised by the immune system."],
