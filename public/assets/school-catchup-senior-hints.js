@@ -167,4 +167,77 @@ export const seniorHints = {
     "Selection acts on inherited differences. What changes over generations, individuals or the proportion with a trait?",
     "Each birth is independent. Earlier children do not change the chance for the next child."
   ], retry: "An Aa parent has one recessive allele. Can that allele be in a gamete?"},
+  "density-and-gas-pressure": {steps: [
+    "Density = mass ÷ volume. The volumes are equal, so compare the masses.",
+    "Pressure on a wall comes from particles hitting it. What are the particles doing when they hit?",
+    "The bottle is rigid, so the volume stays the same. What does heating do to the particles’ speed?"
+  ], retry: "Density = mass ÷ volume. The object’s volume equals the volume of water it displaces."},
+  "salts-and-reactivity": {steps: [
+    "The acid gives the second part of the salt’s name. Which acid makes a sulfate?",
+    "An excess of the insoluble base means some solid is left over. How do you separate a solid from a liquid?",
+    "A more reactive metal displaces a less reactive one from solution. Which metal has formed on the iron?"
+  ], retry: "Crystals form when the solution is concentrated and then cooled. Which observation shows solid has separated?"},
+  "reflex-response": {steps: [
+    "Reread “Identify the parts”. Which part detects the stimulus?",
+    "Motor neurones carry impulses to a muscle. Sensory neurones carry them the other way. Which direction does this question describe?",
+    "Keep the starting position the same each time. What else would make the comparison fairer?",
+    "Follow the signal from detection to withdrawal. The CNS is in the middle."
+  ], retry: "Which part of the arc carries out the response?"},
+  "electromagnetic-spectrum": {steps: [
+    "Reread “Compare what stays the same”. What do all the bands share in a vacuum?",
+    "Use the order in the teaching. Which band comes after infrared?",
+    "X-rays and gamma rays are ionising. What can ionising radiation do to cells?",
+    "Warm objects emit one kind of radiation that a thermal camera can detect. Which kind?"
+  ], retry: "Order the bands from long to short wavelength. Which of the two is further along?"},
+  "selection-and-variation": {steps: [
+    "Reread “Start from variation”. Did the insects change colour, or were they already different?",
+    "Parents pass features to offspring in their genes. What is that process called?",
+    "In selective breeding, who chooses the parents?",
+    "Plants with deep roots survive the drought and make seeds. What do their offspring inherit?"
+  ], retry: "Two things must be true: the feature is passed on, and it helps survival or reproduction."},
+  "prevention-and-medicines": {steps: [
+    "Malaria is carried by mosquitoes. Which option stops the route?",
+    "Susceptible bacteria die and resistant ones survive. What can the survivors do next?",
+    "A comparison group shows what happens without the drug. What does that help you separate?",
+    "A painkiller relieves symptoms. Does that show the bacteria have been killed?"
+  ], retry: "Cooking food thoroughly kills pathogens in it. Which route is that?"},
+  "radiation-types": {steps: [
+    "Alpha is a helium nucleus and beta is an electron. Which emission is only electromagnetic radiation?",
+    "Alpha is strongly ionising and has a short range. What happens if it is inside the body?",
+    "Alpha decay removes two protons and two neutrons. What does that do to the atomic number?",
+    "Compare what each emission is stopped by. Which passes through paper but not thin aluminium?"
+  ], retry: "Gamma is electromagnetic radiation, not particles. Do protons leave the nucleus?"},
+  "circuit-resistance": {steps: [
+    "A voltmeter measures the potential difference across a component. Is it connected in series or in parallel?",
+    "Resistance = V ÷ I. If the current rises less for the same rise in voltage, what has happened to resistance?",
+    "Use P = VI. Multiply 6 V by 2 A.",
+    "Energy = power × time. Multiply 12 W by 5 s."
+  ], retry: "At constant resistance, current is proportional to voltage. What happens to the current if voltage doubles?"},
+  "reproductive-hormones": {steps: [
+    "Reread “Find source and target”. Which gland releases FSH and LH?",
+    "FSH matures the egg. Which hormone triggers its release?",
+    "A condom is a barrier method. What does it stop from reaching the egg?",
+    "Egg maturation happens first. What is the next event that did not happen?"
+  ], retry: "Oestrogen rebuilds the lining. Which hormone helps maintain it?"},
+  "carbon-cycling": {steps: [
+    "Plants take in carbon dioxide. Which process uses it to make sugars?",
+    "Decomposers are living organisms. Which process do all living organisms carry out that releases carbon dioxide?",
+    "Biodiversity is variety. Which action protects more kinds of habitat?",
+    "Fewer trees means less leaf area. Which process that takes in carbon dioxide is reduced?"
+  ], retry: "Which type of organism breaks down dead material?"},
+  "domestic-electricity": {steps: [
+    "Hz is cycles per second. What does 50 Hz mean?",
+    "Trace the path from the metal case to earth. Which wire carries the fault current away?",
+    "A switch only breaks the circuit on one side. What stays connected to the supply on the supply side?"
+  ], retry: "A person touching live provides a path to earth. What would the current do?"},
+  "national-grid": {steps: [
+    "Read what is the same in both comparisons. Which quantity is it?",
+    "Use I = P ÷ V. Divide 36 kW (36,000 W) by each potential difference.",
+    "A step-up transformer raises the potential difference. What does that do to the current for the same power?"
+  ], retry: "Heating power increases with current. Which cable carries the larger current?"},
+  "solution-concentration": {steps: [
+    "1 dm³ = 1,000 cm³. Divide 150 by 1,000.",
+    "Convert 200 cm³ to dm³ first. Then divide 8 g by that volume.",
+    "Work out each sample’s concentration. Which are at least 18 g/dm³?"
+  ], retry: "Convert the volume to dm³ first, then divide mass by volume."},
 };
