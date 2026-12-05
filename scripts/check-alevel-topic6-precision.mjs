@@ -14,6 +14,18 @@ function questions(start,end){
 }
 function question(list,text){const found=list.filter(q=>q.q===text);assert.equal(found.length,1,text);return found[0];}
 const speed=questions('speed','synapse'), synapse=questions('synapse','summation'), summation=questions('summation','muscle');
+const actionKey=source.slice(source.indexOf('{id:"actionpot"'),source.indexOf('\n  qs:[',source.indexOf('{id:"actionpot"')));
+assert.match(actionKey,/voltage-gated K⁺ channels close.*potential returns towards rest.*pump maintains the ion gradients/i);
+assert.doesNotMatch(actionKey,/pump restores the resting potential/i);
+const synapseKey=source.slice(source.indexOf('{id:"synapse"'),source.indexOf('\n  qs:[',source.indexOf('{id:"synapse"')));
+assert.match(synapseKey,/acetylcholine is released from the presynaptic knob and binds to receptors on the postsynaptic membrane/i);
+assert.doesNotMatch(synapseKey,/receptors only|vesicles are only/i);
+const directionPrompt='Why does the signal cross this cholinergic synapse in one direction?';
+const direction=question(synapse,directionPrompt);
+assert.equal(direction.opts[direction.a],'Acetylcholine is released from the presynaptic terminal');
+assert.equal(direction.opts2[direction.a2],'Acetylcholine binds to receptors on the postsynaptic membrane');
+assert.match(direction.why,/In this model.*presynaptic.*postsynaptic/i);
+
 const traps=questions('traps6','ctx6'), ctx=questions('ctx6','pass6');
 const two=question(speed,'Why does myelination increase the speed of conduction?');
 assert.equal(two.opts[two.a],'Action potentials are regenerated at nodes');
@@ -124,6 +136,28 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
   try {
+   // Read the two corrected Learn explanations, and exercise both parts of
+   // the existing synapse question with the keyboard at both widths.
+   await page.goto(`${base}/alevel/#catchup-a6-actionpot`);
+   await page.getByText(/As voltage-gated K⁺ channels close/).waitFor();
+   assert.match(await page.locator('main').innerText(),/pump maintains the ion gradients/i);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'action potential Learn reflows');
+   await page.screenshot({path:`/tmp/narajos-a6-action-recovery-${width}.png`,fullPage:true});
+   await page.goto(`${base}/alevel/#catchup-a6-synapse`);
+   await page.getByText(/At this synapse, acetylcholine is released/).waitFor();
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'synapse Learn reflows');
+   await page.screenshot({path:`/tmp/narajos-a6-synapse-direction-${width}.png`,fullPage:true});
+   await seek(page,'synapse',directionPrompt);
+   await select(page,direction.opts[direction.a]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,direction.opts2[direction.a2]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/presynaptic terminal.*postsynaptic membrane/is);
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'correct synapse direction is accepted');
+   await reflows(page);
+
    // Wrong response: diagnose the chosen distractor and preserve it and its
    // feedback through both teaching and Back, using the real lesson controls.
    await seek(page,'synapse',synapsePrompt);
