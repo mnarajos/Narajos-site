@@ -1537,6 +1537,19 @@ additions.push({
  levelsNote:"Connect observations to their implications, qualify the causal claim and justify a practical way to improve the evidence. Other scientifically sound responses may be valid.",samAligned:false
 });
 additions.push({
+ id:"f170-phage-micrograph-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"diagram",level:"apply",
+ stem:"Which identification is best supported by the shapes visible in this electron micrograph?",
+ figure:{src:"/assets/micrographs/hb-phage-tem.png",width:893,height:1214,
+  alt:"A grey electron micrograph shows several small particles. Many have a roughly polygonal head with a narrow tail-like extension. Two particles have numbered pointers; a scale bar is shown.",
+  credit:"Šimoliūnas and colleagues",licenceName:"CC BY 4.0",adaptation:"Unchanged Commons extract",
+  source:"https://commons.wikimedia.org/wiki/File:Viruses-07-02932-g002B-T4.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ options:["Tailed bacteriophages, because several particles have a head and a narrow tail","Bacterial cells, because each particle shows a cell wall surrounding cytoplasm","Mitochondria, because each particle shows folded inner membranes","Red blood cells, because each particle has a biconcave disc shape"],
+ correct:0,model:"The repeated head-and-tail shapes support identification as tailed bacteriophages.",
+ explain:"Several particles show a roughly polygonal head joined to a thin tail. This visible arrangement is consistent with a tailed bacteriophage. The image alone does not show the genetic material or prove how any particle interacts with a host.",
+ optionFeedback:[null,"A cell wall and cytoplasm cannot be distinguished in these particles; the repeated head-and-tail arrangement supports a different identification.","The image does not show the internal folded membranes used to recognise a mitochondrion.","The particles have narrow tail-like extensions, rather than the biconcave disc form of a red blood cell."],
+ misconception:"Identify structures from visible evidence; do not infer a feature that the image does not resolve.",
+ hintCue:"Compare the outline of several particles, including the extension attached to each head."
+},{
  id:"f170-microbe-scale-comparison",unit:"f170",area:4,section:"4.1.5",type:"number",level:"apply",
  stem:"In one image, a scale bar representing 200 nm spans 24 image units and a bacterium spans 144 of the same units. A virus is 80 nm across. How many times greater is the bacterium's stated linear dimension?",
  correct:15,answerUnit:"times",tolerance:0.001,
