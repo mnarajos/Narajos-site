@@ -82,6 +82,10 @@ jobs:
         run: node scripts/check-alevel-productivity-precision.mjs
       - name: Test productivity and farming evidence
         run: node scripts/check-alevel-productivity-evidence.mjs
+      - name: Test auxin concentration evidence
+        run: |
+          node scripts/check-alevel-auxin-evidence.mjs
+          node scripts/check-auxin-integration.mjs
       - name: Test A-level energy transfers practice
         run: node scripts/check-alevel-energy-transfers.mjs
       - name: Test A-level nutrient-cycle learning and practice
