@@ -63,6 +63,10 @@ jobs:
         run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions
         run: node scripts/check-mitotic-assumptions.mjs
+      - name: Test A-level haemoglobin evidence
+        run: node scripts/check-haemoglobin-evidence.mjs
+      - name: Test A-level haemoglobin route returns
+        run: node scripts/check-haemoglobin-integrated.mjs
       - name: Test A-level Topic 3 learning routes
         run: node scripts/check-alevel-topic3-routes.mjs
       - name: Test A-level Topic 4 learning routes
