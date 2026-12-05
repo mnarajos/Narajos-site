@@ -245,13 +245,27 @@
       revision: 1,
       goal: "Explain how a management therapy affects function and judge what the improvement shows.",
       activate: ["Quick check: what is a functional outcome?", "A measured change in what a person can do, such as walking more easily or completing a daily task."],
-      explain: ["Management therapy can reduce symptoms, help function or improve quality of life. A change in one outcome can be valuable even if the disease persists. Check whether the evidence measures an effect of the disease or the underlying disease process."],
+      explain: [
+        "Management therapy can reduce symptoms, help function or improve quality of life. A change in one outcome can be valuable even if the disease persists. Check whether the evidence measures an effect of the disease or the underlying disease process.",
+        "When kidney failure develops, dialysis can remove some waste products and excess fluid from the blood. It replaces part of the kidneys' function; it does not remove the cysts or cure polycystic kidney disease. Treatment and monitoring are adapted to the person.",
+        "A blood result, symptoms and the person's ability to carry out daily activities describe different outcomes. A better result after dialysis can show improvement in the variable measured without establishing that the kidneys have recovered. Treatment time and travel can also affect daily life."
+      ],
       nodes: ["Identify the effect being managed", "Connect the therapy and function", "Limit the claim"],
       model: [
         "A fictional person with Parkinson's has difficulty starting movements. The target is an effect that makes walking and everyday tasks harder.",
         "Levodopa can be converted into dopamine in the brain. Improving dopamine signalling can ease some movement symptoms. A timed walk can provide evidence about one aspect of daily function.",
         "A quicker comparable walk supports a functional benefit in this example. It does not show that the underlying disease has been reversed. Effects, unwanted effects and individual priorities still matter."
       ],
+      writing: {
+        title: "Model a management explanation",
+        prompt: "A fictional person with polycystic kidney disease starts dialysis after kidney failure. A blood waste measurement falls after treatment, but their kidneys still clear waste poorly. Explain what the change shows.",
+        responses: [
+          ["Evidence", "The blood measurement falls after treatment; it describes that waste in the blood at the times measured."],
+          ["Mechanism", "Dialysis removes some waste from the blood, replacing part of the kidneys' function."],
+          ["Limit", "The timing alone does not prove why the result changed. It does not establish recovery of the kidneys or removal of the cysts; the disease persists."]
+        ],
+        compare: ["The explanation links the measured change to the treatment mechanism, then limits the claim to what the evidence supports."]
+      },
       guided: choice("After a course of physiotherapy, a fictional person's balance task improves and they can stand from a chair more easily. Which conclusion best fits these measurements?", 1,
         [["The therapy eliminated the underlying cause of Parkinson's.", "Balance and standing do not measure whether neurodegeneration has reversed."], ["The person shows improvement in two measured functions.", ""], ["The therapy has no benefit because it did not cure the condition.", "Improved function can be a meaningful benefit of a management therapy."]],
         "State what the tasks measure. Better performance supports a change in function, and the measurements leave the underlying disease status open.", ["Identify the outcome measured in each task."]),
