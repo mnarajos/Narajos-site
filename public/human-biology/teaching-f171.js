@@ -19,6 +19,35 @@
   };
 
   Object.assign(window.KeystoneHumanLessons, {
+    "f171/a1": {
+      title: "Health and medical terms",
+      revision: 1,
+      commonSupportPilot: true,
+      goal: "Describe health and use medical terms to interpret evidence about a person.",
+      explain: [
+        "The World Health Organization describes health as a state of complete physical, mental and social well-being, not merely the absence of disease or infirmity. This is a broad ideal; people can live meaningful lives while managing a condition.",
+        "Physical health concerns the body and how it functions. Mental health concerns emotional and psychological well-being, including how a person thinks and feels. Social health concerns relationships and participation. These aspects interact; no single observation measures the whole of health.",
+        "A disease is a condition associated with impaired structure or function. A medical disorder is a disturbance of normal function; disease and disorder are often used interchangeably. Medical condition is a broad term for a state of health, including a disease or disorder.",
+        "A sign is observed or measured, such as a recorded temperature. A symptom is experienced and reported, such as nausea. A syndrome is a group of signs and symptoms that occur together; identifying the pattern does not necessarily establish a single cause."
+      ],
+      explainDiagrams: {3:[{src:"/human-biology/f171-sign-symptom.svg",width:280,height:295,compact:true,assessmentSensitive:true,alt:"A thermometer represents measured temperature, a sign. A speech bubble reports feeling tired, a symptom. Either finding can have several causes.",caption:"Compare an objective measurement with a feeling reported by the person. Either finding can have several causes."}]},
+      modelTitle: "Use several kinds of evidence",
+      nodes: ["Identify the evidence", "Connect aspects of health", "Limit the conclusion"],
+      model: [
+        "A fictional patient reports joint pain and a clinician observes swelling. Pain is a symptom; the observed swelling is a sign.",
+        "Difficulty climbing stairs concerns physical function. Missing a regular group activity may also affect social well-being; feeling worried may affect mental well-being. Ask the person about these effects rather than assuming them.",
+        "A change in one aspect does not establish a person's overall health or a diagnosis. Further history and appropriate assessment can add evidence."
+      ],
+      guided: choice("A person reports nausea; a clinician measures a raised temperature. Which is the sign?", 1,
+        [["The nausea, because the person experiences it.", "An experienced and reported feeling is a symptom."], ["The measured temperature, because it is an observable finding.", ""], ["Both are signs because both are recorded.", "Recording a report does not change an experienced symptom into a measured sign."]],
+        "A sign is an observed or measured finding; a symptom is experienced and reported.", ["Which finding was measured by another person?"],
+        {supportTeaching:"A sign is an observable or measurable finding. A symptom is experienced and reported by the person."}),
+      apply: {...written("A fictional patient with a long-term condition reports fatigue and has reduced grip strength on a clinic test. They have stopped attending a weekly group and say they feel lonely. Explain what the evidence can and cannot show about their health.",
+        ["Distinguish reported fatigue from the measured grip strength.", "Connect the evidence to physical and social well-being, and consider mental well-being without assuming more than the patient reports.", "Explain why these observations alone cannot measure the whole of health or establish a cause."],
+        "Fatigue is a reported symptom; reduced grip strength is a measured sign of a physical limitation. Missing the group and feeling lonely provide evidence relevant to social and mental well-being. These aspects can interact, but the information is incomplete: asking about the person's experience and further assessment can inform a broader picture. The observations alone do not establish the cause of the change.", ["Separate the measured finding from what the person reports, then consider more than one aspect of health."]),
+        supportTeaching:"Physical function, feelings and participation can contribute different information about health. Ask what the evidence actually shows and what remains unknown."},
+      further: [["cards/f171-1.1", "Revise health and medical terms"], ["catchup/f171/a1/1", "Review disease causes and risk"], ["catchup/f171/1.2.1", "Explore how disease can affect breathing and daily life"]]
+    },
     "f171/1.2.1": {
       revision: 1,
       goal: "Explain how a change in airway or alveolar structure affects a different part of breathing.",
