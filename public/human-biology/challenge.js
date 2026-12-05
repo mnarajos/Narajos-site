@@ -49,15 +49,17 @@ const reviewedStretchCase="case-visual-cast-comparison";
 function contextualKey(skillId){return SK+"-catchup-"+skillId;}
 function topicKey(unit,scope){return SK+"-topic-"+unit+"/"+scope;}
 function reviseKey(unit,scope){return SK+"-revise-"+unit+"/"+scope;}
+function unitReviseKey(unit){return SK+"-unit-revise-"+unit;}
 function sessionKey(item){
  if(item&&item.scope==="methods")return methodKey;
+ if(item&&item.scope==="unit-revise")return unitReviseKey(item.unit);
  if(item&&item.route?.startsWith("revise/f170/"))return reviseKey(item.unit,item.scope);
  if(item&&(item.topicContext||scopedLearning(item.scope)))return topicKey(item.unit,item.scope);
  return item&&item.skillId&&item.returnTo?contextualKey(item.skillId):SK;
 }
 function localSessionKeys(){
  var keys=[CK,methodKey].concat(skills?skills.definitions.map(function(skill){return contextualKey(skill.id);}):[]);
- try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-")||key.startsWith(SK+"-revise-"))keys.push(key);}}catch(_){}
+ try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-")||key.startsWith(SK+"-revise-")||key.startsWith(SK+"-unit-revise-"))keys.push(key);}}catch(_){}
  return keys;
 }
 var saveFailed=false,pausedSession=null,pendingReteachSession=null,reteachReturn=null;
@@ -154,7 +156,7 @@ function savedSession(origin){
 }
 function resumeActivities(){
  const keys=[SK,...(pausedSession?[sessionKey(pausedSession)]:[]),...localSessionKeys().filter(key=>key!==CK).sort()];
- const labels={all:"Quick mix",core:"Core questions",sam:"Exam-style questions",stretch:"Challenge",weak:"Fix mistakes",methods:"Choosing a method"};
+ const labels={all:"Quick mix","unit-revise":"Mixed revision",core:"Core questions",sam:"Exam-style questions",stretch:"Challenge",weak:"Fix mistakes",methods:"Choosing a method"};
  return Array.from(new Set(keys)).map(key=>restore(key)).filter(Boolean).map(item=>{
   const question=byId[item.queue[item.index]];
   const skill=item.skillId&&skills?.get(item.skillId);
@@ -209,6 +211,7 @@ function filter(unit,scope){
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
  else if(scope==="focus-system-hierarchy")list=list.filter(function(q){return q.id==="p-phys-tissue-order-diagnostic";});
  else if(scope==="focus-ventilation")list=list.filter(function(q){return q.family==="phys-ventilation";});
+ else if(scope==="unit-revise")list=list.filter(function(q){return ["warmup","core","apply"].includes(q.level);});
  else if(scope==="core"||scope==="apply"||scope==="stretch")list=list.filter(function(q){return q.level===scope;});
  else if(scope.startsWith("case-"))list=list.filter(q=>q.id===scope&&q.caseTitle);
  else if(scope==="f175-transport"||byId[scope]?.catchup||byId[scope]?.family==="phys-ventilation"||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
@@ -287,7 +290,7 @@ function intro(unit,mode="learn",areaCode){
   routeNav(unit,mode,area?.code);
  if(mode==="learn"&&area)h+='<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
-  const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"core"):"stretch";
+  const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;
   if(area && available){
    location.replace("#"+prefix+scope);
@@ -449,15 +452,21 @@ function makeSession(unit,scope,route,origin){
   const formatOrder={single:0,multi:1,diagram:1,sort:2,match:2,order:2,number:2,short:3,best:4,written:5};
   ids=chosen.sort((a,b)=>(a.marks||1)-(b.marks||1)||(formatOrder[a.type]||0)-(formatOrder[b.type]||0)).map(q=>q.id);
  }
- else if(/^a[1-5]$/.test(scope)||learning?.[2]==="revise"){
+ else if(scope==="unit-revise"||/^a[1-5]$/.test(scope)||learning?.[2]==="revise"){
   // Topic practice is instructionally sequenced; unlike the mixed revision mode,
   // it must not begin with the hardest randomly selected application task.
   var buckets=[[],[],[],[]],quota=[1,2,3,2],arr=[];
   function stage(q){return q.warmup||q.level==="warmup"?0:q.level==="core"?1:q.level==="apply"?2:3;}
   selected.forEach(function(q){buckets[stage(q)].push(q);});
   buckets=buckets.map(shuffle);
-  quota.forEach(function(n,i){for(var j=0;j<n&&buckets[i].length;j++)arr.push(buckets[i].shift());});
-  for(var b=0;b<buckets.length&&arr.length<size;b++)while(buckets[b].length&&arr.length<size)arr.push(buckets[b].shift());
+  function take(i){
+   if(scope==="unit-revise")buckets[i].sort(function(a,b){
+    return arr.filter(function(q){return q.area===a.area;}).length-arr.filter(function(q){return q.area===b.area;}).length;
+   });
+   return buckets[i].shift();
+  }
+  quota.forEach(function(n,i){for(var j=0;j<n&&buckets[i].length;j++)arr.push(take(i));});
+  for(var b=0;b<buckets.length&&arr.length<size;b++)while(buckets[b].length&&arr.length<size)arr.push(take(b));
   ids=arr.sort(function(a,b){return stage(a)-stage(b);}).map(function(q){return q.id;});
  }else ids=shuffle(chosen).map(function(x){return x.id;});
  session={unit:unit,scope:scope,route:route,queue:ids,index:0,first:{},outcomes:{},objectiveFirst:{},evidenceVersion:2,correctFirst:0,guidedFirst:0,phase:"ask",answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,quickMixVersion:scope==="all"?2:null,quickMixBase:scope==="all"?ids.slice():null,quickMixFinalId:scope==="all"?ids[ids.length-1]:null,quickMixAdjusted:false,complete:false,started:Date.now()};
@@ -1137,7 +1146,7 @@ function route(r,renderer){
  if(learning&&(!studyArea(unit,learning[1])||!filter(unit,scope).length)){
   visible=false;return intro(unit,learning[2],learning[1]);
  }
- var key=entry?reviseKey(unit,scope):scope==="methods"?methodKey:(origin||learning)?topicKey(unit,scope):SK;
+ var key=entry?reviseKey(unit,scope):scope==="methods"?methodKey:scope==="unit-revise"?unitReviseKey(unit):(origin||learning)?topicKey(unit,scope):SK;
  var old=sessionKey(session)===key?session:null;
  old=old||restore(key);
  if(origin&&!old&&!entry)old=restore();

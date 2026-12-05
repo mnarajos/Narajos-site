@@ -148,6 +148,58 @@ function route(hash){location.hash="#"+hash;events.hashchange();
  const modal=elem("leave-dialog");
  if(!modal.hidden&&typeof elem("leave-confirm").onclick==="function"){elem("leave-confirm").onclick();events.hashchange();}
 }
+// Unit Revise must combine retrieval and application without selecting stretch.
+for (const unit of ["f170", "f171"]) {
+ for (let i=0; i<10; i++) {
+  app.discard(); app.route("challenge/"+unit+"/unit-revise", html=>{main.innerHTML=html;});
+  const state=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-"+unit));
+  const questions=state.queue.map(id=>db.questions.find(q=>q.id===id));
+  assert(questions.some(q=>q.level==="core"),unit+" unit Revise lacks retrieval");
+  assert(questions.some(q=>q.level==="apply"),unit+" unit Revise lacks application");
+  assert(questions.every(q=>q.level!=="stretch"),unit+" unit Revise selected stretch");
+  assert(new Set(questions.map(q=>q.area)).size>=3,unit+" unit Revise lacks topic breadth");
+  assert(questions.every((q,index)=>!index || (questions[index-1].level!=="apply" || q.level==="apply")),unit+" application should follow retrieval");
+ }
+ app.discard();
+}
+app.route("challenge/f170/core", html=>{main.innerHTML=html;});
+const legacyCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
+legacyCore.answers[legacyCore.queue[0]]={text:"saved draft"};
+data.set("narajos-human-challenge-v2-session",JSON.stringify(legacyCore));
+app.pause();
+app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
+const f170Revise=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170"));
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Starting mixed revision must not overwrite a legacy core draft");
+app.pause();
+app.route("challenge/f171/unit-revise", html=>{main.innerHTML=html;});
+const f171Revise=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f171"));
+assert(f171Revise.queue.length,"F171 unit Revise needs its own saved queue");
+const resumable=app.resumeActivities().map(item=>item.route);
+for(const savedRoute of ["challenge/f170/core","challenge/f170/unit-revise","challenge/f171/unit-revise"]){
+ assert(resumable.includes(savedRoute),"Missing saved activity: "+savedRoute);
+}
+app.pause();
+app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170")).queue,f170Revise.queue,"F170 mixed revision must resume after F171 starts");
+app.discard();
+assert(!data.has("narajos-human-challenge-v2-session-unit-revise-f170"),"Discard should remove the active F170 mixed queue");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f171")).queue,f171Revise.queue,"Discarding F170 must retain F171 mixed revision");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Discarding F170 must retain the legacy core draft");
+app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
+const replacementF170=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170"));
+app.pause();
+app.route("challenge/f171/unit-revise", html=>{main.innerHTML=html;});
+app.discard();
+assert(!data.has("narajos-human-challenge-v2-session-unit-revise-f171"),"Discard should remove the active F171 mixed queue");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170")).queue,replacementF170.queue,"Discarding F171 must retain F170 mixed revision");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Discarding F171 must retain the legacy core draft");
+app.route("challenge/f170/core", html=>{main.innerHTML=html;});
+const restoredCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
+assert.deepEqual(restoredCore.queue,legacyCore.queue,"Existing core session should resume unchanged");
+assert.equal(restoredCore.answers[legacyCore.queue[0]].text,"saved draft","Existing core draft should resume unchanged");
+app.discard();
+data.delete("narajos-human-challenge-v2-session-unit-revise-f170");
+data.delete("narajos-human-challenge-v2-session-unit-revise-f171");
 route("challenge/f170");
 assert(main.innerHTML.includes("Exam-style focus")&&main.innerHTML.includes("Fix mistakes"),"F170 mode chooser missing");
 route("challenge/f170/all");
