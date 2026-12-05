@@ -1537,6 +1537,14 @@ additions.push({
  levelsNote:"Connect observations to their implications, qualify the causal claim and justify a practical way to improve the evidence. Other scientifically sound responses may be valid.",samAligned:false
 });
 additions.push({
+ id:"f170-microbe-scale-comparison",unit:"f170",area:4,section:"4.1.5",type:"number",level:"apply",
+ stem:"In one image, a scale bar representing 200 nm spans 24 image units and a bacterium spans 144 of the same units. A virus is 80 nm across. How many times greater is the bacterium's stated linear dimension?",
+ correct:15,answerUnit:"times",tolerance:0.001,
+ model:"15 times",
+ explain:"The bacterium spans 144 ÷ 24 = 6 scale-bar lengths. Its stated length is 6 × 200 = 1200 nm. Compare like units: 1200 ÷ 80 = 15. This is a comparison of linear dimensions, not volumes.",
+ misconception:"Use the ratio between the bacterium and the scale bar in the same image; do not compare image units directly with nanometres.",
+ hintCue:"First find how many scale-bar lengths span the bacterium, then compare the actual dimensions in the same unit."
+},{
  id:"f170-phage-entry-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"written",level:"stretch",
  stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Does this establish that type B attached less well? Suggest an observation that would help distinguish possible explanations.",
  model:"No. The result does not show whether fewer type B particles attached or whether attached particles delivered less genetic material. Compare how many particles of each type are bound to bacterial surfaces under comparable conditions. Less binding would support an attachment explanation; similar binding would make a later delivery problem more plausible. Neither observation alone proves a unique cause.",
