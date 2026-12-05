@@ -144,7 +144,8 @@
         "Initial measurements target different features. A cuff reading of 128/76 mmHg gives systolic pressure first, when the ventricles contract, and diastolic pressure second, between contractions. A single reading is affected by conditions such as rest, position and cuff fit. Temperature is an objective measurement but by itself cannot establish why someone feels feverish.",
         "BMI is mass in kilograms divided by height in metres squared. For a fictional adult of 80 kg and 2.00 m, BMI is 80 ÷ 4 = 20 kg/m². It puts mass in context of height but does not distinguish fat from muscle or diagnose disease.",
         "Peak expiratory flow estimates the greatest flow during a forced breath out. Spirometry can record both volume and flow. Pulse oximetry estimates the percentage of haemoglobin carrying oxygen. Saturation gives no direct measure of expiratory flow or of the cause of a change.",
-        "Choose further tests for the information still missing. For example, an image can show an area of altered tissue. Examining a sample from that area under a microscope addresses whether the tissue itself has changed."
+        "Choose further tests for the information still missing. For example, an image can show an area of altered tissue. Examining a sample from that area under a microscope addresses whether the tissue itself has changed.",
+        "After diagnosis, a monitoring plan considers what needs to be followed, how often useful evidence can be obtained and what the person can manage. Each sample or visit still leaves the time between observations uncertain."
       ],
       compare: {caption: "What further investigations can contribute", head: ["Investigation", "Evidence it provides", "One limit"], rows: [
         ["Biopsy", "A sample of tissue for examination", "The sample represents only the site taken"],
@@ -170,7 +171,10 @@
         "Peak flow is a maximum rate rather than the total volume.", ["Separate the amount of air from its rate of movement."]),
       apply: written("Two fictional records have the same maximum expiratory flow. An investigator wants to know whether the percentage of oxygenated haemoglobin fell during walking. Which measurement addresses the question, and what does it leave uncertain?",
         ["Pulse oximetry estimates oxygen saturation.", "Comparable readings before and during walking can show whether the estimate changed.", "Saturation does not establish the cause of a change or show how much air is exhaled."],
-        "Compare oxygen saturation estimates obtained under defined conditions. Matching peak-flow readings give no direct evidence about this variable. A saturation change alone cannot establish the underlying cause.")
+        "Compare oxygen saturation estimates obtained under defined conditions. Matching peak-flow readings give no direct evidence about this variable. A saturation change alone cannot establish the underlying cause."),
+      followup: written("A child has diagnosed nephrotic syndrome, which can cause protein to leak into urine. The care team agrees that a carer can use a urine protein strip at home each morning; its colour gives a category for that sample. At clinic visits, a laboratory reports a numerical protein measurement from a urine sample, but travel takes two hours. Compare the methods and justify a monitoring plan for this family. Include limits of the evidence.",
+        ["Repeated home checks can suggest a change between visits without daily travel, but each strip result concerns one sample and gives a category rather than a precise measurement.", "A laboratory result can provide a more detailed measurement of a sample, but a single visit does not show what happened on every day between visits.", "Travel and the carer's ability to use and interpret the strip matter. The family and clinical team can agree how results are recorded and reviewed.", "A change can prompt the agreed clinical review; it does not by itself establish the cause. Other justified plans can be valid if they address the evidence and the family's circumstances."],
+        "An agreed home strip plan can provide frequent indications without daily travel, while a laboratory measurement can add detail at a visit. Both concern the samples taken, so neither describes every moment between them. The family and team should agree how to use and review the results. A different plan may be justified if it addresses access, evidence and follow-up.", ["What does each method show about its sample, and what does the family need between visits?"])
     },
     "f171/2.1": {
       revision: 1,
@@ -257,6 +261,21 @@
       goal: "Classify four screening outcomes from a table and use the relevant group to interpret the results.",
       activate: ["Quick check: which result is the screen and which is the comparison?", "The screen reports positive or negative. For this exercise, a separate diagnostic assessment establishes whether the condition is present."],
       explain: ["Read the screen row first. Then use the diagnostic column. A screen result is true when it agrees with the diagnostic assessment and false when it disagrees."],
+      compare: { caption: "Who needs a check, and why?", head: ["Context", "Purpose"], rows: [
+        ["Acute illness and chronic disease", "A ward tracks oxygen saturation during an acute illness to detect deterioration promptly. An asthma clinic compares peak flow and symptoms over time. A diabetes clinic reviews glucose records to judge how well management is working."],
+        ["Child development", "Plot successive heights on an age-appropriate growth chart. A change in growth pattern can prompt assessment even when one height alone would raise little concern."],
+        ["Occupational health", "Repeated hearing checks can detect changes in workers exposed to hazardous noise and prompt a review of exposure controls. Some workers with significant lead exposure need medical surveillance by an HSE-appointed doctor. A contract may also require a fitness check for a particular role."],
+        ["Abdominal aortic aneurysm (AAA)", "Older men have a higher risk of AAA. Ultrasound can find a widened aorta before symptoms appear. Its diameter helps determine follow-up."],
+        ["Breast and cervical screening", "Breast cancer risk rises with age. Mammography can identify suspicious changes in the invited age group. Cervical screening targets eligible people with a cervix and checks for high-risk HPV. Follow-up can detect cell changes before cancer develops."]
+      ]},
+      afterComparison: {
+        heading: "Model: monitoring needs can change",
+        lines: [
+          "A fictional patient with diabetes is admitted with an infection. Staff check temperature and oxygen saturation repeatedly. After discharge, the clinic also reviews their glucose record over time. Why use these different checks?",
+          "During the acute illness, repeated observations can reveal a rapid change and prompt assessment. A saturation or temperature value alone does not establish its cause.",
+          "Later, a glucose record can show a pattern relevant to ongoing diabetes care. The clinic can consider it alongside symptoms and the person's circumstances. The team adjusts measurements and timing to the current need; diabetes monitoring may continue during admission as well as afterwards."
+        ]
+      },
       table: screening,
       focusCells: [["0:0"], ["0:1"], ["1:0"], ["1:1"]],
       nodes: ["True positive", "False positive", "False negative", "True negative"],
@@ -282,7 +301,21 @@
       revision: 1,
       goal: "Use repeated measurements and their conditions to judge whether an apparent trend is credible.",
       activate: ["Quick check: how do repeatability and accuracy differ?", "Repeated measurements may agree with one another but still differ from a trusted reference. That would show good repeatability and poor accuracy."],
-      explain: ["Check units, conditions and equipment before inferring change. Small differences can reflect normal variation. A missing value is unknown. A consistent instrument offset can remain even when you take many readings."],
+      explain: ["Check units, conditions and equipment before inferring change. Small differences can reflect normal variation. A missing value is unknown. A consistent instrument offset can remain even when you take many readings.",
+        "For a peak-flow diary, the usual method is three attempts, recording the highest valid reading under the agreed plan. Note the time, technique, symptoms and when any inhaler was used. Some inhaled medicines relax airway muscle and can improve airflow, but a change after use does not by itself establish its cause."],
+      compare: { caption: "What can each monitoring method tell us?", head: ["Method", "Using the evidence"], rows: [
+        ["Clinical scores", "The Disease Activity Score for 28 joints (DAS28) summarises rheumatoid arthritis activity. A higher value indicates more activity. The Unified Parkinson’s Disease Rating Scale (UPDRS) covers features including movement and daily function. Compare the same scale or section over time. Scores from the two scales have different meanings."],
+        ["Electronic monitoring", "A continuous glucose sensor can capture changes between clinic visits. It measures glucose in fluid beneath the skin; a finger-prick test samples blood. A gap in the sensor record leaves that period unknown. Review results alongside symptoms and other measurements."],
+        ["Reagent strips", "A urine glucose strip gives a quick indication of glucose in that sample. A single strip cannot trace changes through the night or give a current blood glucose concentration."],
+        ["Choosing a method", "Nephrotic syndrome can cause protein to leak into urine. For a child with this diagnosis, a care team may agree home urine protein checks between visits. Each strip concerns one sample; laboratory testing and clinical review may still be needed. Plans depend on the condition and the person."]
+      ]},
+      writing: {
+        title: "Practise explaining a change in a clinical score",
+        prompt: "At a Parkinson’s review, Kim has a lower motor score than last time. Both assessments used the same scale and medication timing.",
+        choose: "Which explanation uses what the clinic actually measured?",
+        responses: [["A", "Kim showed fewer movement difficulties during this assessment."], ["B", "Kim’s underlying disease has stopped progressing."]],
+        compare: ["A lower motor score indicates better observed movement on that occasion. Comparable timing makes the visits easier to compare. Two observations cannot establish that the underlying disease has stopped progressing."]
+      },
       table: readings,
       focusCells: [["0:0", "0:1", "0:2", "1:0", "1:1", "1:2"], ["0:3", "1:3"], ["2:0", "2:1", "2:2", "2:3"]],
       nodes: ["Compare values", "Check measurement conditions", "Use comparable readings"],
@@ -304,7 +337,8 @@
       },
       followup: choice("Four comparable visits give readings around 420, 410, 400 and 390 L/min. The same checked method is used. What conclusion is supported?", 1,
         [["The readings prove the cause of the change.", "A trend in the readings does not identify a cause."], ["There is evidence of a downward trend in measured peak flow.", ""], ["Only the first reading matters because it was the highest.", "Monitoring compares readings over time."]],
-        "A consistent fall under comparable conditions supports a measured trend. It does not identify its cause.")
+        "A consistent fall under comparable conditions supports a measured trend. It does not identify its cause."),
+      further: [["catchup/f171/4.1", "Practise monitoring choices after the measurement task"]]
     },
     "f171/a3": {
       revision: 1,

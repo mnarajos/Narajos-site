@@ -401,3 +401,7 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
   font: 700 .95rem/1.35 Poppins, system-ui, sans-serif;
 }
 .hb-unit-overview .hb-learn-sections h2 { margin-block: 1rem .5rem; }
+
+/* Keep scientific terms and controls inside the card at narrow reflow widths. */
+.flash-panel { overflow-wrap: anywhere; }
+.flash-panel .action-row > .button { flex-basis: min(170px, 100%); min-width: 0; }
