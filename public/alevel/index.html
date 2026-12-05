@@ -7130,7 +7130,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(!returnRoute&&t==='a7'&&c.id==='fieldwork'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a4-sampling'&&window.ALevelRunningMean)
   h+=window.ALevelRunningMean.render('a7','fieldwork',0);
  if(returnRoute){
-  h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← '+(/^(?:challenge-a3-(?:haemo|bohr)|challenge-a2-hiv)/.test(returnRoute)?'Return to your Challenge question':'Return to your question')+'</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
+  h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← '+(/^(?:challenge-a3-(?:haemo|bohr)|challenge-a2-hiv|challenge-a1-(?:enzfactors|enzfactors2))/.test(returnRoute)?'Return to your Challenge question':'Return to your question')+'</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
    catchupChunks(notes,synapse,t,c.id)+'</section>';
   if(window.KeystoneCatchupVisuals)h+=window.KeystoneCatchupVisuals.render(t,c.id);
   if(rp4Return&&suspendedA1Lesson&&suspendedA1Lesson.teaching==="catchup-a2-membrane")h+='<p><a class="al-quiet-link" href="#catchup-a2-membrane">Return to Topic 2 teaching</a></p>';
