@@ -1445,6 +1445,13 @@ window.KeystoneHumanData={
               "a": "It encloses and helps protect the viral genetic material.",
               "aliases": [],
               "explain": "The capsid is made of protein. Some viruses also have a lipid envelope outside it."
+            },
+            {
+              "id": "4.1.5-11",
+              "q": "A bacterium is 1.4 µm long and a virus is 70 nm across. How many times larger is the bacterium's stated dimension?",
+              "a": "20 times.",
+              "aliases": [],
+              "explain": "Convert to the same unit: 1.4 µm = 1400 nm. Divide 1400 nm by 70 nm to get 20. The ratio compares the stated dimensions, not volume; using 1.4 ÷ 70 without converting mixes units."
             }
           ],
           "scenario": {
