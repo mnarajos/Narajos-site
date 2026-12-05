@@ -80,7 +80,7 @@ function lightningModel() {
       ${arrow(85,151,sound ? 281 : light ? 126 : 104,151,rust,3)}
       ${text(5,125,"Light",blue,17,"start")}${text(5,156,"Sound",rust,17,"start")}`,320,169);
     return picture(["Both signals start together","Light reaches you first","Thunder arrives later"][stage],drawing,
-      ["Advance the model to follow the two signals.","Light is much faster in air.","The timing is illustrative. The same strike produced both signals."][stage]);
+      ["Press “Flash reaches you” to follow the two signals.","Light is much faster in air.","The timing is illustrative. The same strike produced both signals."][stage]);
   };
   const host = node("div");
   host.append(steps("Watch how the two signals travel", [

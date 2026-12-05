@@ -33,8 +33,8 @@ try {
     await card.getByRole('heading').first().waitFor();
     assert(await card.getByRole('button', {name: 'Check', exact: true}).isVisible(), `${id}: direct Revise opens a question`);
     const heading = await card.getByRole('heading').first().innerText();
-    const wrong = id === 'journey-speed' ? '75 m/s' : 'Anywhere on the right';
-    const correct = id === 'journey-speed' ? '3 m/s' : 'The same distance from the pivot';
+    const wrong = id === 'journey-speed' ? '0.17 m/s' : '6 m from the pivot';
+    const correct = id === 'journey-speed' ? '6 m/s' : '2 m from the pivot';
     if (id === 'balanced-moments') assert(await card.locator('svg, img, figure, [role=img]').count(), 'Moments question has its visual');
     const radio = card.getByRole('radio', {name: wrong, exact: true});
     await radio.focus();
@@ -50,11 +50,11 @@ try {
     assert(await radio.isChecked(), `${id}: selection preserved`);
     assert.equal(await feedback.innerText(), checkedFeedback, `${id}: feedback preserved`);
     await card.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
-    const help = card.getByRole('button', {name: 'Help (shows answer explanation)'});
+    const help = card.getByRole('button', {name: 'Show answer'});
     assert.equal(await help.isVisible(), false, `${id}: Help waits after Hint`);
     await page.clock.fastForward(10000);
     await help.tap();
-    assert.match(await card.innerText(), /Help:/, `${id}: Help gives explanation`);
+    assert.match(await card.innerText(), /Answer:/, `${id}: Show answer gives explanation`);
     const right = card.getByRole('radio', {name: correct, exact: true});
     await right.check();
     await card.getByRole('button', {name: 'Check', exact: true}).press('Enter');

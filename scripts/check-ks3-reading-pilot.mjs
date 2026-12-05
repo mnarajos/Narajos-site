@@ -74,7 +74,8 @@ try {
     [paths[5], 'cylinder with a piston']
   ]) {
     const url = new URL(base + path);
-    url.searchParams.set('route', 'revise'); url.searchParams.set('task', '1');
+    // The application question is the last of three Revise questions.
+    url.searchParams.set('route', 'revise'); url.searchParams.set('task', '3');
     await directPage.goto(url.href);
     const panel = directPage.locator('.school-check-inline');
     assert((await panel.innerText()).includes(expected), `${path}: direct revision task`);
@@ -132,7 +133,7 @@ try {
   await card.getByText('Hint', {exact: true}).click();
   // The browser dispatches the native details toggle asynchronously.
   await new Promise(resolve => setTimeout(resolve, 50));
-  const help = card.getByText('Help (shows the answer and explanation)', {exact: true});
+  const help = card.getByText('Show answer', {exact: true});
   assert.equal(await help.isVisible(), false);
   await page.clock.fastForward(10000);
   assert.equal(await help.isVisible(), true);

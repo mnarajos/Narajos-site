@@ -480,3 +480,43 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 
 .ks3-check-button{min-height:44px;margin-top:.7rem;padding:.5rem 1rem;border:1px solid #175e59;border-radius:8px;background:#175e59;color:white;font:inherit;font-weight:700;cursor:pointer}
 .ks3-check-button:focus-visible{outline:3px solid var(--narajos-focus-ring,#a34b1c);outline-offset:3px}
+
+/* KS3 Learn: make instructions, think-first prompts and questions look
+   different, so pupils can tell what to do, what to think about and what to
+   answer. Text labels carry the meaning; colour only supports it. */
+.ks3-instruction {
+  padding: .5rem .75rem;
+  border-inline-start: 4px solid #23656c;
+  background: #eaf4f4;
+  border-radius: .35rem;
+}
+.ks3-instruction > strong:first-child { color: #174e54; }
+.ks3-think {
+  padding: .5rem .75rem;
+  border: 1px dashed #a3752c;
+  border-inline-start-width: 4px;
+  border-inline-start-style: solid;
+  background: #fff8ec;
+  border-radius: .35rem;
+}
+.ks3-think > strong:first-child { color: #7a4f12; }
+.ks3-lesson [data-catchup-check] {
+  border: 2px solid #b45219;
+  border-radius: .65rem;
+  padding: .75rem;
+  margin-block: 1rem;
+  background: #fffdfb;
+}
+.ks3-question-label {
+  display: inline-block;
+  margin: 0 0 .35rem;
+  padding: .1rem .55rem;
+  border-radius: 1rem;
+  background: #b45219;
+  color: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.ks3-lesson .school-worked-example > h3 { margin-top: 0; }
+.ks3-figure-ref { font-style: italic; color: #39535e; }

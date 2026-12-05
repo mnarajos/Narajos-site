@@ -185,7 +185,7 @@ function explanationVisual(lesson, index) {
     "journey-speed": {1: () => renderVisual({...lesson.visual, reference: true})},
     "balanced-moments": {1: () => renderVisual(lesson.visual)},
     "periodic-table": Object.fromEntries([1, 2, 3].map(index => [index, () => renderVisual({
-      type: "periodic", caption: "One vertical group from the periodic table", panels: [lesson.visual.panels[index - 1]]
+      type: "periodic", caption: lesson.visual.panels[index - 1].label + ": one column of the periodic table", panels: [lesson.visual.panels[index - 1]]
     })])),
     "separating-techniques": {1: () => labelledIllustration("separating-techniques", "Follow the sand and the dissolved salt through the filter.")},
     "work-done": {1: () => ks3CatchupModel("work-done", true)},
@@ -420,19 +420,26 @@ function renderLesson(lesson, year, index) {
   document.querySelector("[data-lesson-breadcrumb]").textContent = lesson.unit;
 
   const teaching = element("section", "", "practice-card ks3-lesson");
-  const cue = element("p");
-  cue.append(element("strong", "Start here. "), lesson.notice);
+  const cue = element("p", "", "ks3-instruction");
+  cue.append(element("strong", "Start here: "), lesson.notice);
   const fairTests = lesson.id === "fair-tests";
   let pilotExploration = null;
   // Pilot lessons place each check alongside the explanation it depends on.
   // Other lessons retain their existing sequence during the pilot.
+  // Each check sits straight after the explanation it depends on. By default
+  // check n follows paragraph n; extra checks follow the last paragraph.
   const inlineChecks = {
     "fair-tests": [0, 1, 2],
     "states-of-matter": [0, 2, 1],
     "health-and-lifestyle": [0, 1, 2, 3],
-    "periodic-table": [1, 2, 3]
-  }[lesson.id];
-  if (inlineChecks) teaching.append(element("h2", lesson.title, "school-opening-hook"));
+    "periodic-table": [1, 2, 3],
+    // These checks depend on the second explanation, or the first.
+    "chemical-reactions": [1, 0],
+    "earth-structure": [0, 0, 1]
+  }[lesson.id] || lesson.questions.map((_, i) => Math.min(i, lesson.explain.length - 1));
+  teaching.append(element("h2", lesson.title, "school-opening-hook"));
+  // Activate prior knowledge before the new material.
+  teaching.append(recallFor(lesson.id));
   const explanation = element("section", "", "ks3-explanation");
   explanation.append(element("h3", fairTests ? "Worked example · testing ramp angle" : "The key idea"));
   if (fairTests) {
@@ -443,13 +450,22 @@ function renderLesson(lesson, year, index) {
     ramp.dataset.guidedAngle = "";
     ramp.dataset.catchupFirstEvidence = "";
     ramp.tabIndex = -1;
-    const setup = element("p", "Release a toy from a ramp. It keeps rolling along the floor. Use the ruler to measure how far it goes from the foot of the ramp.", "ks3-ramp-setup");
-    teaching.append(setup, element("p", "Try a shallow ramp and a steep ramp with the same toy. Change only the angle."), ramp);
+    const setup = element("p", "", "ks3-ramp-setup ks3-instruction");
+    setup.append(element("strong", "Start here: "), "Release the toy from the ramp. Use the ruler to measure how far it rolls from the foot of the ramp. Then try a shallow ramp and a steep ramp with the same toy. Change only the angle.");
+    teaching.append(setup, ramp);
     import("./toy-ramp.js");
     explanation.classList.add("ks3-fair-example");
     explanation.append(aim, element("p", lesson.notice), renderVisual(lesson.visual));
   } else {
     teaching.append(cue);
+    const predictions = {
+      "balanced-moments": "If you move the right weight further from the pivot, which end will drop? Then press “3 m” to check."
+    };
+    if (predictions[lesson.id]) {
+      const predict = element("p", "", "ks3-think");
+      predict.append(element("strong", "Predict: "), predictions[lesson.id]);
+      teaching.append(predict);
+    }
     if (lesson.id === "states-of-matter") {
       const model = element("ks3-states-model");
       model.dataset.catchupFirstEvidence = "";
@@ -500,13 +516,13 @@ function renderLesson(lesson, year, index) {
     if (lesson.id === "health-and-lifestyle" && index === 1) {
       explanation.append(renderVisual({caption: "Lentils", headers: lesson.visual.headers, rows: [lesson.visual.rows[1]]}));
     }
-    if (inlineChecks) lesson.questions.forEach((question, questionIndex) => {
+    lesson.questions.forEach((question, questionIndex) => {
       if (inlineChecks[questionIndex] === index) {
         explanation.append(renderQuestion(question, questionIndex + 1, questionIndex));
       }
     });
   });
-  teaching.append(recallFor(lesson.id), explanation);
+  teaching.append(explanation);
   if (fairTests) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),
       element("p", "In your test, use the same toy in both runs.")));
@@ -521,18 +537,9 @@ function renderLesson(lesson, year, index) {
   }
   const checks = element("section", "", "ks3-checks");
   checks.append(element("h2", "Check your understanding"));
-  if (!inlineChecks) for (const [number, question] of lesson.questions.entries()) {
-    checks.append(renderQuestion(question, number + 1, index + number));
-  }
   const extraPractice = [];
   if (fairTests) extraPractice.push(...fairTestPractice());
-  const extra = extraChecks[lesson.id];
-  if (extra) {
-    const [prompt, answer, correctFeedback, distractors] = extra;
-    const number = lesson.questions.length + 1;
-    extraPractice.push(renderQuestion({prompt, answer, correctFeedback, distractors}, number, index + number));
-  }
-  if (!inlineChecks) checks.append(...extraPractice);
+  // The lesson's extra check is asked in Revise, not repeated here.
   const transfer = element("article", "", "practice-card");
   transfer.dataset.ks3Transfer = "";
   transfer.append(element("h3", "Try it yourself"), element("p", lesson.transfer));
@@ -544,16 +551,24 @@ function renderLesson(lesson, year, index) {
   finish.append(link("Choose another Year " + year + " topic", yearLink.href));
   const diagramTopic = { "separating-techniques": ["filtration", "distillation"], electricity: "circuits",
     "the-body": "breathing", photosynthesis: "leaf", "light-and-sound": "refraction" }[lesson.id];
+  // Diagram practice on ideas taught in this lesson sits with the other
+  // checks. Practice that uses terms the lesson does not teach (for example
+  // stoma, diaphragm, the normal or a condenser) is optional extension work.
+  const taughtDiagrams = ["filtration", "circuits"];
+  const extension = [];
   if (diagramTopic) for (const id of [diagramTopic].flat()) {
     const practice = element("diagram-practice");
     practice.setAttribute("topic", id);
     if (["breathing","leaf"].includes(id)) practice.setAttribute("question-limit", "3");
     if (id === "distillation") practice.setAttribute("question-limit", "3");
-    checks.append(practice);
+    if (taughtDiagrams.includes(id)) checks.append(practice);
+    else extension.push(practice);
   }
+  if (extension.length) checks.append(disclosure("Going further (optional): uses ideas from later lessons",
+    element("p", "These diagram questions use words this lesson has not taught yet. Try them if you want a challenge."), ...extension));
   if (lesson.id === "separating-techniques") checks.append(separationOrder());
   checks.append(transfer);
-  if (inlineChecks && extraPractice.length) checks.append(disclosure("More practice", ...extraPractice));
+  if (extraPractice.length) checks.append(disclosure("More practice", ...extraPractice));
   if (pilotExploration) checks.append(disclosure("Explore another example", ...explore(lesson, pilotExploration, renderVisual)));
   if (externalModels[lesson.id]) checks.append(externalActivity(lesson.id));
   if (lesson.related) {
