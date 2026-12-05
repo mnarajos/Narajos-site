@@ -54,7 +54,10 @@ window.KeystoneF171Recall = [
     ["Which cells secrete antibodies in an adaptive response?", "Plasma cells", ["plasma cell"]],
     ["What makes an antibody bind a particular antigen?", "Its binding site is complementary to a feature of the antigen."],
     ["What is one role of helper T cells in many antibody responses?", "They provide signals that help activate appropriate B lymphocytes."],
-    ["How does a cytotoxic T cell differ from an antibody-secreting plasma cell?", "A cytotoxic T cell can kill infected host cells. A plasma cell secretes antibodies."]
+    ["How does a cytotoxic T cell differ from an antibody-secreting plasma cell?", "A cytotoxic T cell can kill infected host cells. A plasma cell secretes antibodies."],
+    ["How do airway mucus and cilia help prevent infection?", "Mucus traps material including microbes. Cilia move the mucus towards the throat, helping remove trapped material from the airways."],
+    ["A fictional patient has impaired airway cilia. Why might mucus build up, and how could neutrophils or macrophages help if microbes enter tissue?", "Impaired cilia move mucus less effectively, so trapped material can accumulate. Neutrophils and macrophages can engulf and digest microbes that enter tissue; the cilia problem does not itself prove an infection."],
+    ["Compare roles of mast cells, basophils and phagocytes in inflammation.", "Mast cells and basophils can release inflammatory mediators. Mast-cell histamine can increase local blood flow and vessel permeability. Neutrophils and macrophages can engulf and digest microbes; they can also release mediators. These roles can work together."]
   ]],
   ["3.2.1", "Immune dysfunction", [
     ["How does immunodeficiency differ from autoimmunity?", "Immunodeficiency weakens defence. Autoimmunity involves immune responses directed against self tissues."],

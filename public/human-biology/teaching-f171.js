@@ -389,8 +389,15 @@
       activate: ["Quick check: how does an antigen differ from an antibody?", "An antigen is a target recognised by the immune system. An antibody is a protein that binds to a specific feature of that target."],
       explain: [
         "Innate defences act rapidly. Phagocytes can engulf material. The adaptive response uses selected B and T lymphocytes. Plasma cells secrete antibodies. Cytotoxic T cells can kill infected host cells.",
-        "Vaccination can prepare adaptive immunity for later exposure. Developing memory takes time. It does not act as an immediate cure for an existing infection."
+        "Vaccination can prepare adaptive immunity for later exposure. Developing memory takes time. It does not act as an immediate cure for an existing infection.",
+        "Intact skin forms a physical barrier to entry. Mucous membranes line passages open to the environment; mucus can trap microbes, and cilia can move mucus out of the airways. Secretions such as stomach acid can destroy many microbes. These innate defences do not need prior exposure to a particular pathogen.",
+        "If microbes enter tissues, neutrophils and macrophages can engulf and break them down. Some macrophages also present antigen fragments to T cells. Mast cells in tissues and basophils in blood release inflammatory mediators; mast-cell histamine can increase blood flow and vessel permeability. These cells can also contribute to allergic responses."
       ],
+      compare: {caption:"Connect an innate defence to its action", head:["Defence", "How it can help"], rows:[
+        ["Skin and airway mucus", "Intact skin limits entry; mucus traps material for clearance by cilia."],
+        ["Neutrophils and macrophages", "These phagocytes can engulf and digest microbes; some macrophages also present antigens."],
+        ["Mast cells and basophils", "Inflammatory mediators contribute to local responses; mast-cell histamine can increase blood flow and vessel permeability."]
+      ]},
       nodes: ["Recognise antigen", "Activate matching lymphocytes", "Produce effectors", "Retain memory"],
       model: [
         "An antigen-presenting cell displays a fragment of the pathogen. A suitable T cell can recognise that presentation. A B cell can bind its matching antigen.",
