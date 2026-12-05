@@ -40,7 +40,7 @@ try {
       assert.match(await fig.textContent(),/Oxygen partial pressure \/ kPa · model/);
       if(i===1) {assert.equal(q.a,9);assert.equal(q.unit,'kPa');assert.equal(q.alt,'fx4');}
       if(i===2) {assert.equal(q.a,5);assert.equal(q.unit,'kPa');assert.equal(q.alt,'fx4');}
-      if(i===3) assert.match(q.opts2[q.a2],/both reach 5 kPa/);
+      if(i===3) {assert.match(q.q,/net oxygen diffusion/);assert.match(q.opts2[q.a2],/both reach 5 kPa/);assert.match(q.why,/no net diffusion/);}
       if(q.t==='num') await page.locator('#numin').fill(String(q.a));
       else if(q.t==='two') {
         await page.locator(`#p1 input[name=a][value="${q.a}"]`).focus();await page.keyboard.press('Space');
