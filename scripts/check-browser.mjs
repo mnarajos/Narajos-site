@@ -106,9 +106,9 @@ try{
  assert(await workedRamp.isVisible());
  await pilotPage.getByRole("heading",{name:"Roll a toy down a ramp",exact:true}).waitFor();
  assert(await pilotPage.evaluate(()=>{
-  const parts=[".school-opening-hook",".ks3-ramp-setup","toy-ramp",".ks3-connection",".ks3-explanation"].map(selector=>document.querySelector(selector));
+  const parts=[".school-opening-hook",".ks3-connection",".ks3-ramp-setup","toy-ramp",".ks3-explanation"].map(selector=>document.querySelector(selector));
   return parts.every((part,i)=>part&&(i===0||Boolean(parts[i-1].compareDocumentPosition(part)&Node.DOCUMENT_POSITION_FOLLOWING)));
- }),"Introduce the toy and model before the recall prompt and checks");
+ }),"Think back first, then introduce the toy and model before the explanation and checks");
  const scienceSkills=pilotPage.locator(".ks3-explanation");
  assert(await scienceSkills.getByRole("heading",{name:"Change the angle",exact:true}).isVisible());
  const scienceSkillsCheck=scienceSkills.locator("[data-catchup-check]").first();
@@ -124,7 +124,7 @@ try{
  const year8Openings=await pilotPage.locator(".school-topic-list > li").evaluateAll(rows=>rows.map(row=>[row.querySelector("a").href,row.querySelector("p").textContent]));
  for(const [path,opening] of [...year7Openings,...year8Openings]){
   await pilotPage.goto(path);
-  const openingNode=/\/ks3\/(?:cells|particles)\//.test(path) ? pilotPage.locator(".page-hero .lead") : pilotPage.locator(".school-opening-hook");
+  const openingNode=/\/ks3\/(?:cells|particles|adaptation)\//.test(path) ? pilotPage.locator(".page-hero .lead") : pilotPage.locator(".school-opening-hook");
   assert.match(await openingNode.textContent(),new RegExp(opening.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")),path);
  }
  await pilotPage.goto(base+"/ks3/cells/");
@@ -139,7 +139,8 @@ try{
  await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
  assert(await pilotPage.getByRole("heading",{name:"Warm the ice",exact:true}).isVisible());
  assert(await pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true}).isVisible());
- await pilotPage.getByRole("navigation",{name:"Learning routes"}).getByRole("link",{name:"Revise",exact:true}).click();
+ // The boiling application is the third Revise question.
+ await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1&route=revise&task=3");
  const boilingCheck=pilotPage.locator(".school-check-inline");
  await boilingCheck.getByRole("radio",{name:"It stays steady while the liquid boils.",exact:true}).check();
  await boilingCheck.getByRole("button",{name:"Check",exact:true}).click();
@@ -310,7 +311,6 @@ try{
  };
  const askForHelp=async()=>{await openHelp();await helpDialog.getByRole("button",{name:"I don’t know — explain it",exact:true}).tap();};
  for(const [year,id,path,steps,hasFollowUp] of [
-  [8,"separating-techniques","/ks3/lesson/?topic=separating-techniques&guided=1",3,false],
   [9,"osmosis","/science-catch-up/lesson/?topic=osmosis",4,true],
   [10,"vaccine-memory","/science-catch-up/lesson/?topic=vaccine-memory&year=10",4,true],
   [11,"wave-motion","/science-catch-up/lesson/?topic=wave-motion&year=11",4,true],
@@ -1649,14 +1649,12 @@ try{
   // The checks below exercise the complete lesson, including content outside the guided flow.
   lessonURL.searchParams.delete("guided");
   await navPage.goto(lessonURL.href);
-  const routedMotion=["journey-speed","balanced-moments","forces","work-done","energy-transfers","electricity","light-and-sound"].includes(lessonURL.searchParams.get("topic"));
-  if(routedMotion) await navPage.getByText("More practice",{exact:true}).click();
   await navPage.getByRole("heading",{name:"Check your understanding",exact:true}).waitFor();
-  const originalChecks=navPage.locator(routedMotion ? ".ks3-checks [data-catchup-check]" : "[data-catchup-check]");
+  const originalChecks=navPage.locator("[data-catchup-check]");
   const firstCheck=originalChecks.first();
   const topicId=new URL(path).searchParams.get("topic");
-  const pilotCount={"fair-tests":4,"states-of-matter":4,"health-and-lifestyle":5,"periodic-table":4};
-  const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 4 : /\/ks3\/lesson\//.test(path) ? 3 : 2);
+  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3};
+  const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 3 : 2);
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
   assert(await navPage.locator(".ks3-lesson .ks3-connection").first().isVisible(),"KS3 lesson is missing a recall cue");
@@ -1821,7 +1819,6 @@ try{
  const circuitOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  await circuitOpening.getByRole("button",{name:"Close switch in circuit A"}).click();
  await circuitOpening.getByRole("status").filter({hasText:"The lamp lights."}).waitFor();
- await navPage.getByText("More practice",{exact:true}).click();
  await navPage.getByText("Explore with PhET (optional)",{exact:true}).click();
  assert(await navPage.getByRole("link",{name:/Open Circuit Construction Kit/}).isVisible());
  await navPage.goto(base+"/ks3/lesson/?topic=balanced-moments");

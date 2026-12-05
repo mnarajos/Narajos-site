@@ -272,9 +272,11 @@ export function mountJourney(host, model, lesson) {
       const stage = element("section", "", "school-current-stage");
       let stageName = lessonStages[state.step];
       if (hasScaffolding) {
-        if (step.guide) stageName = inlineCheck ? "Guided practice" : "We do · Guided practice";
-        else if (step.worked) stageName = inlineCheck ? "Worked example" : "I do · Worked example";
-        else if (state.step === steps.length - 1) stageName = inlineCheck ? "Independent practice" : "You do · On your own";
+        // Plain stage names: the "I do / We do / You do" labels are teacher
+        // planning terms and are not self-explanatory to pupils.
+        if (step.guide) stageName = "Guided practice";
+        else if (step.worked) stageName = "Worked example";
+        else if (state.step === steps.length - 1) stageName = inlineCheck ? "Independent practice" : "On your own";
         else if (Number(year) >= 10) stageName = "Apply it";
       }
       const heading = element("h3", stageName);

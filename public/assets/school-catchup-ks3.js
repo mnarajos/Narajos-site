@@ -1,9 +1,12 @@
 import { mountKS3LearningRoutes } from "./ks3-learning-routes.js";
-import { mountJourney, question } from "./school-catchup-journey.js";
+import { question } from "./school-catchup-journey.js";
 import { addPracticeAnswer } from "./school-catchup-writing.js";
 import { withKS3Scaffolds, ks3FollowUps } from "./school-catchup-ks3-scaffolds.js";
-import { curriculum } from "./ks3-lessons.js";
+import { curriculum, extraChecks } from "./ks3-lessons.js";
+import { inlineHints, newReviseQuestions as N } from "./ks3-practice-data.js";
 import { ks3StepVisuals } from "./ks3-step-visuals.js";
+
+const withClue = (clue, item) => ({...item, clue});
 
 const extendedJourneys = {
   "fair-tests": {
@@ -13,10 +16,10 @@ const extendedJourneys = {
       ["Measure the result", "The dependent variable is what you measure. Here the ruler starts at the foot of the ramp. Measure from there to where the toy stops."],
       ["Keep the test fair", "A control variable is a factor you keep the same. In the angle test, use the same toy, surface, and release point. Then you can link any difference to the angle."],
     ],
-    transfer: question("You now want to test rough and smooth ramps. Which pair of settings should you keep the same?",
+    transfer: withClue("Which setting is being tested now? Keep the other settings the same.", question("You now want to test rough and smooth ramps. Which pair of settings should you keep the same?",
       "Ramp angle and release point", "Changing the angle or release point could also change the distance. Keep both the same while changing the surface.",
       ["Ramp surface and distance rolled", "Change the surface on purpose. Measure the distance rolled each time."],
-      ["Ramp surface and ramp angle", "Keep the angle the same, then change the surface to compare rough and smooth ramps."])
+      ["Ramp surface and ramp angle", "Keep the angle the same, then change the surface to compare rough and smooth ramps."]))
   },
   "states-of-matter": {
     practiceHint: "Watch the particles change neighbours. Do the circles change size?",
@@ -25,10 +28,10 @@ const extendedJourneys = {
       ["Watch the particles slide", "While pure ice melts, energy supplied helps overcome attractions between water particles instead of increasing their average kinetic energy. The temperature stays steady until melting finishes. The same particles can then move past each other."],
       ["Compare a liquid and a gas", "Gas particles have much more space between them. When you squeeze a gas, they can move closer. A liquid changes very little in volume when squeezed."],
     ],
-    transfer: question("In the model, you keep heating the liquid as it starts to boil. What happens to the temperature while liquid and gas are both present?",
+    transfer: withClue("Think about what happened to the temperature while the ice melted.", question("In the model, you keep heating the liquid as it starts to boil. What happens to the temperature while liquid and gas are both present?",
       "It stays steady while the liquid boils.", "At the boiling point, energy is still transferred to the substance. It changes state while the temperature stays steady.",
       ["It keeps rising while the liquid boils.", "The liquid warms before it reaches the boiling point. While it boils, the temperature stays steady in this model."],
-      ["It drops as the gas forms.", "Heating supplies energy. At the boiling point, it changes the state while the temperature stays steady."])
+      ["It drops as the gas forms.", "Heating supplies energy. At the boiling point, it changes the state while the temperature stays steady."]))
   }
 };
 
@@ -36,9 +39,22 @@ const extendedJourneys = {
 // choices and support stay in place when they return to the teaching.
 function addInlineSupport(model, hints, lessonId) {
   if (!hints) return;
-  model.querySelectorAll("[data-catchup-check]").forEach((card, index) => {
+  // Hints follow the lesson's question order (catchup-q1, q2, ...), which
+  // can differ from the order the checks appear on the page.
+  const hintFor = (card, index) => {
+    const headingId = card.querySelector("h3")?.id || "";
+    const number = /^catchup-q(\d+)$/.exec(headingId)?.[1];
+    return Array.isArray(hints) ? hints[number ? Number(number) - 1 : index] : hints[headingId];
+  };
+  const cards = [...model.querySelectorAll("[data-catchup-check]")]
+    .map((card, index) => [card, hintFor(card, index)])
+    .filter(([card, hintText]) => hintText && card.querySelector("button[data-correct]"));
+  // Number the questions in the main sequence. A check inside an optional
+  // section is labelled as an extra question.
+  const main = cards.filter(([card]) => !card.closest("details"));
+  const total = main.length;
+  cards.forEach(([card, hintText], index) => {
     const answer = card.querySelector("button[data-correct]");
-    if (!answer || !hints[index]) return;
     const choices = [...card.querySelectorAll("button[data-feedback]")];
     const feedback = card.querySelector(".ks3-feedback");
     const group = card.querySelector(".ks3-choices");
@@ -74,11 +90,20 @@ function addInlineSupport(model, hints, lessonId) {
         }
       }
     });
+    // Mark every check as a question so it is clearly different from
+    // instructions ("Start here", "Predict", "Think back") and teaching text.
+    if (!card.querySelector(".ks3-question-label")) {
+      const label = document.createElement("p");
+      label.className = "ks3-question-label";
+      const position = main.findIndex(([item]) => item === card);
+      label.textContent = position >= 0 ? `Question ${position + 1} of ${total}` : "Extra question";
+      card.prepend(label);
+    }
     const hint = document.createElement("details"), summary = document.createElement("summary");
     summary.textContent = "Hint";
-    const clue = document.createElement("p"); clue.textContent = hints[index];
+    const clue = document.createElement("p"); clue.textContent = hintText;
     const help = document.createElement("details"), helpSummary = document.createElement("summary");
-    helpSummary.textContent = "Help (shows the answer and explanation)";
+    helpSummary.textContent = "Show answer";
     const explanation = document.createElement("p");
     explanation.textContent = answer.textContent + " " + answer.dataset.feedback;
     help.append(helpSummary, explanation); help.hidden = true;
@@ -89,7 +114,7 @@ function addInlineSupport(model, hints, lessonId) {
     hint.addEventListener("toggle", () => {
       if (!hint.open || opened) return;
       opened = true;
-      setTimeout(() => { help.hidden = false; status.textContent = "Help is available."; }, 10000);
+      setTimeout(() => { help.hidden = false; status.textContent = "Show answer is available."; }, 10000);
     });
     card.append(hint);
     // The explanation stays on the page. Link back to its nearest heading
@@ -111,15 +136,6 @@ function addInlineSupport(model, hints, lessonId) {
   });
 }
 
-const pilotHints = {
-  "fair-tests": ["Which setting do you change on purpose?", "Find the ruler's zero at the foot of the ramp.", "What else could affect the distance?"],
-  "states-of-matter": ["Look at how the solid particles move.", "Does the supplied energy increase average kinetic energy during melting?", "Compare the particle motion in the solid and liquid."],
-  "health-and-lifestyle": ["Which nutrient supplies building blocks?", "Read every nutrient in the lentil row.", "Follow food through digestion and absorption.", "What carries glucose to cells, and what happens inside them?"],
-  "periodic-table": ["Compare potassium's group with lithium and sodium.", "Look at the properties of the other Group 7 elements.", "Find argon's group and its other members."],
-  cells: ["Which boundary controls movement into the cell?", "Which tiny structures make proteins?", "Look at the outside of the leaf-cell diagram.", "Can all plant cells be expected to have chloroplasts?", "Are nuclei and straight edges found only in plant cells?"],
-  particles: ["Watch what happens when a dot reaches a wall.", "What changes about the distance between wall collisions?"]
-};
-
 const topics = {
   "fair-tests": [
     "Use the ramp to compare two angles with the same toy.",
@@ -131,10 +147,10 @@ const topics = {
   ],
   cells: [
     "Trace one cell boundary and look for structures inside it.",
-    ["A new image shows a dark nucleus and sections of straight cell edge. You cannot identify a wall or chloroplasts. What can you conclude?",
-      "The visible evidence is insufficient to decide between a plant and an animal cell.",
+    ["A new microscope image shows a dark nucleus. Some cell edges look straight. You cannot see a cell wall or chloroplasts. What can you conclude?",
+      "There is not enough evidence to decide whether it is a plant cell or an animal cell.",
       "Both kinds of cell can contain nuclei. A straight outline alone does not identify a cell wall.",
-      ["It is plant tissue because of the line.", "The appearance of a line alone does not identify a wall."],
+      ["It is plant tissue because some edges look straight.", "A straight edge alone does not show a cell wall. Some animal cells have straight edges too."],
       ["It is animal tissue because you see a nucleus.", "Plant cells can have visible nuclei too."]]
   ],
   "states-of-matter": [
@@ -147,11 +163,11 @@ const topics = {
   ],
   "atoms-and-compounds": [
     "Read the letters. Check whether each bonded group is the same.",
-    ["Every particle in a sample has one red atom bonded to two blue atoms. What kind of sample is it?",
+    ["Every particle in a sample is one X atom bonded to two Y atoms. What kind of sample is it?",
       "A compound, because different kinds of atom are bonded in every identical group.",
       "Only one substance is present, and its particles contain chemically bonded atoms of two elements.",
       ["An element, because all groups are alike.", "Look at the kinds of atom inside each group, as well as whether the groups match."],
-      ["A mixture, because there are two colours.", "Each group has the same bonded combination, so there is one substance."]]
+      ["A mixture, because there are two types of atom.", "Each group has the same bonded combination, so there is one substance."]]
   ],
   forces: [
     "Compare the two force arrows before predicting what happens to the motion.",
@@ -164,7 +180,7 @@ const topics = {
   "the-body": [
     "On the visual, follow the arrows from an air sac into a blood vessel, then to a muscle cell.",
     ["Blood flows past a working muscle. How does oxygen get from the blood into the muscle cells?",
-      "It diffuses from the blood where its concentration is higher into the cells.",
+      "It diffuses from the blood, where its concentration is higher, into the cells.",
       "Circulation brings oxygen near the muscle. Diffusion moves oxygen across the short distance to the cells.",
       ["It travels from the lungs through a tube directly to the foot.", "Airways reach the lungs. Blood carries oxygen around the body."],
       ["The muscle makes oxygen during respiration.", "Aerobic respiration uses oxygen supplied by the blood."]]
@@ -181,8 +197,8 @@ const topics = {
     "Trace where the pollen lands, then follow the route towards the ovule.",
     ["Pollen lands on a stigma, but no male nucleus reaches an ovule. Which process has occurred?",
       "Pollination has occurred. Fertilisation has not occurred.",
-      "Pollen reached the stigma, but the male and female gamete nuclei did not fuse.",
-      ["Both processes happen as soon as pollen lands.", "Landing is pollination. Fertilisation requires gamete nuclei to fuse."],
+      "Pollen reached the stigma, but the nuclei of the male and female gametes (sex cells) did not join.",
+      ["Both processes happen as soon as pollen lands.", "Landing on the stigma is pollination. Fertilisation needs the nuclei of two gametes to join."],
       ["Neither has occurred because there is no seed.", "Pollination can happen even if no seed later develops."]]
   ],
   "acids-and-alkalis": [
@@ -194,7 +210,7 @@ const topics = {
       ["It is neutral because the pH increased.", "A rise towards 7 is different from reaching 7."]]
   ],
   "chemical-reactions": [
-    "Compare the boundaries of the open and sealed apparatus.",
+    "Compare the open flask with the sealed flask. Where can the gas go in each one?",
     ["A tablet reacts in a sealed bottle. Bubbles appear. What happens to the total mass of the sealed bottle and its contents?",
       "It stays the same because the gas remains in the bottle.",
       "The atoms are rearranged into products. All the products, including gas, remain on the balance.",
@@ -207,10 +223,10 @@ const topics = {
       "The light is still visible. The sound from the alarm becomes much harder to hear.",
       "Light can travel through empty space. Sound needs vibrating particles of a medium.",
       ["Both signals stop because both need air.", "Light can also reach you through a vacuum."],
-      ["Sound stays equally loud because it travels faster than light.", "Sound moves through vibrations in a medium. There is less air to transmit them."]]
+      ["Sound stays equally loud because it travels faster than light.", "Sound is much slower than light, not faster. It also needs a medium, such as air, to carry its vibrations. With less air, less sound gets out."]]
   ],
   space: [
-    "Keep the lamp still in the model and trace which way a point on Earth faces.",
+    "The Sun stays still in the model. Turn Earth and follow which way the dot faces.",
     ["Earth turns so a town faces away from the Sun. Why is it night there?",
       "Earth’s rotation has moved the town onto the side facing away from the Sun.",
       "The sunlight reaches the side facing the Sun. Rotation brings locations in and out of that light.",
@@ -246,7 +262,7 @@ const topics = {
     ["Some plants inherit thicker waxy coatings, which reduce water loss. During a long dry period, how could the coating become more common?",
       "More plants with the thicker coating could survive and reproduce, passing it on.",
       "Differences already exist. Over generations, inherited features of organisms that reproduce more can become more common.",
-      ["Each plant chooses to grow a coating because the soil dries.", "The question concerns an inherited difference in a population over generations."],
+      ["Each plant chooses to grow a coating because the soil dries.", "A plant cannot choose its inherited features. Some plants already had thicker coatings. They were more likely to survive and pass the feature on."],
       ["The plants without a coating all change immediately.", "The proportions can change over generations as some individuals leave more offspring."]]
   ],
   "separating-techniques": [
@@ -266,7 +282,7 @@ const topics = {
       ["12 J, because the force stays the same.", "The distance travelled also affects the work done."]]
   ],
   respiration: [
-    "Identify where respiration happens and what an aerobic cell uses.",
+    "Find where respiration happens. Then find the two substances a cell uses for aerobic respiration.",
     ["A seed germinates in darkness and has a supply of oxygen. Can its cells respire aerobically?",
       "Yes. The cells can use oxygen and glucose from the seed’s food stores.",
       "Aerobic respiration transfers energy from glucose. It does not require light.",
@@ -307,9 +323,9 @@ const topics = {
   ],
   "journey-speed": [
     "Compare the distances travelled in equal time intervals.",
-    ["Two pupils' distance–time lines are straight. P reaches 20 m in 4 s. Q reaches 20 m in 5 s. Who is faster?",
+    ["Two pupils each run at a steady speed. P runs 20 m in 4 s. Q runs 20 m in 5 s. Who is faster?",
       "P, because P covers the same distance in less time.",
-      "P’s line has the greater gradient. P travels 5 m/s and Q travels 4 m/s.",
+      "P travels 20 ÷ 4 = 5 m/s. Q travels 20 ÷ 5 = 4 m/s.",
       ["Q, because the clock shows a bigger number.", "For the same distance, more time means a lower speed."],
       ["They are equally fast because both cover 20 m.", "Speed also depends on how long the distance takes."]]
   ],
@@ -323,8 +339,223 @@ const topics = {
   ]
 };
 
+// Question-specific first clues for the guided checks. Without these, the
+// shared journey falls back to generic clues ("Look for the option that fits
+// the change in the question") or reuses a step instruction that does not
+// match the question. Each clue points to the evidence without giving the answer.
+const journeyClues = {
+  "health-and-lifestyle": [, , "Energy is one need. What else do cells and tissues need from food?"],
+  "periodic-table": [, , "Which group is sodium in? What are the other elements in that group like?"],
+  "atoms-and-compounds": ["Read the letter in every circle. How many types of atom are there?"],
+  "the-body": ["Follow the arrows from the air you breathe in. Where does oxygen first meet the blood?",
+    "Find the long middle part of the route. What flows through vessels around the body?"],
+  reproduction: ["Pollen has moved. Have any nuclei joined yet?",
+    "In both humans and plants, what happens to the nuclei of the male and female sex cells?",
+    "Answer two questions separately. Did pollen reach the stigma? Did a male nucleus reach the ovule?"],
+  "acids-and-alkalis": ["Alkaline means a pH above 7. Which reading is above 7?",
+    "Compare the final pH with 7. Is 6 below 7, at 7 or above 7?",
+    "Use only the final reading. Is pH 6 below 7, at 7 or above 7?"],
+  "chemical-reactions": ["Look at the stopper. Can the gas leave the sealed flask?",
+    "Count the X and Y atoms before and after. Have any atoms been lost or added?",
+    "The bottle is sealed. Can the gas leave the balance?"],
+  space: ["Each day, does the Sun travel around Earth, or does Earth spin?",
+    "Compare Earth’s spin with its path around the Sun. Which one takes longer?",
+    "Sunlight reaches one side of Earth. Which side is the town on now?"],
+  adaptation: ["If birds spot an insect more easily, is it more or less likely to be eaten?",
+    "On dark bark, which colour do birds spot more easily? Which insects then leave more offspring?",
+    "The coating is inherited. Which plants are more likely to survive the dry period and reproduce?"],
+  "separating-techniques": ["Which substance does not dissolve in water?",
+    "Chalk does not dissolve. Salt does. Which one can pass through the paper with the water?"],
+  respiration: ["Aerobic respiration happens in cells and uses oxygen. Which statement says that?",
+    "Products are the substances made. Oxygen and glucose go in. What comes out?",
+    "What does aerobic respiration use: light, or oxygen and glucose?"],
+  "earth-structure": ["Grains in layers come from sediment. What holds loose grains together?",
+    "Think about a liquid turning into a solid. What grows as molten rock cools?",
+    "Start with loose grains. What has to happen before they become solid rock?"],
+  photosynthesis: ["Find the arrows going into the leaf. Light is energy, not a substance.",
+    "Carbon dioxide and water are substances. What else reaches the leaf?",
+    "Which process needs light? Does respiration need light?"],
+  metals: ["Which metal took the other metal’s place in the compound?",
+    "The metal that displaces another is more reactive. Place P using both results."]
+};
+
+function withJourneyClues(id, steps, notice) {
+  const clues = journeyClues[id] || [];
+  return steps.map((step, index) => {
+    if (!clues[index]) return step;
+    const result = {...step, clue: clues[index]};
+    // A step instruction reused as a hint does not match the question.
+    if (result.hint === notice) delete result.hint;
+    return result;
+  });
+}
+
 function fromLesson(source) {
   return question(source.prompt, source.answer, source.correctFeedback, ...source.distractors);
+}
+
+// Clues for the first Revise question where it comes from the lesson's extra
+// check. Each points to the evidence without giving the answer.
+const extraClues = {
+  "fair-tests": "Which setting is being tested? Everything else should stay the same.",
+  "states-of-matter": "Compare where the particles are in each box and how far apart they are.",
+  "health-and-lifestyle": "Which nutrients can supply energy?",
+  "periodic-table": "Are columns groups or periods?",
+  "the-body": "Start with the air in the lungs. Where does oxygen go next?",
+  reproduction: "Have the nuclei joined yet?",
+  respiration: "Which process needs light? Which one does not?",
+  "earth-structure": "Grains or crystals? Which type of rock has crystals that grow from molten rock?",
+  photosynthesis: "Which reactant of photosynthesis contains carbon?",
+  "separating-techniques": "Which step removes a solid that does not dissolve?",
+  metals: "Magnesium is more reactive than copper. What would form on the strip?",
+  space: "Does the Sun move, or does Earth turn?",
+  forces: "Steady speed in a straight line means zero resultant force. What does that tell you about the forces?",
+  "energy-transfers": "The lamp feels hot. Where has that energy gone?",
+  "light-and-sound": "Both start at the burst. Which travels faster through air?",
+  "work-done": "Work done = force × distance. The force is the same, but the distance doubles.",
+  electricity: "Is the loop complete if one wire is disconnected?",
+  "journey-speed": "Divide the distance by the time: 120 ÷ 20.",
+  "balanced-moments": "The left moment is 20 × 1 = 20 N m. Which distance gives 20 N m for 10 N?"
+};
+
+// Clues for application questions that had none.
+const lastClues = {
+  "light-and-sound": "Light can cross a vacuum. What does sound need to travel?",
+  "work-done": "Multiply the force by the distance moved in its direction.",
+  electricity: "What happens to the current in the coil when the switch opens?"
+};
+
+function extra(id) {
+  const [prompt, answer, correctFeedback, distractors] = extraChecks[id];
+  return {...question(prompt, answer, correctFeedback, ...distractors), clue: extraClues[id]};
+}
+
+const followUpClues = {
+  forces: "Subtract the smaller force from the larger one. Which way does the larger force act?",
+  "balanced-moments": "Multiply each force by its distance from the pivot. Compare the two moments."
+};
+
+// Revise asks questions that differ from the checks in Learn: retrieval
+// first, then application in a new context.
+function reviseSteps(id, steps, item) {
+  const last = lastClues[id] ? {...steps.at(-1), clue: lastClues[id]} : steps.at(-1);
+  const followUp = () => ({...ks3FollowUps[id], clue: followUpClues[id]});
+  const sets = {
+    forces: () => [extra(id), last, followUp()],
+    "energy-transfers": () => [{...steps[1], clue: "Both lamps have the same input. Compare only the energy transferred by light."}, extra(id), last],
+    "light-and-sound": () => [extra(id), N["light-distance"], last],
+    "work-done": () => [extra(id), N["work-wall"], last],
+    electricity: () => [extra(id), N["two-lamps"], last],
+    "journey-speed": () => [extra(id), N["average-speed"], last],
+    "balanced-moments": () => [{...steps[1], clue: "The left moment is 12 × 1 = 12 N m. Use 6 N × distance = 12 N m."}, extra(id), last, followUp()],
+    "fair-tests": () => [N["fair-tests"], extra(id), last],
+    "states-of-matter": () => [extra(id), {...question(...item[1]), clue: "Look at the gaps between the particles in each syringe."}, last],
+    "health-and-lifestyle": () => [extra(id), N["health-and-lifestyle"], last],
+    "periodic-table": () => [extra(id), N["periodic-table"], last],
+    cells: () => [N.cells, steps[1], last],
+    particles: () => [N["particles-more"], N["particles-warm"], last],
+    "atoms-and-compounds": () => [steps[1], {...question(...item[1]), clue: "Look inside one particle. How many types of atom? Are all the particles the same?"}, last],
+    "the-body": () => [extra(id), N["the-body"], last],
+    reproduction: () => [extra(id), N.reproduction, last],
+    "acids-and-alkalis": () => [N["acids-alkaline"], N["acids-neutral"], last],
+    "chemical-reactions": () => [N["chemical-count"], N["chemical-open"], last],
+    space: () => [extra(id), N.space, last],
+    adaptation: () => [N["adaptation-survive"], N["adaptation-change"], last],
+    "separating-techniques": () => [extra(id), steps[1], last],
+    respiration: () => [extra(id), N.respiration, last],
+    "earth-structure": () => [extra(id), N["earth-marble"], last],
+    photosynthesis: () => [extra(id), N.photosynthesis, last],
+    metals: () => [extra(id), steps[1], steps[2]]
+  };
+  return sets[id] ? sets[id]() : steps;
+}
+
+// Show the authored worked examples in Learn, directly before the check they
+// prepare for, so teaching, example and question sit together.
+function addWorkedExamples(model, steps) {
+  steps.forEach((step, index) => {
+    if (!step.worked) return;
+    const card = model.querySelector("#catchup-q" + (index + 1))?.closest("[data-catchup-check]");
+    if (!card) return;
+    const section = document.createElement("section");
+    section.className = "school-worked-example";
+    const heading = document.createElement("h3");
+    heading.textContent = "Worked example: " + step.worked.title;
+    section.append(heading);
+    if (step.worked.visual && !step.worked.lineVisuals) section.append(step.worked.visual());
+    const list = document.createElement("ol");
+    step.worked.lines.forEach((line, lineIndex) => {
+      const item = document.createElement("li");
+      if (step.worked.lineVisuals?.[lineIndex]) item.append(step.worked.lineVisuals[lineIndex]());
+      const text = document.createElement("p");
+      text.textContent = line;
+      item.append(text);
+      list.append(item);
+    });
+    section.append(list);
+    card.before(section);
+  });
+}
+
+// Some lessons drew the same diagram more than once (in the opening model,
+// beside the key idea and in a worked example). Keep the first copy and
+// replace later identical copies with a short pointer back to it. Diagrams
+// that differ in any label, value or state are kept.
+const figureSelector = "figure, .catchup-picture, .ks3-diagram, .ks3-illustration";
+function figureSignature(figure) {
+  const copy = figure.cloneNode(true);
+  copy.querySelectorAll("button, [role=status], .ks3-model-report, .ks3-model-controls").forEach(node => node.remove());
+  return copy.innerHTML.replace(/\s(id|class|style|aria-[a-z]+|role|tabindex|data-[a-z-]+)="[^"]*"/g, "").replace(/\s+/g, " ").replace(/> </g, "><");
+}
+// A repeated diagram inside a step-through model goes with its buttons.
+function unitFor(figure, first) {
+  const widget = figure.closest(".catchup-model");
+  return widget && !widget.contains(first) ? widget : figure;
+}
+function removeRepeatedFigures(model) {
+  const seen = new Map();
+  const figures = [...model.querySelectorAll(figureSelector)]
+    .filter(figure => !figure.parentElement.closest(figureSelector) && !figure.closest("[data-catchup-check]"));
+  for (const figure of figures) {
+    // Already removed along with a repeated model that contained it.
+    if (!figure.isConnected) continue;
+    const signature = figureSignature(figure);
+    const first = seen.get(signature);
+    if (!first) { seen.set(signature, figure); continue; }
+    // A repeated photo in an optional disclosure needs no pointer.
+    const disclosure = figure.closest("details");
+    if (disclosure && disclosure !== first.closest("details") && disclosure.querySelectorAll(figureSelector).length === 1) {
+      disclosure.remove();
+      continue;
+    }
+    // Point back when the example depends on the picture, or when the first
+    // copy is in a model that can be switched to show something else.
+    const state = first.closest(".ks3-explore")?.querySelector(".ks3-model-button")?.textContent;
+    if (!state && !figure.closest(".school-worked-example")) { unitFor(figure, first).remove(); continue; }
+    // Name every diagram the pointer stands in for (a model can hold several).
+    const unit = unitFor(figure, first);
+    const titleOf = item => {
+      const caption = item.querySelector("figcaption");
+      return (caption?.querySelector("strong")?.textContent || caption?.firstChild?.textContent || "").trim();
+    };
+    const title = (unit === figure ? [first] : [...unit.querySelectorAll(figureSelector)].filter(item => !item.closest("details")))
+      .map(titleOf).filter(Boolean).join(" and ");
+    // Two neighbouring copies (such as before and after) share one pointer.
+    const previous = figure.previousElementSibling;
+    if (previous?.matches(".ks3-figure-ref") && previous.dataset.state === (state || "")) {
+      previous.dataset.titles += "|" + title;
+      const titles = previous.dataset.titles.split("|").filter(Boolean);
+      previous.textContent = "See the diagrams above (" + titles.join(" and ") + ")" + (state ? ", with “" + state + "” selected." : ".");
+      unitFor(figure, first).remove();
+      continue;
+    }
+    const note = document.createElement("p");
+    note.className = "ks3-figure-ref";
+    note.dataset.state = state || "";
+    note.dataset.titles = title;
+    note.textContent = (title.includes(" and ") ? "See the diagrams above" : "See the diagram above") + (title ? " (" + title + ")" : "") + (state ? ", with “" + state + "” selected." : ".");
+    unit.replaceWith(note);
+  }
 }
 
 export function addKS3Journey(model, lesson, year, renderVisual) {
@@ -346,28 +577,18 @@ export function addKS3Journey(model, lesson, year, renderVisual) {
     steps[1].hint = extension.practiceHint;
     steps.push(extension.transfer);
   }
-  const scaffolded = withKS3Scaffolds(lesson.id, steps, renderVisual);
+  const scaffolded = withJourneyClues(lesson.id, withKS3Scaffolds(lesson.id, steps, renderVisual), hint);
   // The first light question refers to the observed arrival order, already
   // given in the prompt. Keep that context without showing the teaching
   // model's answer-explaining stages during retrieval.
   if (lesson.id === "light-and-sound") {
     scaffolded[0].reference = {label: "The two signals", render: () => renderVisual({...lesson.visual, reference: true})};
   }
-  if (["fair-tests", "states-of-matter", "health-and-lifestyle", "periodic-table"].includes(lesson.id)) {
-    // The pilot's teaching and checks already sit together in the model.
-    // Keep that scrollable content mounted while route navigation changes.
-    addInlineSupport(model, pilotHints[lesson.id], lesson.id);
-    mountKS3LearningRoutes(model, lesson, [scaffolded.at(-1)], undefined, () => {});
-    return;
-  }
-  if (["journey-speed", "balanced-moments", "forces", "work-done", "energy-transfers", "electricity", "light-and-sound"].includes(lesson.id)) {
-    mountKS3LearningRoutes(model, lesson, scaffolded, ks3FollowUps[lesson.id]);
-    return;
-  }
-  mountKS3LearningRoutes(model, lesson, [scaffolded.at(-1)], undefined, () => {
-    mountJourney(model, model, {id: lesson.id, year, hook: lesson.title,
-      steps: scaffolded, retry: ks3FollowUps[lesson.id]});
-  });
+  // Every KS3 lesson keeps its teaching and checks together on one page.
+  addWorkedExamples(model, scaffolded);
+  removeRepeatedFigures(model);
+  addInlineSupport(model, inlineHints[lesson.id], lesson.id);
+  mountKS3LearningRoutes(model, lesson, reviseSteps(lesson.id, scaffolded, item), undefined, () => {});
 }
 
 function fromCard(card) {
@@ -398,12 +619,20 @@ for (const host of document.querySelectorAll("[data-school-catchup-topic]")) {
   const lesson = curriculum[year].find(topic => topic.href === "/ks3/" + id + "/");
   if (!lesson) continue;
   addPracticeAnswer(host.querySelector("[data-ks3-transfer]"), year + "." + id);
-  const steps = withKS3Scaffolds(id, [{...guided[0], notice: hint}, {...guided[1], hint}, question(...transfer)]);
+  const steps = withJourneyClues(id, withKS3Scaffolds(id, [{...guided[0], notice: hint}, {...guided[1], hint}, question(...transfer)]), hint);
   if (id === "cells") {
     const microscope = model.querySelector("[data-catchup-first-evidence]");
-    model.querySelector("h2").after(microscope);
+    (model.querySelector(".ks3-connection, [data-ks3-recall]") || model.querySelector("h2")).after(microscope);
     const lists = model.querySelectorAll(".ks3-cell-functions");
     lists[2].after(host.querySelector("#catchup-q1").closest("article"), host.querySelector("#catchup-q2").closest("article"), host.querySelector("#catchup-q3").closest("article"));
+  } else if (id === "adaptation") {
+    // Put each check straight after the teaching it depends on.
+    const sections = model.querySelectorAll("h3");
+    const populations = model.querySelector('[aria-labelledby="population-change-heading"]');
+    const first = host.querySelector("#catchup-q1").closest("article");
+    const second = host.querySelector("#catchup-q2").closest("article");
+    sections[1].before(first);
+    populations.after(second);
   } else if (id === "particles") {
     const check = host.querySelector("#catchup-q2").closest("article");
     model.querySelector("[data-gas-core]").after(check);
@@ -416,12 +645,6 @@ for (const host of document.querySelectorAll("[data-school-catchup-topic]")) {
     check.after(exploration);
     model.querySelector("[data-gas-other]").append(host.querySelector("#catchup-q1").closest("article"));
   }
-  addInlineSupport(model, pilotHints[id], id);
-  mountKS3LearningRoutes(model, {...lesson, id}, [steps.at(-1)], undefined, () => {
-    // Keep the pilot's checks together with its teaching. Other specialist
-    // lessons retain their existing guided journey.
-    if (!["cells", "particles"].includes(id)) {
-      mountJourney(model, model, {id, year, hook: lesson.title, steps});
-    }
-  });
+  addInlineSupport(model, inlineHints[id], id);
+  mountKS3LearningRoutes(model, {...lesson, id}, reviseSteps(id, steps, item), undefined, () => {});
 }

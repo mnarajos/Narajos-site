@@ -80,7 +80,7 @@ function lightningModel() {
       ${arrow(85,151,sound ? 281 : light ? 126 : 104,151,rust,3)}
       ${text(5,125,"Light",blue,17,"start")}${text(5,156,"Sound",rust,17,"start")}`,320,169);
     return picture(["Both signals start together","Light reaches you first","Thunder arrives later"][stage],drawing,
-      ["Advance the model to follow the two signals.","Light is much faster in air.","The timing is illustrative. The same strike produced both signals."][stage]);
+      ["Press “Flash reaches you” to follow the two signals.","Light is much faster in air.","The timing is illustrative. The same strike produced both signals."][stage]);
   };
   const host = node("div");
   host.append(steps("Watch how the two signals travel", [
@@ -226,6 +226,18 @@ function metals(reversed) {
   return host;
 }
 
+// The three-group comparison answers the opening question. Keep the complete
+// table one tap away so it does not add a sideways-scrolling grid of 118
+// elements before the teaching starts, especially on phones.
+function optionalPeriodicTable() {
+  const details = document.createElement("details");
+  details.className = "ks3-full-periodic";
+  const summary = document.createElement("summary");
+  summary.textContent = "Show the complete periodic table (optional)";
+  details.append(summary, periodicOutline());
+  return details;
+}
+
 const openingModels = {
   forces: () => cyclist(false),
   reproduction: () => steps("Follow pollen through the flower",[
@@ -234,7 +246,7 @@ const openingModels = {
   "chemical-reactions": () => reaction(false),
   "light-and-sound": lightningModel,
   "health-and-lifestyle": food,
-  "periodic-table": periodicOutline,
+  "periodic-table": optionalPeriodicTable,
   "work-done": () => cartModel(false),
   respiration: () => respiration(false),
   "earth-structure": () => rocks(false),
@@ -248,7 +260,7 @@ const changedModels = {
   reproduction: () => flower(true),
   "chemical-reactions": () => reaction(true),
   "light-and-sound": vacuum,
-  "periodic-table": periodicOutline,
+  "periodic-table": optionalPeriodicTable,
   "separating-techniques": evaporation,
   "work-done": () => cartModel(true),
   respiration: () => respiration(true),
