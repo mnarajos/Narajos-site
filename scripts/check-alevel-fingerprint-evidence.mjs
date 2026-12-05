@@ -128,9 +128,15 @@ try {
     await page.goto(course+'#lesson-a8-fingerprint');
     if(await page.locator('#go').count())await page.locator('#go').press('Enter');
     const q=page.locator('#qf');await q.waitFor();
-    const answer=q.getByRole('radio').first();await answer.check();
+    // A pointer click on a correct answer may auto-check it after 150 ms.
+    // Keyboard selection keeps this journey unchecked until the explicit Check.
+    const answer=q.getByRole('radio').first();await answer.focus();await page.keyboard.press('Space');
+    assert(await answer.isChecked());
     const question=await q.locator('legend').innerText();
-    if(checked)await page.locator('#act').press('Enter');
+    if(checked){
+      await page.locator('#act').press('Enter');
+      await page.locator('#fb').waitFor({state:'visible'});
+    }
     const feedback=checked?await page.locator('#fb').innerText():null;
     await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await pilot.getByRole('heading',{name:'From length to a gel band'}).waitFor();
