@@ -22,6 +22,8 @@ try {
     assert.doesNotMatch(science.fish.key.join(' '),/would reach equilibrium/);
     assert.match(science.fish.qs[11].why,/depends on the conditions/);
     assert.match(science.fish.qs[13].why,/does not necessarily reach equilibrium/);
+    const models=science.context.qs.find(q=>q.q.includes('Which model allows net oxygen diffusion'));
+    assert.deepEqual(models.opts,['Model A','Model B','The same']);
     const binding=science.haemo.qs.find(q=>q.q.includes('first oxygen molecule'));
     assert.match(binding.opts2[binding.a2],/lower affinity/);
     const curve=science.haemo.qs.find(q=>q.q.includes('Which graph shows the oxyhaemoglobin'));
