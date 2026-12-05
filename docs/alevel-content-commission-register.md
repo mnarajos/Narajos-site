@@ -785,3 +785,25 @@ AQA 7401/7402 §3.1.4.2: existing inhibitor graphs and questions are retained. T
 ### Retina pathway precision
 
 Topic 6 rods and cones: the simplified separate-cone pathway is explicitly scoped to the foveal model, acknowledging variation across the retina. An examination statistic referring to a different question has been removed. Local feedback and desktop/narrow checks passed; CI and production remain unverified.
+
+### HIV intervention evidence
+
+AQA 7401/7402 §3.2.4: existing HIV teaching, question bank, phage passage, worked ELISA and immunity assignment remain. A new three-stage Challenge compares simulated entry and viral-DNA measurements, and a separate seven-question self-reviewed assignment uses fresh data. Measurements support possible explanations rather than proving drug targets or clinical effectiveness. Assessment demand was informed by [AQA 2021 Paper 3 Q2](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2021/november/AQA-74023-QP-NOV21.PDF#page=6), without reproducing its scenario. Local Chromium checks cover support timing, checked-question returns, arithmetic, keyboard disclosures, accessibility and 320/1280 CSS-pixel layouts. CI, production, manual screen-reader and learner-duration checks remain outstanding.
+
+### Topics 1–7 integration checkpoint (5 December 2026)
+
+This is a working checkpoint, not a claim that every objective has been fully audited or that learners have demonstrated lasting understanding. Existing teaching and simulations remain in place.
+
+| Objective | Status and remaining work |
+| --- | --- |
+| Topic 1 replication evidence | Challenge and independent practice are in PR #306; CI and deployment remain pending. Enzyme-inhibitor scientific precision is in #314. A substantial, separate inhibitor-rate assignment remains a candidate after the existing RP1 and colorimeter activities are considered. |
+| Topic 2 fractionation, immunity and microscopy | Fractionation #283 and immunity #258 are deployed. Existing RP2 covers the proposed scale-bar reasoning; do not duplicate it. A substantial, separately assignable microscopy transfer remains unverified. Phage precision #313 and HIV evidence #316 await integration. |
+| Topic 3 exchange and heart dissection | RP5 #295 and gill-gradient correction #298 are deployed. Haemoglobin loading/unloading Challenge and assignment are in #309. Broader digestion, circulation and plant-transport assignment suitability remains to be checked against existing resources. |
+| Topic 4 genetic expression and practicals | Strand-to-protein Learn, Challenge and assignment are in #307. RP6 evidence #243 is deployed. Meiosis and biodiversity assignment suitability remain unverified. |
+| Topic 5 energy and ecology | Energy transfers #244 and nutrient cycles #246 are existing resources; productivity scientific precision #300 is deployed and the separate productivity/farming package is in #303. |
+| Topic 6 responses and homeostasis | ADH evidence #286 and synapse precision #301 are deployed. Neural-signalling evidence #310, auxin concentration #311 and retina precision #315 await integration. A separate blood-glucose/RP11 evidence assignment and the scope of remaining receptor and cardiac applications need assessment against existing resources. |
+| Topic 7 inheritance and ecology | Genetic crosses Independent Practice and existing RP12 models are retained. Speciation precision #297 is deployed; population evidence #305 and transect evidence #312 await integration. Further assignment suitability and learner timing are not established. |
+
+PR references are not claims that pending content has been deployed. Topic 8 content work is paused separately.
+
+A focused RP11 source check found existing glucose-calibration tasks on dilution into range, multiplying back to the original concentration, unreliable measurement and why a urine result alone does not diagnose diabetes. Preserve these rather than duplicating that practical reasoning. Topic 6's existing glucose questions also teach post-meal negative feedback and reduced response to insulin. Whether an assignable activity provides a sustained comparison of unfamiliar glucose/insulin data remains unverified; do not infer a missing whole topic from that narrower gap.
