@@ -69,6 +69,8 @@ jobs:
         run: node scripts/check-alevel-topic4-routes.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
+      - name: Check A-level productivity scientific precision
+        run: node scripts/check-alevel-productivity-precision.mjs
       - name: Test A-level energy transfers practice
         run: node scripts/check-alevel-energy-transfers.mjs
       - name: Test A-level nutrient-cycle learning and practice
