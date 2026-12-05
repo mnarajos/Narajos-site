@@ -10,7 +10,8 @@ Run this checklist for any new or changed learner-facing content. It applies the
 - [ ] The instruction describes only what the model or diagram actually shows.
 - [ ] Only one question is asked at a time. A prediction prompt either has somewhere to respond, or clearly says to think first.
 - [ ] Optional material is labelled optional or sits in a closed disclosure.
-- [ ] Control names follow the learning and UI standards. **Check** marks a response; it does not open a question.
+- [ ] Control names follow the learning and UI standards: **Check**, **Hint**, **Show answer**, **Reteach**. **Check** marks a response; it does not open a question.
+- [ ] "Start here" text gives instructions only. Predictions, recall prompts and questions carry their own labels (Predict, Think back, Question n of m).
 
 **Teaching**
 - [ ] Every scientific term used in a question, hint, feedback or model answer is taught or explained in the linked Learn content.
@@ -29,10 +30,12 @@ Run this checklist for any new or changed learner-facing content. It applies the
 - [ ] No horizontal page overflow.
 - [ ] The first action on the page is visible quickly on a phone.
 - [ ] The question, its visual, the response, the hint and the feedback stay together.
-- [ ] The same diagram is not repeated without a reason.
+- [ ] The same diagram is not drawn twice on one page. A variation (different values, labels or state) is fine.
+- [ ] Teaching and questions alternate. Revise has at least three questions, and none repeats a Learn question.
 
 ## Tools
 
 - `node scripts/dump-ks3-text.mjs <folder>` saves the visible text of every KS3 Learn page and Revise task, so the text can be read or compared.
+- `node scripts/check-ks3-language.mjs` checks every Year 7 and 8 lesson automatically: question labels and hints, Start here wording, repeated diagrams, Revise questions and their hints, and control names.
 - Run the KS3 browser tests: `for s in scripts/check-ks3-*.mjs; do node "$s"; done`.
 - For a guided journey, open each question and its first clue in a browser. The KS3 audit ([ks3-language-audit.md](ks3-language-audit.md)) describes how.

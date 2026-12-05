@@ -45,7 +45,7 @@ Worked examples expose decisions and reasoning, not only the result. Do not add 
 | Control | Meaning |
 | --- | --- |
 | **Hint** | Immediately opens an optional task-specific cue without penalty and, where relevant, reveals links on terms for contextual glossary support. |
-| **Help** | Optional support becomes available 10 seconds after Hint is opened, without a visible countdown. Label it clearly as revealing and explaining the answer before it is opened; it does not claim the response has been marked. Targeted teaching remains immediately available. There is no separate answer-reveal control. |
+| **Show answer** | Reveals the correct answer with its explanation. It becomes available 10 seconds after Hint is opened, without a visible countdown. It does not claim the response has been marked. Targeted teaching remains immediately available. There is no separate answer-reveal control. This standard calls the control "Help" elsewhere. KS3 uses the label **Show answer**; other courses keep the earlier label **Help** until their language audit, then adopt **Show answer**. |
 | **Show an example** | Opens a worked example or analogous step; it does not submit or mark the response. Omit when the relevant example is already visible. |
 | **Check** | The site evaluates a response it can judge reliably and states the result. Use deterministic checking only where appropriate. |
 | **Review answer** | Opens question-specific criteria and/or a model for the learner to compare with their own response. It does not claim the site marked open prose. |
@@ -76,6 +76,8 @@ Any accompanying star, fire, sparkle or rainbow is decorative, not a grade, stre
 When a hinge check or a pattern of responses suggests support may help, offer optional targeted Reteach with a return to the same task and response; do not block other routes. A teacher can interpret a hinge question using wider classroom evidence and professional judgement. Prepared software feedback has less context and must not infer a misconception from one response.
 
 Where a question needs contextual glossary support, Hint reveals links on relevant words rather than adding a separate word-help control. Make the links and definitions keyboard-accessible and usable without blocking the question. Definitions must not reveal the task's answer ahead of the Hint-to-Help sequence, and opening them must not imply a checked answer or completed task. Explain an idea in accessible language alongside its specialist term and reuse existing vocabulary support where suitable. Glossary access for other purposes may use a different appropriate pattern.
+
+Label what each piece of Learn text asks the pupil to do. Instructions start **Start here:** and contain no questions. Predictions start **Predict:** and say which control checks them. Recall prompts start **Think back:**. Every checked question carries a visible "Question n of m" label. A check inside an optional section is labelled "Extra question". Use text labels for these, with colour only as support. See the [instructional language standard](instructional-language-standard.md).
 
 ### Sequenced activities and video
 

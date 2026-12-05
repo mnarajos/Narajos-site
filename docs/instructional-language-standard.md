@@ -10,7 +10,7 @@ Judge text by what it does, then by the learner's course.
 
 | Register | Where it appears | Standard |
 | --- | --- | --- |
-| Operational | Buttons, links, route names, status messages | Same name for the same action everywhere. The name says what will happen. No planning jargon (for example "I do / We do / You do"). Use the control meanings in the learning and UI standards. **Check** marks a response; it does not open a question. |
+| Operational | Buttons, links, route names, status messages | Same name for the same action everywhere. The name says what will happen. No planning jargon (for example "I do / We do / You do"). Use the control meanings in the learning and UI standards: **Check**, **Hint**, **Show answer** and **Reteach**. **Check** marks a response; it does not open a question. |
 | Procedural | "Start here", model instructions, task steps | One main action per sentence. Start with a familiar action verb (Press, Move, Compare, Find, Choose, Write). Use the exact label of the control. Put the instruction next to the thing it refers to. Ask one question at a time. Say what to change, what to observe and what to record. |
 | Explanatory | Key ideas, worked examples, captions | Short sentences with explicit causal links ("so", "because", "this means"). One new idea per sentence. Explain a new term when it first appears, then use it. Refer to the diagram the pupil can see. |
 | Disciplinary | Scientific statements, vocabulary | Accurate and precise. Keep essential Tier 3 terms and useful Tier 2 words, and bridge from everyday language: "spread from where they are more concentrated (crowded) to where they are less concentrated". Use the same term for the same concept throughout a topic. |
@@ -36,6 +36,22 @@ Procedural and operational text stays accessible on every course, however hard t
 - Do not make pupils remember long sequences. Show each step where it is done.
 - Keep the question, the visual it needs, the response, the hint and the feedback together.
 - Do not repeat the same diagram several times on one page without a reason. Put large reference material (complete tables, credits) in an optional disclosure.
+
+### Labels that separate instruction, thinking and answering
+
+| Label | Use | Example |
+| --- | --- | --- |
+| **Think back:** | One recall question about an earlier topic, at the start of a lesson | "Think back: What is an element made of?" |
+| **Start here:** | Instructions only, with no question marks | "Start here: Find neon. Then find the other elements in the same column." |
+| **Predict:** or **Think first:** | Something to think about without writing an answer, and how to check it | "Predict: … Then press “Leave the flask open” to check." |
+| **Question n of m** | A question the pupil answers and the site checks | Shown on each check card |
+| **Worked example:** | A model solution, placed just before the question it prepares for | "Worked example: Read Sample A" |
+
+### Lesson structure
+
+- Alternate teaching and questions on one page: an explanation, then its question, then the next explanation.
+- Revise asks questions that differ from the questions in Learn: first retrieval, then application in a new context. Each lesson has at least three Revise questions.
+- Do not test a term or idea in a question, hint or diagram exercise unless the lesson teaches it. Practice that uses later ideas goes in an optional "Going further" section.
 
 ## 4. Hints, clues and feedback
 

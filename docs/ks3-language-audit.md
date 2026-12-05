@@ -16,7 +16,7 @@ The audit applies the [instructional language standard](instructional-language-s
 
 Challenge is "in development" for every KS3 topic, so no Challenge content exists to audit yet.
 
-| Year | Topic (page) | Learn format | Revise tasks | Interactive models |
+| Year | Topic (page) | Learn format (before) | Revise tasks (before) | Interactive models |
 | --- | --- | --- | --- | --- |
 | 7 | Science Skills (`fair-tests`) | Inline pilot | 1 | Toy ramp |
 | 7 | Cells (`/ks3/cells/`) | Inline pilot | 1 | Microscope photos, cell diagram compare |
@@ -44,15 +44,24 @@ Challenge is "in development" for every KS3 topic, so no Challenge content exist
 | 8 | Motion and Pressure: Speed (`journey-speed`) | Route sequence | 3 | Equal time or equal distance |
 | 8 | Motion and Pressure: Moments (`balanced-moments`) | Route sequence | 3 | Movable seesaw weight |
 
-The three Learn formats behave differently:
+**Learn formats at the start of the audit:**
 
-- **Inline pilot (6 topics):** teaching and checks alternate on one scrolling page, with Hint, timed Help and Reteach under each check.
-- **Dialog guided journey (12 topics):** teaching comes first, then a three-step "Checks" stepper. Each question opens in a dialog with **Need a clue?** and **I don’t know — explain it**.
-- **Route sequence (7 topics):** teaching with worked examples, then three Revise questions with Hint, Help and Reteach.
+- **Inline pilot (6 topics):** teaching and checks alternated on one scrolling page, with Hint, timed Help and Reteach under each check.
+- **Dialog guided journey (12 topics):** teaching came first, then a three-step "Checks" stepper. Each question opened in a dialog with **Need a clue?** and **I don’t know — explain it**.
+- **Route sequence (7 topics):** teaching and worked examples, with the checks hidden in "More practice".
 
-**Registers audited on every page:** operational (buttons and navigation), procedural ("Start here", predictions, model instructions), explanatory (key idea and worked examples), disciplinary (vocabulary and scientific statements) and assessment (checks, Revise and extra practice).
+After the audit, all 25 lessons use one layout. Teaching, worked examples and labelled questions alternate on one page.
 
-**Not yet audited in KS3:** the KS3 index and year pages beyond their link labels, external PhET simulations, optional videos, and the diagram-practice block at the end of the gas pressure page. Feedback text for every option in the Learn checks was read in the source. It was not opened one by one in the browser.
+The "Revise tasks" column shows the count before the audit. Every topic now has three or four Revise questions.
+
+**Also audited:**
+
+- the KS3 index and year pages (operational text)
+- the optional video prompt
+- the diagram-practice exercises shown on KS3 pages
+- the Try at home activities
+
+**Not audited:** external PhET simulations, because their text is not ours to edit. Only the prompts that introduce them were audited.
 
 ## Overall findings
 
@@ -62,7 +71,7 @@ KS3 sentence-level language is already strong. Sentences are short, terms are in
 2. **Instructions that contradicted the model or were hard to follow.** Examples: "Keep the lamp still" on a model with no lamp, and "Keep the two insects the same".
 3. **Concepts and terms used in questions or feedback before Learn taught them.** Examples: concentration gradient, gamete, medium, gradient and velocity.
 4. **Inconsistent representations.** Examples: red and blue atoms in questions when the lesson uses the letters X and Y, "cart" and "trolley" for the same object, and "distance–time lines" when the question shows a table.
-5. **Structural load.** 18 of 25 Learn pages show the same diagram two or three times. On phones the first question is usually 2,000 to 3,500 px down the page in the dialog and route formats. 18 of 25 topics have one Revise question. These are flagged below, not changed.
+5. **Structural load.** 18 of 25 Learn pages showed the same diagram two or three times. In 15 of these the copies were exact, and in 3 they were variations. On phones the first question was usually 2,000 to 3,500 px down the page in the dialog and route formats. 18 of 25 topics had one Revise question.
 
 ## Issue register
 
@@ -78,8 +87,8 @@ Status: **Fixed** (changed in this phase and checked in the browser) · **Flagge
 | 4 | S1 | Moments, Start here | "Keep both weights the same" was unclear, and the action came last | States that both weights are 10 N, asks for a prediction, then "Then move it." | Fixed |
 | 5 | S1 | Energy (Y7), Start here | "Which transfer is bigger? Add the two values": adding does not show which is bigger | "Compare the two bars. Which is bigger? Then add the two values." | Fixed |
 | 6 | S1 | Stage headings in the guided journey (shared `school-catchup-journey.js`) | "I do · Worked example", "We do ·" and "You do ·" are teacher planning terms | "Worked example", "Guided practice", "On your own" | Fixed |
-| 7 | S1 | Stage button in the guided journey (shared) | The button labelled **Check →** opens a question. The site standard uses Check only for marking a response | Rename, for example to **Answer the question →**. Ten GCSE and KS3 tests rely on the current name | Flagged |
-| 8 | S1 | Question dialog (shared) | **Need a clue?** and **I don’t know — explain it** differ from **Hint**, **Help** and **Reteach**, which pupils see on other KS3 pages | Align with the standard's control names and timing as a shared-component change | Flagged |
+| 7 | S1 | Guided journey stage button (shared) | The button labelled **Check →** opened a question. The site standard uses Check only for marking a response | All KS3 lessons now show questions inline, so this button no longer appears in KS3 Years 7–8. Agreed names: **Check**, **Hint**, **Show answer**, **Reteach** | Fixed |
+| 8 | S1 | Question dialog (shared) | **Need a clue?** and **I don’t know — explain it** differed from **Hint** and **Help** | KS3 Years 7–8 no longer use the dialog. **Help** was renamed **Show answer** on KS3, and the site standard records the new name | Fixed (other courses adopt it in their phase) |
 | 9 | S2 | The Body, Learn and Revise | The Revise answer depends on concentration, but Learn named diffusion without explaining it. A hint used "concentration gradient" | Added a plain explanation of diffusion with a lungs example. The hint now uses everyday wording | Fixed |
 | 10 | S2 | Reproduction, Learn and feedback | Learn said fertilisation is the joining of "sex cells", and a diagram caption said "nuclei". Feedback used "gamete nuclei fuse" without teaching "gamete" | Learn now says nuclei join and introduces "gametes". It states that fertilisation happens inside the ovule. Feedback uses taught wording | Fixed |
 | 11 | S2 | Light and Sound, Learn and feedback | "Medium" appeared in questions and feedback but was not taught. Feedback on "sound travels faster than light" did not correct that idea | Learn introduces "medium". Feedback now says sound is much slower than light | Fixed |
@@ -88,12 +97,12 @@ Status: **Fixed** (changed in this phase and checked in the browser) · **Flagge
 | 14 | S2 | Atoms, Revise and extra practice | Questions described red and blue atoms, but the lesson teaches the letters X and Y | Questions now use X and Y, and the feedback refers to types of atom | Fixed |
 | 15 | S2 | Speed, Revise question 3 | The question described "distance–time lines" and "gradient", but it shows a table, and graphs are not taught in this lesson | The question describes steady speeds. The feedback shows the two divisions | Fixed |
 | 16 | S2 | Forces, extra practice | "Velocity" is not taught in KS3 Forces | "Its speed and direction stay the same" | Fixed |
-| 17 | S2 | Earth Structure, Start here and extra practice | The prediction question was logically confusing. "Inward side of the mantle" referred to labels that are not shown | Rewritten as plain questions | Flagged in part: Earth's layers are not taught in this Learn page |
+| 17 | S2 | Earth Structure: Start here and extra practice | The prediction question was logically confusing. The extra check asked about Earth's layers, which this lesson does not teach | The prediction was rewritten. The layers check was replaced with an igneous-rock question on taught content | Fixed |
 | 18 | S3 | Periodic Table, Start here | The full 118-element table, which scrolls sideways, came before any teaching | Moved into a closed "Show the complete periodic table (optional)" section on the KS3 page. The first check moved from about 2,630 px to about 1,800 px down on phones | Fixed |
-| 19 | S3 | 18 of 25 Learn pages | The same diagram appears two or three times, adding a screen or more of scrolling on phones | Keep the interactive opening model and refer back to it, or show the copy only on wide screens | Flagged (template-level, and tested by `check-ks3-explanation-visuals`) |
-| 20 | S3 | Dialog and route Learn pages | Opening has "Start here" plus a separate "Predict" question with no place to answer. Two questions compete | Merge them into one instruction, or add a quick response | Flagged |
-| 21 | S3 | Dialog Learn pages | All teaching comes first, then the questions open in an overlay away from the teaching. On phones the first question is 2,000 to 3,500 px down the page | Extend the inline pilot pattern, after reviewing the pilot | Flagged (architectural) |
-| 22 | S3 | Gas pressure page | A diagram-practice block appears after the page-end navigation ("Choose another Year 8 topic") | Move it before the navigation or into More practice | Flagged |
+| 19 | S3 | 15 Learn pages | The same diagram was drawn two or three times. Each case was compared in the browser after removing controls and styling | Exact copies were removed. A short pointer such as “See the diagram above (…), with “Equal forces” selected” was added where a worked example needs the picture, or where the first copy is in a model that can be switched. Variations were kept (for example 40 N/40 N vs 40 N/20 N, and the single-group periodic table panels, now captioned by group) | Fixed |
+| 20 | S3 | Opening of each lesson | Opening had "Start here" plus a separate question with no place to answer | **Start here:** now gives instructions only. **Predict:** asks one question and names the button that checks it | Fixed |
+| 21 | S3 | 19 Learn pages | All teaching came first; questions opened in a dialog, away from the teaching | All 25 lessons now alternate teaching, worked example and question on one page. Each check is labelled "Question n of m" and styled differently from instructions | Fixed |
+| 22 | S3 | Gas pressure page | A diagram-practice block came after the page-end navigation | Moved into the lesson's checks, before the written task | Fixed |
 | 23 | S4 | Respiration, check instruction | "What an aerobic cell uses" is inaccurate and unclear | "Find where respiration happens. Then find the two substances a cell uses for aerobic respiration." | Fixed |
 | 24 | S4 | Types of Reaction, check instruction | "Compare the boundaries of the open and sealed apparatus" was abstract | "Compare the open flask with the sealed flask. Where can the gas go in each one?" | Fixed |
 | 25 | S4 | Light and Sound, Earth Structure: predictions | Long conditional sentences | Shorter sentences that set the scene first | Fixed |
@@ -105,9 +114,14 @@ Status: **Fixed** (changed in this phase and checked in the browser) · **Flagge
 | 31 | S5 | Moments, extra practice | "Magnitude" was not needed | Removed | Fixed |
 | 32 | S6 | Work done | "Trolleys" in the title, but "cart" in the content | "Trolley" throughout (the test was updated to match) | Fixed |
 | 33 | S6 | Recall links | "Revisit Cells and microscopes", but the topic is called "Cells" | Matches the topic name | Fixed |
-| 34 | S6 | Health and Lifestyle | Mixes "respiration releases energy" with "transfers energy" | Choose one KS3 convention and apply it across topics | Flagged |
-| 35 | S3 | 18 of 25 topics | Revise has one question, so retrieval practice is thin | Author more Revise questions | Flagged (content development) |
-| 36 | S6 | "Recall." prompts | Some are statements or instructions rather than recall questions, and some appear after the opening question | Review their order and wording with the opening redesign (#20) | Flagged |
+| 34 | S6 | Health and Lifestyle, Respiration extra check | Mixed "respiration releases energy" with "transfers energy" | KS3 now uses "transfer energy" throughout | Fixed |
+| 35 | S3 | All 25 topics | 18 topics had one Revise question, and on 7 topics Revise repeated the Learn checks | Every topic has three or four Revise questions that differ from Learn. 22 new questions were written, and the existing extra checks, variants and follow-ups were reused. Every Revise question has its own hint | Fixed |
+| 36 | S6 | "Recall." prompts | Some were statements rather than questions, and they came after the opening | Each is now one **Think back:** question at the start of the lesson | Fixed |
+| 37 | S2 | Diagram practice on The Body, Photosynthesis, Light and Sound, Separating Techniques | Labelling questions used terms these lessons do not teach (diaphragm, stoma, the normal, condenser) | Moved into an optional section, "Going further (optional): uses ideas from later lessons". Filtration and circuit practice stay with the checks | Fixed |
+| 38 | S2 | Metals, Types of Reaction, Earth Structure | Some checks came before the teaching they depend on. One check referred to "the example" and another to "Sample A" when neither name was shown | Checks were placed after the right explanation, and the questions name what they refer to | Fixed |
+| 39 | S6 | Year pages, topic finder | The filter was labelled "Subject or unit" but listed school years | Labelled "Year" on the year pages | Fixed |
+| 40 | S6 | Reproduction | Learn, checks and captions now all describe fertilisation as the nuclei of two sex cells joining | Wording aligned | Fixed |
+| 41 | S6 | Electricity diagram practice | The practice described the cell as providing "a potential difference" (not taught in KS3 Year 8) | "Pushes charge around the complete circuit" | Fixed |
 
 ## Before and after examples
 
@@ -124,18 +138,41 @@ Status: **Fixed** (changed in this phase and checked in the browser) · **Flagge
 
 ## Summary of implemented changes
 
-- 11 learner-facing source files and 2 test files were edited. A new script, `scripts/dump-ks3-text.mjs`, saves rendered KS3 text for future audits. The changes are wording changes, plus one KS3-only disclosure for the complete periodic table and one shared stage-label change.
-- Every KS3 browser test passes (14 scripts), as do `check-periodic-table`, `check-catchup-scaffolds`, `check-instructional-layout`, and the GCSE B1, B2, C1/P1, electrolysis and photosynthesis route tests that use the shared guided journey.
-- `check-gcse-catchup`, `check-human-catchup` and `check-gcse-respiration-revise` could not run in this environment, before or after the changes, because the `axe-core` package is not installed. Run them before merging.
-- No page errors were reported after the changes. Phone pages still have no horizontal overflow.
+The audit was done in two passes, both in this pull request. The first pass fixed wording. The second pass acted on every remaining finding, after decisions agreed with the site owner.
 
-**Verified:** each change was checked in the rendered page at phone width, or in the opened dialog for clues. Scientific statements were checked against the KS3 programme of study and the lesson's own teaching.
+**Agreed decisions:**
 
-**Needs further investigation:**
-- Pupil testing of the new clues and openings.
-- A teacher review of the reproduction and diffusion wording.
-- Decisions on the flagged structural items (#7, #8, #19 to #22, #35).
+- Button names are **Check**, **Hint**, **Show answer** and **Reteach**. They apply to KS3 now and are recorded in the site standard. Other courses adopt **Show answer** in their own audit phase.
+- Remove identical repeated diagrams, and keep meaningful variations.
+- Use the one-page layout that alternates teaching and questions for every KS3 lesson, and mark questions clearly apart from instructions.
+
+**What changed:**
+
+- **Layout:** all 25 Year 7–8 lessons alternate teaching, worked example and question on one page. Questions show a "Question n of m" label and have a distinct border. Instructions start **Start here:**, predictions start **Predict:** (naming the button that checks them), and recall prompts start **Think back:**.
+- **Diagrams:** identical repeats were removed on 15 lessons, with a short pointer back where needed. Variations were kept.
+- **Revise:** every topic has three or four questions that differ from Learn, with question-specific hints. 22 new Revise questions were written, and the untaught Earth-layers check was replaced.
+- **Clues and hints:** every Learn check and every Revise question has its own hint. Generic fallback hints no longer appear on KS3 pages.
+- **Wording:** the fixes are listed in the register above (#1 to #41).
+- **New regression test:** `scripts/check-ks3-language.mjs` checks all 25 lessons for:
+  - question labels, hints and Reteach links
+  - Start here wording
+  - repeated diagrams
+  - at least three distinct Revise questions with specific hints
+  - control names
+
+**Tests:**
+
+- All 15 `check-ks3-*` scripts pass, including the new one. So do `check-periodic-table`, `check-catchup-scaffolds`, `check-instructional-layout`, and the GCSE B1, B2, C1/P1, electrolysis and photosynthesis route tests, which share components.
+- Older KS3 tests were updated to the new layout and the new Revise questions.
+- `check-gcse-catchup`, `check-human-catchup` and `check-gcse-respiration-revise` need the `axe-core` package, which was not available in this environment. Run them before merging.
+
+**Verified:** every change was checked in the rendered page at phone width, and representative pages at desktop width. No page errors and no horizontal overflow at 390 px.
+
+**Still needs people:**
+
+- Pupil testing of the new layout, labels and hints.
+- A teacher review of the 22 new Revise questions and the new hints.
 
 ## Next phase
 
-Year 9 (`/science-catch-up/` KS3 lessons) uses the same guided journey and clue fallback. Extend `journeyClues` and the clue survey to Year 9, then continue to GCSE Learn content.
+Year 9 (`/science-catch-up/` KS3 lessons) still uses the dialog guided journey, generic clue fallbacks and the earlier control names. Move it to the same one-page layout, then continue to GCSE Learn content.
