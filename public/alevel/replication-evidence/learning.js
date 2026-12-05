@@ -18,7 +18,7 @@
   window.ALevelReplicationEvidence={tasks,mount(host,options={}){
     const id=Object.hasOwn(tasks,options.task)?options.task:'challenge-prediction';
     const unmount=pilot.mount(host,{...options,route:'challenge',task:id});
-    host.querySelector('.osm-routes').innerHTML=`<a href="#catchup-a1-replication">Learn</a><a href="#lesson-a1-replication">Revise</a><a href="#challenge-a1-replication?route=challenge&amp;task=${id}" aria-current="page">Challenge</a>`;
+    host.querySelector('.osm-routes').innerHTML=`<a href="#catchup-a1-replication?from-replication=${id}">Learn</a><a href="#lesson-a1-replication">Revise</a><a href="#challenge-a1-replication?route=challenge&amp;task=${id}" aria-current="page">Challenge</a>`;
     return unmount;
   }};
 })();
