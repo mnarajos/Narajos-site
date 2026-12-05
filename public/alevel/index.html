@@ -563,6 +563,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/population-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/neural-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/hiv-evidence/learning.css">
+<link rel="stylesheet" href="/alevel/enzyme-rate-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/auxin-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/transect-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/plant-transport/plant-transport.css">
@@ -656,6 +657,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/replication-evidence/learning.js"></script>
 <script src="/alevel/neural-evidence/learning.js"></script>
 <script src="/alevel/hiv-evidence/learning.js"></script>
+<script src="/alevel/enzyme-rate-evidence/learning.js"></script>
 <script src="/alevel/auxin-evidence/learning.js"></script>
 <script src="/alevel/transect-evidence/challenge.js"></script>
 <script src="/alevel/membrane-pilot.js"></script>
@@ -6644,6 +6646,7 @@ function isEnergyConcept(t,c){return t==='a5'&&!!c&&['chemios','oxphos','lightde
 function isNutrientConcept(t,c){return t==='a5'&&!!c&&['nitrogen','phosphorus','fertil'].includes(c.id);}
 function isTransectEvidenceConcept(t,c){return t==='a7'&&!!c&&c.id==='fieldwork';}
 function isAuxinEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='tropisms';}
+function isEnzymeEvidenceConcept(t,c){return t==='a1'&&!!c&&['enzfactors','enzfactors2'].includes(c.id);}
 function isHIVEvidenceConcept(t,c){return t==='a2'&&!!c&&c.id==='hiv';}
 function isNeuralEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='synapse';}
 function isReplicationEvidenceConcept(t,c){return t==='a1'&&!!c&&c.id==='replication';}
@@ -6698,7 +6701,7 @@ function topicRouteNav(t,c,current){
  var challenge=topicChallengeHref(t,c);
  var hasLearn=subtopicHasLearn(t,c), unavailable=[];
  if(!hasLearn)unavailable.push("learn");
- if(challenge.startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c))unavailable.push("challenge");
+ if(challenge.startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c))unavailable.push("challenge");
  return courseLearningRoutes({
   learn:hasLearn?topicLearnHref(t,c):"#learn-"+t+"-"+c.id,revise:"#lesson-"+t+"-"+c.id,challenge:challenge
  },current,unavailable)+
@@ -6718,6 +6721,13 @@ function showAuxinEvidence(params,focus){
  L=null;window._tc='a6';
  render('<p class="crumb"><a href="#topic-a6">← Topic 6</a></p><h1 id="auxin-evidence-heading">IAA and growth</h1><p class="spec">AQA A-level Biology</p>'+(returning?'<p><a href="#lesson-a6-tropisms">Return to your question</a></p>':'')+'<div id="auxin-evidence-pilot"></div><p><a href="#catchup-a6-tropisms">Tropisms recap</a> · <a href="/alevel/independent-practice/auxin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
  var host=$('#auxin-evidence-pilot');leaveOsmosisPilot=window.ALevelAuxinEvidence.mount(host,{route:params.get('route'),task:params.get('task'),returnTask:params.get('return'),modeFrom:params.get('from'),modeOverview:params.get('overview')==='1'});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
+function showEnzymeEvidence(concept,params,focus){
+ var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a1-'+concept;
+ L=null;window._tc='a1';
+ render('<p class="crumb"><a href="#topic-a1">← Topic 1</a></p><h1 id="enzyme-evidence-heading">Enzyme inhibition evidence</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a1-'+esc(concept)+'">Return to your question</a></p>':'')+'<div id="enzyme-evidence-pilot"></div><p><a href="/alevel/independent-practice/enzyme-rate-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a> · <a href="#exam-causal">Causal reasoning</a> · <a href="/alevel/enzyme-rate/colorimeter/">Colorimeter activity</a></p>',focus);
+ var host=$('#enzyme-evidence-pilot');leaveOsmosisPilot=window.ALevelEnzymeEvidence.mount(host,{concept:concept,task:params.get('task')});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
 function showHIVEvidence(params,focus){
@@ -6796,12 +6806,13 @@ function showTopic(t,focus){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
     h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel||'Questions')+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
-   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isReplicationEvidenceConcept(t,c)||isNeuralEvidenceConcept(t,c)||isAuxinEvidenceConcept(t,c)||isTransectEvidenceConcept(t,c)||isHIVEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
+   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isReplicationEvidenceConcept(t,c)||isNeuralEvidenceConcept(t,c)||isAuxinEvidenceConcept(t,c)||isTransectEvidenceConcept(t,c)||isHIVEvidenceConcept(t,c)||isEnzymeEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(isGeneExpressionConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/gene-expression-evidence/">Independent Practice<span class="sr-only">: DNA and protein evidence</span></a>';
    if(isEnergyConcept(t,c))h+='<a class="al-quiet-link" href="#energy-practice">Independent Practice<span class="sr-only">: energy transfers</span></a>';
    if(isNutrientConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice<span class="sr-only">: nutrient cycles</span></a>';
    if(isTransectEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/transect-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: transect evidence, opens in a new tab</span></a>';
    if(isAuxinEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/auxin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: IAA evidence, opens in a new tab</span></a>';
+   if(isEnzymeEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/enzyme-rate-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: enzyme-rate evidence, opens in a new tab</span></a>';
    if(isHIVEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: HIV evidence, opens in a new tab</span></a>';
    if(isNeuralEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: neural signalling, opens in a new tab</span></a>';
    if(isReplicationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: replication evidence, opens in a new tab</span></a>';
@@ -7085,6 +7096,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(isGeneExpressionConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="#gene-expression-'+c.id+'?route=learn">Worked example: DNA to protein</a> · <a class="al-quiet-link" href="/alevel/independent-practice/gene-expression-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isEnergyConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="#energy-practice">Independent Practice: energy transfers</a></p>';
  if(isNutrientConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice: nutrient cycles</a></p>';
+ if(isEnzymeEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/enzyme-rate-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: enzyme-rate evidence (opens in a new tab)</a></p>';
  if(isHIVEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: HIV evidence (opens in a new tab)</a></p>';
  if(isNeuralEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: neural signalling (opens in a new tab)</a></p>';
  if(isReplicationEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: replication evidence (opens in a new tab)</a></p>';
@@ -7118,7 +7130,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(!returnRoute&&t==='a7'&&c.id==='fieldwork'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a4-sampling'&&window.ALevelRunningMean)
   h+=window.ALevelRunningMean.render('a7','fieldwork',0);
  if(returnRoute){
-  h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← '+(/^(?:challenge-a3-(?:haemo|bohr)|challenge-a2-hiv)/.test(returnRoute)?'Return to your Challenge question':'Return to your question')+'</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
+  h+='<p><a class="al-quiet-link" href="#'+esc(returnRoute)+'">← '+(/^(?:challenge-a3-(?:haemo|bohr)|challenge-a2-hiv|challenge-a1-(?:enzfactors|enzfactors2))/.test(returnRoute)?'Return to your Challenge question':'Return to your question')+'</a></p><section class="key companion-key" aria-label="Key knowledge"><h2>Key ideas</h2>'+
    catchupChunks(notes,synapse,t,c.id)+'</section>';
   if(window.KeystoneCatchupVisuals)h+=window.KeystoneCatchupVisuals.render(t,c.id);
   if(rp4Return&&suspendedA1Lesson&&suspendedA1Lesson.teaching==="catchup-a2-membrane")h+='<p><a class="al-quiet-link" href="#catchup-a2-membrane">Return to Topic 2 teaching</a></p>';
@@ -8201,6 +8213,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isGeneExpressionConcept(lesson.t,lesson.c)&&new RegExp('^gene-expression-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(isTransectEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a7-fieldwork(?:\?|$)/.test(hash))return true;
  if(isAuxinEvidenceConcept(lesson.t,lesson.c)&&/^auxin-evidence(?:\?|$)/.test(hash))return true;
+ if(isEnzymeEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a1-(?:enzfactors|enzfactors2)(?:\?|$)/.test(hash))return true;
  if(isHIVEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a2-hiv(?:\?|$)/.test(hash))return true;
  if(isNeuralEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-synapse(?:\?|$)/.test(hash))return true;
  if(isReplicationEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a1-replication(?:\?|$)/.test(hash))return true;
@@ -8231,6 +8244,7 @@ function suspendedPracticalMatches(saved,hash){
  if(/^lesson-a4-(?:code|transcription|translation|mutation)$/.test(saved.lesson)&&(new RegExp('^gene-expression-'+saved.lesson.slice('lesson-a4-'.length)+'(?:\\?|$)').test(hash)||(/^catchup-a4-(?:code|transcription|translation|mutation)$/.test(saved.teaching)&&new RegExp('^gene-expression-'+saved.teaching.slice('catchup-a4-'.length)+'(?:\\?|$)').test(hash))))return true;
  if(saved.lesson==='lesson-a7-fieldwork'&&/^challenge-a7-fieldwork(?:\?|$)/.test(hash))return true;
  if(saved.lesson==='lesson-a6-tropisms'&&/^auxin-evidence(?:\?|$)/.test(hash))return true;
+ if(/^lesson-a1-(?:enzfactors|enzfactors2)$/.test(saved.lesson)&&(/^(?:challenge-a1-(?:enzfactors|enzfactors2)|catchup-a1-(?:enzfactors|enzfactors2)\?from-enzyme=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a2-hiv'&&(/^(?:challenge-a2-hiv|catchup-a2-hiv\?from-hiv=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a6-synapse'&&(/^(?:challenge-a6-synapse|catchup-a6-synapse\?from-neural=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a1-replication'&&(/^(?:challenge-a1-replication|catchup-a1-replication\?from-replication=)(?:\?|challenge-|$)/.test(hash)))return true;
@@ -8365,6 +8379,7 @@ function route(focus){
  if((m=/^catchup-a3-(haemo|bohr)\?from-haemo=(challenge-(?:affinity|unload|altitude|low-oxygen|evaluate))$/.exec(h)))return showCatchup('a3',DATA.a3.byId[m[1]],null,focus,'challenge-a3-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-fract\?from-fractionation=(challenge-(?:transfer|enrichment|recovery|decision|design))$/.exec(h)))return showCatchup("a2",DATA.a2.byId.fract,null,focus,null,m[1]);
  if((m=/^catchup-a6-adh\?from-adh=(challenge-(?:feedback|response|interpret|gradient|design))$/.exec(h)))return showCatchup("a6",DATA.a6.byId.adh,null,focus,null,null,m[1]);
+ if((m=/^catchup-a1-(enzfactors|enzfactors2)\?from-enzyme=(challenge-(?:pattern|inference|design))$/.exec(h)))return showCatchup('a1',DATA.a1.byId[m[1]],null,focus,'challenge-a1-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-hiv\?from-hiv=(challenge-(?:pattern|inference|design))$/.exec(h)))return showCatchup('a2',DATA.a2.byId.hiv,null,focus,'challenge-a2-hiv?task='+m[1]);
  if((m=/^catchup-a6-synapse\?from-neural=(challenge-(?:control|compare|direct|threshold|evaluate))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.synapse,null,focus,'challenge-a6-synapse?task='+m[1]);
  if((m=/^catchup-a1-replication\?from-replication=(challenge-(?:prediction|first|second|third|evaluate))$/.exec(h)))return showCatchup('a1',DATA.a1.byId.replication,null,focus,'challenge-a1-replication?task='+m[1]);
@@ -8398,6 +8413,7 @@ function route(focus){
  if((m=/^challenge-a7-fieldwork(?:\?(.*))?$/.exec(h)))return showTransectEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^auxin-evidence(?:\?(.*))?$/.exec(h)))return showAuxinEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a6-tropisms(?:\?(.*))?$/.exec(h))){var auxinParams=new URLSearchParams(m[1]||'');auxinParams.set('route','challenge');return showAuxinEvidence(auxinParams,focus);}
+ if((m=/^challenge-a1-(enzfactors|enzfactors2)(?:\?(.*))?$/.exec(h)))return showEnzymeEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a2-hiv(?:\?(.*))?$/.exec(h)))return showHIVEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a6-synapse(?:\?(.*))?$/.exec(h)))return showNeuralEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a1-replication(?:\?(.*))?$/.exec(h)))return showReplicationEvidence(new URLSearchParams(m[1]||''),focus);
