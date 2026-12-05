@@ -240,4 +240,69 @@ export const seniorHints = {
     "Convert 200 cm³ to dm³ first. Then divide 8 g by that volume.",
     "Work out each sample’s concentration. Which are at least 18 g/dm³?"
   ], retry: "Convert the volume to dm³ first, then divide mass by volume."},
+  "current-potential-difference": {steps: [
+    "A voltmeter measures the potential difference across a component. Where does it connect?",
+    "For an ohmic resistor, tripling the potential difference triples the current. Check which row does that.",
+    "Resistance = V ÷ I. Work it out for the first and last rows of the lamp. Does it stay the same?"
+  ], retry: "An ammeter measures the current through a component. Where must it connect to do that?"},
+  "dynamic-equilibrium": {steps: [
+    "Read the row for minute 6. Compare the forward rate with the reverse rate.",
+    "Read the row for minute 2 and compare the two rate columns. Which direction is larger?",
+    "Steady concentrations do not need to be equal. What does it mean that molecules still change both ways?"
+  ], retry: "Rates are equal at equilibrium. What stays unchanged for each substance?"},
+  "motion-graphs": {steps: [
+    "Read the vertical axis first. What is plotted, and what does a horizontal line mean for that quantity?",
+    "Acceleration = change in velocity ÷ time. Read the velocity at 0 s and at 4 s.",
+    "Check the vertical axis of this graph. If it is velocity, what does a horizontal line mean?"
+  ], retry: "Speed = distance ÷ time. Divide 15 m by 3 s."},
+  "motor-effect": {steps: [
+    "In the left-hand rule, each finger stands for one quantity. Which one does the first finger show?",
+    "Convert 20 cm to metres first. Then multiply B × I × l.",
+    "Swapping the terminals reverses the current. What does that do to the force on each side?"
+  ], retry: "The force is zero when the current is parallel to the field. Why?"},
+  "amylase-endpoint": {steps: [
+    "Look for the pH with the shortest time to reach the endpoint.",
+    "Blue-black means starch is still present. Orange-brown means it is not. When did the colour change?",
+    "To attribute a difference to pH, change only pH. Which other conditions must stay the same?"
+  ], retry: "To isolate the pH effect, everything else must match across the pH values."},
+  "ruler-drop": {steps: [
+    "The reading is the distance the ruler falls. Where should zero start?",
+    "Compare A’s readings in order. Are the distances getting longer or shorter?",
+    "Practice and music change together here. How could you separate their effects?"
+  ], retry: "Both groups need the same release. Would a warning make the drop predictable?"},
+  "quadrat-evidence": {steps: [
+    "Think about what could go wrong if you chose where to put each quadrat yourself.",
+    "Read the counts along the transect in order. Do they rise or fall with distance?",
+    "The sample covers only one stream bank. Does it describe the whole meadow?"
+  ], retry: "Samples taken only near gates are not spread across the field. How could you spread them fairly?"},
+  "electrode-evidence": {steps: [
+    "Each gas has its own test. Which test relights a glowing splint?",
+    "Positive ions move to the negative electrode. What is that electrode called?",
+    "In water, hydrogen can form instead of a reactive metal. Where does magnesium sit compared with hydrogen?"
+  ], retry: "Each gas has its own test. Which gas gives a squeaky pop with a lit splint?"},
+  "reacting-masses": {steps: [
+    "Look at the particle model. Which reactant runs out first?",
+    "The equation compares numbers of particles. Why does grams not do that?",
+    "Which reactant is limiting? Adding more of only the other one cannot make more product."
+  ], retry: "Compare the moles with the equation’s ratio. Which reactant is limiting?"},
+  "temperature-evidence": {steps: [
+    "Compare the temperature rise for each method. Which rise is larger?",
+    "If the reactants start at different temperatures, what else could change the reading when they mix?",
+    "The peak happens quickly. How could you be sure to record it?"
+  ], retry: "After the lowest point the cup warms up again. How does that affect the fall you record?"},
+  "spring-evidence": {steps: [
+    "Extension = length at 3 N minus the length with no load. Use the table.",
+    "Your eye position changes how the pointer lines up with the scale. What is that error called?",
+    "Work out the extension for each 1 N. Is the pattern constant? Then think about how to test for permanent change."
+  ], retry: "If the spring returns to zero extension after unloading, has it changed permanently?"},
+  "trolley-evidence": {steps: [
+    "Look at which column stays the same in every row of the table.",
+    "A push would add its own force. Why does a consistent release matter?",
+    "Adding masses to the hanger changes two things at once. How could you keep the total mass the same?"
+  ], retry: "To change only the mass of the trolley, keep the pulling force the same. Where should the extra mass go?"},
+  "wave-measurement": {steps: [
+    "Count the gaps between crests, not the crests. How many gaps are there between the first and fifth?",
+    "A small reading error is a smaller fraction of a long distance. What does that mean for accuracy?",
+    "Distinguish the marker, which moves up and down, from the pattern, which travels along the rope."
+  ], retry: "Divide the distance by the number of wavelengths between the first and fourth crests."},
 };
