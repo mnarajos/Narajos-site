@@ -32,6 +32,6 @@
       model:'The mRNA is 5′–AUG GCU UUA GAA GGU UAA–3′, giving Met–Ala–Leu–Glu–Gly, then stop. The third amino acid is Leu rather than Phe. This may alter interactions or folding, but the sequence alone does not establish that function changes.',next:null
     }
   };
-  const pilot = window.NarajosLearningPilot.create({practicalId:'gene-expression-learn',pageHeadingId:'gene-learn-heading',topicHref:'/alevel/#topic-a4',showTopicLink:false,singleReteach:true,allowPaperResponses:true,storagePrefix:'narajos.gene-expression.learn.v1.',tasks,previousTask:{'learn-synonymous':'learn-complement','learn-transfer':'learn-synonymous'},routeInfo:{learn:{title:'Learn',description:'Follow strand direction from DNA to an amino-acid sequence.',first:'learn-complement'}},teaching});
-  window.ALevelGeneExpressionLearn = {tasks, mount(host,options={}) { return pilot.mount(host,{route:'learn',...options}); }};
+  const pilot = window.NarajosLearningPilot.create({practicalId:'gene-expression-learn',pageHeadingId:'gene-learn-heading',topicHref:'/alevel/#topic-a4',showTopicLink:false,singleReteach:true,allowPaperResponses:true,storagePrefix:'narajos.gene-expression.v1.',tasks,previousTask:{'learn-synonymous':'learn-complement','learn-transfer':'learn-synonymous'},routeInfo:{learn:{title:'Learn',description:'Follow strand direction from DNA to an amino-acid sequence.',first:'learn-complement'}},teaching});
+  window.ALevelGeneExpressionLearn = {tasks, teaching, mount(host,options={}) { return pilot.mount(host,{route:'learn',...options}); }};
 })();

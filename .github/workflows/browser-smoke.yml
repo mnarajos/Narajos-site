@@ -67,6 +67,11 @@ jobs:
         run: node scripts/check-alevel-topic3-routes.mjs
       - name: Test A-level Topic 4 learning routes
         run: node scripts/check-alevel-topic4-routes.mjs
+      - name: Test Topic 4 strand-to-protein learning and evidence
+        run: |
+          node scripts/check-gene-expression-learn.mjs
+          node scripts/check-gene-expression-challenge.mjs
+          node scripts/check-gene-expression-integration.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
       - name: Check A-level productivity scientific precision
