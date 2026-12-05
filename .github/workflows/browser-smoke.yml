@@ -81,6 +81,8 @@ jobs:
         run: |
           node scripts/check-alevel-probe-screening.mjs
           node scripts/check-alevel-probe-integration.mjs
+      - name: Test population evidence practice
+        run: node scripts/check-alevel-population-evidence.mjs
       - name: Test A-level Topic 7 learning routes
         run: node scripts/check-alevel-topic7-routes.mjs
       - name: Test A-level speciation precision
