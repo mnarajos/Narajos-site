@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" role="img" aria-labelledby="title desc">
+ <title id="title">Illustrative schematic of an antimicrobial plate</title>
+ <desc id="desc">Four discs labelled A, B, C and solvent only. A dashed boundary surrounds each of A, B and C; there is no outer dashed boundary around the solvent-only disc. See the accompanying table for the diameters.</desc>
+ <rect width="480" height="330" fill="#fff"/>
+ <rect x="42" y="20" width="396" height="290" rx="28" fill="#e8f2ed" stroke="#285b54" stroke-width="3"/>
+ <g fill="#fff" stroke="#447c77" stroke-width="2" stroke-dasharray="6 3">
+  <circle cx="130" cy="111" r="45"/><circle cx="338" cy="111" r="36"/><circle cx="130" cy="236" r="22.5"/>
+ </g>
+ <g fill="#355b77" stroke="#173447" stroke-width="2">
+  <circle cx="130" cy="111" r="13.5"/><circle cx="338" cy="111" r="13.5"/><circle cx="130" cy="236" r="13.5"/><circle cx="338" cy="236" r="13.5"/>
+ </g>
+ <g font-family="system-ui,sans-serif" font-size="26" font-weight="700" fill="#162f3d" text-anchor="middle">
+  <text x="130" y="56">A</text><text x="338" y="56">B</text><text x="130" y="192">C</text><text x="338" y="192">Solvent only</text>
+ </g>
+</svg>

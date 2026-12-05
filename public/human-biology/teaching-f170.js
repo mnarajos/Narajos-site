@@ -52,6 +52,47 @@ window.KeystoneHumanLessons = {
     "Nephron", "BY-SA 3.0", 479, 590, "A pale central lumen is edged by several layers of cells. Fine dark profiles project into the lumen.");
 
   Object.assign(window.KeystoneHumanLessons, {
+    "f170/4.1.5": {
+      revision: 1,
+      goal: "Use viral structures and host dependence to explain how virus particles can be produced.",
+      activate: ["What does a ribosome do?", "A ribosome joins amino acids to make a polypeptide. Viruses do not have their own ribosomes."],
+      explain: [
+        "A virus particle is not a cell. It contains genetic material, either DNA or RNA, surrounded by a protein coat called a capsid. Some viruses also have a lipid envelope. In some enveloped viruses, glycoprotein spikes help the virus attach to suitable molecules on a host cell. Viral structures vary: not every virus has an envelope or the same spikes.",
+        "Most viruses are smaller than bacteria, although the size ranges can overlap. Compare stated measurements or scale bars when deciding how large particular examples are; pictures drawn at different scales cannot be compared directly.",
+        "Viruses lack ribosomes and do not carry out independent cellular metabolism, so they are not classified as living cells. A virus needs a suitable living host cell to produce new particles. Viral genetic information directs production of viral components; the host's ribosomes make viral proteins. Viral components are assembled into new particles, which can leave the cell. Details vary between viruses.",
+        "A bacteriophage is a virus that infects bacteria. In the tailed example shown, genetic material is enclosed in the capsid head. Tail structures attach to a suitable bacterium and help deliver the genome into it. Not every bacteriophage has the same shape."
+      ],
+      explainDiagrams: {
+        0: [{src:"/human-biology/virus-particle.svg",width:280,height:300,compact:true,
+          alt:"A labelled schematic of one enveloped virus: surface spikes surround an outer envelope, with a protein capsid and genetic material inside.",
+          caption:"Locate the genetic material, capsid, envelope and spikes in this example. Envelopes and the structures on them vary between viruses."}],
+        3: [{src:"/human-biology/bacteriophage.svg",width:280,height:300,compact:true,
+          alt:"A schematic tailed bacteriophage has a capsid head and tail above a bacterial cell; an arrow indicates genome delivery into the bacterium.",
+          caption:"Follow the genome from the capsid head towards the bacterial cell. This is one type of bacteriophage, not a scale drawing."}]
+      },
+      compare: {caption:"Compare a virus particle with a bacterium",head:["Feature","Virus particle","Bacterium"],rows:[
+        ["Organisation","Not a cell; contains a genome and protein capsid","A cell with cytoplasm, a cell membrane and ribosomes"],
+        ["Making proteins","Uses ribosomes in a suitable host cell","Uses its own ribosomes"],
+        ["Producing more","New particles are made using a suitable host cell","A bacterial cell can divide when conditions allow"]
+      ]},
+      modelTitle: "Trace what happens after entry",
+      model: [
+        "In this example, viral genetic information enters a suitable cell. It supplies instructions for viral components, but the particle has no ribosomes of its own.",
+        "Host-cell ribosomes make viral proteins, including capsid proteins. Copies of the genome and viral components can be assembled into new particles.",
+        "If capsid proteins are unavailable, genome copies alone cannot form complete particles in this example. The evidence does not by itself identify why the proteins are missing."
+      ],
+      guided: choice("A virus has entered a cell and its genome is copied, but capsid proteins are unavailable. Which later event is most directly affected?", 1,
+        [["The earlier attachment of the original particle.", "Attachment happened before the stated observations."], ["Assembly of complete new virus particles.", ""], ["The original genome entering the cell.", "Its entry is already given in the question."]],
+        "Capsid proteins are needed to form the protein coat of new particles. The observations do not identify the cause of the protein shortage.", ["Separate an earlier event from a later step that needs the missing component."]),
+      apply: written("A tailed phage's attachment fibres are damaged. Its capsid and genome remain intact. Explain why fewer new phages may be produced when it is mixed with suitable bacteria.",
+        ["Damaged fibres can reduce attachment to the bacterial surface.", "Less viral genetic material may enter bacterial cells.", "Fewer infections can mean fewer host cells making components for new phage particles."],
+        "An intact genome still needs to reach a suitable host. Reduced attachment can limit delivery and therefore the production of new particles. This predicts a possible reduction, not necessarily complete prevention.",
+        ["Trace what the damaged surface structures normally do before the genome can be used."]),
+      followup: choice("A second phage variant binds bacterial cells, but tests find no viral genetic material inside them. Which conclusion best fits?", 0,
+        [["Attachment can occur even when genome delivery is unsuccessful.", ""], ["The phage was unable to recognise and bind the bacterial cells.", "Binding was observed, even though viral genetic material was not detected inside."], ["Complete new phage particles have already been released.", "The finding concerns material inside cells; it does not show that new particles were produced or released."]],
+        "Binding and delivery are separate steps. Attachment alone does not establish that a viral genome entered a cell.", ["Compare the observed binding with the result from inside the cells."]),
+      further: [["challenge/f170/p-micro-virus", "Practise viral dependence on host cells"]]
+    },
     "f170/1.1.2.counting": {
       revision: 1,
       goal: "Compare how a haemocytometer and a Coulter counter obtain a cell count and choose a method for a stated purpose.",
@@ -86,8 +127,8 @@ window.KeystoneHumanLessons = {
       activate: ["What do ribosomes make?", "They join amino acids into a polypeptide. Some ribosomes are attached to the rough endoplasmic reticulum (RER)."],
       explain: [
         "The nuclear envelope surrounds most of the cell’s DNA. Its pores allow selected molecules, such as messenger RNA and ribosome subunits, to pass into the cytoplasm. The nucleolus is a region inside the nucleus where ribosomal RNA is made and ribosome subunits are assembled.",
-        "Mitochondria supply much of the ATP for cell processes. Their own DNA specifies a small fraction of their proteins. Most mitochondrial proteins are encoded by nuclear genes, made on cytoplasmic ribosomes and imported. Nuclear gene expression can therefore affect ATP supply even if mitochondrial DNA is unchanged.",
-        "Rough ER has ribosomes on its cytoplasmic surface and receives many proteins made for secretion. Smooth ER lacks these attached ribosomes and makes many lipids. Cytoplasmic ribosomes in human cells are 80S. Typical bacterial ribosomes are 70S. The S values describe sedimentation behaviour. Human mitochondrial ribosomes differ from both.",
+        "Mitochondria have an inner membrane folded into cristae, providing a large surface for aerobic ATP production. ATP supplies energy for processes including protein synthesis, vesicle transport and activities in the nucleus such as making RNA. Mitochondria contain their own ribosomes, which make some mitochondrial proteins using instructions in mitochondrial DNA. Some of these proteins form part of the machinery for aerobic respiration. Most mitochondrial proteins are encoded by nuclear genes, made on cytoplasmic ribosomes and imported. Nuclear gene expression can therefore affect ATP supply even if mitochondrial DNA is unchanged.",
+        "Rough and smooth ER are connected membrane networks. Rough ER has ribosomes on its cytoplasmic surface and receives many proteins made for secretion. Smooth ER lacks these attached ribosomes and makes lipids, including phospholipids used in cell and organelle membranes. Membrane can form vesicles that transport materials. Cytoplasmic ribosomes in human cells are 80S. Typical bacterial ribosomes are 70S. The S values describe sedimentation behaviour. Human mitochondrial ribosomes differ from both.",
         "The Golgi modifies and sorts proteins. For example, it sends some hydrolytic enzymes towards lysosomes. A lysosome is a membrane-bound compartment where these enzymes work in acidic conditions to break down material, such as components of worn-out organelles."
       ],
       table: {caption: "Route of a secreted digestive enzyme", head: ["Structure", "What happens to the protein"], rows: [
