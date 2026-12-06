@@ -146,7 +146,7 @@ export async function checkStudentJourney(page, base, touch = false) {
   await answer.fill("0.04");
   await activate(page.locator(".school-transfer").getByRole("button",{name:"Check",exact:true}));
   await page.getByText("You corrected your mistake!",{exact:true}).waitFor();
-  assert(await page.locator(".school-transfer button.school-primary").isHidden());
+  await page.locator(".school-transfer button.school-primary").waitFor({state:"hidden"});
   const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
   assert.deepEqual(saved.outcomes,{0:"explained",1:"supported",2:"independent"});
   assert.equal(saved.transfer20.firstAttempt,"25");
