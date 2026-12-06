@@ -47,7 +47,7 @@ export async function checkHumanMembranePilot(browser, base) {
     await guided.waitFor({ state: "visible" });
     await page.locator(".vocabulary-open").waitFor({ state: "attached" });
     assert(!(await page.locator(".vocabulary-open").isVisible()), "the pilot uses contextual vocabulary instead of an extra toolbar button");
-    assert(await guided.getByRole("button", { name: "Hint", exact: true }).isEnabled(), "Hint is immediate");
+    assert(await guided.getByRole("button", { name: "Hint" }).isEnabled(), "Hint is immediate");
     assert.equal(await guided.getByRole("button", { name: /skip ahead/i }).count(), 0, "Learn must not offer Skip ahead");
     const teaching = guided.locator(".hb-targeted-teaching");
     const reteach = teaching.locator("summary");
@@ -73,7 +73,7 @@ export async function checkHumanMembranePilot(browser, base) {
     await teaching.locator("[data-hb-return-question]").press("Enter");
     assert(await guided.getByRole("radio").first().isChecked(), "response survives teaching return");
     assert.equal(await feedback.innerText(), feedbackBefore, "feedback survives teaching return");
-    await guided.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    await guided.getByRole("button", { name: "Hint" }).press("Enter");
     assert(await guided.locator(".hb-hints").isVisible());
     const term = guided.locator('.hb-hints button.context-vocabulary-term[data-vocabulary-term="aaq-concentration"]');
     await term.waitFor({ state: "visible" });
@@ -87,7 +87,7 @@ export async function checkHumanMembranePilot(browser, base) {
     assert(await guided.locator('[data-hb-action="explain"]').evaluate(el => !el.hidden), "Help becomes available behind the glossary");
     await page.keyboard.press("Escape");
     assert(await term.evaluate(el => document.activeElement === el), "closing contextual vocabulary restores keyboard focus");
-    const help = guided.getByRole("button", { name: "Help (shows answer explanation)" });
+    const help = guided.getByRole("button", { name: "Show answer", exact: true });
     assert(await help.isVisible(), "Help is available after the delay without a countdown");
     await help.press("Enter");
     assert.match(await guided.innerText(), /explanation/i);
@@ -191,7 +191,7 @@ export async function checkHumanMembranePilot(browser, base) {
     await hinted.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
     const guided = hinted.locator('[data-hb-stage="guided"]');
     await guided.waitFor({ state: "visible" });
-    await guided.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+    await guided.getByRole("button", { name: "Hint" }).press("Enter");
     assert.equal(await guided.locator('[data-learning-feedback="correct"]').count(), 0, "Hint alone is not a checked success");
     await guided.getByRole("radio").last().check();
     await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
@@ -249,20 +249,20 @@ export async function checkHumanMembranePilot(browser, base) {
     await legacy.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
     const guided = legacy.locator('[data-hb-stage="guided"]');
     await guided.waitFor({ state: "visible" });
-    await guided.getByRole("button", { name: "Help (shows answer explanation)" }).waitFor({ state: "visible" });
+    await guided.getByRole("button", { name: "Show answer", exact: true }).waitFor({ state: "visible" });
     await legacy.goto(`${app}#catchup/f170/1.1.3?continue=guided`);
     await legacy.locator('[data-hb-stage="guided"]').waitFor({ state: "visible" });
     const other = legacy.locator('[data-hb-stage="guided"]');
     assert(await legacy.locator(".vocabulary-open").isVisible(), "legacy lessons retain their existing glossary toolbar");
     await other.locator(".hb-help summary").press("Enter");
-    assert(await other.getByRole("button", { name: "Get a hint" }).isVisible(), "legacy lessons keep their controls");
+    assert(await other.getByRole("button", { name: "Hint" }).isVisible(), "legacy lessons keep their controls");
   } finally { await legacy.close(); }
 
   const direct = await browser.newPage();
   try {
     await direct.goto(`${app}#catchup/f170/1.1.4?continue=followup`);
     await direct.locator('[data-hb-stage="followup"]').waitFor({ state: "visible" });
-    assert(await direct.locator('[data-hb-stage="followup"]').getByRole("button", { name: "Hint", exact: true }).isEnabled(), "a direct task link must not depend on earlier attempts");
+    assert(await direct.locator('[data-hb-stage="followup"]').getByRole("button", { name: "Hint" }).isEnabled(), "a direct task link must not depend on earlier attempts");
   } finally { await direct.close(); }
 
   // If saving fails, the interface must not claim a persistent saved draft.
@@ -364,7 +364,7 @@ export async function checkHumanMembranePilot(browser, base) {
       await guided.waitFor({ state: "visible" });
       await guided.locator("legend").evaluate(el => el.scrollIntoView({ block: "start" }));
       await capture.screenshot({ path: output("question") });
-      await guided.getByRole("button", { name: "Hint", exact: true }).press("Enter");
+      await guided.getByRole("button", { name: "Hint" }).press("Enter");
       const term = guided.locator(".hb-hints button.context-vocabulary-term").first();
       await term.press("Enter");
       const panel = capture.locator("dialog.vocabulary-panel[open]");

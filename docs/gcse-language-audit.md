@@ -17,7 +17,7 @@ The audit applies the [instructional language standard](instructional-language-s
 | Year 9 (`/science-catch-up/`) | 12 | Dialog guided journey | One page, teaching and questions alternate |
 | Years 10 and 11 | 48 | Dialog guided journey | One page, teaching and questions alternate |
 | Native routes | 3 | Own Learn and Revise modes (respiration and exercise, salt electrolysis) and the photosynthesis pilot | Unchanged flows; controls renamed |
-| GCSE revision app | 1 app | "Show a hint", "Help (reveals and explains the answer)", "Need help?", "I don't know – show me" | **Hint**, **Show answer**, "Hint and answer" |
+| GCSE revision app | 1 app | "Show a hint", "Show answer", "Need help?", "I don't know – show me" | **Hint**, **Show answer**, "Hint and answer" |
 
 ## Issue register
 

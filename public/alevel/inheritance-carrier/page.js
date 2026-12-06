@@ -122,7 +122,7 @@ function renderHelp(t,s){
  if(!s.hinted){slot.innerHTML='';return;}
  const delay=Math.max(0,10000-(Date.now()-(s.hintTime||Date.now())));
  if(delay>0){slot.innerHTML='';helpTimer=setTimeout(()=>renderHelp(t,s),delay);return;}
- slot.innerHTML='<details id="help"'+(s.helpOpen?' open':'')+'><summary>Help: reveal and explain this answer</summary><div class="model">'+t.model+'</div></details>';
+ slot.innerHTML='<details id="help"'+(s.helpOpen?' open':'')+'><summary>Show answer</summary><div class="model">'+t.model+'</div></details>';
  const help=document.getElementById('help');help.addEventListener('toggle',()=>{s.helpOpen=help.open;if(help.open)s.helped=true;save();});
 }
 window.addEventListener('storage',event=>{if(event.key===key && event.newValue===null){data={tasks:{}};render();storageStatus.textContent='Genetic crosses work was cleared by the A-level progress reset in another tab.';}});

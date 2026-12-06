@@ -515,9 +515,9 @@ export function mountJourney(host, model, lesson) {
       form.append(note);
     }
     const support = element(inlineCheck ? "details" : "div", "", "school-check-support");
-    if (inlineCheck) support.append(element("summary", "Need help?"));
+    if (inlineCheck) support.append(element("summary", "Hint and answer"));
     support.hidden = Boolean(state.correct);
-    const clue = button("Need a clue?", () => {
+    const clue = button("Hint", () => {
       state.clues++;
       state.helped = true;
       write();
@@ -539,7 +539,7 @@ export function mountJourney(host, model, lesson) {
       clueText.hidden = !state.clues;
       clueText.textContent = state.clues > 1 && second ? second : first;
       clue.hidden = state.clues >= (second ? 2 : 1);
-      clue.textContent = state.clues ? "Another clue" : "Need a clue?";
+      clue.textContent = state.clues ? "Another hint" : "Hint";
     }
     renderClues();
     support.append(clue, button("I don’t know — explain it", () => {

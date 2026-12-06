@@ -121,9 +121,9 @@ try {
       }
       await page.goto(app+'#polymer-polysac?route=learn&task=learn-linkages');
       await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
-      assert.equal(await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).count(),0);
+      assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
       await page.clock.fastForward(10001);
-      await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).press('Enter');
+      await pilot.getByRole('button',{name:/Show answer/}).press('Enter');
       assert.match(await pilot.locator('.osm-hints').innerText(),/fructose/i);
       assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1);
       for(const concept of ['polysac','enzymes']){

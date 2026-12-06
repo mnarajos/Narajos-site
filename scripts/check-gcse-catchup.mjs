@@ -204,7 +204,7 @@ export async function checkGCSECatchup(browser, base) {
         assert.equal(await dialog.locator(".school-worked-line-visuals").count(), 0, `${id}: check must not contain the review`);
         if (pilot) await review.locator("summary").press("Enter");
         else {
-          await dialog.getByText("Need help?", {exact: true}).press("Enter");
+          await dialog.getByText("Hint and answer", {exact: true}).press("Enter");
           await dialog.getByRole("button", {name: "Revisit the worked example"}).press("Enter");
         }
         const items = review.locator("ol.school-worked-line-visuals > li");

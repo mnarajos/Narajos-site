@@ -557,7 +557,7 @@ try{
  await desktop.waitForTimeout(1500);
  assert(await help.isHidden(),"Help must remain hidden until ten seconds after Hint");
  await help.waitFor({state:"visible",timeout:5000});
- assert.match(await help.innerText(),/reveal and explain the answer/i);
+ assert.match(await help.innerText(),/Show answer/);
  await help.focus();await desktop.keyboard.press("Enter");
  assert(await desktop.locator('[data-help-content]').isVisible(),"Keyboard activation must open Help");
  assert(await desktop.locator('input[name="kchoice"]').first().isChecked(),"Opening support must preserve the answer");

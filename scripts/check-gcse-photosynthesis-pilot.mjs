@@ -52,7 +52,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert(await task.getByRole("heading", { name: "Which gas does photosynthesis produce?" }).evaluate(node => node === document.activeElement), "Returning from teaching focuses the same question");
     await page.clock.fastForward(250);
     assert.equal((await result.innerText()).trim(), "", "Selecting must not check an answer");
-    assert(!(await task.getByRole("button", { name: "Help (shows answer explanation)" }).isVisible()));
+    assert(!(await task.getByRole("button", { name: "Show answer", exact: true }).isVisible()));
     await task.getByRole("button", { name: "Check", exact: true }).press("Enter");
     assert.match(await result.innerText(), /incorrect|not quite/i);
     assert.doesNotMatch(await result.innerText(), /oxygen is a product/i, "Incorrect feedback must not reveal the answer");
@@ -71,9 +71,9 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert(await wrong.isChecked());
     assert.equal(await result.innerText(), firstFeedback, "Reteach must not erase feedback");
     await task.getByRole("button", { name: "Hint", exact: true }).press("Enter");
-    assert(!(await task.getByRole("button", { name: "Help (shows answer explanation)" }).isVisible()));
+    assert(!(await task.getByRole("button", { name: "Show answer", exact: true }).isVisible()));
     await page.clock.fastForward(10000);
-    const help = task.getByRole("button", { name: "Help (shows answer explanation)" });
+    const help = task.getByRole("button", { name: "Show answer", exact: true });
     await help.waitFor({ state: "visible" });
     await help.press("Enter");
     assert.match(await task.innerText(), /oxygen/i, "Help supplies the prepared explanation");
@@ -133,7 +133,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert(await panel.isVisible(), "Help becoming available must not close an open definition");
     await page.keyboard.press("Escape");
     assert(await term.evaluate(el => el === document.activeElement), "Closing the definition restores focus");
-    assert(await task.getByRole("button", { name: "Help (shows answer explanation)" }).isVisible());
+    assert(await task.getByRole("button", { name: "Show answer", exact: true }).isVisible());
     assert.equal(errors.length, 0, errors.join("\n"));
   } finally { await page.close(); }
 
@@ -258,7 +258,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     await scoped.getByRole("heading", { name: /Increasing light leaves a positive oxygen production rate unchanged/ }).waitFor();
     await scoped.getByRole("button", { name: "Hint", exact: true }).press("Enter");
     await directFinal.clock.fastForward(10000);
-    await scoped.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+    await scoped.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.equal(await scoped.locator('[data-learning-feedback="correct"]').count(), 0, "Viewing Help without checking is not correct feedback");
     assert.notEqual(await scoped.locator(".school-check-feedback").getAttribute("data-verdict"), "correct");
     assert.notEqual((await directFinal.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).done, true, "Help is not completion");
@@ -284,7 +284,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
       if (mode === "help") {
         await scoped.getByRole("button", { name: "Hint", exact: true }).press("Enter");
         await fourth.clock.fastForward(10000);
-        await scoped.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+        await scoped.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
         assert.notEqual((await fourth.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).done, true, "Viewing Help does not complete the lesson");
       } else {
         await scoped.getByRole("radio", { name: "Temperature", exact: true }).check();
@@ -344,7 +344,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert.match(await writeBlocked.locator(".school-storage-note").innerText(), /cannot|unavailable|could not|not saved|only be kept/i);
     await first.getByRole("button", { name: "Hint", exact: true }).press("Enter");
     await writeBlocked.clock.fastForward(10000);
-    await first.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+    await first.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     await first.getByRole("button", { name: "Continue", exact: true }).press("Enter");
     await first.getByRole("heading", { name: "What does the rate do from medium to high light?" }).waitFor();
     await writeBlocked.locator(".school-current-stage").getByRole("button", { name: "Back", exact: true }).press("Enter");

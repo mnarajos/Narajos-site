@@ -48,9 +48,9 @@ try {
         await page.getByRole('link',{name:/Return to your question/}).click();
         assert.equal(await host.getByRole('textbox').inputValue(), '0.5');
         await host.getByRole('button',{name:'Hint',exact:true}).click();
-        const help = host.getByRole('button',{name:'Help: reveal and explain the answer'});
+        const help = host.getByRole('button',{name:'Show answer'});
         assert.equal(await help.count(), 0, 'answer-revealing help is initially hidden');
-        await host.getByRole('button',{name:'Help: reveal and explain the answer'}).waitFor({state:'visible', timeout:12000});
+        await host.getByRole('button',{name:'Show answer'}).waitFor({state:'visible', timeout:12000});
       }
       if (answer instanceof RegExp) await host.getByRole('radio',{name:answer}).check();
       else await host.getByRole('textbox').fill(answer);

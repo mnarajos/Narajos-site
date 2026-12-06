@@ -99,9 +99,9 @@ try {
   assert.match(await pilot.innerText(),/B sample control failed, so whether the B profile is complete is unknown/i);
   await pilot.locator('textarea').fill('The B profile may be incomplete; repeat with a valid control.');
   await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
-  assert.equal(await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).count(),0);
+  assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
   await page.clock.fastForward(10001);
-  await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).press('Enter');
+  await pilot.getByRole('button',{name:/Show answer/}).press('Enter');
   const help=await pilot.locator('.osm-hints').innerText();
   assert.match(help,/cannot be excluded/i);
   assert.match(help,/allele could have been missed.*whether the B profile is complete is unknown/i);

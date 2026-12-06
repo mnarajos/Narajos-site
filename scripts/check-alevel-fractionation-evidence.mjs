@@ -43,8 +43,8 @@ try{
    assert.deepEqual(routes.map(x=>x.text),['Learn','Revise','Challenge']);assert(routes.every(x=>x.height>=44&&!x.clipped));
    await audit(page,'#fractionation-pilot',`Challenge transfer ${width}`);
    await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
-   assert.equal(await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).count(),0);
-   await page.clock.fastForward(10001);await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).press('Enter');
+   assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
+   await page.clock.fastForward(10001);await pilot.getByRole('button',{name:/Show answer/}).press('Enter');
    assert.match(await pilot.locator('.osm-hints').innerText(),/first supernatant/i);
    assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1);
    await select(page,'The same material is tested because the pellet and supernatant are identical');

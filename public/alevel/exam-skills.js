@@ -1288,18 +1288,18 @@
           state.results[i] = { ...state.results[i], clue: true };
           announce("Clue · " + hints[count - 1], "hint");
           focus(status);
-          labelHint(count < hints.length ? "Another clue" : "Clues shown");
+          labelHint(count < hints.length ? "Another hint" : "Clues shown");
           hint.setAttribute("aria-disabled", String(count >= hints.length));
           persist();
           if (topic7Learn) render();
         });
-        labelHint(topic7Learn ? (state.hints[i] ? "Hint shown" : "Hint") : (state.hints[i] ? "Another clue" : "Need a clue?"));
+        labelHint(topic7Learn ? (state.hints[i] ? "Hint shown" : "Hint") : (state.hints[i] ? "Another hint" : "Hint"));
         hint.classList.add("al-secondary");
         if (topic7Learn) {
           if (!review.open && !state.hints[i]) controls.append(hint);
         } else if ((!flow.interpretation || q.hints) && (!writing || (q.hints && !review.open)) && (state.hints[i] || 0) < hints.length) help.append(hint);
         if (!writing) {
-          const reveal = button(topic7Learn ? "Help: reveal and explain the answer" : "Show explanation", () => {
+          const reveal = button("Show answer", () => {
             state.results[i] = { kind: "revealed" };
             state.outcomes[i] = "needs-practice";
             persist();
@@ -1314,7 +1314,7 @@
             if (remaining) setTimeout(() => { if (block.isConnected && state.index === i) reveal.hidden = false; }, remaining);
           } else if (!topic7Learn && (!flow.interpretation || state.attempts[i])) help.append(reveal);
         } else if (topic7Learn && state.hintOpenedAt[i] && !review.open) {
-          const reveal = button("Help: reveal and explain the answer", () => {
+          const reveal = button("Show answer", () => {
             announce("Model points: " + q.points.join(" "), "explained");
             focus(status);
           });

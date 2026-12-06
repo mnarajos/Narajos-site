@@ -88,9 +88,9 @@ export async function checkChromatographyPilot(browser, base) {
     await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
     await pilot.getByRole("button", { name: "Hint", exact: true }).press("Enter");
     assert(await pilot.locator(".osm-hints p").first().isVisible());
-    assert.equal(await pilot.getByRole("button", { name: "Help (shows answer explanation)" }).count(), 0);
+    assert.equal(await pilot.getByRole("button", { name: "Show answer", exact: true }).count(), 0);
     await page.clock.fastForward(10000);
-    await pilot.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+    await pilot.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.equal(await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).count(), 1);
     await pilot.getByRole("link", { name: /Continue: Apply the calculation again/ }).press("Enter");
     await pilot.getByRole("heading", { name: "Apply the calculation again" }).waitFor();
