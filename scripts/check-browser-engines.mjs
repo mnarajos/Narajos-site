@@ -57,18 +57,16 @@ try {
   const currentYear = page.getByRole("navigation", { name: "Choose a year group" }).locator('[aria-current="page"]');
   assert.equal(await currentYear.textContent(), "Year 9");
   await page.getByRole("link", { name: "Osmosis", exact: true }).click();
-  const lesson = page.locator(".school-journey");
-  await lesson.getByRole("button", { name: "Check", exact: true }).click();
-  const dialog = lesson.getByRole("dialog");
-  await dialog.getByRole("button", { name: "Need a clue?", exact: true }).press("Enter");
-  await dialog.getByRole("button", { name: "I don’t know — explain it", exact: true }).click();
-  await dialog.getByRole("heading", { name: "Explanation", exact: true }).waitFor();
-  await dialog.getByRole("button", { name: "Save and pause", exact: true }).click();
+  const card = page.locator("[data-catchup-check]:not(details *)").first();
+  await card.waitFor();
+  await card.locator("summary", { hasText: "Hint" }).first().click();
+  assert((await card.locator("details").first().innerText()).trim().length > 10);
+  await card.getByRole("radio").first().click();
+  await card.getByRole("button", { name: "Check", exact: true }).click();
+  await card.locator(".ks3-feedback").filter({ hasText: /\S/ }).waitFor();
   await page.reload();
-  await lesson.getByRole("button", { name: "Resume check", exact: true }).click();
-  await dialog.getByRole("heading", { name: "Explanation", exact: true }).waitFor();
-  await dialog.getByRole("button", { name: "Continue", exact: true }).click();
-  await lesson.getByRole("status").filter({ hasText: "Step 2 of 4" }).waitFor();
+  await card.waitFor();
+  assert.equal(await card.getByRole("radio").first().getAttribute("aria-checked"), "true");
   await fits();
 
   await open("/gcse/");
