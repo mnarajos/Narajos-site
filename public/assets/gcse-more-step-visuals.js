@@ -682,8 +682,8 @@ function waterSafetyTests() {
   return fig('Checking water is safe to drink',
     'A drinking-water sample is checked for microorganisms and harmful chemicals. The results are compared with the relevant safety limits. This is a schematic of the checks, not a set of real test results.',
     '<path d="M37 39 V104 H112 V39 M39 64 H110" fill="#dceef5" stroke="'+ink+'" stroke-width="2"/>'+text(74,130,'Sample',blue,15)+line(122,73,155,73,teal,2)+line(155,58,155,107,teal,2)+arrow(155,58,168,58,teal,2)+arrow(155,107,168,107,teal,2)+
-    '<circle cx="188" cy="58" r="17" fill="#e2edf5" stroke="'+blue+'" stroke-width="2"/>'+line(181,58,195,58,blue,2)+line(188,51,188,65,blue,2)+text(216,64,'Microbes',ink,15,'start')+
-    '<path d="M176 107 l12 -20 12 20 -12 20 z" fill="#f3e1d7" stroke="'+rust+'" stroke-width="2"/>'+text(216,113,'Chemicals',ink,15,'start')+
+    '<circle cx="188" cy="58" r="17" fill="#e2edf5" stroke="'+blue+'" stroke-width="2"/>'+line(181,58,195,58,blue,2)+line(188,51,188,65,blue,2)+text(210,64,'Microbes',ink,14,'start')+
+    '<path d="M176 107 l12 -20 12 20 -12 20 z" fill="#f3e1d7" stroke="'+rust+'" stroke-width="2"/>'+text(210,113,'Chemicals',ink,14,'start')+
     text(160,175,'Compare results with limits',teal,15),
     'The two checks address microbes and harmful chemicals. Limits depend on what is being tested; this model does not show measured results.',195);
 }

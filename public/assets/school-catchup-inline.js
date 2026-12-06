@@ -88,7 +88,7 @@ function questionCard(step, hintText, number, label, lessonId, teachHeadingId) {
   hint.append(element("summary", "Hint"), element("p", hintText));
   const answerBox = element("details");
   answerBox.hidden = true;
-  answerBox.append(element("summary", "Show answer"), element("p", step.answer + ". " + step.reasoning));
+  answerBox.append(element("summary", "Show answer"), element("p", step.answer.replace(/[.]\s*$/, "") + ". " + step.reasoning));
   const status = element("span", "", "school-visually-hidden");
   status.setAttribute("role", "status");
   hint.append(answerBox, status);
