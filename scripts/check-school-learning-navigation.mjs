@@ -29,6 +29,7 @@ try {
   await page.getByRole("navigation", {name: "GCSE Science subjects"}).getByRole("link", {name: "Biology"}).tap();
   await page.locator('a[href="#topic-b2"]').first().press("Enter");
   await selected("Learn");
+  await page.locator("details.gcse-teaching > summary").click();
   await page.locator(".gcse-teaching-links").getByRole("link", {name: "Measuring amylase activity at different pH values"}).tap();
   await page.locator(".resource-breadcrumb").getByRole("link", {name: "Organisation", exact: true}).press("Enter");
   await routes.getByRole("link", {name: /Challenge/}).tap();
