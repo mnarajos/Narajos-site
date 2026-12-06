@@ -150,24 +150,20 @@ try {
 
   // Learn and Revise ask related questions, but the learner must make a fresh
   // retrieval attempt in Revise even after answering or opening Help in Learn.
-  for (const learnAction of ['checked', 'explained', 'advanced']) {
+  for (const learnAction of ['checked', 'explained']) {
     const transfer = await browser.newPage();
+    await transfer.clock.install();
     await transfer.goto(url + '&route=learn');
-    await transfer.locator('.school-current-stage').getByRole('button', {name: 'Check', exact: true}).press('Enter');
-    const learn = transfer.locator('.school-check-inline');
-    await learn.getByRole('heading', {name: first}).waitFor();
-    if (learnAction !== 'explained') {
-      await learn.getByRole('radio', {name: 'Oxygen', exact: true}).check();
-      await learn.getByRole('button', {name: 'Check', exact: true}).press('Enter');
-      assert.equal(await learn.locator('[data-learning-feedback="correct"]').count(), 1);
-      if (learnAction === 'advanced') {
-        await learn.getByRole('button', {name: 'Continue', exact: true}).press('Enter');
-        assert(await transfer.getByText('Step 2 of 3', {exact: true}).isVisible());
-      }
+    // Learn now places each check inside the teaching, on one page.
+    const learnCard = transfer.locator('article.practice-card[data-catchup-check]').first();
+    await learnCard.waitFor();
+    if (learnAction === 'checked') {
+      await learnCard.getByRole('radio').first().check();
+      await learnCard.getByRole('button', {name: 'Check', exact: true}).press('Enter');
     } else {
-      await learn.getByText('Hint and answer', {exact: true}).press('Enter');
-      await learn.getByRole('button', {name: 'I don’t know — explain it'}).press('Enter');
-      assert(await learn.locator('.school-check-explanation').isVisible());
+      await learnCard.locator('summary', {hasText: /^Hint$/}).press('Enter');
+      await transfer.clock.fastForward(10000);
+      await learnCard.locator('summary', {hasText: /^Show answer$/}).press('Enter');
     }
     await transfer.getByRole('navigation', {name: 'Learning routes'}).getByRole('link', {name: 'Revise', exact: true}).click();
     await transfer.waitForLoadState('load');

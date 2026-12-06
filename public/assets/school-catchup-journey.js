@@ -1,3 +1,4 @@
+import { mountInlineJourney } from "./school-catchup-inline.js";
 import {appendTransfer} from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
 import { mountElectrolysisRevise } from "./school-catchup-electrolysis.js";
@@ -118,6 +119,11 @@ export function mountJourney(host, model, lesson) {
       return;
     }
     model.before(nav);
+    if (route === "learn") {
+      // Learn uses the same one-page input-then-check layout as the other lessons.
+      mountInlineJourney(host, model, lesson);
+      return;
+    }
   }
   if (lesson.commonSupportPilot && lesson.id === "photosynthesis-limits") {
     if (!document.documentElement.dataset.catchupYear) identifyCatchupYear(lesson.year);

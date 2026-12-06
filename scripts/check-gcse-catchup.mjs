@@ -37,7 +37,7 @@ export async function checkGCSECatchup(browser, base) {
   };
   const choose = label => dialog.getByRole("radio", {name: label, exact: true}).click();
   const submit = () => dialog.getByRole("button", {name: "Check", exact: true}).press("Enter");
-  const oldJourney = new Set(["respiration-exercise", "salt-electrolysis", "photosynthesis-limits"]);
+  const oldJourney = new Set(["photosynthesis-limits"]);
   const lessonURL = (id, year) => base + "/science-catch-up/lesson/?topic=" + id + "&year=" + year;
   // These authored figures belong to Learn, so audit them on that route
   // rather than requiring a teaching visual in each retrieval question.
@@ -366,13 +366,10 @@ export async function checkGCSECatchup(browser, base) {
       await page.setViewportSize({width: 320, height: 820});
       assert.equal(await page.evaluate(key => localStorage.getItem(key), key), progressBefore,
         "opening Higher Tier visual must not change progress");
-      await page.evaluate(({key}) => localStorage.setItem(key, JSON.stringify({step: 2})), {key});
       await page.reload();
-      assert.equal(await journey.locator(".school-current-stage figure").filter({hasText: "Electrolysis of brine"}).count(), 1,
-        "aqueous figure must appear with the aqueous teaching step");
-      await page.evaluate(({key, index}) => localStorage.setItem(key, JSON.stringify({step: index})), {key, index: gcseCatchup[id].steps.length - 1});
-      await page.reload();
-      assert.equal(await journey.locator(".school-current-stage figure").filter({hasText: "Electrolysis of brine"}).count(), 0,
+      assert.equal(await page.locator("#catchup-evidence figure").filter({hasText: "Electrolysis of brine"}).count(), 1,
+        "aqueous figure appears once, with the lesson teaching");
+      assert.equal(await page.locator("article.practice-card figure").filter({hasText: "Electrolysis of brine"}).count(), 0,
         "aqueous figure must not appear in the independent check");
       await page.evaluate(key => localStorage.removeItem(key), key);
     }
