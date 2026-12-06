@@ -436,7 +436,77 @@ window.KeystoneHumanData={
               "aliases": [
                 "Reduced animal use"
               ],
-              "explain": ""
+              "explain": "Human cells can provide relevant evidence about cell responses and may reduce animal use. They do not reproduce all whole-body effects."
+            },
+            {
+              "id": "1.2.3-05",
+              "q": "How can a primary human cell culture be started from a tissue sample?",
+              "a": "Place small tissue pieces or cells separated from the sample in a suitable vessel with nutrient medium.",
+              "aliases": [],
+              "explain": "Conditions depend on the cell type. A primary culture starts from material obtained from a tissue; not every cell type divides readily."
+            },
+            {
+              "id": "1.2.3-06",
+              "q": "Why is culture medium replaced when maintaining suitable cells in vitro?",
+              "a": "Fresh medium replenishes nutrients and helps remove accumulated waste products.",
+              "aliases": [],
+              "explain": "Cells use materials from their surroundings and release waste. Replacement needs to suit the cell type and the culture."
+            },
+            {
+              "id": "1.2.3-07",
+              "q": "Why is aseptic handling important when maintaining a human tissue culture?",
+              "a": "It reduces contamination by unwanted microorganisms that could damage the culture or affect results.",
+              "aliases": [],
+              "explain": "Aseptic handling reduces the chance of contamination; it does not prove a culture is contamination-free."
+            },
+            {
+              "id": "1.2.3-08",
+              "q": "Name two environmental conditions that must be suitable for a human cell culture.",
+              "a": "Temperature and pH",
+              "aliases": ["pH and temperature"],
+              "explain": "Cells need appropriate conditions for their type. Depending on the culture, suitable oxygen or carbon dioxide levels and nutrient supply are also valid examples."
+            },
+            {
+              "id": "1.2.3-09",
+              "q": "How can a stem-cell culture supply specialised human cells for research?",
+              "a": "Stem cells can multiply and be encouraged to differentiate into specialised cell types.",
+              "aliases": [],
+              "explain": "Differentiation produces cells with specialised features. The cell types obtainable depend on the stem cells and conditions used."
+            },
+            {
+              "id": "1.2.3-10",
+              "q": "Besides being three-dimensional, what feature helps distinguish an organoid from an arbitrary clump of cells?",
+              "a": "Its cells organise themselves into structures that reproduce selected features of a tissue or organ.",
+              "aliases": [],
+              "explain": "Three-dimensional shape alone does not establish that a model reproduces organised tissue features. Organoids vary."
+            },
+            {
+              "id": "1.2.3-11",
+              "q": "Give one possible advantage of a human cell culture over an animal model, and one limitation when predicting patient outcomes.",
+              "a": "Human cells can provide relevant evidence about human-cell responses and may reduce animal use; a culture omits some whole-body interactions.",
+              "aliases": [],
+              "explain": "An animal model can show interactions in a living body but may respond differently from humans. Neither model alone establishes patient outcomes."
+            },
+            {
+              "id": "1.2.3-12",
+              "q": "Why might cells that can multiply in culture be moved to a fresh vessel?",
+              "a": "To provide more space and suitable fresh medium for continued growth.",
+              "aliases": [],
+              "explain": "This transfer is called subculturing or passaging. It applies to cells that can multiply under the chosen conditions, not to every cell type."
+            },
+            {
+              "id": "1.2.3-13",
+              "q": "Name two research uses of stem-cell cultures or their specialised descendants.",
+              "a": "Study cell development, model disease mechanisms or test cellular responses to candidate substances: any two.",
+              "aliases": [],
+              "explain": "A cultured model can provide evidence about cells or selected tissue features. It does not by itself establish what will happen in a patient."
+            },
+            {
+              "id": "1.2.3-14",
+              "q": "A treated cell culture grows more slowly than an untreated culture. The treated culture was also kept at a different temperature. Explain why the result does not establish that the treatment caused the difference, and suggest an improvement.",
+              "a": "Temperature could also affect growth, so it is an alternative explanation. Keep temperature and other relevant conditions the same and vary the treatment.",
+              "aliases": [],
+              "explain": "A fair comparison controls other relevant conditions. A difference in growth is an observation; its cause needs evidence."
             }
           ],
           "scenario": {
