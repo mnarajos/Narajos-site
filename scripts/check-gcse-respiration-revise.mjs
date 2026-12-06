@@ -63,7 +63,7 @@ try {
   assert.equal(await task.getByRole('button', {name: "Show answer", exact: true }).isVisible(), false);
   await page.clock.fastForward(10000);
   await task.getByRole('button', {name: "Show answer", exact: true }).press('Enter');
-  assert.match(await task.innerText(), /Help: Oxygen/);
+  assert.match(await task.innerText(), /Answer: Oxygen/);
   assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0);
   assert.equal(await task.getByText('Reteach', {exact: true}).count(), 1);
   assert(await reteachOffer.isVisible(), 'Help offers targeted teaching');
@@ -71,7 +71,7 @@ try {
   await reteach.getByRole('button', {name: 'Return to question'}).press('Enter');
   assert(await task.getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
   assert.equal(await feedback.innerText(), wrongFeedback, 'Returning after Help preserves feedback');
-  assert.match(await task.locator('.school-b4-help').innerText(), /Help: Oxygen/, 'Returning preserves the Help explanation');
+  assert.match(await task.locator('.school-b4-help').innerText(), /Answer: Oxygen/, 'Returning preserves the answer explanation');
   await task.getByRole('radio', {name: 'Oxygen', exact: true}).check();
   await task.getByRole('button', {name: 'Check', exact: true}).press('Enter');
   assert.match(await feedback.innerText(), /aerobic respiration uses oxygen/i);
@@ -126,7 +126,7 @@ try {
   await helpCard.getByRole('button', {name: 'Return to question'}).press('Enter');
   assert(await helpCard.getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
   assert.equal(await helpCard.locator('.school-check-feedback').innerText(), '');
-  assert.match(await helpCard.locator('.school-b4-help').innerText(), /Help: Oxygen/);
+  assert.match(await helpCard.locator('.school-b4-help').innerText(), /Answer: Oxygen/);
   await helpOnly.close();
 
   // Completing Revise must not report the distinct Learn checks as complete.
