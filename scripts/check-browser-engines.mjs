@@ -59,7 +59,7 @@ try {
   await page.getByRole("link", { name: "Osmosis", exact: true }).click();
   const card = page.locator("[data-catchup-check]:not(details *)").first();
   await card.waitFor();
-  await card.locator("summary", { hasText: "Hint" }).first().click();
+  await card.locator("summary", { hasText: "Hint" }).first().press("Enter");
   await card.locator("details > p").first().waitFor({ state: "visible" });
   await card.getByRole("radio").first().click();
   await card.getByRole("button", { name: "Check", exact: true }).click();
