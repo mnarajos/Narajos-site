@@ -42,7 +42,7 @@ try {
         copy.querySelectorAll('button, [role=status], .ks3-model-report, .ks3-model-controls').forEach(node => node.remove());
         return copy.innerHTML.replace(/\s(id|class|style|aria-[a-z]+|role|tabindex|data-[a-z-]+)="[^"]*"/g, '').replace(/\s+/g, ' ').replace(/> </g, '><');
       };
-      const figures = [...root.querySelectorAll(selector)].filter(figure => visible(figure) && !figure.parentElement.closest(selector) && !figure.closest('[data-catchup-check], .school-completion') && !figure.closest('details'));
+      const figures = [...root.querySelectorAll(selector)].filter(figure => visible(figure) && !figure.parentElement.closest(selector) && !figure.closest('[data-catchup-check], .school-completion, .school-transfer') && !figure.closest('details'));
       const signatures = figures.map(sign);
       const before = checks.map((card, i) => {
         const previous = i ? checks[i - 1] : null;
