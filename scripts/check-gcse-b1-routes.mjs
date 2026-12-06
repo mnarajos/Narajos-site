@@ -76,7 +76,7 @@ try {
   await page.goto(base+'/gcse/#lesson-b1-osmosis2');
   assert(await page.locator('#qf').isVisible(), 'Osmosis practical and data direct link still works');
   await page.goto(base+'/gcse/#topic-b1');
-  assert.equal(await page.locator('.concept').filter({has:page.locator('a[href="#lesson-b1-osmosis2"]')}).locator('.b1-routes').count(),0,'Part 2 is not linked to introductory Learn');
+  assert.equal(await page.locator('.concept').filter({has:page.locator('a[href="#lesson-b1-osmosis2"]')}).locator('.b1-routes a[aria-label^="Learn"]').count(),0,'Part 2 is not linked to introductory Learn');
   // Each actual question offers its corresponding teaching and returns to it.
   for (const pair of pairs) {
     await page.goto(base+`/gcse/#lesson-b1-${pair.id}`);
