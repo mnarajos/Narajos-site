@@ -185,10 +185,12 @@ export function mountInlineJourney(host, model, lesson) {
     });
   }
 
+  const practice = element("section", "", "school-transfer");
+  const transfer = appendTransfer(practice, id, state, () => saveCatchup(progressKey, state), () =>
+    id === "quadrat-evidence" ? steps.at(-1).reference?.render() : model.querySelector("figure")?.cloneNode(true));
+  if (transfer) add(practice);
   const next = element("section", "", "school-completion");
   next.append(element("h3", "What next?"));
-  const transfer = appendTransfer(next, id, state, () => saveCatchup(progressKey, state), () =>
-    id === "quadrat-evidence" ? steps.at(-1).reference?.render() : model.querySelector("figure")?.cloneNode(true));
   const destinations = lesson.completion
     ? (Array.isArray(lesson.completion) ? lesson.completion : [lesson.completion])
     : code ? [{label: "Revise " + code, href: "/gcse/#topic-" + code.toLowerCase()}] : [];

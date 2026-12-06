@@ -612,12 +612,12 @@ export async function checkGCSECatchup(browser, base) {
       const answer = page.getByRole("spinbutton");
       if (width === 320) {
         await answer.fill("25");
-        await page.getByRole("button", {name: "Check calculation"}).press("Enter");
+        await page.getByRole("button", {name:"Check",exact:true}).press("Enter");
         await page.getByText(/Use the shorter endpoint time/).waitFor();
         await page.reload();
         assert.equal(await answer.inputValue(), "25");
         await answer.fill("0.04");
-        await page.getByRole("button", {name: "Check calculation"}).press("Enter");
+        await page.getByRole("button", {name:"Check",exact:true}).press("Enter");
       }
       assert(await answer.evaluate(el => el.readOnly));
       const correction = page.locator('.school-completion form [data-learning-feedback="corrected"]');
@@ -629,7 +629,7 @@ export async function checkGCSECatchup(browser, base) {
     const first = page.getByRole("textbox").first();
     await first.fill("Unloading evidence is missing.");
     assert.equal(await page.getByText(/Model explanation[.] Proportional/).count(), 0);
-    await page.getByRole("button", {name:"Compare with model"}).press("Enter");
+    await page.getByRole("button", {name:"Show model answer"}).press("Enter");
     await page.getByLabel("Your revised explanation (optional)", {exact:true}).fill("Unload the spring and compare its length with the original.");
     await page.reload();
     assert.equal(await first.inputValue(), "Unloading evidence is missing.");

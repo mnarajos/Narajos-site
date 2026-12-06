@@ -131,7 +131,7 @@ try {
   await page.evaluate(()=>localStorage.setItem("narajos.catchup.v1.10.amylase-endpoint",JSON.stringify({step:2,done:true})));
   await page.goto(base+"/science-catch-up/lesson/?topic=amylase-endpoint&year=10");
   await page.getByRole("spinbutton").fill("25");
-  await page.getByRole("button",{name:"Check calculation"}).tap();
+  await page.getByRole("button",{name:"Check",exact:true}).tap();
   await scanState("Independent calculation after feedback");
 
   await page.goto(base + "/teaching/");
