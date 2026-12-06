@@ -73,13 +73,14 @@ lesson-animation .lesson-animation-bar {
 
 lesson-animation .lesson-animation-controls {
   display: flex;
-  flex: none;
+  flex: 0 1 auto;
   flex-wrap: wrap;
   gap: .5rem;
+  max-inline-size: 100%;
 }
 
 lesson-animation :is(.lesson-animation-toggle, .lesson-animation-enlarge, .lesson-animation-close) {
-  flex: none;
+  flex: 0 1 auto;
   min-height: 44px;
   min-width: 44px;
   padding: .5rem .875rem;

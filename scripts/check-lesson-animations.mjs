@@ -23,6 +23,8 @@ try {
     const context = await browser.newContext({viewport: {width, height: 844}, isMobile: mobile, hasTouch: mobile});
     const page = await context.newPage();
     const videoRequests = [];
+    await page.goto(base + pages[0][1]);
+    const canPlayMp4 = await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"') !== "");
     page.on("request", request => { if (/\.mp4(\?|$)/.test(request.url())) videoRequests.push(request.url()); });
     for (const [label, path, names] of pages) {
       videoRequests.length = 0;
@@ -47,6 +49,15 @@ try {
       // Play, loop, pause.
       const play = first.getByRole("button", {name: /^Play animation/});
       await play.click();
+      if (!canPlayMp4) {
+        // Chromium builds without H.264 (such as the Playwright download) cannot
+        // play the file. The still image and caption must stay and the buttons go.
+        await first.locator("figure.is-still").waitFor({timeout: 15000});
+        assert(videoRequests.length >= 1, `${label}: video requested after Play`);
+        assert.equal(await first.locator("button:visible").count(), 0, `${label}: buttons hidden when the video cannot play`);
+        assert((await first.locator("figcaption").textContent()).length > 40);
+        continue;
+      }
       await page.waitForFunction(el => { const v = el.querySelector("video"); return !v.paused && v.currentTime > 0.3; }, await first.elementHandle(), {timeout: 15000});
       assert(videoRequests.length >= 1, `${label}: video requested after Play`);
       assert.equal(await first.getByRole("button", {name: /^Pause animation/}).count(), 1);
@@ -71,6 +82,20 @@ try {
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), true, `${label}: no sideways page scroll`);
     }
     await context.close();
+  }
+
+  // If the video cannot be fetched, the still image and caption stay and the buttons are hidden.
+  {
+    const page = await browser.newPage({viewport: {width: 390, height: 844}});
+    await page.route("**/*.mp4", route => route.abort());
+    await page.goto(base + pages[0][1]);
+    const first = page.locator("lesson-animation").first();
+    await first.getByRole("button", {name: /^Play animation/}).click();
+    await first.locator("figure.is-still").waitFor({timeout: 15000});
+    assert.equal(await first.locator("button:visible").count(), 0, "buttons hidden after a failed load");
+    assert(await first.locator("video").evaluate(video => video.poster.endsWith("-poster.png")));
+    assert((await first.locator("figcaption").textContent()).length > 40);
+    await page.close();
   }
 
   // Phones may always pinch-zoom.
