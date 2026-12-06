@@ -127,6 +127,13 @@ export function mountJourney(host, model, lesson) {
   }
   if (lesson.commonSupportPilot && lesson.id === "photosynthesis-limits") {
     if (!document.documentElement.dataset.catchupYear) identifyCatchupYear(lesson.year);
+    const entry = new URLSearchParams(location.search);
+    // The plain Learn route uses the one-page layout; a direct task link or a
+    // return to a revision question keeps the task-by-task flow.
+    if (!entry.has("task") && entry.get("from") !== "gcse") {
+      mountInlineJourney(host, model, lesson);
+      return;
+    }
     host.dataset.journeyMounted = "true";
     mountPhotosynthesisPilot(host, model, lesson);
     return;

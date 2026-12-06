@@ -37,7 +37,7 @@ export async function checkGCSECatchup(browser, base) {
   };
   const choose = label => dialog.getByRole("radio", {name: label, exact: true}).click();
   const submit = () => dialog.getByRole("button", {name: "Check", exact: true}).press("Enter");
-  const oldJourney = new Set(["photosynthesis-limits"]);
+  const oldJourney = new Set();
   const lessonURL = (id, year) => base + "/science-catch-up/lesson/?topic=" + id + "&year=" + year;
   // These authored figures belong to Learn, so audit them on that route
   // rather than requiring a teaching visual in each retrieval question.
@@ -170,7 +170,7 @@ export async function checkGCSECatchup(browser, base) {
           {key, step: lesson.steps.length - 1});
         if (id === "photosynthesis-limits") await page.goto(lessonURL(id, lesson.year));
         else await page.reload();
-        const pilot = id === "photosynthesis-limits";
+        const pilot = false;
         if (!pilot) {
           // One-page layout: the worked example sits in the lesson with each
           // figure beside its own line, and never inside a question.
