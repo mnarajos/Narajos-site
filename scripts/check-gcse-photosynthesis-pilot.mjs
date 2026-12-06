@@ -367,12 +367,11 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert.deepEqual(JSON.parse(await other.evaluate(key => localStorage.getItem(key), otherKey)).notes.previous, ["Unrelated work"]);
     await other.goto(base + "/science-catch-up/lesson/?topic=vaccine-memory&year=10");
     assert(await other.getByRole("button", { name: "Word help", exact: true }).isVisible(), "Other GCSE lessons retain the legacy glossary toolbar");
-    const journey = other.locator(".school-journey");
-    const start = journey.getByRole("button", { name: /^(Check|Resume check)$/ }).first();
-    await start.press("Enter");
-    const check = journey.locator(".school-check-inline");
-    await check.getByText("Need help?", { exact: true }).press("Enter");
-    assert(await check.getByRole("button", { name: "Need a clue?", exact: true }).isVisible(), "Other GCSE lessons retain the legacy flow");
+    const card = other.locator("[data-catchup-check]").first();
+    await card.waitFor();
+    assert.equal(await card.locator(".ks3-question-label").innerText(), "Question 1 of 4", "Other GCSE lessons use the one-page layout");
+    await card.getByText("Hint", { exact: true }).press("Enter");
+    assert(await card.getByText("Reread “Specific defences”", { exact: false }).isVisible(), "Other GCSE lessons give a question-specific hint");
   } finally { await other.close(); }
 
   // Real captures are retained by the existing visual CI artifact.
