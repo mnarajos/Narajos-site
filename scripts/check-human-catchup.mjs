@@ -455,7 +455,7 @@ export async function checkHumanCatchup(browser, base) {
     assert.deepEqual((await saved(practiceKey)).queue, standard.queue);
 
     await page.getByRole("button", { name: "Hint" }).click();
-    await page.getByRole("button", { name: /Help · reveal and explain/ }).click({timeout: 15000});
+    await page.getByRole("button", { name: /Show answer/ }).click({timeout: 15000});
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
     await page.locator("#leave-confirm").click();
     await page.getByRole("heading", { name: "Microscopy and cell measurements", exact: true }).waitFor();
@@ -471,7 +471,7 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(build.queue.length, 4);
     assert.equal(build.returnTo, "catchup/f171/4.2.1");
     await page.getByRole("button", { name: "Hint" }).click();
-    await page.getByRole("button", { name: /Help · reveal and explain/ }).click({timeout: 15000});
+    await page.getByRole("button", { name: /Show answer/ }).click({timeout: 15000});
     const queueWithRetry = (await saved(buildKey)).queue;
     assert.deepEqual(queueWithRetry.slice(0, build.queue.length), build.queue);
     await page.getByRole("link", { name: "Reteach", exact: true }).click();

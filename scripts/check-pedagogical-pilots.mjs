@@ -59,7 +59,7 @@ try {
     const slidingCheck = page.locator('[data-pilot-check="sliding"]');
     assert(!(await slidingCheck.getByText('ATP binding detaches the head.', {exact: false}).isVisible()));
     if (width === 320) {
-      const help = slidingCheck.getByRole('button', {name: 'Help: reveal answer'});
+      const help = slidingCheck.getByRole('button', {name: 'Show answer'});
       await slidingCheck.getByRole('button', {name: 'Hint', exact: true}).click();
       assert(await slidingCheck.getByText('Distinguish ATP binding from ATP hydrolysis.', {exact: false}).isVisible());
       const term = slidingCheck.locator('[data-vocabulary-term="hydrolysis"]');
@@ -85,7 +85,7 @@ try {
     assert(await slidingCheck.getByText('ATP binding detaches the head.', {exact: false}).isVisible());
     if (width === 390) {
       await page.clock.fastForward(11000);
-      assert(!(await slidingCheck.getByRole('button', {name: 'Help: reveal answer'}).isVisible()), 'Help must not appear after a correct answer');
+      assert(!(await slidingCheck.getByRole('button', {name: 'Show answer'}).isVisible()), 'Help must not appear after a correct answer');
       assert(!(await slidingCheck.getByRole('button', {name: 'Reteach'}).isVisible()), 'Successful feedback should not repeat Reteach');
     }
     await page.goto(base + '/human-biology/#catchup/f170/3.2.1');

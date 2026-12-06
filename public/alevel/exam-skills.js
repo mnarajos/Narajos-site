@@ -1299,7 +1299,7 @@
           if (!review.open && !state.hints[i]) controls.append(hint);
         } else if ((!flow.interpretation || q.hints) && (!writing || (q.hints && !review.open)) && (state.hints[i] || 0) < hints.length) help.append(hint);
         if (!writing) {
-          const reveal = button(topic7Learn ? "Help: reveal and explain the answer" : "Show explanation", () => {
+          const reveal = button("Show answer", () => {
             state.results[i] = { kind: "revealed" };
             state.outcomes[i] = "needs-practice";
             persist();
@@ -1314,7 +1314,7 @@
             if (remaining) setTimeout(() => { if (block.isConnected && state.index === i) reveal.hidden = false; }, remaining);
           } else if (!topic7Learn && (!flow.interpretation || state.attempts[i])) help.append(reveal);
         } else if (topic7Learn && state.hintOpenedAt[i] && !review.open) {
-          const reveal = button("Help: reveal and explain the answer", () => {
+          const reveal = button("Show answer", () => {
             announce("Model points: " + q.points.join(" "), "explained");
             focus(status);
           });
