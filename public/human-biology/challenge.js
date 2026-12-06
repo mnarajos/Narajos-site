@@ -265,8 +265,7 @@ function learningDevelopment(title,mode,back,backLabel){
  return '<section class="paper panel"><h2>Site in development</h2>'+
   '<p>The '+esc(mode)+' route for '+esc(title)+' is in development.</p>'+
   '<a class="button primary learning-primary" href="#'+esc(back)+'">'+esc(backLabel)+'</a>'+
-  '<p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p>'+
-  '<a href="/support/">Support on Ko-fi</a></section>';
+  '<aside class="support-callout" aria-labelledby="human-support-development-heading"><h3 id="human-support-development-heading">Support the development of these resources</h3><p>These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><a href="/support/">Support on Ko-fi</a></aside></section>';
 }
 function intro(unit,mode="learn",areaCode){
  const f170=unit==="f170",knowledge=isKnowledge(unit),meta=unitMeta(unit),prefix="challenge/"+unit+"/";

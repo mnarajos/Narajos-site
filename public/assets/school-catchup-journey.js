@@ -112,8 +112,7 @@ export function mountJourney(host, model, lesson) {
         element("h2", "Site in development"),
         element("p", "The Challenge route for " + (electrolysis ? "electrolysis" : "respiration and exercise") + " is in development."),
         actions,
-        element("p", "These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."),
-        link("Support on Ko-fi", "/support/", "school-secondary")
+        (() => { const aside=element("aside","","support-callout");aside.setAttribute("aria-labelledby","catchup-support-development-heading");aside.append(element("h3","Support the development of these resources"),element("p","These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."),link("Support on Ko-fi","/support/","school-secondary"));return aside; })()
       );
       host.replaceChildren(nav, section);
       return;

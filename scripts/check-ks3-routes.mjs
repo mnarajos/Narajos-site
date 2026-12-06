@@ -74,7 +74,7 @@ try {
     assert(await page.locator('.school-check').getByRole('radio', {name: correct, exact: true}).isChecked(), `${id}: Back restores response`);
     await page.goto(url + '&route=challenge');
     assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
-    assert.match(await page.locator('main').innerText(), /adult.*optional contribution/i);
+    assert.match(await page.locator('main').innerText(), /educator.*optional contribution.*neither requested nor accepted from students/i);
     await page.getByRole('button', {name: 'Back to Revise'}).press('Enter');
     await page.locator('.school-check').getByRole('heading').first().waitFor();
     assert.equal(new URL(page.url()).searchParams.get('guided'), '1');
