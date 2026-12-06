@@ -6873,7 +6873,7 @@ function showTopic(t,focus,route="learn"){
     if(t==="b2"&&c.id==="transpiration")h+='<p class="rel">Learn covers transport pathways and selected rate factors; Revise also includes further factors and rate calculations.</p>';
     if((t==="b4"||t==="c1"||t==="p1")&&pairs[0].scope)h+='<p class="rel">'+esc(pairs[0].scope)+'</p>';
     if(t==="b3"&&B3_SCOPE[c.id])h+='<p class="rel">'+esc(B3_SCOPE[c.id])+'</p>';
-    h+='<div class="b1-routes">'+pairs.map(function(pair){var label=pair.label||pair.title;return '<a class="btn" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+(t!=="b1"?'Learn: '+esc(label):'Learn')+'</a>';}).join("")+'<a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';}
+    h+='<div class="b1-routes">'+pairs.map(function(pair){var label=pair.label||pair.title;return '<a class="btn" href="'+esc(gcseLearnHref(pair,c.id))+'" aria-label="Learn: '+esc(label)+'">'+(pairs.length>1?'Learn: '+esc(label):'Learn')+'</a>';}).join("")+'<a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';}
    var nd=c.needs.filter(function(x){return avail(T.byId[x]);}),ul=c.unlocks.filter(function(x){return avail(T.byId[x]);});
    if(nd.length)h+='<p class="rel"><strong>Builds on:</strong> '+esc(names(t,nd).join(", "))+'</p>';
    h+='</li>';
