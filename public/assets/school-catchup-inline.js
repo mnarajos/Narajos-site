@@ -155,9 +155,11 @@ export function mountInlineJourney(host, model, lesson) {
   let saved = {};
   try { saved = JSON.parse(sessionStorage.getItem(sessionKey) || "{}"); } catch (_) { /* answers still work in memory */ }
   const persist = () => {
-    const done = cards.every(card => card.dataset.solved === "true");
-    const step = cards.findIndex(card => card.dataset.solved !== "true");
-    Object.assign(state, {step: done ? steps.length - 1 : Math.max(0, step), done});
+    // Progress only moves forward: reopening a finished lesson keeps it finished.
+    const solved = cards.filter(card => card.dataset.solved === "true").length;
+    const done = Boolean(state.done) || solved === cards.length;
+    const step = done ? steps.length - 1 : Math.max(Number(state.step) || 0, solved);
+    Object.assign(state, {step: Math.min(step, steps.length - 1), done});
     saveCatchup(progressKey, state);
   };
   for (const card of document.querySelectorAll("[data-catchup-check]")) {
@@ -207,5 +209,4 @@ export function mountInlineJourney(host, model, lesson) {
   });
   next.append(actions);
   add(next);
-  persist();
 }
