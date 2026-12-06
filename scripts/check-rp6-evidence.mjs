@@ -88,9 +88,9 @@ try {
     assert.match(await answer.inputValue(), /^A has a 20 mm zone/);
     assert.equal(await feedback.getAttribute('data-outcome'), 'review');
     await pilot.getByRole('button', { name: 'Hint', exact: true }).press('Enter');
-    assert.equal(await pilot.getByRole('button', { name: /Help \(shows answer explanation\)/ }).count(), 0);
+    assert.equal(await pilot.getByRole('button', { name: /Show answer/ }).count(), 0);
     await page.clock.fastForward(10000);
-    await pilot.getByRole('button', { name: /Help \(shows answer explanation\)/ }).press('Enter');
+    await pilot.getByRole('button', { name: /Show answer/ }).press('Enter');
     assert.equal(await pilot.locator('.osm-hints > a').count(), 0);
     assert.equal(await pilot.locator('.osm-teaching summary').count(), 1);
     assert.match(await answer.inputValue(), /^A has a 20 mm zone/);
@@ -164,7 +164,7 @@ try {
   assert.equal(await previous.locator('.osm-feedback a').getAttribute('href').then(h => h.includes('route=learn')), true);
   await previous.getByRole('button', { name: 'Hint', exact: true }).click();
   await old.clock.fastForward(10000);
-  await previous.getByRole('button', { name: /Help \(shows answer explanation\)/ }).click();
+  await previous.getByRole('button', { name: /Show answer/ }).click();
   assert.equal(await previous.locator('.osm-hints > a').innerText(), 'Reteach');
   await old.close();
   console.log('RP6 evidence passed: challenge, controls, area, written review, preserved responses, legacy practical, assignment and default pilot support at desktop and 320px.');

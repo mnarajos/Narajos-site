@@ -50,8 +50,8 @@ try {
    assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Challenge');
    assert(await pilot.getByRole('img',{name:/collecting-duct cell.*ADH.*permeability/i}).isVisible());
    await audit(page,'#adh-evidence-pilot',`feedback ${width}`);
-   await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');assert.equal(await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).count(),0);
-   await page.clock.fastForward(10001);await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).press('Enter');assert.match(await pilot.locator('.osm-hints').innerText(),/more ADH/i);
+   await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
+   await page.clock.fastForward(10001);await pilot.getByRole('button',{name:/Show answer/}).press('Enter');assert.match(await pilot.locator('.osm-hints').innerText(),/more ADH/i);
    await select(pilot,'Less ADH is released and less water is reabsorbed');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');assert.match(await pilot.locator('.osm-feedback').innerText(),/not quite/i);
    await pilot.getByRole('button',{name:'Try again'}).press('Enter');await select(pilot,'More ADH is released and more water is reabsorbed');await pilot.getByRole('button',{name:'Check answer'}).press('Enter');
    assert.match(await pilot.locator('.osm-feedback').innerText(),/more negative.*more ADH.*permeability/is);

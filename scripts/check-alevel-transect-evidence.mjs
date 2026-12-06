@@ -12,8 +12,8 @@ try {
    await page.goto(`${base}/alevel/challenge/transect-evidence/`);const pilot=page.locator('#transect-evidence-pilot');
    await pilot.getByRole('heading',{name:'Describe the evidence'}).waitFor();assert.match(await pilot.innerText(),/simulated/i);
    const answer=pilot.getByLabel(/Calculate the difference in plant cover/);await answer.fill('33 percentage points; light increases and people decrease.');
-   await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');assert.equal(await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).count(),0);
-   await page.clock.fastForward(10001);await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).press('Enter');assert.match(await pilot.locator('.osm-hints').innerText(),/33 percentage points/);
+   await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
+   await page.clock.fastForward(10001);await pilot.getByRole('button',{name:/Show answer/}).press('Enter');assert.match(await pilot.locator('.osm-hints').innerText(),/33 percentage points/);
    await pilot.getByRole('button',{name:'Review answer'}).press('Enter');assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
    await pilot.getByText('Reteach',{exact:true}).first().press('Enter');assert.match(await pilot.locator('.osm-teaching').innerText(),/33 percentage points/);
    await pilot.getByRole('link',{name:/Continue: Evaluate the claim/}).press('Enter');await pilot.getByRole('heading',{name:'Evaluate the claim'}).waitFor();

@@ -54,9 +54,9 @@ try {
       const answer=pilot.getByLabel(/Calculate the change in frequency/);
       await answer.fill('The frequencies differ; selection and drift are both possible.');
       await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
-      assert.equal(await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).count(),0);
+      assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
       await page.clock.fastForward(10001);
-      await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).press('Enter');
+      await pilot.getByRole('button',{name:/Show answer/}).press('Enter');
       assert.match(await pilot.locator('.osm-hints').innerText(),/0.10/);
       await pilot.getByRole('button',{name:'Review answer'}).press('Enter');
       assert.equal(await pilot.locator('.osm-feedback').getAttribute('data-outcome'),'review');
