@@ -449,6 +449,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <link rel="stylesheet" href="/assets/learning-feedback.css">
 <link rel="stylesheet" href="/assets/home-link.css">
 <link rel="stylesheet" href="/assets/lesson-media.css">
+<link rel="stylesheet" href="/assets/lesson-animation.css">
 <style>
 @media(max-width:480px){
  .top-inner{gap:.5rem}
@@ -464,6 +465,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
 <link rel="stylesheet" href="/assets/vocabulary-panel.css">
 <script defer src="/assets/lesson-media.js"></script>
+<script defer src="/assets/lesson-animation.js"></script>
 </head>
 <body class="course-gcse">
 <a class="skip" href="#main">Skip to content</a>
@@ -4715,6 +4717,18 @@ function gcseRouteNav(path, current, available, reviseHref) {
         (available.includes(route)?'':'<small>In development</small>')+'</a>';
     }).join("")+'</nav>';
 }
+// Learn tabs still in development can show an animation and its caption while
+// the lesson is written. Nothing else is added: the tab keeps its
+// "In development" label and notice.
+var GCSE_LEARN_ANIMATIONS = {
+  b1: {diffusion: ["diffusion-gas", "diffusion-oxygen-cell"], osmosis2: ["osmosis-red-blood-cells"]},
+  c2: {metallic: ["current-metal-wire"]}
+};
+function gcseLearnAnimations(topic, concept) {
+  return ((GCSE_LEARN_ANIMATIONS[topic] || {})[concept] || []).map(function(name){
+    return '<lesson-animation resource="'+name+'"></lesson-animation>';
+  }).join("");
+}
 function gcseDevelopment(title, route, next) {
   return '<section class="gcse-route-development" aria-labelledby="gcse-development-heading">'+
     '<h2 id="gcse-development-heading">Site in development</h2>'+
@@ -6822,6 +6836,7 @@ function showGcseSubtopic(topic,concept,mode,focus){
     return '<li><a href="'+esc(gcseLearnHref(pair,concept.id))+'">'+esc(pair.label||pair.title)+'</a></li>';
    }).join("")+'</ul></section>';
  }else{
+  if(mode==="learn")h+=gcseLearnAnimations(topic,concept.id);
   h+=gcseDevelopment(concept.title,mode==="learn"?"Learn":"Challenge",revise);
  }
  render(h,focus);

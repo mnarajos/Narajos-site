@@ -5,6 +5,7 @@ import { year9OpeningSupplement, year9Visual } from "./school-catchup-visuals.js
 import { gcseCatchup } from "./gcse-catchup-data.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { readableGcseFigure } from "./gcse-more-step-visuals.js";
+import { addStepAnimations, openingAnimations } from "./lesson-animation-placements.js";
 
 const params = new URLSearchParams(location.search);
 const id = params.get("topic");
@@ -188,6 +189,8 @@ function loadLesson() {
   label.textContent = "The key idea. ";
   idea.append(label, lesson.idea);
   model.append(title, notice);
+  // Looping animations come first; the still diagram that follows stays as the labelled reference.
+  model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
   if (visual) model.append(visual);
   if (!senior && lesson.visual) {
@@ -304,6 +307,7 @@ function loadLesson() {
     revise.searchParams.delete("task");
     completion = [{label: "Revise: Respiration and exercise", href: revise.pathname + revise.search}];
   }
+  addStepAnimations(lesson, id);
   mountJourney(model, model, {...lesson, id, completion});
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.

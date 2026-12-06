@@ -26,6 +26,7 @@ Source files for [narajos.com](https://narajos.com/).
 - `public/teaching/simulations/` — simulation catalogue and five interactive models
 - `public/assets/site.css` — shared main-site styles
 - `public/assets/simulation-shell.css` — shared simulation navigation styles
+- `public/assets/lesson-animation.js`, `.css` and `public/assets/animations/` — KS3/KS4 lesson animations (MP4 shown as a still until Play is pressed, then looping, with Pause/Play and Enlarge buttons); placements and audit in `docs/ks3-ks4-animation-audit.md`
 - `public/assets/spaced-review.js` — shared local spaced-review scheduler and exact-answer matcher
 - `public/assets/spaced-review.css` — shared flashcard styling
 - `public/privacy/index.html` — privacy information
