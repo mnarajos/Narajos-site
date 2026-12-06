@@ -397,33 +397,23 @@ async function checkAssessment(page) {
   }
   await page.evaluate(key => localStorage.removeItem(key), respirationKey);
 
-  // An unaffected GCSE catch-up lesson retains its original vocabulary
-  // controls and continues to protect answer-revealing definitions.
-  const legacyKey = "narajos.catchup.v1.10.vaccine-memory";
+  // A one-page GCSE catch-up lesson offers word help freely while teaching is
+  // read, and protects an answer-bearing definition once a question is begun.
   await page.goto(base + "/science-catch-up/lesson/?topic=vaccine-memory&year=10");
-  await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
-    step:0, open:true, selected:"Any body cell", correct:false,
-    prompt:"What do antibodies recognise?", notes:{previous:["Keep this note"]}
-  })), legacyKey);
-  await page.reload();
+  await toolbar(page).click();
+  await search(page).fill("antibody");
+  assert.equal(await panel(page).getByRole("button", {name:"Antibody",exact:true}).count(), 1,
+    "Teaching text can use word help before a question is begun");
+  await close(page).click();
+  await page.locator("[data-catchup-check]").first().getByRole("radio", {name:"Specific antigens",exact:true}).click();
   await toolbar(page).click();
   await search(page).fill("antibody");
   assert.equal(await panel(page).getByRole("button", {name:"Antibody",exact:true}).count(), 0,
-    "An unfinished legacy attempt protects its answer-bearing definition");
+    "A question in progress protects its answer-bearing definition");
   await close(page).click();
-  await page.getByRole("button", {name:"Resume check",exact:true}).click();
-  assert(await page.getByRole("radio", {name:"Any body cell",exact:true}).isChecked(), "The legacy response survives");
-  assert.deepEqual((await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey)).notes.previous, ["Keep this note"]);
-  await page.getByRole("button", {name:"Pause check",exact:true}).click();
   await page.reload();
-  await toolbar(page).click();
-  await search(page).fill("antibody");
-  assert.equal(await panel(page).getByRole("button", {name:"Antibody",exact:true}).count(), 0,
-    "Pausing and reloading a legacy attempt cannot expose its answer-bearing definition");
-  await close(page).click();
-  await page.getByRole("button", {name:"Resume check",exact:true}).click();
-  assert(await page.getByRole("radio", {name:"Any body cell",exact:true}).isChecked(), "A legacy paused response survives reload");
-  await page.evaluate(key => localStorage.removeItem(key), legacyKey);
+  assert(await page.getByRole("radio", {name:"Specific antigens",exact:true}).first().getAttribute("aria-checked") === "true", "The response survives a reload");
+  await page.evaluate(() => sessionStorage.clear());
 
 }
 
