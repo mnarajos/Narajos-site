@@ -124,6 +124,8 @@ jobs:
         run: node scripts/check-topic-skills-disclosure.mjs
       - name: Test embedded lesson videos
         run: node scripts/check-lesson-media.mjs
+      - name: Test lesson animations
+        run: node scripts/check-lesson-animations.mjs
       - name: Test PhET Neuron links
         run: node scripts/check-phet-neuron.mjs
       - name: Test A-level Topic 7 Learn journeys

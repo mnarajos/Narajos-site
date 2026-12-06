@@ -5,7 +5,7 @@ import {resolve,extname,sep} from "node:path";
 
 export async function servePublic({directory="public", compress=false}={}) {
  const root=resolve(directory);
- const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json",".png":"image/png",".jpg":"image/jpeg",".webp":"image/webp",".woff2":"font/woff2"};
+ const types={".html":"text/html; charset=utf-8",".js":"text/javascript; charset=utf-8",".css":"text/css; charset=utf-8",".svg":"image/svg+xml",".json":"application/json",".png":"image/png",".mp4":"video/mp4",".jpg":"image/jpeg",".webp":"image/webp",".woff2":"font/woff2"};
  // Model exact-path redirects declared for Cloudflare's static asset host.
  // Keep this intentionally narrow: do not silently approximate wildcard rules.
  const redirectText=await readFile(resolve(root,"_redirects"),"utf8").catch(()=>"");

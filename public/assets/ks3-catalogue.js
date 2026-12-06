@@ -171,7 +171,7 @@ function explanationVisual(lesson, index) {
   const at = {
     "atoms-and-compounds": {1: () => renderVisual({...lesson.visual, reference: true})},
     forces: {0: () => ks3CatchupModel("forces"), 1: () => ks3CatchupModel("forces", true)},
-    "the-body": {0: () => ks3CatchupModel("the-body", true), 1: () => {
+    "the-body": {0: () => lessonAnimation("gas-exchange-alveolus"), 1: () => {
       const figures = element("div");
       figures.append(labelledIllustration("the-body", "Follow oxygen from the lungs in the blood to the muscle."), ks3CatchupModel("respiration"));
       return figures;
@@ -191,7 +191,7 @@ function explanationVisual(lesson, index) {
     "work-done": {1: () => ks3CatchupModel("work-done", true)},
     respiration: {1: () => ks3CatchupModel("respiration")},
     "earth-structure": {1: () => ks3CatchupModel("earth-structure", true)},
-    electricity: {0: () => renderVisual({...lesson.visual, reference: true})},
+    electricity: {0: () => lessonAnimation("circuit-single")},
     photosynthesis: {0: () => ks3CatchupModel("photosynthesis"), 1: () => {
       const figures = element("div");
       figures.append(ks3CatchupModel("respiration", true), ks3ExplanationVisuals.photosynthesis[1]());
@@ -200,6 +200,14 @@ function explanationVisual(lesson, index) {
     metals: {1: () => ks3CatchupModel("metals")}
   };
   return at[lesson.id]?.[index]?.() || ks3ExplanationVisuals[lesson.id]?.[index]?.() || null;
+}
+
+// Looping animation (see lesson-animation.js). The older still diagrams stay in
+// the repository; these lessons use the animation where it shows the same idea.
+function lessonAnimation(name) {
+  const node = element("lesson-animation");
+  node.setAttribute("resource", name);
+  return node;
 }
 
 function labelledIllustration(id, caption) {
