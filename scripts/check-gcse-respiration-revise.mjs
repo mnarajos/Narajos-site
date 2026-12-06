@@ -106,7 +106,7 @@ try {
   assert(await page.getByText('Higher Tier', {exact: true}).first().isVisible());
   await page.goto(url + '&route=challenge');
   assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
-  assert.match(await page.locator('main').innerText(), /adult.*optional contribution/i);
+  assert.match(await page.locator('main').innerText(), /educator.*optional contribution.*neither requested nor accepted from students/i);
   await page.getByRole('link', {name: 'Back to Revise'}).press('Enter');
   await task.getByRole('heading', {name: /During a fast run/}).waitFor();
   await page.close();
