@@ -144,8 +144,9 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
     storage.hidden = route !== "revise" && !reteach;
     if (route === "challenge") {
       const heading = el("h2", "Site in development"); heading.tabIndex = -1;
-      content.append(heading, el("p", "The KS3 " + lesson.unit + " Challenge route is in development."), el("p", "These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."));
-      const support = el("a", "Support on Ko-fi", "school-secondary"); support.href = "/support/"; content.append(support, button("Back to Revise", () => navigate("revise"), "school-primary")); if (focus) heading.focus(); return;
+      content.append(heading, el("p", "The KS3 " + lesson.unit + " Challenge route is in development."));
+      const back=button("Back to Revise", () => navigate("revise"), "school-primary");
+      const support=el("aside","","support-callout");support.setAttribute("aria-labelledby","ks3-support-development-heading");support.append(el("h3","Support the development of these resources"),el("p","These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."));const supportLink=el("a","Support on Ko-fi","school-secondary");supportLink.href="/support/";support.append(supportLink);content.append(support,back);if(focus)heading.focus();return;
     }
     if (route === "learn" || reteach) {
       if (reteach) {

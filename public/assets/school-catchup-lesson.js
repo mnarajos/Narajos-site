@@ -112,8 +112,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
       textElement("h2", "Site in development"),
       textElement("p", "The " + (mode === "revise" ? "Revise" : "Challenge") + " route for " + lesson.title + " is in development."),
       back,
-      textElement("p", "These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."),
-      routeLink("Support on Ko-fi", "/support/")
+      (() => { const aside=document.createElement("aside");aside.className="support-callout";aside.setAttribute("aria-labelledby","gcse-support-development-heading");aside.append(textElement("h3","Support the development of these resources"),textElement("p","These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."),routeLink("Support on Ko-fi","/support/"));return aside; })()
     );
   }
   host.replaceChildren(panel);

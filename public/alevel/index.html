@@ -6669,8 +6669,7 @@ function courseLearningRoutes(links,current,unavailable){
 function routeInDevelopment(message,returnHref,returnLabel){
  return '<section class="osmosis-pilot" aria-labelledby="development-heading"><div class="osm-task"><h2 id="development-heading">Site in development</h2><p>'+esc(message)+'</p>'+
   '<p><a class="btn primary" href="'+esc(returnHref)+'">'+esc(returnLabel)+'</a></p>'+
-  '<p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p>'+
-  '<p><a href="/support/">Support on Ko-fi</a></p></div></section>';
+  '<aside class="support-callout" aria-labelledby="support-development-heading"><h3 id="support-development-heading">Support the development of these resources</h3><p>These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><a href="/support/">Support on Ko-fi</a></aside></div></section>';
 }
 function topicChallengeHref(t,c){
  if(t==="a2"&&c.id==="osmosis")return "#theory-a2-osmosis?route=challenge";
