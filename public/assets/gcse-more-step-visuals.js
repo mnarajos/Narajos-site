@@ -1766,7 +1766,7 @@ function ionisingRadiation() {
     '<path d="M16 70 q9 -20 18 0 t18 0 t18 0" fill="none" stroke="'+blue+'" stroke-width="3"/>'+arrow(72,70,102,70,blue,2)+
     circle(134,70,25,'#e8efef',ink)+text(134,76,'Atom',ink,14)+arrow(162,70,195,70,rust,2)+
     circle(225,70,25,'#e8efef',ink)+text(225,76,'+',ink,18)+arrow(251,57,271,48,blue,1.5)+circle(279,46,5,'#c9def1',blue)+text(279,29,'e⁻',blue,16)+
-    text(75,25,'X-ray / gamma',blue,14)+text(225,125,'Positive ion',rust,15),
+    text(12,25,'X-ray / gamma',blue,14,'start')+text(225,125,'Positive ion',rust,15),
     'Follow the radiation to the atom and the electron removed. This ionisation model is not to scale.',145);
 }
 function emApplications(){return grouped(infraredCamera,xray,ionisingRadiation);}
