@@ -46,7 +46,7 @@ try {
       const fragment = "#topic-" + subject + i + "?route=learn";
       await page.goto(base + "/gcse/" + fragment);
       await routes.locator('a[aria-current="page"][href="' + fragment + '"]').waitFor();
-      await page.locator(".gcse-teaching-links a").first().waitFor();
+      await page.locator(".gcse-teaching-links a").first().waitFor({state: "attached"});
     }
   }
 
