@@ -156,15 +156,16 @@ export async function checkLearningNavigation(browser, base) {
     await search.fill("osmosis");
     const school = main.getByRole("link", { name: /^Open lesson:.*osmosis/i }).first();
     await school.press("Enter");
-    await page.getByRole("button", { name: "Check", exact: true }).first().press("Enter");
-    await page.getByRole("dialog").waitFor();
+    await page.locator("[data-catchup-check] .ks3-choices button[data-correct]").first().press("Enter");
+    await page.locator("[data-catchup-check] .ks3-check-button").first().press("Enter");
+    await page.locator(".ks3-feedback").first().waitFor();
     const schoolLesson = new URL(page.url());
     await page.goto(base + "/science-catch-up/");
     const schoolResume = main.getByRole("region", { name: "Continue learning" });
-    assert.match(await schoolResume.textContent(), /Step 1/);
+    assert.match(await schoolResume.textContent(), /Step \d/);
     await schoolResume.getByRole("link", { name: "Resume", exact: true }).press("Enter");
     await page.waitForURL(url => url.searchParams.get("topic") === schoolLesson.searchParams.get("topic"));
-    await page.getByRole("dialog").waitFor();
+    await page.locator("[data-catchup-check]").first().waitFor();
 
     for (const [path, name, term] of [
       ["/alevel/", "A-level Biology revision home", "osmosis"],

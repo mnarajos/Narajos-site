@@ -27,7 +27,7 @@ try {
   const numeric = 'Use the line of best fit. At what sugar concentration is there no change in the mass of the potato?';
   const rootHair = 'Root hair cells grow underground. Why do they have no chloroplasts?';
   const hint = () => page.getByRole('button', {name:'Hint', exact:true});
-  const help = () => page.getByRole('button', {name:'Help (reveals and explains the answer)', exact:true});
+  const help = () => page.getByRole('button', {name:'Show answer', exact:true});
   const checkChloroplastLookup = async allowed => {
     await page.getByRole('button', {name:'Word help', exact:true}).press('Enter');
     const panel = page.locator('dialog.vocabulary-panel[open]');
@@ -40,7 +40,7 @@ try {
     await hint().press('Enter');
     assert(!(await help().isVisible()));
     await page.clock.fastForward(9999);
-    assert(!(await help().isVisible()), 'Help waits ten seconds after Hint');
+    assert(!(await help().isVisible()), 'Show answer waits ten seconds after Hint');
     await page.clock.fastForward(1);
     assert(await help().isVisible());
     await help().tap();

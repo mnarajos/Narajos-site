@@ -520,3 +520,4 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 }
 .ks3-lesson .school-worked-example > h3 { margin-top: 0; }
 .ks3-figure-ref { font-style: italic; color: #39535e; }
+.school-transfer [hidden] { display: none !important; }

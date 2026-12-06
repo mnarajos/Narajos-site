@@ -34,7 +34,7 @@ export function appendTransfer(host, id, state, save, evidence) {
     return el;
   };
   const numeric = typeof task[2] === "number";
-  add("h4", "Independent application");
+  add("h4", "Try it yourself");
   const progress = add("p", applicationStatus(id,record));
   function saveApplication() {
     progress.textContent = applicationStatus(id,record);
@@ -61,7 +61,7 @@ export function appendTransfer(host, id, state, save, evidence) {
   input.value = record.first ?? record.draft ?? "";
   input.readOnly = record.first !== undefined;
   input.oninput = () => { record.draft = input.value; saveApplication(); };
-  const submit = add("button", numeric ? "Check calculation" : "Compare with model");
+  const submit = add("button", numeric ? "Check" : "Show model answer");
   submit.className = "school-primary";
   const feedback = add("p", record.feedback || "");
   feedback.setAttribute("role","status");

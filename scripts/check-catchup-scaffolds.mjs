@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {curriculum, motionLessons} from "../public/assets/ks3-lessons.js";
 import {ks3Scaffolds} from "../public/assets/school-catchup-ks3-scaffolds.js";
+import {completeInlineLesson} from "./senior-lesson-helpers.mjs";
 import {year9} from "../public/assets/school-catchup-year9.js";
 
 export async function checkCatchupScaffolds(browser, base) {
@@ -30,7 +31,8 @@ export async function checkCatchupScaffolds(browser, base) {
         await page.goto(url);
         // Every Year 7 and 8 lesson now uses the one-page layout with inline checks.
         const pilot = /\/ks3\//.test(url);
-        if (!pilot) await page.locator(".school-opening-hook").waitFor();
+        const inline = true;
+        await page.locator("[data-catchup-check]").first().waitFor();
         await page.locator("#catchup-evidence").waitFor();
         if (url.includes("topic=periodic-table")) {
           const grid = page.locator(".catchup-periodic").first();
@@ -62,7 +64,7 @@ export async function checkCatchupScaffolds(browser, base) {
           assert(await grid.getByText("H", {exact: true}).isVisible());
           assert(await grid.getByText("He", {exact: true}).isVisible());
         }
-        if (pilot) {
+        if (inline) {
           const teaching = page.locator(".ks3-lesson");
           const firstCheck = teaching.locator("[data-catchup-check]").first();
           assert(await firstCheck.isVisible(), `${url}: inline check`);
@@ -75,6 +77,7 @@ export async function checkCatchupScaffolds(browser, base) {
           assert.equal(await firstCheck.getByRole("radio", {name: wrongText, exact: true}).getAttribute("aria-checked"), "true", `${url}: response survives reload`);
           assert.equal((await firstCheck.locator(".ks3-feedback").innerText()).trim(), expectedFeedback.trim(), `${url}: feedback survives reload`);
           await narrow(teaching, `${url} teaching`);
+          if (!pilot) continue;
           await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise", exact: true}).click();
           const question = page.locator(".school-check-inline");
           assert(await question.getByRole("radio").count(), `${url}: direct Revise choices`);
@@ -104,17 +107,16 @@ export async function checkCatchupScaffolds(browser, base) {
     // These teaching-stage mappings must stay adjacent to their notes when a
     // learner resumes a later step, not just on the opening evidence panel.
     for (const [year, id] of [[9, "cell-structures"], [9, "osmosis"], [9, "active-transport"], [9, "mitosis"]]) {
-      for (let step = 0; step < 3; step++) {
-        await page.evaluate(({year, id, step}) => localStorage.setItem(`narajos.catchup.v1.${year}.${id}`, JSON.stringify({step})), {year, id, step});
+      {
         const route = year === 7 ? `/ks3/lesson/?topic=${id}&guided=1` : `/science-catch-up/lesson/?topic=${id}`;
         await page.goto(base + route);
-        const notes = journey.locator(".school-step-notes");
-        await notes.waitFor();
-        assert(await notes.locator("figure").count(), `${id} step ${step + 1} is missing a figure`);
+        const notes = page.locator(".ks3-lesson").first();
+        await notes.locator("figure").first().waitFor();
+        assert(await notes.locator("figure").count(), `${id} is missing a figure`);
         for (const image of await notes.locator("img, svg[role=img]").all()) {
-          assert((await image.getAttribute("alt") || await image.getAttribute("aria-label"))?.trim(), `${id} step ${step + 1} lacks a text alternative`);
+          assert((await image.getAttribute("alt") || await image.getAttribute("aria-label"))?.trim(), `${id} lacks a text alternative`);
         }
-        await narrow(notes, `${id} step ${step + 1}`);
+        await narrow(notes, id);
       }
       await page.evaluate(({year, id}) => localStorage.removeItem(`narajos.catchup.v1.${year}.${id}`), {year, id});
     }
@@ -147,23 +149,18 @@ export async function checkCatchupScaffolds(browser, base) {
       if (next === "Continue") await momentsQuestion.getByRole("button", {name: next, exact: true}).click();
     }
 
-    const reopen = journey.getByRole("button", {name: "Resume check", exact: true});
     await page.goto(base + "/science-catch-up/lesson/?topic=atomic-number");
-    assert(await journey.getByText(/\+11 from the protons and −10/).isVisible());
-    assert(await journey.getByRole("region", {name: "Isotope and ion comparisons"}).isVisible());
-    await reopen.press("Enter");
-    assert(await dialog.getByRole("table", {name: "Three sodium examples"}).isVisible());
-    await choose("11 protons");
-    await check.press("Enter");
-    await choose("−1");
-    await check.press("Enter");
-    await choose("A magnesium ion with charge +2", "Finish guided checks");
+    await page.locator("[data-catchup-check]").first().waitFor();
+    assert(await page.getByText(/\+11 from the protons and −10/).first().isVisible());
+    assert(await page.getByRole("region", {name: "Isotope and ion comparisons"}).first().isVisible());
+    assert(await page.getByRole("table", {name: "Three sodium examples"}).first().isVisible());
+    await completeInlineLesson(page, ["11 protons", "−1", "A magnesium ion with charge +2"]);
     const completionLinks = async pairs => {
-      await journey.locator(".school-completion").waitFor();
-      const links = journey.locator(".school-completion").getByRole("link", {name: /^Revise:/});
+      await page.locator(".school-completion").waitFor();
+      const links = page.locator(".school-completion").getByRole("link", {name: /^Revise:/});
       assert.equal(await links.count(), pairs.length);
       for (const [name, href] of pairs) {
-        assert.equal(await journey.locator(".school-completion").getByRole("link", {name, exact: true}).getAttribute("href"), href);
+        assert.equal(await page.locator(".school-completion").getByRole("link", {name, exact: true}).getAttribute("href"), href);
       }
     };
     await completionLinks([
@@ -172,16 +169,10 @@ export async function checkCatchupScaffolds(browser, base) {
     ]);
 
     await page.goto(base + "/science-catch-up/lesson/?topic=energy-transfer");
-    await reopen.press("Enter");
-    await choose("A, because its power is higher.");
-    assert(await journey.getByText("Calculate efficiency", {exact: true}).isVisible());
-    assert(await journey.getByRole("img", {name: /A lamp receives 120 joules/}).isVisible());
-    await check.press("Enter");
-    await choose("40%");
-    await check.press("Enter");
-    await choose("35%, because 70 ÷ 200 = 0.35", "Finish guided checks");
-    const powerProgress = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos.catchup.v1.9.energy-transfer")));
-    assert.deepEqual(Object.values(powerProgress.outcomes), ["supported", "supported", "independent"]);
+    await page.locator("[data-catchup-check]").first().waitFor();
+    assert(await page.getByRole("heading", {name: "Worked example: Calculate efficiency"}).isVisible());
+    assert(await page.getByRole("img", {name: /A lamp receives 120 joules/}).first().isVisible());
+    await completeInlineLesson(page, ["A, because its power is higher.", "40%", "35%, because 70 ÷ 200 = 0.35"]);
     await completionLinks([
       ["Revise: Power", "/gcse/#lesson-p1-power"],
       ["Revise: Efficiency", "/gcse/#lesson-p1-efficiency"]
@@ -241,28 +232,23 @@ export async function checkCatchupScaffolds(browser, base) {
     for (const width of [320, 1280]) {
       await page.setViewportSize({width, height: 780});
       await page.goto(base + "/science-catch-up/lesson/?topic=active-transport&year=9");
-      for (const step of [0, 1, 2, 3]) {
-        await page.evaluate(({activeKey, step}) => localStorage.setItem(activeKey, JSON.stringify({step})), {activeKey, step});
-        await page.reload();
-        const notes = journey.locator(".school-current-stage .school-step-notes");
-        if (step === 0) {
-          assert.equal(await notes.getByRole("img", {name: /carrier moves them.*against the concentration gradient/}).count(), 1);
-          assert.match(await notes.innerText(), /Carrier protein[\s\S]*energy from respiration/);
-          if (width === 320) {
-            const smallLabels = await notes.locator("svg").evaluateAll(svgs => svgs.flatMap(svg => {
-              const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
-              return [...svg.querySelectorAll("text")].filter(label => parseFloat(getComputedStyle(label).fontSize) * scale < 13.8).map(label => label.textContent);
-            }));
-            assert.deepEqual(smallLabels, [], "active-transport comparison labels must be readable on a phone");
-          }
-        }
-        if (step === 1) assert.match(await notes.innerText(), /Across the cell membrane/);
-        if (step === 2) assert.match(await notes.innerText(), /Gut lumen[\s\S]*Carrier protein/);
-        if (step === 3) assert.equal(await notes.getByRole("img", {name: /carrier moves them/}).count(), 0);
-        assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), activeKey), {step},
-          "opening or restoring a visual must not record understanding");
-        await narrow(journey, `active transport step ${step + 1} at ${width}px`);
+      await page.locator("[data-catchup-check]").first().waitFor();
+      const notes = page.locator(".ks3-lesson .school-step-notes").first();
+      const all = page.locator(".ks3-lesson");
+      const carrier = all.getByRole("img", {name: /carrier moves them.*against the concentration gradient/});
+      assert(await carrier.count() >= 1);
+      assert.match(await all.innerText(), /Carrier protein[\s\S]*energy from respiration/);
+      if (width === 320) {
+        const smallLabels = await carrier.first().evaluateAll(svgs => svgs.flatMap(svg => {
+          const scale = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+          return [...svg.querySelectorAll("text")].filter(label => parseFloat(getComputedStyle(label).fontSize) * scale < 13.8).map(label => label.textContent);
+        }));
+        assert.deepEqual(smallLabels, [], "active-transport comparison labels must be readable on a phone");
       }
+      assert.match(await all.innerText(), /Across the cell membrane/);
+      assert.match(await all.innerText(), /Gut lumen[\s\S]*Carrier protein/);
+      assert.equal(await page.locator("[data-catchup-check]").getByRole("img", {name: /carrier moves them/}).count(), 0);
+      await narrow(all, `active transport at ${width}px`);
       await page.evaluate(key => localStorage.removeItem(key), activeKey);
     }
     await page.setViewportSize({width: 320, height: 780});
@@ -311,8 +297,8 @@ export async function checkCatchupScaffolds(browser, base) {
         const route = year === 9 ? `/science-catch-up/lesson/?topic=${id}` : `/ks3/lesson/?topic=${id}&guided=1`;
         await page.goto(base + route);
         // KS3 Years 7–8 show worked examples inline, headed "Worked example: <title>".
-        const heading = year === 9 ? example.title : "Worked example: " + example.title;
-        const worked = page.locator(year === 9 ? ".school-current-stage > .school-worked-example" : ".ks3-lesson .school-worked-example")
+        const heading = "Worked example: " + example.title;
+        const worked = page.locator(".ks3-lesson .school-worked-example")
           .filter({has: page.getByRole("heading", {name: heading, exact: true})});
         await worked.getByRole("heading", {name: heading, exact: true}).waitFor();
         assert.equal(await worked.locator(":scope > ol > li").count(), example.lines.length, `${id}/${step}: worked lines`);
@@ -331,39 +317,15 @@ export async function checkCatchupScaffolds(browser, base) {
         await page.evaluate(key => localStorage.removeItem(key), key);
       }
     }
-    // KS3 reopens its original notes or completed question feedback, rather
-    // than copying a worked example into an assessment dialog. Verify both
-    // a catalogue route and a Year 9 route at phone and desktop widths.
+    // One page: the worked example is teaching, outside every question card,
+    // and a question never repeats its worked line.
     for (const width of [320, 1280]) {
       await page.setViewportSize({width, height: 780});
-      for (const {year, id, route, workedLine} of [
-        {year: 9, id: "energy-transfer", route: "/science-catch-up/lesson/?topic=energy-transfer", workedLine: "A transfers 100 J each second."}
-      ]) {
-        const key = `narajos.catchup.v1.${year}.${id}`;
-        await page.evaluate(key => localStorage.setItem(key, JSON.stringify({step: 1, outcomes: {0: "supported"}})), key);
-        await page.goto(base + route);
-        await journey.getByRole("button", {name: "Lesson notes", exact: true}).click();
-        const notes = page.locator("#catchup-evidence");
-        assert(await notes.isVisible());
-        assert.equal(await notes.locator(".school-worked-example").count(), 0, `${id}: KS3 notes must not copy a worked example without its figure`);
-        const review = journey.locator("details").filter({hasText: "Review answers"});
-        await review.locator("summary").click();
-        await review.getByRole("button", {name: "Check 1", exact: true}).click();
-        assert(await dialog.isVisible());
-        assert(!(await dialog.innerText()).includes(workedLine), `${id}: answer review is not a text-only worked example`);
-        assert.equal(await dialog.locator(".school-worked-example").count(), 0);
-        await dialog.getByRole("button", {name: "Close review"}).click();
-        await page.evaluate(key => localStorage.setItem(key, JSON.stringify({step: 2, outcomes: {0: "supported", 1: "supported"}})), key);
-        await page.reload();
-        assert(!(await notes.isVisible()), `${id}: opening evidence remains hidden for the independent check`);
-        await journey.getByRole("button", {name: "Check", exact: true}).click();
-        assert(await dialog.isVisible());
-        assert.equal(await dialog.locator(".school-worked-example").count(), 0, `${id}: independent check must not expose worked content`);
-        assert.equal(await dialog.getByRole("button", {name: "Revisit the worked example"}).count(), 0);
-        assert(!(await dialog.innerText()).includes(workedLine));
-        await page.keyboard.press("Escape");
-        await page.evaluate(key => localStorage.removeItem(key), key);
-      }
+      await page.goto(base + "/science-catch-up/lesson/?topic=energy-transfer");
+      await page.locator("[data-catchup-check]").first().waitFor();
+      assert.equal(await page.locator("[data-catchup-check] .school-worked-example").count(), 0, "questions must not contain a worked example");
+      const cards = page.locator("[data-catchup-check]:not(details *)");
+      for (const card of await cards.all()) assert(!(await card.innerText()).includes("A transfers 100 J each second."), "a question must not repeat the worked line");
     }
     await page.setViewportSize({width: 320, height: 780});
     assert.deepEqual(errors, [], "JavaScript errors in Year 7–9 catch-up");
