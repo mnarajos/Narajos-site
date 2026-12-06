@@ -172,10 +172,10 @@
       '" required> <span>' + escape(option[0]) + '</span></label>').join("") :
       '<textarea id="' + id + '" rows="4" maxlength="3000" aria-labelledby="' + id + '-prompt" required></textarea>';
     const tag = booklet ? "section" : "details";
-    const help = (question.hints?.length ? '<button type="button" class="button secondary" data-hb-action="hint">' + icon("bulb") + '<span>Get a hint</span></button>' : '') +
-      '<button type="button" class="button quiet" data-hb-action="explain">Show explanation</button>';
+    const help = (question.hints?.length ? '<button type="button" class="button secondary" data-hb-action="hint">' + icon("bulb") + '<span>Hint</span></button>' : '') +
+      '<button type="button" class="button quiet" data-hb-action="explain">Show answer</button>';
     const commonHelp = '<button type="button" class="button secondary" data-hb-action="hint"><span>Hint</span></button>' +
-      '<button type="button" class="button quiet" data-hb-action="explain" hidden>Help (shows answer explanation)</button>';
+      '<button type="button" class="button quiet" data-hb-action="explain" hidden>Show answer</button>';
     const teaching = commonSupport ? '<details class="hb-targeted-teaching"><summary data-hb-reteach>Reteach</summary><p>' +
       escape(question.supportTeaching || "") + '</p><button type="button" class="button quiet" data-hb-return-question>Return to question</button></details>' : '';
     return '<' + tag + ' class="paper panel hb-teach-stage" data-hb-stage="' + stage + '"' + (booklet ? ' hidden' : '') + '>' +
@@ -186,7 +186,7 @@
       '<button type="submit" class="button primary">' + (!choice && sequence ? icon("pen") : "") +
       (choice ? "Check" : commonSupport ? "Review answer" : "Compare my explanation") + '</button>' +
       (commonSupport ? commonHelp + '</div><ol class="hb-hints" hidden></ol><p class="sr-only" role="status" aria-live="polite" data-hb-help-status></p>' + teaching :
-       booklet ? '</div><details class="hb-help"><summary>Need help?</summary><div class="actions">' + help +
+       booklet ? '</div><details class="hb-help"><summary>Hint and answer</summary><div class="actions">' + help +
         (stage === "independent" ? openStageButton("guided", "Try with support", "quiet") : '') +
         openStageButton("model", "Revisit worked example", "quiet") + '</div></details>' : help) +
       (!commonSupport && !booklet ? '</div>' : '') + '<div class="hb-feedback" role="status" aria-atomic="true" tabindex="-1"></div>' +

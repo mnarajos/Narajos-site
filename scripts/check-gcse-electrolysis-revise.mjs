@@ -25,7 +25,7 @@ try {
   await card.getByRole('heading', {name: first}).waitFor();
   assert.equal(await card.getByText('Reteach', {exact: true}).count(), 1);
   assert(await card.getByRole('button', {name: 'Hint', exact: true}).isEnabled());
-  assert(!(await card.getByRole('button', {name: 'Help (shows answer explanation)'}).isVisible()));
+  assert(!(await card.getByRole('button', {name: "Show answer", exact: true }).isVisible()));
   const wrong = card.getByRole('radio', {name: 'It has no ions.', exact: true});
   await wrong.check();
   await reteach.locator('summary').press('Enter');
@@ -41,9 +41,9 @@ try {
   assert(await wrong.isChecked());
   assert.equal(await feedback.innerText(), incorrect, 'Back restores answer and feedback');
   await card.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
-  assert(!(await card.getByRole('button', {name: 'Help (shows answer explanation)'}).isVisible()));
+  assert(!(await card.getByRole('button', {name: "Show answer", exact: true }).isVisible()));
   await page.clock.fastForward(10000);
-  await card.getByRole('button', {name: 'Help (shows answer explanation)'}).press('Enter');
+  await card.getByRole('button', {name: "Show answer", exact: true }).press('Enter');
   assert.match(await card.locator('.school-b4-help').innerText(), /ions cannot move/i);
   assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0, 'Help is not a checked answer');
   assert(await wrong.isChecked());

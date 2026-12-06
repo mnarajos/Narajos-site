@@ -261,7 +261,7 @@ export async function checkALevelExam(browser, base) {
     await beginGuided(families.find(family => family.id === "hardy"));
     await page.locator(".al-practice-help > summary").click();
     await page
-      .getByRole("button", { name: "Need a clue?", exact: true })
+      .getByRole("button", { name: "Hint", exact: true })
       .click();
     await page.getByRole("textbox").fill("0.4");
     await page.reload();
@@ -600,7 +600,7 @@ export async function checkALevelExam(browser, base) {
 
     await page.getByRole("button", { name: "Next task", exact: true }).click();
     await page.locator(".al-practice-help > summary").click();
-    await page.getByRole("button", { name: "Show explanation", exact: true }).press("Enter");
+    await page.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.match(await page.locator(".al-practice [role=status]").innerText(), /Explanation revealed/);
     await page.getByRole("button", { name: "Next task", exact: true }).click();
     const last = page.locator(".al-practice form");
@@ -640,7 +640,7 @@ export async function checkALevelExam(browser, base) {
     await page.clock.fastForward(10000);
     await page.locator("#hint").click();
     assert(await page.locator("#hintbox").isVisible());
-    await page.getByRole("button", { name: "I don’t know – show me", exact: true }).click();
+    await page.getByRole("button", { name: "Show answer", exact: true }).click();
     assert(await page.locator("#qhelp").isHidden());
     await page.clock.resume();
     const offer = page.locator("#qf #fb button.al-question-skill");

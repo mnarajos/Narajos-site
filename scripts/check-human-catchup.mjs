@@ -355,7 +355,7 @@ export async function checkHumanCatchup(browser, base) {
       await open("catchup/" + key);
       await expand(independent);
       await help(independent);
-      await independent.getByRole("button", { name: "Get a hint" }).press("Enter");
+      await independent.getByRole("button", { name: "Hint" }).press("Enter");
       assert(await independent.locator(".hb-hints").isVisible(), key);
       if (correctChoice) {
         const wrong = definition.apply.options.findIndex((_, i) => i !== definition.apply.answer);
@@ -363,7 +363,7 @@ export async function checkHumanCatchup(browser, base) {
         await independent.getByRole("button", { name: "Check", exact: true }).press("Enter");
         assert.equal(await independent.getByRole("status").innerText(), definition.apply.options[wrong][1], key);
       } else {
-        await independent.getByRole("button", { name: "Show explanation" }).press("Enter");
+        await independent.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
         assert.match(await independent.getByRole("status").innerText(), /Explanation shown/, key);
         assert.equal(await independent.locator("[data-learning-feedback]").count(), 0, "Revealing an explanation is not a checked answer");
       }
@@ -385,9 +385,9 @@ export async function checkHumanCatchup(browser, base) {
     await stage("independent").getByRole("button", { name: "Check", exact: true }).click();
     assert.match(await stage("independent").getByRole("status").innerText(), /all positive screens/);
     await help(stage("independent"));
-    await stage("independent").getByRole("button", { name: "Get a hint" }).press("Enter");
+    await stage("independent").getByRole("button", { name: "Hint" }).press("Enter");
     assert.match(await stage("independent").locator(".hb-hints").innerText(), /denominator/);
-    await stage("independent").getByRole("button", { name: "Show explanation" }).press("Enter");
+    await stage("independent").getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.match(await stage("independent").getByRole("status").innerText(), /Explanation shown/);
     await stage("independent").getByRole("radio").first().check();
     await stage("independent").getByRole("button", { name: "Check", exact: true }).press("Enter");
@@ -454,7 +454,7 @@ export async function checkHumanCatchup(browser, base) {
     await page.locator(".k-question-view").waitFor();
     assert.deepEqual((await saved(practiceKey)).queue, standard.queue);
 
-    await page.getByRole("button", { name: "Hint", exact: true }).click();
+    await page.getByRole("button", { name: "Hint" }).click();
     await page.getByRole("button", { name: /Help · reveal and explain/ }).click({timeout: 15000});
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
     await page.locator("#leave-confirm").click();
@@ -470,7 +470,7 @@ export async function checkHumanCatchup(browser, base) {
     const build = await saved(buildKey);
     assert.equal(build.queue.length, 4);
     assert.equal(build.returnTo, "catchup/f171/4.2.1");
-    await page.getByRole("button", { name: "Hint", exact: true }).click();
+    await page.getByRole("button", { name: "Hint" }).click();
     await page.getByRole("button", { name: /Help · reveal and explain/ }).click({timeout: 15000});
     const queueWithRetry = (await saved(buildKey)).queue;
     assert.deepEqual(queueWithRetry.slice(0, build.queue.length), build.queue);
