@@ -393,3 +393,6 @@ body:has(.school-b4-pilot) .vocabulary-lookup-again { display: none; }
   main.practice-page.wrap:has(.ks3-lesson) { width: min(100% - 16px, 1100px); }
   .ks3-lesson .school-worked-example { padding-inline: .3rem; }
 }
+
+/* Diagrams in the transfer task must never push the page wider than a phone. */
+.ks3-lesson .school-transfer img { max-width: 100%; height: auto; }
