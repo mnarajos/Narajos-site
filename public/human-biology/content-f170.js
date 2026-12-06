@@ -289,6 +289,55 @@ window.KeystoneHumanData={
                 "Maternally inherited"
               ],
               "explain": ""
+            },
+            {
+              "id": "1.1.5-05",
+              "q": "Which DNA bases pair with each other?",
+              "a": "Adenine pairs with thymine; cytosine pairs with guanine.",
+              "aliases": ["A with T and C with G"],
+              "explain": "The complementary pairs are A–T and C–G. State both pairs; do not pair a base with itself."
+            },
+            {
+              "id": "1.1.5-06",
+              "q": "What three components make up a DNA nucleotide?",
+              "a": "A deoxyribose sugar, a phosphate group and a base.",
+              "aliases": ["Deoxyribose phosphate base"],
+              "explain": "The sugar and phosphate contribute to the backbone; each nucleotide also carries one of the four DNA bases."
+            },
+            {
+              "id": "1.1.5-07",
+              "q": "Why does the order of bases on one DNA strand determine the bases opposite it?",
+              "a": "Each base has a complementary partner: A pairs with T and C pairs with G.",
+              "aliases": [],
+              "explain": "The pairing rule selects the partner at each position, rather than allowing any base to pair with any other."
+            },
+            {
+              "id": "1.1.5-08",
+              "q": "How does complementary base pairing help genetic information pass to new cells?",
+              "a": "Each original strand acts as a template for a new complementary strand, helping copy the DNA before cell division.",
+              "aliases": [],
+              "explain": "A–T and C–G pairing determines the new strand's sequence. Each copied DNA molecule contains one original and one new strand."
+            },
+            {
+              "id": "1.1.5-09",
+              "q": "Distinguish a gene from a genome.",
+              "a": "A gene is a DNA sequence with information for a functional product; a genome is the complete set of an organism's DNA.",
+              "aliases": [],
+              "explain": "A genome includes genes and other DNA. Some gene products are functional RNA molecules rather than proteins."
+            },
+            {
+              "id": "1.1.5-10",
+              "q": "Give one benefit of the Human Genome Project for research or healthcare.",
+              "a": "Its reference sequence helps researchers investigate genes associated with conditions, which can support the development of tests or treatments.",
+              "aliases": [],
+              "explain": "Credit another relevant use of the reference sequence, such as comparing DNA sequences in research. It does not make everyone's DNA identical or guarantee a treatment."
+            },
+            {
+              "id": "1.1.5-11",
+              "q": "One DNA strand is written top to bottom as G C A C. Write the complementary bases in the same top-to-bottom order.",
+              "a": "C G T G",
+              "aliases": ["CGTG"],
+              "explain": "G pairs with C, C with G and A with T. Match each position across, then read the partners in the stated order."
             }
           ],
           "scenario": {

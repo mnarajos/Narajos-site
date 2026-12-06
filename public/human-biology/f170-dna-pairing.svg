@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" role="img" aria-labelledby="title desc">
+  <title id="title">DNA base pairs in a flattened model</title>
+  <desc id="desc">Two vertical lines represent sugar-phosphate backbones. From top to bottom, the paired bases are A opposite T, C opposite G, T opposite A, and G opposite C. Dotted links represent hydrogen bonds without showing their number. The twist and directions of the strands are omitted.</desc>
+  <rect width="360" height="300" rx="16" fill="#fff"/>
+  <g fill="#213b45" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">
+    <text x="84" y="25">Backbone</text><text x="276" y="25">Backbone</text>
+  </g>
+  <g stroke="#285c67" stroke-width="6" stroke-linecap="round">
+    <path d="M84 39v184"/><path d="M276 39v184"/>
+  </g>
+  <g font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle" dominant-baseline="central">
+    <g fill="#eaf3f3" stroke="#285c67" stroke-width="2">
+      <rect x="87" y="47" width="68" height="32" rx="6"/><rect x="205" y="47" width="68" height="32" rx="6"/>
+      <rect x="87" y="91" width="68" height="32" rx="6"/><rect x="205" y="91" width="68" height="32" rx="6"/>
+      <rect x="87" y="135" width="68" height="32" rx="6"/><rect x="205" y="135" width="68" height="32" rx="6"/>
+      <rect x="87" y="179" width="68" height="32" rx="6"/><rect x="205" y="179" width="68" height="32" rx="6"/>
+    </g>
+    <g fill="#173e48">
+      <text x="121" y="63">A</text><text x="239" y="63">T</text>
+      <text x="121" y="107">C</text><text x="239" y="107">G</text>
+      <text x="121" y="151">T</text><text x="239" y="151">A</text>
+      <text x="121" y="195">G</text><text x="239" y="195">C</text>
+    </g>
+  </g>
+  <g stroke="#40575f" stroke-width="3" stroke-dasharray="4 4">
+    <path d="M156 63h48 M156 107h48 M156 151h48 M156 195h48"/>
+  </g>
+  <g fill="#213b45" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">
+    <text x="180" y="245">Backbones: sugar + phosphate.</text>
+    <text x="180" y="266">Dotted: hydrogen bonds, not their number.</text>
+    <text x="180" y="287">Twist and strand directions omitted.</text>
+  </g>
+</svg>
