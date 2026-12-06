@@ -247,7 +247,7 @@ try{
   assert.equal(await catalogueWithoutGroupBy.locator(".site-nav [aria-current=page]").textContent(),"Year "+year);
   const topic=catalogueWithoutGroupBy.locator(".school-topic-list").getByRole("link").first();
   await topic.click();
-  if(year <= 10) await catalogueWithoutGroupBy.locator(".ks3-lesson [data-catchup-check]").first().getByRole("button",{name:"Check",exact:true}).waitFor();
+  if(year <= 11) await catalogueWithoutGroupBy.locator(".ks3-lesson [data-catchup-check]").first().getByRole("button",{name:"Check",exact:true}).waitFor();
   else await catalogueWithoutGroupBy.locator(".school-journey").getByRole("button",{name:/^(Check|Resume check)$/}).waitFor();
  }
  await catalogueWithoutGroupBy.close();
