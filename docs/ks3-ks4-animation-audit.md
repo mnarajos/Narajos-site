@@ -5,12 +5,13 @@ Thirteen slow, looping MP4 animations (800 px wide, 15 to 33 seconds each) were 
 ## How the animations behave
 
 - One element, `<lesson-animation resource="name">`, defined in `public/assets/lesson-animation.js` and `lesson-animation.css`. It follows the pattern of `<lesson-media>`.
-- It shows a still image with a play mark until the learner presses Play. Then the silent video loops until they press Pause. Pausing keeps the current frame on screen so a learner can inspect it.
-- The video file is not fetched until Play is pressed, so a page with several animations loads only the still images.
-- Two visible 44 px buttons sit under the picture: **Play animation** / **Pause animation**, and **Enlarge**. The play mark on the still image is a pointer shortcut only. Nothing else on the picture answers a tap, so pinch and double-tap zoom on a phone are not intercepted. No page sets `user-scalable=no` or a maximum scale.
-- **Enlarge** opens a full-screen view (a modal `<dialog>`, closed by Close, Escape or a click outside). On a desktop the picture is up to 1.5 times its size. On a phone it is never smaller than the video's own 800 px, so the labels stay readable: the learner slides sideways, pinches to zoom or turns the phone. It continues from the same frame, opens still if the animation was still, and returns focus to the Enlarge button.
-- The still image (`name-poster.png`) shows before the video loads and if the video cannot load. Then the buttons are hidden.
-- Each animation has a short caption on the page and a longer description for screen readers (`role="img"` with an `aria-label`). The video itself is hidden from assistive technology.
+- It shows a still image with a play mark until the learner taps or clicks the picture. The silent video then loops until they tap or click it again. Pausing keeps the current frame on screen so a learner can inspect it, and the play mark returns.
+- The picture is the only control. There are no separate Play, Pause or Enlarge buttons. Zoom needs no button either: pinch zoom works on every page (no page sets `user-scalable=no` or a maximum scale), and desktop browsers zoom as normal.
+- The picture is one real `<button>`, so the keyboard (Enter or Space) and screen readers can use it. Its name changes between "Play animation: title" and "Pause animation: title", and a hidden text description of what the animation shows is attached to it.
+- On a touch screen a double tap (iOS zoom) plays then pauses again, so the animation ends where it started.
+- The video file is not fetched until the first tap, so a page with several animations loads only the still images.
+- The still image (`name-poster.png`) shows before the video loads and if the video cannot load. Then the button is disabled and the caption stays.
+- Each animation has a short caption on the page. The video itself is hidden from assistive technology.
 
 ## Placements
 
@@ -73,4 +74,4 @@ The A-level (KS5) versions of the three osmosis animations ("water potential") a
 
 ## Checks run
 
-`scripts/check-lesson-animations.mjs` (new, in the browser workflow) loads one page of each kind at 1280 px and at a 390 px touch phone. It confirms that each animation starts as a still with no video request, loops silently once Play is pressed, pauses, opens Enlarge at no less than the video's own width, closes with Escape and returns focus, and that no page blocks pinch zoom. Also passed: `check-lesson-media`, `check-gcse-b1-routes`, `check-gcse-b2-routes`, `check-gcse-c2-p2-routes`, `check-gcse-selection`, `check-gcse-resource-navigation`, `check-ks3-routes`, `check-ks3-energy-light-electricity-routes` and `check-ks3-learn-practice`. Earlier, `check-site`, `check-flashcards`, `check-human-biology`, `check-ks3-explanation-visuals`, `check-ks3-help-return`, `check-ks3-particle-animations`, `check-catchup-scaffolds`, `check-catchup-visual-integrity` and `check-instructional-layout` passed on the first version of the player. `check-gcse-catchup` needs `axe-core`, which was not installed where this was built, so it still needs to run in the browser workflow.
+`scripts/check-lesson-animations.mjs` (in the browser workflow) loads one page of each kind at 1280 px and at a 390 px touch phone. It confirms that the picture is the only control, each animation starts as a still with no video request, a tap plays it and loops it silently, a second tap pauses it, Enter and Space work, a failed load leaves the still image and caption, and no page blocks pinch zoom. Also run before merging: `check-lesson-media`, `check-catchup-scaffolds` (no sideways scrolling at 320 px), `check-gcse-b1-routes`, `check-gcse-c2-p2-routes`, `check-ks3-learn-practice` and `check-instructional-layout`. `check-gcse-catchup` needs `axe-core`, which is not installed in the build environment, so it runs in the browser workflow.
