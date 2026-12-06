@@ -60,7 +60,7 @@ try {
   const card = page.locator("[data-catchup-check]:not(details *)").first();
   await card.waitFor();
   await card.locator("summary", { hasText: "Hint" }).first().click();
-  assert((await card.locator("details").first().innerText()).trim().length > 10);
+  await card.locator("details > p").first().waitFor({ state: "visible" });
   await card.getByRole("radio").first().click();
   await card.getByRole("button", { name: "Check", exact: true }).click();
   await card.locator(".ks3-feedback").filter({ hasText: /\S/ }).waitFor();
