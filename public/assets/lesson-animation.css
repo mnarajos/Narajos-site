@@ -1,7 +1,11 @@
-/* Looping lesson animations. See lesson-animation.js. */
+/* Lesson animations: still until Play, then looping. See lesson-animation.js. */
 lesson-animation {
   display: block;
   margin-block: 1rem;
+}
+
+lesson-animation [hidden] {
+  display: none !important;
 }
 
 lesson-animation .lesson-animation {
@@ -12,6 +16,7 @@ lesson-animation .lesson-animation {
 
 /* The picture keeps the video's own proportions, so nothing moves as it loads. */
 lesson-animation .lesson-animation-picture {
+  position: relative;
   overflow: hidden;
   border: 1px solid var(--line, #d4dcd8);
   border-radius: .875rem;
@@ -25,6 +30,39 @@ lesson-animation video {
   background: #fff;
 }
 
+/* A play mark on the still image. Only this mark answers a tap on the picture,
+   so pinch and double-tap zoom on the rest of it still work. */
+lesson-animation .lesson-animation-badge {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  box-sizing: border-box;
+  width: 4.25rem;
+  height: 4.25rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(16, 38, 32, .84);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .9);
+  cursor: pointer;
+}
+
+lesson-animation .lesson-animation-badge::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-36%, -50%);
+  border-style: solid;
+  border-width: .85rem 0 .85rem 1.4rem;
+  border-color: transparent transparent transparent #fff;
+}
+
+lesson-animation .is-playing .lesson-animation-badge,
+lesson-animation .is-still .lesson-animation-badge,
+lesson-animation dialog.is-playing .lesson-animation-badge {
+  display: none;
+}
+
 lesson-animation .lesson-animation-bar {
   display: flex;
   flex-wrap: wrap;
@@ -33,7 +71,14 @@ lesson-animation .lesson-animation-bar {
   margin-block-start: .5rem;
 }
 
-lesson-animation .lesson-animation-toggle {
+lesson-animation .lesson-animation-controls {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+lesson-animation :is(.lesson-animation-toggle, .lesson-animation-enlarge, .lesson-animation-close) {
   flex: none;
   min-height: 44px;
   min-width: 44px;
@@ -54,6 +99,86 @@ lesson-animation figcaption {
   line-height: 1.55;
 }
 
+/* Enlarged view: fills the screen. The picture is never smaller than the
+   video's own size, so on a narrow phone it scrolls or pinch-zooms instead of
+   shrinking the labels. */
+lesson-animation dialog.lesson-animation-large {
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: 100%;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--card, #fff);
+  color: inherit;
+}
+
+lesson-animation dialog.lesson-animation-large[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+lesson-animation dialog.lesson-animation-large::backdrop {
+  background: rgba(0, 0, 0, .6);
+}
+
+lesson-animation .lesson-animation-large-head {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem .75rem;
+  padding: .5rem .75rem;
+  border-block-end: 1px solid var(--line, #d4dcd8);
+}
+
+lesson-animation .lesson-animation-large-title {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+}
+
+lesson-animation .lesson-animation-large-hint {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--muted, inherit);
+  font-size: .9rem;
+}
+
+@media (min-width: 53rem) {
+  lesson-animation .lesson-animation-large-hint {
+    display: none;
+  }
+}
+
+lesson-animation .lesson-animation-large-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: .75rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+lesson-animation .lesson-animation-large-scroll .lesson-animation-picture {
+  inline-size: clamp(calc(var(--la-w) * 1px), 96vw, calc(var(--la-w) * 1.5px));
+  margin-inline: auto;
+}
+
+@supports (height: 100dvh) {
+  lesson-animation .lesson-animation-large-scroll .lesson-animation-picture {
+    inline-size: max(
+      calc(var(--la-w) * 1px),
+      min(96vw, calc(var(--la-w) * 1.5px), calc((100dvh - 6.5rem) * var(--la-w) / var(--la-h)))
+    );
+  }
+}
+
 @media print {
-  lesson-animation .lesson-animation-toggle { display: none; }
+  lesson-animation :is(.lesson-animation-controls, .lesson-animation-badge, dialog) {
+    display: none;
+  }
 }

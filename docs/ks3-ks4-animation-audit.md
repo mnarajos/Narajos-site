@@ -5,12 +5,12 @@ Thirteen slow, looping MP4 animations (800 px wide, 15 to 33 seconds each) were 
 ## How the animations behave
 
 - One element, `<lesson-animation resource="name">`, defined in `public/assets/lesson-animation.js` and `lesson-animation.css`. It follows the pattern of `<lesson-media>`.
-- The video is silent and loops. It plays only while it is on screen and pauses when it scrolls away or the tab is hidden.
-- A visible **Pause animation** / **Play animation** button (44 px target) controls it. Pausing keeps the current frame on screen so a learner can inspect it.
-- For learners who prefer reduced motion, the animation does not play until they press Play. Their still image stays in place and the video file is not fetched.
-- The still image (`name-poster.png`) shows before the video loads and if the video cannot load.
+- It shows a still image with a play mark until the learner presses Play. Then the silent video loops until they press Pause. Pausing keeps the current frame on screen so a learner can inspect it.
+- The video file is not fetched until Play is pressed, so a page with several animations loads only the still images.
+- Two visible 44 px buttons sit under the picture: **Play animation** / **Pause animation**, and **Enlarge**. The play mark on the still image is a pointer shortcut only. Nothing else on the picture answers a tap, so pinch and double-tap zoom on a phone are not intercepted. No page sets `user-scalable=no` or a maximum scale.
+- **Enlarge** opens a full-screen view (a modal `<dialog>`, closed by Close, Escape or a click outside). On a desktop the picture is up to 1.5 times its size. On a phone it is never smaller than the video's own 800 px, so the labels stay readable: the learner slides sideways, pinches to zoom or turns the phone. It continues from the same frame, opens still if the animation was still, and returns focus to the Enlarge button.
+- The still image (`name-poster.png`) shows before the video loads and if the video cannot load. Then the buttons are hidden.
 - Each animation has a short caption on the page and a longer description for screen readers (`role="img"` with an `aria-label`). The video itself is hidden from assistive technology.
-- The file is fetched about 200 px before it scrolls into view, not when the page loads.
 
 ## Placements
 
@@ -27,16 +27,30 @@ Thirteen slow, looping MP4 animations (800 px wide, 15 to 33 seconds each) were 
 | Year 11 Greenhouse gases (`topic=greenhouse&year=11`) | Opening of the lesson notes | Two-row table of energy transfers | `greenhouse-compare` | **Added.** It answers the lesson's opening question: why is Earth warmer than with no greenhouse effect? |
 | Year 11 Greenhouse gases | First teaching step (distinguish the radiation) | Radiation and greenhouse gases diagram | `greenhouse-steps` | **Replaced.** The animation follows the same sequence in six steps that use the AQA wording. |
 
-The GCSE Learn routes for osmosis, lungs and gas exchange, and series and parallel circuits open the Year 9 and Year 10 lessons above, so the animations reach GCSE learners through those lessons.
+The GCSE Learn routes for Osmosis, Active transport, lungs and gas exchange, and series and parallel circuits open the Year 9 and Year 10 lessons above, so the animations reach GCSE learners through those lessons.
 
-## Not placed yet
+### GCSE Learn tabs still in development
 
-| Animation | Why it is not placed | Where it would fit |
+Every GCSE subtopic has Learn, Revise and Challenge tabs. Where Learn has no lesson yet the tab keeps its "In development" label. For these subtopics the Learn page now shows the animation and its caption above the existing "Site in development" notice. Nothing else was written. The mapping is `GCSE_LEARN_ANIMATIONS` in `public/gcse/index.html`.
+
+| GCSE subtopic | Animation |
+| --- | --- |
+| Cell biology: Diffusion | `diffusion-gas`, then `diffusion-oxygen-cell` |
+| Cell biology: Osmosis (part 2) | `osmosis-red-blood-cells` |
+| Bonding, structure and the properties of matter: Metallic bonding, metals and alloys | `current-metal-wire` |
+
+When a real Learn lesson replaces one of these pages, move its animation into the lesson through `lesson-animation-placements.js` and delete its line from `GCSE_LEARN_ANIMATIONS`.
+
+## Not placed in a lesson yet
+
+All thirteen animations now appear somewhere. Four appear only on the GCSE Learn tabs above, because no lesson teaches that content yet:
+
+| Animation | Where it appears now | Where it would fit in a full lesson |
 | --- | --- | --- |
-| `diffusion-gas` | No KS3 or GCSE lesson teaches diffusion by itself. The Year 7 lesson teaches it through the lungs, so the alveolus animation is used. | A Learn lesson for GCSE Cell biology: Diffusion. |
-| `diffusion-oxygen-cell` | The photosynthesis lessons do not discuss gas exchange across a cell membrane. | The same Diffusion lesson, as a second example. |
-| `osmosis-red-blood-cells` | No lesson covers osmosis in animal cells. | The same Diffusion or an Osmosis part 2 lesson, as a contrast with the plant cell. |
-| `current-metal-wire` | No lesson covers metallic bonding or the movement of charge in a metal. GCSE Metallic bonding and Circuits, charge and current have no Learn page. | A Learn lesson for metallic bonding or for charge and current. |
+| `diffusion-gas` | GCSE Diffusion Learn tab | A Learn lesson for Cell biology: Diffusion. |
+| `diffusion-oxygen-cell` | GCSE Diffusion Learn tab | The same lesson, as a second example. |
+| `osmosis-red-blood-cells` | GCSE Osmosis (part 2) Learn tab | A lesson on osmosis in animal cells, as a contrast with the plant cell. |
+| `current-metal-wire` | GCSE Metallic bonding Learn tab | A lesson on metallic bonding or on charge and current. |
 
 The A-level (KS5) versions of the three osmosis animations ("water potential") are not used on any KS3 or KS4 page.
 
@@ -48,8 +62,8 @@ The A-level (KS5) versions of the three osmosis animations ("water potential") a
 
 ## Files added or changed
 
-- New: `public/assets/lesson-animation.js`, `lesson-animation.css`, `lesson-animation-placements.js` (Year 9 to 11 placements) and `public/assets/animations/` (13 MP4 files and 13 `-poster.png` stills, about 12 MB in total).
-- Changed: `public/assets/ks3-catalogue.js` (the two KS3 placements), `public/assets/school-catchup-lesson.js` (loads the placements) and the heads of `public/ks3/lesson/index.html` and `public/science-catch-up/lesson/index.html`.
+- New: `public/assets/lesson-animation.js`, `lesson-animation.css`, `lesson-animation-placements.js` (Year 9 to 11 placements), `scripts/check-lesson-animations.mjs` and `public/assets/animations/` (13 MP4 files and 13 `-poster.png` stills, about 12 MB in total).
+- Changed: `public/assets/ks3-catalogue.js` (the two KS3 placements), `public/assets/school-catchup-lesson.js` (loads the placements), `public/gcse/index.html` (loads the player and holds `GCSE_LEARN_ANIMATIONS`), the heads of `public/ks3/lesson/index.html` and `public/science-catch-up/lesson/index.html`, `scripts/browser-test-site.mjs` (serves `.mp4`) and `.github/workflows/browser-smoke.yml` (runs the new check).
 
 ## Adding another animation
 
@@ -59,4 +73,4 @@ The A-level (KS5) versions of the three osmosis animations ("water potential") a
 
 ## Checks run
 
-`check-site`, `check-flashcards`, `check-human-biology`, `check-ks3-routes`, `check-ks3-energy-light-electricity-routes`, `check-ks3-explanation-visuals`, `check-ks3-help-return`, `check-ks3-learn-practice`, `check-ks3-particle-animations`, `check-catchup-scaffolds`, `check-catchup-visual-integrity`, `check-gcse-b2-routes` and `check-instructional-layout` passed. `check-gcse-catchup` needs `axe-core`, which was not installed where this was built, so it still needs to run in the browser workflow. In a real browser the videos played, paused, stopped when scrolled away, started as stills with reduced motion, and caused no sideways scrolling at 390 px wide.
+`scripts/check-lesson-animations.mjs` (new, in the browser workflow) loads one page of each kind at 1280 px and at a 390 px touch phone. It confirms that each animation starts as a still with no video request, loops silently once Play is pressed, pauses, opens Enlarge at no less than the video's own width, closes with Escape and returns focus, and that no page blocks pinch zoom. Also passed: `check-lesson-media`, `check-gcse-b1-routes`, `check-gcse-b2-routes`, `check-gcse-c2-p2-routes`, `check-gcse-selection`, `check-gcse-resource-navigation`, `check-ks3-routes`, `check-ks3-energy-light-electricity-routes` and `check-ks3-learn-practice`. Earlier, `check-site`, `check-flashcards`, `check-human-biology`, `check-ks3-explanation-visuals`, `check-ks3-help-return`, `check-ks3-particle-animations`, `check-catchup-scaffolds`, `check-catchup-visual-integrity` and `check-instructional-layout` passed on the first version of the player. `check-gcse-catchup` needs `axe-core`, which was not installed where this was built, so it still needs to run in the browser workflow.
