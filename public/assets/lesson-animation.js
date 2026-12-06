@@ -1,8 +1,9 @@
 // Looping lesson animations: a silent MP4 shown as a still image until the
-// learner presses Play, then looping until they press Pause. Each has an
-// Enlarge button, a short caption and a text equivalent for screen readers.
-// The video file is not fetched until Play is pressed. The still image stays
-// if the video cannot load.
+// learner taps or clicks it, then looping until they tap or click it again.
+// The picture is one real button, so the keyboard and screen readers can use
+// it too. Each has a short caption and a text equivalent. The video file is
+// not fetched until the first tap. The still image stays if the video cannot
+// load.
 (() => {
   const base = "/assets/animations/";
 
@@ -97,44 +98,6 @@
     return node;
   };
 
-  // The video is decoration. The picture wrapper carries the text equivalent.
-  const makeVideo = (info, name) => {
-    const video = make("video");
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.preload = "none";
-    video.width = info.width;
-    video.height = info.height;
-    video.poster = base + name + "-poster.png";
-    video.setAttribute("aria-hidden", "true");
-    video.disablePictureInPicture = true;
-    video.disableRemotePlayback = true;
-    return video;
-  };
-
-  const makePicture = (info, video) => {
-    const picture = make("div", "lesson-animation-picture");
-    picture.setAttribute("role", "img");
-    picture.setAttribute("aria-label", info.title + ". " + info.description);
-    picture.style.aspectRatio = info.width + " / " + info.height;
-    // A large play mark on the still image. It is a pointer shortcut only. The
-    // Play button beside the picture is the control for keyboards and screen
-    // readers. Nothing else on the picture responds to a tap, so pinch and
-    // double-tap zoom on a phone are left alone.
-    const badge = make("span", "lesson-animation-badge");
-    badge.setAttribute("aria-hidden", "true");
-    picture.append(video, badge);
-    return { picture, badge };
-  };
-
-  const seek = (video, time) => {
-    if (!time) return;
-    const go = () => { try { video.currentTime = time; } catch (error) { /* keep the start */ } };
-    if (video.readyState >= 1) go();
-    else video.addEventListener("loadedmetadata", go, { once: true });
-  };
-
   customElements.define("lesson-animation", class extends HTMLElement {
     connectedCallback() {
       if (this.firstElementChild) return;
@@ -143,143 +106,77 @@
       if (!info) return;
       const id = "lesson-animation-" + (++counter);
       const file = base + name + ".mp4";
-      this.style.setProperty("--la-w", info.width);
-      this.style.setProperty("--la-h", info.height);
 
       const figure = make("figure", "lesson-animation");
-      const video = makeVideo(info, name);
-      const { picture, badge } = makePicture(info, video);
 
-      const bar = make("div", "lesson-animation-bar");
+      // The whole picture is one button: tap or click to play, again to pause.
+      // Nothing else is needed, and pinch zoom on a phone is not intercepted.
+      const picture = make("button", "lesson-animation-picture");
+      picture.type = "button";
+      picture.setAttribute("aria-describedby", id + "-description");
+      picture.style.aspectRatio = info.width + " / " + info.height;
+
+      // The video is decoration. The button's name and description carry the text.
+      const video = make("video");
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.width = info.width;
+      video.height = info.height;
+      video.poster = base + name + "-poster.png";
+      video.setAttribute("aria-hidden", "true");
+      video.disablePictureInPicture = true;
+      video.disableRemotePlayback = true;
+
+      // A play mark on the still image, so it is clear that it can be started.
+      const badge = make("span", "lesson-animation-badge");
+      badge.setAttribute("aria-hidden", "true");
+      picture.append(video, badge);
+
+      const description = make("span", "", info.description);
+      description.id = id + "-description";
+      description.hidden = true;
       const caption = make("figcaption", "", info.caption);
-      caption.id = id + "-caption";
-      const controls = make("div", "lesson-animation-controls");
-      const toggle = make("button", "learning-secondary lesson-animation-toggle");
-      toggle.type = "button";
-      toggle.setAttribute("aria-describedby", caption.id);
-      const enlarge = make("button", "learning-secondary lesson-animation-enlarge", "Enlarge");
-      enlarge.type = "button";
-      enlarge.setAttribute("aria-label", "Enlarge: " + info.title);
-      controls.append(toggle, enlarge);
-      bar.append(controls, caption);
-      figure.append(picture, bar);
+      figure.append(picture, description, caption);
       this.append(figure);
 
       let failed = false;
-      let dialog = null;
-      let large = null;
-      let largeToggle = null;
 
-      const label = (button, playing) => {
-        button.textContent = playing ? "Pause animation" : "Play animation";
-        button.setAttribute("aria-label", (playing ? "Pause animation: " : "Play animation: ") + info.title);
-      };
       const show = () => {
-        label(toggle, !video.paused);
-        figure.classList.toggle("is-playing", !video.paused);
-        if (large) {
-          label(largeToggle, !large.paused);
-          dialog.classList.toggle("is-playing", !large.paused);
-        }
+        const playing = !video.paused;
+        picture.setAttribute("aria-label", (playing ? "Pause animation: " : "Play animation: ") + info.title);
+        figure.classList.toggle("is-playing", playing);
       };
       // The file is fetched only when the learner first asks to see it move.
-      const start = target => {
+      const start = () => {
         if (failed) return;
-        if (!target.getAttribute("src")) {
-          target.preload = "metadata";
-          target.src = file;
+        if (!video.getAttribute("src")) {
+          video.preload = "metadata";
+          video.src = file;
         }
-        const promise = target.play();
+        const promise = video.play();
         if (promise) promise.catch(show);
       };
-      const flip = target => {
-        if (target.paused) start(target);
-        else target.pause();
-        show();
-      };
-      const fail = () => {
-        failed = true;
-        figure.classList.add("is-still");
-        toggle.hidden = true;
-        enlarge.hidden = true;
-        if (dialog?.open) dialog.close();
-      };
 
-      toggle.addEventListener("click", () => flip(video));
-      badge.addEventListener("click", () => flip(video));
-      video.addEventListener("play", show);
-      video.addEventListener("pause", show);
-      video.addEventListener("error", fail);
-
-      const build = () => {
-        dialog = make("dialog", "lesson-animation-large");
-        dialog.setAttribute("aria-labelledby", id + "-large-title");
-        const head = make("div", "lesson-animation-large-head");
-        const title = make("p", "lesson-animation-large-title", info.title);
-        title.id = id + "-large-title";
-        const buttons = make("div", "lesson-animation-controls");
-        largeToggle = make("button", "learning-secondary lesson-animation-toggle");
-        largeToggle.type = "button";
-        const close = make("button", "learning-secondary lesson-animation-close", "Close");
-        close.type = "button";
-        close.setAttribute("aria-label", "Close enlarged animation");
-        buttons.append(largeToggle, close);
-        const hint = make("p", "lesson-animation-large-hint", "Slide sideways, pinch to zoom, or turn your phone to see it all.");
-        head.append(title, buttons, hint);
-
-        // The enlarged picture is never smaller than the video's own size, so a
-        // narrow phone scrolls or pinch-zooms across it instead of shrinking it.
-        const scroller = make("div", "lesson-animation-large-scroll");
-        scroller.tabIndex = 0;
-        scroller.setAttribute("role", "region");
-        scroller.setAttribute("aria-label", "Enlarged animation. Scroll or pinch to look closer.");
-        large = makeVideo(info, name);
-        const bigger = makePicture(info, large);
-        scroller.append(bigger.picture);
-        dialog.append(head, scroller);
-
-        close.addEventListener("click", () => dialog.close());
-        largeToggle.addEventListener("click", () => flip(large));
-        bigger.badge.addEventListener("click", () => flip(large));
-        large.addEventListener("play", show);
-        large.addEventListener("pause", show);
-        large.addEventListener("error", fail);
-        dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-        dialog.addEventListener("close", () => {
-          const time = large.currentTime;
-          const wasPlaying = !large.paused;
-          large.pause();
-          if (large.getAttribute("src") && !failed) {
-            if (!video.getAttribute("src")) { video.preload = "metadata"; video.src = file; }
-            seek(video, time);
-          }
-          if (wasPlaying) start(video);
-          show();
-          enlarge.focus();
-        });
-        this.append(dialog);
-      };
-
-      if (typeof HTMLDialogElement !== "function") enlarge.hidden = true;
-      enlarge.addEventListener("click", () => {
-        if (failed) return;
-        if (!dialog) build();
-        const wasPlaying = !video.paused;
-        const time = video.currentTime;
-        video.pause();
-        // Open still if it was still, and carry on if it was playing.
-        if (time > 0 && !large.getAttribute("src")) { large.preload = "metadata"; large.src = file; }
-        seek(large, time);
-        dialog.showModal();
-        if (wasPlaying) start(large);
+      picture.addEventListener("click", () => {
+        if (video.paused) start();
+        else video.pause();
         show();
       });
-
+      video.addEventListener("play", show);
+      video.addEventListener("pause", show);
+      video.addEventListener("error", () => {
+        failed = true;
+        figure.classList.add("is-still");
+        picture.disabled = true;
+        picture.setAttribute("aria-label", info.title + " (animation unavailable)");
+      });
       show();
     }
 
     disconnectedCallback() {
-      this.querySelectorAll("video").forEach(video => video.pause());
+      this.querySelector("video")?.pause();
     }
   });
 })();

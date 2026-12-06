@@ -1,11 +1,7 @@
-/* Lesson animations: still until Play, then looping. See lesson-animation.js. */
+/* Lesson animations: still until tapped, then looping. See lesson-animation.js. */
 lesson-animation {
   display: block;
   margin-block: 1rem;
-}
-
-lesson-animation [hidden] {
-  display: none !important;
 }
 
 lesson-animation .lesson-animation {
@@ -14,13 +10,33 @@ lesson-animation .lesson-animation {
   margin: 0;
 }
 
-/* The picture keeps the video's own proportions, so nothing moves as it loads. */
+/* The whole picture is the play and pause control. It keeps the video's own
+   proportions, so nothing moves as it loads. */
 lesson-animation .lesson-animation-picture {
+  appearance: none;
+  display: block;
   position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
   border: 1px solid var(--line, #d4dcd8);
   border-radius: .875rem;
   background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+lesson-animation .lesson-animation-picture:disabled {
+  cursor: default;
+}
+
+lesson-animation .lesson-animation-picture:focus-visible {
+  outline: 3px solid var(--narajos-focus-ring, #1a5fb4);
+  outline-offset: 3px;
 }
 
 lesson-animation video {
@@ -28,10 +44,11 @@ lesson-animation video {
   width: 100%;
   height: auto;
   background: #fff;
+  pointer-events: none;
 }
 
-/* A play mark on the still image. Only this mark answers a tap on the picture,
-   so pinch and double-tap zoom on the rest of it still work. */
+/* A play mark on the still image. It disappears while the animation plays and
+   comes back when it is paused. */
 lesson-animation .lesson-animation-badge {
   position: absolute;
   inset-block-start: 50%;
@@ -43,7 +60,7 @@ lesson-animation .lesson-animation-badge {
   border-radius: 50%;
   background: rgba(16, 38, 32, .84);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, .9);
-  cursor: pointer;
+  pointer-events: none;
 }
 
 lesson-animation .lesson-animation-badge::before {
@@ -58,128 +75,19 @@ lesson-animation .lesson-animation-badge::before {
 }
 
 lesson-animation .is-playing .lesson-animation-badge,
-lesson-animation .is-still .lesson-animation-badge,
-lesson-animation dialog.is-playing .lesson-animation-badge {
+lesson-animation .is-still .lesson-animation-badge {
   display: none;
 }
 
-lesson-animation .lesson-animation-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: .5rem .875rem;
-  margin-block-start: .5rem;
-}
-
-lesson-animation .lesson-animation-controls {
-  display: flex;
-  flex: 0 1 auto;
-  flex-wrap: wrap;
-  gap: .5rem;
-  max-inline-size: 100%;
-}
-
-lesson-animation :is(.lesson-animation-toggle, .lesson-animation-enlarge, .lesson-animation-close) {
-  flex: 0 1 auto;
-  min-height: 44px;
-  min-width: 44px;
-  padding: .5rem .875rem;
-  border-radius: .55rem;
-  font: inherit;
-  font-weight: 600;
-  line-height: 1.2;
-  cursor: pointer;
-}
-
 lesson-animation figcaption {
-  flex: 1 1 16rem;
-  min-width: 0;
-  margin: 0;
+  margin: .5rem 0 0;
   color: var(--muted, inherit);
   font-size: .95rem;
   line-height: 1.55;
 }
 
-/* Enlarged view: fills the screen. The picture is never smaller than the
-   video's own size, so on a narrow phone it scrolls or pinch-zooms instead of
-   shrinking the labels. */
-lesson-animation dialog.lesson-animation-large {
-  box-sizing: border-box;
-  inline-size: 100%;
-  block-size: 100%;
-  max-inline-size: none;
-  max-block-size: none;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: var(--card, #fff);
-  color: inherit;
-}
-
-lesson-animation dialog.lesson-animation-large[open] {
-  display: flex;
-  flex-direction: column;
-}
-
-lesson-animation dialog.lesson-animation-large::backdrop {
-  background: rgba(0, 0, 0, .6);
-}
-
-lesson-animation .lesson-animation-large-head {
-  display: flex;
-  flex: none;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: .5rem .75rem;
-  padding: .5rem .75rem;
-  border-block-end: 1px solid var(--line, #d4dcd8);
-}
-
-lesson-animation .lesson-animation-large-title {
-  flex: 1 1 12rem;
-  min-width: 0;
-  margin: 0;
-  font-weight: 700;
-}
-
-lesson-animation .lesson-animation-large-hint {
-  flex: 1 1 100%;
-  margin: 0;
-  color: var(--muted, inherit);
-  font-size: .9rem;
-}
-
-@media (min-width: 53rem) {
-  lesson-animation .lesson-animation-large-hint {
-    display: none;
-  }
-}
-
-lesson-animation .lesson-animation-large-scroll {
-  flex: 1 1 auto;
-  min-height: 0;
-  padding: .75rem;
-  overflow: auto;
-  overscroll-behavior: contain;
-}
-
-lesson-animation .lesson-animation-large-scroll .lesson-animation-picture {
-  inline-size: clamp(calc(var(--la-w) * 1px), 96vw, calc(var(--la-w) * 1.5px));
-  margin-inline: auto;
-}
-
-@supports (height: 100dvh) {
-  lesson-animation .lesson-animation-large-scroll .lesson-animation-picture {
-    inline-size: max(
-      calc(var(--la-w) * 1px),
-      min(96vw, calc(var(--la-w) * 1.5px), calc((100dvh - 6.5rem) * var(--la-w) / var(--la-h)))
-    );
-  }
-}
-
 @media print {
-  lesson-animation :is(.lesson-animation-controls, .lesson-animation-badge, dialog) {
+  lesson-animation .lesson-animation-badge {
     display: none;
   }
 }
