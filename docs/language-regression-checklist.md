@@ -37,5 +37,6 @@ Run this checklist for any new or changed learner-facing content. It applies the
 
 - `node scripts/dump-ks3-text.mjs <folder>` saves the visible text of every KS3 Learn page and Revise task, so the text can be read or compared.
 - `node scripts/check-ks3-language.mjs` checks every Year 7 and 8 lesson automatically: question labels and hints, Start here wording, repeated diagrams, Revise questions and their hints, and control names.
+- `node scripts/audit-senior-text.mjs` and `node scripts/check-senior-language.mjs` do the same for the Year 9, 10 and 11 lessons. The GCSE audit is in [gcse-language-audit.md](gcse-language-audit.md).
 - Run the KS3 browser tests: `for s in scripts/check-ks3-*.mjs; do node "$s"; done`.
 - For a guided journey, open each question and its first clue in a browser. The KS3 audit ([ks3-language-audit.md](ks3-language-audit.md)) describes how.

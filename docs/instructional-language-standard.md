@@ -44,7 +44,9 @@ Procedural and operational text stays accessible on every course, however hard t
 | **Think back:** | One recall question about an earlier topic, at the start of a lesson | "Think back: What is an element made of?" |
 | **Start here:** | Instructions only, with no question marks | "Start here: Find neon. Then find the other elements in the same column." |
 | **Predict:** or **Think first:** | Something to think about without writing an answer, and how to check it | "Predict: … Then press “Leave the flask open” to check." |
+| **Do this first:** | A guided step to do before the question, such as measuring or sketching | "Do this first: Draw the circuit." |
 | **Question n of m** | A question the pupil answers and the site checks | Shown on each check card |
+| **Try it yourself** | The independent task at the end of a senior lesson | "Try it yourself" |
 | **Worked example:** | A model solution, placed just before the question it prepares for | "Worked example: Read Sample A" |
 
 ### Lesson structure
