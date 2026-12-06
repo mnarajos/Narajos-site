@@ -6,6 +6,8 @@ For new work and phased revisions, this standard takes precedence over conflicti
 
 The [public teaching-for-lasting-learning article](https://narajos.com/teaching-for-lasting-learning/) explains the educational philosophy and its sources for a public audience. It is not an implementation specification. Its discussion of retrieval, scaffolding, feedback and the difference between observable performance and learning is research-informed and conditional on context. Route names, button labels, layout and the default sequence below are site design choices used to apply those principles, not claims that research prescribes a particular interface.
 
+For the order of input and questions, how question demand rises (CRAS) and how support differs by route and stage, see the [learning sequence and progression standard](learning-sequence-and-progression-standard.md).
+
 ## Learning purposes and progression
 
 Use **Learn / Revise / Challenge** for learning routes where they are relevant. Learn is the normal starting point when available; where it is not yet available, start with available Revise content. Learners and teachers can also open available Revise and Challenge material, individual activities and full simulations directly. Route names describe a current purpose, not an attainment group: every route can serve learners across the attainment range, including those working towards the highest grades and further exploration.
