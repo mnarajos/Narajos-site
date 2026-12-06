@@ -333,7 +333,8 @@ try{
  await pilotPage.getByRole("link",{name:"Vaccination and the immune response",exact:true}).waitFor();
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),1);
  await pilotPage.goto(base+"/gcse/#topic-b3");
- await pilotPage.getByRole("region",{name:"Teaching and worked examples"})
+ await pilotPage.locator("details.gcse-teaching > summary").click();
+ await pilotPage.locator("details.gcse-teaching")
   .getByRole("link",{name:"Vaccination and the immune response",exact:true}).click();
  await pilotPage.locator(".school-completion").waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
