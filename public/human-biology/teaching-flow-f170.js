@@ -58,7 +58,8 @@
       "Read the red blood cell paragraph again. Separate what shape does from what haemoglobin does.", "Step 3: limit")
   ];
 
-  trace[2].diagrams = [].concat(lesson.modelDiagrams?.[2] || []);
+  // Later figure scripts add to modelDiagrams, so read them when the lesson renders.
+  Object.defineProperty(trace[2], "diagrams", {get: () => [].concat(lesson.modelDiagrams?.[2] || [])});
 
   const recap = [
     choice("Which pair is correct?", 1,
