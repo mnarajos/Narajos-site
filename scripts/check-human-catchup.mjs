@@ -64,9 +64,8 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f171");
     const areas = page.locator(".hb-unit-area-f171");
     assert.equal(await areas.count(), 5);
-    assert.equal(await page.getByText("Focused lessons", {exact:true}).count(), 4);
+    assert.equal(await page.getByText("Focused lessons", {exact:true}).count(), 5);
     assert(await areas.nth(1).getByText("Treating disease").isVisible(), "Later areas remain visible");
-    await areas.first().locator("summary").press("Enter");
     assert(await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).isVisible());
     await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).press("Enter");
     assert.match(page.url(), /#catchup\/f171\/1\.2\.1\.hiatus$/);
@@ -78,6 +77,8 @@ export async function checkHumanCatchup(browser, base) {
       await page.evaluate(key => localStorage.removeItem(key), localPractice);
       await open("catchup/" + key);
       await page.getByText(lesson.goal, { exact: true }).waitFor();
+      // One-page lessons alternate input and questions; check-human-sequence-pilot covers them.
+      if (lesson.flow) { assert(await page.locator(".hb-sequence").isVisible(), key); continue; }
       assert(await page.getByRole("heading", { name: "Understand the idea" }).isVisible(), key);
       const focused = /\.(counting|hiatus|hodgkin)$/.test(key);
       if (focused) {
@@ -964,18 +965,12 @@ export async function checkHumanCatchup(browser, base) {
     // Cell photographs and diagrams remain beside the facts they explain.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.1");
-    const cellEvidence = await page.locator(".hb-teach-explain").evaluate(element => {
-      const p = Array.from(element.children).filter(child => child.tagName === "P");
-      const imageSource = child => child?.querySelector("img")?.getAttribute("src") || "";
-      return [imageSource(p[0]?.nextElementSibling), imageSource(p[0]?.nextElementSibling?.nextElementSibling),
-        imageSource(p[1]?.nextElementSibling), imageSource(p[1]?.nextElementSibling?.nextElementSibling)];
-    });
-    assert.deepEqual(cellEvidence, ["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg", "/human-biology/white-cell-nuclei.svg", "/human-biology/white-cell-defence.svg"]);
-    assert.equal(await stage("independent").locator('img[src$="/white-cell-defence.svg"]').count(), 0);
+    const cellEvidence = await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section =>
+      Array.from(section.querySelectorAll("img")).map(img => img.getAttribute("src"))));
+    assert.deepEqual(cellEvidence, [["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg"], ["/human-biology/white-cell-nuclei.svg", "/human-biology/white-cell-defence.svg"]]);
 
     // Count and organelle diagrams follow the authored paragraph and model step.
     for (const [route, explain, worked] of [
-      ["f170/1.1.1", ["red-cell-section.svg", "white-cell-nuclei.svg"], ["red-cell-section.svg", "red-cell-section.svg", "red-cell-capacity.svg"]],
       ["f170/1.1.2.counting", ["cell-counting-chamber.svg", "cell-counting-impedance.svg"], ["cell-counting-chamber.svg", "cell-counting-clumps.svg"]],
       ["f170/1.1.3", ["cell-nucleus-traffic.svg", "cell-mito-protein-import.svg", "cell-er-comparison.svg", "cell-protein-routing.svg"], ["cell-nucleus-rer.svg", "cell-protein-routing.svg", "cell-secretion-failure.svg"]],
       ["f170/1.1.3.evidence", ["f170-ribosome-assembly.svg", "f170-ribosome-types.svg", "cell-er-comparison.svg"], ["cell-protein-routing.svg", "f170-enzyme-misrouting.svg"]],
@@ -1231,17 +1226,12 @@ export async function checkHumanCatchup(browser, base) {
     // Phagocyte granule delivery belongs with the white-cell comparison and is answer-sensitive.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.1");
-    const granuleFigure = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]').filter({has: page.locator('img[src="/human-biology/f170-phagocyte-granules.svg"]')});
-    const whiteCellTable = page.locator(".hb-teach-explain table").filter({has: page.getByText("How four white cells defend the body", {exact:true})});
-    assert(await granuleFigure.isVisible());
-    assert(await granuleFigure.evaluate((figure, table) => Boolean(figure.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING), await whiteCellTable.elementHandle()));
-    await expand(stage("independent"));
-    assert(await granuleFigure.isHidden());
-    await page.reload();
-    assert(await granuleFigure.isHidden());
-    assert(await page.locator("[data-hb-followup]").evaluate(element => element.hidden), "this lesson has no authored fresh check");
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await granuleFigure.isVisible());
+    const granuleFigure = page.locator('figure[data-hb-assessment-sensitive]').filter({has: page.locator('img[src="/human-biology/f170-phagocyte-granules.svg"]')});
+    assert.equal(await granuleFigure.count(), 0, "the granule diagram answers the written question, so it appears only after a response");
+    const applyCard = page.locator("[data-hb-seq-card]").filter({has: page.getByText(/Predict what a time-lapse study would show/)});
+    await applyCard.locator("textarea").fill("Entry looks normal but breakdown is slower.");
+    await applyCard.getByRole("button", {name: "Check", exact: true}).click();
+    assert(await granuleFigure.isVisible(), "the granule diagram supports comparison after the response");
 
     // The screening sequence answers independent practice and must hide when it starts.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
@@ -1283,16 +1273,12 @@ export async function checkHumanCatchup(browser, base) {
     await expand(page.locator(".hb-teach-explain"));
     assert(await oocyteRoute.isVisible());
 
-    // Red-cell flexibility and haemoglobin capacity address the same worked step.
+    // Red-cell flexibility and haemoglobin capacity sit beside the question that separates them.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.1");
-    const redCellModel = page.locator("[data-hb-model-step]");
-    await expand(redCellModel);
-    await redCellModel.getByRole("button", {name: "Show next step"}).click();
-    await redCellModel.getByRole("button", {name: "Show next step"}).click();
-    assert(await redCellModel.locator('li:nth-child(3) img[src$="/red-cell-capacity.svg"]').isVisible());
-    assert(await redCellModel.locator('li:nth-child(3) img[src$="/f170-red-cell-flexibility.svg"]').isVisible());
-    assert.equal(await stage("independent").locator('img[src$="/f170-red-cell-flexibility.svg"]').count(), 0);
+    const limitCard = page.locator("[data-hb-seq-card]").filter({has: page.getByText(/flexible cell with very little haemoglobin/)});
+    assert(await limitCard.locator('img[src$="/red-cell-capacity.svg"]').count() === 1);
+    assert(await limitCard.locator('img[src$="/f170-red-cell-flexibility.svg"]').count() === 1);
 
     // Oximetry directly answers the independent question: hide it until teaching resumes.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);

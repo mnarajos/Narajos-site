@@ -413,3 +413,13 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-key-ideas h2{font-size:1.1rem;margin:0 0 .5rem}
 .hb-more-practice h2{font-size:1.1rem;margin:1.2rem 0 .3rem;color:var(--brand)}
 .hb-unit-area-f171 .hb-focused-heading{padding:0 1rem}
+
+/* One-page lessons: input and questions alternate. */
+.hb-sequence .hb-seq-input,.hb-sequence .hb-seq-ask,.hb-sequence .hb-seq-set{margin-top:1rem}
+.hb-sequence .hb-seq-ask,.hb-sequence .hb-seq-set{border-left:4px solid var(--teal,#0f766e)}
+.hb-seq-card fieldset{border:0;margin:0;padding:0}
+.hb-seq-card legend{font-weight:600;margin-bottom:.6rem}
+.hb-seq-label{margin:0 0 .35rem;font-size:.85rem;font-weight:600;color:var(--muted,#5b6770)}
+.hb-seq-reteach{margin-top:.6rem}
+.hb-seq-praise{margin:.5rem 0 0}
+.hb-seq-card .hb-controls,.hb-seq-card .hb-seq-next{margin-top:.75rem}

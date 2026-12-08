@@ -817,8 +817,8 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   var interactive=sim?'<details class="hb-inline-model"'+(simulationStage?' open':'')+'><summary>Open the reproductive pathway model</summary>'+sim.render(reviewFigures)+'</details>':"";
   render('<div class="k-wrap k-catchup-concept" data-unit="'+unit+'">'+breadcrumb+
    '<div class="k-eyebrow">'+esc(learningContext)+'</div><h1>'+esc(topic)+'</h1>'+routes+
-   teaching.render(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(unit==="f170"&&["1.1.1","1.1.3","1.2.1","3.3.2"].includes(id)?recap:(unit==="f170"||unit==="f171"?"":recap))+related})+'</div>');
-  teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
+   (lesson.flow&&window.KeystoneHumanSequence?window.KeystoneHumanSequence.render:teaching.render)(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(lesson.flow?"":unit==="f170"&&["1.1.1","1.1.3","1.2.1","3.3.2"].includes(id)?recap:(unit==="f170"||unit==="f171"?"":recap))+related})+'</div>');
+  if(lesson.flow&&window.KeystoneHumanSequence)window.KeystoneHumanSequence.mount(document,unit+"/"+lessonId,lesson);else teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
   if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum")||(id==="3.1.2"&&explanationTarget==="diabetes")||(id==="3.2.1"&&["reflex","myelin"].includes(explanationTarget))||(id==="3.3.1"&&["gamete-contributions","testis"].includes(explanationTarget))||(id==="3.3.2"&&explanationTarget==="reproductive-hormones"))){
    var target=document.querySelector('[data-hb-explanation="'+explanationTarget+'"]');
    if(target)target.focus();
