@@ -64,9 +64,8 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f171");
     const areas = page.locator(".hb-unit-area-f171");
     assert.equal(await areas.count(), 5);
-    assert.equal(await page.getByText("Focused lessons", {exact:true}).count(), 4);
+    assert.equal(await page.getByText("Focused lessons", {exact:true}).count(), 5);
     assert(await areas.nth(1).getByText("Treating disease").isVisible(), "Later areas remain visible");
-    await areas.first().locator("summary").press("Enter");
     assert(await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).isVisible());
     await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).press("Enter");
     assert.match(page.url(), /#catchup\/f171\/1\.2\.1\.hiatus$/);
