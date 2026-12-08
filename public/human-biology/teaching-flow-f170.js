@@ -58,6 +58,30 @@
       "Read the red blood cell paragraph again. Separate what shape does from what haemoglobin does.", "Step 3: limit")
   ];
 
+  const stem = [
+    choice("Where do adult blood-forming stem cells occur?", 1,
+      [["In mature red blood cells.", "Mature red cells have no nucleus and cannot divide."],
+       ["In the bone marrow.", ""],
+       ["In the walls of capillaries only.", "Blood cells are made in the bone marrow."]],
+      "Adult blood-forming stem cells are found in the bone marrow, where new blood cells are made.",
+      ["Think about where blood cells are made."],
+      "Read the stem cell paragraph again and find where adult stem cells stay.", "Recall"),
+    choice("A resting adult stem cell begins to divide after nearby cells are lost. What triggers this?", 0,
+      [["Local signals from the surrounding tissue.", ""],
+       ["The cell becomes pluripotent.", "An adult stem cell stays an adult stem cell. It responds to its surroundings."],
+       ["The cell loses its nucleus.", "A dividing cell needs its nucleus."]],
+      "A quiescent adult stem cell can be activated by local signals, then divide and produce a cell that differentiates.",
+      ["Think about what the cell can detect nearby."],
+      "Read the stem cell paragraph again and find what activates a resting stem cell.", "Explain"),
+    choice("How does a pluripotent stem cell differ from an adult stem cell?", 2,
+      [["It cannot divide.", "Stem cells divide. The difference is what they can become."],
+       ["It only forms blood cells.", "That describes a blood-forming adult stem cell."],
+       ["It can form a wider range of cell types.", ""]],
+      "A pluripotent stem cell can form many body-tissue cell types, while an adult stem cell is limited to the cell types of its own tissue.",
+      ["Compare what each cell can become."],
+      "Look at the diagram and compare what each stem cell can form.", "Compare")
+  ];
+
   // Later figure scripts add to modelDiagrams, so read them when the lesson renders.
   Object.defineProperty(trace[2], "diagrams", {get: () => [].concat(lesson.modelDiagrams?.[2] || [])});
 
@@ -86,13 +110,18 @@
 
   lesson.flow = [
     {type: "ask", heading: "Check your prior understanding", q: prior},
-    {type: "input", heading: "Red blood cells", explain: [0]},
+    {type: "input", key: "red", heading: "Red blood cells", explain: [0]},
     {type: "ask", q: recallRed},
     {type: "input", heading: "White blood cells", explain: [1], table: true},
     {type: "set", qs: [recallWhite, lesson.guided]},
-    {type: "set", heading: "Trace oxygen into a red cell", intro: "Answer each question in turn. Each answer builds on the last, and the hint gives the next step.", qs: trace},
-    {type: "ask", heading: "Try it yourself", q: lesson.apply},
-    {type: "set", heading: "Check the lesson", qs: recap}
+    {type: "input", heading: "Stem cells", paragraphs: [
+      "Adult stem cells stay in particular tissues, such as the bone marrow where blood cells are made. Most of the time they are quiescent, which means they rest and do not divide.",
+      "A local signal, for example after cells are lost, can activate a stem cell. It divides, and one of the new cells can differentiate into a specialised cell. Pluripotent stem cells can form a wider range of cell types than adult stem cells."
+    ], figures: () => window.HumanF170StemRecapFigures?.["f170/1.1.1/2"] || []},
+    {type: "set", id: "stem", qs: stem},
+    {type: "set", id: "q5", reteachInput: "red", heading: "Trace oxygen into a red cell", intro: "Answer each question in turn. Each answer builds on the last, and the hint gives the next step.", qs: trace},
+    {type: "ask", id: "q6", heading: "Try it yourself", q: lesson.apply},
+    {type: "set", id: "q7", heading: "Check the lesson", qs: recap}
   ];
   lesson.apply.reteach = "Separate the evidence for entry from the evidence for breakdown.";
   // The granule diagram answers this question, so it appears after the learner has compared their explanation.

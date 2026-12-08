@@ -423,3 +423,7 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-seq-reteach{margin-top:.6rem}
 .hb-seq-praise{margin:.5rem 0 0}
 .hb-seq-card .hb-controls,.hb-seq-card .hb-seq-next{margin-top:.75rem}
+
+/* Extra lessons sit under the numbered lesson they extend. */
+.hb-lesson-sub{margin-left:1.25rem;border-left:3px solid var(--brand);font-size:.95em}
+.hb-sub-kicker{display:block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5b6770);margin-bottom:.1rem}

@@ -27,7 +27,7 @@ export async function checkHumanSequencePilot(browser, base) {
     // A set shows one question at a time.
     const set = page.locator("[data-hb-seq-set]").first();
     assert.equal(await set.locator("[data-hb-seq-card]:not([hidden])").count(), 1);
-    const trace = page.locator("[data-hb-seq-set]").nth(1);
+    const trace = page.locator("[data-hb-seq-set]").filter({ hasText: "Trace oxygen into a red cell" });
     const before = await page.evaluate(() => document.documentElement.scrollHeight);
     assert.equal(await trace.locator("[data-hb-seq-card]:not([hidden])").count(), 1);
     const card = trace.locator("[data-hb-seq-card]").first();
@@ -43,5 +43,36 @@ export async function checkHumanSequencePilot(browser, base) {
     await page.locator(".hb-sequence").waitFor();
     assert.equal(await page.locator('[data-hb-seq-card]').first().locator('[data-learning-feedback="correct"]').count(), 1);
     assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+}
+
+// Answers saved before the stem cell section was added keep their place: the oxygen set
+// (q5-*), written response (q6) and recap (q7-*) must not shift or skip.
+export async function checkHumanSequenceSavedAnswers(browser, base) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const saved = {
+    "f170/1.1.1": {
+      "q5-0": { selected: 1, solved: true },
+      q6: { draft: "My saved written response", attempted: true, solved: true },
+      "q7-0": { selected: 0, solved: true }
+    }
+  };
+  await page.addInitScript(value => localStorage.setItem("narajos-human-sequence-v1", JSON.stringify(value)), saved);
+  try {
+    await page.goto(`${base}/human-biology/#catchup/f170/1.1.1`);
+    await page.locator(".hb-sequence").waitFor();
+    const visible = set => set.locator("[data-hb-seq-card]:not([hidden])");
+    const oxygen = page.locator("[data-hb-seq-set]").filter({ hasText: "Trace oxygen into a red cell" });
+    assert.equal(await visible(oxygen).count(), 1);
+    assert.match(await visible(oxygen).innerText(), /losing the nucleus/i, "the unanswered oxygen question is next, not skipped");
+    const written = page.locator('[data-hb-seq-card="q6"]');
+    assert.equal(await written.locator("textarea").inputValue(), "My saved written response");
+    assert.equal(await written.getByText("Compare with the model").count(), 1, "the saved written response still shows");
+    const recap = page.locator("[data-hb-seq-set]").filter({ hasText: "Check the lesson" });
+    assert.match(await visible(recap).innerText(), /unusual nuclear shape/i, "the recap resumes after its saved answer");
+    assert.equal(await page.locator('[data-hb-seq-card="stem-0"]:not([hidden])').count(), 1, "stem cell questions start unanswered with their own ids");
+    const back = await oxygen.locator("a[data-hb-seq-back]").first().getAttribute("href");
+    assert.equal(back, "#hb-seq-input-red", "oxygen Reteach returns to Red blood cells");
+    assert.equal(await page.locator(back).innerText(), "Red blood cells");
   } finally { await page.close(); }
 }
