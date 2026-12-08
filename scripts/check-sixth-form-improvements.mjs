@@ -60,7 +60,8 @@ try {
   for(const id of ['1.1.1','1.1.3','1.2.1','3.3.2']) {
    await page.goto(base+'/human-biology/#learn/'+id);
    await page.waitForURL('**/#catchup/f170/'+id);
-   assert.equal(await page.getByText('Review the key ideas').count(),1);
+   // 1.1.1 is a one-page lesson whose recap is a question set at the end.
+   assert.equal(await page.getByText('Review the key ideas').count(),id==='1.1.1'?0:1);
   }
   await page.close();
  }
