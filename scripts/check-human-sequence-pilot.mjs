@@ -76,3 +76,38 @@ export async function checkHumanSequenceSavedAnswers(browser, base) {
     assert.equal(await page.locator(back).innerText(), "Red blood cells");
   } finally { await page.close(); }
 }
+
+// F170 1.1.3 uses the same one-page layout: teaching in four chunks with recall questions,
+// a traced worked example as questions, a written response and a recap set.
+export async function checkHumanSequence113(browser, base) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  try {
+    await page.goto(`${base}/human-biology/#catchup/f170/1.1.3`);
+    await page.locator(".hb-sequence").waitFor();
+    assert.equal(await page.locator("[data-hb-stage], details.hb-prerequisite").count(), 0, "no staged layout");
+    assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0);
+    assert.equal(await page.locator("summary", { hasText: "Review the key ideas" }).count(), 0);
+    const reading = await page.locator(".hb-seq-input h2").allInnerTexts();
+    assert.deepEqual(reading, ["The nucleus and nucleolus", "Mitochondria", "Rough and smooth ER, and ribosomes", "The Golgi and lysosomes"]);
+    assert.equal(await page.locator(".hb-seq-input img").count(), 5, "every teaching diagram is still shown");
+    const trace = page.locator("[data-hb-seq-set]").filter({ hasText: "Trace a secreted enzyme through the cell" });
+    assert.equal(await trace.locator("[data-hb-seq-card]:not([hidden])").count(), 1);
+    assert.equal(await trace.locator("img").count(), 3, "worked-example diagrams sit beside their questions");
+    const first = trace.locator("[data-hb-seq-card]").first();
+    await first.getByRole("button", { name: "Hint", exact: true }).click();
+    assert.equal(await first.locator(".hb-hints li").count(), 1);
+    await first.getByLabel(/Made on ribosomes attached/).check();
+    await first.getByRole("button", { name: "Check", exact: true }).click();
+    assert.equal(await first.locator('[data-learning-feedback="correct"]').count(), 1);
+    const apply = page.locator('[data-hb-seq-card="apply"]');
+    await apply.locator("textarea").fill("Sorting out of the Golgi is impaired.");
+    await apply.getByRole("button", { name: "Check", exact: true }).click();
+    assert.equal(await apply.getByText("Compare with the model").count(), 1);
+    await page.reload();
+    await page.locator(".hb-sequence").waitFor();
+    assert.equal(await page.locator('[data-hb-seq-card="apply"] textarea').inputValue(), "Sorting out of the Golgi is impaired.");
+    assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+}

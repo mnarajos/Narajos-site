@@ -32,7 +32,7 @@
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
-    if (item.table) parts.push(table(lesson.compare));
+    if (item.table) parts.push(table(lesson.compare || lesson.table));
     return '<section class="paper panel hb-seq-input"><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + '</section>';
   }
 

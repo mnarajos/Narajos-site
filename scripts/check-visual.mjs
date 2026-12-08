@@ -4,7 +4,7 @@ import {checkHumanAssessment} from "./check-human-assessment.mjs";
 import {checkHumanReliability} from "./check-human-reliability.mjs";
 import {checkHumanCatchup} from "./check-human-catchup.mjs";
 import {checkHumanMembranePilot} from "./check-human-membrane-pilot.mjs";
-import {checkHumanSequencePilot, checkHumanSequenceSavedAnswers} from "./check-human-sequence-pilot.mjs";
+import {checkHumanSequencePilot, checkHumanSequenceSavedAnswers, checkHumanSequence113} from "./check-human-sequence-pilot.mjs";
 import {checkALevelExam} from "./check-alevel-exam.mjs";
 import {checkGCSECatchup} from "./check-gcse-catchup.mjs";
 import {checkGCSEPhotosynthesisPilot} from "./check-gcse-photosynthesis-pilot.mjs";
@@ -30,6 +30,7 @@ try {
   await checkHumanMembranePilot(browser,base);
   await checkHumanSequencePilot(browser,base);
   await checkHumanSequenceSavedAnswers(browser,base);
+  await checkHumanSequence113(browser,base);
   await checkTeachingArticle(browser,base,{audit:axe.source});
   await checkCompactCatchupFigures(browser,base);
   await checkLearningNavigation(browser,base);
