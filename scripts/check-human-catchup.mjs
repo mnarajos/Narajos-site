@@ -967,7 +967,7 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f170/1.1.1");
     const cellEvidence = await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section =>
       Array.from(section.querySelectorAll("img")).map(img => img.getAttribute("src"))));
-    assert.deepEqual(cellEvidence, [["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg"], ["/human-biology/white-cell-nuclei.svg", "/human-biology/white-cell-defence.svg"]]);
+    assert.deepEqual(cellEvidence, [["/assets/micrographs/hb-blood-cells-sem.webp", "/human-biology/red-cell-section.svg"], ["/human-biology/white-cell-nuclei.svg", "/human-biology/white-cell-defence.svg"], ["/human-biology/f170-stem-cell-states.svg"]]);
 
     // Count and organelle diagrams follow the authored paragraph and model step.
     for (const [route, explain, worked] of [

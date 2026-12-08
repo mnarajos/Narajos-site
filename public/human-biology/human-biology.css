@@ -444,3 +444,7 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-seq-reteach summary{color:var(--hb-ask-label);font-weight:600;cursor:pointer}
 .hb-sequence .hb-seq-input h2{color:var(--hb-ask-label)}
 .hb-seq-card .hb-feedback{background:var(--hb-opt-bg);color:var(--hb-ask-ink);border-color:var(--hb-ask-edge)}
+
+/* Extra lessons sit under the numbered lesson they extend. */
+.hb-lesson-sub{margin-left:1.25rem;border-left:3px solid var(--brand);font-size:.95em}
+.hb-sub-kicker{display:block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5b6770);margin-bottom:.1rem}

@@ -317,11 +317,11 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){retur
 function crumb(to,text){return '<p class="crumb"><a href="#'+esc(to)+'">← '+esc(text)+'</a></p>';}
 function unitKind(unit){return unit==="f170"||unit==="f171"?"Externally assessed":"NEA knowledge support";}
 const focusedLessons={
- "f170/1.1.2.counting":{area:"a1",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
+ "f170/1.1.2.counting":{area:"a1",section:"1.1.2",title:"Choosing a cell-counting method",practice:"f170-cell-counting-transfer",lines:[
   "A haemocytometer uses a ruled grid and known depth. Visible cells are counted in a defined volume, with any dilution allowed for.",
   "A Coulter counter registers electrical pulses when particles pass through an aperture, allowing rapid counting and size estimation. Clumps and similarly sized debris can distort the result."
  ]},
- "f170/2.1.4.graft":{area:"a2",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
+ "f170/2.1.4.graft":{area:"a2",section:"2.1.4",title:"Trace a transplanted kidney’s connections",practice:"2.1.4",lines:[
   "The donor kidney is usually placed low in the recipient’s abdomen. Follow the blood supply and the route from the kidney to the bladder."
  ]},
  "f171/1.2.1.hiatus":{area:"a1",title:"Hiatus hernia and reflux",practice:"f171-hiatus-mechanism-transfer",lines:[
@@ -341,7 +341,7 @@ function indexComparisons(){
  for(const [key,lesson] of Object.entries(window.KeystoneHumanLessons || {})){
  const area=/^f170\/2\.1\.3\./.test(key)?"a2":(/^f171\/1\.[23]\.1\./.test(key)||/^f170\/1\.1\.[1345]\./.test(key))?"a1":null;
  if(area && lesson.title && !focusedLessons[key]){
-  focusedLessons[key]={area,title:lesson.title,practice:lesson.practice || key.split("/")[1].split(".").slice(0,3).join("."),lines:lesson.explain};
+  focusedLessons[key]={area,section:key.split("/")[1].split(".").slice(0,3).join("."),title:lesson.title,practice:lesson.practice || key.split("/")[1].split(".").slice(0,3).join("."),lines:lesson.explain};
  }
 }
 }
@@ -449,14 +449,18 @@ function showHome(render){
 function focusedLessonLinks(unit,area){
  const links=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===area);
  return (links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
-  esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div><small>Guided lesson</small></a>').join("");
+  esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
+}
+// Extra lessons sit directly under the numbered lesson whose section they belong to.
+function focusedSubRows(unit,sectionId){
+ return Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.section===sectionId).map(([key,lesson])=>'<a class="lesson hb-lesson-link hb-lesson-sub" href="#catchup/'+esc(key)+'"><div><span class="hb-sub-kicker">Go deeper</span><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
 }
 function areaLessons(unit,a,heading){
  var h="";
   if(unit==="f170"){
    h+='<section class="hb-learn-sections">'+(heading?'<h2>'+esc(a.title)+'</h2>':'')+'<div class="lesson-list">';
-   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div><small>'+(lessonFor(unit,s.id)?'Guided lesson':'Recap')+'</small></a>';});
-   h+=focusedLessonLinks(unit,a.code)+'</div></section>';
+   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div></a>'+focusedSubRows(unit,s.id);});
+   h+='</div></section>';
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
    h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
