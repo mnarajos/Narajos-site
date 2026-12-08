@@ -56,21 +56,28 @@
       '<div class="actions hb-seq-next" hidden><button type="button" class="button primary" data-hb-seq="next">Next question</button></div></form>';
   }
 
+  // Saved answers are keyed by these ids. An item keeps its saved id by naming it
+  // (`id: "q5"`), so inserting teaching earlier in the lesson never shifts answers.
+  function itemId(item, at) { return item.id || "q" + at; }
+
   function render(lesson, context) {
-    let n = 0, lastInput = "";
+    let lastInput = "";
+    const inputIds = {};
+    lesson.flow.forEach((item, at) => { if (item.type === "input") inputIds[item.key || at] = "hb-seq-input-" + (item.key || at); });
     const body = lesson.flow.map((item, at) => {
+      const base = itemId(item, at);
       if (item.type === "input") {
-        lastInput = "hb-seq-input-" + at;
+        lastInput = inputIds[item.key || at];
         return inputHTML(lesson, item, lastInput);
       }
+      const back = item.reteachInput ? inputIds[item.reteachInput] : lastInput;
       if (item.type === "ask") {
-        n += 1;
-        return '<section class="paper panel hb-seq-ask">' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') + card(item.q, "q" + at, lastInput, false) + '</section>';
+        return '<section class="paper panel hb-seq-ask"><p class="hb-zone-label hb-zone-question">Question</p>' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') + card(item.q, base, back, false) + '</section>';
       }
       // A set shows one question at a time in the same frame.
-      return '<section class="paper panel hb-seq-set" data-hb-seq-set>' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') +
+      return '<section class="paper panel hb-seq-set" data-hb-seq-set><p class="hb-zone-label hb-zone-question">Questions</p>' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') +
         (item.intro ? '<p>' + esc(item.intro) + '</p>' : '') +
-        item.qs.map((q, i) => card(q, "q" + at + "-" + i, lastInput, i > 0)).join("") + '</section>';
+        item.qs.map((q, i) => card(q, base + "-" + i, back, i > 0)).join("") + '</section>';
     }).join("");
     return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + body +
       (context.method || "") + (context.related || "") + '</div>';
@@ -80,8 +87,9 @@
     const record = load()[key] || {};
     const questionById = {};
     lesson.flow.forEach((item, at) => {
-      if (item.type === "ask") questionById["q" + at] = item.q;
-      if (item.type === "set") item.qs.forEach((q, i) => { questionById["q" + at + "-" + i] = q; });
+      const base = itemId(item, at);
+      if (item.type === "ask") questionById[base] = item.q;
+      if (item.type === "set") item.qs.forEach((q, i) => { questionById[base + "-" + i] = q; });
     });
     const save = () => store(key, record);
 
