@@ -537,7 +537,6 @@ try{
  assert(await desktop.getByRole("heading",{name:"Topics",exact:true}).isVisible());
  const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
  assert(await examFocus.isHidden());
- await desktop.getByText("More practice options",{exact:true}).click();
  assert(await examFocus.isVisible());
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");
@@ -567,7 +566,6 @@ try{
  await desktop.getByRole("link",{name:"← Home",exact:true}).click();
  // Generated skills use the same real DOM checker and navigation protection.
  await desktop.locator('.hb-unit-list a[href="#challenge/f170"]').click();
- await desktop.getByText("More practice options",{exact:true}).press("Enter");
  await desktop.getByRole("link",{name:"Skills Practice",exact:true}).click();
  await desktop.getByRole("link",{name:"All skills",exact:true}).click();
  await desktop.waitForURL("**/#skills");
@@ -612,7 +610,6 @@ try{
  await screen(desktop,"human-skill-graph");
  await desktop.goto(base+"/human-biology/#catchup/f171",{waitUntil:"load"});
  const immuneArea=desktop.locator(".hb-unit-area-f171").filter({has:desktop.locator('a[href="#catchup/f171/3.2.2"]')});
- await immuneArea.getByText("Focused lessons",{exact:true}).press("Enter");
  await immuneArea.locator('a[href="#catchup/f171/3.2.2"]').click();
  await desktop.locator(".k-catchup-concept").waitFor({state:"visible",timeout:10000});
  assert((await desktop.locator("main").innerText()).includes("Vaccine types"),"F171 vaccine catch-up not visible");
@@ -1219,7 +1216,6 @@ try{
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
  await navPage.locator("#leave-confirm").click();
- await navPage.getByText("More practice options",{exact:true}).click();
  await navPage.getByRole("link",{name:/Clinical case questions/}).click();
  await navPage.getByRole("link",{name:/Follow-up after screening/}).click();
  await navPage.locator("#k-written").fill("Only 45 of the 60 people with a positive screen attended follow-up.");
