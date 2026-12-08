@@ -64,9 +64,8 @@ export async function checkHumanCatchup(browser, base) {
     await open("catchup/f171");
     const areas = page.locator(".hb-unit-area-f171");
     assert.equal(await areas.count(), 5);
-    assert.equal(await page.getByText("Focused lessons", {exact:true}).count(), 4);
+    assert.equal(await page.getByText("Focused lessons", {exact:true}).count(), 5);
     assert(await areas.nth(1).getByText("Treating disease").isVisible(), "Later areas remain visible");
-    await areas.first().locator("summary").press("Enter");
     assert(await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).isVisible());
     await areas.first().getByRole("link", {name:"Hiatus hernia and reflux"}).press("Enter");
     assert.match(page.url(), /#catchup\/f171\/1\.2\.1\.hiatus$/);
@@ -86,15 +85,11 @@ export async function checkHumanCatchup(browser, base) {
         assert(href.includes("-transfer?from=catchup/" + key), key);
       }
       if (lesson.revision && !focused && !lesson.title && (key.startsWith("f170/") || key.startsWith("f171/"))) {
-        if (key === "f170/1.1.1") {
-          await page.getByText("Related learning and practice", {exact:true}).press("Enter");
-        }
         const authoredPractice = {
           "f170/4.1.2": ["Practise fungal structure and nutrition", "p-micro-hypha"],
           "f170/4.1.5": ["Practise viral dependence on host cells", "p-micro-virus"],
           "f170/4.2": ["Practise evaluating microbiota claims", "p-micro-microbiota"]
         }[key];
-        if (authoredPractice) await page.getByText("Related learning and practice", {exact: true}).press("Enter");
         const buildLink = authoredPractice
           ? page.getByRole("link", {name: authoredPractice[0], exact: true})
           : key === "f170/1.1.1"
@@ -168,7 +163,6 @@ export async function checkHumanCatchup(browser, base) {
       Boolean(group.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING),
     await fractionation.elementHandle()));
     assert(await page.getByText(/particles that collect at the bottom|material that collects at the bottom/).isVisible());
-    await page.getByText("Related learning and practice", {exact:true}).press("Enter");
     await page.getByRole("link", {name:"Practise separating cell fractions"}).press("Enter");
     await page.getByRole("radio", {name:/Pellet P, containing most of the nuclei/}).check();
     await page.locator('[data-k-action="check"]').press("Enter");
@@ -186,7 +180,6 @@ export async function checkHumanCatchup(browser, base) {
     await page.getByText("Pellet Q forms during the second spin; it cannot already be the starting material for that spin.", {exact:true}).waitFor();
     assert.equal(await page.getByText("The first pellet is left in its tube. Follow the liquid transferred into the clean tube.", {exact:true}).count(), 0, "Feedback follows the selected option");
     await open("catchup/f170/1.1.2");
-    await page.getByText("Related learning and practice", {exact:true}).press("Enter");
     await page.getByRole("link", {name:"Apply fractionation to a fresh sample"}).press("Enter");
     const fractionAnswer = "The supernatant moved on; the target organelles later settled in B. Other material could still be there.";
     await page.locator("#k-written").fill(fractionAnswer);
@@ -449,7 +442,6 @@ export async function checkHumanCatchup(browser, base) {
     await page.locator(".k-question-view").waitFor();
     assert.deepEqual((await saved(skillKey)).queue, skill.queue);
     await open("catchup/f170/1.1.2");
-    await page.getByText("Related learning and practice", { exact: true }).click();
     await page.getByRole("link", { name: /Practise microscopy and cell measurements/i }).click();
     await page.locator(".k-question-view").waitFor();
     assert.deepEqual((await saved(practiceKey)).queue, standard.queue);

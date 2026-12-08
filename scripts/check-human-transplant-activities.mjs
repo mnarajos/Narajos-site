@@ -20,12 +20,10 @@ export async function checkHumanTransplantActivities(browser, base) {
     await page.emulateMedia({reducedMotion: "reduce"});
     await page.goto(`${base}/human-biology/`);
     await f170();
-    await main.getByText("More practice options", {exact: true}).click();
     await main.getByRole("link", {name: "Build Understanding", exact: true}).click();
     await activity(kidneyTitle).waitFor();
     assert(await activity(judgementTitle).isVisible());
     await main.getByRole("link", {name: /Unit overview/}).click();
-    await main.getByText("More practice options", {exact: true}).click();
     await main.getByRole("link", {name: "Skills Practice", exact: true}).click();
     await activity(kidneyTitle).click();
     await main.getByRole("heading", {name: kidneyTitle}).waitFor();

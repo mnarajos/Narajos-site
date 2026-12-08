@@ -436,7 +436,7 @@ function relatedLinks(unit,id,origin,practice,label,back){
   further+='<a href="#'+(deck?"cards/f171-"+id:"flashcards/f171")+'">'+(deck?"Flashcards for this topic":"F171 flashcards")+'</a>';
  }
  return '<nav class="hb-teach-related" aria-label="Related learning">'+primary+
-  (further?'<details><summary>'+(other.length?'Related learning and practice':'More practice for this topic')+'</summary>'+further+'</details>':"")+'</nav>';
+  (further?'<h2 class="hb-related-heading">'+(other.length?'Related learning and practice':'More practice for this topic')+'</h2><div class="hb-teach-related-more">'+further+'</div>':"")+'</nav>';
 }
 function showHome(render){
  var h='<div class="k-wrap">'+crumb("home","Home")+'<div class="k-unit-hero"><div class="k-eyebrow">Your learning companion</div><h1>Learn</h1><p>Choose a unit to find explanations and worked examples.</p></div><div class="k-unit-tiles">';
@@ -448,8 +448,8 @@ function showHome(render){
 }
 function focusedLessonLinks(unit,area){
  const links=Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.area===area);
- return links.map(([key,lesson])=>'<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/'+
-  esc(key)+'">'+esc(lesson.title)+'</a></div>').join("");
+ return (links.length?'<h3 class="hb-focused-heading">Focused lessons</h3>':'')+links.map(([key,lesson])=>'<a class="lesson hb-lesson-link" href="#catchup/'+
+  esc(key)+'"><div><strong>'+esc(lesson.title)+'</strong></div><small>Guided lesson</small></a>').join("");
 }
 function areaLessons(unit,a,heading){
  var h="";
@@ -459,7 +459,7 @@ function areaLessons(unit,a,heading){
    h+=focusedLessonLinks(unit,a.code)+'</div></section>';
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
-   h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<details class="hb-area-lessons"><summary>Focused lessons</summary><div class="hb-area-lesson-links">':'');
+   h+=(unit==="f171"?'<section class="hb-unit-area hb-unit-area-f171">':'')+'<a class="k-area k-catchup-area" href="#catchup/'+unit+'/'+a.code+'"><span class="k-area-num">'+a.code.slice(1)+'</span><span class="k-area-label"><strong>'+esc(a.title)+'</strong><small>'+(lessonFor(unit,a.code)?'Guided lesson':'Short recap')+'</small></span><span aria-hidden="true">›</span></a>'+(hasFocusedLessons?'<h3 class="hb-focused-heading">Focused lessons</h3><div class="hb-area-lesson-links">':'');
    if(unit==="f171"&&a.code==="a1"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/1.2.1">Airway and alveolar damage</a></div>'+focusedLessonLinks(unit,a.code);
    }
@@ -475,7 +475,7 @@ function areaLessons(unit,a,heading){
    if(unit==="f175"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a></div>';
    }
-   if(hasFocusedLessons)h+='</div></details>';
+   if(hasFocusedLessons)h+='</div>';
    if(unit==="f171")h+='</section>';
   }
  return h;

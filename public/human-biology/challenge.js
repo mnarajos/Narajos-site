@@ -310,7 +310,7 @@ function intro(unit,mode="learn",areaCode){
   '<ul class="hb-link-list">'+areas.map(item=>unitRow(learningLocation(unit,mode,item.code),item.title,item.code.slice(1))).join("")+'</ul></section>';
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
-  h+='<details class="hb-more-practice"><summary>More practice options</summary><ul class="hb-link-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></details>';
+  h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">More practice</h2><ul class="hb-link-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
   if(f170&&transplantActivities)h+='<section class="hb-unit-topics" aria-labelledby="hb-transplant-heading"><h2 id="hb-transplant-heading">Transplants and artificial organs</h2><ul class="hb-link-list">'+
    transplantRows("challenge/f170",["kidney-evidence","dialysis-judgement"])+
    unitRow("challenge/f170/p-phys-treatment-types","Classify surgery, transplantation and artificial support")+'</ul></section>';
