@@ -1,0 +1,173 @@
+/* Human Biology lessons that alternate input and questions on one page.
+   A lesson opts in with a `flow` list (see teaching-flow-f170.js). Lessons
+   without `flow` keep using the staged layout in teaching.js. */
+(function () {
+  "use strict";
+
+  const storageKey = "narajos-human-sequence-v1";
+  const T = () => window.KeystoneHumanTeaching;
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
+  }
+  function load() { try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (_) { return {}; } }
+  function store(key, value) {
+    try { const all = load(); all[key] = value; localStorage.setItem(storageKey, JSON.stringify(all)); } catch (_) { /* works without storage */ }
+  }
+
+  function table(data) {
+    if (!data) return "";
+    return '<div class="hb-teach-table-scroll" role="region" tabindex="0" aria-label="' + esc(data.caption) + '"><table class="hb-teach-table"><caption>' + esc(data.caption) + '</caption><thead><tr>' +
+      data.head.map(c => '<th scope="col">' + esc(c) + '</th>').join("") + '</tr></thead><tbody>' +
+      data.rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(c => '<td>' + esc(c) + '</td>').join("") + '</tr>').join("") +
+      '</tbody></table></div>';
+  }
+
+  function inputHTML(lesson, item, headingId) {
+    const parts = [];
+    item.explain.forEach(index => {
+      parts.push('<p>' + esc(lesson.explain[index]) + '</p>');
+      (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
+      (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
+    });
+    if (item.table) parts.push(table(lesson.compare));
+    return '<section class="paper panel hb-seq-input"><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + '</section>';
+  }
+
+  function card(q, id, reteachId, hidden) {
+    const choice = Array.isArray(q.options);
+    const name = "hb-seq-" + id;
+    const inputs = choice
+      ? q.options.map((o, i) => '<label class="hb-teach-option"><input name="' + name + '" type="radio" value="' + i + '"> <span>' + esc(o[0]) + '</span></label>').join("")
+      : '<textarea rows="4" maxlength="3000" aria-labelledby="' + name + '-prompt"></textarea>';
+    const reteach = q.reteach || "Read the teaching above again, then try the question.";
+    return '<form class="hb-seq-card" data-hb-seq-card="' + id + '" novalidate' + (hidden ? ' hidden' : '') + '>' +
+      (q.label ? '<p class="hb-seq-label">' + esc(q.label) + '</p>' : '') +
+      (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
+      '<div class="actions hb-controls"><button type="submit" class="button primary">Check</button>' +
+      ((q.hints || []).length ? '<button type="button" class="button secondary" data-hb-seq="hint">Hint</button>' : '') +
+      '<button type="button" class="button quiet" data-hb-seq="answer" hidden>Show answer</button></div>' +
+      '<ol class="hb-hints" hidden></ol>' +
+      '<div class="hb-feedback" role="status" aria-atomic="true" tabindex="-1"></div>' +
+      '<details class="hb-seq-reteach"><summary>Reteach</summary><p>' + esc(reteach) + '</p>' +
+      (reteachId ? '<a href="#' + reteachId + '" data-hb-seq-back>Go back to the teaching</a>' : '') + '</details>' +
+      '<div class="actions hb-seq-next" hidden><button type="button" class="button primary" data-hb-seq="next">Next question</button></div></form>';
+  }
+
+  function render(lesson, context) {
+    let n = 0, lastInput = "";
+    const body = lesson.flow.map((item, at) => {
+      if (item.type === "input") {
+        lastInput = "hb-seq-input-" + at;
+        return inputHTML(lesson, item, lastInput);
+      }
+      if (item.type === "ask") {
+        n += 1;
+        return '<section class="paper panel hb-seq-ask">' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') + card(item.q, "q" + at, lastInput, false) + '</section>';
+      }
+      // A set shows one question at a time in the same frame.
+      return '<section class="paper panel hb-seq-set" data-hb-seq-set>' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') +
+        (item.intro ? '<p>' + esc(item.intro) + '</p>' : '') +
+        item.qs.map((q, i) => card(q, "q" + at + "-" + i, lastInput, i > 0)).join("") + '</section>';
+    }).join("");
+    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + body +
+      (context.method || "") + (context.related || "") + '</div>';
+  }
+
+  function mount(root, key, lesson) {
+    const record = load()[key] || {};
+    const questionById = {};
+    lesson.flow.forEach((item, at) => {
+      if (item.type === "ask") questionById["q" + at] = item.q;
+      if (item.type === "set") item.qs.forEach((q, i) => { questionById["q" + at + "-" + i] = q; });
+    });
+    const save = () => store(key, record);
+
+    root.querySelectorAll("[data-hb-seq-card]").forEach(form => {
+      const id = form.dataset.hbSeqCard, q = questionById[id], state = record[id] ||= {};
+      const choice = Array.isArray(q.options);
+      const feedback = form.querySelector(".hb-feedback");
+      const hintList = form.querySelector(".hb-hints");
+      const answerButton = form.querySelector('[data-hb-seq="answer"]');
+      const next = form.querySelector(".hb-seq-next");
+      const field = choice ? null : form.querySelector("textarea");
+
+      function modelAnswer() {
+        return choice ? q.options[q.answer][0] + " " + (q.explanation || "") : q.explanation;
+      }
+      function paint() {
+        hintList.innerHTML = (q.hints || []).slice(0, state.hint || 0).map(h => "<li>" + esc(h) + "</li>").join("");
+        hintList.hidden = !state.hint;
+        answerButton.hidden = !(state.hint || state.wrong || state.attempted);
+        let html = "";
+        if (state.note) html = "<p>" + esc(state.note) + "</p>";
+        if (state.solved) {
+          if (choice) html = '<p class="hb-seq-praise">' + (window.KeystoneFeedback?.markup("correct", {key: id}) || "<strong>Correct.</strong>") + "</p><p>" + esc(q.explanation || "") + "</p>";
+          else html = '<h3 tabindex="-1">Compare with the model</h3><p>' + esc(q.explanation) + "</p>" +
+            "<ul>" + (q.points || []).map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" + (q.afterDiagrams || []).map(d => T().renderDiagram(d)).join("");
+        } else if (state.revealed) {
+          html = "<p><strong>Answer.</strong> " + esc(modelAnswer()) + "</p>";
+        }
+        feedback.innerHTML = html;
+        feedback.classList.toggle("hb-feedback-visible", Boolean(html));
+        const done = state.solved || state.revealed;
+        form.querySelector(".hb-controls").hidden = Boolean(state.solved);
+        next.hidden = !(done && form.nextElementSibling?.matches?.("[data-hb-seq-card]"));
+        if (choice && Number.isInteger(state.selected)) {
+          const input = form.querySelector('input[value="' + state.selected + '"]');
+          if (input) input.checked = true;
+        }
+        if (field && state.draft !== undefined && field.value !== state.draft) field.value = state.draft;
+      }
+      form.addEventListener("input", event => {
+        if (event.target === field) state.draft = field.value;
+        else if (event.target.matches('input[type="radio"]')) { state.selected = Number(event.target.value); state.note = ""; }
+        save(); paint();
+      });
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        state.note = "";
+        if (choice) {
+          if (!Number.isInteger(state.selected)) state.note = "Choose one answer.";
+          else if (state.selected !== q.answer) { state.wrong = true; state.note = "Not quite. " + (q.options[state.selected][1] || "Look again at the teaching above and try again. Hint can help."); }
+          else state.solved = true;
+        } else if (!(field.value || "").trim()) state.note = "Write an answer first. You can use Hint or Reteach.";
+        else { state.attempted = true; state.solved = true; }
+        save(); paint();
+        feedback.focus();
+        if (state.solved) syncSet(form);
+      });
+      form.addEventListener("click", event => {
+        const button = event.target.closest("[data-hb-seq]");
+        if (!button) return;
+        if (button.dataset.hbSeq === "hint") state.hint = Math.min((state.hint || 0) + 1, q.hints.length);
+        else if (button.dataset.hbSeq === "answer") { state.revealed = true; state.note = ""; }
+        else if (button.dataset.hbSeq === "next") { advance(form); return; }
+        save(); paint();
+        if (button.dataset.hbSeq === "answer") syncSet(form);
+      });
+      paint();
+    });
+
+    function advance(form) {
+      const following = form.nextElementSibling;
+      if (!following?.matches("[data-hb-seq-card]")) return;
+      form.hidden = true;
+      following.hidden = false;
+      const legend = following.querySelector("legend");
+      legend.tabIndex = -1;
+      legend.focus();
+    }
+    function syncSet(form) { form.querySelector(".hb-seq-next").hidden = !form.nextElementSibling?.matches?.("[data-hb-seq-card]"); }
+
+    // Reopen a set at the first question not yet finished.
+    root.querySelectorAll("[data-hb-seq-set]").forEach(set => {
+      const cards = [...set.querySelectorAll("[data-hb-seq-card]")];
+      const open = cards.findIndex(c => { const s = record[c.dataset.hbSeqCard]; return !(s?.solved || s?.revealed); });
+      const show = open === -1 ? cards.length - 1 : open;
+      cards.forEach((c, i) => { c.hidden = i !== show; });
+    });
+  }
+
+  window.KeystoneHumanSequence = { render, mount };
+})();
