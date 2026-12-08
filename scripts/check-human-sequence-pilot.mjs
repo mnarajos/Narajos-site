@@ -27,7 +27,7 @@ export async function checkHumanSequencePilot(browser, base) {
     // A set shows one question at a time.
     const set = page.locator("[data-hb-seq-set]").first();
     assert.equal(await set.locator("[data-hb-seq-card]:not([hidden])").count(), 1);
-    const trace = page.locator("[data-hb-seq-set]").nth(1);
+    const trace = page.locator("[data-hb-seq-set]").filter({ hasText: "Trace oxygen into a red cell" });
     const before = await page.evaluate(() => document.documentElement.scrollHeight);
     assert.equal(await trace.locator("[data-hb-seq-card]:not([hidden])").count(), 1);
     const card = trace.locator("[data-hb-seq-card]").first();

@@ -25,7 +25,9 @@
 
   function inputHTML(lesson, item, headingId) {
     const parts = [];
-    item.explain.forEach(index => {
+    (item.paragraphs || []).forEach(text => parts.push('<p>' + esc(text) + '</p>'));
+    (typeof item.figures === "function" ? item.figures() : item.figures || []).forEach(figure => parts.push(T().renderDiagram(figure)));
+    (item.explain || []).forEach(index => {
       parts.push('<p>' + esc(lesson.explain[index]) + '</p>');
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
