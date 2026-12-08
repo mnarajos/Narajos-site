@@ -31,7 +31,7 @@
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
     if (item.table) parts.push(table(lesson.compare));
-    return '<section class="paper panel hb-seq-input"><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + '</section>';
+    return '<section class="paper panel hb-seq-input"><p class="hb-zone-label hb-zone-read">Read</p><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + '</section>';
   }
 
   function card(q, id, reteachId, hidden) {
@@ -63,10 +63,10 @@
       }
       if (item.type === "ask") {
         n += 1;
-        return '<section class="paper panel hb-seq-ask">' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') + card(item.q, "q" + at, lastInput, false) + '</section>';
+        return '<section class="paper panel hb-seq-ask"><p class="hb-zone-label hb-zone-question">Question</p>' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') + card(item.q, "q" + at, lastInput, false) + '</section>';
       }
       // A set shows one question at a time in the same frame.
-      return '<section class="paper panel hb-seq-set" data-hb-seq-set>' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') +
+      return '<section class="paper panel hb-seq-set" data-hb-seq-set><p class="hb-zone-label hb-zone-question">Questions</p>' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') +
         (item.intro ? '<p>' + esc(item.intro) + '</p>' : '') +
         item.qs.map((q, i) => card(q, "q" + at + "-" + i, lastInput, i > 0)).join("") + '</section>';
     }).join("");
