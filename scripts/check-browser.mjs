@@ -536,7 +536,6 @@ try{
  assert.equal(await f170Routes.locator('[aria-current="page"]').textContent(),"Learn");
  assert(await desktop.getByRole("heading",{name:"Topics",exact:true}).isVisible());
  const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
- assert(await examFocus.isHidden());
  assert(await examFocus.isVisible());
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");

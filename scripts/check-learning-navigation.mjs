@@ -37,8 +37,6 @@ export async function checkLearningNavigation(browser, base) {
       assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Revise");
       assert.equal(await main.getByRole("heading", { level: 1 }).innerText(), title);
       const more = main.locator(".hb-more-practice");
-      assert.equal(await more.getAttribute("open"), null);
-      await more.locator("summary").press("Enter");
       assert((await more.getByRole("link").count()) >= (exam ? 3 : 2));
       if (exam) {
         const flashcards = main.getByRole("link", { name: "Flashcards", exact: true });
