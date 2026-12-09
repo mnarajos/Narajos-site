@@ -1,0 +1,39 @@
+name: Bacteria and antibiotics simulation
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sim-src/bacteria-antibiotics/**'
+      - 'public/alevel/antimicrobial-agar/**'
+      - 'public/human-biology/bacteria-antibiotics/**'
+      - 'scripts/build-bacteria-sim.mjs'
+      - 'scripts/check-bacteria-*.mjs'
+      - '.github/workflows/bacteria-simulation.yml'
+  pull_request:
+    paths:
+      - 'sim-src/bacteria-antibiotics/**'
+      - 'public/alevel/antimicrobial-agar/**'
+      - 'public/human-biology/bacteria-antibiotics/**'
+      - 'scripts/build-bacteria-sim.mjs'
+      - 'scripts/check-bacteria-*.mjs'
+      - '.github/workflows/bacteria-simulation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bacteria:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check that the committed pages match the shared source
+        run: node scripts/build-bacteria-sim.mjs --check
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - run: node scripts/check-bacteria-simulation.mjs
+      - run: node scripts/check-bacteria-a11y.mjs
