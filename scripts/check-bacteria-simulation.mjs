@@ -326,6 +326,15 @@ async function lessonLinks() {
   assert.match(await row.getAttribute('rel'), /noopener/);
   assert.match((await row.textContent()).replace(/\s+/g, ' '), /Simulation ?Bacteria and antibiotics: open simulation \(opens in a new tab\)/);
   assert.equal(await row.evaluate(e => e.previousElementSibling && e.previousElementSibling.getAttribute('href')), '#catchup/f170/4.1.4', 'row sits directly under lesson 4.1.4');
+  // And once on the F171 overview, in Area 2 (treating disease), after the Area 2 lesson buttons.
+  await page.goto(`${base}/human-biology/#catchup/f171`);
+  await page.waitForSelector('main h1');
+  const row171 = page.locator('a[data-hb-simulation-row]');
+  assert.equal(await row171.count(), 1, 'F171 overview: one simulation row');
+  assert.equal(await row171.getAttribute('href'), '/human-biology/bacteria-antibiotics/');
+  assert.equal(await row171.getAttribute('target'), '_blank');
+  assert.match(await row171.getAttribute('rel'), /noopener/);
+  assert.equal(await row171.evaluate(e => e.previousElementSibling && e.previousElementSibling.textContent.includes('Choosing a treatment')), true, 'F171 row sits with the Area 2 lesson buttons');
   assert.deepEqual(errors, [], 'console errors on the lesson pages');
   await page.close();
 }
