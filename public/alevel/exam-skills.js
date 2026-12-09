@@ -377,7 +377,9 @@
     const topic7 = topic7Figures[family.id];
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
-      box.innerHTML = topic7[0].render("a7", topic7[1], topic7[2]);
+      // The gene-pool figure builds up one step at a time; the key idea shows it whole.
+      const group = family.id === "a7genepool" ? (index < 0 ? 0 : index + 1) : topic7[2];
+      box.innerHTML = topic7[0].render("a7", topic7[1], group);
       if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7chisq", "a7ecosystem", "a7interact", "a7conserve", "a7familytrees"].includes(family.id)) {
         const diagram = box.querySelector(".kc-visual-art-compact svg");
         if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
@@ -448,7 +450,8 @@
       } else {
         const steps = node("ol", null, "al-model-steps");
         family.model.forEach((text, i) => {
-          if (i !== 0 && i !== index) return;
+          // Question-led steps show only the current step, to keep the load low.
+          if (i !== index && (i !== 0 || family.modelReveal)) return;
           const split = splitStep(text);
           const parts = i === index && !revealed.has(i) ? split : null;
           const step = node("li", split ? split[0] : text);
@@ -480,9 +483,7 @@
       } else if (family.id === "a7mono" && relevantVisual) {
         relevantVisual.prepend(node("p", "The diagram uses A and a for the same cross pattern as T and t in the worked example."));
       }
-      if (!paper && splitStep(family.model[index]) && !revealed.has(index)) {
-        art.replaceChildren();
-      } else art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
+      art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
       previous.disabled = index === 0 && !backToIdea;
       previous.textContent = index === 0 && backToIdea ? "Key idea" : "Previous step";
       next.textContent = index < last ? "Next step" : finishLabel;
@@ -562,7 +563,7 @@
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
         } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
-          const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : 0);
+          const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : family.id === "hardy" ? 2 : family.id === "a7genepool" ? -1 : 0);
           if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
             const inheritance = node("div", null, "al-guided-visual");
