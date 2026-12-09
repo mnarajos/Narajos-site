@@ -1,0 +1,31 @@
+# Clinical photographs in Human Biology Learn pages
+
+Photographs live in `public/assets/clinical-photos/` (640 px WebP). `public/human-biology/clinical-photos-teaching-figures.js` attaches them to lessons after a named explanation paragraph and loads last in `public/human-biology/index.html`, so it appends to figures other scripts attach. They show no visible credit line. A photograph is captioned only when it is not self-explanatory; Revise questions carry no photograph or caption yet.
+
+| Photograph | Lesson (paragraph index) |
+| --- | --- |
+| Dietitian with foods | F174 `f174/a1` (0) |
+| Handheld spirometry | F171 `f171/4.1` (3) |
+| Pulse oximeter | F171 `f171/4.1` (3) |
+| Urine test strip | F171 `f171/4.1`, above the further-investigations table |
+| Spirometry in clinic | F171 `f171/1.2.1.airways` (2) |
+| Inhaler with spacer | F171 `f171/1.2.1.airways` (1), `f171/4.2.2` (1) |
+| Grip-strength test | F171 `f171/a1` (3), `f171/1.2.1.movement` (1) |
+| Hospital bedside with family | F171 `f171/a1` (1) social health; `f171/1.2.1.movement` (3) family impact; `f171/2.1` (1) supportive and palliative care |
+| Cast consultation; fracture fixation X-rays | F171 `f171/2.1` (0) |
+| Physiotherapy with resistance band; haemodialysis | F171 `f171/2.2` (0, 1) |
+| Pool exercise class | F171 `f171/2.3` (0) |
+| Vaccination (no caption) | F171 `f171/3.2.2` (0), `f171/a3` (1) |
+| Reflux symptoms, four scenes | F171 `f171/1.2.1.hiatus` (1), `f171/1.2.1.digestive` (2) |
+| Handwashing scrub | F171 `f171/1.3.1.bacteria` (0) |
+| Stream foraging | F171 `f171/1.3.1.worms` (0) |
+
+Lesson ids `f171/a2` and `f171/a4` share lesson objects with `f171/2.1` and `f171/4.2.2`, so those pages show the same photographs once.
+
+## Not placed yet
+
+- Aseptic streak plate (already labelled): for the A-level and GCSE aseptic-technique practicals.
+- Baby examined with a stethoscope: F171 assessment basics or F175 development, to be confirmed.
+- Arms-outstretched neurological test: Parkinson's tremor or a general examination, to be confirmed.
+- Pool exercise class in F174: there is no activity lesson there yet, so it needs new Learn text.
+- Revise and Challenge questions: no photographs added; the question photo field expects a credit line.

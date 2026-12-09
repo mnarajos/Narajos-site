@@ -1,0 +1,109 @@
+/* Clinical-context photographs for Human Biology Learn pages (F171 and F174).
+ * Each photograph is placed after a named explanation paragraph of an existing lesson.
+ * Photographs are appended to any figure already attached to that paragraph, so this file
+ * must load after the other lesson figure scripts (see index.html). A photograph with no
+ * caption is self-explanatory beside its paragraph; teaching.js omits an empty figcaption.
+ * Images are 640 px WebP copies in /assets/clinical-photos/. They are illustrative, not patient data.
+ */
+(function () {
+ 'use strict';
+ const lessons = window.KeystoneHumanLessons;
+ if (!lessons) return;
+ const base = '/assets/clinical-photos/';
+ const photo = (file, alt, caption) => ({ src: base + file + '.webp', width: 640, height: 640, compact: true, alt, caption });
+ const photos = {
+  dietitian: photo('food-groups-dietitian',
+   'A dietitian sits at a table and points at foods in front of her while she talks to a seated woman. The table holds rice, pasta, sliced bread, a baguette, potatoes, raw chicken, eggs, berries, an orange, an apple, broccoli, lettuce and a red pepper.',
+   'Different foods supply different nutrients, such as starchy foods for carbohydrate and chicken or eggs for protein.'),
+  spirometryHandheld: photo('spirometry-handheld',
+   'A seated woman breathes out through a mouthpiece on a white handheld spirometer with a small screen. A nurse in blue scrubs stands beside her.',
+   'Spirometry: the person breathes out through a mouthpiece and the device records volume and flow.'),
+  spirometryClinic: photo('spirometry-clinic',
+   'A seated man breathes into a mouthpiece connected by tubing to a machine. A nurse in navy scrubs watches him. A poster of lungs hangs on the wall behind them.',
+   'Spirometry in clinic: breathing through a mouthpiece into a machine that records volume and flow.'),
+  pulseOximeter: photo('pulse-oximeter',
+   'A nurse in navy scrubs and blue gloves clips a small pulse oximeter on the finger of a man lying in a hospital bed. A monitor stands behind them.',
+   'A pulse oximeter on a finger estimates oxygen saturation.'),
+  inhaler: photo('inhaler-spacer',
+   'A teenage girl in a navy football kit breathes in from a blue inhaler attached to a clear spacer. Teammates stand blurred in the background.',
+   'An inhaler used with a spacer, a chamber that holds the medicine so it can be breathed in.'),
+  grip: photo('grip-strength-test',
+   'A seated man squeezes a handheld grip-strength device while a nurse in navy scrubs, holding a tablet, rests a hand on his shoulder.',
+   'Grip strength measured with a handheld device.'),
+  urine: photo('urine-test-strip',
+   'A gloved hand holds a test strip with coloured pads over a clear cup of urine. A tub with a colour chart stands in the background.',
+   'A urine test strip: the pad colours are compared with a chart to look for substances such as glucose or protein.'),
+  cast: photo('cast-consultation',
+   'A doctor talks with a boy whose arm is in a sling and cast, and with the boy’s parents. A white cast sample and a blue cast sample lie on the table.',
+   'A doctor discusses treatment with a child and parents. Cast samples are on the table.'),
+  fixation: photo('fracture-fixation-teaching',
+   'A doctor points to a screen showing X-rays of a leg bone repaired with metal plates, screws and a rod, with matching drawings below. Four people in scrubs take notes at a table that holds bone models and metal fixing parts.',
+   'X-rays of bones held by metal plates and screws, or by a rod inside the bone.'),
+  physio: photo('physiotherapy-resistance-band',
+   'A physiotherapist in dark scrubs kneels beside a man seated on a treatment couch. She steadies his knee while his foot pushes against a blue resistance band.',
+   'A physiotherapist guides an exercise using a resistance band.'),
+  dialysis: photo('haemodialysis',
+   'A man sits in a reclining chair under a white blanket beside a haemodialysis machine. Tubing carries blood from his arm to the machine. A nurse in blue scrubs and gloves stands by the machine.',
+   'Haemodialysis: blood passes through a machine that removes some waste and excess fluid, then returns to the body.'),
+  pool: photo('pool-exercise-class',
+   'Four older women stand in a swimming pool, each holding a coloured foam pool noodle in front of her. An instructor crouches at the poolside and shows them the movement.',
+   'A supervised group exercise class in a pool.'),
+  vaccination: photo('vaccination-injection',
+   'A healthcare worker in blue gloves injects a syringe into the upper arm of a person seen from behind.'),
+  handwash: photo('handwashing-scrub',
+   'Three people in scrubs, caps, masks and eye protection stand in a row at long steel sinks. They wash their hands and forearms, which are covered in soap lather.',
+   'Staff washing hands and forearms with soap and water. Hand hygiene reduces the spread of microbes by contact.'),
+  reflux: photo('reflux-symptoms-panels',
+   'Four scenes of the same woman. She presses a hand to her chest beside a meal. She leans on a counter with a hand over her mouth. She coughs in bed at night. She holds her throat while speaking to someone.',
+   'Illustrated symptoms that can accompany reflux, such as chest burning after a meal and a night-time cough.'),
+  stream: photo('stream-foraging',
+   'A woman in a green coat crouches at the edge of a stream and picks small leafy plants by hand. A wicker basket of the cut leaves sits beside her.',
+   'Raw freshwater plants can be contaminated with liver fluke.')
+ };
+ const bedside = (caption) => ({ ...photo('hospital-bedside-family',
+   'An older woman rests in a hospital bed with a drip stand behind her. A man and a woman sit close beside the bed, smiling and holding her hands.', caption) });
+
+ function place(id, index, item) {
+  const lesson = lessons[id];
+  if (!lesson || !Array.isArray(lesson.explain) || index >= lesson.explain.length) return;
+  lesson.explainDiagrams = { ...lesson.explainDiagrams, [index]: [...(lesson.explainDiagrams?.[index] || []), item] };
+ }
+ function placeAboveComparison(id, item) {
+  const lesson = lessons[id];
+  if (!lesson || !lesson.compare || lesson.comparisonFigures || lesson.comparisonPhotos) return;
+  lesson.comparisonDiagrams = [...(lesson.comparisonDiagrams || []), item];
+ }
+
+ // F171 Health and medical terms: a measured sign, and social well-being.
+ place('f171/a1', 1, bedside('Social health includes relationships. Family and friends can support a person who is in hospital.'));
+ place('f171/a1', 3, photos.grip);
+ // F171 Asthma and COPD.
+ place('f171/1.2.1.airways', 1, photos.inhaler);
+ place('f171/1.2.1.airways', 2, photos.spirometryClinic);
+ // F171 Crohn's disease and hiatus hernia, and the hiatus hernia lesson.
+ place('f171/1.2.1.digestive', 2, photos.reflux);
+ place('f171/1.2.1.hiatus', 1, photos.reflux);
+ // F171 Motor neurone disease and Parkinson's disease.
+ place('f171/1.2.1.movement', 1, photos.grip);
+ place('f171/1.2.1.movement', 3, bedside('Illness changes family life too. Relatives often give support and care.'));
+ // F171 infection examples.
+ place('f171/1.3.1.bacteria', 0, photos.handwash);
+ place('f171/1.3.1.worms', 0, photos.stream);
+ // F171 treatment, management and prevention.
+ place('f171/2.1', 0, photos.cast);
+ place('f171/2.1', 0, photos.fixation);
+ place('f171/2.1', 1, bedside('Supportive and palliative care focus on comfort and quality of life rather than cure.'));
+ place('f171/2.2', 0, photos.physio);
+ place('f171/2.2', 1, photos.dialysis);
+ place('f171/2.3', 0, photos.pool);
+ // F171 immunity and vaccines.
+ place('f171/3.2.2', 0, photos.vaccination);
+ place('f171/a3', 1, photos.vaccination);
+ // F171 assessment and monitoring.
+ place('f171/4.1', 3, photos.spirometryHandheld);
+ place('f171/4.1', 3, photos.pulseOximeter);
+ placeAboveComparison('f171/4.1', photos.urine);
+ place('f171/4.2.2', 1, photos.inhaler);
+ // F174 nutrients.
+ place('f174/a1', 0, photos.dietitian);
+}());
