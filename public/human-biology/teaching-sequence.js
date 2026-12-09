@@ -10,30 +10,56 @@
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
   }
-  function load() { try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (_) { return {}; } }
+  // If storage cannot be read, work stays in memory and nothing is written, so earlier saved work
+  // is never replaced by a partial record.
+  const memory = {};
+  let unreadable = false;
+  function load() {
+    if (unreadable) return memory;
+    let raw;
+    try { raw = localStorage.getItem(storageKey); } catch (_) { unreadable = true; return memory; }
+    try { return Object.assign({}, JSON.parse(raw) || {}, memory); } catch (_) { return Object.assign({}, memory); }
+  }
   function store(key, value) {
+    memory[key] = value;
+    if (unreadable) return;
     try { const all = load(); all[key] = value; localStorage.setItem(storageKey, JSON.stringify(all)); } catch (_) { /* works without storage */ }
   }
 
   function table(data) {
     if (!data) return "";
-    return '<div class="hb-teach-table-scroll" role="region" tabindex="0" aria-label="' + esc(data.caption) + '"><table class="hb-teach-table"><caption>' + esc(data.caption) + '</caption><thead><tr>' +
+    return '<div class="hb-teach-table-scroll" role="region" tabindex="0" aria-label="' + esc(data.caption) + '"><table class="hb-teach-table' + (data.compactScreening ? ' hb-teach-table--screening' : '') + '"><caption>' + esc(data.caption) + '</caption><thead><tr>' +
       data.head.map(c => '<th scope="col">' + esc(c) + '</th>').join("") + '</tr></thead><tbody>' +
       data.rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(c => '<td>' + esc(c) + '</td>').join("") + '</tr>').join("") +
       '</tbody></table></div>';
   }
 
-  function inputHTML(lesson, item, headingId) {
+  function inputHTML(lesson, item, headingId, context) {
     const parts = [];
     (item.paragraphs || []).forEach(text => parts.push('<p>' + esc(text) + '</p>'));
     (typeof item.figures === "function" ? item.figures() : item.figures || []).forEach(figure => parts.push(T().renderDiagram(figure)));
+    (typeof item.photos === "function" ? item.photos() : item.photos || []).forEach(photo => parts.push(T().renderPhoto(photo)));
     (item.explain || []).forEach(index => {
       parts.push('<p>' + esc(lesson.explain[index]) + '</p>');
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
+    // A link back to the earlier lesson this one builds on (`prior: true`).
+    if (item.prior && lesson.prior) parts.push('<p class="hb-seq-prior"><a href="#catchup/' + esc(lesson.prior[0]) + '">' + esc(lesson.prior[1]) + '</a></p>');
+    if (item.media) parts.push('<lesson-media resource="' + esc(item.media) + '"></lesson-media>');
+    if (item.graph && lesson.graph && window.KeystoneHumanSkills?.graphHTML) parts.push(window.KeystoneHumanSkills.graphHTML(lesson.graph));
     if (item.table) parts.push(table(lesson.compare || lesson.table));
-    return '<section class="paper panel hb-seq-input"><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + '</section>';
+    // The lesson's own data table (`dataTable: true`), when the comparison table is a different one.
+    if (item.dataTable) parts.push(table(lesson.table));
+    // Photos and figures that belong after a table, such as the examples of each image type.
+    (typeof item.afterTable === "function" ? item.afterTable() : item.afterTable || []).forEach(figure =>
+      parts.push(figure.credit || figure.source ? T().renderPhoto(figure) : T().renderDiagram(figure)));
+    // Practice questions deep-link to the section that explains them (`explanation: "comparison"`).
+    // `review: [2, 3]` names the worked steps (?review=n links from practice) this section teaches.
+    const anchor = (item.explanation ? ' data-hb-explanation="' + esc(item.explanation) + '"' : "") +
+      (item.review ? ' data-hb-review="' + [].concat(item.review).join(" ") + '"' : "") +
+      (item.explanation || item.review ? ' tabindex="-1"' : "");
+    return '<section class="paper panel hb-seq-input"' + anchor + '><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + (item.visual && context ? (context.inline || "") + (context.modelVisual || "") : "") + '</section>';
   }
 
   function card(q, id, reteachId, hidden) {
@@ -45,14 +71,15 @@
     const reteach = q.reteach || "Read the teaching above again, then try the question.";
     return '<form class="hb-seq-card" data-hb-seq-card="' + id + '" novalidate' + (hidden ? ' hidden' : '') + '>' +
       (q.label ? '<p class="hb-seq-label">' + esc(q.label) + '</p>' : '') +
-      (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
+      (q.photo ? T().renderPhoto(q.photo) : "") + (q.photos || []).map(photo => T().renderPhoto(photo)).join("") + (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + (q.table ? table(q.table) : "") + '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
       '<div class="actions hb-controls"><button type="submit" class="button primary">Check</button>' +
       ((q.hints || []).length ? '<button type="button" class="button secondary" data-hb-seq="hint">Hint</button>' : '') +
+      '<button type="button" class="button secondary" data-hb-seq="reteach" aria-expanded="false">Reteach</button>' +
       '<button type="button" class="button quiet" data-hb-seq="answer" hidden>Show answer</button></div>' +
       '<ol class="hb-hints" hidden></ol>' +
+      '<div class="hb-seq-reteach" hidden><p>' + esc(reteach) + '</p>' +
+      (reteachId ? '<a href="#' + reteachId + '" data-hb-seq-back>Go back to the teaching</a>' : '') + '</div>' +
       '<div class="hb-feedback" role="status" aria-atomic="true" tabindex="-1"></div>' +
-      '<details class="hb-seq-reteach"><summary>Reteach</summary><p>' + esc(reteach) + '</p>' +
-      (reteachId ? '<a href="#' + reteachId + '" data-hb-seq-back>Go back to the teaching</a>' : '') + '</details>' +
       '<div class="actions hb-seq-next" hidden><button type="button" class="button primary" data-hb-seq="next">Next question</button></div></form>';
   }
 
@@ -68,7 +95,7 @@
       const base = itemId(item, at);
       if (item.type === "input") {
         lastInput = inputIds[item.key || at];
-        return inputHTML(lesson, item, lastInput);
+        return inputHTML(lesson, item, lastInput, context);
       }
       const back = item.reteachInput ? inputIds[item.reteachInput] : lastInput;
       if (item.type === "ask") {
@@ -83,7 +110,7 @@
       (context.method || "") + (context.related || "") + '</div>';
   }
 
-  function mount(root, key, lesson) {
+  function mount(root, key, lesson, review) {
     const record = load()[key] || {};
     const questionById = {};
     lesson.flow.forEach((item, at) => {
@@ -105,18 +132,20 @@
       function modelAnswer() {
         return choice ? q.options[q.answer][0] + " " + (q.explanation || "") : q.explanation;
       }
+      // Figures that would give the answer away appear with the feedback, not beside the question.
+      function afterFigures() { return (q.afterDiagrams || []).map(d => T().renderDiagram(d)).join(""); }
       function paint() {
         hintList.innerHTML = (q.hints || []).slice(0, state.hint || 0).map(h => "<li>" + esc(h) + "</li>").join("");
         hintList.hidden = !state.hint;
-        answerButton.hidden = !(state.hint || state.wrong || state.attempted);
+        answerButton.hidden = !(state.hint || state.wrong || state.attempted || state.vocabularyHelp);
         let html = "";
         if (state.note) html = "<p>" + esc(state.note) + "</p>";
         if (state.solved) {
-          if (choice) html = '<p class="hb-seq-praise">' + (window.KeystoneFeedback?.markup("correct", {key: id}) || "<strong>Correct.</strong>") + "</p><p>" + esc(q.explanation || "") + "</p>";
+          if (choice) html = '<p class="hb-seq-praise">' + (window.KeystoneFeedback?.markup("correct", {key: id}) || "<strong>Correct.</strong>") + "</p><p>" + esc(q.explanation || "") + "</p>" + afterFigures();
           else html = '<h3 tabindex="-1">Compare with the model</h3><p>' + esc(q.explanation) + "</p>" +
             "<ul>" + (q.points || []).map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" + (q.afterDiagrams || []).map(d => T().renderDiagram(d)).join("");
         } else if (state.revealed) {
-          html = "<p><strong>Answer.</strong> " + esc(modelAnswer()) + "</p>";
+          html = "<p><strong>Answer.</strong> " + esc(modelAnswer()) + "</p>" + (choice ? afterFigures() : "");
         }
         feedback.innerHTML = html;
         feedback.classList.toggle("hb-feedback-visible", Boolean(html));
@@ -128,7 +157,25 @@
           if (input) input.checked = true;
         }
         if (field && state.draft !== undefined && field.value !== state.draft) field.value = state.draft;
+        words();
       }
+      // Word help: definitions that would give the answer away stay behind help until the question is
+      // finished. Only a question that names such words (`wordHelp`) and is on screen sets this up;
+      // otherwise every glossary term on the page stays available.
+      function words() {
+        if (!q.wordHelp || form.hidden) return;
+        window.SiteVocabulary?.setAssessment(form, state.solved || state.revealed ? { completed: true } : {
+          incidental: q.wordHelp.incidental,
+          targets: q.wordHelp.targets,
+          reveal() {
+            if (!form.isConnected || state.solved || state.revealed) return false;
+            state.vocabularyHelp = true;
+            save(); paint();
+            return true;
+          }
+        });
+      }
+      form.hbWords = words;
       form.addEventListener("input", event => {
         if (event.target === field) state.draft = field.value;
         else if (event.target.matches('input[type="radio"]')) { state.selected = Number(event.target.value); state.note = ""; }
@@ -150,6 +197,12 @@
       form.addEventListener("click", event => {
         const button = event.target.closest("[data-hb-seq]");
         if (!button) return;
+        if (button.dataset.hbSeq === "reteach") {
+          const panel = form.querySelector(".hb-seq-reteach");
+          panel.hidden = !panel.hidden;
+          button.setAttribute("aria-expanded", String(!panel.hidden));
+          return;
+        }
         if (button.dataset.hbSeq === "hint") state.hint = Math.min((state.hint || 0) + 1, q.hints.length);
         else if (button.dataset.hbSeq === "answer") { state.revealed = true; state.note = ""; }
         else if (button.dataset.hbSeq === "next") { advance(form); return; }
@@ -164,6 +217,7 @@
       if (!following?.matches("[data-hb-seq-card]")) return;
       form.hidden = true;
       following.hidden = false;
+      following.hbWords?.();
       const legend = following.querySelector("legend");
       legend.tabIndex = -1;
       legend.focus();
@@ -176,7 +230,12 @@
       const open = cards.findIndex(c => { const s = record[c.dataset.hbSeqCard]; return !(s?.solved || s?.revealed); });
       const show = open === -1 ? cards.length - 1 : open;
       cards.forEach((c, i) => { c.hidden = i !== show; });
+      cards[show].hbWords?.();
     });
+
+    // A Reteach link from practice (`?review=3`) lands on the teaching for that worked step.
+    const target = review && root.querySelector('.hb-seq-input[data-hb-review~="' + review + '"]');
+    if (target) { target.scrollIntoView({ block: "start" }); target.focus({ preventScroll: true }); }
   }
 
   window.KeystoneHumanSequence = { render, mount };
