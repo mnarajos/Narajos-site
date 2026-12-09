@@ -11,7 +11,7 @@ for(const f of ["assets/spaced-review.js","human-biology/content-f170.js","human
 const data=window.KeystoneHumanKeyTermData,api=window.KeystoneHumanKeyTerms;
 assert(Array.isArray(data)&&data.length>=10,"Key-term decks missing");
 const f170=new Set(window.KeystoneHumanData.areas.flatMap(a=>a.sections.map(s=>s.id)));
-const f171=new Set(window.KeystoneF171Recall.map(d=>d[0]));
+const f171=new Set(["1.1","1.2.1","1.2.2","1.3.1","1.3.2","2.1","2.2","2.3","3.1","3.2.1","3.2.2","4.1","4.2.1","4.2.2","5.1.1","5.1.2","5.2","5.3"]);
 const ids=new Set();let total=0;
 for(const [unit,section,title,cards] of data){
  assert(unit==="f170"||unit==="f171","Unknown unit "+unit);
@@ -30,7 +30,9 @@ for(const [unit,section,title,cards] of data){
   answers.add(term.toLowerCase());
  }
 }
-assert(total>=80,"Expected at least 80 starter key-term cards");
+assert(total>=400,"Expected at least 400 key-term cards");
+const have=new Set(data.filter(d=>d[0]==="f170").map(d=>d[1]));assert.equal(have.size,28,"Every F170 section needs a key-term deck");
+assert.equal(new Set(data.filter(d=>d[0]==="f171").map(d=>d[1])).size,18,"Every F171 subtopic heading needs a key-term deck");
 const first=api.decks[0].cards[0];
 assert.equal(api.check(first.a,first),"ok");
 assert.equal(api.check("Golgi body",first),"ok","alias accepted");
