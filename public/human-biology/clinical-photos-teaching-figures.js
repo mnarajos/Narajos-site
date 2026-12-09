@@ -271,7 +271,7 @@ place('f171/4.2.2', 0, photos.daily);
  place('f174/4.3.3', 0, photos.counselling);
  place('f174/a3', 1, { animation: 'enzyme-binding' });
  place('f172/a2',0,photos.peas);
- place('f172/a3',0,photos.swabKit); place('f172/a3',0,photos.sampleTubes); place('f172/a3',2,photos.consentForm);
+ place('f172/a3',0,photos.swabKit); place('f172/a3',0,photos.sampleTubes); place('f172/a3',2,photos.consentForm,'consent');
  place('f172/a4',0,photos.cellCabinet); place('f172/a4',0,photos.infusion);
  place('f173/a2',0,photos.lightMicroscope); place('f173/a2',0,photos.slides); place('f173/a2',0,photos.tem);
  place('f173/a3',0,photos.benedict); place('f173/a3',1,photos.chromatography);
