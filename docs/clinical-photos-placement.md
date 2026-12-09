@@ -67,3 +67,11 @@ Also worth considering later: counselling in F172 genetic counselling (3.1.1-r01
 
 ## Still to do in the A-level, GCSE and KS3 pass
 Photos for these pages need a photo mechanism first: the GCSE and A-level catch-up figures are SVG and have no photo support without a credit.
+
+## Photo questions (`photo-questions.js`)
+
+Single-choice questions with the photo above the stem, no credit and no caption. Knowledge checks only; the NEA units carry no assessed-task or case content.
+- Coursework units first: F172 3.1.1 counselling role; F174 4.3.3 counselling evidence, 4.1.2 endoscopy, 4.2.1 growth chart, 4.2.2 urine strip, 2.1.1 dietary reference values, 3.1.2 physical activity and energy.
+- F171: blood pressure, peak flow, hiatus hernia diagram, tick and Lyme, vaccine contents, hydatid hygiene, fluke risk, occupational therapy, speech therapy, rollator, endoscopy, daily-task scenes, baby checks.
+- Not yet covered: F173 and F175 (no suitable photo yet; F175 needs an antenatal or ultrasound photo), and the animation.
+- Changes outside the new file: `challenge.js` shows a photo without a credit line as picture only; `check-human-challenges.mjs` loads the file and now needs at least (not exactly) the old number of questions per unit.
