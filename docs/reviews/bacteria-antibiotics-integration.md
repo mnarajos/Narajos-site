@@ -39,7 +39,7 @@ Each page opens with a course banner naming its course and specification and a r
 These were left as built and are listed so they can be decided deliberately:
 
 1. **Support controls.** The simulation's hint button reads "Show a hint (counts as help)", and a correct answer after a hint or a wrong attempt is recorded as "Right after support", with "Right first time" for the rest. [The standard](../learning-and-ui-standards.md) names the controls Check, Hint, Show answer and Reteach, treats Hint as free of penalty and says a hint does not need a visible badge. Check matches. Hint, the support badges and the lack of Show answer and Reteach do not. After a wrong answer the simulation offers a short catch-up note, a fresh question on the same idea, and try again.
-2. **Routes.** The simulation's own sections are Core, Investigate further and Apply. They sit inside the simulation and are not presented as Learn, Revise and Challenge. The A-level page opens from the RP6 **Open simulation** action in a new tab. The Human Biology page does not yet have an **Open simulation** action; that is the next change (see below).
+2. **Routes.** The simulation's own sections are Core, Investigate further and Apply. They sit inside the simulation and are not presented as Learn, Revise and Challenge. The A-level page opens from the RP6 **Open simulation** action in a new tab. The Human Biology page opens from an **Open simulation** action on the F170 4.1.3 and 4.1.4 lessons and the F171 2.1 (Treating disease) lesson, also in a new tab.
 3. **No physical-phone, manual screen-reader or classroom testing** has been done. Automated checks are not evidence that students have learned anything or can perform the practical.
 
 ## Checks
@@ -50,6 +50,8 @@ These were left as built and are listed so they can be decided deliberately:
 - `scripts/check-site.mjs` covers links, the sitemap and the simulation catalogue entries.
 - `.github/workflows/bacteria-simulation.yml` runs the build `--check` and both scripts.
 
-## Follow-up: Human Biology links
+## Human Biology links
 
-The Human Biology page should be reachable from the F170 4.1.3 and 4.1.4 catch-up lessons and the F171 antibiotic lesson through an **Open simulation** action, added in a separate pull request. `scripts/check-learning-navigation.mjs` expects an "Open simulation" link on the F175 unit page only, so the link belongs on lesson pages and not on unit pages.
+The F170 4.1.3 (sampling and aseptic technique), F170 4.1.4 (bacterial growth and culture) and F171 2.1 (Treating disease) lessons show an **Open simulation** link above their related-learning links (`simulationLessons` in `public/human-biology/companion.js`). The link opens `/human-biology/bacteria-antibiotics/` in a new tab, so the learner's place in the lesson is kept, and its accessible name says it opens in a new tab. Unit pages do not carry the link, because `scripts/check-learning-navigation.mjs` expects an "Open simulation" link on the F175 unit page only. `scripts/check-bacteria-simulation.mjs` checks the three lessons and confirms that two other lessons have no link.
+
+The F171 2.1 lesson reaches the simulation through its one line about antibiotics acting against susceptible bacteria; its worked content is about fracture and kidney examples. Whether that lesson should link to the simulation, or whether a dedicated F171 antibiotic-susceptibility lesson would be a better home, is a content decision to confirm.
