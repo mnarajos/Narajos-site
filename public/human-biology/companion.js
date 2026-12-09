@@ -511,16 +511,19 @@ const contextTitles={
  "f170/1.1.1.surfaces":"Cell surfaces","f170/1.1.1.signals":"Rod cells","f170/1.1.1.muscle":"Muscle cells","f170/1.1.2.counting":"Counting cells",
  "f170/1.1.3.evidence":"Organelle evidence","f170/1.1.4.surface":"Membrane components","f170/1.1.5.meiosis":"Chromosomes in meiosis",
  "f170/2.1.3.cirrhosis":"Cirrhosis","f170/2.1.4.graft":"Kidney transplant",
- "f171/1.2.1.hiatus":"Hiatus hernia","f171/1.2.1.pkd":"Polycystic kidney disease","f171/1.2.1.hodgkin":"Hodgkin lymphoma",
+ "f171/1.2.1.hiatus":"Reflux","f171/1.2.1.pkd":"Polycystic kidney disease","f171/1.2.1.hodgkin":"Hodgkin lymphoma",
  "f171/1.2.1.movement":"Motor neurone disease and Parkinson’s","f171/1.2.1.aorta":"Aortic aneurysm and hypertension","f171/1.2.1.airways":"Asthma and COPD",
  "f171/1.2.1.digestive":"Crohn’s disease and hiatus hernia","f171/1.2.1.renal":"Nephritis and polycystic kidney disease","f171/1.2.1.oxygen":"Cystic fibrosis and anaemia",
  "f171/1.2.1.tissues":"MS, arthritis, melanoma and rickets","f171/1.3.1.viruses":"COVID-19 and HIV","f171/1.3.1.bacteria":"Lyme disease, MRSA and TB",
  "f171/1.3.1.fungi":"Thrush and histoplasmosis","f171/1.3.1.protozoa":"Malaria and toxoplasmosis","f171/1.3.1.worms":"Fasciolosis and hydatid disease"
 };
 // A lesson is a main row when its id is a specification number (or an F171 topic-area overview) with known wording.
+// F171 1.2.1 has no overview lesson: its numbered lesson teaches only airway and alveolar damage, so it is shown In context under a 1.2.1 heading.
+const notMain={"f171/1.2.1":"Airways and alveoli"};
 function mainSpecTitle(unit,id){return specTitles[unit]?.[id]||"";}
 function rowLabel(unit,item){
- const spec=mainSpecTitle(unit,item.id);
+ const spec=notMain[unit+"/"+item.id]?"":mainSpecTitle(unit,item.id);
+ if(notMain[unit+"/"+item.id])return {main:false,num:"",title:notMain[unit+"/"+item.id]};
  return spec?{main:true,num:/^\d/.test(item.id)?item.id:"",title:spec}:{main:false,num:"",title:contextTitles[unit+"/"+item.id]||item.title};
 }
 function stripTags(html){return String(html).replace(/<span class="(?:num|hb-sub-kicker|sr-only)">[\s\S]*?<\/span>/g,"").replace(/<small>[\s\S]*?<\/small>/g,"").replace(/<[^>]+>/g," ").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();}
