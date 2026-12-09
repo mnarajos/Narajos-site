@@ -448,3 +448,14 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 /* Extra lessons sit under the numbered lesson they extend. */
 .hb-lesson-sub{margin-left:1.25rem;border-left:3px solid var(--brand);font-size:.95em}
 .hb-sub-kicker{display:block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#5b6770);margin-bottom:.1rem}
+
+.brand{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}
+.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-st{fill:var(--ink)}
+.bar .brand{margin-right:auto}
+header.top .bar{flex-wrap:wrap;row-gap:.25rem}
+.bar .brand{min-width:0;flex:0 1 auto}
+.bar .brand .btxt{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){.bar #site-home{padding:8px}.bar #site-home span{display:none}}
