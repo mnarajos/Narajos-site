@@ -150,9 +150,10 @@ async function investigate(name, c) {
   const {page, errors} = await open(name, c, {width: 1400, height: 1000});
   await page.evaluate(() => window.__rp6.goArea('explore')); await page.waitForTimeout(100);
   // Hub cards must stack their content (a class clash once made the first card a four-column grid with a ringed label).
-  const cards = await page.evaluate(() => [...document.querySelectorAll('.hub .vcard')].map(c => [getComputedStyle(c).display, getComputedStyle(c.querySelector('b')).borderRadius]));
+  const cards = await page.evaluate(() => [...document.querySelectorAll('.hub .vcard')].map(c => [getComputedStyle(c).display, [...c.querySelectorAll('*')].some(e => getComputedStyle(e).borderRadius === '50%') ? 'ring' : 'none']));
   assert.ok(cards.length >= 1, `${name}: hub shows its cards`);
-  for (const [d, r] of cards) { assert.equal(d, 'flex', `${name}: hub card is a stacked flex column`); assert.equal(r, '0px', `${name}: bold label in a hub card has no ring`); }
+  for (const [d, r] of cards) { assert.equal(d, 'flex', `${name}: hub card is a stacked flex column`); assert.equal(r, 'none', `${name}: nothing in a hub card is drawn as a ring`); }
+  assert.equal(await page.locator('.hub .vcard').first().locator('p').count(), 1, `${name}: a hub card holds a title, one line and a button`);
   const secs = await page.evaluate(() => window.__rp6.SECTIONS.map((s, i) => [i, s.id, s.area]).filter(x => x[2] === 'explore'));
   const log = [];
   for (const [i] of secs) {
