@@ -138,20 +138,13 @@ try {
   await fits();
 
   await open("/human-biology/?pilot=screening#catchup/f171/4.2.1");
-  const screening = page.locator("[data-hb-model-step]");
-  await screening.waitFor({ state: "visible" });
-  await screening.getByRole("button", { name: "Show next step", exact: true }).press("Enter");
-  assert.equal(await screening.locator(".hb-cell-focus").innerText(), "12");
-  const response = page.locator('[data-hb-stage="independent"]');
-  await screening.getByRole("button", { name: "Skip to independent practice" }).press("Enter");
-  await response.waitFor({ state: "visible" });
-  await response.getByRole("radio", { name: /7 of 24/ }).check();
-  await response.getByRole("button", { name: "Check", exact: true }).press("Enter");
-  const screeningResult = response.getByRole("status");
-  assert(await screeningResult.locator('[data-learning-feedback="correct"]').isVisible());
-  await screeningResult.locator("summary").click();
-  assert.match(await screeningResult.innerText(), /7 \+ 17 = 24/);
-  assert(await response.getByRole("button", { name: "Check", exact: true }).isHidden());
+  // 4.2.1 is a one-page lesson: the first question follows its opening check.
+  await page.locator(".hb-sequence").waitFor({ state: "visible" });
+  const screeningCard = page.locator("[data-hb-seq-card]").first();
+  await screeningCard.getByRole("radio", { name: /flagged for further assessment/ }).check();
+  await screeningCard.getByRole("button", { name: "Check", exact: true }).press("Enter");
+  assert(await screeningCard.locator('[data-learning-feedback="correct"]').isVisible());
+  assert(await page.locator(".hb-seq-input table").first().isVisible());
   await fits();
 
   await page.emulateMedia({ reducedMotion: "reduce" });

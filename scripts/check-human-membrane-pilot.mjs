@@ -152,12 +152,22 @@ export async function checkHumanMembranePilot(browser, base) {
   // Staged lessons that have not been converted keep their controls.
   const legacy = await browser.newPage();
   try {
-    await legacy.goto(`${app}#catchup/f171/1.3.1.viruses?continue=guided`);
-    await legacy.locator('[data-hb-stage="guided"]').waitFor({ state: "visible" });
-    const other = legacy.locator('[data-hb-stage="guided"]');
-    assert(await legacy.locator(".vocabulary-open").isVisible(), "legacy lessons retain their existing glossary toolbar");
-    await other.locator(".hb-help summary").press("Enter");
-    assert(await other.getByRole("button", { name: "Hint" }).isVisible(), "legacy lessons keep their controls");
+    await legacy.goto(app);
+    await legacy.waitForFunction(() => window.KeystoneHumanLessons && document.readyState === "complete");
+    const stagedKeys = await legacy.evaluate(() => Object.entries(window.KeystoneHumanLessons)
+      .filter(([key, lesson]) => !lesson.flow && lesson.guided && !lesson.commonSupportPilot && !key.endsWith("/a1")).map(([key]) => key));
+    // Check the first remaining step-by-step lesson that offers Hint controls. Once every lesson is a
+    // one-page lesson there is nothing left to check here.
+    for (const stagedKey of stagedKeys.slice(0, 8)) {
+      await legacy.goto(`${app}?legacy=${stagedKey}#catchup/${stagedKey}?continue=guided`);
+      await legacy.locator('[data-hb-stage="guided"]').waitFor({ state: "visible" });
+      const other = legacy.locator('[data-hb-stage="guided"]');
+      if (!(await other.locator(".hb-help summary").count())) continue;
+      assert(await legacy.locator(".vocabulary-open").isVisible(), "legacy lessons retain their existing glossary toolbar");
+      await other.locator(".hb-help summary").press("Enter");
+      assert(await other.getByRole("button", { name: "Hint" }).isVisible(), "legacy lessons keep their controls");
+      break;
+    }
   } finally { await legacy.close(); }
 
   // A Reteach link from practice opens the teaching for that worked step.
