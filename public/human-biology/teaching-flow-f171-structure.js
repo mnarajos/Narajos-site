@@ -19,7 +19,7 @@
       "Oxygen and carbon dioxide cross the alveolar surfaces.",
       [["Air is moved into and out of the lungs.", "That describes ventilation, not gas exchange."],
        ["Air is warmed and moistened in the trachea.", "The trachea conditions air but does not exchange gases."],
-       ["Blood is pumped through the lung capillaries.", "Pumping moves blood. Gas exchange is the movement across surfaces."]],
+       ["Blood is pumped through the lung capillaries by the heart.", "Pumping moves blood. Gas exchange is the movement across surfaces."]],
       "Gas exchange moves oxygen and carbon dioxide across the surfaces of the alveoli. Ventilation moves air into and out of the lungs.",
       ["Which process happens across a surface?"], "Read the opening question and its answer.");
 
@@ -34,7 +34,7 @@
     const set1 = [
       mc("spiro", "Interpret", "Spirometry shows a person breathes out more slowly than expected. Which conclusion is supported?", 2,
         "Evidence of airflow obstruction, not of its cause.",
-        [["Alveolar wall loss has been demonstrated.", "Spirometry measures airflow, not the state of the walls."],
+        [["Alveolar wall loss has been demonstrated by the test.", "Spirometry measures airflow, not the state of the walls."],
          ["Excess mucus is the only possible cause.", "Several changes can obstruct airflow."],
          ["Gas exchange must be completely normal.", "Airflow evidence does not measure exchange."]],
         "Spirometry gives objective evidence of airflow obstruction. It does not by itself show the cause or the state of gas exchange.",
@@ -43,7 +43,7 @@
         "Airflow measurements compared with imaging of the tissue.",
         [["How long each person has had a cough.", "Duration does not separate the two changes."],
          ["How much mucus each person produces daily.", "Mucus does not measure loss of exchange area."],
-         ["Whether breathlessness is worse with activity.", "Both changes can cause breathlessness on activity."]],
+         ["Whether breathlessness is worse with activity or at rest.", "Both changes can cause breathlessness on activity."]],
         "Breathlessness can occur with either problem. Compare evidence about airflow with evidence about the tissue and gas exchange.",
         ["Which evidence tells you about the airway, and which about the walls?"], "Go back to the table of evidence."),
       mc("mucus-area", "Evaluate", "A student says the amount of mucus shows how much alveolar wall is lost. Which response is best?", 1,
@@ -72,7 +72,7 @@
         ["What helps the lungs spring back after breathing in?"], "Go back to the first paragraph."),
       mc("clearance", "Link", "Why can reduced airway clearance make chest infections more likely?", 1,
         "Mucus stays in the airways, giving microorganisms a place to grow.",
-        [["Cilia release more mucus, which dries the lining.", "Reduced clearance means mucus is moved less."],
+        [["Cilia release more mucus, which dries the lining of the airway.", "Reduced clearance means mucus is moved less."],
          ["Alveolar walls are rebuilt too quickly.", "Wall loss is not rebuilt."],
          ["Air is forced out more quickly than usual.", "Airflow out is slower, not faster."]],
         "When mucus is not cleared, it remains in the airways, which can contribute to chest infections that worsen symptoms.",
@@ -149,9 +149,9 @@
 
     const recap = [
       mc("restore", "Predict", "Reflux episodes fall after the junction is restored, though stomach acidity stays similar. Which explanation fits?", 1,
-        "Restoring position improves the barrier, so less acid enters the oesophagus.",
+        "Better position improves the barrier, so less acid enters the oesophagus.",
         [["The diaphragm now neutralises the acid.", "The diaphragm is muscle and does not neutralise acid."],
-         ["The stomach must be making a lot less acid.", "The stem says acidity stays similar."],
+         ["The stomach must now be making a lot less acid than it was before.", "The stem says acidity stays similar."],
          ["The oesophagus lining must produce acid.", "The acid comes from the stomach."]],
         "Restoring the position can improve the barrier and reduce entry of acidic contents into the oesophagus.",
         ["What changed, and what stayed the same?"], "Go back to the worked example."),
@@ -193,10 +193,10 @@
     };
 
     const pre = mc("pre", "", "What do lymph nodes normally do?", 0,
-      "Filter lymph and let immune cells meet material from tissues.",
+      "Filter lymph so immune cells meet material from tissues.",
       [["Pump lymph around the body.", "Lymph is moved by body movement and valves, not pumped by nodes."],
        ["Make red blood cells for the blood.", "Red cells are made in bone marrow."],
-       ["Store the bile made by the liver.", "Bile is stored in the gall bladder."]],
+       ["Store the bile made by the liver until it is needed.", "Bile is stored in the gall bladder."]],
       "Lymph nodes filter lymph and provide places where immune cells encounter material carried from tissues.",
       ["Think about what flows through a node."], "Read the opening question and its answer.");
 
@@ -211,7 +211,7 @@
     const set1 = [
       mc("airway", "Link", "Enlarged nodes press on an airway. Which reasoning connects the changes?", 1,
         "Expanded lymphatic tissue narrows the space for the airway.",
-        [["A cough proves the cancer began inside the lung.", "Nodes can press on an airway without a lung tumour."],
+        [["A cough proves that the cancer began inside the lung tissue.", "Nodes can press on an airway without a lung tumour."],
          ["Painless swelling rules out cancer.", "Hodgkin lymphoma nodes are often painless."],
          ["The airway has made the nodes enlarge.", "The nodes enlarge because of the lymphoma, not the airway."]],
         "Nodes in the chest can press on nearby structures. Expansion of lymphatic tissue narrows the space available to the airway.",
@@ -242,7 +242,7 @@
         ["Which evidence looks at the cells themselves?"], "Go back to the worked example."),
       mc("lung-origin", "Evaluate", "Enlarged chest nodes press on an airway and cause cough. A student says the cancer began in the lung tissue. Which response is best?", 2,
         "Disagree: pressure from nodes can cause cough without a lung tumour.",
-        [["Agree: cough proves lung tissue is involved.", "A cough does not identify the site of origin."],
+        [["Agree: a cough proves that the lung tissue itself is involved.", "A cough does not identify the site of origin."],
          ["Agree: nodes cannot affect the airway.", "Nodes in the chest can press on nearby structures."],
          ["Disagree: nodes never cause any cough.", "Pressure on an airway can contribute to cough."]],
         "The pressure can contribute to cough even without a primary tumour in the lung. The site of the enlarged nodes explains local effects.",
@@ -274,7 +274,7 @@
       "Removes wastes and regulates water and ions in blood.",
       [["Makes the bile that digests fats.", "Bile is made by the liver."],
        ["Pumps blood around the whole body.", "Pumping blood is the job of the heart."],
-       ["Exchanges oxygen and carbon dioxide.", "Gas exchange happens in the lungs."]],
+       ["Exchanges oxygen and carbon dioxide with the air in the alveoli.", "Gas exchange happens in the lungs."]],
       "The kidneys remove wastes and help regulate the amount of water and dissolved ions in the blood.",
       ["Think about what the kidneys do to the blood."], "Read the opening question and its answer.");
 
@@ -297,7 +297,7 @@
       mc("tissue", "Predict", "An image shows large cysts and less functioning kidney tissue. Which effect is plausible?", 2,
         "The kidneys may remove wastes from blood less effectively.",
         [["The remaining tissue must compensate fully.", "Kidney function can decline even while urine is passed."],
-         ["Normal urine colour confirms normal filtration.", "Colour does not measure filtration."],
+         ["Normal urine colour is enough to confirm normal filtration.", "Colour does not measure filtration."],
          ["The kidneys must now make more urine.", "Cysts do not necessarily increase urine volume."]],
         "Less functioning tissue can leave less capacity to regulate the blood and remove waste.",
         ["What happens when there is less working tissue?"], "Go back to the first paragraph."),

@@ -144,7 +144,7 @@
     const set1 = [
       mc("tick", "Evaluate", "A tick is seen attached to skin. What can be concluded?", 0,
         "A possible exposure, but not that it carried the bacterium.",
-        [["Lyme disease is now confirmed in the person.", "Attachment does not show that the tick carried the bacterium."],
+        [["Lyme disease is now confirmed in the person who was bitten.", "Attachment does not show that the tick carried the bacterium."],
          ["The tick has certainly passed on Borrelia.", "A bite does not show transmission."],
          ["Exposure is ruled out if there is no rash.", "Some people never notice a rash."]],
         "A tick on the skin shows a possible exposure. It does not show that the tick carried Borrelia or that infection occurred.",
@@ -168,14 +168,14 @@
     const recap = [
       mc("rash", "Evaluate", "Which finding best supports a diagnosis of Lyme disease?", 2,
         "An expanding rash after a possible tick exposure.",
-        [["Tiredness after an afternoon outdoors.", "Tiredness has many causes."],
+        [["Tiredness after an afternoon spent outdoors walking.", "Tiredness has many causes."],
          ["A tick seen on a coat after a walk.", "A tick on clothing shows no infection."],
          ["A headache on the day after the walk.", "Headache is a non-specific symptom."]],
         "A characteristic expanding rash can support a clinical diagnosis. Fatigue or a tick on clothing gives a much weaker basis.",
         ["Which finding is distinctive?"], "Go back to the worked example."),
       mc("cough", "Evaluate", "Two pupils in one classroom have a persistent cough. A student says it must be TB. Which response is best?", 1,
         "Disagree: a persistent cough has other possible causes.",
-        [["Agree: airborne spread is unique to TB.", "Other infections also spread through the air."],
+        [["Agree: airborne spread is unique to tuberculosis infections.", "Other infections also spread through the air."],
          ["Agree: any cough that lasts is TB.", "A prolonged cough can prompt assessment but is not specific."],
          ["Disagree: TB never causes a cough.", "Prolonged cough can prompt assessment for TB."]],
         "A prolonged cough can prompt assessment for TB but it has other possible causes, so it does not identify the bacterium.",
@@ -288,7 +288,7 @@
 
     const pre = mc("pre", "", "What is a protozoan?", 0,
       "A single-celled organism, some of which are parasites.",
-      [["A multicellular worm that lives in the gut.", "Worms are multicellular parasites, not protozoa."],
+      [["A multicellular worm that lives in the gut of a person.", "Worms are multicellular parasites, not protozoa."],
        ["A virus with a protein coat.", "Viruses are not cells."],
        ["A bacterium with a peptidoglycan wall.", "Bacteria are a different group of single-celled organisms."]],
       "Protozoans are single-celled organisms, and some are parasites.",
@@ -321,7 +321,7 @@
         "Disagree: contact with a cat alone does not establish infection.",
         [["Agree: all cat owners are infected.", "Contact does not itself establish infection."],
          ["Agree: cats are the vector for malaria.", "Cats are not a vector for malaria."],
-         ["Disagree: toxoplasmosis never involves cats.", "Material contaminated by cat faeces is one route."]],
+         ["Disagree: toxoplasmosis never involves cats in any way.", "Material contaminated by cat faeces is one route."]],
         "Toxoplasma can be acquired from material contaminated by infected cat faeces, but contact with a cat does not itself establish infection.",
         ["Does exposure mean infection?"], "Go back to the toxoplasmosis row.")
     ];
@@ -329,7 +329,7 @@
     const recap = [
       mc("film", "Interpret", "A trained microscopist finds Plasmodium on a blood film. What does this add?", 1,
         "Organism-specific evidence, not when or where the bite happened.",
-        [["Proof of the exact time and place of the bite.", "A blood film does not establish when or where a bite occurred."],
+        [["Proof of the exact time and place of the mosquito bite.", "A blood film does not establish when or where a bite occurred."],
          ["Evidence that every fever is malaria.", "Fever overlaps with other illnesses."],
          ["Evidence for toxoplasmosis as well.", "The film identifies Plasmodium, not Toxoplasma."]],
         "A laboratory report identifying malaria parasites is direct evidence of the organism. It does not establish when or where a bite occurred.",
@@ -337,7 +337,7 @@
       mc("fever", "Evaluate", "A measured fever and chills follow travel. Which statement is best supported?", 2,
         "Compatible with malaria, but overlapping with other illnesses.",
         [["Malaria is the only possible cause.", "These findings overlap with other illnesses."],
-         ["Malaria is ruled out without a blood film.", "The findings are compatible with malaria."],
+         ["Malaria is ruled out unless a blood film has been taken.", "The findings are compatible with malaria."],
          ["Toxoplasmosis is the most likely cause.", "Nothing in the findings points to toxoplasmosis."]],
         "A measured fever and reported chills after travel are compatible with malaria but overlap with other illnesses.",
         ["Do the findings point to one cause alone?"], "Go back to the worked example.")
@@ -389,7 +389,7 @@
     const set1 = [
       mc("plants", "Apply", "Which measure most directly addresses fasciolosis?", 1,
         "Avoid eating uncooked aquatic plants from unsafe sources.",
-        [["Sleep under a net over the bed.", "Nets address bites, not eating plants."],
+        [["Sleep under an insecticide-treated net over the bed.", "Nets address bites, not eating plants."],
          ["Screen all donated blood.", "Fasciolosis follows eating contaminated plants."],
          ["Cover the skin when outdoors.", "That addresses a different route."]],
         "People can acquire liver fluke infection by eating contaminated raw freshwater plants, so the measure targets what is eaten.",
@@ -403,7 +403,7 @@
         ["Which finding was observed rather than reported?"], "Go back to the findings column."),
       mc("cyst", "Interpret", "A scan shows a cyst in an organ. What can be concluded?", 2,
         "It is structural evidence but does not identify a tapeworm.",
-        [["It shows that a tapeworm egg was swallowed.", "A cyst alone does not identify a tapeworm."],
+        [["It shows that a tapeworm egg was swallowed by the person.", "A cyst alone does not identify a tapeworm."],
          ["It rules out every parasitic disease.", "A cyst is compatible with several causes."],
          ["It proves the person works with dogs.", "A scan shows structure, not occupation."]],
         "A scan can show a cyst. A cyst alone does not identify a tapeworm, so more evidence is needed.",
@@ -412,16 +412,16 @@
 
     const recap = [
       mc("occupation", "Evaluate", "A worker cleans dog pens and has a liver cyst. A student says it must be hydatid disease. Which response is best?", 3,
-        "Disagree: exposure is plausible, but ingestion and other evidence are needed.",
+        "Disagree: exposure is plausible, but ingestion must also be shown.",
         [["Agree: working with dogs proves hydatid disease.", "Occupation can make exposure plausible but does not prove infection."],
          ["Agree: a cyst identifies a tapeworm.", "A cyst alone does not identify a tapeworm."],
-         ["Disagree: dogs are never a source of tapeworm eggs.", "Faeces from infected dogs can contaminate hands, food or water."]],
+         ["Disagree: dogs are never a source of tapeworm eggs for people.", "Faeces from infected dogs can contaminate hands, food or water."]],
         "The cyst provides structural evidence and the job makes exposure plausible. You still need to ask whether ingestion was possible before concluding.",
         ["What has been shown, and what has only been suggested?"], "Go back to the worked example."),
       mc("farm", "Apply", "A farm already has safe drinking water. Workers clean dog pens before lunch. Which added measure most directly addresses hydatid exposure?", 0,
         "Handwashing facilities and time to wash before eating.",
         [["Mosquito nets for all of the workers.", "Hydatid disease is not spread by mosquito bites."],
-         ["Screening every worker with abdominal pain.", "Screening alone does not stop the exposure."],
+         ["Screening every worker who reports abdominal pain.", "Screening alone does not stop the exposure."],
          ["Avoiding raw freshwater plants entirely.", "That addresses fasciolosis, not hydatid disease."]],
         "Eggs can reach the mouth on hands after contact with dog faeces. Handwashing before eating targets that route.",
         ["Where could the eggs be picked up, and how are they swallowed?"], "Go back to the worked example and the diagram of ingestion.")

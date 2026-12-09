@@ -55,10 +55,10 @@
         "BMI is 90 ÷ 1.5² = 40 kg/m². It puts mass in context of height but does not distinguish fat from muscle or diagnose disease.",
         ["Square the height first, then divide."], "Go back to the BMI example."),
       mc("temperature", "Evaluate", "A thermometer reads high. Which statement is supported?", 1,
-        "The measurement is objective but does not show why the person is feverish.",
+        "The reading is objective but does not show why the person is feverish.",
         [["The cause of the fever is established.", "A temperature does not identify a cause."],
-         ["The measurement is as subjective as a symptom.", "A thermometer reading is objective."],
-         ["The reading proves that an infection is present.", "Many causes can raise temperature."]],
+         ["The measurement is as subjective as a symptom reported by the person.", "A thermometer reading is objective."],
+         ["The reading proves that an infection is the cause of the temperature.", "Many causes can raise temperature."]],
         "Temperature is an objective measurement, but by itself it cannot establish why someone feels feverish.",
         ["What can a temperature show, and what can it not?"], "Go back to the paragraph on initial measurements.")
     ];
@@ -103,10 +103,10 @@
         "A biopsy gives a sample of tissue for examination, but the sample represents only the site taken.",
         ["What part of the tissue was sampled?"], "Go back to the table of investigations."),
       mc("blood-test", "Evaluate", "A blood test shows an abnormal level. Which statement is justified?", 3,
-        "The level may have several causes, so more context is needed.",
+        "The level may have several causes, so context is needed.",
         [["The level identifies a single cause.", "An abnormal level may have several causes."],
-         ["The test is useless without a biopsy.", "A blood test provides useful evidence of its own."],
-         ["The test measures the symptoms reported.", "A blood test measures a chosen count or concentration."]],
+         ["The test is useless unless it is followed by a biopsy.", "A blood test provides useful evidence of its own."],
+         ["The test measures the symptoms that the person has reported.", "A blood test measures a chosen count or concentration."]],
         "A blood test gives a chosen cell count or substance concentration. An abnormal level may have several causes.",
         ["How many things might change a level?"], "Go back to the table of investigations.")
     ];
@@ -120,10 +120,10 @@
         "Spirometry can provide volume. A peak-flow reading reports an instant of highest flow, which could be similar even if the first-second volumes differ.",
         ["Which variable is the target?"], "Go back to the worked example."),
       mc("walking", "Apply", "Two records have the same maximum expiratory flow. An investigator asks whether the percentage of oxygenated haemoglobin fell during walking. Which choice fits?", 2,
-        "Pulse oximetry; it does not show the cause or how much air is exhaled.",
-        [["Peak flow; it shows the cause of any change.", "Peak flow does not measure saturation."],
-         ["Pulse oximetry; it shows how much air is exhaled.", "Saturation gives no direct measure of exhaled volume."],
-         ["Spirometry; it estimates oxygen saturation.", "Spirometry records volume and flow."]],
+        "Pulse oximetry; it shows neither the cause nor how much air is exhaled.",
+        [["Peak flow; it shows the cause of any change in saturation.", "Peak flow does not measure saturation."],
+         ["Pulse oximetry; it shows how much air is exhaled in each breath.", "Saturation gives no direct measure of exhaled volume."],
+         ["Spirometry; it estimates the oxygen saturation of the blood.", "Spirometry records volume and flow."]],
         "Pulse oximetry estimates oxygen saturation. Comparable readings before and during walking can show whether the estimate changed, but saturation does not establish the cause or how much air is exhaled.",
         ["Name the variable, then the limit."], "Go back to the worked example.")
     ];
@@ -218,10 +218,10 @@
         "During the acute illness, repeated observations can reveal a rapid change and prompt assessment.",
         ["Is the aim to find disease or follow change?"], "Go back to the table of contexts."),
       mc("growth", "Apply", "Successive heights are plotted on a growth chart. Why is this useful?", 3,
-        "A change in growth pattern can prompt assessment even when one height would not.",
-        [["One height always shows a growth problem.", "A single height alone may raise little concern."],
-         ["Heights show the cause of any change.", "A growth chart shows a pattern. It does not show the cause."],
-         ["The chart replaces diagnostic assessment.", "A pattern can prompt assessment but does not replace it."]],
+        "A change in growth pattern can prompt assessment, unlike one height.",
+        [["A single height always shows that there is a growth problem.", "A single height alone may raise little concern."],
+         ["The heights show the cause of any change in growth.", "A growth chart shows a pattern. It does not show the cause."],
+         ["The chart replaces the need for diagnostic assessment.", "A pattern can prompt assessment but does not replace it."]],
         "Plotting successive heights shows a pattern. A change in growth pattern can prompt assessment even when one height alone would raise little concern.",
         ["What does a series show that one value does not?"], "Go back to the table of contexts."),
       mc("aaa", "Apply", "Ultrasound can find a widened aorta before symptoms appear. What does its diameter help to decide?", 0,
@@ -234,10 +234,10 @@
     ];
 
     const explainNeeds = mc("needs", "Link", "After a diabetes admission, a clinic reviews the glucose record over time. Why use this check after the saturation checks?", 2,
-      "A glucose record can show a pattern relevant to ongoing diabetes care.",
-      [["Saturation values show how well diabetes is managed.", "A saturation value does not show glucose control."],
-       ["The glucose record shows the cause of the infection.", "A glucose record does not establish the cause of an infection."],
-       ["Monitoring must stop once the person leaves hospital.", "Monitoring needs change but may continue."]],
+      "A glucose record shows a pattern relevant to ongoing diabetes care.",
+      [["Saturation values show how well the diabetes is being managed.", "A saturation value does not show glucose control."],
+       ["The glucose record shows the cause of the earlier infection.", "A glucose record does not establish the cause of an infection."],
+       ["Monitoring must stop as soon as the person leaves hospital.", "Monitoring needs change but may continue."]],
       "Later, a glucose record can show a pattern relevant to ongoing diabetes care. The team adjusts measurements and timing to the current need.",
       ["What does each check measure?"], "Go back to the model on monitoring needs.");
 
@@ -270,26 +270,26 @@
     const k = kit.begin("f171/4.2.2");
     if (!k) return;
     const { lesson, mc, fig } = k;
-    const guided = lesson.guided[0];
+    const guided = [].concat(lesson.guided)[0];
     const peakTable = lesson.apply.table;
     const apply = lesson.apply;
     apply.reteach = "Pick the weeks you trust first, and say why. Then say what could explain the odd week, and what you would check next.";
     const trend = lesson.followup;
 
     const pre = mc("pre", "", "How do repeatability and accuracy differ?", 0,
-      "Repeated readings can agree with each other yet still differ from a trusted reference.",
-      [["Repeatability means the reading is always correct.", "Repeatable readings can all be wrong in the same way."],
-       ["Accuracy means only that readings agree with each other.", "Accuracy compares a reading with a trusted reference."],
-       ["They always mean exactly the same thing.", "Good repeatability can occur with poor accuracy."]],
+      "Readings can agree with each other yet differ from a trusted reference.",
+      [["Repeatability means that the reading is always correct.", "Repeatable readings can all be wrong in the same way."],
+       ["Accuracy means only that the readings agree with each other.", "Accuracy compares a reading with a trusted reference."],
+       ["They always mean exactly the same thing as each other.", "Good repeatability can occur with poor accuracy."]],
       "Repeated measurements may agree with one another but still differ from a trusted reference, showing good repeatability and poor accuracy.",
       ["Can a faulty instrument still give agreeing readings?"], "Read the opening question and its answer.");
 
     const checks = [
       mc("missing", "Recall", "A reading is missing from a set. How should it be treated?", 2,
-        "As unknown, with any mean using only the observed readings.",
-        [["As normal because the others are close.", "A missing value is unknown, not normal."],
-         ["As zero when calculating a mean.", "Zero would distort the mean."],
-         ["As evidence that the measurement was accurate.", "A missing value gives no such evidence."]],
+        "As unknown, with a mean using only the observed readings.",
+        [["As normal, because the other readings are close.", "A missing value is unknown, not normal."],
+         ["As zero when the mean is being calculated.", "Zero would distort the mean."],
+         ["As evidence that the measurement was accurate enough.", "A missing value gives no such evidence."]],
         "A missing value is unknown. Any mean uses the observed readings and states that one is missing.",
         ["Is a missing value a known value?"], "Go back to the checks before inferring change."),
       mc("offset", "Interpret", "An instrument reads 8 mmHg high every time. Which statement is correct?", 1,
