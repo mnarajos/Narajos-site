@@ -98,7 +98,7 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "feedback", review: 1, heading: "Negative feedback", paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => fig(lesson.explainDiagrams, 0) },
+      { type: "input", key: "feedback", visual: true, review: 1, heading: "Negative feedback", paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "ask", id: "opposes", q: opposes },
       { type: "set", id: "variable", heading: "Identify the loop", reteachInput: "feedback", qs: set1 },
       { type: "input", key: "insulin", review: [2, 3], heading: "Insulin and its target cells", paragraphs: [lesson.model[1], lesson.model[2]], figures: () => fig(lesson.modelDiagrams, 1).concat(fig(lesson.modelDiagrams, 2)) },

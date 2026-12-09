@@ -323,7 +323,7 @@
       { type: "ask", id: "what", q: what },
       { type: "input", key: "bilirubin", heading: "What hepatocytes do", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "markers", heading: "Link liver damage to what is measured", reteachInput: "bilirubin", qs: set1 },
-      { type: "input", key: "clotting", heading: "Clotting proteins and bruising", paragraphs: [lesson.model[0], lesson.model[1], lesson.model[2]], figures: () => fig(lesson.modelDiagrams, 0) },
+      { type: "input", key: "clotting", media: "clotting-proteins", heading: "Clotting proteins and bruising", paragraphs: [lesson.model[0], lesson.model[1], lesson.model[2]], figures: () => fig(lesson.modelDiagrams, 0) },
       { type: "set", id: "bruises", heading: "Trace the effect", reteachInput: "clotting", qs: set2 },
       { type: "set", id: "recap", heading: "Check the lesson", qs: recap },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
@@ -397,7 +397,7 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "demand", review: 1, heading: "Working muscle needs more oxygen", paragraphs: [lesson.model[0]], figures: () => fig(lesson.modelDiagrams, 0) },
+      { type: "input", key: "demand", visual: true, review: 1, heading: "Working muscle needs more oxygen", paragraphs: [lesson.model[0]], figures: () => fig(lesson.modelDiagrams, 0) },
       { type: "ask", id: "three", q: three },
       { type: "input", key: "transfers", review: [2, 3], heading: "Three transfers", paragraphs: [lesson.explain[0], lesson.model[1], lesson.model[2]],
         figures: () => fig(lesson.explainDiagrams, 0).concat(fig(lesson.modelDiagrams, 1)) },

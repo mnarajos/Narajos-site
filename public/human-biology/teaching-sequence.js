@@ -33,6 +33,7 @@
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
+    if (item.media) parts.push('<lesson-media resource="' + esc(item.media) + '"></lesson-media>');
     if (item.graph && lesson.graph && window.KeystoneHumanSkills?.graphHTML) parts.push(window.KeystoneHumanSkills.graphHTML(lesson.graph));
     if (item.table) parts.push(table(lesson.compare || lesson.table));
     // Photos and figures that belong after a table, such as the examples of each image type.
