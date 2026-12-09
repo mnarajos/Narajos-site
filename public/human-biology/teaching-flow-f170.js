@@ -120,8 +120,8 @@
       "A local signal, for example after cells are lost, can activate a stem cell. It divides, and one of the new cells can differentiate into a specialised cell. Pluripotent stem cells can form a wider range of cell types than adult stem cells."
     ], figures: () => window.HumanF170StemRecapFigures?.["f170/1.1.1/2"] || []},
     {type: "set", id: "stem", qs: stem},
-    {type: "ask", id: "q6", heading: "Try it yourself", q: lesson.apply},
-    {type: "set", id: "q7", heading: "Check the lesson", qs: recap}
+    {type: "set", id: "q7", heading: "Check the lesson", qs: recap},
+    {type: "ask", id: "q6", heading: "Try it yourself", q: lesson.apply}
   ];
   lesson.apply.reteach = "Separate the evidence for entry from the evidence for breakdown.";
   // The granule diagram answers this question, so it appears after the learner has compared their explanation.

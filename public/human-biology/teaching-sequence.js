@@ -48,11 +48,12 @@
       (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
       '<div class="actions hb-controls"><button type="submit" class="button primary">Check</button>' +
       ((q.hints || []).length ? '<button type="button" class="button secondary" data-hb-seq="hint">Hint</button>' : '') +
+      '<button type="button" class="button secondary" data-hb-seq="reteach" aria-expanded="false">Reteach</button>' +
       '<button type="button" class="button quiet" data-hb-seq="answer" hidden>Show answer</button></div>' +
       '<ol class="hb-hints" hidden></ol>' +
+      '<div class="hb-seq-reteach" hidden><p>' + esc(reteach) + '</p>' +
+      (reteachId ? '<a href="#' + reteachId + '" data-hb-seq-back>Go back to the teaching</a>' : '') + '</div>' +
       '<div class="hb-feedback" role="status" aria-atomic="true" tabindex="-1"></div>' +
-      '<details class="hb-seq-reteach"><summary>Reteach</summary><p>' + esc(reteach) + '</p>' +
-      (reteachId ? '<a href="#' + reteachId + '" data-hb-seq-back>Go back to the teaching</a>' : '') + '</details>' +
       '<div class="actions hb-seq-next" hidden><button type="button" class="button primary" data-hb-seq="next">Next question</button></div></form>';
   }
 
@@ -150,6 +151,12 @@
       form.addEventListener("click", event => {
         const button = event.target.closest("[data-hb-seq]");
         if (!button) return;
+        if (button.dataset.hbSeq === "reteach") {
+          const panel = form.querySelector(".hb-seq-reteach");
+          panel.hidden = !panel.hidden;
+          button.setAttribute("aria-expanded", String(!panel.hidden));
+          return;
+        }
         if (button.dataset.hbSeq === "hint") state.hint = Math.min((state.hint || 0) + 1, q.hints.length);
         else if (button.dataset.hbSeq === "answer") { state.revealed = true; state.note = ""; }
         else if (button.dataset.hbSeq === "next") { advance(form); return; }
