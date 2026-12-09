@@ -86,7 +86,7 @@ export async function checkALevelExam(browser, base) {
     const practiceFamilies = families.filter(family => family.id !== "interpret");
     const relatedFamilies = ["practical", "precision", "evidence", "extended"];
     assert.equal(practiceFamilies.filter(family => !relatedFamilies.includes(family.id))
-      .reduce((total, family) => total + family.tasks.length, 0), 56);
+      .reduce((total, family) => total + family.tasks.length, 0), 55);
     assert.equal(practiceFamilies.filter(family => relatedFamilies.includes(family.id))
       .reduce((total, family) => total + family.tasks.length, 0), 14);
     const bank = await page.evaluate(() =>

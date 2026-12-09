@@ -345,22 +345,13 @@ window.ALevelTeachingFamilies = {
     principle:
       "For two alleles with complete dominance in a population at Hardy–Weinberg equilibrium, q is the recessive allele frequency and q² is the recessive phenotype frequency.",
     model: [
-      "At equilibrium, gametes combine at random. If the dominant allele A has frequency p and the recessive allele a has frequency q, then p + q = 1. AA has frequency p², Aa has frequency 2pq (a heterozygote can form in two ways) and aa has frequency q², so p² + 2pq + q² = 1.",
+      "Recall that an allele frequency is the number of copies of that allele divided by all the copies of the gene. At equilibrium, gametes combine at random. If the dominant allele A has frequency p and the recessive allele a has frequency q, then p + q = 1. AA has frequency p², Aa has frequency 2pq (a heterozygote can form in two ways) and aa has frequency q², so p² + 2pq + q² = 1.",
       "Assume a two-allele locus with complete dominance and a population in Hardy–Weinberg equilibrium. If 9% show the recessive phenotype, q² = 0.09.",
       "Take the square root: q = 0.3. This is the frequency of the recessive allele, not the recessive genotype.",
       "Use p + q = 1, so p = 0.7. Heterozygotes have frequency 2pq = 2 × 0.7 × 0.3 = 0.42, or 42%.",
       "Check the genotype sum: p² + 2pq + q² = 0.49 + 0.42 + 0.09 = 1. Multiply a genotype frequency by population size only if a number of individuals is requested.",
     ],
     tasks: [
-      {
-        kind: "number",
-        guided: true,
-        prompt: "Check on earlier learning. In a sample, 8 of the 40 copies of a gene are allele a. What is the frequency of a? Give a decimal.",
-        answer: 0.2,
-        unit: "frequency",
-        hints: ["Divide the copies of a by the total number of copies of the gene."],
-        why: "8 ÷ 40 = 0.2.",
-      },
       {
         kind: "number",
         ...withStimulus(
