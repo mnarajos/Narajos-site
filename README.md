@@ -24,6 +24,7 @@ Source files for [narajos.com](https://narajos.com/).
 - `docs/ORACLE_KEYSTONE_PEDAGOGY.md` — pedagogical and privacy standard for all Keystone apps: explicit sequencing, retrieval, scaffold fading, diagnostic reteach, transferable application and strictly local progress (no AI marking or learner telemetry).
 - `public/teacher/index.html` — Focused Questions for teachers
 - `public/teaching/simulations/` — simulation catalogue and five interactive models
+- `sim-src/bacteria-antibiotics/` and `scripts/build-bacteria-sim.mjs` — shared source and build for the antibiotics-on-agar simulation, which produces `public/alevel/antimicrobial-agar/index.html` (AQA RP6) and `public/human-biology/bacteria-antibiotics/index.html` (Cambridge OCR AAQ Human Biology). Edit the source and rebuild; `node scripts/build-bacteria-sim.mjs --check` fails if a committed page is out of date. Review: `docs/reviews/bacteria-antibiotics-integration.md`
 - `public/assets/site.css` — shared main-site styles
 - `public/assets/simulation-shell.css` — shared simulation navigation styles
 - `public/assets/lesson-animation.js`, `.css` and `public/assets/animations/` — KS3/KS4 lesson animations (MP4 shown as a still until the picture is tapped, then looping; tap again to pause); placements and audit in `docs/ks3-ks4-animation-audit.md`
