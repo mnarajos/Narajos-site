@@ -33,3 +33,25 @@ Lesson ids `f171/a2` and `f171/a4` share lesson objects with `f171/2.1` and `f17
 
 
 New teaching text in this PR (questions not yet written): well-child visits paragraph in `f171/2.3`; F174 lesson `f174/3.1.2` (physical activity, energy needs and lifestyle change), in `f174-physical-activity-lesson.js`. Its Revise practice uses the existing F174 area 3 questions until lesson-specific ones are written.
+
+## Second batch (17 photos; 16 placed)
+
+| Photo | Page (paragraph index) |
+|---|---|
+| Blood pressure check | F171 `f171/4.1` (1) |
+| Peak flow meter | F171 `f171/4.2.2` (1); replaces the inhaler photo there |
+| Everyday tasks panels | F171 `f171/4.2.2` (0) |
+| Colon lining (endoscopy) | F171 `f171/4.2.1`, above the comparison |
+| Hiatus hernia diagram | F171 `f171/1.2.1.hiatus` (0) |
+| Candida illustration; fungal culture plate | F171 `f171/1.3.1.fungi` (0) |
+| Tick on skin | F171 `f171/1.3.1.bacteria` (0) |
+| Watercress and fluke eggs; farmer with dog | F171 `f171/1.3.1.worms` (0), beside the stream photo |
+| Oral polio vaccine | F171 `f171/3.2.2` (0) |
+| Occupational therapy; speech therapy cards | F171 `f171/2.2` (3), under the new therapies paragraph |
+| Rollator | F171 `f171/1.2.1.movement` (3) |
+| Counselling | F171 `f171/2.3` (2), under the new meal plans and counselling paragraph |
+
+New teaching text: therapies paragraph in `f171/2.2` (spec 2.2-r09), meal plans and counselling paragraph in `f171/2.3` (2.3-r04). No questions yet.
+
+Held: handwashing at home with a dog (options: worms lesson, GCSE or KS3 hygiene); bacteria joined by a pilus (conjugation is not named in the specification; antibiotic resistance, 2.1-r02, has no lesson text yet).
+Also worth considering later: counselling in F172 genetic counselling (3.1.1-r01) and F174 4.3.3-r01; the speech cards for F171 neurological testing.

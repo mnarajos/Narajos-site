@@ -48,6 +48,46 @@
   pool: photo('pool-exercise-class',
    'Four older women stand in a swimming pool, each holding a coloured foam pool noodle in front of her. An instructor crouches at the poolside and shows them the movement.',
    'A supervised group exercise class in a pool.'),
+  bp: photo('blood-pressure-check',
+   'A man in a grey T-shirt sits with a dark blue cuff on his upper arm, attached to a small digital monitor. A nurse in blue scrubs holds the monitor.'),
+  peakFlow: photo('peak-flow-meter',
+   'A woman in a grey top blows into a white peak flow meter held in one hand. Lung charts hang on the wall behind her.',
+   'Using a peak flow meter. The reading estimates the fastest flow of air out of the lungs.'),
+  ot: photo('occupational-therapy',
+   'An occupational therapist guides a seated woman, whose arm is in a sling and wrist support, as she places coloured rings on pegs. Adapted cutlery, a thick-handled mug and a deep bowl are on the table.',
+   'Occupational therapy: practising a hand task, with adapted equipment for daily activities.'),
+  slt: photo('speech-therapy-cards',
+   'A woman holds up a picture card of a person for a man seated opposite her. More picture cards, a notebook and a pen lie on the desk.',
+   'A therapist using picture cards. Speech and language therapy and neurological testing both use tasks like this.'),
+  rollator: photo('rollator-walking',
+   'A smiling older man walks along a bright corridor with a four-wheeled rollator that has a seat and a bag.',
+   'A rollator: a wheeled walking aid with brakes and a seat.'),
+  hiatus: { ...photo('hiatus-hernia-diagram', 'Labelled diagram of a hiatus hernia. The upper stomach moves up through the opening in the diaphragm into the chest cavity, while the rest of the stomach stays in the abdomen.'), width: 800, height: 800 },
+  polio: photo('oral-polio-vaccine',
+   'A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother.',
+   'An oral vaccine given as drops.'),
+  candida: photo('candida-yeast-illustration',
+   'Illustration of round and chain-like yeast cells growing on a pink, moist body surface.',
+   'Illustration of yeast cells and hyphae growing on a moist surface of the body.'),
+  fungalPlate: photo('fungal-colonies-plate',
+   'Rows of clear plastic wells each hold round, cream-coloured fungal colonies on a pale gel.',
+   'Fungal colonies growing in a laboratory culture plate.'),
+  tick: photo('tick-on-skin',
+   'A brown tick with a dark shield and eight legs is attached to skin, with a small spot of blood at the bite.',
+   'A tick attached to skin. In Lyme disease the tick is the vector.'),
+  farmer: photo('farmer-dog-lunch',
+   'A muddy farmer sits on a ute tray beside a kelpie-type dog, one hand on the dog and the other at his mouth. A packed lunch lies beside him and sheep graze behind.',
+   'Handling working dogs and then eating without washing hands is an exposure route for hydatid disease.'),
+  fluke: { ...photo('watercress-fluke-eggs', 'Watercress growing in a stream, with a freshwater snail on a rock and an inset microscope view of oval liver fluke eggs. Labels name the plant, the snail and the parasite.'), width: 800, height: 800 },
+  daily: photo('daily-tasks-difficulty',
+   'Four scenes of the same woman struggling to button a shirt, open a jar, go down stairs and prepare vegetables.',
+   'Everyday tasks that joint disease can make difficult.'),
+  counselling: photo('counselling-session',
+   'Two women sit in armchairs talking. One listens while the other gestures as she speaks. A tissue box and a glass of water stand on a small table between them.',
+   'A counselling conversation.'),
+  colon: photo('colon-lining-endoscopy',
+   'View along a section of bowel through an endoscope. The pink lining has folds and fine blood vessels, and the passage narrows into the distance.',
+   'A normal bowel lining seen through an endoscope.'),
   vaccination: photo('vaccination-injection',
    'A healthcare worker in blue gloves injects a syringe into the upper arm of a person seen from behind.'),
   handwash: photo('handwashing-scrub',
@@ -106,6 +146,7 @@
  place('f171/2.3', 1, { ...photos.baby, caption: 'A routine baby check, with the parent present.' });
  // F171 immunity and vaccines.
  place('f171/3.2.2', 0, photos.vaccination);
+ place('f171/3.2.2', 0, photos.polio);
  place('f171/a3', 1, photos.vaccination);
  // F171 assessment and monitoring.
  place('f171/4.1', 0, photos.baby);
@@ -113,8 +154,23 @@
  place('f171/4.1', 3, photos.pulseOximeter);
  placeAboveComparison('f171/4.1', photos.urine);
  placeAboveComparison('f171/4.2.1', { ...photos.baby, caption: 'Routine baby checks can include listening to the heart and lungs. Repeated checks help show whether development follows the expected pattern.' });
- place('f171/4.2.2', 1, photos.inhaler);
+ place('f171/4.2.2', 1, photos.peakFlow);
+place('f171/4.2.2', 0, photos.daily);
  placeAboveComparison('f171/4.2.2', photos.armsOut);
  // F174 nutrients.
  place('f174/a1', 0, photos.dietitian);
+
+ // Second batch.
+ place('f171/4.1', 1, photos.bp);
+ placeAboveComparison('f171/4.2.1', photos.colon);
+ place('f171/1.2.1.hiatus', 0, photos.hiatus);
+ place('f171/1.3.1.fungi', 0, photos.candida);
+ place('f171/1.3.1.fungi', 0, photos.fungalPlate);
+ place('f171/1.3.1.bacteria', 0, photos.tick);
+ place('f171/1.3.1.worms', 0, photos.fluke);
+ place('f171/1.3.1.worms', 0, photos.farmer);
+ place('f171/2.2', 3, photos.ot);
+ place('f171/2.2', 3, photos.slt);
+ place('f171/1.2.1.movement', 3, photos.rollator);
+ place('f171/2.3', 2, photos.counselling);
 }());
