@@ -6737,7 +6737,7 @@ var _learnSeq=null;
    var m=document.getElementById("main");if(!m||m._lp)return;m._lp=true;
    function upd(){
     var cur=location.hash||"";
-    if(!/^#(catchup|theory|plant-transport|nutrient|immunity|auxin-evidence)/.test(cur)){var o=m.querySelector(".lesson-pager");if(o)o.remove();return;}
+    if(!/^#catchup-/.test(cur)){var o=m.querySelector(".lesson-pager");if(o)o.remove();return;}
     if(m.querySelector('.lesson-pager[data-for="'+cur.replace(/"/g,"")+'"]'))return;
     var old=m.querySelector(".lesson-pager");if(old)old.remove();
     var h=learnPagerHTML(cur);if(h)m.insertAdjacentHTML("beforeend",h);
