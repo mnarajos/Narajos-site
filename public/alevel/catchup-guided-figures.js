@@ -33,24 +33,30 @@
    art: `<text x="150" y="27" text-anchor="middle">Possible gametes from AaBb</text><g fill="#f2f8f6" stroke="#32776d" stroke-width="2"><circle cx="75" cy="91" r="45"/><circle cx="225" cy="91" r="45"/><circle cx="75" cy="208" r="45"/><circle cx="225" cy="208" r="45"/></g><g stroke="#537a94" stroke-width="5" stroke-linecap="round"><path d="M63 76v33M87 76v33M213 76v33M237 76v33M63 193v33M87 193v33M213 193v33M237 193v33"/></g><g text-anchor="middle"><text x="63" y="71">A</text><text x="87" y="71">B</text><text x="213" y="71">A</text><text x="237" y="71">b</text><text x="63" y="188">a</text><text x="87" y="188">B</text><text x="213" y="188">a</text><text x="237" y="188">b</text><text x="150" y="280">Four equally likely combinations</text></g>`
   },
   "hardy/0": {
+   title: "From allele to genotype frequencies",
+   alt: "A square with each side of length one is split into a dominant allele share p and a recessive allele share q along both sides, using p equals 0.7 and q equals 0.3 as an example. The large cell is homozygous dominant, AA, with area p squared. The two rectangles are heterozygous, Aa, each with area p q. The small cell is homozygous recessive, aa, with area q squared. The four areas add to one.",
+   caption: "Each side is split into p and q, so each cell's area is the product of its two sides: p², pq, pq and q². The two pq cells together make 2pq. Areas are drawn for p = 0.7 and q = 0.3 as an example.",
+   art: `<text x="133" y="38" text-anchor="middle">A (p)</text><text x="238" y="38" text-anchor="middle">a (q)</text><text x="52" y="128" text-anchor="end">A (p)</text><text x="52" y="233" text-anchor="end">a (q)</text><rect x="60" y="50" width="147" height="147" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><rect x="207" y="50" width="63" height="147" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="60" y="197" width="147" height="63" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="207" y="197" width="63" height="63" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="133" y="118" text-anchor="middle">AA</text><text x="133" y="140" text-anchor="middle">p²</text><text x="238" y="118" text-anchor="middle">Aa</text><text x="238" y="140" text-anchor="middle">pq</text><text x="133" y="224" text-anchor="middle">Aa</text><text x="133" y="246" text-anchor="middle">pq</text><text x="238" y="224" text-anchor="middle">aa</text><text x="238" y="246" text-anchor="middle">q²</text><text x="150" y="282" text-anchor="middle">p² + 2pq + q² = 1</text>`
+  },
+  "hardy/1": {
    title: "Recessive phenotype and q²",
    alt: "Under Hardy–Weinberg equilibrium and complete dominance, the recessive phenotype has genotype aa, with frequency q squared. A nine percent recessive phenotype frequency is 0.09, so q squared is 0.09.",
    caption: "Start with the recessive phenotype: under the stated assumptions it represents aa, or q². Convert 9% to 0.09.",
    art: `<text x="150" y="30" text-anchor="middle">Recessive phenotype</text><path d="M150 42v29m-6-7 6 7 6-7" stroke="#344958" stroke-width="3" fill="none"/><rect x="65" y="81" width="170" height="52" rx="9" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="150" y="113" text-anchor="middle">Genotype aa · q²</text><path d="M150 145v29m-6-7 6 7 6-7" stroke="#344958" stroke-width="3" fill="none"/><text x="150" y="209" text-anchor="middle">9% = 0.09</text><text x="150" y="243" text-anchor="middle">q² = 0.09</text>`
   },
-  "hardy/1": {
+  "hardy/2": {
    title: "Find the allele frequency",
    alt: "The recessive genotype frequency q squared is 0.09. Taking its square root gives recessive allele frequency q equals 0.3.",
    caption: "Take the square root to move from genotype frequency q² to allele frequency q.",
    art: `<text x="150" y="54" text-anchor="middle">Recessive genotype frequency</text><text x="150" y="91" text-anchor="middle">q² = 0.09</text><path d="M150 109v39m-6-7 6 7 6-7" stroke="#32776d" stroke-width="3" fill="none"/><text x="150" y="180" text-anchor="middle">Square root</text><text x="150" y="224" text-anchor="middle">q = √0.09 = 0.3</text><text x="150" y="256" text-anchor="middle">Recessive allele frequency</text>`
   },
-  "hardy/2": {
+  "hardy/3": {
    title: "Calculate heterozygote frequency",
    alt: "Recessive allele frequency q is 0.3. Because p plus q equals one, p is 0.7. Heterozygote frequency is 2 p q, or two times 0.7 times 0.3, which equals 0.42 or 42 percent.",
    caption: "Find p from p + q = 1, then use both allele frequencies in 2pq.",
    art: `<text x="150" y="35" text-anchor="middle">q = 0.3</text><text x="150" y="75" text-anchor="middle">p = 1 − 0.3 = 0.7</text><path d="M150 87v29m-6-7 6 7 6-7" stroke="#344958" stroke-width="3" fill="none"/><text x="150" y="155" text-anchor="middle">Heterozygotes · 2pq</text><text x="150" y="192" text-anchor="middle">2 × 0.7 × 0.3</text><text x="150" y="230" text-anchor="middle">= 0.42 = 42%</text>`
   },
-  "hardy/3": {
+  "hardy/4": {
    title: "Check the genotype frequencies",
    alt: "Under the model, dominant homozygotes p squared have frequency 0.49, heterozygotes 2 p q 0.42, and recessive homozygotes q squared 0.09. These three genotype frequencies add to one.",
    caption: "Add the three genotype frequencies to check that they total 1. Multiply by population size only when a number of individuals is needed.",

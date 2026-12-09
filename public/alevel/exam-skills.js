@@ -366,16 +366,19 @@
       a7speciation: [window.ALevelPopulationProcesses, "speciation", 0],
       a7succession: [window.ALevelEnergyNeuralFigures, "succession", 0],
       a7mono: [window.ALevelPopulationFigures, "genterms", 1],
+      a7genepool: [window.ALevelPopulationProcesses, "genepool", 0],
       a7chisq: [window.ALevelChiSquaredFigures, "chisq", 0],
       a7ecosystem: [window.ALevelPopulationProcesses, "ecosys", 0],
       a7interact: [window.ALevelPopulationFigures, "interact", 1],
       a7conserve: [window.ALevelConservationDetails, "conserve", 0],
     };
+    // The gene-pool diagram supports the counting steps; the conditions step needs no figure.
+    if (family.id === "a7genepool" && index > 2) return null;
     const topic7 = topic7Figures[family.id];
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = topic7[0].render("a7", topic7[1], topic7[2]);
-      if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7chisq", "a7ecosystem", "a7interact", "a7conserve", "a7familytrees"].includes(family.id)) {
+      if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7chisq", "a7ecosystem", "a7interact", "a7conserve", "a7familytrees"].includes(family.id)) {
         const diagram = box.querySelector(".kc-visual-art-compact svg");
         if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
       }
@@ -540,7 +543,7 @@
           panel.append(visual("countercurrent", 2));
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
-        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
+        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
           const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : 0);
           if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
@@ -2258,6 +2261,7 @@
     "a5-calvin": "calvin",
     "a7-dihybrid": "dihybrid",
     "a7-hardy": "hardy",
+    "a7-genepool": "a7genepool",
     "a7-pedigree": "a7familytrees",
     "a7-sexlink": "a7pedigree",
     "a7-varsel": "a7selection",

@@ -1,0 +1,123 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hardy–Weinberg explorer | A-level Biology | Narajos</title><meta name="description" content="Predict and explore how allele frequencies give genotype frequencies, then estimate allele frequency from a simulated sample."><link rel="canonical" href="https://narajos.com/alevel/independent-practice/hardy-weinberg-explorer/"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="Hardy–Weinberg explorer | A-level Biology | Narajos"><meta property="og:description" content="Predict and explore how allele frequencies give genotype frequencies, then estimate allele frequency from a simulated sample."><meta property="og:url" content="https://narajos.com/alevel/independent-practice/hardy-weinberg-explorer/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Hardy–Weinberg explorer | A-level Biology | Narajos"><meta name="twitter:description" content="Predict and explore how allele frequencies give genotype frequencies, then estimate allele frequency from a simulated sample."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/home-link.css"><link rel="stylesheet" href="/assets/science-practice.css"><script defer src="/assets/site-nav.js"></script><style>
+.practice-page.hwx{max-width:58rem}.hwx .practice-card{margin:1.25rem 0}.hwx h2{margin-top:0}.hwx h3{margin-top:1.5rem}.hwx fieldset{border:1px solid #97aaa3;border-radius:8px;margin:1rem 0;padding:.75rem 1rem}.hwx legend{font-weight:700;padding:0 .4rem}.hwx .choice{display:flex;align-items:center;gap:.6rem;min-height:44px}.hwx .choice input{width:1.3rem;height:1.3rem;flex:none}.hwx label{font-weight:600}.hwx .choice label{font-weight:400}.hwx input[type=range]{width:100%;min-height:44px}.hwx input[type=number]{font:inherit;min-height:44px;width:9rem;padding:.35rem .6rem;border:1px solid #97aaa3;border-radius:6px}.hwx select{font:inherit;min-height:44px;padding:.35rem .6rem;border:1px solid #97aaa3;border-radius:6px;background:#fff;color:#172b31}.hwx .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin:.75rem 0}.hwx .row>div{display:flex;flex-direction:column;gap:.3rem}.hwx .btn{min-height:44px}.hwx .data-wrap{max-width:100%;overflow-x:auto;margin:1rem 0}.hwx table{border-collapse:collapse;width:100%;text-align:left}.hwx caption{text-align:left;font-weight:700;margin-bottom:.5rem}.hwx th,.hwx td{border:1px solid #97aaa3;padding:.5rem;vertical-align:top}.hwx .bar{display:block;width:100%;height:auto;margin:.75rem 0;border:1px solid #97aaa3;border-radius:6px;background:#fff}.hwx .bar text{font:600 15px system-ui,sans-serif;fill:#172b31}.hwx .out{border-left:4px solid #367b70;background:#eef6f3;padding:.6rem 1rem;margin:.9rem 0;color:#172b31}.hwx .out p{margin:.3rem 0}.hwx .out.warn{border-left-color:#a76125;background:#fbf3e7}.hwx details{border-top:1px solid #cbdad4;margin:.75rem 0}.hwx summary{cursor:pointer;min-height:44px;padding:.65rem 0;color:#145f59;font-weight:700;text-decoration:underline;text-underline-offset:.16em}.hwx :is(a,summary,button,input,select,[tabindex]):focus-visible{outline:3px solid #2469ad;outline-offset:3px}.hwx [hidden]{display:none!important}@media(max-width:480px){.hwx .practice-card{padding:.9rem}.hwx th,.hwx td{padding:.5rem .35rem;overflow-wrap:anywhere}}
+</style></head><body><a class="skip" href="#main">Skip to main content</a><header class="topbar"><div class="wrap topbar-inner"><a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a></div></header><main id="main" class="wrap practice-page hwx"><p class="breadcrumb"><a href="/alevel/#topic-a7">← Topic 7</a></p><h1>Hardy–Weinberg explorer</h1><p class="lead">AQA A-level Biology · Interactive</p><p>Work out how allele frequencies give genotype frequencies, then estimate an allele frequency from a sample. Allow about 15–20 minutes; this is an untested estimate. Everything on this page is <strong>simulated</strong>.</p><p>Both parts assume a gene with two alleles, complete dominance and a population at Hardy–Weinberg equilibrium: no selection, mutation or migration, random mating and a large population. A is the dominant allele (frequency p) and a is the recessive allele (frequency q).</p>
+
+<section class="practice-card" id="part-1" aria-labelledby="part-1-title"><h2 id="part-1-title">Part 1 · Predict, then explore</h2>
+<form id="predict"><fieldset><legend>Prediction: when q = 0.3, which genotype is the most common?</legend>
+<div class="choice"><input type="radio" name="guess" id="g-AA" value="AA"><label for="g-AA">AA (homozygous dominant)</label></div>
+<div class="choice"><input type="radio" name="guess" id="g-Aa" value="Aa"><label for="g-Aa">Aa (heterozygous)</label></div>
+<div class="choice"><input type="radio" name="guess" id="g-aa" value="aa"><label for="g-aa">aa (homozygous recessive)</label></div></fieldset>
+<div class="row"><button type="submit" class="btn primary">Check my prediction</button><button type="button" class="btn" id="skip">Skip the prediction</button></div>
+<p id="predict-msg" class="out" role="status" hidden></p></form>
+
+<div id="explore" hidden>
+<h3>Change the allele frequency</h3>
+<p><label for="q-slider">Frequency of the recessive allele, q: <output id="q-out" for="q-slider">0.30</output></label></p>
+<input type="range" id="q-slider" min="0.05" max="0.95" step="0.05" value="0.30" aria-describedby="q-help"><p id="q-help">Move the slider in steps of 0.05. The dominant allele frequency is p = 1 − q.</p>
+<svg class="bar" id="bar" viewBox="0 0 300 64" role="img" aria-label="Genotype frequencies"><rect id="bar-AA" y="0" height="64" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><rect id="bar-Aa" y="0" height="64" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect id="bar-aa" y="0" height="64" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text id="lab-AA" y="38" text-anchor="middle">AA</text><text id="lab-Aa" y="38" text-anchor="middle">Aa</text><text id="lab-aa" y="38" text-anchor="middle">aa</text></svg>
+<div class="data-wrap" role="region" tabindex="0" aria-label="Allele and genotype frequencies"><table><caption>Expected frequencies at Hardy–Weinberg equilibrium</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Meaning</th><th scope="col">Frequency</th></tr></thead><tbody>
+<tr><th scope="row">p</th><td>Dominant allele A</td><td id="v-p"></td></tr>
+<tr><th scope="row">q</th><td>Recessive allele a</td><td id="v-q"></td></tr>
+<tr><th scope="row">p²</th><td>AA, homozygous dominant</td><td id="v-AA"></td></tr>
+<tr><th scope="row">2pq</th><td>Aa, heterozygous (carriers)</td><td id="v-Aa"></td></tr>
+<tr><th scope="row">q²</th><td>aa, homozygous recessive</td><td id="v-aa"></td></tr>
+<tr><th scope="row">p² + 2pq + q²</th><td>All genotypes</td><td id="v-sum"></td></tr></tbody></table></div>
+<div class="out" role="status" aria-live="polite" id="notice"></div>
+<h3>Questions to try</h3>
+<ol><li>Find the value of q at which heterozygotes are most common. What is 2pq there?</li><li>Set q to 0.10. What fraction of the population shows the recessive phenotype, and what fraction are carriers?</li><li>Why does a rare recessive allele spend most of its time in heterozygotes?</li></ol>
+<details><summary>Review answers</summary><div class="out"><p><strong>1.</strong> 2pq is largest when p and q are both 0.5, where it equals 0.50.</p><p><strong>2.</strong> At q = 0.10, q² = 0.01, so 1% show the recessive phenotype, and 2pq = 2 × 0.9 × 0.1 = 0.18, so 18% are carriers.</p><p><strong>3.</strong> When q is small, q² is much smaller than 2pq. Aa individuals are far more numerous than aa individuals, and each carries a copy of the allele, so most copies of the recessive allele are in heterozygotes, where the dominant allele masks them.</p></div></details>
+</div></section>
+
+<section class="practice-card" id="part-2" aria-labelledby="part-2-title"><h2 id="part-2-title">Part 2 · From a sample to an estimate</h2>
+<p>A simulated population is at Hardy–Weinberg equilibrium. Its true allele frequency is hidden. You can only see phenotypes, as in a real survey: you cannot tell AA from Aa.</p>
+<div class="row"><div><label for="n-size">Sample size</label><select id="n-size"><option value="50">50 individuals</option><option value="200" selected>200 individuals</option><option value="1000">1000 individuals</option></select></div><button type="button" class="btn primary" id="sample">Take a random sample</button><button type="button" class="btn" id="newpop">Use a new population</button></div>
+<div class="out" id="sample-out" role="status" aria-live="polite">No sample yet. Choose a sample size and take one.</div>
+<form id="estimate" hidden><div class="row"><div><label for="q-est">Your estimate of q (a decimal)</label><input type="number" id="q-est" inputmode="decimal" step="any" min="0" max="1" autocomplete="off"></div><button type="submit" class="btn primary">Check my estimate</button></div>
+<p class="out" id="est-msg" role="status" aria-live="polite" hidden></p>
+<details><summary>Show the working</summary><div class="out" id="working"></div></details>
+<div class="row"><button type="button" class="btn" id="reveal">Reveal the population's true q</button></div>
+<p class="out warn" id="truth" role="status" aria-live="polite" hidden></p></form>
+<p>Take several samples from the same population, then try each sample size. Does your estimate always match the true value? What changes as the sample gets larger?</p>
+<details><summary>Review answer</summary><div class="out"><p>Each sample is a random selection, so estimates vary around the true value by chance. Larger samples vary less, so their estimates are usually closer to the true value. The estimate is only valid if the population really is at equilibrium and the recessive phenotype is shown by all aa individuals and only by them.</p></div></details></section>
+
+<p>Related teaching: <a href="/alevel/#catchup-a7-genepool">populations, gene pools and allele frequencies</a> · <a href="/alevel/#catchup-a7-hardy">using the Hardy–Weinberg equation</a> · <a href="/alevel/#exam-hardy">Hardy–Weinberg calculations</a>.</p><p><a href="#main">Back to the start</a> · <a href="/alevel/#topic-a7">Return to Topic 7</a></p></main><footer class="footer"><div class="wrap footer-inner"><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><a href="/privacy/">Privacy</a></div></footer>
+<script>
+(function(){
+ "use strict";
+ function $(id){return document.getElementById(id);}
+ function r2(x){return Math.round(x*100)/100;}
+ function f(x,d){return x.toFixed(d===undefined?2:d);}
+
+ /* Part 1 */
+ var predict=$("predict"),msg=$("predict-msg"),explore=$("explore"),slider=$("q-slider");
+ function genotypes(q){var p=1-q;return {p:p,q:q,AA:p*p,Aa:2*p*q,aa:q*q};}
+ function update(){
+  var q=r2(parseFloat(slider.value)),g=genotypes(q);
+  $("q-out").textContent=f(q);
+  $("v-p").textContent=f(g.p);$("v-q").textContent=f(g.q);
+  $("v-AA").textContent=f(g.AA);$("v-Aa").textContent=f(g.Aa);$("v-aa").textContent=f(g.aa);
+  $("v-sum").textContent=f(g.AA+g.Aa+g.aa);
+  var w=300,x=0,parts=["AA","Aa","aa"];
+  parts.forEach(function(k){
+   var wd=g[k]*w,rect=$("bar-"+k),lab=$("lab-"+k);
+   rect.setAttribute("x",x);rect.setAttribute("width",wd);
+   lab.setAttribute("x",x+wd/2);
+   lab.textContent=wd>=48?k+" "+f(g[k]):"";
+   x+=wd;
+  });
+  $("bar").setAttribute("aria-label","Genotype frequencies as a proportion of one: AA "+f(g.AA)+", Aa "+f(g.Aa)+", aa "+f(g.aa)+".");
+  var ratio=g.aa>0?(g.Aa/g.aa):0;
+  $("notice").innerHTML="<p>The recessive phenotype is shown by aa only: <strong>"+f(g.aa*100,0)+"%</strong> of the population. Carriers (Aa) are <strong>"+f(g.Aa*100,0)+"%</strong>.</p><p>For every aa individual there are about <strong>"+f(ratio,1)+"</strong> carriers (2p ÷ q).</p>";
+ }
+ slider.addEventListener("input",update);
+ function openExplore(){explore.hidden=false;update();}
+ predict.addEventListener("submit",function(e){
+  e.preventDefault();
+  var chosen=predict.querySelector('input[name="guess"]:checked');
+  if(!chosen){msg.hidden=false;msg.textContent="Choose a genotype first, or use Skip the prediction.";return;}
+  var g=genotypes(0.3),guess=chosen.value;
+  var best=g.AA>=g.Aa&&g.AA>=g.aa?"AA":(g.Aa>=g.aa?"Aa":"aa");
+  msg.hidden=false;
+  msg.textContent=(guess===best?"Correct. ":"Not quite. ")+"At q = 0.3, p = 0.7: AA (p²) is "+f(g.AA)+", Aa (2pq) is "+f(g.Aa)+" and aa (q²) is "+f(g.aa)+", so AA is the most common. Heterozygotes are common but not the largest group here.";
+  openExplore();
+ });
+ $("skip").addEventListener("click",function(){msg.hidden=true;openExplore();$("q-slider").focus();});
+
+ /* Part 2 */
+ var trueQ=0,sample=null,sampleOut=$("sample-out"),est=$("estimate");
+ function newPopulation(){
+  trueQ=r2(0.1+Math.floor(Math.random()*9)*0.05);
+  sample=null;est.hidden=true;$("truth").hidden=true;$("est-msg").hidden=true;$("q-est").value="";
+  sampleOut.textContent="A new population is ready. Choose a sample size and take a sample.";
+ }
+ function takeSample(){
+  var n=parseInt($("n-size").value,10),g=genotypes(trueQ),rec=0,i,r;
+  for(i=0;i<n;i++){r=Math.random();if(r>=g.AA+g.Aa)rec++;}
+  sample={n:n,rec:rec,dom:n-rec};
+  sampleOut.innerHTML="<p>In a random sample of <strong>"+n+"</strong> individuals, <strong>"+sample.dom+"</strong> show the dominant phenotype and <strong>"+sample.rec+"</strong> show the recessive phenotype.</p><p>Estimate q for the whole population.</p>";
+  est.hidden=false;$("truth").hidden=true;$("est-msg").hidden=true;$("q-est").value="";
+  var fr=sample.rec/n,q=Math.sqrt(fr),p=1-q;
+  $("working").innerHTML="<p>Recessive phenotype = aa = q², so q² = "+sample.rec+" ÷ "+n+" = "+f(fr,4)+".</p><p>q = √"+f(fr,4)+" = "+f(q,3)+", so p = 1 − "+f(q,3)+" = "+f(p,3)+".</p><p>Estimated carriers: 2pq = 2 × "+f(p,3)+" × "+f(q,3)+" = "+f(2*p*q,3)+".</p>";
+ }
+ $("sample").addEventListener("click",takeSample);
+ $("newpop").addEventListener("click",newPopulation);
+ est.addEventListener("submit",function(e){
+  e.preventDefault();
+  var m=$("est-msg");m.hidden=false;
+  var raw=$("q-est").value.trim().replace(",",".");
+  var v=parseFloat(raw);
+  if(!sample||raw===""||!isFinite(v)){m.textContent="Enter your estimate of q as a decimal.";return;}
+  var target=Math.sqrt(sample.rec/sample.n);
+  if(Math.abs(v-target)<=0.006)m.textContent="That matches this sample: q² = "+sample.rec+" ÷ "+sample.n+", so q ≈ "+f(target,2)+". Now reveal the true value and compare.";
+  else if(Math.abs(v-sample.rec/sample.n)<=0.006)m.textContent="That is the frequency of the recessive phenotype, q². Take its square root to find q.";
+  else m.textContent="Not quite. The recessive phenotype is aa, so q² = recessive individuals ÷ sample size. Then take the square root. Use Show the working if you need it.";
+ });
+ $("reveal").addEventListener("click",function(){
+  var t=$("truth");t.hidden=false;
+  if(!sample){t.textContent="Take a sample first.";return;}
+  var target=Math.sqrt(sample.rec/sample.n);
+  t.textContent="The population's true q is "+f(trueQ)+". This sample gave an estimate of "+f(target,2)+", a difference of "+f(Math.abs(target-trueQ),2)+". Take another sample to see how the estimate varies.";
+ });
+ newPopulation();
+})();
+</script></body></html>

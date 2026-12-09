@@ -259,6 +259,84 @@ window.ALevelTeachingFamilies = {
     specification: "3.7.1",
     schemaVersion: 1,
   },
+  a7genepool: {
+    id: "a7genepool",
+    title: "Populations, gene pools and allele frequencies",
+    topics: ["a7"],
+    papers: ["p2", "p3"],
+    principle:
+      "Count gene copies, not individuals: the frequency of an allele is the number of copies of that allele divided by the total number of copies of the gene in the population.",
+    model: [
+      "A population is a group of organisms of the same species living in a particular space at a particular time that can potentially interbreed. The gene pool is all the alleles of all the genes in that population.",
+      "Count gene copies, not individuals. Each diploid plant carries two copies of a gene, so 15 plants carry 30 copies. If 6 of those copies are allele a, the frequency of a is 6 ÷ 30 = 0.2.",
+      "The other 24 copies are allele A, so the frequency of A is 24 ÷ 30 = 0.8. At a gene with two alleles the frequencies add to 1. Call them p (for A) and q (for a): p + q = 1.",
+      "The Hardy–Weinberg principle is a mathematical model that predicts allele frequencies will stay the same from one generation to the next. It applies only if there is no selection, no mutation and no migration, mating is random and the population is large.",
+    ],
+    tasks: [
+      {
+        kind: "choice",
+        guided: true,
+        prompt: "Check on earlier learning. In a plant, allele A is completely dominant to allele a. What is the phenotype of a heterozygous plant, Aa?",
+        options: ["The dominant phenotype", "The recessive phenotype", "A blend of both phenotypes"],
+        answer: 0,
+        hints: ["Which allele is expressed when a plant carries one copy of each?"],
+        why: "A is completely dominant, so Aa shows the dominant phenotype. Only aa shows the recessive phenotype.",
+      },
+      {
+        kind: "number",
+        guided: true,
+        prompt: "A sample of 10 diploid animals carries 20 copies of a gene. Five of the copies are allele B. What is the frequency of B? Give a decimal.",
+        answer: 0.25,
+        unit: "frequency",
+        hints: ["Divide the copies of B by all 20 copies of the gene."],
+        why: "5 ÷ 20 = 0.25.",
+        numberFeedback: { 0.5: "That divides by the 10 animals. Each diploid animal carries two copies, so divide by 20 copies." },
+      },
+      {
+        kind: "number",
+        prompt: "In a sample of 20 diploid individuals, 4 are AA, 10 are Aa and 6 are aa. What is the frequency of allele a? Give a decimal.",
+        answer: 0.55,
+        unit: "frequency",
+        hints: [
+          "Count alleles, not individuals. How many copies of the gene do 20 diploid individuals carry?",
+          "Each aa individual has two copies of a and each Aa individual has one.",
+        ],
+        why: "20 individuals carry 40 copies. The aa individuals carry 12 copies of a and the Aa individuals carry 10, so 22 ÷ 40 = 0.55.",
+        numberFeedback: {
+          0.3: "0.3 is the proportion of individuals that are aa (6 ÷ 20). Count copies of the allele instead.",
+          0.45: "0.45 is the frequency of A. Check which allele the question asks for.",
+          0.5: "0.5 is the proportion of individuals that are heterozygous (10 ÷ 20), not an allele frequency.",
+        },
+      },
+      {
+        kind: "choice",
+        prompt: "Which change would mean that the Hardy–Weinberg principle no longer applies to a population?",
+        options: [
+          "Individuals with one genotype leave more offspring than the others",
+          "The population contains a large number of individuals",
+          "Individuals mate at random",
+        ],
+        answer: 0,
+        hints: ["Two of these are conditions for the principle to apply. Which one breaks a condition?"],
+        why: "Different reproductive success is selection, which can change allele frequencies. A large population and random mating are conditions of the principle.",
+      },
+      {
+        kind: "writing",
+        hints: ["Is the principle a prediction under stated conditions, or a description of what always happens?"],
+        prompt: "A student says: ‘The Hardy–Weinberg principle shows that allele frequencies never change in real populations.’ Explain what is wrong with this statement.",
+        points: [
+          "The principle is a model that predicts frequencies stay the same only if its conditions are met: no selection, mutation or migration, random mating and a large population.",
+          "Real populations often break one or more of these conditions, so their allele frequencies can change.",
+          "The model gives an expected value to compare with observations; it does not say that frequencies cannot change.",
+        ],
+      },
+    ],
+    catchup: "a7-genepool",
+    misconception:
+      "Counting individuals instead of gene copies, or treating the Hardy–Weinberg principle as a rule that real populations always follow.",
+    specification: "3.7.2",
+    schemaVersion: 1,
+  },
   hardy: {
     id: "hardy",
     title: "Hardy–Weinberg calculations",
@@ -267,12 +345,22 @@ window.ALevelTeachingFamilies = {
     principle:
       "For two alleles with complete dominance in a population at Hardy–Weinberg equilibrium, q is the recessive allele frequency and q² is the recessive phenotype frequency.",
     model: [
+      "At equilibrium, gametes combine at random. If the dominant allele A has frequency p and the recessive allele a has frequency q, then p + q = 1. AA has frequency p², Aa has frequency 2pq (a heterozygote can form in two ways) and aa has frequency q², so p² + 2pq + q² = 1.",
       "Assume a two-allele locus with complete dominance and a population in Hardy–Weinberg equilibrium. If 9% show the recessive phenotype, q² = 0.09.",
       "Take the square root: q = 0.3. This is the frequency of the recessive allele, not the recessive genotype.",
       "Use p + q = 1, so p = 0.7. Heterozygotes have frequency 2pq = 2 × 0.7 × 0.3 = 0.42, or 42%.",
       "Check the genotype sum: p² + 2pq + q² = 0.49 + 0.42 + 0.09 = 1. Multiply a genotype frequency by population size only if a number of individuals is requested.",
     ],
     tasks: [
+      {
+        kind: "number",
+        guided: true,
+        prompt: "Check on earlier learning. In a sample, 8 of the 40 copies of a gene are allele a. What is the frequency of a? Give a decimal.",
+        answer: 0.2,
+        unit: "frequency",
+        hints: ["Divide the copies of a by the total number of copies of the gene."],
+        why: "8 ÷ 40 = 0.2.",
+      },
       {
         kind: "number",
         ...withStimulus(
@@ -306,6 +394,33 @@ window.ALevelTeachingFamilies = {
         why: "q = 0.5, p = 0.5, 2pq = 0.5, and 0.5 × 500 = 250.",
         hints: ["Write q² for the recessive genotype and compare it with 2pq.", "q = 0.5, p = 0.5, 2pq = 0.5, and 0.5 × 500 = 250."],
         unit: "individuals",
+      },
+      {
+        kind: "number",
+        ...withStimulus(
+          "In an equilibrium population, 1 in 400 newborns have a recessive condition shown only by aa individuals.",
+          "Find the frequency of carriers (2pq) as a decimal.",
+        ),
+        answer: 0.095,
+        why: "q² = 1 ÷ 400 = 0.0025, so q = 0.05 and p = 0.95. Then 2pq = 2 × 0.95 × 0.05 = 0.095, or 9.5%.",
+        hints: ["Convert 1 in 400 to q² first, then find q and p.", "q² = 0.0025, so q = 0.05 and p = 0.95; carriers are 2pq."],
+        unit: "frequency",
+        numberFeedback: {
+          0.05: "0.05 is q, the recessive allele frequency. Carriers are heterozygotes, so use 2pq.",
+          0.0025: "0.0025 is q², the frequency of affected newborns. Carriers are heterozygotes, so use 2pq.",
+        },
+      },
+      {
+        kind: "choice",
+        prompt: "In an equilibrium population, 16% show a recessive phenotype that occurs only in aa individuals. A student says the frequency of the recessive allele is 0.16. What is the mistake?",
+        options: [
+          "0.16 is q², the frequency of aa; the allele frequency q is 0.4",
+          "0.16 is p, the frequency of the dominant allele",
+          "0.16 is 2pq, the frequency of heterozygotes",
+        ],
+        answer: 0,
+        hints: ["Which genotype shows the recessive phenotype, and what is its frequency in terms of q?"],
+        why: "Only aa individuals show the recessive phenotype, so 0.16 is q². Taking the square root gives q = 0.4.",
       },
       {
         kind: "writing",
