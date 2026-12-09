@@ -9,9 +9,6 @@ main.container{padding-block:22px 55px}
 /* On phones the header scrolls away so reading and questions get the whole screen. */
 @media(max-width:640px){.top{position:static}}
 .hb-sequence .hb-seq-input h2{scroll-margin-top:5rem}
-/* On phones the header scrolls away so reading and questions get the whole screen. */
-@media(max-width:640px){.top{position:static}}
-.hb-sequence .hb-seq-input h2{scroll-margin-top:5rem}
 .bar{min-height:63px}
 .brand{font-size:1.1rem;font-weight:750}
 .brand svg{width:30px;height:34px}

@@ -130,7 +130,9 @@ export async function checkHumanSequenceLayout(browser, base) {
       assert.equal(order.at(-1), "written", `${route}: the written question comes last`);
       assert.equal(order.indexOf("written"), order.length - 1, `${route}: only one written question, after every multiple-choice question`);
     }
-    await page.evaluate(() => scrollTo(0, 2000));
+    // The page uses smooth scrolling, so jump instantly and wait for the position to settle.
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, 2000); });
+    await page.waitForFunction(() => scrollY >= 1900);
     assert(await page.locator("header.top").evaluate(el => el.getBoundingClientRect().bottom <= 0), "the header scrolls away on a phone");
   } finally { await page.close(); }
 }
