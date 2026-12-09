@@ -22,6 +22,7 @@ load("human-biology/challenge-extension.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
 load("human-biology/challenge-variety.js");
+load("human-biology/challenge-variety-2.js");
 load("human-biology/challenge.js");
 load("human-biology/companion.js");
 const db=window.KeystoneHumanChallenges,app=window.KeystoneHumanChallenge,companion=window.KeystoneHumanCatchup;
@@ -132,7 +133,7 @@ for(const q of db.questions){
  if(q.marks)assert(q.type==="written"&&(q.marks===6||q.marks===9),"Unexpected extended-answer mark count: "+q.id);
 }
 assert.equal(db.questions.filter(q=>q.warmup).length,86,"Warm-up coverage");
-assert.equal(db.questions.filter(q=>q.type==="best").length,16,"Two-step reasoning coverage");
+assert.equal(db.questions.filter(q=>q.type==="best").length,17,"Two-step reasoning coverage");
 assert.equal(db.questions.filter(q=>q.subtype==="error").length,4,"Misconception correction coverage");
 assert.equal(db.questions.find(q=>q.id==="health-parkinsons-therapy").marks,6);
 assert.equal(db.questions.find(q=>q.id==="health-care-records").marks,9);
