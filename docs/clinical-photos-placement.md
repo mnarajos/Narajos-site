@@ -75,3 +75,27 @@ Photos for these pages need a photo mechanism first: the GCSE and A-level catch-
 - `a2/vaccines/0`: vaccination injection and oral polio drops.
 
 GCSE and KS3: the catch-up lessons have no disease, vaccine or aseptic lesson, so nothing was placed. Held: fungal culture plate, bacteria joined by a pilus, handwashing photos for a hygiene lesson.
+
+## Canva batch (coursework units and A-level Topic 7)
+
+Generated images added after the Canva prompt list. No visible credit line. Captions only where the photo is not self-explanatory.
+
+| Photo | Page | Caption |
+| --- | --- | --- |
+| pea-flower-colours | F172 `a2` paragraph 1; A-level `a7/genterms` | Yes |
+| swab-kit-handover, sample-tubes-rack | F172 `a3` paragraph 1 | Swab kit only |
+| consent-form-discussion | F172 `a3` paragraph 3 | No |
+| iv-infusion | F172 `a4` paragraph 1 | Yes |
+| tem-room | F173 `a2` paragraph 1 | Yes |
+| benedict-colour-series, chromatography-beaker | F173 `a3` paragraphs 1 and 2 | Yes |
+| glucose-meter | F174 `a3` paragraph 1 | No |
+| food-diary, blood-sample-draw | F174 `a4` paragraph 2 | No |
+| meditation-class | F174 4.3.3 paragraph 1 | No |
+| ultrasound-scan-room | F175 2.1 paragraph 1 | No |
+| fertility-consultation | F175 `a3` paragraph 1 | No |
+| embryo-incubator | F175 `a4` paragraph 1 | Yes |
+| lichen-rock-succession | A-level `a7/succession` | No |
+| marked-snails | A-level `a7/mrrc` | Yes |
+
+Not placed: control-tubes (blue, purple and orange tubes do not match the lesson's positive and negative control colours), throat-swab (no matching lesson text yet) and a generated portrait of a historical scientist in a garden (depicts a real person; flowers do not look like pea flowers).
+Placing the ultrasound photo at paragraph 2 of F175 2.1 renders it twice, so it sits at paragraph 1.

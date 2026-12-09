@@ -10,8 +10,46 @@
  const lessons = window.KeystoneHumanLessons;
  if (!lessons) return;
  const base = '/assets/clinical-photos/';
+ const photo800 = (file, alt, caption) => ({ src: base + file + '.webp', width: 800, height: 800, compact: true, alt, caption });
  const photo = (file, alt, caption) => ({ src: base + file + '.webp', width: 640, height: 640, compact: true, alt, caption });
  const photos = {
+  peas: photo800('pea-flowers-purple-white',
+   'Two patches of garden pea plants side by side. The plants on the left have purple and blue-purple flowers. The plants on the right have white flowers. Green pods hang on both.',
+   'Two flower colours in garden peas: two phenotypes of one characteristic.'),
+  swabKit: photo800('swab-kit-handover',
+   'A health worker in blue gloves holds out a sealed white swab package to a seated person. A small sample tube lies on a tray on the counter.',
+   'A swab kit: cells are collected from the person before a genetic test.'),
+  sampleTubes: photo800('sample-tubes-rack',
+   'Hands in purple gloves lift one small screw-top tube from a blue rack holding several tubes with blank white labels. Laboratory equipment is blurred behind.'),
+  consentForm: photo800('consent-form-discussion',
+   'A doctor with a stethoscope and a man sit side by side at a desk, both looking at a printed form the man holds. A clipboard lies on the desk.'),
+  infusion: photo800('iv-infusion',
+   'A woman sits in a reclining chair with a thin tube taped to her forearm. A nurse in blue scrubs stands beside a drip stand and adjusts a bag of clear fluid.',
+   'Some treatments are given into a vein by a drip. Some gene therapies are delivered this way.'),
+  tem: photo800('tem-room',
+   'A person seen from behind sits at a desk in a small room. A tall white column with pipes and dials stands beside the desk, and a monitor shows a grey speckled image.',
+   'A transmission electron microscope: a tall column in a dedicated room, used with very thin prepared samples.'),
+  benedict: photo800('benedict-colour-series',
+   'Five test tubes stand in a white rack. Their liquids are blue, green, yellow, orange and dark red-brown from left to right.',
+   'A colour series from a Benedict\'s test: blue shows little or no reducing sugar, then green, yellow and orange, up to brick red for the most.'),
+  chromatography: photo800('chromatography-beaker',
+   'A strip of paper hangs from a glass rod into a beaker with a little liquid at the bottom. Five coloured spots lie in a line up the strip: red and yellow near the bottom, then green, blue and purple higher up.',
+   'A chromatography strip: different substances have moved different distances from the starting line.'),
+  glucoseMeter: photo800('glucose-meter',
+   'A man at a kitchen table holds a handheld meter with a test strip in it while he touches a fingertip to the strip. A black pouch with a lancing pen lies beside him.'),
+  foodDiary: photo800('food-diary',
+   'A woman writes with a silver pen in an open lined notebook. Beside it are a bowl of berries and a plate with scrambled egg, avocado and toast.'),
+  bloodSample: photo800('blood-sample-draw',
+   'A person in gloves holds a needle and a blood tube against the inner arm of a seated patient. A red tourniquet band is tied above the elbow.'),
+  meditation: photo800('meditation-class',
+   'Six adults of different ages sit cross-legged on cushions on a wooden floor in a bright room, with their eyes closed and hands resting in their laps.'),
+  ultrasound: photo800('ultrasound-scan-room',
+   'In a dim room, a sonographer in navy scrubs holds an ultrasound probe on the abdomen of a smiling pregnant woman lying back. A monitor behind them shows a grey-blue scan image.'),
+  fertilityConsult: photo800('fertility-consultation',
+   'A doctor with a clipboard sits facing a man and a woman on a sofa. The couple listen with their hands clasped. A box of tissues stands on the table.'),
+  incubator: photo800('embryo-incubator',
+   'A scientist in a hair cover, mask and gloves places a small clear dish containing pink liquid onto a shelf inside an open laboratory incubator.',
+   'Dishes with gametes or early embryos are kept in an incubator, where conditions are controlled.'),
   dietitian: photo('food-groups-dietitian',
    'A dietitian sits at a table and points at foods in front of her while she talks to a seated woman. The table holds rice, pasta, sliced bread, a baguette, potatoes, raw chicken, eggs, berries, an orange, an apple, broccoli, lettuce and a red pepper.',
    'Different foods supply different nutrients, such as starchy foods for carbohydrate and chicken or eggs for protein.'),
@@ -185,4 +223,15 @@ place('f171/4.2.2', 0, photos.daily);
  place('f172/a3', 1, photos.counselling);
  place('f174/4.3.3', 0, photos.counselling);
  place('f174/a3', 1, { animation: 'enzyme-binding' });
+ place('f172/a2',0,photos.peas);
+ place('f172/a3',0,photos.swabKit); place('f172/a3',0,photos.sampleTubes); place('f172/a3',2,photos.consentForm);
+ place('f172/a4',0,photos.infusion);
+ place('f173/a2',0,photos.tem);
+ place('f173/a3',0,photos.benedict); place('f173/a3',1,photos.chromatography);
+ place('f174/a3',0,photos.glucoseMeter);
+ place('f174/a4',1,photos.foodDiary); place('f174/a4',1,photos.bloodSample);
+ place('f174/4.3.3',0,photos.meditation);
+ place('f175/2.1',0,photos.ultrasound);
+ place('f175/a3',0,photos.fertilityConsult);
+ place('f175/a4',0,photos.incubator);
 }());
