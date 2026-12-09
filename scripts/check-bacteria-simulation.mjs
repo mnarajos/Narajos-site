@@ -272,7 +272,30 @@ async function pageIdentity(name, c) {
   }
 }
 
+async function lessonLinks() {
+  // Human Biology lessons that open the simulation: a labelled new-tab link, and no link on other lessons
+  const page = await browser.newPage({viewport: {width: 390, height: 900}});
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  for (const [route, expected] of [['f170/4.1.3', 1], ['f170/4.1.4', 1], ['f171/a2', 1], ['f170/3.3.2', 0], ['f171/a3', 0]]) {
+    await page.goto(`${base}/human-biology/#catchup/${route}`);
+    await page.waitForSelector('main h1');
+    const link = page.getByRole('link', {name: /^Open simulation/});
+    assert.equal(await link.count(), expected, `${route}: Open simulation link count`);
+    if (expected) {
+      assert.equal(await link.getAttribute('href'), '/human-biology/bacteria-antibiotics/');
+      assert.equal(await link.getAttribute('target'), '_blank');
+      assert.match(await link.getAttribute('rel'), /noopener/);
+      assert.equal((await link.textContent()).trim(), 'Open simulation (opens in a new tab)');
+      assert.ok(await link.isVisible(), `${route}: link visible`);
+    }
+  }
+  assert.deepEqual(errors, [], 'console errors on the lesson pages');
+  await page.close();
+}
+
 try {
+  await lessonLinks();
   for (const [name, c] of Object.entries(COURSES)) {
     await pageIdentity(name, c);
     await core(name, c);
