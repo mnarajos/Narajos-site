@@ -287,7 +287,7 @@ function intro(unit,mode="learn",areaCode){
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&mode==="learn"&&!knowledge?'<p>Study explanations and worked examples by topic.</p>':"")+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   routeNav(unit,mode,area?.code);
- if(mode==="learn"&&area)h+=companion?.areaRows?'<p class="hb-area-route-note">Revise and Challenge above mix questions from every lesson in this topic. To practise one lesson, use the buttons in its row.</p><section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+ if(mode==="learn"&&area)h+=companion?.areaRows?'<p class="hb-area-route-note">Choose a lesson to start with Learn, then use its Revise and Challenge tabs. Revise and Challenge above mix every lesson in this topic.</p><section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;

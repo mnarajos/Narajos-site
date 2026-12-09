@@ -465,7 +465,8 @@ function focusedLessonLinks(unit,area){
 }
 // Extra lessons sit directly under the numbered lesson whose section they belong to.
 function focusedSubRows(unit,sectionId){
- return Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.section===sectionId).map(([key,lesson])=>'<a class="lesson hb-lesson-link hb-lesson-sub" href="#catchup/'+esc(key)+'"><div><span class="hb-sub-kicker">Go deeper</span><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
+ // Further lessons within the same specification section: numbered as parts, not presented as optional extension.
+ return Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.section===sectionId).map(([key,lesson],i)=>'<a class="lesson hb-lesson-link hb-lesson-sub" href="#catchup/'+esc(key)+'"><div><span class="hb-sub-kicker">'+esc(sectionId)+' · Part '+(i+2)+'</span><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
 }
 function areaLessons(unit,a,heading){
  var h="";
@@ -531,15 +532,14 @@ function areaSkillLinks(unit,items){
 function areaRows(unit,a){
  const items=areaLessonItems(unit,a);
  if(!items.length)return "";
+ const parts={};
+ // A row opens the Learn lesson; Revise and Challenge are the tabs at the top of that lesson.
  return '<ul class="hb-lesson-rows">'+items.map(item=>{
-  const t=lessonRouteTargets(unit,item.id);
-  const titleId="hb-lesson-"+(unit+"-"+item.id).replace(/[^a-z0-9-]/g,"-");
-  // Route names stay short ("Learn") so each lesson title remains the only link named after the lesson; the title is the description.
-  // Only routes with content are shown; an empty slot keeps the buttons in line. The lesson page still marks missing routes as in development.
-  const route=(label,href)=>href?'<a href="#'+esc(href)+'" aria-describedby="'+titleId+'">'+label+'</a>':'<span class="hb-route-empty" aria-hidden="true"></span>';
-  return '<li class="hb-lesson-row'+(item.sub?' hb-lesson-row-sub':'')+'"><a class="hb-lesson-title" id="'+titleId+'" href="#'+esc(t.learn)+'">'+
-   (item.sub?'<span class="hb-sub-kicker">Go deeper</span>':item.num?'<span class="num">'+esc(item.num)+'</span>':'')+'<strong>'+esc(item.title)+'</strong></a>'+
-   '<span class="hb-lesson-row-routes">'+route("Learn",t.learn)+route("Revise",t.revise)+route("Challenge",t.challenge)+'</span></li>';
+  const section=item.num||(/^\d+(?:\.\d+){1,2}/.exec(item.id)||[""])[0];
+  const part=section?(parts[section]=(parts[section]||0)+1):0;
+  const label=section?(part>1?section+' · Part '+part:section):"";
+  return '<li class="hb-lesson-row'+(part>1?' hb-lesson-row-sub':'')+'"><a class="hb-lesson-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
+   (label?'<span class="num">'+esc(label)+'</span>':'')+'<strong>'+esc(item.title)+'</strong><span class="hb-row-chev" aria-hidden="true">›</span></a></li>';
  }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"")+areaSkillLinks(unit,items);
 }
 function lessonNextSteps(unit,id){

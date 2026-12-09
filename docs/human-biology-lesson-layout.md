@@ -43,3 +43,8 @@ Decision for Human Biology: keep the compact rows and consistent buttons (better
 2. List the skills used in the topic's lessons as visible links under the lessons (from each lesson's `skills`).
 
 Plus one clarification of our own: a line under the tabs says the topic-wide Revise and Challenge mix every lesson, and the row buttons practise one lesson. Stage headings and prior-knowledge cues were not adopted: Human Biology follows the specification order that teachers use, and there is no prerequisite data yet; revisit if lessons are reordered.
+
+## Revision (9 December, later): title-only rows and Part numbering
+
+- Lesson rows now show only the title. A row opens the Learn lesson; Revise and Challenge are the tabs at the top of that lesson (and Revise this lesson in Next steps). This replaces the per-row Learn / Revise / Challenge buttons described above, which repeated three buttons on every row.
+- "Go deeper" is replaced by part numbers, e.g. "1.1.1 · Part 3 · From light detection to a nerve signal". These lessons teach content named in the same specification section (rod cells, haemocytometer and Coulter counter, PKD, hiatus hernia, Hodgkin lymphoma), so they must not look optional. Applies to the topic page and the unit Learn list.
