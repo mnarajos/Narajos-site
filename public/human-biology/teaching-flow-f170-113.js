@@ -105,8 +105,8 @@
     {type: "ask", id: "er", q: er},
     {type: "input", key: "golgi", heading: "The Golgi and lysosomes", explain: [3], table: true},
     {type: "set", id: "trace", reteachInput: "golgi", heading: "Check the Golgi, then trace a secreted enzyme", intro: "Answer each question in turn. The first checks the Golgi. The next three follow one enzyme through the cell, and each answer builds on the last.", qs: [Object.assign(golgi, {id: "golgi"}), ...trace.map((q, i) => Object.assign(q, {id: "trace-" + i}))]},
-    {type: "ask", id: "apply", heading: "Try it yourself", q: lesson.apply},
-    {type: "set", id: "recap", heading: "Check the lesson", qs: recap}
+    {type: "set", id: "recap", heading: "Check the lesson", qs: recap},
+    {type: "ask", id: "apply", heading: "Try it yourself", q: lesson.apply}
   ];
   delete lesson.activate;
   lesson.skipModelTeachingDiagram = true;

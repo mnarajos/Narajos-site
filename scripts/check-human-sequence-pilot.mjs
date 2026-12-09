@@ -19,7 +19,9 @@ export async function checkHumanSequencePilot(browser, base) {
     // Each question has the shared four controls.
     const first = page.locator('[data-hb-seq-card]').first();
     for (const name of ["Check", "Hint"]) assert.equal(await first.getByRole("button", { name, exact: true }).count(), 1, name);
-    assert.equal(await first.locator("summary", { hasText: "Reteach" }).count(), 1);
+    assert.equal(await first.getByRole("button", { name: "Reteach", exact: true }).count(), 1, "Reteach sits with Check and Hint");
+    await first.getByRole("button", { name: "Reteach", exact: true }).click();
+    assert(await first.locator(".hb-seq-reteach").isVisible(), "Reteach opens its panel");
     // Wrong answer then right answer.
     await first.getByLabel(/The thin centre shortens/).check();
     await first.getByRole("button", { name: "Check", exact: true }).click();
@@ -114,5 +116,23 @@ export async function checkHumanSequence113(browser, base) {
     await page.locator(".hb-sequence").waitFor();
     assert.equal(await page.locator('[data-hb-seq-card="apply"] textarea').inputValue(), "Sorting out of the Golgi is impaired.");
     assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+}
+
+// The written question comes after the multiple-choice recap, and phones let the header scroll away.
+export async function checkHumanSequenceLayout(browser, base) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  try {
+    for (const route of ["f170/1.1.1", "f170/1.1.3"]) {
+      await page.goto(`${base}/human-biology/#catchup/${route}`);
+      await page.locator(".hb-sequence").waitFor();
+      const order = await page.locator("[data-hb-seq-card]").evaluateAll(cards => cards.map(card => card.querySelector("textarea") ? "written" : "choice"));
+      assert.equal(order.at(-1), "written", `${route}: the written question comes last`);
+      assert.equal(order.indexOf("written"), order.length - 1, `${route}: only one written question, after every multiple-choice question`);
+    }
+    // The page uses smooth scrolling, so jump instantly and wait for the position to settle.
+    await page.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; scrollTo(0, 2000); });
+    await page.waitForFunction(() => scrollY >= 1900);
+    assert(await page.locator("header.top").evaluate(el => el.getBoundingClientRect().bottom <= 0), "the header scrolls away on a phone");
   } finally { await page.close(); }
 }
