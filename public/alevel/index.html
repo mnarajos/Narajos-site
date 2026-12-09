@@ -484,6 +484,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/catchup-osmosis-chain.js"></script>
 <script src="/assets/lesson-animation.js"></script>
 <script src="/alevel/lesson-animations.js"></script>
+<script src="/alevel/lesson-photos.js"></script>
 <script src="/alevel/catchup-antibody-drug.js"></script>
 <script src="/alevel/catchup-xerophyte-roll.js"></script>
 <script src="/alevel/catchup-lipid-storage.js"></script>
@@ -6969,6 +6970,7 @@ function catchupChunks(notes,synapse,topic,concept){
  for(var i=0;i<notes.length;i+=2){
   h+='<div class="companion-chunk">'+notes.slice(i,i+2).map(function(k){return '<p>'+rich(k)+'</p>';}).join('')+
    (window.ALevelLessonAnimations?window.ALevelLessonAnimations.render(topic,concept,i/2):'')+
+   (window.ALevelLessonPhotos?window.ALevelLessonPhotos.render(topic,concept,i/2):'')+
    ((window.ALevelCompactCells&&window.ALevelCompactCells.render(topic,concept,i/2))||(window.ALevelCompactLungs&&window.ALevelCompactLungs.render(topic,concept,i/2))||(window.ALevelCatchupFigures?window.ALevelCatchupFigures.render(topic,concept,i/2):''))+
    (window.ALevelImmunityFigures?window.ALevelImmunityFigures.render(topic,concept,i/2):'')+
    (window.ALevelTransportFigures?window.ALevelTransportFigures.render(topic,concept,i/2):'')+
