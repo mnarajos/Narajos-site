@@ -113,7 +113,7 @@ function mitosis() {
 function atom(title, neutrons, shellCounts, note, highlightNeutron = false, lostElectron = false, protons = 11) {
   const centreX = 160, centreY = 120;
   const drawing = shellCounts.map((count, shell) => {
-    const radius = 39 + shell * 32;
+    const radius = 46 + shell * 30;
     return circle(centreX,centreY,radius,"none","#95acb2") + Array.from({length:count}, (_, index) => {
       const angle = -Math.PI / 2 + index * (2*Math.PI / count);
       const x = centreX + radius * Math.cos(angle), y = centreY + radius * Math.sin(angle);
@@ -121,8 +121,8 @@ function atom(title, neutrons, shellCounts, note, highlightNeutron = false, lost
       return circle(x,y,outer ? 6 : 4.5,outer && count === 1 ? "#edab65" : blue,outer && count === 1 ? rust : blue);
     }).join("");
   }).join("") + circle(centreX,centreY,34,"#e5eeef",teal,2) +
-    text(160,114,protons + " p⁺",teal,21) + text(160,139,neutrons + " n",highlightNeutron ? rust : ink,21) +
-    (lostElectron ? circle(160,17,6,"white",rust,2) + line(155,21,165,12,rust,2) : "");
+    text(160,114,protons + " p⁺",teal,19) + text(160,137,neutrons + " n",highlightNeutron ? rust : ink,19) +
+    (lostElectron ? circle(160,14,6,"white",rust,2) + line(155,18,165,9,rust,2) : "");
   return picture(title,diagram(title + ". " + protons + " protons, " + neutrons + " neutrons, electron arrangement " + shellCounts.filter(Boolean).join(", ") + ".",drawing,320,229),note);
 }
 
