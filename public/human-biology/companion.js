@@ -420,6 +420,11 @@ function simulationLink(unit,id){
  var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
  return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
 }
+// The unit overview shows the simulation under the last bacteria lesson, so it can be found without opening a lesson first.
+function simulationRow(unit,id){
+ if(unit!=="f170"||id!=="4.1.4")return "";
+ return '<a class="lesson hb-lesson-link hb-lesson-sub" data-hb-simulation-row href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener"><div><span class="hb-sub-kicker">Simulation</span><strong>Bacteria and antibiotics: open simulation<span class="sr-only"> (opens in a new tab)</span></strong></div></a>';
+}
 function relatedLinks(unit,id,origin,practice,label,back){
  const build=buildLink(unit,id,origin);
  const resume=back?'<a data-hb-resume href="#'+esc(back)+'">Resume question set</a>':"";
@@ -466,7 +471,7 @@ function areaLessons(unit,a,heading){
  var h="";
   if(unit==="f170"){
    h+='<section class="hb-learn-sections">'+(heading?'<h2>'+esc(a.title)+'</h2>':'')+'<div class="lesson-list">';
-   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div></a>'+focusedSubRows(unit,s.id);});
+   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div></a>'+focusedSubRows(unit,s.id)+simulationRow(unit,s.id);});
    h+='</div></section>';
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
