@@ -18,7 +18,27 @@ const device = [
 const round = value => value == null ? null : Math.round(value);
 
 try {
-  async function measure(site, profile, [path, ready, action, result], fallbackFonts = false) {
+  // Under the emulated network and CPU limits a page load sometimes hangs for good: about one load in ten on the A-level page when tried
+  // locally, and never when the limits are off, so it is the throttled browser, not the site, the test server or the font request.
+  // A longer wait does not help (a 60 second wait still hung), so a hung load is retried in a fresh browser context, up to three
+  // times. Only the attempt that loads is reported, so the figures stay comparable. If all three hang the check still fails, and
+  // the requests it was waiting on are printed.
+  async function measure(site, profile, route, fallbackFonts = false) {
+    let lastError;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const pending = new Set();
+      try {
+        return await measureOnce(site, profile, route, fallbackFonts, pending);
+      } catch (error) {
+        if (error.name !== "TimeoutError") throw error;
+        lastError = error;
+        console.log(`Load timed out for ${route[0]} (${profile.label}, attempt ${attempt} of 3). Still waiting on: ${[...pending].slice(0, 8).join(", ") || "nothing listed"}`);
+      }
+    }
+    throw lastError;
+  }
+
+  async function measureOnce(site, profile, [path, ready, action, result], fallbackFonts, pending) {
     const context = await browser.newContext({
       viewport: { width: profile.width, height: profile.height },
       isMobile: profile.width < 500,
@@ -27,6 +47,9 @@ try {
     });
     try {
       const page = await context.newPage();
+      page.on("request", request => pending.add(request.url()));
+      page.on("requestfinished", request => pending.delete(request.url()));
+      page.on("requestfailed", request => pending.delete(request.url()));
       if (fallbackFonts) await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
       const cdp = await context.newCDPSession(page);
       await cdp.send("Network.enable");
