@@ -1272,12 +1272,13 @@ export async function checkHumanCatchup(browser, base) {
     await expand(page.locator(".hb-teach-explain"));
     assert(await oocyteRoute.isVisible());
 
-    // Red-cell flexibility and haemoglobin capacity sit beside the question that separates them.
+    // Red-cell flexibility and haemoglobin capacity answer the two-patient question, so they appear with its feedback.
+    // The sequence checks cover the figures after a correct answer.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.1");
-    const limitCard = page.locator("[data-hb-seq-card]").filter({has: page.getByText(/flexible cell with very little haemoglobin/)});
-    assert(await limitCard.locator('img[src$="/red-cell-capacity.svg"]').count() === 1);
-    assert(await limitCard.locator('img[src$="/f170-red-cell-flexibility.svg"]').count() === 1);
+    const limitCard = page.locator('[data-hb-seq-card="oxygen-causes"]');
+    assert.equal(await limitCard.count(), 1);
+    assert.equal(await limitCard.locator("img").count(), 0, "the causes figures do not sit beside the question");
 
     // Oximetry directly answers the independent question: hide it until teaching resumes.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);

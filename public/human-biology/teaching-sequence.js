@@ -106,6 +106,8 @@
       function modelAnswer() {
         return choice ? q.options[q.answer][0] + " " + (q.explanation || "") : q.explanation;
       }
+      // Figures that would give the answer away appear with the feedback, not beside the question.
+      function afterFigures() { return (q.afterDiagrams || []).map(d => T().renderDiagram(d)).join(""); }
       function paint() {
         hintList.innerHTML = (q.hints || []).slice(0, state.hint || 0).map(h => "<li>" + esc(h) + "</li>").join("");
         hintList.hidden = !state.hint;
@@ -113,11 +115,11 @@
         let html = "";
         if (state.note) html = "<p>" + esc(state.note) + "</p>";
         if (state.solved) {
-          if (choice) html = '<p class="hb-seq-praise">' + (window.KeystoneFeedback?.markup("correct", {key: id}) || "<strong>Correct.</strong>") + "</p><p>" + esc(q.explanation || "") + "</p>";
+          if (choice) html = '<p class="hb-seq-praise">' + (window.KeystoneFeedback?.markup("correct", {key: id}) || "<strong>Correct.</strong>") + "</p><p>" + esc(q.explanation || "") + "</p>" + afterFigures();
           else html = '<h3 tabindex="-1">Compare with the model</h3><p>' + esc(q.explanation) + "</p>" +
             "<ul>" + (q.points || []).map(p => "<li>" + esc(p) + "</li>").join("") + "</ul>" + (q.afterDiagrams || []).map(d => T().renderDiagram(d)).join("");
         } else if (state.revealed) {
-          html = "<p><strong>Answer.</strong> " + esc(modelAnswer()) + "</p>";
+          html = "<p><strong>Answer.</strong> " + esc(modelAnswer()) + "</p>" + (choice ? afterFigures() : "");
         }
         feedback.innerHTML = html;
         feedback.classList.toggle("hb-feedback-visible", Boolean(html));
