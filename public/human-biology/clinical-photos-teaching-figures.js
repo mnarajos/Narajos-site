@@ -115,10 +115,27 @@
  const bedside = (caption) => ({ ...photo('hospital-bedside-family',
    'An older woman rests in a hospital bed with a drip stand behind her. A man and a woman sit close beside the bed, smiling and holding her hands.', caption) });
 
- function place(id, index, item) {
+ // One-page flow lessons (lesson.flow) build each step from chosen explain paragraphs and do not read
+ // every explainDiagrams entry. So the photo is also added to the flow step that shows the same paragraph,
+ // unless that step already shows it. If the paragraph is not on the page, an optional step key says where
+ // the photo belongs; with neither, the photo is left out because the text it illustrated is gone.
+ function placeInFlow(lesson, index, item, stepKey) {
+  if (!Array.isArray(lesson.flow)) return;
+  const text = lesson.explain[index];
+  const inputs = lesson.flow.filter(entry => entry.type === 'input');
+  const step = inputs.find(entry => (entry.paragraphs || []).includes(text)) || inputs.find(entry => stepKey && entry.key === stepKey);
+  if (!step) return;
+  const own = step.figures;
+  step.figures = () => {
+   const shown = typeof own === 'function' ? own() : own || [];
+   return shown.some(figure => figure && figure.src === item.src) ? shown : [...shown, item];
+  };
+ }
+ function place(id, index, item, stepKey) {
   const lesson = lessons[id];
   if (!lesson || !Array.isArray(lesson.explain) || index >= lesson.explain.length) return;
   lesson.explainDiagrams = { ...lesson.explainDiagrams, [index]: [...(lesson.explainDiagrams?.[index] || []), item] };
+  placeInFlow(lesson, index, item, stepKey);
  }
  function placeAboveComparison(id, item) {
   const lesson = lessons[id];
