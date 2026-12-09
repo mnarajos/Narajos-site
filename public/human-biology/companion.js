@@ -496,6 +496,65 @@ function areaLessons(unit,a,heading){
   }
  return h;
 }
+
+/* Topic-area lesson rows and the lesson-end "Next steps" block share one ordered list,
+   read from the same markup the Learn list already shows, so the two cannot drift apart. */
+function stripTags(html){return String(html).replace(/<span class="(?:num|hb-sub-kicker|sr-only)">[\s\S]*?<\/span>/g,"").replace(/<small>[\s\S]*?<\/small>/g,"").replace(/<[^>]+>/g," ").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();}
+function areaLessonItems(unit,a){
+ const html=areaLessons(unit,a,false),items=[],seen=new Set();
+ const re=/<a ([^>]*)href="#catchup\/(f17[0-7])\/([a-z0-9.]+)"[^>]*>([\s\S]*?)<\/a>/g;let m;
+ while((m=re.exec(html))){
+  if(m[2]!==unit||seen.has(m[3]))continue;seen.add(m[3]);
+  const strong=/<strong>([\s\S]*?)<\/strong>/.exec(m[4]);
+  const num=unit==="f170"?(/<span class="num">([\s\S]*?)<\/span>/.exec(m[4])||[])[1]:"";
+  items.push({unit,id:m[3],area:a.code,title:stripTags(strong?strong[1]:m[4]),num:num||"",sub:/hb-lesson-sub/.test(m[1])});
+ }
+ return items;
+}
+function lessonSequence(unit){
+ const u=units.find(item=>item.id===unit);
+ return u?u.areas.flatMap(area=>areaLessonItems(unit,area)):[];
+}
+function lessonRouteTargets(unit,id){
+ const origin="catchup/"+unit+"/"+id;
+ const revise=lessonRevision(unit,id,origin,topicPracticeScope(unit,id)).href||"";
+ const challenge=window.KeystoneHumanChallenge?.lessonChallengeRoute(unit,id,origin)||"";
+ return {learn:origin,revise,challenge};
+}
+function areaRows(unit,a){
+ const items=areaLessonItems(unit,a);
+ if(!items.length)return "";
+ return '<ul class="hb-lesson-rows">'+items.map(item=>{
+  const t=lessonRouteTargets(unit,item.id);
+  const titleId="hb-lesson-"+(unit+"-"+item.id).replace(/[^a-z0-9-]/g,"-");
+  // Route names stay short ("Learn") so each lesson title remains the only link named after the lesson; the title is the description.
+  const route=(label,href)=>href?'<a href="#'+esc(href)+'" aria-describedby="'+titleId+'">'+label+'</a>':'<span class="hb-route-pending" aria-describedby="'+titleId+'">'+label+'<small>In development</small></span>';
+  return '<li class="hb-lesson-row'+(item.sub?' hb-lesson-row-sub':'')+'"><a class="hb-lesson-title" id="'+titleId+'" href="#'+esc(t.learn)+'">'+
+   (item.sub?'<span class="hb-sub-kicker">Go deeper</span>':item.num?'<span class="num">'+esc(item.num)+'</span>':'')+'<strong>'+esc(item.title)+'</strong></a>'+
+   '<span class="hb-lesson-row-routes">'+route("Learn",t.learn)+route("Revise",t.revise)+route("Challenge",t.challenge)+'</span></li>';
+ }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"");
+}
+function lessonNextSteps(unit,id){
+ const seq=lessonSequence(unit),i=seq.findIndex(item=>item.id===id);
+ const t=lessonRouteTargets(unit,id),prev=i>0?seq[i-1]:null,next=i>=0?seq[i+1]:null;
+ if(!t.revise&&!prev&&!next)return "";
+ const label=item=>esc(item.title)+(seq[i]&&item.area!==seq[i].area?' <span class="lp-dir">(next topic)</span>':'');
+ return '<section class="hb-next-steps" aria-labelledby="hb-next-steps-heading"><h2 id="hb-next-steps-heading">Next steps</h2>'+
+  (t.revise?'<a class="button primary learning-primary" href="#'+esc(t.revise)+'">Revise this lesson</a>':'')+
+  ((prev||next)?'<nav class="lesson-pager" aria-label="Previous and next lessons">'+
+   (prev?'<a class="lp-prev" href="#catchup/'+unit+'/'+esc(prev.id)+'"><span class="lp-dir">← Previous lesson</span><strong>'+label(prev)+'</strong></a>':'')+
+   (next?'<a class="lp-next" href="#catchup/'+unit+'/'+esc(next.id)+'"><span class="lp-dir">Next lesson →</span><strong>'+label(next)+'</strong></a>':'')+'</nav>':'')+
+  '</section>';
+}
+function withNextSteps(render,unit,id){
+ return function(html){
+  if(typeof html==="string"&&!/class="hb-next-steps"/.test(html)){
+   const steps=lessonNextSteps(unit,id),marker='<nav class="hb-teach-related"';
+   if(steps)html=html.includes(marker)?html.replace(marker,steps+marker):html.replace(/(<\/div>\s*)$/,steps+"$1");
+  }
+  return render(html);
+ };
+}
 function showUnit(unit,render){
  var u=units.find(item=>item.id===unit);if(!u)return showHome(render);
  var h='<div class="k-wrap hb-unit-overview">'+crumb("challenge/"+unit,"Unit overview")+'<div class="k-compact-hero"><div class="k-eyebrow">'+unit.toUpperCase()+' · Learn</div><h1>'+esc(u.title)+'</h1></div><div class="lesson-list">';
@@ -1000,8 +1059,9 @@ window.KeystoneHumanCatchup={route:function(hash,render){
  if(!m)return showHome(render);
  if(!m[2])return showUnit(m[1],render);
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;
- return showConcept(m[1],m[2],m[3],render,Number(m[4])||0,simulationStage,m[6],m[7],m[8]);
-},unitList:units,areaLessons:areaLessons,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,lessonRoutes,searchTopics:function(){
+ const plainLearn=!m[3]&&!m[4]&&!m[5]&&!m[6]&&!m[7]&&(!m[8]||m[8]==="learn");
+ return showConcept(m[1],m[2],m[3],plainLearn?withNextSteps(render,m[1],m[2]):render,Number(m[4])||0,simulationStage,m[6],m[7],m[8]);
+},unitList:units,areaLessons:areaLessons,areaRows:areaRows,lessonSequence:lessonSequence,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,lessonRoutes,searchTopics:function(){
  const aliases={
   "f170/1.1.2.counting":"haemocytometer coulter electronic impedance cell count",
   "f171/1.2.1.hiatus":"sliding hiatal hernia heartburn gastro oesophageal reflux",
