@@ -99,8 +99,9 @@ try {
       assert.equal(new URL(page.url()).hash,'#catchup/f170/2.2.2?review=3','written question opens the worked explanation');
       const carbonDioxide=page.getByText(/Carbon dioxide produced by respiring muscle cells diffuses into the blood\. Blood carries it back to the lungs, where it diffuses into the alveoli and is breathed out\./);
       await carbonDioxide.waitFor({state:'visible'});
-      const target=page.locator('[data-hb-model-step="3"] [aria-current="step"]');
-      assert(await target.evaluate(el=>document.activeElement===el),'Reteach focuses the relevant worked-example step');
+      // 2.2.2 is a one-page lesson: Reteach focuses the teaching section for that worked step.
+      const target=page.locator('.hb-seq-input[data-hb-review~="3"]');
+      assert(await target.evaluate(el=>document.activeElement===el),'Reteach focuses the relevant teaching section');
       await page.locator('[data-hb-resume]').press('Enter');
       const restored=page.locator('#k-written'); await restored.waitFor({state:'visible'});
       assert.equal(await restored.inputValue(),draft,'Reteach restores the editable written draft');

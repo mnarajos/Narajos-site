@@ -109,7 +109,7 @@ export async function checkCompactCatchupFigures(browser, base) {
       await page.goto(base + '/human-biology/#catchup/f175/a2');
       // The old structural figures remain deferred; the replacement gives
       // orientation, an intermediate section and a single-villus enlargement.
-      const placentaExplanation = page.locator('.hb-teach-explain');
+      const placentaExplanation = page.locator('.hb-seq-input').first();
       await placentaExplanation.waitFor();
       assert.match(await placentaExplanation.innerText(), /placenta is attached to the wall of the uterus.*umbilical cord.*foetal blood/is);
       assert.match(await placentaExplanation.innerText(), /Chorionic villi contain foetal vessels.*maternal blood/is);
@@ -191,26 +191,10 @@ export async function checkCompactCatchupFigures(browser, base) {
         }));
         assert.equal(clipped, false, `${route}: feedback labels should fit`);
         if (route.startsWith('/human-biology/')) {
-          const model = page.locator('[data-hb-model-step]');
-          const independent = page.locator('[data-hb-stage="independent"]');
-          await model.locator('.hb-skip').getByRole('button', {name: 'Skip to independent practice'}).click();
-          assert(await independent.isVisible(), 'independent stage should open');
-          assert(await figure.isHidden(), 'feedback figure must not disclose the fresh assessment');
-          assert.equal(await independent.locator('[data-hb-assessment-sensitive]').count(), 0);
-          await page.reload();
-          assert(await independent.isVisible(), 'independent stage should resume');
-          assert(await figure.isHidden(), 'feedback figure must remain hidden on resume');
-          await independent.getByRole('textbox').fill('Shivering opposes the fall in body temperature.');
-          await independent.getByRole('button', {name: 'Compare my explanation'}).click();
-          await independent.getByRole('button', {name: 'Finish review'}).click();
-          await independent.getByRole('button', {name: 'Try a fresh check'}).click();
-          const followup = page.locator('[data-hb-stage="followup"]');
-          assert(await followup.isVisible(), 'follow-up should open');
-          assert(await figure.isHidden(), 'feedback figure must not disclose the insulin follow-up');
-          await followup.locator('.hb-help summary').click();
-          await followup.getByRole('button', {name: 'Revisit worked example'}).click();
-          assert(await model.isVisible(), 'worked example should reopen');
-          assert(await figure.isVisible(), 'feedback figure should return with teaching');
+          // One-page lesson: the figure sits with the feedback teaching and no staged stages exist.
+          await page.locator('.hb-sequence').waitFor();
+          assert(await figure.isVisible(), 'feedback figure should sit with the teaching');
+          assert.equal(await page.locator('[data-hb-stage]').count(), 0, 'one-page lesson has no staged stages');
         }
       }
     } finally {

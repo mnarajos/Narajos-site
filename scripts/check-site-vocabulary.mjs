@@ -327,22 +327,30 @@ async function checkAssessment(page) {
   assert.match(await lookup(page, "exothermic", "Exothermic"), /surroundings/i);
   await close(page).click();
 
+  // 1.2.1 is a one-page lesson: the word-help definitions sit on the last traced question.
   await page.goto(base + "/human-biology/#catchup/f170/1.2.1");
-  await page.getByRole("button", {name:"Show next step"}).click();
-  await page.getByRole("button", {name:"Show next step"}).click();
-  await page.getByRole("button", {name:"Try with support"}).click();
-  await term(page, "aaq-epithelium").press("Enter");
+  await page.evaluate(() => localStorage.removeItem("narajos-human-sequence-v1"));
+  await page.reload();
+  for (const [id, answer] of [["trace-method", 2], ["trace-heart", 1], ["trace-rate", 3]]) {
+    const earlier = page.locator('[data-hb-seq-card="' + id + '"]');
+    await earlier.locator('input[type="radio"][value="' + answer + '"]').check();
+    await earlier.getByRole("button", {name:"Check", exact:true}).click();
+    await earlier.getByRole("button", {name:"Next question"}).click();
+  }
+  const gutCard = page.locator('[data-hb-seq-card="trace-gut"]');
+  const gutTerm = id => gutCard.locator('button[data-vocabulary-term="' + id + '"]');
+  await gutTerm("aaq-epithelium").press("Enter");
   assert.match(await panel(page).innerText(), /layer of cells/i);
   assert.equal(await panel(page).getByRole("button", {name:"Show definition with help"}).count(), 0);
   await close(page).click();
-  await term(page, "aaq-microvilli").press("Enter");
+  await gutTerm("aaq-microvilli").press("Enter");
   assert.match(await panel(page).innerText(), /count as help/i);
   await panel(page).getByRole("button", {name:"Show definition with help"}).click();
   assert.match(await panel(page).innerText(), /surface area/i);
   await close(page).click();
   await page.reload();
-  const humanRecord = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-catchup-v1"))["f170/1.2.1"]);
-  assert.equal(humanRecord.guided.vocabularyHelp, true);
+  const humanRecord = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-sequence-v1"))["f170/1.2.1"]);
+  assert.equal(humanRecord["trace-gut"].vocabularyHelp, true);
 
   // The B4 pilot uses one Hint instead of the legacy toolbar. Its first
   // answer-sensitive definition stays unavailable before and after Hint.
