@@ -502,3 +502,11 @@ header.top .bar{flex-wrap:wrap;row-gap:.25rem}
 .hb-next-steps .lp-dir{font-size:.75rem;color:var(--brand);font-weight:650}
 .hb-next-steps .lesson-pager strong{font-size:.88rem;line-height:1.35}
 @media (max-width:520px){.hb-next-steps .lesson-pager{grid-template-columns:1fr}.hb-next-steps .lp-next{grid-column:1}}
+.hb-route-empty{display:inline-block;width:100px;min-height:40px}
+@media (max-width:520px){.hb-route-empty{flex:1 1 0;width:auto}}
+.hb-area-route-note{color:var(--muted);font-size:.85rem;margin:10px 0 0;max-width:62ch}
+.hb-area-skills{margin-top:22px}
+.hb-area-skills h2{font-size:1rem;color:var(--brand);margin:0 0 6px}
+.hb-area-skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.hb-area-skills a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--brand);font-size:.85rem;font-weight:650;text-decoration:none}
+.hb-area-skills a:hover,.hb-area-skills a:focus-visible{border-color:var(--brand)}

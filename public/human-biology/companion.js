@@ -521,6 +521,13 @@ function lessonRouteTargets(unit,id){
  const challenge=window.KeystoneHumanChallenge?.lessonChallengeRoute(unit,id,origin)||"";
  return {learn:origin,revise,challenge};
 }
+function areaSkillLinks(unit,items){
+ const library=window.KeystoneHumanSkills;if(!library)return "";
+ const ids=[...new Set(items.flatMap(item=>lessonFor(unit,item.id)?.skills||[]))].map(id=>library.get(id)).filter(Boolean);
+ if(!ids.length)return "";
+ return '<section class="hb-area-skills" aria-labelledby="hb-area-skills-heading"><h2 id="hb-area-skills-heading">Skills used in this topic</h2><ul>'+
+  ids.map(skill=>'<li><a href="#skills/'+skill.unit+'/'+skill.id+'">'+esc(skill.name)+'</a></li>').join("")+'</ul></section>';
+}
 function areaRows(unit,a){
  const items=areaLessonItems(unit,a);
  if(!items.length)return "";
@@ -528,11 +535,12 @@ function areaRows(unit,a){
   const t=lessonRouteTargets(unit,item.id);
   const titleId="hb-lesson-"+(unit+"-"+item.id).replace(/[^a-z0-9-]/g,"-");
   // Route names stay short ("Learn") so each lesson title remains the only link named after the lesson; the title is the description.
-  const route=(label,href)=>href?'<a href="#'+esc(href)+'" aria-describedby="'+titleId+'">'+label+'</a>':'<span class="hb-route-pending" aria-describedby="'+titleId+'">'+label+'<small>In development</small></span>';
+  // Only routes with content are shown; an empty slot keeps the buttons in line. The lesson page still marks missing routes as in development.
+  const route=(label,href)=>href?'<a href="#'+esc(href)+'" aria-describedby="'+titleId+'">'+label+'</a>':'<span class="hb-route-empty" aria-hidden="true"></span>';
   return '<li class="hb-lesson-row'+(item.sub?' hb-lesson-row-sub':'')+'"><a class="hb-lesson-title" id="'+titleId+'" href="#'+esc(t.learn)+'">'+
    (item.sub?'<span class="hb-sub-kicker">Go deeper</span>':item.num?'<span class="num">'+esc(item.num)+'</span>':'')+'<strong>'+esc(item.title)+'</strong></a>'+
    '<span class="hb-lesson-row-routes">'+route("Learn",t.learn)+route("Revise",t.revise)+route("Challenge",t.challenge)+'</span></li>';
- }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"");
+ }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"")+areaSkillLinks(unit,items);
 }
 function lessonNextSteps(unit,id){
  const seq=lessonSequence(unit),i=seq.findIndex(item=>item.id===id);
