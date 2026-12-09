@@ -115,9 +115,14 @@ Generated images, no credit line. Captions only where the photo needs one.
 | stained-slides-rack | F173 `a2` paragraph 1 | Yes |
 | antenatal-booking, bp-pregnancy, bump-measurement | F175 2.1 paragraph 1 | No |
 | icsi-workstation | F175 `a4` paragraph 1 | Yes |
-| greenhouse-bottles | GCSE catch-up `greenhouse`, step 1 | Yes, with a limit of the model |
-| sedimentation-tank | GCSE catch-up `potable-water`, step 2 | Yes |
-| series-circuit-meters | GCSE catch-up `parallel-circuits`, step 3 | Yes |
-| lamp-ammeter-voltmeter | GCSE catch-up `circuit-resistance`, step 1 | Yes |
 
-GCSE placements are in `assets/gcse-generated-photos.js`. A photo at an index that also feeds a model figure renders twice (F175 2.1 paragraph 2), so bump-measurement sits in paragraph 1.
+A photo at an index that also feeds a model figure renders twice (F175 2.1 paragraph 2), so bump-measurement sits in paragraph 1.
+
+### Generated photos removed after the diagram audit
+
+Four generated GCSE photos were made but are not placed, because each one added more risk than understanding:
+
+- greenhouse-bottles: a closed bottle under a lamp reinforces the misconception that the greenhouse effect is warm air trapped under glass. The lesson is about infrared absorption by gases.
+- lamp-ammeter-voltmeter: the leads show both meters in line with the lamp, which contradicts the lesson's rule that a voltmeter goes in parallel. The lesson already has a correct circuit diagram.
+- series-circuit-meters: the meter wiring cannot be read from the photo, and it supports no step in the lesson.
+- sedimentation-tank: it looks like a sewage works, and the lesson teaches filtration, sterilisation and desalination, not sedimentation.
