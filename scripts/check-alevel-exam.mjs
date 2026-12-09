@@ -86,7 +86,7 @@ export async function checkALevelExam(browser, base) {
     const practiceFamilies = families.filter(family => family.id !== "interpret");
     const relatedFamilies = ["practical", "precision", "evidence", "extended"];
     assert.equal(practiceFamilies.filter(family => !relatedFamilies.includes(family.id))
-      .reduce((total, family) => total + family.tasks.length, 0), 55);
+      .reduce((total, family) => total + family.tasks.length, 0), 57);
     assert.equal(practiceFamilies.filter(family => relatedFamilies.includes(family.id))
       .reduce((total, family) => total + family.tasks.length, 0), 14);
     const bank = await page.evaluate(() =>
@@ -110,6 +110,12 @@ export async function checkALevelExam(browser, base) {
       assert(await scope.getByRole("button", { name: "Key idea", exact: true }).isVisible());
       assert(await scope.getByRole("button", { name: "Go straight to questions", exact: true }).isVisible());
       const art = scope.locator(".al-model-visual");
+      // Think-then-reveal steps hold back the answer and figure until asked.
+      const revealStep = async () => {
+        const show = scope.locator(".al-step-reveal");
+        if (await show.count()) await show.click();
+      };
+      await revealStep();
       if (["regulation", "calvin", "osmosis", "hardy"].includes(family.id))
         assert.equal(await art.locator("figure.kc-visual").count(), 1);
       if (family.id === "calvin") {
@@ -126,6 +132,7 @@ export async function checkALevelExam(browser, base) {
       }
       for (let i = 1; i < family.model.length; i++) {
         await scope.getByRole("button", { name: "Next step", exact: true }).click();
+        await revealStep();
         if (["regulation", "calvin", "hardy"].includes(family.id) || (family.id === "osmosis" && i < 2))
           assert.equal(await art.locator("figure.kc-visual").count(), 1);
         if (family.id === "osmosis" && i >= 2)
@@ -263,18 +270,18 @@ export async function checkALevelExam(browser, base) {
     await page
       .getByRole("button", { name: "Hint", exact: true })
       .click();
-    await page.getByRole("textbox").fill("0.4");
+    await page.getByRole("textbox").fill("0.36");
     await page.reload();
-    assert.equal(await page.getByRole("textbox").inputValue(), "0.4");
+    assert.equal(await page.getByRole("textbox").inputValue(), "0.36");
     await page
       .getByRole("button", { name: "Check", exact: true })
       .click();
     await page.getByRole("button", { name: "Next task", exact: true }).click();
-    await page.getByRole("textbox").fill("0.2");
+    await page.getByRole("textbox").fill("0.3");
     await page
       .getByRole("button", { name: "Check", exact: true })
       .click();
-    await page.getByRole("textbox").fill("0.32");
+    await page.getByRole("textbox").fill("0.48");
     await page
       .getByRole("button", { name: "Try again", exact: true })
       .click();

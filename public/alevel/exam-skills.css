@@ -857,3 +857,7 @@ html:has(.al-revision, .al-completed-review[open]) {
   .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-edge-label { grid-area: 2 / 2; }
   .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-node:last-child { grid-area: 3 / 1; }
 }
+
+/* Think, then reveal: the answer sits on its own line once shown. */
+.al-step-answer { display: block; margin-top: .35rem; font-weight: 650; }
+.al-step-reveal { margin-top: .35rem; }

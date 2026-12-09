@@ -373,7 +373,7 @@
       a7conserve: [window.ALevelConservationDetails, "conserve", 0],
     };
     // The gene-pool diagram supports the counting steps; the conditions step needs no figure.
-    if (family.id === "a7genepool" && index > 3) return null;
+    if (family.id === "a7genepool" && index > 2) return null;
     const topic7 = topic7Figures[family.id];
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
@@ -409,6 +409,14 @@
     const controls = node("div", null, "al-controls");
     const last = family.model.length - 1;
     let index = Math.min(last, Math.max(0, state.modelIndex || 0));
+    // Think, then reveal: a step written as "Question? Answer." shows the
+    // question first and keeps the answer (and its figure) back until asked.
+    const revealed = new Set();
+    const splitStep = text => {
+      if (!family.modelReveal) return null;
+      const at = text.indexOf("? ");
+      return at > 0 ? [text.slice(0, at + 1), text.slice(at + 2)] : null;
+    };
     function show(i) {
       index = i;
       state.modelIndex = index;
@@ -441,7 +449,15 @@
         const steps = node("ol", null, "al-model-steps");
         family.model.forEach((text, i) => {
           if (i !== 0 && i !== index) return;
-          const step = node("li", text);
+          const split = splitStep(text);
+          const parts = i === index && !revealed.has(i) ? split : null;
+          const step = node("li", split ? split[0] : text);
+          if (split && !parts) step.append(node("span", split[1], "al-step-answer"));
+          if (parts) {
+            const reveal = button("Show answer", () => { revealed.add(i); update(); next.focus(); });
+            reveal.classList.add("al-secondary", "al-step-reveal");
+            step.append(" ", reveal);
+          }
           step.value = i + 1;
           if (i === index) step.setAttribute("aria-current", "step");
           steps.append(step);
@@ -464,7 +480,9 @@
       } else if (family.id === "a7mono" && relevantVisual) {
         relevantVisual.prepend(node("p", "The diagram uses A and a for the same cross pattern as T and t in the worked example."));
       }
-      art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
+      if (!paper && splitStep(family.model[index]) && !revealed.has(index)) {
+        art.replaceChildren();
+      } else art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
       previous.disabled = index === 0 && !backToIdea;
       previous.textContent = index === 0 && backToIdea ? "Key idea" : "Previous step";
       next.textContent = index < last ? "Next step" : finishLabel;
