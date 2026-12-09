@@ -34,11 +34,17 @@ const photos = {
     "A group crouches around a square metal frame laid on grass. One person points at plants inside the frame while another writes on a recording sheet."],
   "black-ink-chromatography": ["BlackInkChromatography.jpg", "Oscar", "by-sa/3.0", 640, 480,
     "A strip of filter paper hangs over a glass of water. A spot of black ink has been carried up the paper and separated into red and green bands."],
+  "nail-electromagnet": ["Homemade Electromagnet.jpg", "Gina Clifford", "by-sa/3.0", 500, 310,
+    "Copper wire wound many times around a large iron nail, with both ends of the wire held against a 9 volt battery. A small nail lies on the table beside it."],
+  "filter-beds-walthamstow": ["Filter Beds, Walthamstow - geograph.org.uk - 93320.jpg", "John Davies", "by-sa/2.0", 500, 375,
+    "Long rectangular filter beds of water stretching into the distance at a water treatment works, with grass banks in front and a city skyline on the horizon."],
   // The site owner's own photographs: no visible credit. Files are in /assets/clinical-photos/.
   "vaccination-injection": ["", "", "own", 640, 640,
     "A healthcare worker in blue gloves injects a syringe into the upper arm of a person seen from behind."],
   "oral-polio-vaccine": ["", "", "own", 640, 640,
     "A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother."],
+  "handwashing-scrub": ["", "", "own", 640, 640,
+    "Three people in surgical scrubs, caps and masks wash their hands and forearms with soap under running taps at a long sink."],
   "molten-salt": ["Molten Flinak Salt.JPG", "Bckelleher", "by-sa/3.0", 480, 500,
     "A test tube held over a blue gas flame. The clear liquid inside glows orange: it is a salt that has melted."]
 };

@@ -42,3 +42,7 @@ Placed: Year 9 Mitosis (onion root tip), GCSE B3 Vaccination (two of the owner's
 Considered and left without a photo, because the teaching is about models, graphs or calculations: Year 9 cell structures, osmosis, active transport, energy stores, power, gas exchange, enzymes; GCSE half-life, density, wave properties, EM spectrum, motion, hormones, glucose control, reflexes, genetic crosses, conservation of mass, reaction profiles, rates, greenhouse gases, salts (already has a photo), respiration, photosynthesis (pilot).
 
 Still worth a search later: GCSE P3 heating curve (ice-melting practical), P2 parallel circuits (a real bench circuit), P7 electromagnets (a UK-safe scrapyard lifting magnet), C7 crude oil fractions, C10 potable water treatment, B3 handwashing (the owner's handwashing photo would fit if the lesson text mentions hygiene, which it currently does not).
+
+## Third pass (9 December 2026)
+
+Placed: GCSE B3 Preventing transmission (owner's handwashing photo, plus one new teaching sentence on handwashing), P7 Electromagnets (nail electromagnet), C10 Potable water (filter beds). Still without a usable photo: P3 heating curve, P2 parallel circuits, C7 crude oil.

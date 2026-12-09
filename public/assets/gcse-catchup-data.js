@@ -461,7 +461,7 @@ const furtherCatchup = {
       ["Measles","Virus → droplets from a person","Vaccination reduces the risk of developing the disease."],
       ["Malaria","Protist → mosquito → person","Mosquito nets can reduce bites."]]],
     [
-      ["Match the prevention to transmission","Malaria is caused by a protist carried by mosquitoes. Salmonella bacteria can spread through contaminated food. Measles is spread in droplets.",
+      ["Match the prevention to transmission","Malaria is caused by a protist carried by mosquitoes. Salmonella bacteria can spread through contaminated food. Measles is spread in droplets. Washing hands with soap removes many pathogens picked up from surfaces, raw food and other people.",
         "Which option reduces malaria transmission directly?","Prevent mosquito bites.","This interrupts the route from vector to person.","Use antibiotics for every cough.","Leave all food uncovered."],
       ["Distinguish symptoms and cause","Painkillers can relieve symptoms. Antibiotics act against susceptible bacteria. Antibiotic use selects for resistant bacteria.",
         "What can happen if susceptible bacteria die and resistant bacteria survive?","Resistant bacteria can reproduce and become more common.","The drug selects which bacteria survive.","Every bacterium gains resistance immediately.","The antibiotic creates more viruses."],
@@ -752,6 +752,16 @@ gcseCatchup["reaction-profiles"].steps[1].visual = () => {
   quadratStep.visual = () => {
     const group = document.createElement("div");
     group.append(quadratVisual(), photo("quadrat-sampling", "Sampling with a quadrat", "The frame marks out the same area each time. The group records which plants are inside it before moving the quadrat to the next position."));
+    return group;
+  };
+}
+{
+  // Added after the step-visual merge so the opening figure that reuses this step's diagram stays without the photo.
+  const coreStep = gcseCatchup["electromagnet-switch"].steps[2];
+  const coreVisual = coreStep.visual;
+  coreStep.visual = () => {
+    const group = document.createElement("div");
+    group.append(coreVisual(), photo("nail-electromagnet", "A simple electromagnet", "Wire coiled around an iron nail and connected to a battery. The iron core makes the magnetic field much stronger than the coil alone, so the nail can pick up small iron objects."));
     return group;
   };
 }
