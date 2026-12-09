@@ -10,14 +10,25 @@
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
   }
-  function load() { try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (_) { return {}; } }
+  // If storage cannot be read, work stays in memory and nothing is written, so earlier saved work
+  // is never replaced by a partial record.
+  const memory = {};
+  let unreadable = false;
+  function load() {
+    if (unreadable) return memory;
+    let raw;
+    try { raw = localStorage.getItem(storageKey); } catch (_) { unreadable = true; return memory; }
+    try { return Object.assign({}, JSON.parse(raw) || {}, memory); } catch (_) { return Object.assign({}, memory); }
+  }
   function store(key, value) {
+    memory[key] = value;
+    if (unreadable) return;
     try { const all = load(); all[key] = value; localStorage.setItem(storageKey, JSON.stringify(all)); } catch (_) { /* works without storage */ }
   }
 
   function table(data) {
     if (!data) return "";
-    return '<div class="hb-teach-table-scroll" role="region" tabindex="0" aria-label="' + esc(data.caption) + '"><table class="hb-teach-table"><caption>' + esc(data.caption) + '</caption><thead><tr>' +
+    return '<div class="hb-teach-table-scroll" role="region" tabindex="0" aria-label="' + esc(data.caption) + '"><table class="hb-teach-table' + (data.compactScreening ? ' hb-teach-table--screening' : '') + '"><caption>' + esc(data.caption) + '</caption><thead><tr>' +
       data.head.map(c => '<th scope="col">' + esc(c) + '</th>').join("") + '</tr></thead><tbody>' +
       data.rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(c => '<td>' + esc(c) + '</td>').join("") + '</tr>').join("") +
       '</tbody></table></div>';
@@ -33,9 +44,13 @@
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
+    // A link back to the earlier lesson this one builds on (`prior: true`).
+    if (item.prior && lesson.prior) parts.push('<p class="hb-seq-prior"><a href="#catchup/' + esc(lesson.prior[0]) + '">' + esc(lesson.prior[1]) + '</a></p>');
     if (item.media) parts.push('<lesson-media resource="' + esc(item.media) + '"></lesson-media>');
     if (item.graph && lesson.graph && window.KeystoneHumanSkills?.graphHTML) parts.push(window.KeystoneHumanSkills.graphHTML(lesson.graph));
     if (item.table) parts.push(table(lesson.compare || lesson.table));
+    // The lesson's own data table (`dataTable: true`), when the comparison table is a different one.
+    if (item.dataTable) parts.push(table(lesson.table));
     // Photos and figures that belong after a table, such as the examples of each image type.
     (typeof item.afterTable === "function" ? item.afterTable() : item.afterTable || []).forEach(figure =>
       parts.push(figure.credit || figure.source ? T().renderPhoto(figure) : T().renderDiagram(figure)));

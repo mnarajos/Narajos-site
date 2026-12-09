@@ -197,8 +197,8 @@ try {
     } finally { await page.close(); }
     const pilot = await browser.newPage();
     try {
-      await pilot.goto(`${root}#catchup/f170/1.1.4?continue=guided`);
-      await pilot.locator('[data-hb-stage="guided"]').waitFor({ state: "visible" });
+      await pilot.goto(`${root}#catchup/f170/1.1.4`);
+      await pilot.locator(".hb-sequence").waitFor({ state: "visible" });
       await pilot.goto(`${root}#catchup/f170/1.1.4.surface`);
       await pilot.locator('a[href*="f170-graft-recognition"]').first().waitFor({ state: "attached" });
       await pilot.locator('a[href*="f170-vesicle-directions"]').first().waitFor({ state: "attached" });
