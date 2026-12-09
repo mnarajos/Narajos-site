@@ -61,7 +61,7 @@ try {
    await page.goto(base+'/human-biology/#learn/'+id);
    await page.waitForURL('**/#catchup/f170/'+id);
    // One-page lessons end with a question set instead of a recap.
-   assert.equal(await page.getByText('Review the key ideas').count(),['1.1.1','1.1.3','1.2.1'].includes(id)?0:1);
+   assert.equal(await page.getByText('Review the key ideas').count(),0);
   }
   await page.close();
  }

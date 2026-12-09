@@ -271,7 +271,6 @@ export async function checkHumanCatchup(browser, base) {
     }
 
     const pilots = [
-      ["f170/3.1.1", /regulated variable/, null, "Shivering releases heat after temperature falls, returning body temperature towards its usual range."],
       ["f171/2.1", /repeat images/, null, "A systemic medicine can reach three sites through blood if they are susceptible. Surgery can relieve local pressure at one site."],
       ["f171/a3", /antigen-presenting cell/i, null, "Memory lymphocytes can respond sooner on a later exposure. Establishing memory takes time."],
       ["f171/4.2.1", /18 true positives/, /only 7 of 24/, null],
@@ -471,21 +470,7 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await page.getByRole("textbox").inputValue(), "A saved flashcard draft.");
 
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f170/3.3.1");
-    await expand(page.locator("[data-hb-model-step]"));
-    const originalUterine = page.locator('[data-hb-model-step] li:nth-child(1) img[src="/assets/micrographs/hb-endometrium.webp"]');
-    const originalAssessment = stage("independent").locator('.hb-teach-photo img');
-    assert(await originalUterine.isVisible());
-    await originalUterine.scrollIntoViewIfNeeded();
-    assert.equal(await originalUterine.evaluate(async image => { await image.decode(); return image.naturalWidth; }), 760);
-    await expand(stage("independent"));
-    assert.equal(await originalAssessment.count(), 2);
-    for (const [index, src, width] of [[0, "/assets/micrographs/hb-ovary.webp", 710], [1, "/assets/micrographs/hb-testis.webp", 479]]) {
-      const field = originalAssessment.nth(index);
-      assert.equal(await field.getAttribute("src"), src);
-      await field.scrollIntoViewIfNeeded();
-      assert.equal(await field.evaluate(async image => { await image.decode(); return image.naturalWidth; }), width);
-    }
+    // f170/3.3.1 is a one-page lesson; checkHumanSequenceWalkthrough covers its figures and photographs.
 
     await open("catchup/f175/a1");
     await expand(page.locator(".hb-teach-stage").first());
@@ -677,7 +662,6 @@ export async function checkHumanCatchup(browser, base) {
     }
     await page.setViewportSize({ width: 640, height: 900 });
     await open("catchup/f170/3.1.2");
-    await expand(page.locator("[data-hb-model-step]"));
     const glucoseGraph = page.getByRole("img", { name: /Glucose.*Time/ });
     assert(await glucoseGraph.isVisible());
     await page.getByText("Graph values in a table", { exact: true }).press("Enter");
@@ -1019,6 +1003,8 @@ export async function checkHumanCatchup(browser, base) {
       ["f170/1.1.4", ["f170-oxygen-diffusion.svg", "f170-water-active.svg"], ["f170-oxygen-diffusion.svg", "f170-oxygen-diffusion.svg", "f170-oxygen-diffusion.svg"]],
       ["f170/1.1.4.surface", ["f170-membrane-labelled.svg", "f170-receptor-signalling.svg", "f170-antigen-recognition.svg", "f170-vesicle-traffic.svg"], ["f170-membrane-labelled.svg", "f170-cholesterol-membrane.svg", "f170-membrane-labelled.svg"]]
     ]) {
+      // One-page lessons place their figures in the teaching sections; checkHumanSequenceWalkthrough covers them.
+      if (await page.evaluate(key => Boolean(window.KeystoneHumanLessons[key]?.flow), route)) continue;
       await page.evaluate(key => localStorage.removeItem(key), localPractice);
       await open("catchup/" + route);
       const explanation = page.locator(".hb-teach-explain");
@@ -1510,21 +1496,6 @@ export async function checkHumanCatchup(browser, base) {
     await expand(page.locator("[data-hb-model-step]"));
     assert(await wormTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
 
-    // The myelin-damage example stays hidden during the independent reflex question.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f170/3.2.1");
-    const myelinDamageFigure = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await myelinDamageFigure.count(), 1);
-    await expand(stage("independent"));
-    await expand(page.locator(".hb-teach-explain"));
-    assert(await myelinDamageFigure.evaluate(figure => figure.hidden));
-    await page.reload();
-    await expand(stage("independent"));
-    await expand(page.locator(".hb-teach-explain"));
-    assert(await myelinDamageFigure.evaluate(figure => figure.hidden));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await myelinDamageFigure.evaluate(figure => !figure.hidden));
-
     // Immune-suppression diagrams are withheld during their independent question.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/3.2.1");
@@ -1552,36 +1523,6 @@ export async function checkHumanCatchup(browser, base) {
     assert(await meiosisModel.locator('li:nth-child(2) img[src$="/f170-meiosis-first-division.svg"]').isVisible());
     assert(await meiosisModel.locator('li:nth-child(2) img[src$="/f170-meiosis-orientation.svg"]').isVisible());
     assert.equal(await stage("independent").locator(".hb-teaching-diagram").count(), 0);
-
-    // Reproductive teaching fields have credits and remain attached to their own step.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f170/3.3.1");
-    const reproductiveData = await page.evaluate(() => {
-      const lesson = window.KeystoneHumanLessons["f170/3.3.1"];
-      return {photos: lesson.explainPhotos[0].map(photo => photo.src), uterine: lesson.modelPhotos[0].src};
-    });
-    const reproductiveExplain = page.locator(".hb-teach-explain");
-    assert(await reproductiveExplain.locator(":scope > p").first().evaluate((paragraph, files) => {
-      let sibling = paragraph.nextElementSibling;
-      return files.every(file => {
-        const found = sibling?.matches("figure") && sibling.querySelector(`img[src="${file}"]`);
-        sibling = sibling?.nextElementSibling;
-        return Boolean(found);
-      });
-    }, reproductiveData.photos));
-    const reproductiveModel = page.locator("[data-hb-model-step]");
-    await expand(reproductiveModel);
-    for (let i = 0; i < 2; i++) {
-      const figure = reproductiveModel.locator(`li:nth-child(${i + 1}) figure`).filter({has: page.locator(`img[src="${reproductiveData.uterine}"]`)});
-      assert(await figure.isVisible());
-      assert.equal(await figure.locator("figcaption a").count(), 2, "photo source and licence must remain accessible");
-      await reproductiveModel.getByRole("button", {name: "Show next step"}).click();
-    }
-    assert(await reproductiveModel.locator('li:nth-child(3) img[src$="/f170-reproductive-tissue-patterns.svg"]').isVisible());
-    const assessmentImages = await stage("independent").locator("img").evaluateAll(images => images.map(image => image.getAttribute("src")));
-    assert.equal(assessmentImages.length, 2, "keep the original two recognition fields");
-    for (const src of reproductiveData.photos) assert(!assessmentImages.includes(src), "teaching fields must not be reused as assessment fields");
-    assert(await widthFits(), "reproductive teaching must fit at phone size");
 
     // Acidic lysosome digestion remains in the matching paragraph figure group.
     // The one-page 1.1.3 lesson keeps the lysosome figure inside its Golgi and lysosomes chunk.
@@ -1689,21 +1630,6 @@ export async function checkHumanCatchup(browser, base) {
       ])), expected, route);
       assert(await widthFits(), route + " figures must fit the phone viewport");
     }
-
-    // Reflex and myelin figures follow the explanation paragraphs they support.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f170/3.2.1");
-    const reflexExplain = page.locator(".hb-teach-explain");
-    for (const [text, file] of [["In a reflex pathway, a sensory neurone", "reflex-pathway.svg"], ["Myelin insulates sections of an axon", "myelinated-axon.svg"]]) {
-      const paragraph = reflexExplain.getByText(text, {exact: false});
-      assert(await paragraph.evaluate((element, file) => element.nextElementSibling?.querySelector(`img[src$="/${file}"]`) != null, file), `Figure follows ${text}`);
-    }
-    const reflexModel = page.locator("[data-hb-model-step]");
-    await expand(reflexModel);
-    assert(await reflexModel.locator('li:nth-child(1) img[src$="/reflex-pathway.svg"]').isVisible());
-    await reflexModel.getByRole("button", {name: "Show next step"}).click();
-    assert(await reflexModel.locator('li:nth-child(2) img[src$="/reflex-pathway.svg"]').isVisible());
-    assert.equal(await stage("independent").locator('img[src$="/reflex-pathway.svg"]').count(), 0);
 
     // The threshold graph belongs to the sixth worked step, never an independent answer.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);

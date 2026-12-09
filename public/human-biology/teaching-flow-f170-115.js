@@ -128,7 +128,7 @@
 
   lesson.flow = [
     {type: "ask", id: "pre", heading: "Check your prior understanding", q: pre},
-    {type: "input", key: "chrom", heading: "Interphase and chromosomes", paragraphs: [interphase], explain: [0]},
+    {type: "input", key: "chrom", visual: true, heading: "Interphase and chromosomes", paragraphs: [interphase], explain: [0]},
     {type: "ask", id: "chrom", q: chromosome},
     {type: "set", id: "count", heading: "Count chromosomes and DNA", reteachInput: "chrom", qs: count},
     {type: "input", key: "mitosis", heading: "Mitosis", explain: [1]},

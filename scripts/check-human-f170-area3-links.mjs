@@ -50,7 +50,7 @@ try{
         await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,`#${item.target}`);
         await page.getByText(item.teaching).first().waitFor({state:'visible'});
         if(item.scope==='cell-testis-photo-evidence'){
-          const figure=page.locator('[data-hb-explanation="testis"] + figure');
+          const figure=page.locator('[data-hb-explanation="testis"]');
           await figure.locator('img[src="/assets/micrographs/hb-testis.webp"]').waitFor({state:'visible'});
           assert.equal(await figure.locator('img[src="/assets/micrographs/hb-endometrium.webp"]').count(),0);
         }

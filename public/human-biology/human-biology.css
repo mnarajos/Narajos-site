@@ -426,6 +426,8 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-seq-reteach{margin-top:.6rem}
 .hb-seq-praise{margin:.5rem 0 0}
 .hb-seq-card .hb-controls,.hb-seq-card .hb-seq-next{margin-top:.75rem}
+.hb-sequence>*,.hb-seq-card fieldset{min-width:0}
+.hb-seq-card legend,.hb-seq-card .hb-teach-option span,.hb-seq-input p,.hb-seq-input h2{overflow-wrap:anywhere}
 
 /* Reading and question zones on one-page lessons.
    Colours are variables so a dark theme can swap them; the app is light-only today,
