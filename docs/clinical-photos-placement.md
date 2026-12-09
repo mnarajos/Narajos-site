@@ -5,6 +5,8 @@ Photographs live in `public/assets/clinical-photos/` (640 px WebP). `public/huma
 | Photograph | Lesson (paragraph index) |
 | --- | --- |
 | Dietitian with foods | F174 `f174/a1` (0) |
+| Baby with stethoscope | also F171 `f171/2.3` (1), under the new well-child visits paragraph |
+| Pool exercise class | F171 `f171/2.3` (0) and new F174 lesson `f174/3.1.2` (4) |
 | Baby examined with a stethoscope | F171 `f171/4.1` (0) auscultation; `f171/4.2.1`, above the monitoring-contexts table (child development) |
 | Arms-outstretched neurological test | F171 `f171/1.2.1.movement` (2) Parkinson's; `f171/4.2.2`, above the monitoring-methods table (clinical scores) |
 | Handheld spirometry | F171 `f171/4.1` (3) |
@@ -27,6 +29,7 @@ Lesson ids `f171/a2` and `f171/a4` share lesson objects with `f171/2.1` and `f17
 ## Not placed yet
 
 - Aseptic streak plate (already labelled): for the A-level and GCSE aseptic-technique practicals.
-- Well-child visits (specification 2.3-r02, F171 `f171/2.3`): the lesson has no teaching text for it yet, so the baby photo sits at auscultation and child development instead.
-- Pool exercise class in F174: there is no activity lesson there yet; draft text is being written for it.
 - Revise and Challenge questions: no photographs added; the question photo field expects a credit line.
+
+
+New teaching text in this PR (questions not yet written): well-child visits paragraph in `f171/2.3`; F174 lesson `f174/3.1.2` (physical activity, energy needs and lifestyle change), in `f174-physical-activity-lesson.js`. Its Revise practice uses the existing F174 area 3 questions until lesson-specific ones are written.

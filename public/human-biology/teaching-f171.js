@@ -280,7 +280,8 @@
       revision: 1,
       goal: "Distinguish prevention, screening, diagnostic follow-up and monitoring by the purpose in each situation.",
       activate: ["Quick check: does a screening result establish whether a condition is present?", "A screen identifies a higher chance. A further assessment can help establish whether the condition is present."],
-      explain: ["Prevention aims to reduce risk. Screening identifies people who may need further assessment. Diagnosis investigates whether a condition is present. Monitoring uses repeated observations to track change."],
+      explain: ["Prevention aims to reduce risk. Screening identifies people who may need further assessment. Diagnosis investigates whether a condition is present. Monitoring uses repeated observations to track change.",
+        "A check-up is a planned health review for someone who has no new complaint. A well-child visit is a check-up for a child. Both are prevention: the aim is to find problems early and support healthy growth. At a well-baby check, a clinician may weigh and measure the baby, plot the results on a growth chart, listen to the heart and lungs, ask about feeding and sleep, and discuss vaccinations. The parent can raise any concerns. Repeated visits matter because one measurement shows a single point, while a series shows whether growth and development follow the expected pattern."],
       prior: ["f171/4.2.1", "Work through a screening results table"],
       nodes: ["Reduce risk", "Identify who needs assessment", "Establish the condition", "Track change"],
       model: [

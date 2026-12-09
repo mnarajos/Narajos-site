@@ -103,6 +103,7 @@
  place('f171/2.2', 0, photos.physio);
  place('f171/2.2', 1, photos.dialysis);
  place('f171/2.3', 0, photos.pool);
+ place('f171/2.3', 1, { ...photos.baby, caption: 'A routine baby check, with the parent present.' });
  // F171 immunity and vaccines.
  place('f171/3.2.2', 0, photos.vaccination);
  place('f171/a3', 1, photos.vaccination);
