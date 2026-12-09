@@ -99,3 +99,25 @@ Generated images added after the Canva prompt list. No visible credit line. Capt
 
 Not placed: control-tubes (blue, purple and orange tubes do not match the lesson's positive and negative control colours), throat-swab (no matching lesson text yet) and a generated portrait of a historical scientist in a garden (depicts a real person; flowers do not look like pea flowers).
 Placing the ultrasound photo at paragraph 2 of F175 2.1 renders it twice, so it sits at paragraph 1.
+
+## Canva batch 2 (16 photos)
+
+Generated images, no credit line. Captions only where the photo needs one.
+
+| Photo | Page | Caption |
+| --- | --- | --- |
+| iron-rich-plate | F174 `a1` paragraph 1 (one sentence on iron added to the text) | Yes |
+| iodine-starch-potato | F174 `a3` paragraph 1 | Yes |
+| height-stadiometer, weighing-scales | F174 `a4` paragraph 1 | No |
+| treadmill-gas-analysis | F174 3.1.2 paragraph 2 | Yes |
+| cell-culture-cabinet | F172 `a4` paragraph 1 | Yes |
+| light-microscope-bench | F173 `a2` paragraph 1 | No |
+| stained-slides-rack | F173 `a2` paragraph 1 | Yes |
+| antenatal-booking, bp-pregnancy, bump-measurement | F175 2.1 paragraph 1 | No |
+| icsi-workstation | F175 `a4` paragraph 1 | Yes |
+| greenhouse-bottles | GCSE catch-up `greenhouse`, step 1 | Yes, with a limit of the model |
+| sedimentation-tank | GCSE catch-up `potable-water`, step 2 | Yes |
+| series-circuit-meters | GCSE catch-up `parallel-circuits`, step 3 | Yes |
+| lamp-ammeter-voltmeter | GCSE catch-up `circuit-resistance`, step 1 | Yes |
+
+GCSE placements are in `assets/gcse-generated-photos.js`. A photo at an index that also feeds a model figure renders twice (F175 2.1 paragraph 2), so bump-measurement sits in paragraph 1.

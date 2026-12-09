@@ -5,6 +5,7 @@ import { priorityCatchup, distanceWorkedGraph, velocityWorkedGraph } from "./gcs
 import { gcseStepVisuals } from "./gcse-step-visuals.js";
 import { moreGcseStepVisuals, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
+import { addGeneratedPhotos } from "./gcse-generated-photos.js";
 
 function lesson(year, code, title, hook, notice, idea, visual, stages, independent, retry, higher) {
   return {year, code, title, hook, notice, idea, visual, higher,
@@ -831,4 +832,5 @@ for (const lesson of Object.values(gcseCatchup)) for (const step of lesson.steps
   step.worked.visual = () => readableGcseFigure(render);
 }
 
+addGeneratedPhotos(gcseCatchup);
 applyNotices(gcseCatchup);
