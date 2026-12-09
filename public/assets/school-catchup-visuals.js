@@ -219,6 +219,10 @@ export function year9OpeningSupplement(id) {
     media.setAttribute("resource", "atom-symbol");
     return media;
   }
+  if (id === "ionic-conduction") {
+    return photo("molten-salt", "A molten salt",
+      "This salt has been heated until it melted. As a solid its ions were held in place. Now they can move, so the liquid can conduct electricity.");
+  }
   if (id === "periodic-table") {
     return photo("potassium-water", "Potassium reacting with water",
       "A Group 1 metal in water gives off hydrogen and leaves an alkaline solution, which turns the indicator pink. Lithium and sodium react in the same way, but less vigorously.");

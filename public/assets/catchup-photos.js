@@ -25,7 +25,9 @@ const photos = {
   "alpha-cloud-chamber": ["Alpha radiation in a cloud chamber.jpg", "Nuledo", "by-sa/4.0", 720, 405,
     "White tracks in a cloud chamber from an alpha source. Most tracks are short and thick."],
   "beta-cloud-chamber": ["Beta radiation in a cloud chamber.jpg", "Nuledo", "by-sa/4.0", 720, 405,
-    "White tracks in a cloud chamber from a beta source. Many tracks are thin and long, and some curve."]
+    "White tracks in a cloud chamber from a beta source. Many tracks are thin and long, and some curve."],
+  "molten-salt": ["Molten Flinak Salt.JPG", "Bckelleher", "by-sa/3.0", 480, 500,
+    "A test tube held over a blue gas flame. The clear liquid inside glows orange: it is a salt that has melted."]
 };
 
 function link(text, href) {
@@ -50,7 +52,7 @@ export function photo(id, title, note, tile = false) {
     licence === "pd" ? "Public domain" :
       link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
     (id === "copper-deposit" ? " · still from the video, converted to WebP" :
-      id === "granite" ? " · converted to WebP" : " · resized and converted to WebP"));
+      id === "granite" ? " · converted to WebP" : id === "molten-salt" ? " · cropped, resized and converted to WebP" : " · resized and converted to WebP"));
   const caption = node("figcaption");
   caption.append(node("strong", title), node("span", note), credit);
   figure.append(image, caption);

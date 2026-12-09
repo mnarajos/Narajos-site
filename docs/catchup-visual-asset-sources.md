@@ -20,3 +20,4 @@ All four are registered in `public/assets/catchup-photos.js`, which builds the v
 | `beta-cloud-chamber.webp` (720 x 405) | [Beta radiation in a cloud chamber.jpg](https://commons.wikimedia.org/wiki/File:Beta_radiation_in_a_cloud_chamber.jpg) | Nuledo | CC BY-SA 4.0, credit shown | same step as the alpha photo |
 
 Limits: a cloud chamber still shows tracks, not how alpha and beta differ in speed or energy; the captions claim only that alpha tracks are short and thick and beta tracks thinner and longer. The potassium photo shows potassium, not lithium or sodium, and the caption says so.
+| `molten-salt.webp` (480 x 500) | [Molten Flinak Salt.JPG](https://commons.wikimedia.org/wiki/File:Molten_Flinak_Salt.JPG) | Bckelleher | CC BY-SA 3.0, credit shown; cropped to remove the lower burner | Year 9 Chemistry 2, Ionic compounds and conductivity, after the key idea |
