@@ -48,7 +48,7 @@ try{
         assert.deepEqual(before.answers[id].selected,[wrong]);
         await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');await page.locator('#leave-confirm').press('Enter');
         await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,`#${item.target}`);
-        await page.getByText(item.teaching).first().waitFor({state:'visible'});
+        await page.locator('p, li, figcaption, h2, h3').filter({hasText:item.teaching}).first().waitFor({state:'visible'});
         if(item.scope==='cell-testis-photo-evidence'){
           const figure=page.locator('[data-hb-explanation="testis"]');
           await figure.locator('img[src="/assets/micrographs/hb-testis.webp"]').waitFor({state:'visible'});
@@ -104,7 +104,7 @@ try{
       }
       const before=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),k);
       await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');await page.locator('#leave-confirm').press('Enter');
-      await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,`#${related.target}`);await page.getByText(related.teaching).first().waitFor({state:'visible'});
+      await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,`#${related.target}`);await page.locator('p, li, figcaption, h2, h3').filter({hasText:related.teaching}).first().waitFor({state:'visible'});
       await page.locator('[data-hb-resume]').press('Enter');await page.locator('.k-question-view').waitFor();
       if(related.written)assert.equal(await page.locator('#k-written').inputValue(),'The egg contributes cytoplasm as well as chromosomes.');
       else{await page.locator('.k-feedback.incorrect').waitFor();assert.equal(await page.locator('.k-feedback').innerText(),feedback);assert.deepEqual((await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),k)).answers[id],before.answers[id]);}
