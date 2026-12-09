@@ -203,21 +203,12 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await page.locator('[data-hb-seq-card="apply"]').getByRole("heading", {name:"Model explanation"}).count(), 0);
 
     await open("catchup/f170/1.1.3.evidence");
-    const erAnswer = stage("independent");
-    await expand(erAnswer);
-    await erAnswer.getByRole("textbox").fill("P has dots outside the sacs. Q shows tubules.");
-    await erAnswer.getByRole("button", {name:"Compare my explanation"}).press("Enter");
-    await erAnswer.getByRole("button", {name:"Finish review"}).press("Enter");
-    await erAnswer.getByRole("button", {name:"Try a fresh check"}).press("Enter");
-    const em = stage("followup");
-    assert(await em.getByRole("img", {name:/Grayscale thin section/}).evaluate(async img=>{await img.decode(); return img.naturalWidth===640;}));
-    await em.getByRole("radio", {name:/twice as much/}).check();
-    await em.getByRole("button", {name: "Check", exact: true}).press("Enter");
-    assert.match(await em.getByRole("status").innerText(), /measure product leaving/);
-    await em.getByRole("radio", {name:/capacity to make proteins/}).check();
-    await em.getByRole("button", {name: "Check", exact: true}).press("Enter");
-    assert(await feedback(em, "corrected").isVisible());
-    assert.equal((await saved(localPractice))["f170/1.1.3.evidence/1"].independent.outcome, "selfReview");
+    // One-page lesson: the electron micrograph sits in its own question card.
+    // The card stays hidden until the question before it is answered, so check the markup rather than layout.
+    const micro = page.locator('[data-hb-seq-card="micrograph"] img[alt^="Grayscale thin section"]');
+    assert.equal(await micro.count(), 1);
+    assert.equal(await micro.getAttribute("width"), "640");
+    assert.equal(await micro.getAttribute("src"), "/assets/micrographs/hb-pancreas-tem.webp");
 
     // The exact linked item, its edited answers and corrected outcome survive reopening.
     await open("catchup/f171/1.3.1.fungi");
@@ -265,7 +256,7 @@ export async function checkHumanCatchup(browser, base) {
       await page.getByText(diagnosis).waitFor();
       await page.getByRole("link", {name: "Reteach", exact: true}).press("Enter");
       await page.locator("#leave-confirm").press("Enter");
-      await page.locator("[data-hb-model-step]:not([hidden])").waitFor({state: "visible"});
+      await page.locator("[data-hb-model-step]:not([hidden]), .hb-sequence").first().waitFor({state: "visible"});
       await page.getByRole("link", {name: "Resume question set", exact: true}).press("Enter");
       await page.getByText(diagnosis).waitFor();
     }
@@ -864,7 +855,7 @@ export async function checkHumanCatchup(browser, base) {
     ]) {
       await open("catchup/" + route);
       if (route === "f170/4.2/0" && chapterKeys.has("f170/4.2")) {
-        const explanation = page.locator(".hb-teach-explain");
+        const explanation = page.locator(".hb-sequence");
         for (const [phrase, image] of [
           ["Microbiota at different body sites", "f170-microbiota-sites.svg"],
           ["Some gut bacteria make vitamins", "f170-microbiota-benefits.svg"],
@@ -1160,6 +1151,12 @@ export async function checkHumanCatchup(browser, base) {
     for (const [route, filename] of [["f170/1.1.1.signals", "f170-cone-sensitivity.svg"], ["f170/1.1.2.counting", "f170-chamber-sampling.svg"], ["f171/2.3", "f171-screen-diagnose-monitor.svg"]]) {
       await page.evaluate(key => localStorage.removeItem(key), localPractice);
       await open("catchup/" + route);
+      if (await page.evaluate(key => Boolean(window.KeystoneHumanLessons[key]?.flow), route)) {
+        // One-page lesson: the figure sits in the opening teaching section and not in a question card.
+        assert.equal(await page.locator(".hb-seq-input").first().locator(`img[src$="/${filename}"]`).count(), 1, filename + " sits with the opening explanation");
+        assert.equal(await page.locator(`[data-hb-seq-card] img[src$="/${filename}"]`).count(), 0, filename + " is not inside a question");
+        continue;
+      }
       const firstParagraph = page.locator(".hb-teach-explain > p").first();
       assert(await firstParagraph.evaluate((el, name) => {
         for (let sibling = el.nextElementSibling; sibling && sibling.tagName !== "P"; sibling = sibling.nextElementSibling) {
@@ -1173,23 +1170,10 @@ export async function checkHumanCatchup(browser, base) {
 
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.2.counting");
-    for (const [paragraph, filename] of [[0, "f170-count-dilution.svg"], [1, "f170-pulses-viability.svg"]]) {
-      assert(await page.locator(".hb-teach-explain > p").nth(paragraph).evaluate((el, name) => {
-        for (let sibling = el.nextElementSibling; sibling && sibling.tagName !== "P"; sibling = sibling.nextElementSibling) {
-          if (sibling.querySelector(`img[src$="/${name}"]`)) return true;
-          if (!sibling.matches("figure, .hb-teaching-diagram, .hb-teaching-photo")) break;
-        }
-        return false;
-      }, filename), `${filename} follows its matching explanation`);
-      assert.equal(await stage("independent").locator(`img[src$="/${filename}"]`).count(), 0);
+    for (const filename of ["f170-count-dilution.svg", "f170-pulses-viability.svg"]) {
+      assert.equal(await page.locator(`.hb-seq-input img[src$="/${filename}"]`).count(), 1, `${filename} sits with its teaching`);
+      assert.equal(await page.locator(`[data-hb-seq-card] img[src$="/${filename}"]`).count(), 0);
     }
-    const viabilityFigure = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]').filter({has: page.locator('img[src="/human-biology/f170-pulses-viability.svg"]')});
-    await expand(stage("independent"));
-    assert(await viabilityFigure.isHidden());
-    await page.reload();
-    assert(await viabilityFigure.isHidden());
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await viabilityFigure.isVisible());
     await open("catchup/f170/1.1.2.counting/1");
     assert(await page.locator('section.paper.panel img[src$="/f170-pulses-viability.svg"]').isVisible(), "viability recap retains its visual");
 
@@ -1422,24 +1406,19 @@ export async function checkHumanCatchup(browser, base) {
     await expand(page.locator("[data-hb-model-step]"));
     assert(await signalTeachingFigure.evaluate(figure => !figure.hidden));
 
-    // HIV infection versus AIDS is part of independent assessment.
+    // One-page viruses lesson: the HIV and signs diagrams sit with their teaching, not in a question.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.3.1.viruses");
-    const hivTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await hivTeachingFigures.count(), 2);
-    await expand(stage("independent"));
-    assert(await hivTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await hivTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await hivTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
+    for (const filename of ["f171-hiv-stage.svg", "f171-sign-symptom.svg", "f171-air-blood-prevention.svg"]) {
+      assert(await page.locator(`.hb-seq-input img[src$="/${filename}"]`).count() >= 1, filename + " sits with its teaching");
+      assert.equal(await page.locator(`[data-hb-seq-card] img[src$="/${filename}"]`).count(), 0, filename + " is not inside a question");
+    }
 
-    // Fungal source diagrams answer the independent comparison directly.
+    // One-page fungi lesson: the credited Candida photograph keeps its source links and sits in the teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.3.1.fungi");
-    const fungalTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]').filter({hasNot: page.locator('img[src="/assets/micrographs/hb-candida-yeast-cdc.jpg"]')});
-    const candidaPhoto = page.locator('.hb-compare-group').nth(0).locator('figure[data-hb-assessment-sensitive]').filter({has: page.locator('img[src="/assets/micrographs/hb-candida-yeast-cdc.jpg"]')});
-    assert.equal(await fungalTeachingFigures.count(), 4);
+    const candidaPhoto = page.locator('.hb-seq-input figure').filter({has: page.locator('img[src="/assets/micrographs/hb-candida-yeast-cdc.jpg"]')}).first();
+    await candidaPhoto.scrollIntoViewIfNeeded();
     assert(await candidaPhoto.isVisible());
     const candidaCredit = candidaPhoto.locator("details.hb-image-credit");
     assert(!(await candidaCredit.evaluate(details => details.open)));
@@ -1453,48 +1432,21 @@ export async function checkHumanCatchup(browser, base) {
       assert.match(await link.getAttribute("rel"), /noopener/);
       assert.match(await link.innerText(), /opens in a new tab/);
     }
-    await expand(stage("independent"));
-    assert(await fungalTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    assert(await candidaPhoto.evaluate(figure => figure.hidden));
-    await page.reload();
-    assert(await fungalTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    assert(await candidaPhoto.evaluate(figure => figure.hidden));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await fungalTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
-    assert(await candidaPhoto.evaluate(figure => !figure.hidden));
-    const fungalModel = page.locator("[data-hb-model-step]");
-    await fungalModel.getByRole("button", {name:"Show next step"}).click();
-    const workedCandida = fungalModel.locator('li:nth-child(2) img[src="/assets/micrographs/hb-candida-yeast-cdc.jpg"]');
-    assert(await workedCandida.isVisible(), "credited Candida reference follows the matching worked step");
-    await workedCandida.scrollIntoViewIfNeeded();
-    assert(await workedCandida.evaluate(async image => { await image.decode(); return image.naturalWidth === 700 && image.alt.length > 20; }));
-    assert.equal(await stage("independent").locator('img[src="/assets/micrographs/hb-candida-yeast-cdc.jpg"]').count(), 0);
+    assert(await candidaPhoto.locator("img").evaluate(async image => { await image.decode(); return image.naturalWidth === 700 && image.alt.length > 20; }));
+    assert.equal(await page.locator('[data-hb-seq-card] img[src="/assets/micrographs/hb-candida-yeast-cdc.jpg"]').count(), 0);
 
-    // Protozoan examples and the credited blood film directly support independent practice.
+    // One-page protozoa lesson: the credited blood film keeps source and licence links.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.3.1.protozoa");
-    const protozoaTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await protozoaTeachingFigures.count(), 5);
-    const bloodFilm = protozoaTeachingFigures.filter({has: page.locator('img[src="/assets/micrographs/hb-plasmodium-rings.webp"]')});
+    const bloodFilm = page.locator('.hb-seq-input figure').filter({has: page.locator('img[src="/assets/micrographs/hb-plasmodium-rings.webp"]')}).first();
     assert.equal(await bloodFilm.locator("figcaption a").count(), 2, "blood-film source and licence are accessible");
-    await expand(stage("independent"));
-    assert(await protozoaTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await protozoaTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await protozoaTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
 
-    // The hydatid ingestion route is withheld during its independent question.
+    // One-page worms lesson: the ingestion and cyst diagrams sit in the teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.3.1.worms");
-    const wormTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await wormTeachingFigures.count(), 2);
-    await expand(stage("independent"));
-    assert(await wormTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await wormTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await wormTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
+    for (const filename of ["f171-fluke-ingestion.svg", "f171-hydatid-ingestion.svg", "f171-cyst-evidence.svg"]) {
+      assert(await page.locator(`.hb-seq-input img[src$="/${filename}"]`).count() >= 1, filename + " sits with its teaching");
+    }
 
     // Immune-suppression diagrams are withheld during their independent question.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
@@ -1508,90 +1460,47 @@ export async function checkHumanCatchup(browser, base) {
     await expand(page.locator("[data-hb-model-step]"));
     assert(await immuneTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
 
-    // Both linked meiosis views remain on their matching paragraph and worked step.
+    // One-page meiosis lesson: both division I views sit in the division I teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.5.meiosis");
-    const divisionParagraph = page.locator(".hb-teach-explain > p").nth(1);
-    assert(await divisionParagraph.evaluate(el => {
-      const first = el.nextElementSibling;
-      const second = first?.nextElementSibling;
-      return Boolean(first?.querySelector('img[src$="/f170-meiosis-first-division.svg"]') && second?.querySelector('img[src$="/f170-meiosis-orientation.svg"]'));
-    }));
-    const meiosisModel = page.locator("[data-hb-model-step]");
-    await expand(meiosisModel);
-    await meiosisModel.getByRole("button", {name: "Show next step"}).click();
-    assert(await meiosisModel.locator('li:nth-child(2) img[src$="/f170-meiosis-first-division.svg"]').isVisible());
-    assert(await meiosisModel.locator('li:nth-child(2) img[src$="/f170-meiosis-orientation.svg"]').isVisible());
-    assert.equal(await stage("independent").locator(".hb-teaching-diagram").count(), 0);
+    const divisionOne = page.locator(".hb-seq-input").filter({hasText: "Division I separates homologues"});
+    assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-first-division.svg"]').count(), 1);
+    assert.equal(await divisionOne.locator('img[src$="/f170-meiosis-orientation.svg"]').count(), 1);
+    assert.equal(await page.locator('[data-hb-seq-card] img[src$="/f170-meiosis-orientation.svg"]').count(), 0);
 
     // Acidic lysosome digestion remains in the matching paragraph figure group.
     // The one-page 1.1.3 lesson keeps the lysosome figure inside its Golgi and lysosomes chunk.
     await open("catchup/f170/1.1.3");
     assert.equal(await page.locator(".hb-seq-input", { hasText: "The Golgi and lysosomes" }).locator('img[src$="/f170-lysosome-digestion.svg"]').count(), 1, "f170/1.1.3 lysosome figure must sit in its Golgi chunk");
-    for (const [route, index] of [["f170/1.1.3.evidence", 2]]) {
-      await open("catchup/" + route);
-      const paragraph = page.locator(".hb-teach-explain > p").nth(index);
-      assert(await paragraph.evaluate(el => {
-        for (let sibling = el.nextElementSibling; sibling && sibling.tagName !== "P"; sibling = sibling.nextElementSibling) {
-          if (sibling.querySelector('img[src$="/f170-lysosome-digestion.svg"]')) return true;
-          if (!sibling.matches("figure")) break;
-        }
-        return false;
-      }), `${route} lysosome figure must follow its matching paragraph`);
-      assert.equal(await stage("independent").locator('img[src$="/f170-lysosome-digestion.svg"]').count(), 0);
-    }
+    await open("catchup/f170/1.1.3.evidence");
+    assert.equal(await page.locator(".hb-seq-input").filter({hasText: "Rough ER, smooth ER, the Golgi and lysosomes"}).locator('img[src$="/f170-lysosome-digestion.svg"]').count(), 1, "f170/1.1.3.evidence lysosome figure sits with its teaching");
 
-    // Bacterial comparison retains every fact and the credited real rash example.
+    // One-page bacteria lesson: the comparison keeps every fact, and the credited rash photograph its links.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.3.1.bacteria");
-    const bacterialRows = page.locator(".hb-compare-group");
     const bacterialData = await page.evaluate(() => window.KeystoneHumanLessons["f171/1.3.1.bacteria"].compare.rows);
-    assert.equal(await bacterialRows.count(), 3);
-    for (let i = 0; i < bacterialData.length; i++) {
-      assert.equal(await bacterialRows.nth(i).locator(":scope > h4").innerText(), bacterialData[i][0]);
-      assert.deepEqual(await bacterialRows.nth(i).locator(":scope > p").allInnerTexts(), bacterialData[i].slice(1));
-    }
-    const rashFigure = bacterialRows.nth(0).locator('figure').filter({has: page.locator('img[src="/assets/micrographs/hb-lyme-erythema.webp"]')});
+    const bacterialTable = page.locator(".hb-seq-input").filter({hasText: "Three bacterial examples"});
+    assert.deepEqual(await bacterialTable.locator("tbody tr").evaluateAll(rows => rows.map(row => Array.from(row.cells).map(cell => cell.textContent.trim()))), bacterialData);
+    const rashFigure = bacterialTable.locator('figure').filter({has: page.locator('img[src="/assets/micrographs/hb-lyme-erythema.webp"]')});
+    await rashFigure.scrollIntoViewIfNeeded();
     assert(await rashFigure.isVisible());
     assert.equal(await rashFigure.locator("figcaption a").count(), 2, "Lyme photo retains source and licence");
     assert.match(await rashFigure.locator("img").getAttribute("alt"), /lighter.skin/i, "Lyme photo describes the skin tone shown");
     assert.match(await rashFigure.locator("figcaption").innerText(), /look different across skin tones.*harder to see on brown or black skin/i, "Lyme caption explains variation across skin tones");
-    const mrsaFigure = bacterialRows.nth(1).locator('figure[data-hb-assessment-sensitive]').filter({has: page.locator('img[src="/human-biology/f171-mrsa-contact.svg"]')});
-    const susceptibilityFigure = bacterialRows.nth(1).locator('figure[data-hb-assessment-sensitive]').filter({has: page.locator('img[src="/human-biology/f171-susceptibility-test.svg"]')});
-    assert(await mrsaFigure.isVisible());
-    assert(await susceptibilityFigure.isVisible());
-    await expand(stage("independent"));
-    assert(await mrsaFigure.evaluate(figure => figure.hidden));
-    assert(await susceptibilityFigure.evaluate(figure => figure.hidden));
-    await page.reload();
-    assert(await mrsaFigure.evaluate(figure => figure.hidden));
-    assert(await susceptibilityFigure.evaluate(figure => figure.hidden));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await mrsaFigure.evaluate(figure => !figure.hidden));
-    assert(await susceptibilityFigure.evaluate(figure => !figure.hidden));
+    for (const filename of ["f171-mrsa-contact.svg", "f171-susceptibility-test.svg"]) assert.equal(await bacterialTable.locator(`img[src$="/${filename}"]`).count(), 1);
 
-    // Surface comparison keeps each figure directly with its complete matching fact.
+    // One-page surfaces lesson: the comparison table keeps every fact and its figures.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.1.surfaces");
-    const surfaceRows = page.locator(".hb-compare-group");
     const surfaceData = await page.evaluate(() => window.KeystoneHumanLessons["f170/1.1.1.surfaces"].compare.rows);
-    const surfaceFiles = ["f170-tubule-transport.svg", "f170-hepatocyte-features.svg", "f170-cilia-movement.svg", "f170-alveolar-barrier.svg", "f170-gastric-mucus.svg"];
-    assert.equal(await surfaceRows.count(), surfaceFiles.length);
-    for (let i = 0; i < surfaceFiles.length; i++) {
-      const row = surfaceRows.nth(i);
-      assert.equal(await row.locator(":scope > h4").innerText(), surfaceData[i][0]);
-      assert.equal(await row.locator(":scope > p").innerText(), surfaceData[i][1]);
-      const image = row.locator(`img[src$="/${surfaceFiles[i]}"]`);
-      assert(await image.isVisible());
-      assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0 && el.alt.length > 20; }));
+    const surfaceTable = page.locator(".hb-seq-input").filter({hasText: "Matching structure to movement"});
+    assert.deepEqual(await surfaceTable.locator("tbody tr").evaluateAll(rows => rows.map(row => Array.from(row.cells).map(cell => cell.textContent.trim()))), surfaceData.map(row => [row[0], row[1]]));
+    for (const filename of ["f170-tubule-transport.svg", "f170-hepatocyte-features.svg", "f170-cilia-movement.svg", "f170-alveolar-barrier.svg", "f170-gastric-mucus.svg"]) {
+      const image = page.locator(`.hb-seq-input img[src$="/${filename}"]`).first();
+      await image.scrollIntoViewIfNeeded();
+      assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0 && el.alt.length > 20; }), filename);
     }
-    assert(await surfaceRows.nth(0).locator('img[src$="/f170-tubule-atp.svg"]').isVisible());
-    const surfaceModel = page.locator("[data-hb-model-step]");
-    await expand(surfaceModel);
-    await surfaceModel.getByRole("button", {name: "Show next step"}).click();
-    assert(await surfaceModel.locator('li:nth-child(2) img[src$="/f170-tubule-atp.svg"]').isVisible());
     assert(await widthFits(), "Surface comparison must fit at phone size");
-    assert.equal(await stage("independent").locator(".hb-teaching-diagram").count(), 0);
 
     // Microscopy and fractionation: each figure sits in the teaching section it supports, and licensed micrographs keep their credit links.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);

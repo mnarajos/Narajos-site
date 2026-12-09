@@ -106,8 +106,21 @@ try {
   await fits();
 
   await open("/human-biology/?pilot=meiosis#catchup/f170/1.1.5.meiosis");
-  const meioticTask = page.locator('[data-hb-stage="independent"]');
-  await page.locator("[data-hb-model-step]").getByRole("button", { name: "Skip to independent practice" }).press("Enter");
+  await page.locator(".hb-sequence").waitFor({ state: "visible" });
+  const plan = await page.evaluate(() => window.KeystoneHumanLessons["f170/1.1.5.meiosis"].flow.flatMap((item, at) => {
+    if (item.type === "input") return [];
+    const base = item.id || "q" + at;
+    return (item.type === "set" ? item.qs : [item.q]).map((q, i) => ({ id: item.type === "set" ? (q.id || base + "-" + i) : base, written: !Array.isArray(q.options), answer: q.answer }));
+  }));
+  for (const step of plan) {
+    const card = page.locator(`[data-hb-seq-card="${step.id}"]`);
+    if (step.written) break;
+    await card.locator(`input[type="radio"][value="${step.answer}"]`).check();
+    await card.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    const next = card.getByRole("button", { name: "Next question" });
+    if (await next.isVisible()) await next.click();
+  }
+  const meioticTask = page.locator(`[data-hb-seq-card="${plan.at(-1).id}"]`);
   await meioticTask.waitFor({ state: "visible" });
   const fields = meioticTask.getByRole("img", {name:/Two unlabelled stages/});
   assert.equal(await fields.getAttribute("src"), "/human-biology/division-fields.svg");
@@ -118,10 +131,10 @@ try {
   });
   assert(visibleDiagram.decoded && visibleDiagram.width>0 && visibleDiagram.height>0, JSON.stringify(visibleDiagram));
   assert(Math.abs(visibleDiagram.width/visibleDiagram.height - 360/298)<0.02, "Meiotic fields must retain their aspect ratio");
-  await meioticTask.getByRole("textbox").fill("Field A has doubled structures at each pole.");
-  await meioticTask.getByRole("button", {name:"Compare my explanation"}).press("Enter");
+  await meioticTask.locator("textarea").fill("Field A has doubled structures at each pole.");
+  await meioticTask.getByRole("button", {name:"Check", exact:true}).press("Enter");
   assert(await fields.isVisible());
-  assert(await meioticTask.getByRole("heading", {name:"Model explanation"}).isVisible());
+  assert(await meioticTask.getByText("Compare with the model").count());
   await fits();
 
   await open("/human-biology/?pilot=screening#catchup/f171/4.2.1");

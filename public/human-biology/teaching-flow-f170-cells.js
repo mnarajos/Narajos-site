@@ -397,9 +397,9 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "homologues", heading: "Homologues and crossing over", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "ask", id: "crossing", q: crossing },
-      { type: "input", key: "division1", heading: "Division I separates homologues", paragraphs: [lesson.explain[1], lesson.model[0], lesson.model[1]], table: true, figures: () => flat(lesson.explainDiagrams, [1]) },
+      { type: "input", key: "division1", heading: "Division I separates homologues", paragraphs: [lesson.explain[1], lesson.model[0], lesson.model[1]], table: true, figures: () => flat(lesson.explainDiagrams, [1]).concat(flat(lesson.modelDiagrams, [0])) },
       { type: "set", id: "division1", heading: "Count and compare", reteachInput: "division1", qs: set1 },
-      { type: "input", key: "division2", heading: "Division II separates sister chromatids", paragraphs: [lesson.explain[2], lesson.model[2]], figures: () => fig(lesson.explainDiagrams, 2) },
+      { type: "input", key: "division2", heading: "Division II separates sister chromatids", paragraphs: [lesson.explain[2], lesson.model[2]], figures: () => fig(lesson.explainDiagrams, 2).concat(flat(lesson.modelDiagrams, [2])) },
       { type: "set", id: "division2", heading: "Follow the chromosomes", reteachInput: "division2", qs: set2 },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "division2", qs: recap },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
