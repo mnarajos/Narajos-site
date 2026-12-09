@@ -338,6 +338,13 @@
   function workedStepVisual(family, index) {
     const control = window.ALevelGeneControlFigures;
     const energy = window.ALevelEnergyMechanismFigures;
+    // Step-by-step lessons name each step's figure; a step without one (such as
+    // the opening check of earlier learning) shows none.
+    if (family.stepFigures) {
+      const chosen = index < 0 ? family.keyFigure : family.stepFigures[index];
+      if (chosen == null) return null;
+      index = chosen;
+    }
     if (family.id === "hardy" || (family.id === "pressures" && index === 0) || (["osmosis", "dihybrid"].includes(family.id) && index < 2)) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = window.ALevelGuidedFigures?.render(family.id, index) || "";
@@ -372,13 +379,10 @@
       a7interact: [window.ALevelPopulationFigures, "interact", 1],
       a7conserve: [window.ALevelConservationDetails, "conserve", 0],
     };
-    // The gene-pool diagram supports the counting steps; the conditions step needs no figure.
-    if (family.id === "a7genepool" && index > 2) return null;
     const topic7 = topic7Figures[family.id];
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
-      // The gene-pool figure builds up one step at a time; the key idea shows it whole.
-      const group = family.id === "a7genepool" ? (index < 0 ? 0 : index + 1) : topic7[2];
+      const group = family.stepFigures ? index : topic7[2];
       box.innerHTML = topic7[0].render("a7", topic7[1], group);
       if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7chisq", "a7ecosystem", "a7interact", "a7conserve", "a7familytrees"].includes(family.id)) {
         const diagram = box.querySelector(".kc-visual-art-compact svg");
@@ -402,7 +406,12 @@
   function model(host, family, state, persist, finish, finishLabel = "Try with support", backToIdea = null) {
     const paper = paperRoutes[family.id] || (family.id === "geneExpression" ? { stimulus: "Investigation" } : null);
     const block = node("section", null, "al-teaching al-model");
-    const heading = node("h2", "Worked example");
+    // Step-by-step lessons alternate a short input (text and figure) with a
+    // checked question, as the learning sequence standard asks.
+    const checks = family.checks || null;
+    const heading = node("h2", checks ? "Step by step" : "Worked example");
+    if (checks && (!state.stepChecks || typeof state.stepChecks !== "object")) state.stepChecks = {};
+    const checkHost = node("div", null, "al-step-check-host");
     const panel = node("div", null, "al-step");
     const announcement = node("div", null, "sr-only");
     announcement.setAttribute("aria-live", "polite");
@@ -411,14 +420,6 @@
     const controls = node("div", null, "al-controls");
     const last = family.model.length - 1;
     let index = Math.min(last, Math.max(0, state.modelIndex || 0));
-    // Think, then reveal: a step written as "Question? Answer." shows the
-    // question first and keeps the answer (and its figure) back until asked.
-    const revealed = new Set();
-    const splitStep = text => {
-      if (!family.modelReveal) return null;
-      const at = text.indexOf("? ");
-      return at > 0 ? [text.slice(0, at + 1), text.slice(at + 2)] : null;
-    };
     function show(i) {
       index = i;
       state.modelIndex = index;
@@ -430,7 +431,7 @@
     next.classList.add("primary");
     previous.classList.add("al-secondary");
     controls.append(next, previous);
-    block.append(heading, panel, announcement, art, controls);
+    block.append(heading, panel, announcement, art, checkHost, controls);
     const count = node("span", null, "al-task-count");
     if (paper) {
       const context = node("div", null, "al-task-stimulus");
@@ -441,33 +442,150 @@
       block.replaceChildren(heading, context, node("h3", family.modelQuestion, "al-task-prompt"), panel, announcement, controls);
     }
     host.append(block);
+    function renderCheck(i) {
+      checkHost.replaceChildren();
+      const c = checks[i];
+      if (!c) return true;
+      const saved = state.stepChecks[i] ||= {};
+      const done = Boolean(saved.correct || saved.revealed);
+      const box = node("div", null, "al-step-check");
+      box.append(node("h3", c.label || "Check", "al-step-check-label"));
+      const prompt = node("p", c.prompt, "al-task-prompt");
+      prompt.id = "al-step-check-" + family.id + "-" + i;
+      const form = node("form");
+      form.setAttribute("aria-labelledby", prompt.id);
+      if (c.kind === "choice") {
+        const field = node("fieldset");
+        field.append(node("legend", "Choose one answer"));
+        c.options.forEach(([text], j) => {
+          const label = node("label", null, "al-choice");
+          const input = node("input");
+          input.type = "radio";
+          input.name = "step-answer";
+          input.value = j;
+          input.checked = saved.response === j;
+          input.disabled = done;
+          label.append(input, node("span", text));
+          field.append(label);
+        });
+        form.append(field);
+      } else {
+        const label = node("label", "Your answer" + (c.unit ? " (" + c.unit + ")" : ""));
+        const input = node("input");
+        input.type = "text";
+        input.inputMode = "decimal";
+        input.name = "number";
+        input.autocomplete = "off";
+        input.value = saved.response ?? "";
+        input.disabled = done;
+        label.append(input);
+        form.append(label);
+      }
+      const status = node("div", null, "al-feedback");
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-atomic", "true");
+      function announce(text, kind) {
+        const symbol = { improve: "retry", hint: "bulb", explained: "model" }[kind];
+        status.replaceChildren();
+        if (symbol) status.append(icon(symbol));
+        if (text) status.append(node("span", text));
+        status.dataset.kind = kind;
+      }
+      if (saved.correct) {
+        const message = node("span");
+        message.innerHTML = KeystoneFeedback.markup("correct", { key: family.id + "-step-" + i, animate: false });
+        message.append(" " + c.why);
+        status.dataset.kind = "correct";
+        status.append(message);
+      } else if (saved.revealed) announce("Answer: " + c.why, "explained");
+      else if (saved.wrong) announce("Review and improve. " + saved.wrong, "improve");
+      else if (saved.hint) announce("Clue · " + c.hints[0], "hint");
+      else announce("", "");
+      form.append(status);
+      const buttons = node("div", null, "al-controls");
+      if (!done) {
+        const submit = node("button", saved.wrong ? "Try again" : "Check", "btn primary");
+        submit.type = "submit";
+        buttons.append(submit);
+        if (c.hints?.length && !saved.hint) {
+          const hint = button("", () => {
+            saved.hint = true;
+            saved.hintAt = Date.now();
+            persist();
+            update();
+            focus(checkHost.querySelector('[role="status"]'));
+          });
+          hint.replaceChildren(icon("bulb"), node("span", "Hint"));
+          hint.classList.add("al-secondary");
+          buttons.append(hint);
+        }
+        // Show answer becomes available 10 seconds after the hint is opened.
+        if (saved.hint) {
+          const reveal = button("Show answer", () => {
+            saved.revealed = true;
+            persist();
+            update();
+            focus(checkHost.querySelector('[role="status"]'));
+          });
+          reveal.classList.add("al-secondary");
+          const remaining = Math.max(0, 10000 - (Date.now() - (saved.hintAt || 0)));
+          reveal.hidden = remaining > 0;
+          if (remaining) setTimeout(() => { if (reveal.isConnected) reveal.hidden = false; }, remaining);
+          buttons.append(reveal);
+        }
+      }
+      form.append(buttons);
+      form.onsubmit = event => {
+        event.preventDefault();
+        let correct, feedback;
+        if (c.kind === "choice") {
+          const picked = form.querySelector('input[name="step-answer"]:checked');
+          if (!picked) { announce("Choose an answer first.", "improve"); return; }
+          saved.response = +picked.value;
+          correct = saved.response === c.answer;
+          feedback = c.options[saved.response][1];
+        } else {
+          const raw = form.elements.number.value;
+          const reading = NarajosAssessment.parse(raw, c.unit, c.prompt);
+          if (!Number.isFinite(reading.value)) { announce(reading.message, "improve"); return; }
+          saved.response = raw;
+          correct = NarajosAssessment.matches(reading.value, c.answer, 1e-6, c.prompt, c.unit);
+          feedback = c.numberFeedback?.[reading.value];
+        }
+        if (correct) { saved.correct = true; delete saved.wrong; }
+        else saved.wrong = feedback || c.retry || "Look again at the text and the diagram above, then try again.";
+        persist();
+        update();
+        focus(checkHost.querySelector('[role="status"]'));
+      };
+      box.append(prompt, form);
+      checkHost.append(box);
+      return done;
+    }
     function update() {
       // Keep the opening context beside each new step. Earlier steps remain
       // available with Previous without making the controls recede down a phone.
       if (paper) {
         count.textContent = "Step " + (index + 1) + " of " + (last + 1);
         panel.replaceChildren(node("p", family.model[index]));
+      } else if (checks) {
+        // A step with no teaching text (the check of earlier learning) is
+        // introduced by its question card alone.
+        panel.replaceChildren(...(family.model[index]
+          ? [node("h3", family.stepHeadings?.[index] || "", "al-step-heading"), node("p", family.model[index])] : []));
       } else {
         const steps = node("ol", null, "al-model-steps");
         family.model.forEach((text, i) => {
-          // Question-led steps show only the current step, to keep the load low.
-          if (i !== index && (i !== 0 || family.modelReveal)) return;
-          const split = splitStep(text);
-          const parts = i === index && !revealed.has(i) ? split : null;
-          const step = node("li", split ? split[0] : text);
-          if (split && !parts) step.append(node("span", split[1], "al-step-answer"));
-          if (parts) {
-            const reveal = button("Show answer", () => { revealed.add(i); update(); next.focus(); });
-            reveal.classList.add("al-secondary", "al-step-reveal");
-            step.append(" ", reveal);
-          }
+          if (i !== 0 && i !== index) return;
+          const step = node("li", text);
           step.value = i + 1;
           if (i === index) step.setAttribute("aria-current", "step");
           steps.append(step);
         });
         panel.replaceChildren(steps, node("p", (index + 1) + " of " + (last + 1), "al-task-count"));
       }
-      announcement.textContent = "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
+      announcement.textContent = checks ? (family.stepHeadings?.[index] || "") + ". " + family.model[index]
+        : "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
       const relevantVisual = workedStepVisual(family, index);
       if (family.id === "a7pedigree" && relevantVisual) {
         // The first figure uses a different cross; the second matches this worked example.
@@ -483,7 +601,21 @@
       } else if (family.id === "a7mono" && relevantVisual) {
         relevantVisual.prepend(node("p", "The diagram uses A and a for the same cross pattern as T and t in the worked example."));
       }
-      art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
+      if (checks && relevantVisual) {
+        // Do not repeat the step heading as the figure title.
+        const title = relevantVisual.querySelector(".kc-visual-heading");
+        if (title && title.textContent.trim() === family.stepHeadings?.[index]) title.remove();
+      }
+      if (checks) art.replaceChildren(...(relevantVisual ? [relevantVisual] : []));
+      else art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
+      art.hidden = checks ? !relevantVisual : false;
+      if (checks) {
+        // Next step stays available (nothing is blocked), but Check is the main
+        // action until the question is answered or its answer is shown.
+        const done = renderCheck(index);
+        next.classList.toggle("primary", done);
+        next.classList.toggle("al-secondary", !done);
+      }
       previous.disabled = index === 0 && !backToIdea;
       previous.textContent = index === 0 && backToIdea ? "Key idea" : "Previous step";
       next.textContent = index < last ? "Next step" : finishLabel;
@@ -542,7 +674,7 @@
       if (state.phase === "idea") {
         const heading = node("h2", "Key idea");
         const panel = node("section", null, "al-teaching al-key");
-        const start = button("See worked example", () => {
+        const start = button(family.checks ? "Start step by step" : "See worked example", () => {
           state.phase = "model";
           persist();
           show(true);
@@ -563,7 +695,7 @@
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
         } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
-          const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : family.id === "hardy" ? 2 : family.id === "a7genepool" ? -1 : 0);
+          const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : family.stepFigures ? -1 : 0);
           if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
             const inheritance = node("div", null, "al-guided-visual");

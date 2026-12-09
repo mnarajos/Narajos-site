@@ -50,7 +50,7 @@
    h: 250,
    title: "Where a baby's two alleles come from",
    alt: "Arrows lead from a gene pool of 7 A and 3 a to an egg and to a sperm. Each carries one allele, shown as a question mark because it is picked at random. Arrows from the egg and sperm meet at the baby, who gets one allele from each.",
-   caption: "With random mating, the allele in the egg and the allele in the sperm are each like one copy picked at random from the gene pool.",
+   caption: "",
    art: `<text x="150" y="20" text-anchor="middle" font-size="14">Gene pool: 7 A and 3 a</text><rect x="14" y="28" width="272" height="42" rx="10" fill="#fff" stroke="#80938d" stroke-width="2" stroke-dasharray="5 4"/><circle cx="33" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="33" y="54" text-anchor="middle">A</text><circle cx="59" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="59" y="54" text-anchor="middle">A</text><circle cx="85" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="85" y="54" text-anchor="middle">A</text><circle cx="111" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="111" y="54" text-anchor="middle">A</text><circle cx="137" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="137" y="54" text-anchor="middle">A</text><circle cx="163" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="163" y="54" text-anchor="middle">A</text><circle cx="189" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="189" y="54" text-anchor="middle">A</text><circle cx="215" cy="49" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="215" y="54" text-anchor="middle">a</text><circle cx="241" cy="49" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="241" y="54" text-anchor="middle">a</text><circle cx="267" cy="49" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="267" y="54" text-anchor="middle">a</text><path d="M110 74L78 104M80.5 96.4L78 104L85.7 102.0" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M190 74L222 104M214.3 102.0L222 104L219.5 96.4" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="28" y="106" width="100" height="74" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="78.0" y="126" text-anchor="middle" font-size="14">Egg</text><circle cx="78.0" cy="148" r="13" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="78.0" y="153" text-anchor="middle">?</text><rect x="172" y="106" width="100" height="74" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="222.0" y="126" text-anchor="middle" font-size="14">Sperm</text><circle cx="222.0" cy="148" r="13" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="222.0" y="153" text-anchor="middle">?</text><path d="M78 184L135 212M127.0 212.3L135 212L130.4 205.5" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M222 184L165 212M169.6 205.5L165 212L173.0 212.3" stroke="#344958" stroke-width="2.5" fill="none"/><text x="150" y="236" text-anchor="middle" font-size="15">Baby: one allele from each</text>`
   },
   "hardy/3": {
@@ -78,7 +78,7 @@
    h: 210,
    title: "Two ways to be Aa",
    alt: "Two rows. An egg with A and a sperm with a give Aa, with chance 0.7 times 0.3, which is 0.21. An egg with a and a sperm with A also give Aa, with chance 0.3 times 0.7, which is 0.21. The chance of Aa is 0.21 plus 0.21, left for you to work out.",
-   caption: "Either way will do, so add the chances of the two ways.",
+   caption: "",
    art: `<text x="46" y="22" text-anchor="middle" font-size="14">Egg</text><text x="120" y="22" text-anchor="middle" font-size="14">Sperm</text><text x="250" y="22" text-anchor="middle" font-size="14">Chance</text><circle cx="46" cy="52" r="13" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="46" y="57" text-anchor="middle">A</text><text x="83" y="57" text-anchor="middle" font-size="14">and</text><circle cx="120" cy="52" r="13" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="120" y="57" text-anchor="middle">a</text><text x="168" y="57" text-anchor="middle">→ Aa</text><text x="250" y="57" text-anchor="middle" font-size="14">0.7 × 0.3</text><text x="250" y="75" text-anchor="middle" font-size="14">= 0.21</text><circle cx="46" cy="104" r="13" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="46" y="109" text-anchor="middle">a</text><text x="83" y="109" text-anchor="middle" font-size="14">and</text><circle cx="120" cy="104" r="13" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="120" y="109" text-anchor="middle">A</text><text x="168" y="109" text-anchor="middle">→ Aa</text><text x="250" y="109" text-anchor="middle" font-size="14">0.3 × 0.7</text><text x="250" y="127" text-anchor="middle" font-size="14">= 0.21</text><text x="150" y="166" text-anchor="middle" font-size="15">Either way gives Aa:</text><text x="150" y="194" text-anchor="middle" font-weight="700">Chance of Aa = 0.21 + 0.21 = ?</text>`
   },
   "hardy/7": {
@@ -92,14 +92,14 @@
    h: 198,
    title: "Who shows the recessive phenotype?",
    alt: "Three boxes. AA has the dominant phenotype and frequency p squared. Aa has the dominant phenotype and frequency 2pq. aa has the recessive phenotype and frequency q squared. 9% of the population show the recessive phenotype.",
-   caption: "A is dominant, so only aa shows the recessive phenotype. Change 9% to a decimal: 0.09.",
+   caption: "Change 9% to a decimal: 0.09.",
    art: `<text x="150" y="18" text-anchor="middle" font-size="14">Phenotype shown by each genotype</text><rect x="6" y="28" width="90" height="98" rx="9" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="51" y="54" text-anchor="middle" font-weight="700">AA</text><text x="51" y="84" text-anchor="middle">dominant</text><text x="51" y="113" text-anchor="middle">p²</text><rect x="105" y="28" width="90" height="98" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="54" text-anchor="middle" font-weight="700">Aa</text><text x="150" y="84" text-anchor="middle">dominant</text><text x="150" y="113" text-anchor="middle">2pq</text><rect x="204" y="28" width="90" height="98" rx="9" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="249" y="54" text-anchor="middle" font-weight="700">aa</text><text x="249" y="84" text-anchor="middle">recessive</text><text x="249" y="113" text-anchor="middle">q²</text><text x="150" y="156" text-anchor="middle">9% show the recessive phenotype</text><text x="150" y="184" text-anchor="middle" font-weight="700">Which term equals 0.09?</text>`
   },
   "hardy/9": {
    h: 160,
    title: "From q² to q",
    alt: "q squared equals 0.09. q equals the square root of 0.09, left for you to work out. The square root is the number that gives 0.09 when multiplied by itself.",
-   caption: "Square root undoes squaring: find the number that gives 0.09 when multiplied by itself.",
+   caption: "",
    art: `<text x="150" y="34" text-anchor="middle">q² = 0.09</text><path d="M150 48L150 82M146.2 75.0L150 82L153.8 75.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="178" y="70" text-anchor="start" font-size="14">square root</text><text x="150" y="114" text-anchor="middle" font-weight="700">q = √0.09 = ?</text><text x="150" y="146" text-anchor="middle" font-size="14">? × ? = 0.09</text>`
   },
   "hardy/10": {
@@ -113,12 +113,12 @@
    h: 170,
    title: "Carriers",
    alt: "Carriers are heterozygous, genotype Aa, with frequency 2pq. 2pq equals 2 times 0.7 times 0.3, left for you to work out.",
-   caption: "Carriers have one recessive allele but show the dominant phenotype.",
+   caption: "",
    art: `<rect x="70" y="14" width="160" height="58" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="38" text-anchor="middle" font-weight="700">Carriers: Aa</text><text x="150" y="60" text-anchor="middle" font-size="14">frequency 2pq</text><text x="150" y="106" text-anchor="middle" font-weight="700">2pq = 2 × 0.7 × 0.3 = ?</text><text x="150" y="146" text-anchor="middle" font-size="14">p = 0.7, q = 0.3</text>`
   }
  };
  window.ALevelGuidedFigures = {render(family,index) {
   const f=figures[family+"/"+index]; if(!f)return "";
-  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 ${f.h||290}" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c${["osmosis", "dihybrid", "hardy"].includes(family) || (family === "pressures" && index === 0) ? ";max-width:320px;margin:auto" : ""}">${f.art}</svg></div><figcaption>${f.caption}</figcaption></figure>`;
+  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 ${f.h||290}" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c${["osmosis", "dihybrid", "hardy"].includes(family) || (family === "pressures" && index === 0) ? ";max-width:320px;margin:auto" : ""}">${f.art}</svg></div>${f.caption ? `<figcaption>${f.caption}</figcaption>` : ""}</figure>`;
  }};
 })();
