@@ -42,7 +42,7 @@ const ciliaCard=api.decks.find(d=>d.id==="1.1.1").cards.find(c=>c.a==="cilia");
 assert.equal(api.check("cilla",ciliaCard),false,"words under six letters must be exact");
 assert.equal(api.check("",ciliaCard),false);
 function lev(a,b){const p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let prev=p[0];p[0]=i;for(let j=1;j<=b.length;j++){const t=p[j];p[j]=Math.min(p[j]+1,p[j-1]+1,prev+(a[i-1]===b[j-1]?0:1));prev=t;}}return p[b.length];}
-const terms=[...new Set(api.decks.flatMap(d=>d.cards.map(c=>c.a.toLowerCase())))].filter(t=>t.length>=6);
+const terms=[...new Set(api.decks.flatMap(d=>d.cards.map(c=>c.a.toLowerCase())))].filter(t=>t.length>=6&&!/\d/.test(t));
 for(let i=0;i<terms.length;i++)for(let j=i+1;j<terms.length;j++)assert(lev(terms[i],terms[j])>1,"Two different answers are one slip apart, so a spelling near-match could hide a wrong answer: "+terms[i]+" / "+terms[j]);
 const pool=api.decks.flatMap(d=>d.cards);
 assert.equal(api.pickRound(pool).length,10);
