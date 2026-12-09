@@ -382,7 +382,11 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
- if(lessonFor(unit,id)?.practice===false)return null;
+ // Lessons marked practice:false use their own authored Revise set when one exists (catchup = lesson id, non-stretch).
+ if(lessonFor(unit,id)?.practice===false){
+  const own=(window.KeystoneHumanChallenges?.questions||[]).some(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch");
+  return own?"lesson-"+id+"-revise":null;
+ }
  return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){

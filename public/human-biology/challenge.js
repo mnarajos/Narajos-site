@@ -42,6 +42,8 @@ function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.flo
 const methodKey=SK+"-mixed-method";
 function scopedLearning(scope){return /^(a[1-5])-(revise|challenge)$/.exec(scope);}
 function challengeLessonId(scope){return /^lesson-([a-z0-9.]+)-challenge$/.exec(scope)?.[1];}
+// Lesson Revise sets authored for one lesson: non-stretch questions whose catchup is that lesson.
+function reviseLessonId(scope){return /^lesson-([a-z0-9.]+)-revise$/.exec(scope)?.[1];}
 function learningLocation(unit,mode,area){
  return "unit/"+unit+(area?"/"+area:"")+(mode==="learn"?"":"?route="+mode);
 }
@@ -205,6 +207,7 @@ function filter(unit,scope){
  var learning=scopedLearning(scope);
  const lesson=challengeLessonId(scope);
  if(lesson)list=list.filter(q=>q.level==="stretch"&&(q.catchup||q.section)===lesson);
+ else if(reviseLessonId(scope))list=list.filter(q=>q.level!=="stretch"&&q.catchup===reviseLessonId(scope));
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return q.section===scope;});
@@ -223,6 +226,7 @@ function canReviseLesson(unit,id,scope){
  if(!scope)return false;
  const paired=window.KeystoneHumanCatchup?.topicPracticeScope(unit,id)===scope;
  const topicScope=(id===scope||paired)&&/^(?:a[1-5]|\d+(?:\.\d+)*)$/.test(scope);
+ if(paired&&reviseLessonId(scope)===id)return filter(unit,scope).length>0;
  const exactQuestion=paired&&byId[scope]?.unit===unit&&byId[scope].catchup===id;
  return (topicScope||exactQuestion)&&filter(unit,scope).length>0;
 }
