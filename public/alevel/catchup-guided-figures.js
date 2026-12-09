@@ -65,6 +65,6 @@
  };
  window.ALevelGuidedFigures = {render(family,index) {
   const f=figures[family+"/"+index]; if(!f)return "";
-  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 290" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c${["osmosis", "dihybrid", "hardy"].includes(family) || (family === "pressures" && index === 0) ? ";max-width:320px;margin:auto" : ""}">${f.art}</svg></div><figcaption>${f.caption}</figcaption></figure>`;
+  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 290"${family==="hardy"?' class="kc-ink-dark"':""} role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c${["osmosis", "dihybrid", "hardy"].includes(family) || (family === "pressures" && index === 0) ? ";max-width:320px;margin:auto" : ""}">${f.art}</svg></div><figcaption>${f.caption}</figcaption></figure>`;
  }};
 })();

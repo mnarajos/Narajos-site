@@ -373,7 +373,7 @@
       a7conserve: [window.ALevelConservationDetails, "conserve", 0],
     };
     // The gene-pool diagram supports the counting steps; the conditions step needs no figure.
-    if (family.id === "a7genepool" && index > 2) return null;
+    if (family.id === "a7genepool" && index > 3) return null;
     const topic7 = topic7Figures[family.id];
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
