@@ -16,6 +16,12 @@
           Object.assign(T.choice(prompt, answer, options, explanation, hints), { id, label, reteach }),
         // The figures for teaching step i of a lesson's figure group (explainDiagrams, modelDiagrams, ...).
         fig: (group, i) => [].concat(group?.[i] || []),
+        // mc(id, label, prompt, position of the correct option, correct text, [[wrong, feedback] x3], explanation, hints, reteach)
+        mc: (id, label, prompt, pos, correct, wrongs, explanation, hints, reteach) => {
+          const options = wrongs.map(w => [w[0], w[1]]);
+          options.splice(pos, 0, [correct, ""]);
+          return Object.assign(T.choice(prompt, pos, options, explanation, hints), { id, label, reteach });
+        },
         finish(flow) {
           lesson.flow = flow;
           delete lesson.activate;

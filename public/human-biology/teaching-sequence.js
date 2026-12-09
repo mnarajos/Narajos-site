@@ -10,8 +10,19 @@
   function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"})[c]);
   }
-  function load() { try { return JSON.parse(localStorage.getItem(storageKey)) || {}; } catch (_) { return {}; } }
+  // If storage cannot be read, work stays in memory and nothing is written, so earlier saved work
+  // is never replaced by a partial record.
+  const memory = {};
+  let unreadable = false;
+  function load() {
+    if (unreadable) return memory;
+    let raw;
+    try { raw = localStorage.getItem(storageKey); } catch (_) { unreadable = true; return memory; }
+    try { return Object.assign({}, JSON.parse(raw) || {}, memory); } catch (_) { return Object.assign({}, memory); }
+  }
   function store(key, value) {
+    memory[key] = value;
+    if (unreadable) return;
     try { const all = load(); all[key] = value; localStorage.setItem(storageKey, JSON.stringify(all)); } catch (_) { /* works without storage */ }
   }
 

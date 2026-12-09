@@ -5,251 +5,153 @@ import { pathToFileURL } from "node:url";
 // page is isolated and contains only deliberately created, fictional work.
 export async function checkHumanMembranePilot(browser, base) {
   const app = base + "/human-biology/";
-  const storageKey = "narajos-human-catchup-v1";
+  const storageKey = "narajos-human-sequence-v1";
   const lessonKey = "f170/1.1.4";
+  const card = (page, id) => page.locator(`[data-hb-seq-card="${id}"]`);
+  const check = async (form, option) => {
+    await form.getByRole("radio").nth(option).check();
+    await form.getByRole("button", { name: "Check", exact: true }).press("Enter");
+  };
+  const record = page => page.evaluate(key => JSON.parse(localStorage.getItem(key) || "{}"), storageKey);
+  const fits = page => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2);
+  // Answers the opening check and the recall question so the first question of the next set is on screen.
+  const reachFirstSetQuestion = async page => {
+    await check(card(page, "pre"), 1);
+    await check(card(page, "net"), 2);
+    await card(page, "ion-uptake").waitFor({ state: "visible" });
+  };
+  const praiseFor = (page, id) => page.evaluate(([key, id]) => {
+    const template = document.createElement("template");
+    template.innerHTML = window.KeystoneFeedback.markup("correct", { key: id });
+    return template.content.textContent.trim();
+  }, [lessonKey, id]);
+
+  // Controls, saved answers, Reteach and Show answer on the one-page lesson.
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
-  const open = suffix => page.goto(`${app}#catchup/f170/1.1.4${suffix}`);
-  const stage = name => page.locator(`[data-hb-stage="${name}"]`);
-  const record = () => page.evaluate(key => JSON.parse(localStorage.getItem(key) || "{}"), storageKey);
-  const assertCheckedPraise = async (section, stageName, animate) => {
-    const feedback = section.locator(".hb-feedback");
-    const praise = feedback.locator('[data-learning-feedback="correct"]');
-    assert.equal(await praise.count(), 1, "a checked correct response uses shared praise");
-    const expected = await section.page().evaluate(key => {
-      const template = document.createElement("template");
-      template.innerHTML = window.KeystoneFeedback.markup("correct", { key });
-      return template.content.textContent.trim();
-    }, `human-biology/${lessonKey}/${stageName}`);
-    assert.equal((await praise.innerText()).trim(), expected, "use the shared phrase selection");
-    assert.equal(await praise.getAttribute("data-feedback-animate"), animate ? "" : null,
-      animate ? "a new checked success may animate once" : "restored feedback does not replay");
-    assert.equal(await praise.locator("svg").getAttribute("aria-hidden"), "true", "the motif is decorative");
-    assert.doesNotMatch(await feedback.innerText(), /correct with support|answer checked after seeing the explanation|correct after (?:help|another try)/i,
-      "support and attempt history are not displayed as success qualifications");
-    assert.match(await feedback.innerText(), /electrochemical gradient opposes uptake.*energy-coupled mechanism/i,
-      "the feedback explains the specific science");
-    return expected;
-  };
   try {
     await page.addInitScript(key => {
       if (sessionStorage.getItem("human-pilot-fixture-seeded")) return;
       localStorage.setItem(key, JSON.stringify({
-        "f171/example": { independent: { draft: "Unrelated saved work" } },
-        "f170/1.1.4": { independent: { draft: "Water leaves the cell." } }
+        "f171/example": { q1: { draft: "Unrelated saved work" } },
+        "f170/1.1.4": { apply: { draft: "Water leaves the cell." } }
       }));
       sessionStorage.setItem("human-pilot-fixture-seeded", "1");
     }, storageKey);
-    await page.clock.install();
-    await open("?continue=guided");
-    const guided = stage("guided");
-    await guided.waitFor({ state: "visible" });
-    await page.locator(".vocabulary-open").waitFor({ state: "attached" });
-    assert(!(await page.locator(".vocabulary-open").isVisible()), "the pilot uses contextual vocabulary instead of an extra toolbar button");
-    assert(await guided.getByRole("button", { name: "Hint" }).isEnabled(), "Hint is immediate");
-    assert.equal(await guided.getByRole("button", { name: /skip ahead/i }).count(), 0, "Learn must not offer Skip ahead");
-    const teaching = guided.locator(".hb-targeted-teaching");
-    const reteach = teaching.locator("summary");
-    assert.equal(await reteach.innerText(), "Reteach", "targeted teaching uses the agreed label before an attempt");
-    assert(await reteach.isVisible(), "Reteach is immediately available");
-    assert.equal(await guided.getByText("Reteach", { exact: true }).count(), 1, "only one targeted-teaching control is shown");
-    assert.equal(await guided.getByText("Revisit teaching", { exact: true }).count(), 0);
-    assert(await guided.getByRole("button", { name: "Check", exact: true }).isEnabled(), "Check remains the current primary action");
-    await guided.getByRole("radio").first().check();
-    await reteach.press("Enter");
-    assert(await teaching.locator("[data-hb-return-question]").isVisible());
-    await teaching.locator("[data-hb-return-question]").press("Enter");
-    assert(await guided.getByRole("radio").first().isChecked(), "an unchecked response survives Reteach");
-    assert(await guided.locator("legend").evaluate(el => document.activeElement === el), "return restores focus to the question");
-    assert.equal((await guided.locator(".hb-feedback").innerText()).trim(), "", "opening teaching does not check the response");
-    await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    const feedback = guided.locator(".hb-feedback");
-    await feedback.getByText(/electrochemical gradient opposes uptake/i).waitFor();
-    const feedbackBefore = await feedback.innerText();
-    assert.equal(await guided.getByText("Reteach", { exact: true }).count(), 1, "support must not duplicate Reteach controls");
-    await teaching.locator("summary").press("Enter");
-    assert(await teaching.locator("[data-hb-return-question]").isVisible(), "targeted teaching has an explicit return");
-    await teaching.locator("[data-hb-return-question]").press("Enter");
-    assert(await guided.getByRole("radio").first().isChecked(), "response survives teaching return");
-    assert.equal(await feedback.innerText(), feedbackBefore, "feedback survives teaching return");
-    await guided.getByRole("button", { name: "Hint" }).press("Enter");
-    assert(await guided.locator(".hb-hints").isVisible());
-    const term = guided.locator('.hb-hints button.context-vocabulary-term[data-vocabulary-term="aaq-concentration"]');
+    await page.goto(`${app}#catchup/f170/1.1.4`);
+    await page.getByRole("heading", { name: "Cell membranes and transport" }).waitFor();
+    assert(await fits(page), "opening fits the phone width");
+    assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0, "no question counter");
+    assert.equal(await page.getByRole("button", { name: /skip ahead/i }).count(), 0, "Learn must not offer Skip ahead");
+    await reachFirstSetQuestion(page);
+
+    const ion = card(page, "ion-uptake");
+    assert(await ion.getByRole("button", { name: "Hint" }).isEnabled(), "Hint is immediate");
+    assert(await ion.getByRole("button", { name: "Check", exact: true }).isEnabled(), "Check is available");
+    assert.equal(await ion.getByRole("button", { name: "Show answer", exact: true }).isVisible(), false, "Show answer waits for an attempt or a Hint");
+
+    // An unchecked response survives Reteach, and opening Reteach does not check anything.
+    await ion.getByRole("radio").first().check();
+    await ion.getByRole("button", { name: "Reteach", exact: true }).press("Enter");
+    const back = ion.getByRole("link", { name: "Go back to the teaching" });
+    assert(await back.isVisible(), "Reteach offers a way back to the teaching");
+    assert.equal(await back.getAttribute("href"), "#hb-seq-input-diffusion", "Reteach points at the matching teaching section");
+    assert.equal((await ion.locator(".hb-feedback").innerText()).trim(), "", "Reteach does not check the response");
+    assert(await ion.getByRole("radio").first().isChecked(), "the response survives Reteach");
+
+    // A wrong check explains the specific mistake and does not praise.
+    await ion.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    await ion.locator(".hb-feedback").getByText(/electrochemical gradient opposes uptake/i).waitFor();
+    assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 0, "a wrong answer is not praised");
+    assert(await ion.getByRole("button", { name: "Show answer", exact: true }).isVisible(), "Show answer is available after a wrong attempt");
+
+    // A glossary term in the question can be opened with the keyboard; Show answer is neutral and does not count as correct.
+    await ion.getByRole("button", { name: "Hint" }).press("Enter");
+    assert(await ion.locator(".hb-hints").isVisible());
+    const term = ion.locator('button.context-vocabulary-term[data-vocabulary-term="aaq-concentration"]');
     await term.waitFor({ state: "visible" });
     await term.press("Enter");
     const glossary = page.locator("dialog.vocabulary-panel[open]");
     await glossary.locator(".vocabulary-meaning").waitFor({ state: "visible" });
-    assert(!(await guided.locator('[data-hb-action="explain"]').evaluate(el => !el.hidden)), "Help is not immediate");
-    await page.clock.fastForward(10000);
-    assert(await glossary.isVisible(), "the delayed Help update must not close an open glossary");
-    assert(await glossary.evaluate(el => el.contains(document.activeElement)), "the delayed update must not steal focus from the glossary");
-    assert(await guided.locator('[data-hb-action="explain"]').evaluate(el => !el.hidden), "Help becomes available behind the glossary");
     await page.keyboard.press("Escape");
-    assert(await term.evaluate(el => document.activeElement === el), "closing contextual vocabulary restores keyboard focus");
-    const help = guided.getByRole("button", { name: "Show answer", exact: true });
-    assert(await help.isVisible(), "Help is available after the delay without a countdown");
-    await help.press("Enter");
-    assert.match(await guided.innerText(), /explanation/i);
-    assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0, "Help alone does not claim a checked success");
-    assert.doesNotMatch(await feedback.innerText(), /answer checked|correct with support/i, "Help-only feedback stays neutral");
-    assert.equal(await reteach.innerText(), "Reteach", "the same teaching action remains available after Help");
-    assert.equal(await guided.getByText("Reteach", { exact: true }).count(), 1, "Help does not duplicate teaching actions");
-    const afterHelp = await record();
-    assert(!afterHelp[lessonKey].guided.accepted, "Help must not count as a correct answer");
-    assert.equal(afterHelp["f171/example"].independent.draft, "Unrelated saved work", "another lesson is not overwritten");
-    const helpFeedback = await feedback.innerText();
-    await guided.getByRole("button", { name: "Continue: Your turn" }).press("Enter");
-    await stage("independent").waitFor({ state: "visible" });
-    assert.match(new URL(page.url()).hash, /\?continue=independent$/, "the current task has a shareable direct URL");
-    assert(!((await record())[lessonKey].guided.accepted), "continuing after Help must not mark the task correct");
-    await page.clock.resume();
-    await open("?continue=independent");
-    await open("?continue=guided");
-    await guided.waitFor({ state: "visible" });
-    assert(await guided.getByRole("radio").first().isChecked());
-    assert.equal(await feedback.innerText(), helpFeedback, "Help feedback restores when returning to the task");
-    await guided.getByRole("radio").last().check();
-    await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    const helpPraise = await assertCheckedPraise(guided, "guided", true);
-    assert.equal(await feedback.locator('[data-learning-feedback="correct"] svg').evaluate(icon => icon.getAnimations({ subtree: true }).length), 0,
-      "reduced motion suppresses success animation");
-    const checkedAfterHelp = (await record())[lessonKey].guided;
-    assert.equal(checkedAfterHelp.accepted, true, "the answer was actually checked");
-    assert.equal(checkedAfterHelp.outcome, "explained", "Help history remains stored internally");
-    assert.equal(checkedAfterHelp.revealed, true);
-    assert.equal(await reteach.innerText(), "Reteach", "correct feedback does not relabel teaching");
-    assert.equal(await guided.getByText("Reteach", { exact: true }).count(), 1, "correct feedback does not duplicate teaching actions");
-    await guided.getByRole("button", { name: "Continue: Your turn" }).press("Enter");
-    await stage("independent").waitFor({ state: "visible" });
-    await stage("independent").getByRole("button", { name: "Back", exact: true }).press("Enter");
-    await guided.waitFor({ state: "visible" });
-    assert.match(new URL(page.url()).hash, /\?continue=guided$/, "Back updates the direct task URL");
-    assert(await guided.getByRole("radio").last().isChecked());
-    assert.equal(await assertCheckedPraise(guided, "guided", false), helpPraise, "Back restores the same praise without replay");
+    assert(await term.evaluate(el => document.activeElement === el), "closing the glossary restores focus to the term");
+    await ion.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
+    assert.match(await ion.locator(".hb-feedback").innerText(), /Answer\./);
+    assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 0, "Show answer alone does not claim a checked success");
+    const afterAnswer = await record(page);
+    assert.equal(afterAnswer[lessonKey]["ion-uptake"].revealed, true);
+    assert(!afterAnswer[lessonKey]["ion-uptake"].solved, "Show answer must not count as a correct answer");
+    assert.equal(afterAnswer["f171/example"].q1.draft, "Unrelated saved work", "another lesson is not overwritten");
+    assert(await ion.getByRole("button", { name: "Next question" }).isVisible(), "the set can continue after Show answer");
+
+    // A later correct check still uses the shared praise.
+    await check(ion, 2);
+    const praise = ion.locator('[data-learning-feedback="correct"]');
+    assert.equal(await praise.count(), 1, "a checked correct response uses shared praise");
+    assert.equal((await praise.innerText()).trim(), await praiseFor(page, "ion-uptake"), "use the shared phrase selection");
+    assert.equal(await praise.locator("svg").getAttribute("aria-hidden"), "true", "the motif is decorative");
+    assert.doesNotMatch(await ion.locator(".hb-feedback").innerText(), /correct with support|answer checked after seeing the explanation|correct after (?:help|another try)/i,
+      "support and attempt history are not displayed as success qualifications");
+    assert.match(await ion.locator(".hb-feedback").innerText(), /energy-coupled mechanism/i, "the feedback explains the specific science");
+    const saved = (await record(page))[lessonKey]["ion-uptake"];
+    assert.equal(saved.solved, true, "the answer was actually checked");
+    assert.equal(saved.hint, 1);
+    assert.equal(saved.revealed, true);
+
+    // After a reload the set reopens at the next unfinished question and the record is intact.
     await page.reload();
-    await guided.waitFor({ state: "visible" });
-    assert.equal(await assertCheckedPraise(guided, "guided", false), helpPraise, "reload restores checked feedback without replay");
-    await guided.getByRole("button", { name: "Try again", exact: true }).press("Enter");
-    assert(await guided.getByRole("radio").last().isChecked(), "Try again keeps the response for editing");
-    assert.equal((await feedback.innerText()).trim(), "");
-    await open("?continue=independent");
-    const independent = stage("independent");
-    await independent.waitFor({ state: "visible" });
-    assert.equal(await independent.getByRole("textbox").inputValue(), "Water leaves the cell.", "existing draft survives");
-    await independent.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
-    const review = independent.locator("[data-hb-review]");
-    await review.waitFor({ state: "visible" });
-    assert.doesNotMatch(await review.innerText(), /self-review is saved|review completed/i, "opening criteria is not review completion");
-    assert.notEqual((await record())[lessonKey].independent.outcome, "selfReview");
-    assert.equal(await independent.locator("[data-learning-feedback]").count(), 0, "writing is not auto-marked");
-    const improved = "Water moves out by osmosis, so the animal cell shrinks.";
-    await review.locator("[data-hb-revision]").fill(improved);
-    await review.getByRole("button", { name: "Finish review" }).press("Enter");
-    assert.match(await review.innerText(), /review complete/i);
-    await independent.getByRole("button", { name: "Continue: Try a fresh check" }).press("Enter");
-    const followup = stage("followup");
-    await followup.waitFor({ state: "visible" });
-    assert.match(new URL(page.url()).hash, /\?continue=followup$/);
-    await followup.getByRole("button", { name: "Back", exact: true }).press("Enter");
-    await independent.waitFor({ state: "visible" });
-    assert.match(new URL(page.url()).hash, /\?continue=independent$/);
-    assert.match(await review.innerText(), /review complete/i, "Back restores a completed self-review");
-    assert.match(await review.innerText(), /water leaves the cell/i, "Back restores the written response");
+    await page.getByRole("heading", { name: "Cell membranes and transport" }).waitFor();
+    assert.equal(await ion.isHidden(), true, "a finished question is not shown again");
+    await card(page, "equal").waitFor({ state: "visible" });
+    assert.equal((await record(page))[lessonKey]["ion-uptake"].solved, true, "the answer persists");
+
+    // The written question keeps an existing draft and compares with the model without auto-marking.
+    const written = card(page, "apply");
+    assert.equal(await written.getByRole("textbox").inputValue(), "Water leaves the cell.", "existing draft survives");
+    await written.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    await written.locator(".hb-feedback").getByRole("heading", { name: "Compare with the model" }).waitFor();
+    assert.equal(await written.locator("[data-learning-feedback]").count(), 0, "writing is not auto-marked");
     await page.reload();
-    await independent.waitFor({ state: "visible" });
-    assert.match(await review.innerText(), /water leaves the cell/i, "review and answer restore after reload");
-    assert.equal(await review.locator("[data-hb-revision]").inputValue(), improved, "the improvement survives completion and reload");
-    assert.equal((await record())[lessonKey].independent.outcome, "selfReview");
-    await independent.getByRole("button", { name: "Try again", exact: true }).press("Enter");
-    const writtenAnswer = independent.locator("#hb-independent");
-    assert.equal(await writtenAnswer.inputValue(), improved, "Try again keeps the latest improved response editable");
-    assert(await writtenAnswer.isEditable());
-    await page.reload();
-    await independent.waitFor({ state: "visible" });
-    assert.equal(await writtenAnswer.inputValue(), improved, "the improved retry survives reload");
-    await independent.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
-    await review.locator("[data-hb-revision]").fill("");
-    await review.getByRole("button", { name: "Finish review" }).press("Enter");
-    await independent.getByRole("button", { name: "Try again", exact: true }).press("Enter");
-    assert.equal(await writtenAnswer.inputValue(), "", "an intentionally empty improvement remains empty on retry");
-    await page.reload();
-    await independent.waitFor({ state: "visible" });
-    assert.equal(await writtenAnswer.inputValue(), "", "an intentionally empty retry survives reload");
-    await writtenAnswer.fill("An original answer without changes.");
-    await independent.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
-    await review.getByRole("button", { name: "Finish review" }).press("Enter");
-    await independent.getByRole("button", { name: "Try again", exact: true }).press("Enter");
-    assert.equal(await writtenAnswer.inputValue(), "An original answer without changes.", "an untouched optional improvement keeps the original response");
+    await page.getByRole("heading", { name: "Cell membranes and transport" }).waitFor();
+    assert.equal(await written.getByRole("textbox").inputValue(), "Water leaves the cell.", "the draft survives a reload");
+    assert.match(await written.locator(".hb-feedback").innerText(), /Compare with the model/, "the comparison restores");
     assert.equal(errors.length, 0, errors.join("\n"));
   } finally { await page.close(); }
 
-  // Hint alone is not success; a later correct check uses the same praise as
-  // other attempts without displaying the stored support level.
+  // A Hint alone is not success; a later correct check gets the same praise.
   const hinted = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
-    await hinted.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
-    const guided = hinted.locator('[data-hb-stage="guided"]');
-    await guided.waitFor({ state: "visible" });
-    await guided.getByRole("button", { name: "Hint" }).press("Enter");
-    assert.equal(await guided.locator('[data-learning-feedback="correct"]').count(), 0, "Hint alone is not a checked success");
-    await guided.getByRole("radio").last().check();
-    await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    const hintPraise = await assertCheckedPraise(guided, "guided", true);
-    const saved = await hinted.evaluate(key => JSON.parse(localStorage.getItem(key) || "{}"), storageKey);
-    assert.equal(saved[lessonKey].guided.accepted, true);
-    assert.equal(saved[lessonKey].guided.outcome, "guided", "the supported outcome remains internal");
-    assert.equal(saved[lessonKey].guided.hint, 1);
+    await hinted.goto(`${app}#catchup/f170/1.1.4`);
+    await reachFirstSetQuestion(hinted);
+    const ion = card(hinted, "ion-uptake");
+    await ion.getByRole("button", { name: "Hint" }).press("Enter");
+    assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 0, "Hint alone is not a checked success");
+    await check(ion, 2);
+    assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 1);
+    assert.equal((await record(hinted))[lessonKey]["ion-uptake"].hint, 1);
     await hinted.reload();
-    await guided.waitFor({ state: "visible" });
-    assert.equal(await assertCheckedPraise(guided, "guided", false), hintPraise, "supported feedback restores without replay");
+    assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 1, "supported feedback restores");
   } finally { await hinted.close(); }
 
-  // A wrong attempt followed by a correct answer gets the same shared praise
-  // and explanation, while the earlier attempt remains recorded internally.
+  // A wrong attempt then a correct one is praised the same way and recorded internally.
   const retried = await browser.newPage({ viewport: { width: 390, height: 844 } });
   try {
-    await retried.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
-    const guided = retried.locator('[data-hb-stage="guided"]');
-    await guided.waitFor({ state: "visible" });
-    const feedback = guided.locator(".hb-feedback");
-    await guided.getByRole("radio").first().check();
-    await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0, "an incorrect answer is not praised as correct");
-    await guided.getByRole("radio").last().check();
-    await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    const retryPraise = await assertCheckedPraise(guided, "guided", true);
-    const saved = await retried.evaluate(key => JSON.parse(localStorage.getItem(key) || "{}"), storageKey);
-    assert.equal(saved[lessonKey].guided.accepted, true);
-    assert.equal(saved[lessonKey].guided.outcome, "corrected", "the retry remains recorded internally");
-    assert.equal(saved[lessonKey].guided.wrong, true);
-    await guided.getByRole("button", { name: "Back", exact: true }).press("Enter");
-    const returnToQuestion = retried.locator("[data-hb-return-stage]");
-    await returnToQuestion.waitFor({ state: "visible" });
-    await returnToQuestion.press("Enter");
-    await guided.waitFor({ state: "visible" });
-    assert.equal(await assertCheckedPraise(guided, "guided", false), retryPraise, "returning from the worked example does not replay praise");
-    assert.equal(await feedback.locator('[data-learning-feedback="correct"] svg').evaluate(icon => icon.getAnimations({ subtree: true }).length), 0,
-      "returning to feedback does not replay the animation when motion is allowed");
-    await guided.getByRole("button", { name: "Continue: Your turn" }).press("Enter");
-    await retried.locator('[data-hb-stage="independent"]').getByRole("button", { name: "Back", exact: true }).press("Enter");
-    await guided.waitFor({ state: "visible" });
-    assert.equal(await assertCheckedPraise(guided, "guided", false), retryPraise, "Back from the next stage does not replay praise");
+    await retried.goto(`${app}#catchup/f170/1.1.4`);
+    await reachFirstSetQuestion(retried);
+    const ion = card(retried, "ion-uptake");
+    await check(ion, 0);
+    assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 0, "an incorrect answer is not praised");
+    await check(ion, 2);
+    assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 1);
+    assert.equal((await record(retried))[lessonKey]["ion-uptake"].wrong, true, "the earlier attempt remains recorded");
     await retried.reload();
-    await guided.waitFor({ state: "visible" });
-    assert.equal(await assertCheckedPraise(guided, "guided", false), retryPraise, "a retry restores without replay");
+    assert.equal(await ion.locator('[data-learning-feedback="correct"]').count(), 1, "a retry restores");
   } finally { await retried.close(); }
 
-  // An existing hint predating the new timer should not be locked again.
+  // Staged lessons that have not been converted keep their controls.
   const legacy = await browser.newPage();
   try {
-    await legacy.addInitScript(key => localStorage.setItem(key, JSON.stringify({
-      "f170/1.1.4": { guided: { hint: 1 } }
-    })), storageKey);
-    await legacy.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
-    const guided = legacy.locator('[data-hb-stage="guided"]');
-    await guided.waitFor({ state: "visible" });
-    await guided.getByRole("button", { name: "Show answer", exact: true }).waitFor({ state: "visible" });
     await legacy.goto(`${app}#catchup/f171/1.3.1.viruses?continue=guided`);
     await legacy.locator('[data-hb-stage="guided"]').waitFor({ state: "visible" });
     const other = legacy.locator('[data-hb-stage="guided"]');
@@ -258,20 +160,21 @@ export async function checkHumanMembranePilot(browser, base) {
     assert(await other.getByRole("button", { name: "Hint" }).isVisible(), "legacy lessons keep their controls");
   } finally { await legacy.close(); }
 
+  // A Reteach link from practice opens the teaching for that worked step.
   const direct = await browser.newPage();
   try {
-    await direct.goto(`${app}#catchup/f170/1.1.4?continue=followup`);
-    await direct.locator('[data-hb-stage="followup"]').waitFor({ state: "visible" });
-    assert(await direct.locator('[data-hb-stage="followup"]').getByRole("button", { name: "Hint" }).isEnabled(), "a direct task link must not depend on earlier attempts");
+    await direct.goto(`${app}#catchup/f170/1.1.4?review=2`);
+    await direct.locator('.hb-seq-input[data-hb-review~="2"]').waitFor();
+    assert(await direct.locator('.hb-seq-input[data-hb-review~="2"]').evaluate(el => document.activeElement === el), "the matching teaching section takes focus");
   } finally { await direct.close(); }
 
-  // If saving fails, the interface must not claim a persistent saved draft.
+  // If saving fails, answers still work and unrelated saved work is untouched.
   const blocked = await browser.newPage();
   try {
     await blocked.addInitScript(key => {
       const set = Storage.prototype.setItem;
       if (!sessionStorage.getItem("human-blocked-fixture-seeded")) {
-        set.call(localStorage, key, JSON.stringify({ "f171/example": { independent: { draft: "Unrelated saved work" } } }));
+        set.call(localStorage, key, JSON.stringify({ "f171/example": { q1: { draft: "Unrelated saved work" } } }));
         sessionStorage.setItem("human-blocked-fixture-seeded", "1");
       }
       Storage.prototype.setItem = function (name, value) {
@@ -279,34 +182,25 @@ export async function checkHumanMembranePilot(browser, base) {
         return set.call(this, name, value);
       };
     }, storageKey);
-    await blocked.goto(`${app}#catchup/f170/1.1.4?continue=independent`);
-    const independent = blocked.locator('[data-hb-stage="independent"]');
-    await independent.waitFor({ state: "visible" });
-    await independent.getByRole("textbox").fill("A response that cannot be saved.");
-    assert.match(await blocked.locator(".hb-teaching").innerText(), /could not be saved|cannot be saved|not saved/i);
-    await blocked.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
-    await blocked.locator('[data-hb-stage="guided"]').waitFor({ state: "visible" });
-    await blocked.goto(`${app}#catchup/f170/1.1.4?continue=independent`);
-    await independent.waitFor({ state: "visible" });
-    assert.equal(await independent.getByRole("textbox").inputValue(), "A response that cannot be saved.", "a draft must survive in-page remount while storage is unavailable");
-    assert.match(await blocked.locator(".hb-storage").innerText(), /unavailable|could not be saved|not saved/i, "a successful storage probe must not label an unsaved draft saved");
-    await independent.getByRole("button", { name: "Review answer", exact: true }).press("Enter");
-    const review = independent.locator("[data-hb-review]");
-    await review.getByRole("button", { name: "Finish review" }).press("Enter");
-    assert.match(await review.innerText(), /review complete/i, "the review can complete without persistent storage");
-    assert.doesNotMatch(await independent.innerText(), /self-review (?:is )?saved|your self-review is saved/i, "review completion must not falsely claim it was saved");
-    assert.match(await blocked.locator(".hb-storage").innerText(), /unavailable|could not be saved|not saved/i);
-    assert.equal((await blocked.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey))["f171/example"].independent.draft, "Unrelated saved work", "failed writes must preserve unrelated course progress");
+    await blocked.goto(`${app}#catchup/f170/1.1.4`);
+    const written = card(blocked, "apply");
+    await written.getByRole("textbox").fill("A response that cannot be saved.");
+    await written.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    await written.locator(".hb-feedback").getByRole("heading", { name: "Compare with the model" }).waitFor();
+    assert.doesNotMatch(await blocked.locator(".hb-sequence").innerText(), /\bsaved\b/i, "nothing claims the work was saved");
+    await blocked.goto(`${app}#catchup/f170/1.1.4?review=1`);
+    await blocked.locator('.hb-seq-input[data-hb-review~="1"]').waitFor();
+    assert.equal(await card(blocked, "apply").getByRole("textbox").inputValue(), "A response that cannot be saved.", "a draft survives an in-page remount while storage is unavailable");
+    assert.equal((await blocked.evaluate(key => JSON.parse(localStorage.getItem(key)), storageKey))["f171/example"].q1.draft, "Unrelated saved work", "failed writes preserve unrelated progress");
   } finally { await blocked.close(); }
 
-  // A failing read must never be converted to an empty record and written over
-  // unrelated existing work, even if a storage probe and writes would succeed.
+  // A failing read must never be turned into an empty record that overwrites existing work.
   const readBlocked = await browser.newPage();
   try {
     await readBlocked.addInitScript(key => {
       const get = Storage.prototype.getItem;
       const set = Storage.prototype.setItem;
-      const previous = JSON.stringify({ "f171/example": { independent: { draft: "Preserve this existing work" } } });
+      const previous = JSON.stringify({ "f171/example": { q1: { draft: "Preserve this existing work" } } });
       set.call(localStorage, key, previous);
       window.__humanSavedBefore = previous;
       window.__humanBlockedWrites = 0;
@@ -321,20 +215,16 @@ export async function checkHumanMembranePilot(browser, base) {
         return set.call(this, name, value);
       };
     }, storageKey);
-    await readBlocked.goto(`${app}#catchup/f170/1.1.4?continue=independent`);
-    const independent = readBlocked.locator('[data-hb-stage="independent"]');
-    await independent.waitFor({ state: "visible" });
-    await independent.getByRole("textbox").fill("A response while reads are blocked.");
-    assert.match(await readBlocked.locator(".hb-storage").innerText(), /unavailable|could not be saved|not saved/i);
+    await readBlocked.goto(`${app}#catchup/f170/1.1.4`);
+    const written = card(readBlocked, "apply");
+    await written.getByRole("textbox").fill("A response while reads are blocked.");
     assert.equal(await readBlocked.evaluate(() => window.__humanBlockedWrites), 0, "do not write after a failed storage read");
     await readBlocked.evaluate(() => window.__humanAllowReads());
-    await independent.getByRole("textbox").fill("A revised response after reads recover.");
-    assert.equal(await readBlocked.evaluate(() => window.__humanBlockedWrites), 0, "recovered reads must not cause unseen prior work to be overwritten during this session");
-    await readBlocked.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
-    await readBlocked.locator('[data-hb-stage="guided"]').waitFor({ state: "visible" });
-    await readBlocked.goto(`${app}#catchup/f170/1.1.4?continue=independent`);
-    await independent.waitFor({ state: "visible" });
-    assert.equal(await independent.getByRole("textbox").inputValue(), "A revised response after reads recover.");
+    await written.getByRole("textbox").fill("A revised response after reads recover.");
+    assert.equal(await readBlocked.evaluate(() => window.__humanBlockedWrites), 0, "recovered reads must not overwrite unseen prior work during this session");
+    await readBlocked.goto(`${app}#catchup/f170/1.1.4?review=1`);
+    await readBlocked.locator('.hb-seq-input[data-hb-review~="1"]').waitFor();
+    assert.equal(await card(readBlocked, "apply").getByRole("textbox").inputValue(), "A revised response after reads recover.");
     assert.equal(await readBlocked.evaluate(() => window.__humanBlockedWrites), 0);
     assert.equal(await readBlocked.evaluate(() => window.__humanReadBacking()), await readBlocked.evaluate(() => window.__humanSavedBefore), "unrelated stored work must remain unchanged");
   } finally { await readBlocked.close(); }
@@ -345,44 +235,23 @@ export async function checkHumanMembranePilot(browser, base) {
     try {
       await capture.goto(`${app}#catchup/f170/1.1.4`);
       await capture.getByRole("heading", { name: "Cell membranes and transport" }).waitFor();
-      assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${name} opening overflows`);
-      if (name !== "desktop") {
-        const art = capture.locator(".hb-teaching[data-common-support] .kc-visual-art:not(.kc-visual-art-compact)").first();
-        await art.waitFor({ state: "visible" });
-        assert(await art.evaluate(el => el.scrollWidth > el.clientWidth), `${name} diagram should scroll inside its own region`);
-        assert.equal(await art.getAttribute("tabindex"), "0", "a scrollable diagram must be reachable by keyboard");
-        const cue = art.locator("..").locator(".hb-pilot-scroll-cue");
-        assert(await cue.isVisible(), "the learner must be told the diagram scrolls");
-        assert.equal(await art.getAttribute("aria-describedby"), await cue.getAttribute("id"), "the cue must describe the keyboard-focusable region");
-        await art.focus();
-        await capture.keyboard.press("ArrowRight");
-        await capture.waitForFunction(el => el.scrollLeft > 0, await art.elementHandle(), { timeout: 3000 });
-      }
+      assert(await fits(capture), `${name} opening overflows`);
       await capture.screenshot({ path: output("opening") });
-      await capture.goto(`${app}#catchup/f170/1.1.4?continue=guided`);
-      const guided = capture.locator('[data-hb-stage="guided"]');
-      await guided.waitFor({ state: "visible" });
-      await guided.locator("legend").evaluate(el => el.scrollIntoView({ block: "start" }));
+      await reachFirstSetQuestion(capture);
+      const ion = card(capture, "ion-uptake");
+      await ion.locator("legend").evaluate(el => el.scrollIntoView({ block: "start" }));
       await capture.screenshot({ path: output("question") });
-      await guided.getByRole("button", { name: "Hint" }).press("Enter");
-      const term = guided.locator(".hb-hints button.context-vocabulary-term").first();
+      await ion.getByRole("button", { name: "Hint" }).press("Enter");
+      const term = ion.locator("button.context-vocabulary-term").first();
       await term.press("Enter");
       const panel = capture.locator("dialog.vocabulary-panel[open]");
       await panel.locator(".vocabulary-meaning").waitFor();
-      if (name === "desktop") {
-        await capture.evaluate(() => window.scrollTo(0, 0));
-        const prose = await capture.locator(".hb-teach-explain").boundingBox();
-        const glossary = await panel.boundingBox();
-        assert(prose && glossary && prose.width >= 560, "desktop glossary should leave a readable explanation");
-        assert(prose.x + prose.width <= glossary.x + 1 || glossary.x + glossary.width <= prose.x + 1, "glossary must not overlap explanation");
-      }
       await capture.screenshot({ path: output("hint-glossary") });
       await capture.keyboard.press("Escape");
-      await guided.getByRole("radio").last().check();
-      await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
-      await guided.locator(".hb-feedback").evaluate(el => el.scrollIntoView({ block: "center" }));
+      await check(ion, 2);
+      await ion.locator(".hb-feedback").evaluate(el => el.scrollIntoView({ block: "center" }));
       await capture.screenshot({ path: output("feedback") });
-      assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${name} feedback overflows`);
+      assert(await fits(capture), `${name} feedback overflows`);
     } finally { await capture.close(); }
   }
   console.log("Human membrane pilot support, review, progress and viewport checks passed.");
