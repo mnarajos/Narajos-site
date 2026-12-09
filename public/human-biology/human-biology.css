@@ -426,8 +426,6 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-seq-reteach{margin-top:.6rem}
 .hb-seq-praise{margin:.5rem 0 0}
 .hb-seq-card .hb-controls,.hb-seq-card .hb-seq-next{margin-top:.75rem}
-.hb-sequence>*,.hb-seq-card fieldset{min-width:0}
-.hb-seq-card legend,.hb-seq-card .hb-teach-option span,.hb-seq-input p,.hb-seq-input h2{overflow-wrap:anywhere}
 
 /* Reading and question zones on one-page lessons.
    Colours are variables so a dark theme can swap them; the app is light-only today,
@@ -462,3 +460,15 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 .hb-seq-reteach p{margin:0 0 .4rem}
 .hb-seq-reteach[hidden]{display:none}
 .hb-seq-card .hb-hints{text-align:left;margin:.6rem 0 0;padding-left:1.3rem}
+.brand{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}
+.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-st{fill:var(--ink)}
+.bar .brand{margin-right:auto}
+header.top .bar{flex-wrap:wrap;row-gap:.25rem}
+.bar .brand{min-width:0;flex:0 1 auto}
+.bar .brand .btxt{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){.bar #site-home{padding:8px}.bar #site-home span{display:none}}
+.hb-sequence>*,.hb-seq-card fieldset{min-width:0}
+.hb-seq-card legend,.hb-seq-card .hb-teach-option span,.hb-seq-input p,.hb-seq-input h2{overflow-wrap:anywhere}
