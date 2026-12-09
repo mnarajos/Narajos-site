@@ -458,3 +458,4 @@ header.top .nav a[aria-current]{background:var(--k-teal-soft);color:var(--brand)
 header.top .bar{flex-wrap:wrap;row-gap:.25rem}
 .bar .brand{min-width:0;flex:0 1 auto}
 .bar .brand .btxt{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){.bar #site-home{padding:8px}.bar #site-home span{display:none}}
