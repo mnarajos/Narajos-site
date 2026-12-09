@@ -9,3 +9,9 @@ Fills every F170 lesson that had no Revise or no Challenge (9 "In context" lesso
 - After this batch no F170 lesson lacks Revise or Challenge.
 
 Remaining (next batches): F171 — Challenge for 23 lessons and Revise for 3 (Lyme/MRSA/TB, malaria/toxoplasmosis, fasciolosis/hydatid); coursework F172–F175 — Challenge for 16 lessons.
+
+## Batches 2 and 3 (9 December)
+
+- `lesson-sets-f171.js`: 34 questions. Challenge for every F171 lesson that lacked one (topic overviews a1–a5, all 1.2.1 and 1.3.1 In context lessons); Revise (3 each) for Lyme/MRSA/TB, malaria/toxoplasmosis and fasciolosis/hydatid, which now use their own lesson set because their earlier mapped scopes did not open a Revise set.
+- `lesson-sets-nea.js`: 18 Challenge questions for F172 (5), F173 (4), F174 (4) and F175 (5) lessons, marked `knowledgeOnly`, general fictional contexts, no assignment-writing tasks. The fixed NEA bank counts in `check-human-challenges` are updated accordingly.
+- Result: every lesson in F170, F171, F172, F173, F174 and F175 now has both Revise and Challenge. F176 and F177 were not in scope.

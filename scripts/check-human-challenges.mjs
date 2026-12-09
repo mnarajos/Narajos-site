@@ -20,6 +20,8 @@ load("human-biology/challenge-bank.js");
 load("human-biology/content-knowledge.js");
 load("human-biology/challenge-extension.js");
 load("human-biology/lesson-sets-f170.js");
+load("human-biology/lesson-sets-f171.js");
+load("human-biology/lesson-sets-nea.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
 load("human-biology/challenge.js");
@@ -75,7 +77,7 @@ for(const id of baselineIds)assert(loadedIds.has(id),"Existing question missing:
 assert(db.questions.length>=baselineIds.length,"Question bank unexpectedly reduced");
 assert(db.questions.filter(q=>q.unit==="f170").length>=278,"F170 question bank unexpectedly reduced");
 assert(db.questions.filter(q=>q.unit==="f171").length>=240,"F171 question bank unexpectedly reduced");
-for(const u of ["f172","f173","f174","f175","f176","f177"])assert.equal(db.questions.filter(q=>q.unit===u).length,u==="f175"?15:["f172","f173","f176","f177"].includes(u)?14:13,u+" knowledge bank missing");
+for(const u of ["f172","f173","f174","f175","f176","f177"])assert.equal(db.questions.filter(q=>q.unit===u).length,({f172:19,f173:18,f174:17,f175:20,f176:14,f177:14})[u],u+" knowledge bank missing (includes lesson Challenge sets in lesson-sets-nea.js)");
 assert.deepEqual([...new Set(db.questions.map(q=>q.type))].sort(),["best","diagram","match","multi","number","order","short","single","sort","written"].sort());
 const ids=new Set();
 const validUnits=new Set(["f170","f171","f172","f173","f174","f175","f176","f177"]);
