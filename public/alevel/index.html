@@ -6747,12 +6747,15 @@ var _learnSeq=null;
    var h=learnPagerHTML(cur);
    if(h)main.insertAdjacentHTML("beforeend",h);
   }
-  function topicRouteNav(t,c,current){
+  function topicChallengeAvailable(t,c){
+ return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
+}
+function topicRouteNav(t,c,current){
  var osmosis=t==="a2"&&c.id==="osmosis";
  var challenge=topicChallengeHref(t,c);
  var hasLearn=subtopicHasLearn(t,c), unavailable=[];
  if(!hasLearn)unavailable.push("learn");
- if(challenge.startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c))unavailable.push("challenge");
+ if(!topicChallengeAvailable(t,c))unavailable.push("challenge");
  return courseLearningRoutes({
   learn:hasLearn?topicLearnHref(t,c):"#learn-"+t+"-"+c.id,revise:"#lesson-"+t+"-"+c.id,challenge:challenge
  },current,unavailable)+
@@ -7760,20 +7763,23 @@ function finish(){
  if(newly.length){h+='<section class="key" aria-labelledby="nu"><h2 id="nu">Now unlocked</h2><ul>'+newly.map(function(x){return '<li>'+esc(x.title)+'</li>';}).join("")+'</ul></section>';nextC=newly[0];}
  else if(ms&&leads.length&&!S.guided){h+='<section class="key" aria-labelledby="nu"><h2 id="nu">This leads to</h2><ul>'+leads.map(function(x){return '<li>'+esc(x.title)+'</li>';}).join("")+'</ul></section>';nextC=leads[0];}
  if(!nextC&&ms&&L.fast)nextC=nextConcept(t,c);
- var back=null;if(result.checked&&pct<60){var TT=DATA[t],li=TT.concepts.indexOf(c);back=(c.needs||[]).map(function(id){return TT.byId[id];}).filter(function(x){return x&&avail(x);})[0]||(li>0?TT.concepts[li-1]:null);}
+ var back=null;if(result.checked&&pct<50){var TT=DATA[t],li=TT.concepts.indexOf(c);back=(c.needs||[]).map(function(id){return TT.byId[id];}).filter(function(x){return x&&avail(x);})[0]||(li>0?TT.concepts[li-1]:null);}
  var learnHref=(!L.fromRP12&&subtopicHasLearn(t,c))?topicLearnHref(t,c):null;
- if(!nextC&&result.checked&&pct>=60)nextC=nextConcept(t,c);
- var band=!result.checked?"":pct<60?"low":ms?"high":"mid";
- var why=band==="low"?(back?'This lesson builds on <strong>'+esc(back.title)+'</strong>. Revise that first, then come back to this one.':'Read the lesson again, then have another go.')
+ var challengeHref=(!L.fromRP12&&topicChallengeAvailable(t,c))?topicChallengeHref(t,c):null;
+ if(!nextC&&result.checked&&pct>=50)nextC=nextConcept(t,c);
+ var band=!result.checked?"":pct<50?"low":ms?"high":"mid";
+ var why=band==="low"?(learnHref?'Go back to the Learn lesson, then try the questions again.':back?'This lesson builds on <strong>'+esc(back.title)+'</strong>. Revise that first, then come back to this one.':'Have another go. The quick reteach after each wrong answer will help.')
   :band==="mid"?'You are close to an independent pass (80%). A little more practice on this lesson should get you there.'
-  :band==="high"?'You have passed this lesson independently. Move on to the next one.':'';
+  :band==="high"?(challengeHref?'You have passed this lesson independently. Try the Challenge to stretch yourself.':'You have passed this lesson independently. Move on to the next one.'):'';
  if(why)h+='<section class="key" aria-labelledby="bk"><h2 id="bk">What next?</h2><p>'+why+'</p></section>';
  h+='<div class="endbtns">';
- if(back)h+='<a class="btn primary big" href="#lesson-'+t+'-'+back.id+'">Go to: '+esc(back.title)+'</a>';
- if(band==="low"&&!back&&learnHref)h+='<a class="btn primary big" href="'+learnHref+'">Review this lesson</a>';
- if(!ms)h+='<button type="button" class="btn '+((back||(band==="low"&&learnHref))?'':'primary ')+'big" id="again">Try again</button>';
- if(nextC)h+='<a class="btn '+(ms?'primary ':'')+'big" href="#lesson-'+t+'-'+nextC.id+'">Next: '+esc(nextC.title)+'</a>';
- if(learnHref&&!(band==="low"&&!back))h+='<a class="btn big" href="'+learnHref+'">Review this lesson</a>';
+ if(band==="low"){
+  if(learnHref)h+='<a class="btn primary big" href="'+learnHref+'">Go back to the Learn lesson</a>';
+  else if(back)h+='<a class="btn primary big" href="#lesson-'+t+'-'+back.id+'">Go to: '+esc(back.title)+'</a>';
+ }
+ if(!ms)h+='<button type="button" class="btn '+((band==="low"&&(learnHref||back))?'':'primary ')+'big" id="again">Try again</button>';
+ if(band==="high"&&challengeHref)h+='<a class="btn primary big" href="'+challengeHref+'">Try the Challenge</a>';
+ if(nextC)h+='<a class="btn '+(ms&&!(band==="high"&&challengeHref)?'primary ':'')+'big" href="#lesson-'+t+'-'+nextC.id+'">Next: '+esc(nextC.title)+'</a>';
  var bk=L.fromRP12?{h:'practical-12',label:'Return to the practical'}:backTo(t);h+='<a class="btn big" href="#'+bk.h+'">'+esc(bk.label)+'</a></div>';
  render(h);
 
