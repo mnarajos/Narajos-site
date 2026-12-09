@@ -236,12 +236,12 @@ export async function checkHumanCatchup(browser, base) {
     ]) {
       await open("catchup/" + route);
       if (route.endsWith(".hiatus")) {
-        await expand(page.locator("[data-hb-model-step]"));
-        const anatomy = page.getByRole("img", {name: /stomach have slid above the diaphragm/});
+        await page.locator(".hb-sequence").waitFor({state: "visible"});
+        const anatomy = page.getByRole("img", {name: /stomach have slid above the diaphragm/}).first();
         assert(await anatomy.isVisible());
         assert(await widthFits(), "Hiatus diagram overflow at 320 px");
         await page.addScriptTag({content: axe.source});
-        const issues = await page.evaluate(async () => (await window.axe.run("[data-hb-model-step]", {
+        const issues = await page.evaluate(async () => (await window.axe.run(".hb-sequence", {
           runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]
         })).violations.map(rule => rule.id));
         assert.deepEqual(issues, []);
@@ -261,125 +261,26 @@ export async function checkHumanCatchup(browser, base) {
       await page.getByText(diagnosis).waitFor();
     }
 
+    // These five lessons are one-page lessons: the worked example sits in the teaching and the
+    // last question is a written one. Their questions and Reteach links are covered by the
+    // one-page lesson checks.
     const pilots = [
-      ["f171/2.1", /repeat images/, null, "A systemic medicine can reach three sites through blood if they are susceptible. Surgery can relieve local pressure at one site."],
-      ["f171/a3", /antigen-presenting cell/i, null, "Memory lymphocytes can respond sooner on a later exposure. Establishing memory takes time."],
-      ["f171/4.2.1", /18 true positives/, /only 7 of 24/, null],
-      ["f171/4.2.2", /135 mmHg/, null, "Weeks one and three overlap under comparable conditions. Repeat using the same checked equipment."],
-      ["f171/a5", /change in reported nightly sleep/, null, "The new group gained 7 m more, but extra practice could explain part of this. Match practice when comparing aids."]
+      ["f171/2.1", /repeat images/],
+      ["f171/a3", /antigen-presenting cell/i],
+      ["f171/4.2.1", /18 true positives/],
+      ["f171/4.2.2", /135 mmHg/],
+      ["f171/a5", /change in reported nightly sleep/]
     ];
-    for (const [key, worked, correctChoice, response] of pilots) {
+    for (const [key, worked] of pilots) {
       await page.evaluate(key => localStorage.removeItem(key), localPractice);
       await open("catchup/" + key);
-      const prerequisite = page.locator(".hb-teaching > .hb-prerequisite").first();
-      await prerequisite.locator("summary").press("Enter");
-      assert((await prerequisite.locator("p").innerText()).trim().length > 10, key);
-      await prerequisite.locator("summary").press("Enter");
-      const model = page.locator("[data-hb-model-step]");
-      assert(await model.isVisible(), "Worked example is visible on arrival: " + key);
-      assert(!(await stage("guided").isVisible()), "Guided practice is initially out of the way: " + key);
-      assert(!(await stage("independent").isVisible()), "Independent practice is initially out of the way: " + key);
-      assert.match(await model.locator(".hb-model-steps li").first().innerText(), worked, key);
-      await model.getByRole("button", { name: "Show next step" }).press("Enter");
-      assert.equal(await model.getAttribute("data-hb-model-step"), "2", key);
-      if (key === "f171/4.2.1") {
-        assert.equal(await model.locator(".hb-cell-focus").innerText(), "12");
-        await model.getByRole("button", { name: "Previous step" }).press("Enter");
-        assert.equal(await model.locator(".hb-cell-focus").innerText(), "18");
-      }
-      const stepLimit = await model.locator(".hb-model-steps li").count();
-      for (let step = 0; step < stepLimit && await model.getByRole("button", { name: "Show next step" }).isVisible(); step++) {
-        await model.getByRole("button", { name: "Show next step" }).press("Enter");
-      }
-      assert(await model.getByRole("button", { name: "Try with support" }).isVisible(), "Worked example must finish: " + key);
-      await model.getByRole("button", { name: "Try with support" }).press("Enter");
-      assert(!(await model.isVisible()), "Only the current stage is shown: " + key);
-      assert(await page.locator(".hb-teach-explain").isVisible(), "Explanation remains available: " + key);
-      const definition = Object.fromEntries(chapters)[key];
-      const guided = stage("guided");
-      await guided.getByRole("radio").nth(definition.guided.answer).check();
-      await guided.getByRole("button", { name: "Check", exact: true }).press("Enter");
-      assert(await guided.getByRole("button", { name: "Check", exact: true }).isHidden(), key);
-      await guided.getByRole("button", { name: "Apply it independently" }).press("Enter");
-      const independent = stage("independent");
-      if (correctChoice) {
-        await independent.getByRole("radio", { name: correctChoice }).check();
-        await independent.getByRole("button", { name: "Check", exact: true }).press("Enter");
-        assert(await feedback(independent, "correct").isVisible(), key);
-      } else {
-        await independent.getByRole("textbox").fill(response);
-        await independent.getByRole("button", { name: "Compare my explanation" }).press("Enter");
-        const review = independent.locator("[data-hb-review]");
-        assert(await review.getByText(response, { exact: true }).first().isVisible(), key);
-        await review.getByRole("combobox").first().selectOption("revise");
-        await review.getByRole("textbox", { name: "Improve your answer (optional)" }).fill(response + " Revised.");
-        await page.reload();
-        await expand(independent);
-        assert.equal(await review.getByRole("combobox").first().inputValue(), "revise", key);
-        assert.match(await review.getByRole("textbox").inputValue(), /Revised\.$/, key);
-        await review.getByRole("button", { name: "Finish review" }).press("Enter");
-        assert(await review.getByText("Your self-review is saved.").isVisible(), key);
-        assert.equal((await saved(localPractice))[key + "/1"].independent.outcome, "selfReview", key);
-      }
-
-      await page.evaluate(key => localStorage.removeItem(key), localPractice);
-      await open("catchup/" + key);
-      await expand(independent);
-      await help(independent);
-      await independent.getByRole("button", { name: "Hint" }).press("Enter");
-      assert(await independent.locator(".hb-hints").isVisible(), key);
-      if (correctChoice) {
-        const wrong = definition.apply.options.findIndex((_, i) => i !== definition.apply.answer);
-        await independent.getByRole("radio").nth(wrong).check();
-        await independent.getByRole("button", { name: "Check", exact: true }).press("Enter");
-        assert.equal(await independent.getByRole("status").innerText(), definition.apply.options[wrong][1], key);
-      } else {
-        await independent.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
-        assert.match(await independent.getByRole("status").innerText(), /Explanation shown/, key);
-        assert.equal(await independent.locator("[data-learning-feedback]").count(), 0, "Revealing an explanation is not a checked answer");
-      }
-      await independent.getByRole("button", { name: "Revisit worked example" }).press("Enter");
-      assert(await model.isVisible(), key);
-      await expand(independent);
-      if (correctChoice) {
-        await independent.getByRole("radio", { name: correctChoice }).check();
-        await independent.getByRole("button", { name: "Check", exact: true }).press("Enter");
-        assert(await feedback(independent, "corrected").isVisible(), key);
-      }
-      assert(!(await page.locator("[data-hb-followup]").evaluate(el => el.hidden)), key);
+      await page.locator(".hb-sequence").waitFor({state: "visible"});
+      assert.match(await page.locator(".hb-sequence").evaluate(el => el.textContent), worked, key);
+      const cards = page.locator("[data-hb-seq-card]");
+      assert(await cards.count() >= 4, "Questions follow the teaching: " + key);
+      assert.equal(await cards.last().locator("textarea").count(), 1, "The last question is written: " + key);
+      assert.equal(await page.locator(".hb-seq-card-count, [data-hb-seq-counter]").count(), 0, "No question counter: " + key);
     }
-
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/4.2.1");
-    await expand(stage("independent"));
-    await stage("independent").getByRole("radio").nth(1).check();
-    await stage("independent").getByRole("button", { name: "Check", exact: true }).click();
-    assert.match(await stage("independent").getByRole("status").innerText(), /all positive screens/);
-    await help(stage("independent"));
-    await stage("independent").getByRole("button", { name: "Hint" }).press("Enter");
-    assert.match(await stage("independent").locator(".hb-hints").innerText(), /denominator/);
-    await stage("independent").getByRole("button", { name: "Show answer", exact: true }).press("Enter");
-    assert.match(await stage("independent").getByRole("status").innerText(), /Explanation shown/);
-    await stage("independent").getByRole("radio").first().check();
-    await stage("independent").getByRole("button", { name: "Check", exact: true }).press("Enter");
-    assert.match(await stage("independent").getByRole("status").innerText(), /Answer checked after seeing the explanation/);
-    assert.equal(await stage("independent").locator("[data-learning-feedback]").count(), 0);
-    assert.equal((await saved(localPractice))["f171/4.2.1/1"].independent.outcome, "explained");
-    await expand(stage("followup"));
-    await stage("followup").getByRole("radio").last().check();
-    await stage("followup").getByRole("button", { name: "Check", exact: true }).press("Enter");
-    assert.equal(await feedback(stage("followup"), "correct").getAttribute("data-feedback-animate"), "");
-    await page.reload();
-    await expand(stage("followup"));
-    assert(await feedback(stage("followup"), "correct").isVisible());
-    assert.equal(await feedback(stage("followup"), "correct").getAttribute("data-feedback-animate"), null);
-
-    await open("catchup/f171/2.1");
-    await expand(stage("independent"));
-    await stage("independent").getByRole("textbox").fill("A saved fictional treatment explanation.");
-    await page.reload();
-    await expand(stage("independent"));
-    assert.equal(await stage("independent").getByRole("textbox").inputValue(), "A saved fictional treatment explanation.");
 
     await open("challenge/f170/1.1.2");
     await page.locator(".k-question-view").waitFor();
@@ -447,7 +348,7 @@ export async function checkHumanCatchup(browser, base) {
     assert.deepEqual(queueWithRetry.slice(0, build.queue.length), build.queue);
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
     await page.locator("#leave-confirm").click();
-    assert.equal(await page.locator("[data-hb-model-step]").getAttribute("data-hb-model-step"), "2");
+    await page.locator(".hb-sequence").waitFor({state: "visible"});
     await page.getByRole("link", { name: "Build understanding", exact: true }).click();
     await page.locator("[data-help-content]").waitFor({state: "visible"});
     assert.deepEqual((await saved(buildKey)).queue, queueWithRetry);
@@ -640,13 +541,12 @@ export async function checkHumanCatchup(browser, base) {
     for (const width of [320, 390, 768, 1280]) {
       await page.setViewportSize({ width, height: 820 });
       await open("catchup/f171/4.2.1");
-      await expand(page.locator(".hb-teach-stage").first());
-      await expand(stage("guided"));
+      await page.locator(".hb-sequence").waitFor({state: "visible"});
       assert(await widthFits(), "Screening table overflow at " + width);
       if (width !== 320 && width !== 1280) continue;
       await page.addScriptTag({ content: axe.source });
       const results = await page.evaluate(async () => (await window.axe.run(
-        document.querySelector(".hb-teaching"),
+        document.querySelector(".hb-sequence"),
         { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } }
       )).violations.map(v => [v.id, v.nodes.map(node => node.target)]));
       assert.deepEqual(results, [], "Human Biology teaching accessibility at " + width);
@@ -690,13 +590,11 @@ export async function checkHumanCatchup(browser, base) {
     await page.setViewportSize({ width: 320, height: 800 });
     await open("catchup/f171/a5");
     const text = await page.addStyleTag({ content: "html { font-size: 125%; }" });
-    await expand(stage("independent"));
-    await stage("independent").getByRole("textbox").fill("The supervised practice differs between the two groups.");
-    await stage("independent").getByRole("button", { name: "Compare my explanation" }).press("Enter");
-    assert(await widthFits(), "Written review overflow at 320px with larger text");
+    await page.locator(".hb-sequence").waitFor({state: "visible"});
+    assert(await widthFits(), "One-page lesson overflow at 320px with larger text");
     await page.addScriptTag({ content: axe.source });
     const reviewResults = await page.evaluate(async () => (await window.axe.run(
-      document.querySelector(".hb-teaching"),
+      document.querySelector(".hb-sequence"),
       { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21aa"] } }
     )).violations.map(violation => [violation.id, violation.nodes.map(node => node.target)]));
     assert.deepEqual(reviewResults, [], "Written review accessibility at 320px");
@@ -892,36 +790,19 @@ export async function checkHumanCatchup(browser, base) {
     // Airway and alveolar diagrams follow their respective worked steps.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/1.2.1");
-    const airwayParagraph = page.locator(".hb-teach-explain p").filter({hasText: "COPD involves persistent difficulty"});
-    assert(await airwayParagraph.evaluate(element => {
-      const first = element.nextElementSibling, second = first?.nextElementSibling;
-      return Boolean(first?.querySelector('img[src$="/airway-narrowing.svg"]') && second?.querySelector('img[src$="/alveolar-wall-loss.svg"]'));
-    }), "The airflow and exchange figures follow the relevant explanation");
-    const airwayModel = page.locator("[data-hb-model-step]");
-    await expand(airwayModel);
-    const airwayStep = airwayModel.locator('li:nth-child(1) img[src="/human-biology/airway-narrowing.svg"]');
-    const alveoliStep = airwayModel.locator('li:nth-child(2) img[src="/human-biology/alveolar-wall-loss.svg"]');
-    assert(await airwayStep.isVisible());
-    assert(!(await alveoliStep.isVisible()));
-    await airwayModel.getByRole("button", {name: "Show next step"}).click();
-    assert(await alveoliStep.isVisible());
-    assert(await alveoliStep.evaluate(async image => { await image.decode(); return image.naturalWidth > 0; }));
-    await airwayModel.getByRole("button", {name: "Show next step"}).click();
-    assert(await airwayModel.locator('li:nth-child(3) img[src="/human-biology/airway-narrowing.svg"]').isVisible());
-    assert(await airwayModel.locator('li:nth-child(3) img[src="/human-biology/alveolar-wall-loss.svg"]').isVisible());
-    assert(await widthFits(), "Worked alveolar diagram must fit the phone viewport");
-    assert.equal(await stage("independent").locator('img[src="/human-biology/alveolar-wall-loss.svg"]').count(), 0);
+    await page.locator(".hb-sequence").waitFor({state: "visible"});
+    for (const file of ["airway-narrowing.svg", "alveolar-wall-loss.svg"]) {
+      const figure = page.locator(`.hb-seq-input img[src$="/${file}"]`).first();
+      assert(await figure.isVisible(), file + " sits with the teaching");
+      assert(await figure.evaluate(async image => { await image.decode(); return image.naturalWidth > 0; }), file + " loads");
+      assert.equal(await page.locator(`[data-hb-seq-card] img[src$="/${file}"]`).count(), 0, file + " is not inside a question");
+    }
+    assert(await widthFits(), "Alveolar diagram must fit the phone viewport");
 
     await open("catchup/f171/1.2.1.airways");
-    const airwaysFirstParagraph = page.locator(".hb-teach-explain > p").first();
+    await page.locator(".hb-sequence").waitFor({state: "visible"});
     for (const file of ["f171-bronchiole-alveoli.svg", "f170-alveolar-barrier.svg", "f170-alveolar-area.svg"]) {
-      assert(await airwaysFirstParagraph.evaluate((el, name) => {
-        for (let sibling = el.nextElementSibling; sibling && sibling.tagName !== "P"; sibling = sibling.nextElementSibling) {
-          if (sibling.querySelector(`img[src$="/${name}"]`)) return true;
-          if (!sibling.matches("figure, .hb-teaching-diagram, .hb-teaching-photo")) break;
-        }
-        return false;
-      }, file), `${file} follows the matching airway explanation`);
+      assert(await page.locator(`.hb-seq-input img[src$="/${file}"]`).count() >= 1, `${file} sits with the airway teaching`);
     }
 
     // Cell photographs and diagrams remain beside the facts they explain.
@@ -1190,26 +1071,18 @@ export async function checkHumanCatchup(browser, base) {
     // The screening sequence answers independent practice and must hide when it starts.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f171/2.3");
-    const preventionSequence = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]').filter({has: page.locator('img[src="/human-biology/f171-screen-diagnose-monitor.svg"]')});
-    assert(await preventionSequence.isVisible());
-    await expand(stage("independent"));
-    assert(await preventionSequence.isHidden());
-    await page.reload();
-    assert(await preventionSequence.isHidden());
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await preventionSequence.isVisible());
+    const preventionSequence = page.locator('.hb-seq-input figure').filter({has: page.locator('img[src="/human-biology/f171-screen-diagnose-monitor.svg"]')});
+    await page.locator(".hb-sequence").waitFor({state: "visible"});
+    assert(await preventionSequence.first().isVisible(), "the screening sequence sits with the teaching");
+    assert.equal(await page.locator('[data-hb-seq-card] img[src$="/f171-screen-diagnose-monitor.svg"]').count(), 0, "the screening sequence is not inside a question");
 
+    // These lessons are one-page lessons. Their explanatory figures sit with the teaching, before the questions.
     for (const [route, filename] of [["f171/a5", "f171-sleep-study-bars.svg"], ["f171/3.2.2", "f171-vaccine-delivery.svg"], ["f171/a3", "f171-antigen-presentation.svg"], ["f171/1.2.1.hiatus", "f171-reflux-daily-life.svg"], ["f171/1.2.1.pkd", "f171-care-activity-timeline.svg"]]) {
       await page.evaluate(key => localStorage.removeItem(key), localPractice);
       await open("catchup/" + route);
-      const figure = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]').filter({has: page.locator(`img[src$="/${filename}"]`)});
-      assert(await figure.isVisible(), `${route}: explanatory figure should be visible`);
-      await expand(stage("independent"));
-      assert(await figure.isHidden(), `${route}: sensitive figure must hide during independent practice`);
-      await page.reload();
-      assert(await figure.isHidden(), `${route}: sensitive figure must stay hidden after reload`);
-      await expand(page.locator("[data-hb-model-step]"));
-      assert(await figure.isVisible(), `${route}: figure returns to teaching`);
+      await page.locator(".hb-sequence").waitFor({state: "visible"});
+      assert(await page.locator(`.hb-seq-input img[src$="/${filename}"]`).count() >= 1, `${route}: explanatory figure sits with the teaching`);
+      assert.equal(await page.locator(`[data-hb-seq-card] img[src$="/${filename}"]`).count(), 0, `${route}: the figure is not inside a question`);
     }
 
     // The oocyte route includes the event asked about in the fresh check.
@@ -1235,115 +1108,27 @@ export async function checkHumanCatchup(browser, base) {
     assert.equal(await limitCard.count(), 1);
     assert.equal(await limitCard.locator("img").count(), 0, "the causes figures do not sit beside the question");
 
-    // Oximetry directly answers the independent question: hide it until teaching resumes.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/4.1");
-    const oximetryExplanation = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]').filter({has: page.locator('img[src="/human-biology/f171-pulse-oximetry.svg"]')});
-    assert(await oximetryExplanation.isVisible());
-    await expand(stage("independent"));
-    assert(await oximetryExplanation.isHidden());
-    await page.reload();
-    assert(await oximetryExplanation.isHidden());
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await oximetryExplanation.isVisible());
-
-    // Renal diagrams directly answer the independent comparison and must also hide.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/1.2.1.renal");
-    const renalTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await renalTeachingFigures.locator('img[src$="/f171-glomerular-barrier.svg"]').count(), 2);
-    assert.equal(await renalTeachingFigures.locator('img[src$="/f171-kidney-cysts.svg"]').count(), 1);
-    assert.equal(await renalTeachingFigures.locator('img[src$="/f171-care-activity-timeline.svg"]').count(), 1);
-    await expand(stage("independent"));
-    assert(await renalTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await renalTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await renalTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
-
-    // Aortic diameter and pressure figures also answer the independent task.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/1.2.1.aorta");
-    const aortaTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await aortaTeachingFigures.locator('img[src$="/f171-aorta-local-widening.svg"]').count(), 2);
-    assert.equal(await aortaTeachingFigures.locator('img[src$="/f171-aorta-measurements.svg"]').count(), 2);
-    assert.equal(await aortaTeachingFigures.locator('img[src$="/f171-care-activity-timeline.svg"]').count(), 1);
-    await expand(stage("independent"));
-    assert(await aortaTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await aortaTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await aortaTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
-
-    // Asthma and emphysema diagrams also describe the independent answer.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/1.2.1.airways");
-    const airwayTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await airwayTeachingFigures.locator('img[src$="/f171-asthma-airway.svg"]').count(), 1);
-    assert.equal(await airwayTeachingFigures.locator('img[src$="/alveolar-wall-loss.svg"]').count(), 1);
-    assert.equal(await airwayTeachingFigures.locator('img[src$="/f171-activity-breathlessness.svg"]').count(), 1);
-    await expand(stage("independent"));
-    assert(await airwayTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await airwayTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await airwayTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
-
-    // The movement pathway is hidden while its independent explanation is attempted.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/1.2.1.movement");
-    const movementTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await movementTeachingFigures.locator('img[src$="/f171-movement-pathways.svg"]').count(), 3);
-    assert.equal(await movementTeachingFigures.locator('img[src$="/f171-grip-fasteners.svg"]').count(), 1);
-    await expand(stage("independent"));
-    assert(await movementTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await movementTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await movementTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
-
-    // The absorption figure directly supports the independent Crohn's explanation.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/1.2.1.digestive");
-    const digestiveTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await digestiveTeachingFigures.locator('img[src$="/f171-intestinal-absorption.svg"]').count(), 2);
-    assert.equal(await digestiveTeachingFigures.locator('img[src$="/f171-travel-urgency.svg"]').count(), 1);
-    await expand(stage("independent"));
-    assert(await digestiveTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await digestiveTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await digestiveTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
-
-    // Sickle-cell and iron-deficiency figures directly support the independent comparison.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/1.2.1.oxygen");
-    const oxygenTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await oxygenTeachingFigures.locator('img[src$="/f171-sickle-vessel.svg"]').count(), 1);
-    assert.equal(await oxygenTeachingFigures.locator('img[src$="/iron-blood-oxygen.svg"]').count(), 1);
-    assert.equal(await oxygenTeachingFigures.locator('img[src$="/f171-activity-breathlessness.svg"]').count(), 1);
-    assert.equal(await oxygenTeachingFigures.locator('img[src$="/f171-care-activity-timeline.svg"]').count(), 1);
-    await expand(stage("independent"));
-    assert(await oxygenTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await oxygenTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await oxygenTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
-
-    // Myelin and bone-mineral figures directly support the independent tissue comparison.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/1.2.1.tissues");
-    const tissueTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await tissueTeachingFigures.locator('img[src$="/f171-myelin-change.svg"]').count(), 1);
-    assert.equal(await tissueTeachingFigures.locator('img[src$="/f171-vitamin-d-calcium.svg"]').count(), 1);
-    assert.equal(await tissueTeachingFigures.locator('img[src$="/f171-bone-mineral.svg"]').count(), 1);
-    assert.equal(await tissueTeachingFigures.locator('img[src$="/f171-walking-mechanisms.svg"]').count(), 1);
-    await expand(stage("independent"));
-    assert(await tissueTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await tissueTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await tissueTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
+    // These Human Biology lessons are one-page lessons: each explanatory figure sits with its teaching,
+    // and none sits inside a question.
+    for (const [route, files] of [
+      ["f171/4.1", ["f171-pulse-oximetry.svg"]],
+      ["f171/1.2.1.renal", ["f171-glomerular-barrier.svg", "f171-kidney-cysts.svg", "f171-care-activity-timeline.svg"]],
+      ["f171/1.2.1.aorta", ["f171-aorta-local-widening.svg", "f171-aorta-measurements.svg", "f171-care-activity-timeline.svg"]],
+      ["f171/1.2.1.airways", ["f171-asthma-airway.svg", "alveolar-wall-loss.svg", "f171-activity-breathlessness.svg"]],
+      ["f171/1.2.1.movement", ["f171-movement-pathways.svg", "f171-grip-fasteners.svg"]],
+      ["f171/1.2.1.digestive", ["f171-intestinal-absorption.svg", "f171-travel-urgency.svg"]],
+      ["f171/1.2.1.oxygen", ["f171-sickle-vessel.svg", "iron-blood-oxygen.svg", "f171-activity-breathlessness.svg", "f171-care-activity-timeline.svg"]],
+      ["f171/1.2.1.tissues", ["f171-myelin-change.svg", "f171-vitamin-d-calcium.svg", "f171-bone-mineral.svg", "f171-walking-mechanisms.svg"]],
+      ["f171/3.2.1", ["f171-immune-targets.svg", "f171-graft-immune-tradeoff.svg"]]
+    ]) {
+      await page.evaluate(key => localStorage.removeItem(key), localPractice);
+      await open("catchup/" + route);
+      await page.locator(".hb-sequence").waitFor({state: "visible"});
+      for (const file of files) {
+        assert(await page.locator(`.hb-seq-input img[src$="/${file}"]`).count() >= 1, `${route}: ${file} sits with the teaching`);
+        assert.equal(await page.locator(`[data-hb-seq-card] img[src$="/${file}"]`).count(), 0, `${route}: ${file} is not inside a question`);
+      }
+    }
 
     // Booking-history versus scan figures would answer the independent task.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
@@ -1447,18 +1232,6 @@ export async function checkHumanCatchup(browser, base) {
     for (const filename of ["f171-fluke-ingestion.svg", "f171-hydatid-ingestion.svg", "f171-cyst-evidence.svg"]) {
       assert(await page.locator(`.hb-seq-input img[src$="/${filename}"]`).count() >= 1, filename + " sits with its teaching");
     }
-
-    // Immune-suppression diagrams are withheld during their independent question.
-    await page.evaluate(key => localStorage.removeItem(key), localPractice);
-    await open("catchup/f171/3.2.1");
-    const immuneTeachingFigures = page.locator('.hb-teach-explain figure[data-hb-assessment-sensitive]');
-    assert.equal(await immuneTeachingFigures.count(), 2);
-    await expand(stage("independent"));
-    assert(await immuneTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await page.reload();
-    assert(await immuneTeachingFigures.evaluateAll(figures => figures.every(figure => figure.hidden)));
-    await expand(page.locator("[data-hb-model-step]"));
-    assert(await immuneTeachingFigures.evaluateAll(figures => figures.every(figure => !figure.hidden)));
 
     // One-page meiosis lesson: both division I views sit in the division I teaching.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
