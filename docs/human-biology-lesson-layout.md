@@ -48,3 +48,11 @@ Plus one clarification of our own: a line under the tabs says the topic-wide Rev
 
 - Lesson rows now show only the title. A row opens the Learn lesson; Revise and Challenge are the tabs at the top of that lesson (and Revise this lesson in Next steps). This replaces the per-row Learn / Revise / Challenge buttons described above, which repeated three buttons on every row.
 - "Go deeper" is replaced by part numbers, e.g. "1.1.1 · Part 3 · From light detection to a nerve signal". These lessons teach content named in the same specification section (rod cells, haemocytometer and Coulter counter, PKD, hiatus hernia, Hodgkin lymphoma), so they must not look optional. Applies to the topic page and the unit Learn list.
+
+## Revision (9 December, 22:45): specification wording and "In context"
+
+- Main rows (a lesson whose id is a specification number) show the OCR v8 heading wording, e.g. "1.1.1 Generalised human cell and cell specialisation". The lesson page keeps its own title.
+- All other lessons are labelled **In context (1)**, **In context (2)** … under the section above them, indented, with no spec number, and a short title (e.g. "Rod cells", "Counting cells", "Hiatus hernia"). Numbering restarts under each main row. "Part n" is withdrawn because the first lesson was never "Part 1".
+- Where In context lessons belong to a section with no main lesson yet (F171 1.3.1), the section number and spec wording appear as an unlinked heading.
+- F171 topic overview lessons (a1–a5) are labelled "Topic overview".
+- Spec wording and short titles live in `specTitles` and `contextTitles` in `companion.js`. Tests updated for the new link names.

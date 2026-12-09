@@ -515,3 +515,7 @@ header.top .bar{flex-wrap:wrap;row-gap:.25rem}
 .hb-lesson-row .hb-lesson-title{position:relative;flex:1 1 100%;padding:12px 34px 12px 8px;border-radius:8px}
 .hb-lesson-row .hb-lesson-title:hover,.hb-lesson-row .hb-lesson-title:focus-visible{background:var(--brandlight)}
 .hb-row-chev{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--brand);font-size:1.3rem;line-height:1}
+.hb-lesson-row-sub .hb-lesson-title .num{text-transform:none;letter-spacing:0}
+.hb-lesson-heading{display:block;padding:12px 8px}
+.hb-lesson-heading .num{display:block;font-size:.72rem;font-weight:700;color:var(--brand)}
+.hb-lesson-heading strong{font-size:.95rem}
