@@ -245,9 +245,9 @@ window.KeystoneHumanKeyTermData = [
   ["The fungal infection of the skin known as ringworm","tinea",["ringworm"],2],
   ["Fungi that feed on dead organic matter","decomposers",["decomposer","saprotrophs","saprophytes"],2],
   ["The fungus that causes thrush","Candida",["Candida albicans"],3],
-  ["Fungi release these onto food so that it is digested before it is absorbed","enzymes",["digestive enzymes"],1]]],
+  ["Fungi release these onto food so that it is digested before it is absorbed","enzymes",["digestive enzymes","hydrolytic enzymes"],1]]],
  ["f170","4.1.3","Where bacteria are found",[
-  ["The community of microorganisms living in and on the human body","microbiota",["microbiome","human microbiota"],3],
+  ["The community of microorganisms living in and on the human body","microbiota",["microbiome","human microbiota","human biome","biome"],3],
   ["The place where an organism normally lives","habitat",[],1],
   ["The part of the digestive system that contains the most bacteria","large intestine",["colon","large bowel"],2],
   ["The absence of unwanted microorganisms","asepsis",[],3],
@@ -301,7 +301,8 @@ window.KeystoneHumanKeyTermData = [
   ["The cells that remain after an infection and allow a faster response next time","memory cells",["memory cell"],2],
   ["The process in which a white blood cell engulfs a pathogen","phagocytosis",[],2],
   ["The general name for any white blood cell that engulfs pathogens","phagocyte",["phagocytes"],2],
-  ["The type of lymphocyte that matures in the thymus","T cell",["T cells","T lymphocyte","T lymphocytes"],3]]],
+  ["The type of lymphocyte that matures in the thymus","T cell",["T cells","T lymphocyte","T lymphocytes"],3],
+  ["The older name for antibodies, used in the specification for their Y-shaped structure", "gamma globulin", ["gamma globulins"], 4]]],
  ["f171","3.2.2","Vaccination and memory",[
   ["A preparation that gives immunity without causing the disease","vaccine",["vaccination"],1],
   ["Immunity gained when the body makes its own antibodies","active immunity",["active"],2],
@@ -318,7 +319,8 @@ window.KeystoneHumanKeyTermData = [
   ["How well a test correctly identifies people who have the condition","sensitivity",[],3],
   ["How well a test correctly identifies people who do not have the condition","specificity",[],3],
   ["Measuring a condition repeatedly over time to see how it changes","monitoring",[],1],
-  ["The imaging test that uses high-frequency sound waves","ultrasound",["ultrasound scan"],1]]],
+  ["The imaging test that uses high-frequency sound waves","ultrasound",["ultrasound scan"],1],
+  ["The medical check that an employer is required to arrange for workers, set by contract or the HSE", "statutory medical", ["occupational health check"], 4]]],
  ["f171","1.2.1","Physiology and effects of named conditions",[
   ["The disease in which the immune system damages the myelin sheath of neurones in the central nervous system","multiple sclerosis",["MS"],2],
   ["The disease in which loss of dopamine-producing neurones causes tremor and slow movement","Parkinson's disease",["Parkinson's","Parkinsons disease","Parkinson disease"],3],
@@ -335,7 +337,8 @@ window.KeystoneHumanKeyTermData = [
   ["The inherited condition in which fluid-filled cysts grow in the kidneys","polycystic kidney disease",["PKD"],3],
   ["The anaemia caused by too little iron to make haemoglobin","iron-deficiency anaemia",["iron deficiency anaemia","iron deficiency anemia"],2],
   ["The condition in which part of the stomach pushes up through the diaphragm","hiatus hernia",[],3],
-  ["The long-term inflammatory disease of the digestive tract that can affect any part of the gut","Crohn's disease",["Crohn's","Crohns disease"],3]]],
+  ["The long-term inflammatory disease of the digestive tract that can affect any part of the gut","Crohn's disease",["Crohn's","Crohns disease"],3],
+  ["The eye disease caused by high blood sugar damaging the blood vessels of the retina", "diabetic retinopathy", [], 3]]],
  ["f171","1.2.2","Risk factors and causes",[
   ["A disease with several contributing causes rather than a single cause","multifactorial",["multifactorial disease"],3],
   ["The immune system attacking the body's own tissues","autoimmunity",["autoimmune"],3],
@@ -380,7 +383,10 @@ window.KeystoneHumanKeyTermData = [
   ["A treatment that reaches the whole body through the blood","systemic treatment",["systemic"],3],
   ["The treatment that delivers a working copy of a faulty gene","gene therapy",[],2],
   ["An unwanted effect of a treatment","side effect",["adverse effect","adverse reaction"],1],
-  ["The lighter, more durable alternative to plaster for casts","fibreglass",["fiberglass"],2]]],
+  ["The lighter, more durable alternative to plaster for casts","fibreglass",["fiberglass"],2],
+  ["The replacement of a failed body part with one from a donor", "organ transplant", ["transplant"], 2],
+  ["The wells or discs on an agar plate that hold the antimicrobial being tested", "antibiotic discs", ["discs", "antibiotic disc", "wells"], 3],
+  ["A treatment plan that changes what a person eats to treat a condition", "dietary programme", ["dietary program", "diet"], 2]]],
  ["f171","2.2","Management therapies",[
   ["Care that relieves symptoms without curing a serious illness","palliative care",["palliation"],2],
   ["A period when the signs and symptoms of a disease are reduced or absent","remission",[],2],
@@ -389,7 +395,9 @@ window.KeystoneHumanKeyTermData = [
   ["The therapy for difficulties with talking and swallowing","speech therapy",["speech and language therapy"],2],
   ["The drug that replaces dopamine in Parkinson's disease","levodopa",["L-dopa"],3],
   ["The ongoing control of a long-term condition when it cannot be cured","management",[],1],
-  ["The therapy that changes unhelpful thoughts and behaviours","cognitive behavioural therapy",["CBT","cognitive therapy"],3]]],
+  ["The therapy that changes unhelpful thoughts and behaviours","cognitive behavioural therapy",["CBT","cognitive therapy"],3],
+  ["The eye disease that damages the central part of the retina and blurs central vision", "macular degeneration", ["age-related macular degeneration", "AMD"], 3],
+  ["The treatment that filters the blood of a person whose kidneys have failed", "dialysis", ["renal dialysis", "haemodialysis", "hemodialysis"], 2]]],
  ["f171","2.3","Prevention and early detection",[
   ["A substance that triggers an allergic reaction","allergen",["allergens"],2],
   ["The immune system reacting to a harmless substance","allergy",[],1],
@@ -398,7 +406,8 @@ window.KeystoneHumanKeyTermData = [
   ["Teaching people how to stay healthy","health education",["health promotion"],2],
   ["A planned list of foods that meets a person's dietary needs","meal plan",[],2],
   ["The advice and support given in conversation with a healthcare professional","counselling",["counseling"],2],
-  ["A routine examination for early signs of disease in someone who feels well","check-up",["health check","checkup"],1]]],
+  ["A routine examination for early signs of disease in someone who feels well","check-up",["health check","checkup"],1],
+  ["The routine health check offered to babies and young children", "well baby check", ["well child visit", "well-child visit", "well baby visit", "well child check"], 3]]],
  ["f171","3.2.1","Immune dysfunction",[
   ["A condition in which part of the immune system is missing or not working","immunodeficiency",["immune deficiency"],3],
   ["The chemical released by mast cells that causes the symptoms of allergy","histamine",[],2],
@@ -417,7 +426,11 @@ window.KeystoneHumanKeyTermData = [
   ["The clip on a finger that measures the percentage of haemoglobin carrying oxygen","pulse oximeter",["oximeter","pulse oximetry"],3],
   ["The information about past illnesses and symptoms collected at the start of a consultation","medical history",["history","patient history"],2],
   ["The removal of a sample of tissue to be examined under a microscope","biopsy",[],2],
-  ["The X-ray test of breast tissue used for screening","mammography",["mammogram"],3]]],
+  ["The X-ray test of breast tissue used for screening","mammography",["mammogram"],3],
+  ["The doctor who is usually the first point of contact in the community", "general practitioner", ["GP", "family doctor"], 1],
+  ["The specialist who studies tissue samples and blood to diagnose disease", "pathologist", [], 3],
+  ["The specialist who interprets X-rays and scans", "radiologist", [], 3],
+  ["The specialist doctor for skin conditions", "dermatologist", [], 3]]],
  ["f171","4.2.2","Monitoring and follow-up",[
   ["The structured score used to monitor the activity of rheumatoid arthritis","DAS28",[],4],
   ["The structured rating scale used to monitor the severity of Parkinson's disease","UPDRS",[],4],
@@ -433,7 +446,10 @@ window.KeystoneHumanKeyTermData = [
   ["The record held by a doctor's surgery or hospital about a patient","medical record",["patient record","health record","clinical record"],2],
   ["Information collected in a clinic or hospital","clinical data",[],2],
   ["Information collected by the patient or their devices outside the clinic","patient-generated data",["patient generated data"],3],
-  ["A device worn on the body that collects health data","wearable",["wearable device","fitness tracker"],2]]],
+  ["A device worn on the body that collects health data","wearable",["wearable device","fitness tracker"],2],
+  ["A register that collects information on everyone with a particular disease", "disease registry", ["patient disease registry", "disease register", "patient registry"], 3],
+  ["The collection of questionnaire answers from a sample of a population about health", "health survey", ["survey"], 2],
+  ["A planned test of a new treatment on volunteers", "clinical trial", [], 2]]],
  ["f171","5.1.2","Health data analytics",[
   ["The analysis that summarises what has already happened in the data","descriptive analysis",["descriptive"],3],
   ["The analysis that uses data to forecast what is likely to happen","predictive analysis",["predictive"],3],
@@ -441,7 +457,9 @@ window.KeystoneHumanKeyTermData = [
   ["A collection of data arranged in rows and columns","dataset",["data set"],1],
   ["The step of cleaning and reorganising raw data before analysis","data transformation",["transformation","data cleaning"],3],
   ["The average found by adding all values and dividing by how many there are","mean",[],1],
-  ["A value that lies far away from the rest of the data","outlier",[],2]]],
+  ["A value that lies far away from the rest of the data","outlier",[],2],
+  ["The analysis that explains why something happened", "diagnostic analysis", ["diagnostic"], 3],
+  ["The step of pulling data out of its source systems", "extraction", ["data extraction"], 3]]],
  ["f171","5.2","Research approaches and evidence",[
   ["The research that collects numerical data","quantitative research",["quantitative"],2],
   ["The research that collects descriptive data such as opinions","qualitative research",["qualitative"],2],
@@ -460,5 +478,7 @@ window.KeystoneHumanKeyTermData = [
   ["The written agreement that sets out how data will be shared","data sharing agreement",["data-sharing agreement"],3],
   ["A person's free agreement to take part or share their data","consent",["informed consent"],2],
   ["The sharing of information with someone not involved in a patient's care","third-party disclosure",["disclosure","third party disclosure"],4],
-  ["The rules set by a profession for how its members must behave","professional standards",["code of conduct"],3]]]
+  ["The rules set by a profession for how its members must behave","professional standards",["code of conduct"],3],
+  ["The 2018 UK law that governs the use of personal data", "Data Protection Act", ["DPA", "Data Protection Act 2018", "DPA 2018"], 3],
+  ["The unwritten legal duty that stops a professional from sharing what a patient has told them", "Common Law Duty of Confidentiality", ["CLDC", "common law duty"], 4]]]
 ];
