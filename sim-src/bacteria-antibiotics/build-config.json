@@ -1,0 +1,58 @@
+{
+  "alevel": {
+    "js": [
+      "head.js",
+      "lab.js",
+      "plate.js",
+      "close.js",
+      "data.js",
+      "inv.js",
+      "engine.js",
+      "content.js",
+      "start.js"
+    ],
+    "css": [
+      "base.css",
+      "extra.css",
+      "rp6.css",
+      "site.css"
+    ],
+    "body": "body.html",
+    "rawTitle": "Antibiotics on agar (RP6) – Narajos.com",
+    "title": "Antibiotics on agar (AQA A-level RP6) – Narajos Keystone",
+    "ogTitle": "Antibiotics on agar (RP6) – Narajos Keystone",
+    "description": "Grow a simulated lawn of E. coli with aseptic technique and compare antibiotics by their clear zones. AQA A-level Biology required practical 6.",
+    "canonical": "https://narajos.com/alevel/antimicrobial-agar/",
+    "out": "public/alevel/antimicrobial-agar/index.html",
+    "ogImage": "https://narajos.com/assets/social/alevel-v1.png",
+    "ogImageAlt": "Narajos Keystone logo with AQA A-level Biology"
+  },
+  "human": {
+    "js": [
+      "head.js",
+      "lab.js",
+      "plate.js",
+      "growth.js",
+      "data.js",
+      "inv.js",
+      "engine.js",
+      "content.js",
+      "start.js"
+    ],
+    "css": [
+      "base.css",
+      "extra.css",
+      "rp6.css",
+      "site.css"
+    ],
+    "body": "body.html",
+    "rawTitle": "Bacteria: growth and antibiotics – Narajos.com",
+    "title": "Bacteria: growth and antibiotics (Cambridge OCR Human Biology) – Narajos Keystone",
+    "ogTitle": "Bacteria: growth and antibiotics – Narajos Keystone",
+    "description": "Grow a simulated lawn of E. coli, test antibiotics against a control and watch a population grow. Cambridge OCR AAQ Human Biology units F170 and F171.",
+    "canonical": "https://narajos.com/human-biology/bacteria-antibiotics/",
+    "out": "public/human-biology/bacteria-antibiotics/index.html",
+    "ogImage": "https://narajos.com/assets/social/human-biology-v1.png",
+    "ogImageAlt": "Narajos Keystone logo with Cambridge OCR AAQ Human Biology"
+  }
+}
