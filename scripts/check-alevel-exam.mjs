@@ -120,11 +120,21 @@ export async function checkALevelExam(browser, base) {
         const card = scope.locator(".al-model .al-step-check");
         const nextStep = scope.getByRole("button", { name: "Next step", exact: true });
         assert.equal(await nextStep.evaluate(el => el.classList.contains("primary")), false);
-        const slip = Object.keys(family.checks[0].numberFeedback)[0];
-        await card.getByRole("textbox").fill(slip);
+        const first = family.checks[0];
+        let expected;
+        if (first.kind === "choice") {
+          const wrong = first.answer === 0 ? 1 : 0;
+          await card.getByRole("radio").nth(wrong).check();
+          expected = first.options[wrong][1];
+        } else {
+          const slip = Object.keys(first.numberFeedback)[0];
+          await card.getByRole("textbox").fill(slip);
+          expected = first.numberFeedback[slip];
+        }
         await card.getByRole("button", { name: "Check", exact: true }).click();
-        assert.match(await card.locator(".al-feedback").innerText(), new RegExp(family.checks[0].numberFeedback[slip].slice(0, 20)));
-        await card.getByRole("textbox").fill(String(family.checks[0].answer));
+        assert.match(await card.locator(".al-feedback").innerText(), new RegExp(expected.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+        if (first.kind === "choice") await card.getByRole("radio").nth(first.answer).check();
+        else await card.getByRole("textbox").fill(String(first.answer));
         await card.getByRole("button", { name: "Try again", exact: true }).click();
         assert.equal(await card.locator('.al-feedback[data-kind="correct"]').count(), 1);
         assert.equal(await nextStep.evaluate(el => el.classList.contains("primary")), true);

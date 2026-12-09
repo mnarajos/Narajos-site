@@ -33,88 +33,81 @@
    art: `<text x="150" y="27" text-anchor="middle">Possible gametes from AaBb</text><g fill="#f2f8f6" stroke="#32776d" stroke-width="2"><circle cx="75" cy="91" r="45"/><circle cx="225" cy="91" r="45"/><circle cx="75" cy="208" r="45"/><circle cx="225" cy="208" r="45"/></g><g stroke="#537a94" stroke-width="5" stroke-linecap="round"><path d="M63 76v33M87 76v33M213 76v33M237 76v33M63 193v33M87 193v33M213 193v33M237 193v33"/></g><g text-anchor="middle"><text x="63" y="71">A</text><text x="87" y="71">B</text><text x="213" y="71">A</text><text x="237" y="71">b</text><text x="63" y="188">a</text><text x="87" y="188">B</text><text x="213" y="188">a</text><text x="237" y="188">b</text><text x="150" y="280">Four equally likely combinations</text></g>`
   },
   "hardy/0": {
-   h: 150,
-   title: "A gene pool of 10 copies",
-   alt: "A gene pool holds 10 copies of one gene: 7 copies of the dominant allele A and 3 copies of the recessive allele a.",
-   caption: "All 10 copies of the gene in this population, lined up so they are easy to count.",
-   art: `<text x="150" y="22" text-anchor="middle">Gene pool: 10 copies of one gene</text><rect x="14" y="36" width="272" height="42" rx="10" fill="#fff" stroke="#80938d" stroke-width="2" stroke-dasharray="5 4"/><circle cx="33" cy="57" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="33" y="62" text-anchor="middle">A</text><circle cx="59" cy="57" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="59" y="62" text-anchor="middle">A</text><circle cx="85" cy="57" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="85" y="62" text-anchor="middle">A</text><circle cx="111" cy="57" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="111" y="62" text-anchor="middle">A</text><circle cx="137" cy="57" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="137" y="62" text-anchor="middle">A</text><circle cx="163" cy="57" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="163" y="62" text-anchor="middle">A</text><circle cx="189" cy="57" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="189" y="62" text-anchor="middle">A</text><circle cx="215" cy="57" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="215" y="62" text-anchor="middle">a</text><circle cx="241" cy="57" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="241" y="62" text-anchor="middle">a</text><circle cx="267" cy="57" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="267" y="62" text-anchor="middle">a</text><text x="150" y="108" text-anchor="middle">7 copies are A (dominant)</text><text x="150" y="134" text-anchor="middle">3 copies are a (recessive)</text>`
-  },
-  "hardy/1": {
    h: 170,
    title: "Letters for allele frequencies",
-   alt: "The same gene pool of 7 A and 3 a. The letter p stands for the frequency of the dominant allele A. The letter q stands for the frequency of the recessive allele a. p plus q equals 1.",
+   alt: "A gene pool of 7 A and 3 a. The letter p stands for the frequency of the dominant allele A. The letter q stands for the frequency of the recessive allele a. p plus q equals 1.",
    caption: "p and q are just names for the two allele frequencies.",
    art: `<rect x="14" y="10" width="272" height="42" rx="10" fill="#fff" stroke="#80938d" stroke-width="2" stroke-dasharray="5 4"/><circle cx="33" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="33" y="36" text-anchor="middle">A</text><circle cx="59" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="59" y="36" text-anchor="middle">A</text><circle cx="85" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="85" y="36" text-anchor="middle">A</text><circle cx="111" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="111" y="36" text-anchor="middle">A</text><circle cx="137" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="137" y="36" text-anchor="middle">A</text><circle cx="163" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="163" y="36" text-anchor="middle">A</text><circle cx="189" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="189" y="36" text-anchor="middle">A</text><circle cx="215" cy="31" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="215" y="36" text-anchor="middle">a</text><circle cx="241" cy="31" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="241" y="36" text-anchor="middle">a</text><circle cx="267" cy="31" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="267" y="36" text-anchor="middle">a</text><text x="150" y="84" text-anchor="middle">p = frequency of A (dominant)</text><text x="150" y="112" text-anchor="middle">q = frequency of a (recessive)</text><text x="150" y="148" text-anchor="middle" font-weight="700">p + q = 1</text>`
   },
+  "hardy/1": {
+   h: 214,
+   title: "Two equations",
+   alt: "Two boxes. The first, labelled alleles, shows p plus q equals 1. The second, labelled genotypes, shows p squared plus 2pq plus q squared equals 1.",
+   caption: "",
+   art: `<rect x="10" y="14" width="280" height="86" rx="10" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="150" y="42" text-anchor="middle" font-size="14">Alleles</text><text x="150" y="78" text-anchor="middle" font-weight="700">p + q = 1</text><rect x="10" y="118" width="280" height="86" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="146" text-anchor="middle" font-size="14">Genotypes</text><text x="150" y="182" text-anchor="middle" font-weight="700">p² + 2pq + q² = 1</text>`
+  },
   "hardy/2": {
-   h: 250,
-   title: "Where a baby's two alleles come from",
-   alt: "Arrows lead from a gene pool of 7 A and 3 a to an egg and to a sperm. Each carries one allele, shown as a question mark because it is picked at random. Arrows from the egg and sperm meet at the baby, who gets one allele from each.",
-   caption: "",
-   art: `<text x="150" y="20" text-anchor="middle" font-size="14">Gene pool: 7 A and 3 a</text><rect x="14" y="28" width="272" height="42" rx="10" fill="#fff" stroke="#80938d" stroke-width="2" stroke-dasharray="5 4"/><circle cx="33" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="33" y="54" text-anchor="middle">A</text><circle cx="59" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="59" y="54" text-anchor="middle">A</text><circle cx="85" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="85" y="54" text-anchor="middle">A</text><circle cx="111" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="111" y="54" text-anchor="middle">A</text><circle cx="137" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="137" y="54" text-anchor="middle">A</text><circle cx="163" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="163" y="54" text-anchor="middle">A</text><circle cx="189" cy="49" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="189" y="54" text-anchor="middle">A</text><circle cx="215" cy="49" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="215" y="54" text-anchor="middle">a</text><circle cx="241" cy="49" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="241" y="54" text-anchor="middle">a</text><circle cx="267" cy="49" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="267" y="54" text-anchor="middle">a</text><path d="M110 74L78 104M80.5 96.4L78 104L85.7 102.0" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M190 74L222 104M214.3 102.0L222 104L219.5 96.4" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="28" y="106" width="100" height="74" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="78.0" y="126" text-anchor="middle" font-size="14">Egg</text><circle cx="78.0" cy="148" r="13" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="78.0" y="153" text-anchor="middle">?</text><rect x="172" y="106" width="100" height="74" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="222.0" y="126" text-anchor="middle" font-size="14">Sperm</text><circle cx="222.0" cy="148" r="13" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="222.0" y="153" text-anchor="middle">?</text><path d="M78 184L135 212M127.0 212.3L135 212L130.4 205.5" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M222 184L165 212M169.6 205.5L165 212L173.0 212.3" stroke="#344958" stroke-width="2.5" fill="none"/><text x="150" y="236" text-anchor="middle" font-size="15">Baby: one allele from each</text>`
-  },
-  "hardy/3": {
-   h: 200,
-   title: "Recall: a cross Aa × Aa",
-   alt: "In a cross between two Aa parents, an egg carries A with chance one half and a sperm carries A with chance one half, giving a baby with genotype AA. The chance of AA is one half times one half, left for you to work out.",
-   caption: "This is the Punnett square result you already know, written as chances.",
-   art: `<rect x="20" y="14" width="100" height="84" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="70.0" y="34" text-anchor="middle" font-size="14">Egg</text><circle cx="70.0" cy="56" r="13" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="70.0" y="61" text-anchor="middle">A</text><text x="70.0" y="90" text-anchor="middle" font-size="14">chance ½</text><text x="150" y="62" text-anchor="middle" font-size="15">and</text><rect x="180" y="14" width="100" height="84" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="230.0" y="34" text-anchor="middle" font-size="14">Sperm</text><circle cx="230.0" cy="56" r="13" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="230.0" y="61" text-anchor="middle">A</text><text x="230.0" y="90" text-anchor="middle" font-size="14">chance ½</text><path d="M70 104L140 134M132.0 134.8L140 134L135.1 127.7" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M230 104L160 134M164.9 127.7L160 134L168.0 134.8" stroke="#344958" stroke-width="2.5" fill="none"/><text x="150" y="156" text-anchor="middle" font-weight="700">Baby AA</text><text x="150" y="186" text-anchor="middle">Chance of AA = ½ × ½ = ?</text>`
-  },
-  "hardy/4": {
-   h: 200,
-   title: "Both alleles A",
-   alt: "An egg carrying A, chance 0.7, and a sperm carrying A, chance 0.7, give a baby with genotype AA. The chance of AA is 0.7 times 0.7, left for you to work out.",
-   caption: "Both events must happen, so multiply the two chances.",
-   art: `<rect x="20" y="14" width="100" height="84" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="70.0" y="34" text-anchor="middle" font-size="14">Egg</text><circle cx="70.0" cy="56" r="13" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="70.0" y="61" text-anchor="middle">A</text><text x="70.0" y="90" text-anchor="middle" font-size="14">chance 0.7</text><text x="150" y="62" text-anchor="middle" font-size="15">and</text><rect x="180" y="14" width="100" height="84" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="230.0" y="34" text-anchor="middle" font-size="14">Sperm</text><circle cx="230.0" cy="56" r="13" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="230.0" y="61" text-anchor="middle">A</text><text x="230.0" y="90" text-anchor="middle" font-size="14">chance 0.7</text><path d="M70 104L140 134M132.0 134.8L140 134L135.1 127.7" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M230 104L160 134M164.9 127.7L160 134L168.0 134.8" stroke="#344958" stroke-width="2.5" fill="none"/><text x="150" y="156" text-anchor="middle" font-weight="700">Baby AA</text><text x="150" y="186" text-anchor="middle">Chance of AA = 0.7 × 0.7 = ?</text>`
-  },
-  "hardy/5": {
-   h: 200,
-   title: "Both alleles a",
-   alt: "An egg carrying a, chance 0.3, and a sperm carrying a, chance 0.3, give a baby with genotype aa. The chance of aa is 0.3 times 0.3, left for you to work out.",
-   caption: "Both events must happen, so multiply the two chances.",
-   art: `<rect x="20" y="14" width="100" height="84" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="70.0" y="34" text-anchor="middle" font-size="14">Egg</text><circle cx="70.0" cy="56" r="13" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="70.0" y="61" text-anchor="middle">a</text><text x="70.0" y="90" text-anchor="middle" font-size="14">chance 0.3</text><text x="150" y="62" text-anchor="middle" font-size="15">and</text><rect x="180" y="14" width="100" height="84" rx="9" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="230.0" y="34" text-anchor="middle" font-size="14">Sperm</text><circle cx="230.0" cy="56" r="13" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="230.0" y="61" text-anchor="middle">a</text><text x="230.0" y="90" text-anchor="middle" font-size="14">chance 0.3</text><path d="M70 104L140 134M132.0 134.8L140 134L135.1 127.7" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M230 104L160 134M164.9 127.7L160 134L168.0 134.8" stroke="#344958" stroke-width="2.5" fill="none"/><text x="150" y="156" text-anchor="middle" font-weight="700">Baby aa</text><text x="150" y="186" text-anchor="middle">Chance of aa = 0.3 × 0.3 = ?</text>`
-  },
-  "hardy/6": {
-   h: 210,
-   title: "Two ways to be Aa",
-   alt: "Two rows. An egg with A and a sperm with a give Aa, with chance 0.7 times 0.3, which is 0.21. An egg with a and a sperm with A also give Aa, with chance 0.3 times 0.7, which is 0.21. The chance of Aa is 0.21 plus 0.21, left for you to work out.",
-   caption: "",
-   art: `<text x="46" y="22" text-anchor="middle" font-size="14">Egg</text><text x="120" y="22" text-anchor="middle" font-size="14">Sperm</text><text x="250" y="22" text-anchor="middle" font-size="14">Chance</text><circle cx="46" cy="52" r="13" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="46" y="57" text-anchor="middle">A</text><text x="83" y="57" text-anchor="middle" font-size="14">and</text><circle cx="120" cy="52" r="13" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="120" y="57" text-anchor="middle">a</text><text x="168" y="57" text-anchor="middle">→ Aa</text><text x="250" y="57" text-anchor="middle" font-size="14">0.7 × 0.3</text><text x="250" y="75" text-anchor="middle" font-size="14">= 0.21</text><circle cx="46" cy="104" r="13" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="46" y="109" text-anchor="middle">a</text><text x="83" y="109" text-anchor="middle" font-size="14">and</text><circle cx="120" cy="104" r="13" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="120" y="109" text-anchor="middle">A</text><text x="168" y="109" text-anchor="middle">→ Aa</text><text x="250" y="109" text-anchor="middle" font-size="14">0.3 × 0.7</text><text x="250" y="127" text-anchor="middle" font-size="14">= 0.21</text><text x="150" y="166" text-anchor="middle" font-size="15">Either way gives Aa:</text><text x="150" y="194" text-anchor="middle" font-weight="700">Chance of Aa = 0.21 + 0.21 = ?</text>`
-  },
-  "hardy/7": {
-   h: 296,
-   title: "Every egg with every sperm",
-   alt: "A grid like a Punnett square. The sperm columns are A, with p equal to 0.7, and a, with q equal to 0.3. The egg rows are the same. The cells are AA, 0.7 times 0.7, which is 0.49 or p squared; Aa, 0.7 times 0.3, which is 0.21 or pq; Aa, 0.3 times 0.7, which is 0.21 or pq; and aa, 0.3 times 0.3, which is 0.09 or q squared. The total of AA, Aa and aa is left for you to work out.",
-   caption: "Like a Punnett square, but each allele has its chance (its frequency in the gene pool) instead of one parent's gametes.",
-   art: `<text x="186" y="18" text-anchor="middle" font-size="14">Sperm</text><text x="136" y="40" text-anchor="middle" font-size="13">A (p = 0.7)</text><text x="238" y="40" text-anchor="middle" font-size="13">a (q = 0.3)</text><text x="40" y="40" text-anchor="middle" font-size="14">Egg</text><text x="40" y="96" text-anchor="middle" font-size="14">A</text><text x="40" y="114" text-anchor="middle" font-size="11">(p = 0.7)</text><text x="40" y="204" text-anchor="middle" font-size="14">a</text><text x="40" y="222" text-anchor="middle" font-size="11">(q = 0.3)</text><rect x="86" y="50" width="100" height="100" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="136" y="80" text-anchor="middle" font-weight="700">AA</text><text x="136" y="108" text-anchor="middle" font-size="14">0.7 × 0.7</text><text x="136" y="132" text-anchor="middle" font-size="14">0.49 = p²</text><rect x="188" y="50" width="100" height="100" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="238" y="80" text-anchor="middle" font-weight="700">Aa</text><text x="238" y="108" text-anchor="middle" font-size="14">0.7 × 0.3</text><text x="238" y="132" text-anchor="middle" font-size="14">0.21 = pq</text><rect x="86" y="158" width="100" height="100" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="136" y="188" text-anchor="middle" font-weight="700">Aa</text><text x="136" y="216" text-anchor="middle" font-size="14">0.3 × 0.7</text><text x="136" y="240" text-anchor="middle" font-size="14">0.21 = pq</text><rect x="188" y="158" width="100" height="100" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="238" y="188" text-anchor="middle" font-weight="700">aa</text><text x="238" y="216" text-anchor="middle" font-size="14">0.3 × 0.3</text><text x="238" y="240" text-anchor="middle" font-size="14">0.09 = q²</text><text x="150" y="284" text-anchor="middle" font-weight="700">AA + Aa + aa = ?</text>`
-  },
-  "hardy/8": {
-   h: 198,
-   title: "Who shows the recessive phenotype?",
-   alt: "Three boxes. AA has the dominant phenotype and frequency p squared. Aa has the dominant phenotype and frequency 2pq. aa has the recessive phenotype and frequency q squared. 9% of the population show the recessive phenotype.",
-   caption: "Change 9% to a decimal: 0.09.",
-   art: `<text x="150" y="18" text-anchor="middle" font-size="14">Phenotype shown by each genotype</text><rect x="6" y="28" width="90" height="98" rx="9" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="51" y="54" text-anchor="middle" font-weight="700">AA</text><text x="51" y="84" text-anchor="middle">dominant</text><text x="51" y="113" text-anchor="middle">p²</text><rect x="105" y="28" width="90" height="98" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="54" text-anchor="middle" font-weight="700">Aa</text><text x="150" y="84" text-anchor="middle">dominant</text><text x="150" y="113" text-anchor="middle">2pq</text><rect x="204" y="28" width="90" height="98" rx="9" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="249" y="54" text-anchor="middle" font-weight="700">aa</text><text x="249" y="84" text-anchor="middle">recessive</text><text x="249" y="113" text-anchor="middle">q²</text><text x="150" y="156" text-anchor="middle">9% show the recessive phenotype</text><text x="150" y="184" text-anchor="middle" font-weight="700">Which term equals 0.09?</text>`
-  },
-  "hardy/9": {
-   h: 160,
-   title: "From q² to q",
-   alt: "q squared equals 0.09. q equals the square root of 0.09, left for you to work out. The square root is the number that gives 0.09 when multiplied by itself.",
-   caption: "",
-   art: `<text x="150" y="34" text-anchor="middle">q² = 0.09</text><path d="M150 48L150 82M146.2 75.0L150 82L153.8 75.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="178" y="70" text-anchor="start" font-size="14">square root</text><text x="150" y="114" text-anchor="middle" font-weight="700">q = √0.09 = ?</text><text x="150" y="146" text-anchor="middle" font-size="14">? × ? = 0.09</text>`
-  },
-  "hardy/10": {
    h: 130,
    title: "From q to p",
    alt: "p plus q equals 1. q equals 0.3. p equals 1 minus 0.3, left for you to work out.",
    caption: "The two allele frequencies always add to 1.",
    art: `<text x="150" y="32" text-anchor="middle">p + q = 1</text><text x="150" y="66" text-anchor="middle">q = 0.3</text><text x="150" y="104" text-anchor="middle" font-weight="700">p = 1 − 0.3 = ?</text>`
   },
-  "hardy/11": {
+  "hardy/3": {
+   h: 168,
+   title: "Each genotype has its own term",
+   alt: "Three rows. AA, homozygous dominant, has frequency p squared. Aa, heterozygous, has frequency 2pq. aa, homozygous recessive, has frequency q squared.",
+   caption: "Each term is the frequency (share) of one genotype in the population.",
+   art: `<rect x="6" y="10" width="288" height="44" rx="9" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="34" y="38" text-anchor="middle" font-weight="700">AA</text><text x="150" y="38" text-anchor="middle" font-size="14">homozygous dominant</text><text x="262" y="38" text-anchor="middle" font-weight="700">p²</text><rect x="6" y="62" width="288" height="44" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="34" y="90" text-anchor="middle" font-weight="700">Aa</text><text x="150" y="90" text-anchor="middle" font-size="14">heterozygous</text><text x="262" y="90" text-anchor="middle" font-weight="700">2pq</text><rect x="6" y="114" width="288" height="44" rx="9" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="34" y="142" text-anchor="middle" font-weight="700">aa</text><text x="150" y="142" text-anchor="middle" font-size="14">homozygous recessive</text><text x="262" y="142" text-anchor="middle" font-weight="700">q²</text>`
+  },
+  "hardy/4": {
+   h: 170,
+   title: "Putting numbers into the terms",
+   alt: "With p equal to 0.7 and q equal to 0.3: AA is p squared, 0.7 times 0.7, which is 0.49. Aa is 2pq, 2 times 0.7 times 0.3, left for you to work out. aa is q squared, 0.3 times 0.3, which is 0.09.",
+   caption: "Squaring means multiplying a number by itself. Don't forget the 2 in 2pq.",
+   art: `<text x="150" y="24" text-anchor="middle" font-weight="700">p = 0.7,  q = 0.3</text><text x="30" y="66" text-anchor="middle" font-weight="700">AA</text><text x="82" y="66" text-anchor="middle">p²</text><text x="180" y="66" text-anchor="middle" font-size="15">0.7 × 0.7</text><text x="266" y="66" text-anchor="middle" font-size="15">= 0.49</text><text x="30" y="110" text-anchor="middle" font-weight="700">Aa</text><text x="82" y="110" text-anchor="middle">2pq</text><text x="180" y="110" text-anchor="middle" font-size="15">2 × 0.7 × 0.3</text><text x="266" y="110" text-anchor="middle" font-size="15">= ?</text><text x="30" y="154" text-anchor="middle" font-weight="700">aa</text><text x="82" y="154" text-anchor="middle">q²</text><text x="180" y="154" text-anchor="middle" font-size="15">0.3 × 0.3</text><text x="266" y="154" text-anchor="middle" font-size="15">= 0.09</text>`
+  },
+  "hardy/5": {
+   h: 136,
+   title: "The genotypes add up to 1",
+   alt: "AA plus Aa plus aa is everyone in the population, so p squared plus 2pq plus q squared equals 1. 0.49 plus an unknown plus 0.09 equals 1.",
+   caption: "Every individual is AA, Aa or aa.",
+   art: `<text x="150" y="30" text-anchor="middle">AA + Aa + aa = everyone</text><text x="150" y="70" text-anchor="middle" font-weight="700">p² + 2pq + q² = 1</text><text x="150" y="116" text-anchor="middle">0.49 + ? + 0.09 = 1</text>`
+  },
+  "hardy/6": {
+   h: 184,
+   title: "Allele or genotype?",
+   alt: "Two boxes. Allele frequencies are p and q. Genotype frequencies are p squared, 2pq and q squared.",
+   caption: "A squared term or a 2pq is always about genotypes (individuals), not alleles.",
+   art: `<rect x="10" y="14" width="130" height="156" rx="10" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="75" y="40" text-anchor="middle" font-weight="700">Allele</text><text x="75" y="62" text-anchor="middle" font-size="13">frequencies</text><text x="75" y="106" text-anchor="middle">p</text><text x="75" y="138" text-anchor="middle">q</text><rect x="160" y="14" width="130" height="156" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="225" y="40" text-anchor="middle" font-weight="700">Genotype</text><text x="225" y="62" text-anchor="middle" font-size="13">frequencies</text><text x="225" y="98" text-anchor="middle">p²</text><text x="225" y="126" text-anchor="middle">2pq</text><text x="225" y="154" text-anchor="middle">q²</text>`
+  },
+  "hardy/7": {
+   h: 198,
+   title: "Who shows the recessive phenotype?",
+   alt: "Three boxes. AA has the dominant phenotype and frequency p squared. Aa has the dominant phenotype and frequency 2pq. aa has the recessive phenotype and frequency q squared. 9% of the population show the recessive phenotype.",
+   caption: "Change 9% to a decimal: 0.09.",
+   art: `<text x="150" y="18" text-anchor="middle" font-size="14">Phenotype shown by each genotype</text><rect x="6" y="28" width="90" height="98" rx="9" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="51" y="54" text-anchor="middle" font-weight="700">AA</text><text x="51" y="84" text-anchor="middle">dominant</text><text x="51" y="113" text-anchor="middle">p²</text><rect x="105" y="28" width="90" height="98" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="54" text-anchor="middle" font-weight="700">Aa</text><text x="150" y="84" text-anchor="middle">dominant</text><text x="150" y="113" text-anchor="middle">2pq</text><rect x="204" y="28" width="90" height="98" rx="9" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="249" y="54" text-anchor="middle" font-weight="700">aa</text><text x="249" y="84" text-anchor="middle">recessive</text><text x="249" y="113" text-anchor="middle">q²</text><text x="150" y="156" text-anchor="middle">9% show the recessive phenotype</text><text x="150" y="184" text-anchor="middle" font-weight="700">Which term equals 0.09?</text>`
+  },
+  "hardy/8": {
+   h: 160,
+   title: "From q² to q",
+   alt: "q squared equals 0.09. q equals the square root of 0.09, left for you to work out. The square root is the number that gives 0.09 when multiplied by itself.",
+   caption: "",
+   art: `<text x="150" y="34" text-anchor="middle">q² = 0.09</text><path d="M150 48L150 82M146.2 75.0L150 82L153.8 75.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="178" y="70" text-anchor="start" font-size="14">square root</text><text x="150" y="114" text-anchor="middle" font-weight="700">q = √0.09 = ?</text><text x="150" y="146" text-anchor="middle" font-size="14">? × ? = 0.09</text>`
+  },
+  "hardy/9": {
    h: 170,
    title: "Carriers",
    alt: "Carriers are heterozygous, genotype Aa, with frequency 2pq. 2pq equals 2 times 0.7 times 0.3, left for you to work out.",
    caption: "",
    art: `<rect x="70" y="14" width="160" height="58" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="38" text-anchor="middle" font-weight="700">Carriers: Aa</text><text x="150" y="60" text-anchor="middle" font-size="14">frequency 2pq</text><text x="150" y="106" text-anchor="middle" font-weight="700">2pq = 2 × 0.7 × 0.3 = ?</text><text x="150" y="146" text-anchor="middle" font-size="14">p = 0.7, q = 0.3</text>`
+  },
+  "hardy/10": {
+   h: 150,
+   title: "From a frequency to a number",
+   alt: "The frequency of carriers is 0.42. The population is 500 people. The number of carriers is 0.42 times 500, left for you to work out.",
+   caption: "Multiply by the population size only when the question asks how many individuals.",
+   art: `<text x="150" y="32" text-anchor="middle">Frequency of carriers = 0.42</text><text x="150" y="64" text-anchor="middle">Population = 500</text><text x="150" y="110" text-anchor="middle" font-weight="700">Number = 0.42 × 500 = ?</text>`
   }
  };
  window.ALevelGuidedFigures = {render(family,index) {
