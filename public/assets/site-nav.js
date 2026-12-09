@@ -47,6 +47,15 @@
   <details class="teacher-menu"><summary>Teaching Tools</summary>
    <div class="site-dropdown"><a href="/teacher/">Focused Questions</a><a href="/teaching/focused-writing/">Focused Writing</a></div></details>`;
  header.append(nav);
+ if(location.pathname.indexOf("/ks3/")===0&&!header.querySelector(".header-dictionary")){
+  var dict=document.createElement("a");
+  dict.className="header-dictionary";
+  dict.href="/dictionary/?course=ks3";
+  dict.setAttribute("aria-label","Science Dictionary");
+  dict.title="Science Dictionary";
+  dict.innerHTML='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M8 7h8"/></svg>';
+  header.append(dict);
+ }
 
  function showCurrentPage(){
   var pathname=location.pathname;
