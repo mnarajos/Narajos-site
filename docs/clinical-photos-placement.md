@@ -126,3 +126,11 @@ Four generated GCSE photos were made but are not placed, because each one added 
 - lamp-ammeter-voltmeter: the leads show both meters in line with the lamp, which contradicts the lesson's rule that a voltmeter goes in parallel. The lesson already has a correct circuit diagram.
 - series-circuit-meters: the meter wiring cannot be read from the photo, and it supports no step in the lesson.
 - sedimentation-tank: it looks like a sewage works, and the lesson teaches filtration, sterilisation and desalination, not sedimentation.
+
+## Photo questions (`photo-questions.js`)
+
+Single-choice questions with the photo above the stem, no credit and no caption. Knowledge checks only; the NEA units carry no assessed-task or case content.
+- Coursework units first: F172 3.1.1 counselling role; F174 4.3.3 counselling evidence, 4.1.2 endoscopy, 4.2.1 growth chart, 4.2.2 urine strip, 2.1.1 dietary reference values, 3.1.2 physical activity and energy.
+- F171: blood pressure, peak flow, hiatus hernia diagram, tick and Lyme, vaccine contents, hydatid hygiene, fluke risk, occupational therapy, speech therapy, rollator, endoscopy, daily-task scenes, baby checks.
+- Not yet covered: F173 and F175 (no suitable photo yet; F175 needs an antenatal or ultrasound photo), and the animation.
+- Changes outside the new file: `challenge.js` shows a photo without a credit line as picture only; `check-human-challenges.mjs` loads the file and now needs at least (not exactly) the old number of questions per unit.
