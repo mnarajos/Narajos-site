@@ -10,7 +10,7 @@ Lesson data: Year 9 in `public/assets/school-catchup-year9.js` (steps accept `im
 | --- | --- | --- | --- | --- |
 | Y9 C1 Atomic number and isotopes | No | The teaching is about particle counts in a table. A photo adds nothing. | none | n/a |
 | Y9 C1 Groups in the periodic table | Yes, placed | The hook asks why lithium and sodium react alike. A real reaction with water shows the shared behaviour. | `File:Potassium & water 39.jpg` (740 x 920); `File:Kaaliumi reaktsioon veega.jpg` (2000 x 1125). Best would be sodium or lithium in water, none found yet. | check both |
-| Y9 C2 Ionic compounds and conductivity | Not yet | No still photo found that shows mobile ions. A conductivity-test rig or molten-salt electrolysis photo needs a separate search. | not searched | n/a |
+| Y9 C2 Ionic compounds and conductivity | Yes, placed (molten salt in a test tube) | No still photo found that shows mobile ions. A conductivity-test rig or molten-salt electrolysis photo needs a separate search. | not searched | n/a |
 | Y9 C2 Melting molecular substances | No | Ice melting is self-explanatory and the point is bonds versus attractions between molecules, which a photo cannot show. | none | n/a |
 | GCSE P2 Resistance, current and electrical power | Yes, one | The lesson turns on the heated filament lamp curve, so a real filament helps. | `File:Lampe1.jpg` (800 x 600, whole lamp); `File:Filament.jpg` (887 x 629, magnified 200 W filament) | both stated public domain on their file pages; confirm |
 | GCSE P2 Current in series and parallel | Maybe | A real parallel circuit on a bench is useful if the wiring is clear. | `File:Battery Parallel Bulb.jpg` (3264 x 2448); `File:Solderless Breadboard with LEDs.jpg` (2560 x 1920) | Breadboard: file page says any purpose allowed. Battery Parallel Bulb: check. Open the images and confirm the wiring really is parallel before using either. |
@@ -34,3 +34,11 @@ Photos use `photo()` in `public/assets/catchup-photos.js`, which builds the cred
 - GCSE P2 parallel circuits: the only Commons candidate found was a hand drawing, not a photograph. A bench photo of lamps wired in parallel would need a fresh search.
 - Geiger counter photo (public domain) rejected: cluttered, and measurement is not what the lesson teaches.
 - P3 heating curve and Y9 C2 conductivity: not searched.
+
+## Second pass: rest of Year 9 and GCSE (9 December 2026)
+
+Placed: Year 9 Mitosis (onion root tip), GCSE B3 Vaccination (two of the owner's own photos), B6 Variation and selection (peppered moths), B7 Sampling (quadrat), C8 Chromatography (black ink on paper). Details and licences are in `catchup-visual-asset-sources.md`.
+
+Considered and left without a photo, because the teaching is about models, graphs or calculations: Year 9 cell structures, osmosis, active transport, energy stores, power, gas exchange, enzymes; GCSE half-life, density, wave properties, EM spectrum, motion, hormones, glucose control, reflexes, genetic crosses, conservation of mass, reaction profiles, rates, greenhouse gases, salts (already has a photo), respiration, photosynthesis (pilot).
+
+Still worth a search later: GCSE P3 heating curve (ice-melting practical), P2 parallel circuits (a real bench circuit), P7 electromagnets (a UK-safe scrapyard lifting magnet), C7 crude oil fractions, C10 potable water treatment, B3 handwashing (the owner's handwashing photo would fit if the lesson text mentions hygiene, which it currently does not).

@@ -26,6 +26,19 @@ const photos = {
     "White tracks in a cloud chamber from an alpha source. Most tracks are short and thick."],
   "beta-cloud-chamber": ["Beta radiation in a cloud chamber.jpg", "Nuledo", "by-sa/4.0", 720, 405,
     "White tracks in a cloud chamber from a beta source. Many tracks are thin and long, and some curve."],
+  "onion-root-mitosis": ["Onion root mitosis.jpg", "staticd", "by-sa/3.0", 640, 656,
+    "A stained microscope view of many onion root tip cells. Most have a round nucleus. In some, dark chromosomes are visible as threads, lined up, or pulled apart."],
+  "peppered-moth-morphs": ["Lichte en zwarte versie berkenspanner crop.jpg", "Martinowsky; Chiswick Chap", "by-sa/4.0", 500, 309,
+    "Two peppered moths on a pale, lichen-covered birch trunk. The dark moth stands out clearly. The pale speckled moth below it is hard to see against the bark."],
+  "quadrat-sampling": ["Botanist and students examining the species distribution using quadrat.jpg", "Jaisuvyas", "by-sa/4.0", 720, 478,
+    "A group crouches around a square metal frame laid on grass. One person points at plants inside the frame while another writes on a recording sheet."],
+  "black-ink-chromatography": ["BlackInkChromatography.jpg", "Oscar", "by-sa/3.0", 640, 480,
+    "A strip of filter paper hangs over a glass of water. A spot of black ink has been carried up the paper and separated into red and green bands."],
+  // The site owner's own photographs: no visible credit. Files are in /assets/clinical-photos/.
+  "vaccination-injection": ["", "", "own", 640, 640,
+    "A healthcare worker in blue gloves injects a syringe into the upper arm of a person seen from behind."],
+  "oral-polio-vaccine": ["", "", "own", 640, 640,
+    "A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother."],
   "molten-salt": ["Molten Flinak Salt.JPG", "Bckelleher", "by-sa/3.0", 480, 500,
     "A test tube held over a blue gas flame. The clear liquid inside glows orange: it is a salt that has melted."]
 };
@@ -40,11 +53,17 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = "/assets/catchup-photos/" + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : "/assets/catchup-photos/") + id + ".webp";
   image.width = width;
   image.height = height;
   image.alt = alt;
   image.loading = "lazy";
+  const caption = node("figcaption");
+  if (licence === "own") {
+    caption.append(node("strong", title), node("span", note));
+    figure.append(image, caption);
+    return figure;
+  }
   const credit = node("small");
   const assetTitle = source.replace(/\.[^.]+$/, "");
   credit.append(link(assetTitle, "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(source.replaceAll(" ", "_"))),
@@ -53,7 +72,6 @@ export function photo(id, title, note, tile = false) {
       link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
     (id === "copper-deposit" ? " · still from the video, converted to WebP" :
       id === "granite" ? " · converted to WebP" : id === "molten-salt" ? " · cropped, resized and converted to WebP" : " · resized and converted to WebP"));
-  const caption = node("figcaption");
   caption.append(node("strong", title), node("span", note), credit);
   figure.append(image, caption);
   return figure;

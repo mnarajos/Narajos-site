@@ -745,6 +745,16 @@ gcseCatchup["reaction-profiles"].steps[1].visual = () => {
   group.append(readableGcseFigure(() => gcseVisual(reactionProfileEvidence)), readableGcseFigure(reactionNetTransfer));
   return group;
 };
+{
+  // Added after the step-visual merge so the opening figure that reuses this step's diagram stays without the photo.
+  const quadratStep = gcseCatchup["food-web-change"].steps[2];
+  const quadratVisual = quadratStep.visual;
+  quadratStep.visual = () => {
+    const group = document.createElement("div");
+    group.append(quadratVisual(), photo("quadrat-sampling", "Sampling with a quadrat", "The frame marks out the same area each time. The group records which plants are inside it before moving the quadrat to the next position."));
+    return group;
+  };
+}
 gcseCatchup["circuit-resistance"].steps[1].visual = () => {
   const group = document.createElement("div");
   group.append(readableGcseFigure(() => gcseVisual(resistanceEvidence)), readableGcseFigure(hotFilament),

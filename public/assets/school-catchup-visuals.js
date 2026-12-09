@@ -219,6 +219,10 @@ export function year9OpeningSupplement(id) {
     media.setAttribute("resource", "atom-symbol");
     return media;
   }
+  if (id === "mitosis") {
+    return photo("onion-root-mitosis", "Cells dividing in an onion root tip",
+      "The root tip grows by mitosis. Most cells show a round nucleus. In a few, the chromosomes can be seen as dark threads: some lined up across the middle, some being pulled apart.");
+  }
   if (id === "ionic-conduction") {
     return photo("molten-salt", "A molten salt",
       "This salt has been heated until it melted. As a solid its ions were held in place. Now they can move, so the liquid can conduct electricity.");
