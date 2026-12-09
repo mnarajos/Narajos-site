@@ -346,7 +346,7 @@ window.ALevelTeachingFamilies = {
     principle:
       "For two alleles with complete dominance in a population at Hardy–Weinberg equilibrium, q is the recessive allele frequency and q² is the recessive phenotype frequency.",
     model: [
-      "Recall that an allele frequency is the number of copies of that allele divided by all the copies of the gene. At equilibrium, gametes combine at random. If the dominant allele A has frequency p and the recessive allele a has frequency q, then p + q = 1. AA has frequency p², Aa has frequency 2pq (a heterozygote can form in two ways) and aa has frequency q², so p² + 2pq + q² = 1.",
+      "Recall that an allele frequency is the number of copies of that allele divided by all the copies of the gene. Each person inherits one allele from their mother and one from their father. If the dominant allele A has frequency p and the recessive allele a has frequency q, then p + q = 1, and the chance of inheriting A is p and of inheriting a is q. At equilibrium the two alleles are inherited independently, so the chances multiply. AA needs A from the mother and A from the father: p × p = p². aa needs a and a: q × q = q². Aa can happen two ways: A from the mother and a from the father (pq), or a from the mother and A from the father (qp), so the frequency of Aa is 2pq. All the genotypes together: p² + 2pq + q² = 1.",
       "Assume a two-allele locus with complete dominance and a population in Hardy–Weinberg equilibrium. If 9% show the recessive phenotype, q² = 0.09.",
       "Take the square root: q = 0.3. This is the frequency of the recessive allele, not the recessive genotype.",
       "Use p + q = 1, so p = 0.7. Heterozygotes have frequency 2pq = 2 × 0.7 × 0.3 = 0.42, or 42%.",
