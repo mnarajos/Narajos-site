@@ -75,9 +75,9 @@
 }
 
 .course-content-tabs a[aria-current="page"] {
-  background: var(--acc);
+  background: var(--acc-soft);
   border-color: var(--acc);
-  color: var(--acc-ink);
+  color: var(--ink);
   text-decoration: underline;
   text-underline-offset: .22em;
 }
@@ -98,12 +98,12 @@
 .study-shortcuts a {
   display: flex; justify-content: space-between; align-items: center; gap: .4rem;
   min-height: 3.1rem; padding: .65rem .9rem; border-radius: .7rem;
-  border: 1px solid color-mix(in srgb, var(--shortcut-colour) 78%, var(--ink));
-  background: color-mix(in srgb, var(--shortcut-colour) 30%, var(--card));
+  border: 1px solid var(--line);
+  background: var(--card);
   color: var(--ink); font-weight: 700; line-height: 1.25; text-decoration: none;
 }
 .study-shortcuts a:is(:hover, :focus-visible) {
-  background: color-mix(in srgb, var(--shortcut-colour) 43%, var(--card));
+  border-color: var(--acc); background: var(--acc-soft);
 }
 .study-shortcuts svg { flex: none; }
 .rp-entry:hover { border-color: var(--acc); background: var(--acc-soft); }
