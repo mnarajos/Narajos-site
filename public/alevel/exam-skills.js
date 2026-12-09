@@ -345,6 +345,11 @@
       if (chosen == null) return null;
       index = chosen;
     }
+    if (family.figureFamily) {
+      const box = node("div", null, "al-guided-visual");
+      box.innerHTML = window.ALevelGuidedFigures?.render(family.figureFamily, index) || "";
+      return box.firstElementChild ? box : null;
+    }
     if (family.id === "hardy" || (family.id === "pressures" && index === 0) || (["osmosis", "dihybrid"].includes(family.id) && index < 2)) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = window.ALevelGuidedFigures?.render(family.id, index) || "";
@@ -694,7 +699,7 @@
           panel.append(visual("countercurrent", 2));
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
-        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
+        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7hweq", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
           const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : family.stepFigures ? -1 : 0);
           if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
@@ -2413,6 +2418,7 @@
     "a7-dihybrid": "dihybrid",
     "a7-hardy": "hardy",
     "a7-genepool": "a7genepool",
+    "a7-hweq": "a7hweq",
     "a7-pedigree": "a7familytrees",
     "a7-sexlink": "a7pedigree",
     "a7-varsel": "a7selection",
