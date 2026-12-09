@@ -139,10 +139,13 @@ function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res
  else if(sec.area==="core")h+=`<div class="row"><button type="button" class="btn primary" data-act="goarea" data-a="explore">Next: Investigate further</button><button type="button" class="btn" data-act="goarea" data-a="apply">Go to Apply</button></div>`;
  return h+"</div>";}
 function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
-function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Other methods and variables</h2><p class="opt-note">Choose a topic. You can open them in any order.</p></div><div class="hub">`;
- ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
-  h+=`<article class="vcard${s.key?" vcard-main":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
- return h+"</div>";}
+const HUB_GROUPS=[["start","Start here"],["skills","Lab skills"],["wider","Going wider"]];
+function hubCard(i){const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
+ return `<article class="vcard${s.key?" vcard-main":""}"><h4>${s.name} ${st}</h4><p>${s.card}</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;}
+function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Other methods and variables</h2><p class="opt-note">Choose a topic. You can open them in any order.</p></div>`;
+ HUB_GROUPS.forEach(([key,title],gi)=>{const own=ix.filter(i=>(SECTIONS[i].group||"wider")===key);if(!own.length)return;
+  h+=`<section class="hubgroup" aria-labelledby="hg-${key}"><h3 id="hg-${key}">${title}</h3><div class="hub">${own.map(hubCard).join("")}</div></section>`;});
+ return h;}
 let shownFor=null;
 function syncTaskView(at){if(panel==="data")renderData();}
 function renderTasks(scroll){if(!cr)return;const hub=ST.area==="explore"&&ST.sec==null;document.body.classList.toggle("hubmode",hub);if(!hub&&ST.sec==null)ST.sec=inArea(ST.area)[0];

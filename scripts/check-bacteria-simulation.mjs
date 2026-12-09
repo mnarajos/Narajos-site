@@ -153,6 +153,11 @@ async function investigate(name, c) {
   const cards = await page.evaluate(() => [...document.querySelectorAll('.hub .vcard')].map(c => [getComputedStyle(c).display, [...c.querySelectorAll('*')].some(e => getComputedStyle(e).borderRadius === '50%') ? 'ring' : 'none']));
   assert.ok(cards.length >= 1, `${name}: hub shows its cards`);
   for (const [d, r] of cards) { assert.equal(d, 'flex', `${name}: hub card is a stacked flex column`); assert.equal(r, 'none', `${name}: nothing in a hub card is drawn as a ring`); }
+  // Cards sit under headings, in the order Start here, Lab skills, Going wider, and every card is inside one.
+  const groups = await page.evaluate(() => [...document.querySelectorAll('section.hubgroup')].map(g => [g.querySelector('h3').textContent, g.getAttribute('aria-labelledby') === g.querySelector('h3').id, g.querySelectorAll('.vcard').length]));
+  assert.deepEqual(groups.map(g => g[0]), ['Start here', 'Lab skills', 'Going wider'].filter(t => groups.some(g => g[0] === t)), `${name}: hub group headings in order`);
+  assert.ok(groups.every(g => g[1] && g[2] > 0), `${name}: each hub group is labelled and not empty`);
+  assert.equal(groups.reduce((n, g) => n + g[2], 0), await page.locator('.hub .vcard').count(), `${name}: every hub card is inside a group`);
   assert.equal(await page.locator('.hub .vcard').first().locator('p').count(), 1, `${name}: a hub card holds a title, one line and a button`);
   const secs = await page.evaluate(() => window.__rp6.SECTIONS.map((s, i) => [i, s.id, s.area]).filter(x => x[2] === 'explore'));
   const log = [];
