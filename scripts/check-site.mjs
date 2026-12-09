@@ -207,7 +207,7 @@ const simulationDestinations=[
  "/teaching/simulations/cardiac-cycle/", "https://phet.colorado.edu/sims/html/neuron/latest/neuron_all.html", "/alevel/beetroot/", "/alevel/chromatography/",
  "/alevel/#practical-8-simulation", "/alevel/respiration/", "/alevel/#practical-10-simulation",
  "/alevel/species-distribution/",
- "/alevel/glucose-calibration/", "/teaching/simulations/molecular-biology/",
+ "/alevel/glucose-calibration/", "/alevel/antimicrobial-agar/", "/teaching/simulations/molecular-biology/",
  "/teaching/simulations/bioenergetics/", "/alevel/#practical-12-simulation"
 ];
 for(const href of simulationDestinations)requireTrue(simulationCards.filter(card=>card.href===href).length===1,"Missing or duplicate simulation card: "+href);
