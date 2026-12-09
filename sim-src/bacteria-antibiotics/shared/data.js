@@ -28,7 +28,7 @@ function measureTaskHTML(t){const r=plateRun();let h="";
   h+=`<td>${res?f1(meanD(z)):"–"}</td></tr>`;});
  h+=`</tbody></table></div>`;
  if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
- return h+`<p class="spec">Open the ${I("dish",16)} Plate tab and choose ${I("ruler",16)} Measure. Readings to the nearest whole mm.</p><div class="row"><button type="button" class="btn primary" data-act="meas" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}" aria-live="polite"></p></div>`;}
+ return h+`<p class="spec">Open the ${I("dish",16)} Plate tab and choose ${I("ruler",16)} Measure. Readings to the nearest whole mm.</p>${hintBtn(t)}<div class="row"><button type="button" class="btn primary" data-act="meas" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}" aria-live="polite"></p></div>`;}
 $("#tasks").addEventListener("input",e=>{const k=e.target.dataset.meas;if(k){ST.meas=ST.meas||{};ST.meas[k]=e.target.value;save();}});
 function measureCheck(t){const r=plateRun();if(!r)return;const pl=runPlate(r),M=ST.meas||{},F=ST.measFb=ST.measFb||{};let all=true,any=false;
  MEAS.forEach(L=>{const z=zoneOf(pl,L);for(const k of[1,2]){const key=L+k;if(F[key]===true)continue;const v=parseNum(M[key]),tv=k===1?z.d1:z.d2;

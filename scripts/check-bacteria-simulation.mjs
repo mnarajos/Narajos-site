@@ -65,6 +65,22 @@ const TI = (page, id, body) => page.evaluate(([i, b]) => { const t = window.__rp
 const result = (page, id) => page.evaluate(i => window.__rp6.st().res[i], id);
 const GOOD = new Set(['ind', 'seen', 'sup']);
 
+// Every Core question, multi-select, calculation and measurement offers a Hint. Using it keeps keyboard focus on the hint,
+// and a right answer afterwards is recorded as supported, not independent.
+async function tryHint(page, t, typ, used) {
+  if (used.has(typ)) return;
+  const btn = page.locator(`#tasks button[data-act="hint"][data-id="${t}"]`);
+  assert.equal(await btn.count(), 1, `${t}: a Hint button is offered`);
+  assert.equal((await btn.innerText()).trim(), 'Hint');
+  await btn.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(80);
+  assert.match(await page.locator(`#hint-${t}`).innerText(), /^Hint: \S/, `${t}: hint text shown`);
+  assert.equal(await page.evaluate(i => document.activeElement && document.activeElement.id, t), `hint-${t}`, `${t}: focus moves to the hint`);
+  assert.equal(await page.locator(`#tasks button[data-act="hint"][data-id="${t}"]`).count(), 0, `${t}: the Hint button is replaced by the hint`);
+  used.add(typ); used.add(t);
+}
+
 async function doMcq(page, t) {
   const vi = await page.evaluate(i => window.__rp6.st().vr[i] || 0, t);
   const i = await TI(page, t, `return t.v[${vi}].opts.findIndex(o=>o.ok)`);
@@ -86,11 +102,15 @@ async function doNum(page, t, withRun) {
 
 async function core(name, c) {
   const {page, errors} = await open(name, c, {width: 1400, height: 1000});
-  const log = [];
+  const log = [], usedHints = new Set();
+  // structural: every Core question, in every variant, carries a hint
+  const missing = await page.evaluate(() => window.__rp6.SECTIONS.filter(s => s.area === 'core').flatMap(s => s.tasks).filter(t => ['mcq', 'multi', 'num', 'measure'].includes(t.type)).filter(t => !(t.v ? t.v.every(v => v.hint || t.hint) : t.hint)).map(t => t.id));
+  assert.deepEqual(missing, [], `${name}: Core tasks without a hint`);
   for (let g = 0; g < 40; g++) {
     const t = await current(page);
     if (!t) break;
     const typ = await TI(page, t, 'return t.type');
+    if (['mcq', 'multi', 'num', 'measure'].includes(typ)) await tryHint(page, t, typ, usedHints);
     if (typ === 'info') await act(page, 'adv');
     else if (typ === 'run') {
       if (t === c.growTask) {
@@ -115,6 +135,7 @@ async function core(name, c) {
     } else if (typ === 'num') await doNum(page, t, true);
     log.push([t, await result(page, t)]);
   }
+  for (const t of [...usedHints].filter(x => !['mcq', 'multi', 'num', 'measure'].includes(x))) assert.equal(await result(page, t), 'sup', `${name}: ${t} answered after a hint is recorded as supported`);
   const bad = log.filter(([, r]) => !GOOD.has(r));
   assert.equal(log.length, c.counts.core, `${name}: Core tasks walked`);
   assert.deepEqual(bad, [], `${name}: Core results`);
@@ -128,6 +149,11 @@ async function core(name, c) {
 async function investigate(name, c) {
   const {page, errors} = await open(name, c, {width: 1400, height: 1000});
   await page.evaluate(() => window.__rp6.goArea('explore')); await page.waitForTimeout(100);
+  // Hub cards must stack their content (a class clash once made the first card a four-column grid with a ringed label).
+  const cards = await page.evaluate(() => [...document.querySelectorAll('.hub .vcard')].map(c => [getComputedStyle(c).display, [...c.querySelectorAll('*')].some(e => getComputedStyle(e).borderRadius === '50%') ? 'ring' : 'none']));
+  assert.ok(cards.length >= 1, `${name}: hub shows its cards`);
+  for (const [d, r] of cards) { assert.equal(d, 'flex', `${name}: hub card is a stacked flex column`); assert.equal(r, 'none', `${name}: nothing in a hub card is drawn as a ring`); }
+  assert.equal(await page.locator('.hub .vcard').first().locator('p').count(), 1, `${name}: a hub card holds a title, one line and a button`);
   const secs = await page.evaluate(() => window.__rp6.SECTIONS.map((s, i) => [i, s.id, s.area]).filter(x => x[2] === 'explore'));
   const log = [];
   for (const [i] of secs) {
@@ -290,6 +316,16 @@ async function lessonLinks() {
       assert.ok(await link.isVisible(), `${route}: link visible`);
     }
   }
+  // The F170 unit overview also lists the simulation, once, under the last bacteria lesson.
+  await page.goto(`${base}/human-biology/#catchup/f170`);
+  await page.waitForSelector('main h1');
+  const row = page.locator('a[data-hb-simulation-row]');
+  assert.equal(await row.count(), 1, 'F170 overview: one simulation row');
+  assert.equal(await row.getAttribute('href'), '/human-biology/bacteria-antibiotics/');
+  assert.equal(await row.getAttribute('target'), '_blank');
+  assert.match(await row.getAttribute('rel'), /noopener/);
+  assert.match((await row.textContent()).replace(/\s+/g, ' '), /Simulation ?Bacteria and antibiotics: open simulation \(opens in a new tab\)/);
+  assert.equal(await row.evaluate(e => e.previousElementSibling && e.previousElementSibling.getAttribute('href')), '#catchup/f170/4.1.4', 'row sits directly under lesson 4.1.4');
   assert.deepEqual(errors, [], 'console errors on the lesson pages');
   await page.close();
 }

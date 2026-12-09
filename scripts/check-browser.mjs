@@ -617,7 +617,10 @@ try{
  assert((await desktop.locator("main").innerText()).includes("Key idea 2"),"Catch-up step did not advance");
  await screen(desktop,"human-vaccines");
  await desktop.goto(base+"/human-biology/#catchup/f170/3.2.1",{waitUntil:"load"});
- await desktop.locator("[data-hb-model-step]").waitFor({state:"visible"});
+ // One-page lesson: the reflex tracer sits with the pathway teaching, after the opening check.
+ const reflexOpening=desktop.locator('[data-hb-seq-card="pre"]');
+ await reflexOpening.getByText("A muscle or gland that produces a response.").click();
+ await reflexOpening.getByRole("button",{name:"Check",exact:true}).click();
  await desktop.getByText("Trace a withdrawal reflex",{exact:true}).click();
  const reflex=desktop.locator('science-sequence[kind="reflex"]');
  await reflex.locator("svg").waitFor({state:"visible"});
@@ -627,16 +630,14 @@ try{
  assert.equal(await reflexNext.getAttribute("aria-disabled"),"true");
  await reflex.getByRole("button",{name:"Previous step"}).press("Enter");
  await reflex.getByRole("status").filter({hasText:"Motor neurone"}).waitFor();
+ // 1.1.2 is a one-page lesson: its micrographs load beside the comparison table.
  await desktop.goto(base+"/human-biology/#catchup/f170/1.1.2",{waitUntil:"load"});
- await desktop.locator("[data-hb-model-step]").waitFor({state:"visible"});
- const microscope=desktop.locator("[data-hb-model-step]");
- const workedMicrograph=microscope.locator(".micrograph-single img");
- await workedMicrograph.scrollIntoViewIfNeeded();
- assert(await workedMicrograph.evaluate(async img=>{await img.decode();return img.naturalWidth===386;}));
- assert(await microscope.locator(".hb-bar-length").isVisible());
- await microscope.getByRole("button",{name:"Show next step"}).press("Enter");
- await microscope.getByRole("button",{name:"Show next step"}).press("Enter");
- await microscope.getByText(/≈ 8 µm/).waitFor();
+ await desktop.locator(".hb-sequence").waitFor();
+ const microscopeSection=desktop.locator(".hb-seq-input",{hasText:"What kind of representation am I reading?"});
+ for(const micrograph of await microscopeSection.locator("img[src$='.webp']").all()){
+  await micrograph.scrollIntoViewIfNeeded();
+  assert(await micrograph.evaluate(async img=>{await img.decode();return img.naturalWidth>0;}));
+ }
  await desktop.goto(base+"/human-biology/#catchup/f170/2.1.2",{waitUntil:"load"});
  await desktop.locator(".kc-simulation-link").waitFor({state:"visible"});
  assert((await desktop.locator(".kc-simulation-link").getAttribute("href"))==="/teaching/simulations/cardiac-cycle/","Heart concept should link to cardiac-cycle simulation");

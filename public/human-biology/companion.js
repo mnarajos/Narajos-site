@@ -420,6 +420,11 @@ function simulationLink(unit,id){
  var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
  return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
 }
+// The unit overview shows the simulation under the last bacteria lesson, so it can be found without opening a lesson first.
+function simulationRow(unit,id){
+ if(unit!=="f170"||id!=="4.1.4")return "";
+ return '<a class="lesson hb-lesson-link hb-lesson-sub" data-hb-simulation-row href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener"><div><span class="hb-sub-kicker">Simulation</span><strong>Bacteria and antibiotics: open simulation<span class="sr-only"> (opens in a new tab)</span></strong></div></a>';
+}
 function relatedLinks(unit,id,origin,practice,label,back){
  const build=buildLink(unit,id,origin);
  const resume=back?'<a data-hb-resume href="#'+esc(back)+'">Resume question set</a>':"";
@@ -466,7 +471,7 @@ function areaLessons(unit,a,heading){
  var h="";
   if(unit==="f170"){
    h+='<section class="hb-learn-sections">'+(heading?'<h2>'+esc(a.title)+'</h2>':'')+'<div class="lesson-list">';
-   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div></a>'+focusedSubRows(unit,s.id);});
+   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div></a>'+focusedSubRows(unit,s.id)+simulationRow(unit,s.id);});
    h+='</div></section>';
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
@@ -829,7 +834,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   render('<div class="k-wrap k-catchup-concept" data-unit="'+unit+'">'+breadcrumb+
    '<div class="k-eyebrow">'+esc(learningContext)+'</div><h1>'+esc(topic)+'</h1>'+routes+
    (lesson.flow&&window.KeystoneHumanSequence?window.KeystoneHumanSequence.render:teaching.render)(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(lesson.flow?"":unit==="f170"&&["1.1.1","1.1.3","1.2.1","3.3.2"].includes(id)?recap:(unit==="f170"||unit==="f171"?"":recap))+related})+'</div>');
-  if(lesson.flow&&window.KeystoneHumanSequence)window.KeystoneHumanSequence.mount(document,unit+"/"+lessonId,lesson);else teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
+  if(lesson.flow&&window.KeystoneHumanSequence)window.KeystoneHumanSequence.mount(document,unit+"/"+lessonId,lesson,review);else teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
   if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum")||(id==="3.1.2"&&explanationTarget==="diabetes")||(id==="3.2.1"&&["reflex","myelin"].includes(explanationTarget))||(id==="3.3.1"&&["gamete-contributions","testis"].includes(explanationTarget))||(id==="3.3.2"&&explanationTarget==="reproductive-hormones"))){
    var target=document.querySelector('[data-hb-explanation="'+explanationTarget+'"]');
    if(target)target.focus();
