@@ -56,6 +56,12 @@
   reflux: photo('reflux-symptoms-panels',
    'Four scenes of the same woman. She presses a hand to her chest beside a meal. She leans on a counter with a hand over her mouth. She coughs in bed at night. She holds her throat while speaking to someone.',
    'Illustrated symptoms that can accompany reflux, such as chest burning after a meal and a night-time cough.'),
+  baby: photo('baby-stethoscope-check',
+   'A doctor in a white coat listens to the chest of a smiling baby with a stethoscope. The baby lies in a nappy on an examination couch while a parent rests a hand on the baby\u2019s arm.',
+   'Auscultation: listening to body sounds with a stethoscope, here at a baby\u2019s chest.'),
+  armsOut: photo('arms-outstretched-exam',
+   'An older man sits with both arms held out in front of him, palms down, while a doctor in a white coat watches. A reflex hammer and a pen torch lie on the desk beside him.',
+   'A clinician watches a person hold both arms out, one part of a neurological examination for tremor and steadiness.'),
   stream: photo('stream-foraging',
    'A woman in a green coat crouches at the edge of a stream and picks small leafy plants by hand. A wicker basket of the cut leaves sits beside her.',
    'Raw freshwater plants can be contaminated with liver fluke.')
@@ -85,6 +91,7 @@
  place('f171/1.2.1.hiatus', 1, photos.reflux);
  // F171 Motor neurone disease and Parkinson's disease.
  place('f171/1.2.1.movement', 1, photos.grip);
+ place('f171/1.2.1.movement', 2, photos.armsOut);
  place('f171/1.2.1.movement', 3, bedside('Illness changes family life too. Relatives often give support and care.'));
  // F171 infection examples.
  place('f171/1.3.1.bacteria', 0, photos.handwash);
@@ -100,10 +107,13 @@
  place('f171/3.2.2', 0, photos.vaccination);
  place('f171/a3', 1, photos.vaccination);
  // F171 assessment and monitoring.
+ place('f171/4.1', 0, photos.baby);
  place('f171/4.1', 3, photos.spirometryHandheld);
  place('f171/4.1', 3, photos.pulseOximeter);
  placeAboveComparison('f171/4.1', photos.urine);
+ placeAboveComparison('f171/4.2.1', { ...photos.baby, caption: 'Routine baby checks can include listening to the heart and lungs. Repeated checks help show whether development follows the expected pattern.' });
  place('f171/4.2.2', 1, photos.inhaler);
+ placeAboveComparison('f171/4.2.2', photos.armsOut);
  // F174 nutrients.
  place('f174/a1', 0, photos.dietitian);
 }());
