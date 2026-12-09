@@ -484,8 +484,8 @@ function circuitMeters() {
     line(147,11,147,33)+line(164,15,164,29)+circle(68,105,14,'white',ink)+text(68,110,'A',ink,16)+
     circle(159,105,17,'white',ink)+line(148,94,170,116)+line(148,116,170,94)+
     circle(159,159,14,'white',ink)+text(159,164,'V',ink,16)+circle(102,105,3,ink)+circle(215,105,3,ink)+
-    text(88,82,'Ammeter',ink,14)+line(177,160,207,172,ink,1)+text(250,179,'Voltmeter',ink,14),
-    'Trace the main loop through the ammeter; the voltmeter connects across the lamp.',195);
+    text(104,64,'Ammeter',ink,14)+line(86,70,73,92,ink,1)+line(177,160,212,180,ink,1)+text(254,190,'Voltmeter',ink,14),
+    'Trace the main loop through the ammeter; the voltmeter connects across the lamp.',200);
 }
 function shield() {
   return fig('Penetration of radiation',
