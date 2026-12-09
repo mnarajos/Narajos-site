@@ -65,6 +65,22 @@ const TI = (page, id, body) => page.evaluate(([i, b]) => { const t = window.__rp
 const result = (page, id) => page.evaluate(i => window.__rp6.st().res[i], id);
 const GOOD = new Set(['ind', 'seen', 'sup']);
 
+// Every Core question, multi-select, calculation and measurement offers a Hint. Using it keeps keyboard focus on the hint,
+// and a right answer afterwards is recorded as supported, not independent.
+async function tryHint(page, t, typ, used) {
+  if (used.has(typ)) return;
+  const btn = page.locator(`#tasks button[data-act="hint"][data-id="${t}"]`);
+  assert.equal(await btn.count(), 1, `${t}: a Hint button is offered`);
+  assert.equal((await btn.innerText()).trim(), 'Hint');
+  await btn.focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(80);
+  assert.match(await page.locator(`#hint-${t}`).innerText(), /^Hint: \S/, `${t}: hint text shown`);
+  assert.equal(await page.evaluate(i => document.activeElement && document.activeElement.id, t), `hint-${t}`, `${t}: focus moves to the hint`);
+  assert.equal(await page.locator(`#tasks button[data-act="hint"][data-id="${t}"]`).count(), 0, `${t}: the Hint button is replaced by the hint`);
+  used.add(typ); used.add(t);
+}
+
 async function doMcq(page, t) {
   const vi = await page.evaluate(i => window.__rp6.st().vr[i] || 0, t);
   const i = await TI(page, t, `return t.v[${vi}].opts.findIndex(o=>o.ok)`);
@@ -86,11 +102,15 @@ async function doNum(page, t, withRun) {
 
 async function core(name, c) {
   const {page, errors} = await open(name, c, {width: 1400, height: 1000});
-  const log = [];
+  const log = [], usedHints = new Set();
+  // structural: every Core question, in every variant, carries a hint
+  const missing = await page.evaluate(() => window.__rp6.SECTIONS.filter(s => s.area === 'core').flatMap(s => s.tasks).filter(t => ['mcq', 'multi', 'num', 'measure'].includes(t.type)).filter(t => !(t.v ? t.v.every(v => v.hint || t.hint) : t.hint)).map(t => t.id));
+  assert.deepEqual(missing, [], `${name}: Core tasks without a hint`);
   for (let g = 0; g < 40; g++) {
     const t = await current(page);
     if (!t) break;
     const typ = await TI(page, t, 'return t.type');
+    if (['mcq', 'multi', 'num', 'measure'].includes(typ)) await tryHint(page, t, typ, usedHints);
     if (typ === 'info') await act(page, 'adv');
     else if (typ === 'run') {
       if (t === c.growTask) {
@@ -115,6 +135,7 @@ async function core(name, c) {
     } else if (typ === 'num') await doNum(page, t, true);
     log.push([t, await result(page, t)]);
   }
+  for (const t of [...usedHints].filter(x => !['mcq', 'multi', 'num', 'measure'].includes(x))) assert.equal(await result(page, t), 'sup', `${name}: ${t} answered after a hint is recorded as supported`);
   const bad = log.filter(([, r]) => !GOOD.has(r));
   assert.equal(log.length, c.counts.core, `${name}: Core tasks walked`);
   assert.deepEqual(bad, [], `${name}: Core results`);
