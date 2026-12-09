@@ -114,12 +114,12 @@
     {type: "ask", q: recallRed},
     {type: "input", heading: "White blood cells", explain: [1], table: true},
     {type: "set", qs: [recallWhite, lesson.guided]},
+    {type: "set", id: "q5", reteachInput: "red", heading: "Trace oxygen into a red cell", intro: "Answer each question in turn. Each answer builds on the last, and the hint gives the next step.", qs: trace},
     {type: "input", heading: "Stem cells", paragraphs: [
       "Adult stem cells stay in particular tissues, such as the bone marrow where blood cells are made. Most of the time they are quiescent, which means they rest and do not divide.",
       "A local signal, for example after cells are lost, can activate a stem cell. It divides, and one of the new cells can differentiate into a specialised cell. Pluripotent stem cells can form a wider range of cell types than adult stem cells."
     ], figures: () => window.HumanF170StemRecapFigures?.["f170/1.1.1/2"] || []},
     {type: "set", id: "stem", qs: stem},
-    {type: "set", id: "q5", reteachInput: "red", heading: "Trace oxygen into a red cell", intro: "Answer each question in turn. Each answer builds on the last, and the hint gives the next step.", qs: trace},
     {type: "ask", id: "q6", heading: "Try it yourself", q: lesson.apply},
     {type: "set", id: "q7", heading: "Check the lesson", qs: recap}
   ];
