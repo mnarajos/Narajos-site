@@ -6363,7 +6363,7 @@ var L=null;
 function render(h,focus){
  window.ALevelVocabulary.setPage({topic:L&&L.t,concept:L&&L.c&&L.c.id});
  var hold=$("#hold");["#setbox"].forEach(function(x){var e=$(x);if(e&&main.contains(e))hold.appendChild(e);});
- document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");main.innerHTML=h;wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);
+ document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");main.innerHTML=h;wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);addLearnPager();
  if(focus!==false){var f=$("h1",main);if(f){f.setAttribute("tabindex","-1");f.focus({preventScroll:true});}}
 }
 
@@ -6733,20 +6733,12 @@ var _learnSeq=null;
     (prev?'<a class="lp-prev" href="'+prev.href+'"><span class="lp-dir">← Previous lesson</span><strong>'+label(prev)+'</strong></a>':'')+
     (next?'<a class="lp-next" href="'+next.href+'"><span class="lp-dir">Next lesson →</span><strong>'+label(next)+'</strong></a>':'')+'</nav>';
   }
-  function installLearnPager(){
-   var m=document.getElementById("main");if(!m||m._lp)return;m._lp=true;
-   function upd(){
-    var cur=location.hash||"";
-    if(!/^#catchup-/.test(cur)){var o=m.querySelector(".lesson-pager");if(o)o.remove();return;}
-    if(m.querySelector('.lesson-pager[data-for="'+cur.replace(/"/g,"")+'"]'))return;
-    var old=m.querySelector(".lesson-pager");if(old)old.remove();
-    var h=learnPagerHTML(cur);if(h)m.insertAdjacentHTML("beforeend",h);
-   }
-   new MutationObserver(upd).observe(m,{childList:true});
-   window.addEventListener("hashchange",function(){setTimeout(upd,50);});
-   upd();
+  function addLearnPager(){
+   var cur=location.hash||"";
+   if(!/^#catchup-/.test(cur))return;
+   var h=learnPagerHTML(cur);
+   if(h)main.insertAdjacentHTML("beforeend",h);
   }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",installLearnPager);else installLearnPager();
   function topicRouteNav(t,c,current){
  var osmosis=t==="a2"&&c.id==="osmosis";
  var challenge=topicChallengeHref(t,c);
