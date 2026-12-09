@@ -49,7 +49,8 @@
 
   window.KeystoneHumanLessons["f172/a3"] = {
     goal: "Explain what one genetic test result establishes and identify its limits.",
-    explain: ["Some tests look for selected variants. Others survey larger regions. A result may identify a variant without establishing what effect it will have."],
+    explain: ["Some tests look for selected variants. Others survey larger regions. A result may identify a variant without establishing what effect it will have.",
+      "Genetic counselling helps a person or family understand a genetic condition, the chance that it will be inherited and the choices open to them. A counsellor explains what a test can and cannot show, answers questions and supports informed decisions. The person decides what to do. Counselling can come before a test, to help someone decide whether to have it, and after, to explain the result."],
     model: ["A fictional test looks only for variant A. The test does not detect variant A in the sample.", "That result only addresses variant A within the limits of the assay. Variant B outside the test's scope could still be present."],
     guided: choice("A result reports a variant of uncertain significance. What is a defensible interpretation?", 1,
       [["It confirms the condition.", "The evidence has not established that the variant causes the trait."], ["A variant was detected, and its clinical significance remains uncertain.", ""], ["The variant must be absent.", "Uncertainty concerns its effect, not whether it was detected."]],

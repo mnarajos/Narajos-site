@@ -211,7 +211,8 @@
       activate: ["Quick check: what does fracture stability tell you?", "If fragments stay in an acceptable position, the immediate task is to protect that alignment while bone repairs."],
       explain: [
         "Identify the problem and the goal before comparing treatments. In this fictional case, a cast limits movement externally. Surgical fixation stabilises the fragments internally but carries procedural risks.",
-        "A choice depends on how a mechanism fits the circumstances and whether the expected benefit justifies the risks. Supportive care manages effects or helps recovery. Treatment with curative intent aims to resolve the condition."
+        "A choice depends on how a mechanism fits the circumstances and whether the expected benefit justifies the risks. Supportive care manages effects or helps recovery. Treatment with curative intent aims to resolve the condition.",
+        "Antibiotics kill bacteria or stop them growing. Bacteria in a population differ, and some carry a gene that makes them resistant. When antibiotics are used, resistant bacteria survive and reproduce, so the resistant type becomes more common. Bacteria can also pass genes to each other. In conjugation, a thread called a pilus links two bacteria and a copy of a gene can pass across. Misuse speeds this up. Examples are taking antibiotics for a viral infection or stopping a course early. Using antibiotics only when needed, as prescribed, slows the spread of resistance."
       ],
       modelTitle: "Compare immobilisation with surgical fixation",
       nodes: ["Problem and goal", "Mechanisms and trade-off", "Use the evidence"],
@@ -702,7 +703,8 @@
   add("worms", {
     title:"Fasciolosis and hydatid disease: following the route to prevention", practice:"f171-infection-group-transfer",
     goal:"Link an exposure to ingestion and explain why liver symptoms alone do not identify a parasite.",
-    explain:["Flukes, tapeworms and roundworms are helminths: multicellular parasitic worms. Fasciolosis and hydatid disease are caused by different flatworms. Ectoparasites live on the outside of a host; a tick can also act as a vector. Mites can also be ectoparasites. In the two worm examples below, the portal of entry is the gastrointestinal tract."],
+    explain:["Flukes, tapeworms and roundworms are helminths: multicellular parasitic worms. Fasciolosis and hydatid disease are caused by different flatworms. Ectoparasites live on the outside of a host; a tick can also act as a vector. Mites can also be ectoparasites. In the two worm examples below, the portal of entry is the gastrointestinal tract.",
+    "Prevention breaks the route. Hydatid tapeworm eggs pass in the faeces of infected dogs. Wash hands with soap and water after handling dogs and before eating. Do not feed raw offal to dogs, and treat dogs for tapeworm on a regular schedule. Fasciolosis follows eating plants or water that carry fluke larvae. Avoid eating raw plants from streams or wet fields where livestock graze."],
     compare:{caption:"Two parasites, two preventive decisions",head:["Example","Exposure and prevention","Possible findings"],rows:[
       ["Fasciolosis (fascioliasis)","People can acquire liver fluke infection by eating contaminated raw freshwater plants. Avoid eating uncooked aquatic plants from unsafe sources.","Fever or liver enlargement may be observed. Abdominal pain and nausea may be reported. Some people have few symptoms."],
       ["Hydatid disease","People can accidentally swallow Echinococcus tapeworm eggs from dog faecal contamination of hands, food or water. Hand hygiene, veterinary control and safe food and water reduce risk.","Cysts can grow slowly in organs such as the liver or lungs. A scan may show a cyst; pain or chest discomfort may develop. A cyst alone does not identify a tapeworm."]

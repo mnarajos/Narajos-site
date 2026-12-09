@@ -81,13 +81,19 @@
   fluke: { ...photo('watercress-fluke-eggs', 'Watercress growing in a stream, with a freshwater snail on a rock and an inset microscope view of oval liver fluke eggs. Labels name the plant, the snail and the parasite.'), width: 800, height: 800 },
   daily: photo('daily-tasks-difficulty',
    'Four scenes of the same woman struggling to button a shirt, open a jar, go down stairs and prepare vegetables.',
-   'Everyday tasks that joint disease can make difficult.'),
+   'Everyday tasks that rheumatoid arthritis can make difficult: buttoning, opening a jar, using stairs and preparing food.'),
   counselling: photo('counselling-session',
    'Two women sit in armchairs talking. One listens while the other gestures as she speaks. A tissue box and a glass of water stand on a small table between them.',
    'A counselling conversation.'),
   colon: photo('colon-lining-endoscopy',
    'View along a section of bowel through an endoscope. The pink lining has folds and fine blood vessels, and the passage narrows into the distance.',
    'A normal bowel lining seen through an endoscope.'),
+  pilus: photo('bacterial-conjugation-pilus',
+   'Two rod-shaped bacteria with rough surfaces face each other. A thin thread joins the end of one to the side of the other.',
+   'Two bacteria joined by a pilus. Genes, including resistance genes, can pass between them.'),
+  handwashHome: photo('handwashing-home-dog',
+   'A smiling woman washes soapy hands at a bathroom sink while a yellow Labrador stands in the doorway behind her.',
+   'Washing hands with soap and water after contact with a dog.'),
   vaccination: photo('vaccination-injection',
    'A healthcare worker in blue gloves injects a syringe into the upper arm of a person seen from behind.'),
   handwash: photo('handwashing-scrub',
@@ -95,7 +101,7 @@
    'Staff washing hands and forearms with soap and water. Hand hygiene reduces the spread of microbes by contact.'),
   reflux: photo('reflux-symptoms-panels',
    'Four scenes of the same woman. She presses a hand to her chest beside a meal. She leans on a counter with a hand over her mouth. She coughs in bed at night. She holds her throat while speaking to someone.',
-   'Illustrated symptoms that can accompany reflux, such as chest burning after a meal and a night-time cough.'),
+   'Illustrated symptoms that can accompany a hiatus hernia, such as chest burning after a meal and a night-time cough.'),
   baby: photo('baby-stethoscope-check',
    'A doctor in a white coat listens to the chest of a smiling baby with a stethoscope. The baby lies in a nappy on an examination couch while a parent rests a hand on the baby\u2019s arm.',
    'Auscultation: listening to body sounds with a stethoscope, here at a baby\u2019s chest.'),
@@ -173,4 +179,9 @@ place('f171/4.2.2', 0, photos.daily);
  place('f171/2.2', 3, photos.slt);
  place('f171/1.2.1.movement', 3, photos.rollator);
  place('f171/2.3', 2, photos.counselling);
+ place('f171/2.1', 2, photos.pilus);
+ place('f171/1.3.1.worms', 1, photos.handwashHome);
+ place('f171/1.2.1.movement', 2, photos.slt);
+ place('f172/a3', 1, photos.counselling);
+ place('f174/4.3.3', 0, photos.counselling);
 }());
