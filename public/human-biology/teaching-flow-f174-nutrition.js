@@ -7,6 +7,24 @@
   const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
     .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
 
+  // The staged layout showed these lesson-level diagrams with the explanation, so the first teaching
+  // section of each flow keeps them (without repeating a figure that is already placed).
+  const lead = lesson => [lesson.explanationDiagram, ...(lesson.explanationDiagrams || []),
+    lesson.teachingDiagramModelOnly ? null : lesson.teachingDiagram].filter(Boolean);
+  const finishWith = (k, flow) => {
+    const first = flow.find(item => item.type === "input");
+    const later = flow.filter(item => item.type === "input" && item !== first)
+      .map(item => typeof item.figures === "function" ? item.figures() : item.figures || []).flat();
+    const own = first.figures;
+    first.figures = () => {
+      const base = typeof own === "function" ? own() : own || [];
+      const seen = new Set([...later, ...base].map(figure => figure.src));
+      const added = lead(k.lesson).filter((figure, at, all) => !seen.has(figure.src) && all.findIndex(other => other.src === figure.src) === at);
+      return [...added, ...base];
+    };
+    k.finish(flow);
+  };
+
   // ------------------------------------------------------------ a1 energy intake and nutritional adequacy
   (function () {
     const k = kit.begin("f174/a1");
@@ -64,11 +82,11 @@
         ["What does iron help to make?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "roles", heading: "What each nutrient group does", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "roles", heading: "Match the nutrient to its role", reteachInput: "roles", qs: roles },
-      { type: "input", key: "worked", heading: "Similar energy, different iron", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "worked", heading: "Similar energy, different iron", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: meals },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -148,13 +166,13 @@
         ["Which organs store glycogen?"], "Go back to the paragraph on insulin.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "digestion", prior: true, heading: "Digestion of starch", paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => flat(lesson.modelDiagrams, [0]) },
+      { type: "input", key: "digestion", prior: true, heading: "Digestion of starch", review: [1], paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => flat(lesson.modelDiagrams, [0]) },
       { type: "set", id: "digestion", heading: "Separate digestion from absorption", reteachInput: "digestion", qs: digestion },
-      { type: "input", key: "absorption", heading: "Absorption of glucose", paragraphs: [lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [1]) },
+      { type: "input", key: "absorption", heading: "Absorption of glucose", review: [2], paragraphs: [lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [1]) },
       { type: "set", id: "absorption", heading: "Predict an absorption change", reteachInput: "absorption", qs: absorption },
-      { type: "input", key: "use", table: true, heading: "Using glucose in the body", paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
+      { type: "input", key: "use", table: true, heading: "Using glucose in the body", review: [3], paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "use", qs: use },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -234,13 +252,13 @@
         ["What does the body do with what was eaten?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "bmi", heading: "What BMI shows and what it does not", paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
+      { type: "input", key: "bmi", heading: "What BMI shows and what it does not", review: [1], paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "bmi", heading: "Use BMI with care", reteachInput: "bmi", qs: bmi },
       { type: "input", key: "records", table: true, heading: "Dietary records and biomarkers", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "records", heading: "Match the evidence to the question", reteachInput: "records", qs: records },
-      { type: "input", key: "worked", heading: "Comparing a record with a blood marker", paragraphs: [lesson.model[1], lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [1, 2]) },
+      { type: "input", key: "worked", heading: "Comparing a record with a blood marker", review: [2, 3], paragraphs: [lesson.model[1], lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: worked },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);

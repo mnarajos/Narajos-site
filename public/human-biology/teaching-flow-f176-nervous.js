@@ -7,6 +7,24 @@
   const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
     .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
 
+  // The staged layout showed these lesson-level diagrams with the explanation, so the first teaching
+  // section of each flow keeps them (without repeating a figure that is already placed).
+  const lead = lesson => [lesson.explanationDiagram, ...(lesson.explanationDiagrams || []),
+    lesson.teachingDiagramModelOnly ? null : lesson.teachingDiagram].filter(Boolean);
+  const finishWith = (k, flow) => {
+    const first = flow.find(item => item.type === "input");
+    const later = flow.filter(item => item.type === "input" && item !== first)
+      .map(item => typeof item.figures === "function" ? item.figures() : item.figures || []).flat();
+    const own = first.figures;
+    first.figures = () => {
+      const base = typeof own === "function" ? own() : own || [];
+      const seen = new Set([...later, ...base].map(figure => figure.src));
+      const added = lead(k.lesson).filter((figure, at, all) => !seen.has(figure.src) && all.findIndex(other => other.src === figure.src) === at);
+      return [...added, ...base];
+    };
+    k.finish(flow);
+  };
+
   // ------------------------------------------------------------ a1 sensory-to-motor route
   (function () {
     const k = kit.begin("f176/a1");
@@ -73,11 +91,11 @@
       reteach: "Start at the receptor and follow the signal. Name the neurone type for each stage, and say which structure integrates the input."
     };
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "structures", prior: true, heading: "Central and peripheral structures", paragraphs: [lesson.explain[0]] },
       { type: "set", id: "structures", heading: "Name the structures", reteachInput: "structures", qs: structures },
-      { type: "input", key: "route", heading: "A sensory-to-motor route", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
+      { type: "input", key: "route", heading: "A sensory-to-motor route", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
       { type: "set", id: "route", heading: "Follow the signal", reteachInput: "route", qs: route },
       { type: "ask", id: "apply", heading: "Try it yourself", q: written }
     ]);
@@ -158,13 +176,13 @@
         followup.hints, "Go back to the threshold example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "channels", heading: "Ion movements in an action potential", media: "neuron-action-potential", paragraphs: [lesson.explain[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "channels", heading: "Name the ion movements", reteachInput: "channels", qs: channels },
-      { type: "input", key: "synapse", heading: "Crossing a chemical synapse", paragraphs: lesson.model.slice(0, 5), figures: () => flat(lesson.modelDiagrams, [0]), visual: true },
+      { type: "input", key: "synapse", heading: "Crossing a chemical synapse", review: [1, 2, 3, 4, 5], paragraphs: lesson.model.slice(0, 5), figures: () => flat(lesson.modelDiagrams, [0]), visual: true },
       { type: "set", id: "synapse", heading: "Predict a synaptic change", reteachInput: "synapse", qs: synapse },
-      { type: "input", key: "threshold", heading: "Excitation, inhibition and threshold", paragraphs: [lesson.model[5]], table: true, focus: lesson.focusCells[5], figures: () => flat(lesson.modelDiagrams, [5]) },
+      { type: "input", key: "threshold", heading: "Excitation, inhibition and threshold", review: [6], paragraphs: [lesson.model[5]], table: true, focus: lesson.focusCells[5], figures: () => flat(lesson.modelDiagrams, [5]) },
       { type: "set", id: "threshold", heading: "Compare with threshold", reteachInput: "threshold", qs: threshold },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -227,11 +245,11 @@
         ["Is pain the same as the input?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "terms", heading: "Nociception and pain", paragraphs: [lesson.explain[0]] },
       { type: "set", id: "terms", heading: "Separate the terms", reteachInput: "terms", qs: terms },
-      { type: "input", key: "worked", heading: "A hot object", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
+      { type: "input", key: "worked", heading: "A hot object", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
       { type: "set", id: "worked", heading: "Check the lesson", reteachInput: "worked", qs: experience },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -293,11 +311,11 @@
         ["Does one finding rule out every other cause?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "symptoms", heading: "Symptoms and pathways", paragraphs: [lesson.explain[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "symptoms", heading: "Link change to function", reteachInput: "symptoms", qs: symptoms },
-      { type: "input", key: "scan", heading: "Worked example: an injury near the cerebellum", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "scan", heading: "Worked example: an injury near the cerebellum", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "scan", heading: "Interpret the scan", reteachInput: "scan", qs: scan },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -360,11 +378,11 @@
         ["Is the question about structure or activity?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "methods", table: true, heading: "EEG, MRI and CT", paragraphs: [lesson.explain[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "methods", heading: "Name each method", reteachInput: "methods", qs: methods },
-      { type: "input", key: "choose", heading: "Match the method to the evidence", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "choose", heading: "Match the method to the evidence", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "choose", heading: "Choose a method", reteachInput: "choose", qs: choose },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);

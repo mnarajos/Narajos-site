@@ -7,6 +7,24 @@
   const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
     .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
 
+  // The staged layout showed these lesson-level diagrams with the explanation, so the first teaching
+  // section of each flow keeps them (without repeating a figure that is already placed).
+  const lead = lesson => [lesson.explanationDiagram, ...(lesson.explanationDiagrams || []),
+    lesson.teachingDiagramModelOnly ? null : lesson.teachingDiagram].filter(Boolean);
+  const finishWith = (k, flow) => {
+    const first = flow.find(item => item.type === "input");
+    const later = flow.filter(item => item.type === "input" && item !== first)
+      .map(item => typeof item.figures === "function" ? item.figures() : item.figures || []).flat();
+    const own = first.figures;
+    first.figures = () => {
+      const base = typeof own === "function" ? own() : own || [];
+      const seen = new Set([...later, ...base].map(figure => figure.src));
+      const added = lead(k.lesson).filter((figure, at, all) => !seen.has(figure.src) && all.findIndex(other => other.src === figure.src) === at);
+      return [...added, ...base];
+    };
+    k.finish(flow);
+  };
+
   // ------------------------------------------------------------ a1 chromosomes, genes and alleles in division
   (function () {
     const k = kit.begin("f172/a1");
@@ -103,13 +121,13 @@
       reteach: "For each division, say what separates (homologues or sister chromatids). Then say which alleles each daughter cell receives."
     };
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "gene", heading: "Genes, alleles and homologous chromosomes", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "gene", heading: "Name the gene and its alleles", reteachInput: "gene", qs: gene },
-      { type: "input", key: "meiosis", table: true, heading: "Tracking one homologous pair through meiosis", paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "meiosis", table: true, heading: "Tracking one homologous pair through meiosis", review: [1, 2], paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "meiosis", heading: "Follow the chromosomes", reteachInput: "meiosis", qs: meiosis },
-      { type: "input", key: "mitosis", heading: "The same pair in mitosis", paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
+      { type: "input", key: "mitosis", heading: "The same pair in mitosis", review: [3], paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "mitosis", qs: recap },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -197,13 +215,13 @@
       reteach: "List the four boxes, remove the outcome that the information excludes, and count within what remains."
     };
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "genotype", prior: true, heading: "Genotype and phenotype", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "genotype", heading: "Link alleles to characteristics", reteachInput: "genotype", qs: genotype },
-      { type: "input", key: "square", table: true, heading: "Build the Punnett square", paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "square", table: true, heading: "Build the Punnett square", review: [1, 2], paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "square", heading: "Read the square", reteachInput: "square", qs: square },
-      { type: "input", key: "conditional", heading: "When information removes an outcome", paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
+      { type: "input", key: "conditional", heading: "When information removes an outcome", review: [3], paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "conditional", qs: guided },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -283,13 +301,13 @@
         ["What can the assay detect?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "tests", heading: "What a genetic test can tell you", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "tests", heading: "Interpret a result", reteachInput: "tests", qs: tests },
       { type: "input", key: "consent", heading: "Consent and confidentiality", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "consent", heading: "Handle a result with care", reteachInput: "consent", qs: consent },
-      { type: "input", key: "worked", heading: "A test for one variant", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "worked", heading: "A test for one variant", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -359,11 +377,11 @@
         ["How many cells, and how much protein?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "methods", heading: "Ways to change gene activity", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "methods", heading: "Name what is missing", reteachInput: "methods", qs: methods },
-      { type: "input", key: "worked", heading: "From a gene copy to a tissue", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
+      { type: "input", key: "worked", heading: "From a gene copy to a tissue", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: model },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);

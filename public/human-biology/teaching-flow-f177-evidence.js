@@ -7,6 +7,24 @@
   const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
     .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
 
+  // The staged layout showed these lesson-level diagrams with the explanation, so the first teaching
+  // section of each flow keeps them (without repeating a figure that is already placed).
+  const lead = lesson => [lesson.explanationDiagram, ...(lesson.explanationDiagrams || []),
+    lesson.teachingDiagramModelOnly ? null : lesson.teachingDiagram].filter(Boolean);
+  const finishWith = (k, flow) => {
+    const first = flow.find(item => item.type === "input");
+    const later = flow.filter(item => item.type === "input" && item !== first)
+      .map(item => typeof item.figures === "function" ? item.figures() : item.figures || []).flat();
+    const own = first.figures;
+    first.figures = () => {
+      const base = typeof own === "function" ? own() : own || [];
+      const seen = new Set([...later, ...base].map(figure => figure.src));
+      const added = lead(k.lesson).filter((figure, at, all) => !seen.has(figure.src) && all.findIndex(other => other.src === figure.src) === at);
+      return [...added, ...base];
+    };
+    k.finish(flow);
+  };
+
   // ------------------------------------------------------------ a1 agonists and antagonists
   (function () {
     const k = kit.begin("f177/a1");
@@ -57,11 +75,11 @@
         ["What are the two molecules competing for?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "terms", heading: "Agonists and antagonists", paragraphs: [lesson.explain[0]] },
       { type: "set", id: "terms", heading: "Separate the two terms", reteachInput: "terms", qs: terms },
-      { type: "input", key: "model", heading: "A competitive antagonist at a receptor", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
+      { type: "input", key: "model", heading: "A competitive antagonist at a receptor", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
       { type: "set", id: "model", heading: "Predict the effect on secretion", reteachInput: "model", qs: model },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -131,11 +149,11 @@
         ["How long was the follow-up?"], "Go back to the trial example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "design", heading: "Comparison groups, randomisation and blinding", paragraphs: [lesson.explain[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "design", heading: "Name the features of a trial", reteachInput: "design", qs: design },
-      { type: "input", key: "worked", table: true, heading: "Worked example: an uncontrolled observation and a trial", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
+      { type: "input", key: "worked", table: true, heading: "Worked example: an uncontrolled observation and a trial", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "worked", heading: "Compare the two kinds of evidence", reteachInput: "worked", qs: worked },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -198,11 +216,11 @@
         ["Does a single report prove a cause?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "stages", table: true, heading: "What each stage of evidence can establish", paragraphs: [lesson.explain[0], lesson.explain[1]], figures: () => flat(lesson.explainDiagrams, [0, 1]) },
       { type: "set", id: "stages", heading: "Match the evidence to its limits", reteachInput: "stages", qs: stages },
-      { type: "input", key: "worked", heading: "Worked example: a model, a trial and a report", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
+      { type: "input", key: "worked", heading: "Worked example: a model, a trial and a report", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "worked", heading: "Interpret each kind of record", reteachInput: "worked", qs: surveillance },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);

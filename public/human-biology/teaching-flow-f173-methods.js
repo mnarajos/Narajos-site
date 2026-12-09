@@ -8,6 +8,24 @@
   const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
     .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
 
+  // The staged layout showed these lesson-level diagrams with the explanation, so the first teaching
+  // section of each flow keeps them (without repeating a figure that is already placed).
+  const lead = lesson => [lesson.explanationDiagram, ...(lesson.explanationDiagrams || []),
+    lesson.teachingDiagramModelOnly ? null : lesson.teachingDiagram].filter(Boolean);
+  const finishWith = (k, flow) => {
+    const first = flow.find(item => item.type === "input");
+    const later = flow.filter(item => item.type === "input" && item !== first)
+      .map(item => typeof item.figures === "function" ? item.figures() : item.figures || []).flat();
+    const own = first.figures;
+    first.figures = () => {
+      const base = typeof own === "function" ? own() : own || [];
+      const seen = new Set([...later, ...base].map(figure => figure.src));
+      const added = lead(k.lesson).filter((figure, at, all) => !seen.has(figure.src) && all.findIndex(other => other.src === figure.src) === at);
+      return [...added, ...base];
+    };
+    k.finish(flow);
+  };
+
   // ------------------------------------------------------------ a2 imaging methods and scale
   (function () {
     const k = kit.begin("f173/a2");
@@ -98,11 +116,11 @@
         ["Use the pixel ratio and the scale bar value."], "Go back to the scale bar step.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "methods", prior: true, heading: "Three imaging methods", paragraphs: [lesson.explain[0]], photos: () => flat(lesson.explainPhotos, [0]) },
       { type: "set", id: "methods", heading: "Match the method to the sample", reteachInput: "methods", qs: methods },
-      { type: "input", key: "worked", heading: "Choose a view and read the scale", paragraphs: lesson.model, photos: () => flat(lesson.modelPhotos, [0]), figures: () => flat(lesson.modelDiagrams, [1]), visual: true },
+      { type: "input", key: "worked", heading: "Choose a view and read the scale", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, photos: () => flat(lesson.modelPhotos, [0]), figures: () => flat(lesson.modelDiagrams, [1]), visual: true },
       { type: "set", id: "worked", heading: "Interpret the micrographs", reteachInput: "worked", qs: worked },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
@@ -190,13 +208,13 @@
         ["Compare 5 ÷ 10 with the Rf of each standard."], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "controls", heading: "Positive and negative controls", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "controls", heading: "Use the controls", reteachInput: "controls", qs: controls },
       { type: "input", key: "chromatography", heading: "Comparing spots with standards", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "chromatography", heading: "Compare with standards", reteachInput: "chromatography", qs: chromatography },
-      { type: "input", key: "worked", heading: "Worked example: calculating Rf", paragraphs: lesson.model, dataTable: true, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
+      { type: "input", key: "worked", heading: "Worked example: calculating Rf", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, dataTable: true, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: worked },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);

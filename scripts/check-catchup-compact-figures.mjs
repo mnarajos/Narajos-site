@@ -109,7 +109,7 @@ export async function checkCompactCatchupFigures(browser, base) {
       await page.goto(base + '/human-biology/#catchup/f175/a2');
       // The old structural figures remain deferred; the replacement gives
       // orientation, an intermediate section and a single-villus enlargement.
-      const placentaExplanation = page.locator('.hb-teach-explain');
+      const placentaExplanation = page.locator('.hb-seq-input').first();
       await placentaExplanation.waitFor();
       assert.match(await placentaExplanation.innerText(), /placenta is attached to the wall of the uterus.*umbilical cord.*foetal blood/is);
       assert.match(await placentaExplanation.innerText(), /Chorionic villi contain foetal vessels.*maternal blood/is);

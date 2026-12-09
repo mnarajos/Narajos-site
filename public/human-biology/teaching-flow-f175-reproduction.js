@@ -7,6 +7,24 @@
   const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
     .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
 
+  // The staged layout showed these lesson-level diagrams with the explanation, so the first teaching
+  // section of each flow keeps them (without repeating a figure that is already placed).
+  const lead = lesson => [lesson.explanationDiagram, ...(lesson.explanationDiagrams || []),
+    lesson.teachingDiagramModelOnly ? null : lesson.teachingDiagram].filter(Boolean);
+  const finishWith = (k, flow) => {
+    const first = flow.find(item => item.type === "input");
+    const later = flow.filter(item => item.type === "input" && item !== first)
+      .map(item => typeof item.figures === "function" ? item.figures() : item.figures || []).flat();
+    const own = first.figures;
+    first.figures = () => {
+      const base = typeof own === "function" ? own() : own || [];
+      const seen = new Set([...later, ...base].map(figure => figure.src));
+      const added = lead(k.lesson).filter((figure, at, all) => !seen.has(figure.src) && all.findIndex(other => other.src === figure.src) === at);
+      return [...added, ...base];
+    };
+    k.finish(flow);
+  };
+
   // ------------------------------------------------------------ 2.1 the first antenatal appointment
   (function () {
     const k = kit.begin("f175/2.1");
@@ -64,11 +82,11 @@
         ["Which evidence measures the foetus?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "booking", prior: true, heading: "What the first appointment is for", paragraphs: [lesson.explain[0], lesson.model[0], lesson.model[1]], figures: () => flat(lesson.explainDiagrams, [0]) },
+      { type: "input", key: "booking", prior: true, heading: "What the first appointment is for", review: [1, 2], paragraphs: [lesson.explain[0], lesson.model[0], lesson.model[1]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "booking", heading: "Separate history from measurement", reteachInput: "booking", qs: booking },
-      { type: "input", key: "monitoring", table: true, heading: "Tracking development later", paragraphs: [lesson.explain[1], lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
+      { type: "input", key: "monitoring", table: true, heading: "Tracking development later", review: [3], paragraphs: [lesson.explain[1], lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
       { type: "set", id: "monitoring", heading: "Choose the evidence", reteachInput: "monitoring", qs: monitoring },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -142,13 +160,13 @@
         ["What happens before attachment?"], "Go back to the fertilisation branch.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "routes", prior: true, heading: "The two routes", paragraphs: [lesson.explain[0], lesson.explain[1]], figures: () => flat(lesson.explainDiagrams, [0, 1]) },
       { type: "set", id: "routes", heading: "Trace each route", reteachInput: "routes", qs: routes },
-      { type: "input", key: "hormones", heading: "FSH, LH and release", paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "hormones", heading: "FSH, LH and release", review: [1, 2], paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "hormones", heading: "Order the hormone events", reteachInput: "hormones", qs: hormones },
-      { type: "input", key: "meeting", heading: "Where the gametes meet", paragraphs: [lesson.model[2], lesson.model[3]], figures: () => flat(lesson.modelDiagrams, [2, 3]), visual: true },
+      { type: "input", key: "meeting", heading: "Where the gametes meet", review: [3, 4], paragraphs: [lesson.model[2], lesson.model[3]], figures: () => flat(lesson.modelDiagrams, [2, 3]), visual: true },
       { type: "set", id: "meeting", heading: "Check the conditions for fertilisation", reteachInput: "meeting", qs: meeting },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -210,10 +228,10 @@
         ["Which gives the best surface for diffusion?"], "Go back to the worked example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "input", key: "structure", heading: "Structure of the placenta", paragraphs: [lesson.explain[0], lesson.explain[1]], figures: () => flat(lesson.explainDiagrams, [0, 1]) },
       { type: "set", id: "structure", heading: "Describe the structure", reteachInput: "structure", qs: structure },
-      { type: "input", key: "exchange", heading: "Exchange across the barrier", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [1]) },
+      { type: "input", key: "exchange", heading: "Exchange across the barrier", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [1]) },
       { type: "set", id: "exchange", heading: "Follow the exchange", reteachInput: "exchange", qs: exchange },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -275,11 +293,11 @@
         ["Where do the gametes normally meet?"], "Go back to the blocked-oviduct example.")
     ];
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "steps", heading: "Where fertility can be affected", paragraphs: [lesson.explain[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "steps", heading: "Match a finding to a step", reteachInput: "steps", qs: steps },
-      { type: "input", key: "blocked", heading: "Worked example: blocked oviducts", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
+      { type: "input", key: "blocked", heading: "Worked example: blocked oviducts", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
       { type: "set", id: "blocked", heading: "Explain the effect of a blockage", reteachInput: "blocked", qs: blocked },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -351,11 +369,11 @@
       reteach: "Separate fertilisation from implantation. Say which method addresses the first, and why the second is still uncertain after transfer."
     };
 
-    k.finish([
+    finishWith(k, [
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "methods", heading: "IVF and ICSI", paragraphs: [lesson.explain[0]] },
       { type: "set", id: "methods", heading: "Separate IVF from ICSI", reteachInput: "methods", qs: methods },
-      { type: "input", key: "transfer", heading: "What transfer does and does not do", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
+      { type: "input", key: "transfer", heading: "What transfer does and does not do", review: lesson.model.map((step, i) => i + 1), paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
       { type: "set", id: "transfer", heading: "Check the lesson", reteachInput: "transfer", qs: transfer },
       { type: "ask", id: "apply", heading: "Try it yourself", q: written }
     ]);
