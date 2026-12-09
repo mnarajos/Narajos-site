@@ -33,7 +33,12 @@
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
     if (item.table) parts.push(table(lesson.compare || lesson.table));
-    return '<section class="paper panel hb-seq-input"><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + '</section>';
+    // Photos and figures that belong after a table, such as the examples of each image type.
+    (typeof item.afterTable === "function" ? item.afterTable() : item.afterTable || []).forEach(figure =>
+      parts.push(figure.credit || figure.source ? T().renderPhoto(figure) : T().renderDiagram(figure)));
+    // Practice questions deep-link to the section that explains them (`explanation: "comparison"`).
+    const anchor = item.explanation ? ' data-hb-explanation="' + esc(item.explanation) + '" tabindex="-1"' : "";
+    return '<section class="paper panel hb-seq-input"' + anchor + '><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + '</section>';
   }
 
   function card(q, id, reteachId, hidden) {
@@ -45,7 +50,7 @@
     const reteach = q.reteach || "Read the teaching above again, then try the question.";
     return '<form class="hb-seq-card" data-hb-seq-card="' + id + '" novalidate' + (hidden ? ' hidden' : '') + '>' +
       (q.label ? '<p class="hb-seq-label">' + esc(q.label) + '</p>' : '') +
-      (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
+      (q.photo ? T().renderPhoto(q.photo) : "") + (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
       '<div class="actions hb-controls"><button type="submit" class="button primary">Check</button>' +
       ((q.hints || []).length ? '<button type="button" class="button secondary" data-hb-seq="hint">Hint</button>' : '') +
       '<button type="button" class="button secondary" data-hb-seq="reteach" aria-expanded="false">Reteach</button>' +
@@ -111,7 +116,7 @@
       function paint() {
         hintList.innerHTML = (q.hints || []).slice(0, state.hint || 0).map(h => "<li>" + esc(h) + "</li>").join("");
         hintList.hidden = !state.hint;
-        answerButton.hidden = !(state.hint || state.wrong || state.attempted);
+        answerButton.hidden = !(state.hint || state.wrong || state.attempted || state.vocabularyHelp);
         let html = "";
         if (state.note) html = "<p>" + esc(state.note) + "</p>";
         if (state.solved) {
@@ -131,7 +136,25 @@
           if (input) input.checked = true;
         }
         if (field && state.draft !== undefined && field.value !== state.draft) field.value = state.draft;
+        words();
       }
+      // Word help: definitions that would give the answer away stay behind help until the question is
+      // finished. Only a question that names such words (`wordHelp`) and is on screen sets this up;
+      // otherwise every glossary term on the page stays available.
+      function words() {
+        if (!q.wordHelp || form.hidden) return;
+        window.SiteVocabulary?.setAssessment(form, state.solved || state.revealed ? { completed: true } : {
+          incidental: q.wordHelp.incidental,
+          targets: q.wordHelp.targets,
+          reveal() {
+            if (!form.isConnected || state.solved || state.revealed) return false;
+            state.vocabularyHelp = true;
+            save(); paint();
+            return true;
+          }
+        });
+      }
+      form.hbWords = words;
       form.addEventListener("input", event => {
         if (event.target === field) state.draft = field.value;
         else if (event.target.matches('input[type="radio"]')) { state.selected = Number(event.target.value); state.note = ""; }
@@ -173,6 +196,7 @@
       if (!following?.matches("[data-hb-seq-card]")) return;
       form.hidden = true;
       following.hidden = false;
+      following.hbWords?.();
       const legend = following.querySelector("legend");
       legend.tabIndex = -1;
       legend.focus();
@@ -185,6 +209,7 @@
       const open = cards.findIndex(c => { const s = record[c.dataset.hbSeqCard]; return !(s?.solved || s?.revealed); });
       const show = open === -1 ? cards.length - 1 : open;
       cards.forEach((c, i) => { c.hidden = i !== show; });
+      cards[show].hbWords?.();
     });
   }
 

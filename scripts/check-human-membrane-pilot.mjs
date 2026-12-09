@@ -250,7 +250,7 @@ export async function checkHumanMembranePilot(browser, base) {
     const guided = legacy.locator('[data-hb-stage="guided"]');
     await guided.waitFor({ state: "visible" });
     await guided.getByRole("button", { name: "Show answer", exact: true }).waitFor({ state: "visible" });
-    await legacy.goto(`${app}#catchup/f170/1.1.2?continue=guided`);
+    await legacy.goto(`${app}#catchup/f170/2.1.2?continue=guided`);
     await legacy.locator('[data-hb-stage="guided"]').waitFor({ state: "visible" });
     const other = legacy.locator('[data-hb-stage="guided"]');
     assert(await legacy.locator(".vocabulary-open").isVisible(), "legacy lessons retain their existing glossary toolbar");

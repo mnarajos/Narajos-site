@@ -196,3 +196,90 @@ export async function checkHumanSequenceLayout(browser, base) {
     assert(await page.locator("header.top").evaluate(el => el.getBoundingClientRect().bottom <= 0), "the header scrolls away on a phone");
   } finally { await page.close(); }
 }
+
+// Every one-page lesson: the cards are exactly the questions the lesson defines, each can be answered
+// correctly in order (the written question last), and every Reteach link goes to teaching on the page.
+export async function checkHumanSequenceWalkthrough(browser, base) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  try {
+    await page.goto(`${base}/human-biology/`);
+    await page.waitForFunction(() => window.KeystoneHumanLessons && window.KeystoneHumanSequence);
+    const keys = await page.evaluate(() => Object.entries(window.KeystoneHumanLessons).filter(([, lesson]) => lesson.flow).map(([key]) => key));
+    for (const required of ["f170/1.1.1", "f170/1.1.2", "f170/1.1.3", "f170/1.1.5", "f170/1.2.1"]) assert(keys.includes(required), `${required} is a one-page lesson`);
+    for (const key of keys) {
+      await page.goto(`${base}/human-biology/#catchup/${key}`);
+      await page.evaluate(() => localStorage.removeItem("narajos-human-sequence-v1"));
+      await page.reload();
+      await page.locator(".hb-sequence").waitFor();
+      const plan = await page.evaluate(key => window.KeystoneHumanLessons[key].flow.flatMap((item, at) => {
+        if (item.type === "input") return [];
+        const base = item.id || "q" + at;
+        return (item.type === "set" ? item.qs : [item.q]).map((q, i) => ({
+          id: item.type === "set" ? (q.id || base + "-" + i) : base,
+          written: !Array.isArray(q.options),
+          answer: q.answer
+        }));
+      }), key);
+      const ids = await page.locator("[data-hb-seq-card]").evaluateAll(forms => forms.map(form => form.dataset.hbSeqCard));
+      assert.deepEqual(ids, plan.map(step => step.id), `${key}: the cards are the lesson's questions`);
+      assert.equal(new Set(ids).size, ids.length, `${key}: question ids are unique`);
+      assert.equal(plan.filter(step => step.written).length, 1, `${key}: one written question`);
+      assert(plan.at(-1).written, `${key}: the written question is last`);
+      assert.equal(await page.getByText(/Question \d+ of \d+/).count(), 0, `${key}: no question counter`);
+      const missing = await page.locator("a[data-hb-seq-back]").evaluateAll(links => links.filter(link => !document.getElementById(link.getAttribute("href").slice(1))).length);
+      assert.equal(missing, 0, `${key}: every Reteach link goes to teaching on this page`);
+      for (const step of plan) {
+        const card = page.locator(`[data-hb-seq-card="${step.id}"]`);
+        if (step.written) {
+          await card.locator("textarea").fill("A written answer to compare with the model.");
+          await card.getByRole("button", { name: "Check", exact: true }).click();
+          assert.equal(await card.getByText("Compare with the model").count(), 1, `${key}/${step.id}: the model answer is offered`);
+        } else {
+          await card.locator(`input[type="radio"][value="${step.answer}"]`).check();
+          await card.getByRole("button", { name: "Check", exact: true }).click();
+          assert.equal(await card.locator('[data-learning-feedback="correct"]').count(), 1, `${key}/${step.id}: the correct option is accepted`);
+          const next = card.getByRole("button", { name: "Next question" });
+          if (await next.isVisible()) await next.click();
+        }
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${key}: no horizontal overflow at 390px`);
+    }
+    assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+}
+
+// The lessons converted in the second batch keep their teaching figures and the questions share frames.
+export async function checkHumanSequenceBatchTwo(browser, base) {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+  const errors = [];
+  page.on("pageerror", error => errors.push(error.message));
+  const expected = {
+    "f170/1.1.2": {
+      headings: ["Scale bars", "Magnification and resolution", "Preparing specimens for light microscopy", "Light and electron micrographs", "Cell fractionation", "Separating components by centrifugation"],
+      sets: [3, 3, 3, 2, 3, 2], images: 10
+    },
+    "f170/1.1.5": {
+      headings: ["Interphase and chromosomes", "Mitosis", "Cytokinesis, and cells that cannot divide"],
+      sets: [2, 2, 2, 2], images: 7
+    },
+    "f170/1.2.1": {
+      headings: ["Levels of organisation", "Tracing damage upwards"],
+      sets: [4], images: 2
+    }
+  };
+  try {
+    for (const [key, shape] of Object.entries(expected)) {
+      await page.goto(`${base}/human-biology/#catchup/${key}`);
+      await page.reload();
+      await page.locator(".hb-sequence").waitFor();
+      assert.equal(await page.locator("[data-hb-stage], details.hb-prerequisite:not(:has(a))").count(), 0, `${key}: no staged layout`);
+      assert.deepEqual(await page.locator(".hb-seq-input h2").allInnerTexts(), shape.headings, `${key}: teaching headings`);
+      assert.deepEqual(await page.locator("[data-hb-seq-set]").evaluateAll(sets => sets.map(set => set.querySelectorAll("[data-hb-seq-card]").length)), shape.sets, `${key}: questions per frame`);
+      assert.equal(await page.locator(".hb-sequence img").count(), shape.images, `${key}: teaching figures are kept`);
+      assert.equal(await page.locator("[data-hb-seq-card]:not([hidden])").count() > 0, true);
+    }
+    assert.deepEqual(errors, []);
+  } finally { await page.close(); }
+}
