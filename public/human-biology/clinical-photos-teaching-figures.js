@@ -184,4 +184,5 @@ place('f171/4.2.2', 0, photos.daily);
  place('f171/1.2.1.movement', 2, photos.slt);
  place('f172/a3', 1, photos.counselling);
  place('f174/4.3.3', 0, photos.counselling);
+ place('f174/a3', 1, { animation: 'enzyme-binding' });
 }());

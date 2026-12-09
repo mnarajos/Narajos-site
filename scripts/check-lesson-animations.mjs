@@ -14,6 +14,14 @@ const pages = [
   ["GCSE Metallic bonding Learn", "/gcse/?tier=foundation#subtopic-c2-metallic?route=learn", ["current-metal-wire"]],
   ["KS3 Electricity", "/ks3/lesson/?topic=electricity&guided=1", ["circuit-single"]],
   ["Year 9 Osmosis", "/science-catch-up/lesson/?topic=osmosis&year=9", ["osmosis-utube"]],
+  // A-level and Human Biology: each animation is stacked directly above the still
+  // figure (the fourth item is a heading or caption that must come after the last
+  // animation). The still figures stay until the teacher decides they can go.
+  ["A-level Simple and facilitated diffusion", "/alevel/#catchup-a2-diffusion", ["membrane-simple-diffusion", "membrane-channel-protein"], "Two routes down a concentration gradient"],
+  ["A-level Osmosis and water potential", "/alevel/#catchup-a2-osmosis", ["osmosis-utube-ks5"], "Net water movement across a membrane"],
+  ["A-level Osmosis Learn step: cells", "/alevel/#theory-a2-osmosis?route=learn&task=learn-cells", ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"]],
+  ["A-level Osmosis answers", "/alevel/#catchup-a2-osmchain", ["osmosis-plant-cells-ks5"], "Follow the osmosis chain"],
+  ["Human Biology Cell membranes and transport", "/human-biology/#catchup/f170/1.1.4", ["membrane-channel-protein", "osmosis-utube-ks5"], "Compare the two movements"],
   ["Year 9 Enzymes", "/science-catch-up/lesson/?topic=enzymes&year=9", ["enzyme-binding"]],
   ["A-level Enzymes catch-up", "/alevel/#catchup-a1-enzymes", ["enzyme-binding"]]
 ];
@@ -22,7 +30,7 @@ const state = animation => animation.locator("video").first().evaluate(video => 
 }));
 
 try {
-  for (const [width, mobile] of [[1280, false], [390, true]]) {
+  for (const [width, mobile] of [[1280, false], [390, true], [320, true]]) {
     const context = await browser.newContext({viewport: {width, height: 844}, isMobile: mobile, hasTouch: mobile});
     const page = await context.newPage();
     const videoRequests = [];
@@ -31,13 +39,24 @@ try {
     page.on("request", request => { if (/\.mp4(\?|$)/.test(request.url())) videoRequests.push(request.url()); });
     await page.goto(base + pages[0][1]);
     const canPlayMp4 = await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.42E01E"') !== "");
-    for (const [label, path, names] of pages) {
+    for (const [label, path, names, stillAfter] of pages) {
       videoRequests.length = 0;
       await page.goto(base + path);
       const first = page.locator(`lesson-animation[resource="${names[0]}"]`);
       await first.waitFor({state: "attached"});
       await first.scrollIntoViewIfNeeded();
       assert.equal(await page.locator("lesson-animation").count() >= names.length, true, label);
+      for (const name of names) assert.ok(await page.locator(`lesson-animation[resource="${name}"]`).count() >= 1, `${label}: ${name} is on the page`);
+      if (stillAfter) {
+        // The still figure stays, and some copy of it comes after the last animation.
+        const stillFollows = await page.evaluate(([last, text]) => {
+          const anims = [...document.querySelectorAll(`lesson-animation[resource="${last}"]`)];
+          const animation = anims[anims.length - 1];
+          return [...document.querySelectorAll("figure")].some(figure => !animation.contains(figure) && figure.textContent.includes(text)
+            && (animation.compareDocumentPosition(figure) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0);
+        }, [names[names.length - 1], stillAfter]);
+        assert.equal(stillFollows, true, `${label}: the still figure "${stillAfter}" stays below the animation`);
+      }
       const picture = first.locator("button.lesson-animation-picture");
 
       // The picture is the only control: no separate Play, Pause or Enlarge buttons.

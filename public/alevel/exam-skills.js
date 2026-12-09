@@ -341,6 +341,8 @@
     if (family.id === "hardy" || (family.id === "pressures" && index === 0) || (["osmosis", "dihybrid"].includes(family.id) && index < 2)) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = window.ALevelGuidedFigures?.render(family.id, index) || "";
+      // Osmosis, net movement: the looping animation sits above the still figure, which stays.
+      if (family.id === "osmosis" && index === 1 && box.firstElementChild) box.insertAdjacentHTML("afterbegin", '<lesson-animation resource="osmosis-utube-ks5"></lesson-animation>');
       return box.firstElementChild ? box : null;
     }
     if (family.id === "a2fractionation" && index === 0 && window.ALevelCatchupFigures) {

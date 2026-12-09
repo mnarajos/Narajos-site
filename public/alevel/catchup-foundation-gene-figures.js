@@ -18,6 +18,6 @@
   if(key==='a4/mutation/1'){const deletion=select(window.ALevelGeneTechniques?.render('a8','mut8',1)||'','A deletion shifts the reading frame');const fold=select(window.ALevelContextMolecules?.render('a1','ctx1',2)||'','A substitution can affect folding');return deletion?deletion+fold:base.render(topic,id,group);}
   const entries=data[key];
   const figures=entries?entries.map(own).join(''):base.render(topic,id,group);
-  return key==='a4/translation/0'?figures+'<lesson-media resource="translation"></lesson-media>':key==='a1/enzymes/1'?figures+'<lesson-animation resource="enzyme-binding"></lesson-animation>':figures;
+  return key==='a4/translation/0'?figures+'<lesson-media resource="translation"></lesson-media>':figures;
  }};
 })();

@@ -60,8 +60,9 @@ Also worth considering later: counselling in F172 genetic counselling (3.1.1-r01
 
 `enzyme-binding` (lock and key beside induced fit; substrate, products, release). Registered in `lesson-animation.js`; silent, still until tapped, with caption and screen-reader text.
 - Year 9 / GCSE catch-up `enzymes` lesson: shown first in the notes (`lesson-animation-placements.js`). The GCSE Enzymes Learn page links to this lesson.
-- A-level catch-up `a1/enzymes` (Induced fit figure): added below the still figure; the A-level page now loads the animation script and styles.
-- Not placed: Human Biology (no video support in teaching figures), KS3 (its enzyme link goes to a simulation).
+- A-level catch-up `a1/enzymes` (Induced fit figure): added through main's `alevel/lesson-animations.js` map.
+- Human Biology F174 `f174/a3`: new enzymes and hydrolysis paragraph (spec 1.3.1-r02), animation beneath it.
+- Not placed: KS3 (its enzyme link goes to a simulation).
 - `check-lesson-animations.mjs` has two new pages, but needs Playwright, which is not installed here.
 
 ## Still to do in the A-level, GCSE and KS3 pass

@@ -55,6 +55,23 @@ All thirteen animations now appear somewhere. Four appear only on the GCSE Learn
 
 The A-level (KS5) versions of the three osmosis animations ("water potential") are not used on any KS3 or KS4 page.
 
+## A-level and Human Biology placements (9 December 2026)
+
+Layout is stacked: the animation sits directly above the still diagram, and no still diagram was removed. A still is replaced only when it is unclear or could introduce a misconception AND the animation replaces it completely; otherwise both stay until the site owner decides.
+
+| Animation | Page | Sits above |
+| --- | --- | --- |
+| `membrane-simple-diffusion`, `membrane-channel-protein` | A-level "Simple and facilitated diffusion" (Key ideas, first chunk) | "Two routes down a concentration gradient" |
+| `membrane-channel-protein` | Human Biology 1.1.4 "Cell membranes and transport" | the channel diffusion diagram |
+| `osmosis-utube-ks5` | Human Biology 1.1.4 | the water-active diagram |
+| `osmosis-utube-ks5` | A-level osmosis lesson: Key idea, "Net movement" step, and Learn task "learn-movement" | "Net water movement across a membrane" |
+| `osmosis-red-blood-cells-ks5`, `osmosis-plant-cells-ks5` | A-level osmosis Learn task "learn-cells" and the collapsed "Review key knowledge" recap | the cell diagrams |
+| `osmosis-plant-cells-ks5` | A-level "Osmosis answers" | "Follow the osmosis chain" |
+
+The oxygen diffusion diagram in Human Biology 1.1.4 has no animation.
+
+Still to build (each would sit beside its static diagram): carrier protein, simple versus facilitated side by side, active transport, sodium-glucose co-transport in the ileum, micelle and bilayer, bile salts and micelles. Rate against concentration is optional.
+
 ## Pages left as they were
 
 - GCSE revision pages open on a question, not on teaching, so retrieval comes before any reveal. No animation was added to them.

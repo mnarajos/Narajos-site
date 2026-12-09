@@ -296,6 +296,7 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
   box-shadow: none;
 }
 .hb-teach-related { align-items: baseline; }
+.hb-teach-related > .hb-model-link { flex: 0 0 100%; margin: 0; }
 .hb-teach-related a {
   display: inline-flex;
   align-items: center;

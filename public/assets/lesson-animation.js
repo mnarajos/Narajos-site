@@ -92,6 +92,36 @@
       title: "Earth with and without greenhouse gases",
       caption: "With greenhouse gases, more of the infrared from the surface is absorbed and re-emitted. So the temperature rises further than without them.",
       description: "Two side-by-side models share one Sun. The left has greenhouse gases in the air. The right has only other gases. Sunlight reaches the surface in both and the surface gives off infrared. On the left, greenhouse gases absorb and re-emit much of the infrared, so the thermometer keeps rising. On the right, most infrared escapes, so the thermometer rises a little and then stops."
+    },
+    "membrane-simple-diffusion": {
+      width: 800, height: 480,
+      title: "Simple diffusion through a phospholipid bilayer",
+      caption: "Oxygen is small and non-polar, and fatty acids are lipid-soluble, so both pass between the phospholipids from the higher to the lower concentration. Sodium ions and glucose cannot pass through the hydrophobic tails.",
+      description: "A phospholipid bilayer separates the extracellular side on the left, where the concentration is higher, from the intracellular side on the right, where it is lower. Oxygen molecules and fatty acids move randomly and pass between the phospholipids, with more crossing from left to right than from right to left. Sodium ions and glucose molecules move randomly but turn away from the membrane and never cross. A label shows the net movement of oxygen and fatty acid. At the end they are evenly spread on both sides and the label says equilibrium reached. The sodium ions and glucose are still all on the left."
+    },
+    "membrane-channel-protein": {
+      width: 800, height: 470,
+      title: "Sodium ions through channel proteins",
+      caption: "Each Na\u207a channel protein has a water-filled pore. Only sodium ions fit through it, one at a time, from the higher to the lower concentration. Glucose cannot enter. No ATP is needed.",
+      description: "A phospholipid bilayer contains two sodium ion channel proteins, each with a narrow water-filled pore. The extracellular side on the left has a higher concentration of sodium ions than the intracellular side on the right. Sodium ions move randomly. When one reaches a free channel it passes through the pore, and only one ion is in a pore at a time. More ions cross from left to right than from right to left. Glucose molecules never enter a channel. A label shows the net movement of sodium ions. At the end the sodium ions are evenly spread and the label says equilibrium reached. The glucose is still all on the left."
+    },
+    "osmosis-utube-ks5": {
+      width: 800, height: 450,
+      title: "Osmosis across a partially permeable membrane",
+      caption: "Water molecules move both ways through the partially permeable membrane, but more move from the higher water potential to the lower water potential. Solute particles are too big to pass through.",
+      description: "A U-tube with a partially permeable membrane across the bottom. A dilute solution with a higher water potential is on the left and a more concentrated solution with a lower water potential is on the right. Water molecules cross the membrane in both directions, with more moving from left to right. The liquid level falls on the left and rises on the right until equilibrium is reached."
+    },
+    "osmosis-red-blood-cells-ks5": {
+      width: 800, height: 450,
+      title: "Red blood cells in three solutions",
+      caption: "Water moves across the cell membrane by osmosis. With a lower water potential outside, a red blood cell shrinks and becomes crenated. With a higher water potential outside, it lyses, because animal cells have no cell wall.",
+      description: "Three beakers each contain a red blood cell. In the left beaker the water potential outside is lower, so water leaves by osmosis and the cell shrinks and becomes crenated. In the middle beaker the water potentials are equal and nothing changes. In the right beaker the water potential outside is higher, so water enters, the cell swells and it lyses."
+    },
+    "osmosis-plant-cells-ks5": {
+      width: 800, height: 450,
+      title: "Plant cells in three solutions",
+      caption: "With a lower water potential outside, a plant cell loses water, becomes flaccid and then plasmolysed as the membrane pulls away from the cell wall. With a higher water potential outside it gains water and becomes turgid. The cell wall stops it bursting.",
+      description: "Three beakers each contain a plant cell with a cell wall. In the left beaker the water potential outside is lower, so water leaves, the cell becomes flaccid and then plasmolysed as the membrane pulls away from the wall. In the middle beaker the water potentials are equal and nothing changes. In the right beaker the water potential outside is higher, so water enters and the cell becomes turgid. The cell wall stops it bursting."
     }
   };
 

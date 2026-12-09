@@ -956,7 +956,7 @@ export async function checkHumanCatchup(browser, base) {
       assert(await airwaysFirstParagraph.evaluate((el, name) => {
         for (let sibling = el.nextElementSibling; sibling && sibling.tagName !== "P"; sibling = sibling.nextElementSibling) {
           if (sibling.querySelector(`img[src$="/${name}"]`)) return true;
-          if (!sibling.matches("figure, .hb-teaching-diagram, .hb-teaching-photo")) break;
+          if (!sibling.matches("figure, lesson-animation, .hb-teaching-diagram, .hb-teaching-photo")) break;
         }
         return false;
       }, file), `${file} follows the matching airway explanation`);
@@ -1044,7 +1044,7 @@ export async function checkHumanCatchup(browser, base) {
         assert(await paragraphs.nth(i).evaluate((el, name) => {
           for (let sibling = el.nextElementSibling; sibling && sibling.tagName !== "P"; sibling = sibling.nextElementSibling) {
             if (sibling.querySelector(`img[src$="/${name}"]`)) return true;
-            if (!sibling.matches("figure, .hb-teaching-diagram, .hb-teaching-photo")) break;
+            if (!sibling.matches("figure, lesson-animation, .hb-teaching-diagram, .hb-teaching-photo")) break;
           }
           return false;
         }, file), file + " must follow its paragraph within its figure group");
@@ -1193,7 +1193,7 @@ export async function checkHumanCatchup(browser, base) {
       assert(await firstParagraph.evaluate((el, name) => {
         for (let sibling = el.nextElementSibling; sibling && sibling.tagName !== "P"; sibling = sibling.nextElementSibling) {
           if (sibling.querySelector(`img[src$="/${name}"]`)) return true;
-          if (!sibling.matches("figure, .hb-teaching-diagram, .hb-teaching-photo")) break;
+          if (!sibling.matches("figure, lesson-animation, .hb-teaching-diagram, .hb-teaching-photo")) break;
         }
         return false;
       }, filename), filename + " must follow the matching explanation");
@@ -1206,7 +1206,7 @@ export async function checkHumanCatchup(browser, base) {
       assert(await page.locator(".hb-teach-explain > p").nth(paragraph).evaluate((el, name) => {
         for (let sibling = el.nextElementSibling; sibling && sibling.tagName !== "P"; sibling = sibling.nextElementSibling) {
           if (sibling.querySelector(`img[src$="/${name}"]`)) return true;
-          if (!sibling.matches("figure, .hb-teaching-diagram, .hb-teaching-photo")) break;
+          if (!sibling.matches("figure, lesson-animation, .hb-teaching-diagram, .hb-teaching-photo")) break;
         }
         return false;
       }, filename), `${filename} follows its matching explanation`);

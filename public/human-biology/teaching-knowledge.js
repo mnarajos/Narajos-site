@@ -135,7 +135,8 @@
     goal: "Follow a carbohydrate from digestion to absorption and metabolic use.",
     activate: ["What does an enzyme change?", "It increases the rate of a reaction. Digestive enzymes break larger molecules into smaller products."],
     prior: ["f170/3.1.1", "Review blood glucose feedback"],
-    explain: ["Digestion breaks food molecules down. Absorption moves molecules from the gut into the body. Metabolism is the network of chemical reactions in cells, including respiration and synthesis."],
+    explain: ["Digestion breaks food molecules down. Absorption moves molecules from the gut into the body. Metabolism is the network of chemical reactions in cells, including respiration and synthesis.",
+      "Digestive enzymes speed up digestion. An enzyme has an active site with a shape that fits its substrate. The substrate binds, the reaction happens and the products leave. The enzyme is not used up. Many digestive reactions are hydrolysis, which uses water to break a bond. Amylase hydrolyses starch to maltose, and maltase hydrolyses maltose to glucose. Each enzyme acts on one type of substrate because of the shape of its active site."],
     table: {caption: "Trace glucose from dietary starch", head: ["Where", "What changes", "What this enables"], rows: [
       ["Gut lumen and intestinal surface", "Starch is digested to glucose", "Glucose becomes available for absorption"],
       ["Small-intestine epithelium", "Glucose crosses the lining", "Glucose enters the blood"],

@@ -421,6 +421,13 @@ function practiceLabel(unit,id,topic){
  if(unit==="f170"&&id==="1.1.5.meiosis")return "Practise crossing over";
  return (unit==="f171"&&labels[id])||"Practise "+topic.toLowerCase();
 }
+// Lessons that open the bacteria-and-antibiotics simulation: F170 4.1.3 and 4.1.4 (sampling, aseptic technique, bacterial growth) and F171 2.1 (treating disease).
+var simulationLessons={"f170/4.1.3":1,"f170/4.1.4":1,"f171/a2":1};
+function simulationLink(unit,id){
+ if(!simulationLessons[unit+"/"+id])return "";
+ var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
+ return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
+}
 function relatedLinks(unit,id,origin,practice,label,back){
  const build=buildLink(unit,id,origin);
  const resume=back?'<a data-hb-resume href="#'+esc(back)+'">Resume question set</a>':"";
@@ -443,7 +450,7 @@ function relatedLinks(unit,id,origin,practice,label,back){
   const deck=(window.KeystoneF171Recall||[]).find(d=>d[0]===id);
   further+='<a href="#'+(deck?"cards/f171-"+id:"flashcards/f171")+'">'+(deck?"Flashcards for this topic":"F171 flashcards")+'</a>';
  }
- return '<nav class="hb-teach-related" aria-label="Related learning">'+primary+
+ return '<nav class="hb-teach-related" aria-label="Related learning">'+simulationLink(unit,id)+primary+
   (further?'<h2 class="hb-related-heading">'+(other.length?'Related learning and practice':'More practice for this topic')+'</h2><div class="hb-teach-related-more">'+further+'</div>':"")+'</nav>';
 }
 function showHome(render){

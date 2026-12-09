@@ -482,6 +482,8 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/catchup-mitosis-cancer.js"></script>
 <script src="/alevel/catchup-nucleic-comparison.js"></script>
 <script src="/alevel/catchup-osmosis-chain.js"></script>
+<script src="/assets/lesson-animation.js"></script>
+<script src="/alevel/lesson-animations.js"></script>
 <script src="/alevel/catchup-antibody-drug.js"></script>
 <script src="/alevel/catchup-xerophyte-roll.js"></script>
 <script src="/alevel/catchup-lipid-storage.js"></script>
@@ -572,7 +574,6 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/assets/learning-feedback.css">
 <link rel="stylesheet" href="/assets/learning-publication.css">
 <script defer src="/assets/lesson-media.js"></script>
-<script defer src="/assets/lesson-animation.js"></script>
 </head>
 <body class="course-alevel">
 <a class="skip" href="#main">Skip to content</a>
@@ -4813,7 +4814,7 @@ var RP_DETAILS=[
  ["Glucose calibration","Use glucose standards and a calibration curve to estimate an unknown concentration."],
  ["Fieldwork","Investigate how an environmental factor affects the distribution of a species."]
 ];
-var RP_SIMULATIONS={1:"/alevel/enzyme-rate/",2:"/alevel/root-tip-mitosis/",3:"/alevel/water-potential/",4:"/alevel/beetroot/",7:"/alevel/chromatography/",8:"#practical-8-simulation",9:"/alevel/respiration/",10:"/alevel/choice-chamber/",11:"/alevel/glucose-calibration/",12:"/alevel/species-distribution/"};
+var RP_SIMULATIONS={1:"/alevel/enzyme-rate/",2:"/alevel/root-tip-mitosis/",3:"/alevel/water-potential/",4:"/alevel/beetroot/",6:"/alevel/antimicrobial-agar/",7:"/alevel/chromatography/",8:"#practical-8-simulation",9:"/alevel/respiration/",10:"/alevel/choice-chamber/",11:"/alevel/glucose-calibration/",12:"/alevel/species-distribution/"};
 function rpItem(r){
  return '<li><a class="rp-entry" href="#practical-'+r[0]+'"><span class="rp-entry-number">RP'+r[0]+'</span><span class="rp-entry-copy"><strong>'+esc(RP_DETAILS[r[0]-1][0])+'</strong><span>'+esc(DATA[r[2]].code)+(RP_SIMULATIONS[r[0]]?' · Simulation':'')+'</span></span><span class="rp-entry-arrow" aria-hidden="true">→</span></a></li>';
 }
@@ -4866,7 +4867,7 @@ function addPilotPracticeLink(host,number){
 function practicalResources(number){
  var r=RPS[number-1],sim=RP_SIMULATIONS[number];
  var concept=DATA[r[2]].byId[r[3]];
- var newTab=number===3||number===4||number===7||number===9||number===11||number===12;
+ var newTab=number===3||number===4||number===6||number===7||number===9||number===11||number===12;
  var secondary=number===3?"Osmosis theory":"Review key ideas";
  return '<div class="rp-resources">'+
   (sim?'<a href="'+sim+'"'+(newTab?' target="_blank" rel="noopener noreferrer" aria-describedby="rp-simulation-new-tab"':'')+'>Open simulation</a>'+
@@ -6967,6 +6968,7 @@ function catchupChunks(notes,synapse,topic,concept){
  var h='';
  for(var i=0;i<notes.length;i+=2){
   h+='<div class="companion-chunk">'+notes.slice(i,i+2).map(function(k){return '<p>'+rich(k)+'</p>';}).join('')+
+   (window.ALevelLessonAnimations?window.ALevelLessonAnimations.render(topic,concept,i/2):'')+
    ((window.ALevelCompactCells&&window.ALevelCompactCells.render(topic,concept,i/2))||(window.ALevelCompactLungs&&window.ALevelCompactLungs.render(topic,concept,i/2))||(window.ALevelCatchupFigures?window.ALevelCatchupFigures.render(topic,concept,i/2):''))+
    (window.ALevelImmunityFigures?window.ALevelImmunityFigures.render(topic,concept,i/2):'')+
    (window.ALevelTransportFigures?window.ALevelTransportFigures.render(topic,concept,i/2):'')+
