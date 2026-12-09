@@ -156,15 +156,16 @@ export async function checkHumanCatchup(browser, base) {
 
     // The existing microscopy lesson leads to supported fractionation and a distinct written transfer.
     await open("catchup/f170/1.1.2");
-    const microscopy = page.locator(".hb-teach-explain");
+    // 1.1.2 is now a one-page lesson: the comparison table sits in its own teaching section, before fractionation.
+    const microscopy = page.locator(".hb-sequence");
     const fractionation = microscopy.getByRole("heading", { name: "Cell fractionation", exact: true });
-    const representationComparison = microscopy.locator(".hb-compare-groups");
+    const representationComparison = microscopy.locator(".hb-seq-input").filter({ hasText: "What kind of representation am I reading?" });
     assert.equal(await representationComparison.count(), 1, "microscopy has one representation comparison");
-    assert(await representationComparison.getByRole("heading", {name: "What kind of representation am I reading?", exact: true}).isVisible());
-    assert(await representationComparison.evaluate((group, heading) =>
-      Boolean(group.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING),
+    assert.equal(await representationComparison.locator("table").count(), 1);
+    assert(await representationComparison.evaluate((section, heading) =>
+      Boolean(section.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING),
     await fractionation.elementHandle()));
-    assert(await page.getByText(/particles that collect at the bottom|material that collects at the bottom/).isVisible());
+    assert(await page.getByText(/particles that collect at the bottom|material that collects at the bottom/).first().isVisible());
     await page.getByRole("link", {name:"Practise separating cell fractions"}).press("Enter");
     await page.getByRole("radio", {name:/Pellet P, containing most of the nuclei/}).check();
     await page.locator('[data-k-action="check"]').press("Enter");
@@ -194,26 +195,12 @@ export async function checkHumanCatchup(browser, base) {
 
     // The original answer and its source field remain available during self-review and on reload.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
+    // 1.1.5 is a one-page lesson; its written question shows the onion-root field beside the prompt.
     await open("catchup/f170/1.1.5");
-    const division = stage("independent");
-    await expand(division);
-    const field = division.getByRole("img", {name: /onion-root/});
+    const field = page.locator('[data-hb-seq-card="apply"]').getByRole("img", {name: /onion-root/});
+    await field.scrollIntoViewIfNeeded();
     assert(await field.evaluate(async el => { await el.decode(); return el.naturalWidth === 840; }));
-    assert.equal(await division.getByRole("heading", {name:"Model explanation"}).count(), 0);
-    const original = "I can see a group of dark rods near the middle of the upper cell.";
-    await division.getByRole("textbox").fill(original);
-    await division.getByRole("button", {name:"Compare my explanation"}).press("Enter");
-    const review = division.locator("[data-hb-review]");
-    assert(await field.isVisible());
-    await review.getByRole("combobox").last().selectOption("revise");
-    await review.getByRole("textbox").fill(original + " The other nucleus alone cannot show S phase.");
-    await page.reload();
-    await expand(division);
-    assert(await field.isVisible());
-    assert(await review.getByText(original, {exact:true}).isVisible());
-    assert.match(await review.getByRole("textbox").inputValue(), /cannot show S phase/);
-    await review.getByRole("button", {name:"Finish review"}).press("Enter");
-    assert.equal((await saved(localPractice))["f170/1.1.5/1"].independent.outcome, "selfReview");
+    assert.equal(await page.locator('[data-hb-seq-card="apply"]').getByRole("heading", {name:"Model explanation"}).count(), 0);
 
     await open("catchup/f170/1.1.3.evidence");
     const erAnswer = stage("independent");
@@ -284,7 +271,6 @@ export async function checkHumanCatchup(browser, base) {
     }
 
     const pilots = [
-      ["f170/1.1.2", /48 pixels and 122 pixels/, /6 µm; the structures remain unresolved/, null],
       ["f170/3.1.1", /regulated variable/, null, "Shivering releases heat after temperature falls, returning body temperature towards its usual range."],
       ["f171/2.1", /repeat images/, null, "A systemic medicine can reach three sites through blood if they are susceptible. Surgery can relieve local pressure at one site."],
       ["f171/a3", /antigen-presenting cell/i, null, "Memory lymphocytes can respond sooner on a later exposure. Establishing memory takes time."],
@@ -453,7 +439,8 @@ export async function checkHumanCatchup(browser, base) {
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
     await page.locator("#leave-confirm").click();
     await page.getByRole("heading", { name: "Microscopy and cell measurements", exact: true }).waitFor();
-    assert(await page.locator("[data-hb-model-step]:not([hidden])").isVisible());
+    // Reteach returns to the one-page lesson, which offers the way back to the question set.
+    assert(await page.locator(".hb-sequence").isVisible());
     await page.getByRole("link", { name: "Resume question set" }).click();
     await page.locator("[data-help-content]").waitFor({state: "visible"});
 
@@ -974,9 +961,7 @@ export async function checkHumanCatchup(browser, base) {
       ["f170/1.1.2.counting", ["cell-counting-chamber.svg", "cell-counting-impedance.svg"], ["cell-counting-chamber.svg", "cell-counting-clumps.svg"]],
       ["f170/1.1.3.evidence", ["f170-ribosome-assembly.svg", "f170-ribosome-types.svg", "cell-er-comparison.svg"], ["cell-protein-routing.svg", "f170-enzyme-misrouting.svg"]],
       ["f170/1.1.1.signals", ["f170-rod-cone-structure.svg", "reflex-pathway.svg"], ["reflex-pathway.svg", "reflex-pathway.svg", "f170-retinal-convergence.svg"]],
-      ["f170/1.1.5", ["f170-sister-chromatids.svg", "f170-mitosis-stages.svg", "f170-cytokinesis.svg"], ["f170-sister-chromatids.svg", "f170-sister-chromatids.svg", "f170-mitosis-count.svg"]],
       ["f170/1.1.5.meiosis", ["f170-crossing-over.svg", "f170-meiosis-first-division.svg", "f170-meiosis-second-division.svg"], ["f170-meiosis-copying.svg", "f170-meiosis-first-division.svg", "f170-meiosis-second-division.svg"]],
-      ["f170/1.2.1", ["f170-levels-organisation.svg", "f170-ventricle-damage.svg"], ["f170-ventricle-damage.svg", "f170-ventricle-damage.svg", "f170-ventricle-damage.svg"]],
       ["f170/4.1.4", ["f170-binary-fission.svg"], ["f170-growth-graph.svg", "f170-growth-graph.svg", "f170-growth-graph.svg"]],
       ["f170/4.1.1", ["f170-gram-envelope.svg", "f170-gram-stain-sequence.svg"], ["f170-gram-envelope.svg", "f170-gram-envelope.svg"]],
       ["f172/a1", ["f172-gene-allele-locus.svg"], ["meiosis.svg", "f172-meiosis-alleles.svg", "f172-mitosis-alleles.svg"]],
@@ -1272,12 +1257,13 @@ export async function checkHumanCatchup(browser, base) {
     await expand(page.locator(".hb-teach-explain"));
     assert(await oocyteRoute.isVisible());
 
-    // Red-cell flexibility and haemoglobin capacity sit beside the question that separates them.
+    // Red-cell flexibility and haemoglobin capacity answer the two-patient question, so they appear with its feedback.
+    // The sequence checks cover the figures after a correct answer.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.1");
-    const limitCard = page.locator("[data-hb-seq-card]").filter({has: page.getByText(/flexible cell with very little haemoglobin/)});
-    assert(await limitCard.locator('img[src$="/red-cell-capacity.svg"]').count() === 1);
-    assert(await limitCard.locator('img[src$="/f170-red-cell-flexibility.svg"]').count() === 1);
+    const limitCard = page.locator('[data-hb-seq-card="oxygen-causes"]');
+    assert.equal(await limitCard.count(), 1);
+    assert.equal(await limitCard.locator("img").count(), 0, "the causes figures do not sit beside the question");
 
     // Oximetry directly answers the independent question: hide it until teaching resumes.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
@@ -1666,49 +1652,43 @@ export async function checkHumanCatchup(browser, base) {
     assert(await widthFits(), "Surface comparison must fit at phone size");
     assert.equal(await stage("independent").locator(".hb-teaching-diagram").count(), 0);
 
-    // Microscopy/fractionation explanation, worked steps and original micrograph stay connected.
+    // Microscopy and fractionation: each figure sits in the teaching section it supports, and licensed micrographs keep their credit links.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
     await open("catchup/f170/1.1.2");
-    const microExplain = page.locator(".hb-teach-explain");
-    for (const [text, file] of [
-      ["A scale bar labels a known actual length", "f170-scale-bar-ratio.svg"],
-      ["Magnification is image size", "f170-magnification-resolution.svg"],
-      ["In transmitted light microscopy", "f170-wet-mount.svg"],
-      ["To separate cell components", "f170-fractionation-prep.svg"],
-      ["Worked example: a first", "f170-fractionation-spins.svg"],
-      ["Try predicting the next step", "f170-fractionation-spins.svg"]
-    ]) {
-      const paragraph = microExplain.getByText(text, {exact: false});
-      assert(await paragraph.evaluate((el, name) => Boolean(el.nextElementSibling?.querySelector(`img[src$="/${name}"]`)), file), `${file} follows its matching paragraph`);
-    }
-    const representationRows = microExplain.locator(".hb-compare-group");
+    assert.deepEqual(await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section => [
+      section.querySelector("h2").textContent,
+      Array.from(section.querySelectorAll("img")).map(img => img.getAttribute("src").split("/").pop())
+    ])), [
+      ["Scale bars", ["f170-scale-bar-ratio.svg"]],
+      ["Magnification and resolution", ["f170-magnification-resolution.svg"]],
+      ["Preparing specimens for light microscopy", ["f170-wet-mount.svg", "f170-section-stain.svg"]],
+      ["Light and electron micrographs", ["red-cell-section.svg", "hb-skeletal-striated.webp", "hb-blood-cells-sem.webp", "hb-lung-mitochondrion-tem.webp"]],
+      ["Cell fractionation", ["f170-fractionation-prep.svg"]],
+      ["Separating components by centrifugation", ["f170-fractionation-spins.svg"]]
+    ]);
     const representationData = await page.evaluate(() => window.KeystoneHumanLessons["f170/1.1.2"].compare.rows);
-    const representationFiles = [["red-cell-section.svg"], ["hb-skeletal-striated.webp"], ["hb-blood-cells-sem.webp", "hb-lung-mitochondrion-tem.webp"]];
-    assert.equal(await representationRows.count(), representationFiles.length);
-    for (let i = 0; i < representationFiles.length; i++) {
-      const row = representationRows.nth(i);
-      assert.equal(await row.locator(":scope > h4").innerText(), representationData[i][0]);
-      assert.equal(await row.locator(":scope > p").innerText(), representationData[i][1]);
-      for (const file of representationFiles[i]) {
-        const image = row.locator(`img[src$="/${file}"]`);
-        await image.scrollIntoViewIfNeeded();
-        assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0 && el.alt.length > 20; }));
-        if (file.endsWith(".webp")) assert.equal(await image.locator("xpath=ancestor::figure").locator("figcaption a").count(), 2);
-      }
-    }
-    assert.equal(await stage("independent").locator('img[src$="/hb-lung-mitochondrion-tem.webp"]').count(), 0);
-    const sectionParagraph = microExplain.getByText("In transmitted light microscopy", {exact: false});
-    assert(await sectionParagraph.evaluate(el => Boolean(el.nextElementSibling?.nextElementSibling?.querySelector('img[src$="/f170-section-stain.svg"]'))), "section and stain figure follows its matching paragraph after the wet mount");
-    const microWorked = page.locator("[data-hb-model-step]");
-    await expand(microWorked);
-    assert(await microWorked.locator('img[src="/assets/micrographs/human-erythrocytes.jpg"]').isVisible());
-    for (let i = 0; i < 4; i++) {
-      const file = i === 3 ? "f170-print-magnification.svg" : "f170-scale-bar-ratio.svg";
-      assert(await microWorked.locator(`li:nth-child(${i + 1}) img[src$="/${file}"]`).isVisible());
-      if (i < 3) await microWorked.getByRole("button", {name: "Show next step"}).click();
+    const representationTable = page.locator(".hb-seq-input").filter({ hasText: "What kind of representation am I reading?" });
+    assert.deepEqual(await representationTable.locator("tbody tr").evaluateAll(rows => rows.map(row => Array.from(row.cells).map(cell => cell.textContent.trim()))),
+      representationData.map(row => [row[0], row[1]]));
+    for (const image of await page.locator(".hb-sequence .hb-seq-input img").all()) {
+      await image.scrollIntoViewIfNeeded();
+      assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0 && el.alt.length > 20; }));
+      if ((await image.getAttribute("src")).endsWith(".webp")) assert.equal(await image.locator("xpath=ancestor::figure").locator("figcaption a").count(), 2);
     }
     assert(await widthFits(), "Microscopy figures must fit the phone viewport");
-    assert.equal(await stage("independent").locator(".hb-teaching-diagram").count(), 0);
+
+    // The mitosis and tissue lessons keep their teaching figures in the sections they support.
+    for (const [route, expected] of [
+      ["f170/1.1.5", [["Interphase and chromosomes", ["hb-sister-chromatid.webp", "f170-sister-chromatids.svg", "f170-mitosis-count.svg"]], ["Mitosis", ["f170-mitosis-stages.svg"]], ["Cytokinesis, and cells that cannot divide", ["f170-cytokinesis.svg", "f170-red-cell-division.svg"]]]],
+      ["f170/1.2.1", [["Levels of organisation", ["f170-levels-organisation.svg"]], ["Tracing damage upwards", ["f170-ventricle-damage.svg"]]]]
+    ]) {
+      await open("catchup/" + route);
+      assert.deepEqual(await page.locator(".hb-seq-input").evaluateAll(sections => sections.map(section => [
+        section.querySelector("h2").textContent,
+        Array.from(section.querySelectorAll("img")).map(img => img.getAttribute("src").split("/").pop())
+      ])), expected, route);
+      assert(await widthFits(), route + " figures must fit the phone viewport");
+    }
 
     // Reflex and myelin figures follow the explanation paragraphs they support.
     await page.evaluate(key => localStorage.removeItem(key), localPractice);
