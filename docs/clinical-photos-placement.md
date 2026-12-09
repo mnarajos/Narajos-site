@@ -134,3 +134,9 @@ Single-choice questions with the photo above the stem, no credit and no caption.
 - F171: blood pressure, peak flow, hiatus hernia diagram, tick and Lyme, vaccine contents, hydatid hygiene, fluke risk, occupational therapy, speech therapy, rollator, endoscopy, daily-task scenes, baby checks.
 - Not yet covered: F173 and F175 (no suitable photo yet; F175 needs an antenatal or ultrasound photo), and the animation.
 - Changes outside the new file: `challenge.js` shows a photo without a credit line as picture only; `check-human-challenges.mjs` loads the file and now needs at least (not exactly) the old number of questions per unit.
+
+## Lessons shown as one-page flows
+
+Lessons converted to flows (F171 to F177) build each step from chosen explanation paragraphs, so a photo added to `explainDiagrams` is not always shown. `place()` in `clinical-photos-teaching-figures.js` therefore also adds the photo to the flow step that shows the same paragraph. If a paragraph is no longer on the page, pass the step key as a fourth argument (the consent form uses `'consent'`). Otherwise the photo is left out.
+
+Photos left out after the flow conversion, because the text they illustrated was replaced: bacterial-conjugation-pilus (F171 2.1 and a2), occupational-therapy and speech-therapy-cards (F171 2.2), baby-stethoscope-check and counselling-session (F171 2.3), handwashing-home-dog (F171 1.3.1 worms).
