@@ -972,7 +972,6 @@ export async function checkHumanCatchup(browser, base) {
     // Count and organelle diagrams follow the authored paragraph and model step.
     for (const [route, explain, worked] of [
       ["f170/1.1.2.counting", ["cell-counting-chamber.svg", "cell-counting-impedance.svg"], ["cell-counting-chamber.svg", "cell-counting-clumps.svg"]],
-      ["f170/1.1.3", ["cell-nucleus-traffic.svg", "cell-mito-protein-import.svg", "cell-er-comparison.svg", "cell-protein-routing.svg"], ["cell-nucleus-rer.svg", "cell-protein-routing.svg", "cell-secretion-failure.svg"]],
       ["f170/1.1.3.evidence", ["f170-ribosome-assembly.svg", "f170-ribosome-types.svg", "cell-er-comparison.svg"], ["cell-protein-routing.svg", "f170-enzyme-misrouting.svg"]],
       ["f170/1.1.1.signals", ["f170-rod-cone-structure.svg", "reflex-pathway.svg"], ["reflex-pathway.svg", "reflex-pathway.svg", "f170-retinal-convergence.svg"]],
       ["f170/1.1.5", ["f170-sister-chromatids.svg", "f170-mitosis-stages.svg", "f170-cytokinesis.svg"], ["f170-sister-chromatids.svg", "f170-sister-chromatids.svg", "f170-mitosis-count.svg"]],
@@ -1599,7 +1598,10 @@ export async function checkHumanCatchup(browser, base) {
     assert(await widthFits(), "reproductive teaching must fit at phone size");
 
     // Acidic lysosome digestion remains in the matching paragraph figure group.
-    for (const [route, index] of [["f170/1.1.3", 3], ["f170/1.1.3.evidence", 2]]) {
+    // The one-page 1.1.3 lesson keeps the lysosome figure inside its Golgi and lysosomes chunk.
+    await open("catchup/f170/1.1.3");
+    assert.equal(await page.locator(".hb-seq-input", { hasText: "The Golgi and lysosomes" }).locator('img[src$="/f170-lysosome-digestion.svg"]').count(), 1, "f170/1.1.3 lysosome figure must sit in its Golgi chunk");
+    for (const [route, index] of [["f170/1.1.3.evidence", 2]]) {
       await open("catchup/" + route);
       const paragraph = page.locator(".hb-teach-explain > p").nth(index);
       assert(await paragraph.evaluate(el => {
