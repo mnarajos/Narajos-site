@@ -245,6 +245,12 @@ export async function checkHumanSequenceWalkthrough(browser, base) {
         }
       }
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `${key}: no horizontal overflow at 390px`);
+      // Every teaching figure loads and has a description.
+      for (const image of await page.locator(".hb-sequence img").all()) {
+        if (!(await image.isVisible())) continue;
+        await image.scrollIntoViewIfNeeded();
+        assert(await image.evaluate(async el => { await el.decode(); return el.naturalWidth > 0 && el.alt.length > 20; }), `${key}: figure loads with alt text`);
+      }
     }
     assert.deepEqual(errors, []);
   } finally { await page.close(); }

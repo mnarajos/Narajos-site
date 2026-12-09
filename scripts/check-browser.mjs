@@ -617,7 +617,10 @@ try{
  assert((await desktop.locator("main").innerText()).includes("Key idea 2"),"Catch-up step did not advance");
  await screen(desktop,"human-vaccines");
  await desktop.goto(base+"/human-biology/#catchup/f170/3.2.1",{waitUntil:"load"});
- await desktop.locator("[data-hb-model-step]").waitFor({state:"visible"});
+ // One-page lesson: the reflex tracer sits with the pathway teaching, after the opening check.
+ const reflexOpening=desktop.locator('[data-hb-seq-card="pre"]');
+ await reflexOpening.getByText("A muscle or gland that produces a response.").click();
+ await reflexOpening.getByRole("button",{name:"Check",exact:true}).click();
  await desktop.getByText("Trace a withdrawal reflex",{exact:true}).click();
  const reflex=desktop.locator('science-sequence[kind="reflex"]');
  await reflex.locator("svg").waitFor({state:"visible"});

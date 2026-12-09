@@ -23,22 +23,28 @@
       '</tbody></table></div>';
   }
 
-  function inputHTML(lesson, item, headingId) {
+  function inputHTML(lesson, item, headingId, context) {
     const parts = [];
     (item.paragraphs || []).forEach(text => parts.push('<p>' + esc(text) + '</p>'));
     (typeof item.figures === "function" ? item.figures() : item.figures || []).forEach(figure => parts.push(T().renderDiagram(figure)));
+    (typeof item.photos === "function" ? item.photos() : item.photos || []).forEach(photo => parts.push(T().renderPhoto(photo)));
     (item.explain || []).forEach(index => {
       parts.push('<p>' + esc(lesson.explain[index]) + '</p>');
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
+    if (item.media) parts.push('<lesson-media resource="' + esc(item.media) + '"></lesson-media>');
+    if (item.graph && lesson.graph && window.KeystoneHumanSkills?.graphHTML) parts.push(window.KeystoneHumanSkills.graphHTML(lesson.graph));
     if (item.table) parts.push(table(lesson.compare || lesson.table));
     // Photos and figures that belong after a table, such as the examples of each image type.
     (typeof item.afterTable === "function" ? item.afterTable() : item.afterTable || []).forEach(figure =>
       parts.push(figure.credit || figure.source ? T().renderPhoto(figure) : T().renderDiagram(figure)));
     // Practice questions deep-link to the section that explains them (`explanation: "comparison"`).
-    const anchor = item.explanation ? ' data-hb-explanation="' + esc(item.explanation) + '" tabindex="-1"' : "";
-    return '<section class="paper panel hb-seq-input"' + anchor + '><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + '</section>';
+    // `review: [2, 3]` names the worked steps (?review=n links from practice) this section teaches.
+    const anchor = (item.explanation ? ' data-hb-explanation="' + esc(item.explanation) + '"' : "") +
+      (item.review ? ' data-hb-review="' + [].concat(item.review).join(" ") + '"' : "") +
+      (item.explanation || item.review ? ' tabindex="-1"' : "");
+    return '<section class="paper panel hb-seq-input"' + anchor + '><h2 id="' + headingId + '">' + esc(item.heading) + '</h2>' + parts.join("") + (item.visual && context ? (context.inline || "") + (context.modelVisual || "") : "") + '</section>';
   }
 
   function card(q, id, reteachId, hidden) {
@@ -50,7 +56,7 @@
     const reteach = q.reteach || "Read the teaching above again, then try the question.";
     return '<form class="hb-seq-card" data-hb-seq-card="' + id + '" novalidate' + (hidden ? ' hidden' : '') + '>' +
       (q.label ? '<p class="hb-seq-label">' + esc(q.label) + '</p>' : '') +
-      (q.photo ? T().renderPhoto(q.photo) : "") + (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
+      (q.photo ? T().renderPhoto(q.photo) : "") + (q.photos || []).map(photo => T().renderPhoto(photo)).join("") + (q.diagrams || []).map(d => T().renderDiagram(d)).join("") + (q.table ? table(q.table) : "") + '<fieldset><legend id="' + name + '-prompt">' + esc(q.prompt) + '</legend>' + inputs + '</fieldset>' +
       '<div class="actions hb-controls"><button type="submit" class="button primary">Check</button>' +
       ((q.hints || []).length ? '<button type="button" class="button secondary" data-hb-seq="hint">Hint</button>' : '') +
       '<button type="button" class="button secondary" data-hb-seq="reteach" aria-expanded="false">Reteach</button>' +
@@ -74,7 +80,7 @@
       const base = itemId(item, at);
       if (item.type === "input") {
         lastInput = inputIds[item.key || at];
-        return inputHTML(lesson, item, lastInput);
+        return inputHTML(lesson, item, lastInput, context);
       }
       const back = item.reteachInput ? inputIds[item.reteachInput] : lastInput;
       if (item.type === "ask") {
@@ -89,7 +95,7 @@
       (context.method || "") + (context.related || "") + '</div>';
   }
 
-  function mount(root, key, lesson) {
+  function mount(root, key, lesson, review) {
     const record = load()[key] || {};
     const questionById = {};
     lesson.flow.forEach((item, at) => {
@@ -211,6 +217,10 @@
       cards.forEach((c, i) => { c.hidden = i !== show; });
       cards[show].hbWords?.();
     });
+
+    // A Reteach link from practice (`?review=3`) lands on the teaching for that worked step.
+    const target = review && root.querySelector('.hb-seq-input[data-hb-review~="' + review + '"]');
+    if (target) { target.scrollIntoView({ block: "start" }); target.focus({ preventScroll: true }); }
   }
 
   window.KeystoneHumanSequence = { render, mount };

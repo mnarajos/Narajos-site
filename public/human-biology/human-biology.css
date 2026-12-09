@@ -470,3 +470,5 @@ header.top .bar{flex-wrap:wrap;row-gap:.25rem}
 .bar .brand{min-width:0;flex:0 1 auto}
 .bar .brand .btxt{min-width:0;overflow-wrap:anywhere}
 @media(max-width:480px){.bar #site-home{padding:8px}.bar #site-home span{display:none}}
+.hb-sequence>*,.hb-seq-card fieldset{min-width:0}
+.hb-seq-card legend,.hb-seq-card .hb-teach-option span,.hb-seq-input p,.hb-seq-input h2{overflow-wrap:anywhere}
