@@ -234,7 +234,7 @@ function unitStats(u){var qs=filter(u,"all"),seen=0,weak=0;
  qs.forEach(function(q){var p=progress[q.id];if(p&&p.seen){seen++;if(needsPractice(p))weak++;}});
  return {questions:qs.length,seen:seen,weak:weak};}
 function source(){return '<p class="k-source">Original revision questions mapped against <a href="https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf" target="_blank" rel="noopener">OCR specification v8</a> and informed by the <a href="https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/assessment/" target="_blank" rel="noopener">public sample assessment materials</a>. Examples are not official OCR questions, and sample alignment does not imply exam frequency.</p>';}
-function title(u){var U=unitMeta(u);return u.toUpperCase()+" · "+(U?U.title:"Human Biology");}
+function title(u){var U=unitMeta(u),code=u.toUpperCase(),name=U?String(U.title).replace(new RegExp("^"+code+"\\s*[·:\\-–]?\\s*","i"),""):"Human Biology";return code+" · "+name;}
 function show(html){if(render)render(html);}
 function unitRow(route,label,number){
  return '<li><a href="#'+esc(route)+'">'+(number?'<span class="hb-unit-code">'+esc(number)+'</span>':"")+
