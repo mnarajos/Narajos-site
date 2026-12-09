@@ -54,7 +54,7 @@ const KOCH=[['<circle cx="20" cy="22" r="9"/><circle cx="42" cy="22" r="9"/><pat
  ['<ellipse cx="30" cy="30" rx="22" ry="9"/><circle cx="24" cy="28" r="2"/><circle cx="34" cy="31" r="2"/><circle cx="30" cy="26" r="2"/>',"It is isolated and grown in a pure culture"],
  ['<path d="M14 40 c0 -10 8 -14 16 -14 s16 4 16 14z"/><circle cx="30" cy="16" r="7"/><path d="M48 10 l-8 8"/>',"The pure culture causes the same disease when given to a healthy host"],
  ['<ellipse cx="30" cy="30" rx="22" ry="9"/><path d="M22 28 h16 M30 20 v16"/>',"The same microorganism is isolated again from that host"]];
-function kochHTML(){return`<div class="fig app"><h3 class="figh">Koch's postulates</h3><ol class="strip k4">${KOCH.map((g,i)=>`<li><span class="sn">${i+1}</span><svg viewBox="0 0 60 48" aria-hidden="true"><g class="ic">${g[0]}</g></svg><span>${g[1]}</span></li>`).join("")}</ol><p class="spec">All four must be met to show that a particular microorganism causes a particular disease.</p></div>`;}
+function kochHTML(){return`<div class="fig app"><h3 class="figh">Koch's postulates</h3><ol class="strip k4" tabindex="0" aria-label="Koch's postulates">${KOCH.map((g,i)=>`<li><span class="sn">${i+1}</span><svg viewBox="0 0 60 48" aria-hidden="true"><g class="ic">${g[0]}</g></svg><span>${g[1]}</span></li>`).join("")}</ol><p class="spec">All four must be met to show that a particular microorganism causes a particular disease.</p></div>`;}
 function milkHTML(){const X=t=>50+t/72*320,Y=v=>190-(v-2)/7*170;let s=`<svg viewBox="0 0 400 240" role="img" aria-label="Graph of bacteria per cm³ of milk on a log scale against time in hours, up to 72 hours. At 20 °C the number rises after a short lag and levels off near 10 to the power 9 by about 24 hours. At 5 °C the lag is much longer and the number rises slowly, reaching about 10 to the power 6 by 72 hours." class="dgm"><rect width="400" height="240" class="gbg"/>`;
  for(let e=2;e<=9;e++)s+=`<path d="M50 ${Y(e)} H370" class="ggrid"/><text x="44" y="${Y(e)+4}" text-anchor="end" class="rnum ax">10${"⁰¹²³⁴⁵⁶⁷⁸⁹"[e]}</text>`;
  for(let t=0;t<=72;t+=12)s+=`<text x="${X(t)}" y="208" text-anchor="middle" class="rnum ax">${t}</text>`;
@@ -100,7 +100,7 @@ const GL=[['<path d="M8 36 h44 M20 36 l4 -18 h12 l4 18 M30 6 c-4 5 0 8 0 10 2 -2
 //@@ human
  ['<circle cx="30" cy="22" r="16"/><path d="M14 22 h32 M14 18 v8 M46 18 v8"/>',"Measure the clear zones, lid on"]];
 //@@ end
-const GLANCE=`<ol class="strip">${GL.map((g,i)=>`<li><span class="sn">${i+1}</span><svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic">${g[0]}</g></svg><span>${g[1]}</span></li>`).join("")}</ol>`;
+const GLANCE=`<ol class="strip" tabindex="0" aria-label="Method at a glance">${GL.map((g,i)=>`<li><span class="sn">${i+1}</span><svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic">${g[0]}</g></svg><span>${g[1]}</span></li>`).join("")}</ol>`;
 const SECTIONS=[
 //@@ alevel
 {id:"core",area:"core",name:"Antibiotics and E. coli",model:"lab",intro:"Aseptic technique, a multi-disc ring and the clear zones it makes.",tasks:[
