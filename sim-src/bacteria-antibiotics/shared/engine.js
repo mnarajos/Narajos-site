@@ -141,7 +141,7 @@ function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res
 function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
 function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Other methods and variables</h2><p class="opt-note">Each card covers a kind of exam question about this practical. Open them in any order.</p></div><div class="hub">`;
  ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
-  h+=`<article class="vcard${s.key?" key":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p>${s.exam?`<p class="spec"><b>In the exam:</b> ${s.exam}</p>`:""}<p class="spec">${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
+  h+=`<article class="vcard${s.key?" vcard-main":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p>${s.exam?`<p class="spec"><b>In the exam:</b> ${s.exam}</p>`:""}<p class="spec">${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
  return h+"</div>";}
 let shownFor=null;
 function syncTaskView(at){if(panel==="data")renderData();}

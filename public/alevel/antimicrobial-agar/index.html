@@ -204,7 +204,7 @@ textarea:disabled{opacity:.85}
 /* RP11 v2: areas, hub, method comparison, visual strip */
 .phases .cnt{font-size:.8rem;font-weight:700;opacity:.8;margin-left:.2rem}
 .hub{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}@media (min-width:40rem){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-.vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem}.vcard.key{border-color:var(--tc)}
+.vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem}.vcard.vcard-main{border-color:var(--tc)}
 .vcard h3{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.vcard p{margin:0}.vcard .btn{align-self:flex-start;margin-top:auto}
 .strip{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.5rem;padding:0;margin:.3rem 0 .6rem}
 .strip li{background:var(--acc-soft);border-radius:10px;padding:.4rem;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.86rem;gap:.2rem}
@@ -1024,7 +1024,7 @@ function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res
 function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
 function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Other methods and variables</h2><p class="opt-note">Each card covers a kind of exam question about this practical. Open them in any order.</p></div><div class="hub">`;
  ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
-  h+=`<article class="vcard${s.key?" key":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p>${s.exam?`<p class="spec"><b>In the exam:</b> ${s.exam}</p>`:""}<p class="spec">${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
+  h+=`<article class="vcard${s.key?" vcard-main":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p>${s.exam?`<p class="spec"><b>In the exam:</b> ${s.exam}</p>`:""}<p class="spec">${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
  return h+"</div>";}
 let shownFor=null;
 function syncTaskView(at){if(panel==="data")renderData();}

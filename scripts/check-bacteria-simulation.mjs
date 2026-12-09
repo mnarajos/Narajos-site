@@ -149,6 +149,10 @@ async function core(name, c) {
 async function investigate(name, c) {
   const {page, errors} = await open(name, c, {width: 1400, height: 1000});
   await page.evaluate(() => window.__rp6.goArea('explore')); await page.waitForTimeout(100);
+  // Hub cards must stack their content (a class clash once made the first card a four-column grid with a ringed label).
+  const cards = await page.evaluate(() => [...document.querySelectorAll('.hub .vcard')].map(c => [getComputedStyle(c).display, getComputedStyle(c.querySelector('b')).borderRadius]));
+  assert.ok(cards.length >= 1, `${name}: hub shows its cards`);
+  for (const [d, r] of cards) { assert.equal(d, 'flex', `${name}: hub card is a stacked flex column`); assert.equal(r, '0px', `${name}: bold label in a hub card has no ring`); }
   const secs = await page.evaluate(() => window.__rp6.SECTIONS.map((s, i) => [i, s.id, s.area]).filter(x => x[2] === 'explore'));
   const log = [];
   for (const [i] of secs) {
