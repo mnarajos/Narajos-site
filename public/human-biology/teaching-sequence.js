@@ -77,7 +77,7 @@
       // A set shows one question at a time in the same frame.
       return '<section class="paper panel hb-seq-set" data-hb-seq-set><p class="hb-zone-label hb-zone-question">Questions</p>' + (item.heading ? '<h2>' + esc(item.heading) + '</h2>' : '') +
         (item.intro ? '<p>' + esc(item.intro) + '</p>' : '') +
-        item.qs.map((q, i) => card(q, base + "-" + i, back, i > 0)).join("") + '</section>';
+        item.qs.map((q, i) => card(q, q.id || base + "-" + i, back, i > 0)).join("") + '</section>';
     }).join("");
     return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + body +
       (context.method || "") + (context.related || "") + '</div>';
@@ -89,7 +89,7 @@
     lesson.flow.forEach((item, at) => {
       const base = itemId(item, at);
       if (item.type === "ask") questionById[base] = item.q;
-      if (item.type === "set") item.qs.forEach((q, i) => { questionById[base + "-" + i] = q; });
+      if (item.type === "set") item.qs.forEach((q, i) => { questionById[q.id || base + "-" + i] = q; });
     });
     const save = () => store(key, record);
 

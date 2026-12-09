@@ -92,10 +92,15 @@ export async function checkHumanSequence113(browser, base) {
     const reading = await page.locator(".hb-seq-input h2").allInnerTexts();
     assert.deepEqual(reading, ["The nucleus and nucleolus", "Mitochondria", "Rough and smooth ER, and ribosomes", "The Golgi and lysosomes"]);
     assert.equal(await page.locator(".hb-seq-input img").count(), 5, "every teaching diagram is still shown");
-    const trace = page.locator("[data-hb-seq-set]").filter({ hasText: "Trace a secreted enzyme through the cell" });
+    const trace = page.locator("[data-hb-seq-set]").filter({ hasText: "trace a secreted enzyme" });
     assert.equal(await trace.locator("[data-hb-seq-card]:not([hidden])").count(), 1);
+    assert.equal(await trace.locator("[data-hb-seq-card]").count(), 4, "the Golgi recall and the three traced questions share one frame");
     assert.equal(await trace.locator("img").count(), 3, "worked-example diagrams sit beside their questions");
-    const first = trace.locator("[data-hb-seq-card]").first();
+    const recall = trace.locator('[data-hb-seq-card="golgi"]');
+    await recall.getByLabel("It modifies and sorts the protein.").check();
+    await recall.getByRole("button", { name: "Check", exact: true }).click();
+    await recall.getByRole("button", { name: "Next question" }).click();
+    const first = trace.locator('[data-hb-seq-card="trace-0"]');
     await first.getByRole("button", { name: "Hint", exact: true }).click();
     assert.equal(await first.locator(".hb-hints li").count(), 1);
     await first.getByLabel(/Made on ribosomes attached/).check();
