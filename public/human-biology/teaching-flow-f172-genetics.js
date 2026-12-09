@@ -107,7 +107,7 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "gene", heading: "Genes, alleles and homologous chromosomes", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "gene", heading: "Name the gene and its alleles", reteachInput: "gene", qs: gene },
-      { type: "input", key: "meiosis", heading: "Tracking one homologous pair through meiosis", paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "meiosis", table: true, heading: "Tracking one homologous pair through meiosis", paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "meiosis", heading: "Follow the chromosomes", reteachInput: "meiosis", qs: meiosis },
       { type: "input", key: "mitosis", heading: "The same pair in mitosis", paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "mitosis", qs: recap },
@@ -199,9 +199,9 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "genotype", heading: "Genotype and phenotype", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
+      { type: "input", key: "genotype", prior: true, heading: "Genotype and phenotype", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "genotype", heading: "Link alleles to characteristics", reteachInput: "genotype", qs: genotype },
-      { type: "input", key: "square", heading: "Build the Punnett square", paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "input", key: "square", table: true, heading: "Build the Punnett square", paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "square", heading: "Read the square", reteachInput: "square", qs: square },
       { type: "input", key: "conditional", heading: "When information removes an outcome", paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "conditional", qs: guided },

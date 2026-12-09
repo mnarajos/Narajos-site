@@ -75,7 +75,7 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "structures", heading: "Central and peripheral structures", paragraphs: [lesson.explain[0]] },
+      { type: "input", key: "structures", prior: true, heading: "Central and peripheral structures", paragraphs: [lesson.explain[0]] },
       { type: "set", id: "structures", heading: "Name the structures", reteachInput: "structures", qs: structures },
       { type: "input", key: "route", heading: "A sensory-to-motor route", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0]) },
       { type: "set", id: "route", heading: "Follow the signal", reteachInput: "route", qs: route },
@@ -160,11 +160,11 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "channels", heading: "Ion movements in an action potential", paragraphs: [lesson.explain[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
+      { type: "input", key: "channels", heading: "Ion movements in an action potential", media: "neuron-action-potential", paragraphs: [lesson.explain[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "channels", heading: "Name the ion movements", reteachInput: "channels", qs: channels },
-      { type: "input", key: "synapse", heading: "Crossing a chemical synapse", paragraphs: lesson.model.slice(0, 5), figures: () => flat(lesson.modelDiagrams, [0]) },
+      { type: "input", key: "synapse", heading: "Crossing a chemical synapse", paragraphs: lesson.model.slice(0, 5), figures: () => flat(lesson.modelDiagrams, [0]), visual: true },
       { type: "set", id: "synapse", heading: "Predict a synaptic change", reteachInput: "synapse", qs: synapse },
-      { type: "input", key: "threshold", heading: "Excitation, inhibition and threshold", paragraphs: [lesson.model[5]], figures: () => flat(lesson.modelDiagrams, [5]) },
+      { type: "input", key: "threshold", heading: "Excitation, inhibition and threshold", paragraphs: [lesson.model[5]], table: true, focus: lesson.focusCells[5], figures: () => flat(lesson.modelDiagrams, [5]) },
       { type: "set", id: "threshold", heading: "Compare with threshold", reteachInput: "threshold", qs: threshold },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -362,7 +362,7 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "methods", heading: "EEG, MRI and CT", paragraphs: [lesson.explain[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
+      { type: "input", key: "methods", table: true, heading: "EEG, MRI and CT", paragraphs: [lesson.explain[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "methods", heading: "Name each method", reteachInput: "methods", qs: methods },
       { type: "input", key: "choose", heading: "Match the method to the evidence", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "choose", heading: "Choose a method", reteachInput: "choose", qs: choose },

@@ -150,11 +150,11 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "digestion", heading: "Digestion of starch", paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => flat(lesson.modelDiagrams, [0]) },
+      { type: "input", key: "digestion", prior: true, heading: "Digestion of starch", paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => flat(lesson.modelDiagrams, [0]) },
       { type: "set", id: "digestion", heading: "Separate digestion from absorption", reteachInput: "digestion", qs: digestion },
       { type: "input", key: "absorption", heading: "Absorption of glucose", paragraphs: [lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [1]) },
       { type: "set", id: "absorption", heading: "Predict an absorption change", reteachInput: "absorption", qs: absorption },
-      { type: "input", key: "use", heading: "Using glucose in the body", paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
+      { type: "input", key: "use", table: true, heading: "Using glucose in the body", paragraphs: [lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "use", qs: use },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -238,7 +238,7 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "bmi", heading: "What BMI shows and what it does not", paragraphs: [lesson.explain[0], lesson.model[0]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "bmi", heading: "Use BMI with care", reteachInput: "bmi", qs: bmi },
-      { type: "input", key: "records", heading: "Dietary records and biomarkers", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
+      { type: "input", key: "records", table: true, heading: "Dietary records and biomarkers", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "records", heading: "Match the evidence to the question", reteachInput: "records", qs: records },
       { type: "input", key: "worked", heading: "Comparing a record with a blood marker", paragraphs: [lesson.model[1], lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: worked },

@@ -100,7 +100,7 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "methods", heading: "Three imaging methods", paragraphs: [lesson.explain[0]], photos: () => flat(lesson.explainPhotos, [0]) },
+      { type: "input", key: "methods", prior: true, heading: "Three imaging methods", paragraphs: [lesson.explain[0]], photos: () => flat(lesson.explainPhotos, [0]) },
       { type: "set", id: "methods", heading: "Match the method to the sample", reteachInput: "methods", qs: methods },
       { type: "input", key: "worked", heading: "Choose a view and read the scale", paragraphs: lesson.model, photos: () => flat(lesson.modelPhotos, [0]), figures: () => flat(lesson.modelDiagrams, [1]), visual: true },
       { type: "set", id: "worked", heading: "Interpret the micrographs", reteachInput: "worked", qs: worked },

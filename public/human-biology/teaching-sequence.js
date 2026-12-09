@@ -26,11 +26,13 @@
     try { const all = load(); all[key] = value; localStorage.setItem(storageKey, JSON.stringify(all)); } catch (_) { /* works without storage */ }
   }
 
-  function table(data) {
+  // `focus` (optional) lists "row:column" cells of the body to emphasise, as the staged layout did.
+  function table(data, focus) {
     if (!data) return "";
+    const marked = new Set(focus || []);
     return '<div class="hb-teach-table-scroll" role="region" tabindex="0" aria-label="' + esc(data.caption) + '"><table class="hb-teach-table' + (data.compactScreening ? ' hb-teach-table--screening' : '') + '"><caption>' + esc(data.caption) + '</caption><thead><tr>' +
       data.head.map(c => '<th scope="col">' + esc(c) + '</th>').join("") + '</tr></thead><tbody>' +
-      data.rows.map(r => '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map(c => '<td>' + esc(c) + '</td>').join("") + '</tr>').join("") +
+      data.rows.map((r, ri) => '<tr><th scope="row">' + esc(r[0]) + '</th>' + r.slice(1).map((c, ci) => marked.has(ri + ":" + ci) ? '<td class="hb-cell-focus" data-hb-cell="' + ri + ":" + ci + '">' + esc(c) + '</td>' : '<td>' + esc(c) + '</td>').join("") + '</tr>').join("") +
       '</tbody></table></div>';
   }
 
@@ -48,9 +50,9 @@
     if (item.prior && lesson.prior) parts.push('<p class="hb-seq-prior"><a href="#catchup/' + esc(lesson.prior[0]) + '">' + esc(lesson.prior[1]) + '</a></p>');
     if (item.media) parts.push('<lesson-media resource="' + esc(item.media) + '"></lesson-media>');
     if (item.graph && lesson.graph && window.KeystoneHumanSkills?.graphHTML) parts.push(window.KeystoneHumanSkills.graphHTML(lesson.graph));
-    if (item.table) parts.push(table(lesson.compare || lesson.table));
+    if (item.table) parts.push(table(lesson.compare || lesson.table, item.focus));
     // The lesson's own data table (`dataTable: true`), when the comparison table is a different one.
-    if (item.dataTable) parts.push(table(lesson.table));
+    if (item.dataTable) parts.push(table(lesson.table, item.focus));
     // Photos and figures that belong after a table, such as the examples of each image type.
     (typeof item.afterTable === "function" ? item.afterTable() : item.afterTable || []).forEach(figure =>
       parts.push(figure.credit || figure.source ? T().renderPhoto(figure) : T().renderDiagram(figure)));

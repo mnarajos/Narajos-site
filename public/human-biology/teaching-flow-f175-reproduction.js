@@ -66,9 +66,9 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "booking", heading: "What the first appointment is for", paragraphs: [lesson.explain[0], lesson.model[0], lesson.model[1]], figures: () => flat(lesson.explainDiagrams, [0]) },
+      { type: "input", key: "booking", prior: true, heading: "What the first appointment is for", paragraphs: [lesson.explain[0], lesson.model[0], lesson.model[1]], figures: () => flat(lesson.explainDiagrams, [0]) },
       { type: "set", id: "booking", heading: "Separate history from measurement", reteachInput: "booking", qs: booking },
-      { type: "input", key: "monitoring", heading: "Tracking development later", paragraphs: [lesson.explain[1], lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
+      { type: "input", key: "monitoring", table: true, heading: "Tracking development later", paragraphs: [lesson.explain[1], lesson.model[2]], figures: () => flat(lesson.modelDiagrams, [2]) },
       { type: "set", id: "monitoring", heading: "Choose the evidence", reteachInput: "monitoring", qs: monitoring },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);
@@ -144,11 +144,11 @@
 
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
-      { type: "input", key: "routes", heading: "The two routes", paragraphs: [lesson.explain[0], lesson.explain[1]], figures: () => flat(lesson.explainDiagrams, [0, 1]) },
+      { type: "input", key: "routes", prior: true, heading: "The two routes", paragraphs: [lesson.explain[0], lesson.explain[1]], figures: () => flat(lesson.explainDiagrams, [0, 1]) },
       { type: "set", id: "routes", heading: "Trace each route", reteachInput: "routes", qs: routes },
       { type: "input", key: "hormones", heading: "FSH, LH and release", paragraphs: [lesson.model[0], lesson.model[1]], figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "hormones", heading: "Order the hormone events", reteachInput: "hormones", qs: hormones },
-      { type: "input", key: "meeting", heading: "Where the gametes meet", paragraphs: [lesson.model[2], lesson.model[3]], figures: () => flat(lesson.modelDiagrams, [2, 3]) },
+      { type: "input", key: "meeting", heading: "Where the gametes meet", paragraphs: [lesson.model[2], lesson.model[3]], figures: () => flat(lesson.modelDiagrams, [2, 3]), visual: true },
       { type: "set", id: "meeting", heading: "Check the conditions for fertilisation", reteachInput: "meeting", qs: meeting },
       { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
     ]);

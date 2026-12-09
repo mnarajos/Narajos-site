@@ -365,7 +365,7 @@ export async function checkHumanCatchup(browser, base) {
     // f170/3.3.1 is a one-page lesson; checkHumanSequenceWalkthrough covers its figures and photographs.
 
     await open("catchup/f175/a1");
-    await expand(page.locator(".hb-teach-stage").first());
+    await page.locator(".hb-sequence").waitFor();
     await page.getByText("Open the reproductive pathway model", { exact: true }).press("Enter");
     const reproduction = page.locator("#krp-model");
     await reproduction.getByRole("button", { name: /FSH Develop/ }).press("Enter");
@@ -531,8 +531,8 @@ export async function checkHumanCatchup(browser, base) {
     await page.getByRole("button", { name: /^Check$/ }).press("Enter");
     await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
     await page.locator("#leave-confirm").press("Enter");
-    await page.locator('[data-hb-model-step="2"] [aria-current="step"]').waitFor();
-    assert(await page.getByText(/Random allocation reduces systematic differences/).isVisible());
+    await page.locator(".hb-sequence").waitFor({state: "visible"});
+    assert(await page.getByText(/Random allocation reduces systematic differences/).first().isVisible());
     assert.equal(await page.locator('a[href="#' + f177Route + '"]').count(), 1, "Show just one return to the same question");
     await page.getByRole("link", { name: "Resume question set" }).press("Enter");
     await page.getByRole("heading", { name: "Not yet" }).waitFor();
