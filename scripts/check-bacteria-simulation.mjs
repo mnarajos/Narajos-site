@@ -316,6 +316,16 @@ async function lessonLinks() {
       assert.ok(await link.isVisible(), `${route}: link visible`);
     }
   }
+  // The F170 unit overview also lists the simulation, once, under the last bacteria lesson.
+  await page.goto(`${base}/human-biology/#catchup/f170`);
+  await page.waitForSelector('main h1');
+  const row = page.locator('a[data-hb-simulation-row]');
+  assert.equal(await row.count(), 1, 'F170 overview: one simulation row');
+  assert.equal(await row.getAttribute('href'), '/human-biology/bacteria-antibiotics/');
+  assert.equal(await row.getAttribute('target'), '_blank');
+  assert.match(await row.getAttribute('rel'), /noopener/);
+  assert.match((await row.textContent()).replace(/\s+/g, ' '), /Simulation ?Bacteria and antibiotics: open simulation \(opens in a new tab\)/);
+  assert.equal(await row.evaluate(e => e.previousElementSibling && e.previousElementSibling.getAttribute('href')), '#catchup/f170/4.1.4', 'row sits directly under lesson 4.1.4');
   assert.deepEqual(errors, [], 'console errors on the lesson pages');
   await page.close();
 }
