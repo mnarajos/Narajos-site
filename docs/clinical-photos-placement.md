@@ -139,4 +139,6 @@ Single-choice questions with the photo above the stem, no credit and no caption.
 
 Lessons converted to flows (F171 to F177) build each step from chosen explanation paragraphs, so a photo added to `explainDiagrams` is not always shown. `place()` in `clinical-photos-teaching-figures.js` therefore also adds the photo to the flow step that shows the same paragraph. If a paragraph is no longer on the page, pass the step key as a fourth argument (the consent form uses `'consent'`). Otherwise the photo is left out.
 
-Photos left out after the flow conversion, because the text they illustrated was replaced: bacterial-conjugation-pilus (F171 2.1 and a2), occupational-therapy and speech-therapy-cards (F171 2.2), baby-stethoscope-check and counselling-session (F171 2.3), handwashing-home-dog (F171 1.3.1 worms).
+Photos re-placed on the flow steps that now cover their topic: occupational-therapy (F171 2.2, step "What a management therapy can change"), baby-stethoscope-check (F171 2.3, step "Four different purposes", caption extended to name prevention and monitoring) and handwashing-home-dog (F171 1.3.1 worms, step "Two parasites, two preventive decisions").
+
+Photos left out, because the text they illustrated was replaced and no current step covers it: bacterial-conjugation-pilus (F171 2.1 and a2 now teach fracture treatment), counselling-session on F171 2.3 (meal plans and counselling are no longer taught there; it stays on F174 4.3.3) and speech-therapy-cards on F171 2.2 (it stays on F171 1.2.1 movement).

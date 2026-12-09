@@ -234,7 +234,7 @@
  place('f171/2.2', 0, photos.physio);
  place('f171/2.2', 1, photos.dialysis);
  place('f171/2.3', 0, photos.pool);
- place('f171/2.3', 1, { ...photos.baby, caption: 'A routine baby check, with the parent present.' });
+ place('f171/2.3', 1, { ...photos.baby, caption: 'A routine baby check, with the parent present. Routine checks are a form of prevention and monitoring.' }, 'purposes');
  // F171 immunity and vaccines.
  place('f171/3.2.2', 0, photos.vaccination);
  place('f171/3.2.2', 0, photos.polio);
@@ -260,12 +260,9 @@ place('f171/4.2.2', 0, photos.daily);
  place('f171/1.3.1.bacteria', 0, photos.tick);
  place('f171/1.3.1.worms', 0, photos.fluke);
  place('f171/1.3.1.worms', 0, photos.farmer);
- place('f171/2.2', 3, photos.ot);
- place('f171/2.2', 3, photos.slt);
+ place('f171/2.2', 3, photos.ot, 'outcomes');
  place('f171/1.2.1.movement', 3, photos.rollator);
- place('f171/2.3', 2, photos.counselling);
- place('f171/2.1', 2, photos.pilus);
- place('f171/1.3.1.worms', 1, photos.handwashHome);
+ place('f171/1.3.1.worms', 1, photos.handwashHome, 'compare');
  place('f171/1.2.1.movement', 2, photos.slt);
  place('f172/a3', 1, photos.counselling);
  place('f174/4.3.3', 0, photos.counselling);
