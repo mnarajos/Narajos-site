@@ -21,7 +21,7 @@ Lesson data: Year 9 in `public/assets/school-catchup-year9.js` (steps accept `im
 
 ## Licensing
 
-The site shows no visible credit line on photographs. Public-domain and CC0 files allow that. CC BY and CC BY-SA files require attribution, so they cannot go in with no visible credit unless credits are published somewhere the licence accepts, for example a credits page linked from the lesson. Decide which before downloading anything that is not public domain. The existing great crested grebe photo in `docs/catchup-visual-asset-sources.md` is the precedent for a credited figure.
+Decided by the site owner: the owner's own original images carry no visible credit. Creative Commons images (CC BY, CC BY-SA) carry a visible credit. Public-domain and CC0 files need none, but record them in the sources doc anyway. The existing great crested grebe photo in `docs/catchup-visual-asset-sources.md` is the precedent for a credited figure: creator, source link, licence and "resized and converted to WebP".
 
 Record the file page URL, author, licence and date checked in `docs/catchup-visual-asset-sources.md` for every file that is added.
 
