@@ -5,6 +5,7 @@ import { priorityCatchup, distanceWorkedGraph, velocityWorkedGraph } from "./gcs
 import { gcseStepVisuals } from "./gcse-step-visuals.js";
 import { moreGcseStepVisuals, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
+import { photo } from "./catchup-photos.js";
 
 function lesson(year, code, title, hook, notice, idea, visual, stages, independent, retry, higher) {
   return {year, code, title, hook, notice, idea, visual, higher,
@@ -746,7 +747,8 @@ gcseCatchup["reaction-profiles"].steps[1].visual = () => {
 };
 gcseCatchup["circuit-resistance"].steps[1].visual = () => {
   const group = document.createElement("div");
-  group.append(readableGcseFigure(() => gcseVisual(resistanceEvidence)), readableGcseFigure(hotFilament));
+  group.append(readableGcseFigure(() => gcseVisual(resistanceEvidence)), readableGcseFigure(hotFilament),
+    photo("filament", "A filament from a lamp", "The filament is a thin coil of tungsten wire. It becomes very hot when current passes through it, and its resistance rises as it heats."));
   return group;
 };
 for (const [id, indices] of Object.entries({"food-web-change": [0, 1], "reaction-rate": [0], "crude-oil": [1]})) {

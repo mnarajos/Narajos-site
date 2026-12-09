@@ -17,7 +17,15 @@ const photos = {
   lightning: ["Lightning over city.jpg", "Diegojaf22", "by/3.0", 720, 420,
     "A photograph of a lightning flash above a city at night."],
   "copper-deposit": ["Reaction of copper sulfate with iron.webm", "Hugo", "by/4.0", 640, 480,
-    "A reddish copper coating on iron shavings immersed in copper sulfate solution."]
+    "A reddish copper coating on iron shavings immersed in copper sulfate solution."],
+  "potassium-water": ["Potassium & water 39.jpg", "Ozone aurora / Philip Evans", "by-sa/3.0", 500, 622,
+    "A small glass beaker of water turned pink by indicator. A lilac flame burns at the surface where a piece of potassium is reacting."],
+  filament: ["Filament.jpg", "Lander777", "pd", 640, 454,
+    "A close-up of a coiled tungsten filament from a light bulb, held at one end by a support wire."],
+  "alpha-cloud-chamber": ["Alpha radiation in a cloud chamber.jpg", "Nuledo", "by-sa/4.0", 720, 405,
+    "White tracks in a cloud chamber from an alpha source. Most tracks are short and thick."],
+  "beta-cloud-chamber": ["Beta radiation in a cloud chamber.jpg", "Nuledo", "by-sa/4.0", 720, 405,
+    "White tracks in a cloud chamber from a beta source. Many tracks are thin and long, and some curve."]
 };
 
 function link(text, href) {
@@ -39,7 +47,8 @@ export function photo(id, title, note, tile = false) {
   const assetTitle = source.replace(/\.[^.]+$/, "");
   credit.append(link(assetTitle, "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(source.replaceAll(" ", "_"))),
     " · " + author + " · ",
-    link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
+    licence === "pd" ? "Public domain" :
+      link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
     (id === "copper-deposit" ? " · still from the video, converted to WebP" :
       id === "granite" ? " · converted to WebP" : " · resized and converted to WebP"));
   const caption = node("figcaption");

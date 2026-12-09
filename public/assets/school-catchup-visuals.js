@@ -1,5 +1,6 @@
 import { airSac, arrow, blue, circle, compare, diagram, ink, line, node, periodicOutline,
   picture, rust, steps, teal, text, violet } from "./catchup-models.js";
+import { photo } from "./catchup-photos.js";
 
 function cells() {
   const host = node("div");
@@ -217,6 +218,10 @@ export function year9OpeningSupplement(id) {
     const media = node("lesson-media");
     media.setAttribute("resource", "atom-symbol");
     return media;
+  }
+  if (id === "periodic-table") {
+    return photo("potassium-water", "Potassium reacting with water",
+      "A Group 1 metal in water gives off hydrogen and leaves an alkaline solution, which turns the indicator pink. Lithium and sodium react in the same way, but less vigorously.");
   }
   return id === "energy-transfer" ? efficiencyNote() : id === "gas-exchange" ? maintainedGradient() : null;
 }

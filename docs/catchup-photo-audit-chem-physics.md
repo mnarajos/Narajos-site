@@ -1,6 +1,6 @@
 # Photo audit: Year 9 Chemistry 1 and 2, GCSE P2, P3, P4
 
-Status: audit and candidate list only. No image files are added yet, because Wikimedia Commons could not be downloaded from the session that wrote this (the network proxy blocks `commons.wikimedia.org` and `upload.wikimedia.org` from the shell). Licences marked "check" were not visible in the search snippets and must be read on the file page before download.
+Status: done for the lessons where a photo adds something. Three photographs, four image files, are placed (see the sources doc). The lessons marked "Not yet" or "No" below stay without photos.
 
 Lesson data: Year 9 in `public/assets/school-catchup-year9.js` (steps accept `image: [src, alt]`); GCSE in `public/assets/gcse-catchup-data.js`. Whether the GCSE lesson renderer accepts a photo is not yet confirmed; see "Mechanism" below.
 
@@ -9,7 +9,7 @@ Lesson data: Year 9 in `public/assets/school-catchup-year9.js` (steps accept `im
 | Lesson | Photo? | Why | Candidates (Commons file page) | Licence |
 | --- | --- | --- | --- | --- |
 | Y9 C1 Atomic number and isotopes | No | The teaching is about particle counts in a table. A photo adds nothing. | none | n/a |
-| Y9 C1 Groups in the periodic table | Yes, one | The hook asks why lithium and sodium react alike. A real reaction with water shows the shared behaviour. | `File:Potassium & water 39.jpg` (740 x 920); `File:Kaaliumi reaktsioon veega.jpg` (2000 x 1125). Best would be sodium or lithium in water, none found yet. | check both |
+| Y9 C1 Groups in the periodic table | Yes, placed | The hook asks why lithium and sodium react alike. A real reaction with water shows the shared behaviour. | `File:Potassium & water 39.jpg` (740 x 920); `File:Kaaliumi reaktsioon veega.jpg` (2000 x 1125). Best would be sodium or lithium in water, none found yet. | check both |
 | Y9 C2 Ionic compounds and conductivity | Not yet | No still photo found that shows mobile ions. A conductivity-test rig or molten-salt electrolysis photo needs a separate search. | not searched | n/a |
 | Y9 C2 Melting molecular substances | No | Ice melting is self-explanatory and the point is bonds versus attractions between molecules, which a photo cannot show. | none | n/a |
 | GCSE P2 Resistance, current and electrical power | Yes, one | The lesson turns on the heated filament lamp curve, so a real filament helps. | `File:Lampe1.jpg` (800 x 600, whole lamp); `File:Filament.jpg` (887 x 629, magnified 200 W filament) | both stated public domain on their file pages; confirm |
@@ -27,10 +27,10 @@ Record the file page URL, author, licence and date checked in `docs/catchup-visu
 
 ## Mechanism
 
-Human Biology and A-level photos use `public/assets/clinical-photos/` and a per-course placement script. The Year 9 and GCSE catch-up lessons have no equivalent. Year 9 steps can already take `image: [src, alt]`. The GCSE lessons need checking in `public/assets/school-catchup-lesson.js` before choosing between a new placement script and extending the data.
+Photos use `photo()` in `public/assets/catchup-photos.js`, which builds the credit line. Year 9 Groups: `year9OpeningSupplement` in `school-catchup-visuals.js`. GCSE P4 radiation: the step map in `gcse-more-step-visuals.js`. GCSE P2 resistance: the step override in `gcse-catchup-data.js`. The visual integrity check needs an SVG in every GCSE step figure, so a photo goes in a group with a diagram.
 
-## Not done
+## Not placed
 
-- Commons files not downloaded, converted to 640 px WebP or placed.
-- No alt text or captions written yet. Captions only where the picture is not self-explanatory; none on Revise questions.
-- P3 heating curve and Y9 C2 conductivity not searched.
+- GCSE P2 parallel circuits: the only Commons candidate found was a hand drawing, not a photograph. A bench photo of lamps wired in parallel would need a fresh search.
+- Geiger counter photo (public domain) rejected: cluttered, and measurement is not what the lesson teaches.
+- P3 heating curve and Y9 C2 conductivity: not searched.

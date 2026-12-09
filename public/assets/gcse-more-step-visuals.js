@@ -1895,7 +1895,9 @@ export const moreGcseStepVisuals = {
   'salts-and-reactivity': {0:sulfateSalt,1:saltsAndCrystals},
   'electromagnetic-spectrum': {0:spectrumAndWaves,1:emSpectrum,2:emApplications},
   'prevention-and-medicines': {0:transmissionAndPrevention,1:antibioticsAndSelection,2:testingAndTrials},
-  'radiation-types': {0:emissions,1:shieldingAndIonisation,2:alphaDecay},
+  'radiation-types': {0:emissions,1:() => grouped(shieldingAndIonisation,
+    () => photo('alpha-cloud-chamber', 'Alpha tracks in a cloud chamber', 'Each bright streak marks the path of an alpha particle. The tracks are short and thick because alpha is strongly ionising and is stopped quickly.'),
+    () => photo('beta-cloud-chamber', 'Beta tracks in a cloud chamber', 'Beta tracks are thinner and longer. Beta is less strongly ionising and travels further before it stops.')),2:alphaDecay},
   'circuit-resistance': {0:circuitMeters,2:electricalPower},
   'reproductive-hormones': {0:menstrualHormones,1:hormonesAndEffects,2:contraception},
   'carbon-cycling': {1:carbonReturnPaths,2:habitatAndProtection}
