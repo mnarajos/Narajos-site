@@ -17,7 +17,14 @@
     const last = lesson.flow.length - 1;
     lesson.flow.splice(last, 0, ...built);
   }
-  const input = (key, heading, paragraphs) => ({ type: "input", key, heading, paragraphs });
+  const fig = (file, height, alt, caption) => ({ src: "/human-biology/" + file + ".svg", width: 280, height, compact: true, alt, caption });
+  const FIGS = {
+    dna: [fig("f172-base-pairing", 330, "DNA strands A T G C and T A C G pair base by base. Messenger RNA copied from the bottom strand reads A U G C.", "A pairs with T and C pairs with G. In transcription the template strand is copied into mRNA, with U in place of T.")],
+    patterns: [fig("f172-x-linked-cross", 340, "A Punnett square of a carrier mother and an unaffected father. One of the two sons, the one receiving the recessive X, is affected.", "Sons receive their X from their mother, so half of this couple's sons are expected to be affected.")],
+    mutation: [fig("f172-substitution-insertion", 350, "TAC CGA TTG becomes TAC CTA TTG after a substitution, changing one codon, and TAC GCG ATT G after an insertion, changing every later codon.", "A substitution changes one codon at most. An insertion or deletion shifts the reading frame.")],
+    delivery: [fig("f172-in-vivo-ex-vivo", 360, "In vivo therapy treats cells inside the body. Ex vivo therapy removes cells, treats and checks them, then returns them.", "Ex vivo lets cells be checked before they are returned. Both treat body cells, so the change is not inherited.")]
+  };
+  const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {});
   const ask = (id, q) => ({ type: "ask", id, q });
 
   // ------------------------------------------------------------ a1 fundamentals
