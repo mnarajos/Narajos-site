@@ -1881,7 +1881,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     tasks: [
       {kind:"number", guided:true, prompt:"A carrier mother XᴴXʰ and unaffected father XᴴY have a daughter. What is the probability that this daughter is a carrier? Give a decimal.", answer:0.5, unit:"probability", hints:["A daughter receives her father's Xᴴ. Which X can she receive from her mother?"], why:"Among daughters, half receive Xʰ from the mother and are XᴴXʰ."},
-      {kind:"number", prompt:"The same parents have another child, whose sex is not yet known. What is the probability that this child is a carrier daughter? Give a decimal.", answer:0.25, unit:"probability", hints:["A carrier daughter must receive both Xᴴ from her father and Xʰ from her mother."], why:"P(daughter) × P(Xʰ from mother) = ½ × ½ = ¼."},
+      {kind:"number", prompt:"A carrier mother XᴴXʰ and an unaffected father XᴴY have a child whose sex is not yet known. Assuming the sexes are equally likely, what is the probability that this child is a carrier daughter? Give a decimal.", answer:0.25, unit:"probability", hints:["First consider the chance of a daughter, then which X she could inherit from her mother."], why:"P(daughter) × P(Xʰ from mother) = ½ × ½ = ¼."},
       {kind:"number", prompt:"Two heterozygous parents (Aa × Aa) have a child with an autosomal recessive condition. Assuming independent births, what is the probability their next two children both have the condition? Give a decimal.", answer:0.0625, unit:"probability", hints:["Find the probability of aa for one child, then consider both births."], why:"Each child has probability ¼ of aa, so the probability for both is ¼ × ¼ = 1/16 = 0.0625. The earlier child's outcome does not alter this."}
     ], catchup:"a7-pedigree", specification:"3.7.1", schemaVersion:1
   },
@@ -2219,7 +2219,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"In this model ee prevents pigment production. What is the phenotype of eeBb?", options:["No pigment", "Black", "Brown"], answer:0, hints:["Does the B locus have an effect if no pigment is made?"], why:"Without enzyme E, no pigment is made, so B does not affect the visible colour."},
-      {kind:"number", prompt:"With the same model, unlinked EeBb × EeBb produces 160 offspring. How many are expected to have no pigment?", answer:40, unit:"offspring", hints:["The no-pigment classes together occupy 4/16 of the expected offspring."], why:"4/16 × 160 = 40 expected offspring."},
+      {kind:"number", prompt:"In a model, ee prevents pigment production regardless of the B genotype. Unlinked EeBb × EeBb produces 160 offspring. How many are expected to have no pigment?", answer:40, unit:"offspring", hints:["Which genotype prevents pigment production, and how likely is it from this cross?"], why:"4/16 × 160 = 40 expected offspring."},
       {kind:"writing", hints:["Compare the phenotypes of the two ee genotype classes."], prompt:"Explain why the expected ratio is 9:3:4 rather than 9:3:3:1 in this example.", points:["ee prevents pigment production regardless of the genotype at B.","The eeB_ and eebb genotype classes therefore have the same no-pigment phenotype.","Their expected proportions 3/16 and 1/16 combine to 4/16."]}
     ], catchup:"a7-epistasis", specification:"3.7.1", schemaVersion:1
   },
