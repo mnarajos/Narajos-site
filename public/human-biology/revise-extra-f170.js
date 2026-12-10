@@ -39,7 +39,7 @@
       "br-cord-injury": "Loss of vision and of memory for recent events",
       "br-cerebrum-damage": "Loss of automatic control of the breathing rate",
       "br-temperature": "Medulla oblongata",
-      "br-meningitis": "The meninges pump blood around the brain and to the heart",
+      "br-meningitis": "The meninges carry impulses between the brain and the spinal cord",
       "br-pituitary": "It produces insulin and releases it into the blood",
       "ga-sperm-make": "The prostate gland below the bladder",
       "ga-acrosome": "It provides the energy for the tail to beat and move the sperm",
@@ -50,7 +50,7 @@
       "hm-pill": "They kill sperm directly in the vagina before they reach the egg",
       "hm-ivf": "To prevent ovulation entirely so the lining can be prepared instead",
       "ag-fsh-up": "The ovaries make more FSH as the number of follicles falls",
-      "ag-eggs": "Sperm cannot reach the uterus in older women",
+      "ag-eggs": "Older women make too much oestrogen, which blocks ovulation",
       "ag-male": "It stops completely at a fixed age for every man",
       "ag-hrt-risk": "Only the cost of treatment and the price of the patch",
       "ag-down": "Every pregnancy has a chromosomal condition, so all must be tested",
@@ -456,10 +456,10 @@
     ["It cushions it against impact", "It forms a hard shell around it", "It carries impulses to muscles", "It digests damaged cells"], 0,
     "CSF surrounds the brain and spinal cord and absorbs shocks.", "What does a fluid layer do in a knock?");
   Q("br-meningitis", "3.2.2", "apply", "Meningitis is inflammation of the meninges. Why is it serious?",
-    ["The meninges surround and protect the brain and spinal cord", "The meninges pump blood around the brain and to the heart", "The meninges produce insulin that the brain needs", "The meninges are in the lungs and protect the airways"], 0,
+    ["The meninges surround and protect the brain and spinal cord", "The meninges carry impulses between the brain and the spinal cord", "The meninges are the part of the brain that controls breathing", "The meninges make hormones that control the pituitary gland"], 0,
     "Inflammation of the coverings of the CNS can affect the brain and spinal cord beneath them.", "Where are the meninges?");
   Q("br-pituitary", "3.2.2", "core", "How does the hypothalamus influence the endocrine system?",
-    ["It controls hormone release by the pituitary gland", "It produces insulin", "It stores bile", "It contracts the heart"], 0,
+    ["It controls hormone release by the pituitary gland", "It produces insulin and releases it into the blood", "It releases adrenaline into the blood during stress", "It receives hormones from the pituitary and passes them on to target organs"], 0,
     "The hypothalamus sends signals to the pituitary, which releases hormones that act on other glands.", "Which gland lies below the hypothalamus?");
 
   // 3.3.1 reproductive tissues and gametes
@@ -476,7 +476,7 @@
     ["To release energy for the tail to move", "To store the sperm's DNA in the midpiece", "To make enzymes for fertilisation", "To attach the sperm to the egg"], 0,
     "Mitochondria release energy by respiration, which powers the beating tail.", "What does the tail need?");
   Q("ga-egg-size", "3.3.1", "apply", "Why is the egg cell much larger than a sperm cell?",
-    ["It contains cytoplasm with nutrients for early development", "It must swim further", "It has more chromosomes", "It contains many tails"], 0,
+    ["It contains cytoplasm with nutrients for early development", "It must swim much further than the sperm to reach the uterus", "It has more chromosomes", "It needs a large surface to be detected by the sperm"], 0,
     "The egg provides the cytoplasm and stored nutrients for the early embryo.", "What does the early embryo need?");
   Q("ga-haploid", "3.3.1", "core", "How many chromosomes does a human gamete contain?",
     ["23", "46", "92", "12"], 0,
@@ -499,27 +499,27 @@
     ["To maintain the uterine lining", "To trigger ovulation", "To stimulate follicle development", "To make sperm"], 0,
     "Progesterone, released by the corpus luteum, maintains the thickened lining.", "What must stay in place for implantation?");
   Q("hm-fall", "3.3.2", "apply", "If no pregnancy occurs, progesterone falls. What follows?",
-    ["The uterine lining breaks down and menstruation occurs", "Ovulation occurs immediately", "The lining thickens further", "FSH stops permanently"], 0,
+    ["The uterine lining breaks down and menstruation occurs", "Ovulation occurs immediately and the lining thickens further", "The corpus luteum begins to make more progesterone", "FSH stops permanently"], 0,
     "Without progesterone, the lining is not maintained, so it is shed.", "What did progesterone maintain?");
   Q("hm-pill", "3.3.2", "apply", "Combined contraceptive pills contain oestrogen and progesterone. How do they prevent pregnancy?",
-    ["They inhibit FSH and LH release, so ovulation does not occur", "They kill sperm directly", "They destroy the ovaries", "They increase LH to cause many ovulations"], 0,
+    ["They inhibit FSH and LH release, so ovulation does not occur", "They kill sperm directly in the vagina before they reach the egg", "They block the oviduct so sperm cannot reach the egg", "They increase LH to cause many ovulations"], 0,
     "High levels of these hormones inhibit FSH and LH, so follicles do not mature and no egg is released.", "Which hormones trigger ovulation?");
   Q("hm-graph", "3.3.2", "apply", "A hormone graph shows a sharp peak in LH on day 14. What is the most likely event on day 15?",
     ["An egg has been released", "Menstruation begins", "A new follicle starts to develop", "The corpus luteum disappears"], 0,
     "The LH surge triggers ovulation shortly after the peak.", "What does LH trigger?");
   Q("hm-ivf", "3.3.2", "apply", "In IVF, a woman is given FSH. Why?",
-    ["To stimulate several follicles to mature so eggs can be collected", "To prevent ovulation entirely", "To thicken the sperm", "To shed the uterine lining"], 0,
+    ["To stimulate several follicles to mature so eggs can be collected", "To prevent ovulation entirely so the lining can be prepared instead", "To make the sperm swim faster towards the egg", "To shed the uterine lining"], 0,
     "FSH stimulates follicle development, so more eggs are available for collection.", "What does FSH stimulate?");
 
   // 3.3.3 reproduction and ageing
   Q("ag-fsh-up", "3.3.3", "apply", "After menopause, FSH levels in the blood are high. Which explanation fits?",
-    ["Less oestrogen means less negative feedback on FSH release", "The ovaries make more FSH", "The uterus releases FSH", "FSH is no longer broken down"], 0,
+    ["Less oestrogen means less negative feedback on FSH release", "The ovaries make more FSH as the number of follicles falls", "The uterus releases FSH", "Oestrogen levels rise, which stimulates FSH release"], 0,
     "Oestrogen normally inhibits FSH. With fewer active follicles, oestrogen falls and FSH rises.", "What normally inhibits FSH?");
   Q("ag-bone", "3.3.3", "apply", "Why are women after menopause at greater risk of osteoporosis?",
     ["Lower oestrogen is linked to loss of bone density", "Higher oestrogen weakens bone after menopause", "Menopause stops calcium absorption completely", "Menstruation adds calcium to bone each month"], 0,
     "Oestrogen helps maintain bone density, so lower levels are linked to increased bone loss.", "Which hormone falls?");
   Q("ag-eggs", "3.3.3", "core", "Why does female fertility decline with age?",
-    ["The number and quality of eggs decrease", "The uterus stops existing", "Sperm cannot reach the uterus", "FSH is no longer made"], 0,
+    ["The number and quality of eggs decrease", "Older women make too much oestrogen, which blocks ovulation", "The uterus can no longer hold an embryo in any woman over 35", "FSH is no longer made"], 0,
     "Follicle numbers fall and egg quality declines with age, reducing fertility.", "What happens to follicles with age?");
   Q("ag-male", "3.3.3", "core", "How does fertility usually change with age in males?",
     ["It declines gradually, but sperm production continues", "It stops completely at a fixed age for every man", "It increases steadily with age as more sperm are made", "It is not affected at all by the age of the man"], 0,
@@ -546,7 +546,7 @@
     ["A small ring of DNA in some bacteria", "The protein coat of a virus", "A fungal spore", "A membrane around the nucleus"], 0,
     "Plasmids are small circular DNA molecules separate from the main bacterial chromosome.", "Where is extra DNA found in bacteria?");
   Q("bc-gram-pos", "4.1.1", "core", "Why do Gram-positive bacteria stain purple?",
-    ["Their thick peptidoglycan wall retains the crystal violet stain", "They have an outer membrane that holds the stain", "They have no cell wall", "They contain chlorophyll"], 0,
+    ["Their thick peptidoglycan wall retains the crystal violet stain", "They have an outer membrane that holds the crystal violet stain", "They are smaller than Gram-negative cells, so the dye is held in more tightly", "They contain more DNA, which binds the purple dye"], 0,
     "A thick peptidoglycan layer keeps the crystal violet stain after decolourising.", "Which layer is thick in Gram-positive bacteria?");
   Q("bc-gram-neg", "4.1.1", "core", "Why do Gram-negative bacteria appear pink or red after Gram staining?",
     ["Their thin wall loses crystal violet, so they take up the counterstain", "They are larger than Gram-positive bacteria, so the dye spreads out", "They lack a cell membrane, so the crystal violet leaks straight out", "They make a pink pigment that hides the purple dye after staining"], 0,
@@ -572,13 +572,13 @@
     ["By releasing spores", "By flagella", "By photosynthesis", "By binary fission only"], 0,
     "Fungi release spores that can be carried by air or water.", "What do fungi release?");
   Q("fg-aspergillus", "4.1.2", "apply", "Why is aspergillosis more likely in people with weakened immune systems?",
-    ["Inhaled spores are less effectively cleared", "Spores only grow in healthy people", "Aspergillus is a virus", "Weak immunity prevents breathing"], 0,
+    ["Inhaled spores are less effectively cleared", "Spores only grow in people with healthy immunity", "Aspergillus is a virus", "Weak immunity makes the spores more numerous in the air"], 0,
     "Many people inhale spores without harm. A weakened immune system clears them less effectively.", "Who is exposed to spores?");
   Q("fg-candida", "4.1.2", "apply", "A course of broad-spectrum antibiotics can lead to oral thrush. Why?",
     ["Antibiotics reduce bacteria that normally compete with Candida", "Antibiotics contain sugars that Candida uses as its main food", "Antibiotics feed fungi directly, which makes the fungi multiply", "Candida is a bacterium, so the antibiotics should have killed it"], 0,
     "Antibiotics do not kill fungi but reduce competing bacteria, so Candida can overgrow.", "Do antibiotics act on fungi?");
   Q("fg-antifungal", "4.1.2", "apply", "Many antifungal drugs target ergosterol in fungal membranes. Why does this limit harm to human cells?",
-    ["Human membranes use cholesterol rather than ergosterol", "Human cells have no membranes", "Fungal cells have no membranes", "Ergosterol is in human DNA"], 0,
+    ["Human membranes use cholesterol rather than ergosterol", "Human cells have no membranes for the drugs to bind to", "Human cells have a cell wall that protects them from the drug", "Ergosterol is also in human membranes, but in smaller amounts"], 0,
     "A target that differs between fungal and human cells allows selective action.", "Do human cells use ergosterol?");
   Q("fg-athlete", "4.1.2", "apply", "Why is athlete's foot more common when feet stay warm and damp?",
     ["These conditions favour fungal growth on the skin", "Dry skin feeds the fungus", "Cold kills the skin cells", "Dampness kills dermatophytes"], 0,

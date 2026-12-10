@@ -711,12 +711,7 @@ window.KeystoneHumanChallenges={
       "level": "apply",
       "stem": "The highlighted interrupted segments surround a neurone axon. What does loss of this structure mainly impair?",
       "figure": "neuron",
-      "options": [
-        "Speed and reliability of saltatory conduction",
-        "Chemical digestion in lysosomes",
-        "Hormone synthesis by the pituitary",
-        "DNA replication in the nucleus"
-      ],
+      "options": ["Speed and reliability of saltatory conduction","Release of neurotransmitter by the synaptic knob","Detection of the original stimulus by a receptor","The metabolism of the neurone's cell body"],
       "correct": 0,
       "model": "Saltatory conduction",
       "explain": "Myelin helps impulses travel rapidly between nodes of Ranvier; damage reduces efficient conduction.",
