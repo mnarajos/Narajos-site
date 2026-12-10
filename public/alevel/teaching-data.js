@@ -1189,7 +1189,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Opposing influences occur together. Their relative effects are needed to predict the net rate.",
-        hints: ["Decide whether the two effects push enzyme activity in the same direction.", "Opposing influences occur together. Their relative effects are needed to predict the net rate."],
+        hints: ["Decide whether the two effects push enzyme activity in the same direction.", "What would you need to compare about the two effects to predict their combined result?"],
       },
       {
         catchup: "a6-homeo",
