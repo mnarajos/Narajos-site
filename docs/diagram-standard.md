@@ -1,0 +1,128 @@
+# Diagram standard
+
+This standard describes what makes a scientific diagram, graph or figure good enough to teach with on Narajos. It covers diagrams, graphs, photographs and generated images in KS3 Science, GCSE Science, A-level Biology and Human Biology, in Learn, Revise and Challenge.
+
+It sits beside the [visual conventions](visual-conventions.md) and the [learning and UI standards](learning-and-ui-standards.md). Those documents set page layout, typography and interaction. This one sets what a figure must do and must not do. If they conflict, the learning and UI standards take precedence. To check existing figures against this standard, use the [diagram audit checklist](diagram-audit-checklist.md).
+
+## The test
+
+A good figure lets a student see one idea, correctly, with the least effort, and leaves them with no wrong idea they did not have before. Every rule below serves one of those parts: **one idea**, **correct**, **low effort**, **no new misconception**.
+
+## 1. One diagram, one job
+
+- Decide what the student should notice before drawing. Write it as a sentence: "The infrared leaving the surface is absorbed, and some returns."
+- Make the title or caption say that point, not only name the topic.
+- If the figure needs two messages, make two figures or build one in stages.
+- The title, caption, labels and the lesson text beside it must agree. A title that describes a different case from the one drawn is an error, even when the drawing is right.
+
+## 2. Keep cognitive load low
+
+Working memory holds only a few new items at once. Spend it on the science, not on decoding the figure.
+
+- **Remove what does not teach.** Decoration, background, shading and 3D effects add load. If removing something does not change the point, remove it.
+- **Keep related things together.** Put each label next to its part, and put the figure next to the text it supports. A student should not have to look back and forth.
+- **Show order in the figure.** Number steps or lay them out left to right or top to bottom when sequence matters.
+- **Aim for about four to six new elements** in a figure for novices. Beyond that, split it or build it up in stages.
+- **Build detail up with expertise.** A figure that suits a novice can overload a confident student with unneeded guidance, and the reverse. Reveal detail later, not at the start. Omit what the specification does not need.
+- **Do not make students decode the key.** Direct labels beat a colour key. Keep any key short.
+
+## 3. Labels and label lines
+
+- Put the label as close to the part as possible. Use a leader line only when it cannot sit beside the part.
+- A leader line ends on the part it names, ideally with a small dot, and is a thin straight or gently angled line.
+- Leader lines must not cross each other, or cross other parts, where they can be avoided. Fan them out.
+- Text must never sit on top of a line, edge, shading or another label. If a label does not fit inside a shape, make the shape bigger or move the label outside.
+- Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room.
+- Use the words the lesson uses, spelled the same way. Do not introduce a term only in the figure.
+- Name every part the student needs. Do not label parts they do not need.
+- Label axes with the quantity and the unit, and put units on every value that has one.
+- Number parts only when a legend or text refers to the numbers, and make the numbers match.
+
+## 4. Arrows and symbols
+
+- Give each arrow type one meaning in a figure: movement, causation, heat flow, or net change. Say what it means, in a label or the caption.
+- Arrows that run next to each other are hard to tell apart. Separate them and label them, or use different styles for different meanings.
+- Direction must be unambiguous. Arrowheads must be clearly visible at phone size.
+- Draw arrows from the start of the process to the end.
+- Draw thickness or length to scale when they carry meaning, such as larger net movement, and say so.
+- Keep symbols consistent across the site, including polarity, charges and the symbols for the same particle or structure.
+
+## 5. Colour
+
+- Use colour to carry meaning, and use the same colour for the same thing across the site.
+- Never rely on colour alone. Add a label, shape or pattern, so the figure works in greyscale, for colour-blind students and in print.
+- Avoid red against green as the only difference. Avoid colours that suggest the wrong thing, such as red for cold.
+- Use few hues. Use saturated colour sparingly for the part the student should look at, and quieter colour for context.
+- Check text contrast against its background. Keep light text off pale fills.
+- Preserve the course colours for orientation. Do not reuse feedback colours for science.
+
+## 6. Accuracy and fidelity
+
+- Check every fact in the figure against a reliable source for the course: direction, charge, number, order, structure and relative size.
+- Check the places where errors hide: polarity, direction of movement, which side is higher or lower, the number of structures, the order of steps, and what is inside and outside.
+- Keep sizes and proportions right, or say "not to scale". Where a size difference matters, such as an atom and its nucleus, show it or say so.
+- State simplifications on the figure or in its caption. "Transport proteins omitted", "simplified" and "not to scale" are honest. Silence implies completeness.
+- Choose the type of image for the job:
+  - **Schematic** to show relationships and processes.
+  - **Realistic drawing** to show structure students must recognise.
+  - **Photograph** to show the real thing, a technique or a context.
+  - **Graph** to show a pattern in data, with the data or equivalent text available.
+- A realistic image that is wrong is worse than a plain schematic. If a figure looks like a real set-up, every detail in it must be right.
+
+## 7. Misconceptions
+
+Ask of every figure: **what will a less secure student take from this that is wrong?** Weak students read what is drawn, not what is meant.
+
+- A static drawing of something moving or in equilibrium suggests it is still. Say it is moving, or show it moving.
+- A drawing of a model can be read as the real thing. Say where the model stops working, near the model.
+- An example can be read as the rule. Show a range, or say it is one example.
+- Common traps include warm air trapped under glass for the greenhouse effect, bonds breaking when a molecular substance melts, blended inheritance, atoms that look empty or evenly spaced, and "pure" meaning "safe".
+- A figure that is a correct answer to a different question can still mislead. A correct drawing of a lone cell can make a student think organisms are single cells.
+- Two figures in one lesson that use opposite conventions, such as electrodes on opposite sides, cause avoidable confusion. Keep them the same, or point out the change.
+
+## 8. Photographs and generated images
+
+- Use a photograph when the real thing, technique or setting matters and a schematic cannot show it.
+- Choose a photograph that supports a specific statement in the nearby text. Do not add one only to relieve a plain page.
+- Check the detail. In a photograph of a set-up, check the connections, the orientation and the labelled equipment. In a generated image, also check any text, badges, screens and hands.
+- Do not use a realistic image as a model of correct practice unless the practice in it is correct.
+- Caption an image only when it is not self-explanatory, or when the caption states a limit or a link to the text. A caption restating what is plainly visible adds load.
+- Generated images carry no credit line. Images from outside sources carry the credit their licence requires.
+- Write alt text that says what the image shows and why it is there, in one or two sentences.
+
+## 9. Text around the figure
+
+- Put the figure beside the text it supports. On a phone it follows that text and comes before any question about it.
+- Provide equivalent text or a data table when the figure alone would leave out information.
+- Use short, plain captions that follow the [instructional language standard](instructional-language-standard.md): name the point, then the limit.
+- Do not show the same figure twice in a row. Where a lesson step reuses a figure, reveal something new.
+
+## 10. Phones and accessibility
+
+- Check every figure at 320px, 390px, 768px and 1280px.
+- Fit the whole figure on a phone screen. Let a wide figure scroll inside its own labelled panel only when no comparison is lost by scrolling. If the point is to compare two sides, redraw it to fit.
+- Make sure zoom and reflow do not cut off labels.
+- Give every figure alt text or an equivalent text description. Make interactive or animated figures usable by keyboard and with reduced motion.
+
+## 11. Consistency across the site
+
+Students move between topics, so conventions should not change between pages. These need a single answer recorded in the [visual conventions](visual-conventions.md) when they are settled:
+
+- the side and sign of electrodes in electrolysis diagrams
+- the colour of oxygen, carbon dioxide, water, glucose and the main ions
+- the shape and colour of sodium, chloride and other common ion symbols
+- how a nucleus, proton, neutron and electron are drawn in atom diagrams
+- the direction of the arrow for blood flow, light, heat and current
+
+Until a convention is settled, follow the one already used on the course and do not mix them within a lesson.
+
+## Examples of what this standard catches
+
+| What the audit found | Principle | Fix |
+| --- | --- | --- |
+| Two infrared arrows ran side by side and could not be told apart | Arrows | Separate arrows with labels for up, back down and escape |
+| A figure titled "An affected daughter" showed an unaffected carrier | One job | Retitle to match what is drawn |
+| "Sterilise microbes" ran over the edge of its circle | Labels | Enlarge the shape and keep text inside |
+| A photograph of a circuit showed both meters in line with the lamp | Fidelity | Remove it, keep the correct circuit diagram |
+| A bottle under a lamp implied that trapped warm air causes the greenhouse effect | Misconceptions | Remove it, teach with the infrared diagram |
+| A hormone figure showed the follicle and the corpus luteum with no link | Arrows | Add arrows from the follicle to its two products |
