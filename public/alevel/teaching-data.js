@@ -26,7 +26,7 @@ window.ALevelTeachingFamilies = {
       "Effects on cells",
       "Finding a tissue's water potential (RP3)",
       "Put it together",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -46,7 +46,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "Red blood cells are put in pure water. What happens?", "options": [["They burst", ""], ["They shrink", "Pure water has a higher water potential than the cytoplasm, so water moves in."], ["Nothing changes", "There is a water-potential gradient, so water moves."]], "answer": 0, "why": "Water enters by osmosis. With no cell wall, the cells swell and burst.", "hints": ["Pure water is 0 kPa. What is the cytoplasm?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why record the percentage change in mass, not the change in grams?", "options": [["The pieces may start with different masses", ""], ["Percentages are always more accurate", "The reason is fair comparison between pieces with different starting masses."], ["The balance only reads percentages", "A balance reads mass; you calculate the percentage."]], "answer": 0, "why": "Percentage change lets you compare pieces that started with different masses.", "hints": ["Do all pieces start at exactly the same mass?"]},
       {"label": "Try this question", "kind": "number", "prompt": "Read the graph. At what water potential does the tissue have no change in mass? Include the sign.", "answer": -400, "why": "The line crosses 0% at −400 kPa, so the tissue's water potential is about −400 kPa.", "hints": ["Start at 0% on the change-in-mass axis."], "unit": "kPa", "numberFeedback": {"400": "Water potentials here are negative: −400 kPa."}, "worked": ["Find 0% on the change-in-mass axis: no net gain or loss of water.", "Move across to the line of best fit.", "Move down to the water-potential axis and read the value: −400 kPa.", "At this point the solution and the tissue have the same water potential, so the tissue is about −400 kPa."]},
-      {"label": "Your turn", "kind": "choice", "prompt": "Potato pieces gain mass in a −200 kPa solution. What does this tell you about the potato's water potential?", "options": [["It is lower (more negative) than −200 kPa", ""], ["It is higher than −200 kPa", "If it were higher, water would leave the potato and it would lose mass."], ["It is exactly −200 kPa", "Then there would be no change in mass."]], "answer": 0, "why": "Water moved into the potato, so the potato has the lower water potential.", "hints": ["Water moves to the lower water potential."]},
+      {"label": "Try another", "kind": "choice", "prompt": "Potato pieces gain mass in a −200 kPa solution. What does this tell you about the potato's water potential?", "options": [["It is lower (more negative) than −200 kPa", ""], ["It is higher than −200 kPa", "If it were higher, water would leave the potato and it would lose mass."], ["It is exactly −200 kPa", "Then there would be no change in mass."]], "answer": 0, "why": "Water moved into the potato, so the potato has the lower water potential.", "hints": ["Water moves to the lower water potential."]},
     ],
     tasks: [
       {
@@ -249,7 +249,7 @@ window.ALevelTeachingFamilies = {
       "A test cross",
       "When results do not fit",
       "Put it together",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -273,7 +273,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "What phenotype ratio do you expect from RrYy × rryy, if the genes are not linked?", "options": [["9 : 3 : 3 : 1", "That is for RrYy × RrYy."], ["1 : 1 : 1 : 1", ""], ["3 : 1", "That is a monohybrid ratio."], ["1 : 2 : 1", "That is a monohybrid genotype ratio."]], "answer": 1, "why": "Four equally likely gametes, each joined with ry, give four phenotypes in equal numbers.", "hints": ["How many different gametes does rryy make?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "A test cross gives far more parental-type offspring than 1 : 1 : 1 : 1 predicts. Which is the best explanation?", "options": [["The genes are on different chromosomes", "Then they would assort independently and give about 1 : 1 : 1 : 1."], ["The genes are linked on the same chromosome", ""], ["One allele is dominant", "Dominance does not change a test-cross ratio."]], "answer": 1, "why": "Linked genes tend to be inherited together, so parental combinations are more common.", "hints": ["Which idea keeps alleles together?"]},
       {"label": "Try this question", "kind": "number", "prompt": "Two pea plants, both RrYy, are crossed. They produce 160 offspring. How many are expected to be round and green?", "answer": 30, "why": "R_yy is 3/16 of the offspring: 3/16 × 160 = 30.", "hints": ["Round and green is R_yy. How many of the 16 boxes is that?"], "numberFeedback": {"10": "That is 1/16, the wrinkled green (rryy) class. Round green is R_yy: 3 of 16.", "90": "That is 9/16, the round yellow class.", "40": "That is ¼. Round green is 3 of the 16 boxes."}, "worked": ["Each RrYy parent makes four equally likely gametes: RY, Ry, rY and ry.", "A 4 × 4 Punnett square gives 16 equally likely boxes.", "Round and green means at least one R and two y: R_yy.", "3 of the 16 boxes are R_yy (RRyy, Rryy, Rryy).", "Expected number = 3/16 × 160 = 30."]},
-      {"label": "Your turn", "kind": "number", "prompt": "RrYy × RrYy gives 320 offspring. How many are expected to be wrinkled and yellow (rrY_)?", "answer": 60, "why": "rrY_ is 3/16: 3/16 × 320 = 60.", "hints": ["Wrinkled and yellow is 3 of the 16 boxes."], "numberFeedback": {"20": "That is 1/16 (rryy). Wrinkled yellow is rrY_: 3 of 16.", "180": "That is 9/16, round yellow."}},
+      {"label": "Try another", "kind": "number", "prompt": "RrYy × RrYy gives 320 offspring. How many are expected to be wrinkled and yellow (rrY_)?", "answer": 60, "why": "rrY_ is 3/16: 3/16 × 320 = 60.", "hints": ["Wrinkled and yellow is 3 of the 16 boxes."], "numberFeedback": {"20": "That is 1/16 (rryy). Wrinkled yellow is rrY_: 3 of 16.", "180": "That is 9/16, round yellow."}},
     ],
     tasks: [
       {
@@ -335,7 +335,7 @@ window.ALevelTeachingFamilies = {
       "The frequencies add up to 1",
       "The Hardy–Weinberg principle",
       "Put it together",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -355,7 +355,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "number", "prompt": "The frequency of a is 0.3. What is the frequency of A?", "answer": 0.7, "unit": "frequency", "why": "1 − 0.3 = 0.7. Check: 7 of the 10 copies are A.", "hints": ["The two frequencies add up to 1."], "numberFeedback": {"1.3": "The two frequencies add up to 1, so subtract: 1 − 0.3."}},
       {"label": "Quick check", "kind": "choice", "prompt": "What does the Hardy–Weinberg principle predict about allele frequencies from one generation to the next?", "options": [["Dominant alleles become more common", "Being dominant does not make an allele more common. The principle predicts no change."], ["They stay the same", ""], ["Recessive alleles slowly disappear", "Heterozygotes keep recessive alleles in the gene pool. The principle predicts no change."], ["They change at random", "A large population avoids chance changes. The principle predicts no change."]], "answer": 1, "why": "They stay the same, as long as all five conditions hold.", "hints": ["Read the first sentence of the text above."]},
       {"label": "Try this question", "kind": "number", "prompt": "In a sample of 50 people, 18 are AA, 24 are Aa and 8 are aa. What is the frequency of allele a? Give a decimal.", "answer": 0.4, "why": "Copies of a = 24 + 2 × 8 = 40. All copies = 2 × 50 = 100. 40 ÷ 100 = 0.4.", "hints": ["Each aa person has two copies of a; each Aa person has one."], "numberFeedback": {"0.16": "That is the share of aa people (8 ÷ 50). Count alleles instead.", "0.32": "Each aa person has two copies of a: 24 + 2 × 8.", "0.8": "Divide by all copies (100), not by people (50)."}, "worked": ["Each person has two copies, so 50 people have 100 copies.", "Each Aa person has one a: 24 copies.", "Each aa person has two a: 2 × 8 = 16 copies.", "Copies of a = 24 + 16 = 40.", "Frequency of a = 40 ÷ 100 = 0.4."]},
-      {"label": "Your turn", "kind": "number", "prompt": "In 40 people, 25 are AA, 10 are Aa and 5 are aa. What is the frequency of allele A?", "answer": 0.75, "why": "Copies of A = 2 × 25 + 10 = 60. All copies = 80. 60 ÷ 80 = 0.75.", "hints": ["Each AA person has two copies of A."], "numberFeedback": {"0.625": "That is the share of AA people. Count alleles.", "1.5": "Divide by all copies (80), not people (40)."}},
+      {"label": "Try another", "kind": "number", "prompt": "In 40 people, 25 are AA, 10 are Aa and 5 are aa. What is the frequency of allele A?", "answer": 0.75, "why": "Copies of A = 2 × 25 + 10 = 60. All copies = 80. 60 ÷ 80 = 0.75.", "hints": ["Each AA person has two copies of A."], "numberFeedback": {"0.625": "That is the share of AA people. Count alleles.", "1.5": "Divide by all copies (80), not people (40)."}},
     ],
     tasks: [
       {
@@ -482,7 +482,7 @@ window.ALevelTeachingFamilies = {
       "Resolution",
       "TEM and SEM",
       "Put it together",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -500,7 +500,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "Why do electron microscopes have a higher resolution?", "options": [["Electrons have a shorter wavelength than light", ""], ["They magnify more", "Magnification alone does not separate objects; resolution does."], ["They use coloured stains", "Stains add contrast, not resolution."]], "answer": 0, "why": "A shorter wavelength lets objects closer together be seen as separate.", "hints": ["Think about wavelength."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which microscope gives a 3D image of a cell's surface?", "options": [["TEM", "TEM gives 2D images of thin sections."], ["SEM", ""], ["Light microscope", "Light microscopes do not give 3D surface images at this detail."]], "answer": 1, "why": "SEM scans the surface to give a 3D image.", "hints": ["Scanning, surface."]},
       {"label": "Try this question", "kind": "number", "prompt": "An image of a mitochondrion is 30 mm long. The magnification is × 15 000. What is its actual length in µm?", "answer": 2, "why": "30 mm = 30 000 µm. 30 000 ÷ 15 000 = 2 µm.", "hints": ["Change 30 mm into µm first."], "unit": "µm", "numberFeedback": {"0.002": "That is in mm. Convert to µm: × 1000.", "450000": "Divide by the magnification; do not multiply.", "2000": "Convert the image size to µm first, then divide."}, "worked": ["Write the equation: actual size = image size ÷ magnification.", "Put the image size in µm: 30 mm × 1000 = 30 000 µm.", "Divide: 30 000 ÷ 15 000 = 2.", "The mitochondrion is 2 µm long."]},
-      {"label": "Your turn", "kind": "number", "prompt": "A cell is 50 µm wide. In a drawing it is 25 mm wide. What is the magnification?", "answer": 500, "why": "25 mm = 25 000 µm. 25 000 ÷ 50 = × 500.", "hints": ["Convert 25 mm to µm first."], "numberFeedback": {"0.5": "Convert 25 mm to µm (25 000 µm) before dividing.", "0.002": "Magnification = image ÷ actual, not actual ÷ image."}},
+      {"label": "Try another", "kind": "number", "prompt": "A cell is 50 µm wide. In a drawing it is 25 mm wide. What is the magnification?", "answer": 500, "why": "25 mm = 25 000 µm. 25 000 ÷ 50 = × 500.", "hints": ["Convert 25 mm to µm first."], "numberFeedback": {"0.5": "Convert 25 mm to µm (25 000 µm) before dividing.", "0.002": "Magnification = image ÷ actual, not actual ÷ image."}},
     ],
     tasks: [
       {"kind": "number", "guided": true, "prompt": "Convert 0.4 µm into nm.", "answer": 400, "unit": "nm", "hints": ["nm is the smaller unit, so multiply by 1000."], "why": "0.4 × 1000 = 400 nm.", "numberFeedback": {"0.0004": "Going to a smaller unit, multiply by 1000."}},
@@ -530,7 +530,7 @@ window.ALevelTeachingFamilies = {
       "Monoclonal antibodies",
       "Indirect ELISA",
       "Put it together",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -550,7 +550,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "Why does a monoclonal antibody bind only one antigen?", "options": [["All its binding sites have the same shape, complementary to one antigen", ""], ["It has only one binding site", "Antibodies have two binding sites."], ["It is made by many different B cells", "It is made by one clone, so the antibodies are identical."]], "answer": 0, "why": "Identical variable regions are complementary to one antigen.", "hints": ["Mono = one clone."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why is the well washed after each step?", "options": [["To remove unbound antibodies, so colour only shows where antibodies have bound", ""], ["To kill any HIV", "Washing removes unbound molecules; it is not for killing virus."], ["To add the substrate", "The substrate is added at the end."]], "answer": 0, "why": "Without washing, unbound enzyme-linked antibody would give a false positive.", "hints": ["What could cause colour if it were left in the well?"]},
       {"label": "Try this question", "kind": "choice", "prompt": "A patient's well turns blue. A control well with no patient serum stays colourless. What do you conclude?", "options": [["The patient has antibodies against HIV", ""], ["The patient does not have antibodies against HIV", "Colour only appears if the second antibody, with its enzyme, stayed bound."], ["The test did not work", "The control stayed colourless, so the test worked."]], "answer": 0, "why": "The second antibody only stays if the patient's antibody bound to the antigen, so the patient has HIV antibodies.", "hints": ["What must be bound for the enzyme to stay?"], "worked": ["Colour needs the enzyme, so the enzyme-linked second antibody must still be in the well.", "After washing, the second antibody only stays if it is bound to the patient's antibody.", "The patient's antibody only stays if it bound to the HIV antigen.", "The control shows colour does not appear without patient serum.", "So the patient has antibodies against HIV."]},
-      {"label": "Your turn", "kind": "choice", "prompt": "In another test, the control well with no patient serum also turns blue. What is the most likely explanation?", "options": [["The wells were not washed well enough, so unbound enzyme-linked antibody remained", ""], ["The patient has a very strong infection", "The control had no patient serum at all."], ["The substrate was missing", "Without substrate there would be no colour."]], "answer": 0, "why": "Colour in the control means the second antibody stayed without patient antibody: a washing problem.", "hints": ["The control had no patient antibody in it."]},
+      {"label": "Try another", "kind": "choice", "prompt": "In another test, the control well with no patient serum also turns blue. What is the most likely explanation?", "options": [["The wells were not washed well enough, so unbound enzyme-linked antibody remained", ""], ["The patient has a very strong infection", "The control had no patient serum at all."], ["The substrate was missing", "Without substrate there would be no colour."]], "answer": 0, "why": "Colour in the control means the second antibody stayed without patient antibody: a washing problem.", "hints": ["The control had no patient antibody in it."]},
     ],
     tasks: [
       {"kind": "choice", "guided": true, "prompt": "What is HIV's genetic material?", "options": ["RNA", "DNA", "Protein"], "answer": 0, "hints": ["It needs reverse transcriptase."], "why": "HIV has RNA, which reverse transcriptase copies into DNA."},
@@ -716,7 +716,7 @@ window.ALevelTeachingFamilies = {
       "Find what the question asks for",
       "How many individuals?",
       "Put it together",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -736,7 +736,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "number", "prompt": "p = 0.7 and q = 0.3. What fraction of the population are carriers? Give a decimal.", "answer": 0.42, "unit": "frequency", "why": "2pq = 2 × 0.7 × 0.3 = 0.42, so 42% are carriers.", "hints": ["Carriers are Aa, so use 2pq."], "numberFeedback": {"0.21": "That is pq. Carriers are 2pq: 2 × 0.7 × 0.3."}},
       {"label": "Quick check", "kind": "number", "prompt": "0.42 of a population of 500 are carriers. How many people is that?", "answer": 210, "unit": "people", "why": "0.42 × 500 = 210 people.", "hints": ["Multiply the frequency by the population size."], "numberFeedback": {"0.42": "That is the frequency. Multiply it by the population size: 0.42 × 500."}},
       {"label": "Try this question", "kind": "number", "prompt": "1 in 100 people has a recessive condition. What percentage of the population are carriers?", "answer": 18, "why": "q² = 0.01, so q = 0.1 and p = 0.9. 2pq = 2 × 0.9 × 0.1 = 0.18 = 18%.", "hints": ["Start with q² = 1 ÷ 100."], "unit": "%", "numberFeedback": {"9": "That is pq. Carriers are 2pq.", "1": "That is the percentage affected (q²).", "10": "That is q as a percentage. Find p, then 2pq."}, "worked": ["Affected people are aa, so q² = 1 ÷ 100 = 0.01.", "q = √0.01 = 0.1.", "p = 1 − 0.1 = 0.9.", "Carriers are Aa: 2pq = 2 × 0.9 × 0.1 = 0.18.", "As a percentage: 0.18 × 100 = 18%."]},
-      {"label": "Your turn", "kind": "number", "prompt": "36% of a population show a recessive phenotype. What fraction of the population is heterozygous? Give a decimal.", "answer": 0.48, "why": "q = √0.36 = 0.6, p = 0.4, 2pq = 2 × 0.4 × 0.6 = 0.48.", "hints": ["q² = 0.36."], "numberFeedback": {"0.24": "That is pq. Heterozygotes are 2pq.", "0.6": "That is q. Find p, then 2pq."}},
+      {"label": "Try another", "kind": "number", "prompt": "36% of a population show a recessive phenotype. What fraction of the population is heterozygous? Give a decimal.", "answer": 0.48, "why": "q = √0.36 = 0.6, p = 0.4, 2pq = 2 × 0.4 × 0.6 = 0.48.", "hints": ["q² = 0.36."], "numberFeedback": {"0.24": "That is pq. Heterozygotes are 2pq.", "0.6": "That is q. Find p, then 2pq."}},
     ],
     tasks: [
       {
@@ -1841,7 +1841,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Why more males are affected",
       "Who passes what",
       "Put it together",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -1859,7 +1859,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "Why are X-linked recessive conditions more common in males?", "options": [["Males need only one recessive allele to be affected", ""], ["The Y chromosome carries the recessive allele", "The allele is on the X chromosome."], ["Males inherit two X chromosomes", "Males have one X."]], "answer": 0, "why": "With one X, a single recessive allele is not masked.", "hints": ["How many X chromosomes does a male have?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Can an affected father (XʰY) pass the condition to his son?", "options": [["No: sons get his Y, not his X", ""], ["Yes: sons get his X", "Fathers pass their Y to sons."], ["Only if the son is a carrier", "Males cannot be carriers: they have one X."]], "answer": 0, "why": "Sons inherit their father's Y and their mother's X.", "hints": ["Which chromosome does a father give his son?"]},
       {"label": "Try this question", "kind": "number", "prompt": "A carrier mother (XᴴXʰ) and an unaffected father (XᴴY) have a child. What is the probability that the child is an affected son? Give a decimal.", "answer": 0.25, "why": "1 of the 4 equally likely boxes is XʰY: 0.25.", "hints": ["Draw the Punnett square and count XʰY."], "numberFeedback": {"0.5": "0.5 is the chance for a son we already know is a son. Of all children, it is 1 in 4."}, "worked": ["Mother's gametes: Xᴴ and Xʰ. Father's gametes: Xᴴ and Y.", "The four equally likely children: XᴴXᴴ, XᴴXʰ, XᴴY and XʰY.", "Only XʰY is an affected son: 1 out of 4.", "Probability = ¼ = 0.25."]},
-      {"label": "Your turn", "kind": "number", "prompt": "The same parents have a son. What is the probability that he is affected? Give a decimal.", "answer": 0.5, "why": "Sons are XᴴY or XʰY: 1 of 2 is affected, 0.5.", "hints": ["Only count the two boxes that are sons."], "numberFeedback": {"0.25": "We already know it is a son, so only count the two son boxes."}},
+      {"label": "Try another", "kind": "number", "prompt": "The same parents have a son. What is the probability that he is affected? Give a decimal.", "answer": 0.5, "why": "Sons are XᴴY or XʰY: 1 of 2 is affected, 0.5.", "hints": ["Only count the two boxes that are sons."], "numberFeedback": {"0.25": "We already know it is a son, so only count the two son boxes."}},
     ],
     tasks: [
       {kind:"number", guided:true, prompt:"A carrier mother XᴴXʰ and unaffected father XᴴY have a daughter. What is the probability that this daughter is a carrier? Give a decimal.", answer:0.5, unit:"probability", hints:["A daughter receives her father's Xᴴ. Which X can she receive from her mother?"], why:"Among daughters, half receive Xʰ from the mother and are XᴴXʰ."},
@@ -1944,7 +1944,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "A test cross",
       "Linked or not?",
       "Put it together",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -1964,7 +1964,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "number", "prompt": "How many of the 100 offspring are recombinant?", "answer": 18, "why": "9 Ab + 9 aB = 18 recombinants.", "hints": ["Add the two recombinant classes."], "numberFeedback": {"82": "That is the parental classes (42 + 40). Recombinants are Ab and aB.", "9": "There are two recombinant classes. Add them: 9 + 9."}},
       {"label": "Quick check", "kind": "choice", "prompt": "What do the counts 42 : 40 : 9 : 9 suggest?", "options": [["The genes are linked", ""], ["The genes assort independently", "That would give about 25 of each class."], ["One gene masks the other", "That is epistasis, which changes phenotypes, not the parental/recombinant pattern."]], "answer": 0, "why": "Far more parental than recombinant offspring means the genes are linked, with some crossing over.", "hints": ["Compare the counts with 25 each."]},
       {"label": "Try this question", "kind": "number", "prompt": "AB/ab × ab/ab gives 88 AB, 84 ab, 15 Ab and 13 aB offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "(15 + 13) ÷ 200 × 100 = 14%.", "hints": ["Recombinants are Ab and aB. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of parental types (AB and ab).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["Parental classes are the two largest: AB (88) and ab (84).", "Recombinant classes are Ab (15) and aB (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "Percentage = 28 ÷ 200 × 100 = 14%."]},
-      {"label": "Your turn", "kind": "number", "prompt": "AB/ab × ab/ab gives 41 AB, 43 ab, 9 Ab and 7 aB offspring. What percentage are recombinants?", "answer": 16, "why": "(9 + 7) ÷ 100 × 100 = 16%.", "hints": ["Add Ab and aB, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the parental percentage."}},
+      {"label": "Try another", "kind": "number", "prompt": "AB/ab × ab/ab gives 41 AB, 43 ab, 9 Ab and 7 aB offspring. What percentage are recombinants?", "answer": 16, "why": "(9 + 7) ÷ 100 × 100 = 16%.", "hints": ["Add Ab and aB, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the parental percentage."}},
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"For a parent AB/ab, which gametes have recombinant allele combinations?", options:["Ab and aB", "AB and ab", "AB and Ab"], answer:0, hints:["Compare each pair of alleles with the two original homologues."], why:"Ab and aB combine alleles that were on different homologues in this parent."},
@@ -2028,7 +2028,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Masking",
       "Dominant epistasis",
       "Put it together",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -2048,7 +2048,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "Why are eeB_ and eebb animals the same colour?", "options": [["ee makes no pigment, so gene B has nothing to colour", ""], ["B is recessive to b", "B is dominant: B_ gives black when pigment is made."], ["They have the same genotype", "They differ at gene B, but it cannot show without pigment."]], "answer": 0, "why": "With no pigment, the B gene cannot change the colour, so both classes are white: 3 + 1 = 4.", "hints": ["What does ee stop?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which ratio comes from dominant epistasis in WwYy × WwYy?", "options": [["9 : 3 : 4", "That comes from recessive epistasis (ee masking)."], ["12 : 3 : 1", ""], ["9 : 3 : 3 : 1", "That is the ratio with no epistasis."]], "answer": 1, "why": "The two W_ classes (9 and 3) are both white, giving 12 : 3 : 1.", "hints": ["Which classes does W_ mask?"]},
       {"label": "Try this question", "kind": "number", "prompt": "In mice, ee mice make no pigment and are white. With pigment, B_ is black and bb is brown. EeBb × EeBb gives 64 offspring. How many are expected to be white?", "answer": 16, "why": "White is eeB_ + eebb = 4/16: 4/16 × 64 = 16.", "hints": ["Which classes out of 16 are white?"], "numberFeedback": {"4": "That is out of 16. Scale up: 4/16 × 64.", "12": "That counts only eeB_ (3/16). eebb is white too.", "36": "That is 9/16, the black class."}, "worked": ["Write the four classes out of 16: 9 E_B_, 3 E_bb, 3 eeB_ and 1 eebb.", "Give each class its phenotype: E_B_ black, E_bb brown, eeB_ white, eebb white.", "ee has no pigment, so both ee classes are white: 3 + 1 = 4 out of 16.", "Expected white = 4/16 × 64 = 16."]},
-      {"label": "Your turn", "kind": "number", "prompt": "Same mice. EeBb × EeBb gives 48 offspring. How many are expected to be brown?", "answer": 9, "why": "Brown is E_bb, 3/16: 3/16 × 48 = 9.", "hints": ["Brown needs pigment (E_) and bb."], "numberFeedback": {"3": "That is out of 16. Scale up: 3/16 × 48.", "12": "That is 4/16, the white classes."}},
+      {"label": "Try another", "kind": "number", "prompt": "Same mice. EeBb × EeBb gives 48 offspring. How many are expected to be brown?", "answer": 9, "why": "Brown is E_bb, 3/16: 3/16 × 48 = 9.", "hints": ["Brown needs pigment (E_) and bb."], "numberFeedback": {"3": "That is out of 16. Scale up: 3/16 × 48.", "12": "That is 4/16, the white classes."}},
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"In this model ee prevents pigment production. What is the phenotype of eeBb?", options:["No pigment", "Black", "Brown"], answer:0, hints:["Does the B locus have an effect if no pigment is made?"], why:"Without enzyme E, no pigment is made, so B does not affect the visible colour."},
@@ -2073,7 +2073,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The conclusion",
       "Put it together",
       "Decide",
-      "Your turn",
+      "Try another",
     ],
     model: [
       "",
@@ -2097,7 +2097,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "χ² = 0.53. The critical value (1 degree of freedom, p = 0.05) is 3.84. What do you conclude?", "options": [["The difference is significant", "0.53 is smaller than 3.84, so the difference is not significant."], ["The difference is not significant and is due to chance", ""], ["The 3 : 1 ratio has been proved", "A statistical test cannot prove a ratio. It only shows the difference is likely due to chance."]], "answer": 1, "why": "0.53 < 3.84, so accept the null hypothesis: the difference is due to chance.", "hints": ["Is 0.53 bigger or smaller than 3.84?"]},
       {"label": "Try this question", "kind": "number", "prompt": "A 3 : 1 ratio is expected. A cross gives 84 tall and 16 dwarf plants. Calculate χ². Give your answer to 2 decimal places.", "answer": 4.32, "why": "Expected 75 and 25. (84 − 75)² ÷ 75 = 1.08 and (16 − 25)² ÷ 25 = 3.24. χ² = 4.32.", "hints": ["First find the expected counts from the 100 plants."], "numberFeedback": {"1.08": "That is only the tall class. Add the dwarf class (3.24).", "3.24": "That is only the dwarf class. Add the tall class (1.08).", "0": "Use the expected counts 75 and 25, not the ratio."}, "worked": ["Total = 84 + 16 = 100.", "Expected: 100 × ¾ = 75 tall and 100 × ¼ = 25 dwarf.", "Tall: (84 − 75)² ÷ 75 = 81 ÷ 75 = 1.08.", "Dwarf: (16 − 25)² ÷ 25 = 81 ÷ 25 = 3.24.", "χ² = 1.08 + 3.24 = 4.32."]},
       {"label": "Try this question", "kind": "choice", "prompt": "χ² = 4.32 with 1 degree of freedom. The critical value at p = 0.05 is 3.84. What do you conclude?", "options": [["The difference is not significant and is due to chance", "4.32 is bigger than 3.84, so the difference is significant."], ["The difference is significant, so reject the null hypothesis", ""], ["The 3 : 1 ratio is proved wrong", "A significant result suggests the ratio does not fit, but statistics never prove it."]], "answer": 1, "why": "4.32 > 3.84, so the difference is significant: it is unlikely to be due to chance.", "hints": ["Is 4.32 bigger or smaller than 3.84?"]},
-      {"label": "Your turn", "kind": "number", "prompt": "A 1 : 1 ratio is expected in 60 offspring. The counts are 36 and 24. Calculate χ².", "answer": 2.4, "why": "Expected 30 and 30. 36 ÷ 30 + 36 ÷ 30 = 1.2 + 1.2 = 2.4.", "hints": ["Expected counts: 60 × ½."], "numberFeedback": {"1.2": "That is one class. Add the other: 1.2 + 1.2."}},
+      {"label": "Try another", "kind": "number", "prompt": "A 1 : 1 ratio is expected in 60 offspring. The counts are 36 and 24. Calculate χ².", "answer": 2.4, "why": "Expected 30 and 30. 36 ÷ 30 + 36 ÷ 30 = 1.2 + 1.2 = 2.4.", "hints": ["Expected counts: 60 × ½."], "numberFeedback": {"1.2": "That is one class. Add the other: 1.2 + 1.2."}},
     ],
     tasks:[
       {kind:"number", guided:true, prompt:"A 3:1 model predicts counts in a sample of 120. How many are expected in the smaller class?", answer:30, unit:"offspring", hints:["The smaller class is one quarter of the total."], why:"¼ × 120 = 30."},
