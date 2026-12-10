@@ -992,9 +992,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if
 /* fresh diagrams */
 const DCENT={std:[0,2,4,6,8,10].map((c,i)=>({c,A:[.81,.66,.53,.37,.25,.10][i]})),unk:[{n:"Sample S",A:.42}]};
 const DTRANS={std:[0,2,4,6,8,10].map((c,i)=>({c,A:[.80,.66,.52,.38,.25,.11][i]})),unk:[{n:"Sample W",A:-Math.log10(.5)}]};
+const readableApplyGraph=svg=>svg.replace('viewBox="0 0 360 290"','viewBox="-4 0 384 310"').replaceAll('font-size:10px','font-size:13px').replaceAll('font-size:11px','font-size:14px').replaceAll('y="257" text-anchor="middle"','y="260" text-anchor="middle"').replace('y="274" text-anchor="middle"','y="285" text-anchor="middle"').replace('x="52" y="247"','x="48" y="247"');
 const DIAG={
- cent:()=>calSVG(DCENT,{line:"straight",aria:"Calibration graph: absorbance of the supernatant at 680 nm falls in a straight line from 0.81 at 0 to 0.10 at 10 mmol dm⁻³. Sample S has absorbance 0.42."}),
- trans:()=>calSVG(DTRANS,{line:"curve",Y:"T",aria:"Calibration graph: transmission rises in a curve from about 16% at 0 to about 78% at 10 mmol dm⁻³. Sample W has 50% transmission."}),
+ cent:()=>readableApplyGraph(calSVG(DCENT,{line:"straight",aria:"Calibration graph: absorbance of the supernatant at 680 nm falls in a straight line from 0.81 at 0 to 0.10 at 10 mmol dm⁻³. Sample S has absorbance 0.42."})),
+ trans:()=>readableApplyGraph(calSVG(DTRANS,{line:"curve",Y:"T",aria:"Calibration graph: transmission rises in a curve from about 16% at 0 to about 78% at 10 mmol dm⁻³. Sample W has 50% transmission."})),
  flawed:()=>`<ol class="steps meth"><li>Made glucose standards of 0, 2, 4, 6, 8 and 10 mmol dm⁻³ from a 10 mmol dm⁻³ stock.</li><li>Added 2 cm³ of Benedict's to each standard, and 1 cm³ to each urine sample.</li><li>Heated the standards at 90 °C for 4 minutes. The urine tubes went in 2 minutes after the standards and came out with them.</li><li>Zeroed the colorimeter (600 nm) with the heated 0 mmol dm⁻³ tube.</li><li>Held each cuvette by its clear sides while wiping it.</li><li>Read the standards, then left the urine tubes to stand for 30 minutes before reading them.</li></ol>`};
 const DINFO={cent:"Illustrative data, made up for this question. A student added quantitative Benedict's to glucose standards and a sample, heated them, then centrifuged each tube and measured the absorbance of the clear liquid (supernatant) at 680 nm.",
  trans:"Illustrative data, made up for this question. Quantitative Benedict's, 680 nm. This colorimeter shows % transmission instead of absorbance.",
