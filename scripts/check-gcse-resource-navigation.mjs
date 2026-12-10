@@ -82,7 +82,6 @@ try {
     await within("paperflash-p2","Flashcard review");
     await main.getByText("Expected answer",{exact:true}).waitFor();
     await activate(main.getByRole("link",{name:/Leave flashcards/}));
-    await activate(page.getByRole("button",{name:"Leave",exact:true}));
     await within("paper-p2","Physics Paper 2");
 
     await page.goto(course + "#topic-c3?route=revise");
@@ -106,7 +105,6 @@ try {
     await activate(extra.getByRole("link", {name: "Flashcards", exact: true}));
     await h1("Flashcard review").waitFor();
     await activate(main.getByRole("link", {name: /Leave flashcards/}));
-    await activate(page.getByRole("button", {name: "Leave", exact: true}));
     await within("topic-c3?route=revise", "5.3 Quantitative chemistry");
 
     await page.goto(course + "#lesson-c3-moles");
@@ -135,7 +133,6 @@ try {
       const direct = await fresh.evaluate(() => JSON.parse(localStorage.getItem("narajos-gcse-fc-active-v1")).queue);
       assert(direct.length && direct.every(id => /^p[5-7]-/.test(id)), "A bookmarked deck keeps its paper and subject");
       await fresh.getByRole("link",{name:/Leave flashcards/}).press("Enter");
-      await fresh.getByRole("button",{name:"Leave",exact:true}).press("Enter");
       await fresh.getByRole("heading",{name:"Physics Paper 2",exact:true}).waitFor();
       const chooser = await browser.newPage();
       try {
