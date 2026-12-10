@@ -23,7 +23,7 @@ try {
     const routes = page.getByRole('navigation', {name: 'Learning routes'});
     assert.equal(await routes.getByRole('link', {name: 'Learn', exact: true}).getAttribute('aria-current'), 'page', `${id}: Learn defaults`);
     assert.equal(await page.getByRole('link', {name: 'KS3 topics', exact: true}).getAttribute('href'), '/ks3/');
-    for (const label of ['Learn', 'Revise', 'Challenge (in development)']) {
+    for (const label of ['Learn', 'Revise', 'Challenge']) {
       const target = new URL(await routes.getByRole('link', {name: label, exact: true}).getAttribute('href'), base);
       assert.equal(target.searchParams.get('guided'), '1', `${id}: ${label} retains guided mode`);
       assert.equal(target.searchParams.get('topic'), id);
@@ -33,8 +33,8 @@ try {
     await card.getByRole('heading').first().waitFor();
     assert(await card.getByRole('button', {name: 'Check', exact: true}).isVisible(), `${id}: direct Revise opens a question`);
     const heading = await card.getByRole('heading').first().innerText();
-    const wrong = id === 'journey-speed' ? '75 m/s' : 'Anywhere on the right';
-    const correct = id === 'journey-speed' ? '3 m/s' : 'The same distance from the pivot';
+    const wrong = id === 'journey-speed' ? '0.17 m/s' : '6 m from the pivot';
+    const correct = id === 'journey-speed' ? '6 m/s' : '2 m from the pivot';
     if (id === 'balanced-moments') assert(await card.locator('svg, img, figure, [role=img]').count(), 'Moments question has its visual');
     const radio = card.getByRole('radio', {name: wrong, exact: true});
     await radio.focus();
@@ -50,11 +50,11 @@ try {
     assert(await radio.isChecked(), `${id}: selection preserved`);
     assert.equal(await feedback.innerText(), checkedFeedback, `${id}: feedback preserved`);
     await card.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
-    const help = card.getByRole('button', {name: 'Help (shows answer explanation)'});
+    const help = card.getByRole('button', {name: 'Show answer'});
     assert.equal(await help.isVisible(), false, `${id}: Help waits after Hint`);
     await page.clock.fastForward(10000);
     await help.tap();
-    assert.match(await card.innerText(), /Help:/, `${id}: Help gives explanation`);
+    assert.match(await card.innerText(), /Answer:/, `${id}: Show answer gives explanation`);
     const right = card.getByRole('radio', {name: correct, exact: true});
     await right.check();
     await card.getByRole('button', {name: 'Check', exact: true}).press('Enter');
@@ -73,8 +73,9 @@ try {
     assert.equal(await page.locator('.school-check').getByRole('heading').first().innerText(), heading, `${id}: Back restores question`);
     assert(await page.locator('.school-check').getByRole('radio', {name: correct, exact: true}).isChecked(), `${id}: Back restores response`);
     await page.goto(url + '&route=challenge');
-    assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
-    assert.match(await page.locator('main').innerText(), /adult.*optional contribution/i);
+    assert(await page.getByRole('heading', {name: 'Challenge', exact: true}).isVisible());
+    assert(await page.locator('[data-ks3-transfer] textarea').isVisible());
+    assert.match(await page.locator('main').innerText(), /educator.*optional contribution.*neither requested nor accepted from students/i);
     await page.getByRole('button', {name: 'Back to Revise'}).press('Enter');
     await page.locator('.school-check').getByRole('heading').first().waitFor();
     assert.equal(new URL(page.url()).searchParams.get('guided'), '1');

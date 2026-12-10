@@ -32,7 +32,10 @@ window.KeystoneF171Recall = [
   ["1.1", "Signs, symptoms and risk", [
     ["How does a clinical sign differ from a symptom?", "A sign can be observed or measured. A symptom is experienced and reported."],
     ["What does a risk factor tell you about disease?", "It is associated with a change in the chance of disease, rather than determining who develops it."],
-    ["What distinguishes an infectious cause from an inherited cause?", "An infectious cause involves a transmissible agent. An inherited cause involves genetic variation passed between generations."]
+    ["What distinguishes an infectious cause from an inherited cause?", "An infectious cause involves a transmissible agent. An inherited cause involves genetic variation passed between generations."],
+    ["What aspects of well-being appear in the WHO definition of health?", "Physical, mental and social well-being. The definition describes complete well-being, not merely the absence of disease or infirmity."],
+    ["A person with a long-term condition has improved mobility but says they feel isolated. Why is mobility alone insufficient to describe their health?", "Mobility gives evidence about physical function. The person's reported isolation is relevant to social and mental well-being. A broader picture needs the person's experience as well as physical measures."],
+    ["How do the terms disease, disorder, condition and syndrome relate?", "Disease and disorder are often used interchangeably for impaired structure or function. Condition is a broad term for a state of health. A syndrome is a group of signs and symptoms that occur together; its cause is not necessarily established."]
   ]],
   ["1.2.2", "Effects of disease", [
     ["Why can loss of alveolar walls impair oxygen exchange?", "It reduces the surface area available for diffusion."],
@@ -42,14 +45,19 @@ window.KeystoneF171Recall = [
   ["2.2", "Management therapies", [
     ["What can supportive treatment achieve when the underlying disease persists?", "It can relieve symptoms, improve function or support quality of life."],
     ["What is the difference between a treatment with curative intent and a supportive treatment?", "Curative intent aims to resolve the condition. Supportive treatment aims to relieve its effects."],
-    ["Why can better walking after Parkinson's treatment be a benefit without showing that disease progression slowed?", "Walking measures function. Disease progression is a different outcome."]
+    ["Why can better walking after Parkinson's treatment be a benefit without showing that disease progression slowed?", "Walking measures function. Disease progression is a different outcome."],
+    ["Why can dialysis help a person with kidney failure without curing polycystic kidney disease?", "Dialysis removes some wastes and excess fluid from the blood, replacing part of kidney function. It does not remove the cysts or restore the diseased kidneys."],
+    ["A fictional person with polycystic kidney disease has kidney failure. After dialysis, a blood waste result falls and they report less nausea. They miss a weekly activity because travel and treatment take time. On paper, explain the benefits and limitations of management in this case.", "Dialysis can remove some waste and excess fluid. The lower blood waste result and reduced nausea are encouraging outcomes, but their timing alone does not prove what caused each change. The result concerns the measured substance and times; it does not show that the kidneys have recovered or that the cysts have gone. Less nausea can benefit the person, while travel and treatment can restrict participation. A care team can discuss these trade-offs and review the plan with the person. Other justified priorities may be valid."]
   ]],
   ["3.1", "Specific immune responses", [
     ["What is an antigen?", "A feature or substance specifically recognised by the immune system."],
     ["Which cells secrete antibodies in an adaptive response?", "Plasma cells", ["plasma cell"]],
     ["What makes an antibody bind a particular antigen?", "Its binding site is complementary to a feature of the antigen."],
     ["What is one role of helper T cells in many antibody responses?", "They provide signals that help activate appropriate B lymphocytes."],
-    ["How does a cytotoxic T cell differ from an antibody-secreting plasma cell?", "A cytotoxic T cell can kill infected host cells. A plasma cell secretes antibodies."]
+    ["How does a cytotoxic T cell differ from an antibody-secreting plasma cell?", "A cytotoxic T cell can kill infected host cells. A plasma cell secretes antibodies."],
+    ["How do airway mucus and cilia help prevent infection?", "Mucus traps material including microbes. Cilia move the mucus towards the throat, helping remove trapped material from the airways."],
+    ["A fictional patient has impaired airway cilia. Why might mucus build up, and how could neutrophils or macrophages help if microbes enter tissue?", "Impaired cilia move mucus less effectively, so trapped material can accumulate. Neutrophils and macrophages can engulf and digest microbes that enter tissue; the cilia problem does not itself prove an infection."],
+    ["Compare roles of mast cells, basophils and phagocytes in inflammation.", "Mast cells and basophils can release inflammatory mediators. Mast-cell histamine can increase local blood flow and vessel permeability. Neutrophils and macrophages can engulf and digest microbes; they can also release mediators. These roles can work together."]
   ]],
   ["3.2.1", "Immune dysfunction", [
     ["How does immunodeficiency differ from autoimmunity?", "Immunodeficiency weakens defence. Autoimmunity involves immune responses directed against self tissues."],
@@ -78,5 +86,11 @@ window.KeystoneF171Recall = [
     ["What can random allocation reduce when comparing treatments?", "Systematic differences between groups at the start, including differences due to selection."],
     ["Why does very short follow-up limit a safety claim?", "Late harms may occur after the observation period."],
     ["What does an association establish about cause?", "It establishes a relationship in the observed data. Further evidence is needed to infer causation."]
+  ]],
+  ["5.1.2", "Health data analytics", [
+    ["What is the usual order of a simple health data analytics workflow?", "Collect observations; extract relevant records; transform them into a suitable form; analyse patterns; interpret the findings; report them."],
+    ["Two clinics record the same measurement in different units; some values are blank. What should happen before the values are combined?", "Check the source units and convert valid measurements to a consistent unit. Flag blank values as missing and document how they are handled; do not turn them into zero."],
+    ["How do descriptive, diagnostic, predictive and prescriptive analytics differ?", "Descriptive analytics summarise what happened; diagnostic analytics investigate possible reasons; predictive analytics estimate what may happen; prescriptive analytics suggest actions. The results do not guarantee a cause or future outcome."],
+    ["A fictional clinic has 40 appointment records: 20 confirmed attended, 10 confirmed did not attend and 10 have missing status. Report a finding and a limitation.", "20 of 40 records, or 50%, are confirmed as attended. Ten records have unknown status, so the actual attendance proportion could be higher; they must not all be counted as non-attendance. This summary does not establish why people attended or missed appointments."]
   ]]
 ];

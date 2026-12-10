@@ -22,7 +22,6 @@ try {
     for (const [id, path, video, start, end] of cases) {
       requests.length = 0;
       await page.goto(base + path);
-      if (id === "clotting-proteins") await page.getByRole("button", {name: "Show next step"}).click();
       const media = page.locator('lesson-media[resource="' + id + '"]');
       const frame = media.locator("iframe");
       const summary = media.locator("summary");

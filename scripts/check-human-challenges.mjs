@@ -18,9 +18,19 @@ load("assets/learning-feedback.js");
 load("human-biology/content-f170.js");
 load("human-biology/challenge-bank.js");
 load("human-biology/content-knowledge.js");
+load("human-biology/knowledge-revise-f172.js");
+load("human-biology/knowledge-revise-f173.js");
 load("human-biology/challenge-extension.js");
+load("human-biology/lesson-sets-f170.js");
+load("human-biology/lesson-sets-f171.js");
+load("human-biology/lesson-sets-nea.js");
+load("human-biology/photo-questions.js");
+load("human-biology/exam-precision-questions.js");
+load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
+load("human-biology/mark-notes.js");
+load("human-biology/option-feedback.js");
 load("human-biology/challenge.js");
 load("human-biology/companion.js");
 const db=window.KeystoneHumanChallenges,app=window.KeystoneHumanChallenge,companion=window.KeystoneHumanCatchup;
@@ -68,11 +78,18 @@ for(const unit of ["f170","f171","f172","f173","f174","f175","f176","f177"]){
   app.discard();
  }
 }
-assert.equal(db.questions.length,602);
-assert.equal(db.questions.filter(q=>q.unit==="f170").length,278);
-assert.equal(db.questions.filter(q=>q.unit==="f171").length,240);
-for(const u of ["f172","f173","f174","f175","f176","f177"])assert.equal(db.questions.filter(q=>q.unit===u).length,u==="f175"?15:["f172","f173","f176","f177"].includes(u)?14:13,u+" knowledge bank missing");
+const baselineIds=JSON.parse(readFileSync(new URL("./fixtures/human-question-baseline.json",import.meta.url),"utf8"));
+const loadedIds=new Set(db.questions.map(q=>q.id));
+for(const id of baselineIds)assert(loadedIds.has(id),"Existing question missing: "+id);
+assert(db.questions.length>=baselineIds.length,"Question bank unexpectedly reduced");
+assert(db.questions.filter(q=>q.unit==="f170").length>=278,"F170 question bank unexpectedly reduced");
+assert(db.questions.filter(q=>q.unit==="f171").length>=240,"F171 question bank unexpectedly reduced");
+for(const u of ["f172","f173","f174","f175","f176","f177"])assert(db.questions.filter(q=>q.unit===u).length>=(u==="f175"?15:["f172","f173","f176","f177"].includes(u)?14:13),u+" knowledge bank missing");
 assert.deepEqual([...new Set(db.questions.map(q=>q.type))].sort(),["best","diagram","match","multi","number","order","short","single","sort","written"].sort());
+for(const id of ["p-cell-protein-route-challenge","p-f171-monitoring-repeats-challenge"]){
+ const q=db.questions.find(q=>q.id===id);
+ assert(q&&q.level==="apply"&&q.stage==="challenge",id+" must retain its sequence stage and use the reviewed application level");
+}
 const ids=new Set();
 const validUnits=new Set(["f170","f171","f172","f173","f174","f175","f176","f177"]);
 const map=window.KeystoneHumanData.areas.flatMap(a=>a.sections.map(s=>s.id));
@@ -106,6 +123,15 @@ for(const q of db.questions){
   assert(q.options.length===choices&&q.reasons.length===choices&&q.correct>=0&&q.correct<q.options.length&&q.reasonCorrect>=0&&q.reasonCorrect<q.reasons.length,"Two-stage reasoning needs a valid answer in both steps: "+q.id);
  }
  if(q.warmup)assert(q.level==="warmup"&&q.type==="single","Warm-up should be a low-load single-answer question");
+ if((q.type==="single"||q.type==="diagram")&&Array.isArray(q.options)){
+  assert(Array.isArray(q.optionFeedback)&&q.options.every((_,i)=>i===q.correct||String(q.optionFeedback[i]||"").trim()),q.id+" needs its own feedback line for every wrong option");
+  assert.equal(new Set(q.options.map(o=>String(o).trim().toLowerCase())).size,q.options.length,q.id+" repeats an option");
+  if(db.optionFeedbackIds&&db.optionFeedbackIds.includes(q.id)){
+   const right=String(q.options[q.correct]).trim().toLowerCase();
+   if(right.length>=14)q.options.forEach((_,i)=>{if(i!==q.correct)assert(!String(q.optionFeedback[i]).toLowerCase().includes(right),q.id+" feedback for option "+i+" gives away the correct option");});
+   assert(q.safeOptionFeedback.every(i=>i!==q.correct),q.id+" marks the correct option as safe feedback");
+  }
+ }
  if(q.optionFeedback){
   assert.equal(q.optionFeedback.length,q.options.length,q.id);
   const correct=[].concat(q.correct);
@@ -126,7 +152,17 @@ for(const q of db.questions){
  if(q.type==="order")assert(q.items.length>=3,"Too short sequence: "+q.id);
  if(q.type==="written")assert(q.markPoints.length>=2,"Unscaffolded written response: "+q.id);
  if(q.marks)assert(q.type==="written"&&(q.marks===6||q.marks===9),"Unexpected extended-answer mark count: "+q.id);
+ if(q.type==="written"){
+  assert(q.markPoints.every(p=>!/^(Explain|Link|Consider|Identify|Describe|Make|Discuss|Reach|Weigh|Recommend|Evaluate|Justify|Relate)\b/.test(p)),"Mark points must state content, not instructions: "+q.id);
+  if(q.marks)assert(q.markPoints.length>=(q.marks===6?6:7)&&q.model!==q.markPoints.join(" "),"Six- and nine-mark questions need enough indicative content and a written model answer: "+q.id);
+  if(q.markNotes){
+   assert.equal(q.markNotes.length,q.markPoints.length,"Marking notes must match the mark points: "+q.id);
+   assert(q.markNotes.every(n=>Array.isArray(n.accept)&&n.accept.length>=1&&Array.isArray(n.notEnough)),"Each mark point needs an accepted wording: "+q.id);
+  }
+ }
 }
+assert(Object.keys(db.markNotes).every(id=>db.questions.some(q=>q.id===id&&q.type==="written")),"Marking notes refer to a missing written question");
+assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nine-mark question needs marking notes");
 assert.equal(db.questions.filter(q=>q.warmup).length,86,"Warm-up coverage");
 assert.equal(db.questions.filter(q=>q.type==="best").length,12,"Two-step reasoning coverage");
 assert.equal(db.questions.filter(q=>q.subtype==="error").length,4,"Misconception correction coverage");
@@ -282,7 +318,7 @@ assert(!main.innerHTML.includes('data-k-action="skip"'),"An immediate answer rev
 mainEvents.click({target:{closest(selector){return selector==="[data-k-action]"?{dataset:{kAction:"hint"}}:null;}}});
 assert(main.innerHTML.includes('data-hint-content'),"A learner-controlled hint should appear");
 assert(JSON.parse(data.get("narajos-human-challenge-v2-session")).hintsUsed[record.queue[0]]===1,"Hint use should be recorded on the local session");
-assert.equal(window.KeystoneHumanChallenge.questionCount,602);
+assert.equal(window.KeystoneHumanChallenge.questionCount,db.questions.length,"App question count differs from loaded bank");
 // Verify the entire deterministic answer flow, not merely presence of new item types.
 function forcedQuestion(id){
  const q=db.questions.find(x=>x.id===id);assert(q,"Unknown forced test item: "+id);
@@ -307,8 +343,11 @@ mainEvents.change({target:{matches:selector=>selector==="[data-review-criterion]
 mainEvents.input({target:{matches:selector=>selector==="#k-revised",value:"Revision after comparing."}});
 app.pause();app.route("challenge/f171/a2",html=>{main.innerHTML=html;});
 assert(main.innerHTML.includes("Revision after comparing.")&&main.innerHTML.includes('value="work" selected'));
+assert(main.innerHTML.includes("What counts for this point")&&main.innerHTML.includes("Not enough on its own"),"Each mark point with a marking note shows what counts and what is too vague");
+assert(main.innerHTML.includes('<option value="partly"'),"Self-review offers a Partly included rating");
 clickAction("finish-review");
 assert(main.innerHTML.includes("Self-review complete"));
+assert(main.innerHTML.includes("Even better if")&&main.innerHTML.includes(written.markPoints[0].replace(/&/g,"&amp;")),"Finished review names the first point that was not fully included");
 assert.doesNotMatch(main.innerHTML,/data-learning-feedback/,"Written self-review must not show correctness feedback");
 clickAction("finish-review");
 clickAction("next");
@@ -534,6 +573,22 @@ for(const id of ["p-cell-membrane-transport-challenge","p-health-screening-found
  assert(main.innerHTML.includes('data-hint-content'),id);
  assert(question.hintCue&&!question.explain.includes(question.hintCue)&&!question.model.includes(question.hintCue),id);
 }
+// A saved lesson Challenge remains recoverable after a question is reallocated.
+for(const [unit,section,id] of [["f170","1.1.3","p-cell-protein-route-challenge"],["f171","4.2.2","p-f171-monitoring-repeats-challenge"]]){
+ app.discard();
+ const scope="lesson-"+section+"-challenge",origin="catchup/"+unit+"/"+section;
+ const routePath="challenge/"+unit+"/"+scope+"?from="+origin;
+ const key="narajos-human-challenge-v2-session-topic-"+unit+"/"+scope;
+ const previous={unit,scope,route:routePath,returnTo:origin,topicContext:true,queue:[id],index:0,phase:"ask",answers:{[id]:{text:"Draft retained"}},first:{},outcomes:{},objectiveFirst:{},evidenceVersion:2,correctFirst:0,guidedFirst:0,hintsUsed:{},retries:{},complete:false,started:Date.now()};
+ data.set(key,JSON.stringify(previous));
+ app.route(routePath,html=>{main.innerHTML=html;});
+ const resumed=JSON.parse(data.get(key));
+ assert.deepEqual(resumed.queue,[id],"Reallocated lesson Challenge queue must survive");
+ assert.equal(resumed.answers[id].text,"Draft retained","Reallocated lesson draft must survive");
+ assert(main.innerHTML.includes("k-written"),"Saved written lesson question must render");
+ app.discard();
+}
+
 console.log("Human Biology checks passed: question banks, direct routes, feedback, immediate hints and delayed Help.");
 
 
@@ -552,7 +607,7 @@ for(const point of ladders.points){
  const first=JSON.parse(data.get("narajos-human-challenge-v2-session"));
  assert.equal(first.point,point.id);
  assert.deepEqual(first.queue.slice(0,2),[point.foundation,point.diagnostic]);
- assert(point.core.includes(first.queue[2]));assert.equal(first.queue[3],point.challenge);
+ assert(point.core.includes(first.queue[2]));assert.equal(first.queue.at(-1),point.challenge);assert(first.queue.length<=15,"Revise sets stay at 15 questions or fewer");
  assert(first.queue.every(id=>db.questions.find(q=>q.id===id).section===point.section));
  app.pause();app.route(r,h=>main.innerHTML=h);
  assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,first.queue,"Resume must preserve this sequence's selected variant");
@@ -562,7 +617,8 @@ for(const point of ladders.points){
   assert.deepEqual(second.queue,first.queue,"Fixed sequences must keep all scenarios in order");
  }else{
   assert.notEqual(second.queue[2],first.queue[2],"Repeat must rotate the same-idea core question");
-  assert.equal(db.questions.find(q=>q.id===second.queue[3]).level,"stretch");
+  const expectedLevel=["p-cell-protein-route-challenge","p-f171-monitoring-repeats-challenge"].includes(second.queue.at(-1))?"apply":"stretch";
+  assert.equal(db.questions.find(q=>q.id===second.queue.at(-1)).level,expectedLevel);
  }
  assert.equal(db.questions.find(q=>q.id===second.queue[0]).stage,"foundation");
 }

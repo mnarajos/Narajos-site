@@ -21,6 +21,8 @@ async function openInNewTab(page, link, suffix, heading) {
   assert.notEqual(await link.evaluate(el=>getComputedStyle(el).outlineStyle),'none','keyboard focus is visible');
   const [popup]=await Promise.all([page.waitForEvent('popup'),page.keyboard.press('Enter')]);
   popup.on('pageerror',error=>errors.push(error.message));
+  // The initial blank popup can already be loaded before its navigation begins.
+  await popup.waitForURL(base+suffix);
   await popup.waitForLoadState('domcontentloaded');
   assert.equal(popup.url(),base+suffix);
   await popup.getByRole('heading',{name:heading,exact:true}).first().waitFor();

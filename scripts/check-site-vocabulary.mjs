@@ -327,22 +327,30 @@ async function checkAssessment(page) {
   assert.match(await lookup(page, "exothermic", "Exothermic"), /surroundings/i);
   await close(page).click();
 
+  // 1.2.1 is a one-page lesson: the word-help definitions sit on the last traced question.
   await page.goto(base + "/human-biology/#catchup/f170/1.2.1");
-  await page.getByRole("button", {name:"Show next step"}).click();
-  await page.getByRole("button", {name:"Show next step"}).click();
-  await page.getByRole("button", {name:"Try with support"}).click();
-  await term(page, "aaq-epithelium").press("Enter");
+  await page.evaluate(() => localStorage.removeItem("narajos-human-sequence-v1"));
+  await page.reload();
+  for (const [id, answer] of [["trace-method", 2], ["trace-heart", 1], ["trace-rate", 3]]) {
+    const earlier = page.locator('[data-hb-seq-card="' + id + '"]');
+    await earlier.locator('input[type="radio"][value="' + answer + '"]').check();
+    await earlier.getByRole("button", {name:"Check", exact:true}).click();
+    await earlier.getByRole("button", {name:"Next question"}).click();
+  }
+  const gutCard = page.locator('[data-hb-seq-card="trace-gut"]');
+  const gutTerm = id => gutCard.locator('button[data-vocabulary-term="' + id + '"]');
+  await gutTerm("aaq-epithelium").press("Enter");
   assert.match(await panel(page).innerText(), /layer of cells/i);
   assert.equal(await panel(page).getByRole("button", {name:"Show definition with help"}).count(), 0);
   await close(page).click();
-  await term(page, "aaq-microvilli").press("Enter");
+  await gutTerm("aaq-microvilli").press("Enter");
   assert.match(await panel(page).innerText(), /count as help/i);
   await panel(page).getByRole("button", {name:"Show definition with help"}).click();
   assert.match(await panel(page).innerText(), /surface area/i);
   await close(page).click();
   await page.reload();
-  const humanRecord = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-catchup-v1"))["f170/1.2.1"]);
-  assert.equal(humanRecord.guided.vocabularyHelp, true);
+  const humanRecord = await page.evaluate(() => JSON.parse(localStorage.getItem("narajos-human-sequence-v1"))["f170/1.2.1"]);
+  assert.equal(humanRecord["trace-gut"].vocabularyHelp, true);
 
   // The B4 pilot uses one Hint instead of the legacy toolbar. Its first
   // answer-sensitive definition stays unavailable before and after Hint.
@@ -397,33 +405,23 @@ async function checkAssessment(page) {
   }
   await page.evaluate(key => localStorage.removeItem(key), respirationKey);
 
-  // An unaffected GCSE catch-up lesson retains its original vocabulary
-  // controls and continues to protect answer-revealing definitions.
-  const legacyKey = "narajos.catchup.v1.10.vaccine-memory";
+  // A one-page GCSE catch-up lesson offers word help freely while teaching is
+  // read, and protects an answer-bearing definition once a question is begun.
   await page.goto(base + "/science-catch-up/lesson/?topic=vaccine-memory&year=10");
-  await page.evaluate(key => localStorage.setItem(key, JSON.stringify({
-    step:0, open:true, selected:"Any body cell", correct:false,
-    prompt:"What do antibodies recognise?", notes:{previous:["Keep this note"]}
-  })), legacyKey);
-  await page.reload();
+  await toolbar(page).click();
+  await search(page).fill("antibody");
+  assert.equal(await panel(page).getByRole("button", {name:"Antibody",exact:true}).count(), 1,
+    "Teaching text can use word help before a question is begun");
+  await close(page).click();
+  await page.locator("[data-catchup-check]").first().getByRole("radio", {name:"Specific antigens",exact:true}).click();
   await toolbar(page).click();
   await search(page).fill("antibody");
   assert.equal(await panel(page).getByRole("button", {name:"Antibody",exact:true}).count(), 0,
-    "An unfinished legacy attempt protects its answer-bearing definition");
+    "A question in progress protects its answer-bearing definition");
   await close(page).click();
-  await page.getByRole("button", {name:"Resume check",exact:true}).click();
-  assert(await page.getByRole("radio", {name:"Any body cell",exact:true}).isChecked(), "The legacy response survives");
-  assert.deepEqual((await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey)).notes.previous, ["Keep this note"]);
-  await page.getByRole("button", {name:"Pause check",exact:true}).click();
   await page.reload();
-  await toolbar(page).click();
-  await search(page).fill("antibody");
-  assert.equal(await panel(page).getByRole("button", {name:"Antibody",exact:true}).count(), 0,
-    "Pausing and reloading a legacy attempt cannot expose its answer-bearing definition");
-  await close(page).click();
-  await page.getByRole("button", {name:"Resume check",exact:true}).click();
-  assert(await page.getByRole("radio", {name:"Any body cell",exact:true}).isChecked(), "A legacy paused response survives reload");
-  await page.evaluate(key => localStorage.removeItem(key), legacyKey);
+  assert(await page.getByRole("radio", {name:"Specific antigens",exact:true}).first().getAttribute("aria-checked") === "true", "The response survives a reload");
+  await page.evaluate(() => sessionStorage.clear());
 
 }
 

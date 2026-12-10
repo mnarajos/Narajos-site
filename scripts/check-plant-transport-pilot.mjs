@@ -83,9 +83,9 @@ export async function checkPlantTransportPilot(browser, base) {
     assert.doesNotMatch(await glossary.innerText(), /hydrogen bonds/i, "the incidental definition must not disclose the answer");
     await page.keyboard.press("Escape");
     assert.equal(await host.getByRole("textbox").inputValue(), written);
-    assert.equal(await host.getByRole("button", { name: "Help (shows answer explanation)" }).count(), 0);
+    assert.equal(await host.getByRole("button", { name: "Show answer", exact: true }).count(), 0);
     await page.clock.fastForward(10000);
-    await host.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+    await host.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.equal(await host.getByRole("textbox").inputValue(), written);
     await host.getByRole("button", { name: "Review answer" }).press("Enter");
     assert.match(await host.locator(".osm-feedback").innerText(), /site has not marked your writing/i);

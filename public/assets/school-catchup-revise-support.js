@@ -32,7 +32,8 @@ export function createHintHelp({state, question: q, panel, hint, help, hints, hi
       helpTimer = null;
       if (!panel.isConnected || state.correct || state.helpViewed) return;
       help.hidden = false;
-      hintStatus.textContent = "Help is available.";
+      // Announce the control by its visible name.
+      hintStatus.textContent = help.textContent.trim() + " is available.";
     }, remaining);
   }
 
@@ -53,7 +54,7 @@ export function createHintHelp({state, question: q, panel, hint, help, hints, hi
     persist();
     help.hidden = true;
     const answer = document.createElement("p");
-    answer.textContent = "Help: " + q.answer + " " + q.reasoning;
+    answer.textContent = (help.textContent.trim() === "Show answer" ? "Answer: " : "Help: ") + q.answer + " " + q.reasoning;
     modelAnswer.replaceChildren(answer);
     next.hidden = false;
     check.className = "school-secondary";

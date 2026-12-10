@@ -191,7 +191,7 @@
         const help = document.createElement("button");
         help.type = "button";
         help.className = "osm-quiet osm-help";
-        help.textContent = "Help (shows answer explanation)";
+        help.textContent = "Show answer";
         help.addEventListener("click", () => {
           state.helpViewed = true;
           remember();
