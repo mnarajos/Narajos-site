@@ -213,6 +213,19 @@
     return box;
   }
 
+  // Number answers: accept sensible rounding (the shared 0.5% tolerance, or the
+  // question's stated precision), and explain a percentage typed as a decimal
+  // or the other way round instead of just marking it wrong.
+  function markNumber(value, item) {
+    if (NarajosAssessment.matches(value, item.answer, undefined, item.prompt, item.unit)) return { correct: true };
+    const near = target => NarajosAssessment.matches(target, item.answer, undefined, "", item.unit);
+    let feedback = item.numberFeedback?.[value];
+    if (!feedback && item.unit === "%" && near(value * 100))
+      feedback = "That is the decimal. Give it as a percentage: multiply by 100.";
+    if (!feedback && item.unit !== "%" && Math.abs(item.answer) <= 1 && near(value / 100))
+      feedback = "That looks like a percentage. Give it as a decimal: divide by 100.";
+    return { correct: false, feedback };
+  }
   function visual(type, step = 99) {
     if (type === "calibration") return graph();
     if (type === "pressure") return pressureGraph(step);
@@ -557,8 +570,7 @@
           const reading = NarajosAssessment.parse(raw, c.unit, c.prompt);
           if (!Number.isFinite(reading.value)) { announce(reading.message, "improve"); return; }
           saved.response = raw;
-          correct = NarajosAssessment.matches(reading.value, c.answer, 1e-6, c.prompt, c.unit);
-          feedback = c.numberFeedback?.[reading.value];
+          ({ correct, feedback } = markNumber(reading.value, c));
         }
         if (correct) { saved.correct = true; delete saved.wrong; }
         else saved.wrong = feedback || c.retry || "Look again at the text and the diagram above, then try again.";
@@ -1589,8 +1601,7 @@
           }
           state.responses[i] = form.elements.number.value;
           const value = reading.value;
-          correct = NarajosAssessment.matches(value, q.answer, 1e-6, q.prompt, q.unit);
-          if (!correct) feedback = q.numberFeedback?.[value];
+          ({ correct, feedback } = markNumber(value, q));
         } else if (q.kind === "group") {
           const values = [...form.querySelectorAll("select")].map(select => select.value);
           if (values.some(value => value === "")) {
