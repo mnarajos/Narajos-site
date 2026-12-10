@@ -1642,6 +1642,7 @@ try{
  await navPage.getByText("Compare with an example plan",{exact:true}).press("Enter");
  assert(await navPage.getByText(/Other valid controls include/).isVisible());
  assert.equal(await releasePlan.inputValue(),"Keep the ramp surface and ramp angle the same.");
+ await navPage.goto(base+"/ks3/lesson/?topic=fair-tests&route=challenge");
  await navPage.locator("#sugar-investigation-plan").fill("Keep the mass of sugar and volume of water the same.");
  await navPage.setViewportSize({width:320,height:800});
  await checkReadingSpacing(navPage,"KS3 fair-test variables");
