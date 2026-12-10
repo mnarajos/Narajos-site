@@ -61,7 +61,10 @@ try {
     const page = await browser.newPage();
     try {
       await openLesson(page, id);
-      assert.equal(await page.locator("[data-hb-practice]").count(), 0, `${id} has no misleading exact-match action`);
+      // These lessons now have their own authored Revise set, so their exact practice opens that set only.
+      const practice = page.locator("[data-hb-practice]");
+      assert.equal(await practice.count(), 1, `${id} has one exact practice action`);
+      assert.match(await practice.getAttribute("href"), new RegExp(`^#challenge/f170/lesson-${id.replace(/\./g, "\\.")}-revise\\?`), `${id} practice opens its own lesson Revise set`);
       const related = page.locator(`a[href="#challenge/f170/${scope}?from=${origin(id)}"]`);
       assert.match(await related.textContent(), /related/i);
       assert.equal(await related.count(), 1, "existing related sequence remains linked");
@@ -78,7 +81,9 @@ try {
         const result = results.find(item => item.title === title);
         assert(result, `${title} remains discoverable`);
         assert(result.actions.some(([label]) => label === "Learn"));
-        assert(!result.actions.some(([label]) => label === "Practise"), `${title} does not imply an exact practice match`);
+        // Both lessons now have their own lesson Revise set, so search may offer Practise for that set only.
+        const practise = result.actions.find(([label]) => label === "Practise");
+        assert(!practise || /lesson-1\.1\.1\.(?:signals|muscle)-revise/.test(practise[1]), `${title} practice opens only its own lesson set`);
       }
     } finally { await page.close(); }
   }
@@ -197,8 +202,8 @@ try {
     } finally { await page.close(); }
     const pilot = await browser.newPage();
     try {
-      await pilot.goto(`${root}#catchup/f170/1.1.4?continue=guided`);
-      await pilot.locator('[data-hb-stage="guided"]').waitFor({ state: "visible" });
+      await pilot.goto(`${root}#catchup/f170/1.1.4`);
+      await pilot.locator(".hb-sequence").waitFor({ state: "visible" });
       await pilot.goto(`${root}#catchup/f170/1.1.4.surface`);
       await pilot.locator('a[href*="f170-graft-recognition"]').first().waitFor({ state: "attached" });
       await pilot.locator('a[href*="f170-vesicle-directions"]').first().waitFor({ state: "attached" });

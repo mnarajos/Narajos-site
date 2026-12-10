@@ -104,6 +104,7 @@ for (const file of ["teaching-f170.js", "f170-cns-myelin-figures.js", "f170-cell
   const source = await readFile(new URL("../public/human-biology/" + file, import.meta.url), "utf8");
   vm.runInNewContext(source, {window: humanWindow});
 }
+const animationSource = await readFile(new URL("../public/assets/lesson-animation.js", import.meta.url), "utf8");
 let assets = 0;
 let photos = 0;
 for (const [id, lesson] of Object.entries(humanWindow.KeystoneHumanLessons)) {
@@ -115,6 +116,13 @@ for (const [id, lesson] of Object.entries(humanWindow.KeystoneHumanLessons)) {
     photos++;
   }
   for (const visual of [lesson.teachingDiagram, lesson.explanationDiagram, lesson.comparisonDiagram, ...(lesson.comparisonDiagrams || []), ...Object.values(lesson.comparisonFigures || {}).flat(), ...(lesson.explanationDiagrams || []), ...Object.values(lesson.explainDiagrams || {}).flat(), ...Object.values(lesson.afterComparisonDiagrams || {}).flat(), ...Object.values(lesson.modelDiagrams || {}).flat()].filter(Boolean)) {
+  if (visual.animation) {
+    // A looping animation: its registry entry, video and still poster must exist.
+    assert.ok(animationSource.includes(`"${visual.animation}": {`), `${id}: ${visual.animation} must be in lesson-animation.js`);
+    for (const file of [`${visual.animation}.mp4`, `${visual.animation}-poster.png`]) await access(new URL("../public/assets/animations/" + file, import.meta.url));
+    assets++;
+    continue;
+  }
   assert.match(visual.src, /^\/human-biology\/[a-z0-9-]+\.svg$/, id);
   assert.ok(visual.alt?.length >= 20 && visual.caption?.length >= 20, `${id}: meaningful alternative and caption required`);
   assert.ok(visual.width > 0 && visual.height > 0, `${id}: dimensions required`);
@@ -170,6 +178,11 @@ for (const [route, entries] of Object.entries(recapWindow.registry)) {
     const visuals = Array.isArray(item) ? item : [item];
     assert.ok(visuals.length && visuals.every(Boolean), `${route}: mapped visual is missing`);
     for (const visual of visuals) {
+      if (visual.animation) {
+        assert.ok(animationSource.includes(`"${visual.animation}": {`), `${route}: ${visual.animation} must be in lesson-animation.js`);
+        for (const file of [`${visual.animation}.mp4`, `${visual.animation}-poster.png`]) await access(new URL("../public/assets/animations/" + file, import.meta.url));
+        continue;
+      }
       assert.match(visual.src, /^\/(human-biology|assets\/micrographs)\/[a-z0-9-]+\.(svg|webp|jpg)$/);
       assert.ok(visual.alt?.length >= 20 && visual.caption?.length >= 20, `${route}: alternative and caption required`);
       assert.ok(visual.width > 0 && visual.height > 0, `${route}: dimensions required`);

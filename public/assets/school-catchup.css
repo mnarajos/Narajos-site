@@ -384,3 +384,15 @@ body:has(.school-b4-pilot) .vocabulary-lookup-again { display: none; }
 .catchup-periodic .catchup-element { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 2.25rem; height: 3rem; aspect-ratio: auto; font-size: 1rem; line-height: 1.1; }
 .catchup-periodic .catchup-element small { font-size: .68rem; }
 .catchup-periodic .catchup-group-seven { background: #57417a; color: #fff; }
+
+/* One-page senior lessons: keep teaching figures wide enough on phones for
+   their SVG labels to stay at a readable size. */
+@media (max-width: 540px) {
+  .ks3-lesson .school-step-notes { padding-inline: .3rem; border-inline-start-width: 2px; }
+  .practice-card.ks3-lesson { padding-inline: .4rem; }
+  main.practice-page.wrap:has(.ks3-lesson) { width: min(100% - 16px, 1100px); }
+  .ks3-lesson .school-worked-example { padding-inline: .3rem; }
+}
+
+/* Diagrams in the transfer task must never push the page wider than a phone. */
+.ks3-lesson .school-transfer img { max-width: 100%; height: auto; }

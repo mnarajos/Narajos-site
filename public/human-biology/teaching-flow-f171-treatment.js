@@ -1,0 +1,259 @@
+/* F171 treatment, management and prevention lessons (2.1 and its a2 copy, 2.2 and 2.3) as one page
+   that alternates teaching and questions. Only the opening check is GCSE level. New questions are
+   drafts for teacher review. */
+(function () {
+  "use strict";
+  const kit = window.KeystoneHumanFlowKit;
+  if (!kit) return;
+  const flat = (group, ids) => ids.reduce((all, i) => all.concat(group?.[i] || []), [])
+    .filter((figure, at, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(figure)) === at);
+  // The worked scientific paragraph from a lesson's `writing` scaffold, as teaching text.
+  const paragraph = lesson => [lesson.writing.prompt].concat(lesson.writing.responses.map(r => r[0] + ": " + r[1]), lesson.writing.compare || []);
+
+  // ------------------------------------------------------------ 2.1 and a2: choosing a treatment
+  ["f171/2.1", "f171/a2"].forEach(function (key) {
+    const k = kit.begin(key);
+    if (!k) return;
+    const { lesson, mc, fig } = k;
+    const apply = lesson.apply;
+    apply.reteach = "Name the aim first. Then say what surgery reaches and what a systemic medicine reaches, and finish with a limit on your judgement.";
+    const followup = lesson.followup;
+
+    const pre = mc("pre", "", "What is the purpose of a cast on a broken arm?", 1,
+      "To limit movement so the bone can repair.",
+      [["To make the bone grow much faster.", "A cast limits movement. It does not speed up growth."],
+       ["To remove the broken fragments.", "A cast does not remove the fragments."],
+       ["To hold the fragments from inside the bone.", "That describes surgical fixation, not a cast."]],
+      "A cast limits movement externally, helping fragments stay in an acceptable position while bone repairs.",
+      ["Think about where a cast sits."], "Read the opening question and its answer.");
+
+    const goal = mc("goal", "Recall", "Before comparing treatments, what should you identify first?", 2,
+      "The problem and the goal of treatment.",
+      [["The most invasive option available.", "Invasiveness does not decide the choice."],
+       ["The option with the fewest risks.", "Risks matter but must be weighed against benefit."],
+       ["The option that the patient has used before.", "Past use does not decide the choice."]],
+      "Identify the problem and the goal before comparing treatments.",
+      ["What does a treatment need to achieve?"], "Read the first paragraph and the diagram.");
+
+    const set1 = [
+      mc("supportive", "Apply", "A treatment manages effects or helps recovery without aiming to resolve the condition. Which type is it?", 0,
+        "Supportive care.",
+        [["Treatment with curative intent.", "That aims to resolve the condition."],
+         ["Screening for the condition.", "Screening identifies who needs assessment."],
+         ["Monitoring of the condition.", "Monitoring tracks change over time."]],
+        "Supportive care manages effects or helps recovery. Treatment with curative intent aims to resolve the condition.",
+        ["Does the treatment aim to resolve the condition?"], "Go back to the paragraph on choosing."),
+      mc("balance", "Evaluate", "A choice between two treatments should depend on which factors?", 3,
+        "How the mechanism fits and whether benefit justifies risk.",
+        [["Which treatment is more invasive for the person.", "Invasiveness alone does not decide."],
+         ["Which treatment has the fewest risks of any option.", "Risks must be weighed against expected benefit."],
+         ["Which treatment is newest and least familiar.", "Being new does not decide the choice."]],
+        "A choice depends on how a mechanism fits the circumstances and whether the expected benefit justifies the risks.",
+        ["What two things are weighed?"], "Go back to the paragraph on choosing."),
+      mc("local", "Link", followup.prompt, 1,
+        followup.options[followup.answer][0],
+        followup.options.filter((o, i) => i !== followup.answer).concat([["It treats every site of disease by acting across the body.", "Surgery acts at the site operated on."]]),
+        followup.explanation, followup.hints, "Say where surgery acts, then what it can and cannot reach.")
+    ];
+
+    const recap = [
+      mc("aligned", "Evaluate", "A wrist fracture remains aligned on repeat images in a cast. Which conclusion fits?", 2,
+        "A cast could be sufficient; fixation adds risks without clear gain.",
+        [["Fixation is needed because it is the more invasive option.", "Invasiveness is not a reason to choose it."],
+         ["Fixation is needed in order to avoid any procedural risks.", "Fixation carries procedural risks."],
+         ["The cast must have repaired the bone itself by now.", "A cast limits movement while bone repairs."]],
+        "Alignment is maintained, so there is no clear added stabilising benefit from an operation. External immobilisation could be sufficient.",
+        ["What does the evidence show about alignment?"], "Go back to the worked example."),
+      mc("displaced", "Evaluate", "After realignment, two follow-up images show displacement despite a cast. Which comparison best justifies considering fixation?", 0,
+        "Fixation may address the alignment that the cast did not maintain.",
+        [["Fixation avoids procedural complications of any kind.", "Fixation carries procedural risks."],
+         ["The cast has failed to repair the bone itself in this case.", "A cast limits movement. It does not repair the bone itself."],
+         ["Fixation is always better than a cast for this fracture.", "The choice depends on circumstances and risks."]],
+        "If the cast has not maintained alignment, fixation may address that loss, with its added risks weighed against benefit.",
+        ["What has changed in the images?"], "Go back to the worked example."),
+      mc("changed", "Predict", "If alignment changed on a later image, what happens to the judgement?", 1,
+        "The balance of benefit and risk could change.",
+        [["The same treatment is always right.", "The judgement depends on the evidence."],
+         ["Surgery becomes necessary in every case.", "The balance could change but not automatically."],
+         ["The images should be ignored.", "The images are the evidence that matters."]],
+        "If alignment changed, the balance between benefit and risk could change.",
+        ["What would the new evidence show?"], "Go back to the worked example.")
+    ];
+
+    k.finish([
+      { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
+      { type: "input", key: "goal", heading: "Start with the problem and the goal", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
+      { type: "ask", id: "goal", q: goal },
+      { type: "input", key: "choice", heading: "Choosing between mechanisms", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
+      { type: "set", id: "choice", heading: "Weigh the mechanism and the risk", reteachInput: "choice", qs: set1 },
+      { type: "input", key: "worked", heading: lesson.modelTitle || "Compare immobilisation with surgical fixation", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
+      { type: "input", key: "paragraph", heading: lesson.writing.title, paragraphs: paragraph(lesson) },
+      { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
+    ]);
+  });
+
+  // ------------------------------------------------------------ 2.2 management therapy
+  (function () {
+    const k = kit.begin("f171/2.2");
+    if (!k) return;
+    const { lesson, mc, fig } = k;
+    const apply = lesson.apply;
+    apply.reteach = "Separate the three outcomes: pain, participation and joint damage. Then say which are supported by the findings and which are not.";
+    const aid = lesson.followup;
+
+    const pre = mc("pre", "", "What is a functional outcome?", 3,
+      "A measured change in what a person can do.",
+      [["A measured change in the structure of an organ.", "That describes a structural change."],
+       ["The name given to the disease process.", "A functional outcome describes ability, not the disease name."],
+       ["A change in the underlying cause of the condition.", "A functional outcome is about what a person can do."]],
+      "A functional outcome is a measured change in what a person can do, such as walking more easily or completing a daily task.",
+      ["Think about daily tasks."], "Read the opening question and its answer.");
+
+    const value = mc("value", "Recall", "A therapy eases symptoms but the disease persists. Which statement is correct?", 1,
+      "A change in one outcome can still be valuable.",
+      [["The therapy has failed because the disease persists.", "Benefit in one outcome can be valuable even if the disease persists."],
+       ["The disease process must have been reversed.", "Persistence of the disease shows it has not been reversed."],
+       ["The therapy must have cured the cause.", "Easing symptoms does not show a cure."]],
+      "Management therapy can reduce symptoms, help function or improve quality of life. A change in one outcome can be valuable even if the disease persists.",
+      ["What can a therapy improve besides the disease itself?"], "Read the first paragraph and the diagram.");
+
+    const set1 = [
+      mc("dialysis", "Recall", "What does dialysis do in kidney failure?", 0,
+        "Removes some wastes and fluid, replacing part of the function.",
+        [["Removes the cysts from the kidneys over time.", "Dialysis does not remove the cysts."],
+         ["Cures polycystic kidney disease in the long term.", "It replaces part of the function and does not cure the disease."],
+         ["Makes the kidneys start to filter normally again.", "It does not make the kidneys recover."]],
+        "Dialysis can remove some waste products and excess fluid from the blood. It replaces part of the kidneys’ function.",
+        ["Does it change the kidneys or replace part of their work?"], "Go back to the paragraph on dialysis."),
+      mc("cysts", "Evaluate", "After dialysis starts, a student says the cysts have gone. Which response is best?", 2,
+        "Disagree: dialysis does not remove cysts or cure the disease.",
+        [["Agree: dialysis dissolves the cysts over time.", "Dialysis does not remove the cysts."],
+         ["Agree: a lower blood result shows the cysts are gone.", "A blood result does not show the cysts have gone."],
+         ["Disagree: dialysis has no effect on the blood.", "Dialysis removes some wastes from the blood."]],
+        "Dialysis replaces part of kidney function. It does not remove the cysts or cure polycystic kidney disease.",
+        ["What does dialysis act on?"], "Go back to the paragraph on dialysis."),
+      mc("blood", "Interpret", "A blood waste measurement falls after dialysis. What does this show most directly?", 3,
+        "Improvement in the variable measured, not recovery.",
+        [["The kidneys have recovered their function in full.", "A better result after dialysis does not show recovery."],
+         ["The disease process has been reversed.", "The disease persists."],
+         ["Every symptom has now clearly improved.", "A blood result, symptoms and daily activity are different outcomes."]],
+        "A better result after dialysis can show improvement in the variable measured without establishing that the kidneys have recovered.",
+        ["What was actually measured?"], "Go back to the paragraph on outcomes.")
+    ];
+
+    const recap = [
+      mc("physio", "Interpret", "After physiotherapy, balance improves and a person stands from a chair more easily. Which conclusion fits?", 1,
+        "The person shows improvement in two measured functions.",
+        [["The therapy removed the underlying cause.", "Improved function does not show the cause was removed."],
+         ["The therapy had no benefit as it was not a cure.", "A benefit in function can be valuable."],
+         ["The improvement is guaranteed to continue.", "The measurements do not show that."]],
+        "Both measurements show improvement in function. They do not show a change in the underlying cause.",
+        ["What was measured?"], "Go back to the worked example."),
+      mc("aid", "Interpret", aid.prompt, 0,
+        aid.options[aid.answer][0],
+        aid.options.filter((o, i) => i !== aid.answer).concat([["Benefit for every person using the aid.", "The evidence concerns the measured person."]]).slice(0, 3),
+        aid.explanation, aid.hints, "Say what was measured, then what it does not show."),
+      mc("walk", "Evaluate", "A timed walk is quicker after levodopa. Which claim is supported?", 2,
+        "A functional benefit here, not reversal of the disease.",
+        [["The underlying disease has been fully reversed.", "The walk is evidence about one aspect of function."],
+         ["Levodopa works in the same way for everyone.", "Individual effects and priorities matter."],
+         ["There are no unwanted effects of taking levodopa.", "Effects and unwanted effects still matter."]],
+        "A quicker comparable walk supports a functional benefit in this example. It does not show that the underlying disease has been reversed.",
+        ["What does a timed walk measure?"], "Go back to the worked example.")
+    ];
+
+    k.finish([
+      { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
+      { type: "input", key: "outcomes", heading: "What a management therapy can change", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
+      { type: "ask", id: "value", q: value },
+      { type: "input", key: "dialysis", heading: "Dialysis and what a result shows", paragraphs: [lesson.explain[1], lesson.explain[2]] },
+      { type: "set", id: "dialysis", heading: "Judge what the improvement shows", reteachInput: "dialysis", qs: set1 },
+      { type: "input", key: "worked", heading: "Linking a therapy to a measured function", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
+      { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
+      { type: "input", key: "paragraph", heading: lesson.writing.title, paragraphs: paragraph(lesson) },
+      { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
+    ]);
+  })();
+
+  // ------------------------------------------------------------ 2.3 prevention, screening, diagnosis, monitoring
+  (function () {
+    const k = kit.begin("f171/2.3");
+    if (!k) return;
+    const { lesson, mc, fig } = k;
+    const apply = lesson.apply;
+    apply.reteach = "Take the three stages in order. For each, say who is being tested, why, and what the result can show.";
+    const negative = lesson.followup;
+
+    const pre = mc("pre", "", "What is the purpose of screening?", 0,
+      "To identify people who may need assessment.",
+      [["To confirm that a disease is present in them.", "Confirming a condition is the job of diagnostic assessment."],
+       ["To treat the people who have the disease.", "Screening does not treat the disease."],
+       ["To stop the disease from ever developing.", "Reducing risk is prevention."]],
+      "Screening identifies people who may need further assessment. A positive result flags a higher chance.",
+      ["Does a screen give a final answer?"], "Read the opening question and its answer.");
+
+    const purpose = mc("purpose", "Recall", "Which purpose matches a repeated measurement after a condition is established?", 2,
+      "Monitoring change over time.",
+      [["Prevention of the condition.", "Prevention aims to reduce risk before disease develops."],
+       ["Screening of apparently well people.", "Screening invites people who are not known to have the condition."],
+       ["Diagnosis of whether it is present.", "The condition has already been established."]],
+      "Monitoring uses repeated observations to track change. Prevention reduces risk, screening flags people for assessment and diagnosis investigates whether a condition is present.",
+      ["Has the condition already been established?"], "Read the paragraph and the diagrams.");
+
+    const set1 = [
+      mc("who", "Apply", "A programme invites apparently well people to a test. What are the key facts for its purpose?", 1,
+        "Who is invited and why: it flags who may need follow-up.",
+        [["That the test is expensive to carry out for the service.", "Cost does not decide the purpose."],
+         ["That the test is the same one that is used later.", "A similar measurement can serve a different purpose."],
+         ["That every person invited has the condition tested.", "Screening invites people not known to have it."]],
+        "The key facts are who is invited and why. A positive result flags a higher chance for follow-up.",
+        ["Who is being tested?"], "Go back to the worked example."),
+      mc("second", "Link", "A well person has a raised screening reading and a different test is arranged. Why is the second stage different?", 2,
+        "It investigates whether the condition is present.",
+        [["It monitors the response to treatment.", "Treatment has not started."],
+         ["It prevents the condition by lowering the reading.", "Prevention is not the aim of the second stage."],
+         ["It repeats the screen for the same purpose.", "The purpose has changed from screening."]],
+        "A different assessment investigates whether the condition is present. That is diagnostic follow-up.",
+        ["What question does the second stage answer?"], "Go back to the worked example."),
+      mc("positive", "Evaluate", "A positive screening result is received. A student says the person has the condition. Which response is best?", 0,
+        "Disagree: a positive screen flags a higher chance for follow-up.",
+        [["Agree: a positive screen establishes that the condition is present.", "A screen flags a higher chance."],
+         ["Agree: screening results are always correct in every case.", "Screening results can be false positives or false negatives."],
+         ["Disagree: positive screens should simply be ignored.", "They are followed up with further assessment."]],
+        "A screen identifies a higher chance. Further assessment can help establish whether the condition is present.",
+        ["What can a screen show?"], "Go back to the worked example.")
+    ];
+
+    const set2 = [
+      mc("false-negative", "Interpret", negative.prompt, 1,
+        negative.options[negative.answer][0],
+        negative.options.filter((o, i) => i !== negative.answer).concat([["A true positive, because the condition was present.", "A positive result would have been flagged. The earlier result was negative."]]),
+        negative.explanation, negative.hints, "Compare the screening result with what the later assessment found."),
+      mc("activity", "Apply", "A programme supports physical activity to lower the chance of disease developing. What is its aim?", 3,
+        "Prevention, by reducing the risk of disease.",
+        [["Screening, by finding people with early disease.", "Screening invites people for a test."],
+         ["Diagnosis, by establishing a condition.", "Diagnosis investigates whether a condition is present."],
+         ["Monitoring, by tracking a measurement over time.", "Monitoring tracks change in an established condition."]],
+        "Prevention aims to reduce risk, such as by supporting physical activity.",
+        ["Does the programme aim to find disease, or lower the chance of it?"], "Go back to the first paragraph."),
+      mc("repeat", "Apply", "After a diagnosis, a team repeats a measurement six months later. What is the purpose?", 2,
+        "Monitoring, to check change over time.",
+        [["Screening, to find people who may be affected.", "The condition is already established."],
+         ["Prevention, to lower the first measurement.", "The aim is not to prevent the condition."],
+         ["Diagnosis, to establish whether it is present.", "The diagnosis has already been made."]],
+        "Once the condition is established, repeating a measurement to check change over time is monitoring.",
+        ["Has the condition been established yet?"], "Go back to the worked example.")
+    ];
+
+    k.finish([
+      { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
+      { type: "input", key: "purposes", heading: "Four different purposes", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0), prior: true },
+      { type: "ask", id: "purpose", q: purpose },
+      { type: "input", key: "worked", heading: "Following one programme through its stages", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
+      { type: "set", id: "stages", heading: "Name the purpose of each stage", reteachInput: "worked", qs: set1 },
+      { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: set2 },
+      { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
+    ]);
+  })();
+})();

@@ -9,8 +9,8 @@ const root = `${base}/human-biology/`;
 const sessionKey = scope => `narajos-human-challenge-v2-session-revise-f170/${scope}`;
 const cases = [
   { section: "1.2.1", scope: "p-f170-tissue-hierarchy", origin: "catchup/f170/1.2.1", teaching: /Several tissues work together in an organ/i },
-  { section: "1.2.2", scope: "p-cell-epithelium", origin: "catchup/f170/1.2.2/1", teaching: /thin squamous epithelium gives substances a short path for exchange/i },
-  { section: "1.2.3", scope: "p-cell-organoid", origin: "catchup/f170/1.2.3/1", teaching: /Organoids are three-dimensional, self-organised tissue models/i }
+  { section: "1.2.2", scope: "p-cell-epithelium", origin: "catchup/f170/1.2.2", teaching: /thin squamous layer gives substances a short path for exchange/i },
+  { section: "1.2.3", scope: "p-cell-organoid", origin: "catchup/f170/1.2.3", teaching: /Organoids are three-dimensional, self-organised tissue models/i }
 ];
 
 async function saved(page, scope) {
@@ -68,14 +68,21 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 320, height: 820 } });
     try {
-      const unavailable = "catchup/f170/1.1.2.counting";
+      // Any lesson still without a Challenge set; every Human Biology lesson now has one, so this check is skipped unless one appears.
+      await page.goto(root);
+      const missing = await page.evaluate(() => window.KeystoneHumanCatchup.unitList.flatMap(u => window.KeystoneHumanCatchup.lessonSequence(u.id).map(it => [u.id, it.id]))
+        .find(([u, id]) => !window.KeystoneHumanChallenge.lessonChallengeRoute(u, id, "catchup/" + u + "/" + id)));
+      if (!missing) { await page.close(); }
+      else {
+      const unavailable = "catchup/" + missing[0] + "/" + missing[1];
       await page.goto(root + "#" + unavailable + "?route=challenge");
       await page.getByRole("heading", { name: "Site in development" }).waitFor();
       assert.equal(await page.getByRole("link", { name: "Support on Ko-fi" }).getAttribute("href"), "/support/");
       await page.getByRole("link", { name: "Back to Learn" }).press("Enter");
       await page.getByRole("navigation", { name: "Learning routes" }).locator('[aria-current="page"]').filter({hasText: "Learn"}).waitFor();
       assert.equal(new URL(page.url()).hash, "#" + unavailable);
-    } finally { await page.close(); }
+      }
+    } finally { if (!page.isClosed()) await page.close(); }
   }
   for (const item of cases) {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
@@ -145,7 +152,7 @@ try {
       await learn.press("Enter");
       await page.locator("#leave-confirm").press("Enter");
       await page.locator(".k-catchup-concept").waitFor();
-      assert.match(page.url(), /#catchup\/f170\/1\.2\.2\/1$/, `${returnPath} return retains the actual Learn destination`);
+      assert.match(page.url(), /#catchup\/f170\/1\.2\.2$/, `${returnPath} return retains the actual Learn destination`);
     } finally { await page.close(); }
   }
 
@@ -161,7 +168,7 @@ try {
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
       await page.locator("#leave-confirm").press("Enter");
       await page.getByText(/whole-body physiology/i).first().waitFor({ state: "visible" });
-      assert.match(page.url(), /#catchup\/f170\/1\.2\.3\/2$/);
+      assert.match(page.url(), /#catchup\/f170\/1\.2\.3\?review=3$/);
     } finally { await page.close(); }
   }
 

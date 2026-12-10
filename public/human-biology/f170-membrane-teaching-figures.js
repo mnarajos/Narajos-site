@@ -40,7 +40,10 @@
 
   const transport = lessons["f170/1.1.4"];
   if (transport) {
-    transport.explainDiagrams = {...transport.explainDiagrams, 0: [oxygen, channel], 1: [waterActive]};
+    // The animations sit directly above the still figures, which stay until the teacher decides they can go.
+    const channelAnimation = {animation: "membrane-channel-protein"};
+    const osmosisAnimation = {animation: "osmosis-utube-ks5"};
+    transport.explainDiagrams = {...transport.explainDiagrams, 0: [oxygen, channelAnimation, channel], 1: [osmosisAnimation, waterActive]};
     transport.modelDiagrams = {...transport.modelDiagrams, 0: oxygen, 1: oxygen, 2: oxygen};
   }
   const surface = lessons["f170/1.1.4.surface"];

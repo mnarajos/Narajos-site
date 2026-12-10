@@ -39,7 +39,7 @@ export const curriculum = {
     { unit: "Cells", title: "What do cells look like?", href: "/ks3/cells/" },
     lesson("states-of-matter", "Particles and their Behaviour", "Why doesn’t ice get warmer while it’s melting?",
       { type: "particles", caption: "Particle model of water", panels: [{ label: "Ice", layout: "solid" }, { label: "Liquid water", layout: "liquid" }, { label: "Water vapour", layout: "gas" }] },
-      "Watch the ice warm and melt. What happens to the particles and the temperature?",
+      "Watch the ice warm and melt. Watch what happens to the particles and the temperature.",
       ["The model represents water particles. In ice they [vibrate] around fixed positions. As ice warms, they vibrate faster.",
        "At constant pressure, pure ice still takes in energy at its melting point. Its temperature stays steady until it has melted. The energy helps overcome attractions between water particles. It does not increase their average [kinetic energy], the energy of their motion.",
        "In liquid water the same particles stay close together, but can move past each other. Melting is a [change of state]: the substance is still water.",
@@ -62,7 +62,7 @@ export const curriculum = {
       "The energy helps overcome attractions between its particles so they can move past one another. Their average kinetic energy does not increase during melting, so the temperature stays steady."),
     lesson("atoms-and-compounds", "Atoms, Elements, and Compounds", "Can two joined atoms still be part of an element?",
       { type: "molecules", caption: "Three samples shown as particles", panels: [{ label: "Sample A", groups: ["aa", "aa", "aa"] }, { label: "Sample B", groups: ["ab", "ab", "ab"] }, { label: "Sample C", groups: ["aa", "ab", "aa"] }] },
-      "The letters X and Y stand for different types of atom. Joined circles are bonded. Find the sample with both types in every group.",
+      "The letters X and Y stand for different types of atom. Joined circles are bonded atoms. Find the sample with both types of atom in every group.",
       ["Use the letter in each circle to identify the type of [atom]. An [element] has one type of atom. Two atoms of that type can still be joined together.",
        "A [compound] has different types of atom chemically bonded together. A [mixture] contains more than one substance. Compare groups of circles to see whether the sample contains one substance or more."],
       [
@@ -79,7 +79,7 @@ export const curriculum = {
       "It is a compound. Different types of atom are chemically bonded in each group, and the sample contains only that substance."),
     lesson("forces", "Forces", "Can a cyclist keep moving when the forces balance?",
       { type: "forces", caption: "Two horizontal forces on a moving cyclist", left: "40 N backwards", right: "40 N forwards" },
-      "Compare the sizes and directions of the forces.",
+      "Look at the arrows on the cyclist. Compare their sizes and directions.",
       ["In the diagram, two equal forces act on the cyclist in opposite directions. These are [balanced forces]. The *overall push or pull*, called the [resultant force], is zero.",
        "A cyclist already moving straight ahead continues at the same speed when the forces balance. A non-zero resultant force can change the speed or direction."],
       [
@@ -96,8 +96,8 @@ export const curriculum = {
       "The overall force is 40 N to the right. The crate speeds up because the overall force acts in the direction it is moving."),
     lesson("the-body", "The Body", "How does oxygen from one breath reach the muscles in your feet?",
       { type: "flow", caption: "Follow oxygen through the body", panels: ["Air in the lungs", "Blood", "Muscle cells"] },
-      "Follow the arrows. What carries oxygen from the lungs to a muscle?",
-      ["When you breathe in, air reaches tiny air sacs in the lungs. Particles of oxygen pass into the nearby blood by [diffusion].",
+      "Follow the arrows from the lungs to a muscle.",
+      ["When you breathe in, air reaches tiny air sacs in the lungs. Particles of oxygen pass into the nearby blood by [diffusion]. In diffusion, particles spread from where they are more concentrated (crowded) to where they are less concentrated. The air in the air sacs has more oxygen than the blood arriving at the lungs.",
        "The blood carries oxygen to muscle cells. The cells use oxygen in [aerobic respiration], which transfers energy for their activity."],
       [
         check("Where does oxygen enter the blood?", "At the air sacs in the lungs", "Oxygen diffuses from air in the air sacs into the blood nearby.", [
@@ -113,7 +113,7 @@ export const curriculum = {
       "Working muscles need more oxygen for aerobic respiration. Faster breathing helps bring in more oxygen and a faster heartbeat helps carry it to muscles more quickly."),
     lesson("energy-transfers", "Energy", "Why does a lamp get warm when its job is to give light?",
       { type: "bars", caption: "Energy transferred by a lamp in one second", max: 10, bars: [["By light", 3, "J"], ["By heating", 7, "J"]] },
-      "Which transfer is bigger? Add the two values.",
+      "Compare the two bars. Then add the two values.",
       ["The lamp transfers energy to the surroundings by light and by heating. An [energy transfer] is useful if it helps with the job. Light is useful for lighting a room.",
        "The lamp receives 10 J in this example. The total is [conserved]. Energy can *spread into the surroundings*, where it is harder to use, but all 10 J are still accounted for."],
       [
@@ -130,16 +130,16 @@ export const curriculum = {
       "The second lamp transfers 4 J usefully instead of 3 J, with the same input. A greater fraction of its input is useful, so it is more efficient."),
     lesson("reproduction", "Human and Plant Reproduction", "Does a flower get fertilised as soon as pollen lands on its stigma?",
       { type: "flow", caption: "A flowering plant forms seeds", panels: ["Pollen reaches a stigma", "A male sex cell reaches an ovule", "Sex cells join", "A seed develops"] },
-      "Follow the pollen from anther to stigma. Then see how a sex cell reaches the ovule.",
+      "Follow the pollen from the anther to the stigma.",
       ["[Pollination] moves pollen from an anther to a stigma. Wind or an animal can move the pollen.",
-       "[Fertilisation] is the joining of male and female sex cells. In a flowering plant this can happen in an [ovule]. In humans a sperm cell and an egg cell join."],
+       "[Fertilisation] is when the nuclei of a male and a female sex cell join. Sex cells are also called gametes. In a flowering plant, fertilisation happens inside an [ovule]. In humans, the nuclei of a sperm cell and an egg cell join."],
       [
         check("A bee carries pollen from an anther to a stigma. What has taken place?", "Pollination", "Pollen has reached a stigma. The sex cells have not yet joined in this step.", [
           ["Fertilisation", "Fertilisation is the joining of sex cells. A bee transferring pollen is pollination."],
           ["Seed dispersal", "Seed dispersal moves seeds away later. Here pollen is moving to a stigma."]
         ]),
-        check("What is shared by fertilisation in humans and flowering plants?", "Two sex cells join.", "The joining of sex cells is the common process.", [
-          ["An insect carries the male sex cell.", "Insects can move pollen for some flowers. The common step is the joining of sex cells."],
+        check("What is shared by fertilisation in humans and flowering plants?", "The nuclei of two sex cells join.", "In both, fertilisation is when the nuclei of a male and a female sex cell join.", [
+          ["An insect carries the male sex cell.", "Insects can move pollen for some flowers. The common step is the joining of the nuclei of two sex cells."],
           ["It happens after a seed forms.", "In plants, seed development follows fertilisation. Humans do not make seeds."]
         ])
       ],
@@ -147,7 +147,7 @@ export const curriculum = {
       "Pollination has happened. The male nucleus cannot reach the egg cell in the ovule, so fertilisation cannot happen and the ovule cannot form a seed by this route."),
     lesson("acids-and-alkalis", "Acids and Alkalis", "If a liquid goes from pH 3 to pH 5, has it stopped being acidic?",
       { type: "ph", caption: "Universal indicator readings for three solutions", panels: [{ label: "A", value: 3 }, { label: "B", value: 7 }, { label: "C", value: 10 }] },
-      "Find the pH 7 solution, then find the one with the lowest pH.",
+      "Find the pH 7 solution. Then find the one with the lowest pH.",
       ["Use [pH|ph] to describe a solution. At room temperature, below 7 is acidic, 7 is neutral, and above 7 is alkaline. [Universal indicator] changes colour across the scale.",
        "Adding an alkali to an acid can raise its pH. The reaction is called [neutralisation]. Use the final pH to decide whether the solution is still acidic, neutral, or now alkaline."],
       [
@@ -164,7 +164,7 @@ export const curriculum = {
       "The second pupil may have added alkali in excess, after there was enough to neutralise the acid. The solution is then alkaline."),
     lesson("chemical-reactions", "Types of Reaction", "Why might a fizzing reaction seem to lose mass?",
       { caption: "Mass of a closed flask and its contents", headers: ["Before mixing", "After bubbles stop"], rows: [["132 g", "132 g"]] },
-      "Watch the balance in the sealed case. Then compare what happens when gas can escape.",
+      "Read the balance before and after the reaction in the sealed flask.",
       ["A [chemical reaction] rearranges atoms to form new substances. Bubbles can be evidence that a new gas has formed.",
        "The sealed flask is a [closed system], so the gas stays inside. The same atoms are present before and after, so the total mass is [conserved]. In an open flask, gas can escape from the balance, making the measured mass fall even though total mass is conserved."],
       [
@@ -181,9 +181,9 @@ export const curriculum = {
       "Some gas escapes and is no longer on the balance. If the escaped gas were included, the total mass would be the same."),
     lesson("light-and-sound", "Light and Sound", "Why can you see lightning before you hear thunder?",
       { type: "flow", caption: "Two signals from the same lightning strike", panels: ["Lightning strike", "Light reaches you", "Thunder reaches you later"] },
-      "Start both signals at the strike. Step through to see which reaches you first.",
+      "Both signals start at the strike. Press “Flash reaches you”, then “Thunder reaches you”.",
       ["Light and sound both transfer energy. Compare the light and sound from the same lightning strike. The light travels much faster through air.",
-       "Sound travels as a [vibration] passed through matter, such as air. Light can also travel through *empty space*, a [vacuum]. That is how sunlight reaches Earth."],
+       "Sound travels as a [vibration] passed through matter, such as air, water or a solid. The matter that carries a sound is called a medium. Light does not need a medium. It can travel through *empty space*, a [vacuum]. That is how sunlight reaches Earth."],
       [
         check("Why do you see the flash first?", "Light travels faster than sound in air.", "In the same time light can travel much further.", [
           ["Thunder is blocked by air.", "Sound does travel through air. It just takes longer than the light to arrive."],
@@ -198,7 +198,7 @@ export const curriculum = {
       "The more distant firework. Its sound has further to travel at the speed of sound, so the delay is longer."),
     lesson("space", "Space", "If the Sun is still shining, why is it night where you live?",
       { type: "earth", caption: "Light from the Sun illuminates one side of Earth", panels: ["Day", "Night"] },
-      "The dot marks one place on Earth. Watch it move from the lit side to the dark side.",
+      "The dot marks one place on Earth. Press “Turn Earth a quarter turn” and watch the dot.",
       ["Earth's [rotation] is its *spin* about an [axis], roughly once every 24 hours. When your location faces the Sun, it is daytime there.",
        "An [orbit] is a different movement. Earth takes about a year to go around the Sun. The change from day to night happens as Earth spins."],
       [
@@ -217,11 +217,11 @@ export const curriculum = {
   8: [
     lesson("health-and-lifestyle", "Health and Lifestyle", "How do we gain nutrition from food?",
       { caption: "Some nutrients in typical foods", headers: ["Food", "Some nutrients it supplies"], rows: [["Wholemeal bread", "Carbohydrate, fibre"], ["Lentils", "Protein, carbohydrate, fibre"], ["Sunflower oil", "Lipid"]] },
-      "These foods contain nutrients. What happens to food after you eat it?",
+      "Look at the three foods and the nutrients each one contains.",
       ["A [nutrient] is a substance in food that the body uses. A [carbohydrate] or a [lipid] can supply energy. [Protein] supplies building blocks for growth and repair.",
        "Look at the lentil row. One food can supply several nutrients. A varied, balanced diet helps supply both the energy and the nutrients the body needs.",
        "Food travels through the digestive system. Digestion breaks large food molecules into smaller soluble molecules; for example, starch is broken down into sugars. These small molecules are absorbed through the wall of the small intestine into the blood.",
-       "The blood carries absorbed nutrients to cells. Cells can use glucose in respiration to release energy, and use building blocks from digested protein for growth and repair. So we gain nutrition by eating a varied diet, digesting food and absorbing nutrients."],
+       "The blood carries absorbed nutrients to cells. Cells can use glucose in respiration to transfer energy, and use building blocks from digested protein for growth and repair. So we gain nutrition by eating a varied diet, digesting food and absorbing nutrients."],
       [
         check("Which nutrient is particularly useful for growth and repair?", "Protein", "Proteins in food provide building blocks the body can use to grow or repair tissues.", [
           ["Fibre", "Fibre helps the digestive system work well. Protein provides building blocks for growth and repair."],
@@ -233,10 +233,10 @@ export const curriculum = {
         ]),
         check("How can starch from bread reach body cells after it is eaten?", "Digestion breaks it into sugars, which are absorbed into the blood in the small intestine.", "Small soluble sugar molecules pass through the small intestine wall into the blood, which carries them to cells.", [
           ["Starch passes unchanged through the stomach wall directly into cells.", "Large starch molecules must be broken down into smaller soluble molecules before absorption through the small intestine wall into the blood."],
-          ["Digestion releases energy from starch in the intestine, and the blood carries the energy to cells.", "Digestion breaks starch into sugars. The blood carries these molecules to cells, where respiration can release energy."]
+          ["Digestion transfers energy from starch in the intestine, and the blood carries the energy to cells.", "Digestion breaks starch into sugars. The blood carries these molecules to cells, where respiration can transfer energy."]
         ]),
-        check("Glucose has entered the blood. How can it help a muscle cell?", "Blood carries it to the cell, where respiration releases energy.", "Blood transports glucose. Respiration in cells releases energy from glucose.", [
-          ["It releases energy in the blood before it reaches the cell.", "The blood transports glucose. Cells use it in respiration."],
+        check("Glucose has entered the blood. How can it help a muscle cell?", "Blood carries it to the cell, where respiration transfers energy.", "Blood transports glucose. Respiration in cells releases energy from glucose.", [
+          ["It transfers its energy in the blood before it reaches the cell.", "The blood transports glucose. Cells use it in respiration."],
           ["It travels through an airway into the muscle.", "Airways carry air to the lungs. Blood transports absorbed glucose to cells."]
         ])
       ],
@@ -245,11 +245,11 @@ export const curriculum = {
       { title: "Explore how enzymes help digest food", href: "/teaching/simulations/enzyme-kinetics/" }),
     lesson("periodic-table", "The Periodic Table", "How can we predict how elements behave?",
       { type: "periodic", caption: "Compare examples from three groups", panels: [{ label: "Group 1", values: ["Li · lithium", "Na · sodium", "K · potassium"] }, { label: "Group 7", values: ["F · fluorine", "Cl · chlorine", "Br · bromine"] }, { label: "Group 0", values: ["He · helium", "Ne · neon", "Ar · argon"] }] },
-      "Which elements are in the same column as neon?",
+      "Find neon. Then find the other elements in the same column.",
       ["Elements are ordered by atomic number. A horizontal row is a period. A vertical column is a [group]. Elements in a group often have similar [chemical properties].",
        "Lithium and sodium are reactive metals in Group 1. Potassium is in the same group. Hydrogen is a non-metal, not an alkali metal. Some tables place it above lithium.",
-       "Fluorine, chlorine and bromine are reactive non-metals in Group 7 (IUPAC group 17). An unfamiliar element in this group is likely to be a reactive non-metal too.",
-       "Helium and neon are very unreactive gases in Group 0 (IUPAC group 18). Argon is in the same group. Use this to predict how argon behaves."],
+       "Fluorine, chlorine and bromine are reactive non-metals in Group 7. An unfamiliar element in this group is likely to be a reactive non-metal too.",
+       "Helium and neon are very unreactive gases in Group 0. Argon is in the same group. Use this to predict how argon behaves."],
       [
         check("Potassium is below sodium in Group 1. What would you predict?", "It is a reactive metal.", "Potassium is in the same group as lithium and sodium, which are reactive metals.", [
           ["It is a very unreactive gas.", "That describes Group 0. Potassium is in Group 1."],
@@ -270,7 +270,7 @@ export const curriculum = {
     { unit: "Adaptation and Inheritance", title: "How could darker tree bark make dark insects more common?", href: "/ks3/adaptation/" },
     lesson("separating-techniques", "Separating Techniques", "How can a filter catch sand but let dissolved salt through?",
       { type: "flow", caption: "Salt water containing sand passes through a filter", panels: ["Sand + salt water", "Filter paper", "Sand stays in the paper. Salt solution passes through."] },
-      "Trace what stays in the filter and what collects in the container.",
+      "Follow the sand and the salt water through the filter.",
       ["In a salt [solution], salt has dissolved in water. Sand remains as solid grains. Examine where both substances go in the diagram.",
        "[Filtration] traps insoluble sand in the filter paper. Water and the dissolved salt pass through. The two substances are separated because they behave differently in water."],
       [
@@ -286,17 +286,17 @@ export const curriculum = {
       "You have a mixture of sand and sugar. Describe how to recover both solids using water, a filter and evaporation.",
       "Dissolve the sugar in water. Filter the mixture to collect the sand in the paper. Gently evaporate some water from the sugar solution and allow crystals to form."),
     lesson("work-done", "Energy", "If you push two trolleys equally hard, do you always transfer the same energy?",
-      { type: "bars", caption: "Same 10 N push in the direction of movement on two carts", max: 4, bars: [["Cart A moved", 2, "m"], ["Cart B moved", 4, "m"]] },
-      "Which cart is pushed further? Is the force the same?",
+      { type: "bars", caption: "Same 10 N push in the direction of movement on two trolleys", max: 4, bars: [["Trolley A moved", 2, "m"], ["Trolley B moved", 4, "m"]] },
+      "Compare how far each trolley moves. Check the size of each push.",
       ["A push or pull transfers energy when it moves an object in the direction of the force. The energy transferred is called [work done].",
        "Here the force acts along the movement. Multiply force by distance to find the work done. A larger force or a longer distance means more work is done when the other factor is the same."],
       [
-        check("How much work does the push do on Cart B?", "40 J", "10 N × 4 m = 40 J.", [
-          ["20 J", "20 J is for 2 m. Use 4 m for Cart B."],
+        check("How much work does the push do on Trolley B?", "40 J", "10 N × 4 m = 40 J.", [
+          ["20 J", "20 J is for 2 m. Use 4 m for Trolley B."],
           ["4 J", "4 m is the distance. Multiply it by the 10 N force."]
         ]),
-        check("Why is more work done on Cart B?", "The same force acts over a longer distance.", "Doubling distance with the same force doubles the work done.", [
-          ["A larger force is used for Cart B.", "Both pushes are 10 N. The distance is different."],
+        check("Why is more work done on Trolley B?", "The same force acts over a longer distance.", "Doubling distance with the same force doubles the work done.", [
+          ["A larger force is used for Trolley B.", "Both pushes are 10 N. The distance is different."],
           ["The unit for force changes to joules.", "Newtons measure force. Joules measure work done, an energy transfer."]
         ])
       ],
@@ -304,7 +304,7 @@ export const curriculum = {
       "The first winch does 50 × 3 = 150 J. The second does 25 × 6 = 150 J. They do the same work because halving force and doubling distance leaves the product unchanged."),
     lesson("respiration", "Respiration", "Why do seeds need oxygen even before they have leaves?",
       { type: "flow", caption: "From breathing to aerobic respiration", panels: ["Air moves in and out of your lungs", "Blood carries oxygen to cells", "Cells use oxygen and glucose in respiration"] },
-      "Trace oxygen and glucose into the cell. Then find the products.",
+      "Follow oxygen and glucose into the cell. Then find the products.",
       ["[Breathing] *moves air in and out*. In humans, it helps supply oxygen for a different process inside cells.",
        "[Aerobic respiration] uses oxygen and [glucose] to transfer energy for cell activities. Carbon dioxide and water are produced. Plant cells and animal cells both respire. A germinating seed needs energy for growth, so its cells use oxygen for aerobic respiration even before leaves develop."],
       [
@@ -321,11 +321,11 @@ export const curriculum = {
       "Its living cells can take in oxygen by diffusion and use it with glucose. Respiration is a chemical process in cells, so lungs are unnecessary for it."),
     lesson("earth-structure", "Earth Structure", "Could you tell how a rock formed just by looking at it closely?",
       { caption: "What a pupil sees in two rock samples", headers: ["Sample", "Visible clues"], rows: [["A", "Layers with grains stuck together"], ["B", "Interlocking mineral crystals"]] },
-      "Which sample shows grains in layers? Which shows crystals fitted together?",
+      "Look at both rock photos. Find grains in layers and crystals that fit together.",
       ["[Sediment] can settle in layers. Its grains can be pressed and cemented together to form [sedimentary rock]. When molten rock cools and solidifies, crystals can grow to form [igneous rock].",
        "Existing rock can change under heat or pressure while staying solid. This can make [metamorphic rock]. Layers alone may be ambiguous. Use clues such as the grains or crystals and how they fit together."],
       [
-        check("Which process could make the layered, cemented grains in Sample A?", "Sediment settles and becomes compacted and cemented.", "Sediment layers can build up. Pressure and cementing turn them into rock.", [
+        check("Which process could make the layered, cemented grains in the sandstone?", "Sediment settles and becomes compacted and cemented.", "Sediment layers can build up. Pressure and cementing turn them into rock.", [
           ["Molten rock cools into crystals.", "That is how igneous rock forms. Sample A shows cemented grains in layers."],
           ["The rock melts and stays liquid.", "The sample is solid. Look for a process that sticks grains together."]
         ]),
@@ -342,7 +342,7 @@ export const curriculum = {
       "The rounded, cemented grains are stronger evidence for sedimentary rock. Grains settle in layers and can become compacted and cemented. The bands of interlocking crystals need a different explanation or more evidence."),
     lesson("photosynthesis", "Photosynthesis", "Can a plant make glucose in the dark if it has plenty of water?",
       { type: "flow", caption: "A leaf exposed to light", panels: ["Carbon dioxide + water", "Leaf in light", "Glucose + oxygen"] },
-      "Point to the arrows for what reaches the leaf and what leaves it. Find the substance made in the leaf.",
+      "Find the arrows for what goes into the leaf and what comes out.",
       ["[Photosynthesis] uses energy transferred by light to make [glucose] from carbon dioxide and water. The process also makes oxygen.",
        "[Chlorophyll] in chloroplasts absorbs light. The plant can use the glucose in respiration or to build other substances. Plants still respire when it is dark."],
       [
@@ -359,7 +359,7 @@ export const curriculum = {
       "Photosynthesis stops without light to supply energy. Cells can still respire using stored sugars while they have fuel and, for aerobic respiration, oxygen."),
     lesson("electricity", "Electricity and Electromagnetism", "Can a break anywhere in the loop put the lamp out?",
       { type: "circuits", caption: "Two circuits with the same lamp and cell" },
-      "Trace each wire. Which path has a gap?",
+      "Trace each wire from one end of the cell to the other. Then press “Close switch in circuit A”.",
       ["An [electric current] is a flow of charge. A working electrical cell can drive a current around a [complete circuit].",
        "Opening the switch makes a gap. In this single loop, a gap anywhere stops current flowing all the way around. A coil that acts as a magnet when it carries a current is an [electromagnet]."],
       [
@@ -376,11 +376,11 @@ export const curriculum = {
       "Closing the switch completes the circuit. Current in the coil makes a magnetic field that attracts iron. Opening the switch breaks the circuit, so the field from the current disappears and the object can fall."),
     lesson("metals", "Metals and their Reactions", "Can one metal take another metal’s place in a solution?",
       { type: "flow", caption: "An iron strip is placed in copper sulfate solution", panels: ["Grey iron in blue solution", "A reddish copper coating appears", "Iron enters the solution"] },
-      "Find the new solid coating. What changed about the metal strip?",
+      "Find the new solid coating on the metal strip.",
       ["[Reactivity] describes how readily a substance reacts. In [displacement], a more reactive metal can take the place of a less reactive metal in a compound in solution.",
        "An iron strip forms a copper coating in copper sulfate solution. Iron displaces copper from its compound, so this is evidence that iron is more reactive than copper."],
       [
-        check("Which metal is more reactive in the example?", "Iron", "Iron displaces copper from its compound, so iron is more reactive.", [
+        check("An iron strip gets a copper coating in copper sulfate solution. Which metal is more reactive?", "Iron", "Iron displaces copper from its compound, so iron is more reactive.", [
           ["Copper", "Copper is the metal that was displaced. The metal that displaces it is more reactive."],
           ["They are equally reactive.", "The displacement shows a difference in reactivity."]
         ]),
@@ -397,7 +397,7 @@ export const curriculum = {
 export const motionLessons = [
   lesson("journey-speed", "Motion and Pressure · Speed", "Can a shorter journey still be the faster one?",
     { type: "bars", caption: "Distance covered in the same 5 seconds", max: 20, bars: [["Runner",10,"m"],["Cyclist",20,"m"]] },
-    "Who travelled further? Which part of the comparison stayed the same?",
+    "Compare how far the runner and the cyclist travel in the same time.",
     ["[Average speed] is the total distance divided by the total time. If we measure in metres and seconds, the answer tells us *metres per second*.",
      "The runner covers 10 m in 5 s, an average of 2 m/s. The cyclist covers 20 m in 5 s, an average of 4 m/s. With equal times, the greater distance gives the higher average speed. A shorter journey can still be faster: 10 m in 2 s is 5 m/s, while 20 m in 10 s is 2 m/s."],
     [
@@ -414,7 +414,7 @@ export const motionLessons = [
     "Both average 2 m/s. The second pupil goes further, but also takes proportionally longer."),
   lesson("balanced-moments", "Motion and Pressure · Moments", "How could a lighter pupil balance a heavier pupil on a seesaw?",
     { type: "moments", caption: "A simple seesaw with equal weights and a movable load" },
-    "Keep both weights the same. Predict what happens when you move the right weight further from the pivot.",
+    "Both weights are 10 N. Read the moment on each side.",
     ["A force can turn an object about a [pivot]. The *turning effect*, called a [moment], depends on the force and its perpendicular distance from the pivot.",
      "Both forces in the model act downwards. Moving one outwards increases its moment. The seesaw balances when the moments acting in opposite directions are equal."],
     [
@@ -457,7 +457,7 @@ export const extraChecks = {
     ]
   ],
   "atoms-and-compounds": [
-    "A diagram shows each red particle bonded to a blue one. Every pair is identical. What does the diagram show?",
+    "A diagram shows each X atom bonded to a Y atom. Every pair is the same. What does the diagram show?",
     "A pure compound",
     "Two elements are chemically joined in each identical pair.",
     [
@@ -467,14 +467,14 @@ export const extraChecks = {
       ],
       [
         "A pure element",
-        "The two colours represent different kinds of atom."
+        "The letters X and Y stand for different types of atom."
       ]
     ]
   ],
   "forces": [
     "A bicycle moves at a steady speed along a straight, flat road. What must be true of its horizontal forces?",
     "The forward and backward forces balance",
-    "Its velocity is steady, so the horizontal resultant is zero.",
+    "Its speed and direction stay the same, so the horizontal resultant force is zero.",
     [
       [
         "The forward force must be bigger",
@@ -487,9 +487,9 @@ export const extraChecks = {
     ]
   ],
   "the-body": [
-    "Which sequence takes oxygen from inhaled air to an active muscle?",
+    "Which route takes oxygen from the air you breathe in to a working muscle?",
     "Air in lungs → blood → muscle cells",
-    "Oxygen crosses a gas exchange surface and is carried in the blood.",
+    "Oxygen diffuses from the air sacs into the blood. The blood carries it to the muscle cells.",
     [
       [
         "Air in lungs → stomach → muscle cells",
@@ -518,8 +518,8 @@ export const extraChecks = {
   ],
   "reproduction": [
     "A pollen grain lands on the stigma. Why is that not yet fertilisation?",
-    "The male and female nuclei have yet to fuse",
-    "Pollination moves pollen. Fertilisation occurs after delivery of the male nucleus to the ovule.",
+    "The male and female nuclei have not joined yet",
+    "Pollination moves pollen. Fertilisation happens later, when the male nucleus reaches the ovule and joins the female nucleus.",
     [
       [
         "The flower must first make a fruit",
@@ -594,7 +594,7 @@ export const extraChecks = {
   "health-and-lifestyle": [
     "Two pupils need energy for exercise. One says that only fat supplies energy. Is that correct?",
     "Carbohydrate can also supply energy",
-    "Cells can release energy from glucose during respiration.",
+    "Cells can transfer energy from glucose during respiration.",
     [
       [
         "Only protein can supply energy",
@@ -652,7 +652,7 @@ export const extraChecks = {
     ]
   ],
   "respiration": [
-    "A plant in darkness still needs energy for cell processes. Which process continues to release it?",
+    "A plant in darkness still needs energy for cell processes. Which process still transfers this energy?",
     "Respiration",
     "Living plant cells respire in the light and in the dark.",
     [
@@ -661,23 +661,23 @@ export const extraChecks = {
         "Photosynthesis depends on light and stores energy in sugars."
       ],
       [
-        "Water uptake releases the energy",
+        "Water uptake transfers the energy",
         "Water uptake is not the process releasing energy from glucose."
       ]
     ]
   ],
   "earth-structure": [
-    "Which label should go on the inward side of the mantle?",
-    "Core",
-    "The core lies inside the mantle, towards Earth's centre.",
+    "A rock has crystals that fit tightly together. It has no layers of rounded grains. Which type of rock is it most likely to be?",
+    "Igneous",
+    "Crystals grow as molten rock cools and solidifies, so they fit tightly together.",
     [
       [
-        "Crust",
-        "The crust is outside the mantle."
+        "Sedimentary",
+        "Sedimentary rock is made of grains pressed and cemented together, often in layers."
       ],
       [
-        "Atmosphere",
-        "The atmosphere surrounds Earth's outside."
+        "It cannot be any type of rock",
+        "Interlocking crystals are good evidence. They are typical of igneous rock."
       ]
     ]
   ],
@@ -744,7 +744,7 @@ export const extraChecks = {
   "balanced-moments": [
     "A 20 N load acts 1 m to the left of a pivot. Where should a 10 N load act to balance it?",
     "2 m to the right",
-    "Both moments have magnitude 20 N m in opposite directions.",
+    "Both moments are 20 N m, in opposite directions.",
     [
       [
         "1 m to the right",
