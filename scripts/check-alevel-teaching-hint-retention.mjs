@@ -20,6 +20,8 @@ try {
         else assert.equal(await page.locator('input[name=number]').inputValue(),'999');
       };
       await checkResponse();
+      await page.reload();
+      await checkResponse();
       assert.equal(await page.getByRole('button',{name:'Show answer'}).isVisible(),false);
       await page.clock.fastForward(10001);
       assert(await page.getByRole('button',{name:'Show answer'}).isVisible());
