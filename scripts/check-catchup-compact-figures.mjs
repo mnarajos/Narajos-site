@@ -38,6 +38,9 @@ export async function checkCompactCatchupFigures(browser, base) {
         {route: 'a6-speed', title: 'Conduction along a myelinated axon', teaching: /local current spreads beneath myelin.*regenerated at the nodes/is, alternative: /myelin.*nodes.*local current/i}
       ]) {
         await page.goto(base + '/alevel/#catchup-' + route);
+        // Step-by-step Learn lessons keep the original notes and figures under "Review key knowledge".
+        const keyNotes = page.locator('details.al-key-notes').first();
+        if (await keyNotes.count() && !(await keyNotes.evaluate(el => el.open))) await keyNotes.locator(':scope > summary').click();
         const figure = page.locator('.companion-chunk figure.kc-visual').filter({has: page.getByText(title, {exact: true})});
         await figure.waitFor();
         assert.equal(await figure.count(), 1, `${route}: figure should occur once in teaching`);

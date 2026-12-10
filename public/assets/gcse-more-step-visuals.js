@@ -9,15 +9,33 @@ import { photo } from './catchup-photos.js';
 const readableLabels = art => art.replace(/font-size="(\d+)"/g, (_, size) => `font-size="${Math.max(18, Number(size))}"`);
 const fig = (title,alt,art,caption,h=185) => picture(title,diagram(alt,readableLabels(art),320,h),caption);
 
+// Infrared is drawn in this red wherever it appears as an arrow, so it reads the same across the site.
+const infraredRed = '#b23a2f';
+// A photon is a wavy line with an arrowhead. A tighter wave means a shorter wavelength.
+const photon = (x1,y1,x2,y2,color,amp,wl,width=2.5) => {
+  const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len, nx=-uy, ny=ux, head=10;
+  const waves=Math.max(1,Math.round((len-head)/wl)), step=(len-head)/waves;
+  const pt=(t,o=0)=>(x1+ux*t+nx*o).toFixed(1)+' '+(y1+uy*t+ny*o).toFixed(1);
+  const body=len-head;
+  let d='M'+pt(0);
+  for (let t=1;t<=body;t++) d+=' L'+pt(t,amp*Math.sin(2*Math.PI*t/step));
+  d+=' L'+pt(body);
+  return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M'+pt(body,4.5)+' L'+pt(len)+' L'+pt(body,-4.5)+'Z" fill="'+color+'"/>';
+};
 function greenhouse() {
+  const sunlight='#d08a10', infrared=infraredRed, halo='<circle cx="222" cy="80" r="27" fill="#d9c9bd" fill-opacity=".6"/>';
+  const gas='<circle cx="204" cy="80" r="7" fill="#d33a2f"/><circle cx="240" cy="80" r="7" fill="#d33a2f"/><circle cx="222" cy="80" r="8" fill="#3b3b3b"/>';
   return fig('Radiation and greenhouse gases',
-    'Short-wave radiation from the Sun reaches and warms Earth’s surface. The surface emits infrared radiation. Greenhouse gases absorb some infrared and re-emit it in all directions, including back towards the surface.',
-    circle(43,35,20,'#ffe1a2',rust)+text(43,40,'Sun',rust,14)+arrow(62,49,119,116,rust,3)+text(75,83,'Sunlight',rust,14)+
-    '<path d="M0 149 Q160 91 320 149 V185 H0Z" fill="#c7e3d2" stroke="'+teal+'" stroke-width="2"/>'+
-    text(161,170,'Earth’s surface',ink,15)+arrow(156,132,191,90,blue,3)+text(213,38,'Infrared',blue,14)+
-    circle(199,81,10,'#dbe8f7',blue)+text(254,75,'Greenhouse',ink,13)+text(254,107,'gas',ink,13)+
-    arrow(205,88,248,120,blue,2)+arrow(195,91,175,126,blue,2),
-    'Follow sunlight to the surface, then infrared from the surface. The gas re-emits absorbed radiation in different directions.');
+    'Short-wave radiation from the Sun reaches and warms Earth’s surface. The surface emits infrared radiation upwards. A greenhouse gas absorbs some infrared and re-emits it in all directions: some goes back down to the surface and some escapes to space.',
+    circle(38,34,20,'#ffe1a2',rust)+text(38,40,'Sun',rust,14)+
+    '<path d="M0 172 Q160 142 320 172 V235 H0Z" fill="#c7e3d2" stroke="'+teal+'" stroke-width="2"/>'+
+    text(160,210,'Earth’s surface',ink,15)+
+    photon(52,48,104,150,sunlight,3,8)+text(124,88,'Sunlight',ink,14)+
+    photon(200,152,213,111,infrared,5.5,18)+text(158,128,'Infrared',ink,14)+
+    halo+gas+text(150,26,'Greenhouse',ink,14)+text(150,56,'gas',ink,14)+line(176,56,205,73,ink,1.5)+
+    photon(233,106,263,150,infrared,5.5,18)+photon(248,72,298,58,infrared,5.5,18)+text(268,40,'Escapes',ink,14),
+    'The gas absorbs some infrared and re-emits it in all directions. Some returns to the surface and some escapes to space.',235);
 }
 function filtration() {
   return fig('Filtration and sterilisation',
@@ -25,10 +43,10 @@ function filtration() {
     '<path d="M35 28 H142 L100 83 V126 H78 V83 Z" fill="#eef5ee" stroke="'+ink+'" stroke-width="2"/>'+
     line(53,49,124,49,teal,2)+circle(75,43,4,rust)+circle(95,38,4,rust)+circle(110,43,4,rust)+
     '<path d="M65 128 H114 V166 H65 Z" fill="#d7edf4" stroke="'+ink+'" stroke-width="2"/>'+
-    text(89,24,'Filter',ink,15)+text(80,181,'Filtered water',blue,14)+arrow(121,143,174,143,blue)+
-    '<circle cx="231" cy="119" r="35" fill="#e6f2ed" stroke="'+teal+'" stroke-width="2"/>'+
-    text(231,108,'Sterilise',teal,17)+text(231,140,'microbes',teal,16)+
-    text(229,185,'Dissolved salts',ink,17)+text(229,215,'remain',ink,17),
+    text(89,24,'Filter',ink,15)+text(80,181,'Filtered water',blue,14)+arrow(121,143,190,143,blue)+
+    '<circle cx="240" cy="112" r="56" fill="#e6f2ed" stroke="'+teal+'" stroke-width="2"/>'+
+    text(240,107,'Sterilise',teal,17)+text(240,133,'microbes',teal,16)+
+    text(236,193,'Dissolved salts',ink,17)+text(236,219,'remain',ink,17),
     'The filter catches suspended particles; sterilisation acts on microbes. Removing dissolved salts requires desalination.',235);
 }
 function quadrat() {
@@ -303,9 +321,9 @@ export function infraredAbsorbEmit() {
   return fig('Absorption and emission compared',
     'Under matched conditions a matt black surface absorbs more incident infrared and emits more infrared than a polished surface. In this schematic thicker arrows represent more radiation; incoming arrows show absorption and outgoing arrows show emission.',
     text(70,25,'Matt black',ink,15)+text(250,25,'Polished',ink,15)+text(160,65,'Absorb',ink,15)+text(160,145,'Emit',ink,15)+
-    arrow(70,43,70,79,rust,4)+arrow(250,43,250,79,rust,1.5)+
+    arrow(70,43,70,79,infraredRed,4)+arrow(250,43,250,79,infraredRed,1.5)+
     '<rect x="48" y="80" width="44" height="35" fill="#48515b" stroke="'+ink+'"/><rect x="228" y="80" width="44" height="35" fill="#dce6ed" stroke="'+ink+'"/>'+
-    arrow(70,116,70,154,blue,4)+arrow(250,116,250,154,blue,1.5)+text(160,197,'Thicker arrow: more',ink,15),
+    arrow(70,116,70,154,infraredRed,4)+arrow(250,116,250,154,infraredRed,1.5)+text(160,197,'Thicker arrow: more',ink,15),
     'Compare equal areas at the same temperature and under the same incident radiation. Thicker arrows represent more radiation, not measured amounts.',216);
 }
 function infraredReadings() {
@@ -322,7 +340,7 @@ function infraredAbsorption() {
     'Two identical plates have different surface finishes. A source sends infrared towards both plates from equal distances. Thermometers measure the temperature rise of each plate over the same time.',
     text(50,25,'Matt',ink,15)+text(270,25,'Shiny',ink,15)+text(160,25,'Infrared',ink,15)+text(160,57,'source',ink,15)+
     '<rect x="25" y="75" width="45" height="50" fill="#48515b" stroke="'+ink+'"/><rect x="250" y="75" width="45" height="50" fill="#dce6ed" stroke="'+ink+'"/>'+
-    '<rect x="140" y="80" width="40" height="40" fill="#f5cfac" stroke="'+rust+'"/>'+arrow(135,100,78,100,rust,2)+arrow(185,100,242,100,rust,2)+
+    '<rect x="140" y="80" width="40" height="40" fill="#f5cfac" stroke="'+rust+'"/>'+arrow(135,100,78,100,infraredRed,2)+arrow(185,100,242,100,infraredRed,2)+
     line(50,125,50,151,rust,3)+circle(50,155,5,rust,rust)+line(270,125,270,151,rust,3)+circle(270,155,5,rust,rust)+
     text(160,190,'Same distance and time',ink,15)+text(160,225,'Compare temperature rise',teal,15),
     'Use matching plates and equal source distances. Measure their temperature rises over the same period.',244);
@@ -483,8 +501,8 @@ function circuitMeters() {
     line(147,11,147,33)+line(164,15,164,29)+circle(68,105,14,'white',ink)+text(68,110,'A',ink,16)+
     circle(159,105,17,'white',ink)+line(148,94,170,116)+line(148,116,170,94)+
     circle(159,159,14,'white',ink)+text(159,164,'V',ink,16)+circle(102,105,3,ink)+circle(215,105,3,ink)+
-    text(88,82,'Ammeter',ink,14)+line(177,160,207,172,ink,1)+text(250,179,'Voltmeter',ink,14),
-    'Trace the main loop through the ammeter; the voltmeter connects across the lamp.',195);
+    text(104,64,'Ammeter',ink,14)+line(86,70,73,92,ink,1)+line(177,160,212,180,ink,1)+text(254,190,'Voltmeter',ink,14),
+    'Trace the main loop through the ammeter; the voltmeter connects across the lamp.',200);
 }
 function shield() {
   return fig('Penetration of radiation',
@@ -1756,7 +1774,7 @@ function infraredCamera() {
   return fig('Detecting infrared',
     'A warm object emits infrared radiation. An infrared camera detects some of that radiation and produces an image. X-rays and gamma rays, unlike infrared, are ionising.',
     '<rect x="31" y="58" width="78" height="80" rx="8" fill="#efd1b9" stroke="'+rust+'" stroke-width="2"/>'+text(70,104,'Warm',rust,15)+
-    arrow(114,72,190,72,rust,2)+arrow(114,103,190,103,rust,2)+text(150,52,'Infrared',rust,15)+
+    arrow(114,72,190,72,infraredRed,2)+arrow(114,103,190,103,infraredRed,2)+text(150,52,'Infrared',infraredRed,15)+
     '<rect x="194" y="61" width="86" height="64" rx="6" fill="#dce8ef" stroke="'+blue+'" stroke-width="2"/>'+circle(218,93,15,'white',blue)+circle(218,93,6,blue,blue)+text(239,157,'Camera',ink,15),
     'Follow infrared emitted by the warm object to the detector. The diagram is a model, not a thermal photograph.',180);
 }

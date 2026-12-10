@@ -390,7 +390,13 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
- if(lessonFor(unit,id)?.practice===false)return null;
+ // Lessons marked practice:false use their own authored Revise set when one exists (catchup = lesson id, non-stretch).
+ // These lessons' earlier mapped scopes did not open a Revise set, so they use their own lesson set.
+ const ownRevise={"f171/1.3.1.bacteria":1,"f171/1.3.1.protozoa":1,"f171/1.3.1.worms":1};
+ if(lessonFor(unit,id)?.practice===false||ownRevise[unit+"/"+id]){
+  const own=(window.KeystoneHumanChallenges?.questions||[]).some(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch");
+  return own?"lesson-"+id+"-revise":null;
+ }
  return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6","f174/3.1.2":"a3","f174/4.3.3":"a4"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){
