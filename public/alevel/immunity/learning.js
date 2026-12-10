@@ -41,7 +41,7 @@
       intro:`<p>The graph illustrates a first and later exposure to the <strong>same antigen</strong>. Memory cells formed after the first exposure can produce a faster secondary response. The diagram is schematic, not measured data.</p>${responseFigure}<p>Imagine a person has memory B cells for antigen P. Assume antigen Q has never been encountered and does not share a recognised binding site with P.</p>`,
       prompt:'Which prediction follows for the antibody responses?',kind:'choice',
       choices:[['specific','P memory cells can respond rapidly; Q needs a first Q-specific response'],['both','The P memory cells must respond equally to Q'],['neither','Neither antigen can trigger an antibody response']],answer:'specific',
-      hints:['The existing memory cells are specific to P; the comparison states there is no prior Q response.'],
+      hints:['Would memory cells for P necessarily recognise Q? Consider the stated exposure history.'],
       correct:'P-specific memory can support a faster response to P. The stated assumptions leave Q to trigger a first Q-specific response.',
       retry:'The graph compares repeat exposure to the same antigen, not all possible antigens.',
       model:'P-specific memory cells can respond rapidly to P. With no Q-specific memory and no shared recognised binding site, Q requires a first Q-specific response.',next:'learn-elisa'
