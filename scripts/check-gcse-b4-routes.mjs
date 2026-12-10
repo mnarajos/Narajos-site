@@ -52,8 +52,8 @@ try{
  }
  await page.goto(base+respiration+'&task=1');
  const directTask=page.locator('.school-check');await directTask.getByRole('button',{name:'Hint',exact:true}).press('Enter');
- assert(!(await directTask.getByRole('button',{name:'Help (shows answer explanation)'}).isVisible()));
- await page.clock.fastForward(10000);assert(await directTask.getByRole('button',{name:'Help (shows answer explanation)'}).isVisible());
+ assert(!(await directTask.getByRole('button',{name: "Show answer", exact: true }).isVisible()));
+ await page.clock.fastForward(10000);assert(await directTask.getByRole('button',{name: "Show answer", exact: true }).isVisible());
  await page.goto(base+respiration+'&route=challenge');
  assert(await page.getByRole('heading',{name:'Site in development'}).isVisible());
  await page.getByRole('link',{name:'Back to Revise'}).press('Enter');await page.locator('.school-check').waitFor();

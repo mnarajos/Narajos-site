@@ -9,10 +9,10 @@ const browser = await chromium.launch(!existsSync(chromium.executablePath()) && 
 const root = `${base}/human-biology/`;
 const key = scope => `narajos-human-challenge-v2-session-revise-f170/${scope}`;
 const cases = [
-  {section:"2.1.1",scope:"p-f170-physiology-function",label:/anatomy.*physiology/i,origin:"catchup/f170/2.1.1/1",target:"catchup/f170/2.1.1",text:/Anatomy describes structure; physiology investigates function/i},
+  {section:"2.1.1",scope:"p-f170-physiology-function",label:/anatomy.*physiology/i,origin:"catchup/f170/2.1.1",target:"catchup/f170/2.1.1?review=1",text:/Physiology investigates how organs and organ systems function/i},
   {section:"2.1.2",scope:"p-phys-heart-septum",label:/cardiac septum/i,origin:"catchup/f170/2.1.2/1",target:"catchup/f170/2.1.2?explain=septum",text:/septum/i},
   {section:"2.1.3",scope:"p-phys-bone-dexa",label:/DEXA/i,origin:"catchup/f170/2.1.3/1",target:"catchup/f170/2.1.3/2",text:/Bone mineral density describes mineral content.*DEXA scans estimate it and help assess osteoporosis/i},
-  {section:"2.1.4",scope:"p-phys-transplant",label:/rejection/i,origin:"catchup/f170/2.1.4/1",target:"catchup/f170/2.1.4",text:/immune system.*recognise donor antigens.*rejection/i}
+  {section:"2.1.4",scope:"p-phys-transplant",label:/rejection/i,origin:"catchup/f170/2.1.4",target:"catchup/f170/2.1.4?review=1",text:/immune system.*recognise antigens.*rejection/i}
 ];
 const saved = (page, scope) => page.evaluate(k => JSON.parse(localStorage.getItem(k)), key(scope));
 

@@ -2,15 +2,16 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 
 const links=[
- {topic:'c1',id:'particles',title:'Protons, neutrons, and electrons',learn:'atomic-number',learnTitle:'Atomic number and isotopes',label:'Atomic number and charge',scope:/proton number and charge.*particle properties and mass-number/i, positives:['What is the atomic number of the atom in the diagram?','Why does an atom have no overall charge?']},
- {topic:'c1',id:'isotopes',title:'Isotopes and relative atomic mass',learn:'atomic-number',learnTitle:'Atomic number and isotopes',label:'Proton number and isotopes',scope:/proton identity and isotopes.*relative atomic mass/i, positives:['What are isotopes?','Atom X has 6 protons and 6 neutrons. Atom Y has 6 protons and 8 neutrons. Are X and Y atoms of the same element?']},
- {topic:'c1',id:'ptable',title:'The periodic table',learn:'periodic-table',learnTitle:'Groups in the periodic table',label:'Groups and outer-shell electrons',scope:/groups and outer electrons.*history.*ordering/i,positives:['Why do elements in the same group have similar chemical properties?','Which group of the periodic table is the element in the diagram in?']},
- {topic:'p1',id:'stores',title:'Energy stores and systems',learn:'energy-stores',learnTitle:'Energy stores and transfers',label:'Energy stores in falling and braking',scope:/falling ball and braking.*other stores/i,positives:['A car brakes and stops. Where does the energy from its kinetic store go?']},
- {topic:'p1',id:'conserve',title:'Conservation and dissipation of energy',learn:'energy-stores',learnTitle:'Energy stores and transfers',label:'Conservation and energy dissipated',scope:/conservation and energy spreading.*insulation/i,positives:['Which statement about energy is correct?','Where does most ‘wasted’ energy end up?','A ball is dropped and hits the ground. Describe the energy transfers as it falls and when it lands.','A student wrote this about energy.','A bouncing ball rises a little lower after each bounce. Which explanation is correct?']},
- {topic:'p1',id:'power',title:'Power',learn:'energy-transfer',learnTitle:'Power and energy',label:'Power as energy transferred per second',scope:/power, energy and time.*work done per second/i,positives:['A motor transfers 1200 J in 60 s. Calculate its power.','What is 1 watt equal to?','Complete the sentences about power.','A 2000 W kettle is switched on for 90 s. Calculate the energy it transfers.']},
- {topic:'p1',id:'efficiency',title:'Efficiency',learn:'energy-transfer',learnTitle:'Power and energy',label:'Efficiency from energy transfers',scope:/efficiency from useful and input energy.*efficiency from power/i,positives:['The diagram shows energy transfers in a lamp. Calculate its efficiency as a percentage.','A motor is supplied with 500 J. It transfers 400 J usefully. Calculate its efficiency as a percentage.','Complete the efficiency equation and the sentence after it.']}
+ {topic:'c1',id:'particles',title:'Protons, neutrons, and electrons',learn:'atomic-number',learnTitle:'Atomic number and isotopes',label:'Atomic number and charge',scope:/Revise also includes particle properties and mass-number/i, positives:['What is the atomic number of the atom in the diagram?','Why does an atom have no overall charge?']},
+ {topic:'c1',id:'isotopes',title:'Isotopes and relative atomic mass',learn:'atomic-number',learnTitle:'Atomic number and isotopes',label:'Proton number and isotopes',scope:/Revise also includes relative atomic mass/i, positives:['What are isotopes?','Atom X has 6 protons and 6 neutrons. Atom Y has 6 protons and 8 neutrons. Are X and Y atoms of the same element?']},
+ {topic:'c1',id:'ptable',title:'The periodic table',learn:'periodic-table',learnTitle:'Groups in the periodic table',label:'Groups and outer-shell electrons',scope:/Revise also includes.*history.*ordering/i,positives:['Why do elements in the same group have similar chemical properties?','Which group of the periodic table is the element in the diagram in?']},
+ {topic:'p1',id:'stores',title:'Energy stores and systems',learn:'energy-stores',learnTitle:'Energy stores and transfers',label:'Energy stores in falling and braking',scope:/Revise also includes other stores/i,positives:['A car brakes and stops. Where does the energy from its kinetic store go?']},
+ {topic:'p1',id:'conserve',title:'Conservation and dissipation of energy',learn:'energy-stores',learnTitle:'Energy stores and transfers',label:'Conservation and energy dissipated',scope:/Revise also includes insulation/i,positives:['Which statement about energy is correct?','Where does most ‘wasted’ energy end up?','A ball is dropped and hits the ground. Describe the energy transfers as it falls and when it lands.','A student wrote this about energy.','A bouncing ball rises a little lower after each bounce. Which explanation is correct?']},
+ {topic:'p1',id:'power',title:'Power',learn:'energy-transfer',learnTitle:'Power and energy',label:'Power as energy transferred per second',scope:/Revise also includes power as work done per second/i,positives:['A motor transfers 1200 J in 60 s. Calculate its power.','What is 1 watt equal to?','Complete the sentences about power.','A 2000 W kettle is switched on for 90 s. Calculate the energy it transfers.']},
+ {topic:'p1',id:'efficiency',title:'Efficiency',learn:'energy-transfer',learnTitle:'Power and energy',label:'Efficiency from energy transfers',scope:/Revise also includes efficiency from power/i,positives:['The diagram shows energy transfers in a lamp. Calculate its efficiency as a percentage.','A motor is supplied with 500 J. It transfers 400 J usefully. Calculate its efficiency as a percentage.','Complete the efficiency equation and the sentence after it.']}
 ];
 const {server,base}=await servePublic();let browser;
 try {
@@ -28,8 +29,8 @@ try {
   assert.equal(url.searchParams.get('topic'),pair.learn);assert.equal(url.searchParams.get('from'),'gcse');assert.equal(url.searchParams.get('revise'),pair.id);assert.equal(url.searchParams.get('year'),null);
   assert.equal(await card.getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).getAttribute('href'),`#lesson-${pair.topic}-${pair.id}`);
   await learn.press('Enter');await page.getByRole('heading',{name:pair.learnTitle,exact:true}).waitFor();
-  assert.equal(await page.getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-${pair.topic}-${pair.id}`);
-  await page.getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).press('Enter');await page.waitForURL(`**/gcse/#lesson-${pair.topic}-${pair.id}`);await page.locator('#qf').waitFor();
+  assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-${pair.topic}-${pair.id}`);
+  await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:`Revise: ${pair.title}`,exact:true}).press('Enter');await page.waitForURL(`**/gcse/#lesson-${pair.topic}-${pair.id}`);await page.locator('#qf').waitFor();
  }
  // Preserve original Year 9 catalogue, lesson URL, progress key and completion links.
  for(const topic of ['C1','P1']){
@@ -84,12 +85,7 @@ try {
  // originating Efficiency destination rather than a generic topic link.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.energy-transfer'));
  await page.goto(base+'/science-catch-up/lesson/?topic=energy-transfer&from=gcse&revise=efficiency');
- for(const [i,answer] of ['A, because its power is higher.','40%','35%, because 70 ÷ 200 = 0.35'].entries()){
-  await page.locator('.school-current-stage').getByRole('button',{name:'Check',exact:true}).press('Enter');
-  const check=page.locator('dialog.school-check');await check.getByRole('radio',{name:answer,exact:true}).check();
-  await check.getByRole('button',{name:'Check answer',exact:true}).press('Enter');
-  await check.getByRole('button',{name:i===2?'Finish guided checks':'Continue',exact:true}).press('Enter');
- }
+ await completeInlineLesson(page,['A, because its power is higher.','40%','35%, because 70 ÷ 200 = 0.35']);
  assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Efficiency',exact:true}).getAttribute('href'),'/gcse/#lesson-p1-efficiency');
  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));assert.deepEqual(errors,[]);await context.close();
 }finally{await browser?.close();server.close();}

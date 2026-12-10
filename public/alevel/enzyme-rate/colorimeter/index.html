@@ -437,7 +437,7 @@ const hintText={s1:"Consider how cloudiness affects light reaching the detector.
 let helpTimer=null;
 function help(st,txt){const state=ST.help[st.id];if(!state||typeof state!=="object")return `<div class="row"><button type="button" class="btn" data-hint="${st.id}">Hint</button></div>`;
  let h=`<p class="hint"><b>Hint:</b> ${hintText[st.id]}</p>`;const remaining=10000-(Date.now()-state.at);
- if(remaining>0){clearTimeout(helpTimer);helpTimer=setTimeout(()=>{if(STEPS[ST.step].id===st.id)render();},remaining+20);}else{h+=`<div class="row"><button type="button" class="btn" data-reveal="${st.id}">Help: reveal and explain the answer</button></div>`;if(state.open)h+=`<div class="hint"><b>Answer and explanation:</b> ${txt}</div>`;}return h;}
+ if(remaining>0){clearTimeout(helpTimer);helpTimer=setTimeout(()=>{if(STEPS[ST.step].id===st.id)render();},remaining+20);}else{h+=`<div class="row"><button type="button" class="btn" data-reveal="${st.id}">Show answer</button></div>`;if(state.open)h+=`<div class="hint"><b>Answer and explanation:</b> ${txt}</div>`;}return h;}
 function render(focus){const i=Math.min(ST.step,STEPS.length-1),st=STEPS[i];
  $("#prog").textContent=`Step ${i+1} of ${STEPS.length}`;$("#pbar").style.width=((Object.keys(ST.done).length)/STEPS.length*100).toFixed(0)+"%";
  if(ST.finished){$("#task").innerHTML=`<div class="task cur"><h3>Done</h3><p>You calculated an initial rate from a tangent and compared it with 1 ÷ time.</p><p class="spec">Your tube: ${esc(V.lab)}. Initial rate: ${(-V.slope).toFixed(4)} absorbance units per second (gradient ${V.slope.toFixed(4).replace('-','−')} s⁻¹).</p><div class="row"><a class="btn" href="/alevel/enzyme-rate/">Return to RP1</a></div></div>`;}

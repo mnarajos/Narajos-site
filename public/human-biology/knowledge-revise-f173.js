@@ -1,0 +1,201 @@
+/* F173 Biomedical techniques Revise questions, written to claude/question-audit-checklist.md.
+   Each question records:
+   - source: the Learn input it tests ("f172/a2#square"), or "learn-gap: <spec ref>" where the
+     Learn page does not yet teach the idea. Gap questions are kept; the Learn page is what needs
+     extending (see docs/human-biology-curriculum/f172-learn-gaps.md).
+   - cras: demand on Complexity, Resources, Abstractness and Strategy, each L, M or H.
+   - support: recognise, complete, produce or transfer, so each area fades support in that order.
+   Wrong options carry their own feedback. All are Level 3 drafts for teacher review; ids are stable. */
+(function () {
+  "use strict";
+  const K = window.KeystoneHumanKnowledge;
+  if (!K) return;
+  const base = (id, section, level, support, source, cras) => ({
+    id: "f173-r-" + id, unit: "f173", area: Number(section[0]), section, level, support, source, cras,
+    samAligned: false, knowledgeOnly: true
+  });
+  // Longer wording for one wrong option, so the correct answer is not given away by its length.
+  const LONGER = {
+      "a1-chem": "Histopathology, which looks at stained sections of tissue",
+      "a1-confound": "Haemoglobin cannot be measured accurately in women's blood samples",
+      "a2-confocal": "It uses a beam of electrons to see inside thin sections of tissue",
+      "a2-elisa": "The patient is negative, because no colour appeared in their sample",
+      "a2-asepsis": "To make the plates clean enough to reuse for the next patient's sample",
+      "a3-strip": "Strips can never detect glucose, so the result must be wrong",
+      "a3-ms": "The mass spectrometer separates the mixture before chromatography"
+  };
+  // Single choice: options are [text, feedback]; the correct option has empty feedback.
+  const S = (id, section, level, support, source, cras, stem, options, explain, hintCue) => {
+    if (LONGER[id]) options = options.map((o, i) => i === 1 ? [LONGER[id], o[1]] : o);
+    let shift = 0;
+    for (const ch of id) shift = (shift + ch.charCodeAt(0)) % options.length;
+    const list = options.map((_, i) => options[(i + shift) % options.length]);
+    const correct = list.findIndex(o => !o[1]);
+    K.questions.push(Object.assign(base(id, section, level, support, source, cras), {
+      type: "single", stem, options: list.map(o => o[0]), optionFeedback: list.map(o => o[1] || null),
+      correct, model: list[correct][0], explain, misconception: list.find(o => o[1])[1], hintCue
+    }));
+  };
+  const X = (id, section, level, support, source, cras, rest) =>
+    K.questions.push(Object.assign(base(id, section, level, support, source, cras), rest));
+
+
+  // ------------------------------------------------------------ Area 1 biomedical laboratories
+  S("a1-chem", "1.1.2", "warmup", "recognise", "f173/a1#roles", "C:L R:M A:L S:L",
+    "Which laboratory discipline would measure the urea concentration in a blood sample?",
+    [["Clinical chemistry", ""],
+     ["Histopathology", "Histopathology examines tissue, not substances dissolved in blood."],
+     ["Virology", "Virology identifies viruses."],
+     ["Cytology", "Cytology examines individual cells."]],
+    "Clinical chemistry measures substances such as glucose and urea in blood and urine.", "Which discipline measures dissolved substances?");
+  X("a1-match", "1.1.2", "core", "complete", "f173/a1#roles", "C:M R:M A:L S:L", {
+    type: "match", stem: "Match each laboratory discipline to what it examines.",
+    pairs: [["Haematology", "Blood cells and clotting"], ["Histopathology", "Pieces of tissue"], ["Transfusion science", "Blood matched for transfusion"], ["Virology", "Viruses"]],
+    model: "Haematology: blood cells; histopathology: tissue; transfusion science: matching blood; virology: viruses.",
+    explain: "Each discipline answers a different kind of question about a sample.",
+    misconception: "Haematology and histopathology both start with h but study different things: blood and tissue.",
+    hintCue: "Haem- refers to blood; histo- refers to tissue." });
+  S("a1-anaemia", "1.1.2", "core", "recognise", "f173/a1#roles", "C:M R:M A:M S:L",
+    "A patient is tired and pale. The doctor suspects too few red blood cells. Which discipline examines the sample first?",
+    [["Haematology", ""],
+     ["Microbiology", "Microbiology looks for microorganisms, not a shortage of red cells."],
+     ["Histopathology", "A blood sample is examined, not a piece of tissue."],
+     ["Immunology", "Immunology studies immune responses, not red-cell numbers."]],
+    "Haematology counts and examines blood cells, so it would measure the red cells and haemoglobin.", "Which discipline counts blood cells?");
+  S("a1-integrity", "1.2", "core", "recognise", "f173/a1#samples", "C:M R:M A:M S:L",
+    "A sample arrives with no patient name on the tube. What should the laboratory do?",
+    [["Reject it and ask for a new labelled sample", ""],
+     ["Test it and add the name later from memory", "Guessing the owner risks giving a result to the wrong patient."],
+     ["Test it and report the result to every ward", "An unidentified result cannot be safely matched to a patient."],
+     ["Freeze it until someone claims it", "An unlabelled sample cannot be matched safely, however long it is stored."]],
+    "Unlabelled samples cannot be matched to a patient, so they are rejected and a new sample is collected.", "Could the result be matched safely?");
+  S("a1-delay", "1.2", "apply", "produce", "f173/a1#samples", "C:M R:M A:M S:M",
+    "Two glucose samples come from the same patient at the same time. One is tested at once and one after a long delay without fluoride. Which result is expected?",
+    [["The delayed sample shows lower glucose", ""],
+     ["The delayed sample shows higher glucose", "Cells in the tube use glucose, so it falls rather than rises."],
+     ["Both give exactly the same result", "Glucose is used by the cells during the delay."],
+     ["The delayed sample shows no glucose at all", "Glucose falls with time but does not usually reach zero."]],
+    "Without fluoride, cells keep respiring and use glucose, so the delayed sample reads lower.", "What do the cells in the tube keep doing?");
+  S("a1-potassium", "1.2", "apply", "produce", "f173/a1#samples", "C:H R:M A:M S:M",
+    "A blood sample was shaken hard and many red cells burst. Which result is most likely to be falsely high?",
+    [["Potassium", ""],
+     ["Glucose", "Burst red cells do not add glucose; glucose tends to fall with delay."],
+     ["White cell count", "Bursting red cells does not increase the number of white cells."],
+     ["Platelet count", "Red-cell damage does not add platelets."]],
+    "Red cells contain a lot of potassium. When they burst, it enters the plasma and raises the measured level.", "What do red cells contain a lot of?");
+  S("a1-refpop", "1.3", "core", "recognise", "f173/a1#reference", "C:M R:M A:M S:L",
+    "Why is a reference range calculated from many healthy people rather than one?",
+    [["Values vary between healthy people", ""],
+     ["One person gives a more accurate range", "A single person cannot show the spread of healthy values."],
+     ["Healthy people all have the same value", "Values differ between healthy people, which is why a range is needed."],
+     ["The range must include people with the disease", "A reference range describes healthy people."]],
+    "Healthy people differ, so many are measured to find the spread of typical values.", "Do healthy people all have the same value?");
+  S("a1-within", "1.3", "apply", "produce", "f173/a1#reference", "C:M R:M A:H S:M",
+    "A healthy person's result differs on two mornings a week apart. Which explanation fits best?",
+    [["Values vary within one person from day to day", ""],
+     ["The laboratory must have made an error both times", "Small day-to-day changes are expected, not proof of an error."],
+     ["The person has developed a disease", "Day-to-day variation occurs in healthy people too."],
+     ["Reference ranges are only for children", "Ranges exist for all ages."]],
+    "Results vary within one person over time as well as between people, so small changes are expected.", "Is one person's value fixed?");
+  S("a1-confound", "1.3", "apply", "produce", "f173/a1#reference", "C:H R:H A:H S:M",
+    "A study compares haemoglobin in two groups. One group is mostly men and the other mostly women. Why is the comparison unreliable?",
+    [["Sex affects typical haemoglobin, so it could explain the difference", ""],
+     ["Haemoglobin cannot be measured in women", "It can be measured in everyone."],
+     ["Men and women have identical haemoglobin values, so no difference is possible", "Typical values differ with sex, which is the problem."],
+     ["The groups are too large to compare with a simple average", "The issue is the difference in make-up, not the size."]],
+    "Sex shifts typical haemoglobin, so a difference between the groups may be due to sex and not the factor studied.", "What else differs between the groups?");
+  X("a1-written", "1.2", "stretch", "transfer", "f173/a1#samples", "C:H R:M A:H S:H", {
+    type: "written", stem: "A urine sample for a microbiology culture is left at room temperature overnight before testing. Explain why the result may be misleading and what should be done.",
+    markPoints: ["Bacteria in the sample multiply at room temperature, so the count rises.", "A high count could suggest an infection that the patient does not have.", "A new sample should be collected and tested promptly or kept cold."],
+    model: "Bacteria multiply overnight, so the count may suggest an infection that is not present; a fresh sample should be tested promptly or refrigerated.",
+    explain: "Delay changes the sample, so the result describes the sample, not the patient.",
+    misconception: "Do not credit 'the bacteria die' — at room temperature they usually multiply.",
+    hintCue: "What do bacteria do at room temperature over a night?" });
+
+  // ------------------------------------------------------------ Area 2 cells and microscopy
+  S("a2-confocal", "2.1", "core", "recognise", "f173/a2#fluorescence", "C:M R:M A:M S:L",
+    "What is the main advantage of a confocal microscope?",
+    [["It gives sharp images from one thin plane that can be stacked into 3D", ""],
+     ["It uses electrons to see inside thin sections", "That describes TEM."],
+     ["It shows the surface topography of a specimen coated in a thin metal layer", "That describes SEM."],
+     ["It needs no light at all, because it detects heat given off by the cells", "Confocal microscopes use laser light."]],
+    "A pinhole collects light from one plane, so each optical section is sharp and they can be stacked.", "What does the pinhole do?");
+  S("a2-cytology", "2.2.1", "core", "recognise", "f173/a2#preparing", "C:M R:M A:M S:L",
+    "Cells brushed from the surface of the cervix are examined on a slide. What kind of sample is this?",
+    [["An exfoliative cytology sample", ""],
+     ["A tissue biopsy for histopathology", "Brushed cells are loose cells, not a piece of tissue."],
+     ["A blood film", "The cells come from the cervix, not blood."],
+     ["A microbiology culture", "The cells are examined directly, not grown."]],
+    "Cells shed or brushed from a surface are exfoliative samples examined in cytology.", "Loose cells or a piece of tissue?");
+  X("a2-prep-order", "2.2.2", "core", "complete", "f173/a2#preparing", "C:M R:M A:M S:M", {
+    type: "order", stem: "Put the steps for preparing a tissue biopsy for light microscopy in order.",
+    items: ["Fix the tissue to preserve it", "Cut thin sections", "Stain the sections", "Mount and examine under the microscope"],
+    model: "Fix → section → stain → mount and examine",
+    explain: "Fixing preserves the tissue, thin sections let light through, and stains add contrast.",
+    misconception: "Staining before sectioning would not let stain reach every cell evenly.",
+    hintCue: "What must happen before the tissue can be cut cleanly?" });
+  S("a2-fbc", "2.3", "apply", "produce", "f173/a2#preparing", "C:M R:H A:M S:M",
+    "A full blood count shows haemoglobin below the reference range. Which symptom would this most likely help explain?",
+    [["Tiredness, because less oxygen is carried", ""],
+     ["Fever, because white cells are high", "The result concerns haemoglobin, not white cells."],
+     ["Easy bruising, because platelets are high", "High platelets do not cause bruising, and the result is about haemoglobin."],
+     ["High blood glucose", "Glucose is measured separately by clinical chemistry."]],
+    "Haemoglobin carries oxygen, so a low level reduces oxygen delivery and can cause tiredness.", "What does haemoglobin do?");
+  S("a2-elisa", "2.5", "apply", "produce", "f173/a2#preparing", "C:H R:H A:H S:M",
+    "An antibody test gives no colour for a patient sample and no colour for the positive control. What should be concluded?",
+    [["The test run is invalid and must be repeated", ""],
+     ["The patient is negative", "Without a working positive control, a negative result cannot be trusted."],
+     ["The patient is positive", "No colour appeared for the patient sample."],
+     ["The antibody binds every molecule", "Antibodies bind specific molecules."]],
+    "The positive control shows the test can detect the target. If it fails, no result from that run is reliable.", "What should the positive control show?");
+  S("a2-asepsis", "2.4", "core", "recognise", "f173/a2#preparing", "C:M R:H A:M S:L",
+    "Why are used culture plates sterilised before disposal?",
+    [["To kill microorganisms so they cannot infect people or spread", ""],
+     ["To make the plates reusable for the next patient", "Plates are disposed of, not reused."],
+     ["To improve the growth of colonies", "Sterilising kills microorganisms."],
+     ["To remove the patient's name", "Labels are not the reason for sterilising."]],
+    "Cultures may contain large numbers of pathogens, so they are sterilised to protect staff and others.", "What could be on the plates?");
+
+  // ------------------------------------------------------------ Area 3 testing biological molecules
+  S("a3-iodine", "3.3.1", "warmup", "recognise", "f173/a3#tests", "C:L R:M A:L S:L",
+    "Which result shows that starch is present?",
+    [["Iodine solution turns blue-black", ""],
+     ["Biuret reagent turns purple", "Biuret detects protein."],
+     ["Benedict's reagent turns brick-red", "Benedict's detects reducing sugars."],
+     ["A cloudy white layer forms", "That is the emulsion test for lipids."]],
+    "Iodine turns from orange-brown to blue-black with starch.", "Which reagent is used for starch?");
+  X("a3-sort", "3.3.1", "core", "complete", "f173/a3#tests", "C:M R:M A:L S:L", {
+    type: "match", stem: "Match each test to the molecule it detects.",
+    pairs: [["Benedict's reagent, heated", "Reducing sugar"], ["Biuret reagent", "Protein"], ["Iodine solution", "Starch"], ["Emulsion test", "Lipid"]],
+    model: "Benedict's: reducing sugar; Biuret: protein; iodine: starch; emulsion: lipid.",
+    explain: "Each reagent gives a colour or appearance change with one type of molecule.",
+    misconception: "Benedict's and Biuret both start blue; Benedict's needs heating and detects reducing sugar.",
+    hintCue: "Biuret detects the peptide bonds in protein." });
+  S("a3-strip", "3.1", "apply", "produce", "f173/a3#tests", "C:M R:M A:M S:M",
+    "A urine reagent strip shows glucose. Why is a laboratory blood test still done?",
+    [["A strip is a quick screen, and a laboratory method confirms it", ""],
+     ["Strips can never detect glucose", "Strips can detect glucose. They are a screen."],
+     ["Urine glucose proves diabetes on its own, so no other test is needed", "A screen result needs confirming before diagnosis."],
+     ["The strip changes colour at random, so it cannot be relied on at all", "Strips react to the analyte, but they are less precise."]],
+    "Strips give fast results but are less precise, so a positive is confirmed with a laboratory measurement.", "How precise is a strip?");
+  X("a3-rf", "3.4", "apply", "produce", "f173/a3#worked", "C:M R:M A:M S:M", {
+    type: "number", stem: "A spot moves 3.6 cm from the baseline and the solvent front moves 9.0 cm. Calculate the Rf value.",
+    correct: 0.4, tolerance: 0.005, answerUnit: "", model: "0.40",
+    explain: "Rf = distance moved by spot ÷ distance moved by solvent front = 3.6 ÷ 9.0 = 0.40.",
+    misconception: "Dividing the solvent front by the spot distance gives 2.5, which is upside down.",
+    hintCue: "Divide the smaller distance by the larger." });
+  S("a3-ms", "3.3.2", "apply", "produce", "f173/a3#separation", "C:H R:H A:H S:M",
+    "Why is gas chromatography often followed by mass spectrometry when testing a blood sample for a drug?",
+    [["The mass spectrometer helps identify each separated substance", ""],
+     ["The mass spectrometer separates the mixture first", "Chromatography separates; the mass spectrometer identifies."],
+     ["Mass spectrometry counts blood cells", "It measures masses of molecules, not cells."],
+     ["Gas chromatography cannot separate mixtures", "Separation is what gas chromatography does."]],
+    "Chromatography separates the substances; mass spectrometry then identifies each one by its mass.", "Which method separates and which identifies?");
+  X("a3-written", "3.4", "stretch", "transfer", "f173/a3#separation", "C:H R:M A:H S:H", {
+    type: "written", stem: "A forensic scientist compares DNA from a crime scene with DNA from a suspect using gel electrophoresis. Explain how the fragments are separated and why a matching pattern does not on its own prove guilt.",
+    markPoints: ["An electric field moves the DNA fragments through the gel.", "Smaller fragments move further, so fragments separate by size into bands.", "A match shows the DNA could have come from the suspect, but other evidence is needed to show how it got there."],
+    model: "Fragments move through the gel in an electric field and separate by size; a match links DNA to a person but not how or when it got to the scene.",
+    explain: "Electrophoresis separates by size. A match is evidence of a source, not of an action.",
+    misconception: "Do not credit 'larger fragments move further' — smaller fragments move further.",
+    hintCue: "Which fragments travel furthest, and what does a match actually show?" });
+})();

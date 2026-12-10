@@ -4,9 +4,9 @@
  <path d="M200 212Q245 187 324 137M253 179l-6-17M285 160l14 13" fill="none" stroke="#1d746b" stroke-width="3"/>
  <g fill="none" stroke-width="3.5">
   <path d="M260 62v62m-7-9 7 9 7-9" stroke="#ae541b"/>
-  <path d="M113 145l116 23m-8-8 8 8-11 4" stroke="#1d746b"/>
+  <path d="M113 145l116 23m-8-8 8 8-11 4" stroke="#263e4a"/>
   <path d="M113 225l105-33m-10-3 10 3-7 9" stroke="#26769d"/>
-  <path d="M341 160l64-16m-10-4 10 4-7 8" stroke="#1d746b"/>
+  <path d="M341 160l64-16m-10-4 10 4-7 8" stroke="#b23a2f"/>
   <path d="M286 247v-40" stroke="#567a6d" stroke-width="2.5"/>
  </g>
  <g text-anchor="middle" font-size="28" font-weight="650">

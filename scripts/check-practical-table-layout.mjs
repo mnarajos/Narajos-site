@@ -49,7 +49,6 @@ try{
  await muscle.close();
  const year9=await browser.newPage({viewport:{width:320,height:850},reducedMotion:'reduce'});
  await year9.goto(base+'/science-catch-up/lesson/?topic=atomic-number');
- await year9.getByRole('button',{name:/^(Check|Resume check)$/}).press('Enter');
  const sodium=year9.getByRole('region',{name:'Three sodium examples'});
  assert.equal(await sodium.locator('table th').count(),4);
  assert.equal(await sodium.getAttribute('tabindex'),'0');

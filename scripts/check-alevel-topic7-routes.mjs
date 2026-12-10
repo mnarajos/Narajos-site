@@ -3,7 +3,7 @@ import {checkTopic,findQuestion,checkQuestionReturns} from './alevel-pairs-route
 
 await checkTopic({
   topic:'a7',
-  concepts:'genterms codom sexlink dihybrid linkage epistasis chisq hardy pedigree varsel speciation ecosys interact fieldwork mrrc succession conserve'.split(' '),
+  concepts:'genterms codom sexlink dihybrid linkage epistasis chisq genepool hweq hardy pedigree varsel speciation ecosys interact fieldwork mrrc succession conserve'.split(' '),
   mixed:['traps7','ctx7'], passages:['pass7','pass7b'],
   targets:[
     ['#exam-hardy',/Hardy/], ['#exam-dihybrid',/Derive gametes and crosses/i], ['#practice-hw',/Hardy/],
@@ -14,7 +14,7 @@ await checkTopic({
   await p.goto(course + '#topic-a7');
   const sections = p.locator('section.stage');
   for (const [heading, count] of [
-    ['3.7.1 Inheritance',8], ['3.7.2 Populations',1],
+    ['3.7.1 Inheritance',8], ['3.7.2 Populations',3],
     ['3.7.3 Evolution may lead to speciation',2], ['3.7.4 Populations in ecosystems',6]
   ]) {
     const section = sections.filter({has:p.getByRole('heading',{name:heading,exact:true})});
