@@ -27,12 +27,12 @@ export async function checkLearningNavigation(browser, base) {
       await main.locator('.hb-unit-list [href="#challenge/' + unit + '"]').tap();
       await main.getByRole("heading", { name: title, level: 1, exact: true }).waitFor();
       const exam = unit === "f170" || unit === "f171";
+      // Unit overview: step 1 topics, step 2 whole-unit practice; the route tabs appear once a route is chosen.
       const learningRoutes = main.getByRole("navigation", { name: "Learning routes" });
-      assert.equal(await learningRoutes.getByRole("link").count(), 3);
-      assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Learn");
-      assert(await main.getByRole("heading", { name: "Topics", exact: true }).isVisible());
+      assert.equal(await learningRoutes.count(), 0);
+      assert(await main.getByRole("heading", { name: /Start with a topic/ }).isVisible());
       assert((await main.locator('.hb-unit-topics a[href^="#unit/' + unit + '/"]').count()) > 0);
-      await learningRoutes.getByRole("link", { name: "Revise", exact: true }).press("Enter");
+      await main.locator('.hb-practice-pills a[href="#unit/' + unit + '?route=revise"]').press("Enter");
       await main.getByRole("link", { name: "Mixed questions across this unit", exact: true }).waitFor();
       assert.equal(await learningRoutes.locator('[aria-current="page"]').innerText(), "Revise");
       assert.equal(await main.getByRole("heading", { level: 1 }).innerText(), title);

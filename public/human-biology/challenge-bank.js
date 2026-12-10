@@ -23,12 +23,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "core",
       "stem": "A cell is producing large quantities of lipids for new membranes. Which organelle is especially involved?",
-      "options": [
-        "Smooth endoplasmic reticulum",
-        "Rough endoplasmic reticulum",
-        "Lysosome",
-        "Nucleolus"
-      ],
+      "options": ["Smooth endoplasmic reticulum","Rough endoplasmic reticulum","Free cytoplasmic ribosomes","Nuclear envelope pores"],
       "correct": 0,
       "model": "Smooth endoplasmic reticulum",
       "explain": "Smooth ER synthesises lipids, including phospholipids, used to build membranes.",
@@ -346,12 +341,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Why must a cultured cell model be tested further before use to predict patient outcomes?",
-      "options": [
-        "It omits some whole-body physiology",
-        "No cultured cell has a membrane",
-        "All human tissue culture is genetically identical",
-        "A culture cannot contain proteins"
-      ],
+      "options": ["It omits some whole-body physiology","Cultured cells never respond to drugs","Cultured cells are always cancerous, so results are never valid","Cultured cells cannot be kept alive for more than a few minutes"],
       "correct": 0,
       "model": "It omits some whole-body physiology",
       "explain": "Cell models may miss the effects of other organs, circulation, and immune responses.",
@@ -517,12 +507,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "What does the hepatic portal vein mainly transport to the liver?",
-      "options": [
-        "Nutrient-rich blood from the gut",
-        "Oxygenated blood from the left ventricle",
-        "Urine from the kidneys",
-        "Bile to the gallbladder"
-      ],
+      "options": ["Nutrient-rich blood from the gut","Oxygenated blood from the left ventricle","Deoxygenated blood from the kidneys","Bile to the gallbladder"],
       "correct": 0,
       "model": "Nutrient-rich venous blood from the gut",
       "explain": "The portal vein connects digestive capillary beds to the liver.",
@@ -672,12 +657,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "core",
       "stem": "Which change is central to type 1 diabetes?",
-      "options": [
-        "Autoimmune destruction of pancreatic beta cells",
-        "Excess production of insulin by beta cells",
-        "Loss of haemoglobin in red blood cells",
-        "Increased secretion of ADH"
-      ],
+      "options": ["Autoimmune destruction of pancreatic beta cells","Excess production of insulin by beta cells","Reduced response of liver cells to insulin","Overproduction of glucagon by alpha cells"],
       "correct": 0,
       "model": "Autoimmune destruction of beta cells",
       "explain": "Loss of beta-cell function causes marked insulin deficiency.",
@@ -731,12 +711,7 @@ window.KeystoneHumanChallenges={
       "level": "apply",
       "stem": "The highlighted interrupted segments surround a neurone axon. What does loss of this structure mainly impair?",
       "figure": "neuron",
-      "options": [
-        "Speed and reliability of saltatory conduction",
-        "Chemical digestion in lysosomes",
-        "Hormone synthesis by the pituitary",
-        "DNA replication in the nucleus"
-      ],
+      "options": ["Speed and reliability of saltatory conduction","Release of neurotransmitter by the synaptic knob","Detection of the original stimulus by a receptor","The metabolism of the neurone's cell body"],
       "correct": 0,
       "model": "Saltatory conduction",
       "explain": "Myelin helps impulses travel rapidly between nodes of Ranvier; damage reduces efficient conduction.",
@@ -1396,12 +1371,14 @@ window.KeystoneHumanChallenges={
       "level": "stretch",
       "stem": "A community respiratory clinic is considering an electronic record system that could securely share information with nearby hospitals. Staff expect faster access to results, but are concerned about setup costs, cybersecurity and the system being unavailable during outages. Discuss whether the clinic should introduce the new system.",
       "markPoints": [
-        "Explain how faster access to records could improve continuity or coordination of care.",
-        "Explain how appropriate sharing across services might reduce duplicated testing or communication errors.",
-        "Consider a limitation such as implementation cost, training demands, or staff workload during transition.",
-        "Consider risks to confidentiality, cybersecurity, availability during outages, or unequal patient access.",
-        "Discuss practical mitigations such as role-based access, backups, audits, and staff training.",
-        "Discuss the relative importance of the benefits and risks for this clinic, and reach a justified judgement with conditions."
+        "Faster access to results and histories supports continuity and coordination of care between services.",
+        "Sharing relevant records can reduce duplicated tests and communication errors.",
+        "Setup costs, training demands and staff workload during the transition limit the early gains.",
+        "A breach or weak cybersecurity would threaten patient confidentiality.",
+        "System outages or poor connectivity can make records unavailable when care is needed.",
+        "Unequal patient access or digital confidence may disadvantage some patients.",
+        "Role-based access, backups, audit trails and staff training can reduce these risks.",
+        "A justified judgement weighs the benefits against the risks for this clinic and states conditions, such as a phased introduction with safeguards."
       ],
       "model": "Electronic records could reduce delays and help clinicians share relevant results when patients move between services. However, training, cost, confidentiality and downtime are substantial practical issues. A phased rollout with access controls, secure backups, staff training and auditing may be justified if the clinic can sustain those safeguards; a different conclusion could be reasonable if supported.",
       "explain": "Strong evaluation weighs advantages against limitations, applies both to the scenario and reaches a supported judgement. There is no single mandatory conclusion.",
@@ -1420,12 +1397,12 @@ window.KeystoneHumanChallenges={
       "level": "stretch",
       "stem": "A patient with early Parkinson's disease experiences hand tremor, slower movement, and anxiety about maintaining independence. Analyse how medication and non-drug therapies might affect the patient's symptoms and day-to-day functioning.",
       "markPoints": [
-        "Identify an appropriate medication option as a possible way of managing motor symptoms.",
-        "Explain a plausible benefit for tremor, rigidity, or bradykinesia, while noting individual response varies.",
-        "Explain a relevant limitation or adverse effect of medication.",
-        "Describe physiotherapy, occupational therapy or psychological support relevant to this patient's needs.",
-        "Link non-drug support to functional independence, mobility, daily activities, or anxiety.",
-        "Make a contextualised judgement about combining or sequencing approaches and review as needs change."
+        "A dopamine-replacing drug such as levodopa may reduce tremor, rigidity or slowness of movement.",
+        "Individual response varies, so the benefit for tremor, rigidity or bradykinesia is not guaranteed.",
+        "Medication can have adverse effects, and its benefit can wear off between doses.",
+        "Physiotherapy can support mobility and balance, and occupational therapy can adapt daily tasks, helping the person keep their independence.",
+        "Psychological or social support may reduce anxiety about losing independence.",
+        "A justified judgement favours a combination of approaches tailored to the person and reviewed as needs change."
       ],
       "model": "Drug treatment may help some motor symptoms, although side effects and timing need individual consideration. Physiotherapy can support mobility and balance; occupational therapy can help daily activities, while psychological support may help anxiety. A tailored combination with regular review may protect independence better than assuming one intervention will address every need.",
       "explain": "Explain mechanisms or functions where relevant, link therapies to the patient's symptoms and compare benefits with limitations; there is no universal treatment sequence.",
@@ -1517,12 +1494,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Which process most directly selects for existing antibiotic-resistant bacteria during antibiotic exposure?",
-      "options": [
-        "Susceptible bacteria die while resistant variants survive and multiply",
-        "Every bacterium deliberately mutates its DNA until it becomes resistant",
-        "Antibiotic exposure changes viruses into antibiotic-resistant bacterial cells",
-        "Immune cells transfer genes for antibiotic resistance into bacterial genomes"
-      ],
+      "options": ["Susceptible bacteria die while resistant variants survive and multiply","Every bacterium deliberately mutates its DNA until it becomes resistant","Resistant bacteria are produced by the antibiotic itself during treatment","The patient's body becomes resistant to the antibiotic, not the bacteria"],
       "correct": 0,
       "model": "Selection of resistant variants",
       "explain": "Antibiotic pressure favours bacteria carrying resistance determinants.",
@@ -1568,9 +1540,9 @@ window.KeystoneHumanChallenges={
       "level": "stretch",
       "stem": "A hospital is considering a new treatment that improves mobility but has substantial adverse effects. State a reasoned approach to deciding whether to offer it.",
       "markPoints": [
-        "Compare likely clinical benefits against adverse effects and uncertainty.",
-        "Consider the patient's goals, preferences, and informed consent.",
-        "Use reliable evidence, individual context, and monitoring plans."
+        "Likely clinical benefits, such as improved mobility, must be weighed against adverse effects and uncertainty.",
+        "The patient's goals, preferences and informed consent shape the decision.",
+        "Reliable evidence, the individual's circumstances and a monitoring plan support the decision."
       ],
       "model": "Compare benefits and harms using evidence, then support a decision reflecting patient goals and informed choice.",
       "explain": "Risk-benefit decisions vary by patient and treatment context.",
@@ -1632,12 +1604,7 @@ window.KeystoneHumanChallenges={
       "level": "warmup",
       "warmup": true,
       "stem": "Which structure controls movement into and out of a human cell?",
-      "options": [
-        "Cell-surface membrane",
-        "Nuclear envelope",
-        "Ribosome",
-        "Nucleolus"
-      ],
+      "options": ["Cell-surface membrane","Nuclear envelope","Golgi apparatus","Mitochondrial matrix"],
       "correct": 0,
       "model": "Cell-surface membrane",
       "explain": "Its lipid bilayer and proteins support selective exchange.",
@@ -1738,12 +1705,7 @@ window.KeystoneHumanChallenges={
       "level": "warmup",
       "warmup": true,
       "stem": "Which is a symptom rather than a sign?",
-      "options": [
-        "Pain reported by a patient",
-        "A measured pulse rate",
-        "An observed rash",
-        "A measured fever"
-      ],
+      "options": ["Pain reported by a patient","A pulse rate measured by a nurse","A rash observed by a doctor","A fever measured by a thermometer"],
       "correct": 0,
       "model": "Pain reported by a patient",
       "explain": "Symptoms are experiences reported by patients; signs can be observed or measured.",
@@ -2112,12 +2074,7 @@ window.KeystoneHumanChallenges={
       "subtype": "error",
       "level": "apply",
       "stem": "A pupil claims that a virus makes proteins using its own ribosomes. Which statement is correct?",
-      "options": [
-        "Viral proteins are synthesised using host-cell machinery.",
-        "Viruses use 80S ribosomes enclosed within their capsid.",
-        "Viral proteins are produced by bacterial binary fission.",
-        "The viral lipid envelope acts as a ribosome."
-      ],
+      "options": ["Viral proteins are synthesised using host-cell machinery.","Viruses use 80S ribosomes enclosed within their capsid.","Viral proteins are made by the virus's own enzymes without any ribosomes.","Viral proteins are assembled directly from the proteins of the capsid."],
       "correct": 0,
       "model": "Viruses require host ribosomes for protein synthesis.",
       "explain": "Viruses contain nucleic acid and a capsid, but have no ribosomes.",

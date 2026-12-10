@@ -9,15 +9,33 @@ import { photo } from './catchup-photos.js';
 const readableLabels = art => art.replace(/font-size="(\d+)"/g, (_, size) => `font-size="${Math.max(18, Number(size))}"`);
 const fig = (title,alt,art,caption,h=185) => picture(title,diagram(alt,readableLabels(art),320,h),caption);
 
+// Infrared is drawn in this red wherever it appears as an arrow, so it reads the same across the site.
+const infraredRed = '#b23a2f';
+// A photon is a wavy line with an arrowhead. A tighter wave means a shorter wavelength.
+const photon = (x1,y1,x2,y2,color,amp,wl,width=2.5) => {
+  const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len, nx=-uy, ny=ux, head=10;
+  const waves=Math.max(1,Math.round((len-head)/wl)), step=(len-head)/waves;
+  const pt=(t,o=0)=>(x1+ux*t+nx*o).toFixed(1)+' '+(y1+uy*t+ny*o).toFixed(1);
+  const body=len-head;
+  let d='M'+pt(0);
+  for (let t=1;t<=body;t++) d+=' L'+pt(t,amp*Math.sin(2*Math.PI*t/step));
+  d+=' L'+pt(body);
+  return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M'+pt(body,4.5)+' L'+pt(len)+' L'+pt(body,-4.5)+'Z" fill="'+color+'"/>';
+};
 function greenhouse() {
+  const sunlight='#d08a10', infrared=infraredRed, halo='<circle cx="222" cy="80" r="27" fill="#d9c9bd" fill-opacity=".6"/>';
+  const gas='<circle cx="204" cy="80" r="7" fill="#d33a2f"/><circle cx="240" cy="80" r="7" fill="#d33a2f"/><circle cx="222" cy="80" r="8" fill="#3b3b3b"/>';
   return fig('Radiation and greenhouse gases',
-    'Short-wave radiation from the Sun reaches and warms Earth’s surface. The surface emits infrared radiation. Greenhouse gases absorb some infrared and re-emit it in all directions, including back towards the surface.',
-    circle(43,35,20,'#ffe1a2',rust)+text(43,40,'Sun',rust,14)+arrow(62,49,119,116,rust,3)+text(75,83,'Sunlight',rust,14)+
-    '<path d="M0 149 Q160 91 320 149 V185 H0Z" fill="#c7e3d2" stroke="'+teal+'" stroke-width="2"/>'+
-    text(161,170,'Earth’s surface',ink,15)+arrow(156,132,191,90,blue,3)+text(213,38,'Infrared',blue,14)+
-    circle(199,81,10,'#dbe8f7',blue)+text(254,75,'Greenhouse',ink,13)+text(254,107,'gas',ink,13)+
-    arrow(205,88,248,120,blue,2)+arrow(195,91,175,126,blue,2),
-    'Follow sunlight to the surface, then infrared from the surface. The gas re-emits absorbed radiation in different directions.');
+    'Short-wave radiation from the Sun reaches and warms Earth’s surface. The surface emits infrared radiation upwards. A greenhouse gas absorbs some infrared and re-emits it in all directions: some goes back down to the surface and some escapes to space.',
+    circle(38,34,20,'#ffe1a2',rust)+text(38,40,'Sun',rust,14)+
+    '<path d="M0 172 Q160 142 320 172 V235 H0Z" fill="#c7e3d2" stroke="'+teal+'" stroke-width="2"/>'+
+    text(160,210,'Earth’s surface',ink,15)+
+    photon(52,48,104,150,sunlight,3,8)+text(124,88,'Sunlight',ink,14)+
+    photon(200,152,213,111,infrared,5.5,18)+text(158,128,'Infrared',ink,14)+
+    halo+gas+text(150,26,'Greenhouse',ink,14)+text(150,56,'gas',ink,14)+line(176,56,205,73,ink,1.5)+
+    photon(233,106,263,150,infrared,5.5,18)+photon(248,72,298,58,infrared,5.5,18)+text(268,40,'Escapes',ink,14),
+    'The gas absorbs some infrared and re-emits it in all directions. Some returns to the surface and some escapes to space.',235);
 }
 function filtration() {
   return fig('Filtration and sterilisation',
@@ -25,10 +43,10 @@ function filtration() {
     '<path d="M35 28 H142 L100 83 V126 H78 V83 Z" fill="#eef5ee" stroke="'+ink+'" stroke-width="2"/>'+
     line(53,49,124,49,teal,2)+circle(75,43,4,rust)+circle(95,38,4,rust)+circle(110,43,4,rust)+
     '<path d="M65 128 H114 V166 H65 Z" fill="#d7edf4" stroke="'+ink+'" stroke-width="2"/>'+
-    text(89,24,'Filter',ink,15)+text(80,181,'Filtered water',blue,14)+arrow(121,143,174,143,blue)+
-    '<circle cx="231" cy="119" r="35" fill="#e6f2ed" stroke="'+teal+'" stroke-width="2"/>'+
-    text(231,108,'Sterilise',teal,17)+text(231,140,'microbes',teal,16)+
-    text(229,185,'Dissolved salts',ink,17)+text(229,215,'remain',ink,17),
+    text(89,24,'Filter',ink,15)+text(80,181,'Filtered water',blue,14)+arrow(121,143,190,143,blue)+
+    '<circle cx="240" cy="112" r="56" fill="#e6f2ed" stroke="'+teal+'" stroke-width="2"/>'+
+    text(240,107,'Sterilise',teal,17)+text(240,133,'microbes',teal,16)+
+    text(236,193,'Dissolved salts',ink,17)+text(236,219,'remain',ink,17),
     'The filter catches suspended particles; sterilisation acts on microbes. Removing dissolved salts requires desalination.',235);
 }
 function quadrat() {
@@ -177,8 +195,8 @@ function combustionCarbon() {
     text(76,25,'Organic fuel',ink,15)+text(239,25,'Air',ink,15)+
     '<path d="M44 150 Q77 136 109 150 L105 164 H48 Z" fill="#6d6866" stroke="'+ink+'" stroke-width="2"/>'+
     '<path d="M76 145 Q49 126 70 98 Q70 112 79 112 Q84 93 92 90 Q105 122 90 143 Z" fill="#f5bf64" stroke="'+rust+'" stroke-width="2"/>'+
-    arrow(120,115,190,115,rust,2)+'<path d="M207 127 Q194 126 194 114 Q194 101 209 100 Q213 84 229 85 Q242 79 251 94 Q268 92 272 108 Q281 123 266 127 Z" fill="#e8f1f4" stroke="'+blue+'" stroke-width="2"/>'+text(235,117,'CO₂',blue,16)+
-    text(76,193,'Combustion',rust,15)+text(241,193,'Carbon dioxide',blue,15),
+    arrow(120,115,190,115,rust,2)+'<path d="M207 127 Q194 126 194 114 Q194 101 209 100 Q213 84 229 85 Q242 79 251 94 Q268 92 272 108 Q281 123 266 127 Z" fill="#e8f1f4" stroke="'+ink+'" stroke-width="2"/>'+text(235,117,'CO₂',ink,16)+
+    text(76,193,'Combustion',rust,15)+text(241,193,'Carbon dioxide',ink,15),
     'Follow carbon from the burning fuel into carbon dioxide in the air. Oxygen is needed for combustion but is not drawn.',212);
 }
 function carbonReturnPaths(){return grouped(gcseStepVisuals['carbon-cycling'][1],combustionCarbon);}
@@ -303,9 +321,9 @@ export function infraredAbsorbEmit() {
   return fig('Absorption and emission compared',
     'Under matched conditions a matt black surface absorbs more incident infrared and emits more infrared than a polished surface. In this schematic thicker arrows represent more radiation; incoming arrows show absorption and outgoing arrows show emission.',
     text(70,25,'Matt black',ink,15)+text(250,25,'Polished',ink,15)+text(160,65,'Absorb',ink,15)+text(160,145,'Emit',ink,15)+
-    arrow(70,43,70,79,rust,4)+arrow(250,43,250,79,rust,1.5)+
+    arrow(70,43,70,79,infraredRed,4)+arrow(250,43,250,79,infraredRed,1.5)+
     '<rect x="48" y="80" width="44" height="35" fill="#48515b" stroke="'+ink+'"/><rect x="228" y="80" width="44" height="35" fill="#dce6ed" stroke="'+ink+'"/>'+
-    arrow(70,116,70,154,blue,4)+arrow(250,116,250,154,blue,1.5)+text(160,197,'Thicker arrow: more',ink,15),
+    arrow(70,116,70,154,infraredRed,4)+arrow(250,116,250,154,infraredRed,1.5)+text(160,197,'Thicker arrow: more',ink,15),
     'Compare equal areas at the same temperature and under the same incident radiation. Thicker arrows represent more radiation, not measured amounts.',216);
 }
 function infraredReadings() {
@@ -322,7 +340,7 @@ function infraredAbsorption() {
     'Two identical plates have different surface finishes. A source sends infrared towards both plates from equal distances. Thermometers measure the temperature rise of each plate over the same time.',
     text(50,25,'Matt',ink,15)+text(270,25,'Shiny',ink,15)+text(160,25,'Infrared',ink,15)+text(160,57,'source',ink,15)+
     '<rect x="25" y="75" width="45" height="50" fill="#48515b" stroke="'+ink+'"/><rect x="250" y="75" width="45" height="50" fill="#dce6ed" stroke="'+ink+'"/>'+
-    '<rect x="140" y="80" width="40" height="40" fill="#f5cfac" stroke="'+rust+'"/>'+arrow(135,100,78,100,rust,2)+arrow(185,100,242,100,rust,2)+
+    '<rect x="140" y="80" width="40" height="40" fill="#f5cfac" stroke="'+rust+'"/>'+arrow(135,100,78,100,infraredRed,2)+arrow(185,100,242,100,infraredRed,2)+
     line(50,125,50,151,rust,3)+circle(50,155,5,rust,rust)+line(270,125,270,151,rust,3)+circle(270,155,5,rust,rust)+
     text(160,190,'Same distance and time',ink,15)+text(160,225,'Compare temperature rise',teal,15),
     'Use matching plates and equal source distances. Measure their temperature rises over the same period.',244);
@@ -483,8 +501,8 @@ function circuitMeters() {
     line(147,11,147,33)+line(164,15,164,29)+circle(68,105,14,'white',ink)+text(68,110,'A',ink,16)+
     circle(159,105,17,'white',ink)+line(148,94,170,116)+line(148,116,170,94)+
     circle(159,159,14,'white',ink)+text(159,164,'V',ink,16)+circle(102,105,3,ink)+circle(215,105,3,ink)+
-    text(88,82,'Ammeter',ink,14)+line(177,160,207,172,ink,1)+text(250,179,'Voltmeter',ink,14),
-    'Trace the main loop through the ammeter; the voltmeter connects across the lamp.',195);
+    text(104,64,'Ammeter',ink,14)+line(86,70,73,92,ink,1)+line(177,160,212,180,ink,1)+text(254,190,'Voltmeter',ink,14),
+    'Trace the main loop through the ammeter; the voltmeter connects across the lamp.',200);
 }
 function shield() {
   return fig('Penetration of radiation',
@@ -565,9 +583,9 @@ function emissions() {
   return fig('Three emissions from a nucleus',
     'Alpha is a helium nucleus containing two protons and two neutrons. Beta minus is an electron emitted from the nucleus. Gamma is an electromagnetic wave.',
     circle(67,78,26,'#e8eaf6',blue)+circle(58,69,8,'#e7b2a3',rust)+circle(75,69,8,'#e7b2a3',rust)+circle(58,87,8,'#bed5eb',blue)+circle(75,87,8,'#bed5eb',blue)+
-    text(67,115,'Alpha',ink,14)+text(67,147,'2p + 2n',ink,13)+circle(159,78,10,'#c6e0f5',blue)+text(159,83,'−',blue,16)+text(159,115,'Beta',ink,14)+text(159,147,'electron',ink,13)+
-    '<path d="M230 79 q6-20 12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="'+teal+'" stroke-width="3"/>'+text(263,115,'Gamma',ink,14)+text(263,147,'wave',ink,13),
-    'Compare the composition of each emission. The sketches are not to scale.',170);
+    text(67,124,'Alpha',ink,14)+text(67,156,'2p + 2n',ink,13)+circle(159,78,10,'#c6e0f5',blue)+text(159,83,'−',blue,16)+text(159,124,'Beta',ink,14)+text(159,156,'electron',ink,13)+
+    '<path d="M230 79 q6-20 12 0 t12 0 t12 0 t12 0 t12 0" fill="none" stroke="'+teal+'" stroke-width="3"/>'+text(263,124,'Gamma',ink,14)+text(263,156,'wave',ink,13),
+    'Compare the composition of each emission. The sketches are not to scale.',175);
 }
 function temperaturePractical() {
   return fig('Measure a temperature change',
@@ -648,7 +666,7 @@ function highLightExperiment() {
     '<path d="M160 82 H286 V153 H160 Z" fill="#dbeef4"/>'+
     '<path d="M158 47 V155 H288 V47 M208 98 V19 H257 V98" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
     '<path d="M200 147 Q214 120 211 105 M212 123 Q190 114 192 105 M211 117 Q230 109 229 97" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    circle(222,87,3,'white',blue)+circle(230,74,3,'white',blue)+text(280,56,'Gas',blue,14)+text(225,172,'Pondweed',teal,14)+text(225,208,'CO₂ in solution',blue,14),
+    circle(222,87,3,'white',blue)+circle(230,74,3,'white',blue)+text(232,56,'Gas',blue,14)+text(225,177,'Pondweed',teal,14)+text(225,211,'CO₂ in solution',blue,14),
     'Collect oxygen per minute. Change carbon dioxide supply in the solution while keeping other factors the same.',225);
 }
 function homeostasis() {
@@ -713,7 +731,7 @@ export function heatingCurve() {
     'As energy is supplied ice warms to 0 degrees Celsius. At 0 degrees Celsius the temperature stays constant while the ice melts. After melting the liquid water warms. The example assumes ordinary atmospheric pressure.',
     line(45,150,291,150,ink,2)+line(45,150,45,35,ink,2)+line(40,95,291,95,'#8b9d9c',1,'5 4')+
     '<polyline points="55,140 115,95 205,95 275,43" fill="none" stroke="'+teal+'" stroke-width="3.5"/>'+
-    text(45,22,'Temperature (°C)',ink,15,'start')+text(37,100,'0',ink,14,'end')+text(171,91,'Melting',teal,14)+text(166,182,'Energy supplied',ink,14),
+    text(45,22,'Temperature (°C)',ink,15,'start')+text(37,100,'0',ink,14,'end')+text(160,83,'Melting',teal,14)+text(166,182,'Energy supplied',ink,14),
     'Read the 0 °C plateau: energy continues to be supplied while ice melts at atmospheric pressure.',195);
 }
 function heatParticles() {
@@ -730,8 +748,8 @@ function halfLifeRatio() {
     'Activity halves from 48 becquerels to 24 becquerels, then halves again to 12 becquerels. The starting activity is four times the final activity, giving a ratio of 4 to 1.',
     '<rect x="38" y="32" width="54" height="120" fill="#bcd6e9" stroke="'+blue+'"/><rect x="133" y="92" width="54" height="60" fill="#bcd6e9" stroke="'+blue+'"/><rect x="228" y="122" width="54" height="30" fill="#bcd6e9" stroke="'+blue+'"/>'+
     text(65,25,'48 Bq',ink,15)+text(160,85,'24 Bq',ink,15)+text(255,115,'12 Bq',ink,15)+arrow(95,65,130,65,rust,2)+arrow(190,105,225,105,rust,2)+
-    text(160,168,'Start : finish = 4 : 1',ink,16),
-    'Halve the remaining activity twice, then compare the first and final activity.');
+    text(160,182,'Start : finish = 4 : 1',ink,16),
+    'Halve the remaining activity twice, then compare the first and final activity.',195);
 }
 function reactionBonds() {
   return fig('Energy and chemical bonds',
@@ -853,12 +871,12 @@ function respiratoryComparison() {
 function menstrualHormones() {
   return fig('Hormones act on target organs',
     'The pituitary gland releases FSH and LH into the blood. FSH supports follicle maturation; a surge of LH triggers ovulation. The ovary releases oestrogen and progesterone, which act on the uterus lining.',
-    circle(130,33,22,'#e1e6f7',blue)+text(130,38,'P',ink,16)+text(177,38,'Pituitary',ink,15,'start')+
-    arrow(130,57,130,85,blue,2)+text(177,76,'via blood',ink,15,'start')+text(13,66,'FSH',blue,20,'start')+text(13,98,'LH',blue,20,'start')+
-    '<ellipse cx="130" cy="111" rx="28" ry="20" fill="#f3d6ce" stroke="'+rust+'" stroke-width="2"/>'+circle(130,111,7,'#f6eee1',rust)+text(177,116,'Ovary',ink,15,'start')+
-    arrow(130,133,130,160,teal,2)+text(5,140,'Oestrogen',teal,16,'start')+text(5,172,'Progesterone',teal,16,'start')+
-    '<path d="M109 166 Q110 193 130 201 Q150 193 151 166 L140 174 L130 183 L120 174 Z" fill="#f4d2cc" stroke="'+rust+'" stroke-width="2"/>'+text(177,182,'Uterus',ink,15,'start')+text(177,214,'lining',ink,14,'start'),
-    'FSH helps a follicle mature; LH triggers ovulation. Oestrogen helps rebuild the uterus lining; progesterone helps maintain it. Hormones travel in blood. The organ sketches are simplified.',235);
+    circle(100,33,22,'#e1e6f7',blue)+text(100,38,'P',ink,16)+text(140,38,'Pituitary',ink,15,'start')+
+    arrow(100,57,100,85,blue,2)+text(140,76,'via blood',ink,15,'start')+text(13,66,'FSH',blue,20,'start')+text(13,98,'LH',blue,20,'start')+
+    '<ellipse cx="100" cy="111" rx="28" ry="20" fill="#f3d6ce" stroke="'+rust+'" stroke-width="2"/>'+circle(100,111,7,'#f6eee1',rust)+text(140,116,'Ovary',ink,15,'start')+
+    arrow(100,133,100,185,teal,2)+text(140,152,'Oestrogen',teal,16,'start')+text(140,180,'Progesterone',teal,16,'start')+
+    '<path d="M79 191 Q80 218 100 226 Q120 218 121 191 L110 199 L100 208 L90 199 Z" fill="#f4d2cc" stroke="'+rust+'" stroke-width="2"/>'+text(140,214,'Uterus',ink,15,'start')+text(140,242,'lining',ink,15,'start'),
+    'FSH helps a follicle mature; LH triggers ovulation. Oestrogen helps rebuild the uterus lining; progesterone helps maintain it. Hormones travel in blood. The organ sketches are simplified.',264);
 }
 
 
@@ -974,7 +992,7 @@ function emissionsSources() {
   return fig('Sources of greenhouse gases',
     'Burning fossil fuels releases carbon dioxide. Methane can be released by livestock, among other sources. Both gases can absorb infrared radiation.',
     '<path d="M20 126 V73 H51 V56 H69 V126 Z M49 56 V29 H66 V56" fill="#dde4e7" stroke="'+ink+'" stroke-width="2"/>'+
-    '<path d="M57 26 Q47 16 59 10 Q72 8 73 22" fill="none" stroke="'+ink+'" stroke-width="2"/>'+arrow(80,59,130,59,rust,2)+text(103,43,'CO₂',rust,16)+text(65,152,'Fuel burning',ink,14)+
+    '<path d="M57 26 Q47 16 59 10 Q72 8 73 22" fill="none" stroke="'+ink+'" stroke-width="2"/>'+arrow(80,59,130,59,ink,2)+text(103,43,'CO₂',ink,16)+text(65,152,'Fuel burning',ink,14)+
     '<path d="M195 85 H264 V113 H195 Z M264 88 L281 80 V102 H264 M205 113 V132 M254 113 V132" fill="#e9e0d2" stroke="'+ink+'" stroke-width="2"/>'+arrow(263,66,300,46,blue,2)+text(268,34,'CH₄',blue,16)+text(232,152,'Livestock',ink,14),
     'Trace each gas to an example source. These are not the only sources of carbon dioxide or methane.');
 }
@@ -1074,9 +1092,9 @@ function transmissionAndPrevention(){return grouped(transmission,transmissionPre
 function alphaDecay() {
   return fig('An example of alpha decay',
     'A uranium-238 nucleus with atomic number 92 emits an alpha particle containing two protons and two neutrons. The remaining thorium nucleus has mass number 234 and atomic number 90.',
-    circle(65,75,34,'#dfe7f4',blue)+text(65,60,'U',blue,21)+text(65,90,'238 / 92',ink,13)+arrow(104,75,144,75,rust,2)+
-    circle(190,75,30,'#e0efe5',teal)+text(190,60,'Th',teal,18)+text(190,90,'234 / 90',ink,13)+text(244,80,'+',ink,18)+
-    circle(285,75,18,'#f3d8c9',rust)+text(285,80,'α',rust,16)+
+    circle(58,75,42,'#dfe7f4',blue)+text(58,60,'U',blue,21)+text(58,90,'238 / 92',ink,13)+arrow(104,75,144,75,rust,2)+
+    circle(190,75,42,'#e0efe5',teal)+text(190,60,'Th',teal,18)+text(190,90,'234 / 90',ink,13)+text(249,80,'+',ink,18)+
+    circle(286,75,18,'#f3d8c9',rust)+text(286,80,'α',rust,16)+
     text(160,145,'Mass: 238 = 234 + 4',ink,15)+text(160,175,'Protons: 92 = 90 + 2',ink,15),
     'Compare the mass numbers and proton numbers before and after emission. The nuclei are simplified models.',195);
 }
@@ -1124,7 +1142,7 @@ function pondweedLight() {
     '<path d="M160 82 H286 V153 H160 Z" fill="#dbeef4"/>'+
     '<path d="M158 47 V155 H288 V47 M208 98 V19 H257 V98" fill="none" stroke="'+ink+'" stroke-width="2"/>'+
     '<path d="M200 147 Q214 120 211 105 M212 123 Q190 114 192 105 M211 117 Q230 109 229 97" fill="none" stroke="'+teal+'" stroke-width="3"/>'+
-    circle(222,87,3,'white',blue)+circle(230,74,3,'white',blue)+text(280,56,'Gas',blue,14)+text(225,177,'Pondweed',teal,14),
+    circle(222,87,3,'white',blue)+circle(230,74,3,'white',blue)+text(232,56,'Gas',blue,14)+text(225,177,'Pondweed',teal,14),
     'Change lamp distance and compare oxygen volume per minute. Keep carbon dioxide supply and temperature the same.');
 }
 function pondweedRateWorked() {
@@ -1257,9 +1275,9 @@ function circulationWithMicrograph(){return grouped(circulation,bloodMicrograph)
 function faultPath() {
   return fig('A fault to an earthed metal case',
     'If a live wire touches an earthed metal case, current can flow through the low-resistance earth wire back towards the supply. The large fault current causes a correctly rated fuse or circuit breaker to disconnect the circuit.',
-    text(47,25,'Live',rust,16)+line(18,48,103,48,rust,4)+'<rect x="103" y="34" width="48" height="29" rx="4" fill="#f5e6dc" stroke="'+rust+'" stroke-width="2"/>'+text(127,54,'Fuse',rust,14)+
-    line(151,48,181,48,rust,4)+'<path d="M181 34 H283 V125 H181 Z" fill="#e6eeee" stroke="'+ink+'" stroke-width="3"/>'+text(232,68,'Metal case',ink,14)+circle(184,49,5,rust,rust)+text(237,100,'Fault contact',rust,13)+
-    '<path d="M230 125 V151 H65" fill="none" stroke="'+teal+'" stroke-width="4"/>'+arrow(189,151,92,151,teal,2)+text(108,176,'Earth wire to supply',teal,14),
+    text(40,25,'Live',rust,16)+line(14,48,76,48,rust,4)+'<rect x="76" y="33" width="60" height="30" rx="4" fill="#f5e6dc" stroke="'+rust+'" stroke-width="2"/>'+text(106,55,'Fuse',rust,14)+
+    line(136,48,160,48,rust,4)+'<path d="M160 34 H306 V125 H160 Z" fill="#e6eeee" stroke="'+ink+'" stroke-width="3"/>'+text(233,70,'Metal case',ink,14)+circle(163,49,5,rust,rust)+text(233,104,'Fault contact',rust,13)+
+    '<path d="M233 125 V151 H65" fill="none" stroke="'+teal+'" stroke-width="4"/>'+arrow(193,151,92,151,teal,2)+text(108,176,'Earth wire to supply',teal,14),
     'Follow the fault path through the earth connection. The diagram shows the fault path only; the fuse or breaker then disconnects the supply.',190);
 }
 function directPotential() {
@@ -1404,10 +1422,10 @@ export const gcseWorkedLineVisuals = {
 function inverseSquare() {
   return fig('Doubling distance from a point source',
     'At 10 centimetres an illustrative light intensity is one unit. At 20 centimetres, twice the distance from the same point source, the intensity is one quarter of that at 10 centimetres.',
-    circle(44,58,18,'#ffe1a2',rust)+text(44,63,'Lamp',rust,13)+arrow(64,58,104,58,rust,2)+text(84,30,'10 cm',ink,14)+
-    '<rect x="110" y="33" width="80" height="50" fill="#ecd197" stroke="'+rust+'"/>'+text(257,63,'1',ink,16)+
-    circle(44,137,18,'#ffe1a2',rust)+text(44,142,'Lamp',rust,13)+arrow(64,137,144,137,rust,2)+text(104,109,'20 cm',ink,14)+
-    '<rect x="145" y="112" width="20" height="50" fill="#ecd197" stroke="'+rust+'"/>'+text(257,142,'¼',ink,16),
+    circle(44,58,32,'#ffe1a2',rust)+text(44,64,'Lamp',rust,13)+arrow(80,58,129,58,rust,2)+text(104,44,'10 cm',ink,14)+
+    '<rect x="134" y="33" width="70" height="50" fill="#ecd197" stroke="'+rust+'"/>'+text(257,63,'1',ink,16)+
+    circle(44,137,32,'#ffe1a2',rust)+text(44,143,'Lamp',rust,13)+arrow(80,137,164,137,rust,2)+text(121,123,'20 cm',ink,14)+
+    '<rect x="169" y="112" width="20" height="50" fill="#ecd197" stroke="'+rust+'"/>'+text(257,142,'¼',ink,16),
     'Compare intensities at twice the distance from the same point source. The bars use an illustrative starting intensity.',180);
 }
 function glucagonResponse() {
@@ -1425,7 +1443,7 @@ function dilution() {
   return fig('Dilution conserves solute',
     'One hundred cubic centimetres of a 30 grams per cubic decimetre solution contains 3 grams of solute. Diluting to 250 cubic centimetres without loss leaves 3 grams of solute in 0.250 cubic decimetres, giving 12 grams per cubic decimetre.',
     beaker(15,104)+circle(37,121,4,rust,rust)+circle(60,128,4,rust,rust)+circle(83,120,4,rust,rust)+
-    arrow(111,85,185,85,teal,2)+text(148,70,'Add water',teal,14)+
+    arrow(111,85,185,85,teal,2)+text(148,46,'Add',teal,14)+text(148,74,'water',teal,14)+
     beaker(210,53)+circle(232,91,4,rust,rust)+circle(255,112,4,rust,rust)+circle(279,72,4,rust,rust)+
     text(60,165,'100 cm³',ink,14)+text(255,165,'250 cm³',ink,14)+text(160,192,'3 g solute throughout',ink,15)+text(160,224,'3 ÷ 0.250 = 12 g/dm³',blue,15),
     'Compare the same solute amount in a larger total volume. The dots are a model, not the real number of particles.',245);
@@ -1517,10 +1535,10 @@ function oxygenDebt() {
 function hormoneFeedback() {
   return fig('Hormones and feedback',
     'The pituitary releases FSH and LH, which act on the ovary. Oestrogen and progesterone from the ovary feed back on pituitary hormone release. In fertility treatment FSH and LH can be used to stimulate follicle maturation and ovulation.',
-    circle(66,70,32,'#e1e6f7',blue)+text(66,75,'Pituitary',ink,13)+
+    circle(66,70,32,'#e1e6f7',blue)+text(66,122,'Pituitary',ink,13)+
     '<ellipse cx="247" cy="70" rx="33" ry="24" fill="#f3d6ce" stroke="'+rust+'" stroke-width="2"/>'+circle(247,70,8,'#fff5df',rust)+text(247,115,'Ovary',ink,15)+
-    arrow(101,58,211,58,blue,2)+text(156,44,'FSH and LH',blue,14)+arrow(211,88,101,88,teal,2)+text(156,145,'Oestrogen and progesterone',teal,13)+text(156,177,'feed back to pituitary',teal,13),
-    'Follow pituitary hormones to the ovary, then the feedback signal in the other direction. Feedback effects vary through the cycle.',195);
+    arrow(101,58,211,58,blue,2)+text(156,44,'FSH and LH',blue,14)+arrow(211,88,101,88,teal,2)+text(156,156,'Oestrogen and progesterone',teal,13)+text(156,184,'feed back to pituitary',teal,13),
+    'Follow pituitary hormones to the ovary, then the feedback signal in the other direction. Feedback effects vary through the cycle.',202);
 }
 function fertilityHormones() {
   return fig('Hormones used in fertility treatment',
@@ -1543,7 +1561,7 @@ function halfEquations() {
   return fig('Electrode half-equations',
     'Copper ions gain electrons at the negative cathode to form copper. Hydroxide ions lose electrons at the positive anode, forming oxygen and water. The half-equations conserve atoms and charge.',
     '<rect x="33" y="31" width="11" height="71" fill="#82969c"/><rect x="277" y="31" width="11" height="71" fill="#82969c"/>'+text(65,21,'− cathode',blue,14)+text(255,21,'+ anode',rust,14)+
-    circle(95,67,20,'#dce8f5',blue)+text(95,72,'Cu²⁺',blue,14)+arrow(73,67,50,67,blue,2)+text(260,109,'O₂ ↑',rust,16)+circle(222,67,20,'#e1f0e6',teal)+text(222,72,'OH⁻',teal,13)+arrow(244,67,271,67,teal,2)+
+    circle(95,67,26,'#dce8f5',blue)+text(95,73,'Cu²⁺',blue,14)+arrow(66,67,50,67,blue,2)+text(260,109,'O₂ ↑',rust,16)+circle(222,67,26,'#e1f0e6',teal)+text(222,73,'OH⁻',teal,13)+arrow(250,67,271,67,teal,2)+
     text(160,132,'Cu²⁺ + 2e⁻ → Cu',blue,15)+text(160,161,'4OH⁻ → O₂ + 2H₂O + 4e⁻',rust,14),
     'Follow ions to opposite electrodes. The electrons show reduction at the cathode and oxidation at the anode.',180);
 }
@@ -1652,8 +1670,8 @@ function splitRing() {
 function vaccineMemory() {
   return fig('How vaccination prepares a response',
     'A vaccine safely introduces antigens, or instructions to make an antigen, so that the immune system responds and memory cells can form. On later exposure to that same antigen, the immune response can be faster.',
-    circle(50,72,24,'#dceaf7',blue)+text(50,77,'Vaccine',blue,13)+arrow(78,72,108,72,teal,2)+
-    circle(155,72,43,'#dcefe6',teal)+text(155,59,'Memory',teal,13)+text(155,91,'cells',teal,13)+arrow(201,72,226,72,teal,2)+
+    circle(46,72,22,'#dceaf7',blue)+text(46,122,'Vaccine',blue,13)+arrow(72,72,103,72,teal,2)+
+    circle(155,72,48,'#dcefe6',teal)+text(155,66,'Memory',teal,13)+text(155,94,'cells',teal,13)+arrow(207,72,228,72,teal,2)+
     '<path d="M238 51 L257 43 L276 51 V76 Q270 91 257 98 Q244 91 238 76 Z" fill="#f4e4d3" stroke="'+rust+'" stroke-width="2"/>'+text(257,126,'Faster',ink,13)+text(257,158,'response',ink,13)+text(240,190,'on exposure',ink,13),
     'Follow the preparation of immune memory. On later exposure, the response to the same antigen can be faster.',210);
 }
@@ -1756,15 +1774,15 @@ function infraredCamera() {
   return fig('Detecting infrared',
     'A warm object emits infrared radiation. An infrared camera detects some of that radiation and produces an image. X-rays and gamma rays, unlike infrared, are ionising.',
     '<rect x="31" y="58" width="78" height="80" rx="8" fill="#efd1b9" stroke="'+rust+'" stroke-width="2"/>'+text(70,104,'Warm',rust,15)+
-    arrow(114,72,190,72,rust,2)+arrow(114,103,190,103,rust,2)+text(150,52,'Infrared',rust,15)+
+    arrow(114,72,190,72,infraredRed,2)+arrow(114,103,190,103,infraredRed,2)+text(150,52,'Infrared',infraredRed,15)+
     '<rect x="194" y="61" width="86" height="64" rx="6" fill="#dce8ef" stroke="'+blue+'" stroke-width="2"/>'+circle(218,93,15,'white',blue)+circle(218,93,6,blue,blue)+text(239,157,'Camera',ink,15),
     'Follow infrared emitted by the warm object to the detector. The diagram is a model, not a thermal photograph.',180);
 }
 function ionisingRadiation() {
   return fig('Ionising electromagnetic radiation',
     'An X-ray or gamma photon can transfer energy to an atom and remove an electron. The atom becomes a positive ion. Such ionisation can damage living cells.',
-    '<path d="M16 70 q9 -20 18 0 t18 0 t18 0" fill="none" stroke="'+blue+'" stroke-width="3"/>'+arrow(72,70,102,70,blue,2)+
-    circle(134,70,25,'#e8efef',ink)+text(134,76,'Atom',ink,14)+arrow(162,70,195,70,rust,2)+
+    '<path d="M16 70 q9 -20 18 0 t18 0 t18 0" fill="none" stroke="'+blue+'" stroke-width="3"/>'+arrow(68,70,98,70,blue,2)+
+    circle(130,70,31,'#e8efef',ink)+text(130,76,'Atom',ink,14)+arrow(165,70,195,70,rust,2)+
     circle(225,70,25,'#e8efef',ink)+text(225,76,'+',ink,18)+arrow(251,57,271,48,blue,1.5)+circle(279,46,5,'#c9def1',blue)+text(279,29,'e⁻',blue,16)+
     text(12,25,'X-ray / gamma',blue,14,'start')+text(225,125,'Positive ion',rust,15),
     'Follow the radiation to the atom and the electron removed. This ionisation model is not to scale.',145);
@@ -1808,7 +1826,7 @@ function rfWorked() {
     'The sample spot centre is 4 centimetres above the baseline and the solvent front is 8 centimetres above it. Rf is the spot distance divided by the front distance: 4 divided by 8 equals 0.50, with no units.',
     '<rect x="51" y="20" width="216" height="158" fill="#fffdf3" stroke="'+ink+'" stroke-width="2"/>'+line(61,40,257,40,teal,2,'5 4')+line(61,160,257,160,ink,2)+circle(102,100,8,'#e5bf9c',rust)+
     line(147,100,147,160,blue,2)+line(140,100,154,100,blue,2)+line(140,160,154,160,blue,2)+text(158,137,'4 cm',blue,15,'start')+
-    line(218,40,218,160,rust,2)+line(211,40,225,40,rust,2)+line(211,160,225,160,rust,2)+text(230,104,'8 cm',rust,15,'start')+
+    line(218,40,218,160,rust,2)+line(211,40,225,40,rust,2)+line(211,160,225,160,rust,2)+text(208,104,'8 cm',rust,15,'end')+
     text(160,205,'Rf = 4 ÷ 8 = 0.50',ink,16),
     'Measure both distances from the baseline. Divide the distance to the spot centre by the solvent-front distance.',225);
 }

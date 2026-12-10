@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="340" viewBox="0 0 280 340" role="img" aria-labelledby="title desc">
+<title id="title">X-linked recessive cross: carrier mother and unaffected father</title><desc id="desc">A Punnett square crosses a carrier mother, with X-R and X-r, with an unaffected father, with X-R and Y. Daughters are X-R X-R or the carrier X-R X-r. Sons are X-R Y, unaffected, or X-r Y, affected. Half of the sons are expected to be affected.</desc>
+<rect width="280" height="340" rx="12" fill="#f5faf9"/>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#243e49" text-anchor="middle">
+<text x="140" y="25" font-weight="700">Carrier mother × unaffected father</text>
+<text x="154" y="56" font-size="14">Mother’s eggs</text><text x="112" y="80">Xᴿ</text><text x="196" y="80">Xʳ</text>
+<text x="58" y="132">Xᴿ</text><text x="58" y="212">Y</text>
+<text x="40" y="172" font-size="14" transform="rotate(-90 40 172)">Father’s sperm</text>
+<rect x="70" y="88" width="84" height="80" fill="#e6f3ef" stroke="#32776d" stroke-width="2"/><rect x="154" y="88" width="84" height="80" fill="#e6f3ef" stroke="#32776d" stroke-width="2"/>
+<rect x="70" y="168" width="84" height="80" fill="#fff" stroke="#537a94" stroke-width="2"/><rect x="154" y="168" width="84" height="80" fill="#fbe9e7" stroke="#a34843" stroke-width="2.5"/>
+<text x="112" y="124">XᴿXᴿ</text><text x="112" y="146" font-size="14">daughter</text>
+<text x="196" y="124">XᴿXʳ</text><text x="196" y="146" font-size="14">carrier</text>
+<text x="112" y="204">XᴿY</text><text x="112" y="226" font-size="14">son</text>
+<text x="196" y="204">XʳY</text><text x="196" y="226" font-size="14" font-weight="700">affected</text>
+<text x="140" y="282">Sons get their X from their mother</text>
+<text x="140" y="310" font-weight="700">1 in 2 sons affected</text>
+<text x="140" y="331" font-size="13">r = recessive allele on the X chromosome</text>
+</g></svg>

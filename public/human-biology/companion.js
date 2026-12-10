@@ -390,7 +390,13 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
- if(lessonFor(unit,id)?.practice===false)return null;
+ // Lessons marked practice:false use their own authored Revise set when one exists (catchup = lesson id, non-stretch).
+ // These lessons' earlier mapped scopes did not open a Revise set, so they use their own lesson set.
+ const ownRevise={"f171/1.3.1.bacteria":1,"f171/1.3.1.protozoa":1,"f171/1.3.1.worms":1};
+ if(lessonFor(unit,id)?.practice===false||ownRevise[unit+"/"+id]){
+  const own=(window.KeystoneHumanChallenges?.questions||[]).some(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch");
+  return own?"lesson-"+id+"-revise":null;
+ }
  return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6","f174/3.1.2":"a3","f174/4.3.3":"a4"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){
@@ -428,9 +434,9 @@ function simulationLink(unit,id){
  var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
  return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
 }
-// The unit overview shows the simulation under the last bacteria lesson, so it can be found without opening a lesson first.
+// The unit overviews show the simulation under the last F170 bacteria lesson (4.1.4) and under F171 Area 2 (treating disease), so it can be found without opening a lesson first.
 function simulationRow(unit,id){
- if(unit!=="f170"||id!=="4.1.4")return "";
+ if(!((unit==="f170"&&id==="4.1.4")||(unit==="f171"&&id==="a2")))return "";
  return '<a class="lesson hb-lesson-link hb-lesson-sub" data-hb-simulation-row href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener"><div><span class="hb-sub-kicker">Simulation</span><strong>Bacteria and antibiotics: open simulation<span class="sr-only"> (opens in a new tab)</span></strong></div></a>';
 }
 function relatedLinks(unit,id,origin,practice,label,back){
@@ -490,6 +496,7 @@ function areaLessons(unit,a,heading){
    }
    if(unit==="f171"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/2.1">Choosing a treatment</a><a class="button secondary" href="#catchup/f171/2.2">Managing symptoms and function</a><a class="button secondary" href="#catchup/f171/2.3">Prevention and early detection</a></div>';
+    h+=simulationRow(unit,a.code);
    }
    if(unit==="f171"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/4.1">Choosing a physiological measurement</a><a class="button secondary" href="#catchup/f171/4.2.1">Interpreting screening results</a><a class="button secondary" href="#catchup/f171/4.2.2">Taking repeat measurements</a></div>';
@@ -569,10 +576,25 @@ function areaSkillLinks(unit,items){
  return '<section class="hb-area-skills" aria-labelledby="hb-area-skills-heading"><h2 id="hb-area-skills-heading">Skills used in this topic</h2><ul>'+
   ids.map(skill=>'<li><a href="#skills/'+skill.unit+'/'+skill.id+'">'+esc(skill.name)+'</a></li>').join("")+'</ul></section>';
 }
+
+/* Lessons a pupil has marked as done, on this device only. */
+const DONE_KEY="narajos-hb-lessons-done";
+function doneMap(){try{return JSON.parse(localStorage.getItem(DONE_KEY)||"{}")||{};}catch(_){return {};}}
+function isDone(unit,id){return !!doneMap()[unit+"/"+id];}
+function setDone(unit,id,on){const m=doneMap();if(on)m[unit+"/"+id]=1;else delete m[unit+"/"+id];try{localStorage.setItem(DONE_KEY,JSON.stringify(m));return true;}catch(_){return false;}}
+function areaProgress(unit,a){const items=areaLessonItems(unit,a);return {done:items.filter(it=>isDone(unit,it.id)).length,total:items.length};}
+document.addEventListener("click",function(e){
+ const b=e.target.closest&&e.target.closest("[data-hb-done]");if(!b)return;
+ const [unit,id]=b.getAttribute("data-hb-done").split("|"),on=b.getAttribute("aria-pressed")!=="true";
+ if(!setDone(unit,id,on)){b.nextElementSibling&&(b.nextElementSibling.textContent="Could not save on this device.");return;}
+ b.setAttribute("aria-pressed",on?"true":"false");b.innerHTML=doneLabel(on);
+ const st=b.nextElementSibling;if(st)st.textContent=on?"Marked as done on this device.":"";
+});
+function doneLabel(on){return on?'<span aria-hidden="true">✓</span> Done':'Mark lesson as done';}
 function areaRows(unit,a){
  const items=areaLessonItems(unit,a);
  if(!items.length)return "";
- const hasSpec=!!specTitles[unit];let n=0,current="";
+ const hasSpec=!!specTitles[unit];let n=0,current="",upNext="";
  // A row opens the Learn lesson; Revise and Challenge are the tabs at the top of that lesson.
  return '<ul class="hb-lesson-rows">'+items.map(item=>{
   let label=item.num,title=item.title,sub=item.sub;
@@ -587,17 +609,21 @@ function areaRows(unit,a){
     label="In context ("+(++n)+")";
    }
   }
-  return head+'<li class="hb-lesson-row'+(sub?' hb-lesson-row-sub':'')+'"><a class="hb-lesson-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
-   (label?'<span class="num">'+esc(label)+'</span>':'')+'<strong>'+esc(title)+'</strong><span class="hb-row-chev" aria-hidden="true">›</span></a></li>';
+  const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
+  return head+'<li class="hb-lesson-row'+(sub?' hb-lesson-row-sub':'')+(done?' is-done':'')+(next?' is-next':'')+'"><a class="hb-lesson-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
+   (label?'<span class="num">'+esc(label)+'</span>':'')+'<strong>'+esc(title)+'</strong>'+
+   (done?'<span class="hb-row-state hb-row-done"><span aria-hidden="true">✓</span> Done</span>':next?'<span class="hb-row-state hb-row-next">Up next</span>':'')+
+   '<span class="hb-row-chev" aria-hidden="true">›</span></a></li>';
  }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"")+areaSkillLinks(unit,items);
 }
 function lessonNextSteps(unit,id,resuming){
  const seq=lessonSequence(unit),i=seq.findIndex(item=>item.id===id);
  const t=lessonRouteTargets(unit,id),prev=i>0?seq[i-1]:null,next=i>=0?seq[i+1]:null;
- if(!t.revise&&!prev&&!next)return "";
+
  const label=item=>esc(specTitles[unit]?rowLabel(unit,item).title:item.title)+(seq[i]&&item.area!==seq[i].area?' <span class="lp-dir">(next topic)</span>':'');
  return '<section class="hb-next-steps" aria-labelledby="hb-next-steps-heading"><h2 id="hb-next-steps-heading">Next steps</h2>'+
-  (t.revise&&!resuming?'<a class="button primary learning-primary" href="#'+esc(t.revise)+'">Revise this lesson</a>':'')+
+  '<div class="hb-next-actions"><button type="button" class="button secondary hb-done-btn" data-hb-done="'+unit+'|'+esc(id)+'" aria-pressed="'+(isDone(unit,id)?'true':'false')+'">'+doneLabel(isDone(unit,id))+'</button><span class="hb-done-status" role="status"></span>'+
+  (t.revise&&!resuming?'<a class="button primary learning-primary" href="#'+esc(t.revise)+'">Revise this lesson</a>':'')+'</div>'+
   ((prev||next)?'<nav class="lesson-pager" aria-label="Previous and next lessons">'+
    (prev?'<a class="lp-prev" href="#catchup/'+unit+'/'+esc(prev.id)+'"><span class="lp-dir">← Previous lesson</span><strong>'+label(prev)+'</strong></a>':'')+
    (next?'<a class="lp-next" href="#catchup/'+unit+'/'+esc(next.id)+'"><span class="lp-dir">Next lesson →</span><strong>'+label(next)+'</strong></a>':'')+'</nav>':'')+
@@ -1119,7 +1145,7 @@ window.KeystoneHumanCatchup={route:function(hash,render){
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;
  const plainLearn=!m[3]&&!m[4]&&!m[5]&&!m[6]&&!m[7]&&(!m[8]||m[8]==="learn");
  return showConcept(m[1],m[2],m[3],plainLearn?withNextSteps(render,m[1],m[2]):render,Number(m[4])||0,simulationStage,m[6],m[7],m[8]);
-},unitList:units,areaLessons:areaLessons,areaRows:areaRows,lessonSequence:lessonSequence,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,lessonRoutes,searchTopics:function(){
+},unitList:units,areaLessons:areaLessons,areaRows:areaRows,areaProgress:areaProgress,lessonSequence:lessonSequence,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,lessonRoutes,searchTopics:function(){
  const aliases={
   "f170/1.1.2.counting":"haemocytometer coulter electronic impedance cell count",
   "f171/1.2.1.hiatus":"sliding hiatal hernia heartburn gastro oesophageal reflux",

@@ -117,7 +117,7 @@
 
   window.KeystoneHumanLessons["f174/a1"] = {
     goal: "Explain why energy intake alone gives limited information about nutritional adequacy.",
-    explain: ["Carbohydrate and fats supply energy. Protein supplies amino acids for synthesis, and can also contribute energy. Vitamins and minerals are needed for particular physiological functions. Fibre and water also have roles."],
+    explain: ["Carbohydrate and fats supply energy. Protein supplies amino acids for synthesis, and can also contribute energy. Vitamins and minerals are needed for particular physiological functions. Fibre and water also have roles. Iron is a mineral that the body uses to make haemoglobin. Red meat, lentils and spinach contain iron, and vitamin C eaten in the same meal helps the body absorb iron from plant foods."],
     teachingDiagram: {src:"/human-biology/meals-energy-iron.svg", width:280, height:300, compact:true,
       alt:"Two fictional meals have equal-length bars for similar energy. Meal A contains a substantial iron source, whereas meal B does not. The comparison is qualitative and does not show measured values.",
       caption:"Compare the equal energy bars with the iron-source labels. Similar energy alone does not establish that meals contribute equally to iron intake."},
