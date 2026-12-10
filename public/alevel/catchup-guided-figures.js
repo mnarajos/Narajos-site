@@ -257,6 +257,76 @@
    caption: "",
    art: `<path d="M40 20V220H290" stroke="#344958" stroke-width="2" fill="none"/><text transform="rotate(-90 26 120)" x="26" y="120" text-anchor="middle">antibody</text><path d="M50 218 C80 216 90 180 110 180 C130 180 140 216 170 216" stroke="#537a94" stroke-width="3" fill="none"/><path d="M180 218 C192 214 198 40 220 40 C240 40 250 200 286 210" stroke="#a76125" stroke-width="3" fill="none" stroke-dasharray="6 4"/><text x="110" y="166" text-anchor="middle">primary</text><text x="206" y="50" text-anchor="end">secondary</text><text x="288" y="244" text-anchor="end">time</text><path d="M176 222V230" stroke="#344958"/><text x="176" y="268" text-anchor="middle">second infection</text>`
   },
+  "micro/0": {
+   h: 292,
+   title: "The magnification triangle",
+   alt: "A triangle split into three parts: I, image size, at the top; A, actual size, and M, magnification, at the bottom. Magnification equals image size divided by actual size.",
+   caption: "Cover the one you want: M = I ÷ A, A = I ÷ M, I = A × M.",
+   art: `<path d="M150 20 L270 220 L30 220 Z" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><path d="M70 150H230M150 150V220" stroke="#537a94" stroke-width="2"/><text x="150" y="124" text-anchor="middle" font-weight="700">I</text><text x="110" y="196" text-anchor="middle" font-weight="700">A</text><text x="190" y="196" text-anchor="middle" font-weight="700">M</text><text x="150" y="254" text-anchor="middle">I = image size, A = actual size</text><text x="150" y="280" text-anchor="middle">M = magnification</text>`
+  },
+  "micro/1": {
+   h: 310,
+   title: "Converting units",
+   alt: "A ladder of units. Millimetres to micrometres: multiply by 1000. Micrometres to nanometres: multiply by 1000. Going up the ladder, divide by 1000.",
+   caption: "Both sizes must be in the same unit before you divide.",
+   art: `<rect x="40" y="14" width="90" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="85" y="42" text-anchor="middle" font-weight="700">mm</text><rect x="40" y="104" width="90" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="85" y="132" text-anchor="middle" font-weight="700">µm</text><rect x="40" y="194" width="90" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="85" y="222" text-anchor="middle" font-weight="700">nm</text><path d="M150 50L150 118M146.2 111.0L150 118L153.8 111.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="162" y="88" text-anchor="start">× 1000</text><path d="M150 140L150 208M146.2 201.0L150 208L153.8 201.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="162" y="178" text-anchor="start">× 1000</text><text x="150" y="272" text-anchor="middle">To a smaller unit: × 1000</text><text x="150" y="298" text-anchor="middle">To a larger unit: ÷ 1000</text>`
+  },
+  "micro/2": {
+   h: 180,
+   title: "Resolution",
+   alt: "Two objects the same distance apart. With low resolution they blur into one. With high resolution they are seen as two separate objects.",
+   caption: "Resolution: the smallest distance apart two objects can be and still be seen as separate.",
+   art: `<text x="80" y="24" text-anchor="middle">Low resolution</text><text x="222" y="24" text-anchor="middle">High resolution</text><ellipse cx="80" cy="100" rx="50" ry="32" fill="#c9d3d0" opacity=".9"/><circle cx="66" cy="100" r="18" fill="#80938d" opacity=".7"/><circle cx="94" cy="100" r="18" fill="#80938d" opacity=".7"/><circle cx="202" cy="100" r="14" fill="#537a94"/><circle cx="242" cy="100" r="14" fill="#537a94"/><text x="80" y="164" text-anchor="middle">one blur</text><text x="222" y="164" text-anchor="middle">two objects</text>`
+  },
+  "micro/3": {
+   h: 228,
+   title: "TEM and SEM",
+   alt: "A table comparing electron microscopes. TEM gives a two-dimensional image, the highest resolution and needs thin specimens. SEM gives a three-dimensional image of the surface, lower resolution, and can use whole specimens. Both need a vacuum, so specimens must be dead.",
+   caption: "",
+   art: `<text x="62" y="24" text-anchor="middle" font-weight="700"></text><text x="168" y="24" text-anchor="middle" font-weight="700">TEM</text><text x="254" y="24" text-anchor="middle" font-weight="700">SEM</text><path d="M6 36H294" stroke="#c9d3d0"/><text x="62" y="62" text-anchor="middle">Image</text><text x="168" y="62" text-anchor="middle">2D</text><text x="254" y="62" text-anchor="middle">3D</text><path d="M6 74H294" stroke="#c9d3d0"/><text x="62" y="100" text-anchor="middle">Resolution</text><text x="168" y="100" text-anchor="middle">highest</text><text x="254" y="100" text-anchor="middle">lower</text><path d="M6 112H294" stroke="#c9d3d0"/><text x="62" y="138" text-anchor="middle">Specimen</text><text x="168" y="138" text-anchor="middle">thin</text><text x="254" y="138" text-anchor="middle">whole</text><text x="150" y="190" text-anchor="middle">Both need a vacuum, so</text><text x="150" y="214" text-anchor="middle">specimens must be dead</text>`
+  },
+  "hiv/0": {
+   h: 312,
+   title: "The structure of HIV",
+   alt: "A virus particle: an outer lipid envelope with attachment proteins sticking out; inside, a protein capsid holding two RNA strands and the enzyme reverse transcriptase.",
+   caption: "",
+   art: `<circle cx="150" cy="120" r="92" fill="#f8efe1" stroke="#a76125" stroke-width="3"/><path d="M242 120L258 120" stroke="#6b4f8f" stroke-width="4"/><circle cx="258" cy="120" r="6" fill="#6b4f8f"/><path d="M215 185L226 196" stroke="#6b4f8f" stroke-width="4"/><circle cx="226" cy="196" r="6" fill="#6b4f8f"/><path d="M150 212L150 228" stroke="#6b4f8f" stroke-width="4"/><circle cx="150" cy="228" r="6" fill="#6b4f8f"/><path d="M85 185L74 196" stroke="#6b4f8f" stroke-width="4"/><circle cx="74" cy="196" r="6" fill="#6b4f8f"/><path d="M58 120L42 120" stroke="#6b4f8f" stroke-width="4"/><circle cx="42" cy="120" r="6" fill="#6b4f8f"/><path d="M85 55L74 44" stroke="#6b4f8f" stroke-width="4"/><circle cx="74" cy="44" r="6" fill="#6b4f8f"/><path d="M150 28L150 12" stroke="#6b4f8f" stroke-width="4"/><circle cx="150" cy="12" r="6" fill="#6b4f8f"/><path d="M215 55L226 44" stroke="#6b4f8f" stroke-width="4"/><circle cx="226" cy="44" r="6" fill="#6b4f8f"/><path d="M150 60 L196 150 L104 150 Z" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><path d="M126 120 q8 -10 16 0 t16 0 t16 0" stroke="#32776d" stroke-width="3" fill="none"/><circle cx="150" cy="138" r="6" fill="#32776d"/><text x="150" y="252" text-anchor="middle">RNA, reverse transcriptase,</text><text x="150" y="276" text-anchor="middle">capsid, lipid envelope and</text><text x="150" y="300" text-anchor="middle">attachment proteins</text>`
+  },
+  "hiv/1": {
+   h: 296,
+   title: "How HIV replicates",
+   alt: "Five steps. 1, an attachment protein binds to a CD4 receptor on a helper T cell. 2, the RNA and reverse transcriptase enter the cell. 3, reverse transcriptase makes DNA from the viral RNA. 4, the DNA is inserted into the cell's DNA. 5, the cell makes new viruses.",
+   caption: "",
+   art: `<rect x="8" y="14" width="284" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="28" y="42" text-anchor="middle" font-weight="700">1</text><text x="160" y="33" text-anchor="middle">Attachment protein binds</text><text x="160" y="51" text-anchor="middle">CD4 on a helper T cell</text><rect x="8" y="70" width="284" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="28" y="98" text-anchor="middle" font-weight="700">2</text><text x="160" y="89" text-anchor="middle">RNA and reverse</text><text x="160" y="107" text-anchor="middle">transcriptase enter</text><rect x="8" y="126" width="284" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="28" y="154" text-anchor="middle" font-weight="700">3</text><text x="160" y="145" text-anchor="middle">Reverse transcriptase</text><text x="160" y="163" text-anchor="middle">makes DNA from the RNA</text><rect x="8" y="182" width="284" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="28" y="210" text-anchor="middle" font-weight="700">4</text><text x="160" y="201" text-anchor="middle">The DNA joins the cell's</text><text x="160" y="219" text-anchor="middle">DNA</text><rect x="8" y="238" width="284" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="28" y="266" text-anchor="middle" font-weight="700">5</text><text x="160" y="257" text-anchor="middle">The cell makes new</text><text x="160" y="275" text-anchor="middle">viruses</text>`
+  },
+  "hiv/2": {
+   h: 286,
+   title: "Indirect ELISA",
+   alt: "A well with antigen fixed to the bottom. A patient's antibody binds the antigen. A second antibody, joined to an enzyme, binds the patient's antibody. When substrate is added, the enzyme makes a colour change, showing the patient's antibody is present.",
+   caption: "Wash between each step so unbound antibodies are removed.",
+   art: `<path d="M20 30 V210 H140 V30" stroke="#537a94" stroke-width="3" fill="#f7f9fa"/><text x="80" y="236" text-anchor="middle">Well</text><path d="M70 210 l10 -14 l10 14 Z" fill="#a76125"/><text x="154" y="206" text-anchor="start">antigen</text><path d="M80 196 V172 M80 172 L68 158 M80 172 L92 158" stroke="#537a94" stroke-width="4" fill="none"/><text x="154" y="172" text-anchor="start">patient antibody</text><path d="M80 150 V128 M80 128 L68 114 M80 128 L92 114" stroke="#6b4f8f" stroke-width="4" fill="none"/><circle cx="80" cy="104" r="8" fill="#32776d"/><text x="154" y="104" text-anchor="start">2nd antibody</text><text x="154" y="128" text-anchor="start">with enzyme</text><text x="150" y="272" text-anchor="middle" font-weight="700">Substrate added: colour = positive</text>`
+  },
+  "sexl/0": {
+   h: 262,
+   title: "Sex chromosomes",
+   alt: "A female has two X chromosomes. A male has one X and a shorter Y chromosome. Genes on the X chromosome therefore have two alleles in females and one in males.",
+   caption: "",
+   art: `<text x="80" y="22" text-anchor="middle">Female</text><text x="220" y="22" text-anchor="middle">Male</text><rect x="45" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="55" y="182" text-anchor="middle" font-weight="700">X</text><rect x="95" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="105" y="182" text-anchor="middle" font-weight="700">X</text><rect x="190" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="200" y="182" text-anchor="middle" font-weight="700">X</text><rect x="240" y="40" width="20" height="60" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="250" y="122" text-anchor="middle" font-weight="700">Y</text><text x="150" y="226" text-anchor="middle">Males have one X: one allele</text><text x="150" y="250" text-anchor="middle">of each X-linked gene</text>`
+  },
+  "sexl/1": {
+   h: 262,
+   title: "Writing sex-linked genotypes",
+   alt: "A carrier female has one X with the dominant allele H and one with the recessive allele h: XᴴXʰ. An affected male has one X, carrying h, and a Y: XʰY.",
+   caption: "The allele is written as a superscript on the X.",
+   art: `<text x="80" y="22" text-anchor="middle">Carrier female</text><text x="222" y="22" text-anchor="middle">Affected male</text><rect x="45" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="55" y="182" text-anchor="middle" font-weight="700">X</text><rect x="45" y="70" width="20" height="10" fill="#a76125"/><text x="71" y="80" text-anchor="start" font-weight="700">Xᴴ</text><rect x="108" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="118" y="182" text-anchor="middle" font-weight="700">X</text><rect x="108" y="70" width="20" height="10" fill="#a76125"/><text x="134" y="80" text-anchor="start" font-weight="700">Xʰ</text><rect x="190" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="200" y="182" text-anchor="middle" font-weight="700">X</text><rect x="190" y="70" width="20" height="10" fill="#a76125"/><text x="216" y="80" text-anchor="start" font-weight="700">Xʰ</text><rect x="252" y="40" width="20" height="60" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="262" y="122" text-anchor="middle" font-weight="700">Y</text><text x="150" y="226" text-anchor="middle"></text><text x="80" y="250" text-anchor="middle" font-weight="700">XᴴXʰ</text><text x="222" y="250" text-anchor="middle" font-weight="700">XʰY</text>`
+  },
+  "sexl/2": {
+   h: 262,
+   title: "A sex-linked cross",
+   alt: "A Punnett square for a carrier mother, XᴴXʰ, and an unaffected father, XᴴY. The four boxes are XᴴXᴴ daughter, XᴴY son, XᴴXʰ carrier daughter and XʰY affected son.",
+   caption: "Each box has a chance of ¼.",
+   art: `<text x="116" y="24" text-anchor="middle" font-weight="700">Xᴴ</text><text x="206" y="24" text-anchor="middle" font-weight="700">Y</text><text x="40" y="74" text-anchor="middle" font-weight="700">Xᴴ</text><text x="40" y="154" text-anchor="middle" font-weight="700">Xʰ</text><rect x="70" y="36" width="92" height="80" fill="#f7f9fa" stroke="#537a94" stroke-width="1.5"/><text x="116" y="70" text-anchor="middle" font-weight="700">XᴴXᴴ</text><text x="116" y="94" text-anchor="middle">daughter</text><rect x="162" y="36" width="92" height="80" fill="#f7f9fa" stroke="#537a94" stroke-width="1.5"/><text x="208" y="70" text-anchor="middle" font-weight="700">XᴴY</text><text x="208" y="94" text-anchor="middle">son</text><rect x="70" y="116" width="92" height="80" fill="#f7f9fa" stroke="#537a94" stroke-width="1.5"/><text x="116" y="150" text-anchor="middle" font-weight="700">XᴴXʰ</text><text x="116" y="174" text-anchor="middle">carrier</text><rect x="162" y="116" width="92" height="80" fill="#f8efe1" stroke="#a76125" stroke-width="1.5"/><text x="208" y="150" text-anchor="middle" font-weight="700">XʰY</text><text x="208" y="174" text-anchor="middle">affected</text><text x="150" y="226" text-anchor="middle">Father's gametes along the top,</text><text x="150" y="250" text-anchor="middle">mother's down the side</text>`
+  },
   // END step-lesson figures
   "hardy/0": {
    h: 170,

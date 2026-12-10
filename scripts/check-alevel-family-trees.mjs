@@ -10,7 +10,7 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const host=page.locator('.al-catchup-journey');
   await page.goto(base+'/alevel/#catchup-a7-sexlink');
-  await host.getByRole('button',{name:'See worked example'}).press('Enter');
+  await host.getByRole('button',{name:/^(See worked example|Start step by step)$/}).press('Enter');
   while(await host.getByRole('button',{name:'Next step'}).count()) await host.getByRole('button',{name:'Next step'}).press('Enter');
   await host.getByRole('button',{name:'Try with support'}).press('Enter');
   await host.getByRole('textbox').fill('0.5');

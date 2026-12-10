@@ -567,6 +567,19 @@
         focus(checkHost.querySelector('[role="status"]'));
       };
       box.append(prompt, form);
+      // A posed question can carry its worked example. It stays closed for
+      // learners who can already solve it, and opens after an incorrect
+      // attempt or Show answer, using the site's "Show an example" control.
+      if (c.worked?.length) {
+        const example = node("details", null, "al-step-worked");
+        example.append(node("summary", "Show an example"));
+        const list = node("ol", null, "al-model-steps");
+        c.worked.forEach(line => list.append(node("li", line)));
+        example.append(list);
+        example.open = Boolean(saved.wrong || saved.revealed || saved.exampleOpen);
+        example.addEventListener("toggle", () => { saved.exampleOpen = example.open; persist(); });
+        box.append(example);
+      }
       checkHost.append(box);
       return done;
     }
@@ -595,7 +608,7 @@
       announcement.textContent = checks ? (family.stepHeadings?.[index] || "") + ". " + family.model[index]
         : "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
       const relevantVisual = workedStepVisual(family, index);
-      if (family.id === "a7pedigree" && relevantVisual) {
+      if (family.id === "a7pedigree" && relevantVisual && !family.figureFamily) {
         // The first figure uses a different cross; the second matches this worked example.
         relevantVisual.querySelector("figure")?.remove();
         const diagram = relevantVisual.querySelector(".kc-visual-art-compact svg");
@@ -614,9 +627,12 @@
         const title = relevantVisual.querySelector(".kc-visual-heading");
         if (title && title.textContent.trim() === family.stepHeadings?.[index]) title.remove();
       }
-      if (checks) art.replaceChildren(...(relevantVisual ? [relevantVisual] : []));
+      // A step can instead use the family's own graph (for example the osmosis calibration line).
+      const stepGraph = checks && !relevantVisual && family.visual && family.stepFigures?.[index] != null
+        ? visual(family.visual, family.stepFigures[index]) : null;
+      if (checks) art.replaceChildren(...(relevantVisual ? [relevantVisual] : stepGraph ? [stepGraph] : []));
       else art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
-      art.hidden = checks ? !relevantVisual : false;
+      art.hidden = checks ? !(relevantVisual || stepGraph) : false;
       if (checks) {
         // Next step stays available (nothing is blocked), but Check is the main
         // action until the question is answered or its answer is shown.
@@ -717,7 +733,8 @@
             }
           }
           if (family.id === "osmosis") {
-            const membrane = workedStepVisual(family, 1);
+            // The membrane figure with its animation (figure 1), wherever the steps place it.
+            const membrane = workedStepVisual(family, family.stepFigures ? family.stepFigures.indexOf(1) : 1);
             if (membrane) panel.append(membrane);
           }
         }
@@ -787,7 +804,7 @@
         if (moveFocus) focus(content.querySelector(".al-stimulus-heading, .al-task-prompt") || content.querySelector("h2"));
       }
       if (state.phase !== "practice" && (!options.paper || pendingIndependent().length)) {
-        const skip = button(options.paper ? skipLabel() : options.topic7Learn ? "Try without support" : "Go straight to questions", () => practiseNow(true, true));
+        const skip = button(options.paper ? skipLabel() : "Go straight to questions", () => practiseNow(true, true));
         skip.classList.add("al-secondary");
         secondary.append(skip);
       }
@@ -2417,6 +2434,8 @@
     "a2-fract": "a2fractionation",
     "a2-osmosis": "osmosis",
     "a2-active": "a2active",
+    "a2-micro": "a2micro",
+    "a2-hiv": "a2hiv",
     "a2-cellmed": "a2cellmed",
     "a2-humoral": "a2humoral",
     "a3-fish": "countercurrent",

@@ -15,7 +15,7 @@ The site's distinctive feature is that students meet a small piece of teaching (
 
 ## 2. Page behaviour
 
-- **No "Question n of N".** Learn is a place where learning happens to include questions, not a test. Do not show a question count or a score-style progress label on Learn pages.
+- **No "Question n of N" on the page.** Learn is a place where learning happens to include questions, not a test. Do not show a question count or a score-style progress label on Learn pages. The one exception is a set of questions shown one at a time in a single frame (for example the A-level practice frame): there an "n of N" counter may show how many questions are in that frame. Nothing else carries a count.
 - **Several questions after one input** appear one at a time in the same frame. The student answers, then continues, and the next question slides in. The page does not grow longer. Earlier answers and feedback remain recoverable using Back.
 - **Prior-knowledge check.** If a lesson is tagged as depending on a particular earlier section, ask a short check on that earlier idea immediately before the new input, labelled as a check of earlier learning. Use it to decide whether to offer Reteach on the earlier section before the new input, not to block the student.
 - **First question after any input is accessible.** It is a quick recall or comprehension check (did the student take in what they just met?), with strong cues available. It is never the hardest question.
