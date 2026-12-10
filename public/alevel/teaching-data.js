@@ -70,7 +70,7 @@ window.ALevelTeachingFamilies = {
         ),
         answer: -500,
         why: "The intercept estimates the tissue water potential. Include the negative sign.",
-        hints: ["Start at 0% mass change. Which axis gives the tissue estimate?", "Read the intercept on the horizontal axis, including its sign."],
+        hints: ["What does zero change in mass suggest about net water movement?", "How does the solution’s water potential at that point relate to the tissue’s?"],
         unit: "kPa",
       },
       {
