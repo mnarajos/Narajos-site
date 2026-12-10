@@ -15,15 +15,15 @@
   </g>
   <path d="M204 74h14v35h-14zm0 49h14v34h-14z" fill="#b2afb7" stroke="#474250" stroke-width="2"/>
   <path d="M376 111h17v10h-17z" fill="#855ba9" stroke="#684586" stroke-width="2"/>
-  <path d="M378 143h-62m7-7-7 7 7 7M385 106V87M117 115h20m-30 27h5" stroke="#355267" stroke-width="2" fill="none"/>
-  <g fill="#233e4c" font-family="system-ui, sans-serif" font-size="18">
+  <path d="M378 143h-62m7-7-7 7 7 7M385 106V87M108 117h29m-30 27h5" stroke="#355267" stroke-width="2" fill="none"/>
+  <g fill="#233e4c" font-family="system-ui, sans-serif" font-size="20">
     <text x="291" y="36">Capillary tube</text>
     <text x="319" y="77">Liquid marker</text>
     <text x="485" y="170" text-anchor="end">Moves towards chamber</text>
-    <text x="139" y="119">Seeds</text>
-    <text x="114" y="147">Soda lime</text>
+    <text x="139" y="119" font-size="18">Seeds</text>
+    <text x="114" y="147" font-size="18">Soda lime</text>
     <text x="34" y="212">Water bath</text>
-    <text x="250" y="246" text-anchor="middle">Seeds take up O₂ · soda lime absorbs CO₂</text>
-    <text x="250" y="270" text-anchor="middle">Compare with the same setup containing glass beads</text>
+    <text x="250" y="246" text-anchor="middle" font-size="18">Seeds take up O₂ · soda lime absorbs CO₂</text>
+    <text x="250" y="270" text-anchor="middle" font-size="18">Compare with the same setup containing glass beads</text>
   </g>
 </svg>
