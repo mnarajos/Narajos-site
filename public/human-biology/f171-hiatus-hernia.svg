@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="360" viewBox="0 0 360 360" role="img" aria-labelledby="title desc">
+<title id="title">A sliding hiatus hernia</title>
+<desc id="desc">Side view of the chest and abdomen, divided by the diaphragm. The oesophagus comes down through a wide opening in the diaphragm. The upper part of the stomach has slid up through the opening and sits in the chest cavity, while the rest of the stomach stays below the diaphragm in the abdominal cavity.</desc>
+<rect width="360" height="360" rx="12" fill="#f7fafb"/>
+<path d="M8 176V20Q8 8 20 8H340Q352 8 352 20V176Z" fill="#e6f0f9"/>
+<path d="M8 176H352V340Q352 352 340 352H20Q8 352 8 340Z" fill="#fbf0e1"/>
+<g font-family="system-ui,sans-serif" font-size="16" font-weight="600">
+<text x="14" y="34" fill="#2d5f8a">Chest cavity</text>
+<text x="346" y="340" text-anchor="end" fill="#8a5a24">Abdominal cavity</text>
+</g>
+<path d="M14 198Q100 178 196 172M296 172Q326 176 346 198" fill="none" stroke="#b2515b" stroke-width="12" stroke-linecap="round"/>
+<path transform="translate(-284 -10) scale(1.55)" d="M326 20H344V85Q360 77 370 92Q379 105 363 116Q396 135 393 166Q391 197 352 199Q329 201 309 191L286 203L280 190Q321 169 320 145Q316 130 320 111Q317 99 326 85Z" fill="#f7d4c4" stroke="#873d35" stroke-width="2" stroke-linejoin="round"/>
+<g fill="none" stroke="#4a5d6a" stroke-width="1.5">
+<path d="M118 71H221"/>
+<path d="M138 141H207"/>
+<path d="M138 246L204 177"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="16" font-weight="600" fill="#1f3a48">
+<text x="12" y="76">Oesophagus</text>
+<text x="12" y="146">Upper stomach</text>
+<text x="12" y="214" fill="#9c3f4a">Diaphragm</text>
+<text x="12" y="258">Opening in the</text>
+<text x="12" y="278">diaphragm</text>
+<text x="262" y="260" text-anchor="middle">Stomach</text>
+</g>
+</svg>
