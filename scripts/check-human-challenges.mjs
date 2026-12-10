@@ -30,6 +30,7 @@ load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
 load("human-biology/challenge-variety.js");
+load("human-biology/challenge-variety-2.js");
 load("human-biology/mark-notes.js");
 load("human-biology/option-feedback.js");
 load("human-biology/challenge.js");
@@ -161,7 +162,7 @@ for(const q of db.questions){
 assert(Object.keys(db.markNotes).every(id=>db.questions.some(q=>q.id===id&&q.type==="written")),"Marking notes refer to a missing written question");
 assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nine-mark question needs marking notes");
 assert.equal(db.questions.filter(q=>q.warmup).length,86,"Warm-up coverage");
-assert.equal(db.questions.filter(q=>q.type==="best").length,16,"Two-step reasoning coverage");
+assert.equal(db.questions.filter(q=>q.type==="best").length,17,"Two-step reasoning coverage");
 assert.equal(db.questions.filter(q=>q.subtype==="error").length,4,"Misconception correction coverage");
 assert.equal(db.questions.find(q=>q.id==="health-parkinsons-therapy").marks,6);
 assert.equal(db.questions.find(q=>q.id==="health-care-records").marks,9);
