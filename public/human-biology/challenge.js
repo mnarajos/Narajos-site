@@ -330,16 +330,17 @@ function intro(unit,mode="learn",areaCode){
    h+='<div class="hb-route-start"><p>'+purpose+'</p><a class="button primary learning-primary" href="#'+prefix+scope+'">'+action+'</a></div>';
   }
  }
+ if(!area&&!knowledge&&mode!=="learn")h+='<p class="hb-model-link"><a href="#'+(f170?"flashcards":"flashcards/f171")+'">Flashcards</a>'+(skills?' · <a href="#skills/'+unit+'">Skills Practice</a>':'')+'</p>';
  if(!area){
   const prog=code=>{const a=areas.find(x=>x.code===code),pr=a&&companion?.areaProgress?companion.areaProgress(unit,a):null;return pr&&pr.total?'<small class="hb-topic-progress">'+pr.done+' of '+pr.total+' lessons done</small>':'';};
   h+='<section class="hb-unit-topics hb-step" aria-labelledby="hb-topics-heading"><h2 id="hb-topics-heading"><span class="hb-step-num" aria-hidden="true">1</span>'+(mode==="learn"?'Start with a topic':'Choose a topic')+'</h2>'+
    '<ul class="hb-link-list hb-topic-cards">'+areas.map(item=>'<li><a href="#'+esc(learningLocation(unit,mode,item.code))+'"><span class="hb-unit-code">'+esc(item.code.slice(1))+'</span><span class="hb-topic-text"><strong>'+esc(item.title)+'</strong>'+prog(item.code)+'</span>'+icon("chevron")+'</a></li>').join("")+'</ul></section>';
  }
- if(!area&&!knowledge&&mode==="learn"){
+ if(!area&&mode==="learn"){
   const pill=(href,label,ic)=>'<a class="hb-practice-pill" href="#'+esc(href)+'">'+icon(ic)+'<span>'+esc(label)+'</span></a>';
   h+='<section class="hb-step hb-step-practice" aria-labelledby="hb-mix-heading"><h2 id="hb-mix-heading"><span class="hb-step-num" aria-hidden="true">2</span>Then practise the whole unit</h2><div class="hb-practice-pills">'+
    pill(learningLocation(unit,"revise"),"Revise","layers")+pill(learningLocation(unit,"challenge"),"Challenge","target")+
-   pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills practice","calc"):"")+'</div></section>';
+   (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills practice","calc"):""))+'</div></section>';
  }
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){

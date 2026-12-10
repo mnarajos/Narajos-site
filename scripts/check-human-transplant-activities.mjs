@@ -24,7 +24,7 @@ export async function checkHumanTransplantActivities(browser, base) {
     await activity(kidneyTitle).waitFor();
     assert(await activity(judgementTitle).isVisible());
     await main.getByRole("link", {name: /Unit overview/}).click();
-    await main.getByRole("link", {name: "Skills Practice", exact: true}).click();
+    await main.getByRole("link", {name: "Skills practice", exact: true}).click();
     await activity(kidneyTitle).click();
     await main.getByRole("heading", {name: kidneyTitle}).waitFor();
     await main.getByRole("link", {name: /F170 skills practice/}).click();
