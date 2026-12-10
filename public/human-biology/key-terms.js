@@ -618,7 +618,7 @@ window.KeystoneHumanKeyTermData = [
   ["The step of cleaning and reorganising raw data before analysis","data transformation",["transformation","data cleaning"],3],
   ["The average found by adding all values and dividing by how many there are","mean",[],1],
   ["A value that lies far away from the rest of the data","outlier",[],2],
-  ["The analysis that explains why something happened", "diagnostic analysis", ["diagnostic"], 3],
+  ["The analysis that investigates possible reasons why something happened", "diagnostic analysis", ["diagnostic"], 3],
   ["The step of pulling data out of its source systems", "extraction", ["data extraction"], 3],
   ["The first step of the process, in which raw data is gathered", "data collection", ["collection"], 1],
   ["The final step of the process, in which findings are communicated", "reporting", ["report"], 2],
