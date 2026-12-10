@@ -6,7 +6,7 @@ import { servePublic } from './browser-test-site.mjs';
 const {server, base} = await servePublic();
 const browser = await chromium.launch(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {});
 try {
-  for (const width of [320,768,1280]) {
+  for (const width of [280,320,768,1280]) {
     const page = await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
     await page.route('**/alevel/', async route => {
       const response = await route.fetch();
@@ -38,7 +38,7 @@ try {
         assert.ok(first.bottom <= second.top || second.bottom <= first.top || first.right <= second.left || second.right <= first.left, 'first two targets do not overlap');
         assert.deepEqual(geometry.pointers.map(p => p.x1), ['118.3','155.4','221.7','274.8']);
         assert.ok(geometry.pointers.every(p => p.x1 === p.x2), 'pointers remain vertical');
-        assert.equal(geometry.pointers[0].y2, '118');
+        assert.equal(geometry.pointers[0].y2, '130');
       }
       await page.getByRole('button',{name:`Point ${position} from the left`,exact:true}).click();
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
@@ -48,6 +48,17 @@ try {
     for (const hard of [false,true]) for (let run=0; run<8; run++) {
       const sample = await page.evaluate(h => window.__auditGen(h),hard);
       const alt = await page.locator('svg[role="img"]').last().getAttribute('aria-label');
+      const layout = await page.locator('#qf figure').evaluate(figure => ({
+        targets:[...figure.querySelectorAll('.tgt.spot')].map(node => {const r=node.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom}}),
+        pointers:[...figure.querySelectorAll('line.f-zero')].map(node => ({x1:+node.getAttribute('x1'),x2:+node.getAttribute('x2'),y2:+node.getAttribute('y2')}))
+      }));
+      assert.equal(layout.targets.length,4);
+      assert.equal(layout.pointers.length,4);
+      for (let i=0;i<4;i++) {
+        assert.ok(Math.abs(layout.pointers[i].x1-sample.pts[i][0])<0.1 && layout.pointers[i].x1===layout.pointers[i].x2, 'pointer retains its scale position');
+        assert.equal(layout.pointers[i].y2, i%2===0?130:72);
+        for(let j=i+1;j<4;j++){const a=layout.targets[i],b=layout.targets[j];assert.ok(a.right<=b.left||b.right<=a.left||a.bottom<=b.top||b.bottom<=a.top,'generated targets do not overlap');}
+      }
       for (const [i,[x]] of sample.pts.entries()) {
         const f = (x-40)/260, at = ticks.findIndex(t => Math.abs(t-f)<0.000001);
         const next = ticks.findIndex(t => t>f);
