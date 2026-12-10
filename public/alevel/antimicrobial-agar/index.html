@@ -203,9 +203,9 @@ textarea:disabled{opacity:.85}
 
 /* RP11 v2: areas, hub, method comparison, visual strip */
 .phases .cnt{font-size:.8rem;font-weight:700;opacity:.8;margin-left:.2rem}
-.hub{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}@media (min-width:40rem){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.hubgroup{margin:1rem 0 .3rem}.hubgroup h3{margin:0 0 .5rem;font-size:1.05rem}.hub{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}@media (min-width:40rem){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem}.vcard.vcard-main{border-color:var(--tc)}
-.vcard h3{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.vcard p{margin:0}.vcard .btn{align-self:flex-start;margin-top:auto}
+.vcard h4{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.vcard p{margin:0}.vcard .btn{align-self:flex-start;margin-top:auto}
 .strip{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.5rem;padding:0;margin:.3rem 0 .6rem}
 .strip li{background:var(--acc-soft);border-radius:10px;padding:.4rem;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.86rem;gap:.2rem}
 .strip svg{width:3.4rem;height:auto}.ic{fill:none;stroke:var(--ink);stroke-width:1.6}.icl{fill:var(--acc);stroke:none}.icb{fill:#3a70ce;stroke:none}.icc{stroke:var(--acc);stroke-width:2.4}.ict{fill:var(--ink);stroke:none;font:700 9px system-ui,sans-serif}
@@ -1022,10 +1022,13 @@ function sectionSummary(sec,i){const T=sec.tasks,ind=T.filter(t=>t.skill&&ST.res
  else if(sec.area==="core")h+=`<div class="row"><button type="button" class="btn primary" data-act="goarea" data-a="explore">Next: Investigate further</button><button type="button" class="btn" data-act="goarea" data-a="apply">Go to Apply</button></div>`;
  return h+"</div>";}
 function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];return sec.tasks.find(t=>!ST.adv[t.id])||null;}
-function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Other methods and variables</h2><p class="opt-note">Choose a topic. You can open them in any order.</p></div><div class="hub">`;
- ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
-  h+=`<article class="vcard${s.key?" vcard-main":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
- return h+"</div>";}
+const HUB_GROUPS=[["start","Start here"],["skills","Lab skills"],["wider","Going wider"]];
+function hubCard(i){const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
+ return `<article class="vcard${s.key?" vcard-main":""}"><h4>${s.name} ${st}</h4><p>${s.card}</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;}
+function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Other methods and variables</h2><p class="opt-note">Choose a topic. You can open them in any order.</p></div>`;
+ HUB_GROUPS.forEach(([key,title],gi)=>{const own=ix.filter(i=>(SECTIONS[i].group||"wider")===key);if(!own.length)return;
+  h+=`<section class="hubgroup" aria-labelledby="hg-${key}"><h3 id="hg-${key}">${title}</h3><div class="hub">${own.map(hubCard).join("")}</div></section>`;});
+ return h;}
 let shownFor=null;
 function syncTaskView(at){if(panel==="data")renderData();}
 function renderTasks(scroll){if(!cr)return;const hub=ST.area==="explore"&&ST.sec==null;document.body.classList.toggle("hubmode",hub);if(!hub&&ST.sec==null)ST.sec=inArea(ST.area)[0];
@@ -1202,7 +1205,7 @@ function anomHTML(){const A=[14,16,15,3,15];return`<div class="fig app"><h3 clas
 function diltHTML(){return`<div class="fig app"><h3 class="figh">Making the concentrations: 20 cm³ of each</h3><div class="scroll"><table class="dt"><thead><tr><th>Concentration / %</th><th>10% stock / cm³</th><th>Sterile water / cm³</th></tr></thead><tbody><tr><td>10</td><td>20</td><td>0</td></tr><tr><td>5</td><td>10</td><td>10</td></tr><tr class="mine"><td>2.5</td><td>?</td><td>?</td></tr><tr><td>1</td><td>2</td><td>18</td></tr><tr><td>0</td><td>0</td><td>20</td></tr></tbody></table></div></div>`;}
 const _dg=diagHTML;diagHTML=function(k){return k==="anom"?anomHTML():k==="dilt"?diltHTML():_dg(k);};
 SECTIONS.push(
-{id:"contam",area:"explore",name:"Contamination detective",model:"lab",intro:"What grows when an aseptic step is left out, and how it spoils the results.",card:"Leave out aseptic steps and see what grows. Then work out which step a student missed.",exam:"Explaining each aseptic step, and how contamination affects the clear zones.",tasks:[
+{id:"contam",area:"explore",group:"skills",name:"Contamination detective",model:"lab",intro:"What grows when an aseptic step is left out, and how it spoils the results.",card:"Leave out aseptic steps and see what grows. Then work out which step a student missed.",exam:"Explaining each aseptic step, and how contamination affects the clear zones.",tasks:[
  {id:"e1",type:"run",title:"Leave steps out",skill:"Link each aseptic step to the contamination it prevents",m:"x",need:{ev:"contam"},filt:r=>r.d.off.length>0,panel:{diag:"w:contam"},
   text:"In the Activity tab, tap a step to leave it out, then make the plate and incubate. Try leaving out different steps, one at a time, and compare the plates.",
   res:r=>`Your last plate left out ${r.d.off.length} step${r.d.off.length>1?"s":""}. Each missing step lets in microbes from a different source: the air, the bench, your hands, the bottle or the spreader.`},
@@ -1219,7 +1222,7 @@ SECTIONS.push(
  {id:"e5",type:"mcq",title:"A contaminated plate",skill:"Handle a contaminated plate safely",panel:{diag:"w:contam"},v:[
   {q:"A student's plate has fuzzy mould colonies. What should happen to it?",opts:[K("Keep it taped shut and give it to the teacher to be autoclaved"),O("Open it in a fume cupboard to look at the mould","Plates are never opened after incubation: mould spores and unknown bacteria could be released."),O("Wash it out in the sink with disinfectant","Everything goes through the autoclave first."),O("Scrape the mould off and measure the clear zones","Never open the plate.")],
    why:"Contaminants are unknown and could be pathogens, and mould releases spores. A sealed plate is safe; it is sterilised in the autoclave (121 °C for 15 minutes) before disposal."}]}]},
-{id:"dil",area:"explore",name:"Serial dilution and colony counts",model:"lab",intro:"Part B of the practical: estimate how many bacteria are in the broth.",card:"Dilute the broth step by step, spread a sample, then count the colonies.",exam:"Dilution factors, choosing a plate to count, and calculating the number of bacteria in the original culture.",tasks:[
+{id:"dil",area:"explore",group:"skills",name:"Serial dilution and colony counts",model:"lab",intro:"Part B of the practical: estimate how many bacteria are in the broth.",card:"Dilute the broth step by step, spread a sample, then count the colonies.",exam:"Dilution factors, choosing a plate to count, and calculating the number of bacteria in the original culture.",tasks:[
  {id:"s1",type:"run",title:"Make a serial dilution",skill:"Carry out a serial dilution",m:"x",need:{ev:"dmade"},panel:{diag:"w:dil"},
   text:"In the Activity tab, make the dilutions: each time, 1 cm³ of the previous tube goes into 9 cm³ of sterile water and is mixed.",
   res:()=>"Seven dilutions. Each tube is ten times more dilute than the one before."},
@@ -1244,7 +1247,7 @@ SECTIONS.push(
  {id:"s7",type:"mcq",title:"An underestimate?",skill:"Evaluate a colony count",panel:{diag:"w:dil"},v:[
   {q:"Why is this likely to underestimate the number of bacteria in the broth?",opts:[K("Two or more bacteria close together grow into one colony, and dead bacteria do not form colonies"),O("Some colonies are contaminants","That would make it an overestimate."),O("The colonies keep dividing after 48 hours","The plate is counted once, after incubation."),O("Each colony is a single bacterium","A colony is millions of cells grown from one bacterium, or from a clump.")],
    why:"Each colony grows from one living bacterium or a clump of them. Clumps, and cells that land close together, give one colony, and dead cells give none: so the count underestimates the total."}]}]},
-{id:"wells",area:"explore",name:"Wells instead of discs",model:"lab",intro:"Plant extracts in wells cut with a cork borer: volume, depth and anomalies.",card:"Cut a well, fill it with 50 mm³ of plant extract, and find out how deep it must be.",exam:"The volume of a cylinder, and choosing the median when there is an anomaly.",tasks:[
+{id:"wells",area:"explore",group:"skills",name:"Wells instead of discs",model:"lab",intro:"Plant extracts in wells cut with a cork borer: volume, depth and anomalies.",card:"Cut a well, fill it with 50 mm³ of plant extract, and find out how deep it must be.",exam:"The volume of a cylinder, and choosing the median when there is an anomaly.",tasks:[
  {id:"w1",type:"num",title:"How deep?",skill:"Use the volume of a cylinder",panel:{diag:"w:well"},
   q:"A student cuts wells with a 6 mm cork borer and puts 50 mm³ of plant extract in each. What is the minimum depth of each well? Use π = 3.14 and give your answer to 2 significant figures.",unit:"mm",tol:.03,
   ans:()=>1.8,errs:()=>[[50/(3.14*36),"You used the diameter. The radius is 3 mm."],[50/(3.14*3),"Square the radius: volume = πr²h."],[50/(2*3.14*3),"Use πr², the area of the circle, not 2πr."]],
@@ -1265,7 +1268,7 @@ SECTIONS.push(
  {id:"w6",type:"mcq",title:"Mean or median?",skill:"Choose an average",panel:{diag:"anom"},v:[
   {q:"Why is the median a better average than the mean for these results?",opts:[K("Plate 4 is anomalous: it pulls the mean down, but hardly affects the median"),O("The median is always more accurate than the mean","Without an anomaly, the mean uses all the data."),O("The median includes every result","The mean uses every value; the median is the middle one."),O("The mean cannot be used for diameters","It can, when there are no anomalies.")],
    why:"3 mm is far below the others: perhaps the extract leaked out, or was not added. It lowers the mean to 12.6 mm, but the median, 15 mm, is unaffected."}]}]},
-{id:"conc",area:"explore",name:"Concentration of disinfectant",model:"lab",intro:"Discs soaked in five concentrations: making the dilutions, and what the zones show.",card:"Five concentrations of a disinfectant on one plate. How does zone size change with concentration?",exam:"Making dilutions from a stock, describing a non-linear relationship, and the minimum inhibitory concentration.",tasks:[
+{id:"conc",area:"explore",group:"wider",name:"Concentration of disinfectant",model:"lab",intro:"Discs soaked in five concentrations: making the dilutions, and what the zones show.",card:"Five concentrations of a disinfectant on one plate. How does zone size change with concentration?",exam:"Making dilutions from a stock, describing a non-linear relationship, and the minimum inhibitory concentration.",tasks:[
  {id:"k1",type:"num",title:"Make the dilutions",skill:"Calculate volumes for a dilution",panel:{diag:"dilt"},
   q:"Using a 10% stock, how much stock solution do you need to make 20 cm³ of 2.5% disinfectant?",unit:"cm³",tol:.01,
   ans:()=>5,errs:()=>[[15,"That is the volume of water. The stock is 4 times more concentrated, so you need a quarter of 20 cm³."],[2.5,"2.5% is a quarter of 10%, so use a quarter of 20 cm³."],[8,"The stock is 4 times more concentrated than you need: 20 ÷ 4."]],
