@@ -385,8 +385,14 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 .catchup-concepts h3 a{display:inline-block;padding:.35rem 0;color:inherit;text-underline-offset:.18em}
 .catchup-concepts .al-quiet-link{flex-shrink:0}
 @media(max-width:630px){.catchup-concepts .concept{align-items:flex-start;flex-direction:column;gap:0}}
-.lesson-help summary{cursor:pointer;min-height:44px;padding:.6rem 0}
-.lesson-help .actions{margin-top:0}
+.lesson-help{margin:.75rem 0;border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.lesson-help summary{cursor:pointer;min-height:44px;padding:.65rem .85rem;box-sizing:border-box;font-weight:600;color:var(--acc)}
+.lesson-help[open] summary{border-bottom:1px solid var(--line)}
+.lesson-help .actions{position:static;display:flex;align-items:center;gap:.65rem;flex-wrap:wrap;margin:0;padding:.65rem .85rem;background:none}
+.lesson-help .idk{margin:0;min-height:44px;padding:.4rem .65rem}
+.lesson-help .hintbox{margin:0 .85rem .85rem}
+.ltop a.exit{gap:.35rem;padding:.3rem .65rem;border:1px solid var(--line);border-radius:8px;background:var(--card);text-decoration:none;font-size:.95rem}
+.ltop a.exit:hover{border-color:var(--acc);background:var(--acc-soft)}
 .companion-key{margin:.9rem 0;padding:0;border:0;background:transparent}
 .companion-chunk{max-width:42rem}
 .companion-chunk + .companion-chunk{margin-top:1.1rem}
@@ -1275,7 +1281,7 @@ DATA.a2={
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: what do some white blood cells produce to help destroy pathogens?","opts":["Antibodies","Antibiotics","Antigens","Hormones"],"a":0,"why":"Plasma cells produce antibodies. Antibiotics are medicines; antigens may be on pathogens or soluble."},
    {"t":"tap","tier":"F","mode":"label","fig":"antibodyFig","q":"Label this antibody.","pts":[[64,18],[40,96],[232,214],[232,150]],"labels":["antigen-binding site","variable region","constant region","disulfide bridge"],"why":"The variable region at the tips contains the antigen-binding site. The constant region is the same in all antibodies of this type. Disulfide bridges hold the four chains together.","extra":["receptor protein"]},
-   {"t":"mcq","tier":"F","q":"What is an antibody?","opts":["A protein that binds specifically to an antigen","A molecule recognised specifically by an antibody or immune receptor","A white blood cell that secretes proteins","An enzyme that hydrolyses pathogens"],"a":0,"fb":[null,"That is an antigen.","That is a plasma cell.","That is a lysozyme."],"why":"Antibodies are proteins made by plasma cells; each binds to one specific antigen."},
+   {"t":"mcq","tier":"F","q":"What is an antibody?","hintPrompt":"Separate the cell that makes an antibody from the substance it releases.","hint":"Think about the binding sites on the released molecule. What do they recognise?","opts":["A protein that binds specifically to an antigen","A molecule recognised specifically by an antibody or immune receptor","A white blood cell that secretes proteins","An enzyme that hydrolyses pathogens"],"a":0,"fb":[null,"That is an antigen.","That is a plasma cell.","That is a lysozyme."],"why":"Antibodies are proteins made by plasma cells; each binds to one specific antigen."},
    {"t":"order","tier":"F","q":"Put these steps of the humoral response in order.","items":["A B cell with a complementary antibody on its surface binds to the antigen","A helper T cell stimulates the B cell","The selected B cell divides by mitosis to form a clone","The clone differentiates into plasma cells and memory cells","Plasma cells release antibodies"],"why":"Antigen selects the matching B cell. After activation it divides by mitosis to form a clone; some cells become plasma cells and others become memory cells. Plasma cells secrete antibodies."},
    {"t":"two","tier":"F","q":"Why does each antibody bind to only one antigen?","opts":["The antigen-binding site has a shape complementary to that antigen","Each antibody has four polypeptide chains","The constant region is the same in all antibodies"],"a":0,"q2":"Which is the best reason?","opts2":["Its variable region has a unique shape","Antibodies are made by phagocytes, which only engulf one pathogen","The disulfide bridges in the constant region can only form bonds with one type of antigen","Antibodies are too large to fit more than one antigen"],"a2":0,"why":"The variable region has a unique sequence of amino acids, giving a specific shape that is complementary to one antigen.","fixed":true},
    {"t":"mcq","tier":"F","fixed":true,"q":"Look at the graph. Why is the response to the second exposure to the antigen faster and larger?","opts":["Memory cells divide rapidly into plasma cells","The antibodies from the first exposure are still in the blood","The antigen is smaller the second time","Phagocytes now make the antibodies"],"a":0,"fb":[null,"The antibody level had fallen back to low levels before the second exposure.","The antigen is the same each time.","Only plasma cells secrete antibodies."],"why":"Memory cells made in the primary response remain. They recognise the antigen and divide rapidly into plasma cells.","fig":"antibodyGraph"},
@@ -4890,6 +4896,7 @@ function keyCue(q){
 /* Least help first: 1 Prompt (how to think, no content) → 2 Clue (the relevant key idea, answer words removed)
    → 3 Narrow the choice (rule out one option, place one item, or the first letter of one word). No rung gives the whole answer. */
 function hintPrompt(q){
+ if(q.hintPrompt)return q.hintPrompt;
  if(q.cards)return q.hint||"Mark each answer against what the question asks for.";
  if(q.t==="two")return L.cur.step?"Which reason explains your first answer? A true fact that does not explain it is not enough.":"Cover the options. Say your own answer first, then find the option that matches it.";
  if(q.t==="mcq"&&q.graphs)return "Before you look, sketch it in your head: what happens at low values, and what happens at high values?";
@@ -4923,7 +4930,7 @@ function hintRungs(q){
  var sh=L.slop?SKH[L.slop.id]:(q0&&q0.t==="gen"?SKH[q0.g]:"");
  var cueOK=/^(mcq|multi|cloze|sort|pairs|match|tick)$/.test(q.t)||(q.t==="two"&&!q.cards)||(q.t==="pick"&&!q.err);
  if(sh)r.push(function(){return "Method: "+sh;});
- else if(cueOK){var cue=keyCue(q);if(cue)r.push(function(){return "Clue: "+cue;});}
+ else if(cueOK&&!q.hintPrompt){var cue=keyCue(q);if(cue)r.push(function(){return "Clue: "+cue;});}
  if(q.hint&&!q.cards)r.push(function(){return "Clue: "+q.hint;});
  if(q.t==="mcq"||q.t==="multi")r.push(function(){return ruleOut($("#qf"),q.a)?"One wrong answer has been ruled out.":"";});
  else if(q.t==="two"&&!q.cards)r.push(function(){return ruleOut(L.cur.step?$("#p2"):$("#p1"),L.cur.step?q.a2:q.a)?"One wrong answer has been ruled out.":"";});
@@ -4955,7 +4962,7 @@ function showHint(silent){
  var t="";while(!t&&L.cur.rung<L.cur.rungs.length){t=L.cur.rungs[L.cur.rung]();L.cur.rung++;}
  if(!t&&!L.cur.hintHTML){btn.hidden=true;return;}
  if(t)L.cur.hintHTML+='<p>'+fmt(t)+'</p>';
- box.innerHTML='<p><strong>Hint</strong></p>'+L.cur.hintHTML;box.hidden=false;
+ box.innerHTML='<p><strong>Hint</strong></p>'+L.cur.hintHTML;box.hidden=false;var panel=$("#qhelp");if(panel)panel.open=true;
  var more=L.cur.rung<L.cur.rungs.length;btn.hidden=!more;if(more){btn.textContent="More help";btn.removeAttribute("aria-label");btn.removeAttribute("title");}
  if(silent)return;if(more)hintWait();L.hints=(L.hints||0)+1;box.focus({preventScroll:true});box.scrollIntoView({block:"center"});
 }
@@ -7453,7 +7460,7 @@ function startLesson(t,c,firstQuestion,prerequisite){
  if(!prerequisite&&!L.fromRP12&&(t.charAt(0)==="p"||/\(RP\d/.test(c.title)||c.passage))showIntro();else{L.phase="q";showQ();}
 }
 
-function lessonTop(){return (L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+(L.fromRP12?'practical-12':backTo(L.t).h)+'">✕ '+(L.fromRP12?'Return to the practical':'Leave<span class="xt"> lesson</span>')+'</a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+(S.sound?BELL:BELLOFF)+'<span class="sndt">'+(S.sound?' Sound on':' Sound off')+'</span></button></div>';}
+function lessonTop(){return (L.slop?nestedPracticeReturn():'')+'<div class="ltop">'+(L.phase!=="intro"?'<button type="button" class="qback" id="qback" aria-label="Back to the previous question">←</button>':'')+(L.slop?'<button type="button" class="exit linkbtn" id="slopx">✕ Finish<span class="xt"> practice</span></button><span class="tally" id="tally">Score: '+L.right+' of '+L.n+'</span>':'<a class="exit" href="#'+(L.fromRP12?'practical-12':backTo(L.t).h)+'"><span aria-hidden="true">×</span><span>'+(L.fromRP12?'Return to the practical':'Leave lesson')+'</span></a>'+bar(L.first.size,L.total,"Lesson progress"))+'<button type="button" class="snd" aria-label="'+(S.sound?'Sound on':'Sound off')+'">'+(S.sound?BELL:BELLOFF)+'<span class="sndt">'+(S.sound?' Sound on':' Sound off')+'</span></button></div>';}
 function wireTop(){var sx=$("#slopx");if(sx)sx.onclick=slopFinish;var b=$(".snd");if(b)b.onclick=function(){setSound(!S.sound);say(S.sound?"Sound on":"Sound off");};
  var bk=$("#qback");if(bk){if(L.i<=0&&L.slop)bk.disabled=true;bk.onclick=goBack;}
  var ex=$("a.exit");if(ex&&!L.slop)ex.onclick=function(e){if(L&&!L.fin&&L.first.size>0){e.preventDefault();askLeave({leave:function(){location.hash=ex.getAttribute("href");}});}};
@@ -7618,10 +7625,9 @@ function showQ(){
   (q.fig&&q.t!=="tap"?figHTML(q.fig):'')+
   (L.slop&&q.lv?slopEx(q,q.lv===1):'')+
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.criticalValues?'<div class="question-table-scroll" role="region" tabindex="0" aria-label="Critical values"><table><caption>Upper critical values of χ²</caption><thead><tr><th scope="col">Degrees of freedom</th><th scope="col">P = 0.05</th><th scope="col">P = 0.01</th></tr></thead><tbody>'+q.criticalValues.map(function(row){return '<tr><th scope="row">'+esc(String(row[0]))+'</th><td>'+esc(Number(row[1]).toFixed(2))+'</td><td>'+esc(Number(row[2]).toFixed(2))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+body+'</fieldset>'+
-  '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+
   /* (GCSE physics equation sheet removed: Paper 3 ids also start with p) */
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions"><button class="btn primary big" id="act" type="submit">'+(q.t==="short"?"Review answer":"Check")+'</button></div>'+(!L.slop&&q.teaching?'<p><a class="al-quiet-link" href="'+esc(q.teaching)+'">'+esc(q.teachingLabel||'Reteach')+'</a></p>':'')+'<details class="lesson-help" id="qhelp"><summary>Hint and answer</summary><div class="actions"><button type="button" class="hintic" id="hint">Hint</button><button class="linkbtn idk" id="idk" type="button">Show answer</button></div></details></form>';
+  '<div class="actions"><button class="btn primary big" id="act" type="submit">'+(q.t==="short"?"Review answer":"Check")+'</button></div>'+(!L.slop&&q.teaching?'<p><a class="al-quiet-link" href="'+esc(q.teaching)+'">'+esc(q.teachingLabel||'Reteach')+'</a></p>':'')+'<details class="lesson-help" id="qhelp"><summary>Hint and answer</summary><div class="actions"><button type="button" class="hintic" id="hint">Hint</button><button class="linkbtn idk" id="idk" type="button">Show answer</button></div><div id="hintbox" class="hintbox" tabindex="-1" hidden></div></details></form>';
  render(h);wireTop();
  if(q.staticActions)$("#qf").classList.add("static-actions-question");
  questionWordHelp($("#qf"));

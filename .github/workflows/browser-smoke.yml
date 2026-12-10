@@ -52,7 +52,9 @@ jobs:
       - name: Test A-level Topic 2 learning routes
         run: node scripts/check-alevel-topic2-routes.mjs
       - name: Test A-level immunity accuracy and returns
-        run: node scripts/check-alevel-immunity-precision.mjs
+        run: |
+          node scripts/check-alevel-immunity-precision.mjs
+          node scripts/check-alevel-support-layout.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
