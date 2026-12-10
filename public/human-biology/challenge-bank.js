@@ -2079,12 +2079,7 @@ window.KeystoneHumanChallenges={
       "subtype": "error",
       "level": "apply",
       "stem": "A pupil claims that a virus makes proteins using its own ribosomes. Which statement is correct?",
-      "options": [
-        "Viral proteins are synthesised using host-cell machinery.",
-        "Viruses use 80S ribosomes enclosed within their capsid.",
-        "Viral proteins are produced by bacterial binary fission.",
-        "The viral lipid envelope acts as a ribosome."
-      ],
+      "options": ["Viral proteins are synthesised using host-cell machinery.","Viruses use 80S ribosomes enclosed within their capsid.","Viral proteins are made by the virus's own enzymes without any ribosomes.","Viral proteins are assembled directly from the proteins of the capsid."],
       "correct": 0,
       "model": "Viruses require host ribosomes for protein synthesis.",
       "explain": "Viruses contain nucleic acid and a capsid, but have no ribosomes.",

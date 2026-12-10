@@ -72,7 +72,7 @@
       "sm-lid": "To keep all air out so that only anaerobic bacteria can grow on the agar",
       "sm-mucus": "Mucus feeds the bacteria so they stay outside the body",
       "gr-lag": "All the bacteria are dying because of the new medium",
-      "gr-decline": "Oxygen increases and the cells start dividing faster",
+      "gr-decline": "The temperature of the culture keeps rising until it kills the cells",
       "vi-antibiotic": "Viruses are larger than bacteria, so antibiotics cannot reach them",
       "vi-spike": "The genome of the virus is destroyed",
       "vi-release": "The infection stops once one cell is destroyed",
@@ -83,7 +83,7 @@
       "mb-cdiff": "Antibiotics produced the bacterium inside the gut of the patient",
       "mb-claim": "The bacterium is shown to cure depression in human patients",
       "mb-probiotic": "The number of bacteria in each bottle of the drink",
-      "mb-vary": "It depends only on the blood group of each person"
+      "mb-vary": "It is fixed at birth by the genes inherited from the parents"
   };
   // Place the correct option at a position that varies between questions.
   const Q = (id, section, level, stem, list, answer, explain, hintCue, misconception) => {
@@ -624,7 +624,7 @@
     ["Cells are making enzymes and adjusting before dividing", "All the bacteria are dying because of the new medium", "The nutrients have already run out and the cells have stopped dividing", "Waste has built up and is slowing the growth of the cells"], 0,
     "In the lag phase, bacteria prepare for growth by making enzymes and other molecules.", "What must happen before division?");
   Q("gr-decline", "4.1.4", "apply", "Why does a closed culture eventually enter a decline phase?",
-    ["Nutrients run out and toxic wastes build up", "The bacteria become a fungus", "Oxygen increases", "Cells divide faster"], 0,
+    ["Nutrients run out and toxic wastes build up", "The temperature of the culture keeps rising until it kills the cells", "Oxygen increases", "Cells divide faster"], 0,
     "In a closed system, resources are used up and wastes accumulate, so death rate exceeds division.", "What happens to nutrients in a closed system?");
 
   // 4.1.5 viruses
@@ -632,22 +632,22 @@
     ["An electron microscope", "A hand lens", "A light microscope at low power", "No microscope, they are visible"], 0,
     "Most viruses are too small to resolve with a light microscope.", "How small are most viruses?");
   Q("vi-antibiotic", "4.1.5", "apply", "Why are antibiotics not used to treat viral infections?",
-    ["Viruses lack the bacterial structures that antibiotics target", "Viruses are larger than bacteria", "Antibiotics make viruses grow", "Viruses are fungi"], 0,
+    ["Viruses lack the bacterial structures that antibiotics target", "Viruses are larger than bacteria, so antibiotics cannot reach them", "Viruses have a cell wall that antibiotics cannot break down", "Viruses are too small for antibiotics to bind to"], 0,
     "Antibiotics target features such as bacterial walls and ribosomes, which viruses do not have.", "What do antibiotics act on?");
   Q("vi-host", "4.1.5", "core", "What does a virus need in order to make new virus particles?",
     ["A suitable living host cell", "A culture medium with glucose only", "Sunlight", "Its own ribosomes"], 0,
     "Viruses use the host cell's ribosomes and metabolism to make new particles.", "What does a virus lack?");
   Q("vi-spike", "4.1.5", "apply", "Antibodies bind to spike proteins on a virus. Why can this stop infection?",
-    ["The virus can no longer attach to host cells", "The genome of the virus is destroyed", "The genome of the virus is destroyed by antibodies", "The antibodies take over the host cell's receptors"], 0,
+    ["The virus can no longer attach to host cells","The genome of the virus is destroyed","Antibodies make the virus too large to enter the bloodstream","The antibodies take over the host cell's receptors"], 0,
     "Spikes help the virus attach to host cells. Blocking them prevents attachment and entry.", "What do spikes normally do?");
   Q("vi-release", "4.1.5", "apply", "New virus particles leave a host cell, and the cell is destroyed. What follows in the tissue?",
-    ["New particles can infect neighbouring cells", "The infection stops at once", "The virus becomes a bacterium", "The host cell divides"], 0,
+    ["New particles can infect neighbouring cells", "The infection stops once one cell is destroyed", "The virus particles are broken down inside the neighbouring cells", "The host cell divides"], 0,
     "Released particles can reach and infect other cells, spreading the infection.", "Where do released particles go?");
   Q("vi-rna", "4.1.5", "core", "Which statement about viral genetic material is correct?",
     ["It can be DNA or RNA", "It is always DNA", "It is always protein", "Viruses have no genetic material"], 0,
     "Different viruses have DNA or RNA genomes.", "Is it the same for all viruses?");
   Q("vi-phage-use", "4.1.5", "apply", "Bacteriophages are being studied as treatments for infections resistant to antibiotics. Why could they work?",
-    ["They infect and destroy specific bacteria", "They infect human cells instead", "They make antibiotics", "They strengthen bacterial walls"], 0,
+    ["They infect and destroy specific bacteria", "They infect human cells and make antibiotics", "They boost the immune system so that it can kill any bacterium", "They strengthen bacterial walls"], 0,
     "Phages infect particular bacteria and can kill them, regardless of antibiotic resistance.", "What do phages infect?");
 
   // 4.2 gut microbiota
@@ -667,9 +667,9 @@
     ["An association was found in mice that needs testing in humans", "The bacterium is shown to cure depression in human patients", "Gut bacteria control all behaviour in mice and humans", "Mice and humans have identical gut microbiota, so the result applies"], 0,
     "An animal association does not establish a cause in humans.", "What was actually shown?");
   Q("mb-probiotic", "4.2", "apply", "A probiotic drink claims to improve gut health. What evidence would best support this?",
-    ["Controlled trials in people measuring health outcomes", "The number of bacteria in each bottle of the drink", "The number of bacteria in the drink alone", "A single customer review on the company's website"], 0,
+    ["Controlled trials in people measuring health outcomes", "The number of bacteria in each bottle of the drink", "The packaging claims that the drink is natural and gentle on the stomach", "A single customer review on the company's website"], 0,
     "Health claims need controlled human trials with measured outcomes.", "What kind of study tests a claim?");
   Q("mb-vary", "4.2", "core", "Why does gut microbiota differ between people?",
-    ["Diet, environment, age and medicines affect it", "Everyone has an identical microbiota", "It depends only on blood group", "It never changes after birth"], 0,
+    ["Diet, environment, age and medicines affect it", "It is fixed at birth by the genes inherited from the parents", "It depends only on blood group", "It never changes after birth"], 0,
     "Many factors shape the microbiota, so communities vary between people and over time.", "What affects which microbes live in the gut?");
 })();
