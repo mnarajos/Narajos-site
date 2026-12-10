@@ -181,7 +181,11 @@ function loadLesson() {
   const nativeModes = id === "respiration-exercise" || id === "salt-electrolysis";
   if (!(nativeModes || questionReturn || mountLessonRoutes(heading, host, lesson, pair, matchingRevision))) return;
   const title = document.createElement("h2");
-  title.textContent = "Lesson notes";
+  // These Year 9 lessons use the inline Learn journey. Keep their enquiry at
+  // the start of the teaching, where the old staged journey showed it.
+  const inlineWritingLessons = ["enzymes", "ionic-conduction", "molecular-melting"];
+  title.textContent = !senior && inlineWritingLessons.includes(id) ? lesson.hook : "Lesson notes";
+  if (!senior && inlineWritingLessons.includes(id)) title.className = "school-opening-hook";
   const notice = document.createElement("p");
   notice.className = "ks3-instruction";
   const noticeLabel = document.createElement("strong");
@@ -192,6 +196,7 @@ function loadLesson() {
   label.textContent = "The key idea. ";
   idea.append(label, lesson.idea);
   model.append(title, notice);
+  if (!senior && inlineWritingLessons.includes(id)) model.append(idea);
   // Looping animations come first; the still diagram that follows stays as the labelled reference.
   model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
@@ -227,7 +232,7 @@ function loadLesson() {
       model.append(tableView);
     } else model.append(box);
   }
-  model.append(idea);
+  if (senior || !inlineWritingLessons.includes(id)) model.append(idea);
   if (!senior) {
     const supplemental = year9OpeningSupplement(id);
     if (supplemental) model.append(supplemental);
@@ -294,7 +299,7 @@ function loadLesson() {
     model.append(extension);
   }
   host.replaceChildren(model);
-  if (!senior && year9Writing[id]) {
+  if (!senior && year9Writing[id] && !inlineWritingLessons.includes(id)) {
     const extra = document.createElement("details");
     extra.className = "school-lesson-extras";
     const summary = document.createElement("summary");
@@ -316,6 +321,11 @@ function loadLesson() {
   // The pilot and the two native-route lessons keep their own flows.
   if (nativeModes || lesson.commonSupportPilot) mountJourney(model, model, journey);
   else mountInlineJourney(model, model, journey);
+  // Put the existing independent application before onward navigation. Its
+  // draft and model use the same keys and reveal as the former disclosure.
+  if (!senior && inlineWritingLessons.includes(id)) {
+    model.querySelector(".school-completion").before(createWritingPractice("9." + id, year9Writing[id]));
+  }
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.
   if (targetedExplanation) targetedExplanation.scrollIntoView({block: "start"});
