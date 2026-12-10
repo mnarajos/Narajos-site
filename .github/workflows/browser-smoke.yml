@@ -169,6 +169,8 @@ jobs:
         run: node scripts/check-alevel-topic8-routes.mjs
       - name: Check A-level Topic 8 gene-technology precision
         run: node scripts/check-alevel-topic8-precision.mjs
+      - name: Check the A-level CRAS profile is up to date
+        run: node scripts/alevel-cras-profile.mjs --check
       - name: Test A-level genetic fingerprint evidence
         run: node scripts/check-alevel-fingerprint-evidence.mjs
       - name: Test muscle contraction simulation
