@@ -132,20 +132,28 @@ function cartModel(work) {
 }
 
 function respiration(root) {
+  const mito = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="21" ry="11" fill="#f3c27a" stroke="${rust}" stroke-width="2"/>` +
+    `<path d="M${x - 12} ${y}q3-7 6 0t6 0t6 0t6 0" fill="none" stroke="${rust}" stroke-width="1.8"/>`;
+  const cell = root
+    ? `<rect x="30" y="70" width="260" height="94" rx="12" fill="#d6ecdd" stroke="${teal}" stroke-width="6"/>`
+    : `<rect x="20" y="70" width="280" height="94" rx="40" fill="#f3ded9" stroke="${rust}" stroke-width="3"/>` +
+      [104, 120, 136, 152, 168, 184, 200, 216, 232, 248, 264].map(x => `<line x1="${x}" y1="79" x2="${x}" y2="155" stroke="#e5c2b8" stroke-width="6"/>`).join("");
+  const top = root ? 81 : 89, nx = root ? 74 : 62;
+  const mitochondria = root ? [[150, 92], [130, 140], [190, 118]] : [[150, 100], [210, 134], [252, 102], [130, 140]];
   return picture(root ? "Inside a root cell" : "Inside a muscle cell",
-    diagram("In " + (root ? "a root cell" : "a muscle cell") + ", glucose and oxygen are used in aerobic respiration. Carbon dioxide and water are produced.", `
-    ${root ? `<path d="M92 66H215q23 0 23 21v59q0 19-22 19H95q-14 0-14-19V84q0-18 11-18Z" fill="#d6ecdd" stroke="${teal}" stroke-width="4"/>`
-      : `<path d="M76 113Q103 62 158 63q48 1 86 50q-43 47-86 48q-57 0-82-48Z" fill="#f3ded9" stroke="${rust}" stroke-width="3"/>`}
-    <ellipse cx="160" cy="109" rx="31" ry="15" fill="#e1ccea" stroke="${violet}" stroke-width="2"/>
-    <path d="M138 108q5-11 10 0t10 0t10 0t10 0" fill="none" stroke="${violet}" stroke-width="2"/>
-    ${line(160,125,160,207,violet,1.5)}${text(160,230,"Mitochondrion",violet,17)}
-    ${text(67,26,"Oxygen",red)}${text(250,26,"Glucose",teal)}
-    ${arrow(78,35,139,93,red)}${arrow(239,35,183,93,teal)}
-    ${arrow(134,117,63,175,ink)}${arrow(186,118,251,176,blue)}
-    ${text(69,199,"Carbon dioxide",ink,17)}${text(249,199,"Water",blue,17)}
-    `,320,245),
-    root ? "Oxygen reaches the root cell from the soil. Aerobic respiration transfers energy for the cell’s activities."
-      : "Oxygen arrives in the blood. Aerobic respiration transfers energy for muscle cell activities.");
+    diagram("In " + (root ? "a root cell" : "a muscle cell") + ", oxygen and glucose enter the cell. Aerobic respiration happens mostly in the mitochondria. Carbon dioxide and water leave the cell. The cell also has a nucleus.", `
+    ${cell}
+    <ellipse cx="${nx}" cy="117" rx="30" ry="22" fill="#e1ccea" stroke="${violet}" stroke-width="2.5"/>${circle(nx,117,7,"#b99acb",violet,1.5)}
+    ${mitochondria.map(([x, y]) => mito(x, y)).join("")}
+    ${text(42,22,"Oxygen",red,17)}${text(272,22,"Glucose",teal,17)}
+    ${arrow(42,32,42,69,red)}${arrow(272,32,272,69,teal)}
+    ${text(160,22,"Mitochondrion",rust,17)}${line(150,29,150,top,ink,1.5)}${circle(150,top,2.5,ink,ink)}
+    ${arrow(165,168,165,200,ink)}${arrow(278,166,278,200,blue)}
+    ${text(165,223,"Carbon dioxide",ink,17)}${text(278,223,"Water",blue,17)}
+    ${text(46,223,"Nucleus",violet,17)}${line(54,189,nx,141,ink,1.5)}${circle(nx,141,2.5,ink,ink)}
+    `,320,236),
+    root ? "Oxygen reaches the root cell from the soil. Aerobic respiration, mostly in the mitochondria, transfers energy for the cell’s activities."
+      : "Oxygen and glucose arrive in the blood. Aerobic respiration, mostly in the mitochondria, transfers energy for muscle cell activities.");
 }
 
 function rocks(changed) {
