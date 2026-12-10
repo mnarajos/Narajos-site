@@ -201,6 +201,21 @@
       "Monitoring uses repeated observations to track change. Prevention reduces risk, screening flags people for assessment and diagnosis investigates whether a condition is present.",
       ["Has the condition already been established?"], "Read the paragraph and the diagrams.");
 
+    const child = mc("child-growth", "Apply", "At a well-child visit, a clinician plots a child's measurements alongside earlier ones. Why use the earlier measurements?", 1,
+      "They help show the pattern of growth over time.",
+      [["They prove a diagnosis from a single point.", "A single measurement does not establish a diagnosis."],
+       ["They make future observations unnecessary.", "Further visits can show later changes."],
+       ["They ensure every child grows at the same rate.", "Children's growth can vary."]],
+      "A series can show a growth pattern; one measurement is only a single point. A concerning pattern can prompt further assessment.",
+      ["What can a series show that one point cannot?"], "Review the paragraph on well-child visits.");
+    const plan = mc("plan-support", "Apply", "A person says the foods in a suggested meal plan cost more than they can afford. What is the best next step?", 2,
+      "Discuss affordable alternatives and review the plan together.",
+      [["Keep the plan unchanged because cost does not affect its use.", "Cost can affect whether the person can follow the plan."],
+       ["Assume the person does not want to improve their health.", "A practical barrier does not establish motivation."],
+       ["Stop listening and prescribe the same foods again.", "Counselling includes listening and adapting goals."]],
+      "Counselling can identify practical barriers. An affordable plan agreed with the person may be easier to use and can be reviewed.",
+      ["What barrier has the person described?"], "Review the paragraph on plans and counselling.");
+
     const set1 = [
       mc("who", "Apply", "A programme invites apparently well people to a test. What are the key facts for its purpose?", 1,
         "Who is invited and why: it flags who may need follow-up.",
@@ -250,6 +265,10 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "purposes", heading: "Four different purposes", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0), prior: true },
       { type: "ask", id: "purpose", q: purpose },
+      { type: "input", key: "well-child", heading: "Check health and development over time", paragraphs: [lesson.explain[1]] },
+      { type: "ask", id: "child-growth", q: child },
+      { type: "input", key: "meal-plan", heading: "Make a plan practical", paragraphs: [lesson.explain[2]] },
+      { type: "ask", id: "plan-support", q: plan },
       { type: "input", key: "worked", heading: "Following one programme through its stages", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "stages", heading: "Name the purpose of each stage", reteachInput: "worked", qs: set1 },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: set2 },

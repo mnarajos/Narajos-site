@@ -14,7 +14,9 @@ window.KeystoneF171Recall = [
     ["What is a false negative screening result?", "A negative result in someone who does have the condition being screened for."],
     ["Why can a vaccination given before exposure reduce risk?", "It primes the immune response, so it can respond more rapidly on later exposure."],
     ["What is the immediate aim of reducing exposure to a disease risk factor?", "To reduce the probability of developing the disease."],
-    ["Why should a positive screen be followed by diagnostic assessment?", "Screening can give false positives, so follow-up helps establish whether the condition is present."]
+    ["Why should a positive screen be followed by diagnostic assessment?", "Screening can give false positives, so follow-up helps establish whether the condition is present."],
+    ["At a routine baby review, a parent wants to discuss feeding and asks about vaccinations. Explain how the visit can support the family as well as check development.", "The clinician can listen to the parent's concerns, discuss feeding and give information about vaccinations. The visit can also check growth and development and arrange further assessment if needed. Other relevant concerns can be discussed too."],
+    ["A person wants a meal plan but cannot buy one of its suggested foods. Explain how counselling could help make the plan practical.", "The professional can listen to the person's circumstances and discuss an affordable alternative that fits their needs and preferences. They can agree a realistic plan and review it later. Other suitable practical adaptations are possible."]
   ]],
   ["4.2.2", "Monitoring", [
     ["What is the purpose of measuring the same health variable over time?", "To detect a trend or change, for example in disease progression or response to treatment."],
