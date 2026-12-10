@@ -49,12 +49,12 @@
     "revise-mass": {
       route: "revise", title: "Calculate percentage change", intro: `<p>In simulated practical results, a potato cylinder starts at 2.50 g and ends at 2.60 g after soaking and blotting.</p>`,
       prompt: "Calculate the percentage change in mass to one decimal place. Include + for a gain in mass or − for a loss.", kind: "number", signed: true, unitLabel: "%", answer: 4, tolerance: 0.000001,
-      hints: ["Subtract the initial mass from the final mass.", "Divide the change by the initial mass, then multiply by 100."], correct: "Correct. (2.60 − 2.50) ÷ 2.50 × 100 = +4.0%. The positive sign indicates a gain in mass.", retry: "Use the initial mass as the denominator and keep the sign. Try again.", model: "+4.0%: (2.60 − 2.50) ÷ 2.50 × 100. The cylinder gained mass.", next: "revise-apply"
+      hints: ["Find final mass minus initial mass. Which mass is the starting value, and how do you express the ratio as a percentage?", "Divide the change by the initial mass, then multiply by 100."], correct: "Correct. (2.60 − 2.50) ÷ 2.50 × 100 = +4.0%. The positive sign indicates a gain in mass.", retry: "Use the initial mass as the denominator and keep the sign. Try again.", model: "+4.0%: (2.60 − 2.50) ÷ 2.50 × 100. The cylinder gained mass.", next: "revise-apply"
     },
     "revise-apply": {
       route: "revise", title: "Apply the calculation again", intro: `<p>A second simulated potato cylinder starts at 2.40 g and ends at 2.26 g after soaking and blotting.</p>`,
       prompt: "Calculate the percentage change in mass to one decimal place. Include + for a gain in mass or − for a loss.", kind: "number", signed: true, unitLabel: "%", answer: -5.8, tolerance: 0.000001,
-      hints: ["Find the final mass minus the initial mass; keep the sign.", "Divide −0.14 g by 2.40 g and multiply by 100."], correct: "Correct. (2.26 − 2.40) ÷ 2.40 × 100 ≈ −5.8%. The cylinder lost mass.", retry: "A fall in mass gives a negative change. Divide by the initial mass and try again.", model: "Approximately −5.8%: (2.26 − 2.40) ÷ 2.40 × 100. The cylinder lost mass.", next: "challenge-loss"
+      hints: ["Find final mass minus initial mass and keep the sign. Which mass is the starting value for the percentage?", "Divide −0.14 g by 2.40 g and multiply by 100."], correct: "Correct. (2.26 − 2.40) ÷ 2.40 × 100 ≈ −5.8%. The cylinder lost mass.", retry: "A fall in mass gives a negative change. Divide by the initial mass and try again.", model: "Approximately −5.8%: (2.26 − 2.40) ÷ 2.40 × 100. The cylinder lost mass.", next: "challenge-loss"
     },
     "challenge-loss": {
       route: "challenge", title: "Identify water loss", intro: `<p>Comparable potato cylinders were placed in different sucrose solutions and weighed before and after soaking. These simulated means come from separate cylinders at each concentration.</p>${table}`,
