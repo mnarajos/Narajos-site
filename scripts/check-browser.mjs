@@ -564,7 +564,6 @@ try{
  assert(await desktop.locator('[data-help-content]').isVisible(),"Keyboard activation must open Help");
  assert(await desktop.locator('input[name="kchoice"]').first().isChecked(),"Opening support must preserve the answer");
  await desktop.getByRole("link",{name:"← Leave this set"}).click();
- await desktop.locator("#leave-confirm").click();
  await desktop.getByRole("link",{name:"← Home",exact:true}).click();
  // Generated skills use the same real DOM checker and navigation protection.
  await desktop.locator('.hb-unit-list a[href="#challenge/f170"]').click();
@@ -591,9 +590,11 @@ try{
   await desktop.locator(".k-feedback.correct").waitFor();
   if(i===2){
    await desktop.reload();await desktop.locator(".k-feedback.correct").waitFor();
+   // Leaving saves and goes, with no box; the set resumes where it was.
+   const setRoute=await desktop.evaluate(()=>location.hash);
    await desktop.getByRole("link",{name:"← Leave this set"}).click();
-   await desktop.locator("#leave-dialog").waitFor({state:"visible"});
-   await desktop.locator("#leave-stay").click();
+   assert(await desktop.locator("#leave-dialog").isHidden());
+   await desktop.goto(base+"/human-biology/"+setRoute);await desktop.locator(".k-feedback.correct").waitFor();
   }
   await desktop.locator('[data-k-action="next"]').click();
  }
@@ -601,12 +602,10 @@ try{
  await desktop.getByRole("button",{name:"Practise this skill again"}).click();
  await desktop.locator(".k-question-view").waitFor();
  await desktop.getByRole("link",{name:"← Leave this set"}).click();
- await desktop.locator("#leave-confirm").click();
  await desktop.getByRole("heading",{name:"Skills practice",exact:true}).waitFor();
  await desktop.getByRole("link",{name:"Resume practice"}).click();
  await desktop.locator(".k-question-view").waitFor();
  await desktop.getByRole("link",{name:"← Leave this set"}).click();
- await desktop.locator("#leave-confirm").click();
  await desktop.goto(base+"/human-biology/#skills/f171/rate");
  await desktop.locator(".k-skill-graph svg").waitFor();
  await screen(desktop,"human-skill-graph");
@@ -704,7 +703,6 @@ try{
  await desktop.getByRole("table",{name:"Fictional booking data"}).waitFor();
  assert(await desktop.getByRole("rowheader",{name:"A · reminder text"}).isVisible());
  await desktop.getByRole("link",{name:"← Leave this set"}).click();
- await desktop.locator("#leave-confirm").click();
  await desktop.waitForURL("**/#challenge/f171");
  await desktop.getByRole("heading",{name:"Health and disease",exact:true,level:1}).waitFor();
 
@@ -715,14 +713,8 @@ try{
  assert(counts.bank>=602,"Live question bank unexpectedly reduced");
  assert.equal(counts.engine,counts.bank,"Live engine did not load the complete question bank");
  assert((await desktop.locator("main").innerText()).length>90,"Question activity is blank");
+ // Saved work: the site home link leaves straight away.
  await desktop.locator("#site-home").click();
- const dialog=desktop.locator("#leave-dialog");
- await dialog.waitFor({state:"visible"});
- await desktop.locator("#leave-stay").click();
- assert((await desktop.evaluate(()=>location.pathname)).startsWith("/human-biology/"),"Cancelled leave left the activity");
- await desktop.locator("#site-home").click();
- await dialog.waitFor({state:"visible"});
- await desktop.locator("#leave-confirm").click();
  await desktop.waitForURL(base+"/");
  await screen(desktop,"homepage");
 
@@ -1184,7 +1176,6 @@ try{
  await navPage.getByRole("button",{name:"Repeat this idea"}).click();
  assert.notEqual(await navPage.evaluate(()=>JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session")).queue[2]),chosenCore);
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
- await navPage.locator("#leave-confirm").click();
  await navPage.setViewportSize({width:390,height:844});
  await navPage.goto(base+"/human-biology/#challenge/f171/build");
  await navPage.getByRole("heading",{name:"Build understanding",exact:true}).waitFor();
@@ -1224,7 +1215,6 @@ try{
  await castQuestion.click();
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
- await navPage.locator("#leave-confirm").click();
  await navPage.getByRole("link",{name:/Clinical case questions/}).click();
  await navPage.getByRole("link",{name:/Follow-up after screening/}).click();
  await navPage.locator("#k-written").fill("Only 45 of the 60 people with a positive screen attended follow-up.");
@@ -1254,7 +1244,6 @@ try{
  await navPage.getByRole("button",{name:"Reveal answer"}).click();
  await navPage.getByText("Expected answer",{exact:true}).waitFor();
  await navPage.getByRole("link",{name:"← Flashcards",exact:true}).click();
- await navPage.locator("#leave-confirm").click();
  await navPage.getByRole("heading",{name:"F171 flashcards",exact:true}).waitFor();
  await navPage.goto(base+"/");
  const phoneTeacherMenu=navPage.locator(".site-nav .teacher-menu");
