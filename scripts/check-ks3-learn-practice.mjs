@@ -24,6 +24,8 @@ try {
       await card.locator(".ks3-check-button").click();
       assert.equal(await card.locator('[data-learning-feedback="correct"]').count(), 1, `${id}: inline answer checked`);
     }
+    assert(await page.getByRole("button", {name: "Try the written Challenge", exact: true}).isVisible(), `${id}: Learn links to the written Challenge`);
+    await page.goto(`${base}/ks3/lesson/?topic=${id}&guided=1&route=challenge`);
     const writing = page.locator("[data-ks3-transfer]");
     assert((await writing.innerText()).includes(prompt), `${id}: authored writing prompt`);
     const draft = `A saved response for ${id}`;
