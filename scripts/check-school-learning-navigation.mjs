@@ -102,7 +102,8 @@ try {
   assert(await wrong.isChecked());
   assert.equal(await question.locator(".school-check-feedback").innerText(), feedback);
   await routes.getByRole("link", {name: /Challenge/}).tap();
-  await page.getByRole("heading", {name: "Site in development", exact: true}).waitFor();
+  await page.getByRole("heading", {name: "Challenge", exact: true}).waitFor();
+  assert(await page.locator("[data-ks3-transfer] textarea").isVisible());
   await page.getByRole("button", {name: "Back to Revise", exact: true}).press("Enter");
   assert(await wrong.isChecked());
   await fitsPhone();
