@@ -1434,7 +1434,7 @@ additions.push({
 additions.push({
  id:"f170-fractionation-guided",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"single",level:"core",
  stem:"A filtered cell homogenate is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
- options:["Pellet P, containing most of the nuclei, which stayed in the first tube.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original filtered homogenate, which was returned to the centrifuge with pellet P.","Only the mitochondria, which had already collected as pellet Q before the second spin."],
+ options:["Pellet P, containing most of the nuclei, which stayed in the first tube.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original filtered homogenate, which was returned to the centrifuge with pellet P.","Only mitochondria that had already formed pellet Q before the second spin began."],
  correct:1,model:"The first supernatant is transferred and spun again. It contains the particles that remained suspended after the first spin.",
  explain:"Follow the actual material moved between tubes. Pellet P stays behind, so it is not spun in the second tube. The second pellet forms from particles in the transferred liquid.",
  optionFeedback:["The first pellet is left in its tube. Follow the liquid transferred into the clean tube.","","The first pellet is not transferred with the supernatant in this procedure.","Pellet Q forms during the second spin; it cannot already be the starting material for that spin."],
