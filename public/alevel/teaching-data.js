@@ -1157,7 +1157,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Reduced hyperpolarisation can bring the membrane closer to threshold. Sufficient net excitation is still needed.",
-        hints: ["Compare the change in inhibition with whether excitation can still reach threshold.", "Reduced hyperpolarisation can bring the membrane closer to threshold. Sufficient net excitation is still needed."],
+        hints: ["Compare the change in inhibition with whether excitation can still reach threshold.", "How does less hyperpolarisation affect the distance to threshold, and what other input matters?"],
       },
       {
         catchup: "a8-transfac",
@@ -1204,7 +1204,7 @@ window.ALevelTeachingFamilies = {
           ["Rate of H release", 1],
         ],
         why: "More J increases inhibitory feedback on H release. The later time course depends on secretion, clearance and other inputs.",
-        hints: ["Find the direct effect of J on the release of H.", "The feedback acts on the release of H."],
+        hints: ["Find the direct effect of J on the release of H.", "How does the strength of inhibition relate to the rate of H release?"],
       },
       {
         catchup: "a1-enzfactors",
@@ -1436,7 +1436,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Release describes an event. Uptake and storage explain the consequence. Insulin is a hormone, not a glucose-hydrolysing enzyme.",
-        hints: ["Ask where glucose can go when its concentration in the blood falls.", "Release describes an event. Uptake and storage explain the consequence. Insulin is a hormone, not a glucose-hydrolysing enzyme."],
+        hints: ["Ask where glucose can go when its concentration in the blood falls.", "Which response connects insulin’s action to a change in blood glucose, rather than only describing an event?"],
       },
       {
         catchup: "a6-adh",
@@ -1452,7 +1452,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "ADH increases the number of aquaporins and therefore water permeability. The same water-potential gradient can then drive faster net water movement by osmosis towards the surrounding tissue fluid.",
-        hints: ["Relate the number of water channels to membrane permeability.", "The water-potential difference is already present. What changes is the ease with which water crosses the membrane."],
+        hints: ["What role do aquaporins play in water movement across the membrane?", "How might the number of channels affect water movement when the water-potential difference stays the same?"],
       },
       {
         catchup: "a6-synapse",
