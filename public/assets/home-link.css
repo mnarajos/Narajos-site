@@ -282,3 +282,12 @@ header.top > .top-inner > a.brand { min-height:44px; }
 header.top > .top-inner :is(a.brand, #bnav a):focus-visible {
   outline:3px solid var(--narajos-focus-ring);outline-offset:3px;
 }
+
+/* Dictionary shortcut shared by the course headers (icon only, same size as the home control). */
+a.header-dictionary{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;min-width:44px;min-height:44px;padding:8px;border:1px solid #d4dcd8;border-radius:10px;background:#fff;color:#24313b;text-decoration:none}
+a.header-dictionary svg{display:block;width:21px;height:21px}
+a.header-dictionary:hover{color:#9b4614;border-color:#c96a25;background:#fff9f3}
+a.header-dictionary:focus-visible{outline:3px solid var(--narajos-focus-ring);outline-offset:3px}
+@media print{a.header-dictionary{display:none}}
+.topbar-inner>a.header-dictionary{margin-left:auto}
+@media(max-width:699px){.topbar-inner:has(>a.header-dictionary){position:relative}.topbar-inner>a.header-dictionary{position:absolute;top:4px;right:0}}
