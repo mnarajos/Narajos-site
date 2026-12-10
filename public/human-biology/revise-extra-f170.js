@@ -101,7 +101,7 @@
 
   // 1.1.1 stem cells and specialised cells
   Q("stem-differentiate", "1.1.1", "core", "Which statement describes differentiation?",
-    ["A cell divides to make two identical cells", "A cell becomes specialised by expressing particular genes", "A cell loses its nucleus and stops working", "A cell moves to a new tissue in the body"], 1,
+    ["A cell divides by mitosis to make two identical cells","A cell becomes specialised by expressing particular genes","A cell loses its nucleus and stops working completely","A cell moves to a new tissue in the body and takes up its role"], 1,
     "Differentiation is the process by which a cell becomes specialised. Different genes are expressed, so the cell develops a structure suited to one function.",
     "What changes in a cell as it becomes specialised?");
   Q("stem-adult-limits", "1.1.1", "apply", "Adult stem cells from bone marrow are used to replace blood cells. Why are they less suitable for replacing nerve cells in the brain?",
@@ -125,7 +125,7 @@
 
   // 1.1.4 membrane transport
   Q("mt-facilitated", "1.1.4", "core", "Glucose moves into a red blood cell through a carrier protein, down its concentration gradient, without using ATP. What is this process?",
-    ["Active transport", "Facilitated diffusion", "Osmosis", "Exocytosis"], 1,
+    ["Active transport","Facilitated diffusion","Simple diffusion","Co-transport with sodium"], 1,
     "Movement down a gradient through a protein, without ATP, is facilitated diffusion. Active transport moves substances against a gradient and uses ATP.",
     "Is the movement down or against the gradient, and is ATP used?");
   Q("mt-osmosis", "1.1.4", "core", "A red blood cell is placed in a solution with a higher water potential than its cytoplasm. What happens?",
@@ -165,7 +165,7 @@
     "A tissue is a group of similar cells working together. Smooth muscle is a tissue; the stomach is an organ and the digestive system is an organ system.",
     "Which option is a group of similar cells?");
   Q("org-system", "1.2.1", "core", "The heart, arteries, veins and capillaries work together to transport blood. What is this group?",
-    ["A tissue", "An organ", "An organ system", "A cell type"], 2,
+    ["A tissue layer", "A single organ", "An organ system", "A cell population"], 2,
     "Several organs and vessels cooperating for one function form an organ system, here the circulatory system.",
     "How many organs are involved?");
   Q("org-order", "1.2.1", "core", "Which sequence shows increasing levels of organisation?",
@@ -189,7 +189,7 @@
     "Contraction of smooth muscle in the gut wall moves food along. Absorption depends on the epithelium.",
     "What does the muscle in the gut wall do?");
   Q("org-blood-tissue", "1.2.1", "core", "Why is blood described as a tissue?",
-    ["It is pumped by an organ", "It is made of cells and plasma that together carry out transport", "It contains only red blood cells", "It is found inside blood vessels"], 1,
+    ["It is pumped by an organ called the heart round the body", "It is made of cells and plasma that together carry out transport", "It contains only red blood cells that carry out transport", "It is found inside blood vessels and flows around the whole body"], 1,
     "Blood is made of several kinds of cell in plasma that work together for transport and defence, so it is a tissue.",
     "What are the components of blood?");
 
@@ -209,7 +209,7 @@
 
   // 1.2.3 cultures and organoids
   Q("cul-aseptic", "1.2.3", "core", "Why is aseptic technique used when growing human cells in culture?",
-    ["To make the cells divide faster", "To stop microorganisms contaminating the culture", "To turn the cells into an organoid", "To supply nutrients to the cells"], 1,
+    ["To make the cells divide faster in the culture", "To stop microorganisms contaminating the culture", "To turn the cells into a small organoid in the dish", "To supply the cells with nutrients and oxygen"], 1,
     "Microorganisms in a culture can outgrow or harm the human cells. Aseptic technique keeps them out.",
     "What could get into the culture from outside?");
   Q("cul-medium", "1.2.3", "core", "Which condition must be controlled for human cells to grow in culture?",
@@ -217,7 +217,7 @@
     "Human cells need a medium with nutrients at a suitable temperature and pH, kept free of microorganisms.",
     "What conditions do enzymes in cells depend on?");
   Q("cul-invitro", "1.2.3", "core", "What does in vitro mean?",
-    ["Inside a living organism", "Outside the body, for example in a laboratory dish", "In a computer simulation", "In a clinical trial with patients"], 1,
+    ["Inside a living organism, for example a mouse model","Outside the body, for example in a laboratory dish","In a computer simulation of the cells’ behaviour","In a clinical trial with volunteer patients in a hospital"], 1,
     "In vitro describes work done outside a living organism, such as cells in culture. In vivo means inside a living organism.",
     "Is the work inside or outside a body?");
   Q("cul-animal", "1.2.3", "apply", "A company tests a new medicine on human liver organoids before testing it in animals. Which benefit does this give?",
@@ -278,7 +278,7 @@
     ["It contains less oxygen, because some deoxygenated blood mixes with it", "It contains more oxygen than normal", "It goes straight to the lungs only", "It is unaffected"], 0,
     "Blood can pass through the hole, so oxygenated and deoxygenated blood mix and less oxygen reaches the body.", "What does the septum normally keep apart?");
   Q("hs-pulmonary", "2.1.2", "core", "Which vessel carries deoxygenated blood from the heart to the lungs?",
-    ["Pulmonary artery", "Pulmonary vein", "Aorta", "Vena cava"], 0,
+    ["Pulmonary artery", "Pulmonary vein", "Coronary artery", "Superior vena cava"], 0,
     "The pulmonary artery leaves the right ventricle and carries deoxygenated blood to the lungs.", "Arteries carry blood away from the heart.");
   Q("hs-capillary", "2.1.2", "apply", "Why are capillary walls one cell thick?",
     ["To give a short distance for exchange with tissues", "To withstand high blood pressure", "To contract and pump blood", "To prevent any substance leaving the blood"], 0,
@@ -303,7 +303,7 @@
 
   // 2.1.4 transplants and artificial organs
   Q("tr-living", "2.1.4", "core", "Why can a kidney be transplanted from a living donor?",
-    ["A person can live with one working kidney", "Kidneys regrow after removal", "The donor's immune system is removed", "Kidneys have no antigens"], 0,
+    ["A person can live with one working kidney","Kidneys regrow in the donor after removal","The donor's immune system is switched off","Kidneys carry no antigens on their cells"], 0,
     "One healthy kidney can carry out enough filtration, so a living person can donate the other.", "How many kidneys does a person need?");
   Q("tr-dialysis", "2.1.4", "core", "What does dialysis do for a person whose kidneys have failed?",
     ["It removes wastes such as urea from the blood", "It replaces the kidney permanently", "It stops the immune system working", "It makes new kidney cells"], 0,
@@ -404,7 +404,7 @@
     ["Beta cells are destroyed and little insulin is made", "Cells stop responding properly to insulin", "Too much glucagon is made", "The kidneys absorb too much glucose"], 0,
     "In type 1 diabetes the immune system destroys beta cells, so insulin production is very low.", "Is insulin missing, or is the response reduced?");
   Q("db-type2", "3.1.2", "core", "What is a main feature of type 2 diabetes?",
-    ["Target cells respond less to insulin", "No insulin is ever made", "It always starts in early childhood", "It is caused by a virus"], 0,
+    ["Target cells respond less to insulin", "No insulin is ever made by the pancreas", "It always starts in early childhood", "It is caused by a virus in the pancreas"], 0,
     "Type 2 diabetes involves reduced response of target cells to insulin, often with reduced insulin release later.", "What happens to the response to insulin?");
   Q("db-treat1", "3.1.2", "apply", "Why is type 1 diabetes treated with insulin injections rather than diet alone?",
     ["The body cannot make enough insulin", "Diet has no effect on blood glucose", "Insulin tablets are not available", "Injections cure the condition"], 0,
@@ -427,7 +427,7 @@
     ["Few synapses are involved and the conscious brain is bypassed", "Impulses travel faster in reflexes", "Reflexes use hormones", "Reflexes have no synapses"], 0,
     "A reflex arc passes through the spinal cord with few synapses, without waiting for conscious processing.", "What does a reflex not involve?");
   Q("rf-myelin", "3.2.1", "core", "What does the myelin sheath do?",
-    ["Increases the speed of impulse conduction", "Releases neurotransmitter", "Detects stimuli", "Stores glucose for the neurone"], 0,
+    ["Increases the speed of impulse conduction", "Releases neurotransmitter at the synapse", "Detects stimuli in the environment", "Stores glucose for use by the neurone"], 0,
     "Myelin insulates the axon, so impulses jump between gaps and travel faster.", "What does insulation change?");
   Q("rf-synapse", "3.2.1", "core", "How is a signal passed across a synapse?",
     ["A neurotransmitter diffuses across the gap and binds receptors", "The electrical impulse jumps directly across", "A hormone is carried in blood", "The two neurones fuse together"], 0,
@@ -438,7 +438,7 @@
 
   // 3.2.2 brain and spinal cord
   Q("br-cord", "3.2.2", "core", "What is a role of the spinal cord?",
-    ["It carries impulses between the brain and body and coordinates some reflexes", "It releases hormones into the blood", "It stores memories", "It pumps cerebrospinal fluid"], 0,
+    ["It carries impulses between the brain and body and coordinates some reflexes", "It releases hormones into the blood that control the pituitary gland", "It stores long-term memories and controls conscious thinking in the brain", "It pumps cerebrospinal fluid around the brain and the whole body"], 0,
     "The spinal cord relays information between the brain and the body and is the centre for many reflexes.", "What runs between the brain and the body?");
   Q("br-cord-injury", "3.2.2", "apply", "A spinal cord injury in the neck stops impulses passing that point. Which effect is most likely?",
     ["Loss of movement and sensation below the injury", "Loss of vision", "Loss of memory", "Increased heart rate only"], 0,
@@ -522,7 +522,7 @@
     ["The number and quality of eggs decrease", "The uterus stops existing", "Sperm cannot reach the uterus", "FSH is no longer made"], 0,
     "Follicle numbers fall and egg quality declines with age, reducing fertility.", "What happens to follicles with age?");
   Q("ag-male", "3.3.3", "core", "How does fertility usually change with age in males?",
-    ["It declines gradually, but sperm production continues", "It stops completely at a fixed age", "It increases with age", "It is not affected at all"], 0,
+    ["It declines gradually, but sperm production continues", "It stops completely at a fixed age for every man", "It increases steadily with age as more sperm are made", "It is not affected at all by the age of the man"], 0,
     "Sperm production continues but quality and quantity may decline gradually.", "Is the change sudden or gradual?");
   Q("ag-psa", "3.3.3", "apply", "An older man has difficulty starting urination. Why should a clinician investigate further rather than assume benign enlargement?",
     ["Other conditions can cause similar symptoms", "Benign enlargement never causes symptoms", "Urination is not affected by the prostate", "The symptom proves cancer"], 0,
@@ -549,7 +549,7 @@
     ["Their thick peptidoglycan wall retains the crystal violet stain", "They have an outer membrane that holds the stain", "They have no cell wall", "They contain chlorophyll"], 0,
     "A thick peptidoglycan layer keeps the crystal violet stain after decolourising.", "Which layer is thick in Gram-positive bacteria?");
   Q("bc-gram-neg", "4.1.1", "core", "Why do Gram-negative bacteria appear pink or red after Gram staining?",
-    ["Their thin wall loses crystal violet, so they take up the counterstain", "They are larger than Gram-positive bacteria", "They lack a cell membrane", "They make a pink pigment"], 0,
+    ["Their thin wall loses crystal violet, so they take up the counterstain", "They are larger than Gram-positive bacteria, so the dye spreads out", "They lack a cell membrane, so the crystal violet leaks straight out", "They make a pink pigment that hides the purple dye after staining"], 0,
     "A thin peptidoglycan layer and outer membrane mean crystal violet is washed out, so the counterstain shows.", "What happens at the decolourising step?");
   Q("bc-antibiotic", "4.1.1", "apply", "Penicillin interferes with building peptidoglycan. Why does it harm bacteria but not human cells?",
     ["Human cells do not make peptidoglycan", "Human cells have thicker walls", "Penicillin cannot enter the body", "Human cells have no ribosomes"], 0,
@@ -589,7 +589,7 @@
 
   // 4.1.3 where bacteria are found
   Q("sm-skin", "4.1.3", "core", "Why are bacteria found on healthy skin?",
-    ["Skin provides surfaces and nutrients where many bacteria live without causing disease", "All skin bacteria cause infection", "Bacteria are only found on injured skin", "Skin is sterile"], 0,
+    ["Skin provides surfaces and nutrients where many bacteria live without causing disease", "All skin bacteria cause infection, so healthy skin is kept sterile", "Bacteria are only found on injured skin, where they feed on the damaged cells", "Skin is sterile because its surface is too dry and acidic for any bacteria"], 0,
     "The skin has a normal community of microbes, most of which are harmless.", "Is the skin sterile?");
   Q("sm-colon", "4.1.3", "core", "Which part of the gut has the densest community of bacteria?",
     ["Colon", "Stomach", "Oesophagus", "Mouth only"], 0,
@@ -604,10 +604,10 @@
     ["To reduce the chance of growing human pathogens", "Bacteria do not grow at 37 °C", "Agar melts at 37 °C", "To kill all bacteria"], 0,
     "Many human pathogens grow best near body temperature, so a lower temperature reduces the risk.", "Which bacteria grow best at body temperature?");
   Q("sm-flame", "4.1.3", "core", "Why is an inoculating loop heated in a flame until red hot before use?",
-    ["To kill microorganisms on it", "To make it bend more easily", "To dry the agar", "To add nutrients"], 0,
+    ["To kill microorganisms on it", "To make it bend more easily", "To dry the surface of the agar", "To add nutrients to the loop"], 0,
     "Heating sterilises the loop so it does not carry unwanted microbes into the culture.", "What could be on the loop?");
   Q("sm-lid", "4.1.3", "core", "Why is the lid of a Petri dish taped but not sealed all round?",
-    ["To stop it being opened, while letting oxygen in and preventing anaerobic pathogens growing", "To keep all air out", "To let bacteria escape", "To make the plate lighter"], 0,
+    ["To stop it being opened, while letting oxygen in and preventing anaerobic pathogens growing", "To keep all air out so that only anaerobic bacteria can grow on the agar", "To let bacteria escape from the agar so that their numbers do not become dangerous", "To make the plate lighter so that several plates can be stacked safely in the incubator"], 0,
     "Partial taping prevents accidental opening and keeps conditions aerobic.", "Why does oxygen matter?");
   Q("sm-mucus", "4.1.3", "apply", "How do mucous membranes help limit infection by bacteria?",
     ["Mucus traps microbes and epithelial cells form a barrier", "Mucus feeds the bacteria", "They are not linked to infection", "They release antibiotics"], 0,
@@ -621,7 +621,7 @@
     ["800", "300", "600", "400"], 0,
     "One hour is 3 generations: 100 × 2³ = 800.", "How many divisions happen in an hour?");
   Q("gr-lag", "4.1.4", "core", "Why is there a lag phase when bacteria are added to fresh medium?",
-    ["Cells are making enzymes and adjusting before dividing", "All the bacteria are dying", "The nutrients have run out", "Waste has built up"], 0,
+    ["Cells are making enzymes and adjusting before dividing", "All the bacteria are dying because of the new medium", "The nutrients have already run out and the cells have stopped dividing", "Waste has built up and is slowing the growth of the cells"], 0,
     "In the lag phase, bacteria prepare for growth by making enzymes and other molecules.", "What must happen before division?");
   Q("gr-decline", "4.1.4", "apply", "Why does a closed culture eventually enter a decline phase?",
     ["Nutrients run out and toxic wastes build up", "The bacteria become a fungus", "Oxygen increases", "Cells divide faster"], 0,
@@ -652,10 +652,10 @@
 
   // 4.2 gut microbiota
   Q("mb-vitamin", "4.2", "core", "Which is a benefit attributed to gut bacteria?",
-    ["Producing some vitamins such as vitamin K", "Producing insulin", "Pumping blood", "Making red blood cells"], 0,
+    ["Producing some vitamins such as vitamin K", "Producing insulin for the pancreas", "Making bile that digests fats in the gut", "Making red blood cells in the large intestine"], 0,
     "Some gut bacteria make vitamins, including vitamin K.", "What can bacteria make?");
   Q("mb-fibre", "4.2", "core", "How do gut bacteria help with digestion of dietary fibre?",
-    ["They ferment fibre that human enzymes cannot digest", "They make stomach acid", "They absorb all glucose", "They produce bile"], 0,
+    ["They ferment fibre that human enzymes cannot digest", "They make stomach acid to dissolve the fibre", "They absorb all glucose before the fibre reaches the colon", "They produce bile to break the fibre into fatty acids"], 0,
     "Human enzymes cannot break down much fibre, but gut bacteria ferment it.", "Can human enzymes digest fibre?");
   Q("mb-compete", "4.2", "apply", "How can a healthy gut microbiota protect against some pathogens?",
     ["By competing for nutrients and space", "By producing antibodies", "By killing human cells", "By raising stomach pH"], 0,

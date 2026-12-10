@@ -23,12 +23,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "core",
       "stem": "A cell is producing large quantities of lipids for new membranes. Which organelle is especially involved?",
-      "options": [
-        "Smooth endoplasmic reticulum",
-        "Rough endoplasmic reticulum",
-        "Lysosome",
-        "Nucleolus"
-      ],
+      "options": ["Smooth endoplasmic reticulum","Rough endoplasmic reticulum","Free cytoplasmic ribosomes","Nuclear envelope pores"],
       "correct": 0,
       "model": "Smooth endoplasmic reticulum",
       "explain": "Smooth ER synthesises lipids, including phospholipids, used to build membranes.",
@@ -672,12 +667,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "core",
       "stem": "Which change is central to type 1 diabetes?",
-      "options": [
-        "Autoimmune destruction of pancreatic beta cells",
-        "Excess production of insulin by beta cells",
-        "Loss of haemoglobin in red blood cells",
-        "Increased secretion of ADH"
-      ],
+      "options": ["Autoimmune destruction of pancreatic beta cells","Excess production of insulin by beta cells","Reduced response of liver cells to insulin","Overproduction of glucagon by alpha cells"],
       "correct": 0,
       "model": "Autoimmune destruction of beta cells",
       "explain": "Loss of beta-cell function causes marked insulin deficiency.",
