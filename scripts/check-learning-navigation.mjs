@@ -88,14 +88,12 @@ export async function checkLearningNavigation(browser, base) {
     await main.locator(".k-question-paper").waitFor();
     assert.equal(await main.locator("h1").textContent(), question);
     await overview.press("Enter");
-    await leave.press("Enter");
     await main.getByRole("heading", { name: "Continue learning" }).waitFor();
     await main.getByRole("link", { name: /Resume F171/ }).press("Enter");
     await main.locator(".k-question-paper").waitFor();
     assert.equal(await main.locator("h1").textContent(), question);
 
     await go("home"); // Accept the same guard for a direct address change.
-    await leave.press("Enter");
     // Saved written drafts: use a lesson that still has the step-by-step layout. One-page lessons keep their
     // answers in their own saved record, which the sequence checks cover.
     const stagedKey = await page.evaluate(() => Object.entries(window.KeystoneHumanLessons).find(([key, lesson]) =>
@@ -118,7 +116,6 @@ export async function checkLearningNavigation(browser, base) {
     await main.getByRole("heading", { name: "Recall the biology" }).waitFor();
     await main.locator("#typed").fill("A saved recall attempt");
     await overview.press("Enter");
-    await leave.press("Enter");
     const saved = main.getByRole("region", { name: "Continue learning" });
     await saved.getByText("Other saved activities", { exact: true }).press("Enter");
     assert.equal(await saved.getByRole("link").count(), hasDraft ? 3 : 2);
