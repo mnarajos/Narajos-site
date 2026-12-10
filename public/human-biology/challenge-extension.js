@@ -594,9 +594,12 @@ var additions=[
       ]
     },
     "markPoints": [
-      "Calculate and compare the proportions: 64/80 = 80% and 35/50 = 70%, a difference of 10 percentage points.",
-      "The reminder group had higher attendance. The clinics may differ in other ways, such as appointment times or transport access.",
-      "A fairer comparison would allocate reminder or no reminder within the same clinic, record follow-up over the same period and use the same definition of attendance."
+      "Attendance was 64/80 = 80% at clinic A (reminder text) and 35/50 = 70% at clinic B (no reminder).",
+      "The reminder clinic's attendance was 10 percentage points higher, which is consistent with a benefit.",
+      "The clinics may differ in other ways, such as appointment times or transport access, which could explain part of the difference.",
+      "With groups of 80 and 50, part of a 10-point difference could be due to chance.",
+      "A fairer comparison allocates reminder or no reminder within the same clinic, ideally at random.",
+      "Follow-up should be recorded over the same period using the same definition of attendance."
     ],
     "model": "Attendance was 80% at clinic A and 70% at clinic B, so the reminder clinic was 10 percentage points higher. This is consistent with a benefit, but the comparison also changes the clinic. Easier transport or more convenient appointments at clinic A could explain part of the difference. Comparing people randomly allocated to reminder and no-reminder groups within the same clinic would give better evidence about the effect of reminders.",
     "explain": "Compare proportions because the groups differ in size. Then explain exactly what else differs and why it matters.",
@@ -642,9 +645,12 @@ var additions=[
       ]
     },
     "markPoints": [
-      "Both sites have 50 loans. Confirmed returns are 36/50 (72%) at A and 28/50 (56%) at B.",
-      "Fifteen records are unknown at B, compared with two at A. Counting all unknowns as outstanding could understate the true return rate, especially at B.",
-      "Check original records using the same rules. Keep unknowns visible or report a range. B could have 28 to 43 returns, so the ranking could change."
+      "Both sites have 50 loans; confirmed returns are 36/50 (72%) at A and 28/50 (56%) at B.",
+      "Site B has 15 records with unknown status, compared with 2 at site A.",
+      "Counting every unknown record as outstanding could understate the true return rate, especially at B.",
+      "B could have anywhere from 28 to 43 returns, so the ranking of the sites could change.",
+      "The unknown records should be checked against original records using the same rules at both sites.",
+      "Until they are checked, unknowns should stay visible or be reported as a range, not as a single figure."
     ],
     "model": "Site A has 36 confirmed returns and Site B has 28, out of 50 loans each. However, B also has 15 unknown records and A only two. If ten of B's unknown records were confirmed as returned, B's total would rise to 38 and the comparison could change. I would verify the missing records in both sites using the same rules and report unresolved cases separately.",
     "explain": "A missing value should stay visible. Check how it could alter the comparison before ranking the sites.",
@@ -667,9 +673,14 @@ var additions=[
     "caseTitle": "Sharing a service summary",
     "stem": "A fictional community service wants to publish a report about missed appointments. One option gives counts for each age band and location. Another shares a record for each visit with a code, exact age, and date. Discuss what the service should publish to help explain patterns while protecting privacy.",
     "markPoints": [
-      "Grouped counts can show broad patterns with fewer identifying details. Very small groups can still make individuals easier to recognise.",
-      "Coded records allow more detailed analysis, but exact age, date and location can sometimes combine with other information to identify a person.",
-      "Recommend a proportionate approach and justify it. Publish aggregated data with sensible grouping or combine small groups. Keep detailed records restricted to authorised analysis where needed."
+      "Grouped counts by age band and location show broad patterns with fewer identifying details.",
+      "Very small groups, such as one or two visits, can still make individuals easier to recognise.",
+      "Coded visit records allow more detailed analysis of the causes of missed appointments.",
+      "Exact age, date and location can combine with other information to identify a person even when names are removed.",
+      "Combining small groups reduces the risk of identification.",
+      "Detailed records should be restricted to authorised staff with a defined need, sharing only the fields required.",
+      "The purpose is to explain overall patterns, so aggregated data may be enough to meet it.",
+      "A justified recommendation weighs the benefit of detail against the privacy risk and states the safeguards."
     ],
     "model": "I would publish grouped counts because the purpose is to explain overall patterns in attendance. Local counts can still disclose information where a group contains only one or two visits, so I would combine small groups and explain how the figures were prepared. Coded visit records could help an authorised team check causes in more detail, but exact dates and ages could be combined with other information to work out who attended. Restrict those records to staff with a defined need and share only the fields required for that analysis.",
     "explain": "Tie the recommendation to the intended audience, the required detail and the possibility of identifying someone from several fields together.",
@@ -1060,16 +1071,19 @@ additions.push(...[
     "area": 4,
     "section": "4.2.2",
     "stem": "A trainee says the higher readings after a walk show that a monitor is unreliable. Analyse the evidence and suggest a better check of repeatability.",
-    "model": "Resting values are close together, and all values after walking are higher. There is a systematic change in measurement conditions, so the results could reflect physiology. Use repeated readings with the same person, device, and resting conditions to assess variation.",
+    "model": "Readings within each condition are close together: 122 to 124 mmHg at rest and 146 to 150 mmHg after walking, so the monitor gives repeatable results. The mean rises from about 123 to 148 mmHg, which is the direction expected after exercise, so the data do not support the claim that the monitor is unreliable; the change in condition is the more likely cause. To check repeatability properly, take several readings from the same person with the same device, arm, posture and rest time, and compare how far they vary. Accuracy would need a separate comparison with a validated reference device.",
     "explain": "Compare both sets and separate measurement variation from changes in the person.",
     "misconception": "Higher readings under a different condition do not by themselves show an instrument fault.",
     "level": "stretch",
     "samAligned": false,
     "type": "written",
     "markPoints": [
-      "Resting values are close together, and all values after walking are higher.",
-      "There is a systematic change in measurement conditions, so the results could reflect physiology.",
-      "Use repeated readings with the same person, device, and resting conditions to assess variation."
+      "Readings within each condition are close together (122 to 124 mmHg at rest, 146 to 150 mmHg after walking), which suggests repeatable measurements.",
+      "The mean after walking (148 mmHg) is about 25 mmHg higher than the mean at rest (123 mmHg).",
+      "Exercise is expected to raise blood pressure, so the difference is more likely to reflect the change in condition than an unreliable monitor.",
+      "These data cannot show whether the monitor is accurate, because there is no reference measurement.",
+      "Repeatability is checked by taking several readings from the same person with the same device under the same conditions.",
+      "Posture, arm position and rest time between readings should be controlled so that only repeatability is being tested."
     ],
     "marks": 6,
     "caseTitle": "Resting and post-activity blood pressure",
@@ -1100,17 +1114,21 @@ additions.push(...[
     "area": 5,
     "section": "5.2",
     "stem": "A fictional service compares outcomes for two approaches to supporting fractures. Discuss whether the results justify choosing either approach for a new patient.",
-    "model": "Calculate the proportions with alignment maintained: 36/40 = 90% and 43/50 = 86%. The lower proportion is in a group with more unstable fractures at the start. This could affect the outcome independently of the method. Consider whether alignment was measured in the same way and whether the outcomes include recovery, pain, or complications. For a new patient, consider fracture stability and relevant evidence in comparable cases. These data alone do not establish which treatment is better.",
+    "model": "Alignment was maintained in 90% of external cast cases (36/40) and 86% of internal fixation cases (43/50), a small difference. However, only 15% of cast cases were unstable at the start, compared with 68% of fixation cases, so the groups are not comparable and the starting condition may explain much of the difference. Fixation kept alignment in most cases despite the far higher proportion of unstable fractures, but the table does not give outcomes separately for stable and unstable fractures. Alignment is also only one outcome: recovery, pain and complications matter, and alignment should be measured in the same way and at the same time in both groups. For a new patient, fracture stability and results in comparable cases should guide the choice; these data alone do not show which approach is better.",
     "explain": "Weigh what the comparison shows, the systematic group differences and the information needed for a decision.",
     "misconception": "A higher percentage in one group does not remove confounding by the initial severity.",
     "level": "stretch",
     "samAligned": false,
     "type": "written",
     "markPoints": [
-      "Calculate the proportions with alignment maintained: 36/40 = 90% and 43/50 = 86%.",
-      "The lower proportion is in a group with more unstable fractures at the start. This could affect the outcome independently of the method.",
-      "Consider whether alignment was measured in the same way and whether the outcomes include recovery, pain, or complications.",
-      "For a new patient, consider fracture stability and relevant evidence in comparable cases. These data alone do not establish which treatment is better."
+      "Alignment was maintained in 36/40 = 90% of external cast cases and 43/50 = 86% of internal fixation cases.",
+      "A difference of 4 percentage points is small and could be due to chance with these numbers of cases.",
+      "Only 6/40 = 15% of cast cases were unstable at the start, compared with 34/50 = 68% of fixation cases.",
+      "The groups therefore differ in starting condition, so the method alone may not explain the result.",
+      "Outcomes should be compared separately for stable and for unstable fractures, but the table does not give that breakdown.",
+      "Alignment is only one outcome; recovery, pain and complications also matter.",
+      "Alignment should be measured in the same way and at the same time in both groups.",
+      "For a new patient, fracture stability and results in comparable cases should guide the choice, because these data alone do not show which approach is better."
     ],
     "marks": 9,
     "caseTitle": "Comparing fracture support outcomes",
@@ -1354,7 +1372,7 @@ additions.push({
 additions.push({
  id:"f170-gamete-contributions",unit:"f170",area:1,section:"1.1.1",catchup:"3.3.1",type:"written",level:"apply",
  stem:"A student argues that either gamete could supply all the materials for the first stages of development because both contribute a set of chromosomes. Use one feature of each gamete to evaluate that argument.",
- markPoints:["A feature of the sperm is linked to delivery of its haploid nucleus, such as the flagellum providing propulsion or the acrosome helping penetration.", "The oocyte contributes a haploid set and substantial cytoplasm with organelles and stored molecules used in early development.", "Equal numbers of chromosomes do not imply equal contributions of cytoplasmic material."],
+ markPoints:["A feature of the sperm is linked to delivery of its haploid nucleus, such as the flagellum providing propulsion or the acrosome helping penetration.", "The oocyte contributes substantial cytoplasm containing organelles and stored molecules used in early development.", "Equal numbers of chromosomes do not imply equal contributions of cytoplasmic material."],
  model:"A sperm transports its chromosomes in a small, mobile cell. The large oocyte supplies chromosomes and most of the cytoplasm, including organelles and stored molecules for early development. A chromosome count misses that functional difference.",
  explain:"Connect the structure of each gamete to a contribution. Accept egg cell or ovum for the female gamete here, and tail or flagellum for the sperm's propulsive structure.",
  misconception:"A chromosome count measures only one part of a gamete's contribution.", hintCue:"Think about what surrounds the chromosomes in each cell."
@@ -1393,7 +1411,7 @@ additions.push({
 },{
  id:"f170-vesicle-directions",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"written",level:"apply",
  stem:"In film A, a protein particle outside a cell becomes enclosed as the surface pinches inward. In film B, a sac of protein inside joins the surface and its contents appear outside. Explain how each protein changes location without passing through lipid tails.",
- markPoints:["In A, endocytosis encloses the outside material in a vesicle.","In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.","In both cases the membrane changes shape or joins another membrane. The protein stays on the same side of the lipid boundary."],
+ markPoints:["In A, endocytosis encloses the outside material in a vesicle.", "In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.", "In neither case does the protein cross the hydrophobic interior of the bilayer; the membrane bends or fuses instead."],
  model:"A pocket of surface membrane encloses the particle during endocytosis. In B, fusion during exocytosis opens the vesicle lumen to the outside. Neither protein has to diffuse through the hydrophobic interior.",
  explain:"Describe the direction, the membrane event and where the cargo ends up. A receptor may help select cargo, but binding alone cannot explain the movement.",
  misconception:"A macromolecule in a vesicle need not cross the phospholipid core.",hintCue:"Track the membrane around the cargo in each film."
@@ -1418,7 +1436,7 @@ additions.push({
 },{
  id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"apply",
  stem:"In kidney sample K the proximal tubule cells retain their brush border, but ATP supply falls and less glucose is recovered from the filtrate. In liver sample L, pulse labelling shows new plasma protein accumulating in rough ER while less appears outside. Explain why intact microvilli in K and abundant rough ER in L are insufficient evidence of normal function.",
- markPoints:["Microvilli provide membrane area for uptake in K.","Reduced ATP can weaken the ion gradient maintained by pumps, reducing glucose reabsorption.","L can still make protein in rough ER. Less release with accumulation suggests a later delivery or secretion problem."],
+ markPoints:["Microvilli provide membrane area for uptake in K.", "Reduced ATP can weaken the ion gradient maintained by pumps, reducing glucose reabsorption.", "L can still make protein in rough ER, so abundant rough ER does not show normal function.", "Protein accumulating with less released suggests a problem later in delivery or secretion."],
  model:"K has absorptive surface area, but reabsorption also depends on gradients maintained using ATP. In L the protein is made, but transfer through the secretory pathway must also work. The readings do not locate one precise fault in L.",
  explain:"Use the readout of solute recovery or protein release. The abundance of a structure cannot establish the rate of a process that needs several steps.",
  misconception:"Seeing the expected structures cannot establish that their whole pathway works.",hintCue:"After identifying each structure, ask which other step is needed for the measured output."
@@ -1435,7 +1453,7 @@ additions.push({
 },{
  id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",
  stem:"A laboratory spins a filtered homogenate. Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
- markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.","During the stronger second spin, some sedimented and collected in pellet B.","The identified organelles in A and C show that they are not all in B. Finding many in B does not show that other components are absent; further evidence is needed to establish purity."],
+ markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.", "During the stronger second spin, some sedimented and collected in pellet B.", "Target organelles identified in A and C show that they are not all in B.", "Finding many in B does not show that other components are absent, so further evidence is needed to establish purity."],
  model:"Some of the organelles remained in the first supernatant and were transferred to the second tube. They sedimented into B in the stronger spin. Intact target organelles were also identified in A and C. Finding many in B does not show that B contains no other material, so its purity needs further evidence.",
  explain:"Separate recovery from purity. The count identifies where the target organelles are found; identifying possible contaminants requires evidence about other components.",
  misconception:"A fraction can contain many target organelles alongside other components, and some target organelles can occur in other fractions.",hintCue:"Trace what was transferred between the two spins. What does a count of target organelles tell you about other components?"
@@ -1455,11 +1473,7 @@ additions.push({
 },{
  id:"f170-lung-diffusion-compare",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3",type:"written",level:"apply",
  stem:"One lung sample, from a patient with emphysema, has many broken walls between alveoli. Another, from a patient with pulmonary fibrosis, has scarring that thickens the barrier between air and blood. Which condition reduces the surface area for gas exchange? Which increases diffusion distance? Explain how either change can reduce oxygen uptake.",
- markPoints:[
-  "Destruction of alveolar walls in emphysema reduces the surface area available for gas exchange.",
-  "Thickening and scarring in pulmonary fibrosis increase the diffusion distance between alveolar air and blood.",
-  "Explain either mechanism: less area is available for oxygen to cross at the same time, or oxygen has to travel further. Either can reduce oxygen transfer per unit time when other factors are similar."
- ],
+ markPoints:["Destruction of alveolar walls in emphysema reduces the surface area available for gas exchange.", "Thickening and scarring in pulmonary fibrosis increase the diffusion distance between alveolar air and blood.", "Either a smaller area or a longer diffusion path reduces the oxygen crossing per unit time when other factors are similar."],
  model:"Loss of alveolar walls in emphysema reduces the surface area. Scarring in pulmonary fibrosis makes the barrier thicker and increases diffusion distance. In pulmonary fibrosis, for example, oxygen has further to diffuse, so less can enter the blood per unit time if other factors are similar.",
  explain:"Separate the size of the exchange surface from the thickness of the barrier. Both changes can reduce diffusion rate.",
  misconception:"Breaking down the walls removes some exchange surface. Thickening the walls lengthens the route through the barrier.",

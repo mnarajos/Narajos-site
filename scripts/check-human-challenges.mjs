@@ -27,6 +27,7 @@ load("human-biology/exam-precision-questions.js");
 load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
+load("human-biology/mark-notes.js");
 load("human-biology/challenge.js");
 load("human-biology/companion.js");
 const db=window.KeystoneHumanChallenges,app=window.KeystoneHumanChallenge,companion=window.KeystoneHumanCatchup;
@@ -135,7 +136,17 @@ for(const q of db.questions){
  if(q.type==="order")assert(q.items.length>=3,"Too short sequence: "+q.id);
  if(q.type==="written")assert(q.markPoints.length>=2,"Unscaffolded written response: "+q.id);
  if(q.marks)assert(q.type==="written"&&(q.marks===6||q.marks===9),"Unexpected extended-answer mark count: "+q.id);
+ if(q.type==="written"){
+  assert(q.markPoints.every(p=>!/^(Explain|Link|Consider|Identify|Describe|Make|Discuss|Reach|Weigh|Recommend|Evaluate|Justify|Relate)\b/.test(p)),"Mark points must state content, not instructions: "+q.id);
+  if(q.marks)assert(q.markPoints.length>=(q.marks===6?6:7)&&q.model!==q.markPoints.join(" "),"Six- and nine-mark questions need enough indicative content and a written model answer: "+q.id);
+  if(q.markNotes){
+   assert.equal(q.markNotes.length,q.markPoints.length,"Marking notes must match the mark points: "+q.id);
+   assert(q.markNotes.every(n=>Array.isArray(n.accept)&&n.accept.length>=1&&Array.isArray(n.notEnough)),"Each mark point needs an accepted wording: "+q.id);
+  }
+ }
 }
+assert(Object.keys(db.markNotes).every(id=>db.questions.some(q=>q.id===id&&q.type==="written")),"Marking notes refer to a missing written question");
+assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nine-mark question needs marking notes");
 assert.equal(db.questions.filter(q=>q.warmup).length,86,"Warm-up coverage");
 assert.equal(db.questions.filter(q=>q.type==="best").length,12,"Two-step reasoning coverage");
 assert.equal(db.questions.filter(q=>q.subtype==="error").length,4,"Misconception correction coverage");

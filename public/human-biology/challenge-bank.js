@@ -1396,12 +1396,14 @@ window.KeystoneHumanChallenges={
       "level": "stretch",
       "stem": "A community respiratory clinic is considering an electronic record system that could securely share information with nearby hospitals. Staff expect faster access to results, but are concerned about setup costs, cybersecurity and the system being unavailable during outages. Discuss whether the clinic should introduce the new system.",
       "markPoints": [
-        "Explain how faster access to records could improve continuity or coordination of care.",
-        "Explain how appropriate sharing across services might reduce duplicated testing or communication errors.",
-        "Consider a limitation such as implementation cost, training demands, or staff workload during transition.",
-        "Consider risks to confidentiality, cybersecurity, availability during outages, or unequal patient access.",
-        "Discuss practical mitigations such as role-based access, backups, audits, and staff training.",
-        "Discuss the relative importance of the benefits and risks for this clinic, and reach a justified judgement with conditions."
+        "Faster access to results and histories supports continuity and coordination of care between services.",
+        "Sharing relevant records can reduce duplicated tests and communication errors.",
+        "Setup costs, training demands and staff workload during the transition limit the early gains.",
+        "A breach or weak cybersecurity would threaten patient confidentiality.",
+        "System outages or poor connectivity can make records unavailable when care is needed.",
+        "Unequal patient access or digital confidence may disadvantage some patients.",
+        "Role-based access, backups, audit trails and staff training can reduce these risks.",
+        "A justified judgement weighs the benefits against the risks for this clinic and states conditions, such as a phased introduction with safeguards."
       ],
       "model": "Electronic records could reduce delays and help clinicians share relevant results when patients move between services. However, training, cost, confidentiality and downtime are substantial practical issues. A phased rollout with access controls, secure backups, staff training and auditing may be justified if the clinic can sustain those safeguards; a different conclusion could be reasonable if supported.",
       "explain": "Strong evaluation weighs advantages against limitations, applies both to the scenario and reaches a supported judgement. There is no single mandatory conclusion.",
@@ -1420,12 +1422,12 @@ window.KeystoneHumanChallenges={
       "level": "stretch",
       "stem": "A patient with early Parkinson's disease experiences hand tremor, slower movement, and anxiety about maintaining independence. Analyse how medication and non-drug therapies might affect the patient's symptoms and day-to-day functioning.",
       "markPoints": [
-        "Identify an appropriate medication option as a possible way of managing motor symptoms.",
-        "Explain a plausible benefit for tremor, rigidity, or bradykinesia, while noting individual response varies.",
-        "Explain a relevant limitation or adverse effect of medication.",
-        "Describe physiotherapy, occupational therapy or psychological support relevant to this patient's needs.",
-        "Link non-drug support to functional independence, mobility, daily activities, or anxiety.",
-        "Make a contextualised judgement about combining or sequencing approaches and review as needs change."
+        "A dopamine-replacing drug such as levodopa may reduce tremor, rigidity or slowness of movement.",
+        "Individual response varies, so the benefit for tremor, rigidity or bradykinesia is not guaranteed.",
+        "Medication can have adverse effects, and its benefit can wear off between doses.",
+        "Physiotherapy can support mobility and balance, and occupational therapy can adapt daily tasks, helping the person keep their independence.",
+        "Psychological or social support may reduce anxiety about losing independence.",
+        "A justified judgement favours a combination of approaches tailored to the person and reviewed as needs change."
       ],
       "model": "Drug treatment may help some motor symptoms, although side effects and timing need individual consideration. Physiotherapy can support mobility and balance; occupational therapy can help daily activities, while psychological support may help anxiety. A tailored combination with regular review may protect independence better than assuming one intervention will address every need.",
       "explain": "Explain mechanisms or functions where relevant, link therapies to the patient's symptoms and compare benefits with limitations; there is no universal treatment sequence.",
@@ -1568,9 +1570,9 @@ window.KeystoneHumanChallenges={
       "level": "stretch",
       "stem": "A hospital is considering a new treatment that improves mobility but has substantial adverse effects. State a reasoned approach to deciding whether to offer it.",
       "markPoints": [
-        "Compare likely clinical benefits against adverse effects and uncertainty.",
-        "Consider the patient's goals, preferences, and informed consent.",
-        "Use reliable evidence, individual context, and monitoring plans."
+        "Likely clinical benefits, such as improved mobility, must be weighed against adverse effects and uncertainty.",
+        "The patient's goals, preferences and informed consent shape the decision.",
+        "Reliable evidence, the individual's circumstances and a monitoring plan support the decision."
       ],
       "model": "Compare benefits and harms using evidence, then support a decision reflecting patient goals and informed choice.",
       "explain": "Risk-benefit decisions vary by patient and treatment context.",
