@@ -10,3 +10,17 @@ Coordination record for Years 7–9; retain topic IDs, direct URLs, learner prog
 | P1 | Scientific diagrams and accessibility. | Existing diagram audit PR #198 owns its changes. Review and integrate its relevant work; do not duplicate its discovery. | In progress in #198; inspect final head, overlapping files and remaining coverage once ready. A schematic's presence alone does not establish scientific accuracy. |
 
 The lesson sequence and year-based catalogue are school-dependent. Do not assume a universal teaching order or redesign the catalogue as part of these scientific corrections.
+
+## Lesson structure review
+
+Review against main `8f8ec5fd`. Year 7–8 already received an inline teaching and question layout in the [language audit](ks3-language-audit.md); retain that work. Year 9 remains accessible through Science by year, not the main KS3 navigation. PR #416 is changing the states-of-matter animation placement; PR #420 is correcting labels including Year 9 gas exchange and active transport. Recheck those heads and integrate their changes before editing the same material. The assessment register above remains the owner of substantial question and content gaps.
+
+| Lesson | Confirmed barrier | Change | Verification | Remaining issue |
+| --- | --- | --- | --- | --- |
+| Year 9 · Enzymes | The inline page omitted its enquiry; independent writing was collapsed after the onward links. | Show the enquiry and key idea with the opening model; put the existing written application before onward navigation. | Chromium 390 and 1280 px: teaching, each check, incorrect feedback, Hint, timed Show answer, Reteach, retry, keyboard review, return and session restoration; no page overflow. | The separate assessment audit remains outstanding. |
+| Year 9 · Ionic conduction | The enquiry was absent and the written task was hidden after onward links. The large photograph separated teaching from the first check. | Show the enquiry and key idea with the models, place writing before onward links, and constrain the photograph's displayed width. | Same journey checks at both widths; reviewed the model and photograph at phone and desktop sizes. | Review assessment and scientific diagram coverage in their respective workstreams. |
+| Year 9 · Molecular melting | The enquiry was absent and the written task was hidden after onward links. | Show the enquiry and key idea with the model; put writing before onward navigation. | Same journey checks at both widths; model answers remain concealed until requested. | The separate assessment audit remains outstanding. |
+
+These rows record the first batch only, not completion of the structure review. The other Year 7–9 journeys still require review for this commission.
+
+For these three lessons, an old-main session with an incorrect checked response and a written draft was loaded into the updated page; both were restored. The written task continues to use the existing local progress key, and guided selections and feedback remain tab-session data. Reteach in these inline lessons is an in-page link; browser Back returns to the question. Full screen-reader and pupil testing have not been performed.
