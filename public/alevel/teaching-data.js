@@ -506,7 +506,7 @@ window.ALevelTeachingFamilies = {
     tasks: [
       {"kind": "number", "guided": true, "prompt": "Convert 0.4 µm into nm.", "answer": 400, "unit": "nm", "hints": ["nm is the smaller unit, so multiply by 1000."], "why": "0.4 × 1000 = 400 nm.", "numberFeedback": {"0.0004": "Going to a smaller unit, multiply by 1000."}},
       {"kind": "number", "prompt": "A chloroplast is 5 µm long. It is shown at × 4000. How long is the image in mm?", "answer": 20, "unit": "mm", "hints": ["image size = actual size × magnification. Then convert µm to mm."], "why": "5 × 4000 = 20 000 µm = 20 mm.", "numberFeedback": {"20000": "That is in µm. Divide by 1000 for mm."}},
-      {"kind": "choice", "prompt": "Why can a light microscope not show ribosomes?", "options": ["Ribosomes are smaller than the resolution of a light microscope", "Ribosomes are not stained", "Light microscopes cannot magnify above × 10"], "answer": 0, "hints": ["Think about resolution, not magnification."], "why": "Ribosomes are about 20 nm, far below the light microscope's resolution of about 200 nm."},
+      {"kind": "choice", "prompt": "Why can a light microscope not show ribosomes?", "options": ["Ribosomes are smaller than the resolution of a light microscope", "Ribosomes are not stained", "Light microscopes cannot magnify above × 10"], "answer": 0, "hints": ["Compare a ribosome’s size with the smallest detail the instrument can resolve."], "why": "Ribosomes are about 20 nm, far below the light microscope's resolution of about 200 nm."},
     ],
     catchup: "a2-micro",
     misconception: "Forgetting to convert units before dividing, or confusing magnification with resolution.",
