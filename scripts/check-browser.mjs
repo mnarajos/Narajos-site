@@ -1953,6 +1953,7 @@ try{
  await navPage.waitForURL(/\/ks3\/lesson\/\?topic=separating-techniques/);
  const desktopSequence=desktop.locator("[data-separation-order]");
  await desktop.goto(base+"/ks3/lesson/?topic=separating-techniques");
+ await desktop.getByText("More practice (optional)",{exact:true}).click();
  await desktopSequence.locator(".writing-order-board").evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
  const firstGrip=bankCard(desktopSequence,"Pour the mixture").locator(".writing-order-grip");
  const firstSlot=slot(desktopSequence,0);
