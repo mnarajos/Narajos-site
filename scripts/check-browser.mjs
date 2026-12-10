@@ -119,6 +119,7 @@ try{
  assert(await scienceSkills.getByRole("heading",{name:"Measure the distance",exact:true}).isVisible());
  assert(await pilotPage.getByRole("heading",{name:"Check your understanding",exact:true}).isVisible());
  assert.equal(await pilotPage.locator("[data-ks3-transfer] textarea").count(),1);
+ assert(await pilotPage.getByRole("button",{name:"Try the written Challenge",exact:true}).isVisible());
  await pilotPage.goto(base+"/science-catch-up/?year=8");
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),13);
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
@@ -131,6 +132,7 @@ try{
  await pilotPage.goto(base+"/ks3/cells/");
  assert.match(await pilotPage.locator(".page-hero .lead").innerText(),/What do cells look like\?/);
  assert.match((await pilotPage.locator(".ks3-cell-functions").allInnerTexts()).join(" "),/Mitochondria\s+are the site of aerobic respiration/);
+ await pilotPage.goto(base+"/ks3/cells/?route=challenge");
  const cellsAnswer=pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true});
  await cellsAnswer.fill("A cell wall supports the leaf cell.");
  await pilotPage.reload();
@@ -139,6 +141,7 @@ try{
  assert(await pilotPage.locator("[data-ks3-transfer]").getByText(/The cell wall supports the plant cell/).isVisible());
  await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
  assert(await pilotPage.getByRole("heading",{name:"Warm the ice",exact:true}).isVisible());
+ await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1&route=challenge");
  assert(await pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true}).isVisible());
  // The boiling application is the third Revise question.
  await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1&route=revise&task=3");
