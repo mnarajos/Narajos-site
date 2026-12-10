@@ -9,16 +9,31 @@ import { photo } from './catchup-photos.js';
 const readableLabels = art => art.replace(/font-size="(\d+)"/g, (_, size) => `font-size="${Math.max(18, Number(size))}"`);
 const fig = (title,alt,art,caption,h=185) => picture(title,diagram(alt,readableLabels(art),320,h),caption);
 
+// A photon is a wavy line with an arrowhead. A tighter wave means a shorter wavelength.
+const photon = (x1,y1,x2,y2,color,amp,wl,width=2.5) => {
+  const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len, nx=-uy, ny=ux, head=10;
+  const waves=Math.max(1,Math.round((len-head)/wl)), step=(len-head)/waves;
+  const pt=(t,o=0)=>(x1+ux*t+nx*o).toFixed(1)+' '+(y1+uy*t+ny*o).toFixed(1);
+  const body=len-head;
+  let d='M'+pt(0);
+  for (let t=1;t<=body;t++) d+=' L'+pt(t,amp*Math.sin(2*Math.PI*t/step));
+  d+=' L'+pt(body);
+  return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>'+
+    '<path d="M'+pt(body,4.5)+' L'+pt(len)+' L'+pt(body,-4.5)+'Z" fill="'+color+'"/>';
+};
 function greenhouse() {
+  const sunlight='#d08a10', infrared='#b23a2f', halo='<circle cx="222" cy="80" r="27" fill="#d9c9bd" fill-opacity=".6"/>';
+  const gas='<circle cx="204" cy="80" r="7" fill="#d33a2f"/><circle cx="240" cy="80" r="7" fill="#d33a2f"/><circle cx="222" cy="80" r="8" fill="#3b3b3b"/>';
   return fig('Radiation and greenhouse gases',
     'Short-wave radiation from the Sun reaches and warms Earth’s surface. The surface emits infrared radiation upwards. A greenhouse gas absorbs some infrared and re-emits it in all directions: some goes back down to the surface and some escapes to space.',
-    circle(38,34,20,'#ffe1a2',rust)+text(38,40,'Sun',rust,14)+arrow(55,50,104,150,rust,3)+text(135,88,'Sunlight',rust,14)+
+    circle(38,34,20,'#ffe1a2',rust)+text(38,40,'Sun',rust,14)+
     '<path d="M0 172 Q160 142 320 172 V235 H0Z" fill="#c7e3d2" stroke="'+teal+'" stroke-width="2"/>'+
     text(160,210,'Earth’s surface',ink,15)+
-    arrow(200,152,211,92,blue,3)+text(158,126,'Infrared',blue,14)+
-    circle(222,80,10,'#dbe8f7',blue)+text(150,26,'Greenhouse',ink,14)+text(150,56,'gas',ink,14)+line(176,56,213,73,ink,1.5)+
-    arrow(226,90,262,150,blue,2)+arrow(232,76,300,62,blue,2)+text(268,48,'Escapes',blue,14),
-    'Blue arrows show infrared. The gas absorbs some and re-emits it in all directions. Some returns to the surface and some escapes to space.',235);
+    photon(52,48,104,150,sunlight,3,8)+text(124,88,'Sunlight',ink,14)+
+    photon(200,152,213,111,infrared,5.5,18)+text(158,128,'Infrared',ink,14)+
+    halo+gas+text(150,26,'Greenhouse',ink,14)+text(150,56,'gas',ink,14)+line(176,56,205,73,ink,1.5)+
+    photon(233,106,263,150,infrared,5.5,18)+photon(248,72,298,58,infrared,5.5,18)+text(268,40,'Escapes',ink,14),
+    'The gas absorbs some infrared and re-emits it in all directions. Some returns to the surface and some escapes to space.',235);
 }
 function filtration() {
   return fig('Filtration and sterilisation',
