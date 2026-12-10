@@ -428,6 +428,11 @@ function simulationLink(unit,id){
  var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
  return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
 }
+// The unit overview shows the simulation under the last bacteria lesson, so it can be found without opening a lesson first.
+function simulationRow(unit,id){
+ if(unit!=="f170"||id!=="4.1.4")return "";
+ return '<a class="lesson hb-lesson-link hb-lesson-sub" data-hb-simulation-row href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener"><div><span class="hb-sub-kicker">Simulation</span><strong>Bacteria and antibiotics: open simulation<span class="sr-only"> (opens in a new tab)</span></strong></div></a>';
+}
 function relatedLinks(unit,id,origin,practice,label,back){
  const build=buildLink(unit,id,origin);
  const resume=back?'<a data-hb-resume href="#'+esc(back)+'">Resume question set</a>':"";
@@ -474,7 +479,7 @@ function areaLessons(unit,a,heading){
  var h="";
   if(unit==="f170"){
    h+='<section class="hb-learn-sections">'+(heading?'<h2>'+esc(a.title)+'</h2>':'')+'<div class="lesson-list">';
-   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div></a>'+focusedSubRows(unit,s.id);});
+   a.sections.forEach(function(s){h+='<a class="lesson hb-lesson-link" href="#catchup/'+unit+'/'+esc(s.id)+'"><div><span class="num">'+esc(s.id)+'</span><strong>'+esc(s.title)+'</strong></div></a>'+focusedSubRows(unit,s.id)+simulationRow(unit,s.id);});
    h+='</div></section>';
   }else{
    const hasFocusedLessons=unit==="f171"&&["a1","a2","a3","a4"].includes(a.code);
@@ -843,7 +848,7 @@ function showConcept(unit,id,step,render,review,simulationStage,resumeStage,expl
   render('<div class="k-wrap k-catchup-concept" data-unit="'+unit+'">'+breadcrumb+
    '<div class="k-eyebrow">'+esc(learningContext)+'</div><h1>'+esc(topic)+'</h1>'+routes+
    (lesson.flow&&window.KeystoneHumanSequence?window.KeystoneHumanSequence.render:teaching.render)(lesson,{booklet:unit==="f170"||unit==="f171",inline:lesson.visual==="model"?"":visual,method:skillLinks(unit,id,lesson),modelVisual:(lesson.visual==="model"?visual:"")+interactive,related:(lesson.flow?"":unit==="f170"&&["1.1.1","1.1.3","1.2.1","3.3.2"].includes(id)?recap:(unit==="f170"||unit==="f171"?"":recap))+related})+'</div>');
-  if(lesson.flow&&window.KeystoneHumanSequence)window.KeystoneHumanSequence.mount(document,unit+"/"+lessonId,lesson);else teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
+  if(lesson.flow&&window.KeystoneHumanSequence)window.KeystoneHumanSequence.mount(document,unit+"/"+lessonId,lesson,review);else teaching.mount(unit+"/"+lessonId,lesson,simulationStage?1:review,resumeStage);
   if(unit==="f170"&&((id==="1.1.2"&&["comparison","fractionation"].includes(explanationTarget))||(id==="2.1.2"&&explanationTarget==="septum")||(id==="3.1.2"&&explanationTarget==="diabetes")||(id==="3.2.1"&&["reflex","myelin"].includes(explanationTarget))||(id==="3.3.1"&&["gamete-contributions","testis"].includes(explanationTarget))||(id==="3.3.2"&&explanationTarget==="reproductive-hormones"))){
    var target=document.querySelector('[data-hb-explanation="'+explanationTarget+'"]');
    if(target)target.focus();
@@ -885,26 +890,26 @@ function reteachFor(q,answer){
  var area3Point=q.point||(q.family?"p-"+q.family:"");
  if(area3Point==="p-endo-reflex-arc")return {route:"catchup/f170/3.2.1",href:"catchup/f170/3.2.1?explain=reflex",label:"Reteach"};
  if(q.id==="endo-ms-myelin"||q.family==="endo-ms-myelin")return {route:"catchup/f170/3.2.1",href:"catchup/f170/3.2.1?explain=myelin",label:"Reteach"};
- if(area3Point==="p-endo-brain")return {route:"catchup/f170/3.2.2",href:"catchup/f170/3.2.2",label:"Reteach"};
+ if(area3Point==="p-endo-brain")return {route:"catchup/f170/3.2.2",href:"catchup/f170/3.2.2?review=2",label:"Reteach"};
  if(q.id==="cell-testis-photo-evidence")return {route:"catchup/f170/3.3.1",href:"catchup/f170/3.3.1?explain=testis",label:"Reteach"};
  if(q.id==="f170-gamete-contributions")return {route:"catchup/f170/3.3.1",href:"catchup/f170/3.3.1?explain=gamete-contributions",label:"Reteach"};
  if(area3Point==="p-endo-gametes")return {route:"catchup/f170/3.3.1/1",href:"catchup/f170/3.3.1/1",label:"Reteach"};
  if(area3Point==="p-endo-repro-hormones")return {route:"catchup/f170/3.3.2",href:"catchup/f170/3.3.2?explain=reproductive-hormones",label:"Reteach"};
- if(area3Point==="p-endo-menopause")return {route:"catchup/f170/3.3.3",href:"catchup/f170/3.3.3",label:"Reteach"};
+ if(area3Point==="p-endo-menopause")return {route:"catchup/f170/3.3.3",href:"catchup/f170/3.3.3?review=1",label:"Reteach"};
  // The focused sequences use the explanation that teaches the question's idea.
  if(q.point==="p-endo-insulin-loop"||q.family==="endo-insulin-loop")return {route:"catchup/f170/3.1.1",href:"catchup/f170/3.1.1?review="+(q.stage==="foundation"?1:q.stage==="diagnostic"?3:4),label:"Reteach"};
  if(q.point==="p-endo-type1"||q.family==="endo-type1")return {route:"catchup/f170/3.1.2",href:"catchup/f170/3.1.2?explain=diabetes",label:"Reteach"};
  if(["learn-glucose-guided","learn-glucose-followup","learn-glucose-apply"].includes(q.id))return {route:"catchup/f170/3.1.2",href:"catchup/f170/3.1.2?review=3",label:"Reteach"};
- if(q.id==="p-phys-tissue-order-diagnostic")return {route:"catchup/f170/2.2.1",href:"catchup/f170/2.2.1",label:"Reteach"};
+ if(q.id==="p-phys-tissue-order-diagnostic")return {route:"catchup/f170/2.2.1",href:"catchup/f170/2.2.1?review=1",label:"Reteach"};
  if(q.family==="phys-ventilation")return {route:"catchup/f170/2.2.3",href:"catchup/f170/2.2.3?review=2",label:"Reteach"};
  if(q.point==="p-phys-homeostasis-cross"||q.family==="phys-homeostasis-cross")return {route:"catchup/f170/2.2.2",href:"catchup/f170/2.2.2?review="+(q.stage==="foundation"?2:3),label:"Reteach"};
  var organPoint=q.point||(q.family?"p-"+q.family:"");
  if(organPoint==="p-phys-heart-septum")return {route:"catchup/f170/2.1.2",href:"catchup/f170/2.1.2?explain=septum",label:"Reteach"};
- var organTeaching={"p-f170-physiology-function":"catchup/f170/2.1.1","p-phys-bone-dexa":"catchup/f170/2.1.3/2","p-phys-transplant":"catchup/f170/2.1.4"}[organPoint];
- if(organTeaching)return {route:organTeaching,href:organTeaching,label:"Reteach"};
- var tissueTeaching=q.id==="p-cell-organoid-foundation"?"catchup/f170/1.2.3/1":
-  {"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2","p-cell-organoid":"catchup/f170/1.2.3/2"}[q.point||(q.family?"p-"+q.family:"")];
- if(tissueTeaching)return {route:tissueTeaching,href:tissueTeaching,label:"Reteach"};
+ var organTeaching={"p-f170-physiology-function":"catchup/f170/2.1.1?review=1","p-phys-bone-dexa":"catchup/f170/2.1.3/2","p-phys-transplant":"catchup/f170/2.1.4?review=1"}[organPoint];
+ if(organTeaching)return {route:organTeaching.split("?")[0],href:organTeaching,label:"Reteach"};
+ var tissueTeaching=q.id==="p-cell-organoid-foundation"?"catchup/f170/1.2.3?review=2":
+  {"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2?review=1","p-cell-organoid":"catchup/f170/1.2.3?review=3"}[q.point||(q.family?"p-"+q.family:"")];
+ if(tissueTeaching)return {route:tissueTeaching.split("?")[0],href:tissueTeaching,label:"Reteach"};
  var targets={
   "f170/1.1.2":[3,"Revisit the scale-bar calculation"],
   "f170/1.1.3":[2,"Revisit how proteins move through the cell"],

@@ -167,7 +167,7 @@ for (const unit of ["f170", "f171"]) {
 }
 app.route("challenge/f170/core", html=>{main.innerHTML=html;});
 const legacyCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
-legacyCore.answers[legacyCore.queue[0]]={text:"saved draft"};
+legacyCore.answers[legacyCore.queue[legacyCore.queue.length-1]]={text:"saved draft"};
 data.set("narajos-human-challenge-v2-session",JSON.stringify(legacyCore));
 app.pause();
 app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
@@ -199,7 +199,7 @@ assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),lega
 app.route("challenge/f170/core", html=>{main.innerHTML=html;});
 const restoredCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.deepEqual(restoredCore.queue,legacyCore.queue,"Existing core session should resume unchanged");
-assert.equal(restoredCore.answers[legacyCore.queue[0]].text,"saved draft","Existing core draft should resume unchanged");
+assert.equal(restoredCore.answers[legacyCore.queue[legacyCore.queue.length-1]].text,"saved draft","Existing core draft should resume unchanged");
 app.discard();
 data.delete("narajos-human-challenge-v2-session-unit-revise-f170");
 data.delete("narajos-human-challenge-v2-session-unit-revise-f171");

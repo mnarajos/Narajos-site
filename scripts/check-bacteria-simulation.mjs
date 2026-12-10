@@ -149,6 +149,11 @@ async function core(name, c) {
 async function investigate(name, c) {
   const {page, errors} = await open(name, c, {width: 1400, height: 1000});
   await page.evaluate(() => window.__rp6.goArea('explore')); await page.waitForTimeout(100);
+  // Hub cards must stack their content (a class clash once made the first card a four-column grid with a ringed label).
+  const cards = await page.evaluate(() => [...document.querySelectorAll('.hub .vcard')].map(c => [getComputedStyle(c).display, [...c.querySelectorAll('*')].some(e => getComputedStyle(e).borderRadius === '50%') ? 'ring' : 'none']));
+  assert.ok(cards.length >= 1, `${name}: hub shows its cards`);
+  for (const [d, r] of cards) { assert.equal(d, 'flex', `${name}: hub card is a stacked flex column`); assert.equal(r, 'none', `${name}: nothing in a hub card is drawn as a ring`); }
+  assert.equal(await page.locator('.hub .vcard').first().locator('p').count(), 1, `${name}: a hub card holds a title, one line and a button`);
   const secs = await page.evaluate(() => window.__rp6.SECTIONS.map((s, i) => [i, s.id, s.area]).filter(x => x[2] === 'explore'));
   const log = [];
   for (const [i] of secs) {
@@ -311,6 +316,16 @@ async function lessonLinks() {
       assert.ok(await link.isVisible(), `${route}: link visible`);
     }
   }
+  // The F170 unit overview also lists the simulation, once, under the last bacteria lesson.
+  await page.goto(`${base}/human-biology/#catchup/f170`);
+  await page.waitForSelector('main h1');
+  const row = page.locator('a[data-hb-simulation-row]');
+  assert.equal(await row.count(), 1, 'F170 overview: one simulation row');
+  assert.equal(await row.getAttribute('href'), '/human-biology/bacteria-antibiotics/');
+  assert.equal(await row.getAttribute('target'), '_blank');
+  assert.match(await row.getAttribute('rel'), /noopener/);
+  assert.match((await row.textContent()).replace(/\s+/g, ' '), /Simulation ?Bacteria and antibiotics: open simulation \(opens in a new tab\)/);
+  assert.equal(await row.evaluate(e => e.previousElementSibling && e.previousElementSibling.getAttribute('href')), '#catchup/f170/4.1.4', 'row sits directly under lesson 4.1.4');
   assert.deepEqual(errors, [], 'console errors on the lesson pages');
   await page.close();
 }
