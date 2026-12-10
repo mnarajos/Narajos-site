@@ -1204,7 +1204,7 @@ window.ALevelTeachingFamilies = {
           ["Rate of H release", 1],
         ],
         why: "More J increases inhibitory feedback on H release. The later time course depends on secretion, clearance and other inputs.",
-        hints: ["Find the direct effect of J on the release of H.", "The feedback acts on the release of H."],
+        hints: ["Find the direct effect of J on the release of H.", "How does the strength of inhibition relate to the rate of H release?"],
       },
       {
         catchup: "a1-enzfactors",
