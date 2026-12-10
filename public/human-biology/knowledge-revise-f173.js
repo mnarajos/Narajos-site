@@ -101,8 +101,8 @@
     "A study compares haemoglobin in two groups. One group is mostly men and the other mostly women. Why is the comparison unreliable?",
     [["Sex affects typical haemoglobin, so it could explain the difference", ""],
      ["Haemoglobin cannot be measured in women", "It can be measured in everyone."],
-     ["Men and women have identical haemoglobin values", "Typical values differ with sex, which is the problem."],
-     ["The groups are too large to compare", "The issue is the difference in make-up, not the size."]],
+     ["Men and women have identical haemoglobin values, so no difference is possible", "Typical values differ with sex, which is the problem."],
+     ["The groups are too large to compare with a simple average", "The issue is the difference in make-up, not the size."]],
     "Sex shifts typical haemoglobin, so a difference between the groups may be due to sex and not the factor studied.", "What else differs between the groups?");
   X("a1-written", "1.2", "stretch", "transfer", "f173/a1#samples", "C:H R:M A:H S:H", {
     type: "written", stem: "A urine sample for a microbiology culture is left at room temperature overnight before testing. Explain why the result may be misleading and what should be done.",
@@ -117,8 +117,8 @@
     "What is the main advantage of a confocal microscope?",
     [["It gives sharp images from one thin plane that can be stacked into 3D", ""],
      ["It uses electrons to see inside thin sections", "That describes TEM."],
-     ["It shows surface topography of a coated specimen", "That describes SEM."],
-     ["It needs no light at all", "Confocal microscopes use laser light."]],
+     ["It shows the surface topography of a specimen coated in a thin metal layer", "That describes SEM."],
+     ["It needs no light at all, because it detects heat given off by the cells", "Confocal microscopes use laser light."]],
     "A pinhole collects light from one plane, so each optical section is sharp and they can be stacked.", "What does the pinhole do?");
   S("a2-cytology", "2.2.1", "core", "recognise", "f173/a2#preparing", "C:M R:M A:M S:L",
     "Cells brushed from the surface of the cervix are examined on a slide. What kind of sample is this?",
@@ -175,8 +175,8 @@
     "A urine reagent strip shows glucose. Why is a laboratory blood test still done?",
     [["A strip is a quick screen, and a laboratory method confirms it", ""],
      ["Strips can never detect glucose", "Strips can detect glucose. They are a screen."],
-     ["Urine glucose proves diabetes on its own", "A screen result needs confirming before diagnosis."],
-     ["The strip changes colour at random", "Strips react to the analyte, but they are less precise."]],
+     ["Urine glucose proves diabetes on its own, so no other test is needed", "A screen result needs confirming before diagnosis."],
+     ["The strip changes colour at random, so it cannot be relied on at all", "Strips react to the analyte, but they are less precise."]],
     "Strips give fast results but are less precise, so a positive is confirmed with a laboratory measurement.", "How precise is a strip?");
   X("a3-rf", "3.4", "apply", "produce", "f173/a3#worked", "C:M R:M A:M S:M", {
     type: "number", stem: "A spot moves 3.6 cm from the baseline and the solvent front moves 9.0 cm. Calculate the Rf value.",

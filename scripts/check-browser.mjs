@@ -568,8 +568,8 @@ try{
  await desktop.getByRole("link",{name:"Skills Practice",exact:true}).click();
  await desktop.getByRole("link",{name:"All skills",exact:true}).click();
  await desktop.waitForURL("**/#skills");
- await desktop.locator(".k-skill-card").nth(18).waitFor();
- assert.equal(await desktop.locator(".k-skill-card").count(),19);
+ await desktop.locator(".k-skill-card").nth(21).waitFor();
+ assert.equal(await desktop.locator(".k-skill-card").count(),22);
  await screen(desktop,"human-skills-desktop");
  await desktop.locator('a[href="#skills/f170/magnification"]').click();
  await desktop.getByRole("heading",{name:"Worked example",exact:true}).waitFor();

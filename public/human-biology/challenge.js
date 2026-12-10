@@ -770,16 +770,25 @@ function writtenReview(q,a){
  var review=a.review||{},finished=!!session.outcomes[session.index];
  var student='<section><h3>Your answer</h3><p class="k-review-draft">'+esc(a.text||"No draft was saved.")+'</p></section>';
  var model=q.comparison?compareCase(q):'<section><h3>Expected ideas</h3><p>'+esc(q.model)+'</p><p>'+esc(q.explain)+'</p></section>';
+ var notes=q.markNotes||[];
  var criteria=q.markPoints.map(function(point,i){
-  var value=(review.criteria||{})[i];
-  return '<label><span>'+esc(point)+'</span><select data-review-criterion="'+i+'"'+(finished?' disabled':'')+'><option value=""'+(!value?' selected':'')+'>Choose a rating</option><option value="met"'+(value==="met"?' selected':'')+'>Included</option><option value="work"'+(value==="work"?' selected':'')+'>Needs work</option></select></label>';
+  var value=(review.criteria||{})[i],note=notes[i],noteHtml="";
+  if(note&&((note.accept||[]).length||(note.notEnough||[]).length)){
+   noteHtml='<details class="k-mark-note"><summary>What counts for this point</summary>'+
+    ((note.accept||[]).length?'<p><strong>Accept:</strong> '+note.accept.map(esc).join('; ')+'</p>':'')+
+    ((note.notEnough||[]).length?'<p><strong>Not enough on its own:</strong> '+note.notEnough.map(esc).join('; ')+'</p>':'')+'</details>';
+  }
+  return '<div class="k-point"><label><span>'+esc(point)+'</span><select data-review-criterion="'+i+'"'+(finished?' disabled':'')+'><option value=""'+(!value?' selected':'')+'>Choose a rating</option><option value="met"'+(value==="met"?' selected':'')+'>Included</option><option value="partly"'+(value==="partly"?' selected':'')+'>Partly included</option><option value="work"'+(value==="work"?' selected':'')+'>Needs work</option></select></label>'+noteHtml+'</div>';
  }).join("");
+ var gapIndex=-1;
+ if(finished)q.markPoints.some(function(_,i){if((review.criteria||{})[i]!=="met"){gapIndex=i;return true;}return false;});
+ var evenBetter=gapIndex>=0?'<p class="k-even-better"><strong>Even better if</strong> your answer also made this point: '+esc(q.markPoints[gapIndex])+'</p>':'';
  return '<div class="k-feedback pending"><h2 data-feedback-heading tabindex="-1">'+(finished?"Self-review complete":"Compare your reasoning")+'</h2><div class="k-review-grid">'+student+model+'</div>'+
   (q.levelsNote?'<p class="k-level-guidance">'+esc(q.levelsNote)+'</p>':'')+
   (q.comparison?'<p>Use the criteria to assess how well your answer applies biology and evidence across the whole response.</p>':'')+
-  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend><p>Take the points one at a time. When you choose a rating, the words in your answer that match that point are highlighted. Highlighted words are only a prompt: check the meaning. Then improve one missing link in the box below.</p>'+criteria+'</fieldset>'+
+  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend><p>Take the points one at a time. When you choose a rating, the words in your answer that match that point are highlighted. Highlighted words are only a prompt: check the meaning. Where a point has a note, open "What counts for this point" to see wordings that earn it and wordings that are too vague. Then improve one missing link in the box below.</p>'+criteria+'</fieldset>'+
   '<label class="k-field" for="k-revised">Improve your answer</label><textarea id="k-revised" rows="5"'+(finished?' readonly':'')+'>'+esc(review.revised==null?a.text||"":review.revised)+'</textarea>'+
-  (finished?'<p role="status">Self-reviewed'+(session.outcomes[session.index]==="review-needs-work"?' · further practice useful':'')+'</p>':'')+'</div>';
+  (finished?'<p role="status">Self-reviewed'+(session.outcomes[session.index]==="review-needs-work"?' · further practice useful':'')+'</p>'+evenBetter:'')+'</div>';
 }
 function focusFeedback(){
  var heading=main.querySelector("[data-feedback-heading]");if(heading)heading.focus();
@@ -1246,7 +1255,7 @@ function hbEcho(draft,point){var keys=(point.match(/[A-Za-z][A-Za-z-]*/g)||[]).f
  var text=draft.dataset.text==null?(draft.dataset.text=draft.textContent):draft.dataset.text;
  var ss=text.split(/(?<=[.!?])\s+|\n+/),bi=-1,bs=0,out=ss.map(function(sen,i){var hits=0,h=esc(sen).replace(/[A-Za-z][A-Za-z-]*/g,function(w){if(w.length>=5&&keys.some(function(k){var st=hbStem(w);return st.indexOf(k)===0||k.indexOf(st)===0;})){hits++;return "<mark>"+w+"</mark>";}return w;});if(hits>bs){bs=hits;bi=i;}return h;});
  draft.innerHTML=out.map(function(h,i){return '<span class="k-echo-s'+(i===bi?' best':'')+'">'+h+'</span>';}).join(" ");}
-function hbCurrent(sel){var fb=sel.closest(".k-feedback");if(!fb)return;var draft=fb.querySelector(".k-review-draft"),labs=[].slice.call(fb.querySelectorAll(".k-review-criteria label"));if(!draft)return;labs.forEach(function(l){l.classList.toggle("k-cur",l.contains(sel));});var lab=sel.closest("label");hbEcho(draft,lab.querySelector("span").textContent);}
+function hbCurrent(sel){var fb=sel.closest(".k-feedback");if(!fb)return;var draft=fb.querySelector(".k-review-draft"),labs=[].slice.call(fb.querySelectorAll(".k-review-criteria label"));if(!draft)return;labs.forEach(function(l){l.classList.toggle("k-cur",l.contains(sel));});var lab=sel.closest("label");var note=lab.parentNode&&lab.parentNode.querySelector(".k-mark-note");if(note)note.open=true;hbEcho(draft,lab.querySelector("span").textContent);}
 document.addEventListener("focusin",function(e){var sel=e.target.closest&&e.target.closest("[data-review-criterion]");if(sel)hbCurrent(sel);});
 document.addEventListener("change",function(e){var sel=e.target.closest&&e.target.closest("[data-review-criterion]");if(!sel)return;var labs=[].slice.call(main.querySelectorAll("[data-review-criterion]")),i=labs.indexOf(sel);if(labs[i+1]&&!labs[i+1].disabled)hbCurrent(labs[i+1]);});
 window.addEventListener("beforeunload",function(e){if(isActive()){e.preventDefault();e.returnValue="";}});

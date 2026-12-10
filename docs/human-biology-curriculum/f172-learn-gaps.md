@@ -60,3 +60,4 @@ Original schematics, checked against the diagram standard (one idea each, labels
 - `f172-in-vivo-ex-vivo.svg` (f172/a4, delivery): where cells are treated; ex vivo cells can be checked first; both somatic.
 
 The pedigree, testing, privacy, expression, variation and engineering inputs remain text only.
+- `f172-pedigree-patterns.svg` (f172/a2, reading a pedigree): unaffected parents with an affected child (fits recessive) and affected in every generation (fits dominant), with a key.
