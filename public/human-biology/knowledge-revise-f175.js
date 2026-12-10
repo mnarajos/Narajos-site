@@ -1,0 +1,290 @@
+/* F175 Human reproduction Revise questions, written to claude/question-audit-checklist.md.
+   Each question records:
+   - source: the Learn input it tests ("f172/a2#square"), or "learn-gap: <spec ref>" where the
+     Learn page does not yet teach the idea. Gap questions are kept; the Learn page is what needs
+     extending (see docs/human-biology-curriculum/f172-learn-gaps.md).
+   - cras: demand on Complexity, Resources, Abstractness and Strategy, each L, M or H.
+   - support: recognise, complete, produce or transfer, so each area fades support in that order.
+   Wrong options carry their own feedback. All are Level 3 drafts for teacher review; ids are stable. */
+(function () {
+  "use strict";
+  const K = window.KeystoneHumanKnowledge;
+  if (!K) return;
+  const base = (id, section, level, support, source, cras) => ({
+    id: "f175-r-" + id, unit: "f175", area: Number(section[0]), section, level, support, source, cras,
+    samAligned: false, knowledgeOnly: true
+  });
+  // Longer wording for one wrong option, so the correct answer is not given away by its length.
+  const LONGER = {
+      "a1-acrosome": "Energy from respiration so the tail can beat faster",
+      "a1-embryo": "An embryo, because the developing human has not yet been born",
+      "a2-dating": "To diagnose every chromosomal condition the foetus might have",
+      "a3-pcos": "Pre-eclampsia, which raises blood pressure in pregnancy",
+      "a3-endo": "A blockage of the vas deferens after an infection in the male",
+      "a3-semen": "A progesterone blood test taken a week before a period",
+      "a3-lifestyle": "They decide whether IVF treatment is legal for that couple",
+      "a3-blocked": "Anovulation, because the infection stopped the ovaries working",
+      "a3-several": "A normal semen analysis proves that the female partner has a problem",
+      "a3-age": "Age decides the sperm count of the male partner",
+      "a4-eligible": "Their treatment is certain to succeed because they qualified",
+      "a4-hfea": "It carries out IVF treatment in NHS and private hospitals",
+      "a4-consent": "Consent makes the stored embryos more likely to implant later"
+  };
+  // Single choice: options are [text, feedback]; the correct option has empty feedback.
+  const S = (id, section, level, support, source, cras, stem, options, explain, hintCue) => {
+    if (LONGER[id]) options = options.map((o, i) => i === 1 ? [LONGER[id], o[1]] : o);
+    let shift = 0;
+    for (const ch of id) shift = (shift + ch.charCodeAt(0)) % options.length;
+    const list = options.map((_, i) => options[(i + shift) % options.length]);
+    const correct = list.findIndex(o => !o[1]);
+    K.questions.push(Object.assign(base(id, section, level, support, source, cras), {
+      type: "single", stem, options: list.map(o => o[0]), optionFeedback: list.map(o => o[1] || null),
+      correct, model: list[correct][0], explain, misconception: list.find(o => o[1])[1], hintCue
+    }));
+  };
+  const X = (id, section, level, support, source, cras, rest) =>
+    K.questions.push(Object.assign(base(id, section, level, support, source, cras), rest));
+
+
+
+
+  // ------------------------------------------------------------ Area 1 conception and pregnancy
+  X("a1-cycle-order", "1.1", "core", "complete", "f175/a1#cycle", "C:M R:M A:M S:M", {
+    type: "order", stem: "Put these events in one menstrual cycle in order.",
+    items: ["FSH stimulates a follicle to grow", "Oestrogen thickens the uterine lining", "An LH surge triggers ovulation", "The corpus luteum releases progesterone"],
+    model: "FSH → oestrogen → LH surge → progesterone",
+    explain: "The follicle grows and releases oestrogen before the LH surge; the corpus luteum forms after ovulation.",
+    misconception: "Progesterone comes after ovulation, from the corpus luteum.",
+    hintCue: "Which structure forms only after ovulation?" });
+  S("a1-acrosome", "1.2", "core", "recognise", "f175/a1#fusion", "C:M R:M A:M S:L",
+    "What does the acrosome of a sperm release?",
+    [["Enzymes that digest a path through the oocyte's outer layer", ""],
+     ["Energy for the tail to move", "Mitochondria in the midpiece supply energy."],
+     ["Progesterone to prepare the uterus", "Progesterone comes from the corpus luteum."],
+     ["A second set of chromosomes", "The nucleus carries the chromosomes."]],
+    "The acrosome holds enzymes that help the sperm get through the zona pellucida.", "Which part is at the tip of the head?");
+  S("a1-embryo", "1.3", "apply", "produce", "f175/a1#fusion", "C:M R:M A:M S:M",
+    "Ten weeks after fertilisation, is the developing human called an embryo or a foetus, and why?",
+    [["A foetus, because the main organs have formed and it is now mostly growing", ""],
+     ["An embryo, because it has not yet been born", "It is called a foetus from about eight weeks after fertilisation."],
+     ["A blastocyst, because it is still a hollow ball of cells", "The blastocyst stage is in the first week."],
+     ["A zygote, because it came from one fertilised cell", "Zygote describes the single fertilised cell only."]],
+    "From about eight weeks after fertilisation the organs have formed, and the term foetus is used.", "When do the main organs form?");
+
+  // ------------------------------------------------------------ Area 2 antenatal care
+  S("a2-dating", "2.3", "warmup", "recognise", "f175/a2#screening", "C:L R:M A:L S:L",
+    "What is the main purpose of the first ultrasound scan at around 12 weeks?",
+    [["To date the pregnancy from the size of the foetus", ""],
+     ["To diagnose every chromosomal condition", "Scans can contribute to screening; they do not diagnose every condition."],
+     ["To find the blood group of the foetus", "Blood groups are not found by ultrasound."],
+     ["To measure the mother's blood glucose", "Glucose is measured with a blood test."]],
+    "The size of the foetus on the scan is used to estimate how far the pregnancy has progressed.", "What can a scan measure?");
+  X("a2-sort-tests", "2.3", "core", "complete", "f175/a2#screening", "C:M R:M A:M S:M", {
+    type: "sort", stem: "Sort each test into screening or diagnosis.", groups: ["Screening", "Diagnostic"],
+    rows: [["Nuchal translucency measurement", 0], ["Amniocentesis", 1], ["Blood test combined with a scan", 0], ["Chorionic villus sampling", 1]],
+    model: "Screening: nuchal translucency and the combined blood test. Diagnostic: amniocentesis and CVS.",
+    explain: "Screening estimates a chance; diagnostic tests sample cells from the pregnancy to give a definite answer.",
+    misconception: "A screening result is not a diagnosis.",
+    hintCue: "Which tests take cells from the pregnancy?" });
+  S("a2-risk", "2.3", "apply", "produce", "f175/a2#screening", "C:M R:M A:H S:M",
+    "Why are diagnostic tests such as amniocentesis offered rather than given to everyone?",
+    [["They carry a small risk of miscarriage", ""],
+     ["They are less accurate than screening", "Diagnostic tests give a more definite answer than screening."],
+     ["They can only be done after birth", "They are done during pregnancy."],
+     ["They measure the mother's blood pressure", "They sample cells or fluid from the pregnancy."]],
+    "Because there is a small risk, parents choose after considering a screening result and their own views.", "What is the downside of sampling the pregnancy?");
+  S("a2-cvs", "2.3", "core", "recognise", "f175/a2#screening", "C:M R:M A:M S:L",
+    "Where do the cells come from in chorionic villus sampling?",
+    [["The placenta", ""],
+     ["The amniotic fluid", "Amniocentesis samples amniotic fluid."],
+     ["The mother's blood", "That is a screening blood test."],
+     ["The umbilical cord after birth", "CVS is done during pregnancy."]],
+    "CVS takes cells from the chorionic villi of the placenta, which share the foetus's genes.", "Chorionic villi are part of which organ?");
+  S("a2-ectopic", "2.4", "core", "recognise", "f175/a2#complications", "C:M R:M A:M S:L",
+    "Where does an ectopic pregnancy most often implant?",
+    [["In an oviduct", ""],
+     ["In the endometrium of the uterus", "Implantation in the uterus lining is normal."],
+     ["In the ovary's follicle", "This is rare; most ectopic pregnancies are in an oviduct."],
+     ["In the placenta", "The placenta forms after implantation."]],
+    "Ectopic means outside the usual place. Most implant in an oviduct, which cannot support the pregnancy.", "Where does the blastocyst travel?");
+  S("a2-gdm", "2.4", "apply", "produce", "f175/a2#complications", "C:H R:M A:H S:M",
+    "Why can blood glucose rise during pregnancy in gestational diabetes?",
+    [["Placental hormones reduce the response to insulin", ""],
+     ["The foetus releases glucose into the mother's blood", "The foetus takes glucose from the mother."],
+     ["The pancreas stops making all insulin", "That describes type 1 diabetes, not gestational diabetes."],
+     ["The kidneys stop filtering glucose", "The cause is reduced insulin response."]],
+    "Hormones from the placenta make cells respond less to insulin, so glucose can stay high.", "Which organ makes hormones in pregnancy?");
+  S("a2-preterm", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:H A:M S:M",
+    "Why may a baby born at 30 weeks need help with breathing?",
+    [["The lungs are not yet fully mature", ""],
+     ["The baby has no red blood cells", "Premature babies have red blood cells."],
+     ["The placenta keeps working after birth", "The placenta is delivered after birth."],
+     ["Babies born early cannot have a heartbeat", "Premature babies have a heartbeat."]],
+    "Lungs mature late in pregnancy, so babies born early often need breathing support.", "Which organ matures late?");
+  S("a2-pe", "2.4", "apply", "produce", "f175/a2#complications", "C:M R:M A:M S:M",
+    "At 32 weeks a woman has raised blood pressure and protein in her urine. Which condition do these signs suggest?",
+    [["Pre-eclampsia", ""],
+     ["Gestational diabetes", "That is detected by raised glucose, not protein and blood pressure."],
+     ["Ectopic pregnancy", "That is an early implantation problem."],
+     ["Multiple pregnancy", "That is found on a scan."]],
+    "Raised blood pressure with protein in the urine after 20 weeks suggests pre-eclampsia.", "Which signs are checked at every visit?");
+  X("a2-written", "2.4", "stretch", "transfer", "f175/a2#complications", "C:H R:M A:H S:H", {
+    type: "written", stem: "A woman expecting twins is offered more antenatal appointments than usual. Explain why.",
+    markPoints: ["Twin pregnancies carry a higher risk of complications such as pre-eclampsia.", "Twins are more likely to be born prematurely.", "Growth of each baby needs checking on scans.", "Extra monitoring allows problems to be found early."],
+    model: "Twins carry higher risks of pre-eclampsia and premature birth, and each baby's growth must be checked, so extra appointments help find problems early.",
+    explain: "More risk means closer monitoring.",
+    misconception: "Do not credit 'twins always need a caesarean' — that is not the reason for monitoring.",
+    hintCue: "What risks are higher with two babies?" });
+
+  // ------------------------------------------------------------ Area 3 infertility
+  S("a3-pcos", "3.2", "warmup", "recognise", "f175/a3#causes", "C:L R:M A:M S:L",
+    "Which condition is a common cause of irregular or absent ovulation?",
+    [["Polycystic ovary syndrome (PCOS)", ""],
+     ["Pre-eclampsia", "Pre-eclampsia occurs during pregnancy."],
+     ["A vasectomy", "A vasectomy affects sperm transport in males."],
+     ["Ectopic pregnancy", "That is implantation outside the uterus."]],
+    "PCOS often causes anovulation, so cycles are irregular or ovulation does not happen.", "Which condition affects the ovaries?");
+  X("a3-match", "3.2", "core", "complete", "f175/a3#causes", "C:M R:M A:M S:L", {
+    type: "match", stem: "Match each cause to the step it affects.",
+    pairs: [["Low sperm count", "Sperm production"], ["Blocked oviducts", "Gametes meeting"], ["Anovulation", "Release of an oocyte"], ["Fibroids", "Implantation in the uterus"]],
+    model: "Low sperm count: production; blocked oviducts: meeting; anovulation: release; fibroids: implantation.",
+    explain: "Each cause interrupts a different step on the way to pregnancy.",
+    misconception: "Blocked oviducts do not stop ovulation; they stop the gametes meeting.",
+    hintCue: "Where does each problem occur?" });
+  S("a3-endo", "3.2", "core", "recognise", "f175/a3#causes", "C:M R:H A:M S:L",
+    "What is endometriosis?",
+    [["Tissue like the uterine lining growing outside the uterus", ""],
+     ["A blockage of the vas deferens", "That affects sperm transport in males."],
+     ["A lack of the hormone FSH", "Endometriosis is about tissue in the wrong place, not FSH."],
+     ["Implantation in an oviduct", "That is an ectopic pregnancy."]],
+    "Endometrium-like tissue outside the uterus can cause pain and scarring that reduce fertility.", "Endo-metrium refers to which lining?");
+  S("a3-semen", "3.3", "core", "recognise", "f175/a3#causes", "C:M R:M A:M S:L",
+    "Which investigation checks male fertility?",
+    [["Semen analysis of sperm number, movement and shape", ""],
+     ["A progesterone blood test", "Progesterone is used to check ovulation."],
+     ["An ultrasound of the uterus", "That looks at the female reproductive tract."],
+     ["A nuchal translucency scan", "That is antenatal screening."]],
+    "Semen analysis measures how many sperm there are, how well they move and their shape.", "What is examined from the male?");
+  S("a3-lifestyle", "3.3", "apply", "produce", "f175/a3#causes", "C:M R:M A:H S:M",
+    "Why does a fertility clinic ask about smoking, alcohol and weight before testing?",
+    [["These factors can reduce fertility and can be changed", ""],
+     ["They decide whether IVF is legal", "Legal rules are set by regulators, not by lifestyle."],
+     ["They show whether the oviducts are blocked", "Blocked oviducts need imaging."],
+     ["They replace the need for any investigation", "History guides investigations; it does not replace them."]],
+    "Lifestyle factors affect fertility and can be improved, so they are part of the history.", "Which factors can a person change?");
+  S("a3-blocked", "3.2", "apply", "produce", "f175/a3#blocked", "C:M R:M A:M S:M",
+    "A woman had a pelvic infection years ago and now cannot conceive, although she ovulates. Which cause fits best?",
+    [["Scarred, blocked oviducts", ""],
+     ["Anovulation", "She ovulates, so anovulation is ruled out."],
+     ["Low sperm count", "Her history points to the female tract."],
+     ["Pre-eclampsia", "That occurs in pregnancy."]],
+    "Infection can scar the oviducts, so gametes cannot meet even though ovulation happens.", "What can infection damage?");
+  S("a3-several", "3.3", "apply", "produce", "f175/a3#causes", "C:H R:M A:H S:M",
+    "A couple's semen analysis is normal. Why does the clinic still investigate further?",
+    [["Infertility can arise at other steps, such as ovulation or the oviducts", ""],
+     ["A normal semen analysis proves the female has a problem", "It rules out one cause; it does not prove another."],
+     ["Semen analysis is never reliable", "It is a useful test; other steps still need checking."],
+     ["The couple must start IVF straight away", "Investigation comes before choosing treatment."]],
+    "Each test checks one step. Other steps still need checking.", "How many steps are there?");
+  S("a3-age", "3.1", "apply", "produce", "f175/a3#causes", "C:M R:H A:M S:M",
+    "Why is a woman's age asked about early in a fertility history?",
+    [["Fertility declines with age as the number and quality of oocytes fall", ""],
+     ["Age decides the sperm count", "Sperm count is measured in the male."],
+     ["Older women do not ovulate at all", "Ovulation continues until menopause."],
+     ["Age has no effect on fertility", "Age is one of the strongest factors."]],
+    "Oocyte numbers and quality decline with age, which affects the chance and urgency of treatment.", "What happens to oocytes over time?");
+  X("a3-written", "3.3", "stretch", "transfer", "f175/a3#causes", "C:H R:M A:H S:H", {
+    type: "written", stem: "A couple has tried to conceive for two years. Explain why a fertility clinic investigates both partners.",
+    markPoints: ["Infertility can be caused by the male, the female or both.", "Semen analysis checks sperm number, movement and shape.", "Hormone tests and imaging check ovulation, the oviducts and the uterus.", "Finding the cause guides the choice of treatment."],
+    model: "Causes can lie with either or both partners, so semen analysis, hormone tests and imaging check each step and guide treatment.",
+    explain: "Each partner contributes steps that can fail.",
+    misconception: "Do not credit 'infertility is always the woman's'.",
+    hintCue: "Which steps depend on each partner?" });
+
+  // ------------------------------------------------------------ Area 4 assisted reproduction
+  S("a4-icsi", "4.1", "core", "recognise", "f175/a4#compare", "C:M R:M A:M S:L",
+    "When is ICSI most likely to be chosen?",
+    [["When sperm are few or move poorly", ""],
+     ["When the oviducts are open and sperm are normal", "Simpler treatment, such as IUI, may be tried then."],
+     ["When the woman does not want an embryo transfer", "ICSI still needs embryo transfer."],
+     ["When ovulation is normal and no help is needed", "Then no treatment may be needed."]],
+    "ICSI injects one sperm into each oocyte, so it helps when sperm cannot reach or enter the oocyte.", "What does injecting one sperm solve?");
+  X("a4-sort", "4.1", "core", "complete", "f175/a4#compare", "C:M R:M A:M S:M", {
+    type: "sort", stem: "Sort each feature to IUI or IVF.", groups: ["IUI", "IVF"],
+    rows: [["Fertilisation happens in an oviduct", 0], ["Oocytes are collected from the ovaries", 1], ["Sperm are placed in the uterus", 0], ["An embryo is transferred to the uterus", 1]],
+    model: "IUI: sperm placed in uterus, fertilisation in oviduct. IVF: oocytes collected, embryo transferred.",
+    explain: "The key difference is where the gametes meet.",
+    misconception: "IUI does not involve an embryo transfer.",
+    hintCue: "Where do the gametes meet in each method?" });
+  S("a4-stages", "4.1", "apply", "produce", "f175/a4#transfer", "C:M R:M A:H S:M",
+    "In an IVF cycle, embryos form in the dish but no pregnancy follows transfer. Which step failed?",
+    [["Implantation", ""],
+     ["Fertilisation", "Embryos formed, so fertilisation succeeded."],
+     ["Ovulation", "Oocytes were collected, so ovulation was not needed."],
+     ["Egg collection", "Oocytes were collected to make the embryos."]],
+    "Fertilisation and transfer happened; implantation is a separate later step that may not occur.", "Which step comes after transfer?");
+  X("a4-rate", "4.2", "apply", "produce", "f175/a4#compare", "C:M R:M A:M S:M", {
+    type: "number", stem: "A clinic starts 200 cycles. 160 reach embryo transfer and 48 lead to a birth. What is the birth rate per cycle started, as a percentage?",
+    correct: 24, tolerance: 0, answerUnit: "%", model: "24%",
+    explain: "48 ÷ 200 × 100 = 24%. Per transfer it would be 48 ÷ 160 = 30%.",
+    misconception: "Dividing by 160 gives the rate per transfer, not per cycle started.",
+    hintCue: "Use the number of cycles started as the denominator." });
+  S("a4-eligible", "4.2", "apply", "produce", "f175/a4#compare", "C:H R:M A:H S:M",
+    "A couple meets the eligibility rules for funded IVF. What does this tell them?",
+    [["They can be offered treatment, but it does not predict success", ""],
+     ["Their treatment is certain to succeed", "Eligibility is about access, not the chance of success."],
+     ["They do not need consent forms", "Consent is still required."],
+     ["They need no investigations", "Investigations still guide treatment."]],
+    "Eligibility decides who is offered treatment. The chance of success depends on other factors such as age.", "Is access the same as success?");
+  S("a4-hfea", "4.3", "core", "recognise", "f175/a4#compare", "C:M R:H A:M S:L",
+    "What is the role of the HFEA in the UK?",
+    [["It licenses and regulates fertility clinics", ""],
+     ["It carries out IVF in hospitals", "Clinics carry out treatment; the HFEA regulates them."],
+     ["It decides each couple's diagnosis", "Clinicians diagnose; the HFEA regulates."],
+     ["It manufactures fertility drugs", "Drug companies make medicines."]],
+    "The HFEA licenses clinics, sets rules and publishes information, including success rates.", "Regulator or provider?");
+  S("a4-consent", "4.3", "apply", "produce", "f175/a4#compare", "C:H R:M A:H S:M",
+    "Why must both partners give written consent before embryos are stored?",
+    [["Each person has a say in how embryos from their gametes are used", ""],
+     ["Consent makes the embryos more likely to implant", "Consent does not affect implantation."],
+     ["Storage is illegal in all cases", "Storage is allowed with consent and a licence."],
+     ["Only the clinic decides what happens to embryos", "The people providing the gametes must consent."]],
+    "Consent protects each person's right to decide how their gametes and embryos are used.", "Whose gametes formed the embryos?");
+  X("a4-written", "4.1", "stretch", "transfer", "f175/a4#compare", "C:H R:M A:H S:H", {
+    type: "written", stem: "A woman has blocked oviducts and her partner has a low sperm count. Explain which treatment is most suitable.",
+    markPoints: ["IUI is not suitable because fertilisation would still need an open oviduct.", "IVF bypasses the oviducts because fertilisation happens in a dish.", "ICSI injects one sperm into each oocyte, which helps with a low sperm count.", "An embryo is then transferred to the uterus."],
+    model: "IVF with ICSI: it bypasses the blocked oviducts and overcomes the low sperm count, and an embryo is then transferred.",
+    explain: "Match each problem to the step the treatment bypasses.",
+    misconception: "Do not credit IUI — it needs an open oviduct.",
+    hintCue: "Which treatment avoids the oviduct, and which helps with few sperm?" });
+
+  // ------------------------------------------------------------ further Areas 2 to 4
+  S("a2-booking", "2.1", "core", "recognise", "f175/2.1#booking", "C:M R:M A:M S:L",
+    "Why does a midwife ask about previous pregnancies at the first antenatal appointment?",
+    [["Past history can show what needs closer monitoring", ""],
+     ["To decide the baby's blood group", "Blood group is found by a blood test, not history."],
+     ["To diagnose the baby's sex", "Sex is not found from the mother's history."],
+     ["To replace the need for any scans", "History guides care; it does not replace scans."]],
+    "The history identifies topics that may need follow-up, such as earlier complications.", "What can earlier pregnancies tell the team?");
+  S("a3-weight", "3.2", "apply", "produce", "f175/a3#causes", "C:M R:M A:M S:M",
+    "An athlete with very low body fat has stopped having periods. Which explanation fits?",
+    [["Low body weight can stop ovulation", ""],
+     ["Her oviducts have become blocked by exercise", "Exercise does not block the oviducts."],
+     ["Her uterus has stopped making progesterone", "Progesterone comes from the corpus luteum after ovulation."],
+     ["She has an ectopic pregnancy", "Missing periods here are explained by low body weight."]],
+    "Very low body weight can disrupt hormone signals, so ovulation and periods stop.", "Which step needs enough body fat?");
+  S("a4-embryologist", "4.1", "core", "recognise", "f175/a4#methods", "C:M R:M A:M S:L",
+    "In an IVF clinic, who usually carries out fertilisation in the laboratory?",
+    [["An embryologist", ""],
+     ["A midwife", "Midwives care for women in pregnancy and birth."],
+     ["A pharmacist", "Pharmacists supply medicines."],
+     ["A radiographer", "Radiographers carry out imaging."]],
+    "Embryologists handle gametes and embryos in the laboratory, including ICSI.", "Who works with embryos in the lab?");
+  S("a4-bypass", "4.1", "apply", "produce", "f175/a4#transfer", "C:M R:M A:M S:M",
+    "Why does an embryo still need to implant after IVF transfer?",
+    [["Transfer places it in the uterus, but attaching to the lining is a separate step", ""],
+     ["Transfer places the embryo directly into the placenta", "The placenta forms only after implantation."],
+     ["The embryo is fertilised again inside the uterus", "Fertilisation happened in the dish."],
+     ["Transfer makes implantation certain", "Implantation is uncertain."]],
+    "Transfer places the embryo in the uterus; implantation into the lining may or may not follow.", "Is transfer the same as implantation?");
+})();
