@@ -75,3 +75,11 @@ Single-choice questions with the photo above the stem, no credit and no caption.
 - F171: blood pressure, peak flow, hiatus hernia diagram, tick and Lyme, vaccine contents, hydatid hygiene, fluke risk, occupational therapy, speech therapy, rollator, endoscopy, daily-task scenes, baby checks.
 - Not yet covered: F173 and F175 (no suitable photo yet; F175 needs an antenatal or ultrasound photo), and the animation.
 - Changes outside the new file: `challenge.js` shows a photo without a credit line as picture only; `check-human-challenges.mjs` loads the file and now needs at least (not exactly) the old number of questions per unit.
+
+## A-level photos (separate PR, stacked on the clinical photos PR)
+
+`alevel/lesson-photos.js` places photos by topic, concept and note group, beside main's animation map. No visible credit.
+- `a4/aseptic/0`: streak plate (labelled). The image text uses US spelling ("Sterilize"); consider re-exporting with "Sterilise".
+- `a2/vaccines/0`: vaccination injection and oral polio drops.
+
+GCSE and KS3: the catch-up lessons have no disease, vaccine or aseptic lesson, so nothing was placed. Held: fungal culture plate, bacteria joined by a pilus, handwashing photos for a hygiene lesson.

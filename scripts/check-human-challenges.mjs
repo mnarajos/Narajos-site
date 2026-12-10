@@ -20,6 +20,8 @@ load("human-biology/challenge-bank.js");
 load("human-biology/content-knowledge.js");
 load("human-biology/challenge-extension.js");
 load("human-biology/photo-questions.js");
+load("human-biology/exam-precision-questions.js");
+load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
 load("human-biology/challenge.js");
@@ -556,7 +558,7 @@ for(const point of ladders.points){
  const first=JSON.parse(data.get("narajos-human-challenge-v2-session"));
  assert.equal(first.point,point.id);
  assert.deepEqual(first.queue.slice(0,2),[point.foundation,point.diagnostic]);
- assert(point.core.includes(first.queue[2]));assert.equal(first.queue[3],point.challenge);
+ assert(point.core.includes(first.queue[2]));assert.equal(first.queue.at(-1),point.challenge);assert(first.queue.length<=15,"Revise sets stay at 15 questions or fewer");
  assert(first.queue.every(id=>db.questions.find(q=>q.id===id).section===point.section));
  app.pause();app.route(r,h=>main.innerHTML=h);
  assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,first.queue,"Resume must preserve this sequence's selected variant");
@@ -566,7 +568,7 @@ for(const point of ladders.points){
   assert.deepEqual(second.queue,first.queue,"Fixed sequences must keep all scenarios in order");
  }else{
   assert.notEqual(second.queue[2],first.queue[2],"Repeat must rotate the same-idea core question");
-  assert.equal(db.questions.find(q=>q.id===second.queue[3]).level,"stretch");
+  assert.equal(db.questions.find(q=>q.id===second.queue.at(-1)).level,"stretch");
  }
  assert.equal(db.questions.find(q=>q.id===second.queue[0]).stage,"foundation");
 }

@@ -9,7 +9,7 @@ const browser = await chromium.launch(!existsSync(chromium.executablePath()) && 
 const root = `${base}/human-biology/`;
 const key = scope => `narajos-human-challenge-v2-session-revise-f170/${scope}`;
 const cases = [
-  {section:'2.2.1', scope:'focus-system-hierarchy', label:/cells.*tissues.*organs.*systems/i, origin:'catchup/f170/2.2.1/1', target:'catchup/f170/2.2.1', teaching:/cells.*tissues.*organs.*systems/i},
+  {section:'2.2.1', scope:'focus-system-hierarchy', label:/cells.*tissues.*organs.*systems/i, origin:'catchup/f170/2.2.1', target:'catchup/f170/2.2.1?review=1', teaching:/cells.*tissues.*organs.*systems/i},
   {section:'2.2.2', scope:'p-phys-homeostasis-cross', label:/oxygen.*working muscle/i, origin:'catchup/f170/2.2.2/1', target:'catchup/f170/2.2.2?review=3', teaching:/blood.*muscle/i},
   {section:'2.2.3', scope:'focus-ventilation', label:/calculat.*pulmonary ventilation/i, origin:'catchup/f170/2.2.3/1', target:'catchup/f170/2.2.3?review=2', teaching:/6\.0 L per minute/i}
 ];

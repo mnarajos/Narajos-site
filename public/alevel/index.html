@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AQA A-level Biology – Narajos Keystone</title>
+<title>AQA A-level Biology | Narajos Keystone</title>
 <meta name="description" content="Free AQA A-level Biology revision lessons, flashcards, and practice questions.">
 <link rel="canonical" href="https://narajos.com/alevel/">
 <meta property="og:type" content="website">
@@ -410,6 +410,23 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
  .settings-shortcut-label{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
 }
 @media(max-width:370px){.top-inner{padding-right:3.75rem}.settings-shortcut{right:.35rem}}
+.dict-shortcut{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:.58rem;right:calc(1rem + 52px);width:44px;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:.4rem;color:var(--ink);text-decoration:none}
+.dict-shortcut:hover{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
+.dict-shortcut:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media(max-width:899px){.top-inner{padding-right:7.6rem}}
+@media(max-width:370px){.top-inner{padding-right:7rem}.dict-shortcut{right:calc(.35rem + 52px)}}
+@media(max-width:360px){.brand{font-size:.95rem;min-width:0}.brand .logo{display:none}.brand .btxt,.brand .hdtxt{min-width:0;overflow-wrap:anywhere}}
+@media(max-width:360px){.top-inner{gap:.3rem;padding-right:6.6rem}}
+.course-content-tabs-all{display:flex;flex-wrap:wrap;gap:.375rem;margin-block:.75rem 1rem}
+.course-content-tabs-all a{flex:0 0 auto}
+.lesson-pager{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;max-width:100%;overflow-wrap:anywhere;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid var(--line)}
+.lesson-pager .lp-note{margin:0;color:var(--muted);font-size:.86rem}
+.lesson-pager a,.lesson-pager strong{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.lesson-pager a{display:flex;flex-direction:column;gap:.1rem;min-height:44px;padding:.6rem .85rem;border:1px solid var(--line);border-radius:.55rem;background:var(--card);color:var(--ink);text-decoration:none}
+.lesson-pager a:hover,.lesson-pager a:focus-visible{border-color:var(--acc);background:var(--acc-soft)}
+.lesson-pager .lp-dir{font-size:.8rem;color:var(--muted);font-weight:700}
+.lesson-pager .lp-next{text-align:right;align-items:flex-end}
+@media(min-width:40rem){.lesson-pager{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lesson-pager .lp-note{grid-column:1/-1}.lesson-pager .lp-next{grid-column:2}}
 /* Paper-aligned catch-up overview: Paper 1 left, Paper 2 right. */
 .catchup-paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;align-items:start;margin-top:1.1rem}
 .catchup-paper-group{min-width:0}
@@ -484,6 +501,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/catchup-osmosis-chain.js"></script>
 <script src="/assets/lesson-animation.js"></script>
 <script src="/alevel/lesson-animations.js"></script>
+<script src="/alevel/lesson-photos.js"></script>
 <script src="/alevel/catchup-antibody-drug.js"></script>
 <script src="/alevel/catchup-xerophyte-roll.js"></script>
 <script src="/alevel/catchup-lipid-storage.js"></script>
@@ -582,6 +600,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
     <a class="brand" href="#" aria-label="A-level Biology revision home"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos Keystone</span>AQA A-level&nbsp;Biology</span></a>
     <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
 
+    <a class="dict-shortcut" href="/dictionary/?course=alevel-biology" aria-label="Science Dictionary" title="Science Dictionary"><span class="settings-shortcut-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M8 7h8"/></svg></span><span class="settings-shortcut-label">Science Dictionary</span></a>
     <a class="settings-shortcut" href="#settings" data-n="settings" aria-label="Settings" title="Settings"><span class="settings-shortcut-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span><span class="settings-shortcut-label">Settings</span></a>
   </div>
 </header>
@@ -3139,24 +3158,36 @@ DATA.a7={
    {"t":"num","tier":"F","q":"A cross has two phenotype classes. How many degrees of freedom are there?","a":1,"unit":"","why":"Degrees of freedom = number of categories − 1 = 2 − 1 = 1.","alt":"a7-chisq-4"}
   ]},
 
- {id:"hardy",learnRoutes:true,title:"Populations and the Hardy–Weinberg principle",spec:"3.7.2",needs:["genterms"],key:["A <b>population</b> is a group of organisms of the same species occupying a particular space at a particular time that can potentially interbreed.","The <b>gene pool</b> is all the alleles of all the genes in a population. <b>Allele frequency</b> is the fraction of all copies of a gene in a population that are a particular allele.","The <b>Hardy–Weinberg principle</b> predicts that allele frequencies will not change from generation to generation, provided there is no selection, mutation, or migration, mating is random and the population is large.","At a two-allele locus, <b>p + q = 1</b>. At Hardy–Weinberg equilibrium the expected genotype frequencies are <b>p², 2pq and q²</b>.","Here p and q represent the dominant and recessive allele frequencies. If all aa individuals and only aa individuals show the recessive phenotype, its frequency estimates q² at equilibrium."],gate:"Check which genotype the phenotype identifies and whether equilibrium is assumed.",st:2,
+ {id:"genepool",learnRoutes:true,title:"Populations, gene pools and allele frequencies",spec:"3.7.2",needs:["genterms"],key:["At one gene, each person (or other diploid organism) inherits <b>two alleles</b>: one from each parent. So every individual carries two copies of the gene.","A <b>population</b> is a group of organisms of the same species occupying a particular space at a particular time that can potentially interbreed.","The <b>gene pool</b> is all the alleles of all the genes in a population. <b>Allele frequency</b> is the fraction of all copies of a gene in a population that are a particular allele.","Count <b>alleles</b>, not individuals: <i>n</i> individuals carry 2<i>n</i> copies of the gene. At a gene with two alleles, the allele frequencies add to 1.","The <b>Hardy–Weinberg principle</b> predicts that allele frequencies will not change from generation to generation, provided there is no selection, mutation, or migration, mating is random and the population is large."],gate:"Every Hardy–Weinberg calculation depends on counting alleles correctly and on knowing when the model applies.",st:2,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"Fifteen diploid plants carry 30 copies of a gene between them. Six copies are allele a. What is the frequency of a in this sample?","opts":["0.2","0.6","5","6"],"a":0,"why":"Divide the number of a copies by the total number of copies at this locus: 6 ÷ 30 = 0.2. Each plant contributes two copies."},
    {"t":"mcq","tier":"F","q":"In simple words, what is a population?","opts":["All the organisms of one species living in one place at the same time","All the organisms of every species living in the same place at one time","All the places in the world where one species is able to live","All the alleles that one organism has in each of its body cells"],"a":0,"fb":[null,"That is a community.","That is closer to a habitat or range.","That is a genotype."],"why":"One species, one place, one time."},
    {"t":"mcq","tier":"F","q":"Now in exam wording. What is a population?","opts":["A group of organisms of the same species occupying a particular space at a particular time that can potentially interbreed","A group of organisms of different species occupying a particular space at a particular time that interact with each other","All the alleles of all the genes of the organisms of one species in a particular space at a particular time","A group of organisms of the same species that live in different spaces at different times but can potentially interbreed"],"a":0,"fb":[null,"Different species make a community.","That is the gene pool.","A population occupies a particular space."],"why":"Many students lose marks by leaving out ‘at a particular time’ or by describing a community."},
-   {"t":"match","tier":"F","q":"Match each term in the Hardy–Weinberg equation to what it stands for.","pairs":[["p","Frequency of the dominant allele"],["q","Frequency of the recessive allele"],["p²","Frequency of homozygous dominant individuals"],["2pq","Frequency of heterozygous individuals"],["q²","Frequency of homozygous recessive individuals"]],"why":"Allele frequencies: p + q = 1. Genotype frequencies: p² + 2pq + q² = 1."},
-   {"t":"gen","teaching":"#practice-hw","teachingLabel":"Practise Hardy–Weinberg calculations","tier":"F","g":"hw"},
+   {"t":"mcq","tier":"F","q":"In a sample of 20 diploid individuals, 4 are AA, 10 are Aa and 6 are aa. What is the frequency of allele a?","opts":["0.55","0.30","0.45","0.50"],"a":0,"fb":[null,"0.30 is the proportion of individuals that are aa (6 ÷ 20). Count copies of the allele, not individuals.","0.45 is the frequency of A. The question asks about a.","0.50 is the proportion of individuals that are heterozygous (10 ÷ 20)."],"why":"20 individuals carry 40 copies of the gene. The aa individuals carry 12 copies of a and the Aa individuals carry 10, so 22 ÷ 40 = 0.55."},
    {"t":"multi","tier":"F","q":"Which three conditions must be met for the Hardy–Weinberg principle to apply?","n":3,"opts":["No selection","Random mating","A large population","A dominant allele that is advantageous","Regular migration"],"a":[0,1,2],"why":"Also no mutation and no migration. If these hold, allele frequencies stay the same."},
+   {"t":"mcq","tier":"H","q":"A student says: ‘The dominant allele will become more common over time, because it is dominant.’ Why is this wrong?","opts":["Dominance does not change allele frequency; only factors such as selection do","Dominant alleles become less common, as they are expressed and selected against","Recessive alleles always become more common, as they are hidden from selection","Allele frequencies can never change in a real population"],"a":0,"fb":[null,"Being expressed does not mean being selected against.","Recessive alleles do not automatically increase.","They do change – through selection, drift, mutation, and migration."],"why":"Dominance describes expression in heterozygotes. Selection, mutation, gene flow or drift can change allele frequencies."},
+   {"t":"num","tier":"H","q":"A population of 500 diploid individuals has two alleles of a gene. Allele B has a frequency of 0.7. How many copies of allele B are in the gene pool?","a":700,"unit":"copies","why":"500 diploid individuals carry 1000 copies of the gene. 0.7 × 1000 = 700."},
+   {"t":"multi","tier":"H","q":"The frequency of an allele changed from 0.3 to 0.6 over 20 generations. Which could explain why the Hardy–Weinberg principle does not apply? Select all that apply.","n":4,"opts":["Individuals with the allele left more offspring","Individuals moved in from another population","A new allele arose by mutation","The population was very small","The population was sampled every generation","The allele is recessive"],"a":[0,1,2,3],"why":"Selection, gene flow, mutation and genetic drift can all change allele frequencies. Drift has a greater effect in small populations. Sampling does not, and whether an allele is dominant or recessive does not change its frequency on its own."}
+  ]},
+
+ {id:"hweq",learnRoutes:true,title:"The Hardy–Weinberg equations",spec:"3.7.2",needs:["genepool"],key:["At a gene with two alleles, <b>p</b> is the frequency of the dominant allele and <b>q</b> is the frequency of the recessive allele. <b>p + q = 1</b>.","In <b>p² + 2pq + q² = 1</b>, each term is a genotype frequency: <b>p²</b> homozygous dominant (AA), <b>2pq</b> heterozygous (Aa) and <b>q²</b> homozygous recessive (aa).","p and q are allele frequencies; p², 2pq and q² are genotype frequencies (shares of individuals). The heterozygote term is 2pq, not pq."],gate:"Say whether each term is an allele frequency or a genotype frequency.",st:2,
+  qs:[
+   {"t":"match","tier":"F","q":"Match each term in the Hardy–Weinberg equation to what it stands for.","pairs":[["p","Frequency of the dominant allele"],["q","Frequency of the recessive allele"],["p²","Frequency of homozygous dominant individuals"],["2pq","Frequency of heterozygous individuals"],["q²","Frequency of homozygous recessive individuals"]],"why":"Allele frequencies: p + q = 1. Genotype frequencies: p² + 2pq + q² = 1."},
+   {"t":"mcq","tier":"F","q":"In the Hardy–Weinberg equation p² + 2pq + q² = 1, what does 2pq represent?","opts":["The frequency of heterozygous individuals","The frequency of the dominant allele","The frequency of homozygous dominant individuals","The frequency of the recessive allele"],"a":0,"fb":[null,"The dominant allele frequency is p.","Homozygous dominant individuals are p².","The recessive allele frequency is q."],"why":"2pq is the frequency of heterozygotes (carriers, for a recessive condition).","seq":"hw2pq"},
+   {"t":"sort","tier":"F","q":"Sort each: an allele frequency or a genotype frequency?","cats":["Allele frequency","Genotype frequency"],"items":[["p",0],["q",0],["p²",1],["2pq",1],["q²",1],["The proportion of carriers (heterozygotes)",1],["The proportion of all alleles that are recessive",0]],"why":"p and q are allele frequencies; p², 2pq and q² are genotype frequencies."},
+   {"t":"mcq","tier":"F","q":"At a gene with two alleles, p = 0.6. What is q?","opts":["0.4","0.36","1.6","0.16"],"a":0,"fb":[null,"0.36 is p², a genotype frequency.","p + q = 1, so take p away from 1: 1 − 0.6.","0.16 is q², a genotype frequency."],"why":"p + q = 1, so q = 1 − 0.6 = 0.4."},
+   {"t":"mcq","tier":"H","q":"In a population, p = 0.7 and q = 0.3. What is the frequency of heterozygous individuals?","opts":["0.42","0.21","0.49","0.09"],"a":0,"fb":[null,"0.21 is pq. The heterozygote term is 2pq: 2 × 0.7 × 0.3.","0.49 is p², the frequency of homozygous dominant individuals.","0.09 is q², the frequency of homozygous recessive individuals."],"why":"Heterozygotes are 2pq = 2 × 0.7 × 0.3 = 0.42."},
+  ]},
+
+ {id:"hardy",learnRoutes:true,title:"Hardy–Weinberg calculations",spec:"3.7.2",needs:["hweq"],key:["Work in this order: the recessive phenotype gives <b>q²</b>, then <b>q</b>, then <b>p</b>, then the term the question asks for.","If all aa individuals and only aa individuals show the recessive phenotype, its frequency estimates <b>q²</b> at equilibrium. Take the square root to find q, then use p = 1 − q.","<b>2pq</b> is the frequency of heterozygotes (carriers of a recessive allele). Multiply a frequency by the population size only if a number of individuals is asked for.","The calculation applies only at equilibrium. Selection, mutation, migration, non-random mating or a small population can change allele frequencies."],gate:"Check which genotype the phenotype identifies and whether equilibrium is assumed.",st:2,
+  qs:[
+   {"t":"gen","teaching":"#practice-hw","teachingLabel":"Practise Hardy–Weinberg calculations","tier":"F","g":"hw"},
    {"t":"two","teaching":"#exam-hardy","teachingLabel":"Reteach: allele and genotype frequencies","tier":"F","q":"A two-allele locus is at Hardy–Weinberg equilibrium. In this population 4% have a condition found in all aa individuals and only aa individuals. What is the frequency of a?","opts":["0.2","0.04","0.16"],"a":0,"q2":"Which is the best reason?","opts2":["4% is q² = 0.04, and the square root of 0.04 is 0.2","4% of the people have the condition, so 4% of the alleles are recessive","q² is found by squaring 0.4, which gives 0.16","The frequency of an allele is 2pq, which is 0.16 here"],"a2":0,"why":"The affected 4% represent the aa genotype. At equilibrium its frequency is q², so q = √0.04 = 0.20.","fixed":true},
    {"t":"gen","teaching":"#practice-hw","teachingLabel":"Practise Hardy–Weinberg calculations","tier":"H","g":"hw","h":true},
-   {"t":"mcq","tier":"H","q":"A student says: ‘The dominant allele will become more common over time, because it is dominant.’ Why is this wrong?","opts":["Dominance does not change allele frequency; only factors such as selection do","Dominant alleles become less common, as they are expressed and selected against","Recessive alleles always become more common, as they are hidden from selection","Allele frequencies can never change in a real population"],"a":0,"fb":[null,"Being expressed does not mean being selected against.","Recessive alleles do not automatically increase.","They do change – through selection, drift, mutation, and migration."],"why":"Dominance describes expression in heterozygotes. Selection, mutation, gene flow or drift can change allele frequencies."},
    {"t":"short","teaching":"#exam-hardy","teachingLabel":"Reteach: allele and genotype frequencies","tier":"H","q":"At a two-allele locus in Hardy–Weinberg equilibrium, the 9% with the recessive phenotype are the aa individuals. Use the Hardy–Weinberg equation to calculate the percentage that are heterozygous.","marks":["q² = 0.09","q = 0.3","p = 1 − 0.3 = 0.7","2pq = 2 × 0.7 × 0.3 = 0.42, so 42%"]},
-   {"t":"mcq","tier":"F","q":"In the Hardy–Weinberg equation p² + 2pq + q² = 1, what does 2pq represent?","opts":["The frequency of heterozygous individuals","The frequency of the dominant allele","The frequency of homozygous dominant individuals","The frequency of the recessive allele"],"a":0,"fb":[null,"The dominant allele frequency is p.","Homozygous dominant individuals are p².","The recessive allele frequency is q."],"why":"2pq is the frequency of heterozygotes (carriers, for a recessive condition).","seq":"hw2pq"},
    {"t":"mcq","teaching":"#exam-hardy","teachingLabel":"Reteach: allele and genotype frequencies","tier":"F","q":"In a population at Hardy–Weinberg equilibrium, the 1 in 400 people affected by a condition are the aa homozygotes at a two-allele locus. To estimate the proportion of carriers, which value should you work out first?","opts":["q, the square root of 1/400","p, the square root of 1/400","2pq, which is 2 ÷ 400","p², which is 1 − 1/400"],"a":0,"fb":[null,"Affected people are homozygous recessive (q²), so the square root gives q, not p.","1/400 is q², not 2pq.","1 − 1/400 includes heterozygotes, so it is not p²."],"why":"Affected people are q², so q = √(1/400) = 0.05. Then p = 1 − q.","seq":"hw2pq"},
    {"t":"mcq","teaching":"#exam-hardy","teachingLabel":"Reteach: allele and genotype frequencies","tier":"H","q":"A population of moths is at Hardy–Weinberg equilibrium for a gene with two alleles. Pale moths are homozygous recessive and make up 16% of the population. What is the frequency of the pale allele?","opts":["0.4","0.16","0.6","0.84"],"a":0,"fb":[null,"0.16 is q², the frequency of pale moths, not of the allele.","0.6 is p, the dominant allele.","0.84 is the proportion of moths that are not pale."],"why":"q² = 0.16, so q = √0.16 = 0.4.","seq":"hw2pq"},
-   {"t":"sort","tier":"F","q":"Sort each: an allele frequency or a genotype frequency?","cats":["Allele frequency","Genotype frequency"],"items":[["p",0],["q",0],["p²",1],["2pq",1],["q²",1],["The proportion of carriers (heterozygotes)",1],["The proportion of all alleles that are recessive",0]],"why":"p and q are allele frequencies; p², 2pq and q² are genotype frequencies."},
-   {"t":"mcq","teaching":"#exam-hardy","teachingLabel":"Reteach: allele and genotype frequencies","tier":"F","q":"A population is at Hardy–Weinberg equilibrium for a gene with two alleles. The recessive phenotype occurs only in homozygous recessive individuals, who make up 16% of the population. A student says the frequency of the recessive allele is 0.16. What is wrong?","opts":["0.16 is q², a genotype frequency; the allele frequency q is 0.4","0.16 is 2pq, the heterozygote frequency; the value of q is 0.08","0.16 is p, the dominant allele frequency; the value of q is 0.84","Nothing is wrong: the frequency of the recessive phenotype equals q"],"a":0,"fb":[null,"Heterozygotes show the dominant phenotype.","Recessive phenotypes tell you about q, not p.","Only homozygous recessive individuals show it, so the frequency is q²."],"why":"The recessive phenotype is the homozygous recessive genotype: q² = 0.16, so q = √0.16 = 0.4."},
-   {"t":"multi","tier":"H","q":"The frequency of an allele changed from 0.3 to 0.6 over 20 generations. Which could explain why the Hardy–Weinberg principle does not apply? Select all that apply.","n":4,"opts":["Individuals with the allele left more offspring","Individuals moved in from another population","A new allele arose by mutation","The population was very small","The population was sampled every generation","The allele is recessive"],"a":[0,1,2,3],"why":"Selection, gene flow, mutation and genetic drift can all change allele frequencies. Drift has a greater effect in small populations. Sampling does not, and whether an allele is dominant or recessive does not change its frequency on its own."}
+   {"t":"mcq","teaching":"#exam-hardy","teachingLabel":"Reteach: allele and genotype frequencies","tier":"F","q":"A population is at Hardy–Weinberg equilibrium for a gene with two alleles. The recessive phenotype occurs only in homozygous recessive individuals, who make up 16% of the population. A student says the frequency of the recessive allele is 0.16. What is wrong?","opts":["0.16 is q², a genotype frequency; the allele frequency q is 0.4","0.16 is 2pq, the heterozygote frequency; the value of q is 0.08","0.16 is p, the dominant allele frequency; the value of q is 0.84","Nothing is wrong: the frequency of the recessive phenotype equals q"],"a":0,"fb":[null,"Heterozygotes show the dominant phenotype.","Recessive phenotypes tell you about q, not p.","Only homozygous recessive individuals show it, so the frequency is q²."],"why":"The recessive phenotype is the homozygous recessive genotype: q² = 0.16, so q = √0.16 = 0.4."}
   ]},
 
  {id:"varsel",learnRoutes:true,title:"Variation and types of selection",spec:"3.7.3",needs:["hardy"],key:["Individuals in a population show variation in phenotype, caused by genetic and environmental factors.","<b>Mutation</b> creates new alleles. Independent assortment and crossing over in <b>meiosis</b>, followed by random fertilisation, produce new combinations of existing alleles.","Predation, disease and competition result in <b>differential survival and reproduction</b>: natural selection. Organisms with advantageous phenotypes are more likely to produce offspring and pass on their favourable alleles.","<b>Stabilising</b> selection favours intermediate phenotypes; <b>directional</b> selection favours one extreme; <b>disruptive</b> selection favours both extremes over intermediate phenotypes. Changes in the distribution depend on heritable variation and reproductive success.","Selection changes <b>allele frequencies</b> in a population: this is evolution."],gate:"Disruptive selection is new at this stage, and it is how one population can begin to split into two.",st:2,
@@ -6315,7 +6346,7 @@ function checkExtra(q,f){
  }
  return {ok:false};
 }
-if(window.name==="kstest")window.__k={practiceSelection:function(){var c={qs:[{q:"basic",warm:true,prerequisiteOnly:true},{q:"diagnostic",warm:true},{q:"stretch",tier:"H"}]};return {practice:qsFor(c,true).map(function(q){return q.q;}),all:qsFor(c).map(function(q){return q.q;})};},tierState:function(){return {tier:S.tier,old:S.best["a1:test"],mastered:isMastered("a1",{id:"test"}),count:qsFor({qs:[{tier:"F",q:"a"},{tier:"H",q:"b"}]}).length};},selectStats:function(i){var qs=DATA.p3s.byId.stats.qs.filter(function(q){return q.noAnswerHints;});L.queue=[qs[i]];L.i=0;L.phase="q";showQ();},fig:function(n){return figHTML(n);},aqa:function(k){return aqaHTML(k);},hx:function(){if(!L||!L.cur)return null;var q=L.cur.q,mc=mnemQ(q);var c="";try{c=keyCue(q)||"";}catch(e){}return {p:hintPrompt(q)||"",c:c,m:mnemSafe(mc,q)?mc.m.replace(/<[^>]+>/g,""):""};},fm:function(t,a){return fmatch(t,a);},fcc:function(){return F&&F.cur;},rd:function(k,w){return revDef(CARDS[k].filter(function(c){return c[1]===w;})[0]);},qs:function(t,id){var c=DATA[t].concepts.filter(function(x){return x.id===id;})[0];var q=qsFor(c);return q.length+":"+q.filter(function(x){return x.alt;}).map(function(x){return x.venn?"venn":x.t;}).join();},mc:function(g){var q=genQ({g:g,h:false});return {q:q.q,o:toMC(q,g).opts,a:q.a};},fc:function(){return F&&F.cur&&F.cur[1];},gc:function(){return G&&G.cur&&G.cur[1];},tg:function(){return G;},gq:function(g,h){return genQ({g:g,h:h});},tf:function(){return S.tf;},fast:function(){return !!document.getElementById("fast");},order:function(t,c){return orderLesson(qsFor(DATA[t].byId[c])).map(function(q){return q.t+(q.cards?"C":"")+(q.fig?"*":"")+(q.tier!=="F"?"H":"")+" "+(q.q||"").slice(0,40);});},gen:function(g,h){var q=genQ({g:g,h:h});return {q:q.q,a:q.a,s:easyScore(q)};},fig:function(n){return figHTML(n);},eq:function(){return eqSheet();},cur:function(){return L&&L.cur?{q:L.cur.q,gaps:L.cur.gaps,step:L.cur.step,slop:!!L.slop}:null;},sort:function(){L.cur.list.sort(function(a,b){return a-b;});drawOrder(false);}};
+if(window.name==="kstest")window.__k={finishWith:function(right,total){var m=new Map();for(var n=0;n<total;n++)m.set({t:"mcq"},n<right?"independent":"supported");L.first=m;finish();},practiceSelection:function(){var c={qs:[{q:"basic",warm:true,prerequisiteOnly:true},{q:"diagnostic",warm:true},{q:"stretch",tier:"H"}]};return {practice:qsFor(c,true).map(function(q){return q.q;}),all:qsFor(c).map(function(q){return q.q;})};},tierState:function(){return {tier:S.tier,old:S.best["a1:test"],mastered:isMastered("a1",{id:"test"}),count:qsFor({qs:[{tier:"F",q:"a"},{tier:"H",q:"b"}]}).length};},selectStats:function(i){var qs=DATA.p3s.byId.stats.qs.filter(function(q){return q.noAnswerHints;});L.queue=[qs[i]];L.i=0;L.phase="q";showQ();},fig:function(n){return figHTML(n);},aqa:function(k){return aqaHTML(k);},hx:function(){if(!L||!L.cur)return null;var q=L.cur.q,mc=mnemQ(q);var c="";try{c=keyCue(q)||"";}catch(e){}return {p:hintPrompt(q)||"",c:c,m:mnemSafe(mc,q)?mc.m.replace(/<[^>]+>/g,""):""};},fm:function(t,a){return fmatch(t,a);},fcc:function(){return F&&F.cur;},rd:function(k,w){return revDef(CARDS[k].filter(function(c){return c[1]===w;})[0]);},qs:function(t,id){var c=DATA[t].concepts.filter(function(x){return x.id===id;})[0];var q=qsFor(c);return q.length+":"+q.filter(function(x){return x.alt;}).map(function(x){return x.venn?"venn":x.t;}).join();},mc:function(g){var q=genQ({g:g,h:false});return {q:q.q,o:toMC(q,g).opts,a:q.a};},fc:function(){return F&&F.cur&&F.cur[1];},gc:function(){return G&&G.cur&&G.cur[1];},tg:function(){return G;},gq:function(g,h){return genQ({g:g,h:h});},tf:function(){return S.tf;},fast:function(){return !!document.getElementById("fast");},order:function(t,c){return orderLesson(qsFor(DATA[t].byId[c])).map(function(q){return q.t+(q.cards?"C":"")+(q.fig?"*":"")+(q.tier!=="F"?"H":"")+" "+(q.q||"").slice(0,40);});},gen:function(g,h){var q=genQ({g:g,h:h});return {q:q.q,a:q.a,s:easyScore(q)};},fig:function(n){return figHTML(n);},eq:function(){return eqSheet();},cur:function(){return L&&L.cur?{q:L.cur.q,gaps:L.cur.gaps,step:L.cur.step,slop:!!L.slop}:null;},sort:function(){L.cur.list.sort(function(a,b){return a-b;});drawOrder(false);}};
 
 /* ---------- Sound: soft two-note chime, generated (no file) ---------- */
 var AC=null;
@@ -6347,7 +6378,7 @@ var L=null;
 function render(h,focus){
  window.ALevelVocabulary.setPage({topic:L&&L.t,concept:L&&L.c&&L.c.id});
  var hold=$("#hold");["#setbox"].forEach(function(x){var e=$(x);if(e&&main.contains(e))hold.appendChild(e);});
- document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");main.innerHTML=h;wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);
+ document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");main.innerHTML=h;wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);addLearnPager();
  if(focus!==false){var f=$("h1",main);if(f){f.setAttribute("tabindex","-1");f.focus({preventScroll:true});}}
 }
 
@@ -6481,10 +6512,8 @@ function keepRanges(root){if(!root||!document.createTreeWalker)return;var w=docu
  list.forEach(function(t){var v=t.nodeValue.replace(/(\d)\s*([–—])\s*(?=\d)/g,"$1⁠$2⁠").replace(/(\d) to (?=\d)/g,"$1 to ").replace(/([A-Za-z]) (\d+(?:\.\d+)?(?:⁠[–—]⁠| to )\d)/g,"$1 $2");if(v!==t.nodeValue)t.nodeValue=v;});}
 var paperSummaries={p1:"Topics 1–4",p2:"Topics 5–8",p3:"Topics 1–8, data and essay"};
 function courseOverview(current){
- return '<h1>A-level Biology</h1><nav class="study-shortcuts course-overview-shortcuts" aria-label="Study shortcuts">'+
-  studyShortcut("#flashcards","Flashcards","flashcards")+studyShortcut("#exam","Exam Skills","exam")+
-  studyShortcut("#papers","By paper","papers")+'<a href="/dictionary/?course=alevel-biology">Dictionary</a></nav><nav class="course-content-tabs" aria-label="Course content">'+
-  [["topics","Topics"],["practicals","Required practicals"]].map(function(item){
+ return '<h1>A-level Biology</h1><nav class="course-content-tabs course-content-tabs-all" aria-label="Course content">'+
+  [["topics","Topics"],["practicals","Required practicals"],["flashcards","Flashcards"],["exam","Exam Skills"],["papers","By paper"]].map(function(item){
    return '<a href="#'+item[0]+'"'+(item[0]===current?' aria-current="page"':'')+'>'+item[1]+'</a>';
   }).join("")+'</nav>';
 }
@@ -6696,12 +6725,44 @@ function subtopicHasRoutes(t,c){
 function subtopicHasLearn(t,c){
  return topicLearnAvailable(t,c)||Boolean(subtopicHasRoutes(t,c)&&c.key?.length);
 }
+var _learnSeq=null;
+  function learnSequence(){
+   if(_learnSeq)return _learnSeq;
+   var seq=[];
+   Object.keys(DATA).filter(function(k){return /^a[1-8]$/.test(k);}).sort().forEach(function(t){
+    var T=DATA[t],AL=t==="a7"?T.concepts.filter(function(c){return avail(c)||c.id==="linkage"||c.id==="epistasis";}):availList(t),stages=[];
+    AL.forEach(function(c){var g=t==="a7"?(c.practiceLabel?(c.passage?5:4):Number(c.spec.split(".")[2])-1):(examTechniqueSet(c)?4:(c.st||1)-1);(stages[g]=stages[g]||[]).push(c);});
+    stages.forEach(function(list){if(list)list.forEach(function(c){if(subtopicHasRoutes(t,c)&&subtopicHasLearn(t,c))seq.push({t:t,c:c,href:topicLearnHref(t,c)});});});
+   });
+   _learnSeq=seq;return seq;
+  }
+  function learnPagerHTML(cur){
+   var seq=learnSequence(),i=-1,k;
+   for(k=0;k<seq.length;k++)if(seq[k].href===cur){i=k;break;}
+   if(i<0){var base=cur.split("?")[0],hits=seq.filter(function(x){return x.href.split("?")[0]===base;});if(hits.length===1)i=seq.indexOf(hits[0]);}
+   if(i<0)return "";
+   function label(x){return esc(x.c.title)+(x.t!==seq[i].t?' <span class="lp-dir">('+esc(DATA[x.t].code)+')</span>':'');}
+   var prev=seq[i-1],next=seq[i+1];
+   if(!prev&&!next)return "";
+   return '<nav class="lesson-pager" aria-label="Previous and next Learn lessons" data-for="'+esc(cur)+'"><p class="lp-note">Learn lessons follow the order of the topic list. Each builds on the ones before it.</p>'+
+    (prev?'<a class="lp-prev" href="'+prev.href+'"><span class="lp-dir">← Previous lesson</span><strong>'+label(prev)+'</strong></a>':'')+
+    (next?'<a class="lp-next" href="'+next.href+'"><span class="lp-dir">Next lesson →</span><strong>'+label(next)+'</strong></a>':'')+'</nav>';
+  }
+  function addLearnPager(){
+   var cur=location.hash||"";
+   if(!/^#catchup-/.test(cur))return;
+   var h=learnPagerHTML(cur);
+   if(h)main.insertAdjacentHTML("beforeend",h);
+  }
+  function topicChallengeAvailable(t,c){
+ return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
+}
 function topicRouteNav(t,c,current){
  var osmosis=t==="a2"&&c.id==="osmosis";
  var challenge=topicChallengeHref(t,c);
  var hasLearn=subtopicHasLearn(t,c), unavailable=[];
  if(!hasLearn)unavailable.push("learn");
- if(challenge.startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c))unavailable.push("challenge");
+ if(!topicChallengeAvailable(t,c))unavailable.push("challenge");
  return courseLearningRoutes({
   learn:hasLearn?topicLearnHref(t,c):"#learn-"+t+"-"+c.id,revise:"#lesson-"+t+"-"+c.id,challenge:challenge
  },current,unavailable)+
@@ -6773,8 +6834,7 @@ function showTopic(t,focus){
  var parent=window.ALevelCourseNavigation.parent()||(pp?[pp.name,"#paper-"+pp.id]:["Home","#"]);
  var h='<p class="crumb"><a href="'+parent[1]+'">← '+esc(parent[0])+'</a></p><h1>'+T.code+': '+esc(T.title)+'</h1><p class="spec">'+esc(T.paper)+' · '+(t==='a7'?'AQA 3.7':n+' concepts')+'</p>';
  if(t==='a7')h+='<nav aria-label="Topic 7 specification sections" class="sklinks">'+['Inheritance','Populations','Evolution may lead to speciation','Populations in ecosystems'].map(function(name,i){return '<a href="#st'+i+'" onclick="event.preventDefault();document.getElementById(this.hash.slice(1)).scrollIntoView();document.getElementById(this.hash.slice(1)).focus();">3.7.'+(i+1)+' '+name+'</a>';}).join(' · ')+'</nav>';
- if(T.note)h+='<p class="note">'+esc(T.note)+'</p>';
- if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
+  if(t==="a8")h+='<p><a class="al-quiet-link" href="/teaching/simulations/molecular-biology/">Molecular biology model</a> (opens on DNA replication). Select Gene expression.</p>';
  if(t==="p3w")h+='<p><a class="btn" href="#exam-essaywriting">Paper 3 essay writing</a></p>';
  if(t==="p3e")h+='<p><a class="btn" href="#exam-investigations">Paper 3 investigations</a></p>';
  var sks=SKILLS.filter(function(x){return (x.t===t||(x.ts&&x.ts.indexOf(t)>-1)||(t==="p3s"&&x.p3));});
@@ -6798,7 +6858,7 @@ function showTopic(t,focus){
    var st=ms?"✓ Independent pass":historical?"Earlier practice":best!=null?"In progress":"";
    var conceptHref=subtopicHasLearn(t,c)?topicLearnHref(t,c):'#lesson-'+t+'-'+c.id;
    h+='<li class="concept '+cls+'"><div class="chead"><h3><a href="'+conceptHref+'">'+esc(c.title)+'</a>'+(c.tier==="H"?' <span class="badge">Stretch</span>':'')+'</h3>'+(st?'<span class="status">'+st+'</span>':'')+'</div>';
-   h+='<p class="spec">'+qsFor(c,true).length+' questions'+(best!=null?' · Recorded best '+best+'%':'')+'</p>';
+   if(best!=null)h+='<p class="spec">Recorded best '+best+'%</p>';
    var pr=c.needs.filter(function(nid){return avail(T.byId[nid]);});
    if(pr.length)h+='<p class="rel">Prior understanding of '+names(t,pr).map(function(x){return '<strong>'+esc(x)+'</strong>';}).join(" and ")+' recommended.</p>';
    if(/^\d/.test(c.spec))h+='<p class="specref"><em>AQA spec '+esc(c.spec)+'</em></p>';
@@ -6969,6 +7029,7 @@ function catchupChunks(notes,synapse,topic,concept){
  for(var i=0;i<notes.length;i+=2){
   h+='<div class="companion-chunk">'+notes.slice(i,i+2).map(function(k){return '<p>'+rich(k)+'</p>';}).join('')+
    (window.ALevelLessonAnimations?window.ALevelLessonAnimations.render(topic,concept,i/2):'')+
+   (window.ALevelLessonPhotos?window.ALevelLessonPhotos.render(topic,concept,i/2):'')+
    ((window.ALevelCompactCells&&window.ALevelCompactCells.render(topic,concept,i/2))||(window.ALevelCompactLungs&&window.ALevelCompactLungs.render(topic,concept,i/2))||(window.ALevelCatchupFigures?window.ALevelCatchupFigures.render(topic,concept,i/2):''))+
    (window.ALevelImmunityFigures?window.ALevelImmunityFigures.render(topic,concept,i/2):'')+
    (window.ALevelTransportFigures?window.ALevelTransportFigures.render(topic,concept,i/2):'')+
@@ -7102,6 +7163,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(isNeuralEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: neural signalling (opens in a new tab)</a></p>';
  if(isReplicationEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: replication evidence (opens in a new tab)</a></p>';
  if(isPopulationEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/population-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: population evidence (opens in a new tab)</a></p>';
+ if(t==='a7'&&(c.id==='genepool'||c.id==='hweq'||c.id==='hardy'))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/hardy-weinberg-explorer/" target="_blank" rel="noopener noreferrer">Interactive: Hardy–Weinberg explorer (opens in a new tab)</a></p>';
  if(isProductivityConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/productivity-evidence/">Independent Practice: productivity and farming evidence</a></p>';
  if(isProbeConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isFingerprintConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
@@ -7709,12 +7771,23 @@ function finish(){
  if(newly.length){h+='<section class="key" aria-labelledby="nu"><h2 id="nu">Now unlocked</h2><ul>'+newly.map(function(x){return '<li>'+esc(x.title)+'</li>';}).join("")+'</ul></section>';nextC=newly[0];}
  else if(ms&&leads.length&&!S.guided){h+='<section class="key" aria-labelledby="nu"><h2 id="nu">This leads to</h2><ul>'+leads.map(function(x){return '<li>'+esc(x.title)+'</li>';}).join("")+'</ul></section>';nextC=leads[0];}
  if(!nextC&&ms&&L.fast)nextC=nextConcept(t,c);
- var back=null;if(result.checked&&pct<60){var TT=DATA[t],li=TT.concepts.indexOf(c);back=(c.needs||[]).map(function(id){return TT.byId[id];}).filter(function(x){return x&&avail(x);})[0]||(li>0?TT.concepts[li-1]:null);}
- if(back)h+='<section class="key" aria-labelledby="bk"><h2 id="bk">Suggestion</h2><p>This lesson builds on <strong>'+esc(back.title)+'</strong>. Try that lesson first, then come back to this one.</p></section>';
+ var back=null;if(result.checked&&pct<50){var TT=DATA[t],li=TT.concepts.indexOf(c);back=(c.needs||[]).map(function(id){return TT.byId[id];}).filter(function(x){return x&&avail(x);})[0]||(li>0?TT.concepts[li-1]:null);}
+ var learnHref=(!L.fromRP12&&subtopicHasLearn(t,c))?topicLearnHref(t,c):null;
+ var challengeHref=(!L.fromRP12&&topicChallengeAvailable(t,c))?topicChallengeHref(t,c):null;
+ if(!nextC&&result.checked&&pct>=50)nextC=nextConcept(t,c);
+ var band=!result.checked?"":pct<50?"low":ms?"high":"mid";
+ var why=band==="low"?(learnHref?'Go back to the Learn lesson, then try the questions again.':back?'This lesson builds on <strong>'+esc(back.title)+'</strong>. Revise that first, then come back to this one.':'Have another go. The quick reteach after each wrong answer will help.')
+  :band==="mid"?'You are close to an independent pass (80%). A little more practice on this lesson should get you there.'
+  :band==="high"?(challengeHref?'You have passed this lesson independently. Try the Challenge to stretch yourself.':'You have passed this lesson independently. Move on to the next one.'):'';
+ if(why)h+='<section class="key" aria-labelledby="bk"><h2 id="bk">What next?</h2><p>'+why+'</p></section>';
  h+='<div class="endbtns">';
- if(back)h+='<a class="btn primary big" href="#lesson-'+t+'-'+back.id+'">Go to: '+esc(back.title)+'</a>';
- if(!ms)h+='<button type="button" class="btn '+(back?'':'primary ')+'big" id="again">Try again</button>';
- if(nextC)h+='<a class="btn '+(ms?'primary ':'')+'big" href="#lesson-'+t+'-'+nextC.id+'">Next: '+esc(nextC.title)+'</a>';
+ if(band==="low"){
+  if(learnHref)h+='<a class="btn primary big" href="'+learnHref+'">Go back to the Learn lesson</a>';
+  else if(back)h+='<a class="btn primary big" href="#lesson-'+t+'-'+back.id+'">Go to: '+esc(back.title)+'</a>';
+ }
+ if(!ms)h+='<button type="button" class="btn '+((band==="low"&&(learnHref||back))?'':'primary ')+'big" id="again">Try again</button>';
+ if(band==="high"&&challengeHref)h+='<a class="btn primary big" href="'+challengeHref+'">Try the Challenge</a>';
+ if(nextC)h+='<a class="btn '+(ms&&!(band==="high"&&challengeHref)?'primary ':'')+'big" href="#lesson-'+t+'-'+nextC.id+'">Next: '+esc(nextC.title)+'</a>';
  var bk=L.fromRP12?{h:'practical-12',label:'Return to the practical'}:backTo(t);h+='<a class="btn big" href="#'+bk.h+'">'+esc(bk.label)+'</a></div>';
  render(h);
 

@@ -32,7 +32,7 @@ try {
     const crumb=()=>main.locator('.crumb a');
     const go=hash=>page.goto(base+'/alevel/'+hash);
     const home=async()=>{await go('');await heading('A-level Biology');};
-    const shortcuts=main.getByRole('navigation',{name:'Study shortcuts',exact:true});
+    const shortcuts=main.getByRole('navigation',{name:'Course content',exact:true});
     const courseTabs=main.getByRole('navigation',{name:'Course content',exact:true});
     const ranges=[[1,2,3,4],[5,6,7,8],[1,2,3,4,5,6,7,8]];
     async function checkAccessibility() {
@@ -66,22 +66,24 @@ try {
     await checkAccessibility();
     const shortcutLinks=shortcuts.getByRole('link');
     assert.deepEqual(await shortcutLinks.evaluateAll(links=>links.map(a=>[a.textContent.trim(),a.getAttribute('href')])),[
-      ['Flashcards','#flashcards'],['Exam Skills','#exam'],['By paper','#papers'],
-      ['Dictionary','/dictionary/?course=alevel-biology']
+      ['Topics','#topics'],['Required practicals','#practicals'],['Flashcards','#flashcards'],['Exam Skills','#exam'],['By paper','#papers']
     ]);
+    const dictionary=page.getByRole('banner').getByRole('link',{name:'Science Dictionary',exact:true});
+    assert.equal(await dictionary.getAttribute('href'),'/dictionary/?course=alevel-biology');
     if(!touch) {
       await shortcutLinks.first().focus();
-      for(let index=1;index<4;index++) {
+      for(let index=1;index<5;index++) {
         await page.keyboard.press('Tab');
         assert(await shortcutLinks.nth(index).evaluate(el=>el===document.activeElement),'Shortcuts must follow their visible keyboard order');
       }
+      await dictionary.focus();
       await page.keyboard.press('Enter');
-    } else await shortcuts.getByRole('link',{name:'Dictionary',exact:true}).tap();
+    } else await dictionary.tap();
     await page.waitForURL(base+'/dictionary/?course=alevel-biology');
     await page.getByRole('heading',{name:'Science Dictionary',exact:true}).waitFor();
     await page.waitForFunction(()=>document.querySelector('#course')?.value==='alevel-biology');
     await home();
-    assert.deepEqual(await hashes(courseTabs.getByRole('link')),['#topics','#practicals']);
+    assert.deepEqual(await hashes(courseTabs.getByRole('link')),['#topics','#practicals','#flashcards','#exam','#papers']);
     await courseTabs.locator('[aria-current="page"]').getByText('Topics',{exact:true}).waitFor();
     assert.equal(await main.locator('.topics a').count(),8);
     for(const action of await shortcuts.getByRole('link').all()) {
