@@ -5,14 +5,14 @@ export function particleAnimations() {
   const summary = document.createElement("summary");
   summary.textContent = "Watch particle motion";
   const intro = document.createElement("p");
-  intro.textContent = "Choose a model to see how its particles move. These are separate examples, not one sample changing state. The drawings are not to scale; the loops restart.";
+  intro.textContent = "Choose a model to see how its particles move. These are separate examples, not one sample changing state. The liquid model shows an example of circulation, like gentle warming from below; not all liquids circulate in this pattern. The drawings and speeds are not to scale, and the loops restart.";
   const grid = document.createElement("div");
   grid.className = "catchup-model-grid";
   const models = [
     ["solid-cool", "Cool solid", "Particles vibrate around fixed positions in a regular arrangement."],
-    ["solid-warm", "Warm solid", "Particles vibrate more vigorously around their fixed positions."],
-    ["liquid", "Liquid", "Particles stay close together and can move past each other."],
-    ["gas", "Gas", "Particles are spread out and move in different directions."]
+    ["solid-warm", "Warm solid", "Particles vibrate faster and with larger movements around their fixed positions than in the cool solid."],
+    ["liquid", "Liquid", "Particles remain close together while moving past one another. This makes the liquid difficult to compress."],
+    ["gas", "Gas", "Particles are spread out and move in different directions, colliding with each other and the container walls."]
   ];
   const stops = [];
   for (const [file, name, description] of models) {
