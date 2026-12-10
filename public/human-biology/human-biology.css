@@ -519,6 +519,7 @@ header.top .bar{flex-wrap:wrap;row-gap:.25rem}
 .hb-lesson-heading{display:block;padding:12px 8px}
 .hb-lesson-heading .num{display:block;font-size:.72rem;font-weight:700;color:var(--brand)}
 .hb-lesson-heading strong{font-size:.95rem}
+.hb-skills-home{margin-top:2rem}
 /* Key-term rounds (Untimed, Timed, Reverse, Quick 2 minutes) */
 .kt-link{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 .kt-fs{border:1px solid var(--line,#d8dee4);border-radius:14px;padding:14px 16px;margin:16px 0}

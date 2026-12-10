@@ -6,6 +6,8 @@
 //          "replace" means the animation takes the place of that step's still
 //          diagram, because it shows the same idea.
 const placements = {
+  // Active-site models. The still diagrams stay in the lesson.
+  enzymes: { opening: ["enzyme-binding"] },
   // The still membrane diagram stays: the first two steps and their questions
   // refer to its sides A and B. In the third step the animation replaces the
   // still diagram of a single plant cell.
