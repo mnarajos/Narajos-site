@@ -13,7 +13,7 @@
       intro: `<p class="osm-eyebrow">Key idea and worked model</p><p>Mature xylem vessels are hollow tubes made from dead vessel elements with lignified walls. Phloem contains living sieve-tube elements and companion cells. The xylem transports water and mineral ions; phloem transports dissolved substances including sucrose.</p>${tissueFigure}`,
       prompt: "In this supported check, which feature helps a mature xylem vessel resist collapse under tension?", kind: "choice",
       choices: [["lignin", "Its lignified walls"], ["nucleus", "A nucleus in every mature vessel element"], ["sieve", "Sieve plates between its vessel elements"]], answer: "lignin",
-      hints: ["Look for the labelled strengthening material in the xylem vessel wall."],
+      hints: ["What part of the xylem must withstand the pulling force, and how could its structure help?"],
       correct: "Correct. Lignin strengthens the vessel walls, helping them resist collapse under tension.",
       retry: "Look at the xylem side of the model and identify the material in its walls.",
       model: "Lignified walls help a mature xylem vessel resist collapse under tension.", next: "learn-water"
