@@ -17,7 +17,7 @@ try {
    if (before) await page.locator('.al-catchup-journey').screenshot({path:`docs/alevel-topic7-navigation/${label}-completion-${width}.png`});
   }
   await page.evaluate(()=>localStorage.removeItem('keystone.alevel.exam-skills.v1'));
-  await page.goto(after.base+'/alevel/#catchup-a7-genterms'); await page.reload(); await page.getByRole('button',{name:'Try without support',exact:true}).waitFor();
+  await page.goto(after.base+'/alevel/#catchup-a7-genterms'); await page.reload(); await page.getByRole('button',{name:'Go straight to questions',exact:true}).waitFor();
   await page.evaluate(()=>localStorage.setItem('keystone.alevel.exam-skills.v1',JSON.stringify({a7mono:{phase:'practice',completed:true,outcomes:{0:'independent',1:'independent'},queue:[0,1],index:0}})));
   await page.goto(after.base+'/alevel/#topic-a7');
   for (const tier of ['F','FH']) {

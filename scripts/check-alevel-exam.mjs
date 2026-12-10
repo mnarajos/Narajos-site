@@ -393,7 +393,7 @@ export async function checkALevelExam(browser, base) {
     await page.evaluate(key => { const state = JSON.parse(localStorage.getItem(key)); delete state.dihybrid; localStorage.setItem(key, JSON.stringify(state)); }, key);
     await page.goto(base + "/alevel/#catchup-a7-dihybrid");
     await page.getByRole("heading", { name: /Dihybrid/, level: 1 }).waitFor();
-    await page.getByRole("button", { name: "Try without support", exact: true }).press("Enter");
+    await page.getByRole("button", { name: "Go straight to questions", exact: true }).press("Enter");
     assert.equal(await page.locator(".al-journey-stage > .al-practice > h2").innerText(), "Your turn");
     assert.match(await page.locator(".al-practice").innerText(), /In an unlinked AaBb × aabb test cross, what fraction is expected to be aabb/);
     await page.locator(".al-practice input").first().fill("9");
