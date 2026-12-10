@@ -170,6 +170,7 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .rt-radtypes .lb{font-size:21px}
 .rt-contam .lb{font-size:22px}
 .rt-seesaw .sm{font-size:24px}.rt-seesaw .lb{font-size:24px}
+.rt-tangent .lb{font-size:23px}
 .rt-svg .foil{stroke:var(--gold);stroke-width:4}.rt-svg .ray{stroke:var(--brand);stroke-width:3;fill:none}.rt-svg .hlr{stroke:var(--warn)}.rt-svg .dash{stroke-dasharray:6 6}
 .rt-svg .bar1{fill:#e8dcc0}.rt-svg .bar2{fill:#b9c3c8}.rt-svg .bar3{fill:#6d7478}
 .rt-svg .wave{fill:none;stroke:var(--brand);stroke-width:3}.rt-svg .body{fill:var(--brand-soft);stroke:var(--line);stroke-width:2}
@@ -2543,14 +2544,14 @@ ivgraphs:`<svg viewBox="0 0 600 250" class="rt-svg" role="img" aria-label="I–V
  <path d="M225 170 C255 168 270 140 300 110 C330 80 345 52 375 50" class="ray pop d1" fill="none"/><text x="300" y="225" class="lb b c pop d1">filament lamp</text><text x="300" y="245" class="lb c pop d1">curve flattens: R rises</text>
  <path d="M425 110 L520 110 C540 108 548 80 560 40" class="ray hlr pop d2" fill="none"/><text x="500" y="225" class="lb b c pop d2">diode</text><text x="500" y="245" class="lb c pop d2">one direction only</text>
 </svg>`,
-dtgraph11:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distance–time graph. The line is a curve that gets steeper, so the object is speeding up. At one point a straight tangent touches the curve. Its gradient, rise divided by run, is the speed at that time.">
+dtgraph11:`<svg viewBox="0 0 560 380" class="rt-svg rt-tangent" role="img" aria-label="Distance–time graph. The line is a curve that gets steeper, so the object is speeding up. At one point a straight tangent touches the curve. Its gradient, rise divided by run, is the speed at that time.">
  <line x1="60" y1="250" x2="530" y2="250" class="ln"/><line x1="60" y1="250" x2="60" y2="25" class="ln"/>
  <text x="300" y="285" class="lb c">time (s)</text><text x="22" y="140" class="lb c" transform="rotate(-90 22 140)">distance (m)</text>
- <polyline points="60.0,250.0 80.0,249.5 100.0,248.1 120.0,245.7 140.0,242.4 160.0,238.1 180.0,232.9 200.0,226.7 220.0,219.6 240.0,211.5 260.0,202.5 280.0,192.5 300.0,181.6 320.0,169.7 340.0,156.9 360.0,143.1 380.0,128.4 400.0,112.7 420.0,96.1 440.0,78.5 460.0,60.0" class="ray pop d0"/><text x="75" y="90" class="lb b pop d0">gets steeper: accelerating</text>
- <line x1="200" y1="238.6" x2="400" y2="124.6" class="ray hlr pop d1"/><circle cx="300" cy="181.6" r="6" class="dot pop d1"/><text x="410" y="132" class="lb b pop d1">tangent</text>
+ <polyline points="60.0,250.0 80.0,249.5 100.0,248.1 120.0,245.7 140.0,242.4 160.0,238.1 180.0,232.9 200.0,226.7 220.0,219.6 240.0,211.5 260.0,202.5 280.0,192.5 300.0,181.6 320.0,169.7 340.0,156.9 360.0,143.1 380.0,128.4 400.0,112.7 420.0,96.1 440.0,78.5 460.0,60.0" class="ray pop d0"/><text x="75" y="325" class="lb b pop d0">gets steeper: accelerating</text>
+ <line x1="200" y1="238.6" x2="400" y2="124.6" class="ray hlr pop d1"/><circle cx="300" cy="181.6" r="6" class="dot pop d1"/><text x="410" y="135" class="lb b pop d1">tangent</text>
  <line x1="300" y1="181.6" x2="400" y2="181.6" class="ray dash pop d2"/><line x1="400" y1="181.6" x2="400" y2="124.6" class="ray dash pop d2"/>
- <text x="350" y="204" class="lb c pop d2">run</text><text x="410" y="158" class="lb pop d2">rise</text>
- <text x="75" y="118" class="lb b hl pop d3">Speed = rise ÷ run of the tangent</text>
+ <text x="350" y="204" class="lb c pop d2">run</text><text x="410" y="174" class="lb pop d2">rise</text>
+ <text x="75" y="360" class="lb b hl pop d3">Speed = rise ÷ run of the tangent</text>
 </svg>`
 });
 Object.assign(RETEACH,{
