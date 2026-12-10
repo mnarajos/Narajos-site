@@ -22,7 +22,7 @@ function fixture(data=new Map()){
  return {skills,api,main,route,start,action,state,answer,data,window};
 }
 const f=fixture(),S=f.skills;
-assert.equal(S.definitions.length,19);
+assert.equal(S.definitions.length,22);
 assert(S.definitions.every(s=>["f170","f171"].includes(s.unit)),"Generated practice must stay within examined-unit support");
 // Check many genuinely different values, all levels, and all numeric choice distractors.
 for(const sk of S.definitions){
@@ -49,7 +49,7 @@ for(const sk of S.definitions){
   if(sk.id==="anomaly"&&level>=3){const vals=q.stem.split(": ")[1].split(".")[0]===undefined?[]:q.stem.match(/: ([\d., ]+)\./)[1].split(", ").map(Number);const med=[...vals].sort((a,b)=>a-b)[Math.floor(vals.length/2)];const far=vals.reduce((m,v)=>Math.abs(v-med)>Math.abs(m-med)?v:m);const kept=vals.filter(v=>v!==far);assert.equal(q.correct,Math.round(kept.reduce((a,b)=>a+b,0)/kept.length*100)/100,q.stem);}
   if(sk.id==="rate"){const [start,end]=q.stem.match(/\d+/g).map(Number);const v=q.graph.values;assert.equal(q.type==="number"?q.correct:q.numericAnswer,(v[2]-v[1])/(end-start));}
  }
- assert(stems.size>=(sk.id==="variables"?19:sk.id==="genetics"?7:sk.id==="precise"?24:sk.id==="commands"?18:30),sk.id+" has too few meaningful variants");
+ assert(stems.size>=(sk.id==="variables"?19:sk.id==="genetics"?7:sk.id==="precise"?24:sk.id==="commands"?18:sk.id==="casestudy"?18:sk.id==="diagrams"?15:sk.id==="extended"?10:30),sk.id+" has too few meaningful variants");
 }
 const graph=S.graphHTML(S.generate("graph",2,123).graph);
 assert(graph.includes('role="img"')&&graph.includes('<caption>')&&graph.includes('scope="row"'),"Graph needs accessible tabular values");
