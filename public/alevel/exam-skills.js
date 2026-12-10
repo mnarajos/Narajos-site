@@ -2526,6 +2526,9 @@
     hasCatchup(topic, concept) {
       return Boolean(catchupMap[topic + "-" + concept]);
     },
+    isStepLesson(topic, concept) {
+      return Boolean(families[catchupMap[topic + "-" + concept]]?.checks);
+    },
     catchup(host, topic, concept, options) {
       const source = topic + "-" + concept;
       const family = families[catchupMap[source]];

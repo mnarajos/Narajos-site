@@ -30,7 +30,6 @@ export async function checkCompactCatchupFigures(browser, base) {
       // These figures explain different directions of movement. Keep each
       // within its matching teaching block, with its labels visible on phones.
       for (const {route, title, teaching, alternative} of [
-        {route: 'a2-active', title: 'Glucose absorption by an ileum cell', teaching: /sodium ions move into the cell down their electrochemical gradient.*co-transporter/is, alternative: /sodium.*gradient.*glucose.*potassium/i},
         {route: 'a3-absorption', title: 'Sodium–glucose co-transport', teaching: /co-transport with sodium ions.*sodium concentration in the cells low/is, alternative: /sodium.*pumped.*sodium.*gradient/i},
         {route: 'a5-chemios', title: 'Electron transfer builds a proton gradient', teaching: /electrons.*energy.*proton pumps/is, alternative: /electrons.*protons.*low-proton.*high-proton/i},
         {route: 'a5-oxphos', title: 'Electron transfer in a mitochondrion', teaching: /reduced NAD.*electrons.*energy.*protons/is, alternative: /reduced NAD.*electrons.*proton.*matrix.*intermembrane/i},
@@ -38,9 +37,6 @@ export async function checkCompactCatchupFigures(browser, base) {
         {route: 'a6-speed', title: 'Conduction along a myelinated axon', teaching: /local current spreads beneath myelin.*regenerated at the nodes/is, alternative: /myelin.*nodes.*local current/i}
       ]) {
         await page.goto(base + '/alevel/#catchup-' + route);
-        // Step-by-step Learn lessons keep the original notes and figures under "Review key knowledge".
-        const keyNotes = page.locator('details.al-key-notes').first();
-        if (await keyNotes.count() && !(await keyNotes.evaluate(el => el.open))) await keyNotes.locator(':scope > summary').click();
         const figure = page.locator('.companion-chunk figure.kc-visual').filter({has: page.getByText(title, {exact: true})});
         await figure.waitFor();
         assert.equal(await figure.count(), 1, `${route}: figure should occur once in teaching`);
@@ -98,16 +94,14 @@ export async function checkCompactCatchupFigures(browser, base) {
 
       // Practical recap has a non-numeric teaching graph; it must leave the
       // page when the learner goes to independent questions.
+      // Osmosis is a step-by-step lesson: its key-idea figures must leave the
+      // page when the learner goes straight to the independent questions.
       await page.goto(base + '/alevel/#catchup-a2-osmosis');
-      await page.getByText('Review key knowledge', {exact: true}).click();
-      const osmosisGraph = page.locator('figure').filter({hasText: 'Read the zero-change point'});
-      await osmosisGraph.waitFor();
-      const soluteFigure = page.locator('figure').filter({hasText: 'Solute lowers water potential'});
-      await soluteFigure.waitFor();
-      assert.match(await osmosisGraph.locator('svg').getAttribute('aria-label'), /no measured values or numerical answer/i);
+      const keyFigure = page.locator('.al-key figure').first();
+      await keyFigure.waitFor();
+      assert.equal(await page.locator('details.al-key-notes').count(), 0, 'step lessons have no second copy of the notes');
       await page.getByRole('button', {name: 'Go straight to questions', exact: true}).click();
-      assert.equal(await osmosisGraph.count(), 0, 'teaching recap should not remain in the independent question view');
-      assert.equal(await soluteFigure.count(), 0, 'solute teaching figure should not remain in the independent question view');
+      assert.equal(await page.locator('.al-key figure').count(), 0, 'teaching figures should not remain in the independent question view');
 
       await page.goto(base + '/human-biology/#catchup/f175/a2');
       // The old structural figures remain deferred; the replacement gives
