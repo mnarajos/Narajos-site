@@ -195,8 +195,8 @@ function combustionCarbon() {
     text(76,25,'Organic fuel',ink,15)+text(239,25,'Air',ink,15)+
     '<path d="M44 150 Q77 136 109 150 L105 164 H48 Z" fill="#6d6866" stroke="'+ink+'" stroke-width="2"/>'+
     '<path d="M76 145 Q49 126 70 98 Q70 112 79 112 Q84 93 92 90 Q105 122 90 143 Z" fill="#f5bf64" stroke="'+rust+'" stroke-width="2"/>'+
-    arrow(120,115,190,115,rust,2)+'<path d="M207 127 Q194 126 194 114 Q194 101 209 100 Q213 84 229 85 Q242 79 251 94 Q268 92 272 108 Q281 123 266 127 Z" fill="#e8f1f4" stroke="'+blue+'" stroke-width="2"/>'+text(235,117,'CO₂',blue,16)+
-    text(76,193,'Combustion',rust,15)+text(241,193,'Carbon dioxide',blue,15),
+    arrow(120,115,190,115,rust,2)+'<path d="M207 127 Q194 126 194 114 Q194 101 209 100 Q213 84 229 85 Q242 79 251 94 Q268 92 272 108 Q281 123 266 127 Z" fill="#e8f1f4" stroke="'+ink+'" stroke-width="2"/>'+text(235,117,'CO₂',ink,16)+
+    text(76,193,'Combustion',rust,15)+text(241,193,'Carbon dioxide',ink,15),
     'Follow carbon from the burning fuel into carbon dioxide in the air. Oxygen is needed for combustion but is not drawn.',212);
 }
 function carbonReturnPaths(){return grouped(gcseStepVisuals['carbon-cycling'][1],combustionCarbon);}
@@ -992,7 +992,7 @@ function emissionsSources() {
   return fig('Sources of greenhouse gases',
     'Burning fossil fuels releases carbon dioxide. Methane can be released by livestock, among other sources. Both gases can absorb infrared radiation.',
     '<path d="M20 126 V73 H51 V56 H69 V126 Z M49 56 V29 H66 V56" fill="#dde4e7" stroke="'+ink+'" stroke-width="2"/>'+
-    '<path d="M57 26 Q47 16 59 10 Q72 8 73 22" fill="none" stroke="'+ink+'" stroke-width="2"/>'+arrow(80,59,130,59,rust,2)+text(103,43,'CO₂',rust,16)+text(65,152,'Fuel burning',ink,14)+
+    '<path d="M57 26 Q47 16 59 10 Q72 8 73 22" fill="none" stroke="'+ink+'" stroke-width="2"/>'+arrow(80,59,130,59,ink,2)+text(103,43,'CO₂',ink,16)+text(65,152,'Fuel burning',ink,14)+
     '<path d="M195 85 H264 V113 H195 Z M264 88 L281 80 V102 H264 M205 113 V132 M254 113 V132" fill="#e9e0d2" stroke="'+ink+'" stroke-width="2"/>'+arrow(263,66,300,46,blue,2)+text(268,34,'CH₄',blue,16)+text(232,152,'Livestock',ink,14),
     'Trace each gas to an example source. These are not the only sources of carbon dioxide or methane.');
 }

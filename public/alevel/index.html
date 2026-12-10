@@ -7223,6 +7223,11 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   if(ready)extra.insertAdjacentHTML('beforeend','<a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">More topic questions</a>');
   var nextTopic7=t==='a7'?DATA.a7.concepts.slice(DATA.a7.concepts.indexOf(c)+1).find(function(item){return !item.practiceLabel&&subtopicHasLearn('a7',item);}):null;
   var returningTopic7=t==='a7'&&suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a7-'+c.id;
+  // Step-by-step lessons are the whole lesson: no second copy of the notes or
+  // diagrams in fold-outs. The notes appear only as a reference when a learner
+  // arrives from a question (with a return link).
+  var stepLesson=exam.isStepLesson&&exam.isStepLesson(t,c.id);
+  if(stepLesson){extra.querySelector('details.al-key-notes')&&extra.querySelector('details.al-key-notes').remove();if(!suspendedA1Lesson)recap=null;}
   exam.catchup(main.querySelector('.al-catchup-journey'),t,c.id,{notes:recap,extra:extra,topic7Actions:t==='a7'?{primaryLabel:returningTopic7?'Return to your question':'Revise this subtopic',primaryHref:'#lesson-a7-'+c.id,nextLabel:nextTopic7?'Next subtopic: '+nextTopic7.title:'',nextHref:nextTopic7?topicLearnHref('a7',nextTopic7):''}:null});
   return;
  }
