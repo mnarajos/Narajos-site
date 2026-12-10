@@ -38,6 +38,13 @@
       alt: "A stained blood film seen under a light microscope. Many pale pink red blood cells with lighter centres and no nucleus surround one larger white blood cell with a dark purple nucleus filling most of the cell.",
       caption: "Red cells have no nucleus and a paler centre. The larger cell with a dark round nucleus is a lymphocyte, a white blood cell. A blood film lets a scientist check cell size and shape."
     },
+    sperm: {
+      src: "/assets/micrographs/hb-sperm-stained.webp", width: 720, height: 540,
+      source: commons + "Sperm_stained.JPG", credit: "Bobjgalindo",
+      licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      alt: "A pink background with four stained human sperm cells. Each has a purple oval head and a long, very thin tail that trails away across the field.",
+      caption: "Human sperm stained for a semen analysis. Each has a head holding the nucleus and one long tail. Technicians check how many sperm there are, how they move and what shape they are."
+    },
     ultrasound: {
       src: "/assets/micrographs/hb-ultrasound-12-weeks.webp", width: 720, height: 434,
       source: commons + "CRL_Crown_rump_length_12_weeks_ecografia_Dr._Wolfgang_Moroder.jpg", credit: "Wolfgang Moroder",
