@@ -1140,7 +1140,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Less A releases B from inhibition. More active B inhibits C more strongly, so C can decrease.",
-        hints: ["Start with the effect of less A on B.", "Less A releases B from inhibition. More active B inhibits C more strongly, so C can decrease."],
+        hints: ["Start with the effect of less A on B.", "How would a change in B affect its inhibitory effect on C?"],
       },
       {
         visual: "pathway-neural",
