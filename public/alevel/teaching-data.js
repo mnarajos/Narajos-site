@@ -1814,12 +1814,30 @@ window.ALevelTeachingFamilies.a2fractionation = {
 Object.assign(window.ALevelTeachingFamilies, {
   a7familytrees: {
     id:"a7familytrees", title:"Interpreting family trees", topics:["a7"], papers:["p2", "p3"],
-    principle:"Use the relationships and phenotypes in a pedigree to test a stated inheritance model. A family can support a model without proving it is the only possibility.",
-    model:[
-      "In this pedigree two unaffected parents have an affected daughter. Squares represent males, circles females, and shading identifies an affected person. Assume a single gene, full penetrance and no new mutation.",
-      "Test an autosomal recessive model: let A be the unaffected allele and a the recessive affected allele. The affected daughter is aa and must receive a from each parent.",
-      "Both parents are unaffected but each carries a, so each must be Aa. The observations are consistent with an autosomal recessive model; this family alone does not establish it as the only possible explanation.",
-      "An X-linked recessive model is ruled out under these assumptions: an affected daughter needs an affected allele on her father's X, but her father is unaffected. An autosomal dominant model with full penetrance and no new mutation also cannot explain an affected child of two unaffected parents."
+    principle:
+      "Use the phenotypes in a family tree to work out genotypes. Two unaffected parents with an affected child show the condition is recessive.",
+    keyFigure: 0,
+    stepFigures: [null, 0, 0, 0, 0],
+    stepHeadings: [
+      "",
+      "Reading a family tree",
+      "Dominant or recessive?",
+      "Put it together",
+      "Try another",
+    ],
+    model: [
+      "",
+      "Squares are males, circles are females. Shaded symbols are affected. A horizontal line joins parents; a vertical line leads to their children.",
+      "If two unaffected parents have an affected child, the condition must be recessive: both parents are carriers (Aa).",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, a different question.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "choice", "prompt": "In a family tree, what does a shaded square usually show?", "options": [["An affected male", ""], ["An unaffected female", "Circles are females; shading shows affected."], ["A carrier female", "Carriers are not usually shaded as affected."]], "answer": 0, "why": "Squares are males, circles females; shaded means affected.", "hints": ["Square = male."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Two unshaded parents have a shaded daughter. What does this show?", "options": [["Two unaffected parents have an affected daughter", ""], ["Both parents are affected", "The parents are unshaded, so unaffected."], ["The daughter is unaffected", "She is shaded, so affected."]], "answer": 0, "why": "Unshaded parents are unaffected; the shaded daughter is affected.", "hints": ["Shaded means affected."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Two unaffected parents have an affected child. What are the parents' genotypes?", "options": [["Both Aa", ""], ["Both AA", "AA parents could not pass on a."], ["Both aa", "aa parents would be affected."]], "answer": 0, "why": "Each must carry a hidden recessive allele: Aa.", "hints": ["Unaffected but can pass on a."]},
+      {"label": "Try this question", "kind": "number", "prompt": "Two carrier parents (Aa) have another child. What is the probability the child is affected? Give a decimal.", "answer": 0.25, "why": "Aa × Aa gives aa with chance ¼.", "hints": ["Draw the Punnett square for Aa × Aa."], "unit": "fraction", "numberFeedback": {"0.5": "That is the chance of passing on a from one parent. Both must pass it: ½ × ½.", "0.75": "That is the chance of being unaffected."}, "worked": ["Both parents are Aa, so each makes A and a gametes equally.", "Aa × Aa gives AA, Aa, Aa and aa.", "Only aa is affected: 1 of 4.", "Probability = 0.25."]},
+      {"label": "Try another", "kind": "number", "prompt": "Two carrier parents have an unaffected child. What is the probability that this child is a carrier? Give a decimal to 2 decimal places.", "answer": 0.67, "why": "Unaffected children are AA, Aa, Aa: 2 of 3 are carriers.", "hints": ["We already know the child is unaffected: count only AA and Aa."], "numberFeedback": {"0.5": "That includes aa. The child is unaffected, so only count AA, Aa, Aa.", "0.25": "That is the chance of being affected."}},
     ],
     tasks:[
       {kind:"choice", guided:true, pedigreeFigure:true, prompt:"Which family evidence is shown in the pedigree?", options:["Two unaffected parents have an affected daughter", "Two affected parents have an unaffected daughter", "An affected father has an unaffected son"], answer:0, hints:["Read the shading and follow the line from the parents to their child."], why:"Both parents are unshaded and their daughter is shaded, so two unaffected parents have an affected daughter."},
@@ -1869,12 +1887,30 @@ Object.assign(window.ALevelTeachingFamilies, {
   },
   a7selection: {
     id:"a7selection", title:"Selection and allele frequencies", topics:["a7"], papers:["p2", "p3"],
-    principle:"Selection acts on heritable differences in reproductive success; allele frequencies can change across generations.",
-    model:[
-      "Before an antibiotic is used, a bacterial population contains a resistant variant as well as susceptible bacteria. A mutation can have produced the resistance allele before exposure.",
-      "The antibiotic is a selection pressure. Resistant bacteria are more likely to survive and reproduce in its presence, passing the resistance allele to their offspring.",
-      "Over generations the resistance allele may form a larger proportion of the population's alleles. The antibiotic does not cause a directed mutation because the bacteria need resistance.",
-      "This is a prediction about populations, not a guarantee for every individual: survival and reproduction also depend on conditions and chance."
+    principle:
+      "Individuals with alleles that help them survive and reproduce pass those alleles on more often, so the allele frequency rises over generations.",
+    keyFigure: "sel/0",
+    stepFigures: [null, null, 2, "sel/0", "sel/0"],
+    stepHeadings: [
+      "",
+      "Where new alleles come from",
+      "Selection",
+      "Directional selection",
+      "Stabilising selection",
+    ],
+    model: [
+      "",
+      "Mutation creates new alleles. Meiosis and random fertilisation shuffle alleles into new combinations, so individuals in a population differ.",
+      "Some individuals have alleles that help them survive in their environment. They are more likely to reproduce and pass those alleles on. Over many generations, the advantageous allele becomes more common.",
+      "In directional selection, one extreme phenotype has the advantage. The average phenotype shifts towards that extreme, as with antibiotic resistance.",
+      "In stabilising selection, the middle phenotype has the advantage, so extremes are lost. The average stays the same but the range narrows. Human birth mass is an example.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What causes variation between individuals of the same species?", "options": [["Genetic differences and the environment", ""], ["Only the environment", "Genes matter too: different alleles give different phenotypes."], ["Only mutations in body cells", "Body-cell mutations are not passed on."]], "answer": 0, "why": "Variation comes from differences in alleles (from mutation, meiosis and random fertilisation) and from the environment.", "hints": ["Think of identical twins growing up differently."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which process creates new alleles?", "options": [["Mutation", ""], ["Meiosis", "Meiosis shuffles existing alleles; it does not create new ones."], ["Selection", "Selection changes how common alleles are; it does not create them."]], "answer": 0, "why": "Only mutation makes a new allele.", "hints": ["Which process changes the DNA base sequence?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "An insecticide is used for years. Why does the resistance allele become more common?", "options": [["Resistant insects survive and reproduce more, passing the allele on", ""], ["The insecticide causes the resistance mutation", "Mutations are random; the insecticide selects existing resistant insects."], ["Insects learn to resist", "Resistance is inherited, not learned."]], "answer": 0, "why": "Selection: resistant insects survive and pass on the allele.", "hints": ["Who survives to reproduce?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which change shows directional selection?", "options": [["The average beak depth increases over generations", ""], ["The range of beak depths narrows around the middle", "That is stabilising selection."], ["Beak depth stays exactly the same", "No change suggests no selection on beak depth."]], "answer": 0, "why": "A shift in the average towards one extreme is directional selection.", "hints": ["Look at the top graph."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Why is human birth mass an example of stabilising selection?", "options": [["Very small and very large babies are less likely to survive", ""], ["Heavier babies always survive better", "That would be directional selection."], ["Birth mass does not vary", "It does vary; selection narrows the range."]], "answer": 0, "why": "Babies at the extremes have lower survival, so the middle is favoured.", "hints": ["Which babies have the lowest survival?"]},
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"After an insecticide is used, resistant insects leave more offspring than susceptible insects. What is the most direct prediction over generations?", options:["The resistance allele may increase in frequency", "Each susceptible insect acquires the resistance allele", "All mutations cease in the population"], answer:0, hints:["Which insects contribute more alleles to the next generation?"], why:"Resistant insects pass the allele to more offspring, so its frequency may increase."},
@@ -1884,12 +1920,33 @@ Object.assign(window.ALevelTeachingFamilies, {
   },
   a7fieldwork: {
     id:"a7fieldwork", title:"Estimate from quadrat samples", topics:["a7"], papers:["p2", "p3"],
-    principle:"Use a representative sample to estimate density, then scale to the habitat area; explain the uncertainty.",
-    model:[
-      "A field has an area of 100 m². In randomly located 0.25 m² quadrats, the mean count is 5 plants per quadrat.",
-      "First convert to density: 5 ÷ 0.25 = 20 plants per m². The quadrat area matters; five per quadrat is not five per m².",
-      "Scale to the field: 20 × 100 = 2000 plants. Equivalently, multiply the mean by 100 ÷ 0.25 quadrat areas.",
-      "The result is an estimate. Random coordinates reduce selection bias, but a small or unrepresentative sample can still miss clustered plants. More independent samples can improve precision."
+    principle:
+      "Sample with quadrats placed at random (for an even habitat) or along a transect (where conditions change). Scale the sample mean up to the whole area.",
+    keyFigure: 0,
+    stepFigures: [null, 0, 1, null, null, null],
+    stepHeadings: [
+      "",
+      "Random sampling",
+      "Transects",
+      "Density and population size",
+      "Put it together",
+      "Try another",
+    ],
+    model: [
+      "",
+      "To avoid bias, place quadrats at random coordinates in the habitat, for example from a random number generator on a grid.",
+      "Where conditions change across a habitat, such as from a path into a wood, place quadrats at regular intervals along a line: a transect.",
+      "Find the mean number per quadrat, divide by the quadrat area to get the density (per m²), then multiply by the area of the habitat.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "number", "prompt": "A quadrat is 0.5 m by 0.5 m. What is its area in m²?", "answer": 0.25, "why": "0.5 × 0.5 = 0.25 m².", "hints": ["Area = length × width."], "unit": "m²", "numberFeedback": {"1": "Multiply, don't add: 0.5 × 0.5.", "0.5": "Multiply both sides: 0.5 × 0.5."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "Why are quadrats placed at random coordinates?", "options": [["To avoid bias, so the sample represents the habitat", ""], ["To find the most plants", "Choosing places with most plants is biased."], ["To save time", "The reason is a fair sample."]], "answer": 0, "why": "Random placement avoids choosing places on purpose.", "hints": ["What would happen if you chose where to put them?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "When is a transect better than random quadrats?", "options": [["When conditions change across the habitat", ""], ["When the habitat is the same everywhere", "Then random sampling is better."], ["When counting animals that move", "Moving animals need mark–release–recapture."]], "answer": 0, "why": "A transect shows how the distribution changes along a gradient.", "hints": ["Think about a gradient."]},
+      {"label": "Quick check", "kind": "number", "prompt": "A 0.5 m² quadrat has a mean of 3 plants. What is the density per m²?", "answer": 6, "why": "3 ÷ 0.5 = 6 plants per m².", "hints": ["Divide by the quadrat area."], "unit": "plants", "numberFeedback": {"1.5": "Divide by the area, don't multiply: 3 ÷ 0.5."}},
+      {"label": "Try this question", "kind": "number", "prompt": "In a 400 m² field, ten 0.25 m² quadrats contain a total of 20 daisies. Estimate the number of daisies in the field.", "answer": 3200, "why": "Mean = 2 per quadrat; density = 2 ÷ 0.25 = 8 per m²; 8 × 400 = 3200.", "hints": ["First find the mean per quadrat."], "numberFeedback": {"800": "That uses the mean per quadrat (2) × 400. Convert to per m² first: 2 ÷ 0.25.", "8000": "Use the mean per quadrat (20 ÷ 10 = 2), not the total."}, "worked": ["Mean per quadrat = 20 ÷ 10 = 2.", "Density = 2 ÷ 0.25 m² = 8 daisies per m².", "Population = 8 × 400 m² = 3200 daisies."]},
+      {"label": "Quick check", "kind": "number", "prompt": "In a 250 m² lawn, 0.5 m² quadrats have a mean of 4 clover plants. Estimate the population.", "answer": 2000, "why": "Density = 4 ÷ 0.5 = 8 per m²; 8 × 250 = 2000.", "hints": ["Density first, then × area."], "numberFeedback": {"1000": "Convert to per m² first: 4 ÷ 0.5 = 8."}},
     ],
     tasks:[
       {kind:"number", guided:true, prompt:"A 0.5 m² quadrat contains a mean of 3 plants. Calculate the estimated density in plants per m².", answer:6, unit:"plants per m²", hints:["Divide the mean count by the area of one quadrat."], why:"3 ÷ 0.5 = 6 plants per m²."},
@@ -1899,12 +1956,33 @@ Object.assign(window.ALevelTeachingFamilies, {
   },
   a7recapture: {
     id:"a7recapture", title:"Mark–release–recapture", topics:["a7"], papers:["p2", "p3"],
-    principle:"Use the marked fraction in the second sample to estimate the marked fraction in the whole population.",
-    model:[
-      "Suppose 40 animals are marked and released. After mixing, 50 are caught, including 10 marked animals.",
-      "The marked fraction in the second sample is 10/50 = 0.2. If it represents the population, 40/N ≈ 0.2, where N is the population size.",
-      "Rearrange: N ≈ 40 ÷ 0.2 = 200, or (40 × 50) ÷ 10 = 200 animals.",
-      "This estimate needs mixing and equal catchability, retained marks, and little population change between samples. If marks are lost, fewer animals are recorded as marked and the estimate is inflated."
+    principle:
+      "Estimate the size of a population of moving animals from the fraction of marked animals in a second sample.",
+    keyFigure: 1,
+    stepFigures: [null, null, 1, 1, 1, 1],
+    stepHeadings: [
+      "",
+      "Why a different method",
+      "The idea",
+      "The equation",
+      "Put it together",
+      "Try another",
+    ],
+    model: [
+      "",
+      "Quadrats suit plants and slow animals. For animals that move, catch a sample, mark them, release them, and catch a second sample later.",
+      "Once marked animals mix back in, the fraction marked in the second sample should match the fraction marked in the whole population.",
+      "Population = (number marked first × number caught second) ÷ number marked in second sample.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "number", "prompt": "12 out of 60 animals are marked. What fraction is marked? Give a decimal.", "answer": 0.2, "why": "12 ÷ 60 = 0.2.", "hints": ["Divide the marked number by the total."], "unit": "fraction", "numberFeedback": {"5": "That is 60 ÷ 12. Divide the other way."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "Why can't quadrats be used to count fish in a lake?", "options": [["Fish move, so they would be missed or counted twice", ""], ["Fish are too large", "Size is not the issue."], ["Quadrats only work in water", "Quadrats are used on land and in shallow water."]], "answer": 0, "why": "Moving animals do not stay in one place to be counted.", "hints": ["Do fish stay still?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "80 animals are marked. In the second sample, ¼ are marked. Roughly how big is the population?", "options": [["320", ""], ["80", "That is just the marked number."], ["20", "That is ¼ of 80."]], "answer": 0, "why": "If 80 is ¼ of the population, the population is 80 × 4 = 320.", "hints": ["80 is what fraction of the population?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which assumption does the method need?", "options": [["Marks do not affect survival and are not lost", ""], ["The population changes a lot between samples", "It must stay about the same."], ["Marked animals stay in one place", "They must mix back into the population."]], "answer": 0, "why": "Marks must not change survival or fall off, and there must be no big births, deaths or migration.", "hints": ["What could make the marked fraction wrong?"]},
+      {"label": "Try this question", "kind": "number", "prompt": "80 animals are marked and released. Later, 60 are caught, of which 12 are marked. Estimate the population size.", "answer": 400, "why": "80 × 60 ÷ 12 = 400.", "hints": ["Use (marked × caught) ÷ recaptured marked."], "numberFeedback": {"16": "That divides 80 by 5 the wrong way round. Use 80 × 60 ÷ 12.", "9": "Use 80 × 60 ÷ 12."}, "worked": ["Marked first time: 80.", "Second sample: 60 caught, 12 marked.", "Population = 80 × 60 ÷ 12.", "= 4800 ÷ 12 = 400."]},
+      {"label": "Quick check", "kind": "number", "prompt": "50 snails are marked. Later, 40 are caught and 8 are marked. Estimate the population.", "answer": 250, "why": "50 × 40 ÷ 8 = 250.", "hints": ["(marked × caught) ÷ recaptured marked."], "numberFeedback": {"10": "Multiply first: 50 × 40, then ÷ 8."}},
     ],
     tasks:[
       {kind:"number", guided:true, prompt:"A second sample contains 12 marked animals among 60 caught. What fraction of the sample is marked? Give a decimal.", answer:0.2, unit:"fraction", hints:["Divide the number marked by the total caught in the second sample."], why:"12 ÷ 60 = 0.2."},
@@ -1917,11 +1995,33 @@ Object.assign(window.ALevelTeachingFamilies, {
 Object.assign(window.ALevelTeachingFamilies, {
   a7codom: {
     id:"a7codom", title:"Codominance and multiple alleles", topics:["a7"], papers:["p2","p3"],
-    principle:"Use the given genotype-to-phenotype relationship before combining gametes; codominance and multiple alleles describe different features.",
-    model:[
-      "For ABO blood groups, Iᴬ and Iᴮ are codominant, while Iᴼ is recessive to each. A diploid person has two alleles even though three exist in the population.",
-      "Cross IᴬIᴼ with IᴮIᴼ. The first parent produces Iᴬ or Iᴼ gametes; the second produces Iᴮ or Iᴼ.",
-      "Combine one gamete from each: IᴬIᴮ is AB, IᴬIᴼ is A, IᴮIᴼ is B and IᴼIᴼ is O. Assuming equally likely gametes, each is expected with probability ¼."
+    principle:
+      "In codominance both alleles are expressed in a heterozygote. A gene can also have more than two alleles (multiple alleles), though each person has only two.",
+    keyFigure: 0,
+    stepFigures: [null, 0, "codom/0", "codom/0", "codom/0", "codom/0"],
+    stepHeadings: [
+      "",
+      "Codominance",
+      "Multiple alleles",
+      "ABO blood groups",
+      "Put it together",
+      "Try another",
+    ],
+    model: [
+      "",
+      "With codominance, both alleles in a heterozygote are expressed. In some cattle, CᴿCᴿ is red, CᵂCᵂ is white, and CᴿCᵂ is roan: red and white hairs together.",
+      "Some genes have more than two alleles in the population. The ABO blood-group gene has three: Iᴬ, Iᴮ and Iᴼ. Each person still has only two.",
+      "Iᴬ and Iᴮ are codominant. Iᴼ is recessive to both. So IᴬIᴼ is group A, IᴬIᴮ is group AB and only IᴼIᴼ is group O.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with a different cross.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "choice", "prompt": "A plant is Tt, and T is dominant. Which allele shows in its phenotype?", "options": [["T only", ""], ["t only", "t is recessive, so it is masked by T."], ["Both", "With complete dominance, only the dominant allele shows."]], "answer": 0, "why": "With complete dominance, only T is expressed in Tt.", "hints": ["Which allele is dominant?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "What colour is a CᴿCᵂ cow?", "options": [["Red", "Both alleles are expressed, not just Cᴿ."], ["Roan (red and white hairs)", ""], ["White", "Both alleles are expressed, not just Cᵂ."]], "answer": 1, "why": "Codominant alleles are both expressed, so the cow has red and white hairs.", "hints": ["Codominant: both show."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "How many ABO alleles does one person have?", "options": [["One", "Each person has two, one from each parent."], ["Two", ""], ["Three", "There are three in the population, but each person has two."]], "answer": 1, "why": "Two: one from each parent, even though three exist.", "hints": ["Think about homologous chromosomes."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "What blood group is IᴮIᴼ?", "options": [["B", ""], ["O", "Iᴼ is recessive, so it is masked by Iᴮ."], ["AB", "AB needs both Iᴬ and Iᴮ."]], "answer": 0, "why": "Iᴮ is dominant to Iᴼ, so the person is group B.", "hints": ["Which allele is recessive?"]},
+      {"label": "Try this question", "kind": "choice", "prompt": "A parent who is IᴬIᴼ has children with a parent who is IᴮIᴼ. What is the probability that a child is blood group O?", "options": [["0", "Both parents carry Iᴼ, so IᴼIᴼ is possible."], ["0.25", ""], ["0.5", "That is the chance of Iᴼ from one parent. Both must pass on Iᴼ: ½ × ½."]], "answer": 1, "why": "Each parent passes on Iᴼ with chance ½, so IᴼIᴼ is ¼ = 0.25.", "hints": ["Group O needs IᴼIᴼ."], "worked": ["Gametes: IᴬIᴼ gives Iᴬ or Iᴼ; IᴮIᴼ gives Iᴮ or Iᴼ.", "The four children: IᴬIᴮ (AB), IᴬIᴼ (A), IᴮIᴼ (B) and IᴼIᴼ (O).", "Only IᴼIᴼ is group O: 1 out of 4.", "Probability = ¼ = 0.25."]},
+      {"label": "Try another", "kind": "choice", "prompt": "IᴬIᴬ × IᴮIᴼ. What fraction of the children are blood group AB?", "options": [["0.5", ""], ["0.25", "The IᴬIᴬ parent always gives Iᴬ. Only the other parent varies."], ["1", "Half the children get Iᴼ from the second parent."]], "answer": 0, "why": "Every child gets Iᴬ; half get Iᴮ (AB) and half get Iᴼ (A).", "hints": ["The first parent can only give Iᴬ."]},
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"A parent is IᴬIᴼ. Which gametes can this parent produce?", options:["Iᴬ or Iᴼ", "IᴬIᴼ only", "Iᴬ or Iᴮ"], answer:0, hints:["Each gamete receives one allele at this locus."], why:"Each gamete receives either Iᴬ or Iᴼ."},
@@ -1974,11 +2074,30 @@ Object.assign(window.ALevelTeachingFamilies, {
   },
   a7speciation: {
     id:"a7speciation", title:"Speciation and genetic drift", topics:["a7"], papers:["p2","p3"],
-    principle:"Reduced gene flow allows populations to diverge; reproductive isolation may eventually arise, but separation alone does not guarantee speciation.",
-    model:[
-      "A river divides a population, reducing gene flow between the two sides. This is geographical isolation, an allopatric route.",
-      "Mutation, selection under different conditions and genetic drift can change allele frequencies differently in the separated populations. Drift is a chance change and has a larger effect in small populations.",
-      "If reproductive isolation evolves, the populations may no longer interbreed to produce fertile offspring even if they meet again. This supports their recognition as separate species under the biological species concept."
+    principle:
+      "When gene flow between populations stops, they can change separately until they can no longer interbreed to produce fertile offspring: a new species.",
+    keyFigure: 0,
+    stepFigures: [null, 0, 0, 1, null],
+    stepHeadings: [
+      "",
+      "Gene flow",
+      "Allopatric speciation",
+      "Sympatric speciation",
+      "Genetic drift",
+    ],
+    model: [
+      "",
+      "Within a population, interbreeding mixes alleles: gene flow. If a barrier stops gene flow, the populations can become genetically different.",
+      "When a geographical barrier separates populations, each is exposed to different conditions. Different mutations arise and different alleles are selected. Over time they may become unable to interbreed.",
+      "Speciation can also happen in the same area, if something stops interbreeding: for example, mating at different times or with different courtship.",
+      "In small populations, allele frequencies can change by chance: genetic drift. Some alleles may be lost or become common regardless of any advantage.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What is a species?", "options": [["Organisms that can interbreed to produce fertile offspring", ""], ["All the organisms in one habitat", "That is a community."], ["Organisms that look similar", "Looking similar is not enough."]], "answer": 0, "why": "Members of a species can interbreed to produce fertile offspring.", "hints": ["Think about fertile offspring."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A river splits a population in two. What is directly reduced?", "options": [["Gene flow between the two groups", ""], ["Mutation", "Mutation still happens in each group."], ["The number of species", "Splitting does not instantly make a new species."]], "answer": 0, "why": "The groups can no longer interbreed, so alleles no longer mix between them.", "hints": ["What can the groups no longer do?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Why do separated populations become genetically different?", "options": [["Different mutations and different selection pressures in each place", ""], ["They both experience the same selection", "Different places usually mean different selection pressures."], ["They stop reproducing", "They keep reproducing, but separately."]], "answer": 0, "why": "Separate mutations and different selection change allele frequencies differently.", "hints": ["Are the two environments the same?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which could cause sympatric speciation?", "options": [["Two groups start mating in different seasons", ""], ["A mountain range separates two groups", "A geographical barrier gives allopatric speciation."], ["The population grows larger", "Size alone does not stop interbreeding."]], "answer": 0, "why": "Breeding at different times stops gene flow without any physical barrier.", "hints": ["Same place, no barrier."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Why does genetic drift have a bigger effect in small populations?", "options": [["Chance events change a larger share of the alleles", ""], ["Small populations have more mutations", "Mutation rate does not depend on population size."], ["Selection is stronger in small populations", "Drift is chance, not selection."]], "answer": 0, "why": "In a small population, chance survival or reproduction of a few individuals changes allele frequencies a lot.", "hints": ["Think of tossing a coin 4 times, not 400."]},
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"After a river separates a population, which process is directly reduced?", options:["Gene flow between the two populations", "Mutation within each population", "Reproduction within each population"], answer:0, hints:["Consider movement of alleles between the two sides."], why:"A barrier can prevent interbreeding between sides, reducing gene flow; mutation and reproduction can continue within each side."},
@@ -1988,11 +2107,30 @@ Object.assign(window.ALevelTeachingFamilies, {
   },
   a7succession: {
     id:"a7succession", title:"Succession", topics:["a7"], papers:["p2","p3"],
-    principle:"During succession, organisms change conditions, allowing a changing community to establish over time.",
-    model:[
-      "On newly exposed rock, pioneer species tolerate conditions such as little soil and low water availability.",
-      "Weathering and decomposed organic material contribute to soil formation. As soil develops, water and mineral ion availability can increase.",
-      "Other species can establish; competition may reduce earlier populations. The community changes over time, and later stages depend on local conditions and disturbance."
+    principle:
+      "In succession, each community changes the conditions, making them suitable for the next. Biodiversity usually increases until a climax community forms.",
+    keyFigure: 0,
+    stepFigures: [null, 0, 0, 1, null],
+    stepHeadings: [
+      "",
+      "Pioneer species",
+      "Changing the conditions",
+      "Towards a climax community",
+      "Stopping succession",
+    ],
+    model: [
+      "",
+      "Succession on bare rock starts with pioneer species, such as lichens. They can survive harsh conditions with no soil.",
+      "When pioneers die and decompose, they form a thin soil. This holds water and minerals, so new species can grow. Each stage changes the conditions for the next.",
+      "As soil deepens, larger plants out-compete smaller ones. Biodiversity usually increases. The final, stable community is the climax community, such as woodland in the UK.",
+      "Grazing, mowing or burning can stop succession at an earlier stage. Managers do this to keep a habitat, such as heathland or grassland.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which is an abiotic factor?", "options": [["Soil depth", ""], ["Competition", "Competition involves organisms, so it is biotic."], ["Grazing", "Grazing involves animals, so it is biotic."]], "answer": 0, "why": "Soil depth is a non-living condition.", "hints": ["Abiotic means non-living."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Why can lichens grow on bare rock when trees cannot?", "options": [["They survive with no soil and little water", ""], ["They need deep soil", "Bare rock has no soil."], ["They have deep roots", "Lichens have no roots."]], "answer": 0, "why": "Pioneers are adapted to harsh conditions.", "hints": ["What is missing on bare rock?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "How do pioneer species allow larger plants to grow?", "options": [["Their remains form soil that holds water and minerals", ""], ["They provide shade for seeds", "Shade is not the key change on bare rock."], ["They eat competitors", "Pioneers are mostly lichens and algae."]], "answer": 0, "why": "Decomposing pioneers build soil.", "hints": ["What forms when they die?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "What usually happens to biodiversity during succession?", "options": [["It increases", ""], ["It decreases", "More habitats and niches usually appear."], ["It stays the same", "Conditions change, so species change."]], "answer": 0, "why": "Deeper soil and more structure give more niches.", "hints": ["More niches, more species."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A manager cuts shrubs from grassland each year. What is the aim?", "options": [["To stop succession so the grassland remains", ""], ["To speed up succession to woodland", "Cutting shrubs holds succession back."], ["To increase soil depth", "Cutting shrubs does not deepen soil."]], "answer": 0, "why": "Removing shrubs stops the next stage taking over.", "hints": ["What would shrubs become?"]},
     ],
     tasks:[
       {kind:"choice", guided:true, prompt:"Which change could allow larger plants to establish on previously bare rock?", options:["Developing soil retains more water and mineral ions", "Pioneers remove all water from the rock", "Every pioneer evolves directly into a larger plant"], answer:0, hints:["What resources do roots need from the substrate?"], why:"Developing soil can retain water and mineral ions, making the habitat suitable for additional species."},
@@ -2005,8 +2143,37 @@ Object.assign(window.ALevelTeachingFamilies, {
 Object.assign(window.ALevelTeachingFamilies, {
   a7mono: {
     id:"a7mono", title:"Monohybrid crosses", topics:["a7"], papers:["p2","p3"],
-    principle:"Translate phenotype into possible genotypes, derive gametes and combine them before predicting offspring phenotypes.",
-    model:["Let T give tall plants and be completely dominant to t, which gives dwarf plants when homozygous. A tall plant can be TT or Tt; a dwarf plant is tt.","For Tt × Tt, each parent makes T and t gametes. Combining them gives TT, Tt, Tt and tt with equal probabilities.","Three of the four genotypes produce tall plants and one is dwarf: an expected phenotype ratio of 3:1. A small observed sample can differ by chance."],
+    principle:
+      "Each parent passes on one allele of a gene in each gamete. Combine one gamete from each parent to predict the offspring.",
+    keyFigure: "mono/0",
+    stepFigures: [null, "mono/0", null, null, "mono/1", null, 1],
+    stepHeadings: [
+      "",
+      "Genes and alleles",
+      "Genotype and phenotype",
+      "Dominant and recessive",
+      "Gametes",
+      "Put it together",
+      "Try another",
+    ],
+    model: [
+      "",
+      "A gene sits at a fixed position on a chromosome, its locus. Alleles are different versions of the same gene. Diploid organisms have two alleles of each gene, one on each chromosome of a homologous pair.",
+      "The genotype is the alleles an organism has, such as Tt. The phenotype is its characteristics, such as tall, which come from the genotype and the environment.",
+      "A dominant allele (T) is expressed whenever it is present. A recessive allele (t) is expressed only with no dominant allele: tt. TT and tt are homozygous; Tt is heterozygous.",
+      "Each gamete gets one allele of the gene. A Tt parent makes T and t gametes in equal numbers. A tt parent makes only t gametes.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What is a gene?", "options": [["A section of DNA that codes for a polypeptide", ""], ["A whole chromosome", "A chromosome carries many genes."], ["A characteristic, such as height", "That is a phenotype."]], "answer": 0, "why": "A gene is a base sequence of DNA that codes for a polypeptide (or functional RNA).", "hints": ["Think DNA and proteins."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "What are alleles?", "options": [["Different versions of the same gene", ""], ["Two different genes", "Alleles are versions of one gene."], ["The two chromosomes of a pair", "Those are homologous chromosomes."]], "answer": 0, "why": "Alleles are different versions of one gene, at the same locus.", "hints": ["Look at T and t in the diagram."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which is a phenotype?", "options": [["Tt", "That is a genotype."], ["Tall", ""], ["T", "That is an allele."]], "answer": 1, "why": "Tall is a characteristic, so it is a phenotype.", "hints": ["A phenotype is something you can observe."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A plant is Tt. Which describes it?", "options": [["Homozygous dominant", "That would be TT."], ["Heterozygous and tall", ""], ["Homozygous recessive and dwarf", "That would be tt."]], "answer": 1, "why": "Tt has two different alleles (heterozygous), and T is dominant, so it is tall.", "hints": ["Are the two alleles the same or different?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which gametes can a TT parent make?", "options": [["T only", ""], ["T and t", "TT has no t allele to pass on."], ["TT", "A gamete carries one allele, not two."]], "answer": 0, "why": "Both alleles are T, so every gamete carries T.", "hints": ["A gamete carries one allele."]},
+      {"label": "Try this question", "kind": "number", "prompt": "A heterozygous tall plant (Tt) is crossed with a dwarf plant (tt). What fraction of the offspring are expected to be dwarf? Give a decimal.", "answer": 0.5, "why": "Tt gives T or t; tt gives t. Offspring: Tt, Tt, tt, tt, so half are dwarf.", "hints": ["Write the gametes of each parent, then a Punnett square."], "unit": "fraction", "numberFeedback": {"0.25": "That is the answer for Tt × Tt. Here one parent is tt, so it only gives t.", "0.75": "That is the tall fraction for Tt × Tt."}, "worked": ["Gametes from Tt: T and t. Gametes from tt: t only.", "Combine them: T with t gives Tt; t with t gives tt.", "Half the offspring are Tt (tall) and half are tt (dwarf).", "Fraction dwarf = ½ = 0.5."]},
+      {"label": "Try another", "kind": "number", "prompt": "Two Tt plants are crossed and produce 200 offspring. How many are expected to be tall?", "answer": 150, "why": "Tt × Tt gives 3 tall : 1 dwarf, so ¾ × 200 = 150.", "hints": ["Tall is TT or Tt: 3 of the 4 boxes."], "numberFeedback": {"50": "That is the dwarf (tt) number. Tall is ¾.", "100": "Tall includes TT and both Tt boxes: ¾."}},
+    ],
     tasks:[
       {kind:"choice", guided:true, prompt:"A dwarf plant (tt) is crossed with a tall plant. Some offspring are dwarf. What is the tall parent's genotype?", options:["Tt", "TT", "tt"], answer:0, hints:["A dwarf offspring needs t from each parent."], why:"The tall parent must pass on t, so it is Tt."},
       {kind:"number", prompt:"For Tt × tt, what is the probability that the next offspring is dwarf? Give a decimal.", answer:0.5, unit:"probability", hints:["List the gametes from Tt and from tt."], why:"The offspring are expected to be half Tt and half tt; P(dwarf) = ½."},
@@ -2107,8 +2274,28 @@ Object.assign(window.ALevelTeachingFamilies, {
   },
   a7ecosystem: {
     id:"a7ecosystem", title:"Populations and niches", topics:["a7"], papers:["p2","p3"],
-    principle:"A species' population depends on both the physical conditions and interactions that make up its niche.",
-    model:["A pond contains populations of several species. Together these populations form a community; the community and its non-living environment form an ecosystem.","A niche includes the resources a species uses, its environmental requirements and interactions. Two species in the pond may eat different prey or feed at different depths.","If a shared resource becomes scarce, competition can limit survival or reproduction. The population size the environment can sustain can change with resource availability."],
+    principle:
+      "A population is one species in a habitat; a community is all the populations. Each species occupies a niche, and its population size depends on biotic and abiotic factors.",
+    keyFigure: 0,
+    stepFigures: [null, 0, null, null],
+    stepHeadings: [
+      "",
+      "Populations and communities",
+      "Niches",
+      "What limits a population",
+    ],
+    model: [
+      "",
+      "A population is all the organisms of one species in a habitat. A community is all the populations of different species in that habitat. An ecosystem is the community plus the non-living conditions.",
+      "A niche is the role of a species in its habitat: what it eats, where it lives and how it interacts. Two species cannot share exactly the same niche for long.",
+      "Population size depends on abiotic factors, such as temperature, light and water, and biotic factors, such as competition, predation and disease. The carrying capacity is the largest population a habitat can support.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which is a living (biotic) factor?", "options": [["Competition for food", ""], ["Temperature", "Temperature is non-living (abiotic)."], ["Soil pH", "Soil pH is non-living (abiotic)."]], "answer": 0, "why": "Competition involves other organisms, so it is biotic.", "hints": ["Biotic means living."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "All the organisms of every species in a pond are a…", "options": [["Community", ""], ["Population", "A population is one species only."], ["Ecosystem", "An ecosystem also includes the non-living conditions."]], "answer": 0, "why": "All the populations together form the community.", "hints": ["More than one species."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Two bird species feed in the same tree, one on insects high up and one on seeds near the ground. Why can they coexist?", "options": [["They occupy different niches", ""], ["They are the same species", "They are different species."], ["They do not need food", "Both need food; they use different food."]], "answer": 0, "why": "Different food and feeding places mean different niches, so they compete less.", "hints": ["Do they use the same resources?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A drought reduces the food available to a herbivore. What is most likely?", "options": [["Its population falls towards a lower carrying capacity", ""], ["Its population rises", "Less food supports fewer individuals."], ["Its niche disappears", "It still has a niche; less food lowers the population it can support."]], "answer": 0, "why": "Less food lowers the carrying capacity, so the population falls.", "hints": ["Food limits how many can survive."]},
+    ],
     tasks:[
       {kind:"choice", guided:true, prompt:"Which describes the community in a pond?", options:["All populations of different species in the pond", "Only the water, light and temperature", "All individuals of one fish species"], answer:0, hints:["A community includes living populations of more than one species."], why:"The community comprises the populations of different species; adding the non-living environment describes the ecosystem."},
       {kind:"writing", hints:["Compare where the species feed and the resources they use."], prompt:"Two bird species use the same woodland. One feeds on insects high in the canopy and the other feeds mostly on seeds on the ground. Explain how they may coexist.", points:["The species use different food and feeding locations, so their niches differ.","Reduced overlap can reduce interspecific competition for limiting resources.","Coexistence also depends on other conditions and interactions."]},
@@ -2117,8 +2304,28 @@ Object.assign(window.ALevelTeachingFamilies, {
   },
   a7interact: {
     id:"a7interact", title:"Competition and predation", topics:["a7"], papers:["p2","p3"],
-    principle:"Link an interaction to resource availability, survival or reproduction, and then to population change.",
-    model:["In a simplified predator–prey system, an increase in prey provides more food for predators. Predator survival and reproduction may increase after a delay.","A larger predator population can increase predation, reducing prey numbers. With less food, predator numbers may then fall; prey may subsequently recover.","Real populations need not show regular cycles. Other food sources, disease, migration and changing abiotic conditions can also affect the patterns."],
+    principle:
+      "Competition and predation change survival and reproduction, so they change population sizes. Predator numbers rise and fall after prey numbers.",
+    keyFigure: 1,
+    stepFigures: [null, null, null, 0],
+    stepHeadings: [
+      "",
+      "Competition",
+      "The effect of competition",
+      "Predator and prey cycles",
+    ],
+    model: [
+      "",
+      "Competition happens when organisms need the same limited resource. Intraspecific competition is within a species; interspecific is between species.",
+      "When a competitor is removed, more resources are available, so the remaining species can survive and reproduce more, and its population may grow.",
+      "When prey increase, predators have more food, so more survive and reproduce and predator numbers rise. More predators eat more prey, so prey numbers fall. Then predators fall too.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which is a biotic factor?", "options": [["Predation", ""], ["Rainfall", "Rainfall is non-living (abiotic)."], ["Light intensity", "Light is non-living (abiotic)."]], "answer": 0, "why": "Predation involves another organism, so it is biotic.", "hints": ["Biotic means living."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Two plant species compete for nitrate ions. What type of competition is this?", "options": [["Interspecific", ""], ["Intraspecific", "Intra- means within one species; these are two species."], ["Predation", "No organism is eating the other."]], "answer": 0, "why": "Two different species competing is interspecific competition.", "hints": ["Inter = between."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Plant species A is removed and species B spreads into the gap. Why?", "options": [["B gets more light, water and minerals, so more survive and reproduce", ""], ["B mutates to grow faster", "There is no need for a mutation; resources became available."], ["A was preying on B", "Plants compete; they do not prey on each other."]], "answer": 0, "why": "Less competition means more resources for B.", "hints": ["What did A use?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Why does the predator peak come after the prey peak?", "options": [["Predator numbers rise only after extra food lets more survive and breed", ""], ["Predators reproduce faster than prey", "Usually the reverse; the delay comes from breeding time."], ["Prey numbers depend on predators only", "Prey numbers also depend on their own food."]], "answer": 0, "why": "Predators need time to reproduce after food increases.", "hints": ["What do predators need before they increase?"]},
+    ],
     tasks:[
       {kind:"choice", guided:true, prompt:"In this simplified model, why can predator numbers peak after prey numbers?", options:["Predator survival and reproduction respond to increased food with a delay", "The prey population cannot reproduce until predators arrive", "The two populations must have the same size"], answer:0, hints:["Consider the time needed for predators to survive and reproduce."], why:"Predators respond to increased food availability over time, so their peak can lag behind the prey peak."},
       {kind:"writing", hints:["Consider the interaction suggested by the removal and what the experiment does not identify."], prompt:"In an experiment, removing plant species A allows plant species B to spread into the vacated area. Explain what the result suggests and give one limitation.", points:["Species A may have restricted B through interspecific competition for a limiting resource such as light or water.","The removal is consistent with competition but does not identify the limiting resource on its own.","Replicates and controls would help distinguish the effect of removal from other changes."]},
@@ -2127,8 +2334,28 @@ Object.assign(window.ALevelTeachingFamilies, {
   },
   a7conserve: {
     id:"a7conserve", title:"Conservation and management", topics:["a7"], papers:["p2","p3"],
-    principle:"Evaluate a management action against its ecological effects, human costs and the quality of the evidence.",
-    model:["Some grassland species need short, open vegetation. Without grazing or cutting, shrubs may establish and increase shade.","Grazing or cutting can limit shrub growth and maintain habitat for these species. The timing and intensity matter: too much grazing may damage plants or soil.","A management decision should weigh measured effects on target species and other biodiversity against costs and land use, and monitor outcomes over time."],
+    principle:
+      "Conservation manages succession and habitats to keep biodiversity, weighing ecological benefits against costs to people.",
+    keyFigure: 0,
+    stepFigures: [null, 0, 1, null],
+    stepHeadings: [
+      "",
+      "Why manage succession",
+      "Management methods",
+      "Weighing the evidence",
+    ],
+    model: [
+      "",
+      "Some valuable habitats, such as heathland or meadow, are an early stage of succession. Left alone, they become scrub and then woodland, and their species are lost.",
+      "Grazing, mowing, coppicing and controlled burning hold succession at an earlier stage.",
+      "Conservation has costs, such as money, jobs or land use, as well as benefits. Evidence should compare managed and unmanaged sites, with repeats, before drawing conclusions.",
+    ],
+    checks: [
+      {"label": "Check of earlier learning", "kind": "choice", "prompt": "What is a climax community?", "options": [["The final, stable community of succession", ""], ["The first species to colonise", "Those are pioneer species."], ["A community with no competition", "All communities have competition."]], "answer": 0, "why": "It is the stable end-point of succession.", "hints": ["Climax: the end."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Why might a meadow lose its rare flowers if left alone?", "options": [["Succession lets shrubs and trees shade them out", ""], ["Rare flowers need more grazing animals to eat them", "Grazing helps by holding back succession, not because flowers need eating."], ["Soil becomes too thin", "Soil usually deepens during succession."]], "answer": 0, "why": "Taller plants out-compete the meadow flowers for light.", "hints": ["What grows after grassland?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which method holds back succession in grassland?", "options": [["Grazing by sheep or cattle", ""], ["Planting more trees", "That speeds up the change to woodland."], ["Stopping all management", "Then succession continues."]], "answer": 0, "why": "Grazing stops shrubs establishing.", "hints": ["Which removes young shrubs?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A rare plant increases at one grazed site. What is justified?", "options": [["Grazing may help, but more sites and a comparison are needed", ""], ["Grazing definitely causes the increase", "One site cannot show cause."], ["Grazing harms the plant", "The data show an increase."]], "answer": 0, "why": "One site is weak evidence; compare with ungrazed sites and repeat.", "hints": ["How many sites were studied?"]},
+    ],
     tasks:[
       {kind:"choice", guided:true, prompt:"Why might a reserve manager remove young shrubs from species-rich grassland?", options:["To maintain open conditions for grassland species", "To stop all ecological change", "To make every species use the same niche"], answer:0, hints:["Consider how shrubs affect light at ground level."], why:"Removing shrubs can maintain open, well-lit conditions required by some grassland species."},
       {kind:"writing", hints:["Consider both effects on habitat and how a comparison could test them."], prompt:"A reserve can graze a meadow or leave it unmanaged. Suggest one benefit and one possible cost of grazing, and explain what evidence would improve the decision.", points:["Grazing can limit shrubs and maintain open habitat for target species.","Excessive grazing can reduce plant cover, damage soil or disadvantage other species; grazing also has management costs.","Compare replicated monitored areas and record target species and other biodiversity over time, alongside costs."]},
