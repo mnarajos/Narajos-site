@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 310">
   <title>Light intensity and DCPIP apparatus schematic</title>
   <rect width="500" height="310" rx="12" fill="#f3f8fa"/>
-  <g font-family="system-ui, sans-serif" font-size="19" fill="#233e4c" text-anchor="middle">
+  <g font-family="system-ui, sans-serif" font-size="21" fill="#233e4c" text-anchor="middle">
     <text x="113" y="38">Lamp</text>
     <text x="163" y="100">A</text>
     <text x="220" y="110">B</text>
