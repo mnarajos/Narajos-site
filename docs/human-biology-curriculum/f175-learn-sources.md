@@ -37,3 +37,13 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f175-r-a3-weight | 3 | single | produce | C:M R:M A:M S:M | f175/a3#causes |
 | f175-r-a4-embryologist | 4 | single | recognise | C:M R:M A:M S:L | f175/a4#methods |
 | f175-r-a4-bypass | 4 | single | produce | C:M R:M A:M S:M | f175/a4#transfer |
+
+## Diagrams for the added teaching
+
+- `f175-fertilisation-steps.svg` (f175/a1, fertilisation): acrosome reaction, fusion, cortical reaction, zygote.
+- `f175-antenatal-tests.svg` (f175/a2, screening): screening and diagnostic tests on a timeline of weeks.
+- `f175-iui-ivf-icsi.svg` (f175/a4, compare): where sperm and oocyte meet in each method.
+
+## Marking notes
+
+The three F175 written Revise questions have per-point marking notes in `knowledge-mark-notes.js`, shown on the self-review screen. Stretch-level written questions appear in Challenge sets rather than Revise sets.

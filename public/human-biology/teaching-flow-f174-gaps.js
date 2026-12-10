@@ -131,7 +131,7 @@
     input("macro", "Carbohydrates, proteins and lipids", [
       "Carbohydrates include sugars, such as glucose, and starch, a long chain of glucose units stored in plants; glycogen is the animal store. Proteins are chains of amino acids folded into shapes such as enzymes, antibodies and collagen. Lipids include triglycerides, made of glycerol and three fatty acids, and phospholipids in cell membranes.",
       "Per gram, fat releases about 37 kJ, and carbohydrate and protein each release about 17 kJ."
-    ]),
+    ], { figures: [fig("f174-energy-per-gram", 282, "A bar chart: fat about 37 kJ per gram, carbohydrate and protein about 17 kJ per gram.", "Fat gives about twice as much energy per gram. Values are approximate.")] }),
     ask("x-energy", mc("x-energy", "Apply", "A food contains 10 g of fat and 10 g of carbohydrate. Which supplies more energy?", 2,
       "The fat, at about 370 kJ compared with 170 kJ.",
       [["The carbohydrate, because sugars are released fastest.", "Speed of release is different from the energy per gram."],

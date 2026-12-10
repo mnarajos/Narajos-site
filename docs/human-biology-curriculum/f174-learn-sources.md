@@ -48,3 +48,4 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 - `f174-adh-feedback.svg` (f174/a3, liver and hormones): ADH negative feedback after water loss.
 
 Checked against the diagram standard and rendered at 320 and 390 px.
+- `f174-energy-per-gram.svg` (f174/a1, macronutrients): fat about 37 kJ/g, carbohydrate and protein about 17 kJ/g.
