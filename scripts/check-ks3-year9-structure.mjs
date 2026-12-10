@@ -34,7 +34,10 @@ try {
         await wrong.focus(); await page.keyboard.press('Enter');
         await card.getByRole('button', {name: 'Check', exact: true}).click();
         assert.match(await card.locator('.ks3-feedback').innerText(), /Not quite/i, `${id}: wrong feedback`);
-        await card.locator('summary').filter({hasText: /^Hint$/}).focus(); await page.keyboard.press('Enter');
+        const hint = card.locator('summary').filter({hasText: /^Hint$/});
+        await hint.evaluate(el => el.closest('details').addEventListener('toggle', event => { event.currentTarget.dataset.testToggled = 'true'; }, {once: true}));
+        await hint.focus(); await page.keyboard.press('Enter');
+        await card.locator('details[data-test-toggled="true"]').waitFor();
         assert(await card.locator('details').first().evaluate(el => el.open));
         assert.equal(await card.locator('summary').filter({hasText: /^Show answer$/}).isVisible(), false);
         if (index === 0) {
