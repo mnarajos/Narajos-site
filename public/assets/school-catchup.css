@@ -125,6 +125,9 @@
 .catchup-model-controls { margin-block: 0 .65rem; }
 .catchup-model-controls button { white-space: normal; }
 .catchup-model-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem,100%),1fr)); gap: .65rem; }
+.ks3-particle-models { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; align-items: start; }
+.ks3-particle-models-single { grid-template-columns: minmax(0, 22rem); }
+.ks3-particle-note { grid-column: 1 / -1; margin: 0; }
 .catchup-picture {
   margin: 0; display: grid; align-content: start; min-width: 0; width: 100%;
   background: #f4f9f8; border: 1px solid #bdcfce; border-radius: .55rem; overflow: hidden;

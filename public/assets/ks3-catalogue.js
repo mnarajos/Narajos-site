@@ -161,9 +161,9 @@ function explanationVisual(lesson, index) {
   if (lesson.id === "states-of-matter") {
     // The interactive graph and particles above supply the melting evidence.
     // Do not use the legacy index mapping after resequencing these paragraphs.
-    return index === 0 ? ks3StepVisuals["states-of-matter"][0]() :
-      index === 2 ? ks3StepVisuals["states-of-matter"][1]() :
-      index === 3 ? ks3StepVisuals["states-of-matter"][2]() : null;
+    return index === 0 ? particleAnimations(["solid-cool", "solid-warm"]) :
+      index === 2 ? particleAnimations(["liquid"]) :
+      index === 3 ? particleAnimations(["gas"]) : null;
   }
   if (lesson.id === "health-and-lifestyle") {
     return index === 0 ? ks3ExplanationVisuals["health-and-lifestyle"][0]() : null;
@@ -510,7 +510,6 @@ function renderLesson(lesson, year, index) {
     explanation.append(scienceParagraph(text));
     const figure = explanationVisual(lesson, index);
     if (figure) explanation.append(figure);
-    if (lesson.id === "states-of-matter" && index === 3) explanation.append(particleAnimations());
     if (lesson.id === "health-and-lifestyle" && index === 0) {
       const media = element("lesson-media");
       media.setAttribute("resource", "food-energy");
@@ -534,9 +533,6 @@ function renderLesson(lesson, year, index) {
   if (fairTests) {
     teaching.append(disclosure("Compare the two ramp shapes", renderIllustration(lesson.id),
       element("p", "In your test, use the same toy in both runs.")));
-  }
-  if (lesson.id === "states-of-matter") {
-    teaching.append(disclosure("Compare the three arrangements", renderVisual(lesson.visual)));
   }
   if (lesson.id === "reproduction") {
     const sequence = element("science-sequence");
