@@ -37,7 +37,7 @@ try {
         assert(await figure.isVisible(), 'the maintained sperm-and-egg illustration is visible in Learn');
         assert.match(await figure.innerText(), /one sperm fuses with one egg/i);
       }
-      await host.getByRole('button',{name:'See worked example'}).click();
+      await host.getByRole('button',{name:/^(See worked example|Start step by step)$/}).click();
       while (await host.getByRole('button',{name:'Next step'}).count())
         await host.getByRole('button',{name:'Next step'}).click();
       await host.getByRole('button',{name:'Try with support'}).click();

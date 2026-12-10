@@ -80,6 +80,8 @@ export async function checkHumanCatchup(browser, base) {
       // One-page lessons alternate input and questions; check-human-sequence-pilot covers them.
       if (lesson.flow) { assert(await page.locator(".hb-sequence").isVisible(), key); continue; }
       assert(await page.getByRole("heading", { name: "Understand the idea" }).isVisible(), key);
+      // Teaching-text-only lessons have no guided or independent questions yet: confirm they render, then move on.
+      if (!lesson.guided) continue;
       const focused = /\.(counting|hiatus|hodgkin)$/.test(key);
       if (focused) {
         const morePractice = page.locator("[data-hb-practice]");
@@ -622,17 +624,15 @@ export async function checkHumanCatchup(browser, base) {
     await ratioFeedback.waitFor();
     assert.equal((await saved(chromatographyKey)).outcomes[0], "incorrect");
 
-    // A non-guided recap keeps its process visual and a line-specific caption on each step.
+    // The laboratory lesson keeps its process visual and containment figure beside the teaching.
     await open("catchup/f173/a1");
-    for (const [index, caption] of ["Follow the sample", "Locate the sample label", "Notice that a report"].entries()) {
-      const panel = page.locator("section.paper.panel");
-      const image = panel.locator('img[src="/human-biology/lab-sample-workflow.svg"]');
-      assert(await image.isVisible());
+    for (const file of ["lab-sample-workflow.svg", "f173-contained-sample.svg"]) {
+      const image = page.locator(`.hb-seq-input img[src="/human-biology/${file}"]`).first();
+      await image.scrollIntoViewIfNeeded();
+      assert(await image.isVisible(), `${file} stays with the laboratory teaching`);
       assert(await image.evaluate(async element => { await element.decode(); return element.naturalWidth > 0 && element.alt.length > 20; }));
-      await panel.getByText(caption, {exact: false}).waitFor();
-      assert(await widthFits(), "Laboratory recap must fit at phone size");
-      if (index < 2) await page.getByRole("link", {name: "Next key idea →"}).click();
     }
+    assert(await widthFits(), "Laboratory lesson must fit at phone size");
 
     // A short recap keeps each mapped figure beside its own current idea.
     await open("catchup/f173/a3/1");
