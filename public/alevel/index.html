@@ -221,7 +221,7 @@ details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sc
 .tgt.right{border-color:var(--good);background:var(--good);color:#fff;opacity:1}.tgt.wrong{border-color:var(--bad);background:var(--bad);color:#fff;opacity:1}.tgt:disabled{cursor:default}
 .tgt:focus-visible,.chip:focus-visible,.tile:focus-visible{outline:3px solid var(--focus,#f5b400);outline-offset:2px}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}.chip,.tile{font:inherit;min-height:44px;padding:.45rem .85rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line)}
-.chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.chip.used,.pairs{display:grid;grid-template-columns:fit-content(calc(50% - .25rem)) fit-content(calc(50% - .25rem));justify-content:center;gap:.5rem;margin:.6rem 0}.pcol{display:flex;flex-direction:column;justify-content:space-between;gap:.45rem}
+.chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}.pairs{display:grid;grid-template-columns:fit-content(calc(50% - .25rem)) fit-content(calc(50% - .25rem));justify-content:center;gap:.5rem;margin:.6rem 0}.pcol{display:flex;flex-direction:column;justify-content:space-between;gap:.45rem}
 .ptile{font:inherit;color:inherit;text-align:left;min-height:48px;padding:.5rem .6rem;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;box-shadow:0 2px 0 var(--line);display:flex;align-items:center;gap:.4rem;line-height:1.3}
 .ptile .pn{margin-left:auto;flex:none;min-width:1.5rem;height:1.5rem;border-radius:50%;font-weight:800;font-size:.85rem;display:none;align-items:center;justify-content:center;color:#fff}
 .ptile.flashbad{border-color:var(--bad);background:var(--bad-soft);animation:nudge .3s ease-in-out}.ptile.right:disabled{opacity:.75;cursor:default}
@@ -250,6 +250,10 @@ details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sc
 .specref{margin:.5rem 0 0;font-size:.85rem;font-weight:700;color:var(--muted)}
 .qback{font:inherit;font-size:1.1rem;font-weight:800;min-width:40px;min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;margin-right:.4rem}.qback:disabled{opacity:.4;cursor:default}
 .tile.used{opacity:.3;box-shadow:none;cursor:default}
+.chips .chip{flex:0 0 auto;max-width:100%;touch-action:none;-webkit-user-select:none;user-select:none}.chip.used{background:var(--soft,#e8eef2);border-style:dashed;color:#3f4f5c;box-shadow:none}
+.chip .cpos{display:inline-grid;place-items:center;min-width:1.45rem;height:1.45rem;margin-left:.45rem;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:.8rem;font-weight:700;vertical-align:middle}
+.tgt.full{white-space:normal;height:auto;min-height:32px;max-width:8.5rem;overflow:visible;line-height:1.15;padding:.3rem .55rem;text-align:center}.tgt.sel{outline:3px solid var(--focus,#f5b400);outline-offset:2px}.tgt.drop{transform:translate(-50%,-50%) scale(1.15)}
+.chip-ghost{position:fixed;z-index:999;pointer-events:none;transform:translate(-50%,-60%);opacity:.92;background:var(--acc);color:var(--acc-ink);border-radius:12px;padding:.45rem .85rem;font-weight:600;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .tapres{margin:.4rem 0 0;padding-left:1.4rem}.tapres li{margin:.2rem 0}
 .bline{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;min-height:62px;padding:.5rem;border:2px dashed var(--line);border-radius:12px;margin:.4rem 0 .7rem}
 .bline.right{border:2px solid var(--good)}.bline.wrong{border:2px solid var(--bad)}.bline .ph{color:var(--muted);font-size:.92rem}
@@ -1274,7 +1278,7 @@ DATA.a2={
  {id:"humoral",title:"B lymphocytes and antibodies",spec:"3.2.4",needs:["cellmed"],key:["The response of <b>B lymphocytes</b> to a foreign antigen is the <b>humoral response</b>. It involves <b>clonal selection</b>: the B cell with a complementary antibody on its surface is selected.","Stimulated by a helper T cell, a selected B cell divides by mitosis to form a clone, including <b>plasma cells</b> and <b>memory cells</b>. Plasma cells from one clone secrete antibodies of the same specificity (monoclonal antibodies). A pathogen can activate several clones, producing a polyclonal response.","An <b>antibody</b> is a protein made of four polypeptide chains. It has a <b>variable region</b> with an antigen-binding site and a <b>constant region</b>. Binding forms an <b>antigen–antibody complex</b>.","Antibodies cause <b>agglutination</b> (clumping) of pathogens, which helps phagocytes engulf them.","The <b>primary response</b> is slow. In the <b>secondary response</b>, memory cells divide rapidly into plasma cells, so antibodies are made faster and in larger amounts."],gate:"Antibody structure is protein structure (topic 1) applied: quaternary structure and a specific tertiary shape.",st:3,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: what do some white blood cells produce to help destroy pathogens?","opts":["Antibodies","Antibiotics","Antigens","Hormones"],"a":0,"why":"Plasma cells produce antibodies. Antibiotics are medicines; antigens may be on pathogens or soluble."},
-   {"t":"tap","tier":"F","mode":"label","fig":"antibodyFig","q":"Label this antibody.","pts":[[64,18],[40,96],[232,214],[232,150]],"labels":["antigen-binding site","variable region","constant region","disulfide bridge"],"why":"The variable region at the tips contains the antigen-binding site. The constant region is the same in all antibodies of this type. Disulfide bridges hold the four chains together.","extra":["receptor protein"]},
+   {"t":"tap","tier":"F","mode":"label","fig":"antibodyFig","q":"Label this antibody.","pts":[[14,20],[14,140],[386,262],[386,180],[386,110],[14,240]],"labels":["antigen-binding site","variable region","constant region","disulfide bridge","light chain","heavy chain"],"why":"An antibody has four polypeptide chains: two heavy chains and two light chains, held together by disulfide bridges. The variable region at the tip of each arm contains the antigen-binding site. The constant region is the same in all antibodies of this type.","extra":["receptor protein"]},
    {"t":"mcq","tier":"F","q":"What is an antibody?","opts":["A protein that binds specifically to an antigen","A molecule recognised specifically by an antibody or immune receptor","A white blood cell that secretes proteins","An enzyme that hydrolyses pathogens"],"a":0,"fb":[null,"That is an antigen.","That is a plasma cell.","That is a lysozyme."],"why":"Antibodies are proteins made by plasma cells; each binds to one specific antigen."},
    {"t":"order","tier":"F","q":"Put these steps of the humoral response in order.","items":["A B cell with a complementary antibody on its surface binds to the antigen","A helper T cell stimulates the B cell","The selected B cell divides by mitosis to form a clone","The clone differentiates into plasma cells and memory cells","Plasma cells release antibodies"],"why":"Antigen selects the matching B cell. After activation it divides by mitosis to form a clone; some cells become plasma cells and others become memory cells. Plasma cells secrete antibodies."},
    {"t":"two","tier":"F","q":"Why does each antibody bind to only one antigen?","opts":["The antigen-binding site has a shape complementary to that antigen","Each antibody has four polypeptide chains","The constant region is the same in all antibodies"],"a":0,"q2":"Which is the best reason?","opts2":["Its variable region has a unique shape","Antibodies are made by phagocytes, which only engulf one pathogen","The disulfide bridges in the constant region can only form bonds with one type of antigen","Antibodies are too large to fit more than one antigen"],"a2":0,"why":"The variable region has a unique sequence of amino acids, giving a specific shape that is complementary to one antigen.","fixed":true},
@@ -4615,13 +4619,14 @@ FIGS.fluidMosaic=function(){var g="";for(var x=12;x<=330;x+=14){if((x>88&&x<132)
  g+='<rect class="f-mito" x="54" y="80" width="10" height="22" rx="3"/>';
  g+='<path class="f-thin" d="M111 168L111 196M59 102L44 196"/>';
  return svg("0 0 340 220","Diagram of the fluid-mosaic model: a phospholipid bilayer with phosphate heads on the outside. Positions 1 to 4 point, respectively, to: a branched chain attached to a protein that spans the membrane; a protein that spans the membrane with a pore through it; a small molecule among the fatty acid tails; and a branched chain attached to the head of a lipid. Another large protein spans the membrane.",g);};
-FIGS.antibodyFig=function(){var w=' style="fill:none;stroke-linecap:round;stroke-width:9;stroke:';
- var g='<path'+w+'var(--acc)" d="M146 228V132L100 52M154 228V132L200 52"/>'+'<path'+w+'var(--good)" d="M124 116L84 54M176 116L216 54"/>';
- g+='<path'+w+'#c2410c" d="M112 72L100 52M188 72L200 52M96 76L84 54M204 76L216 54"/>';
- g+=Ln(146,150,154,150)+Ln(146,160,154,160)+Ln(118,110,128,104)+Ln(182,110,172,104);
- g+='<path class="f-ink" style="fill:none" d="M82 44q10 -10 20 0M198 44q10 -10 20 0"/>';
- g+='<path class="f-thin" d="M92 38L64 18M96 66L40 96M154 200L232 214M150 155L232 150"/>';
- return svg("0 0 300 240","Diagram of an antibody: a Y-shaped molecule made of four polypeptide chains. Positions 1 to 4 point, respectively, to: the cup-shaped tip of one arm; the coloured region near the tips of the arms; the stem of the Y; and a short link between the two chains in the stem.",g);};
+FIGS.antibodyFig=function(){var w=function(c){return ' style="fill:none;stroke-linecap:round;stroke-width:9;stroke:'+c+'"';};
+ /* Two separate heavy chains (stem and inner arms), two light chains (outer arms); variable regions at the tips. */
+ var g='<path'+w('var(--acc)')+' d="M141 230V128L110.2 69.5M159 230V128L189.8 69.5"/>'+'<path'+w('var(--good)')+' d="M119.3 114.5L98.7 75.5M180.7 114.5L201.3 75.5"/>';
+ g+='<path'+w('#c2410c')+' d="M110.2 69.5L100 50M189.8 69.5L200 50M98.7 75.5L88.5 56M201.3 75.5L211.5 56"/>';
+ g+='<path style="fill:none;stroke:#1f2a33;stroke-width:3;stroke-linecap:round" d="M145 137H155M145 146H155M125 102L116.5 106.5M175 102L183.5 106.5"/>';
+ g+='<path class="f-ink" style="fill:none" d="M82 49Q85 36 99 40M218 49Q215 36 201 40"/>';
+ g='<g transform="translate(12.5 0) scale(1.25)">'+g+'</g><path class="f-thin" d="M117.5 47.5L16 20M128.75 82.5L16 140M211.25 256.25L384 262M206.25 177.5L384 180M257.5 120L384 110M188.75 237.5L16 240"/>';
+ return svg("0 0 400 300","Diagram of an antibody: a Y-shaped molecule made of four polypeptide chains, two long chains running side by side down the stem and two shorter chains on the outer side of each arm. Positions 1 to 6 point, respectively, to: the cup-shaped tip of one arm; the coloured region near the tips of the arms; the stem of the Y; a short link between the two chains in the stem; a shorter chain on the outer side of an arm; and one of the two long chains in the stem.",g);};
 FIGS.diffGraph=function(){return lineChart({label:"Line graph of the rate of movement into a cell against the external concentration of the substance. Line A rises in a straight line. Line B rises steeply at first, then levels off at 40.",
  series:[{name:"A",pts:[[0,0],[2,10],[4,20],[6,30],[8,40],[10,50]]},{name:"B",pts:[[0,0],[2,22],[4,34],[6,39],[8,40],[10,40]]}],x0:0,x1:10,xs:2,xm:1,xd:0,y0:0,y1:60,ys:10,ym:5,xt:"External concentration (arbitrary units)",yt:"Rate of entry (arbitrary units)"}).replace(/class="f-sm"(?= x=)/g,'class="f-sm" style="font-size:15px"').replace('x="46" y="208" text-anchor="end">0<','x="43" y="208" text-anchor="end">0<').replace('x="52" y="220" text-anchor="middle">0<','x="52" y="222" text-anchor="middle">0<');};
 FIGS.wpConcentrationGraph=function(){return lineChart({label:"Graph of percentage change in mass of potato tissue against sucrose concentration. It falls from +18% at 0, to +6% at 0.2, −6% at 0.4, −18% at 0.6, −26% at 0.8 and −30% at 1.0 mol dm⁻³.",
@@ -6282,16 +6287,33 @@ function eqNorm(t,chem){var j=t.join(" ").replace(/\s+/g," ").trim(),sp=chem?(j.
  sides=sides.map(function(x){x=x.trim();if(!x)return "#";if(chem)return x.split(" + ").map(function(y){return y.trim();}).sort().join(" + ");if(/÷|−|\+/.test(x))return x;return x.split(" × ").sort().join(" × ");});
  return chem?sides.join(" "+sp+" "):sides.slice().sort().join(" = ");}
 function sameEq(a,b,chem){var x=eqNorm(a,chem);return x!==null&&x===eqNorm(b,chem);}
-function wireTap(q){var f=$("#qf");L.cur.place=q.labels?q.labels.map(function(){return -1;}):[];L.cur.chip=-1;
+function wireTap(q){var f=$("#qf");L.cur.place=q.labels?q.labels.map(function(){return -1;}):[];L.cur.chip=-1;L.cur.tg=-1;
  function lab(l){return l<q.labels.length?q.labels[l]:q.extra[l-q.labels.length];}
- function draw(){$$(".tgt",f).forEach(function(b){var k=+b.dataset.k,l=L.cur.place[k];b.classList.toggle("full",l>=0);b.innerHTML=l>=0?fmt(lab(l)):String(k+1);b.setAttribute("aria-label",q.mode==="spot"?(q.fig==="apGraph"?"Position "+(k+1):(q.names?q.names[k]:"position "+(k+1))):"Position "+(k+1)+": "+(l>=0?plain(lab(l))+". Tap to remove.":"empty"));});
-  $$(".chip",f).forEach(function(c){var l=+c.dataset.l,u=L.cur.place.indexOf(l)>=0;c.classList.toggle("used",u);c.disabled=u;c.classList.toggle("sel",l===L.cur.chip);c.setAttribute("aria-pressed",l===L.cur.chip?"true":"false");});}
- $$(".chip",f).forEach(function(c){c.onclick=function(){var l=+c.dataset.l;L.cur.chip=L.cur.chip===l?-1:l;draw();$("#msg").textContent="";};});
+ function draw(){$$(".tgt",f).forEach(function(b){var k=+b.dataset.k,l=L.cur.place[k];b.classList.toggle("full",l>=0);b.classList.toggle("sel",q.mode!=="spot"&&k===L.cur.tg);b.innerHTML=l>=0?fmt(lab(l)):String(k+1);b.setAttribute("aria-label",q.mode==="spot"?(q.fig==="apGraph"?"Position "+(k+1):(q.names?q.names[k]:"position "+(k+1))):"Position "+(k+1)+": "+(l>=0?plain(lab(l))+". Tap to remove.":"empty"));});
+  $$(".chip",f).forEach(function(c){var l=+c.dataset.l,k=L.cur.place.indexOf(l),u=k>=0;c.classList.toggle("used",u);c.classList.toggle("sel",l===L.cur.chip);c.setAttribute("aria-pressed",l===L.cur.chip?"true":"false");
+   c.innerHTML=fmt(lab(l))+(u?'<span class="cpos" aria-hidden="true">✓</span>':'');if(u)c.setAttribute("aria-label",plain(lab(l))+", placed on the diagram");else c.removeAttribute("aria-label");});}
+ function place(l,k){L.cur.place=L.cur.place.map(function(x){return x===l?-1:x;});L.cur.place[k]=l;L.cur.chip=-1;L.cur.tg=-1;draw();$("#msg").textContent="";say(plain(lab(l))+" placed at position "+(k+1));
+  var nx=$(".chip:not(.used)",f);if(nx)nx.focus({preventScroll:true});}
+ var drag=null,skipClick=false;
+ $$(".chip",f).forEach(function(c){
+  c.onclick=function(){if(skipClick){skipClick=false;return;}if(L.phase!=="q")return;var l=+c.dataset.l;
+   if(L.cur.tg>=0){place(l,L.cur.tg);return;}
+   L.cur.chip=L.cur.chip===l?-1:l;draw();$("#msg").textContent=L.cur.chip>=0?"Now tap the numbered circle where it belongs.":"";};
+  c.onpointerdown=function(e){if(L.phase!=="q"||e.button>0)return;drag={c:c,l:+c.dataset.l,x:e.clientX,y:e.clientY,g:null,id:e.pointerId};};
+  c.onpointermove=function(e){if(!drag||drag.c!==c)return;if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)return;
+    try{c.setPointerCapture(drag.id);}catch(_){}drag.g=document.createElement("div");drag.g.className="chip-ghost";drag.g.setAttribute("aria-hidden","true");drag.g.innerHTML=fmt(lab(drag.l));document.body.appendChild(drag.g);}
+   e.preventDefault();drag.g.style.left=e.clientX+"px";drag.g.style.top=e.clientY+"px";
+   var over=document.elementFromPoint(e.clientX,e.clientY),t=over&&over.closest?over.closest(".tgt"):null;$$(".tgt",f).forEach(function(b){b.classList.toggle("drop",b===t);});};
+  c.onpointerup=c.onpointercancel=function(e){if(!drag||drag.c!==c)return;var d=drag;drag=null;if(!d.g)return;
+   d.g.remove();skipClick=true;setTimeout(function(){skipClick=false;},400);$$(".tgt",f).forEach(function(b){b.classList.remove("drop");});
+   if(e.type==="pointercancel")return;var over=document.elementFromPoint(e.clientX,e.clientY),t=over&&over.closest?over.closest(".tgt"):null;
+   if(t&&f.contains(t))place(d.l,+t.dataset.k);};});
  $$(".tgt",f).forEach(function(b){b.onclick=function(){if(L.phase!=="q")return;var k=+b.dataset.k;
   if(q.mode==="spot"){$$(".tgt",f).forEach(function(x){x.classList.remove("sel");x.setAttribute("aria-pressed","false");});b.classList.add("sel");b.setAttribute("aria-pressed","true");return;}
-  if(L.cur.chip>=0){L.cur.place[k]=L.cur.chip;L.cur.chip=-1;draw();say("Placed at position "+(k+1));var nx=$(".chip:not(.used)",f);if(nx)nx.focus({preventScroll:true});}
-  else if(L.cur.place[k]>=0){L.cur.place[k]=-1;draw();say("Label removed from position "+(k+1));}
-  else $("#msg").textContent="Tap a label first, then tap a circle.";};});
+  if(L.cur.chip>=0){place(L.cur.chip,k);return;}
+  if(L.cur.tg===k){L.cur.tg=-1;draw();$("#msg").textContent="";return;}
+  if(L.cur.place[k]>=0){L.cur.place[k]=-1;L.cur.tg=-1;draw();say("Label removed from position "+(k+1));return;}
+  L.cur.tg=k;draw();$("#msg").textContent="Now tap the label for position "+(k+1)+".";};});
  draw();}
 function wireBuild(q){var f=$("#qf"),all=q.tiles.concat(q.extra||[]);L.cur.seq=[];
  function draw(){var bl=$("#bline");bl.innerHTML=L.cur.seq.length?L.cur.seq.map(function(i,p){return '<button type="button" class="tile" data-p="'+p+'" aria-label="'+esc(plain(all[i]))+'. Tap to take out.">'+fmt(all[i])+'</button>';}).join(""):'<span class="ph">Your answer will appear here</span>';
@@ -6367,7 +6389,7 @@ function renderExtra(q){
   var fig='<figure class="fig">'+fh.slice(0,si)+'<div class="tapwrap">'+fh.slice(si,ei)+bt+'</div>'+(q.fig==="apGraph"?apAxisCaption():q.fig==="gelFig"?gelCaption():'')+fh.slice(ei)+'</figure>';
   if(q.mode==="spot")return '<p class="hint">'+(q.tip||'Tap your answer on the diagram.')+'</p>'+fig;
   var ch=shuffle(q.labels.concat(q.extra||[]).map(function(_,i){return i;}));
-  return '<p class="hint">Tap a label, then tap the numbered circle where it belongs. Tap a placed label to remove it.'+(q.extra?' One label is not needed.':'')+'</p>'+fig+
+  return '<p class="hint">Tap a label and a numbered circle, in either order, or drag a label onto a circle. Tap a placed label on the diagram to remove it.'+(q.extra?' One label is not needed.':'')+'</p>'+fig+
    '<div class="chips" role="group" aria-label="Labels">'+ch.map(function(i){var t=i<q.labels.length?q.labels[i]:q.extra[i-q.labels.length];return '<button type="button" class="chip" data-l="'+i+'" aria-pressed="false">'+fmt(t)+'</button>';}).join("")+'</div><ol class="tapres" id="tapres" hidden></ol>';
  }
  if(q.t==="build"){
