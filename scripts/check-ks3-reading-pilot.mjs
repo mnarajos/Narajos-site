@@ -55,6 +55,7 @@ try {
         await check.waitFor({state: 'visible'});
         assert.equal(await check.locator('button[data-correct]').getAttribute('aria-checked'), 'true', `${path}: choice restored after reload`);
         assert.equal(await check.locator('.ks3-feedback').innerText(), feedback, `${path}: feedback restored after reload`);
+        await page.goto(base + path + (path.includes('?') ? '&' : '?') + 'route=challenge');
         const writing = page.locator('[data-ks3-transfer] textarea').first();
         const draft = 'A sample answer for this task.';
         await writing.fill(draft);
@@ -67,14 +68,15 @@ try {
   const directPage = await browser.newPage({reducedMotion: 'reduce'});
   for (const [path, expected] of [
     [paths[0], 'rough and smooth ramps'],
-    [paths[1], 'A new image shows a dark nucleus'],
+    [paths[1], 'A new microscope image shows a dark nucleus'],
     [paths[2], 'starts to boil'],
     [paths[3], 'Two lunches provide the same amount of energy'],
     [paths[4], 'directly below sodium'],
-    [paths[5], 'sealed piston']
+    [paths[5], 'cylinder with a piston']
   ]) {
     const url = new URL(base + path);
-    url.searchParams.set('route', 'revise'); url.searchParams.set('task', '1');
+    // The application question is the last of three Revise questions.
+    url.searchParams.set('route', 'revise'); url.searchParams.set('task', '3');
     await directPage.goto(url.href);
     const panel = directPage.locator('.school-check-inline');
     assert((await panel.innerText()).includes(expected), `${path}: direct revision task`);
@@ -132,7 +134,7 @@ try {
   await card.getByText('Hint', {exact: true}).click();
   // The browser dispatches the native details toggle asynchronously.
   await new Promise(resolve => setTimeout(resolve, 50));
-  const help = card.getByText('Help (shows the answer and explanation)', {exact: true});
+  const help = card.getByText('Show answer', {exact: true});
   assert.equal(await help.isVisible(), false);
   await page.clock.fastForward(10000);
   assert.equal(await help.isVisible(), true);

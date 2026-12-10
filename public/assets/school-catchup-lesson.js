@@ -1,10 +1,12 @@
 import { identifyCatchupYear, mountJourney } from "./school-catchup-journey.js";
+import { mountInlineJourney } from "./school-catchup-inline.js";
 import { createWritingPractice, year9Writing } from "./school-catchup-writing.js";
 import { year9 } from "./school-catchup-year9.js";
 import { year9OpeningSupplement, year9Visual } from "./school-catchup-visuals.js";
 import { gcseCatchup } from "./gcse-catchup-data.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
 import { readableGcseFigure } from "./gcse-more-step-visuals.js";
+import { addStepAnimations, openingAnimations } from "./lesson-animation-placements.js";
 
 const params = new URLSearchParams(location.search);
 const id = params.get("topic");
@@ -110,8 +112,7 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
       textElement("h2", "Site in development"),
       textElement("p", "The " + (mode === "revise" ? "Revise" : "Challenge") + " route for " + lesson.title + " is in development."),
       back,
-      textElement("p", "These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."),
-      routeLink("Support on Ko-fi", "/support/")
+      (() => { const aside=document.createElement("aside");aside.className="support-callout";aside.setAttribute("aria-labelledby","gcse-support-development-heading");aside.append(textElement("h3","Support the development of these resources"),textElement("p","These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."),routeLink("Support on Ko-fi","/support/"));return aside; })()
     );
   }
   host.replaceChildren(panel);
@@ -182,12 +183,17 @@ function loadLesson() {
   const title = document.createElement("h2");
   title.textContent = "Lesson notes";
   const notice = document.createElement("p");
-  notice.textContent = lesson.notice;
+  notice.className = "ks3-instruction";
+  const noticeLabel = document.createElement("strong");
+  noticeLabel.textContent = "Start here: ";
+  notice.append(noticeLabel, lesson.notice);
   const idea = document.createElement("p");
   const label = document.createElement("strong");
   label.textContent = "The key idea. ";
   idea.append(label, lesson.idea);
   model.append(title, notice);
+  // Looping animations come first; the still diagram that follows stays as the labelled reference.
+  model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
   if (visual) model.append(visual);
   if (!senior && lesson.visual) {
@@ -253,6 +259,7 @@ function loadLesson() {
   let targetedExplanation;
   if (lesson.higher) {
     const extension = document.createElement("details");
+    extension.className = "school-higher-tier";
     // A targeted question opens the relevant existing Higher Tier note while
     // keeping the lesson heading and orientation at the top of the page.
     const lightDistance = id === "photosynthesis-limits" && params.get("focus") === "light-distance";
@@ -304,7 +311,11 @@ function loadLesson() {
     revise.searchParams.delete("task");
     completion = [{label: "Revise: Respiration and exercise", href: revise.pathname + revise.search}];
   }
-  mountJourney(model, model, {...lesson, id, completion});
+  addStepAnimations(lesson, id);
+  const journey = {...lesson, id, completion};
+  // The pilot and the two native-route lessons keep their own flows.
+  if (nativeModes || lesson.commonSupportPilot) mountJourney(model, model, journey);
+  else mountInlineJourney(model, model, journey);
   // Position the requested explanation inside the lesson while the outer
   // dialog keeps keyboard focus on Return to question.
   if (targetedExplanation) targetedExplanation.scrollIntoView({block: "start"});

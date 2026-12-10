@@ -89,8 +89,10 @@
 
   function teachingDiagram(item) {
     if (!item) return "";
+    // A looping animation (see /assets/lesson-animation.js) shown in place of a still figure.
+    if (item.animation) return '<lesson-animation resource="' + escape(item.animation) + '"></lesson-animation>';
     return '<figure class="hb-teach-photo"' + (item.assessmentSensitive ? ' data-hb-assessment-sensitive' : '') + '><div class="hb-teaching-diagram' + (item.compact ? ' hb-teaching-diagram-compact' : '') + '"' + (item.compact ? '' : ' role="region" tabindex="0" aria-label="Scrollable teaching diagram"') + '><img src="' + escape(item.src) + '" alt="' + escape(item.alt) +
-      '" width="' + item.width + '" height="' + item.height + '"></div>' + (item.compact ? '' : '<span class="hb-diagram-scroll-hint">Scroll sideways to see the whole diagram.</span>') + '<figcaption>' + escape(item.caption) + '</figcaption></figure>';
+      '" width="' + item.width + '" height="' + item.height + '"></div>' + (item.compact ? '' : '<span class="hb-diagram-scroll-hint">Scroll sideways to see the whole diagram.</span>') + (item.caption ? '<figcaption>' + escape(item.caption) + '</figcaption>' : '') + '</figure>';
   }
 
   function teachingDiagrams(items) {
@@ -172,10 +174,10 @@
       '" required> <span>' + escape(option[0]) + '</span></label>').join("") :
       '<textarea id="' + id + '" rows="4" maxlength="3000" aria-labelledby="' + id + '-prompt" required></textarea>';
     const tag = booklet ? "section" : "details";
-    const help = (question.hints?.length ? '<button type="button" class="button secondary" data-hb-action="hint">' + icon("bulb") + '<span>Get a hint</span></button>' : '') +
-      '<button type="button" class="button quiet" data-hb-action="explain">Show explanation</button>';
+    const help = (question.hints?.length ? '<button type="button" class="button secondary" data-hb-action="hint">' + icon("bulb") + '<span>Hint</span></button>' : '') +
+      '<button type="button" class="button quiet" data-hb-action="explain">Show answer</button>';
     const commonHelp = '<button type="button" class="button secondary" data-hb-action="hint"><span>Hint</span></button>' +
-      '<button type="button" class="button quiet" data-hb-action="explain" hidden>Help (shows answer explanation)</button>';
+      '<button type="button" class="button quiet" data-hb-action="explain" hidden>Show answer</button>';
     const teaching = commonSupport ? '<details class="hb-targeted-teaching"><summary data-hb-reteach>Reteach</summary><p>' +
       escape(question.supportTeaching || "") + '</p><button type="button" class="button quiet" data-hb-return-question>Return to question</button></details>' : '';
     return '<' + tag + ' class="paper panel hb-teach-stage" data-hb-stage="' + stage + '"' + (booklet ? ' hidden' : '') + '>' +
@@ -186,7 +188,7 @@
       '<button type="submit" class="button primary">' + (!choice && sequence ? icon("pen") : "") +
       (choice ? "Check" : commonSupport ? "Review answer" : "Compare my explanation") + '</button>' +
       (commonSupport ? commonHelp + '</div><ol class="hb-hints" hidden></ol><p class="sr-only" role="status" aria-live="polite" data-hb-help-status></p>' + teaching :
-       booklet ? '</div><details class="hb-help"><summary>Need help?</summary><div class="actions">' + help +
+       booklet ? '</div><details class="hb-help"><summary>Hint and answer</summary><div class="actions">' + help +
         (stage === "independent" ? openStageButton("guided", "Try with support", "quiet") : '') +
         openStageButton("model", "Revisit worked example", "quiet") + '</div></details>' : help) +
       (!commonSupport && !booklet ? '</div>' : '') + '<div class="hb-feedback" role="status" aria-atomic="true" tabindex="-1"></div>' +
@@ -220,7 +222,7 @@
     const modelVisualAtSteps = Array.isArray(lesson.modelVisualAtSteps) ? lesson.modelVisualAtSteps : null;
     const model = lesson.model?.length ?
       '<' + (context.booklet ? 'section' : 'details') + ' class="paper panel hb-teach-stage' + (evidenceModel ? ' hb-model-with-evidence' : '') +
-      '" data-hb-model-step="1">' + stageSummary("eye", "Worked example", lesson.modelTitle, context.booklet) + (modelVisualAtSteps ? "" : context.modelVisual) + (lesson.skipModelTeachingDiagram ? "" : teachingDiagram(lesson.teachingDiagram)) + illustration(lesson.illustration) + figure(lesson.photo) +
+      '" data-hb-model-step="1">' + stageSummary("eye", "Worked example", lesson.modelTitle, context.booklet) + (modelVisualAtSteps ? "" : context.modelVisual) + (lesson.teachingDiagramModelOnly && !lesson.skipModelTeachingDiagram ? teachingDiagram(lesson.teachingDiagram) : "") + illustration(lesson.illustration) + figure(lesson.photo) +
       (lesson.graph ? window.KeystoneHumanSkills.graphHTML(lesson.graph) : "") + table(lesson.table, lesson.focusCells) +
       '<ol class="hb-model-steps' + (lesson.nodes ? ' hb-model-path' : '') + '">' + lesson.model.map((step, i) =>
         '<li value="' + (i + 1) + '"' + (i ? ' hidden' : '') + '>' + (lesson.nodes ? '<strong>' + escape(lesson.nodes[i]) + '</strong> ' : '') +

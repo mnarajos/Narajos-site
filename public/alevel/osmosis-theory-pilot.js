@@ -16,7 +16,7 @@
       model: "−150 kPa is higher than −650 kPa: it is closer to zero on the number line.", next: "learn-movement"
     },
     "learn-movement": {
-      route: "learn", title: "Predict net movement", intro: `<div class="osm-explanation"><div><p>Compare the water potential on each side of the partially permeable membrane. Water can cross in both directions; the larger overall movement is the net movement.</p><p><strong>Worked example:</strong> If the solution is at −200 kPa and the cell is at −600 kPa, the solution has the higher water potential and water moves net into the cell.</p></div>${movementFigure}</div>`,
+      route: "learn", title: "Predict net movement", intro: `<lesson-animation resource="osmosis-utube-ks5"></lesson-animation><div class="osm-explanation"><div><p>Compare the water potential on each side of the partially permeable membrane. Water can cross in both directions; the larger overall movement is the net movement.</p><p><strong>Worked example:</strong> If the solution is at −200 kPa and the cell is at −600 kPa, the solution has the higher water potential and water moves net into the cell.</p></div>${movementFigure}</div>`,
       prompt: "A cell is initially at −350 kPa and the surrounding solution is at −800 kPa. What is the initial net direction of water movement?", kind: "choice",
       choices: [["out", "Out of the cell into the solution"], ["in", "Into the cell from the solution"], ["none", "There is no net movement"]], answer: "out",
       hints: ["Which side has the higher water potential, including the minus signs?"],
@@ -25,7 +25,7 @@
       model: "Water moves net out of the cell: −350 kPa is higher than −800 kPa, and water crosses the partially permeable membrane.", next: "learn-cells"
     },
     "learn-cells": {
-      route: "learn", title: "Connect movement to cells", intro: `<p>When a cell gains water, its volume and internal pressure can change. A plant cell's wall resists expansion, so the cell can become more turgid. A red blood cell has no cell wall and can burst if enough water enters.</p><p>These consequences depend on the initial conditions and how the water potentials change; a wall does not stop water crossing the cell membrane.</p>`,
+      route: "learn", title: "Connect movement to cells", intro: `<p>When a cell gains water, its volume and internal pressure can change. A plant cell's wall resists expansion, so the cell can become more turgid. A red blood cell has no cell wall and can burst if enough water enters.</p><p>These consequences depend on the initial conditions and how the water potentials change; a wall does not stop water crossing the cell membrane.</p><lesson-animation resource="osmosis-red-blood-cells-ks5"></lesson-animation><lesson-animation resource="osmosis-plant-cells-ks5"></lesson-animation>`,
       prompt: "A plant cell and a red blood cell each start at −600 kPa in a solution at −200 kPa. Which statement best describes their initial response?", kind: "choice",
       choices: [["gain", "Both gain water overall; the plant cell may become more turgid, while the red blood cell may burst"], ["wall", "The plant cell cannot take in water because its wall blocks osmosis"], ["reverse", "Both initially lose water because −600 kPa is higher than −200 kPa"]], answer: "gain",
       hints: ["First compare the water potentials. Then consider what a cell wall changes when the cell expands."],

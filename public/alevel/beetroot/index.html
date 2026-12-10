@@ -296,7 +296,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
           <label for="conclusion">What does your comparison tell you about pigment release?</label>
           <textarea id="conclusion" rows="2" placeholder="Use two readings as evidence."></textarea>
           <div class="actions"><button class="btn primary" type="submit" id="review">Review answer</button>
-          <button type="button" class="btn" id="hint">Hint</button><button type="button" class="btn" id="help" hidden>Help · reveal explanation</button></div>
+          <button type="button" class="btn" id="hint">Hint</button><button type="button" class="btn" id="help" hidden>Show answer</button></div>
           <p class="note" id="hint-text" hidden>Compare the two ends of the graph. What was held constant?</p>
           <div id="review-text" class="note" hidden></div>
         </form>
@@ -898,7 +898,7 @@ function supportFor(t){
  const cue=taskHints[t.id]||t.help||t.hint;
  if(!cue)return "";
  if(!since)return `<button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button>`;
- return `<p class="hint">${cue}</p><button type="button" class="btn small" data-act="help" data-id="${t.id}" ${Date.now()-Number(since)<10000?"hidden":""}>Help: reveal and explain the answer</button>`;
+ return `<p class="hint">${cue}</p><button type="button" class="btn small" data-act="help" data-id="${t.id}" ${Date.now()-Number(since)<10000?"hidden":""}>Show answer</button>`;
 }
 function explanation(t){
  const variant=t.v?t.v[ST.vr[t.id]||0]:t;

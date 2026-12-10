@@ -1,0 +1,4 @@
+/* Keep the three equally sized route labels legible on narrow screens. */
+@media (max-width: 30rem) {
+  main #energy-challenge .learning-routes > a { padding-inline: .2rem; }
+}
