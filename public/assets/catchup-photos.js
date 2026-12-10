@@ -17,7 +17,36 @@ const photos = {
   lightning: ["Lightning over city.jpg", "Diegojaf22", "by/3.0", 720, 420,
     "A photograph of a lightning flash above a city at night."],
   "copper-deposit": ["Reaction of copper sulfate with iron.webm", "Hugo", "by/4.0", 640, 480,
-    "A reddish copper coating on iron shavings immersed in copper sulfate solution."]
+    "A reddish copper coating on iron shavings immersed in copper sulfate solution."],
+  "potassium-water": ["Potassium & water 39.jpg", "Ozone aurora / Philip Evans", "by-sa/3.0", 500, 622,
+    "A small glass beaker of water turned pink by indicator. A lilac flame burns at the surface where a piece of potassium is reacting."],
+  filament: ["Filament.jpg", "Lander777", "pd", 640, 454,
+    "A close-up of a coiled tungsten filament from a light bulb, held at one end by a support wire."],
+  "alpha-cloud-chamber": ["Alpha radiation in a cloud chamber.jpg", "Nuledo", "by-sa/4.0", 720, 405,
+    "White tracks in a cloud chamber from an alpha source. Most tracks are short and thick."],
+  "beta-cloud-chamber": ["Beta radiation in a cloud chamber.jpg", "Nuledo", "by-sa/4.0", 720, 405,
+    "White tracks in a cloud chamber from a beta source. Many tracks are thin and long, and some curve."],
+  "onion-root-mitosis": ["Onion root mitosis.jpg", "staticd", "by-sa/3.0", 640, 656,
+    "A stained microscope view of many onion root tip cells. Most have a round nucleus. In some, dark chromosomes are visible as threads, lined up, or pulled apart."],
+  "peppered-moth-morphs": ["Lichte en zwarte versie berkenspanner crop.jpg", "Martinowsky; Chiswick Chap", "by-sa/4.0", 500, 309,
+    "Two peppered moths on a pale, lichen-covered birch trunk. The dark moth stands out clearly. The pale speckled moth below it is hard to see against the bark."],
+  "quadrat-sampling": ["Botanist and students examining the species distribution using quadrat.jpg", "Jaisuvyas", "by-sa/4.0", 720, 478,
+    "A group crouches around a square metal frame laid on grass. One person points at plants inside the frame while another writes on a recording sheet."],
+  "black-ink-chromatography": ["BlackInkChromatography.jpg", "Oscar", "by-sa/3.0", 640, 480,
+    "A strip of filter paper hangs over a glass of water. A spot of black ink has been carried up the paper and separated into red and green bands."],
+  "nail-electromagnet": ["Homemade Electromagnet.jpg", "Gina Clifford", "by-sa/3.0", 500, 310,
+    "Copper wire wound many times around a large iron nail, with both ends of the wire held against a 9 volt battery. A small nail lies on the table beside it."],
+  "filter-beds-walthamstow": ["Filter Beds, Walthamstow - geograph.org.uk - 93320.jpg", "John Davies", "by-sa/2.0", 500, 375,
+    "Long rectangular filter beds of water stretching into the distance at a water treatment works, with grass banks in front and a city skyline on the horizon."],
+  // The site owner's own photographs: no visible credit. Files are in /assets/clinical-photos/.
+  "vaccination-injection": ["", "", "own", 640, 640,
+    "A healthcare worker in blue gloves injects a syringe into the upper arm of a person seen from behind."],
+  "oral-polio-vaccine": ["", "", "own", 640, 640,
+    "A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother."],
+  "handwashing-scrub": ["", "", "own", 640, 640,
+    "Three people in surgical scrubs, caps and masks wash their hands and forearms with soap under running taps at a long sink."],
+  "molten-salt": ["Molten Flinak Salt.JPG", "Bckelleher", "by-sa/3.0", 480, 500,
+    "A test tube held over a blue gas flame. The clear liquid inside glows orange: it is a salt that has melted."]
 };
 
 function link(text, href) {
@@ -30,19 +59,25 @@ export function photo(id, title, note, tile = false) {
   const [source, author, licence, width, height, alt] = photos[id];
   const figure = node("figure", "", "catchup-picture");
   const image = node("img", "", "catchup-photo" + (tile ? " catchup-photo-tile" : ""));
-  image.src = "/assets/catchup-photos/" + id + ".webp";
+  image.src = (licence === "own" ? "/assets/clinical-photos/" : "/assets/catchup-photos/") + id + ".webp";
   image.width = width;
   image.height = height;
   image.alt = alt;
   image.loading = "lazy";
+  const caption = node("figcaption");
+  if (licence === "own") {
+    caption.append(node("strong", title), node("span", note));
+    figure.append(image, caption);
+    return figure;
+  }
   const credit = node("small");
   const assetTitle = source.replace(/\.[^.]+$/, "");
   credit.append(link(assetTitle, "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(source.replaceAll(" ", "_"))),
     " · " + author + " · ",
-    link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
+    licence === "pd" ? "Public domain" :
+      link("CC " + licence.replace("/", " ").toUpperCase(), "https://creativecommons.org/licenses/" + licence + "/"),
     (id === "copper-deposit" ? " · still from the video, converted to WebP" :
-      id === "granite" ? " · converted to WebP" : " · resized and converted to WebP"));
-  const caption = node("figcaption");
+      id === "granite" ? " · converted to WebP" : id === "molten-salt" ? " · cropped, resized and converted to WebP" : " · resized and converted to WebP"));
   caption.append(node("strong", title), node("span", note), credit);
   figure.append(image, caption);
   return figure;

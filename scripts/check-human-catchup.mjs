@@ -80,6 +80,8 @@ export async function checkHumanCatchup(browser, base) {
       // One-page lessons alternate input and questions; check-human-sequence-pilot covers them.
       if (lesson.flow) { assert(await page.locator(".hb-sequence").isVisible(), key); continue; }
       assert(await page.getByRole("heading", { name: "Understand the idea" }).isVisible(), key);
+      // Teaching-text-only lessons have no guided or independent questions yet: confirm they render, then move on.
+      if (!lesson.guided) continue;
       const focused = /\.(counting|hiatus|hodgkin)$/.test(key);
       if (focused) {
         const morePractice = page.locator("[data-hb-practice]");

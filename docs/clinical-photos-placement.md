@@ -127,6 +127,7 @@ Four generated GCSE photos were made but are not placed, because each one added 
 - series-circuit-meters: the meter wiring cannot be read from the photo, and it supports no step in the lesson.
 - sedimentation-tank: it looks like a sewage works, and the lesson teaches filtration, sterilisation and desalination, not sedimentation.
 
+
 ## Photo questions (`photo-questions.js`)
 
 Single-choice questions with the photo above the stem, no credit and no caption. Knowledge checks only; the NEA units carry no assessed-task or case content.
@@ -142,3 +143,11 @@ Lessons converted to flows (F171 to F177) build each step from chosen explanatio
 Photos re-placed on the flow steps that now cover their topic: occupational-therapy (F171 2.2, step "What a management therapy can change"), baby-stethoscope-check (F171 2.3, step "Four different purposes", caption extended to name prevention and monitoring) and handwashing-home-dog (F171 1.3.1 worms, step "Two parasites, two preventive decisions").
 
 Photos left out, because the text they illustrated was replaced and no current step covers it: bacterial-conjugation-pilus (F171 2.1 and a2 now teach fracture treatment), counselling-session on F171 2.3 (meal plans and counselling are no longer taught there; it stays on F174 4.3.3) and speech-therapy-cards on F171 2.2 (it stays on F171 1.2.1 movement).
+
+## A-level photos (separate PR, stacked on the clinical photos PR)
+
+`alevel/lesson-photos.js` places photos by topic, concept and note group, beside main's animation map. No visible credit.
+- `a4/aseptic/0`: streak plate (labelled). The image text uses US spelling ("Sterilize"); consider re-exporting with "Sterilise".
+- `a2/vaccines/0`: vaccination injection and oral polio drops.
+
+GCSE and KS3: the catch-up lessons have no disease, vaccine or aseptic lesson, so nothing was placed. Held: fungal culture plate, bacteria joined by a pilus, handwashing photos for a hygiene lesson.
