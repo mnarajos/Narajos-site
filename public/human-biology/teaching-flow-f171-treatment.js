@@ -216,6 +216,14 @@
       "Counselling can identify practical barriers. An affordable plan agreed with the person may be easier to use and can be reviewed.",
       ["What barrier has the person described?"], "Review the paragraph on plans and counselling.");
 
+    const allergy = mc("allergy-history", "Interpret", "Two people report abdominal discomfort after eating. What can that symptom alone establish about food allergy or intolerance?", 1,
+      "Neither is established; a clinical history and suitable assessment are needed.",
+      [["An immune-mediated food allergy is certain in both people.", "A shared symptom does not establish the mechanism."],
+       ["Food intolerance is certain in both people.", "The same symptom can have more than one explanation."],
+       ["Neither person needs any further assessment.", "A clinician can use the history to decide what assessment is appropriate."]],
+      "Allergy and intolerance can share symptoms. The history and appropriate assessment help distinguish possible causes.",
+      ["Can one symptom identify the mechanism?"], "Review the allergy and intolerance explanation.");
+
     const set1 = [
       mc("who", "Apply", "A programme invites apparently well people to a test. What are the key facts for its purpose?", 1,
         "Who is invited and why: it flags who may need follow-up.",
@@ -269,6 +277,8 @@
       { type: "ask", id: "child-growth", q: child },
       { type: "input", key: "meal-plan", heading: "Make a plan practical", paragraphs: [lesson.explain[2]] },
       { type: "ask", id: "plan-support", q: plan },
+      { type: "input", key: "food-reactions", heading: "Investigate food reactions", paragraphs: [lesson.explain[3]] },
+      { type: "ask", id: "allergy-history", q: allergy },
       { type: "input", key: "worked", heading: "Following one programme through its stages", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "stages", heading: "Name the purpose of each stage", reteachInput: "worked", qs: set1 },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: set2 },
