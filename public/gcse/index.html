@@ -7852,6 +7852,7 @@ function snapLesson(){
 }
 function clearPaused(t,c){var all=pausedLessons();if(all[pauseKey(t,c)]){delete all[pauseKey(t,c)];try{localStorage.setItem(PAUSE_KEY,JSON.stringify(all));}catch(_){}}}
 function restorePaused(t,c){
+ if(window.__ksNoResume)return false;
  var snap=pausedLessons()[pauseKey(t,c)];if(!snap||!L)return false;
  var qs=lessonPool(t,c),q=function(i){return qs[i];};
  if(snap.queue.some(function(i){return !q(i);}))return false;
