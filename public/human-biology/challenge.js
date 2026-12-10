@@ -784,10 +784,11 @@ function writtenReview(q,a){
  var notes=q.markNotes||[];
  var criteria=q.markPoints.map(function(point,i){
   var value=(review.criteria||{})[i],note=notes[i],noteHtml="";
-  if(note&&((note.accept||[]).length||(note.notEnough||[]).length)){
+  if(note&&((note.accept||[]).length||(note.notEnough||[]).length||(note.doNotCredit||[]).length)){
    noteHtml='<details class="k-mark-note"><summary>What counts for this point</summary>'+
     ((note.accept||[]).length?'<p><strong>Accept:</strong> '+note.accept.map(esc).join('; ')+'</p>':'')+
-    ((note.notEnough||[]).length?'<p><strong>Not enough on its own:</strong> '+note.notEnough.map(esc).join('; ')+'</p>':'')+'</details>';
+    ((note.notEnough||[]).length?'<p><strong>Not enough on its own:</strong> '+note.notEnough.map(esc).join('; ')+'</p>':'')+
+    ((note.doNotCredit||[]).length?'<p class="k-do-not-credit"><strong>Do not credit:</strong> '+note.doNotCredit.map(esc).join('; ')+'</p>':'')+'</details>';
   }
   return '<div class="k-point"><label><span>'+esc(point)+'</span><select data-review-criterion="'+i+'"'+(finished?' disabled':'')+'><option value=""'+(!value?' selected':'')+'>Choose a rating</option><option value="met"'+(value==="met"?' selected':'')+'>Included</option><option value="partly"'+(value==="partly"?' selected':'')+'>Partly included</option><option value="work"'+(value==="work"?' selected':'')+'>Needs work</option></select></label>'+noteHtml+'</div>';
  }).join("");
