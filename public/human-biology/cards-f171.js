@@ -6,7 +6,8 @@ window.KeystoneF171Recall = [
     ["Give one advantage of the fibreglass shell of a cast.", "It is generally lighter or more durable than plaster.", ["lighter", "more durable"]],
     ["What makes chemotherapy for cancer a systemic treatment?", "The drug can travel around the body in the circulation and act at multiple sites."],
     ["Why can chemotherapy affect some healthy tissues?", "Some drugs targeting dividing cells also affect healthy tissues with rapidly dividing cells."],
-    ["What is the purpose of a control disc without antibiotic in an inhibition-zone test?", "To check whether the disc or its solvent contributes to the inhibition."]
+    ["What is the purpose of a control disc without antibiotic in an inhibition-zone test?", "To check whether the disc or its solvent contributes to the inhibition."],
+    ["A suspected pathogen is linked to a disease but cannot be grown in pure culture. Explain why this challenges one of Koch's postulates and whether it rules out the organism as a cause.", "One postulate requires the organism to be isolated and grown in pure culture. If this is not possible, that postulate cannot be fulfilled in the usual way. This alone does not rule out a causal role: other evidence is needed to investigate the link."]
   ]],
   ["2.3", "Prevention and early detection", [
     ["What is the immediate purpose of screening?", "To identify people who may need further investigation before symptoms become apparent."],
