@@ -27,7 +27,7 @@
       intro:`<p>Suppose a purified enzyme K releases fructose from P. In a separate starch test, samples taken after 5 minutes from a K–starch tube and a matched no-enzyme tube both give blue-black iodine results. The iodine test still detects starch and could miss partial breakdown. Starch contains α-glucose units, whereas P contains fructose units with the linkages shown.</p>${structures}<p><strong>Worked explanation:</strong> K’s tertiary structure gives its active site a shape and chemical properties that can bind a region of P. An enzyme–substrate complex can form, and induced fit helps catalyse hydrolysis. The local arrangement in starch may not bind or be positioned for catalysis as effectively. This is a possible molecular explanation, not proof of the exact binding mechanism.</p>`,
       prompt:'Which explanation most directly links an enzyme to substrate specificity?',kind:'choice',
       choices:[['site','The active site can be complementary to a region of P'],['all','Every carbohydrate has the same arrangement because it contains sugar'],['consumed','K must be consumed when it breaks a glycosidic bond']],answer:'site',
-      hints:['Name the part of the enzyme that binds the substrate.'],
+      hints:['How might the shape and chemical properties of a binding region affect whether P can bind?'],
       correct:'The active site’s shape and chemical properties can be complementary to a substrate region, allowing an enzyme–substrate complex to form.',retry:'Compare the active site with a substrate region; enzymes are catalysts and are not consumed by the reaction.',model:'The active site can be complementary to a region of P, allowing an enzyme–substrate complex to form.',next:'learn-linkages'
     },
     'learn-linkages': {
