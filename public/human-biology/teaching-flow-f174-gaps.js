@@ -154,7 +154,7 @@
   add("f174/a3", mc => [
     input("villi", "Villi, blood and lymph", [
       "The small intestine is lined with villi, finger-like folds covered in epithelial cells with microvilli. They give a large surface area, a thin barrier and a good blood supply. Glucose and amino acids enter the blood capillaries. Fatty acids and glycerol enter a lacteal, a lymph vessel in each villus. Assimilation is the use of absorbed molecules by cells, for example to build proteins."
-    ]),
+    ], { figures: [fig("f174-villus-lacteal", 386, "A villus lined by epithelium with a blood capillary loop and a central lacteal. Glucose and amino acids enter the capillary; fatty acids and glycerol enter the lacteal.", "Simplified: microvilli are not shown.")] }),
     ask("x-lacteal", mc("x-lacteal", "Link", "Into which vessel are the products of fat digestion mostly absorbed?", 3,
       "The lacteal, a lymph vessel in the villus.",
       [["The capillaries, with glucose and amino acids.", "Glucose and amino acids enter capillaries; fats enter the lacteal."],
@@ -165,7 +165,7 @@
     input("liver", "The liver in metabolism", [
       "The liver stores glucose as glycogen. When blood glucose falls, glucagon from the pancreas makes the liver break glycogen down and release glucose; insulin has the opposite effect. It stores fat-soluble vitamins (A, D, E and K) and iron. Excess amino acids are deaminated: the amino group is removed and turned into ammonia, then into urea, which the kidneys excrete. The liver makes bile, which is stored in the gall bladder and emulsifies fats in the small intestine. It also breaks down alcohol and many drugs.",
       "Hormones help control intake and balance. Ghrelin from the stomach increases hunger; leptin from fat tissue reduces appetite. When blood water potential falls, the pituitary releases ADH, so the kidneys reabsorb more water and make more concentrated urine."
-    ]),
+    ], { figures: [fig("f174-deamination-urea", 360, "Excess amino acid, amino group removed, ammonia, urea made in the liver, then excreted in urine by the kidneys.", "Urea is made in the liver and excreted by the kidneys."), fig("f174-adh-feedback", 344, "Blood water potential falls, more ADH is released, the kidneys reabsorb more water, urine is concentrated, and water potential rises back.", "ADH is part of a negative feedback loop.")] }),
     ask("x-urea", mc("x-urea", "Link", "Where is urea made, and from what?", 1,
       "In the liver, from the amino groups of excess amino acids.",
       [["In the kidneys, from glucose filtered out of the blood.", "The kidneys excrete urea; it is made in the liver from amino groups."],
