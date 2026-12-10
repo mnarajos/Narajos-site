@@ -348,6 +348,9 @@
     if (family.figureFamily) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = window.ALevelGuidedFigures?.render(family.figureFamily, index) || "";
+      // Keep step diagrams phone-sized on wide screens, like the other Topic 7 figures.
+      const diagram = box.querySelector("svg");
+      if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
       return box.firstElementChild ? box : null;
     }
     if (family.id === "hardy" || (family.id === "pressures" && index === 0) || (["osmosis", "dihybrid"].includes(family.id) && index < 2)) {
@@ -2413,6 +2416,9 @@
   const catchupMap = {
     "a2-fract": "a2fractionation",
     "a2-osmosis": "osmosis",
+    "a2-active": "a2active",
+    "a2-cellmed": "a2cellmed",
+    "a2-humoral": "a2humoral",
     "a3-fish": "countercurrent",
     "a5-calvin": "calvin",
     "a7-dihybrid": "dihybrid",
@@ -2504,7 +2510,7 @@
     catchup(host, topic, concept, options) {
       const source = topic + "-" + concept;
       const family = families[catchupMap[source]];
-      if (family) journey(host, family, { ...options, topic7Learn: topic === "a7" || source === "a2-fract", context: contextualLink(family, "catchup-" + source) });
+      if (family) journey(host, family, { ...options, topic7Learn: topic === "a7" || source === "a2-fract" || Boolean(family.checks), context: contextualLink(family, "catchup-" + source) });
     },
     searchActivities,
     validFamily(route) {

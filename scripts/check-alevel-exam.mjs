@@ -149,26 +149,21 @@ export async function checkALevelExam(browser, base) {
         const access = art.locator("figure.kc-visual").filter({hasText: "Access and transcription"});
         assert.match(await access.getByRole("img").getAttribute("aria-label"), /packed chromatin.*factor.*polymerase.*RNA/i);
       }
-      if (family.id === "dihybrid") {
-        assert.equal(await art.getByRole("table").count(), 0);
-        assert(await art.getByRole("img", {name: /Both parents therefore have genotype AaBb/}).isVisible());
-      }
+      if (family.id === "dihybrid") assert.equal(await art.locator("figure").count(), 0);
       for (let i = 1; i < family.model.length; i++) {
         await scope.getByRole("button", { name: "Next step", exact: true }).click();
         if (["regulation", "calvin", "hardy"].includes(family.id) || (family.id === "osmosis" && i < 2))
           assert.equal(await art.locator("figure.kc-visual").count(), figureCount(i));
         if (family.id === "osmosis" && i >= 2)
           assert.equal(await art.locator("figure.al-science-plot").count(), 1);
-        if (family.id === "dihybrid" && i === 2)
-          assert.equal(await art.getByText("AABB", { exact: true }).count(), 0);
-        if (family.id === "dihybrid" && i === 3)
-          assert.equal(await art.getByText("AABB", { exact: true }).count(), 1);
+        if (family.id === "dihybrid" && i === 1)
+          assert.match(await art.getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
         if (family.id === "dihybrid" && i === 4)
-          assert.equal(await art.getByText("AaBb", { exact: true }).count(), 4);
-        if (family.id === "dihybrid" && i === 5) {
+          assert.equal(await art.getByText("RRYY", { exact: true }).count(), 1);
+        if (family.id === "dihybrid" && i === 6) {
           const testCross = art.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
           assert(await testCross.isVisible());
-          assert.match(await testCross.getByRole("img").getAttribute("aria-label"), /independently.*complete dominance.*non-interacting traits/i);
+          assert.match(await testCross.getByRole("img").getAttribute("aria-label"), /1 to 1 to 1 to 1/);
         }
         if (family.id === "pressures" && [1, 3, 4, 5].includes(i)) {
           const crossover = {1:"B", 3:"C", 4:"D", 5:"E"}[i];
@@ -402,7 +397,7 @@ export async function checkALevelExam(browser, base) {
     await page.locator(".al-review-example .al-model").waitFor();
     assert.equal(await page.locator(".al-practice input").first().inputValue(), "9");
     const crossReview = page.locator(".al-review-example");
-    for (let i = 0; i < 5; i++) await crossReview.getByRole("button", {name: "Next step", exact: true}).click();
+    for (let i = 0; i < 6; i++) await crossReview.getByRole("button", {name: "Next step", exact: true}).click();
     const reviewTestCross = crossReview.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
     assert(await reviewTestCross.isVisible());
     await crossReview.locator(":scope > summary").press("Enter");

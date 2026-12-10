@@ -42,6 +42,8 @@ function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.flo
 const methodKey=SK+"-mixed-method";
 function scopedLearning(scope){return /^(a[1-5])-(revise|challenge)$/.exec(scope);}
 function challengeLessonId(scope){return /^lesson-([a-z0-9.]+)-challenge$/.exec(scope)?.[1];}
+// Lesson Revise sets authored for one lesson: non-stretch questions whose catchup is that lesson.
+function reviseLessonId(scope){return /^lesson-([a-z0-9.]+)-revise$/.exec(scope)?.[1];}
 function learningLocation(unit,mode,area){
  return "unit/"+unit+(area?"/"+area:"")+(mode==="learn"?"":"?route="+mode);
 }
@@ -225,6 +227,7 @@ function filter(unit,scope){
  var learning=scopedLearning(scope);
  const lesson=challengeLessonId(scope);
  if(lesson)list=list.filter(q=>q.level==="stretch"&&(q.catchup||q.section)===lesson);
+ else if(reviseLessonId(scope))list=list.filter(q=>q.level!=="stretch"&&q.catchup===reviseLessonId(scope));
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return q.section===scope;});
@@ -243,6 +246,7 @@ function canReviseLesson(unit,id,scope){
  if(!scope)return false;
  const paired=window.KeystoneHumanCatchup?.topicPracticeScope(unit,id)===scope;
  const topicScope=(id===scope||paired)&&/^(?:a[1-5]|\d+(?:\.\d+)*)$/.test(scope);
+ if(paired&&reviseLessonId(scope)===id)return filter(unit,scope).length>0;
  const exactQuestion=paired&&byId[scope]?.unit===unit&&byId[scope].catchup===id;
  return (topicScope||exactQuestion)&&filter(unit,scope).length>0;
 }
@@ -307,7 +311,7 @@ function intro(unit,mode="learn",areaCode){
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&mode==="learn"&&!knowledge?'<p>Study explanations and worked examples by topic.</p>':"")+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   routeNav(unit,mode,area?.code);
- if(mode==="learn"&&area)h+='<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+ if(mode==="learn"&&area)h+=companion?.areaRows?'<p class="hb-area-route-note">Choose a lesson to start with Learn, then use its Revise and Challenge tabs. Revise and Challenge above mix every lesson in this topic.</p><section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;
@@ -331,9 +335,7 @@ function intro(unit,mode="learn",areaCode){
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
   h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">More practice</h2><ul class="hb-link-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
-  if(f170&&transplantActivities)h+='<section class="hb-unit-topics" aria-labelledby="hb-transplant-heading"><h2 id="hb-transplant-heading">Transplants and artificial organs</h2><ul class="hb-link-list">'+
-   transplantRows("challenge/f170",["kidney-evidence","dialysis-judgement"])+
-   unitRow("challenge/f170/p-phys-treatment-types","Classify surgery, transplantation and artificial support")+'</ul></section>';
+  // Transplant activities live in lesson 2.1.4 (Related learning) and F170 Skills practice, not on the unit page.
   if(!knowledge)h+=source();
  }
  show(h+'</div>');
@@ -633,8 +635,9 @@ const practiceFigures={
 };
 function figure(name,reveal){
  if(typeof name==="object"){
+  // A photograph without a credit shows the picture only: no caption in questions.
   return '<figure class="k-figure k-question-photo"><img width="'+name.width+'" height="'+name.height+'" src="'+esc(name.src)+'" alt="'+esc(name.alt)+'">'+
-   '<figcaption><a href="'+esc(name.source)+'">'+esc(name.credit)+'</a> · <a href="'+esc(name.licence)+'">'+esc(name.licenceName)+'</a> · '+esc(name.adaptation)+'</figcaption></figure>';
+   (name.credit?'<figcaption><a href="'+esc(name.source)+'">'+esc(name.credit)+'</a> · <a href="'+esc(name.licence)+'">'+esc(name.licenceName)+'</a> · '+esc(name.adaptation)+'</figcaption>':'')+'</figure>';
  }
  var art=practiceFigures[name];
  if(art)return '<figure class="k-figure"><img width="600" height="360" style="width:100%;height:auto;max-width:600px" src="/assets/practice-diagrams/'+art[0]+'.svg" alt="'+esc(art[1])+'"></figure>';

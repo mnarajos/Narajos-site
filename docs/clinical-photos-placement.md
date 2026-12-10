@@ -75,3 +75,71 @@ Photos for these pages need a photo mechanism first: the GCSE and A-level catch-
 - `a2/vaccines/0`: vaccination injection and oral polio drops.
 
 GCSE and KS3: the catch-up lessons have no disease, vaccine or aseptic lesson, so nothing was placed. Held: fungal culture plate, bacteria joined by a pilus, handwashing photos for a hygiene lesson.
+
+## Canva batch (coursework units and A-level Topic 7)
+
+Generated images added after the Canva prompt list. No visible credit line. Captions only where the photo is not self-explanatory.
+
+| Photo | Page | Caption |
+| --- | --- | --- |
+| pea-flower-colours | F172 `a2` paragraph 1; A-level `a7/genterms` | Yes |
+| swab-kit-handover, sample-tubes-rack | F172 `a3` paragraph 1 | Swab kit only |
+| consent-form-discussion | F172 `a3` paragraph 3 | No |
+| iv-infusion | F172 `a4` paragraph 1 | Yes |
+| tem-room | F173 `a2` paragraph 1 | Yes |
+| benedict-colour-series, chromatography-beaker | F173 `a3` paragraphs 1 and 2 | Yes |
+| glucose-meter | F174 `a3` paragraph 1 | No |
+| food-diary, blood-sample-draw | F174 `a4` paragraph 2 | No |
+| meditation-class | F174 4.3.3 paragraph 1 | No |
+| ultrasound-scan-room | F175 2.1 paragraph 1 | No |
+| fertility-consultation | F175 `a3` paragraph 1 | No |
+| embryo-incubator | F175 `a4` paragraph 1 | Yes |
+| lichen-rock-succession | A-level `a7/succession` | No |
+| marked-snails | A-level `a7/mrrc` | Yes |
+
+Not placed: control-tubes (blue, purple and orange tubes do not match the lesson's positive and negative control colours), throat-swab (no matching lesson text yet) and a generated portrait of a historical scientist in a garden (depicts a real person; flowers do not look like pea flowers).
+Placing the ultrasound photo at paragraph 2 of F175 2.1 renders it twice, so it sits at paragraph 1.
+
+## Canva batch 2 (16 photos)
+
+Generated images, no credit line. Captions only where the photo needs one.
+
+| Photo | Page | Caption |
+| --- | --- | --- |
+| iron-rich-plate | F174 `a1` paragraph 1 (one sentence on iron added to the text) | Yes |
+| iodine-starch-potato | F174 `a3` paragraph 1 | Yes |
+| height-stadiometer, weighing-scales | F174 `a4` paragraph 1 | No |
+| treadmill-gas-analysis | F174 3.1.2 paragraph 2 | Yes |
+| cell-culture-cabinet | F172 `a4` paragraph 1 | Yes |
+| light-microscope-bench | F173 `a2` paragraph 1 | No |
+| stained-slides-rack | F173 `a2` paragraph 1 | Yes |
+| antenatal-booking, bp-pregnancy, bump-measurement | F175 2.1 paragraph 1 | No |
+| icsi-workstation | F175 `a4` paragraph 1 | Yes |
+
+A photo at an index that also feeds a model figure renders twice (F175 2.1 paragraph 2), so bump-measurement sits in paragraph 1.
+
+### Generated photos removed after the diagram audit
+
+Four generated GCSE photos were made but are not placed, because each one added more risk than understanding:
+
+- greenhouse-bottles: a closed bottle under a lamp reinforces the misconception that the greenhouse effect is warm air trapped under glass. The lesson is about infrared absorption by gases.
+- lamp-ammeter-voltmeter: the leads show both meters in line with the lamp, which contradicts the lesson's rule that a voltmeter goes in parallel. The lesson already has a correct circuit diagram.
+- series-circuit-meters: the meter wiring cannot be read from the photo, and it supports no step in the lesson.
+- sedimentation-tank: it looks like a sewage works, and the lesson teaches filtration, sterilisation and desalination, not sedimentation.
+
+
+## Photo questions (`photo-questions.js`)
+
+Single-choice questions with the photo above the stem, no credit and no caption. Knowledge checks only; the NEA units carry no assessed-task or case content.
+- Coursework units first: F172 3.1.1 counselling role; F174 4.3.3 counselling evidence, 4.1.2 endoscopy, 4.2.1 growth chart, 4.2.2 urine strip, 2.1.1 dietary reference values, 3.1.2 physical activity and energy.
+- F171: blood pressure, peak flow, hiatus hernia diagram, tick and Lyme, vaccine contents, hydatid hygiene, fluke risk, occupational therapy, speech therapy, rollator, endoscopy, daily-task scenes, baby checks.
+- Not yet covered: F173 and F175 (no suitable photo yet; F175 needs an antenatal or ultrasound photo), and the animation.
+- Changes outside the new file: `challenge.js` shows a photo without a credit line as picture only; `check-human-challenges.mjs` loads the file and now needs at least (not exactly) the old number of questions per unit.
+
+## Lessons shown as one-page flows
+
+Lessons converted to flows (F171 to F177) build each step from chosen explanation paragraphs, so a photo added to `explainDiagrams` is not always shown. `place()` in `clinical-photos-teaching-figures.js` therefore also adds the photo to the flow step that shows the same paragraph. If a paragraph is no longer on the page, pass the step key as a fourth argument (the consent form uses `'consent'`). Otherwise the photo is left out.
+
+Photos re-placed on the flow steps that now cover their topic: occupational-therapy (F171 2.2, step "What a management therapy can change"), baby-stethoscope-check (F171 2.3, step "Four different purposes", caption extended to name prevention and monitoring) and handwashing-home-dog (F171 1.3.1 worms, step "Two parasites, two preventive decisions").
+
+Photos left out, because the text they illustrated was replaced and no current step covers it: bacterial-conjugation-pilus (F171 2.1 and a2 now teach fracture treatment), counselling-session on F171 2.3 (meal plans and counselling are no longer taught there; it stays on F174 4.3.3) and speech-therapy-cards on F171 2.2 (it stays on F171 1.2.1 movement).
