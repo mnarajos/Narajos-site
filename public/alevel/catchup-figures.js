@@ -137,6 +137,6 @@
   const key = topic === "a1" && id === "enzfactors" && group === 1 ? "a1/enzfactors2/1" : topic + "/" + id + "/" + group;
   const f = figures[key];
   if (!f) return "";
-  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art${f.compact ? ' kc-visual-art-compact' : ''}"${f.compact ? '' : ' tabindex="0" role="region" aria-label="Scrollable science diagram"'}><svg viewBox="${f.compact ? '0 0 260 292' : '0 0 600 265'}" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font: 15px system-ui, sans-serif; fill:#233e4c">${f.art}</svg></div><figcaption>${f.caption}</figcaption></figure>`;
+  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div>${key === "a2/euk/0" ? "<p>On a narrow screen, scroll sideways or focus the diagram and use the arrow keys.</p>" : ""}<div class="kc-visual-art${f.compact ? ' kc-visual-art-compact' : ''}"${f.compact ? '' : ' tabindex="0" role="region" aria-label="Scrollable science diagram"'}><svg viewBox="${f.compact ? '0 0 260 292' : '0 0 600 265'}" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font: 15px system-ui, sans-serif; fill:#233e4c">${f.art}</svg></div><figcaption>${f.caption}</figcaption></figure>`;
  }};
 })();
