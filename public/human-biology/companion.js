@@ -473,7 +473,8 @@ function focusedLessonLinks(unit,area){
 }
 // Extra lessons sit directly under the numbered lesson whose section they belong to.
 function focusedSubRows(unit,sectionId){
- return Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.section===sectionId).map(([key,lesson])=>'<a class="lesson hb-lesson-link hb-lesson-sub" href="#catchup/'+esc(key)+'"><div><span class="hb-sub-kicker">Go deeper</span><strong>'+esc(lesson.title)+'</strong></div></a>').join("");
+ // Further lessons within the same specification section: numbered as parts, not presented as optional extension.
+ return Object.entries(focusedLessons).filter(([key,lesson])=>key.startsWith(unit+"/")&&lesson.section===sectionId).map(([key,lesson],i)=>'<a class="lesson hb-lesson-link hb-lesson-sub" href="#catchup/'+esc(key)+'"><div><span class="hb-sub-kicker">In context ('+(i+1)+')</span><strong>'+esc(contextTitles[key]||lesson.title)+'</strong></div></a>').join("");
 }
 function areaLessons(unit,a,heading){
  var h="";
@@ -509,6 +510,108 @@ function areaLessons(unit,a,heading){
    if(unit==="f171")h+='</section>';
   }
  return h;
+}
+
+/* Topic-area lesson rows and the lesson-end "Next steps" block share one ordered list,
+   read from the same markup the Learn list already shows, so the two cannot drift apart. */
+
+/* Topic-page labels. Main rows use the OCR v8 specification wording for their number; every other
+   lesson is an "In context" lesson within the section above it, with a short title. */
+const specTitles={
+ f170:{"1.1.1":"Generalised human cell and cell specialisation","1.1.2":"Observing cells and organelles","1.1.3":"Link between organelle structure and function","1.1.4":"Structure and function of the cell surface membrane","1.1.5":"Mitosis and meiosis","1.2.1":"Definition of a tissue","1.2.2":"The link between tissue structure and function","1.2.3":"Use of tissues in research and development","2.1.1":"The concept of human physiology","2.1.2":"The organ","2.1.3":"Biological basis of disease/failure of organs","2.1.4":"Transplanted and artificial organs","2.2.1":"The system","2.2.2":"Structure and function of different systems","2.2.3":"Measuring the activity of systems","3.1.1":"The endocrine system and homeostasis","3.1.2":"Monitoring homeostasis","3.2.1":"The structure and function of the nervous system","3.2.2":"Basic features of the brain and spinal cord","3.3.1":"Structure and function of the reproductive system","3.3.2":"Hormonal control of gametogenesis","3.3.3":"Reproductive changes during ageing","4.1.1":"Features of bacteria found in humans","4.1.2":"Features of fungi found in humans","4.1.3":"Location of bacteria in the human body and external environment","4.1.4":"Reproduction and culture of bacteria","4.1.5":"Viruses","4.2":"Beneficial microbes"},
+ f171:{"a1":"Topic overview","a2":"Topic overview","a3":"Topic overview","a4":"Topic overview","a5":"Topic overview","1.1":"Definitions of health and disease","1.2.1":"Physiological disorders/diseases and their effects","1.2.2":"Causes of physiological disorders/diseases","1.3.1":"Causes of communicable diseases","1.3.2":"Effects of communicable diseases","2.1":"Curative therapies","2.2":"Management therapies","2.3":"Preventative therapies","3.1":"The immune system","3.2.1":"Clinical immunology as the study of disease caused by immune system dysfunction","3.2.2":"Vaccines","4.1":"Diagnostic techniques","4.2.1":"Groups requiring monitoring","4.2.2":"Methods of monitoring","5.1.1":"Types of health data gathered","5.1.2":"The process of analytics","5.2":"Research","5.3":"Confidentiality"}
+};
+const contextTitles={
+ "f170/1.1.1.surfaces":"Cell surfaces","f170/1.1.1.signals":"Rod cells","f170/1.1.1.muscle":"Muscle cells","f170/1.1.2.counting":"Counting cells",
+ "f170/1.1.3.evidence":"Organelle evidence","f170/1.1.4.surface":"Membrane components","f170/1.1.5.meiosis":"Chromosomes in meiosis",
+ "f170/2.1.3.cirrhosis":"Cirrhosis","f170/2.1.4.graft":"Kidney transplant",
+ "f171/1.2.1.hiatus":"Reflux","f171/1.2.1.pkd":"Polycystic kidney disease","f171/1.2.1.hodgkin":"Hodgkin lymphoma",
+ "f171/1.2.1.movement":"Motor neurone disease and Parkinson’s","f171/1.2.1.aorta":"Aortic aneurysm and hypertension","f171/1.2.1.airways":"Asthma and COPD",
+ "f171/1.2.1.digestive":"Crohn’s disease and hiatus hernia","f171/1.2.1.renal":"Nephritis and polycystic kidney disease","f171/1.2.1.oxygen":"Cystic fibrosis and anaemia",
+ "f171/1.2.1.tissues":"MS, arthritis, melanoma and rickets","f171/1.3.1.viruses":"COVID-19 and HIV","f171/1.3.1.bacteria":"Lyme disease, MRSA and TB",
+ "f171/1.3.1.fungi":"Thrush and histoplasmosis","f171/1.3.1.protozoa":"Malaria and toxoplasmosis","f171/1.3.1.worms":"Fasciolosis and hydatid disease"
+};
+// A lesson is a main row when its id is a specification number (or an F171 topic-area overview) with known wording.
+// F171 1.2.1 has no overview lesson: its numbered lesson teaches only airway and alveolar damage, so it is shown In context under a 1.2.1 heading.
+const notMain={"f171/1.2.1":"Airways and alveoli"};
+function mainSpecTitle(unit,id){return specTitles[unit]?.[id]||"";}
+function rowLabel(unit,item){
+ const spec=notMain[unit+"/"+item.id]?"":mainSpecTitle(unit,item.id);
+ if(notMain[unit+"/"+item.id])return {main:false,num:"",title:notMain[unit+"/"+item.id]};
+ return spec?{main:true,num:/^\d/.test(item.id)?item.id:"",title:spec}:{main:false,num:"",title:contextTitles[unit+"/"+item.id]||item.title};
+}
+function stripTags(html){return String(html).replace(/<span class="(?:num|hb-sub-kicker|sr-only)">[\s\S]*?<\/span>/g,"").replace(/<small>[\s\S]*?<\/small>/g,"").replace(/<[^>]+>/g," ").replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();}
+function areaLessonItems(unit,a){
+ const html=areaLessons(unit,a,false),items=[],seen=new Set();
+ const re=/<a ([^>]*)href="#catchup\/(f17[0-7])\/([a-z0-9.]+)"[^>]*>([\s\S]*?)<\/a>/g;let m;
+ while((m=re.exec(html))){
+  if(m[2]!==unit||seen.has(m[3]))continue;seen.add(m[3]);
+  const strong=/<strong>([\s\S]*?)<\/strong>/.exec(m[4]);
+  const num=unit==="f170"?(/<span class="num">([\s\S]*?)<\/span>/.exec(m[4])||[])[1]:"";
+  items.push({unit,id:m[3],area:a.code,title:stripTags(strong?strong[1]:m[4]),num:num||"",sub:/hb-lesson-sub/.test(m[1])});
+ }
+ return items;
+}
+function lessonSequence(unit){
+ const u=units.find(item=>item.id===unit);
+ return u?u.areas.flatMap(area=>areaLessonItems(unit,area)):[];
+}
+function lessonRouteTargets(unit,id){
+ const origin="catchup/"+unit+"/"+id;
+ const revise=lessonRevision(unit,id,origin,topicPracticeScope(unit,id)).href||"";
+ const challenge=window.KeystoneHumanChallenge?.lessonChallengeRoute(unit,id,origin)||"";
+ return {learn:origin,revise,challenge};
+}
+function areaSkillLinks(unit,items){
+ const library=window.KeystoneHumanSkills;if(!library)return "";
+ const ids=[...new Set(items.flatMap(item=>lessonFor(unit,item.id)?.skills||[]))].map(id=>library.get(id)).filter(Boolean);
+ if(!ids.length)return "";
+ return '<section class="hb-area-skills" aria-labelledby="hb-area-skills-heading"><h2 id="hb-area-skills-heading">Skills used in this topic</h2><ul>'+
+  ids.map(skill=>'<li><a href="#skills/'+skill.unit+'/'+skill.id+'">'+esc(skill.name)+'</a></li>').join("")+'</ul></section>';
+}
+function areaRows(unit,a){
+ const items=areaLessonItems(unit,a);
+ if(!items.length)return "";
+ const hasSpec=!!specTitles[unit];let n=0,current="";
+ // A row opens the Learn lesson; Revise and Challenge are the tabs at the top of that lesson.
+ return '<ul class="hb-lesson-rows">'+items.map(item=>{
+  let label=item.num,title=item.title,sub=item.sub;
+  let head="";
+  if(hasSpec){
+   const r=rowLabel(unit,item);title=r.title;label=r.num;sub=!r.main;
+   const section=(/^\d+(?:\.\d+)*/.exec(item.id)||[""])[0];
+   if(r.main){n=0;current=section;}
+   else{
+    // An In context lesson whose specification section has no main lesson gets that section as an unlinked heading.
+    if(section&&section!==current&&mainSpecTitle(unit,section)){current=section;n=0;head='<li class="hb-lesson-row hb-lesson-heading"><span class="num">'+esc(section)+'</span><strong>'+esc(mainSpecTitle(unit,section))+'</strong></li>';}
+    label="In context ("+(++n)+")";
+   }
+  }
+  return head+'<li class="hb-lesson-row'+(sub?' hb-lesson-row-sub':'')+'"><a class="hb-lesson-title" href="#catchup/'+unit+'/'+esc(item.id)+'">'+
+   (label?'<span class="num">'+esc(label)+'</span>':'')+'<strong>'+esc(title)+'</strong><span class="hb-row-chev" aria-hidden="true">›</span></a></li>';
+ }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"")+areaSkillLinks(unit,items);
+}
+function lessonNextSteps(unit,id,resuming){
+ const seq=lessonSequence(unit),i=seq.findIndex(item=>item.id===id);
+ const t=lessonRouteTargets(unit,id),prev=i>0?seq[i-1]:null,next=i>=0?seq[i+1]:null;
+ if(!t.revise&&!prev&&!next)return "";
+ const label=item=>esc(specTitles[unit]?rowLabel(unit,item).title:item.title)+(seq[i]&&item.area!==seq[i].area?' <span class="lp-dir">(next topic)</span>':'');
+ return '<section class="hb-next-steps" aria-labelledby="hb-next-steps-heading"><h2 id="hb-next-steps-heading">Next steps</h2>'+
+  (t.revise&&!resuming?'<a class="button primary learning-primary" href="#'+esc(t.revise)+'">Revise this lesson</a>':'')+
+  ((prev||next)?'<nav class="lesson-pager" aria-label="Previous and next lessons">'+
+   (prev?'<a class="lp-prev" href="#catchup/'+unit+'/'+esc(prev.id)+'"><span class="lp-dir">← Previous lesson</span><strong>'+label(prev)+'</strong></a>':'')+
+   (next?'<a class="lp-next" href="#catchup/'+unit+'/'+esc(next.id)+'"><span class="lp-dir">Next lesson →</span><strong>'+label(next)+'</strong></a>':'')+'</nav>':'')+
+  '</section>';
+}
+function withNextSteps(render,unit,id){
+ return function(html){
+  if(typeof html==="string"&&!/class="hb-next-steps"/.test(html)){
+   // While a question set is unfinished, the page already has one Resume link; do not add a second route back.
+   const steps=lessonNextSteps(unit,id,/data-hb-resume/.test(html)),marker='<nav class="hb-teach-related"';
+   if(steps)html=html.includes(marker)?html.replace(marker,steps+marker):html.replace(/(<\/div>\s*)$/,steps+"$1");
+  }
+  return render(html);
+ };
 }
 function showUnit(unit,render){
  var u=units.find(item=>item.id===unit);if(!u)return showHome(render);
@@ -1014,8 +1117,9 @@ window.KeystoneHumanCatchup={route:function(hash,render){
  if(!m)return showHome(render);
  if(!m[2])return showUnit(m[1],render);
  var simulationStage=m[1]==="f175"&&m[2]==="a1"?m[5]:null;
- return showConcept(m[1],m[2],m[3],render,Number(m[4])||0,simulationStage,m[6],m[7],m[8]);
-},unitList:units,areaLessons:areaLessons,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,lessonRoutes,searchTopics:function(){
+ const plainLearn=!m[3]&&!m[4]&&!m[5]&&!m[6]&&!m[7]&&(!m[8]||m[8]==="learn");
+ return showConcept(m[1],m[2],m[3],plainLearn?withNextSteps(render,m[1],m[2]):render,Number(m[4])||0,simulationStage,m[6],m[7],m[8]);
+},unitList:units,areaLessons:areaLessons,areaRows:areaRows,lessonSequence:lessonSequence,resumeActivities:resumeActivities,linkFor:linkFor,reteachFor:reteachFor,practiceScope:practiceScope,topicPracticeScope:topicPracticeScope,lessonRoutes,searchTopics:function(){
  const aliases={
   "f170/1.1.2.counting":"haemocytometer coulter electronic impedance cell count",
   "f171/1.2.1.hiatus":"sliding hiatal hernia heartburn gastro oesophageal reflux",
