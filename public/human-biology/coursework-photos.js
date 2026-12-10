@@ -31,6 +31,13 @@
       alt: "A gel lit with ultraviolet light, showing six vertical lanes of glowing pink DNA bands. The left lane has many evenly spaced bands of known sizes; the other lanes have fewer bands at different positions.",
       caption: "The left lane is a ladder of known fragment sizes. Compare how far each band has moved: bands further from the wells are smaller fragments."
     },
+    bloodFilm: {
+      src: "/assets/micrographs/hb-blood-film-lymphocyte.webp", width: 700, height: 460,
+      source: "https://phil.cdc.gov/Details.aspx?pid=18862", credit: "CDC / Dr. Chandler Ballard, Public Health Image Library",
+      licence: "Public domain",
+      alt: "A stained blood film seen under a light microscope. Many pale pink red blood cells with lighter centres and no nucleus surround one larger white blood cell with a dark purple nucleus filling most of the cell.",
+      caption: "Red cells have no nucleus and a paler centre. The larger cell with a dark round nucleus is a lymphocyte, a white blood cell. A blood film lets a scientist check cell size and shape."
+    },
     ultrasound: {
       src: "/assets/micrographs/hb-ultrasound-12-weeks.webp", width: 720, height: 434,
       source: commons + "CRL_Crown_rump_length_12_weeks_ecografia_Dr._Wolfgang_Moroder.jpg", credit: "Wolfgang Moroder",

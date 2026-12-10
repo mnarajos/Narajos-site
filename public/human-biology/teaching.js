@@ -107,7 +107,7 @@
       '<a href="' + escape(photo.licenceUrl) + '"' + externalLink + '>' + escape(photo.licence) + externalNote + '</a> · ' + escape(photo.changes || 'Resized and converted to WebP');
     return '<figure class="hb-teach-photo"' + (photo.assessmentSensitive ? ' data-hb-assessment-sensitive' : '') + '><img src="' + escape(photo.src) + '" alt="' +
       escape(photo.alt) + '" width="' + photo.width + '" height="' + photo.height + '" loading="lazy" decoding="async">' +
-      '<figcaption>' + (photo.caption ? escape(photo.caption) + ' ' : '') + (photo.creditDisclosure ? '<details class="hb-image-credit"><summary>Image credit</summary>' + credit + '</details>' : credit) + '</figcaption></figure>';
+      '<figcaption>' + (photo.caption ? escape(photo.caption) + ' ' : '') + (photo.creditDisclosure ? '<details class="hb-image-credit"><summary>Image credit</summary>' + credit + '</details>' : '<span class="hb-photo-credit">' + credit + '</span>') + '</figcaption></figure>';
   }
 
   function teachingPhotos(items) {
