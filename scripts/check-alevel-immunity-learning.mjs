@@ -196,9 +196,9 @@ try {
       assert.match(await pilot.locator('.osm-feedback').innerText(),/other immune responses may still contribute/i);
       await page.goto(app+'#immunity-humoral?route=challenge&task=challenge-control');
       await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
-      assert.equal(await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).count(),0);
+      assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
       await page.clock.fastForward(10001);
-      await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).press('Enter');
+      await pilot.getByRole('button',{name:/Show answer/}).press('Enter');
       assert.match(await pilot.locator('.osm-hints').innerText(),/negative-control/i);
       assert.doesNotMatch(await pilot.locator('.osm-feedback').innerText(),/correct/i,'Help alone remains neutral');
       assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1);

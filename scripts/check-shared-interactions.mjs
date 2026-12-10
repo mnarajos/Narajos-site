@@ -103,6 +103,9 @@ export async function checkStudentJourney(page, base, touch = false) {
   assert.match(await labels.getByRole("status").innerText(),/You corrected your mistake!/);
   await fits(page,"diagram");
 
+  // The distillation practice is optional extension work in a closed section.
+  const further = page.locator("details").filter({has:page.locator(':scope > summary', {hasText:"Going further"})}).first();
+  if (await further.count() && !(await further.evaluate(el=>el.open))) await activate(further.locator(":scope > summary"));
   const steps = page.locator("diagram-practice .dp-question").filter({has:page.locator(".dp-order")});
   await activate(steps.locator(":scope > summary"));
   const stepChoice = id => steps.locator('[data-item="'+id+'"]');
@@ -115,6 +118,7 @@ export async function checkStudentJourney(page, base, touch = false) {
   await activate(steps.getByRole("button",{name:"Later · step 1",exact:true}));
   await activate(steps.getByRole("button",{name:"Remove · step "+numberOfSteps,exact:true}));
   await page.reload();
+  if (await further.count() && !(await further.evaluate(el=>el.open))) await activate(further.locator(":scope > summary"));
   await activate(steps.locator(":scope > summary"));
   assert.equal(await steps.locator(".dp-order li").count(),numberOfSteps-1);
   await activate(stepChoice(numberOfSteps-1));
@@ -130,20 +134,19 @@ export async function checkStudentJourney(page, base, touch = false) {
   await page.goto(base + route);
   await page.evaluate(key=>localStorage.setItem(key,JSON.stringify({step:2,done:true,outcomes:{0:"explained",1:"supported",2:"independent"}})),key);
   await page.reload();
-  await page.getByRole("heading",{name:"Guided checks complete"}).waitFor();
-  await page.getByRole("heading",{name:"Independent application"}).waitFor();
+  await page.getByRole("heading",{name:"Try it yourself"}).waitFor();
   const answer=page.getByRole("spinbutton");
   await answer.fill("25");
-  await activate(page.getByRole("button",{name:"Check calculation"}));
+  await activate(page.locator(".school-transfer").getByRole("button",{name:"Check",exact:true}));
   await page.goto(base + "/science-catch-up/?year=10");
   const resume=page.locator(".school-continue");
   assert.match(await resume.innerText(),/Application in progress/);
   await activate(resume.getByRole("link",{name:"Resume",exact:true}));
   assert.equal(await answer.inputValue(),"25");
   await answer.fill("0.04");
-  await activate(page.getByRole("button",{name:"Check calculation"}));
+  await activate(page.locator(".school-transfer").getByRole("button",{name:"Check",exact:true}));
   await page.getByText("You corrected your mistake!",{exact:true}).waitFor();
-  assert.equal(await page.getByRole("button",{name:"Check calculation"}).count(),0);
+  await page.locator(".school-transfer button.school-primary").waitFor({state:"hidden"});
   const saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
   assert.deepEqual(saved.outcomes,{0:"explained",1:"supported",2:"independent"});
   assert.equal(saved.transfer20.firstAttempt,"25");
@@ -157,7 +160,7 @@ export async function checkStudentJourney(page, base, touch = false) {
   const firstClaim = "The final point proves permanent deformation.";
   await written.fill(firstClaim);
   assert.equal(await page.getByText(/^Model explanation[.]/).count(),0);
-  await activate(page.getByRole("button",{name:"Compare with model"}));
+  await activate(page.getByRole("button",{name:"Show model answer"}));
   await page.getByText(/^Model explanation[.].*12 mm/).waitFor();
   assert(await written.evaluate(node=>node.readOnly));
   await page.getByLabel("Your revised explanation (optional)").fill("The proportional prediction was 12 mm. Unload the spring and compare its length with its original length.");

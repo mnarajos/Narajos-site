@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 
 const lessons = [
  {id:'gas-exchange',title:'Gas exchange',label:'Oxygen diffusion and exchange surfaces',year:9,revisions:[['lungs','The lungs and gas exchange']]},
@@ -32,8 +33,8 @@ try {
   await learn.press('Enter');await page.getByRole('heading',{name:lesson.title,exact:true}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Organisation',exact:true}).getAttribute('href'),'/gcse/#topic-b2');
   if(lesson.scope) assert.match(await page.locator('main').innerText(),lesson.scope);
-  assert.equal(await page.getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b2-${revision}`);
-  await page.getByRole('link',{name:`Revise: ${title}`,exact:true}).press('Enter');
+  assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:`Revise: ${title}`,exact:true}).getAttribute('href'),`/gcse/#lesson-b2-${revision}`);
+  await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:`Revise: ${title}`,exact:true}).press('Enter');
   await page.waitForURL(`**/gcse/#lesson-b2-${revision}`);await page.locator('#qf').waitFor();
   await page.goto(base+'/gcse/#topic-b2');
  }
@@ -107,12 +108,7 @@ try {
  // Finish a real gas-exchange lesson from GCSE and follow its specific destination.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.9.gas-exchange'));
  await page.goto(base+'/science-catch-up/lesson/?topic=gas-exchange&from=gcse&revise=lungs');
- for(const [i,answer] of ['Across the barrier at an air sac','More oxygen can cross in the same time.','Oxygen diffuses across it more slowly.'].entries()){
-  await page.locator('.school-current-stage').getByRole('button',{name:'Check',exact:true}).press('Enter');
-  const check=page.locator('dialog.school-check');await check.getByRole('radio',{name:answer,exact:true}).check();
-  await check.getByRole('button',{name:'Check answer',exact:true}).press('Enter');
-  await check.getByRole('button',{name:i===2?'Finish guided checks':'Continue',exact:true}).press('Enter');
- }
+ await completeInlineLesson(page,['Across the barrier at an air sac','More oxygen can cross in the same time.','Oxygen diffuses across it more slowly.']);
  assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: The lungs and gas exchange'}).getAttribute('href'),'/gcse/#lesson-b2-lungs');
  // Incomplete matches must not be presented as if they were relevant teaching.
  await loadQuestion('enzymes','The graph shows the effect of pH on enzyme X. What is its optimum pH?');

@@ -1,0 +1,168 @@
+/* F172 Learn additions. The F172 Revise questions (knowledge-revise-f172.js) test specification
+   content that the one-page F172 lessons did not teach. Rather than drop those questions, this file
+   adds the missing teaching to each lesson: an input, then a check, inserted before the lesson's
+   final written question. See docs/human-biology-curriculum/f172-learn-gaps.md.
+   Only the opening check of a lesson is GCSE level; these checks are Level 3 drafts for teacher review. */
+(function () {
+  "use strict";
+  const kit = window.KeystoneHumanFlowKit;
+  const L = window.KeystoneHumanLessons;
+  if (!kit || !L) return;
+
+  function add(key, items) {
+    const lesson = L[key];
+    if (!lesson?.flow) return;
+    const k = kit.begin(key);
+    const built = items(k.mc);
+    const last = lesson.flow.length - 1;
+    lesson.flow.splice(last, 0, ...built);
+  }
+  const fig = (file, height, alt, caption) => ({ src: "/human-biology/" + file + ".svg", width: 280, height, compact: true, alt, caption });
+  const FIGS = {
+    dna: [fig("f172-base-pairing", 330, "DNA strands A T G C and T A C G pair base by base. Messenger RNA copied from the bottom strand reads A U G C.", "A pairs with T and C pairs with G. In transcription the template strand is copied into mRNA, with U in place of T.")],
+    patterns: [fig("f172-x-linked-cross", 340, "A Punnett square of a carrier mother and an unaffected father. One of the two sons, the one receiving the recessive X, is affected.", "Sons receive their X from their mother, so half of this couple's sons are expected to be affected.")],
+    mutation: [fig("f172-substitution-insertion", 350, "TAC CGA TTG becomes TAC CTA TTG after a substitution, changing one codon, and TAC GCG ATT G after an insertion, changing every later codon.", "A substitution changes one codon at most. An insertion or deletion shifts the reading frame.")],
+    variation: [fig("f172-crossing-over", 358, "Homologous chromosomes A B and a b swap matching sections, giving A b and a B. Each pair also lines up independently, so 23 pairs give over 8 million kinds of gamete.", "Crossing over and independent assortment make each gamete different.")],
+    pedigree: [fig("f172-pedigree-patterns", 480, "Two pedigrees. Unaffected parents with an affected daughter fit recessive inheritance. An affected father whose affected children each have an affected parent fits dominant inheritance.", "Use several clues together: one family can fit more than one pattern.")],
+    delivery: [fig("f172-in-vivo-ex-vivo", 360, "In vivo therapy treats cells inside the body. Ex vivo therapy removes cells, treats and checks them, then returns them.", "Ex vivo lets cells be checked before they are returned. Both treat body cells, so the change is not inherited.")]
+  };
+  const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {});
+  const ask = (id, q) => ({ type: "ask", id, q });
+
+  // ------------------------------------------------------------ a1 fundamentals
+  add("f172/a1", mc => [
+    input("dna", "DNA, replication and protein synthesis", [
+      "DNA is made of two strands held together by pairs of bases. Adenine (A) pairs with thymine (T), and cytosine (C) pairs with guanine (G). Because pairing is complementary, each strand can act as a template when DNA is copied before a cell divides.",
+      "A gene's base sequence codes for a polypeptide. In transcription, the sequence of a gene is copied into messenger RNA (mRNA) in the nucleus. RNA uses uracil (U) in place of thymine. In translation, ribosomes read the mRNA three bases at a time and join the matching amino acids into a polypeptide."
+    ]),
+    ask("dna-pair", mc("dna-pair", "Apply", "One DNA strand reads GATC. Which sequence is on the complementary strand?", 1,
+      "CTAG",
+      [["GATC", "The complementary strand pairs each base with its partner, so it is not a copy of the same sequence."],
+       ["CUAG", "Uracil is found in RNA. DNA uses thymine opposite adenine."],
+       ["TCGA", "Pair the bases one by one in order: G with C, A with T, T with A, C with G."]],
+      "G pairs with C, A with T, T with A and C with G, giving CTAG.",
+      ["Pair each base with its partner in turn."], "Read the first paragraph on base pairing.")),
+    input("expression", "Gene expression and environment", [
+      "Almost every body cell contains the same genes, but different cell types switch on different genes. A gene is expressed when it is transcribed and translated into its product. Which genes are expressed, and how much, decides what a specialised cell makes.",
+      "Phenotype depends on genotype and environment together. Identical twins share the same alleles, yet differences in diet, activity or exposure can make their phenotypes differ."
+    ]),
+    ask("express", mc("express", "Link", "Skin cells make keratin and do not make insulin, although they contain the insulin gene. Which explanation is correct?", 2,
+      "The insulin gene is not expressed in skin cells.",
+      [["Skin cells have lost the insulin gene during development.", "Specialised cells keep almost all their genes. They differ in which genes they express."],
+       ["Skin cells have a different allele of the insulin gene from pancreas cells.", "Cells of one person carry the same alleles. The difference is expression, not alleles."],
+       ["Insulin is made in every cell but broken down in skin.", "Only cells that express the gene make insulin."]],
+      "The gene is present but switched off. Specialised cells differ in which genes are expressed.",
+      ["Does the cell lack the gene, or not use it?"], "Read the paragraph on gene expression.")),
+    input("variation", "How meiosis creates variation", [
+      "In meiosis I, homologous chromosomes pair up and can exchange sections. This crossing over makes new combinations of alleles on a chromosome. Each pair then lines up and separates independently of the other pairs, so each gamete receives a different mixture of chromosomes from the mother and the father. This is independent assortment.",
+      "Random fertilisation then joins any one sperm with any one egg, adding further variation between siblings."
+    ]),
+    ask("variation", mc("variation", "Link", "Why can two children of the same parents carry different combinations of alleles?", 0,
+      "Crossing over and independent assortment make each gamete different.",
+      [["Mitosis in the parents shuffles the alleles in every body cell.", "Mitosis gives identical cells. The shuffling happens when gametes form by meiosis."],
+       ["Each child receives every allele carried by both parents.", "Each gamete carries one allele of each gene, so children receive half of each parent's alleles."],
+       ["Alleles change at random every time a child is born.", "Variation comes mainly from recombining existing alleles, not from new changes each birth."]],
+      "Crossing over and independent assortment in meiosis make each gamete's alleles different, and random fertilisation combines them.",
+      ["Which events in meiosis I mix the alleles?"], "Read the paragraph on meiosis and variation."))
+  ]);
+
+  // ------------------------------------------------------------ a2 modes of inheritance
+  add("f172/a2", mc => [
+    input("patterns", "Codominance and sex linkage", [
+      "When two alleles are codominant, both are expressed in a heterozygote. Blood group AB is an example: a person with alleles for A and B makes both A and B antigens.",
+      "Genes on the X chromosome are sex-linked. Males (XY) have one X chromosome, so a single recessive X-linked allele is expressed. Females (XX) need two copies, and with one copy they are usually unaffected carriers. This is why X-linked recessive conditions, such as red–green colour blindness, are more common in males."
+    ]),
+    ask("xlinked", mc("xlinked", "Apply", "A carrier mother (XᴿXʳ) and an unaffected father (XᴿY) have a son. What is the chance that he has the X-linked recessive condition?", 1,
+      "1 in 2",
+      [["1 in 4", "That is the chance for any child. For a son, he gets his X from his mother, so the chance is half."],
+       ["0, because only mothers can be affected", "Sons inherit their single X from their mother and can be affected."],
+       ["1, because every son is affected", "The mother can pass either Xᴿ or Xʳ, so it is not certain."]],
+      "A son receives Y from his father and one of his mother's two X chromosomes, so the chance of Xʳ is 1 in 2.",
+      ["Which parent gives a son his X chromosome?"], "Read the paragraph on sex linkage.")),
+    input("pedigree", "Reading a pedigree", [
+      "A pedigree is a family tree showing who has a condition. In autosomal dominant inheritance, affected people usually have an affected parent, and the condition appears in every generation. In autosomal recessive inheritance, two unaffected carriers can have an affected child, so the condition can skip a generation.",
+      "One feature alone rarely proves the pattern. Look at several generations and check whether a pattern fits all of them."
+    ]),
+    ask("pedigree", mc("pedigree", "Interpret", "Two unaffected parents have an affected daughter. Which pattern does this rule out?", 3,
+      "Autosomal dominant inheritance.",
+      [["Autosomal recessive inheritance.", "Two unaffected carriers can have an affected child, so recessive inheritance fits."],
+       ["Any inherited cause at all.", "The observation fits recessive inheritance, so an inherited cause is still possible."],
+       ["Inheritance on an autosome.", "Autosomal recessive inheritance fits the observation, so autosomes are not ruled out."]],
+      "In dominant inheritance an affected child usually has an affected parent. Unaffected parents with an affected child point to a recessive allele.",
+      ["Can an unaffected parent carry a dominant allele?"], "Read the paragraph on pedigrees.")),
+    input("mutation", "Mutations and chromosome changes", [
+      "A gene mutation changes the base sequence. In a substitution one base is replaced by another; it may change one amino acid or none. A deletion or insertion of one base shifts the reading frame, so every later codon is read differently and the protein is usually badly affected. Other changes include duplication and inversion of a section.",
+      "Whole chromosomes can also change. An extra or missing chromosome is a change in number, such as three copies of chromosome 21 in Down syndrome. A karyotype, an ordered picture of a cell's chromosomes, shows these changes. Many common conditions, such as type 2 diabetes, are complex: many genes and the environment each contribute, so they do not follow single-gene ratios."
+    ]),
+    ask("frameshift", mc("frameshift", "Link", "Why does deleting one base usually change a protein more than substituting one base?", 2,
+      "It shifts the reading frame, so all later codons change.",
+      [["A deletion always removes the whole gene from the chromosome.", "One base is lost, not the gene. The effect comes from the shifted reading frame."],
+       ["A substitution can never change an amino acid.", "A substitution can change one amino acid, or none."],
+       ["A deletion changes the DNA of every cell in the body.", "Where the change occurs does not explain the larger effect on the protein."]],
+      "Bases are read in threes. Losing one base shifts every later codon, so many amino acids can change.",
+      ["How are bases read during translation?"], "Read the paragraph on mutations."))
+  ]);
+
+  // ------------------------------------------------------------ a3 testing and counselling
+  add("f172/a3", mc => [
+    input("kinds", "Choosing a genetic test", [
+      "Molecular tests look at DNA, either one variant or larger regions. Chromosome tests, such as a karyotype, look for changes in chromosome number or structure. Expression and biochemical tests measure the product of a gene, such as an enzyme's activity.",
+      "Tests also differ in purpose. A diagnostic test confirms or rules out a condition in someone with signs. A predictive test looks for a variant in a healthy person before any signs appear. Ancestry tests estimate where a person's ancestors came from and are not health tests."
+    ]),
+    ask("choose-test", mc("choose-test", "Apply", "A doctor suspects a child has an extra chromosome. Which test fits best?", 0,
+      "A karyotype of the child's chromosomes.",
+      [["A molecular test for one base change in a single gene.", "A one-variant test examines a single site and does not count whole chromosomes."],
+       ["An ancestry test of the child's DNA.", "Ancestry tests estimate origins. They are not designed to detect chromosome changes."],
+       ["A measurement of one enzyme's activity in blood.", "A biochemical test measures a gene product, not the number of chromosomes."]],
+      "A karyotype shows the number and structure of chromosomes, so it can show an extra chromosome.",
+      ["Which test looks at whole chromosomes?"], "Read the paragraph on kinds of test.")),
+    input("timing", "Testing before birth and in newborns", [
+      "In pregnancy, a screening test estimates the chance that a fetus has a condition. It does not give a definite answer. A diagnostic test, such as testing cells from around the fetus, can confirm or rule out the condition but may carry a small risk.",
+      "Newborn screening, such as the heel-prick test, looks for selected conditions where early treatment prevents harm. Phenylketonuria (PKU) is one example: a special diet started early prevents damage. In preimplantation testing, embryos made by IVF are tested before one is chosen for transfer to the uterus."
+    ]),
+    ask("screen", mc("screen", "Interpret", "A prenatal screening result shows a higher chance of a chromosomal condition. What should happen next?", 3,
+      "Offer a diagnostic test to confirm or rule it out.",
+      [["Treat the result as a confirmed diagnosis.", "Screening estimates chance. It does not confirm the condition."],
+       ["Repeat the same screening test until it is lower.", "Repeating screening does not give the definite answer a diagnostic test provides."],
+       ["Ignore it, because screening results are never useful.", "Screening identifies who may benefit from a diagnostic test."]],
+      "Screening identifies a higher chance. A diagnostic test is needed for a definite answer, and the person decides whether to have it.",
+      ["Which kind of test gives a definite answer?"], "Read the paragraph on testing before birth.")),
+    input("privacy", "Results, relatives and data", [
+      "Because variants are inherited, one person's result can carry information about relatives. Results are confidential and are shared only with consent. Some results are uncertain: a variant may be found whose effect is not yet known.",
+      "Stored genetic data raise further questions. Databases can help research or identify people, but they raise concerns about privacy and about discrimination, for example by employers or insurers. Most variants change risk rather than making a condition certain."
+    ]),
+    ask("sister-risk", mc("sister-risk", "Evaluate", "A woman tests positive for a variant that raises cancer risk. Which statement about her sister is justified?", 1,
+      "Her sister may also carry it, and could choose to be tested.",
+      [["Her sister certainly carries the same variant.", "Siblings share some alleles, not all, so carrying it is possible but not certain."],
+       ["Her sister's doctor must be told without consent.", "Results are confidential and shared only with consent."],
+       ["Her sister cannot carry it because only one sibling can.", "Any sibling can inherit the variant from a parent who carries it."]],
+      "Relatives may share an inherited variant. Whether to test is their own choice, and results are shared only with consent.",
+      ["Do siblings share every allele?"], "Read the paragraph on results and relatives."))
+  ]);
+
+  // ------------------------------------------------------------ a4 therapy and engineering
+  add("f172/a4", mc => [
+    input("delivery", "Delivering a gene therapy", [
+      "In vivo therapy delivers the gene to cells while they are inside the body. In ex vivo therapy, cells such as blood stem cells are removed, treated in a laboratory and returned, so they can be checked first. Genes are often delivered by a modified virus. The immune system can respond to it, which can make later doses less effective.",
+      "Somatic therapy changes treated body cells and is not inherited. Germline editing would change eggs, sperm or embryos, so changes, including unintended ones, would pass to future generations. Editing tools can act at unintended sites, called off-target effects."
+    ]),
+    ask("exvivo", mc("exvivo", "Link", "What is one advantage of ex vivo gene therapy over in vivo therapy?", 2,
+      "The treated cells can be checked before they are returned.",
+      [["It changes every cell in the patient's body.", "Only the removed and treated cells are changed."],
+       ["It changes the patient's gametes so children are treated too.", "Blood stem cells are somatic, so the change is not inherited."],
+       ["It needs no laboratory work at all.", "Cells are treated in a laboratory before being returned."]],
+      "Treating cells outside the body lets them be checked before they go back. In vivo delivery treats cells inside the body.",
+      ["Where are the cells when they are treated?"], "Read the paragraph on delivery.")),
+    input("engineering", "Genetic engineering and genome editing", [
+      "Genetic engineering moves a gene into another organism to make a product. Bacteria given the human insulin gene make human insulin for people with diabetes. This is different from gene therapy, which changes gene activity in the patient's own cells.",
+      "Genome editing changes a chosen DNA sequence. It may treat disorders, but edits can occur at unintended sites, and editing embryos raises ethical concerns because future generations cannot consent."
+    ]),
+    ask("engineer", mc("engineer", "Evaluate", "Which is an example of genetic engineering rather than gene therapy?", 0,
+      "Bacteria given the human insulin gene to make insulin.",
+      [["Blood stem cells given a working gene and returned to a patient.", "That changes the patient's own cells, so it is gene therapy."],
+       ["A virus delivering a gene to a patient's lung cells.", "Delivering a gene to the patient's cells is gene therapy."],
+       ["Editing a faulty gene in a patient's liver cells.", "Changing the patient's own cells is a form of gene therapy."]],
+      "Engineering bacteria to make a product does not change the patient's cells, so it is genetic engineering, not therapy.",
+      ["Whose cells are changed?"], "Read the paragraph on genetic engineering."))
+  ]);
+})();

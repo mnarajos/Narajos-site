@@ -1,0 +1,8 @@
+
+.practice-page.population{max-width:58rem}.population .practice-card{margin:1.25rem 0}.population h2{margin-top:0}.population h3{margin-top:1.7rem}.population .data-wrap{max-width:100%;overflow-x:auto;margin:1rem 0}.population table{border-collapse:collapse;width:100%;text-align:left}.population caption{text-align:left;font-weight:700;margin-bottom:.5rem}.population th,.population td{border:1px solid #97aaa3;padding:.5rem;vertical-align:top}.population details{border-top:1px solid #cbdad4;margin:.75rem 0 1.5rem}.population summary{cursor:pointer;min-height:44px;padding:.65rem 0;color:#145f59;font-weight:700;text-decoration:underline;text-underline-offset:.16em}.population details[open] div{border-left:4px solid #367b70;background:#eef6f3;padding:.6rem 1rem;margin-bottom:.75rem;color:#172b31}.population :is(a,summary,[tabindex]):focus-visible{outline:3px solid #2469ad;outline-offset:3px}.population .question{scroll-margin-top:1rem}@media(max-width:480px){.population .practice-card{padding:.9rem}.population th,.population td{padding:.5rem .35rem;overflow-wrap:anywhere}}
+@media (max-width:30rem) {
+  main #population-evidence-pilot .osm-routes > a { padding-inline:.2rem; }
+  main #population-evidence-pilot .osm-table-wrap table { min-width:0; width:100%; table-layout:fixed; }
+  main #population-evidence-pilot .osm-table-wrap th,
+  main #population-evidence-pilot .osm-table-wrap td { padding:.5rem .3rem; overflow-wrap:anywhere; }
+}

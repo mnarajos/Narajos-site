@@ -33,12 +33,7 @@ var additions=[
     "type": "single",
     "level": "core",
     "stem": "Which investigation primarily studies physiology rather than anatomy?",
-    "options": [
-      "Measuring breathing-rate changes during exercise",
-      "Identifying the four chambers of a heart",
-      "Locating the pancreas in an abdomen",
-      "Describing the shape of a vertebra"
-    ],
+    "options": ["Measuring breathing-rate changes during exercise","Naming the four chambers of a dissected heart","Locating the pancreas in a dissected abdomen","Describing the shape of a vertebra in a skeleton"],
     "correct": 0,
     "model": "Measuring breathing-rate changes during exercise",
     "explain": "Physiology concerns how living systems function and respond; anatomy describes their structures and locations.",
@@ -392,12 +387,7 @@ var additions=[
     "type": "single",
     "level": "apply",
     "stem": "Polycystic kidney disease damages kidney tissue over time. Which body function may be reduced?",
-    "options": [
-      "Removing metabolic wastes and regulating body-fluid composition",
-      "Secreting digestive enzymes into the stomach",
-      "Moving air into and out of the lungs",
-      "Producing antibodies in lymph nodes"
-    ],
+    "options": ["Removing metabolic wastes and regulating body-fluid composition","Secreting digestive enzymes into the small intestine","Moving air into and out of the lungs during breathing","Producing antibodies in the lymph nodes and spleen"],
     "correct": 0,
     "model": "Kidney filtration and regulation of body-fluid composition.",
     "explain": "Loss of functioning kidney tissue can impair removal of wastes and regulation of water and dissolved ions.",
@@ -594,9 +584,12 @@ var additions=[
       ]
     },
     "markPoints": [
-      "Calculate and compare the proportions: 64/80 = 80% and 35/50 = 70%, a difference of 10 percentage points.",
-      "The reminder group had higher attendance. The clinics may differ in other ways, such as appointment times or transport access.",
-      "A fairer comparison would allocate reminder or no reminder within the same clinic, record follow-up over the same period and use the same definition of attendance."
+      "Attendance was 64/80 = 80% at clinic A (reminder text) and 35/50 = 70% at clinic B (no reminder).",
+      "The reminder clinic's attendance was 10 percentage points higher, which is consistent with a benefit.",
+      "The clinics may differ in other ways, such as appointment times or transport access, which could explain part of the difference.",
+      "With groups of 80 and 50, part of a 10-point difference could be due to chance.",
+      "A fairer comparison allocates reminder or no reminder within the same clinic, ideally at random.",
+      "Follow-up should be recorded over the same period using the same definition of attendance."
     ],
     "model": "Attendance was 80% at clinic A and 70% at clinic B, so the reminder clinic was 10 percentage points higher. This is consistent with a benefit, but the comparison also changes the clinic. Easier transport or more convenient appointments at clinic A could explain part of the difference. Comparing people randomly allocated to reminder and no-reminder groups within the same clinic would give better evidence about the effect of reminders.",
     "explain": "Compare proportions because the groups differ in size. Then explain exactly what else differs and why it matters.",
@@ -642,9 +635,12 @@ var additions=[
       ]
     },
     "markPoints": [
-      "Both sites have 50 loans. Confirmed returns are 36/50 (72%) at A and 28/50 (56%) at B.",
-      "Fifteen records are unknown at B, compared with two at A. Counting all unknowns as outstanding could understate the true return rate, especially at B.",
-      "Check original records using the same rules. Keep unknowns visible or report a range. B could have 28 to 43 returns, so the ranking could change."
+      "Both sites have 50 loans; confirmed returns are 36/50 (72%) at A and 28/50 (56%) at B.",
+      "Site B has 15 records with unknown status, compared with 2 at site A.",
+      "Counting every unknown record as outstanding could understate the true return rate, especially at B.",
+      "B could have anywhere from 28 to 43 returns, so the ranking of the sites could change.",
+      "The unknown records should be checked against original records using the same rules at both sites.",
+      "Until they are checked, unknowns should stay visible or be reported as a range, not as a single figure."
     ],
     "model": "Site A has 36 confirmed returns and Site B has 28, out of 50 loans each. However, B also has 15 unknown records and A only two. If ten of B's unknown records were confirmed as returned, B's total would rise to 38 and the comparison could change. I would verify the missing records in both sites using the same rules and report unresolved cases separately.",
     "explain": "A missing value should stay visible. Check how it could alter the comparison before ranking the sites.",
@@ -667,9 +663,14 @@ var additions=[
     "caseTitle": "Sharing a service summary",
     "stem": "A fictional community service wants to publish a report about missed appointments. One option gives counts for each age band and location. Another shares a record for each visit with a code, exact age, and date. Discuss what the service should publish to help explain patterns while protecting privacy.",
     "markPoints": [
-      "Grouped counts can show broad patterns with fewer identifying details. Very small groups can still make individuals easier to recognise.",
-      "Coded records allow more detailed analysis, but exact age, date and location can sometimes combine with other information to identify a person.",
-      "Recommend a proportionate approach and justify it. Publish aggregated data with sensible grouping or combine small groups. Keep detailed records restricted to authorised analysis where needed."
+      "Grouped counts by age band and location show broad patterns with fewer identifying details.",
+      "Very small groups, such as one or two visits, can still make individuals easier to recognise.",
+      "Coded visit records allow more detailed analysis of the causes of missed appointments.",
+      "Exact age, date and location can combine with other information to identify a person even when names are removed.",
+      "Combining small groups reduces the risk of identification.",
+      "Detailed records should be restricted to authorised staff with a defined need, sharing only the fields required.",
+      "The purpose is to explain overall patterns, so aggregated data may be enough to meet it.",
+      "A justified recommendation weighs the benefit of detail against the privacy risk and states the safeguards."
     ],
     "model": "I would publish grouped counts because the purpose is to explain overall patterns in attendance. Local counts can still disclose information where a group contains only one or two visits, so I would combine small groups and explain how the figures were prepared. Coded visit records could help an authorised team check causes in more detail, but exact dates and ages could be combined with other information to work out who attended. Restrict those records to staff with a defined need and share only the fields required for that analysis.",
     "explain": "Tie the recommendation to the intended audience, the required detail and the possibility of identifying someone from several fields together.",
@@ -1060,16 +1061,19 @@ additions.push(...[
     "area": 4,
     "section": "4.2.2",
     "stem": "A trainee says the higher readings after a walk show that a monitor is unreliable. Analyse the evidence and suggest a better check of repeatability.",
-    "model": "Resting values are close together, and all values after walking are higher. There is a systematic change in measurement conditions, so the results could reflect physiology. Use repeated readings with the same person, device, and resting conditions to assess variation.",
+    "model": "Readings within each condition are close together: 122 to 124 mmHg at rest and 146 to 150 mmHg after walking, so the monitor gives repeatable results. The mean rises from about 123 to 148 mmHg, which is the direction expected after exercise, so the data do not support the claim that the monitor is unreliable; the change in condition is the more likely cause. To check repeatability properly, take several readings from the same person with the same device, arm, posture and rest time, and compare how far they vary. Accuracy would need a separate comparison with a validated reference device.",
     "explain": "Compare both sets and separate measurement variation from changes in the person.",
     "misconception": "Higher readings under a different condition do not by themselves show an instrument fault.",
     "level": "stretch",
     "samAligned": false,
     "type": "written",
     "markPoints": [
-      "Resting values are close together, and all values after walking are higher.",
-      "There is a systematic change in measurement conditions, so the results could reflect physiology.",
-      "Use repeated readings with the same person, device, and resting conditions to assess variation."
+      "Readings within each condition are close together (122 to 124 mmHg at rest, 146 to 150 mmHg after walking), which suggests repeatable measurements.",
+      "The mean after walking (148 mmHg) is about 25 mmHg higher than the mean at rest (123 mmHg).",
+      "Exercise is expected to raise blood pressure, so the difference is more likely to reflect the change in condition than an unreliable monitor.",
+      "These data cannot show whether the monitor is accurate, because there is no reference measurement.",
+      "Repeatability is checked by taking several readings from the same person with the same device under the same conditions.",
+      "Posture, arm position and rest time between readings should be controlled so that only repeatability is being tested."
     ],
     "marks": 6,
     "caseTitle": "Resting and post-activity blood pressure",
@@ -1100,17 +1104,21 @@ additions.push(...[
     "area": 5,
     "section": "5.2",
     "stem": "A fictional service compares outcomes for two approaches to supporting fractures. Discuss whether the results justify choosing either approach for a new patient.",
-    "model": "Calculate the proportions with alignment maintained: 36/40 = 90% and 43/50 = 86%. The lower proportion is in a group with more unstable fractures at the start. This could affect the outcome independently of the method. Consider whether alignment was measured in the same way and whether the outcomes include recovery, pain, or complications. For a new patient, consider fracture stability and relevant evidence in comparable cases. These data alone do not establish which treatment is better.",
+    "model": "Alignment was maintained in 90% of external cast cases (36/40) and 86% of internal fixation cases (43/50), a small difference. However, only 15% of cast cases were unstable at the start, compared with 68% of fixation cases, so the groups are not comparable and the starting condition may explain much of the difference. Fixation kept alignment in most cases despite the far higher proportion of unstable fractures, but the table does not give outcomes separately for stable and unstable fractures. Alignment is also only one outcome: recovery, pain and complications matter, and alignment should be measured in the same way and at the same time in both groups. For a new patient, fracture stability and results in comparable cases should guide the choice; these data alone do not show which approach is better.",
     "explain": "Weigh what the comparison shows, the systematic group differences and the information needed for a decision.",
     "misconception": "A higher percentage in one group does not remove confounding by the initial severity.",
     "level": "stretch",
     "samAligned": false,
     "type": "written",
     "markPoints": [
-      "Calculate the proportions with alignment maintained: 36/40 = 90% and 43/50 = 86%.",
-      "The lower proportion is in a group with more unstable fractures at the start. This could affect the outcome independently of the method.",
-      "Consider whether alignment was measured in the same way and whether the outcomes include recovery, pain, or complications.",
-      "For a new patient, consider fracture stability and relevant evidence in comparable cases. These data alone do not establish which treatment is better."
+      "Alignment was maintained in 36/40 = 90% of external cast cases and 43/50 = 86% of internal fixation cases.",
+      "A difference of 4 percentage points is small and could be due to chance with these numbers of cases.",
+      "Only 6/40 = 15% of cast cases were unstable at the start, compared with 34/50 = 68% of fixation cases.",
+      "The groups therefore differ in starting condition, so the method alone may not explain the result.",
+      "Outcomes should be compared separately for stable and for unstable fractures, but the table does not give that breakdown.",
+      "Alignment is only one outcome; recovery, pain and complications also matter.",
+      "Alignment should be measured in the same way and at the same time in both groups.",
+      "For a new patient, fracture stability and results in comparable cases should guide the choice, because these data alone do not show which approach is better."
     ],
     "marks": 9,
     "caseTitle": "Comparing fracture support outcomes",
@@ -1162,7 +1170,7 @@ additions.push({
  stem:"A teammate says the first and last visits prove that resting pressure rose. Which conclusion follows from these fictional records?",
  evidenceTable:{caption:"Systolic readings (mmHg)",columns:["Visit","First","Second","Conditions"],
   rows:[["1","132","134","Rested"],["2","131","133","Rested"],["3","151","Missing","Just after cycling"]],focus:[[0,3],[1,3],[2,3]]},
- options:["The rested readings overlap. Visit 3 gives insufficient evidence about resting change.","Visit 3 shows a higher resting pressure because the first reading was 151.","The missing value can be treated as zero to estimate the visit 3 mean.","The higher value proves a systematic instrument error."],
+ options:["The rested readings overlap. Visit 3 gives insufficient evidence about resting change.","Visit 3 shows a higher resting pressure because the first reading was 151.","The missing value can be treated as zero to estimate the visit 3 mean.","The higher value proves a systematic error in the monitor, which should be recalibrated."],
  correct:0,model:"The comparable rested readings overlap. A measurement under different conditions does not establish a resting trend.",
  explain:"Visits 1 and 2 used comparable conditions. A single post-activity value cannot establish resting pressure. The second value is unknown.",
  optionFeedback:[null,"The conditions differ. The value of 151 was taken after activity, not under the rested conditions used earlier.","Zero is a value. A missing measurement cannot be included as measured evidence.","There is no instrument comparison. A physiological response to exercise could account for the difference."],
@@ -1171,7 +1179,7 @@ additions.push({
 },{
  id:"f171-trial-conclusion-interval",independentFollowups:["p-f171-research-designs-diagnostic"],unit:"f171",area:5,section:"5.2",type:"single",level:"stretch",
  stem:"In a fictional randomised trial, a walking aid group improved by 4 m more on average after four weeks. The 95% confidence interval for that difference runs from −3 to +11 m. Which conclusion fits the evidence?",
- options:["The estimated benefit is 4 m, but the interval includes no difference and the trial gives limited long-term evidence.","The result establishes a benefit because most of the interval is above zero.","Random allocation guarantees that sampling uncertainty has been removed.","Four weeks of improvement establish that rare harms are unlikely after a year."],
+ options:["The estimated benefit is 4 m, but the interval includes no difference and the trial gives limited long-term evidence.","The result establishes a benefit because most of the interval lies above zero, so the walking aid group did better.","Random allocation guarantees that sampling uncertainty has been removed, so the 4 m difference can be treated as exact.","Four weeks of improvement establish that rare harms are unlikely after a year, so the aid can be judged safe long term."],
  correct:0,model:"The 4 m estimate is uncertain. Compatible values include zero difference. Longer follow-up and adequate sample sizes are needed for longer-term outcomes and rare harms.",
  explain:"Random allocation reduces systematic imbalance on average. It does not remove sampling uncertainty. Trial duration limits the outcomes it can inform.",
  optionFeedback:[null,"The interval includes zero, so the stated result is compatible with no difference.","Random allocation helps make groups comparable. Estimates can still vary between samples.","A short study cannot establish safety at later times or reliably rule out rare events."],
@@ -1236,7 +1244,7 @@ additions.push({
 additions.push({
  id:"f170-microscopy-preparation-transfer",unit:"f170",area:1,section:"1.1.2",type:"single",level:"apply",
  stem:"A team needs to compare the beating of cilia on living epithelial cells over a short period. Which preparation would let them record the required observation?",
- options:["A living specimen observed with a light microscope.","A fixed, thin section examined with TEM.","A prepared surface examined with SEM.","An enlarged print of a stained section."],
+ options:["A living specimen observed with a light microscope.","A fixed, very thin section examined with a TEM.","A prepared, coated surface examined with SEM.","An enlarged print of a stained, fixed section."],
  correct:0,model:"Light microscopy of a living specimen can show movement over time.",
  explain:"The required evidence is change in position. A fixed electron micrograph can reveal detail of a structure, and an enlarged still image cannot record its movement.",
  optionFeedback:[null,"TEM can show internal structure in a thin fixed section. That does not record live movement.","SEM can show surface detail. The preparation does not show living cilia beating.","A larger still image cannot supply a record over time."],
@@ -1247,7 +1255,7 @@ additions.push({
  stem:"Two fictional records show technically acceptable readings under comparable conditions. Which comparison is supported?",
  evidenceTable:{caption:"Fictional respiratory measurements",columns:["Record","Peak expiratory flow (L/min)","Volume expired in the first second (L)","Estimated oxygen saturation (%)"],
   rows:[["A","400","2.0","97"],["B","400","2.6","97"]],focus:[[0,2],[1,2]]},
- options:["A and B must have expelled the same volume in the first second.","B had the higher peak expiratory flow.","B expelled more air in the first second, despite reaching the same recorded peak flow.","B achieved higher oxygen saturation because the expired volume was larger."],
+ options:["A and B must have expelled the same volume in the first second.","B had the higher peak expiratory flow, because it expelled more air overall.","B expelled more air in the first second, despite reaching the same recorded peak flow.","B achieved higher oxygen saturation because the expired volume was larger."],
  correct:2,model:"Record B shows 2.6 L in the first second, compared with 2.0 L in A. The highest measured flow was the same.",
  explain:"Peak expiratory flow is the highest recorded rate. The volume over the first second depends on flow throughout that second. The recorded saturations are also equal.",
  optionFeedback:["The first-second volumes are shown in their own column. A matching peak rate does not imply matching volumes.","The peak-flow column is 400 L/min for both records.",null,"The recorded estimates are both 97%. Volume expired is a different measurement."],
@@ -1277,7 +1285,7 @@ additions.push({
 },{
  id:"f171-hodgkin-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hodgkin",type:"single",level:"apply",
  stem:"In a fictional case, a biopsy confirms Hodgkin lymphoma. Imaging shows enlarged lymph nodes alongside the oesophagus. The person reports difficulty swallowing. Which conclusion is best supported?",
- options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing proves that the cancer began in the oesophagus.","Lymphoma can only affect immunity, so the location of the nodes cannot explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining."],
+ options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing proves that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma can only affect immunity, so the location of the nodes cannot explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
  correct:0,model:"The enlarged lymph nodes could compress the adjacent oesophagus.",
  explain:"Tumour tissue and accompanying inflammation can enlarge lymph nodes. A nearby structure may then be compressed, providing a plausible mechanism for the symptom. The symptom alone would not identify the cause.",
  optionFeedback:["","The biopsy identifies the disease in lymphatic tissue. A symptom can come from pressure outside the oesophagus.","An enlarged node can have a local effect on another structure as well as lymphatic or immune effects.","Neither the location of the nodes nor the report of difficulty swallowing measures reflux or injury to the lining."],
@@ -1318,7 +1326,7 @@ additions.push({
 },{
  id:"f170-microscopy-slide-transfer",unit:"f170",area:1,section:"1.1.2",type:"single",level:"apply",
  stem:"A wet mount drifts and wrinkles on its slide, and its cell boundaries are difficult to see. A separate thick fixed tissue sample shows many overlapping layers. Which plan best addresses the problems?",
- options:["Stain both samples more strongly; stronger staining makes the fixed tissue thinner.","Use a coverslip to improve contrast and cut thicker fixed sections to keep cells in view.","Use a coverslip to hold the wet mount flat and a suitable stain if compatible with the aim; cut a thin fixed section with a microtome.","Use higher magnification for the wet mount and increase lamp brightness for the fixed sample."],
+ options:["Stain both samples more strongly, because stronger staining makes the fixed tissue thinner and keeps the wet mount still.","Use a coverslip to improve contrast, and cut thicker fixed sections so that more cells stay in view in each layer.","Use a coverslip to hold the wet mount flat and a suitable stain if compatible with the aim; cut a thin fixed section with a microtome.","Use higher magnification for the wet mount and increase lamp brightness for the fixed sample so the layers separate."],
  correct:2,model:"Use physical support for the wet mount, suitable contrast and a thin section for overlapping layers.",
  explain:"The slide supports the sample and the coverslip steadies and flattens it. A stain can improve contrast. In the fixed sample, cutting a thin slice reduces overlapping layers and lets transmitted light pass through.",
  optionFeedback:["Stain changes contrast. It does not remove overlapping layers.","A coverslip holds the mount flat. Cutting a thicker section increases overlap.","","Magnification and brightness do not stabilise a wet mount or remove overlying cells."],
@@ -1327,7 +1335,7 @@ additions.push({
 },{
  id:"f171-bmi-interpretation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
  stem:"A fictional adult has a mass of 75.0 kg and a height of 1.65 m. The adult asks whether BMI shows how much of their mass is body fat. Which result and interpretation are appropriate?",
- options:["45.5 kg/m²; the result cannot distinguish fat from muscle.","27.5 kg/m²; the number gives the percentage of body mass made up of fat.","1.4 kg/m²; the result describes mass relative to height.","27.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle."],
+ options:["45.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle.","27.5 kg/m²; the number gives the percentage of body mass that is fat rather than muscle.","1.4 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle.","27.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle."],
  correct:3,model:"75.0 ÷ (1.65 × 1.65) ≈ 27.5 kg/m². BMI does not give the percentage of body fat.",
  explain:"Use height squared in metres. The result represents mass relative to height. It can be used alongside other evidence but it does not measure body composition directly.",
  optionFeedback:["The limitation is right, but this value uses the height only once.","The number is right, but BMI and percentage body fat are different quantities.","Square the height alone, then divide the mass by it.",""],
@@ -1355,7 +1363,7 @@ additions.push({
 },{
  id:"f171-route-prevention-transfer",unit:"f171",area:1,section:"1.3.1",type:"single",level:"apply",
  stem:"A youth centre improves ventilation to reduce respiratory infection risk. Its report calls this an HIV prevention measure too, since HIV and SARS-CoV-2 are both viruses. Which revision is justified?",
- options:["Keep the claim because ventilation reduces exposure to all viruses.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation cannot guarantee that nobody will become infected."],
+ options:["Keep the claim because ventilation reduces exposure to all viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation cannot guarantee that nobody will become infected."],
  correct:1,model:"Ventilation addresses shared air. Condoms address one route by which HIV can be transmitted.",
  explain:"The biological group does not specify the exposure. HIV is not acquired by sharing air. Blood-product screening addresses a blood route.",
  optionFeedback:["Viral classification does not imply a shared route.","","Screening donated blood does not reduce exposure to respiratory particles in a room.","A measure can reduce risk without preventing every case."],
@@ -1366,7 +1374,7 @@ additions.push({
 additions.push({
  id:"f170-gamete-contributions",unit:"f170",area:1,section:"1.1.1",catchup:"3.3.1",type:"written",level:"apply",
  stem:"A student argues that either gamete could supply all the materials for the first stages of development because both contribute a set of chromosomes. Use one feature of each gamete to evaluate that argument.",
- markPoints:["A feature of the sperm is linked to delivery of its haploid nucleus, such as the flagellum providing propulsion or the acrosome helping penetration.", "The oocyte contributes a haploid set and substantial cytoplasm with organelles and stored molecules used in early development.", "Equal numbers of chromosomes do not imply equal contributions of cytoplasmic material."],
+ markPoints:["A feature of the sperm is linked to delivery of its haploid nucleus, such as the flagellum providing propulsion or the acrosome helping penetration.", "The oocyte contributes substantial cytoplasm containing organelles and stored molecules used in early development.", "Equal numbers of chromosomes do not imply equal contributions of cytoplasmic material."],
  model:"A sperm transports its chromosomes in a small, mobile cell. The large oocyte supplies chromosomes and most of the cytoplasm, including organelles and stored molecules for early development. A chromosome count misses that functional difference.",
  explain:"Connect the structure of each gamete to a contribution. Accept egg cell or ovum for the female gamete here, and tail or flagellum for the sperm's propulsive structure.",
  misconception:"A chromosome count measures only one part of a gamete's contribution.", hintCue:"Think about what surrounds the chromosomes in each cell."
@@ -1405,7 +1413,7 @@ additions.push({
 },{
  id:"f170-vesicle-directions",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"written",level:"apply",
  stem:"In film A, a protein particle outside a cell becomes enclosed as the surface pinches inward. In film B, a sac of protein inside joins the surface and its contents appear outside. Explain how each protein changes location without passing through lipid tails.",
- markPoints:["In A, endocytosis encloses the outside material in a vesicle.","In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.","In both cases the membrane changes shape or joins another membrane. The protein stays on the same side of the lipid boundary."],
+ markPoints:["In A, endocytosis encloses the outside material in a vesicle.", "In B, exocytosis involves fusion of the vesicle membrane with the cell surface and release of its contents.", "In neither case does the protein cross the hydrophobic interior of the bilayer; the membrane bends or fuses instead."],
  model:"A pocket of surface membrane encloses the particle during endocytosis. In B, fusion during exocytosis opens the vesicle lumen to the outside. Neither protein has to diffuse through the hydrophobic interior.",
  explain:"Describe the direction, the membrane event and where the cargo ends up. A receptor may help select cargo, but binding alone cannot explain the movement.",
  misconception:"A macromolecule in a vesicle need not cross the phospholipid core.",hintCue:"Track the membrane around the cargo in each film."
@@ -1430,7 +1438,7 @@ additions.push({
 },{
  id:"f170-tubule-liver-evidence",unit:"f170",area:1,section:"1.1.1",catchup:"1.1.1.surfaces",type:"written",level:"apply",
  stem:"In kidney sample K the proximal tubule cells retain their brush border, but ATP supply falls and less glucose is recovered from the filtrate. In liver sample L, pulse labelling shows new plasma protein accumulating in rough ER while less appears outside. Explain why intact microvilli in K and abundant rough ER in L are insufficient evidence of normal function.",
- markPoints:["Microvilli provide membrane area for uptake in K.","Reduced ATP can weaken the ion gradient maintained by pumps, reducing glucose reabsorption.","L can still make protein in rough ER. Less release with accumulation suggests a later delivery or secretion problem."],
+ markPoints:["Microvilli provide membrane area for uptake in K.", "Reduced ATP can weaken the ion gradient maintained by pumps, reducing glucose reabsorption.", "L can still make protein in rough ER, so abundant rough ER does not show normal function.", "Protein accumulating with less released suggests a problem later in delivery or secretion."],
  model:"K has absorptive surface area, but reabsorption also depends on gradients maintained using ATP. In L the protein is made, but transfer through the secretory pathway must also work. The readings do not locate one precise fault in L.",
  explain:"Use the readout of solute recovery or protein release. The abundance of a structure cannot establish the rate of a process that needs several steps.",
  misconception:"Seeing the expected structures cannot establish that their whole pathway works.",hintCue:"After identifying each structure, ask which other step is needed for the measured output."
@@ -1438,7 +1446,7 @@ additions.push({
 additions.push({
  id:"f170-fractionation-guided",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"single",level:"core",
  stem:"A filtered cell homogenate is spun at a low speed. Most nuclei form pellet P. The supernatant is transferred into a clean tube and spun faster; many mitochondria form pellet Q. Which material was spun a second time?",
- options:["Pellet P, containing most of the nuclei.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original homogenate, including pellet P.","Only mitochondria that had already formed pellet Q."],
+ options:["Pellet P, containing most of the nuclei, which stayed in the first tube.","The liquid above pellet P, containing particles that had not sedimented in the first spin.","The original filtered homogenate, which was returned to the centrifuge with pellet P.","Only mitochondria that had already formed pellet Q before the second spin began."],
  correct:1,model:"The first supernatant is transferred and spun again. It contains the particles that remained suspended after the first spin.",
  explain:"Follow the actual material moved between tubes. Pellet P stays behind, so it is not spun in the second tube. The second pellet forms from particles in the transferred liquid.",
  optionFeedback:["The first pellet is left in its tube. Follow the liquid transferred into the clean tube.","","The first pellet is not transferred with the supernatant in this procedure.","Pellet Q forms during the second spin; it cannot already be the starting material for that spin."],
@@ -1447,7 +1455,7 @@ additions.push({
 },{
  id:"f170-fractionation-transfer",unit:"f170",area:1,section:"1.1.2",catchup:"1.1.2",type:"written",level:"apply",
  stem:"A laboratory spins a filtered homogenate. Pellet A is removed. The remaining liquid is spun more strongly, producing pellet B and liquid C. A microscopic count identifies many intact target organelles in B and some in both A and C. Explain how the organelles reached B and evaluate the claim that B is a pure preparation of those organelles.",
- markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.","During the stronger second spin, some sedimented and collected in pellet B.","The identified organelles in A and C show that they are not all in B. Finding many in B does not show that other components are absent; further evidence is needed to establish purity."],
+ markPoints:["Some of the organelles remained suspended in the supernatant after the first spin; that liquid was carried forward.", "During the stronger second spin, some sedimented and collected in pellet B.", "Target organelles identified in A and C show that they are not all in B.", "Finding many in B does not show that other components are absent, so further evidence is needed to establish purity."],
  model:"Some of the organelles remained in the first supernatant and were transferred to the second tube. They sedimented into B in the stronger spin. Intact target organelles were also identified in A and C. Finding many in B does not show that B contains no other material, so its purity needs further evidence.",
  explain:"Separate recovery from purity. The count identifies where the target organelles are found; identifying possible contaminants requires evidence about other components.",
  misconception:"A fraction can contain many target organelles alongside other components, and some target organelles can occur in other fractions.",hintCue:"Trace what was transferred between the two spins. What does a count of target organelles tell you about other components?"
@@ -1467,11 +1475,7 @@ additions.push({
 },{
  id:"f170-lung-diffusion-compare",unit:"f170",area:2,section:"2.1.3",catchup:"2.1.3",type:"written",level:"apply",
  stem:"One lung sample, from a patient with emphysema, has many broken walls between alveoli. Another, from a patient with pulmonary fibrosis, has scarring that thickens the barrier between air and blood. Which condition reduces the surface area for gas exchange? Which increases diffusion distance? Explain how either change can reduce oxygen uptake.",
- markPoints:[
-  "Destruction of alveolar walls in emphysema reduces the surface area available for gas exchange.",
-  "Thickening and scarring in pulmonary fibrosis increase the diffusion distance between alveolar air and blood.",
-  "Explain either mechanism: less area is available for oxygen to cross at the same time, or oxygen has to travel further. Either can reduce oxygen transfer per unit time when other factors are similar."
- ],
+ markPoints:["Destruction of alveolar walls in emphysema reduces the surface area available for gas exchange.", "Thickening and scarring in pulmonary fibrosis increase the diffusion distance between alveolar air and blood.", "Either a smaller area or a longer diffusion path reduces the oxygen crossing per unit time when other factors are similar."],
  model:"Loss of alveolar walls in emphysema reduces the surface area. Scarring in pulmonary fibrosis makes the barrier thicker and increases diffusion distance. In pulmonary fibrosis, for example, oxygen has further to diffuse, so less can enter the blood per unit time if other factors are similar.",
  explain:"Separate the size of the exchange surface from the thickness of the barrier. Both changes can reduce diffusion rate.",
  misconception:"Breaking down the walls removes some exchange surface. Thickening the walls lengthens the route through the barrier.",
@@ -1499,7 +1503,7 @@ additions.push({
 },{
  id:"f171-risk-evidence-transfer",unit:"f171",area:1,section:"1.2.2",catchup:"1.2.1.airways",type:"single",level:"apply",
  stem:"In a fictional observational study, COPD was more common in a group exposed to workplace dust than in a group without that exposure. Smoking histories and ages were not recorded. Which conclusion is justified?",
- options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the sole cause of every COPD case in the first group.","Smoking cannot affect COPD because dust exposure was measured.","The association proves that changing dust exposure will prevent every case."],correct:0,
+ options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the sole cause of every COPD case in the first group, since the groups differ in exposure.","Smoking cannot affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent every case of COPD in future."],correct:0,
  model:"The groups show an association. The unmeasured differences prevent this comparison alone from establishing the size of a causal effect.",
  explain:"A risk factor changes the probability of an outcome, not the certainty for an individual. COPD can involve multiple factors; an observational difference can also reflect differences between groups.",
  optionFeedback:["","A group association does not establish a sole cause for each individual.","The study did not measure smoking, so it cannot rule out its contribution.","An association alone does not establish causation or guarantee prevention."],
@@ -1507,7 +1511,7 @@ additions.push({
 },{
  id:"f170-receptor-response-transfer",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
  stem:"In a fictional experiment, cells exposed to a signalling molecule normally increase glucose uptake. A treatment blocks the molecule's binding to a surface receptor; uptake no longer rises. The cells still take up glucose without the signal. Which interpretation best fits?",
- options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor must be the glucose channel because uptake changed.","The treatment stopped all glucose transport.","The signal must have passed through the lipid bilayer to bind DNA."],correct:0,
+ options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor must be the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal must have passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
  model:"Surface binding contributes to the response that increases uptake. Baseline uptake continues, and the experiment does not identify the glucose transporter.",
  explain:"A receptor can relay a signal to processes inside the cell. A change in uptake after blocking binding does not establish that the receptor carries glucose across the membrane.",
  optionFeedback:["","The response depends on binding, but the experiment does not identify the protein that transports glucose.","Baseline glucose uptake continues.","The stated observation concerns binding at the cell surface, not entry to the nucleus."],
@@ -1523,7 +1527,7 @@ additions.push({
 },{
  id:"f171-tb-symptom-evidence-transfer",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.bacteria",type:"single",level:"apply",
  stem:"A fictional patient reports a persistent cough and fatigue, and has a measured fever. A student concludes that these findings alone prove pulmonary tuberculosis. Which evaluation is best?",
- options:["The findings can occur in TB but also have other causes; further investigation is needed.","Fever proves TB because it is measured rather than reported.","Fatigue rules out TB because it is a symptom rather than a sign.","A cough proves TB is present and infectious."],correct:0,
+ options:["The findings can occur in TB but also have other causes; further investigation is needed.","Fever proves TB because it is measured rather than reported by the patient.","Fatigue rules out TB because it is a symptom rather than a sign.","A cough proves TB is present and that the patient is infectious to others."],correct:0,
  model:"The findings are compatible with TB but are not specific enough to establish the diagnosis.",
  explain:"A measured fever is an observable sign; fatigue and cough are experienced or reported symptoms. These findings can prompt investigation, but other illnesses can produce them too.",
  optionFeedback:["","An objective sign is not necessarily specific to one disease.","A symptom can be relevant evidence, even though it is not sufficient on its own.","Cough has several possible causes and cannot establish infectiousness by itself."],
