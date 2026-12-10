@@ -8,7 +8,7 @@
     "challenge-observe": {route:"challenge", title:"Observe and infer", intro:context,
       prompt:"Which statement is directly supported by this still photograph and the supplied orientation?", kind:"choice",
       choices:[["cusp","A cusp is being held in an opened right ventricle"],["pressure","The right ventricular pressure is higher than the atrial pressure"],["flow","Blood is flowing through the tricuspid valve"],["measure","The ventricular wall is 12 mm thick"]],answer:"cusp",
-      hints:["Separate the supplied identification and visible tissue from quantities or movement not measured here."],
+      hints:["What can the still photograph show, and which claims would need further evidence?"],
       correct:"The supplied source identifies the held tissue as a tricuspid cusp in the opened right ventricle. A still image gives no pressure, flow or calibrated wall thickness.",
       retry:"Use the supplied orientation and visible structures. A still photograph has no flow, pressure or scale measurement.",
       model:"The source identifies the opened chamber and the held cusp. The photograph alone cannot establish pressure, flow or an absolute thickness.",next:"challenge-function"},
