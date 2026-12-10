@@ -96,9 +96,9 @@ function motionGraph(title, unit, values, max, explanation = "") {
   const path = points.map(point => point.join(",")).join(" ");
   const ticks = [0, max / 2, max].map(v => {
     const y = 142 - v * 106 / max;
-    return line(43,y,47,y)+text(39,y+4,String(v),ink,13,"end");
+    return line(43,y,47,y)+text(39,y+5,String(v),ink,16,"end");
   }).join("");
-  const times = values.map(([t], i) => text(points[i][0],161,String(t),ink,13)).join("");
+  const times = values.map(([t], i) => text(points[i][0],163,String(t),ink,16)).join("");
   const description = values.map(([t,y]) => t + " seconds: " + y + " " + unit).join(". ");
   return picture(title, diagram(title + ". " + description,
     line(47,28,47,142)+line(47,142,286,142)+ticks+times+text(168,194,"Time (s)",ink,15)+

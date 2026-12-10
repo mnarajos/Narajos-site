@@ -87,8 +87,8 @@ function chromatogramParts() {
     '<rect x="57" y="119" width="202" height="38" fill="#cde6ef"/>'+
     '<rect x="98" y="31" width="56" height="111" fill="#fffdf3" stroke="currentColor"/>'+
     line(101,86,151,86)+circle(111,86,4,rust)+circle(139,86,4,violet)+
-    line(57,119,259,119,blue,2,"4 3")+text(164,90,"Pencil baseline",ink,15,"start")+
-    text(175,142,"Solvent",blue,15,"start"),320,175),
+    line(57,119,259,119,blue,2,"4 3")+text(164,82,"Pencil",ink,15,"start")+text(164,104,"baseline",ink,15,"start")+
+    text(168,142,"Solvent",blue,15,"start"),320,175),
     "Set the solvent level below both sample spots.");
   return [setup, results];
 }
