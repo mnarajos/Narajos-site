@@ -100,7 +100,6 @@ try {
       assert.deepEqual(before.answers[id].selected, [wrong]);
       assert.equal(before.phase, "feedback");
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       const teaching = page.getByText(item.teaching).first();
       await teaching.waitFor({ state: "visible" });
       const resume = page.locator("[data-hb-resume]");
@@ -125,7 +124,6 @@ try {
       await choice.check();
       const selected = (await saved(page, item.scope)).answers[state.queue[0]].selected;
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(item.teaching).first().waitFor({ state: "visible" });
       const grouped = page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: /Revise/i });
       const dedicated = page.locator("[data-hb-resume]");
@@ -150,7 +148,6 @@ try {
       const learn = page.getByRole("navigation", { name: "Learning routes" }).getByRole("link", { name: "Learn", exact: true });
       assert.equal(await learn.getAttribute("href"), `#${item.origin}`);
       await learn.press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.locator(".k-catchup-concept").waitFor();
       assert.match(page.url(), /#catchup\/f170\/1\.2\.2$/, `${returnPath} return retains the actual Learn destination`);
     } finally { await page.close(); }
@@ -166,7 +163,6 @@ try {
       await page.reload();
       assert.match(await page.locator(".k-question-paper").innerText(), /drug.*organoid/i);
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(/whole-body physiology/i).first().waitFor({ state: "visible" });
       assert.match(page.url(), /#catchup\/f170\/1\.2\.3\?review=3$/);
     } finally { await page.close(); }
@@ -214,7 +210,6 @@ try {
       const id = state.queue.at(-1);
       assert.equal(before.answers[id].text, draft);
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(/whole-body physiology/i).first().waitFor({ state: "visible" });
       await page.locator("[data-hb-resume]").press("Enter");
       const after = await saved(page, item.scope);
@@ -283,30 +278,25 @@ try {
       await choice.check();
       const legacy = await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey);
       await page.evaluate(() => { location.hash = "#revise/f170/1.2.1"; });
-      await page.locator("#leave-confirm").click();
       await page.getByRole("navigation", { name: "Learning routes" }).getByText("Revise", { exact: true }).waitFor();
       const revise = await saved(page, scope);
       assert.equal(revise.returnTo, "catchup/f170/1.2.1");
       assert.equal((await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey)).returnTo, "catchup/f170/1.1.1.muscle");
       assert.deepEqual((await page.evaluate(key => JSON.parse(localStorage.getItem(key)), legacyKey)).answers, legacy.answers);
       await page.evaluate(id => { location.hash = `#challenge/f170/${id}?from=catchup/f170/1.1.1.muscle`; }, scope);
-      await page.locator("#leave-confirm").click();
       await page.locator(".k-question-view").waitFor();
       assert(await choice.isChecked(), "existing Challenge draft remains available");
       assert.equal((await saved(page, scope)).returnTo, "catchup/f170/1.2.1");
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(/Several tissues work together in an organ/i).first().waitFor({ state: "visible" });
       await page.locator("[data-hb-resume]").press("Enter");
       assert.match(page.url(), /#challenge\/f170\/p-f170-tissue-hierarchy\?from=catchup\/f170\/1\.1\.1\.muscle$/);
       assert(await choice.isChecked(), "Reteach resumes the current Challenge rather than the newer Revise draft");
       await page.evaluate(() => { location.hash = "#revise/f170/1.2.1"; });
-      await page.locator("#leave-confirm").click();
       await page.getByRole("navigation", { name: "Learning routes" }).getByText("Revise", { exact: true }).waitFor();
       const reviseChoice = page.locator('input[name="kchoice"]').last();
       await reviseChoice.check();
       await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.getByText(/Several tissues work together in an organ/i).first().waitFor({ state: "visible" });
       await page.locator("[data-hb-resume]").press("Enter");
       assert.match(page.url(), /#revise\/f170\/1\.2\.1$/);

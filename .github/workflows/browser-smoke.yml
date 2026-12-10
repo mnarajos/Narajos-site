@@ -133,7 +133,9 @@ jobs:
       - name: Test A-level Family trees Learn
         run: node scripts/check-alevel-family-trees.mjs
       - name: Test A-level Topic 7 navigation journeys
-        run: node scripts/check-alevel-topic7-navigation.mjs
+        run: |
+          node scripts/check-alevel-topic7-navigation.mjs
+          node scripts/check-topic-section-navigation.mjs
       - name: Test A-level Topic 6 learning routes and precision
         run: |
           node scripts/check-alevel-topic6-routes.mjs
@@ -169,6 +171,10 @@ jobs:
         run: node scripts/check-alevel-topic8-routes.mjs
       - name: Check A-level Topic 8 gene-technology precision
         run: node scripts/check-alevel-topic8-precision.mjs
+      - name: Check the A-level CRAS profile is up to date
+        run: node scripts/alevel-cras-profile.mjs --check
+      - name: Test A-level Punnett, flow-diagram and table questions
+        run: node scripts/check-alevel-new-formats.mjs
       - name: Test A-level genetic fingerprint evidence
         run: node scripts/check-alevel-fingerprint-evidence.mjs
       - name: Test muscle contraction simulation
@@ -250,6 +256,16 @@ jobs:
         run: node scripts/check-ks3-energy-light-electricity-routes.mjs
       - name: Test KS3 guided and written practice
         run: node scripts/check-ks3-learn-practice.mjs
+      - name: Test KS3 shared writing routes
+        run: node scripts/check-ks3-shared-writing.mjs
+      - name: Test KS3 practice flow
+        run: node scripts/check-ks3-practice-flow.mjs
+      - name: Test longer KS3 lesson journeys
+        run: node scripts/check-ks3-long-journeys.mjs
+      - name: Test Year 9 lesson structure
+        run: node scripts/check-ks3-year9-structure.mjs
+      - name: Test Year 9 enquiries
+        run: node scripts/check-ks3-year9-enquiries.mjs
       - name: Test KS3 Help restoration
         run: node scripts/check-ks3-help-return.mjs
       - name: Test KS3 Learn return to question
