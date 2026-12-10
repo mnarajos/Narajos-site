@@ -10,6 +10,7 @@
   const L = window.KeystoneHumanLessons;
   if (!kit || !T || !L) return;
   const input = (key, heading, paragraphs, review) => Object.assign({ type: "input", key, heading, paragraphs }, review ? { review } : {});
+  const fig = (file, height, alt, caption) => ({ src: "/human-biology/" + file + ".svg", width: 280, height, compact: true, alt, caption });
   const ask = (id, q, heading) => Object.assign({ type: "ask", id, q }, heading ? { heading } : {});
   // The Recap figures for f173/a1 (lab-sample workflow and contained specimen) stay with the teaching.
   const recapFigs = () => window.KeystoneF172F173RecapFigures?.["f173/a1/1"] || [];
@@ -96,7 +97,7 @@
       ask("discipline", discipline),
       Object.assign(input("samples", "Sample labelling, handling and storage", [lesson.explain[1]], [2]), { figures: () => recapFigs().slice(1) }),
       { type: "set", id: "handling", heading: "Why handling matters", reteachInput: "samples", qs: handling },
-      input("reference", "Reference ranges", [lesson.explain[2]], [3]),
+      Object.assign(input("reference", "Reference ranges", [lesson.explain[2]], [3]), { figures: [fig("f173-reference-range", 360, "A bell-shaped spread of values from healthy people, with dashed lines marking the middle 95%, the reference range. Some healthy people fall outside it.", "A value outside the range is not a diagnosis on its own.")] }),
       { type: "set", id: "ranges", heading: "Read a result against a range", reteachInput: "reference", qs: ranges },
       ask("recap", recap, "Check the lesson"),
       ask("apply", lesson.apply, "Try it yourself")
@@ -112,9 +113,9 @@
   }
 
   add("f173/a2", mc => [
-    input("fluorescence", "Fluorescence and confocal microscopy", [
+    Object.assign(input("fluorescence", "Fluorescence and confocal microscopy", [
       "In fluorescence microscopy, a fluorescent dye or antibody binds a chosen molecule and glows when lit with light of a particular wavelength, so only the labelled structures show. A confocal microscope uses a laser and a pinhole to collect light from one thin plane, giving sharp optical sections that can be stacked into a 3D image."
-    ]),
+    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and the same cell with a DNA label against a dark background where only the nucleus glows.", "Only the labelled molecule glows; unlabelled parts stay dark.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.fluorescence || []) }),
     ask("fluor", mc("fluor", "Link", "Why does a fluorescence image show only some structures in a cell?", 1,
       "Only structures bound by the fluorescent label glow.",
       [["The other structures are too small for any microscope.", "Size is not the reason. Unlabelled structures simply do not glow."],
@@ -122,10 +123,10 @@
        ["Fluorescence uses electrons instead of light.", "Fluorescence microscopy uses light, not electrons."]],
       "The dye or antibody binds chosen molecules, so only those structures give out light.",
       ["What makes a structure glow?"], "Read the paragraph on fluorescence.")),
-    input("preparing", "Cells, tissues and blood", [
+    Object.assign(input("preparing", "Cells, tissues and blood", [
       "Cytology examines individual cells, for example cells brushed from the cervix (exfoliative sampling). Histopathology examines a piece of tissue, such as a biopsy, so the arrangement of cells can be seen. Tissue is fixed to preserve it, cut into thin sections so light passes through, and stained to make structures visible.",
       "A full blood count reports the numbers of red cells, white cells and platelets and the haemoglobin concentration, each compared with a reference range. A stained blood film lets a scientist look at the cells' size and shape. Antibody-based tests, such as ELISA, use antibodies that bind one specific molecule; a control with a known positive confirms the test worked. Used cultures and samples are sterilised, for example in an autoclave, before disposal so that microorganisms cannot spread."
-    ]),
+    ]), { figures: [fig("f173-tissue-prep", 346, "Four steps in order: fix the tissue, cut thin sections, stain them, then mount on a slide and examine.", "Thin sections let light pass through, and stains add contrast.")] }),
     ask("biopsy", mc("biopsy", "Link", "Why is a biopsy examined as a thin stained section rather than as a whole lump?", 3,
       "Light must pass through, and staining makes structures visible.",
       [["A whole lump would be too heavy for the slide.", "The issue is light passing through and contrast, not weight."],
@@ -136,10 +137,10 @@
   ]);
 
   add("f173/a3", mc => [
-    input("tests", "Tests for biological molecules", [
+    Object.assign(input("tests", "Tests for biological molecules", [
       "Benedict's reagent is blue. Heated with a reducing sugar such as glucose it changes to green, yellow, orange or brick-red, depending on how much sugar is present. Biuret reagent turns from blue to purple with protein. Iodine solution turns from orange-brown to blue-black with starch. For lipids, the emulsion test gives a cloudy white layer when the sample in ethanol is added to water.",
       "Reagent strips give quick results on urine or blood, for example for glucose, protein, ketones or pH. The colour of each pad is compared with a chart after a set time. A strip is a quick screen; a positive result is usually confirmed with a laboratory method."
-    ]),
+    ]), { figures: [fig("f173-food-tests", 418, "Four food tests with negative and positive colours: Benedict's blue to brick-red, Biuret blue to purple, iodine orange-brown to blue-black, emulsion clear to cloudy white.", "Each colour is named as well as shown.")] }),
     ask("sugar-colour", mc("sugar-colour", "Interpret", "After heating with Benedict's reagent, sample P stays blue and sample Q turns brick-red. What can you conclude?", 0,
       "Q contains much more reducing sugar than P.",
       [["P contains more reducing sugar than Q.", "Blue means no reducing sugar was detected. Brick-red means a lot."],
@@ -147,9 +148,9 @@
        ["Q contains starch.", "Starch is tested with iodine. It is not a reducing sugar."]],
       "Blue means no reducing sugar detected. The colour moves towards brick-red as more reducing sugar is present.",
       ["What does each colour mean?"], "Read the paragraph on tests for molecules.")),
-    input("separation", "Separating and identifying molecules", [
+    Object.assign(input("separation", "Separating and identifying molecules", [
       "Several methods separate the parts of a mixture. Gas and liquid chromatography (GC and LC) separate substances as they move with a gas or liquid past a stationary phase; a mass spectrometer can then identify them by their mass. Electrophoresis separates molecules such as DNA or proteins by size in a gel using an electric field; smaller pieces move further. Differential centrifugation spins a sample so heavier parts settle first."
-    ]),
+    ]), { figures: [fig("f173-gel-electrophoresis", 358, "Two DNA samples run from wells at the negative end towards the positive end of a gel. Bands further from the wells are smaller fragments.", "Smaller fragments move further in the same time.")] }),
     ask("gel", mc("gel", "Interpret", "In a gel, DNA fragment X has moved further than fragment Y. What does this show?", 2,
       "X is smaller than Y.",
       [["X is larger than Y.", "Larger fragments move more slowly through the gel."],

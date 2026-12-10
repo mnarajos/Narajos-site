@@ -13,7 +13,9 @@ The lesson sequence and year-based catalogue are school-dependent. Do not assume
 
 ## Lesson structure review
 
-Review against main `8f8ec5fd`. Year 7–8 already received an inline teaching and question layout in the [language audit](ks3-language-audit.md); retain that work. Year 9 remains accessible through Science by year, not the main KS3 navigation. PR #416 is changing the states-of-matter animation placement; PR #420 is correcting labels including Year 9 gas exchange and active transport. Recheck those heads and integrate their changes before editing the same material. The assessment register above remains the owner of substantial question and content gaps.
+Review against main `8f8ec5fd`. Year 7–8 already received an inline teaching and question layout in the [language audit](ks3-language-audit.md); retain that work. Year 9 remains accessible through Science by year, not the main KS3 navigation. PR #416 is changing the states-of-matter animation placement. PR #420's merged diagram changes were checked together with the Year 9 enquiries and visual-integrity tests on current main. The assessment register above remains the owner of substantial question and content gaps.
+
+The later #447 route change moved Year 7–8 written application to Challenge only. To retain the requested Learn journey as well as that Challenge access, the same writing task and saved draft are now available in both routes; Revise and its Reteach view remain focused on the question. All 25 lessons were checked at 390 and 1280 px for route switching, direct Challenge entry, keyboard model review, return and draft restoration. Models remain closed until opened.
 
 | Lesson | Confirmed barrier | Change | Verification | Remaining issue |
 | --- | --- | --- | --- | --- |
@@ -27,13 +29,13 @@ The following Year 9 lessons also omitted the enquiry in the inline layout. Each
 | --- | --- | --- | --- |
 | Year 9 · Cell structures | Enquiry absent; restored above the opening comparison. | Checked the written application, model reveal and restoration as well as the core journey. | The application repeats a taught structure; assessment workstream to consider a fresh transfer. |
 | Year 9 · Osmosis | Enquiry absent; restored beside the key idea and membrane model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
-| Year 9 · Active transport | Enquiry absent; restored beside the root-hair model. | Core journey checks above. | No separate written independent task; #420 changes a diagram label. Recheck the combined result. |
+| Year 9 · Active transport | Enquiry absent; restored beside the root-hair model. | Core journey checks above, including the merged #420 diagram change. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Mitosis | Enquiry absent; restored above the cell-division model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Atomic number | Enquiry absent; restored beside the particle comparison. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Periodic table | Enquiry absent; a full 118-element table preceded the shell models named in the instruction. Restored the enquiry and moved the full table to an optional reference after those models. | Core journey checks; opened the reference by keyboard and checked element positions and horizontal keyboard scrolling at 320 and 1280 px. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Energy stores | Enquiry absent; restored beside the falling-ball model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Power and energy | Enquiry absent; restored beside the power model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
-| Year 9 · Gas exchange | Enquiry absent; extra models preceded all questions and writing was collapsed after onward links. Restored the enquiry, placed the concentration and surface-area models between the first and second checks, and moved writing before onward navigation. | Core journey checks plus written draft and concealed model; #420's diagram changes are separate. | Recheck with #420's final head; assessment and independent scientific review remain. |
+| Year 9 · Gas exchange | Enquiry absent; extra models preceded all questions and writing was collapsed after onward links. Restored the enquiry, placed the concentration and surface-area models between the first and second checks, and moved writing before onward navigation. | Core journey checks plus written draft and concealed model, including the merged #420 diagram changes. | Assessment and independent scientific review remain. |
 
 | Lesson | Confirmed barrier | Change | Verification | Remaining issue |
 | --- | --- | --- | --- | --- |
