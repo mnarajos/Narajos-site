@@ -18,7 +18,7 @@
     },
     "learn-results": {
       route: "learn", title: "Explain a change in mass", intro: `<p>Comparable potato cylinders are weighed, placed in sucrose solutions for the same time, gently blotted and weighed again. A cylinder loses mass.</p><p><strong>Worked example: percentage change.</strong> An illustrative cylinder starts at 2.00 g and finishes at 2.10 g. Calculate (final mass − initial mass) ÷ initial mass × 100: (2.10 − 2.00) ÷ 2.00 × 100 = +5.0%. The positive sign shows a gain in mass.</p>`,
-      prompt: "For the cylinder that loses mass, explain what the change suggests about the initial water potentials and movement of water. Write your explanation, then compare it with the criteria.", kind: "written", hints: ["Consider whether the cylinder in the sucrose solution gained or lost mass.", "Compare tissue and solution water potentials, then name the partially permeable membranes."],
+      prompt: "For the cylinder that loses mass, explain what the change suggests about the initial water potentials and movement of water. Write your explanation, then compare it with the criteria.", kind: "written", hints: ["What does the loss of mass suggest about net water movement?", "Compare tissue and solution water potentials, then name the partially permeable membranes."],
       model: "The tissue initially had a higher water potential than the surrounding solution. Water moved net out of the potato cells through partially permeable cell membranes by osmosis, so the cylinder lost mass.", criteria: "Compare the initial water potentials; state the direction of net water movement through partially permeable membranes; connect this to the fall in mass.", next: "learn-method"
     },
     "learn-method": {
