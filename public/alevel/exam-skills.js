@@ -365,6 +365,9 @@
         const box = node("div", null, "al-guided-visual");
         box.innerHTML = (registry ? window[registry]?.render(family.topics?.[0], fig, Number(figIndex))
           : window.ALevelGuidedFigures?.render(fig, Number(figIndex))) || "";
+        // The key figure keeps any looping animations placed above that note group's still figure.
+        if (index < 0 && registry === "ALevelCatchupFigures" && box.firstElementChild)
+          box.insertAdjacentHTML("afterbegin", window.ALevelLessonAnimations?.render(family.topics?.[0], fig, Number(figIndex)) || "");
         // One figure per step; wide scrollable diagrams keep their own layout.
         [...box.querySelectorAll(":scope > figure")].slice(1).forEach(extra => extra.remove());
         for (const diagram of box.querySelectorAll(registry ? ".kc-visual-art-compact svg, figure > img" : "svg")) { diagram.style.maxWidth = "min(320px, 100%)"; diagram.style.margin = "auto"; diagram.style.display = "block"; }
