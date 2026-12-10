@@ -185,7 +185,7 @@
       ],
       "context": [
         "The symplast is the cytoplasm of living plant cells connected by channels called plasmodesmata.",
-        "Researchers placed a small fluorescent tracer into one root cell. The tracer could diffuse through open plasmodesmata but could not cross the cell-surface membrane. A treatment closed some plasmodesmata without damaging the cell membranes.",
+        "Researchers placed a small fluorescent tracer into one root cell. The tracer could not cross the cell-surface membrane. A treatment closed some plasmodesmata without damaging the cell membranes.",
         "They counted how many cells contained detectable tracer after ten minutes. The same starting concentration and conditions were used. The table shows illustrative means from three roots in each group."
       ],
       "table": [
@@ -207,7 +207,7 @@
           "id": "a",
           "marks": 2,
           "prompt": "Explain how the tracer can spread between adjacent cells even though it cannot cross the cell-surface membrane.",
-          "hint": "Use the description of the cytoplasmic connections.",
+          "hint": "What connects the cytoplasm of adjacent cells, and how could the tracer move through it?",
           "points": [
             "Open plasmodesmata connect the cytoplasm of adjacent cells.",
             "The tracer can diffuse through these connections without crossing a cell-surface membrane between the connected cells."
