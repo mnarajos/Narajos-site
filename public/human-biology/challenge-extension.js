@@ -1521,6 +1521,34 @@ additions.push({
  optionFeedback:["","An objective sign is not necessarily specific to one disease.","A symptom can be relevant evidence, even though it is not sufficient on its own.","Cough has several possible causes and cannot establish infectiousness by itself."],
  misconception:"A genuine sign or symptom can be useful evidence without identifying one disease.",hintCue:"Consider whether the same findings could have another cause."
 });
+// Fictional monitoring application; use existing written self-review rather than prose marking.
+additions.push({
+ id:"case-f171-peak-flow-pattern",unit:"f171",area:4,section:"4.2.2",type:"written",level:"stretch",marks:6,
+ caseTitle:"What do the readings show?",
+ stem:"A person with asthma uses an inhaler each morning and records peak flow before breakfast. The timing of the inhaler relative to each reading is unknown. By day 3 they report easier breathing. Analyse the readings and whether the inhaler caused the change. Suggest how to improve the evidence.",
+ evidenceTable:{caption:"Fictional peak-flow record",columns:["Day","Peak flow (L/min)","Note"],rows:[["1","260","One attempt"],["2","320","One attempt; the person rushed the blow"],["3","300","One attempt"]]},
+ markPoints:[
+  "The recorded peak flow is higher on day 3 than day 1, but it falls from day 2 to day 3; the three values do not show a steady rise.",
+  "The rushed day 2 attempt and single attempts limit comparability; a technique effect cannot be quantified from these data.",
+  "The report of easier breathing is relevant but subjective; morning peak flow does not describe every point in the day.",
+  "An inhaler may improve airflow by reducing airway narrowing, but no comparison without the inhaler and no control of other influences is provided, so these observations alone do not establish cause.",
+  "Use an agreed, consistent technique: take three attempts and record the highest valid peak-flow reading.",
+  "Record inhaler timing alongside further readings and symptoms, so the clinician can compare measurements made under similar conditions."
+ ],
+ markNotes:[
+  {accept:["Day 3 is 40 L/min higher than day 1, but lower than day 2"],notEnough:["Peak flow rises every day"]},
+  {accept:["Only one attempt was made and day 2 used different technique, so readings may not be comparable"],notEnough:["Day 2 must be wrong"]},
+  {accept:["Easier breathing is reported, but one morning reading cannot establish airflow throughout the day"],notEnough:["They felt better, so all readings are normal"]},
+  {accept:["The inhaler might reduce airway narrowing, but other influences and unknown timing prevent a causal conclusion"],notEnough:["A later higher reading proves the inhaler worked"]},
+  {accept:["Use consistent technique and record the highest of three valid attempts"],notEnough:["Take an average without considering technique"]},
+  {accept:["Record inhaler timing with further readings and symptoms for comparison by the clinician"],notEnough:["Collect more numbers without making the conditions comparable"]}
+ ],
+ model:"The recorded day 3 value is 40 L/min above day 1, although day 2 was higher, so the record does not show a steady rise. Easier breathing is useful information alongside the readings, but neither establishes what happened throughout each day. The rushed second blow and one attempt per day make comparisons less reliable. The inhaler might reduce airway narrowing and improve airflow, but other influences and measurement variation are not controlled, the timing relative to each reading is unknown, and there is no comparison without it. Using the agreed method, taking three attempts and recording the highest valid reading, noting inhaler timing and tracking symptoms would give the clinician a more useful pattern. The record alone does not prove the inhaler caused the change.",
+ explain:"Separate observations and reported symptoms from a causal explanation. Consider the timing, technique and what the measurements do not cover before suggesting comparable follow-up.",
+ misconception:"A higher reading after a treatment does not by itself show that the treatment caused the difference or that function stayed improved all day.",
+ hintCue:"What changed in the readings and how comparable are the attempts?",
+ levelsNote:"Connect observations to their implications, qualify the causal claim and justify a practical way to improve the evidence. Other scientifically sound responses may be valid.",samAligned:false
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
