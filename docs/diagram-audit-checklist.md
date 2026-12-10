@@ -57,6 +57,7 @@ Stop and record a finding at each failed check. The order puts the most serious 
 - [ ] Can anything be removed without changing the point?
 - [ ] Are there more than about six new elements for a novice? If so, should it be split or built up?
 - [ ] Do students have to search a key to read it?
+- [ ] Does any caption or note explain something students already know, such as a familiar colour convention?
 - [ ] Is the sequence clear without guessing?
 
 ### F. Colour and access

@@ -25,6 +25,7 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 - **Aim for about four to six new elements** in a figure for novices. Beyond that, split it or build it up in stages.
 - **Build detail up with expertise.** A figure that suits a novice can overload a confident student with unneeded guidance, and the reverse. Reveal detail later, not at the start. Omit what the specification does not need.
 - **Do not make students decode the key.** Direct labels beat a colour key. Keep any key short.
+- **Do not over-explain.** A familiar convention, such as red for oxygenated blood, needs no caption. Add a note only where a student could otherwise take away a wrong idea.
 
 ## 3. Labels and label lines
 
@@ -113,7 +114,7 @@ Students move between topics, so conventions should not change between pages. Th
 - atoms, ions, electron shells and lattices drawn as they are in AQA GCSE exam papers
 - conventional current as the default, with electron flow only when the lesson is about electrons, and each labelled when both appear
 - oxygenated blood red and deoxygenated blood blue, with arrows in the direction of flow
-- light rays as straight arrowed lines with a dashed normal
+- light rays as straight arrowed lines with a dashed normal, and photons as wavy arrowed lines, as in the greenhouse effect animations
 - thermal energy arrows from the hotter place to the cooler place
 
 Each course follows its own specification where that sets a form: AQA GCSE for KS3 and GCSE, AQA A-level for A-level Biology, and OCR for Human Biology.
