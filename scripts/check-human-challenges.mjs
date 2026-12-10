@@ -327,8 +327,11 @@ mainEvents.change({target:{matches:selector=>selector==="[data-review-criterion]
 mainEvents.input({target:{matches:selector=>selector==="#k-revised",value:"Revision after comparing."}});
 app.pause();app.route("challenge/f171/a2",html=>{main.innerHTML=html;});
 assert(main.innerHTML.includes("Revision after comparing.")&&main.innerHTML.includes('value="work" selected'));
+assert(main.innerHTML.includes("What counts for this point")&&main.innerHTML.includes("Not enough on its own"),"Each mark point with a marking note shows what counts and what is too vague");
+assert(main.innerHTML.includes('<option value="partly"'),"Self-review offers a Partly included rating");
 clickAction("finish-review");
 assert(main.innerHTML.includes("Self-review complete"));
+assert(main.innerHTML.includes("Even better if")&&main.innerHTML.includes(written.markPoints[0].replace(/&/g,"&amp;")),"Finished review names the first point that was not fully included");
 assert.doesNotMatch(main.innerHTML,/data-learning-feedback/,"Written self-review must not show correctness feedback");
 clickAction("finish-review");
 clickAction("next");
