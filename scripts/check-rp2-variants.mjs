@@ -18,5 +18,12 @@ try{
   await task.locator(`input[value="${c.wrong}"]`).check();await task.locator('[data-act="check"]').click();assert.match(await task.innerText(),/Not quite/,c.id);
   await task.getByRole('button',{name:'Try this one again'}).click();await task.locator(`input[value="${c.correct}"]`).check();await task.locator('[data-act="check"]').click();assert.match(await task.innerText(),/Correct/,c.id);
  }
+ for(const id of ['c16','a7']){
+  const area=await page.evaluate(id=>{const z=window.__rp2,s=z.SECTIONS.find(s=>s.tasks.some(t=>t.id===id)),st=z.ST;st.adv={};for(const t of s.tasks){if(t.id===id)break;st.adv[t.id]=true;}st.res={};st.wr={};st.pick={};st.hint={};return s.area;},id);
+  await page.locator(`[data-area="${area}"]`).click();const task=page.locator('#task-'+id),first=task.locator(`input[data-multi="${id}"][value="0"]`);
+  await first.check();await task.getByRole('button',{name:/Hint/}).press('Enter');assert.equal(await first.isChecked(),true);assert.equal(await task.locator('.hint').count(),1);
+  await task.locator('[data-act="multi"]').click();assert.match(await task.innerText(),/Not quite/);assert.equal(await task.locator('.hint').count(),1);
+  for(const i of [1,2,3])await task.locator(`input[data-multi="${id}"][value="${i}"]`).check();await task.locator('[data-act="multi"]').click();assert.match(await task.innerText(),/Correct/);
+ }
  assert.deepEqual(errors,[]);console.log(`RP2: all four card entry points and ${cases.length} MCQ variants tested for incorrect and correct feedback.`);
 }finally{await browser.close();await new Promise(r=>server.close(r));}
