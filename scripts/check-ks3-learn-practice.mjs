@@ -25,9 +25,13 @@ try {
       assert.equal(await card.locator('[data-learning-feedback="correct"]').count(), 1, `${id}: inline answer checked`);
     }
     const writing = page.locator("[data-ks3-transfer]");
+    assert(await writing.isVisible(), `${id}: written application is visible in Learn`);
     assert((await writing.innerText()).includes(prompt), `${id}: authored writing prompt`);
     const draft = `A saved response for ${id}`;
     await writing.getByLabel("Your answer").fill(draft);
+    await page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Challenge", exact: true}).click();
+    assert(await writing.isVisible(), `${id}: the same writing task is available in Challenge`);
+    assert.equal(await writing.getByLabel("Your answer").inputValue(), draft, `${id}: draft follows the route`);
     await writing.getByText("Compare your answer", {exact: true}).click();
     assert((await writing.innerText()).includes(model), `${id}: model comparison`);
     await page.reload();

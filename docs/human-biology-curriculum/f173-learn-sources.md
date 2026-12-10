@@ -26,3 +26,12 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f173-r-a3-rf | 3 | number | produce | C:M R:M A:M S:M | f173/a3#worked |
 | f173-r-a3-ms | 3 | single | produce | C:H R:H A:H S:M | f173/a3#separation |
 | f173-r-a3-written | 3 | written | transfer | C:H R:M A:H S:H | f173/a3#separation |
+
+## Diagrams for the added teaching
+
+- `f173-reference-range.svg` (f173/a1, reference ranges): the middle 95% of healthy people; outside the range is not a diagnosis.
+- `f173-food-tests.svg` (f173/a3, tests): negative and positive results for Benedict's, Biuret, iodine and the emulsion test, with colours named.
+- `f173-gel-electrophoresis.svg` (f173/a3, separation): fragments move from the negative wells towards the positive end; smaller ones move further.
+
+Checked against the diagram standard and rendered at 320 and 390 px.
+- `f173-tissue-prep.svg` (f173/a2, preparing): fix, section, stain, mount and examine, in order.

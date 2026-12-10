@@ -341,12 +341,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Why must a cultured cell model be tested further before use to predict patient outcomes?",
-      "options": [
-        "It omits some whole-body physiology",
-        "No cultured cell has a membrane",
-        "All human tissue culture is genetically identical",
-        "A culture cannot contain proteins"
-      ],
+      "options": ["It omits some whole-body physiology","Cultured cells never respond to drugs","Cultured cells are always cancerous, so results are never valid","Cultured cells cannot be kept alive for more than a few minutes"],
       "correct": 0,
       "model": "It omits some whole-body physiology",
       "explain": "Cell models may miss the effects of other organs, circulation, and immune responses.",
@@ -512,12 +507,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "What does the hepatic portal vein mainly transport to the liver?",
-      "options": [
-        "Nutrient-rich blood from the gut",
-        "Oxygenated blood from the left ventricle",
-        "Urine from the kidneys",
-        "Bile to the gallbladder"
-      ],
+      "options": ["Nutrient-rich blood from the gut","Oxygenated blood from the left ventricle","Deoxygenated blood from the kidneys","Bile to the gallbladder"],
       "correct": 0,
       "model": "Nutrient-rich venous blood from the gut",
       "explain": "The portal vein connects digestive capillary beds to the liver.",
@@ -721,12 +711,7 @@ window.KeystoneHumanChallenges={
       "level": "apply",
       "stem": "The highlighted interrupted segments surround a neurone axon. What does loss of this structure mainly impair?",
       "figure": "neuron",
-      "options": [
-        "Speed and reliability of saltatory conduction",
-        "Chemical digestion in lysosomes",
-        "Hormone synthesis by the pituitary",
-        "DNA replication in the nucleus"
-      ],
+      "options": ["Speed and reliability of saltatory conduction","Release of neurotransmitter by the synaptic knob","Detection of the original stimulus by a receptor","The metabolism of the neurone's cell body"],
       "correct": 0,
       "model": "Saltatory conduction",
       "explain": "Myelin helps impulses travel rapidly between nodes of Ranvier; damage reduces efficient conduction.",
@@ -1509,12 +1494,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Which process most directly selects for existing antibiotic-resistant bacteria during antibiotic exposure?",
-      "options": [
-        "Susceptible bacteria die while resistant variants survive and multiply",
-        "Every bacterium deliberately mutates its DNA until it becomes resistant",
-        "Antibiotic exposure changes viruses into antibiotic-resistant bacterial cells",
-        "Immune cells transfer genes for antibiotic resistance into bacterial genomes"
-      ],
+      "options": ["Susceptible bacteria die while resistant variants survive and multiply","Every bacterium deliberately mutates its DNA until it becomes resistant","Resistant bacteria are produced by the antibiotic itself during treatment","The patient's body becomes resistant to the antibiotic, not the bacteria"],
       "correct": 0,
       "model": "Selection of resistant variants",
       "explain": "Antibiotic pressure favours bacteria carrying resistance determinants.",
@@ -2094,12 +2074,7 @@ window.KeystoneHumanChallenges={
       "subtype": "error",
       "level": "apply",
       "stem": "A pupil claims that a virus makes proteins using its own ribosomes. Which statement is correct?",
-      "options": [
-        "Viral proteins are synthesised using host-cell machinery.",
-        "Viruses use 80S ribosomes enclosed within their capsid.",
-        "Viral proteins are produced by bacterial binary fission.",
-        "The viral lipid envelope acts as a ribosome."
-      ],
+      "options": ["Viral proteins are synthesised using host-cell machinery.","Viruses use 80S ribosomes enclosed within their capsid.","Viral proteins are made by the virus's own enzymes without any ribosomes.","Viral proteins are assembled directly from the proteins of the capsid."],
       "correct": 0,
       "model": "Viruses require host ribosomes for protein synthesis.",
       "explain": "Viruses contain nucleic acid and a capsid, but have no ribosomes.",

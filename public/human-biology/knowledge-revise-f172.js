@@ -21,7 +21,7 @@
       "a2-codominance": "A is dominant to B, so the B allele is only partly expressed",
       "a2-sexlinked": "Males have two X chromosomes, so they inherit two copies of the allele",
       "a3-scope": "The person has no genetic variants at all in any of their genes",
-      "a3-counsel": "To decide on the person's behalf whether they should have the test",
+      "a3-counsel": "To decide on the person's behalf whether they should have the test, using the risk estimate",
       "a3-uncertain": "The person will definitely develop the condition linked to that gene",
       "a3-screen": "Screening gives a definite diagnosis and the diagnostic test estimates risk",
       "a3-pgd": "The fetus during pregnancy, using a sample of fluid from around it",
@@ -59,8 +59,8 @@
     "Which statement about a pair of homologous chromosomes is correct?",
     [["They carry the same genes in the same positions, but may carry different alleles", ""],
      ["They always carry identical alleles at every gene", "They can carry different alleles, such as R on one and r on the other."],
-     ["They carry different genes in different positions", "Homologous chromosomes carry the same genes at corresponding positions."],
-     ["They are the two sister chromatids of one replicated chromosome", "Sister chromatids are copies made by replication. Homologues come from different parents."]],
+     ["They carry different genes in different positions along their length", "Homologous chromosomes carry the same genes at corresponding positions."],
+     ["They are the two sister chromatids that form when one chromosome replicates", "Sister chromatids are copies made by replication. Homologues come from different parents."]],
     "Homologues match gene for gene, but the allele of each gene can differ between them.",
     "Compare 'same gene' with 'same allele'.");
   X("a1-meiosis-order", "1.2", "core", "complete", "f172/a1#meiosis", "C:M R:M A:M S:M", {
@@ -128,8 +128,8 @@
     "A person's genotype is Rr. What does Rr describe?",
     [["The alleles the person carries for this gene", ""],
      ["The person's observable characteristic", "That is the phenotype."],
-     ["Two different genes", "R and r are two alleles of one gene."],
-     ["A person with two recessive alleles", "rr would be two recessive alleles. Rr is heterozygous."]],
+     ["Two different genes found on the same chromosome", "R and r are two alleles of one gene."],
+     ["A person who has two recessive alleles for this gene", "rr would be two recessive alleles. Rr is heterozygous."]],
     "Genotype names the alleles. Rr is heterozygous: one dominant and one recessive allele.",
     "Genotype or phenotype?");
   X("a2-square", "2.1.1", "core", "complete", "f172/a2#square", "C:M R:M A:L S:L", {
@@ -212,8 +212,8 @@
     "What is the role of a genetic counsellor?",
     [["To help people understand a condition, its risks and their choices, so they can decide", ""],
      ["To decide whether the person should have a test", "The person decides. The counsellor supports the decision."],
-     ["To carry out the laboratory test", "Testing is done in a laboratory. Counselling explains and supports."],
-     ["To give a treatment for the condition", "Counselling informs. It is not a treatment."]],
+     ["To carry out the laboratory test and report the result to the person's doctor", "Testing is done in a laboratory. Counselling explains and supports."],
+     ["To give a treatment for the condition and monitor how well it is working", "Counselling informs. It is not a treatment."]],
     "Counsellors explain risk and what a test can and cannot show, and support informed decisions made by the person.",
     "Who makes the decision?");
   X("a3-before-after", "3.1.1", "core", "complete", "f172/a3#consent", "C:M R:M A:M S:L", {
@@ -243,8 +243,8 @@
     "What is the difference between a prenatal screening test and a diagnostic test?",
     [["Screening estimates risk; a diagnostic test confirms whether a condition is present", ""],
      ["Screening gives a definite diagnosis", "Screening estimates likelihood. Diagnosis needs a further test."],
-     ["Diagnostic tests are only done after birth", "Diagnostic tests can be done before birth."],
-     ["They are the same test with different names", "They have different purposes and accuracy."]],
+     ["Diagnostic tests can only be done after the baby has been born", "Diagnostic tests can be done before birth."],
+     ["They are the same test, and the names are used for different groups of people", "They have different purposes and accuracy."]],
     "Screening identifies higher chance. A diagnostic test gives a definite answer, often with more risk or cost.",
     "Which one gives a definite answer?");
   S("a3-newborn", "3.2.2", "apply", "produce", "f172/a3#timing", "C:M R:H A:M S:M",
@@ -259,8 +259,8 @@
     "In preimplantation testing, what is tested?",
     [["Cells from embryos made by IVF, before one is transferred to the uterus", ""],
      ["The fetus during pregnancy", "That is prenatal testing."],
-     ["The parents' blood only", "The embryos themselves are tested."],
-     ["Sperm cells before fertilisation", "Testing is done on early embryos."]],
+     ["The parents' blood, to see which alleles they carry, and nothing else", "The embryos themselves are tested."],
+     ["Sperm cells from the father, tested before they fertilise an oocyte", "Testing is done on early embryos."]],
     "Embryos are produced by IVF, a few cells are tested, and an embryo without the variant can be chosen for transfer.",
     "When is the embryo tested?");
   X("a3-insurance", "3.3.2", "stretch", "transfer", "f172/a3#privacy", "C:H R:M A:H S:H", {
@@ -307,16 +307,16 @@
     "A clinic must check that cells have taken up a new gene before the patient receives them. Which approach allows this?",
     [["Ex vivo: cells are treated outside the body and checked first", ""],
      ["In vivo: the gene is delivered to cells inside the body", "Cells treated inside the body cannot be checked before treatment."],
-     ["Germline editing of the patient's embryo", "The patient is already born, and germline editing would not let the clinic check the patient's cells first."],
-     ["Engineering bacteria to make the protein", "That makes a product in bacteria and does not change the patient's cells."]],
+     ["Germline editing of an embryo, so every cell in the person carries the change", "The patient is already born, and germline editing would not let the clinic check the patient's cells first."],
+     ["Engineering bacteria to make the protein, which is then injected as a drug", "That makes a product in bacteria and does not change the patient's cells."]],
     "Treating cells outside the body lets the cells be checked before return. In vivo delivery treats cells inside the body.",
     "Where are the cells treated?");
   S("a4-engineering", "4.2.1", "core", "recognise", "f172/a4#engineering", "C:M R:H A:M S:L",
     "Bacteria are given the human insulin gene to make insulin. How does this differ from gene therapy?",
     [["It uses an engineered organism to make a product, not to treat a person's cells", ""],
      ["It changes the patient's own insulin genes", "The gene is put into bacteria, not the patient."],
-     ["It is the same as gene therapy", "Gene therapy alters a person's cells."],
-     ["It changes human gametes", "Only bacteria are changed."]],
+     ["It is the same as gene therapy, because a human gene is moved into cells in both", "Gene therapy alters a person's cells."],
+     ["It changes human gametes so that the change is passed to children", "Only bacteria are changed."]],
     "Genetic engineering can produce useful products in other organisms. Gene therapy changes gene activity in the patient's own cells.",
     "Whose cells are changed?");
   S("a4-editing", "4.2.2", "apply", "produce", "f172/a4#engineering", "C:H R:H A:H S:M",
@@ -371,8 +371,8 @@
     "Some therapies use a modified virus to deliver a gene. Why can a second dose work less well?",
     [["The immune system may respond to the virus used for delivery", ""],
      ["The gene is lost from every cell after the first dose", "Loss of the gene does not explain why delivery is weaker."],
-     ["Viruses cannot enter human cells", "Modified viruses are used because they can enter cells."],
-     ["The patient's genotype changes in every cell", "Only treated cells are changed."]],
+     ["Viruses cannot enter human cells, so the gene never reaches them", "Modified viruses are used because they can enter cells."],
+     ["The patient's genotype changes in every cell after the first dose", "Only treated cells are changed."]],
     "An immune response to the delivery virus can reduce how well later doses reach cells.",
     "How does the body respond to a virus it has met before?");
   X("a4-benefit-risk", "4.1", "apply", "complete", "f172/a4#delivery", "C:M R:M A:H S:M", {
