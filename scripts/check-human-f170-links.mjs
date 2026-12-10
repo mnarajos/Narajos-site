@@ -61,7 +61,10 @@ try {
     const page = await browser.newPage();
     try {
       await openLesson(page, id);
-      assert.equal(await page.locator("[data-hb-practice]").count(), 0, `${id} has no misleading exact-match action`);
+      // These lessons now have their own authored Revise set, so their exact practice opens that set only.
+      const practice = page.locator("[data-hb-practice]");
+      assert.equal(await practice.count(), 1, `${id} has one exact practice action`);
+      assert.match(await practice.getAttribute("href"), new RegExp(`^#challenge/f170/lesson-${id.replace(/\./g, "\\.")}-revise\\?`), `${id} practice opens its own lesson Revise set`);
       const related = page.locator(`a[href="#challenge/f170/${scope}?from=${origin(id)}"]`);
       assert.match(await related.textContent(), /related/i);
       assert.equal(await related.count(), 1, "existing related sequence remains linked");
