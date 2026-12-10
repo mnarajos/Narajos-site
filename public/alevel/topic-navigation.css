@@ -15,3 +15,5 @@
  .topic-jump ul{max-height:calc(100vh - var(--topic-jump-top,6rem) - 5rem)}
 }
 @media print{.topic-jump{display:none}}
+/* A transformed page entrance would temporarily anchor the fixed sidebar to main. */
+main.pgin:has(.topic-jump){animation:none}
