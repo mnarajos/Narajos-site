@@ -26,7 +26,8 @@
     pedigree: [fig("f172-pedigree-patterns", 480, "Two pedigrees. Unaffected parents with an affected daughter fit recessive inheritance. An affected father whose affected children each have an affected parent fits dominant inheritance.", "Use several clues together: one family can fit more than one pattern.")],
     delivery: [fig("f172-in-vivo-ex-vivo", 360, "In vivo therapy treats cells inside the body. Ex vivo therapy removes cells, treats and checks them, then returns them.", "Ex vivo lets cells be checked before they are returned. Both treat body cells, so the change is not inherited.")]
   };
-  const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {});
+  const PHOTOS = { mutation: () => [].concat(window.KeystoneCourseworkPhotos?.karyotype || []) };
+  const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
   const ask = (id, q) => ({ type: "ask", id, q });
 
   // ------------------------------------------------------------ a1 fundamentals

@@ -209,7 +209,7 @@ try {
     await p.close();
   }
   // The bank rotates two mean versions; deterministic seeds exercise both.
-  for(const [seed,version] of [[1,/Four leaves/],[3,/Five leaves/]]){
+  for(const [seed,version] of [[2,/Four leaves/],[3,/Five leaves/]]){
     const p=await browser.newPage();
     await p.addInitScript(seed=>{let state=seed;Math.random=()=>{state=(Math.imul(1664525,state)+1013904223)>>>0;return state/4294967296;};},seed);
     await p.goto(app+'#lesson-a4-sampling');
