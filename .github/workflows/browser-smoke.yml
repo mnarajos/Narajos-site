@@ -169,8 +169,8 @@ jobs:
         run: node scripts/check-alevel-topic8-routes.mjs
       - name: Check A-level Topic 8 gene-technology precision
         run: node scripts/check-alevel-topic8-precision.mjs
-      - name: Test A-level Punnett-square and plot-the-graph questions
-        run: node scripts/check-alevel-punnett-plot.mjs
+      - name: Test A-level Punnett, flow-diagram and table questions
+        run: node scripts/check-alevel-new-formats.mjs
       - name: Test A-level genetic fingerprint evidence
         run: node scripts/check-alevel-fingerprint-evidence.mjs
       - name: Test muscle contraction simulation
