@@ -340,7 +340,7 @@ function intro(unit,mode="learn",areaCode){
   const pill=(href,label,ic)=>'<a class="hb-practice-pill" href="#'+esc(href)+'">'+icon(ic)+'<span>'+esc(label)+'</span></a>';
   h+='<section class="hb-step hb-step-practice" aria-labelledby="hb-mix-heading"><h2 id="hb-mix-heading"><span class="hb-step-num" aria-hidden="true">2</span>Then practise the whole unit</h2><div class="hb-practice-pills">'+
    pill(learningLocation(unit,"revise"),"Revise","layers")+pill(learningLocation(unit,"challenge"),"Challenge","target")+
-   (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills practice","calc"):""))+'</div></section>';
+   (knowledge?"":pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills Practice","calc"):""))+'</div></section>';
  }
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
