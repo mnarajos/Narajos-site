@@ -1157,7 +1157,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Reduced hyperpolarisation can bring the membrane closer to threshold. Sufficient net excitation is still needed.",
-        hints: ["Compare the change in inhibition with whether excitation can still reach threshold.", "Reduced hyperpolarisation can bring the membrane closer to threshold. Sufficient net excitation is still needed."],
+        hints: ["Compare the change in inhibition with whether excitation can still reach threshold.", "How does less hyperpolarisation affect the distance to threshold, and what other input matters?"],
       },
       {
         catchup: "a8-transfac",
