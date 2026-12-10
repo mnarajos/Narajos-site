@@ -22,7 +22,7 @@
     <g font-size="16" font-weight="700" fill="#243c81"><text x="23" y="148">O₂</text><text x="207" y="197">CO₂</text></g>
     <!-- The following are label leaders, with contrasting dots at their targets. -->
     <g fill="none" stroke="#263d49" stroke-width="1.5">
-      <path d="M151 290 L157 258 L165 225"/><path d="M12 309 L12 280 L73 229"/><path d="M245 338 L183 240"/>
+      <path d="M151 290 L157 258 L165 225"/><path d="M12 309 L12 280 L73 229"/><path d="M245 327 L183 240"/>
     </g>
     <g fill="#263d49" stroke="#fff" stroke-width="1.2"><circle cx="165" cy="225" r="3"/><circle cx="73" cy="229" r="3"/><circle cx="183" cy="240" r="3"/></g>
     <g font-size="16" font-weight="600">
