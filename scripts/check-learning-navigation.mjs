@@ -80,14 +80,8 @@ export async function checkLearningNavigation(browser, base) {
     await main.locator(".k-question-paper").waitFor();
     const route = new URL(page.url()).hash;
     const question = await main.locator("h1").textContent();
+    // Saved work: Back leaves the question set straight away, with no box.
     await page.goBack();
-    await stay.waitFor();
-    assert(await stay.evaluate(button => button === document.activeElement));
-    await page.keyboard.press("Escape");
-    await page.waitForURL(url => url.hash === route);
-    assert.equal(await main.locator("h1").textContent(), question);
-    await page.goBack();
-    await leave.press("Enter");
     await page.waitForURL("**/#catchup/f171/4.2.1");
     await main.getByRole("heading", { name: "Interpreting screening and diagnostic results" }).waitFor();
     await page.goForward();
