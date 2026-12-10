@@ -164,6 +164,10 @@ body:has(.hb-teaching[data-common-support]) .vocabulary-lookup-again { display: 
   font-size: .9rem;
   overflow-wrap: anywhere;
 }
+.hb-teach-photo .hb-photo-credit,
+.hb-teach-photo .hb-image-credit {
+  font-size: .78rem;
+}
 .hb-teach-related {
   display: flex;
   flex-wrap: wrap;
