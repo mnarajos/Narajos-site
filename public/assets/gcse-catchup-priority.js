@@ -96,13 +96,13 @@ function motionGraph(title, unit, values, max, explanation = "") {
   const path = points.map(point => point.join(",")).join(" ");
   const ticks = [0, max / 2, max].map(v => {
     const y = 142 - v * 106 / max;
-    return line(43,y,47,y)+text(39,y+5,String(v),ink,16,"end");
+    return line(43,y,47,y)+text(39,y+6,String(v),ink,19,"end");
   }).join("");
-  const times = values.map(([t], i) => text(points[i][0],163,String(t),ink,16)).join("");
+  const times = values.map(([t], i) => text(points[i][0],165,String(t),ink,19)).join("");
   const description = values.map(([t,y]) => t + " seconds: " + y + " " + unit).join(". ");
   return picture(title, diagram(title + ". " + description,
-    line(47,28,47,142)+line(47,142,286,142)+ticks+times+text(168,194,"Time (s)",ink,15)+
-    text(48,24,title,ink,15,"start")+
+    line(47,28,47,142)+line(47,142,286,142)+ticks+times+text(168,198,"Time (s)",ink,19)+
+    text(48,22,title,ink,19,"start")+
     '<polyline points="' + path + '" fill="none" stroke="' + blue + '" stroke-width="3"/>'+
     points.map(([x,y]) => circle(x,y,3,rust)).join(""),320,210), explanation);
 }

@@ -33,9 +33,9 @@ function exchangeSurface() {
   const bottom = [82, 136, 190, 244].map(x => `<path d="M${x-21} 121v-50q0-18 21-18t21 18v50" fill="#e3f3f6" stroke="${teal}" stroke-width="2"/>`).join("");
   return picture("Two exchange surfaces of the same overall width", diagram(
     "Surface A is flat. Surface B has four folds in the same overall width. Both are shown from the side.", `
-    ${text(45,31,"A",ink,19)}${line(60,27,266,27,blue,3)}
-    ${text(45,120,"B",ink,19)}${bottom}${line(60,121,265,121,teal,2)}
-    ${text(160,148,"Same overall width",ink,17)}`,320,160));
+    ${text(45,31,"A",ink,20)}${line(60,27,266,27,blue,3)}
+    ${text(45,120,"B",ink,20)}${bottom}${line(60,121,265,121,teal,2)}
+    ${text(160,148,"Same overall width",ink,19)}`,320,160));
 }
 
 function waterLeavingCell() {

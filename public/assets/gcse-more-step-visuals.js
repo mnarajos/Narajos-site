@@ -871,12 +871,12 @@ function respiratoryComparison() {
 function menstrualHormones() {
   return fig('Hormones act on target organs',
     'The pituitary gland releases FSH and LH into the blood. FSH supports follicle maturation; a surge of LH triggers ovulation. The ovary releases oestrogen and progesterone, which act on the uterus lining.',
-    circle(152,33,22,'#e1e6f7',blue)+text(152,38,'P',ink,16)+text(197,38,'Pituitary',ink,15,'start')+
-    arrow(152,57,152,85,blue,2)+text(197,76,'via blood',ink,15,'start')+text(13,66,'FSH',blue,20,'start')+text(13,98,'LH',blue,20,'start')+
-    '<ellipse cx="152" cy="111" rx="28" ry="20" fill="#f3d6ce" stroke="'+rust+'" stroke-width="2"/>'+circle(152,111,7,'#f6eee1',rust)+text(197,116,'Ovary',ink,15,'start')+
-    arrow(152,133,152,185,teal,2)+text(140,155,'Oestrogen',teal,16,'end')+text(140,178,'Progesterone',teal,16,'end')+
-    '<path d="M131 191 Q132 218 152 226 Q172 218 173 191 L162 199 L152 208 L142 199 Z" fill="#f4d2cc" stroke="'+rust+'" stroke-width="2"/>'+text(197,214,'Uterus',ink,15,'start')+text(197,239,'lining',ink,14,'start'),
-    'FSH helps a follicle mature; LH triggers ovulation. Oestrogen helps rebuild the uterus lining; progesterone helps maintain it. Hormones travel in blood. The organ sketches are simplified.',260);
+    circle(100,33,22,'#e1e6f7',blue)+text(100,38,'P',ink,16)+text(140,38,'Pituitary',ink,15,'start')+
+    arrow(100,57,100,85,blue,2)+text(140,76,'via blood',ink,15,'start')+text(13,66,'FSH',blue,20,'start')+text(13,98,'LH',blue,20,'start')+
+    '<ellipse cx="100" cy="111" rx="28" ry="20" fill="#f3d6ce" stroke="'+rust+'" stroke-width="2"/>'+circle(100,111,7,'#f6eee1',rust)+text(140,116,'Ovary',ink,15,'start')+
+    arrow(100,133,100,185,teal,2)+text(140,152,'Oestrogen',teal,16,'start')+text(140,180,'Progesterone',teal,16,'start')+
+    '<path d="M79 191 Q80 218 100 226 Q120 218 121 191 L110 199 L100 208 L90 199 Z" fill="#f4d2cc" stroke="'+rust+'" stroke-width="2"/>'+text(140,214,'Uterus',ink,15,'start')+text(140,242,'lining',ink,15,'start'),
+    'FSH helps a follicle mature; LH triggers ovulation. Oestrogen helps rebuild the uterus lining; progesterone helps maintain it. Hormones travel in blood. The organ sketches are simplified.',264);
 }
 
 
@@ -1443,7 +1443,7 @@ function dilution() {
   return fig('Dilution conserves solute',
     'One hundred cubic centimetres of a 30 grams per cubic decimetre solution contains 3 grams of solute. Diluting to 250 cubic centimetres without loss leaves 3 grams of solute in 0.250 cubic decimetres, giving 12 grams per cubic decimetre.',
     beaker(15,104)+circle(37,121,4,rust,rust)+circle(60,128,4,rust,rust)+circle(83,120,4,rust,rust)+
-    arrow(111,85,185,85,teal,2)+text(148,52,'Add',teal,14)+text(148,72,'water',teal,14)+
+    arrow(111,85,185,85,teal,2)+text(148,46,'Add',teal,14)+text(148,74,'water',teal,14)+
     beaker(210,53)+circle(232,91,4,rust,rust)+circle(255,112,4,rust,rust)+circle(279,72,4,rust,rust)+
     text(60,165,'100 cm³',ink,14)+text(255,165,'250 cm³',ink,14)+text(160,192,'3 g solute throughout',ink,15)+text(160,224,'3 ÷ 0.250 = 12 g/dm³',blue,15),
     'Compare the same solute amount in a larger total volume. The dots are a model, not the real number of particles.',245);
@@ -1671,7 +1671,7 @@ function vaccineMemory() {
   return fig('How vaccination prepares a response',
     'A vaccine safely introduces antigens, or instructions to make an antigen, so that the immune system responds and memory cells can form. On later exposure to that same antigen, the immune response can be faster.',
     circle(46,72,22,'#dceaf7',blue)+text(46,122,'Vaccine',blue,13)+arrow(72,72,103,72,teal,2)+
-    circle(155,72,48,'#dcefe6',teal)+text(155,68,'Memory',teal,13)+text(155,92,'cells',teal,13)+arrow(207,72,228,72,teal,2)+
+    circle(155,72,48,'#dcefe6',teal)+text(155,66,'Memory',teal,13)+text(155,94,'cells',teal,13)+arrow(207,72,228,72,teal,2)+
     '<path d="M238 51 L257 43 L276 51 V76 Q270 91 257 98 Q244 91 238 76 Z" fill="#f4e4d3" stroke="'+rust+'" stroke-width="2"/>'+text(257,126,'Faster',ink,13)+text(257,158,'response',ink,13)+text(240,190,'on exposure',ink,13),
     'Follow the preparation of immune memory. On later exposure, the response to the same antigen can be faster.',210);
 }
