@@ -2,7 +2,7 @@
   <title id="title">Human cheek cell</title>
   <desc id="description">A flattened animal cell with an uneven outline and a thin blue-grey membrane. Its pale cytoplasm contains small dot-like ribosomes and oval mitochondria with folded interiors. Fine threads represent DNA inside the nucleus.</desc>
   <style>
-    .label { fill:#203842; font:600 17px system-ui,sans-serif; }
+    .label { fill:#203842; font:600 18px system-ui,sans-serif; }
     .leader { stroke:#435c68; stroke-width:1.5; fill:none; stroke-linecap:round; stroke-linejoin:round; }
   </style>
   <path d="M129 66C148 62 162 66 185 60C212 53 240 63 254 88
@@ -38,7 +38,7 @@
         stroke="#664182" stroke-width="2.6" fill="none" stroke-linecap="round"/>
 
   <g class="leader">
-    <path d="M135 35H146L129 66"/>
+    <path d="M148 35H150L129 66"/>
     <path d="M270 100H235L181 115"/>
     <path d="M281 151H238L175 147"/>
     <path d="M102 252H111L116 202"/>
