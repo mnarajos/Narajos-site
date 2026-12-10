@@ -49,7 +49,8 @@
 
   window.KeystoneHumanLessons["f172/a3"] = {
     goal: "Explain what one genetic test result establishes and identify its limits.",
-    explain: ["Some tests look for selected variants. Others survey larger regions. A result may identify a variant without establishing what effect it will have."],
+    explain: ["Some tests look for selected variants. Others survey larger regions. A result may identify a variant without establishing what effect it will have.",
+      "Genetic counselling helps a person or family understand a genetic condition, the chance that it will be inherited and the choices open to them. A counsellor explains what a test can and cannot show, answers questions and supports informed decisions. The person decides what to do. Counselling can come before a test, to help someone decide whether to have it, and after, to explain the result."],
     model: ["A fictional test looks only for variant A. The test does not detect variant A in the sample.", "That result only addresses variant A within the limits of the assay. Variant B outside the test's scope could still be present."],
     guided: choice("A result reports a variant of uncertain significance. What is a defensible interpretation?", 1,
       [["It confirms the condition.", "The evidence has not established that the variant causes the trait."], ["A variant was detected, and its clinical significance remains uncertain.", ""], ["The variant must be absent.", "Uncertainty concerns its effect, not whether it was detected."]],
@@ -134,7 +135,8 @@
     goal: "Follow a carbohydrate from digestion to absorption and metabolic use.",
     activate: ["What does an enzyme change?", "It increases the rate of a reaction. Digestive enzymes break larger molecules into smaller products."],
     prior: ["f170/3.1.1", "Review blood glucose feedback"],
-    explain: ["Digestion breaks food molecules down. Absorption moves molecules from the gut into the body. Metabolism is the network of chemical reactions in cells, including respiration and synthesis."],
+    explain: ["Digestion breaks food molecules down. Absorption moves molecules from the gut into the body. Metabolism is the network of chemical reactions in cells, including respiration and synthesis.",
+      "Digestive enzymes speed up digestion. An enzyme has an active site with a shape that fits its substrate. The substrate binds, the reaction happens and the products leave. The enzyme is not used up. Many digestive reactions are hydrolysis, which uses water to break a bond. Amylase hydrolyses starch to maltose, and maltase hydrolyses maltose to glucose. Each enzyme acts on one type of substrate because of the shape of its active site."],
     table: {caption: "Trace glucose from dietary starch", head: ["Where", "What changes", "What this enables"], rows: [
       ["Gut lumen and intestinal surface", "Starch is digested to glucose", "Glucose becomes available for absorption"],
       ["Small-intestine epithelium", "Glucose crosses the lining", "Glucose enters the blood"],

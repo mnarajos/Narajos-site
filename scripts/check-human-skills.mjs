@@ -12,7 +12,7 @@ function fixture(data=new Map()){
  const window={scrollTo(){},addEventListener(n,fn){events[n]=fn;}};
  let seed=42;const math=Object.create(Math);math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
  const c=vm.createContext({window,document,Math:math,Date,console,localStorage:{getItem:k=>data.get(k)||null,setItem:(k,v)=>data.set(k,v),removeItem:k=>data.delete(k)},setInterval:()=>1,clearInterval(){}});
- for(const file of ["../assets/science-answer.js","../assets/learning-feedback.js","challenge-bank.js","content-knowledge.js","challenge-extension.js","question-families.js","progressions.js","skills.js","challenge.js"])vm.runInContext(read(file),c,{filename:file});
+ for(const file of ["../assets/science-answer.js","../assets/learning-feedback.js","challenge-bank.js","content-knowledge.js","challenge-extension.js","exam-precision-questions.js","question-families.js","progressions.js","skills.js","challenge.js"])vm.runInContext(read(file),c,{filename:file});
  const api=window.KeystoneHumanChallenge,skills=window.KeystoneHumanSkills;
  function route(r){api.route(r,h=>main.innerHTML=h);}
  function action(key){mainEvents.click({target:{closest:sel=>sel==="[data-k-action]"?{dataset:{kAction:key}}:null}});}
@@ -22,7 +22,7 @@ function fixture(data=new Map()){
  return {skills,api,main,route,start,action,state,answer,data,window};
 }
 const f=fixture(),S=f.skills;
-assert.equal(S.definitions.length,14);
+assert.equal(S.definitions.length,19);
 assert(S.definitions.every(s=>["f170","f171"].includes(s.unit)),"Generated practice must stay within examined-unit support");
 // Check many genuinely different values, all levels, and all numeric choice distractors.
 for(const sk of S.definitions){
@@ -44,9 +44,12 @@ for(const sk of S.definitions){
    const [a,b]=q.stem.match(/\d+/g).map(Number);assert.equal(q.type==="number"?q.correct:q.numericAnswer,Math.round((b-a)/a*100));
   }
   if(sk.id==="magnification"&&level===2){const [actual,image]=q.stem.match(/\d+(?:\.\d+)?/g).map(Number);assert.equal(q.correct,image*1000/actual);}
+  if(sk.id==="heartrate"&&level===2){const [beats,secs]=q.stem.match(/\d+/g).map(Number);assert(Math.abs(q.correct-beats/secs*60)<1e-6);}
+  if(sk.id==="heartrate"&&level===4){const v=q.stem.match(/\d+(?:\.\d+)?/g).map(Number);assert(Math.abs(q.correct-(v[2]-1)/(v[3]-v[1])*60)<1e-6,q.stem);}
+  if(sk.id==="anomaly"&&level>=3){const vals=q.stem.split(": ")[1].split(".")[0]===undefined?[]:q.stem.match(/: ([\d., ]+)\./)[1].split(", ").map(Number);const med=[...vals].sort((a,b)=>a-b)[Math.floor(vals.length/2)];const far=vals.reduce((m,v)=>Math.abs(v-med)>Math.abs(m-med)?v:m);const kept=vals.filter(v=>v!==far);assert.equal(q.correct,Math.round(kept.reduce((a,b)=>a+b,0)/kept.length*100)/100,q.stem);}
   if(sk.id==="rate"){const [start,end]=q.stem.match(/\d+/g).map(Number);const v=q.graph.values;assert.equal(q.type==="number"?q.correct:q.numericAnswer,(v[2]-v[1])/(end-start));}
  }
- assert(stems.size>=(sk.id==="variables"?19:sk.id==="genetics"?7:30),sk.id+" has too few meaningful variants");
+ assert(stems.size>=(sk.id==="variables"?19:sk.id==="genetics"?7:sk.id==="precise"?24:sk.id==="commands"?18:30),sk.id+" has too few meaningful variants");
 }
 const graph=S.graphHTML(S.generate("graph",2,123).graph);
 assert(graph.includes('role="img"')&&graph.includes('<caption>')&&graph.includes('scope="row"'),"Graph needs accessible tabular values");
@@ -90,4 +93,4 @@ assert.notEqual(fresh.state().queue[0],before.queue[0]);
 fresh.api.pause();fresh.route("skills");assert(fresh.main.innerHTML.includes("Resume practice"));
 assert.equal(fresh.api.questionCount,fresh.window.KeystoneHumanChallenges.questions.length,"Generated skills must not change the loaded question-bank count");
 assert.equal(fresh.api.stats("f170").seen,0,"Skill performance must stay separate from topic coverage");
-console.log("Human Biology skills checks passed: 14 families, 22,400 seeded tasks, arithmetic, adaptive support, full reload/resume, ten-question sets and separate local history.");
+console.log("Human Biology skills checks passed: "+S.definitions.length+" families, "+(S.definitions.length*1600).toLocaleString("en-GB")+" seeded tasks, arithmetic, adaptive support, full reload/resume, ten-question sets and separate local history.");

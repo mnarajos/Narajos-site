@@ -5,6 +5,7 @@ import { priorityCatchup, distanceWorkedGraph, velocityWorkedGraph } from "./gcs
 import { gcseStepVisuals } from "./gcse-step-visuals.js";
 import { moreGcseStepVisuals, gcseOpeningVisuals, gcseHigherVisuals, gcseWorkedVisuals, gcseWorkedLineVisuals, heatingCurve, readableGcseFigure, atomsRearranged, ohmicCurrentGraph, filamentCurrentGraph, gridCurrentComparison, gridHeatingComparison, leftHandDirections, motorReversalWorked, randomDecay, activityUnit, massGasEscape, activationBarrier, reactionNetTransfer, resistanceFromGraph, hotFilament, meanGasRate, infraredAbsorbEmit, ionsInElectrolytes, alkene, waterTreatment } from "./gcse-more-step-visuals.js";
 import { gcseVisual } from "./gcse-catchup-visuals.js";
+import { photo } from "./catchup-photos.js";
 
 function lesson(year, code, title, hook, notice, idea, visual, stages, independent, retry, higher) {
   return {year, code, title, hook, notice, idea, visual, higher,
@@ -460,7 +461,7 @@ const furtherCatchup = {
       ["Measles","Virus → droplets from a person","Vaccination reduces the risk of developing the disease."],
       ["Malaria","Protist → mosquito → person","Mosquito nets can reduce bites."]]],
     [
-      ["Match the prevention to transmission","Malaria is caused by a protist carried by mosquitoes. Salmonella bacteria can spread through contaminated food. Measles is spread in droplets.",
+      ["Match the prevention to transmission","Malaria is caused by a protist carried by mosquitoes. Salmonella bacteria can spread through contaminated food. Measles is spread in droplets. Washing hands with soap removes many pathogens picked up from surfaces, raw food and other people.",
         "Which option reduces malaria transmission directly?","Prevent mosquito bites.","This interrupts the route from vector to person.","Use antibiotics for every cough.","Leave all food uncovered."],
       ["Distinguish symptoms and cause","Painkillers can relieve symptoms. Antibiotics act against susceptible bacteria. Antibiotic use selects for resistant bacteria.",
         "What can happen if susceptible bacteria die and resistant bacteria survive?","Resistant bacteria can reproduce and become more common.","The drug selects which bacteria survive.","Every bacterium gains resistance immediately.","The antibiotic creates more viruses."],
@@ -744,9 +745,30 @@ gcseCatchup["reaction-profiles"].steps[1].visual = () => {
   group.append(readableGcseFigure(() => gcseVisual(reactionProfileEvidence)), readableGcseFigure(reactionNetTransfer));
   return group;
 };
+{
+  // Added after the step-visual merge so the opening figure that reuses this step's diagram stays without the photo.
+  const quadratStep = gcseCatchup["food-web-change"].steps[2];
+  const quadratVisual = quadratStep.visual;
+  quadratStep.visual = () => {
+    const group = document.createElement("div");
+    group.append(quadratVisual(), photo("quadrat-sampling", "Sampling with a quadrat", "The frame marks out the same area each time. The group records which plants are inside it before moving the quadrat to the next position."));
+    return group;
+  };
+}
+{
+  // Added after the step-visual merge so the opening figure that reuses this step's diagram stays without the photo.
+  const coreStep = gcseCatchup["electromagnet-switch"].steps[2];
+  const coreVisual = coreStep.visual;
+  coreStep.visual = () => {
+    const group = document.createElement("div");
+    group.append(coreVisual(), photo("nail-electromagnet", "A simple electromagnet", "Wire coiled around an iron nail and connected to a battery. The iron core makes the magnetic field much stronger than the coil alone, so the nail can pick up small iron objects."));
+    return group;
+  };
+}
 gcseCatchup["circuit-resistance"].steps[1].visual = () => {
   const group = document.createElement("div");
-  group.append(readableGcseFigure(() => gcseVisual(resistanceEvidence)), readableGcseFigure(hotFilament));
+  group.append(readableGcseFigure(() => gcseVisual(resistanceEvidence)), readableGcseFigure(hotFilament),
+    photo("filament", "A filament from a lamp", "The filament is a thin coil of tungsten wire. It becomes very hot when current passes through it, and its resistance rises as it heats."));
   return group;
 };
 for (const [id, indices] of Object.entries({"food-web-change": [0, 1], "reaction-rate": [0], "crude-oil": [1]})) {

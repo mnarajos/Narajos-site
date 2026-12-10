@@ -211,7 +211,8 @@
       activate: ["Quick check: what does fracture stability tell you?", "If fragments stay in an acceptable position, the immediate task is to protect that alignment while bone repairs."],
       explain: [
         "Identify the problem and the goal before comparing treatments. In this fictional case, a cast limits movement externally. Surgical fixation stabilises the fragments internally but carries procedural risks.",
-        "A choice depends on how a mechanism fits the circumstances and whether the expected benefit justifies the risks. Supportive care manages effects or helps recovery. Treatment with curative intent aims to resolve the condition."
+        "A choice depends on how a mechanism fits the circumstances and whether the expected benefit justifies the risks. Supportive care manages effects or helps recovery. Treatment with curative intent aims to resolve the condition.",
+        "Antibiotics kill bacteria or stop them growing. Bacteria in a population differ, and some carry a gene that makes them resistant. When antibiotics are used, resistant bacteria survive and reproduce, so the resistant type becomes more common. Bacteria can also pass genes to each other. In conjugation, a thread called a pilus links two bacteria and a copy of a gene can pass across. Misuse speeds this up. Examples are taking antibiotics for a viral infection or stopping a course early. Using antibiotics only when needed, as prescribed, slows the spread of resistance."
       ],
       modelTitle: "Compare immobilisation with surgical fixation",
       nodes: ["Problem and goal", "Mechanisms and trade-off", "Use the evidence"],
@@ -248,7 +249,8 @@
       explain: [
         "Management therapy can reduce symptoms, help function or improve quality of life. A change in one outcome can be valuable even if the disease persists. Check whether the evidence measures an effect of the disease or the underlying disease process.",
         "When kidney failure develops, dialysis can remove some waste products and excess fluid from the blood. It replaces part of the kidneys' function; it does not remove the cysts or cure polycystic kidney disease. Treatment and monitoring are adapted to the person.",
-        "A blood result, symptoms and the person's ability to carry out daily activities describe different outcomes. A better result after dialysis can show improvement in the variable measured without establishing that the kidneys have recovered. Treatment time and travel can also affect daily life."
+        "A blood result, symptoms and the person's ability to carry out daily activities describe different outcomes. A better result after dialysis can show improvement in the variable measured without establishing that the kidneys have recovered. Treatment time and travel can also affect daily life.",
+        "Therapists help people regain or adapt function. Physiotherapy uses exercise and movement to improve strength, mobility and balance. Occupational therapy helps a person manage daily tasks, such as dressing, cooking or writing. It can use practice and adapted equipment. Speech and language therapy supports speaking, understanding and swallowing. Each therapy targets a different part of daily life, so the choice depends on the person's goals. A mobility aid, such as a rollator, can support walking without changing the underlying condition."
       ],
       nodes: ["Identify the effect being managed", "Connect the therapy and function", "Limit the claim"],
       model: [
@@ -280,7 +282,9 @@
       revision: 1,
       goal: "Distinguish prevention, screening, diagnostic follow-up and monitoring by the purpose in each situation.",
       activate: ["Quick check: does a screening result establish whether a condition is present?", "A screen identifies a higher chance. A further assessment can help establish whether the condition is present."],
-      explain: ["Prevention aims to reduce risk. Screening identifies people who may need further assessment. Diagnosis investigates whether a condition is present. Monitoring uses repeated observations to track change."],
+      explain: ["Prevention aims to reduce risk. Screening identifies people who may need further assessment. Diagnosis investigates whether a condition is present. Monitoring uses repeated observations to track change.",
+        "A check-up is a planned health review for someone who has no new complaint. A well-child visit is a check-up for a child. Both are prevention: the aim is to find problems early and support healthy growth. At a well-baby check, a clinician may weigh and measure the baby, plot the results on a growth chart, listen to the heart and lungs, ask about feeding and sleep, and discuss vaccinations. The parent can raise any concerns. Repeated visits matter because one measurement shows a single point, while a series shows whether growth and development follow the expected pattern.",
+        "A meal plan sets out what, when and how much a person will eat. Counselling is a planned conversation in which a trained professional listens, gives information and helps the person set realistic goals. Both work only if the person can use them, so staff consider preferences, culture, cost and confidence. The plan and the support can be reviewed and changed."],
       prior: ["f171/4.2.1", "Work through a screening results table"],
       nodes: ["Reduce risk", "Identify who needs assessment", "Establish the condition", "Track change"],
       model: [
@@ -699,7 +703,8 @@
   add("worms", {
     title:"Fasciolosis and hydatid disease: following the route to prevention", practice:"f171-infection-group-transfer",
     goal:"Link an exposure to ingestion and explain why liver symptoms alone do not identify a parasite.",
-    explain:["Flukes, tapeworms and roundworms are helminths: multicellular parasitic worms. Fasciolosis and hydatid disease are caused by different flatworms. Ectoparasites live on the outside of a host; a tick can also act as a vector. Mites can also be ectoparasites. In the two worm examples below, the portal of entry is the gastrointestinal tract."],
+    explain:["Flukes, tapeworms and roundworms are helminths: multicellular parasitic worms. Fasciolosis and hydatid disease are caused by different flatworms. Ectoparasites live on the outside of a host; a tick can also act as a vector. Mites can also be ectoparasites. In the two worm examples below, the portal of entry is the gastrointestinal tract.",
+    "Prevention breaks the route. Hydatid tapeworm eggs pass in the faeces of infected dogs. Wash hands with soap and water after handling dogs and before eating. Do not feed raw offal to dogs, and treat dogs for tapeworm on a regular schedule. Fasciolosis follows eating plants or water that carry fluke larvae. Avoid eating raw plants from streams or wet fields where livestock graze."],
     compare:{caption:"Two parasites, two preventive decisions",head:["Example","Exposure and prevention","Possible findings"],rows:[
       ["Fasciolosis (fascioliasis)","People can acquire liver fluke infection by eating contaminated raw freshwater plants. Avoid eating uncooked aquatic plants from unsafe sources.","Fever or liver enlargement may be observed. Abdominal pain and nausea may be reported. Some people have few symptoms."],
       ["Hydatid disease","People can accidentally swallow Echinococcus tapeworm eggs from dog faecal contamination of hands, food or water. Hand hygiene, veterinary control and safe food and water reduce risk.","Cysts can grow slowly in organs such as the liver or lungs. A scan may show a cyst; pain or chest discomfort may develop. A cyst alone does not identify a tapeworm."]

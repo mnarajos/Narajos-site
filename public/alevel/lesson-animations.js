@@ -12,7 +12,9 @@
   // The visible Learn steps carry the U-tube animation (exam-skills.js, osmosis-theory-pilot.js).
   "a2/osmosis/1": ["osmosis-red-blood-cells-ks5", "osmosis-plant-cells-ks5"],
   // Above "Follow the osmosis chain".
-  "a2/osmchain/1": ["osmosis-plant-cells-ks5"]
+  "a2/osmchain/1": ["osmosis-plant-cells-ks5"],
+  // Above "Induced fit at the active site".
+  "a1/enzymes/1": ["enzyme-binding"]
  };
  window.ALevelLessonAnimations = {
   render(topic, concept, group) {

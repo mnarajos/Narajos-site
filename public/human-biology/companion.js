@@ -200,6 +200,14 @@ var notes={
         "BMI can be useful for population screening but does not directly distinguish fat from muscle or diagnose health.",
         "Interpret biological measurements alongside other evidence rather than from one number."
       ]
+    },
+    "4.3.3": {
+      title: "Evaluating evidence for meditation, counselling and other support",
+      lines: ["Judge evidence by the outcome measured, the comparison group, the sample size and the follow-up.", "Better wellbeing is a real benefit and does not show that the condition is treated."]
+    },
+    "3.1.2": {
+      title: "Physical activity, energy needs and lifestyle change",
+      lines: ["More physical activity raises respiration and metabolic rate, so estimated energy needs rise.", "Lifestyle change is judged by the outcome it aims to change, not by body mass alone."]
     }
   },
   "f175": {
@@ -383,7 +391,7 @@ function practiceScope(unit,id){
 }
 function topicPracticeScope(unit,id){
  if(lessonFor(unit,id)?.practice===false)return null;
- return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6"})[unit+"/"+id]||id;
+ return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6","f174/3.1.2":"a3","f174/4.3.3":"a4"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){
  var scope=practiceScope(unit,id);
@@ -488,6 +496,12 @@ function areaLessons(unit,a,heading){
    }
    if(unit==="f171"&&a.code==="a3"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/3.2.1">Immune dysfunction</a><a class="button secondary" href="#catchup/f171/3.2.2">Vaccine types</a></div>';
+   }
+   if(unit==="f174"&&a.code==="a4"){
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/4.3.3">Evidence for complementary support</a></div>';
+   }
+   if(unit==="f174"&&a.code==="a3"){
+    h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f174/3.1.2">Physical activity and energy needs</a></div>';
    }
    if(unit==="f175"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f175/2.1">First antenatal appointment</a></div>';
