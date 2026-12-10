@@ -1844,6 +1844,7 @@ try{
  await cellCheck.getByRole("button",{name:"Check",exact:true}).click();
  const cellFeedback=cellCheck.locator(".ks3-feedback").filter({hasText:"The cell wall gives the cell support"});
  await cellFeedback.locator('[data-learning-feedback="correct"]').waitFor();
+ await navPage.goto(base+"/ks3/cells/?route=challenge");
  await navPage.getByText("Compare your explanation",{exact:true}).click();
  assert(await navPage.getByText(/The cell wall supports the plant cell/).isVisible());
 
