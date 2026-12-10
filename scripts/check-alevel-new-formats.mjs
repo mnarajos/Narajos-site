@@ -42,7 +42,7 @@ try{
   }else{
    const ans=gaps(q.t==='flow'?q.steps:q.rows.flat());const els=page.locator('.fgap');assert.equal(await els.count(),ans.length);
    for(let i=0;i<ans.length;i++){const el=els.nth(i),a=ans[i];
-    if(a[0]==='#')await el.fill(wrong&&i===0?String(+a.slice(1)+1):a.slice(1));
+    if(a[0]==='#')await el.fill(wrong&&i===0?String(+a.slice(1)*2+1):a.slice(1));
     else{const opts=await el.locator('option').evaluateAll(o=>o.map(x=>x.value).filter(Boolean));assert(opts.includes(a),`${a} is offered`);
      await el.selectOption(wrong&&i===0?opts.find(o=>o!==a):a);}}
   }
