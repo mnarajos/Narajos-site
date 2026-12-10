@@ -46,7 +46,7 @@ try {
     await main.getByRole("heading", {level: 1, name: topic, exact: true}).waitFor();
     await selected("Learn");
     await snapshot("learn");
-    await main.getByRole("link", { name: /Human cells and specialisation/ }).press("Enter");
+    await main.getByRole("link", { name: /Generalised human cell and cell specialisation/ }).press("Enter");
     await heading.filter({ hasText: "Human cells and specialisation" }).waitFor();
     await main.locator('.crumb a[href="#unit/f170/a1"]').press("Enter");
     await main.getByRole("heading", { level: 1, name: topic, exact: true }).waitFor();

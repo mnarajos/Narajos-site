@@ -52,7 +52,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert(await task.getByRole("heading", { name: "Which gas does photosynthesis produce?" }).evaluate(node => node === document.activeElement), "Returning from teaching focuses the same question");
     await page.clock.fastForward(250);
     assert.equal((await result.innerText()).trim(), "", "Selecting must not check an answer");
-    assert(!(await task.getByRole("button", { name: "Help (shows answer explanation)" }).isVisible()));
+    assert(!(await task.getByRole("button", { name: "Show answer", exact: true }).isVisible()));
     await task.getByRole("button", { name: "Check", exact: true }).press("Enter");
     assert.match(await result.innerText(), /incorrect|not quite/i);
     assert.doesNotMatch(await result.innerText(), /oxygen is a product/i, "Incorrect feedback must not reveal the answer");
@@ -71,9 +71,9 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert(await wrong.isChecked());
     assert.equal(await result.innerText(), firstFeedback, "Reteach must not erase feedback");
     await task.getByRole("button", { name: "Hint", exact: true }).press("Enter");
-    assert(!(await task.getByRole("button", { name: "Help (shows answer explanation)" }).isVisible()));
+    assert(!(await task.getByRole("button", { name: "Show answer", exact: true }).isVisible()));
     await page.clock.fastForward(10000);
-    const help = task.getByRole("button", { name: "Help (shows answer explanation)" });
+    const help = task.getByRole("button", { name: "Show answer", exact: true });
     await help.waitFor({ state: "visible" });
     await help.press("Enter");
     assert.match(await task.innerText(), /oxygen/i, "Help supplies the prepared explanation");
@@ -133,7 +133,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert(await panel.isVisible(), "Help becoming available must not close an open definition");
     await page.keyboard.press("Escape");
     assert(await term.evaluate(el => el === document.activeElement), "Closing the definition restores focus");
-    assert(await task.getByRole("button", { name: "Help (shows answer explanation)" }).isVisible());
+    assert(await task.getByRole("button", { name: "Show answer", exact: true }).isVisible());
     assert.equal(errors.length, 0, errors.join("\n"));
   } finally { await page.close(); }
 
@@ -144,7 +144,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
       step: 0, open: true, selected: "Carbon dioxide", correct: false,
       feedback: "Incorrect.", prompt: "Which gas does photosynthesis produce?", draft: "My earlier draft", notes: { 0: ["My earlier note"], previous: ["Keep this note"] }
     })), key);
-    await legacy.goto(url);
+    await legacy.goto(url + "&task=1");
     await legacy.locator(".school-check").getByRole("radio", { name: "Carbon dioxide", exact: true }).waitFor();
     assert(await legacy.locator(".school-check").getByRole("radio", { name: "Carbon dioxide", exact: true }).isChecked());
     assert.match(await legacy.locator(".school-check-feedback").innerText(), /incorrect/i, "Legacy feedback remains visible");
@@ -164,7 +164,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
         outcome: "after-help", feedback: "Correct after Help. Oxygen is a product of photosynthesis; carbon dioxide and water are reactants."
       } } }
     })), key);
-    await qualifiedLegacy.goto(url);
+    await qualifiedLegacy.goto(url + "&task=1");
     const oldTask = qualifiedLegacy.locator(".school-check");
     await oldTask.getByRole("heading", { name: "Which gas does photosynthesis produce?" }).waitFor();
     await checkedPraise(oldTask, 1, false);
@@ -179,7 +179,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
       step: 3, done: true, outcomes: ["independent", "supported", "independent", "explained"],
       notes: { previous: ["Keep completed work"] }
     })), key);
-    await completedLegacy.goto(url);
+    await completedLegacy.goto(url + "&task=4");
     await completedLegacy.locator(".school-check").getByRole("heading", { name: /Pondweed under a bright lamp/ }).waitFor();
     assert.match(await completedLegacy.locator(".school-journey").innerText(), /previously completed|earlier.*complete/i, "Previous completion must remain visible");
     const saved = await completedLegacy.evaluate(key => JSON.parse(localStorage.getItem(key)), key);
@@ -224,15 +224,8 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     await resume.getByText(/Photosynthesis and limiting factors/i).waitFor();
     assert.doesNotMatch(await resume.innerText(), /complete|mastered/i, "The catalogue must not infer completion from navigation");
     await resume.getByRole("link", { name: "Resume", exact: true }).press("Enter");
-    await catalogue.locator(".school-check").getByRole("heading", { name: "What does the rate do from medium to high light?" }).waitFor();
-    const second = catalogue.locator(".school-check");
-    await second.getByRole("radio", { name: "It stays at 5 cm³ per minute.", exact: true }).check();
-    await second.getByRole("button", { name: "Check", exact: true }).press("Enter");
-    await second.getByRole("button", { name: "Continue", exact: true }).press("Enter");
-    await second.getByRole("heading", { name: "Which result would support carbon dioxide being limiting?" }).waitFor();
-    await catalogue.goto(base + "/science-catch-up/?year=10");
-    await catalogue.locator(".school-continue").getByRole("link", { name: "Resume", exact: true }).press("Enter");
-    await catalogue.locator(".school-check").getByRole("heading", { name: "Which result would support carbon dioxide being limiting?" }).waitFor();
+    // The plain lesson address opens the one-page Learn layout, with its checks.
+    await catalogue.locator("[data-catchup-check]").first().waitFor();
   } finally { await catalogue.close(); }
 
   // An immediate Hint is available without attaching a visible support grade.
@@ -258,7 +251,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     await scoped.getByRole("heading", { name: /Increasing light leaves a positive oxygen production rate unchanged/ }).waitFor();
     await scoped.getByRole("button", { name: "Hint", exact: true }).press("Enter");
     await directFinal.clock.fastForward(10000);
-    await scoped.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+    await scoped.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.equal(await scoped.locator('[data-learning-feedback="correct"]').count(), 0, "Viewing Help without checking is not correct feedback");
     assert.notEqual(await scoped.locator(".school-check-feedback").getAttribute("data-verdict"), "correct");
     assert.notEqual((await directFinal.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).done, true, "Help is not completion");
@@ -266,9 +259,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     const resume = directFinal.locator(".school-continue");
     assert.match(await resume.innerText(), /Photosynthesis and limiting factors.*Task 5/is, "A supported final task remains resumable");
     await resume.getByRole("link", { name: "Resume", exact: true }).press("Enter");
-    await scoped.getByRole("heading", { name: /Increasing light leaves a positive oxygen production rate unchanged/ }).waitFor();
-    await scoped.getByRole("radio", { name: "Change one other potential limiting factor.", exact: true }).check();
-    await scoped.getByRole("button", { name: "Check", exact: true }).press("Enter");
+    await directFinal.locator("[data-catchup-check]").first().waitFor();
     assert.notEqual((await directFinal.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).done, true, "Checking the final task cannot complete skipped earlier checks");
     await directFinal.goto(base + "/science-catch-up/?year=10");
     assert.match(await directFinal.locator(".school-continue").innerText(), /Photosynthesis and limiting factors.*Task 5/is, "A final answer alone must not hide the unfinished sequence");
@@ -284,7 +275,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
       if (mode === "help") {
         await scoped.getByRole("button", { name: "Hint", exact: true }).press("Enter");
         await fourth.clock.fastForward(10000);
-        await scoped.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+        await scoped.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
         assert.notEqual((await fourth.evaluate(key => JSON.parse(localStorage.getItem(key)), key)).done, true, "Viewing Help does not complete the lesson");
       } else {
         await scoped.getByRole("radio", { name: "Temperature", exact: true }).check();
@@ -344,7 +335,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert.match(await writeBlocked.locator(".school-storage-note").innerText(), /cannot|unavailable|could not|not saved|only be kept/i);
     await first.getByRole("button", { name: "Hint", exact: true }).press("Enter");
     await writeBlocked.clock.fastForward(10000);
-    await first.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+    await first.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     await first.getByRole("button", { name: "Continue", exact: true }).press("Enter");
     await first.getByRole("heading", { name: "What does the rate do from medium to high light?" }).waitFor();
     await writeBlocked.locator(".school-current-stage").getByRole("button", { name: "Back", exact: true }).press("Enter");
@@ -367,12 +358,11 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert.deepEqual(JSON.parse(await other.evaluate(key => localStorage.getItem(key), otherKey)).notes.previous, ["Unrelated work"]);
     await other.goto(base + "/science-catch-up/lesson/?topic=vaccine-memory&year=10");
     assert(await other.getByRole("button", { name: "Word help", exact: true }).isVisible(), "Other GCSE lessons retain the legacy glossary toolbar");
-    const journey = other.locator(".school-journey");
-    const start = journey.getByRole("button", { name: /^(Check|Resume check)$/ }).first();
-    await start.press("Enter");
-    const check = journey.locator(".school-check-inline");
-    await check.getByText("Need help?", { exact: true }).press("Enter");
-    assert(await check.getByRole("button", { name: "Need a clue?", exact: true }).isVisible(), "Other GCSE lessons retain the legacy flow");
+    const card = other.locator("[data-catchup-check]").first();
+    await card.waitFor();
+    assert.equal(await card.locator(".ks3-question-label").innerText(), "Question 1 of 4", "Other GCSE lessons use the one-page layout");
+    await card.getByText("Hint", { exact: true }).press("Enter");
+    assert(await card.getByText("Reread “Specific defences”", { exact: false }).isVisible(), "Other GCSE lessons give a question-specific hint");
   } finally { await other.close(); }
 
   // Real captures are retained by the existing visual CI artifact.
@@ -381,7 +371,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     const output = state => `/tmp/narajos-teaching-gcse-b4-${name}-${state}.png`;
     const scoped = capture.locator(".school-check");
     try {
-      await capture.goto(url);
+      await capture.goto(url + "&task=1");
       await capture.getByRole("heading", { name: "Photosynthesis and limiting factors" }).waitFor();
       assert(await capture.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${name} opening overflows`);
       await capture.screenshot({ path: output("opening") });

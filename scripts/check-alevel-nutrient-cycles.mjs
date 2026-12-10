@@ -98,10 +98,10 @@ try {
       await pilot.getByRole("heading", { name: "Evaluate a water-quality claim" }).waitFor();
       assert.equal(await pilot.getByRole("link", { name: "Revise", exact: true }).getAttribute("href"), "#lesson-a5-fertil");
       await pilot.getByRole("button", { name: "Hint", exact: true }).press("Enter");
-      assert.equal(await pilot.getByRole("button", { name: /Help \(shows answer explanation\)/ }).count(), 0);
+      assert.equal(await pilot.getByRole("button", { name: /Show answer/ }).count(), 0);
       await page.clock.fastForward(10001);
-      await pilot.getByRole("button", { name: /Help \(shows answer explanation\)/ }).waitFor();
-      await pilot.getByRole("button", { name: /Help \(shows answer explanation\)/ }).press("Enter");
+      await pilot.getByRole("button", { name: /Show answer/ }).waitFor();
+      await pilot.getByRole("button", { name: /Show answer/ }).press("Enter");
       assert.match(await pilot.locator(".osm-hints").innerText(), /2\.2 mg L⁻¹ higher/i);
       assert.equal(await pilot.locator('.osm-feedback[data-outcome="correct"]').count(), 0, "opening Help does not mark an answer");
       assert.equal(await pilot.getByText("Reteach", { exact: true }).count(), 1, "Help leaves one Reteach control");

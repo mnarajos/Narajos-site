@@ -2,6 +2,8 @@ export const ink = "#263e4a";
 export const teal = "#23656c";
 export const rust = "#98451e";
 export const blue = "#23558c";
+// Oxygen is red wherever a gas is drawn or labelled by its identity (see docs/visual-conventions.md).
+export const red = "#b23a2f";
 export const violet = "#69447f";
 
 export function node(tag, text, className) {

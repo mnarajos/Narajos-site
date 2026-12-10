@@ -1,6 +1,6 @@
 // Original schematic teaching diagrams. Colours distinguish features rather than
 // representing their actual appearance; the drawings are not to scale.
-import { arrow, blue, circle, diagram, ink, line, picture, rust, teal, text } from "./catchup-models.js";
+import { arrow, blue, circle, diagram, ink, line, picture, red, rust, teal, text } from "./catchup-models.js";
 
 function antibody() {
   return picture("Antibody and antigen", diagram(
@@ -54,8 +54,8 @@ function carbonCycle() {
     arrow(91,86,224,86,ink)+text(158,76,"Feeding",ink,14)+
     arrow(92,70,135,32,blue)+arrow(223,68,182,32,blue)+
     arrow(70,103,129,145,ink)+arrow(249,103,191,145,ink)+text(160,119,"Dead material",ink,13)+
-    '<path d="M160 169 C311 220 320 61 245 31" fill="none" stroke="'+blue+'" stroke-width="2.5"/>'+
-    arrow(255,35,245,31,blue)+text(260,196,"Respiration",blue,12),320,215),
+    '<path d="M160 169 C330 225 345 50 245 31" fill="none" stroke="'+blue+'" stroke-width="2.5"/>'+
+    arrow(256,33,245,31,blue)+text(260,196,"Respiration",blue,12),320,215),
     "Photosynthesis moves carbon dioxide into plants. Respiration by plants, animals and decomposers returns carbon dioxide to the air. This is a simplified cycle.");
 }
 
@@ -88,10 +88,10 @@ function photosynthesis() {
     "Carbon dioxide from the air and water enter a plant. Light is absorbed by chlorophyll. Photosynthesis makes glucose in the plant and releases oxygen.",
     '<path d="M150 135 C100 118 100 56 160 40 C220 56 220 118 170 135 Z" fill="#d6edda" stroke="'+teal+'" stroke-width="2.5"/>'+
     line(160,138,160,59,teal,2)+line(160,100,131,79,teal,1.5)+line(160,91,190,72,teal,1.5)+
-    text(160,24,"Light",rust,15)+arrow(160,25,160,48,rust)+
-    text(45,55,"Carbon",blue,14)+text(45,87,"dioxide",blue,14)+arrow(75,96,123,99,blue)+
+    text(160,22,"Light",rust,15)+arrow(160,30,160,47,rust)+
+    text(45,55,"Carbon",ink,14)+text(45,87,"dioxide",ink,14)+arrow(75,96,123,99,ink)+
     text(47,133,"Water",blue,14)+arrow(73,128,129,121,blue)+
-    arrow(198,98,246,82,teal)+text(269,80,"Oxygen",teal,14)+
+    arrow(198,98,246,82,red)+text(269,80,"Oxygen",red,14)+
     '<rect x="126" y="105" width="68" height="20" rx="3" fill="#f7fcf7"/>'+text(160,120,"Glucose",teal,14),320,158),
     "Chlorophyll absorbs light. Oxygen leaves; glucose made in the leaf can be used, stored or transported.");
 }

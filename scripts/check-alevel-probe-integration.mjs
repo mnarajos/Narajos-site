@@ -96,9 +96,9 @@ try {
       await pilot.getByRole('heading',{name:'Choose the denominator'}).waitFor();
       assert.match(await pilot.innerText(),/simulated validation set/i);
       await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
-      assert.equal(await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).count(),0);
+      assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
       await page.clock.fastForward(10001);
-      await pilot.getByRole('button',{name:/Help \(shows answer explanation\)/}).press('Enter');
+      await pilot.getByRole('button',{name:/Show answer/}).press('Enter');
       assert.match(await pilot.locator('.osm-hints').innerText(),/90%/);
       assert.equal(await pilot.getByText('Reteach',{exact:true}).count(),1,'Help leaves one Reteach access');
 

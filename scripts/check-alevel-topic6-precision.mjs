@@ -14,7 +14,48 @@ function questions(start,end){
 }
 function question(list,text){const found=list.filter(q=>q.q===text);assert.equal(found.length,1,text);return found[0];}
 const speed=questions('speed','synapse'), synapse=questions('synapse','summation'), summation=questions('summation','muscle');
+const actionKey=source.slice(source.indexOf('{id:"actionpot"'),source.indexOf('\n  qs:[',source.indexOf('{id:"actionpot"')));
+assert.match(actionKey,/voltage-gated K⁺ channels close.*potential returns towards rest.*pump maintains the ion gradients/i);
+assert.doesNotMatch(actionKey,/pump restores the resting potential/i);
+const synapseKey=source.slice(source.indexOf('{id:"synapse"'),source.indexOf('\n  qs:[',source.indexOf('{id:"synapse"')));
+assert.match(synapseKey,/acetylcholine is released from the presynaptic knob and binds to receptors on the postsynaptic membrane/i);
+assert.doesNotMatch(synapseKey,/receptors only|vesicles are only/i);
+const directionPrompt='Why does the signal cross this cholinergic synapse in one direction?';
+const direction=question(synapse,directionPrompt);
+assert.equal(direction.opts[direction.a],'Acetylcholine is released from the presynaptic terminal');
+assert.equal(direction.opts2[direction.a2],'Acetylcholine binds to receptors on the postsynaptic membrane');
+assert.match(direction.why,/In this model.*presynaptic.*postsynaptic/i);
+
 const traps=questions('traps6','ctx6'), ctx=questions('ctx6','pass6');
+const summationKey=source.slice(source.indexOf('{id:"summation"'),source.indexOf('\n  qs:[',source.indexOf('{id:"summation"')));
+assert.match(summationKey,/if Cl⁻ enters or K⁺ leaves.*can become.*hyperpolarised.*depends on the gradients/is);
+const inhibitionPrompt='In a model inhibitory synapse, opening chloride channels makes the inside more negative. What happens to the postsynaptic membrane?';
+const inhibition=question(summation,inhibitionPrompt);
+assert.equal(inhibition.opts[inhibition.a],'It is hyperpolarised');
+assert.equal(inhibition.opts2[inhibition.a2],'Cl⁻ moves into the cell');
+assert.match(inhibition.why,/In this model.*chloride entry.*hyperpolarises/i);
+const synapseMatch=synapse.find(q=>q.t==='pairs'&&q.pairs.some(pair=>pair[0]==='Inhibitory synapse'));
+assert.equal(synapseMatch.pairs.find(pair=>pair[0]==='Inhibitory synapse')[1],'Makes an action potential in the postsynaptic neurone less likely');
+const inhibitionCloze=question(summation,'Complete the sentences about summation.');
+assert.match(inhibitionCloze.text,/Some inhibitory synapses cause \{hyperpolarisation\}/);
+const correctedPick=summation.find(q=>q.t==='pick'&&q.asks[0][1]==='sodium');
+assert.match(correctedPick.q,/model.*an ion moves into.*more negative/i);
+assert.match(correctedPick.why,/In this model.*chloride ions enter/i);
+const chlorideQuestion=question(summation,'In a model inhibitory synapse, chloride ions enter and make the inside more negative. Why does this make an action potential less likely?');
+assert.match(chlorideQuestion.opts[chlorideQuestion.a],/hyperpolarised/i);
+const essayKey=source.slice(source.indexOf('{id:"ewhy"'),source.indexOf('\n  qs:[',source.indexOf('{id:"ewhy"')));
+assert.match(essayKey,/acetylcholinesterase is inhibited after acetylcholine is released.*potentially prolonging postsynaptic stimulation/is);
+assert.doesNotMatch(essayKey,/keeps being depolarised/i);
+const essayQuestions=questions('ewhy','elink');
+const essayMatch=question(essayQuestions,'Match each Why? prompt to an example.');
+assert.match(essayMatch.pairs.find(pair=>pair[0]==='What would happen if it stopped?')[1],/After acetylcholine is released.*inhibiting acetylcholinesterase can prolong postsynaptic stimulation/i);
+const essayMechanism=question(essayQuestions,'How: “Acetylcholinesterase hydrolyses acetylcholine in the synaptic cleft.” Which Why? uses prompt 2 (what if it stopped)?');
+assert.match(essayMechanism.opts[essayMechanism.a],/After acetylcholine is released.*inhibiting the enzyme can prolong postsynaptic stimulation/i);
+const junctionSort=question(summation,'Sort each feature: neuromuscular junction, cholinergic synapse between neurones, or both?');
+assert.equal(junctionSort.why,'Both are cholinergic; the neuromuscular junction links a motor neurone to a muscle.');
+const muscleFigures=readFileSync('public/alevel/catchup-muscle-figures.js','utf8');
+assert.match(muscleFigures,/In this model, chloride enters and potassium leaves.*depend on the ion gradients/is);
+
 const two=question(speed,'Why does myelination increase the speed of conduction?');
 assert.equal(two.opts[two.a],'Action potentials are regenerated at nodes');
 assert.equal(two.opts2[two.a2],'Local current spreads beneath myelin to the next node');
@@ -54,15 +95,51 @@ const fasting=question(ctx,fastPrompt);
 assert.equal(fasting.t,'short');assert.equal(fasting.marks.length,4);
 assert.match(fasting.marks.join(' '),/could fall lower.*glucagon response.*glycogen.*gluconeogenesis/is);
 assert.doesNotMatch(fasting.marks.join(' '),/would fall below normal/i);
+const passSource=source.slice(source.indexOf('{id:"pass6"'),source.indexOf('{id:"pass6b"'));
+const passage=JSON.parse(passSource.match(/passage:(\{[^\n]+\}),st:/)[1]);
+assert.equal(passage.lines.length,12);
+assert.match(passage.src,/trial results.*hypothetical/i);
+assert.match(passage.lines[10],/hypothetical trial.*60 patients/i);
+assert.match(passage.lines[11],/41 of them.*pain was less severe/i);
+const pass=questions('pass6','pass6b'),percentages=pass.filter(q=>q.alt==='p6pct');
+assert.equal(percentages.length,2);
+assert.equal(pass[4],percentages[0]);assert.equal(pass[5],percentages[1]);
+assert.equal(percentages[0].a,68.3);assert(Math.abs(41/60*100-percentages[0].a)<.06);
+assert.match(percentages[0].q,/Lines 11–12/);assert.match(percentages[0].why,/41 ÷ 60 × 100 = 68\.3%/);
+assert.equal(percentages[1].a,75);assert.equal(36/48*100,percentages[1].a);
+assert.match(percentages[1].q,/second hypothetical trial.*36 of 48/i);
+assert.match(percentages[1].why,/36 ÷ 48 × 100 = 75%/);
+const evaluation=question(pass,'The company says the trial in lines 11–12 proves that the toxin relieves neck pain. Which is the best evaluation?');
+assert.equal(pass[7],evaluation);
+assert.equal(evaluation.a,0);assert.match(evaluation.opts[evaluation.a],/does not report a placebo group/i);
+assert.match(evaluation.why,/does not say whether a placebo group was used/i);
+assert.doesNotMatch(evaluation.opts[0]+' '+evaluation.why,/no group was given|without a placebo group|self-reported.*invalid/i);
+assert.match(evaluation.fb[1],/does not show the toxin caused/i);
+assert.match(evaluation.fb[2],/could reduce pain/i);
+const beyond=source.slice(source.indexOf('{id:"ebeyond"'),source.indexOf('\nvar CARDS='));
+const beyondKey=beyond.slice(0,beyond.indexOf('\n  qs:['));
+assert.match(beyondKey,/Organophosphates.*inhibit acetylcholinesterase.*hydrolysed more slowly.*can remain available longer.*prolong stimulation/is);
+assert.match(beyondKey,/severe exposure.*can cause.*may lead/is);
+assert.doesNotMatch(beyondKey,/acetylcholine is not hydrolysed|membrane stays depolarised/i);
+const beyondQuestions=beyond.split('\n').map(line=>line.trim()).filter(line=>line.startsWith('{"t":')).map(line=>JSON.parse(line.replace(/,$/,'')));
+const nervePrompt='Using card 1: how can nerve agents prolong stimulation at a neuromuscular junction?';
+const nerve=question(beyondQuestions,nervePrompt);
+assert.equal(beyondQuestions[2],nerve);
+assert.equal(nerve.a,0);assert.match(nerve.opts[nerve.a],/hydrolysed more slowly.*stimulate receptors for longer/i);
+assert.match(nerve.why,/available longer.*continue to bind receptors.*prolong depolarising stimulation/is);
+assert.match(nerve.why,/effect on contraction depends on the conditions/i);
+assert.match(nerve.fb[1],/receptor blocking.*not inhibition/i);
+assert.match(nerve.fb[2],/reduced transmitter release.*not inhibition/i);
+assert.match(nerve.fb[3],/slows.*acetylcholine hydrolysis/i);
 
 const {server,base}=await servePublic();
 const systemChromium=!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium');
 const browser=await chromium.launch(systemChromium?{executablePath:'/usr/bin/chromium'}:{});
 const errors=[];
-async function seek(page,id,prompt){
+async function seek(page,id,prompt,topic='a6'){
  await page.goto(`${base}/alevel/`);
  await page.evaluate(()=>{localStorage.clear();sessionStorage.clear();});
- await findQuestion(page,`${base}/alevel/#lesson-a6-${id}`,page.locator('#qf legend').filter({hasText:prompt}));
+ await findQuestion(page,`${base}/alevel/#lesson-${topic}-${id}`,page.locator('#qf legend').filter({hasText:prompt}));
 }
 async function select(page,text){
  const input=page.locator('#qf').getByText(text,{exact:true}).locator('..').locator('input');
@@ -88,6 +165,41 @@ try {
   page.on('pageerror',e=>errors.push(e.message));
   await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
   try {
+   // Read the two corrected Learn explanations, and exercise both parts of
+   // the existing synapse question with the keyboard at both widths.
+   await page.goto(`${base}/alevel/#catchup-a6-actionpot`);
+   await page.getByText(/As voltage-gated K⁺ channels close/).waitFor();
+   assert.match(await page.locator('main').innerText(),/pump maintains the ion gradients/i);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'action potential Learn reflows');
+   await page.screenshot({path:`/tmp/narajos-a6-action-recovery-${width}.png`,fullPage:true});
+   await page.goto(`${base}/alevel/#catchup-a6-synapse`);
+   await page.getByText(/At this synapse, acetylcholine is released/).waitFor();
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'synapse Learn reflows');
+   await page.screenshot({path:`/tmp/narajos-a6-synapse-direction-${width}.png`,fullPage:true});
+   await page.goto(`${base}/alevel/#catchup-a6-summation`);
+   await page.getByText(/The direction of ion movement depends on the gradients/).waitFor();
+   assert.match(await page.locator('main').innerText(),/In this model, chloride enters and potassium leaves/i);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'summation Learn reflows');
+   await page.screenshot({path:`/tmp/narajos-a6-inhibition-model-${width}.png`,fullPage:true});
+   await seek(page,'summation',inhibitionPrompt);
+   await select(page,inhibition.opts[inhibition.a]);
+   await page.locator('#act').press('Enter');await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,inhibition.opts2[inhibition.a2]);
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/In this model.*chloride entry.*hyperpolarises/is);
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'inhibitory model answer is accepted');
+   await reflows(page);
+   await seek(page,'synapse',directionPrompt);
+   await select(page,direction.opts[direction.a]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#p2').waitFor({state:'visible'});
+   await select(page,direction.opts2[direction.a2]);
+   await page.locator('#act').press('Enter');
+   await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/presynaptic terminal.*postsynaptic membrane/is);
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'correct synapse direction is accepted');
+   await reflows(page);
+
    // Wrong response: diagnose the chosen distractor and preserve it and its
    // feedback through both teaching and Back, using the real lesson controls.
    await seek(page,'synapse',synapsePrompt);
@@ -185,8 +297,68 @@ try {
    assert.match(await page.locator('#fb').innerText(),/written response self-reviewed/i);
    assert.equal(await page.locator('#fb [data-learning-feedback="correct"]').count(),0,'self-review is not claimed as checked success');
    await reflows(page);await page.screenshot({path:`/tmp/narajos-a6-fasting-${width}.png`,fullPage:true});
+
+   // The essay card and its real question retain the key and explain the
+   // direct effect without claiming a guaranteed contraction outcome.
+   await seek(page,'ebeyond',nervePrompt,'p3w');
+   await select(page,'Nerve agents block acetylcholine receptors, so no depolarisation can occur at all');
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/receptor blocking.*not inhibition of acetylcholinesterase/is);
+   assert.match(await page.locator('#fb').innerText(),/available longer.*prolong depolarising stimulation/is);
+   await reflows(page);
+   await seek(page,'ebeyond',nervePrompt,'p3w');
+   await select(page,'Acetylcholine is hydrolysed more slowly, so it can stimulate receptors for longer');
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'nerve-agent answer is accepted');
+   const nerveFeedback=await page.locator('#fb').innerText();
+   assert.match(nerveFeedback,/effect on contraction depends on the conditions/i);
+   await reflows(page);
+   await page.screenshot({path:`/tmp/narajos-a6-nerve-agent-${width}.png`,fullPage:true});
+   await page.locator('#act').press('Enter');await page.locator('#qf legend').waitFor();
+
+   // The hypothetical passage does not establish whether a control existed.
+   await seek(page,'pass6','The company says the trial');
+   assert.match(await page.locator('#psg').textContent(),/hypothetical trial.*60 patients.*41 of them/is);
+   assert.match(await page.locator('#psg .psrc').innerText(),/trial results.*hypothetical/i);
+   await select(page,'41 of 60 is over two thirds of the patients, so this proves the toxin works');
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert.match(await page.locator('#fb').innerText(),/high proportion does not show the toxin caused the improvement/i);
+   assert.match(await page.locator('#fb').innerText(),/does not say whether a placebo group was used/i);
+   await reflows(page);
+   await seek(page,'pass6','The company says the trial');
+   await select(page,'The passage does not report a placebo group, so the result alone cannot show the cause');
+   await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
+   assert(await page.locator('#fb [data-learning-feedback="correct"]').count(),'evidence evaluation is accepted');
+   const evaluationFeedback=await page.locator('#fb').innerText();
+   assert.match(evaluationFeedback,/does not say whether a placebo group was used/i);
+   assert.match(evaluationFeedback,/suitable control group would help test/i);
+   assert.doesNotMatch(evaluationFeedback,/self-reported.*invalid|without a placebo group/i);
+   await reflows(page);
+   await page.screenshot({path:`/tmp/narajos-a6-trial-evaluation-${width}.png`,fullPage:true});
+   await page.locator('#act').press('Enter');await page.locator('#qf legend').waitFor();
+
+   // Each rotating percentage version is rendered and checked in its actual
+   // lesson, using separate pages to select the two existing variants.
+   for(const [index,q] of percentages.entries()){
+    const variant=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+    variant.on('pageerror',e=>errors.push(e.message));
+    await variant.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
+    try{
+     await variant.addInitScript(value=>{Math.random=()=>value;},index===0?0:.999);
+     const prompt=index===0?'calculate the percentage of patients whose pain was less severe':'In a second hypothetical trial, 36 of 48 patients';
+     await findQuestion(variant,`${base}/alevel/#lesson-a6-pass6`,variant.locator('#qf legend').filter({hasText:prompt}));
+     assert.match(await variant.locator('#psg').textContent(),/hypothetical trial/i);
+     assert.match(await variant.locator('#psg .psrc').innerText(),/trial results.*hypothetical/i);
+     await variant.locator('#numin').fill(String(q.a));await variant.locator('#act').press('Enter');
+     await variant.locator('#fb').waitFor({state:'visible'});
+     assert(await variant.locator('#fb [data-learning-feedback="correct"]').count(),`percentage variant ${index+1} is accepted`);
+     assert.match(await variant.locator('#fb').innerText(),index===0?/41 ÷ 60 × 100 = 68\.3%/:/36 ÷ 48 × 100 = 75%/);
+     await reflows(variant);
+     await variant.screenshot({path:`/tmp/narajos-a6-trial-percent-${index+1}-${width}.png`,fullPage:true});
+    }finally{await variant.close();}
+   }
   } finally {await page.close();}
  }
  assert.deepEqual(errors,[],'no page errors');
- console.log('Topic 6 precision: keyed variants, wrong/correct feedback, teaching/Back restoration, model self-review and 320/1280px passed.');
+ console.log('Topic 6 precision: keyed variants, wrong/correct feedback, synapse teaching/Back restoration, model self-review and 320/1280px passed.');
 } finally {await browser.close();await new Promise(resolve=>server.close(resolve));}

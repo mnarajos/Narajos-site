@@ -37,7 +37,7 @@ try {
   assert.equal(await task.getByText('Reteach', {exact: true}).count(), 1, 'A single quiet Reteach action is available before an attempt');
   assert(await reteach.locator('summary').isVisible());
   assert.equal(await reteachOffer.isVisible(), false, 'No teaching prompt before an attempt');
-  assert.equal(await task.getByRole('button', {name: 'Help (shows answer explanation)'}).isVisible(), false);
+  assert.equal(await task.getByRole('button', {name: "Show answer", exact: true }).isVisible(), false);
   await task.getByRole('radio', {name: 'Glucose', exact: true}).check();
   await task.getByText('Reteach', {exact: true}).press('Enter');
   await task.getByRole('button', {name: 'Return to question'}).press('Enter');
@@ -60,10 +60,10 @@ try {
   assert.equal(await feedback.innerText(), wrongFeedback);
   assert(await reteachOffer.isVisible(), 'Back restores the teaching offer after an incorrect response');
   await task.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
-  assert.equal(await task.getByRole('button', {name: 'Help (shows answer explanation)'}).isVisible(), false);
+  assert.equal(await task.getByRole('button', {name: "Show answer", exact: true }).isVisible(), false);
   await page.clock.fastForward(10000);
-  await task.getByRole('button', {name: 'Help (shows answer explanation)'}).press('Enter');
-  assert.match(await task.innerText(), /Help: Oxygen/);
+  await task.getByRole('button', {name: "Show answer", exact: true }).press('Enter');
+  assert.match(await task.innerText(), /Answer: Oxygen/);
   assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0);
   assert.equal(await task.getByText('Reteach', {exact: true}).count(), 1);
   assert(await reteachOffer.isVisible(), 'Help offers targeted teaching');
@@ -71,7 +71,7 @@ try {
   await reteach.getByRole('button', {name: 'Return to question'}).press('Enter');
   assert(await task.getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
   assert.equal(await feedback.innerText(), wrongFeedback, 'Returning after Help preserves feedback');
-  assert.match(await task.locator('.school-b4-help').innerText(), /Help: Oxygen/, 'Returning preserves the Help explanation');
+  assert.match(await task.locator('.school-b4-help').innerText(), /Answer: Oxygen/, 'Returning preserves the answer explanation');
   await task.getByRole('radio', {name: 'Oxygen', exact: true}).check();
   await task.getByRole('button', {name: 'Check', exact: true}).press('Enter');
   assert.match(await feedback.innerText(), /aerobic respiration uses oxygen/i);
@@ -106,7 +106,7 @@ try {
   assert(await page.getByText('Higher Tier', {exact: true}).first().isVisible());
   await page.goto(url + '&route=challenge');
   assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
-  assert.match(await page.locator('main').innerText(), /adult.*optional contribution/i);
+  assert.match(await page.locator('main').innerText(), /educator.*optional contribution.*neither requested nor accepted from students/i);
   await page.getByRole('link', {name: 'Back to Revise'}).press('Enter');
   await task.getByRole('heading', {name: /During a fast run/}).waitFor();
   await page.close();
@@ -119,14 +119,14 @@ try {
   await helpCard.getByRole('radio', {name: 'Glucose', exact: true}).check();
   await helpCard.getByRole('button', {name: 'Hint', exact: true}).press('Enter');
   await helpOnly.clock.fastForward(10000);
-  await helpCard.getByRole('button', {name: 'Help (shows answer explanation)'}).press('Enter');
+  await helpCard.getByRole('button', {name: "Show answer", exact: true }).press('Enter');
   assert(await helpCard.locator('.school-b4-teaching-offer').isVisible(), 'Help alone offers Reteach');
   assert.equal(await helpCard.getByText('Reteach', {exact: true}).count(), 1);
   await helpCard.locator('.school-b4-teaching summary').press('Enter');
   await helpCard.getByRole('button', {name: 'Return to question'}).press('Enter');
   assert(await helpCard.getByRole('radio', {name: 'Glucose', exact: true}).isChecked());
   assert.equal(await helpCard.locator('.school-check-feedback').innerText(), '');
-  assert.match(await helpCard.locator('.school-b4-help').innerText(), /Help: Oxygen/);
+  assert.match(await helpCard.locator('.school-b4-help').innerText(), /Answer: Oxygen/);
   await helpOnly.close();
 
   // Completing Revise must not report the distinct Learn checks as complete.
@@ -150,24 +150,20 @@ try {
 
   // Learn and Revise ask related questions, but the learner must make a fresh
   // retrieval attempt in Revise even after answering or opening Help in Learn.
-  for (const learnAction of ['checked', 'explained', 'advanced']) {
+  for (const learnAction of ['checked', 'explained']) {
     const transfer = await browser.newPage();
+    await transfer.clock.install();
     await transfer.goto(url + '&route=learn');
-    await transfer.locator('.school-current-stage').getByRole('button', {name: 'Check', exact: true}).press('Enter');
-    const learn = transfer.locator('.school-check-inline');
-    await learn.getByRole('heading', {name: first}).waitFor();
-    if (learnAction !== 'explained') {
-      await learn.getByRole('radio', {name: 'Oxygen', exact: true}).check();
-      await learn.getByRole('button', {name: 'Check', exact: true}).press('Enter');
-      assert.equal(await learn.locator('[data-learning-feedback="correct"]').count(), 1);
-      if (learnAction === 'advanced') {
-        await learn.getByRole('button', {name: 'Continue', exact: true}).press('Enter');
-        assert(await transfer.getByText('Step 2 of 3', {exact: true}).isVisible());
-      }
+    // Learn now places each check inside the teaching, on one page.
+    const learnCard = transfer.locator('article.practice-card[data-catchup-check]').first();
+    await learnCard.waitFor();
+    if (learnAction === 'checked') {
+      await learnCard.getByRole('radio').first().check();
+      await learnCard.getByRole('button', {name: 'Check', exact: true}).press('Enter');
     } else {
-      await learn.getByText('Need help?', {exact: true}).press('Enter');
-      await learn.getByRole('button', {name: 'I don’t know — explain it'}).press('Enter');
-      assert(await learn.locator('.school-check-explanation').isVisible());
+      await learnCard.locator('summary', {hasText: /^Hint$/}).press('Enter');
+      await transfer.clock.fastForward(10000);
+      await learnCard.locator('summary', {hasText: /^Show answer$/}).press('Enter');
     }
     await transfer.getByRole('navigation', {name: 'Learning routes'}).getByRole('link', {name: 'Revise', exact: true}).click();
     await transfer.waitForLoadState('load');

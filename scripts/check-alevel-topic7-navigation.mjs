@@ -17,7 +17,7 @@ try {
    if (before) await page.locator('.al-catchup-journey').screenshot({path:`docs/alevel-topic7-navigation/${label}-completion-${width}.png`});
   }
   await page.evaluate(()=>localStorage.removeItem('keystone.alevel.exam-skills.v1'));
-  await page.goto(after.base+'/alevel/#catchup-a7-genterms'); await page.reload(); await page.getByRole('button',{name:'Try without support',exact:true}).waitFor();
+  await page.goto(after.base+'/alevel/#catchup-a7-genterms'); await page.reload(); await page.getByRole('button',{name:'Go straight to questions',exact:true}).waitFor();
   await page.evaluate(()=>localStorage.setItem('keystone.alevel.exam-skills.v1',JSON.stringify({a7mono:{phase:'practice',completed:true,outcomes:{0:'independent',1:'independent'},queue:[0,1],index:0}})));
   await page.goto(after.base+'/alevel/#topic-a7');
   for (const tier of ['F','FH']) {
@@ -28,7 +28,7 @@ try {
   }
   const nav=page.getByRole('navigation',{name:'Topic 7 specification sections'}); await nav.getByRole('link',{name:/3.7.4/}).press('Enter'); assert.equal(await page.evaluate(()=>document.activeElement.id),'st3');
   await page.goto(after.base+'/alevel/#lesson-a7-genterms'); await page.locator('#qf').waitFor();
-  const question=await page.locator('#qf legend').innerText(); const radio=page.locator('#qf input[type=radio]').first(); await radio.check();
+  const question=await page.locator('#qf legend').innerText(); assert.match(question,/different versions of the same gene/); const radio=page.locator('#qf').getByText('gametes',{exact:true}).locator('..').locator('input'); await radio.check();
   for(const checked of [false,true]) {
    if(checked) {await page.locator('#act').click();await page.locator('#fb').waitFor({state:'visible'});}
    const feedback=checked?await page.locator('#fb').innerText():'';

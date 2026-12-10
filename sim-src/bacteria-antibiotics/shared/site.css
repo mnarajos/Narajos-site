@@ -1,0 +1,9 @@
+/* Course banner, "Going further" row and footer: the site-wide parts of the page */
+.course-banner{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem;margin:.2rem 0 .5rem;font-size:.9rem;color:var(--muted)}
+.cb-chip{display:inline-block;padding:.2rem .7rem;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:.88rem}
+.cb-text{font-weight:600}
+.cb-back{margin-left:auto;white-space:normal}
+.going-further{margin:1.6rem 0 .6rem;padding:.8rem 1rem;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
+.going-further h2{margin:0 0 .2rem;font-size:.95rem;color:var(--muted)}.going-further p{margin:0}
+main+footer.wrap{margin-top:1.2rem;padding-bottom:1.4rem;font-size:.86rem;color:var(--muted)}
+@media(max-width:560px){.cb-back{margin-left:0;flex-basis:100%}}

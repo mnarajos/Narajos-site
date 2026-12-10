@@ -4,6 +4,7 @@
  */
 import {checkAboutNavigation} from "./check-about-navigation.mjs";
 import {checkAssessmentJourneys} from "./check-assessment-journeys.mjs";
+import {completeInlineLesson} from "./senior-lesson-helpers.mjs";
 import assert from "node:assert/strict";
 import {checkSharedInteractions} from "./check-shared-interactions.mjs";
 import {checkBrowserZoom} from "./check-browser-zoom.mjs";
@@ -106,9 +107,9 @@ try{
  assert(await workedRamp.isVisible());
  await pilotPage.getByRole("heading",{name:"Roll a toy down a ramp",exact:true}).waitFor();
  assert(await pilotPage.evaluate(()=>{
-  const parts=[".school-opening-hook",".ks3-ramp-setup","toy-ramp",".ks3-connection",".ks3-explanation"].map(selector=>document.querySelector(selector));
+  const parts=[".school-opening-hook",".ks3-connection",".ks3-ramp-setup","toy-ramp",".ks3-explanation"].map(selector=>document.querySelector(selector));
   return parts.every((part,i)=>part&&(i===0||Boolean(parts[i-1].compareDocumentPosition(part)&Node.DOCUMENT_POSITION_FOLLOWING)));
- }),"Introduce the toy and model before the recall prompt and checks");
+ }),"Think back first, then introduce the toy and model before the explanation and checks");
  const scienceSkills=pilotPage.locator(".ks3-explanation");
  assert(await scienceSkills.getByRole("heading",{name:"Change the angle",exact:true}).isVisible());
  const scienceSkillsCheck=scienceSkills.locator("[data-catchup-check]").first();
@@ -124,7 +125,7 @@ try{
  const year8Openings=await pilotPage.locator(".school-topic-list > li").evaluateAll(rows=>rows.map(row=>[row.querySelector("a").href,row.querySelector("p").textContent]));
  for(const [path,opening] of [...year7Openings,...year8Openings]){
   await pilotPage.goto(path);
-  const openingNode=/\/ks3\/(?:cells|particles)\//.test(path) ? pilotPage.locator(".page-hero .lead") : pilotPage.locator(".school-opening-hook");
+  const openingNode=/\/ks3\/(?:cells|particles|adaptation)\//.test(path) ? pilotPage.locator(".page-hero .lead") : pilotPage.locator(".school-opening-hook");
   assert.match(await openingNode.textContent(),new RegExp(opening.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")),path);
  }
  await pilotPage.goto(base+"/ks3/cells/");
@@ -139,7 +140,8 @@ try{
  await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
  assert(await pilotPage.getByRole("heading",{name:"Warm the ice",exact:true}).isVisible());
  assert(await pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true}).isVisible());
- await pilotPage.getByRole("navigation",{name:"Learning routes"}).getByRole("link",{name:"Revise",exact:true}).click();
+ // The boiling application is the third Revise question.
+ await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1&route=revise&task=3");
  const boilingCheck=pilotPage.locator(".school-check-inline");
  await boilingCheck.getByRole("radio",{name:"It stays steady while the liquid boils.",exact:true}).check();
  await boilingCheck.getByRole("button",{name:"Check",exact:true}).click();
@@ -151,11 +153,10 @@ try{
  });
  const conceptLinks=await pilotPage.locator(".school-concept-list a").evaluateAll(links=>links.map(a=>[a.href,a.parentElement.querySelector("p").textContent]));
  assert.equal(conceptLinks.length,12);
- for(const [path,opening] of conceptLinks){
+ for(const [path] of conceptLinks){
   await pilotPage.goto(path);
-  await pilotPage.getByRole("heading",{name:"Lesson notes",exact:true}).waitFor();
-  assert.equal(await pilotPage.locator(".school-opening-hook").textContent(),opening,path);
-  assert(await pilotPage.locator(".school-evidence-panel").evaluate(el=>!!(el.compareDocumentPosition(document.querySelector(".school-journey"))&Node.DOCUMENT_POSITION_FOLLOWING)));
+  await pilotPage.locator("[data-catchup-check]").first().waitFor();
+  assert(await pilotPage.locator(".ks3-instruction").first().isVisible(),path);
   const openingEvidence=pilotPage.locator("#catchup-evidence");
   if(path.endsWith("topic=cell-structures")){
    const comparison=openingEvidence.locator(".school-cell-comparison img");
@@ -168,15 +169,12 @@ try{
    for(const diagram of await comparison.all()){
     assert.equal(await diagram.evaluate(img=>getComputedStyle(img).filter),"grayscale(1)");
    }
-   const stage=pilotPage.locator(".school-current-stage .school-step-notes");
+   const stage=pilotPage.locator(".school-step-notes").filter({has:pilotPage.getByRole("heading",{name:"Inside a cell",exact:true})});
    assert(await stage.getByRole("heading",{name:"Inside a cell",exact:true}).isVisible());
-   assert(await stage.getByRole("img",{name:/nucleus containing DNA and ribosomes shown as small dots/}).isVisible());
+   assert(await pilotPage.getByRole("img",{name:/nucleus containing DNA and ribosomes shown as small dots/}).first().isVisible());
   }
-  const evidenceVisual=openingEvidence.locator(".school-evidence-visual");
+  const evidenceVisual=openingEvidence.locator(".school-evidence-visual, figure").first();
   assert(await evidenceVisual.isVisible(), path);
-  assert(await evidenceVisual.locator('svg[role="img"],img,.catchup-clock-grid').count() > 0, path);
-  assert(await pilotPage.getByRole("progressbar",{name:"Lesson progress"}).isVisible());
-  assert.equal(await pilotPage.getByRole("progressbar",{name:"Lesson progress"}).getAttribute("value"),"0");
   assert((await pilotPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"Year 9 catch-up overflows at phone width");
  }
  await pilotPage.setViewportSize({width:320,height:844});
@@ -203,11 +201,6 @@ try{
  assert((await pilotPage.evaluate(()=>document.documentElement.scrollWidth-innerWidth))<=3,"The rock model overflows at 320px");
  await pilotPage.setViewportSize({width:390,height:844});
  await pilotPage.goto(base+"/science-catch-up/lesson/?topic=osmosis");
- const guide=pilotPage.locator(".school-journey");
- const check=guide.getByRole("dialog");
- const startCheck=guide.getByRole("button",{name:"Check",exact:true});
- assert.match(await startCheck.textContent(),/Check.*→/);
- assert(!(await pilotPage.locator(".school-lesson-table").isVisible()));
  assert(await pilotPage.locator("#catchup-evidence").getByText("Net water movement A → B",{exact:true}).isVisible());
  const osmosisBreadcrumb=pilotPage.getByRole("navigation",{name:"Breadcrumb",exact:true});
  assert.equal(await osmosisBreadcrumb.getByRole("link",{name:"Science by year",exact:true}).getAttribute("href"),"/science-catch-up/");
@@ -216,77 +209,34 @@ try{
  assert.equal(await pilotPage.locator('.site-nav [aria-current=location]').textContent(),"GCSE Science");
  assert.match(await pilotPage.locator('link[rel="canonical"]').getAttribute("href"),/\?topic=osmosis$/);
 
- await pilotPage.getByText("Read the table",{exact:true}).click();
- assert(await pilotPage.locator(".school-lesson-table").isVisible());
- await guide.getByRole("button",{name:"Check",exact:true}).click();
- assert.equal(await check.getByRole("button",{name:"Lesson notes",exact:true}).count(),0);
- assert.equal(await check.locator(".school-check-options label").first().evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(239, 245, 244)");
- assert(await check.getByRole("heading",{name:"What moves through the membrane by osmosis?",exact:true}).isVisible());
- assert.equal(await check.getByRole("button",{name:"Continue",exact:true}).count(),0);
- assert.equal(await check.getByRole("textbox").count(),0);
- await check.getByRole("radio",{name:"Dissolved sugar",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- await check.getByRole("status").filter({hasText:"Incorrect. Osmosis describes the water"}).waitFor();
- await check.getByRole("radio",{name:"All particles in the solution",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- await check.getByRole("status").filter({hasText:"Incorrect. Key idea: Osmosis describes movement of water"}).waitFor();
- await check.getByRole("radio",{name:"Dissolved sugar",exact:true}).check();
+ const osmosisCards=pilotPage.locator("[data-catchup-check]:not(details *)");
+ await osmosisCards.first().waitFor();
+ const pick=async(card,name,expected)=>{
+  await card.getByRole("radio",{name,exact:true}).click();
+  await card.getByRole("button",{name:"Check",exact:true}).click();
+  await card.locator(".ks3-feedback").filter({hasText:expected}).waitFor();
+ };
+ assert(await osmosisCards.nth(0).getByRole("heading",{name:"What moves through the membrane by osmosis?",exact:true}).isVisible());
+ assert.equal(await osmosisCards.nth(0).getByRole("textbox").count(),0);
+ await pick(osmosisCards.nth(0),"Dissolved sugar",/Not quite/);
  await screen(pilotPage,"year-9-catch-up-check-mobile");
- await check.getByRole("button",{name:"Save and pause",exact:true}).click();
- await pilotPage.evaluate(()=>{
-  const key="narajos.catchup.v1.9.osmosis";
-  const saved=JSON.parse(localStorage.getItem(key));
-  localStorage.setItem(key,JSON.stringify({...saved,draft:"Water can move in both directions."}));
- });
- await pilotPage.goto(base+"/science-catch-up/?year=9");
- assert.equal(await pilotPage.getByRole("link",{name:"Continue catch-up",exact:true}).count(),0);
- await pilotPage.getByRole("link",{name:"Osmosis",exact:true}).click();
- await guide.getByRole("button",{name:"Resume check",exact:true}).click();
- assert(await check.getByRole("radio",{name:"Dissolved sugar",exact:true}).isChecked());
- await check.getByText("Saved note",{exact:true}).click();
- assert(await check.getByText("Water can move in both directions.",{exact:true}).isVisible());
- await check.getByRole("radio",{name:"Water molecules",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- await check.getByRole("button",{name:"Continue",exact:true}).click();
- assert(!(await pilotPage.getByRole("heading",{name:"Lesson notes",exact:true}).isVisible()));
- assert(await guide.getByText("Step 2 of 4",{exact:true}).isVisible());
- assert(await guide.getByRole("heading",{name:"Movement in both directions",exact:true}).isVisible());
- await guide.getByRole("button",{name:"Check",exact:true}).click();
- assert(await check.getByRole("button",{name:"Need a clue?",exact:true}).isVisible());
- assert(await check.getByRole("img",{name:/Side A is more dilute/}).isVisible());
- assert((await check.locator(".school-question-evidence").innerText()).includes("Partially permeable membrane"));
- assert(!(await check.locator(".school-question-evidence").innerText()).includes("A → B"));
- await check.getByRole("radio",{name:"From B to A",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- assert(await check.getByRole("status").filter({hasText:"B is the more concentrated side."}).isVisible());
- assert(await check.getByRole("button",{name:"Need a clue?",exact:true}).isVisible());
- await check.getByRole("radio",{name:"From A to B",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- await check.getByRole("button",{name:"Continue",exact:true}).click();
- await guide.getByRole("button",{name:"Check",exact:true}).click();
- await check.getByRole("radio",{name:"Salt leaves the potato by osmosis.",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- await check.getByRole("radio",{name:"Water moves out by osmosis.",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- assert.equal(await guide.getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true}).count(),0);
- await check.getByRole("button",{name:"Continue",exact:true}).click();
- await guide.getByRole("button",{name:"Check",exact:true}).click();
- await check.getByRole("radio",{name:"From the cells into the water",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- await check.getByRole("radio",{name:"From the water into the leaf cells",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- await check.getByRole("button",{name:"Continue",exact:true}).click();
- await check.getByText("Try one more on your own",{exact:true}).waitFor();
- await check.getByRole("radio",{name:"From the water into the potato cells",exact:true}).check();
- await check.getByRole("button",{name:"Check answer",exact:true}).click();
- await check.getByRole("button",{name:"Finish guided checks",exact:true}).click();
- assert.equal(await guide.getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true}).getAttribute("href"),"/gcse/#lesson-b1-osmosis");
- assert.equal(await guide.getByRole("link",{name:/Choose another Year/}).count(),0);
+ await pick(osmosisCards.nth(0),"Water molecules",/\S/);
+ assert(await pilotPage.getByRole("heading",{name:"Movement in both directions",exact:true}).first().isVisible());
+ assert(await osmosisCards.nth(1).locator("summary",{hasText:"Hint"}).first().isVisible());
+ assert(await pilotPage.getByRole("img",{name:/Side A is more dilute/}).first().isVisible());
+ assert((await osmosisCards.nth(1).locator(".school-question-evidence").innerText()).includes("Partially permeable membrane"));
+ assert(!(await osmosisCards.nth(1).locator(".school-question-evidence").innerText()).includes("A → B"));
+ await pick(osmosisCards.nth(1),"From B to A",/B is the more concentrated side\./);
+ await pick(osmosisCards.nth(1),"From A to B",/\S/);
+ await pick(osmosisCards.nth(2),"Salt leaves the potato by osmosis.",/Not quite/);
+ await pick(osmosisCards.nth(2),"Water moves out by osmosis.",/\S/);
+ await pick(osmosisCards.nth(3),"From the cells into the water",/Not quite/);
+ await pick(osmosisCards.nth(3),"From the water into the leaf cells",/\S/);
+ assert.equal(await pilotPage.locator(".school-completion").getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true}).getAttribute("href"),"/gcse/#lesson-b1-osmosis");
+ assert.equal(await pilotPage.locator(".school-completion").getByRole("link",{name:/Choose another Year/}).count(),0);
  await pilotPage.reload();
- await guide.getByRole("heading",{name:"Guided checks complete",exact:true}).waitFor();
- await guide.getByText("Review answers",{exact:true}).click();
- await guide.getByRole("button",{name:"Check 1",exact:true}).click();
- assert(await check.getByText("Water can move in both directions.",{exact:true}).isVisible());
+ await pilotPage.locator("[data-catchup-check]").first().waitFor();
+ assert.equal(await pilotPage.locator(".school-completion").getByRole("link",{name:"Revise: Osmosis (part 1)",exact:true}).count(),1);
  const catalogueWithoutGroupBy=await browser.newPage();
  await catalogueWithoutGroupBy.addInitScript(()=>{Object.groupBy=undefined;});
  for(const year of [7,8,9,10,11]){
@@ -297,64 +247,35 @@ try{
   assert.equal(await catalogueWithoutGroupBy.locator(".site-nav [aria-current=page]").textContent(),"Year "+year);
   const topic=catalogueWithoutGroupBy.locator(".school-topic-list").getByRole("link").first();
   await topic.click();
-  if(year <= 8) await catalogueWithoutGroupBy.locator(".ks3-lesson [data-catchup-check]").first().getByRole("button",{name:"Check",exact:true}).waitFor();
+  if(year <= 11) await catalogueWithoutGroupBy.locator(".ks3-lesson [data-catchup-check]").first().getByRole("button",{name:"Check",exact:true}).waitFor();
   else await catalogueWithoutGroupBy.locator(".school-journey").getByRole("button",{name:/^(Check|Resume check)$/}).waitFor();
  }
  await catalogueWithoutGroupBy.close();
  const helpPage=await browser.newPage({viewport:{width:320,height:780},isMobile:true,hasTouch:true});
- const helpJourney=helpPage.locator(".school-journey");
- const helpDialog=helpJourney.locator(".school-check");
- const openHelp=async()=>{
-  const support=helpDialog.locator("details.school-check-support");
-  if(await support.count() && !(await support.evaluate(el=>el.open))) await support.locator("summary").tap();
- };
- const askForHelp=async()=>{await openHelp();await helpDialog.getByRole("button",{name:"I don’t know — explain it",exact:true}).tap();};
- for(const [year,id,path,steps,hasFollowUp] of [
-  [8,"separating-techniques","/ks3/lesson/?topic=separating-techniques&guided=1",3,false],
-  [9,"osmosis","/science-catch-up/lesson/?topic=osmosis",4,true],
-  [10,"vaccine-memory","/science-catch-up/lesson/?topic=vaccine-memory&year=10",4,true],
-  [11,"wave-motion","/science-catch-up/lesson/?topic=wave-motion&year=11",4,true],
+ await helpPage.clock.install();
+ for(const [year,id,path] of [
+  [9,"osmosis","/science-catch-up/lesson/?topic=osmosis"],
+  [10,"vaccine-memory","/science-catch-up/lesson/?topic=vaccine-memory&year=10"],
+  [11,"wave-motion","/science-catch-up/lesson/?topic=wave-motion&year=11"],
  ]){
   await helpPage.goto(base+path);
-  for(let index=0;index<steps;index++){
-   await helpJourney.getByRole("button",{name:/^(Check|Resume check)$/}).tap();
-   if(index===0){
-    await openHelp();
-    await helpDialog.getByRole("button",{name:"Need a clue?",exact:true}).press("Enter");
-    assert(await helpDialog.locator(".school-clue").isVisible());
-    assert.equal(await helpDialog.getByRole("radio",{checked:true}).count(),0);
-   }
-   await askForHelp();
-   assert(await helpDialog.getByRole("heading",{name:"Explanation",exact:true}).isVisible());
-   assert.equal(await helpDialog.getByRole("radio").count(),0);
-   if(index===0){
-    await helpDialog.getByText("Quick check",{exact:true}).tap();
-    await helpDialog.getByText("Compare your reasoning",{exact:true}).tap();
-    assert(await helpDialog.locator(".school-check-explanation details details p").isVisible());
-    if(await helpDialog.getByRole("button",{name:"See lesson visual",exact:true}).count()){
-     await helpDialog.getByRole("button",{name:"See lesson visual",exact:true}).tap();
-     await helpJourney.getByRole("button",{name:"Resume check",exact:true}).tap();
-    } else if(year >= 10) await helpPage.getByRole("button",{name:"Pause check",exact:true}).tap();
-    else await helpDialog.getByRole("button",{name:"Save and pause",exact:true}).tap();
-    await helpPage.reload();
-    await helpJourney.getByRole("button",{name:"Resume check",exact:true}).tap();
-    assert(await helpDialog.getByRole("heading",{name:"Explanation",exact:true}).isVisible());
-   }
-   await helpDialog.getByRole("button",{name:index===steps-1&&!hasFollowUp?"Finish guided checks":"Continue",exact:true}).tap();
-  }
-  if(hasFollowUp){
-   assert(await helpDialog.getByText("Try one more on your own",{exact:true}).isVisible());
-   await askForHelp();
-   await helpDialog.getByRole("button",{name:"Finish guided checks",exact:true}).tap();
-  }
-  await helpJourney.getByRole("heading",{name:"Guided checks complete",exact:true}).waitFor();
+  const card=helpPage.locator("[data-catchup-check]:not(details *)").first();
+  await card.waitFor();
+  const hint=card.locator("details").filter({has:helpPage.locator("summary",{hasText:"Hint"})}).first();
+  await hint.locator("summary").first().tap();
+  assert((await hint.locator(":scope > p").first().innerText()).trim().length>10,id+": hint text");
+  await helpPage.waitForTimeout(200);
+  const answer=hint.locator("details").filter({has:helpPage.locator("summary",{hasText:"Show answer"})});
+  assert.equal(await answer.isVisible(),false,id+": Show answer waits for the hint");
+  await helpPage.clock.fastForward("00:12");await helpPage.waitForTimeout(100);
+  assert(await answer.isVisible(),id+": Show answer after the hint "+JSON.stringify(await hint.evaluate(e=>({open:e.open,html:e.outerHTML.slice(0,400)}))));
+  await answer.locator("summary").tap();
+  assert((await answer.locator("p").innerText()).trim().length>3,id+": answer text");
+  const reteach=card.getByRole("link",{name:/Reteach/});
+  assert((await reteach.getAttribute("href")).startsWith("#"),id+": Reteach links to the teaching");
+  await completeInlineLesson(helpPage);
   const saved=await helpPage.evaluate(key=>JSON.parse(localStorage.getItem("narajos.catchup.v1."+key)),year+"."+id);
-  assert.deepEqual(Object.values(saved.outcomes),Array(steps).fill("explained"));
-  assert.equal(saved.followUp,hasFollowUp?"explained":undefined);
-  await helpJourney.getByText("Review answers",{exact:true}).tap();
-  await helpJourney.getByRole("button",{name:"Check 1",exact:true}).tap();
-  assert(await helpDialog.getByText("Explanation used",{exact:true}).isVisible());
-  await helpDialog.getByRole("button",{name:"Close review",exact:true}).tap();
+  assert.equal(saved.done,true,id+": completion saved");
  }
  await helpPage.close();
  const seniorLessonIds=new Set();
@@ -394,19 +315,15 @@ try{
  }
  assert.equal(seniorLessonIds.size,48);
  await pilotPage.goto(base+"/science-catch-up/lesson/?topic=vaccine-memory&year=10");
- const seniorCheck=guide.locator(".school-check-inline");
- for(const [index,answer] of ["Specific antigens","Their immune system has already responded to its antigens.","The virus lacks the bacterial targets of antibiotics.","Those antibodies may not bind to the new pathogen’s antigens."].entries()){
-  await guide.getByRole("button",{name:/^(Check|Resume check)$/}).click();
-  if(index===0){
-   await seniorCheck.getByRole("radio",{name:"Any body cell",exact:true}).check();
-   await seniorCheck.getByRole("button",{name:"Check",exact:true}).click();
-   assert(await seniorCheck.getByRole("status").filter({hasText:"Recognition depends on the antigen"}).isVisible());
-  }
-  await seniorCheck.getByRole("radio",{name:answer,exact:true}).check();
-  await seniorCheck.getByRole("button",{name:"Check",exact:true}).click();
-  await seniorCheck.getByRole("button",{name:index===3?"Finish guided checks":"Continue",exact:true}).click();
+ await pilotPage.locator("[data-catchup-check]").first().waitFor();
+ {
+  const first=pilotPage.locator("[data-catchup-check]:not(details *)").first();
+  await first.getByRole("radio",{name:"Any body cell",exact:true}).click();
+  await first.getByRole("button",{name:"Check",exact:true}).click();
+  assert(await first.locator(".ks3-feedback").filter({hasText:"Recognition depends on the antigen"}).isVisible());
+  await completeInlineLesson(pilotPage,["Specific antigens","Their immune system has already responded to its antigens.","The virus lacks the bacterial targets of antibiotics.","Those antibodies may not bind to the new pathogen’s antigens."]);
  }
- const vaccinationRevision=guide.getByRole("link",{name:"Revise: Vaccination",exact:true});
+ const vaccinationRevision=pilotPage.locator(".school-completion").getByRole("link",{name:"Revise: Vaccination",exact:true});
  assert.equal(await vaccinationRevision.getAttribute("href"),"/gcse/#lesson-b3-vaccination");
  await vaccinationRevision.click();
  await pilotPage.waitForURL(base+"/gcse/#lesson-b3-vaccination");
@@ -416,9 +333,10 @@ try{
  await pilotPage.getByRole("link",{name:"Vaccination and the immune response",exact:true}).waitFor();
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),1);
  await pilotPage.goto(base+"/gcse/#topic-b3");
- await pilotPage.getByRole("region",{name:"Teaching and worked examples"})
+ await pilotPage.locator("details.gcse-teaching > summary").click();
+ await pilotPage.locator("details.gcse-teaching")
   .getByRole("link",{name:"Vaccination and the immune response",exact:true}).click();
- await guide.getByRole("heading",{name:"Guided checks complete",exact:true}).waitFor();
+ await pilotPage.locator(".school-completion").waitFor();
  await pilotPage.goto(base+"/science-catch-up/?year=11");
  await pilotPage.evaluate(()=>localStorage.setItem("gcse-test-progress","kept"));
  const clearCatchup=pilotPage.getByRole("button",{name:"Clear progress for these lessons",exact:true});
@@ -432,7 +350,7 @@ try{
  assert(await clearCatchup.isHidden());
  assert.deepEqual(await pilotPage.evaluate(()=>[Object.keys(localStorage).filter(k=>k.startsWith("narajos.catchup.v1.")),localStorage.getItem("gcse-test-progress")]),[[],"kept"]);
  await pilotPage.goto(base+"/science-catch-up/lesson/?topic=osmosis");
- await pilotPage.getByText("Step 1 of 4",{exact:true}).waitFor();
+ await pilotPage.locator("[data-catchup-check]").first().waitFor();
  await pilotPage.evaluate(()=>{window.name="kstest";});
  await pilotPage.goto(base+"/gcse/#topic-p2");
  await pilotPage.waitForFunction(()=>!!window.__k);
@@ -618,8 +536,6 @@ try{
  assert.equal(await f170Routes.locator('[aria-current="page"]').textContent(),"Learn");
  assert(await desktop.getByRole("heading",{name:"Topics",exact:true}).isVisible());
  const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
- assert(await examFocus.isHidden());
- await desktop.getByText("More practice options",{exact:true}).click();
  assert(await examFocus.isVisible());
  await desktop.setViewportSize({width:320,height:800});
  await checkReadingSpacing(desktop,"F170 start");
@@ -640,7 +556,7 @@ try{
  await desktop.waitForTimeout(1500);
  assert(await help.isHidden(),"Help must remain hidden until ten seconds after Hint");
  await help.waitFor({state:"visible",timeout:5000});
- assert.match(await help.innerText(),/reveal and explain the answer/i);
+ assert.match(await help.innerText(),/Show answer/);
  await help.focus();await desktop.keyboard.press("Enter");
  assert(await desktop.locator('[data-help-content]').isVisible(),"Keyboard activation must open Help");
  assert(await desktop.locator('input[name="kchoice"]').first().isChecked(),"Opening support must preserve the answer");
@@ -649,12 +565,11 @@ try{
  await desktop.getByRole("link",{name:"← Home",exact:true}).click();
  // Generated skills use the same real DOM checker and navigation protection.
  await desktop.locator('.hb-unit-list a[href="#challenge/f170"]').click();
- await desktop.getByText("More practice options",{exact:true}).press("Enter");
  await desktop.getByRole("link",{name:"Skills Practice",exact:true}).click();
  await desktop.getByRole("link",{name:"All skills",exact:true}).click();
  await desktop.waitForURL("**/#skills");
- await desktop.locator(".k-skill-card").nth(13).waitFor();
- assert.equal(await desktop.locator(".k-skill-card").count(),14);
+ await desktop.locator(".k-skill-card").nth(18).waitFor();
+ assert.equal(await desktop.locator(".k-skill-card").count(),19);
  await screen(desktop,"human-skills-desktop");
  await desktop.locator('a[href="#skills/f170/magnification"]').click();
  await desktop.getByRole("heading",{name:"Worked example",exact:true}).waitFor();
@@ -694,7 +609,6 @@ try{
  await screen(desktop,"human-skill-graph");
  await desktop.goto(base+"/human-biology/#catchup/f171",{waitUntil:"load"});
  const immuneArea=desktop.locator(".hb-unit-area-f171").filter({has:desktop.locator('a[href="#catchup/f171/3.2.2"]')});
- await immuneArea.getByText("Focused lessons",{exact:true}).press("Enter");
  await immuneArea.locator('a[href="#catchup/f171/3.2.2"]').click();
  await desktop.locator(".k-catchup-concept").waitFor({state:"visible",timeout:10000});
  assert((await desktop.locator("main").innerText()).includes("Vaccine types"),"F171 vaccine catch-up not visible");
@@ -703,7 +617,10 @@ try{
  assert((await desktop.locator("main").innerText()).includes("Key idea 2"),"Catch-up step did not advance");
  await screen(desktop,"human-vaccines");
  await desktop.goto(base+"/human-biology/#catchup/f170/3.2.1",{waitUntil:"load"});
- await desktop.locator("[data-hb-model-step]").waitFor({state:"visible"});
+ // One-page lesson: the reflex tracer sits with the pathway teaching, after the opening check.
+ const reflexOpening=desktop.locator('[data-hb-seq-card="pre"]');
+ await reflexOpening.getByText("A muscle or gland that produces a response.").click();
+ await reflexOpening.getByRole("button",{name:"Check",exact:true}).click();
  await desktop.getByText("Trace a withdrawal reflex",{exact:true}).click();
  const reflex=desktop.locator('science-sequence[kind="reflex"]');
  await reflex.locator("svg").waitFor({state:"visible"});
@@ -713,16 +630,14 @@ try{
  assert.equal(await reflexNext.getAttribute("aria-disabled"),"true");
  await reflex.getByRole("button",{name:"Previous step"}).press("Enter");
  await reflex.getByRole("status").filter({hasText:"Motor neurone"}).waitFor();
+ // 1.1.2 is a one-page lesson: its micrographs load beside the comparison table.
  await desktop.goto(base+"/human-biology/#catchup/f170/1.1.2",{waitUntil:"load"});
- await desktop.locator("[data-hb-model-step]").waitFor({state:"visible"});
- const microscope=desktop.locator("[data-hb-model-step]");
- const workedMicrograph=microscope.locator(".micrograph-single img");
- await workedMicrograph.scrollIntoViewIfNeeded();
- assert(await workedMicrograph.evaluate(async img=>{await img.decode();return img.naturalWidth===386;}));
- assert(await microscope.locator(".hb-bar-length").isVisible());
- await microscope.getByRole("button",{name:"Show next step"}).press("Enter");
- await microscope.getByRole("button",{name:"Show next step"}).press("Enter");
- await microscope.getByText(/≈ 8 µm/).waitFor();
+ await desktop.locator(".hb-sequence").waitFor();
+ const microscopeSection=desktop.locator(".hb-seq-input",{hasText:"What kind of representation am I reading?"});
+ for(const micrograph of await microscopeSection.locator("img[src$='.webp']").all()){
+  await micrograph.scrollIntoViewIfNeeded();
+  assert(await micrograph.evaluate(async img=>{await img.decode();return img.naturalWidth>0;}));
+ }
  await desktop.goto(base+"/human-biology/#catchup/f170/2.1.2",{waitUntil:"load"});
  await desktop.locator(".kc-simulation-link").waitFor({state:"visible"});
  assert((await desktop.locator(".kc-simulation-link").getAttribute("href"))==="/teaching/simulations/cardiac-cycle/","Heart concept should link to cardiac-cycle simulation");
@@ -793,8 +708,9 @@ try{
 
  await desktop.goto(base+"/human-biology/#challenge/f171/a3",{waitUntil:"load"});
  await desktop.locator(".k-question-view").waitFor({state:"visible"});
- const count=await desktop.evaluate(()=>window.KeystoneHumanChallenge?.questionCount);
- assert.equal(count,602,"Live engine did not load all questions");
+ const counts=await desktop.evaluate(()=>({engine:window.KeystoneHumanChallenge?.questionCount,bank:window.KeystoneHumanChallenges?.questions.length}));
+ assert(counts.bank>=602,"Live question bank unexpectedly reduced");
+ assert.equal(counts.engine,counts.bank,"Live engine did not load the complete question bank");
  assert((await desktop.locator("main").innerText()).length>90,"Question activity is blank");
  await desktop.locator("#site-home").click();
  const dialog=desktop.locator("#leave-dialog");
@@ -1237,9 +1153,15 @@ try{
  const route="/human-biology/#challenge/f170/p-cell-stage-metaphase";
  await navPage.goto(base+route);
  let chosenCore;
- for(let i=0;i<4;i++){
+ // Answer the first two, then move to the final challenge question; the set can hold up to 15.
+ for(let i=0;i<3;i++){
   await navPage.locator(".k-question-view").waitFor();
-  const state=await navPage.evaluate(()=>JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session")));
+  let state=await navPage.evaluate(()=>JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session")));
+  if(i===2){
+   assert(state.queue.length<=15,"Revise sets stay at 15 questions or fewer");
+   state=await navPage.evaluate(()=>{const s=JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session"));s.index=s.queue.length-1;s.phase="ask";localStorage.setItem("narajos-human-challenge-v2-session",JSON.stringify(s));return s;});
+   await navPage.reload();await navPage.locator(".k-question-view").waitFor();
+  }
   if(i===0){chosenCore=state.queue[2];assert((await navPage.locator(".k-sequence-note").innerText()).includes("1 ·"));}
   const task=await navPage.evaluate(id=>window.KeystoneHumanChallenges.questions.find(q=>q.id===id),state.queue[state.index]);
   if(task.type==="written"){
@@ -1300,7 +1222,6 @@ try{
  await navPage.getByRole("heading",{name:/main purpose of a cast/}).waitFor();
  await navPage.getByRole("link",{name:"← Leave this set"}).click();
  await navPage.locator("#leave-confirm").click();
- await navPage.getByText("More practice options",{exact:true}).click();
  await navPage.getByRole("link",{name:/Clinical case questions/}).click();
  await navPage.getByRole("link",{name:/Follow-up after screening/}).click();
  await navPage.locator("#k-written").fill("Only 45 of the 60 people with a positive screen attended follow-up.");
@@ -1648,14 +1569,12 @@ try{
   // The checks below exercise the complete lesson, including content outside the guided flow.
   lessonURL.searchParams.delete("guided");
   await navPage.goto(lessonURL.href);
-  const routedMotion=["journey-speed","balanced-moments","forces","work-done","energy-transfers","electricity","light-and-sound"].includes(lessonURL.searchParams.get("topic"));
-  if(routedMotion) await navPage.getByText("More practice",{exact:true}).click();
   await navPage.getByRole("heading",{name:"Check your understanding",exact:true}).waitFor();
-  const originalChecks=navPage.locator(routedMotion ? ".ks3-checks [data-catchup-check]" : "[data-catchup-check]");
+  const originalChecks=navPage.locator("[data-catchup-check]");
   const firstCheck=originalChecks.first();
   const topicId=new URL(path).searchParams.get("topic");
-  const pilotCount={"fair-tests":4,"states-of-matter":4,"health-and-lifestyle":5,"periodic-table":4};
-  const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 4 : /\/ks3\/lesson\//.test(path) ? 3 : 2);
+  const pilotCount={"fair-tests":3,"states-of-matter":3,"health-and-lifestyle":4,"periodic-table":3};
+  const expectedChecks=pilotCount[topicId] ?? (/\/ks3\/cells\//.test(path) ? 5 : /\/ks3\/particles\//.test(path) ? 3 : topicId === "earth-structure" ? 3 : 2);
   assert.equal(await originalChecks.count(),expectedChecks);
   await navPage.locator(".ks3-lesson figure,.ks3-lesson table").first().waitFor({state:"visible"});
   assert(await navPage.locator(".ks3-lesson .ks3-connection").first().isVisible(),"KS3 lesson is missing a recall cue");
@@ -1820,7 +1739,6 @@ try{
  const circuitOpening=navPage.locator("#catchup-evidence > figure.ks3-diagram");
  await circuitOpening.getByRole("button",{name:"Close switch in circuit A"}).click();
  await circuitOpening.getByRole("status").filter({hasText:"The lamp lights."}).waitFor();
- await navPage.getByText("More practice",{exact:true}).click();
  await navPage.getByText("Explore with PhET (optional)",{exact:true}).click();
  assert(await navPage.getByRole("link",{name:/Open Circuit Construction Kit/}).isVisible());
  await navPage.goto(base+"/ks3/lesson/?topic=balanced-moments");

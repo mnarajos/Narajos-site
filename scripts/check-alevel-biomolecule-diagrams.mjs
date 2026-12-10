@@ -41,11 +41,11 @@ try {
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     svg = await load('lipids','triglycS');
     assert.match(await svg.getAttribute('aria-label'), /Positions 1, 2 and 3 mark the top, middle and bottom/);
-    await page.getByRole('button',{name:'Position 2: empty'}).click();
+    await page.getByRole('button',{name:'Middle fatty acid chain'}).click();
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     svg = await load('proteins','dipeptide');
     assert.match(await svg.getAttribute('aria-label'), /Positions 1 to 4 mark the four successive bonds/);
-    await page.getByRole('button',{name:'Position 2: empty'}).click();
+    await page.getByRole('button',{name:'Bond between the C=O carbon and the N'}).click();
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     svg = await load('nucleic','nucleotide');
     alt = await svg.getAttribute('aria-label');
@@ -62,7 +62,7 @@ try {
       assert.match(alt, /Position 1 marks the link/);
       assert.match(alt, /position 2 marks the dashes/);
       assert.doesNotMatch(alt, /phosphodiester|hydrogen bonds/i);
-      await page.getByRole('button',{name:`Position ${position}: empty`}).click();
+      await page.getByRole('button',{name:position===1?'Bond between a phosphate and a sugar on the left strand':'Dashed lines between G and C',exact:true}).click();
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     }
     svg = await load('enzfactors','inhibGraph');
@@ -80,7 +80,7 @@ try {
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     svg = await load('atp','atpS');
     assert.match(await svg.getAttribute('aria-label'), /Positions 1, 2 and 3 mark/);
-    await page.getByRole('button',{name:'Position 3: empty'}).click();
+    await page.getByRole('button',{name:'Bond between the second and third phosphates'}).click();
     await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     for (const index of [0,1,2]) {
       svg = await load('replication','meselson',index);
