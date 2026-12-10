@@ -135,7 +135,7 @@ try {
  await page.evaluate(()=>localStorage.clear());await page.reload();
  await page.locator('#hint summary').focus();await page.keyboard.press('Enter');
  assert.equal(await page.locator('#help').count(),0);await page.clock.fastForward(10001);
- await page.getByText('Help: reveal and explain this answer').focus();await page.keyboard.press('Enter');
+ await page.getByText('Show answer').focus();await page.keyboard.press('Enter');
  assert.match(await page.locator('#help').innerText(),/2\/3/);
  await page.locator('#field-p').fill('2/3');await page.getByRole('button',{name:'Check',exact:true}).click();
  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-alevel-genetic-crosses-v1')).tasks.probability.result),'supported');

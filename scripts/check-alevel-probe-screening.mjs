@@ -72,10 +72,10 @@ try {
     assert.match(await pilot.locator('.osm-feedback').innerText(),/positive reference failed/i);
     await page.goto(at('challenge','challenge-rate'));
     await pilot.getByRole('button',{name:'Hint',exact:true}).press('Enter');
-    assert.equal(await pilot.getByRole('button',{name:/Help \(shows answer/}).count(),0);
+    assert.equal(await pilot.getByRole('button',{name:/Show answer/}).count(),0);
     await page.clock.fastForward(10000);
-    await pilot.getByRole('button',{name:/Help \(shows answer/}).waitFor();
-    await pilot.getByRole('button',{name:/Help \(shows answer/}).press('Enter');
+    await pilot.getByRole('button',{name:/Show answer/}).waitFor();
+    await pilot.getByRole('button',{name:/Show answer/}).press('Enter');
     assert.match(await pilot.locator('.osm-hints').innerText(),/36 ÷ 40/);
     assert.doesNotMatch(await pilot.locator('.osm-feedback').innerText(),/correct|independent/i,'viewing Help is neutral');
     await pilot.locator('input#osmosis-answer').fill('90');

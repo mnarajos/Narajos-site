@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="330" viewBox="0 0 280 330" role="img" aria-labelledby="title desc">
+<title id="title">DNA base pairing and transcription</title><desc id="desc">A short DNA section has template strand T A C G and partner strand A T G C, showing A pairs with T and C pairs with G. Below, messenger RNA copied from the template strand reads A U G C, with uracil in place of thymine.</desc>
+<rect width="280" height="330" rx="12" fill="#f5faf9"/>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#243e49" text-anchor="middle">
+<text x="140" y="26" font-weight="700">Bases pair: A–T and C–G</text>
+<text x="40" y="68" text-anchor="start" font-size="14">DNA</text>
+<text x="40" y="128" text-anchor="start" font-size="14">DNA</text>
+<rect x="88" y="50" width="36" height="28" rx="5" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="106" y="70">A</text><line x1="106" y1="80" x2="106" y2="108" stroke="#7b8b88" stroke-width="2" stroke-dasharray="3 3"/><rect x="88" y="110" width="36" height="28" rx="5" fill="#e6f3ef" stroke="#32776d" stroke-width="2"/><text x="106" y="130">T</text><rect x="132" y="50" width="36" height="28" rx="5" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="150" y="70">T</text><line x1="150" y1="80" x2="150" y2="108" stroke="#7b8b88" stroke-width="2" stroke-dasharray="3 3"/><rect x="132" y="110" width="36" height="28" rx="5" fill="#e6f3ef" stroke="#32776d" stroke-width="2"/><text x="150" y="130">A</text><rect x="176" y="50" width="36" height="28" rx="5" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="194" y="70">G</text><line x1="194" y1="80" x2="194" y2="108" stroke="#7b8b88" stroke-width="2" stroke-dasharray="3 3"/><rect x="176" y="110" width="36" height="28" rx="5" fill="#e6f3ef" stroke="#32776d" stroke-width="2"/><text x="194" y="130">C</text><rect x="220" y="50" width="36" height="28" rx="5" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="238" y="70">C</text><line x1="238" y1="80" x2="238" y2="108" stroke="#7b8b88" stroke-width="2" stroke-dasharray="3 3"/><rect x="220" y="110" width="36" height="28" rx="5" fill="#e6f3ef" stroke="#32776d" stroke-width="2"/><text x="238" y="130">G</text>
+<text x="140" y="168" font-size="14">Template strand (bottom) is copied</text>
+<path d="M140 178v30" stroke="#243e49" stroke-width="2.5"/><path d="M133 201l7 10 7-10" fill="#243e49"/>
+<text x="140" y="238" font-weight="700">Transcription</text>
+<text x="40" y="276" text-anchor="start" font-size="14">mRNA</text>
+<rect x="88" y="258" width="36" height="28" rx="5" fill="#fff4e6" stroke="#a5672a" stroke-width="2"/><text x="106" y="278">A</text><rect x="132" y="258" width="36" height="28" rx="5" fill="#fff4e6" stroke="#a5672a" stroke-width="2"/><text x="150" y="278">U</text><rect x="176" y="258" width="36" height="28" rx="5" fill="#fff4e6" stroke="#a5672a" stroke-width="2"/><text x="194" y="278">G</text><rect x="220" y="258" width="36" height="28" rx="5" fill="#fff4e6" stroke="#a5672a" stroke-width="2"/><text x="238" y="278">C</text>
+<text x="140" y="314" font-size="14">RNA has U (uracil) in place of T</text>
+</g></svg>

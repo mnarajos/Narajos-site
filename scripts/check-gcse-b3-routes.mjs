@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 
 // Positions are 1-based source order, before question shuffling. Assert the
 // authored prompt, type and tier as well so a future insertion cannot silently
@@ -84,13 +85,8 @@ try {
  // originating Exam traps destination through the full guided-check flow.
  await page.evaluate(()=>localStorage.removeItem('narajos.catchup.v1.10.vaccine-memory'));
  await page.goto(base+'/science-catch-up/lesson/?topic=vaccine-memory&year=10&from=gcse&revise=traps');
- const guided=page.locator('.school-journey'),check=guided.locator('.school-check-inline');
- for(const answer of ['Specific antigens','Their immune system has already responded to its antigens.','The virus lacks the bacterial targets of antibiotics.','Those antibodies may not bind to the new pathogen’s antigens.']){
-  const open=guided.getByRole('button',{name:/^(Check|Resume check)$/});if(await open.isVisible())await open.press('Enter');
-  await check.getByRole('radio',{name:answer,exact:true}).check();await check.getByRole('button',{name:'Check',exact:true}).press('Enter');
-  await check.getByRole('button',{name:/^(Continue|Finish guided checks)$/}).press('Enter');
- }
- assert.equal(await guided.locator('.school-completion').getByRole('link',{name:'Revise: Exam traps: Infection and response',exact:true}).getAttribute('href'),'/gcse/#lesson-b3-traps');
+ await completeInlineLesson(page,['Specific antigens','Their immune system has already responded to its antigens.','The virus lacks the bacterial targets of antibiotics.','Those antibodies may not bind to the new pathogen’s antigens.']);
+ assert.equal(await page.locator('.school-completion').getByRole('link',{name:'Revise: Exam traps: Infection and response',exact:true}).getAttribute('href'),'/gcse/#lesson-b3-traps');
  async function loadSource(set,index,prompt,type,tier='F'){
   await page.goto(base+`/gcse/#lesson-b3-${set}`);
   const source=await page.evaluate(i=>window.__k.ev(`JSON.stringify(L.c.qs[${i}-1])`),index);

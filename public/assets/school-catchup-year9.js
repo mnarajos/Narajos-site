@@ -1,3 +1,4 @@
+import { applyNotices } from "./school-catchup-notices.js";
 import { applyYear9Scaffolds } from "./school-catchup-year9-scaffolds.js";
 import { question } from "./school-catchup-journey.js";
 
@@ -114,10 +115,10 @@ export const year9 = {
       ["During the fall", "Energy is transferred into the kinetic store"],
       ["During and after impact", "Energy is transferred to thermal stores. Some is transferred by sound."]]],
     [
-      q("Which store gains energy while the ball speeds up?", "Kinetic store", "A moving object has energy in its kinetic store.", "Chemical store", "Gravitational potential store"),
-      guided("The final speed is zero. Look for transfers made during the impact.",
-        q("Why can surfaces warm up when the ball stops?", "Energy has been transferred to thermal stores.", "A decrease in kinetic energy can be accounted for by transfers elsewhere.", "The ball creates extra energy on contact.", "Stopping destroys its energy.")),
-      q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It vanishes when the speed reaches zero.", "It all returns to a gravitational potential store.")
+      teach("Stores during the fall", "Energy is stored in different ways. A raised ball has energy in a gravitational potential store. As it falls and speeds up, energy is transferred to its kinetic store.", q("Which store gains energy while the ball speeds up?", "Kinetic store", "A moving object has energy in its kinetic store.", "Chemical store", "Gravitational potential store")),
+      teach("Energy after the impact", "When the ball stops, its kinetic store is empty, but the energy has not gone. It is transferred to the thermal stores of the ball and the surface, and some spreads out as sound.", guided("The final speed is zero. Look for transfers made during the impact.",
+        q("Why can surfaces warm up when the ball stops?", "Energy has been transferred to thermal stores.", "A decrease in kinetic energy can be accounted for by transfers elsewhere.", "The ball creates extra energy on contact.", "Stopping destroys its energy."))),
+      teach("Braking", "Brakes use friction to slow a bicycle. Friction transfers energy from the cyclist’s kinetic store to thermal stores in the brakes and the surroundings.", q("A cyclist brakes until the bicycle stops. What happens to much of the energy from the kinetic store?", "It is transferred to thermal stores and spreads to the surroundings.", "Braking transfers energy as the bicycle slows. The brakes can warm up.", "It vanishes when the speed reaches zero.", "It all returns to a gravitational potential store.")),
     ],
     q("Why does a bouncing ball reach a lower height each time?", "Some energy spreads to the surroundings at each bounce.", "Less energy returns to the ball’s kinetic and gravitational potential stores after each impact.", "Energy is destroyed on each impact.", "Its weight rises after each bounce.")),
 
@@ -200,3 +201,4 @@ export const year9 = {
 };
 
 applyYear9Scaffolds(year9);
+applyNotices(year9);

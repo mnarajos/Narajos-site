@@ -15,6 +15,6 @@
 <text x="94" y="255" text-anchor="middle">Nucleolus</text><path d="M94 239v-27" stroke="#69447f"/>
 <text x="190" y="62">Nuclear</text><text x="190" y="80">envelope</text><path d="M190 84l-32 22" stroke="#69447f"/>
 <text x="204" y="113">Pore</text><path d="M202 117l-26 16" stroke="#263e4a"/>
-<text x="169" y="185" font-size="13">mRNA and</text><text x="169" y="203" font-size="13">subunits exit</text>
+<text x="185" y="185" font-size="13">mRNA and</text><text x="185" y="203" font-size="13">subunits exit</text>
 <text x="140" y="284" text-anchor="middle">Nucleolus: rRNA and subunits</text>
 </g></svg>

@@ -159,7 +159,7 @@ export const topics = {
     parts: {
       A: part(203, 77, "Moving contact at the top", "Switch", "Opens or closes the circuit."),
       B: part(476, 198, "Circle with a cross", "Lamp", "Lights when enough current flows through it."),
-      C: part(273, 275, "One long line and one short line", "Cell", "Provides a potential difference.")
+      C: part(273, 275, "One long line and one short line", "Cell", "Pushes charge around the complete circuit.")
     },
     questions: [
       label(["A", "B", "C"], "Identify components by their standard circuit symbols."),

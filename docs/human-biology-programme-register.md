@@ -1,5 +1,13 @@
 # F170/F171 programme coordination register
 
+## Coordination checkpoint · 10 December 2026
+
+Owner: coordinating chat. #368's F171 simulation link and #369's corrected feedback documentation are merged; Cloudflare reported successful builds for both. Combined Human Biology, question-bank and site checks passed, as did the full bacteria-simulation browser walkthrough for A-level and Human Biology using installed Chromium. Main contains 132 F170 and 68 F171 flashcards at this checkpoint; these are card counts, not distinct objectives.
+
+Priority review queue: #381 → #382 → #384 (121 proposed varied-format questions) needs scientific, feedback and demand review before release. Initial #381 findings include the unsupported rule that only organism evidence confirms a diagnosis (`var-f171-fasciolosis-evidence`), an overconfident inhibitory-substance conclusion (`var-f170-microbiota-mechanism`), and ordinary-demand items labelled stretch (for example `var-f171-syndrome-best` and `var-f170-scale-bar`). These are initial findings, not an exhaustive review of all three batches. #401's hosted validation failed the written-draft/review recovery assertion; 15 candidate and 15 baseline local runs passed, and the failed hosted job was rerun for diagnosis. Keep it unmerged until validation and browser review are complete.
+
+Remaining coordinator work: reconcile the independently reviewed viral batch #293 with the merged question-growth safeguard and current main; review overlapping older #257/#264/#266/#279 drafts against the newer bank batches; update assessed-objective and route inventories after integration; retain progress compatibility. F170-owned teaching drafts remain for staged review. Wider F171 content work and full assistive-technology testing remain deferred under the user's instructions; the complete statement-level audit is still unfinished. F172–F177 changes such as #400 need their separately commissioned scope and are not part of this examined-unit release queue.
+
 Updated 4 December 2026. Owner: coordinating chat. This is a working coordination record, not a second curriculum or diagram audit.
 
 ## Baseline and evidence
@@ -12,13 +20,19 @@ Supplied 4 December: the three archives contain readable PDFs for F170 January a
 
 Additional evidence supplied 4 December: examiner reports for F170 January and June 2026 and F171 June 2026; candidate-style answers for F170 and F171; and F170 summer 2026 candidate exemplars. All six PDFs opened and yielded extractable text. Their substantive commentary and any image-based candidate work remain to be reviewed; use them internally to inform response precision and feedback without reproducing live assessment content or candidate responses.
 
+## Live assessment calibration · internal use
+
+The supplied F170 January and June 2026 papers and mark schemes and the corrected F171 June paper and mark scheme were inspected for structure, not copied into student content. Extracted tariffs sum to 60 marks in each paper: F170 January uses 1–3-mark parts, F170 June 1–4-mark parts, and F171 June includes 1–3-, 6- and 9-mark parts. These observations describe these papers only and do not predict future topic frequency or guarantee future tariffs.
+
+Both F170 papers use concise knowledge and linked explanatory responses alongside diagram interpretation and calculation; the F171 paper includes data interpretation and extended analysis/discussion. Retain precise, short F170 recall and explanations alongside visual and mathematical application. In F171 teach how to connect evidence, biological knowledge and a qualified judgement, then practise it independently. The mark schemes distinguish accepted alternatives from answers that do not earn credit; feedback should explain the scientific distinction without requiring verbatim wording. Continue to check figures visually, numerical methods and every item against the current specification: extracted text and tariff counts are not a complete paper analysis or evidence of measured question difficulty. Do not reproduce the papers' scenarios, images, datasets or mark-scheme language on the public site.
+
 ## Ownership and first batches
 
 | Owner | First batch | Status and dependency |
 | --- | --- | --- |
-| F170 chat | Organelle teaching and recall, plus further small topic batches. | Draft PR #232; further drafts #236–#241. They overlap each other and need serial integration and fresh-main validation. #232 reports missing upper-demand organelle practice. |
-| F171 chat | Screening, diagnosis and monitoring teaching and application. | Draft PR #233 adds teaching and 12 recall cards; extended monitoring-method Challenge remains a shared dependency. Reconcile ledger statuses after review and integration. |
-| Coordinator | Shared engine, route allocation, cross-unit standard, inventories and integration. | PR #235 merged; refreshed shared test accepts card additions and checks displayed totals. Review and integrate unit drafts against current main. Whole-unit inventory and route allocation remain open. |
+| F170 chat | Organelle and virus teaching and recall, plus further small topic batches. | #232, #238 and #239 merged: organelle, virus and microbiota teaching and 19 new cards in total. Other F170 drafts overlap and need serial integration and fresh-main validation. Independent upper-demand, unfamiliar image and virus-size calculation practice remain incomplete. |
+| F171 chat | Screening, diagnosis and monitoring teaching and application. | #233 and #285 merged: comparison teaching, monitoring reasoning and 14 new recall cards in total. Extended monitoring-method Challenge, further independent care-episode comparisons and teacher/screen-reader review remain open. |
+| Coordinator | Shared engine, route allocation, cross-unit standard, inventories and integration. | PR #235 merged; refreshed shared test accepts card additions and checks displayed totals. #254 merged at `78381711`: unit Revise includes ordinary application, with per-unit mixed sessions isolated from legacy core sessions after static review and discard-isolation checks; #269 merged and its reflow CSS is served in production. The fix preserves card data and saved progress; full screen-reader review remains open. Whole-bank demand and objective audits remain open. |
 
 ## Shared design and integration rules
 
@@ -44,6 +58,35 @@ At main `c1204614`, the loaded fixed bank (bank, extensions, question families a
 | F171 | 240 | 36 / 61 / 103 / 40 | 122 single, 6 order, 4 diagram, 13 multi, 9 number, 16 match, 68 written, 2 best | 43 / 86 | 42 |
 
 For route interpretation see the shared route audit above: unit Revise currently selects core; area Revise uses non-stretch; Challenge uses stretch; direct, mixed and case routes overlap these pools. These are not disjoint route inventories. Total distinct assessed objectives are **not yet established**: different families and untagged questions can overlap in purpose, and teaching, visual, generated-skill and self-review coverage need item-level review. #257 proposes one additional F171 written Challenge objective but is not in this baseline. Recount against actual main after each merged batch, and record distinct objectives only after mapping them.
+
+After #232, main `548304bd` has 117 F170 cards (up five) and 42 F171 cards. The fixed question-bank baseline above is unchanged by that teaching batch. #232 records nine organelle cards and nine local retrieval objectives; these are not a unit-wide distinct-objective count. Saved sessions and the 75 existing Catch-up routes were checked on the PR; hosted checks passed. The live site served all five new card IDs after merge; this verifies availability of the data, not the full production student journey.
+
+After #233, main `7a10c22c` has 117 F170 and 54 F171 cards. The F171 addition comprises 12 recall cards; the fixed question-bank baseline above remains unchanged. Existing F171 card IDs and prior review records were checked, and scratch integration with #232 passed Human Biology, question-bank, skills and site checks. Cloudflare reported a successful `main` build at `d3ac69a4`, and the live F171 card file served two distinctive new entries. A scoped production Chromium check at 320 and 1280 CSS pixels opened the F170 organelle and F171 monitoring lessons without page overflow, and verified that an F170 and an F171 card retained their item and typed draft after reload and allowed reveal and self-rating. This is not a full production journey or screen-reader review.
+
+After #285, main `6aa0144b` has 117 F170 and 56 F171 cards. It adds two F171 recall cards, a worked care-episode comparison, monitoring teaching and a written Learn follow-up; these deepen existing mapped objectives rather than establish new unit-wide objective counts. All 54 earlier card positions remain; one stem was clarified while its ID and answer were retained. Combined content, question-bank, skills and site checks and phone/desktop route checks passed. The live F171 card file served both new entries after merge; this verifies data availability, not a complete production journey.
+
+After #238, main `e60fb730` has 123 F170 and 56 F171 cards. The virus batch adds six F170 cards, explicit teaching and guided practice, with no new fixed-bank questions or variants. Its section records eight broad overlapping editorial objective clusters, not a count of distinct unit objectives. The revised diagram callouts were independently inspected; all hosted checks and an independent 76-route Catch-up regression passed. A scratch combination with #285 passed the content, question-bank, skills and site checks. The live F170 card file served all six new IDs; this verifies data availability, not a complete production journey.
+
+## F171 priority batch integration · 5 December 2026
+
+PRs #296, #299, #302, #304, #308 and #319 were independently reviewed and merged serially through `cb9b26d6`. They add health terminology, renal-management and innate-defence teaching, an analytics workflow, and self-reviewed immune-dysfunction and airway extended responses. The first four batches add 12 cards: the combined bank now has 123 F170 and 68 F171 cards; the two written follow-ups add no bank cards. Existing IDs were preserved. Each scratch integration passed Human Biology, question-bank, generated-skills and site checks, and its affected lesson was opened at 320 and 1280 CSS pixels. Hosted checks passed on the reviewed heads. A later successful `78381711` production build contains all six; the live F171 teaching file served both extended-response additions. These batches do not complete the F171 statement-level audit or establish unit-wide distinct-objective counts. Full assistive-technology testing is deferred until the majority of the website is complete.
+
+## F170 microbiota integration · 5 December 2026
+
+PR #239 merged at `c354204a`: microbiota mechanisms, intervention limits, guided checks and eight recall cards. Current combined counts are 131 F170 and 68 F171 cards. The F170 ledger documents the specification/evidence tension: FMT for obesity remains investigational, and screening reduces rather than eliminates risk. Independent microbiota application and upper-demand questions remain open. Combined content, question-bank, skills and site checks and targeted phone/desktop rendering passed; the live card file served all eight new IDs. Full assistive-technology review is deferred until most of the website is complete.
+
+## Visual-literacy learning audit · initial sample
+
+This records learning and assessment demands, not a second anatomical-accuracy audit; see #230 and the unit ledgers for figure quality and statement-level evidence. References below establish examples, not exhaustive unit coverage.
+
+| Unit and progression | Existing evidence | Remaining assessment gap |
+| --- | --- | --- |
+| F170: interpret tissue structure using visible evidence | Lesson `3.3.1` models tissue features; `cell-testis-photo-evidence` uses a credited micrograph and asks students to select an interpretation supported by its spatial arrangement, with feedback on alternatives. | Establish whether students independently transfer the same criteria to a genuinely unfamiliar field and can generate their own justification; a selected option is not equivalent evidence of an independent written explanation. |
+| F170: organelles and other micrographs | Lesson `1.1.3` includes an ER drawing and pancreatic TEM; ledger row `1.1.2-r07` identifies further unfamiliar-image gaps. | Audit independent recognition and visible evidence for other required organelles and anatomical sections, including comparison between representations; do not infer this from the presence of a teaching image. |
+| F170: size and measurement | The curriculum register links the red-cell scale-bar teaching example and `p-cell-actual-width-diagnostic`; existing skills practice provides generated calculations. | Check transfer to unfamiliar scales, unit selection and measurement conditions, including responsive or printable validity; record which tasks require method selection rather than supplied substitution. |
+| F171: compare evidence across conditions | `f171-rested-pressure-interpret` requires comparison of a tabulated set of readings and conditions; feedback distinguishes a missing measurement from zero and association from cause. | Audit independent interpretation of graphs and physiological traces, trends and uncertainty in unfamiliar but accessible clinical contexts; tabular interpretation alone does not establish coverage. |
+
+For both units audit the full progression from labelled teaching to independent recognition, localisation, evidence-based identification, comparison, scale and model limitations. Record any new visual's provenance, licence and accessibility in its existing figure documentation; retain uncued representations and do not rely on colour alone.
 
 ## Outstanding programme work
 
