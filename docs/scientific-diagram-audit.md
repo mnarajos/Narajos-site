@@ -3707,6 +3707,8 @@ ATP bond recheck: inspected the actual Topic 1 question in the normal A-level re
 
 Coordination: PR #457 merged the P0 GCSE same-mass particle and A-level mitochondrion repairs and updated this audit document. Preserve both the merged repairs and the subsequent audit entries during integration; do not duplicate those product changes. PR #443.
 
+Coordination update: open PR #471 proposes the separately owned Year 9 osmosis, breathing-out, oviduct and gamma-penetration scientific repairs and edits this audit document. Its results are not treated as merged here. Reconcile its current head and preserve both sets of audit findings if it integrates; avoid competing edits to its figures. See Git history.
+
 Integration rehearsal: `git merge-tree --write-tree` between this branch at `3736040` and PR #457 head `c8c917a` reports content conflicts in this document and `public/alevel/catchup-figures.js`. This is a dry run, not an integrated or tested result. Recheck both current heads and resolve each conflict while preserving both PRs' scientific changes and audit history. PR #443.
 
 | Diagram and current context | Finding and proposed change | Priority / status | Could a short GIF help? |
