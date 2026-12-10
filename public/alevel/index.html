@@ -6389,7 +6389,7 @@ function renderExtra(q){
    return q.mode==="spot"?'<button type="button" class="tgt spot" data-k="'+i+'" aria-pressed="false" aria-label="'+esc(nm)+'" style="left:'+(x/VW*100).toFixed(2)+'%;top:'+(y/VH*100).toFixed(2)+'%"></button>'
     :'<button type="button" class="tgt'+(x/VW<0.18?' al':x/VW>0.82?' ar':'')+'" data-k="'+i+'" aria-label="Position '+(i+1)+': empty" style="left:'+(x/VW*100).toFixed(2)+'%;top:'+(y/VH*100).toFixed(2)+'%">'+(i+1)+'</button>';}).join("");
   var si=fh.indexOf("<svg"),ei=fh.indexOf("</svg>")+6;
-  var fig='<figure class="fig">'+fh.slice(0,si)+'<div class="tapwrap'+(["pedRec","pedDom","pedXrule"].indexOf(q.fig)>=0?' pedigree-tap':'')+'">'+fh.slice(si,ei)+bt+'</div>'+(q.fig==="apGraph"?apAxisCaption():q.fig==="gelFig"?gelCaption():'')+fh.slice(ei)+'</figure>';
+  var fig='<figure class="fig">'+fh.slice(0,si)+'<div class="tapwrap'+(["pedRec","pedDom","pedXrule","pedX"].indexOf(q.fig)>=0?' pedigree-tap':'')+'">'+fh.slice(si,ei)+bt+'</div>'+(q.fig==="apGraph"?apAxisCaption():q.fig==="gelFig"?gelCaption():'')+fh.slice(ei)+'</figure>';
   if(q.mode==="spot")return '<p class="hint">'+(q.tip||'Tap your answer on the diagram.')+'</p>'+fig;
   var ch=shuffle(q.labels.concat(q.extra||[]).map(function(_,i){return i;}));
   return '<p class="hint">Tap a label and a numbered circle, in either order, or drag a label onto a circle. Tap a placed label on the diagram to remove it.'+(q.extra?' One label is not needed.':'')+'</p>'+fig+
