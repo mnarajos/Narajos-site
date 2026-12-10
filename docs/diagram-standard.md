@@ -109,11 +109,14 @@ Ask of every figure: **what will a less secure student take from this that is wr
 Students move between topics, so conventions should not change between pages. The settled ones are recorded in the [visual conventions](visual-conventions.md#science-figure-conventions):
 
 - the cathode on the left and the anode on the right in electrolysis
-- oxygen red, carbon dioxide black, and glucose green, purple or light brown, adjusted only when a figure needs the items kept apart
+- oxygen red, carbon dioxide black, glucose green, purple or light brown, and water blue, adjusted only when a figure needs the items kept apart
 - atoms, ions, electron shells and lattices drawn as they are in AQA GCSE exam papers
 - conventional current as the default, with electron flow only when the lesson is about electrons, and each labelled when both appear
+- oxygenated blood red and deoxygenated blood blue, with arrows in the direction of flow
+- light rays as straight arrowed lines with a dashed normal
+- thermal energy arrows from the hotter place to the cooler place
 
-Still to settle: the colour of water, and the direction of the arrows for blood flow, light and heat.
+Each course follows its own specification where that sets a form: AQA GCSE for KS3 and GCSE, AQA A-level for A-level Biology, and OCR for Human Biology.
 
 Until a convention is settled, follow the one already used on the course and do not mix them within a lesson.
 

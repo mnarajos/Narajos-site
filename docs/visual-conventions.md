@@ -20,11 +20,19 @@ Use these conventions alongside the [learning and UI standards](learning-and-ui-
 
 ## Science figure conventions
 
-These conventions are settled for KS3 and GCSE science figures, so that a student meets the same drawing in every lesson. The [diagram standard](diagram-standard.md) explains why, and the [diagram audit checklist](diagram-audit-checklist.md) checks figures against it.
+These conventions are settled so that a student meets the same drawing in every lesson. The [diagram standard](diagram-standard.md) explains why, and the [diagram audit checklist](diagram-audit-checklist.md) checks figures against it.
+
+**Which course sets the form.** KS3 and GCSE figures follow AQA GCSE exam papers and mark schemes. A-level Biology figures follow AQA A-level presentation. Human Biology figures follow the OCR specification's form where it sets one, and otherwise the conventions below. Where a course does not set a form, use the conventions below. Do not invent a different style for one lesson.
 
 - **Electrolysis electrodes.** Draw the cathode (negative) on the left and the anode (positive) on the right. Label each electrode with its name and sign, for example "− cathode" and "+ anode".
-- **Gas and molecule colours.** Oxygen is red and carbon dioxide is black. Glucose is green, purple or light brown. Colour is a default, not a rule: change it when another part of the same figure already uses that colour, so every item stays distinguishable. Always label the item as well, because colour never carries the meaning alone. Where a figure may show on a dark background, give black items a light outline.
-- **Atoms, ions, electron shells and lattices.** Draw them the way they appear in AQA GCSE exam papers and mark schemes. Do not invent a different style for a lesson.
+- **Gas, molecule and water colours.** Oxygen is red, carbon dioxide is black, glucose is green, purple or light brown, and water is blue. Use a paler blue for the water itself and a darker blue for any arrows or ions in the same figure. Colour is a default, not a rule: change it when another part of the same figure already uses that colour, so every item stays distinguishable. Always label the item as well, because colour never carries the meaning alone. Where a figure may show on a dark background, give black items a light outline.
+- **Atoms, ions, electron shells and lattices.** Draw them as they appear in AQA GCSE exam papers and mark schemes.
 - **Current.** Draw conventional current, from the positive terminal round to the negative terminal, as the default. Draw electron flow only when the lesson is specifically about electrons. A figure that shows both labels each arrow ("conventional current" and "electron flow") or says which is which in its caption.
+- **Blood.** Show oxygenated blood in red and deoxygenated blood in blue, with arrows in the direction the blood flows: from the heart out through arteries, and back through veins. State in the caption that blue is a convention, because deoxygenated blood is dark red.
+- **Light.** Draw a ray as a straight line with an arrowhead pointing the way the light travels, from the source towards the object or eye. Draw the normal as a dashed line. Use a dark amber for rays, never yellow on a pale background.
+- **Thermal energy.** Draw an arrow from the hotter place to the cooler place, labelled "thermal energy" in the lesson's own words, in orange-red. Show hotter regions in warmer colours and cooler regions in cooler colours, and never use red for the cold side. When a figure shows radiation such as infrared, label that arrow by its name and say what its colour means in the caption.
 
-Figures checked on 10 December 2026: the two drawn electrolysis figures ("Electron gain at the cathode" and "Electrode half-equations" in `gcse-more-step-visuals.js`) already have the cathode on the left and the anode on the right.
+Figures checked on 10 December 2026:
+
+- The two drawn electrolysis figures ("Electron gain at the cathode" and "Electrode half-equations" in `gcse-more-step-visuals.js`) already have the cathode on the left and the anode on the right.
+- The Human Biology circulation figure (`f170-circulation-path.svg`) shades the right side of the heart purple and the left side orange, not blue and red. It is labelled in words, so it is not wrong, but it does not follow the blood convention. Deferred until the owner decides whether to recolour it.
