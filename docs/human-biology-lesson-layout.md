@@ -56,3 +56,10 @@ Plus one clarification of our own: a line under the tabs says the topic-wide Rev
 - Where In context lessons belong to a section with no main lesson yet (F171 1.3.1), the section number and spec wording appear as an unlinked heading.
 - F171 topic overview lessons (a1–a5) are labelled "Topic overview".
 - Spec wording and short titles live in `specTitles` and `contextTitles` in `companion.js`. Tests updated for the new link names.
+
+## Clarity pass (10 December)
+
+- Unit overview: no Learn/Revise/Challenge tabs. Step 1 "Start with a topic" (numbered topic cards with "x of y lessons done"); step 2 "Then practise the whole unit" (Revise, Challenge, Flashcards, Skills practice as icon buttons); "Other ways to practise" as a quieter list.
+- Topic page: one-line instruction ("Work down the list. Each lesson opens on Learn. The tabs above practise the whole topic."). The first lesson not marked done is highlighted "Up next"; done lessons show a green "Done" chip.
+- Lesson Next steps: "Mark lesson as done" toggle (saved on this device only, key `narajos-hb-lessons-done`), then Revise this lesson, then previous/next.
+- Typography aligned with A-level Learn pages: body 16px, line-height 1.62, paragraph gap 0.55em; lesson section headings 19px / 1.3; lists indented 1.25em. Fonts, colours and graphics may differ by course; these sizes and spacings may not.

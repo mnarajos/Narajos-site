@@ -119,6 +119,7 @@ try{
  assert(await scienceSkills.getByRole("heading",{name:"Measure the distance",exact:true}).isVisible());
  assert(await pilotPage.getByRole("heading",{name:"Check your understanding",exact:true}).isVisible());
  assert.equal(await pilotPage.locator("[data-ks3-transfer] textarea").count(),1);
+ assert(await pilotPage.getByRole("button",{name:"Try the written Challenge",exact:true}).isVisible());
  await pilotPage.goto(base+"/science-catch-up/?year=8");
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),13);
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
@@ -131,6 +132,7 @@ try{
  await pilotPage.goto(base+"/ks3/cells/");
  assert.match(await pilotPage.locator(".page-hero .lead").innerText(),/What do cells look like\?/);
  assert.match((await pilotPage.locator(".ks3-cell-functions").allInnerTexts()).join(" "),/Mitochondria\s+are the site of aerobic respiration/);
+ await pilotPage.goto(base+"/ks3/cells/?route=challenge");
  const cellsAnswer=pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true});
  await cellsAnswer.fill("A cell wall supports the leaf cell.");
  await pilotPage.reload();
@@ -139,6 +141,7 @@ try{
  assert(await pilotPage.locator("[data-ks3-transfer]").getByText(/The cell wall supports the plant cell/).isVisible());
  await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
  assert(await pilotPage.getByRole("heading",{name:"Warm the ice",exact:true}).isVisible());
+ await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1&route=challenge");
  assert(await pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true}).isVisible());
  // The boiling application is the third Revise question.
  await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1&route=revise&task=3");
@@ -530,11 +533,11 @@ try{
  assert.equal(await desktop.locator(".hb-nea-list a").count(),6);
  assert.equal(await desktop.locator("main").evaluate(el=>getComputedStyle(el).outlineStyle),"none","Main-content focus outline should not frame the whole app");
  await desktop.goto(base+"/human-biology/#challenge/f170");
- const f170Routes=desktop.getByRole("navigation",{name:"Learning routes"});
- assert.deepEqual(await f170Routes.locator("a").evaluateAll(links=>links.map(a=>a.hash)),
-  ["#unit/f170","#unit/f170?route=revise","#unit/f170?route=challenge"]);
- assert.equal(await f170Routes.locator('[aria-current="page"]').textContent(),"Learn");
- assert(await desktop.getByRole("heading",{name:"Topics",exact:true}).isVisible());
+ // Unit overview: step 1 topics, step 2 whole-unit Revise/Challenge links (no competing route tabs).
+ assert.equal(await desktop.getByRole("navigation",{name:"Learning routes"}).count(),0);
+ assert(await desktop.getByRole("heading",{name:/Start with a topic/}).isVisible());
+ assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=revise"]').count(),1);
+ assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=challenge"]').count(),1);
  const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
  assert(await examFocus.isVisible());
  await desktop.setViewportSize({width:320,height:800});
@@ -1639,6 +1642,7 @@ try{
  await navPage.getByText("Compare with an example plan",{exact:true}).press("Enter");
  assert(await navPage.getByText(/Other valid controls include/).isVisible());
  assert.equal(await releasePlan.inputValue(),"Keep the ramp surface and ramp angle the same.");
+ await navPage.goto(base+"/ks3/lesson/?topic=fair-tests&route=challenge");
  await navPage.locator("#sugar-investigation-plan").fill("Keep the mass of sugar and volume of water the same.");
  await navPage.setViewportSize({width:320,height:800});
  await checkReadingSpacing(navPage,"KS3 fair-test variables");
@@ -1840,6 +1844,7 @@ try{
  await cellCheck.getByRole("button",{name:"Check",exact:true}).click();
  const cellFeedback=cellCheck.locator(".ks3-feedback").filter({hasText:"The cell wall gives the cell support"});
  await cellFeedback.locator('[data-learning-feedback="correct"]').waitFor();
+ await navPage.goto(base+"/ks3/cells/?route=challenge");
  await navPage.getByText("Compare your explanation",{exact:true}).click();
  assert(await navPage.getByText(/The cell wall supports the plant cell/).isVisible());
 
