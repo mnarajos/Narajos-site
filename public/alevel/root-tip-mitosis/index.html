@@ -641,7 +641,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?latestRun(t.m,t.need,t.filt):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
@@ -1399,6 +1399,7 @@ const SECTIONS=[
    if(Math.abs(u-e*2.6)>.35&&Math.abs(u-c.h)>1.5)return finish(t,false,Math.abs(u-e/2.6)<.2?"Multiply by 2.6, do not divide.":Math.abs(u-e*2.5)<.3?"Use your calibrated value, 2.6 µm.":"Length = eyepiece units × 2.6 µm.");
    finish(t,true);}},
  {id:"c16",type:"multi",panel:{diag:"drawA"},title:"Spot the faults in a drawing",skill:"Recognise faults in a scientific drawing",
+  hint:"Compare the outlines, cell interiors and labels with scientific drawing conventions. What information should accompany a drawing?",
   q:"Which faults does this drawing have? Select all that apply.",
   opts:[{t:"Shading inside the cells",ok:true,fb:"Drawings use outlines only: no shading or colouring."},{t:"Sketchy, doubled outlines",ok:true,fb:"Each line should be single, clear and continuous."},{t:"Label lines with arrowheads that cross",ok:true,fb:"Label lines are ruled, end at the structure and do not cross."},{t:"No title, magnification or scale",ok:true,fb:"A drawing needs a title and the magnification or a scale bar."},{t:"Too many cells drawn",ok:false,fb:"Two cells is fine: draw no more than two or three."},{t:"Labels written outside the drawing",ok:false,fb:"Labels belong outside the drawing: that is correct."}],
   why:"AQA drawing rules: pencil outlines with no shading; clear, single lines; accurate relative sizes; ruled label lines that do not cross; a title and the magnification or scale."},
@@ -1521,6 +1522,7 @@ const SECTIONS=[
   hint:"Match the units first. How can the lined-up scales give a length per eyepiece unit, and how can that calibrate the nucleus measurement?",
   v:[{q:"At ×400, 40 eyepiece units line up with 0.1 mm on a stage micrometer. A nucleus is 5 eyepiece units across. What is its diameter in µm?",ans:()=>12.5,errs:()=>[[.0125,"That is in mm."],[2,"Each eyepiece unit is 100 µm ÷ 40 = 2.5 µm; multiply by 5."]],why:()=>"1 eyepiece unit = 100 µm ÷ 40 = 2.5 µm; 5 × 2.5 = 12.5 µm."}]},
  {id:"a7",type:"multi",title:"Plan an investigation",skill:"Plan valid controls for a mitotic index investigation",
+  hint:"Which factors besides temperature could affect the result or its measurement? How could sampling avoid bias?",
   q:"Plan to find the effect of temperature on the mitotic index of onion roots. Which belong in a valid plan? Select all that apply.",
   opts:[{t:"Roots of the same age, grown in the same conditions apart from temperature",ok:true,fb:"Controls other factors affecting growth."},{t:"The same distance from the tip: the final 1 mm",ok:true,fb:"The index changes along the root."},{t:"The same acid concentration and time",ok:true,fb:"Controls how well cells separate."},{t:"Several independently treated plants at each temperature, several random fields per root",ok:true,fb:"Replicates and representative counts."},{t:"Count only the fields with the most dividing cells",ok:false,fb:"That biases the index upwards."},{t:"Use a different stain at each temperature",ok:false,fb:"Stain should be kept the same."}],
   why:"Change only the temperature, sample the same part of each root, prepare slides identically and replicate with independently treated plants."},
