@@ -9,6 +9,8 @@ import { photo } from './catchup-photos.js';
 const readableLabels = art => art.replace(/font-size="(\d+)"/g, (_, size) => `font-size="${Math.max(18, Number(size))}"`);
 const fig = (title,alt,art,caption,h=185) => picture(title,diagram(alt,readableLabels(art),320,h),caption);
 
+// Infrared is drawn in this red wherever it appears as an arrow, so it reads the same across the site.
+const infraredRed = '#b23a2f';
 // A photon is a wavy line with an arrowhead. A tighter wave means a shorter wavelength.
 const photon = (x1,y1,x2,y2,color,amp,wl,width=2.5) => {
   const dx=x2-x1, dy=y2-y1, len=Math.hypot(dx,dy), ux=dx/len, uy=dy/len, nx=-uy, ny=ux, head=10;
@@ -22,7 +24,7 @@ const photon = (x1,y1,x2,y2,color,amp,wl,width=2.5) => {
     '<path d="M'+pt(body,4.5)+' L'+pt(len)+' L'+pt(body,-4.5)+'Z" fill="'+color+'"/>';
 };
 function greenhouse() {
-  const sunlight='#d08a10', infrared='#b23a2f', halo='<circle cx="222" cy="80" r="27" fill="#d9c9bd" fill-opacity=".6"/>';
+  const sunlight='#d08a10', infrared=infraredRed, halo='<circle cx="222" cy="80" r="27" fill="#d9c9bd" fill-opacity=".6"/>';
   const gas='<circle cx="204" cy="80" r="7" fill="#d33a2f"/><circle cx="240" cy="80" r="7" fill="#d33a2f"/><circle cx="222" cy="80" r="8" fill="#3b3b3b"/>';
   return fig('Radiation and greenhouse gases',
     'Short-wave radiation from the Sun reaches and warms Earth’s surface. The surface emits infrared radiation upwards. A greenhouse gas absorbs some infrared and re-emits it in all directions: some goes back down to the surface and some escapes to space.',
@@ -319,9 +321,9 @@ export function infraredAbsorbEmit() {
   return fig('Absorption and emission compared',
     'Under matched conditions a matt black surface absorbs more incident infrared and emits more infrared than a polished surface. In this schematic thicker arrows represent more radiation; incoming arrows show absorption and outgoing arrows show emission.',
     text(70,25,'Matt black',ink,15)+text(250,25,'Polished',ink,15)+text(160,65,'Absorb',ink,15)+text(160,145,'Emit',ink,15)+
-    arrow(70,43,70,79,rust,4)+arrow(250,43,250,79,rust,1.5)+
+    arrow(70,43,70,79,infraredRed,4)+arrow(250,43,250,79,infraredRed,1.5)+
     '<rect x="48" y="80" width="44" height="35" fill="#48515b" stroke="'+ink+'"/><rect x="228" y="80" width="44" height="35" fill="#dce6ed" stroke="'+ink+'"/>'+
-    arrow(70,116,70,154,blue,4)+arrow(250,116,250,154,blue,1.5)+text(160,197,'Thicker arrow: more',ink,15),
+    arrow(70,116,70,154,infraredRed,4)+arrow(250,116,250,154,infraredRed,1.5)+text(160,197,'Thicker arrow: more',ink,15),
     'Compare equal areas at the same temperature and under the same incident radiation. Thicker arrows represent more radiation, not measured amounts.',216);
 }
 function infraredReadings() {
@@ -338,7 +340,7 @@ function infraredAbsorption() {
     'Two identical plates have different surface finishes. A source sends infrared towards both plates from equal distances. Thermometers measure the temperature rise of each plate over the same time.',
     text(50,25,'Matt',ink,15)+text(270,25,'Shiny',ink,15)+text(160,25,'Infrared',ink,15)+text(160,57,'source',ink,15)+
     '<rect x="25" y="75" width="45" height="50" fill="#48515b" stroke="'+ink+'"/><rect x="250" y="75" width="45" height="50" fill="#dce6ed" stroke="'+ink+'"/>'+
-    '<rect x="140" y="80" width="40" height="40" fill="#f5cfac" stroke="'+rust+'"/>'+arrow(135,100,78,100,rust,2)+arrow(185,100,242,100,rust,2)+
+    '<rect x="140" y="80" width="40" height="40" fill="#f5cfac" stroke="'+rust+'"/>'+arrow(135,100,78,100,infraredRed,2)+arrow(185,100,242,100,infraredRed,2)+
     line(50,125,50,151,rust,3)+circle(50,155,5,rust,rust)+line(270,125,270,151,rust,3)+circle(270,155,5,rust,rust)+
     text(160,190,'Same distance and time',ink,15)+text(160,225,'Compare temperature rise',teal,15),
     'Use matching plates and equal source distances. Measure their temperature rises over the same period.',244);
@@ -1772,7 +1774,7 @@ function infraredCamera() {
   return fig('Detecting infrared',
     'A warm object emits infrared radiation. An infrared camera detects some of that radiation and produces an image. X-rays and gamma rays, unlike infrared, are ionising.',
     '<rect x="31" y="58" width="78" height="80" rx="8" fill="#efd1b9" stroke="'+rust+'" stroke-width="2"/>'+text(70,104,'Warm',rust,15)+
-    arrow(114,72,190,72,rust,2)+arrow(114,103,190,103,rust,2)+text(150,52,'Infrared',rust,15)+
+    arrow(114,72,190,72,infraredRed,2)+arrow(114,103,190,103,infraredRed,2)+text(150,52,'Infrared',infraredRed,15)+
     '<rect x="194" y="61" width="86" height="64" rx="6" fill="#dce8ef" stroke="'+blue+'" stroke-width="2"/>'+circle(218,93,15,'white',blue)+circle(218,93,6,blue,blue)+text(239,157,'Camera',ink,15),
     'Follow infrared emitted by the warm object to the detector. The diagram is a model, not a thermal photograph.',180);
 }
