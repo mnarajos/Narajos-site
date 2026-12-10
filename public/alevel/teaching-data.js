@@ -1423,7 +1423,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Name the process and the molecular component affected, without overextending to unrelated pathways.",
-        hints: ["Identify the process that moves ions against their gradient.", "Name the process and the molecular component affected, without overextending to unrelated pathways."],
+        hints: ["How would inhibition affect the protein’s ability to move ions?", "Consider how fewer working proteins affect that movement, and whether the evidence supports effects on every molecule."],
       },
       {
         catchup: "a6-glucose",
