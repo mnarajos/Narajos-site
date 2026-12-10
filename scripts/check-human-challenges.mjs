@@ -200,9 +200,25 @@ for (const unit of ["f170", "f171"]) {
 }
 app.route("challenge/f170/core", html=>{main.innerHTML=html;});
 const legacyCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
-app.route("challenge/f170/core", html=>{main.innerHTML=html;});
-assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,legacyCore.queue,"Existing core session should resume unchanged");
+legacyCore.answers[legacyCore.queue[0]]={text:"saved draft"};
+data.set("narajos-human-challenge-v2-session",JSON.stringify(legacyCore));
+app.pause();
+app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
+const f170Revise=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170"));
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Starting mixed revision must not overwrite a legacy core draft");
+app.pause();
+app.route("challenge/f171/unit-revise", html=>{main.innerHTML=html;});
+const f171Revise=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f171"));
+assert(f171Revise.queue.length,"F171 unit Revise needs its own saved queue");
+const resumable=app.resumeActivities().map(item=>item.route);
+for(const savedRoute of ["challenge/f170/core","challenge/f170/unit-revise","challenge/f171/unit-revise"]){
+ assert(resumable.includes(savedRoute),"Missing saved activity: "+savedRoute);
+}
+app.pause();
+app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170")).queue,f170Revise.queue,"F170 mixed revision must resume after F171 starts");
 app.discard();
+<<<<<<< HEAD
 // A saved lesson Challenge remains recoverable after a question is reallocated.
 for(const [unit,section,id] of [["f170","1.1.3","p-cell-protein-route-challenge"],["f171","4.2.2","p-f171-monitoring-repeats-challenge"]]){
  app.discard();
@@ -236,6 +252,8 @@ app.pause();
 app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
 assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170")).queue,f170Revise.queue,"F170 mixed revision must resume after F171 starts");
 app.discard();
+=======
+>>>>>>> d1d42fb97596f9eedb1c25516759c2d3a784998b
 assert(!data.has("narajos-human-challenge-v2-session-unit-revise-f170"),"Discard should remove the active F170 mixed queue");
 assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f171")).queue,f171Revise.queue,"Discarding F170 must retain F171 mixed revision");
 assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Discarding F170 must retain the legacy core draft");
@@ -250,7 +268,11 @@ assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),lega
 app.route("challenge/f170/core", html=>{main.innerHTML=html;});
 const restoredCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.deepEqual(restoredCore.queue,legacyCore.queue,"Existing core session should resume unchanged");
+<<<<<<< HEAD
 assert.equal(restoredCore.answers[legacyCore.queue[legacyCore.queue.length-1]].text,"saved draft","Existing core draft should resume unchanged");
+=======
+assert.equal(restoredCore.answers[legacyCore.queue[0]].text,"saved draft","Existing core draft should resume unchanged");
+>>>>>>> d1d42fb97596f9eedb1c25516759c2d3a784998b
 app.discard();
 data.delete("narajos-human-challenge-v2-session-unit-revise-f170");
 data.delete("narajos-human-challenge-v2-session-unit-revise-f171");
