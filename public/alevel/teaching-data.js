@@ -193,7 +193,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "GP reduction requires reducing power from reduced NADP, as well as ATP.",
-        hints: ["Follow carbon from carbon dioxide into the first stable product.", "GP reduction requires reducing power from reduced NADP, as well as ATP."],
+        hints: ["What does reduced NADP supply when carbon compounds are converted?", "After carbon fixation, which reaction needs that input?"],
         guided: true,
       },
       {
@@ -209,12 +209,13 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "ATP is required in GP reduction and in regeneration. Predictions about pool sizes depend on timing.",
-        hints: ["Find the step that makes TP. Which two light-dependent products does it use?", "ATP is required in GP reduction and in regeneration. Predictions about pool sizes depend on timing."],
+        hints: ["Which stages use ATP after carbon dioxide is fixed?", "Consider both the formation of TP and the recycling of the CO₂ acceptor. How could each be affected?"],
       },
       {
         kind: "writing",
         prompt:
           "Explain why GP may initially accumulate after transfer to darkness.",
+        hints: ["What happens to the supply of ATP and reduced NADP in darkness, and how could this affect GP?"],
         points: [
           "Less ATP and reduced NADP become available from the light-dependent reaction.",
           "Reduction of GP to TP slows.",
