@@ -414,12 +414,14 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 .dict-shortcut{display:inline-flex;align-items:center;justify-content:center;position:absolute;top:.58rem;right:calc(1rem + 52px);width:44px;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:.4rem;color:var(--ink);text-decoration:none}
 .dict-shortcut:hover{background:var(--acc-soft);color:var(--acc);border-color:var(--acc)}
 .dict-shortcut:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-@media(max-width:899px){.top-inner{padding-right:7.6rem}}
+.top-inner{padding-right:7.6rem}
 @media(max-width:370px){.top-inner{padding-right:7rem}.dict-shortcut{right:calc(.35rem + 52px)}}
 @media(max-width:360px){.brand{font-size:.95rem;min-width:0}.brand .logo{display:none}.brand .btxt,.brand .hdtxt{min-width:0;overflow-wrap:anywhere}}
 @media(max-width:360px){.top-inner{gap:.3rem;padding-right:6.6rem}}
-.course-content-tabs-all{display:flex;flex-wrap:wrap;gap:.375rem;margin-block:.75rem 1rem}
-.course-content-tabs-all a{flex:0 0 auto}
+.al-extra-links{list-style:none;padding:0;margin:.5rem 0 1rem;display:grid;gap:.35rem}.al-extra-links a{display:inline-block;padding:.15rem 0;font-weight:600}.al-extra-links a::before{content:"→ ";}
+.course-content-tabs.course-content-tabs-all{display:flex;flex-wrap:wrap;gap:.5rem;max-width:none;margin-block:.75rem 1rem}
+.course-content-tabs.course-content-tabs-all a{flex:1 1 0;min-width:max-content;padding-inline:1rem}
+@media(max-width:599px){.course-content-tabs.course-content-tabs-all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.course-content-tabs.course-content-tabs-all a{min-width:0}.course-content-tabs.course-content-tabs-all a:last-child:nth-child(odd){grid-column:1/-1}}
 .lesson-pager{display:grid;grid-template-columns:minmax(0,1fr);gap:.6rem;max-width:100%;overflow-wrap:anywhere;margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid var(--line)}
 .lesson-pager .lp-note{margin:0;color:var(--muted);font-size:.86rem}
 .lesson-pager a,.lesson-pager strong{min-width:0;overflow-wrap:anywhere;hyphens:auto}
@@ -7178,7 +7180,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(isProductivityConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/productivity-evidence/">Independent Practice: productivity and farming evidence</a></p>';
  if(isProbeConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isFingerprintConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fingerprint-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
- if(isImmunityConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="#immunity-'+c.id+'?route=learn">Specific response: Learn</a> · <a class="al-quiet-link" href="/alevel/independent-practice/immunity-evidence/">Independent Practice</a></p>';
+ if(isImmunityConcept(t,c))practicalAction+='<ul class="al-extra-links" aria-label="More for this lesson"><li><a href="#immunity-'+c.id+'?route=learn">Step-by-step model of the immune response</a></li><li><a href="/alevel/independent-practice/immunity-evidence/">Practice with immunity evidence</a></li></ul>';
  if(isHaemoglobinConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/haemoglobin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isFractionationConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/fractionation-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
  if(isADHEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/adh-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
