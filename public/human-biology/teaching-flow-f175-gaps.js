@@ -15,7 +15,8 @@
     causes: [fig("f175-fertility-steps", 326, "Four steps where fertility can fail: sperm production, ovulation, gametes meeting and implantation, each with examples.", "Tests check each step in turn.")],
     compare: [fig("f175-iui-ivf-icsi", 344, "IUI: sperm placed in the uterus, gametes meet in an oviduct. IVF: oocytes mixed with sperm in a dish, embryo transferred. ICSI: one sperm injected per oocyte.", "The difference is where the sperm and oocyte meet.")]
   };
-  const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {});
+  const PHOTOS = { screening: () => [].concat(window.KeystoneCourseworkPhotos?.ultrasound || []) };
+  const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
   const ask = (id, q) => ({ type: "ask", id, q });
   function add(key, items) {
     const lesson = L[key];
