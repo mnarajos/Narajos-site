@@ -86,7 +86,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Equal water potentials give no net movement while molecules still cross.",
-        hints: ["Compare the two water potentials before predicting net movement.", "Equal water potentials give no net movement while molecules still cross."],
+        hints: ["Compare the two water potentials before predicting net movement.", "Do individual water molecules stop crossing, or can they move both ways? How does that relate to net movement?"],
       },
       {
         kind: "writing",
