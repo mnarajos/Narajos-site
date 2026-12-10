@@ -118,6 +118,44 @@
       "Management therapy can reduce symptoms, help function or improve quality of life. A change in one outcome can be valuable even if the disease persists.",
       ["What can a therapy improve besides the disease itself?"], "Read the first paragraph and the diagram.");
 
+    const swallowing = mc("swallowing-support", "Apply", "A person with a long-term condition reports difficulty swallowing. Which professional could assess this difficulty and help with a suitable plan?", 1,
+      "A speech and language therapist.",
+      [["A therapist assessing only the person's balance.", "Balance assessment does not address the stated swallowing difficulty."],
+       ["A radiographer interpreting an image without assessing swallowing.", "The need described is support for swallowing."],
+       ["A pharmacist supplying only an antibiotic.", "An antibiotic is not the stated support for swallowing."]],
+      "Speech and language therapy can support swallowing as well as communication. An assessment can guide an individual plan.",
+      ["Which therapy includes swallowing?"], "Review the therapy roles above.");
+
+    const remission = mc("remission", "Interpret", "A person with Crohn's disease has no symptoms for a period. What does remission show?", 2,
+      "Symptoms are absent for now; the disease may flare again.",
+      [["The disease has definitely been cured permanently.", "Remission does not by itself establish a cure."],
+       ["Management cannot help while symptoms are absent.", "The care plan can be reviewed even in remission."],
+       ["Symptoms must be present continuously.", "Remission can be a period without symptoms."]],
+      "Remission is a reduction or absence of signs or symptoms for a time. In Crohn's disease, symptoms can return.",
+      ["Does feeling well now prove the disease cannot return?"], "Review the explanation of remission.");
+
+    const reflux = mc("reflux-medicine", "Apply", "An acid-reducing medicine helps a person with reflux. Which conclusion follows most directly?", 0,
+      "It can reduce acidity; it does not show the hernia has moved back.",
+      [["It necessarily returns the stomach to its original position.", "Reducing acid does not itself move the stomach."],
+       ["It guarantees reflux can never recur.", "The response and future symptoms can vary."],
+       ["It treats all possible causes of chest discomfort.", "The medicine's effect does not identify every cause of discomfort."]],
+      "The medicine can reduce acidity and symptoms. This does not establish that the anatomical hernia has been corrected.",
+      ["Does the medicine act on acidity or move the stomach?"], "Review the management explanation.");
+
+    const crohnEpisode = {
+      prompt: "A person with confirmed Crohn's disease has kept the same prescribed medicine during two 28-day periods. In the first they recorded 3 days with abdominal symptoms and attended college on 18 days. In the second they recorded 11 symptom days and attended on 12 days. Explain what the comparison shows, how management could respond to the person's needs, and what the records cannot establish. You may plan a six-mark-style response on paper before comparing it with the model.",
+      points: [
+        "Compare equal periods: symptom days rose by 8 and college attendance fell by 6 days.",
+        "Link the change to the person's reported symptoms and participation; Crohn's involves inflammation in the digestive tract.",
+        "Explain that a previous quieter period does not establish cure and that management can be reviewed with the person.",
+        "Suggest relevant further information or support, such as symptom details and the person's priorities, without prescribing a particular change.",
+        "Qualify the conclusion: timing and the two records do not prove the medicine caused either change or that symptoms caused every missed day. Other justified interpretations are possible."
+      ],
+      explanation: "In equal 28-day periods, symptom days increased from 3 to 11, while attendance decreased from 18 to 12 days. The person reports more symptoms and attends college less often. Crohn's disease involves inflammation in the digestive tract; a quieter period may be remission but does not establish cure. The team could discuss symptoms, the person's goals and any barriers, then review management and support together. These records alone do not show why symptoms changed or why every college day was missed; further information is needed. Other justified responses to the limited evidence are possible.",
+      hints: ["Compare the same-length periods first. Then separate what is recorded from what you can only suggest."],
+      reteach: "Compare symptom and attendance days, link the findings to management goals, and say what the two records cannot prove."
+    };
+
     const set1 = [
       mc("dialysis", "Recall", "What does dialysis do in kidney failure?", 0,
         "Removes some wastes and fluid, replacing part of the function.",
@@ -167,12 +205,19 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "outcomes", heading: "What a management therapy can change", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "ask", id: "value", q: value },
+      { type: "input", key: "palliation-remission", heading: "Care aims and remission", paragraphs: [lesson.explain[4]] },
+      { type: "ask", id: "remission", q: remission },
+      { type: "input", key: "hiatus-management", heading: "Manage reflux symptoms", paragraphs: [lesson.explain[5]] },
+      { type: "ask", id: "reflux-medicine", q: reflux },
       { type: "input", key: "dialysis", heading: "Dialysis and what a result shows", paragraphs: [lesson.explain[1], lesson.explain[2]] },
       { type: "set", id: "dialysis", heading: "Judge what the improvement shows", reteachInput: "dialysis", qs: set1 },
+      { type: "input", key: "therapy-roles", heading: "Choose support for the person's goals", paragraphs: [lesson.explain[3]] },
+      { type: "ask", id: "swallowing-support", q: swallowing },
       { type: "input", key: "worked", heading: "Linking a therapy to a measured function", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "input", key: "paragraph", heading: lesson.writing.title, paragraphs: paragraph(lesson) },
-      { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
+      { type: "ask", id: "apply", heading: "Try it yourself", q: apply },
+      { type: "ask", id: "crohn-care-episode", heading: "Compare a care episode", q: crohnEpisode }
     ]);
   })();
 

@@ -700,6 +700,8 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/plan-investigation-data.js"></script>
 <script src="/alevel/plan-investigation-progression.js"></script>
 <script src="/alevel/plan-investigation.js"></script>
+<link rel="stylesheet" href="/alevel/topic-navigation.css">
+<script src="/alevel/topic-navigation.js"></script>
 <script src="/alevel/course-navigation.js"></script>
 <script src="/alevel/exam-skills.js"></script>
 <script>
@@ -6544,6 +6546,7 @@ var main=$("#main");
 window.ALevelVocabulary.mount(main);
 var L=null;
 function render(h,focus){
+ window.ALevelTopicNavigation.clear();
  window.ALevelVocabulary.setPage({topic:L&&L.t,concept:L&&L.c&&L.c.id});
  var hold=$("#hold");["#setbox"].forEach(function(x){var e=$(x);if(e&&main.contains(e))hold.appendChild(e);});
  document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");main.innerHTML=h;wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);addLearnPager();
@@ -7077,7 +7080,7 @@ function showTopic(t,focus){
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t);
  if(window.ALevelExamSkills){h+='<details class="al-teaching"><summary>Exam Skills</summary><div class="actions">'+window.ALevelExamSkills.links(t)+'</div><a class="btn" href="#exam-drawings">Biological drawings</a></details>';}
  render(h,focus);
- 
+ window.ALevelTopicNavigation.mount(main);
 }
 
 
