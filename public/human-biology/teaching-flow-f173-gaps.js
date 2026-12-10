@@ -150,7 +150,7 @@
       ["What does each colour mean?"], "Read the paragraph on tests for molecules.")),
     Object.assign(input("separation", "Separating and identifying molecules", [
       "Several methods separate the parts of a mixture. Gas and liquid chromatography (GC and LC) separate substances as they move with a gas or liquid past a stationary phase; a mass spectrometer can then identify them by their mass. Electrophoresis separates molecules such as DNA or proteins by size in a gel using an electric field; smaller pieces move further. Differential centrifugation spins a sample so heavier parts settle first."
-    ]), { figures: [fig("f173-gel-electrophoresis", 358, "Two DNA samples run from wells at the negative end towards the positive end of a gel. Bands further from the wells are smaller fragments.", "Smaller fragments move further in the same time.")] }),
+    ]), { figures: [fig("f173-gel-electrophoresis", 358, "Two DNA samples run from wells at the negative end towards the positive end of a gel. Bands further from the wells are smaller fragments.", "Smaller fragments move further in the same time.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.gel || []) }),
     ask("gel", mc("gel", "Interpret", "In a gel, DNA fragment X has moved further than fragment Y. What does this show?", 2,
       "X is smaller than Y.",
       [["X is larger than Y.", "Larger fragments move more slowly through the gel."],

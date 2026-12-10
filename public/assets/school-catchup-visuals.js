@@ -43,8 +43,8 @@ function cells() {
 }
 
 function osmosis(forQuestion = false) {
-  const water = [[55,56],[38,82],[103,60],[84,112],[47,135],[113,150],[58,168],[124,177],
-    [217,53],[192,106],[250,81],[265,172],[206,163],[283,146],[285,61],[235,137]];
+  const water = [[55,56],[38,82],[103,60],[84,112],[47,135],[113,150],[58,168],[124,177],[22,100],[138,152],
+    [217,53],[192,106],[250,81],[265,172],[206,163],[235,137]];
   const solute = [[116,100],[94,154],[205,78],[241,55],[275,101],[209,139],[246,166],[272,124]];
   const drawing = `
     <rect x="14" y="33" width="292" height="154" rx="10" fill="#e6f3fa" stroke="${ink}" stroke-width="2"/>
@@ -58,7 +58,7 @@ function osmosis(forQuestion = false) {
     ${circle(42,229,4,"white",blue)}${text(53,234,"Water",ink,15,"start")}
     <rect x="157" y="224" width="10" height="10" fill="${violet}"/>
     ${text(173,234,"Dissolved particles",ink,14,"start")}`;
-  const description = "Equal volumes divided by a partially permeable membrane. Side A is more dilute. Side B is more concentrated.";
+  const description = "Equal volumes divided by a partially permeable membrane. Side A is more dilute, with more water particles and fewer dissolved particles. Side B is more concentrated, with fewer water particles and more dissolved particles.";
   return forQuestion ? picture("Sides A and B", diagram(description, drawing, 320, 244))
     : picture("Net water movement A → B",
       diagram(description + " Water crosses both ways, but more crosses from A to B.", drawing, 320, 244),
