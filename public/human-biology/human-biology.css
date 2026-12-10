@@ -310,6 +310,7 @@ main[tabindex="-1"]:focus{outline:none}
 .k-review-grid section{padding:0.75rem;background:#fff;border-radius:0.5rem;min-width:0}
 .k-review-grid h3{margin:0;font-size:1rem}
 .k-review-draft{white-space:pre-wrap;overflow-wrap:anywhere}
+.k-review-draft mark{background:#ffe8a3;color:#1f2937;border-radius:3px}.k-echo-s.best{text-decoration:underline;text-decoration-color:#d98a00;text-decoration-thickness:2px;text-underline-offset:3px}.k-review-criteria label.k-cur{outline:3px solid #d98a00;outline-offset:2px;border-radius:.35rem}
 .k-review-criteria{min-width:0;margin-block:1rem;padding:0.75rem;border:1px solid currentColor;border-radius:0.5rem}
 .k-review-criteria legend{font-weight:700}
 .k-review-criteria label{display:flex;flex-wrap:wrap;align-items:center;gap:0.5rem;justify-content:space-between;padding-block:0.5rem}
