@@ -11,6 +11,8 @@
   const FIGS = {
     fusion: [fig("f175-fertilisation-steps", 396, "Four steps: the acrosome reaction, fusion of one sperm, the cortical reaction that keeps other sperm out, and a zygote with 46 chromosomes.", "The cortical reaction stops a second sperm entering.")],
     screening: [fig("f175-antenatal-tests", 390, "A timeline of weeks 8 to 24. Dating scan and nuchal test with blood test are screening at 11 to 14 weeks; CVS at 11 to 14 weeks and amniocentesis from 15 weeks are diagnostic.", "Screening gives a chance; diagnostic tests take cells and give a definite answer.")],
+    contraception: [fig("f175-contraception", 392, "Barrier methods stop sperm reaching the oocyte; the combined pill stops ovulation; an IUD stops fertilisation or implantation; emergency contraception mainly delays ovulation; sterilisation blocks the route.", "Each method blocks a different step. Only condoms also reduce STI spread.")],
+    causes: [fig("f175-fertility-steps", 326, "Four steps where fertility can fail: sperm production, ovulation, gametes meeting and implantation, each with examples.", "Tests check each step in turn.")],
     compare: [fig("f175-iui-ivf-icsi", 344, "IUI: sperm placed in the uterus, gametes meet in an oviduct. IVF: oocytes mixed with sperm in a dish, embryo transferred. ICSI: one sperm injected per oocyte.", "The difference is where the sperm and oocyte meet.")]
   };
   const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {});
