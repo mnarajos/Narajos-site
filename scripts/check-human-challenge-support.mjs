@@ -80,9 +80,9 @@ try {
    await reteachPage.locator(`input[name="kchoice"][value="${q.correct}"]`).check();
    await reteachPage.getByRole('link',{name:'Reteach',exact:true}).click();
    const dialog=reteachPage.locator('#leave-dialog');
-   assert(await dialog.isVisible());
-   if(blocked)assert.match(await dialog.innerText(),/could not be saved/i,'leave dialog must report blocked storage');
-   await reteachPage.locator('#leave-confirm').click();
+   // The box appears only when this device could not save; saved work leaves without it.
+   if(blocked){assert(await dialog.isVisible());assert.match(await dialog.innerText(),/could not be saved/i,'leave dialog must report blocked storage');await reteachPage.locator('#leave-confirm').click();}
+   else assert(await dialog.isHidden());
    const back=reteachPage.locator('[data-hb-resume]');
    await back.waitFor({state:'visible'});
    await back.click();
@@ -102,9 +102,12 @@ try {
    await cancelPage.goto(base+'/human-biology/#challenge/f170/a1');
    const q=await cancelPage.evaluate(()=>window.KeystoneHumanChallenges.questions.find(q=>q.id==='warm-f170-cells'));
    await cancelPage.locator(`input[name="kchoice"][value="${q.correct}"]`).check();
+   await cancelPage.evaluate(()=>{window.originalSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(){throw new Error('blocked');};});
    await cancelPage.getByRole('link',{name:'Reteach',exact:true}).click();
+   // With saving blocked the box appears; staying is not a teaching visit.
    assert(await cancelPage.locator('#leave-dialog').isVisible());
    await cancelPage.locator('#leave-stay').click();
+   await cancelPage.evaluate(()=>{Storage.prototype.setItem=window.originalSetItem;});
    assert(await cancelPage.locator(`input[name="kchoice"][value="${q.correct}"]`).isChecked());
    await cancelPage.getByRole('button',{name:'Check',exact:true}).click();
    const saved=await cancelPage.evaluate(()=>JSON.parse(localStorage.getItem('narajos-human-challenge-v2-session')));

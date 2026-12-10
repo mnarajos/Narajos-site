@@ -587,7 +587,7 @@ document.addEventListener("click",function(e){
  const b=e.target.closest&&e.target.closest("[data-hb-done]");if(!b)return;
  const [unit,id]=b.getAttribute("data-hb-done").split("|"),on=b.getAttribute("aria-pressed")!=="true";
  if(!setDone(unit,id,on)){b.nextElementSibling&&(b.nextElementSibling.textContent="Could not save on this device.");return;}
- b.setAttribute("aria-pressed",on?"true":"false");b.innerHTML=doneLabel(on);
+ document.querySelectorAll('[data-hb-done="'+b.getAttribute("data-hb-done")+'"]').forEach(x=>{x.setAttribute("aria-pressed",on?"true":"false");x.innerHTML=doneLabel(on);});
  const st=b.nextElementSibling;if(st)st.textContent=on?"Marked as done on this device.":"";
 });
 function doneLabel(on){return on?'<span aria-hidden="true">✓</span> Done':'Mark lesson as done';}
@@ -633,6 +633,10 @@ function withNextSteps(render,unit,id){
  return function(html){
   if(typeof html==="string"&&!/class="hb-next-steps"/.test(html)){
    // While a question set is unfinished, the page already has one Resume link; do not add a second route back.
+   // A done toggle also sits under the route tabs at the top, for pupils who already know the lesson.
+   const top='<div class="hb-done-top"><button type="button" class="button secondary hb-done-btn" data-hb-done="'+unit+'|'+esc(id)+'" aria-pressed="'+(isDone(unit,id)?'true':'false')+'">'+doneLabel(isDone(unit,id))+'</button><span class="hb-done-status" role="status"></span></div>';
+   const navAt=html.indexOf('aria-label="Learning routes"');
+   if(navAt>-1){const end=html.indexOf('</nav>',navAt);if(end>-1)html=html.slice(0,end+6)+top+html.slice(end+6);}
    const steps=lessonNextSteps(unit,id,/data-hb-resume/.test(html)),marker='<nav class="hb-teach-related"';
    if(steps)html=html.includes(marker)?html.replace(marker,steps+marker):html.replace(/(<\/div>\s*)$/,steps+"$1");
   }

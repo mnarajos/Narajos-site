@@ -25,7 +25,6 @@ export async function checkHumanReliability(browser, base, { touch = false, audi
     assert.equal(contextual.scope, "4.2.1");
     assert.deepEqual((await read("session")).queue, main.queue);
     await page.getByRole("link", { name: "Return to lesson" }).press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
     await page.waitForURL(url => url.hash === "#" + lesson);
     await page.getByRole("link", { name: "Resume question set" }).press("Enter");
     assert.deepEqual((await read(slot)).queue, contextual.queue);
