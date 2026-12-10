@@ -582,3 +582,15 @@ main .k-wrap .paper>h2,main .k-wrap .panel>h2{font-size:1.19rem;line-height:1.3}
 /* Large-text reflow: new headings and Next steps buttons must wrap at 320px with 200% text. */
 main .k-wrap h2,.hb-next-steps,.hb-practice-pill{overflow-wrap:anywhere}
 .hb-next-actions>*{max-width:100%;white-space:normal}
+
+/* Topic page density (10 Dec): number and title on one line; title size matches A-level topic pages (17px), labels 13.6px. */
+.hb-lesson-row .hb-lesson-title{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;column-gap:10px;row-gap:2px;padding:9px 34px 9px 8px}
+.hb-lesson-title .num{font-size:.85rem;letter-spacing:.02em;min-width:2.6em}
+.hb-lesson-row-sub .hb-lesson-title .num{min-width:0}
+.hb-lesson-title strong{font-size:1.06rem;line-height:1.4}
+.hb-lesson-title .hb-row-state{grid-column:3;align-self:center;margin:0}
+.hb-lesson-heading{padding:9px 8px}
+.hb-lesson-heading .num{display:inline;font-size:.85rem;margin-right:10px}
+.hb-lesson-heading strong{font-size:1.06rem}
+@media (max-width:520px){.hb-lesson-row .hb-lesson-title{column-gap:8px}}
+.hb-lesson-row-sub .hb-lesson-title .num{white-space:nowrap;font-weight:600}
