@@ -115,7 +115,7 @@
   add("f173/a2", mc => [
     Object.assign(input("fluorescence", "Fluorescence and confocal microscopy", [
       "In fluorescence microscopy, a fluorescent dye or antibody binds a chosen molecule and glows when lit with light of a particular wavelength, so only the labelled structures show. A confocal microscope uses a laser and a pinhole to collect light from one thin plane, giving sharp optical sections that can be stacked into a 3D image."
-    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and the same cell with a DNA label against a dark background where only the nucleus glows.", "Only the labelled molecule glows; unlabelled parts stay dark.")] }),
+    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and the same cell with a DNA label against a dark background where only the nucleus glows.", "Only the labelled molecule glows; unlabelled parts stay dark.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.fluorescence || []) }),
     ask("fluor", mc("fluor", "Link", "Why does a fluorescence image show only some structures in a cell?", 1,
       "Only structures bound by the fluorescent label glow.",
       [["The other structures are too small for any microscope.", "Size is not the reason. Unlabelled structures simply do not glow."],

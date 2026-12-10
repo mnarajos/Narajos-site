@@ -1,0 +1,35 @@
+/* Openly licensed photographs and figures from Wikimedia Commons for the coursework Learn lessons
+   (F172 to F175). Each carries the credit and licence its source requires. Files are resized copies in
+   /assets/micrographs/. The ultrasound image is cropped to remove the scanner's header text. */
+(function () {
+  "use strict";
+  const commons = "https://commons.wikimedia.org/wiki/File:";
+  window.KeystoneCourseworkPhotos = {
+    karyotype: {
+      src: "/assets/micrographs/hb-karyotype-trisomy21.webp", width: 720, height: 775,
+      source: commons + "Down_Syndrome_Karyotype.png", credit: "National Human Genome Research Institute",
+      licence: "Public domain", alt: "A karyotype diagram of human chromosomes arranged in numbered pairs from 1 to 22, plus the sex chromosomes. Chromosome 21 has three copies instead of two.",
+      caption: "Count the copies of chromosome 21: three instead of two (trisomy 21). A karyotype shows changes in chromosome number."
+    },
+    coeliac: {
+      src: "/assets/micrographs/hb-coeliac-biopsy.webp", width: 720, height: 638,
+      source: commons + "Coeliac_path.jpg", credit: "Samir, English Wikipedia",
+      licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+      alt: "A stained micrograph of small-intestine lining from a person with coeliac disease. The surface folds are short and blunt instead of tall villi, and many small dark immune cells fill the tissue.",
+      caption: "Compare with the tall villi in the diagram: here the villi are blunted, so less surface is available for absorption."
+    },
+    fluorescence: {
+      src: "/assets/micrographs/hb-fluorescent-cells.webp", width: 512, height: 512,
+      source: commons + "FluorescentCells.jpg", credit: "National Institutes of Health",
+      licence: "Public domain", alt: "Cells on a black background. Each nucleus glows blue, a network of fibres glows green and the cell edges glow red.",
+      caption: "Each colour is a different label: blue binds DNA in the nucleus, green labels microtubules and red labels actin. Unlabelled parts stay dark."
+    },
+    ultrasound: {
+      src: "/assets/micrographs/hb-ultrasound-12-weeks.webp", width: 720, height: 434,
+      source: commons + "CRL_Crown_rump_length_12_weeks_ecografia_Dr._Wolfgang_Moroder.jpg", credit: "Wolfgang Moroder",
+      licence: "CC BY-SA 3.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/", changes: "Cropped",
+      alt: "A black-and-white ultrasound image of a foetus lying on its back at 12 weeks, with a dotted line measuring from the top of the head to the bottom.",
+      caption: "A dating scan at about 12 weeks: the crown–rump length (the dotted line) is used to estimate how far the pregnancy has progressed."
+    }
+  };
+})();
