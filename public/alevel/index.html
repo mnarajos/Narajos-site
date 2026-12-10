@@ -6488,7 +6488,7 @@ FIGS.ebScatter=function(){var P=[[1,62],[2,66],[2,70],[3,69],[4,75],[4,72],[5,78
  g+='<line class="f-axis" x1="52" y1="14" x2="52" y2="204"/><line class="f-axis" x1="52" y1="204" x2="326" y2="204"/><text class="f-sm" x="189" y="242" text-anchor="middle">Cups of coffee per day</text><text class="f-sm" transform="translate(11 109) rotate(-90)" text-anchor="middle">Resting heart rate / bpm</text>';
  P.forEach(function(p){g+=circ(gx(p[0],x0,x1).toFixed(1),gy(p[1],bot,top).toFixed(1),4,"f-dot");});
  g+='<text class="f-txt" x="70" y="34" style="font-size:12px">r = 0.97, P &lt; 0.05</text>';
- return svg("0 0 340 250","Scatter graph of resting heart rate (beats per minute) against cups of coffee per day for 11 people. As coffee intake rises from 1 to 8 cups, heart rate rises from about 62 to 86 beats per minute. A label reads: correlation coefficient r = 0.97, P less than 0.05. The y-axis starts at 50.",g);};
+ return svg("-6 -4 346 262","Scatter graph of resting heart rate (beats per minute) against cups of coffee per day for 11 people. As coffee intake rises from 1 to 8 cups, heart rate rises from about 62 to 86 beats per minute. A label reads: correlation coefficient r = 0.97, P less than 0.05. The y-axis starts at 50.",g.replace(/class="f-sm"/g,'class="f-sm" style="font-size:15px"').replace('x="189" y="242"','x="189" y="250"'));};
 
 function sdKey(t){return '<text class="f-sm" x="326" y="10" text-anchor="end">'+(t||"Bars show ± 2 standard deviations")+'</text>';}
 FIGS.ebFour=function(){var cats=["S1, none","S1, fert.","S2, none","S2, fert."],means=[18,26,18.5,16.7],sds=[4,4.5,2.8,3],top=36,n=4,w=274/n,g=ebAxes(top,4,"Mean root growth / mm","Strain of plant and treatment");
