@@ -6972,6 +6972,7 @@ function startLesson(t,c){
   c=Object.assign({},c,{key:ks});}
  var qq=orderLesson(qs);
  L={t:t,c:c,queue:qq,total:qs.length,i:0,first:new Map(),retried:new Set(),phase:"intro",tier:S.tier};
+ restorePaused(t,c);
  L.phase="q";showQ();
 }
 
@@ -7634,7 +7635,7 @@ function nextConcept(t,c){var T=DATA[t],list=T.concepts,i=list.indexOf(c);
 function finish(){
  if(!L||L.over)return;
  NarajosAssessment.finishWrittenDrafts();
- L.over=true;
+ L.over=true;if(!L.slop&&L.c)clearPaused(L.t,L.c);
  var t=L.t,c=L.c,result=NarajosAssessment.lessonEvidence(L),pct=result.percent,ms=result.checked>0&&pct>=80;
  result.revealed=new Set([...(L.answerReveals||[]),...Array.from(L.first).filter(function(entry){return entry[1]==="revealed";}).map(function(entry){return entry[0];})]).size;
  var leads=c.unlocks.map(function(id){return DATA[t].byId[id];}).filter(avail);
@@ -7831,7 +7832,42 @@ function siteWorkActive(){
  var p=LIVE||L;
  return KGFC.isActive()||!!(p&&!p.over&&(document.body.dataset.view==="lesson"||!!document.querySelector(".ltop")));
 }
+/* Leaving saves the lesson so it resumes later; the confirmation box appears only when nothing could be saved. */
+var PAUSE_KEY="keystone-gcse-paused-lessons-v1";
+function pausedLessons(){try{return JSON.parse(localStorage.getItem(PAUSE_KEY)||"{}")||{};}catch(_){return {};}}
+function pauseKey(t,c){return t+":"+c.id;}
+function lessonPool(t,c){var base=DATA[t]&&DATA[t].concepts?DATA[t].concepts.filter(function(x){return x.id===c.id;})[0]:null;return (base&&base.qs)||c.qs||[];}
+function snapLesson(){
+ if(!L||L.slop||L.over||L.rvMode||!L.c)return false;
+ if(!L.first||!L.first.size)return true; // nothing answered yet: nothing to lose
+ var qs=lessonPool(L.t,L.c),ix=function(q){return qs.indexOf(q);},queue=L.queue.map(ix);
+ if(!qs.length||queue.some(function(i){return i<0;}))return false;
+ var snap={queue:queue,i:L.i,total:L.total,first:[],retried:[],extra:{}},ok=true;
+ L.first.forEach(function(v,k){var i=ix(k);if(i<0)ok=false;snap.first.push([i,v]);});
+ L.retried.forEach(function(k){var i=ix(k);if(i<0)ok=false;snap.retried.push(i);});
+ if(!ok)return false;
+ Object.keys(L).forEach(function(k){var v=L[k];if(["queue","first","retried","t","c","cur","i","total","phase"].indexOf(k)<0&&(typeof v==="number"||typeof v==="string"||typeof v==="boolean"))snap.extra[k]=v;});
+ var all=pausedLessons();all[pauseKey(L.t,L.c)]=snap;
+ try{localStorage.setItem(PAUSE_KEY,JSON.stringify(all));return JSON.parse(localStorage.getItem(PAUSE_KEY))[pauseKey(L.t,L.c)]!=null;}catch(_){return false;}
+}
+function clearPaused(t,c){var all=pausedLessons();if(all[pauseKey(t,c)]){delete all[pauseKey(t,c)];try{localStorage.setItem(PAUSE_KEY,JSON.stringify(all));}catch(_){}}}
+function restorePaused(t,c){
+ var snap=pausedLessons()[pauseKey(t,c)];if(!snap||!L)return false;
+ var qs=lessonPool(t,c),q=function(i){return qs[i];};
+ if(snap.queue.some(function(i){return !q(i);}))return false;
+ L.queue=snap.queue.map(q);L.i=Math.min(snap.i,L.queue.length-1);L.total=snap.total;
+ L.first=new Map(snap.first.map(function(p){return [q(p[0]),p[1]];}));L.retried=new Set(snap.retried.map(q));
+ Object.keys(snap.extra).forEach(function(k){L[k]=snap.extra[k];});
+ if(L.first.has(L.queue[L.i])&&L.i<L.queue.length-1)L.i++;
+ clearPaused(t,c);return true;
+}
+function siteWorkSaved(){
+ if(KGFC.isActive())return true;
+ if(!LIVE&&L&&!L.over&&!L.slop)return snapLesson();
+ return false;
+}
 function siteLeavePrompt(onLeave){
+ if(siteWorkSaved()){siteLeaveAllowed=true;onLeave();return;}
  if(document.querySelector(".navleave-overlay"))return;
  var previous=document.activeElement,cover=document.createElement("div");
  cover.className="navleave-overlay";
@@ -7859,7 +7895,7 @@ document.addEventListener("click",function(e){
  });
 },true);
 window.addEventListener("beforeunload",function(e){
- if(siteWorkActive()&&!siteLeaveAllowed){e.preventDefault();e.returnValue="";}
+ if(siteWorkActive()&&!siteLeaveAllowed&&!siteWorkSaved()){e.preventDefault();e.returnValue="";}
 });
 
 route(false);
