@@ -17,7 +17,9 @@ try {
    for(const [index,card] of (await cards.all()).entries()) {
     await card.locator('button[data-feedback]:not([data-correct])').first().focus(); await page.keyboard.press('Enter');
     await card.getByRole('button',{name:'Check',exact:true}).click(); assert((await card.locator('.ks3-feedback').innerText()).length>0);
-    const hint=card.locator('summary').filter({hasText:/^Hint$/}); await hint.focus(); await page.keyboard.press('Enter'); await page.waitForTimeout(100);
+    const hint=card.locator('summary').filter({hasText:/^Hint$/});
+    await hint.evaluate(el=>el.closest('details').addEventListener('toggle',event=>{event.currentTarget.dataset.testToggled='true';},{once:true}));
+    await hint.focus(); await page.keyboard.press('Enter'); await card.locator('details[data-test-toggled="true"]').waitFor();
     const answer=card.locator('summary').filter({hasText:/^Show answer$/}); assert.equal(await answer.isVisible(),false);
     if(index===0){await page.clock.fastForward(10000);assert(await answer.isVisible());}
     await card.getByRole('link',{name:/^Reteach/}).click(); await card.locator('button[data-correct]').click(); await card.getByRole('button',{name:'Check',exact:true}).click();
