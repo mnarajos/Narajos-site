@@ -1,0 +1,10 @@
+.immunity-table-scroll{max-width:100%;overflow-x:auto;margin:1rem 0}
+.immunity-table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:1rem}
+.immunity-table caption{text-align:left;font-weight:700;padding:.4rem 0}
+.immunity-table th,.immunity-table td{padding:.4rem .3rem;border:1px solid var(--osm-line,#cbd7d3);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.immunity-table th:first-child{width:44%}
+.immunity-table thead{background:var(--osm-soft,#e6f2ef)}
+.immunity-table-scroll:focus-visible{outline:3px solid var(--focus,#1f4fd1);outline-offset:2px}
+.immunity-pilot .kc-visual{max-width:24rem;margin:.75rem auto}
+.immunity-pilot .kc-visual svg{display:block;width:100%;height:auto}
+.immunity-pilot .osm-routes>a{min-width:0;padding-inline:.15rem;white-space:nowrap;overflow-wrap:normal}

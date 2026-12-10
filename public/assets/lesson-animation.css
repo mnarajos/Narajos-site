@@ -1,0 +1,93 @@
+/* Lesson animations: still until tapped, then looping. See lesson-animation.js. */
+lesson-animation {
+  display: block;
+  margin-block: 1rem;
+}
+
+lesson-animation .lesson-animation {
+  box-sizing: border-box;
+  max-width: 44rem;
+  margin: 0;
+}
+
+/* The whole picture is the play and pause control. It keeps the video's own
+   proportions, so nothing moves as it loads. */
+lesson-animation .lesson-animation-picture {
+  appearance: none;
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line, #d4dcd8);
+  border-radius: .875rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+lesson-animation .lesson-animation-picture:disabled {
+  cursor: default;
+}
+
+lesson-animation .lesson-animation-picture:focus-visible {
+  outline: 3px solid var(--narajos-focus-ring, #1a5fb4);
+  outline-offset: 3px;
+}
+
+lesson-animation video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  pointer-events: none;
+}
+
+/* A play mark on the still image. It disappears while the animation plays and
+   comes back when it is paused. */
+lesson-animation .lesson-animation-badge {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  box-sizing: border-box;
+  width: 4.25rem;
+  height: 4.25rem;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(16, 38, 32, .84);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, .9);
+  pointer-events: none;
+}
+
+lesson-animation .lesson-animation-badge::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  transform: translate(-36%, -50%);
+  border-style: solid;
+  border-width: .85rem 0 .85rem 1.4rem;
+  border-color: transparent transparent transparent #fff;
+}
+
+lesson-animation .is-playing .lesson-animation-badge,
+lesson-animation .is-still .lesson-animation-badge {
+  display: none;
+}
+
+lesson-animation figcaption {
+  margin: .5rem 0 0;
+  color: var(--muted, inherit);
+  font-size: .95rem;
+  line-height: 1.55;
+}
+
+@media print {
+  lesson-animation .lesson-animation-badge {
+    display: none;
+  }
+}

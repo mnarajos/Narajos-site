@@ -121,5 +121,48 @@ export function checkALevelScientificPrecision() {
   assert.equal(otherRabbits.alt, rabbits.alt);
   assert.match(otherRabbits.q, /Hardy–Weinberg equilibrium/);
   assert.equal(otherRabbits.a, Math.sqrt(0.16));
+
+  // Bees in a real colony are not genetically identical; the question uses a
+  // named teaching model and must not present simulated results as evidence.
+  const beePassage = lines.find(line => line.includes('id:"pass8b"'));
+  assert.ok(beePassage);
+  assert.match(beePassage, /individual genomes can differ/i);
+  assert.match(beePassage, /results are simulated/i);
+  assert.match(beePassage, /certain gene promoters reduces transcription/i);
+  assert.doesNotMatch(beePassage, /all female and have the same genome/i);
+  const beeExpression = topicQuestion("queens and workers share many genes");
+  assert.match(beeExpression.opts[beeExpression.a], /which genes are expressed/i);
+  assert.match(beeExpression.why, /does not mean individual bees have identical genomes/i);
+  const beeMethylation = topicQuestion("methylating the promoter of one of the selected genes");
+  assert.match(beeMethylation.opts[beeMethylation.a], /transcription is reduced/i);
+  assert.match(beeMethylation.why, /effects depend on context/i);
+  const beeEvaluation = topicQuestion("royal jelly makes queens only");
+  assert.match(beeEvaluation.opts[beeEvaluation.a], /simulated data do not establish/i);
+  const beePercentage = topicQuestion("simulated repeat, 63 of 90");
+  assert.equal(beePercentage.a, 100 * 63 / 90);
+  assert.match(beePercentage.q, /simulated/i);
+
+  // Fertiliser properties and losses depend on the material and conditions.
+  const fertiliserSort = topicQuestion("these two example fertilisers");
+  assert.match(fertiliserSort.cats[0], /manure containing organic matter/i);
+  assert.match(fertiliserSort.cats[1], /labelled nitrate solution/i);
+  assert.match(fertiliserSort.why, /manure can also contain readily available ions/i);
+  const fertiliserLeaching = topicQuestion("compost with little soluble nitrate");
+  assert.match(fertiliserLeaching.q, /same total amount of nitrogen/i);
+  assert.match(fertiliserLeaching.q, /identical soil.*heavy rain/i);
+  assert.match(fertiliserLeaching.opts[fertiliserLeaching.a], /already dissolved/i);
+  assert.match(fertiliserLeaching.why, /manure or compost can also contain readily available ions and can leach/i);
+  assert.equal(fertiliserLeaching.staticActions, true);
+
+  // A one-word correction must not contain several independently wrong claims.
+  const meiosisError = topicQuestion("A student wrote this about meiosis from a diploid starting cell");
+  assert.equal(meiosisError.text, "Meiosis normally produces two haploid cells from one diploid cell.");
+  assert.equal(meiosisError.asks[0][1], "two");
+  assert.match(meiosisError.why, /four haploid cells from one diploid/i);
+  const meiosisKey = lines.find(line => line.includes('id:"meiosis",title:"Meiosis"'));
+  assert.match(meiosisKey, /generate <b>genetic variation<\/b>/i);
+  assert.match(meiosisKey, /same chromosome number as the parent cell/i);
+  const meiosisComparison = topicQuestion("Starting with a diploid cell, give two differences");
+  assert.match(meiosisComparison.why, /individual gametes may share the same combination/i);
   console.log("A-level scientific precision: measurement, inference and gradient safeguards verified.");
 }

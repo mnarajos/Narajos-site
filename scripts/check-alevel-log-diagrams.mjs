@@ -23,7 +23,7 @@ try {
       await page.evaluate(f => window.__auditShow(f),fig);
       const alt = await page.locator('svg[role="img"]').last().getAttribute('aria-label');
       assert.ok(alt.includes(description));
-      await page.getByRole('button',{name:`Position ${position}: empty`,exact:true}).click();
+      await page.getByRole('button',{name:`Point ${position} from the left`,exact:true}).click();
       await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
     }
     const ticks = [2,3,4,5,6,7,8,9].map(Math.log10);
@@ -38,7 +38,7 @@ try {
         assert.ok(alt.includes(`position ${i+1} is ${place}`));
       }
       if (run===0) {
-        await page.getByRole('button',{name:`Position ${sample.a+1}: empty`,exact:true}).click();
+        await page.getByRole('button',{name:`Point ${sample.a+1} from the left`,exact:true}).click();
         await page.locator('#fb [data-learning-feedback="correct"]').waitFor();
       }
     }

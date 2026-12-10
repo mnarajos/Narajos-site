@@ -19,6 +19,35 @@
   };
 
   Object.assign(window.KeystoneHumanLessons, {
+    "f171/a1": {
+      title: "Health and medical terms",
+      revision: 1,
+      commonSupportPilot: true,
+      goal: "Describe health and use medical terms to interpret evidence about a person.",
+      explain: [
+        "The World Health Organization describes health as a state of complete physical, mental and social well-being, not merely the absence of disease or infirmity. This is a broad ideal; people can live meaningful lives while managing a condition.",
+        "Physical health concerns the body and how it functions. Mental health concerns emotional and psychological well-being, including how a person thinks and feels. Social health concerns relationships and participation. These aspects interact; no single observation measures the whole of health.",
+        "A disease is a condition associated with impaired structure or function. A medical disorder is a disturbance of normal function; disease and disorder are often used interchangeably. Medical condition is a broad term for a state of health, including a disease or disorder.",
+        "A sign is observed or measured, such as a recorded temperature. A symptom is experienced and reported, such as nausea. A syndrome is a group of signs and symptoms that occur together; identifying the pattern does not necessarily establish a single cause."
+      ],
+      explainDiagrams: {3:[{src:"/human-biology/f171-sign-symptom.svg",width:280,height:295,compact:true,assessmentSensitive:true,alt:"A thermometer represents measured temperature, a sign. A speech bubble reports feeling tired, a symptom. Either finding can have several causes.",caption:"Compare an objective measurement with a feeling reported by the person. Either finding can have several causes."}]},
+      modelTitle: "Use several kinds of evidence",
+      nodes: ["Identify the evidence", "Connect aspects of health", "Limit the conclusion"],
+      model: [
+        "A fictional patient reports joint pain and a clinician observes swelling. Pain is a symptom; the observed swelling is a sign.",
+        "Difficulty climbing stairs concerns physical function. Missing a regular group activity may also affect social well-being; feeling worried may affect mental well-being. Ask the person about these effects rather than assuming them.",
+        "A change in one aspect does not establish a person's overall health or a diagnosis. Further history and appropriate assessment can add evidence."
+      ],
+      guided: choice("A person reports nausea; a clinician measures a raised temperature. Which is the sign?", 1,
+        [["The nausea, because the person experiences it.", "An experienced and reported feeling is a symptom."], ["The measured temperature, because it is an observable finding.", ""], ["Both are signs because both are recorded.", "Recording a report does not change an experienced symptom into a measured sign."]],
+        "A sign is an observed or measured finding; a symptom is experienced and reported.", ["Which finding was measured by another person?"],
+        {supportTeaching:"A sign is an observable or measurable finding. A symptom is experienced and reported by the person."}),
+      apply: {...written("A fictional patient with a long-term condition reports fatigue and has reduced grip strength on a clinic test. They have stopped attending a weekly group and say they feel lonely. Explain what the evidence can and cannot show about their health.",
+        ["Distinguish reported fatigue from the measured grip strength.", "Connect the evidence to physical and social well-being, and consider mental well-being without assuming more than the patient reports.", "Explain why these observations alone cannot measure the whole of health or establish a cause."],
+        "Fatigue is a reported symptom; reduced grip strength is a measured sign of a physical limitation. Missing the group and feeling lonely provide evidence relevant to social and mental well-being. These aspects can interact, but the information is incomplete: asking about the person's experience and further assessment can inform a broader picture. The observations alone do not establish the cause of the change.", ["Separate the measured finding from what the person reports, then consider more than one aspect of health."]),
+        supportTeaching:"Physical function, feelings and participation can contribute different information about health. Ask what the evidence actually shows and what remains unknown."},
+      further: [["cards/f171-1.1", "Revise health and medical terms"], ["catchup/f171/a1/1", "Review disease causes and risk"], ["catchup/f171/1.2.1", "Explore how disease can affect breathing and daily life"]]
+    },
     "f171/1.2.1": {
       revision: 1,
       goal: "Explain how a change in airway or alveolar structure affects a different part of breathing.",
@@ -144,7 +173,8 @@
         "Initial measurements target different features. A cuff reading of 128/76 mmHg gives systolic pressure first, when the ventricles contract, and diastolic pressure second, between contractions. A single reading is affected by conditions such as rest, position and cuff fit. Temperature is an objective measurement but by itself cannot establish why someone feels feverish.",
         "BMI is mass in kilograms divided by height in metres squared. For a fictional adult of 80 kg and 2.00 m, BMI is 80 ÷ 4 = 20 kg/m². It puts mass in context of height but does not distinguish fat from muscle or diagnose disease.",
         "Peak expiratory flow estimates the greatest flow during a forced breath out. Spirometry can record both volume and flow. Pulse oximetry estimates the percentage of haemoglobin carrying oxygen. Saturation gives no direct measure of expiratory flow or of the cause of a change.",
-        "Choose further tests for the information still missing. For example, an image can show an area of altered tissue. Examining a sample from that area under a microscope addresses whether the tissue itself has changed."
+        "Choose further tests for the information still missing. For example, an image can show an area of altered tissue. Examining a sample from that area under a microscope addresses whether the tissue itself has changed.",
+        "After diagnosis, a monitoring plan considers what needs to be followed, how often useful evidence can be obtained and what the person can manage. Each sample or visit still leaves the time between observations uncertain."
       ],
       compare: {caption: "What further investigations can contribute", head: ["Investigation", "Evidence it provides", "One limit"], rows: [
         ["Biopsy", "A sample of tissue for examination", "The sample represents only the site taken"],
@@ -170,7 +200,10 @@
         "Peak flow is a maximum rate rather than the total volume.", ["Separate the amount of air from its rate of movement."]),
       apply: written("Two fictional records have the same maximum expiratory flow. An investigator wants to know whether the percentage of oxygenated haemoglobin fell during walking. Which measurement addresses the question, and what does it leave uncertain?",
         ["Pulse oximetry estimates oxygen saturation.", "Comparable readings before and during walking can show whether the estimate changed.", "Saturation does not establish the cause of a change or show how much air is exhaled."],
-        "Compare oxygen saturation estimates obtained under defined conditions. Matching peak-flow readings give no direct evidence about this variable. A saturation change alone cannot establish the underlying cause.")
+        "Compare oxygen saturation estimates obtained under defined conditions. Matching peak-flow readings give no direct evidence about this variable. A saturation change alone cannot establish the underlying cause."),
+      followup: written("A child has diagnosed nephrotic syndrome, which can cause protein to leak into urine. The care team agrees that a carer can use a urine protein strip at home each morning; its colour gives a category for that sample. At clinic visits, a laboratory reports a numerical protein measurement from a urine sample, but travel takes two hours. Compare the methods and justify a monitoring plan for this family. Include limits of the evidence.",
+        ["Repeated home checks can suggest a change between visits without daily travel, but each strip result concerns one sample and gives a category rather than a precise measurement.", "A laboratory result can provide a more detailed measurement of a sample, but a single visit does not show what happened on every day between visits.", "Travel and the carer's ability to use and interpret the strip matter. The family and clinical team can agree how results are recorded and reviewed.", "A change can prompt the agreed clinical review; it does not by itself establish the cause. Other justified plans can be valid if they address the evidence and the family's circumstances."],
+        "An agreed home strip plan can provide frequent indications without daily travel, while a laboratory measurement can add detail at a visit. Both concern the samples taken, so neither describes every moment between them. The family and team should agree how to use and review the results. A different plan may be justified if it addresses access, evidence and follow-up.", ["What does each method show about its sample, and what does the family need between visits?"])
     },
     "f171/2.1": {
       revision: 1,
@@ -178,7 +211,8 @@
       activate: ["Quick check: what does fracture stability tell you?", "If fragments stay in an acceptable position, the immediate task is to protect that alignment while bone repairs."],
       explain: [
         "Identify the problem and the goal before comparing treatments. In this fictional case, a cast limits movement externally. Surgical fixation stabilises the fragments internally but carries procedural risks.",
-        "A choice depends on how a mechanism fits the circumstances and whether the expected benefit justifies the risks. Supportive care manages effects or helps recovery. Treatment with curative intent aims to resolve the condition."
+        "A choice depends on how a mechanism fits the circumstances and whether the expected benefit justifies the risks. Supportive care manages effects or helps recovery. Treatment with curative intent aims to resolve the condition.",
+        "Antibiotics kill bacteria or stop them growing. Bacteria in a population differ, and some carry a gene that makes them resistant. When antibiotics are used, resistant bacteria survive and reproduce, so the resistant type becomes more common. Bacteria can also pass genes to each other. In conjugation, a thread called a pilus links two bacteria and a copy of a gene can pass across. Misuse speeds this up. Examples are taking antibiotics for a viral infection or stopping a course early. Using antibiotics only when needed, as prescribed, slows the spread of resistance."
       ],
       modelTitle: "Compare immobilisation with surgical fixation",
       nodes: ["Problem and goal", "Mechanisms and trade-off", "Use the evidence"],
@@ -212,13 +246,28 @@
       revision: 1,
       goal: "Explain how a management therapy affects function and judge what the improvement shows.",
       activate: ["Quick check: what is a functional outcome?", "A measured change in what a person can do, such as walking more easily or completing a daily task."],
-      explain: ["Management therapy can reduce symptoms, help function or improve quality of life. A change in one outcome can be valuable even if the disease persists. Check whether the evidence measures an effect of the disease or the underlying disease process."],
+      explain: [
+        "Management therapy can reduce symptoms, help function or improve quality of life. A change in one outcome can be valuable even if the disease persists. Check whether the evidence measures an effect of the disease or the underlying disease process.",
+        "When kidney failure develops, dialysis can remove some waste products and excess fluid from the blood. It replaces part of the kidneys' function; it does not remove the cysts or cure polycystic kidney disease. Treatment and monitoring are adapted to the person.",
+        "A blood result, symptoms and the person's ability to carry out daily activities describe different outcomes. A better result after dialysis can show improvement in the variable measured without establishing that the kidneys have recovered. Treatment time and travel can also affect daily life.",
+        "Therapists help people regain or adapt function. Physiotherapy uses exercise and movement to improve strength, mobility and balance. Occupational therapy helps a person manage daily tasks, such as dressing, cooking or writing. It can use practice and adapted equipment. Speech and language therapy supports speaking, understanding and swallowing. Each therapy targets a different part of daily life, so the choice depends on the person's goals. A mobility aid, such as a rollator, can support walking without changing the underlying condition."
+      ],
       nodes: ["Identify the effect being managed", "Connect the therapy and function", "Limit the claim"],
       model: [
         "A fictional person with Parkinson's has difficulty starting movements. The target is an effect that makes walking and everyday tasks harder.",
         "Levodopa can be converted into dopamine in the brain. Improving dopamine signalling can ease some movement symptoms. A timed walk can provide evidence about one aspect of daily function.",
         "A quicker comparable walk supports a functional benefit in this example. It does not show that the underlying disease has been reversed. Effects, unwanted effects and individual priorities still matter."
       ],
+      writing: {
+        title: "Model a management explanation",
+        prompt: "A fictional person with polycystic kidney disease starts dialysis after kidney failure. A blood waste measurement falls after treatment, but their kidneys still clear waste poorly. Explain what the change shows.",
+        responses: [
+          ["Evidence", "The blood measurement falls after treatment; it describes that waste in the blood at the times measured."],
+          ["Mechanism", "Dialysis removes some waste from the blood, replacing part of the kidneys' function."],
+          ["Limit", "The timing alone does not prove why the result changed. It does not establish recovery of the kidneys or removal of the cysts; the disease persists."]
+        ],
+        compare: ["The explanation links the measured change to the treatment mechanism, then limits the claim to what the evidence supports."]
+      },
       guided: choice("After a course of physiotherapy, a fictional person's balance task improves and they can stand from a chair more easily. Which conclusion best fits these measurements?", 1,
         [["The therapy eliminated the underlying cause of Parkinson's.", "Balance and standing do not measure whether neurodegeneration has reversed."], ["The person shows improvement in two measured functions.", ""], ["The therapy has no benefit because it did not cure the condition.", "Improved function can be a meaningful benefit of a management therapy."]],
         "State what the tasks measure. Better performance supports a change in function, and the measurements leave the underlying disease status open.", ["Identify the outcome measured in each task."]),
@@ -233,7 +282,9 @@
       revision: 1,
       goal: "Distinguish prevention, screening, diagnostic follow-up and monitoring by the purpose in each situation.",
       activate: ["Quick check: does a screening result establish whether a condition is present?", "A screen identifies a higher chance. A further assessment can help establish whether the condition is present."],
-      explain: ["Prevention aims to reduce risk. Screening identifies people who may need further assessment. Diagnosis investigates whether a condition is present. Monitoring uses repeated observations to track change."],
+      explain: ["Prevention aims to reduce risk. Screening identifies people who may need further assessment. Diagnosis investigates whether a condition is present. Monitoring uses repeated observations to track change.",
+        "A check-up is a planned health review for someone who has no new complaint. A well-child visit is a check-up for a child. Both are prevention: the aim is to find problems early and support healthy growth. At a well-baby check, a clinician may weigh and measure the baby, plot the results on a growth chart, listen to the heart and lungs, ask about feeding and sleep, and discuss vaccinations. The parent can raise any concerns. Repeated visits matter because one measurement shows a single point, while a series shows whether growth and development follow the expected pattern.",
+        "A meal plan sets out what, when and how much a person will eat. Counselling is a planned conversation in which a trained professional listens, gives information and helps the person set realistic goals. Both work only if the person can use them, so staff consider preferences, culture, cost and confidence. The plan and the support can be reviewed and changed."],
       prior: ["f171/4.2.1", "Work through a screening results table"],
       nodes: ["Reduce risk", "Identify who needs assessment", "Establish the condition", "Track change"],
       model: [
@@ -257,6 +308,21 @@
       goal: "Classify four screening outcomes from a table and use the relevant group to interpret the results.",
       activate: ["Quick check: which result is the screen and which is the comparison?", "The screen reports positive or negative. For this exercise, a separate diagnostic assessment establishes whether the condition is present."],
       explain: ["Read the screen row first. Then use the diagnostic column. A screen result is true when it agrees with the diagnostic assessment and false when it disagrees."],
+      compare: { caption: "Who needs a check, and why?", head: ["Context", "Purpose"], rows: [
+        ["Acute illness and chronic disease", "A ward tracks oxygen saturation during an acute illness to detect deterioration promptly. An asthma clinic compares peak flow and symptoms over time. A diabetes clinic reviews glucose records to judge how well management is working."],
+        ["Child development", "Plot successive heights on an age-appropriate growth chart. A change in growth pattern can prompt assessment even when one height alone would raise little concern."],
+        ["Occupational health", "Repeated hearing checks can detect changes in workers exposed to hazardous noise and prompt a review of exposure controls. Some workers with significant lead exposure need medical surveillance by an HSE-appointed doctor. A contract may also require a fitness check for a particular role."],
+        ["Abdominal aortic aneurysm (AAA)", "Older men have a higher risk of AAA. Ultrasound can find a widened aorta before symptoms appear. Its diameter helps determine follow-up."],
+        ["Breast and cervical screening", "Breast cancer risk rises with age. Mammography can identify suspicious changes in the invited age group. Cervical screening targets eligible people with a cervix and checks for high-risk HPV. Follow-up can detect cell changes before cancer develops."]
+      ]},
+      afterComparison: {
+        heading: "Model: monitoring needs can change",
+        lines: [
+          "A fictional patient with diabetes is admitted with an infection. Staff check temperature and oxygen saturation repeatedly. After discharge, the clinic also reviews their glucose record over time. Why use these different checks?",
+          "During the acute illness, repeated observations can reveal a rapid change and prompt assessment. A saturation or temperature value alone does not establish its cause.",
+          "Later, a glucose record can show a pattern relevant to ongoing diabetes care. The clinic can consider it alongside symptoms and the person's circumstances. The team adjusts measurements and timing to the current need; diabetes monitoring may continue during admission as well as afterwards."
+        ]
+      },
       table: screening,
       focusCells: [["0:0"], ["0:1"], ["1:0"], ["1:1"]],
       nodes: ["True positive", "False positive", "False negative", "True negative"],
@@ -282,7 +348,21 @@
       revision: 1,
       goal: "Use repeated measurements and their conditions to judge whether an apparent trend is credible.",
       activate: ["Quick check: how do repeatability and accuracy differ?", "Repeated measurements may agree with one another but still differ from a trusted reference. That would show good repeatability and poor accuracy."],
-      explain: ["Check units, conditions and equipment before inferring change. Small differences can reflect normal variation. A missing value is unknown. A consistent instrument offset can remain even when you take many readings."],
+      explain: ["Check units, conditions and equipment before inferring change. Small differences can reflect normal variation. A missing value is unknown. A consistent instrument offset can remain even when you take many readings.",
+        "For a peak-flow diary, the usual method is three attempts, recording the highest valid reading under the agreed plan. Note the time, technique, symptoms and when any inhaler was used. Some inhaled medicines relax airway muscle and can improve airflow, but a change after use does not by itself establish its cause."],
+      compare: { caption: "What can each monitoring method tell us?", head: ["Method", "Using the evidence"], rows: [
+        ["Clinical scores", "The Disease Activity Score for 28 joints (DAS28) summarises rheumatoid arthritis activity. A higher value indicates more activity. The Unified Parkinson’s Disease Rating Scale (UPDRS) covers features including movement and daily function. Compare the same scale or section over time. Scores from the two scales have different meanings."],
+        ["Electronic monitoring", "A continuous glucose sensor can capture changes between clinic visits. It measures glucose in fluid beneath the skin; a finger-prick test samples blood. A gap in the sensor record leaves that period unknown. Review results alongside symptoms and other measurements."],
+        ["Reagent strips", "A urine glucose strip gives a quick indication of glucose in that sample. A single strip cannot trace changes through the night or give a current blood glucose concentration."],
+        ["Choosing a method", "Nephrotic syndrome can cause protein to leak into urine. For a child with this diagnosis, a care team may agree home urine protein checks between visits. Each strip concerns one sample; laboratory testing and clinical review may still be needed. Plans depend on the condition and the person."]
+      ]},
+      writing: {
+        title: "Practise explaining a change in a clinical score",
+        prompt: "At a Parkinson’s review, Kim has a lower motor score than last time. Both assessments used the same scale and medication timing.",
+        choose: "Which explanation uses what the clinic actually measured?",
+        responses: [["A", "Kim showed fewer movement difficulties during this assessment."], ["B", "Kim’s underlying disease has stopped progressing."]],
+        compare: ["A lower motor score indicates better observed movement on that occasion. Comparable timing makes the visits easier to compare. Two observations cannot establish that the underlying disease has stopped progressing."]
+      },
       table: readings,
       focusCells: [["0:0", "0:1", "0:2", "1:0", "1:1", "1:2"], ["0:3", "1:3"], ["2:0", "2:1", "2:2", "2:3"]],
       nodes: ["Compare values", "Check measurement conditions", "Use comparable readings"],
@@ -304,7 +384,8 @@
       },
       followup: choice("Four comparable visits give readings around 420, 410, 400 and 390 L/min. The same checked method is used. What conclusion is supported?", 1,
         [["The readings prove the cause of the change.", "A trend in the readings does not identify a cause."], ["There is evidence of a downward trend in measured peak flow.", ""], ["Only the first reading matters because it was the highest.", "Monitoring compares readings over time."]],
-        "A consistent fall under comparable conditions supports a measured trend. It does not identify its cause.")
+        "A consistent fall under comparable conditions supports a measured trend. It does not identify its cause."),
+      further: [["catchup/f171/4.1", "Practise monitoring choices after the measurement task"]]
     },
     "f171/a3": {
       revision: 1,
@@ -312,8 +393,15 @@
       activate: ["Quick check: how does an antigen differ from an antibody?", "An antigen is a target recognised by the immune system. An antibody is a protein that binds to a specific feature of that target."],
       explain: [
         "Innate defences act rapidly. Phagocytes can engulf material. The adaptive response uses selected B and T lymphocytes. Plasma cells secrete antibodies. Cytotoxic T cells can kill infected host cells.",
-        "Vaccination can prepare adaptive immunity for later exposure. Developing memory takes time. It does not act as an immediate cure for an existing infection."
+        "Vaccination can prepare adaptive immunity for later exposure. Developing memory takes time. It does not act as an immediate cure for an existing infection.",
+        "Intact skin forms a physical barrier to entry. Mucous membranes line passages open to the environment; mucus can trap microbes, and cilia can move mucus out of the airways. Secretions such as stomach acid can destroy many microbes. These innate defences do not need prior exposure to a particular pathogen.",
+        "If microbes enter tissues, neutrophils and macrophages can engulf and break them down. Some macrophages also present antigen fragments to T cells. Mast cells in tissues and basophils in blood release inflammatory mediators; mast-cell histamine can increase blood flow and vessel permeability. These cells can also contribute to allergic responses."
       ],
+      compare: {caption:"Connect an innate defence to its action", head:["Defence", "How it can help"], rows:[
+        ["Skin and airway mucus", "Intact skin limits entry; mucus traps material for clearance by cilia."],
+        ["Neutrophils and macrophages", "These phagocytes can engulf and digest microbes; some macrophages also present antigens."],
+        ["Mast cells and basophils", "Inflammatory mediators contribute to local responses; mast-cell histamine can increase blood flow and vessel permeability."]
+      ]},
       nodes: ["Recognise antigen", "Activate matching lymphocytes", "Produce effectors", "Retain memory"],
       model: [
         "An antigen-presenting cell displays a fragment of the pathogen. A suitable T cell can recognise that presentation. A B cell can bind its matching antigen.",
@@ -346,7 +434,17 @@
         "Evidence of reduced defence supports immunodeficiency. Identify what the immune response does less effectively.", ["Ask whether defence is reduced or redirected at a target."]),
       apply: written("A fictional transplant recipient has less graft inflammation while receiving an immunosuppressive medicine, but develops an infection. Explain how one effect of the medicine can account for both outcomes.",
         ["Lower immune activity can reduce immune damage to donor tissue.", "Reduced activity can also weaken the response to pathogens.", "Infection involves a pathogen; rejection involves an immune attack on donor tissue."],
-        "Suppressing immune responses can protect a donor graft while weakening defence against infection. These different outcomes share a change in immune activity but have different targets.")
+        "Suppressing immune responses can protect a donor graft while weakening defence against infection. These different outcomes share a change in immune activity but have different targets."),
+      followup: {
+        ...written("A trainee says that further suppressing immune activity would address both patients' problems. Evaluate this claim using the records. Explain what the observations cannot establish. You may plan a six-mark-style response on paper before reviewing it here.",
+          ["Contrast an immune response directed at self with weakened defence due to acquired immune deficiency.", "Use Mina's lower inflammation score and explain how suppression can reduce immune damage while also increasing infection risk.", "Use Kai's infection counts and explain why further suppression does not follow as a general answer to reduced immune defence.", "Recognise that timing alone does not prove what caused a change; the records do not identify the cause of each infection or establish a treatment plan.", "Reach a qualified judgement. Other scientifically justified interpretations of the limited records may be valid."],
+          "Mina's confirmed autoimmunity involves an immune response against self tissue. The lower score shows less inflammation on the scale used; suppressing immune activity can reduce such damage but can also weaken defence against infection. The timing alone does not prove the medicine caused the change. Kai has reduced T-cell defence and more recorded infections in equal periods. Further suppression could weaken defence rather than address that problem; the counts do not identify the organism or cause of each infection. The same response to both does not follow from these records, and clinical decisions would need more information.",
+          ["For each person, identify whether the problem is the target of the response or its effectiveness."]),
+        table: {caption:"Fictional clinic records",head:["Person", "Immune finding", "Observations"],rows:[
+          ["Mina", "Confirmed autoimmune arthritis; taking an immune-suppressing medicine", "Joint inflammation score fell from 8 to 4; lower means less inflammation"],
+          ["Kai", "Acquired helper T-cell deficiency after a viral infection", "Recorded infections rose from 1 to 3 in successive three-month periods"]
+        ]}
+      }
     },
     "f171/3.2.2": {
       goal: "Compare vaccine types by what they deliver and explain how they prepare adaptive immunity.",
@@ -363,7 +461,19 @@
       revision: 1,
       goal: "Use outcomes, group differences and uncertainty to decide what a fictional study supports about cause.",
       activate: ["Quick check: what is a confounding variable?", "A difference linked to both the group someone is in and the outcome. It can help explain a difference even if the intervention has no effect."],
-      explain: ["Identify the outcome and compare the groups. Then ask how the groups were formed, what else differed and how much uncertainty remains. Random allocation helps reduce systematic differences. A modest sample or short follow-up still limits the conclusion."],
+      explain: [
+        "Identify the outcome and compare the groups. Then ask how the groups were formed, what else differed and how much uncertainty remains. Random allocation helps reduce systematic differences. A modest sample or short follow-up still limits the conclusion.",
+        "An analytics workflow collects observations, extracts relevant records, transforms them into a consistent usable form, analyses patterns, interprets their meaning and reports the findings. Check units and missing values during preparation: a blank is unknown, not zero.",
+        "Descriptive analytics summarise what happened; diagnostic analytics investigate possible reasons; predictive analytics estimate what may happen; prescriptive analytics suggest actions. A prediction is uncertain, and looking for an explanation does not by itself prove a cause."
+      ],
+      compare: {caption:"Follow a fictional clinic data workflow",head:["Stage", "Example"],rows:[
+        ["Collect", "Record attendance at appointments."],
+        ["Extract", "Select records for the period being studied."],
+        ["Transform", "Use consistent categories and flag missing status."],
+        ["Analyse", "Calculate the proportion confirmed to have attended."],
+        ["Interpret", "Explain what the proportion can and cannot show."],
+        ["Report", "Communicate the finding and its limitations."]
+      ]},
       table: study,
       focusCells: [["0:1", "1:1"], [], ["0:0", "1:0"]],
       nodes: ["Compare the outcome", "Find another explanation", "Qualify the conclusion"],
@@ -453,6 +563,16 @@
     "Two people report breathlessness on stairs. One has variable airway narrowing. The other has evidence of lost alveolar walls. Explain how the same symptom could arise by different routes.",
     ["Explain reduced airflow in narrowed airways.", "Explain reduced exchange area.", "Distinguish the reported symptom from evidence of structure."],
     "Narrowed airways resist airflow, making ventilation more difficult. Lost alveolar walls leave less surface for gas exchange. Breathlessness is a symptom shared by both; it cannot locate the affected structure.");
+  window.KeystoneHumanLessons["f171/1.2.1.airways"].followup = {
+    ...written("A trainee says that the readings prove a medicine restored all lung function in both people. Evaluate the claim. Compare the mechanisms, the readings and possible effects on daily activity. Identify what further evidence would help. You may plan a nine-mark-style response on paper before reviewing it here.",
+      ["Compare the changes in peak flow: 90 L/min for Leila and 30 L/min for Kai, from the same starting value.", "Link airway narrowing to resistance to airflow and explain how a bronchodilator can relax airway muscle.", "Link loss of alveolar walls to reduced surface area for gas exchange; people with COPD can also have narrowed airways.", "Relate the findings to breathlessness or participation without assuming the same effect on each person.", "Explain that single peak-flow readings measure maximum expiratory flow, not all lung function or the gas-exchange surface; timing alone does not prove the reason for a change.", "Reach a qualified judgement and suggest relevant further evidence, such as repeated comparable readings and clinical assessment. Other scientifically justified approaches may be valid."],
+      "Leila's reading rises by 90 L/min and Kai's by 30 L/min. Both measurements describe peak expiratory flow on these occasions. A bronchodilator can relax airway muscle and make narrowed airways less resistant, but the timing alone does not prove why either value changed. Kai's loss of alveolar walls leaves less surface for gas exchange; a higher peak flow does not show that those walls returned. Both people may experience breathlessness during activity, with effects that vary between individuals. The claim that all lung function was restored is unsupported. Repeated comparable readings and clinical assessment could provide more evidence, including about functions not measured by peak flow.",
+      ["Separate airflow through airways from gas exchange across alveoli; then compare what the readings actually measure."]),
+    table: {caption:"Fictional clinic observations",head:["Person", "Known evidence and peak flow"],rows:[
+      ["Leila", "Asthma with narrowed airways; used a bronchodilator. Peak flow: 300 L/min before, 390 L/min 15 minutes later."],
+      ["Kai", "COPD with evidence of lost alveolar walls; used a bronchodilator. Peak flow: 300 L/min before, 330 L/min 15 minutes later."]
+    ]}
+  };
   comparison("digestive", "Crohn’s disease and hiatus hernia",
     "The small intestine absorbs nutrients through its lining. At the stomach entrance a barrier normally limits reflux into the oesophagus.",
     ["Crohn’s disease causes inflammation in parts of the digestive tract. Inflamed bowel can cause diarrhoea, pain and fatigue. If enough absorptive intestine is affected, nutrient uptake may fall and weight loss may follow.",
@@ -583,7 +703,8 @@
   add("worms", {
     title:"Fasciolosis and hydatid disease: following the route to prevention", practice:"f171-infection-group-transfer",
     goal:"Link an exposure to ingestion and explain why liver symptoms alone do not identify a parasite.",
-    explain:["Flukes, tapeworms and roundworms are helminths: multicellular parasitic worms. Fasciolosis and hydatid disease are caused by different flatworms. Ectoparasites live on the outside of a host; a tick can also act as a vector. Mites can also be ectoparasites. In the two worm examples below, the portal of entry is the gastrointestinal tract."],
+    explain:["Flukes, tapeworms and roundworms are helminths: multicellular parasitic worms. Fasciolosis and hydatid disease are caused by different flatworms. Ectoparasites live on the outside of a host; a tick can also act as a vector. Mites can also be ectoparasites. In the two worm examples below, the portal of entry is the gastrointestinal tract.",
+    "Prevention breaks the route. Hydatid tapeworm eggs pass in the faeces of infected dogs. Wash hands with soap and water after handling dogs and before eating. Do not feed raw offal to dogs, and treat dogs for tapeworm on a regular schedule. Fasciolosis follows eating plants or water that carry fluke larvae. Avoid eating raw plants from streams or wet fields where livestock graze."],
     compare:{caption:"Two parasites, two preventive decisions",head:["Example","Exposure and prevention","Possible findings"],rows:[
       ["Fasciolosis (fascioliasis)","People can acquire liver fluke infection by eating contaminated raw freshwater plants. Avoid eating uncooked aquatic plants from unsafe sources.","Fever or liver enlargement may be observed. Abdominal pain and nausea may be reported. Some people have few symptoms."],
       ["Hydatid disease","People can accidentally swallow Echinococcus tapeworm eggs from dog faecal contamination of hands, food or water. Hand hygiene, veterinary control and safe food and water reduce risk.","Cysts can grow slowly in organs such as the liver or lungs. A scan may show a cyst; pain or chest discomfort may develop. A cyst alone does not identify a tapeworm."]

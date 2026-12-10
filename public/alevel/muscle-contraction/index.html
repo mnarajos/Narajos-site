@@ -78,7 +78,7 @@ fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom
 .fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
 @keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
 @keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
-@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+@media (prefers-reduced-motion:reduce){.fb.good.new,.fb.bad.new{animation:none}}
 input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
 .numlab{font-weight:700;display:block;margin:.3rem 0}
 .numrow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
@@ -105,7 +105,7 @@ input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px
 .f-zero{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
 .f-dot{fill:var(--acc)}.f-dot2{fill:var(--ink)}
 /* Page-specific: task cards, apparatus, controls */
-.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow)}
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow);overflow-wrap:anywhere}
 .task.done{border-left-color:var(--good)}
 .task p{margin:.3rem 0}
 .task .need{font-size:.93rem;margin:.5rem 0}
@@ -245,7 +245,7 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .a-ap{fill:none;stroke:#ffe44d;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ffca28)}.a-ap-edge{fill:none;stroke:#a96500;stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
 .a-rec{fill:#7d5ba6;stroke:var(--ink);stroke-width:.8}.a-ache{fill:#c25b2e;stroke:var(--ink);stroke-width:.8}.a-vgc{fill:var(--c-ca);stroke:var(--ink);stroke-width:.8}.a-rel{fill:var(--c-ca);stroke:var(--ink);stroke-width:.8}
 .a-pump{fill:var(--card);stroke:var(--c-ca);stroke-width:2}.a-ves{fill:var(--card);stroke:var(--c-ach);stroke-width:1.6}.a-hit{stroke:var(--bad);stroke-width:2}
-.i-ca{fill:var(--c-ca);stroke:#0b3d91;stroke-width:1}.i-ach{fill:var(--c-ach);stroke:#4d3200;stroke-width:.8}.i-ach.bd{stroke:var(--ink);stroke-width:1.6}.i-cho{fill:var(--c-ach);opacity:.7}
+.i-ca{fill:var(--c-ca);stroke:#0b3d91;stroke-width:1}.i-ach,.i-acetate{fill:var(--c-ach);stroke:#4d3200;stroke-width:.8}.i-ach.bd{stroke:var(--ink);stroke-width:1.6}.i-cho{fill:var(--c-ach);opacity:.7}
 .i-na{fill:var(--c-na);stroke:#3a3d42;stroke-width:.6}.i-nat{fill:#fff;font:800 7px system-ui,sans-serif}
 .a-badge rect{fill:var(--card);stroke:var(--c-ca);stroke-width:2}.a-badge text{fill:var(--ink);font:700 10.5px system-ui,sans-serif}.a-badge.on rect{stroke-width:3.2}
 .a-meter text{fill:var(--ink);font:600 10px system-ui,sans-serif}.mt-bg{fill:var(--line)}.mt-fg{fill:var(--c-ca)}
@@ -280,8 +280,8 @@ select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var
 .parts{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem;padding:0;margin:0 0 .5rem}.parts .chip{font-size:.82rem;padding:.3rem .55rem}
 .ordl{padding-left:1.6rem}.ordl li{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border:1.5px solid var(--line);border-radius:10px;padding:.35rem .5rem;margin:.3rem 0;background:var(--card)}.ordl li.wrong{border-color:var(--bad)}.ordl li.right{border-color:var(--good)}.ordl .ob{display:flex;gap:.25rem;flex:none}.ordl .ob .btn{min-width:44px}
 @media (prefers-reduced-motion:reduce){.a-ap{stroke-dasharray:none}}
-/* keep the three section buttons on one line on phones */
-@media (max-width:480px){.phases{flex-wrap:nowrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}}
+/* Allow header and section controls to wrap on phones, including with enlarged text. */
+@media (max-width:480px){.top-inner{flex-wrap:wrap}.phases{flex-wrap:wrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}.task .opt{gap:.4rem;padding:.5rem}.task .opt .mark:empty{display:none}}
 .player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:nowrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
 @media (max-width:480px){.player .ws{display:none}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem}}
 
@@ -384,7 +384,7 @@ body.pres .chain{grid-template-columns:repeat(auto-fit,minmax(13rem,1fr))}body.p
       <div class="segb vsel" id="vlive" role="group" aria-label="View"><button type="button" class="chip" data-v="A">A: Nerve to Ca²⁺</button><button type="button" class="chip" data-v="B">B: Close-up</button><button type="button" class="chip" data-v="C">C: Sarcomere</button><button type="button" class="chip" data-v="BC">B + C</button><button type="button" class="chip" data-v="D">D: Whole muscle</button><button type="button" class="chip" data-v="CD">C + D</button></div>
       <div class="segb vsel" id="vstep" role="group" aria-label="View" hidden><button type="button" class="chip" data-v="A">A: Nerve to Ca²⁺</button><button type="button" class="chip" data-v="B">B: One myosin head</button></div>
       <div id="views">
-        <div class="fig app vw" id="fA"><h3 class="figh">A: From a nerve impulse to Ca²⁺ release</h3><div class="neuron-diagram"><svg id="asvg" viewBox="0 0 420 380" role="img" aria-label="Neuromuscular junction: motor neurone terminal with vesicles, a wide synaptic cleft, ACh receptors on the end plate, the sarcolemma with a T-tubule, and the sarcoplasmic reticulum storing Ca²⁺. The caption describes what is happening."></svg><button type="button" id="neuron-trigger" aria-label="Stimulate the motor neurone: one impulse" title="Stimulate the motor neurone" hidden></button></div><p class="spec" id="neuron-help" hidden>Tap the neurone for one impulse. Yellow shows the action potential, not actual light.</p></div>
+        <div class="fig app vw" id="fA"><h3 class="figh">A: From a nerve impulse to Ca²⁺ release</h3><div class="neuron-diagram"><svg id="asvg" viewBox="0 0 420 380" role="img" aria-label="Neuromuscular junction: motor neurone terminal with vesicles, a wide synaptic cleft, ACh receptors on the end plate, the sarcolemma with a T-tubule, and the sarcoplasmic reticulum storing Ca²⁺. ACh is shown as a diamond; its breakdown products are a choline circle and an acetate square. Choline can return to the terminal and acetate moves into the surrounding fluid. The caption describes the steps."></svg><button type="button" id="neuron-trigger" aria-label="Stimulate the motor neurone: one impulse" title="Stimulate the motor neurone" hidden></button></div><ul class="key" aria-label="ACh and its breakdown products"><li><svg viewBox="0 0 14 14" aria-hidden="true"><path class="i-ach" d="M7 2 l4 5 l-4 5 l-4 -5 Z"/></svg>Intact ACh</li><li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="i-cho" cx="7" cy="7" r="4"/></svg>Choline → neurone</li><li><svg viewBox="0 0 14 14" aria-hidden="true"><rect class="i-acetate" x="3" y="3" width="8" height="8"/></svg>Acetate → fluid</li></ul><p class="spec" id="neuron-help" hidden>Tap the neurone for one impulse. Yellow shows the action potential, not actual light.</p></div>
         <div class="fig app vw" id="fB"><h3 class="figh">B: Cross-bridges, close-up</h3><svg id="bsvg" viewBox="0 0 420 340" role="img" aria-label="Close-up: an actin thin filament with binding sites and tropomyosin, above a thicker myosin filament with myosin heads on flexible necks. The caption describes what is happening."></svg>
           <ul class="key"><li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="ac" cx="7" cy="7" r="5"/></svg>Actin</li><li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="site" cx="7" cy="7" r="4"/></svg>Binding site</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><path class="tropo" d="M1 7 H21"/></svg>Tropomyosin</li><li><svg viewBox="0 0 22 14" aria-hidden="true"><rect class="myo" x="1" y="2" width="20" height="10" rx="3"/></svg>Myosin</li><li><svg viewBox="0 0 14 14" aria-hidden="true"><circle class="i-ca" cx="7" cy="7" r="5"/></svg>Ca²⁺</li><li><span class="kmol mol-atp">ATP</span></li><li><span class="kmol mol-adp">ADP</span></li><li><span class="kmol kpi mol-pi">Pᵢ</span></li></ul></div>
         <div class="fig app vw" id="fC"><h3 class="figh">C: Sarcomere (same moment as B)</h3><svg id="ssvg" viewBox="0 0 420 250" role="img" aria-label="A sarcomere between two Z-lines that move as it shortens and lengthens: thick myosin filaments centred on the M-line, thin actin filaments fixed to the Z-lines, and brackets for the A-band, I-band and H-zone with their widths."></svg>
@@ -506,7 +506,7 @@ const AST=[
  {t:"An action potential spreads along the sarcolemma",c:"An action potential travels along the sarcolemma, and into the fibre along T-tubules (inward folds of the sarcolemma)."},
  {t:"② Ca²⁺ is released from the SR",c:"The depolarisation causes Ca²⁺ release channels in the sarcoplasmic reticulum to open. Ca²⁺ diffuses out of the SR into the sarcoplasm, around the myofibrils."},
  {t:"Ca²⁺ in the sarcoplasm allows contraction",c:"The raised Ca²⁺ concentration lets myosin heads bind to actin. See it in the close-up of the cross-bridges, or in the sarcomere."},
- {t:"Stimulation stops: ACh is broken down",c:"No more action potentials arrive. Acetylcholinesterase hydrolyses ACh in the cleft, and the products diffuse back into the neurone. The receptor channels close."},
+ {t:"Stimulation stops: ACh is broken down",c:"No more action potentials arrive. Acetylcholinesterase hydrolyses ACh in the cleft. Choline can be taken back into the neurone and reused to make ACh; acetate spreads into the surrounding fluid. The receptor channels close."},
  {t:"Ca²⁺ is pumped back into the SR",c:"Ca²⁺ release stops. Ca²⁺ pumps in the SR membrane use ATP to actively transport Ca²⁺ back into the SR, so the Ca²⁺ concentration in the sarcoplasm falls."},
  {t:"Back at rest",c:"Ca²⁺ is also removed from the neurone terminal. With little Ca²⁺ in the sarcoplasm, cross-bridges stop forming and the muscle relaxes."}];
 const ADUR=[0,1.8,2.6,3,3.6,2.6,3,1.6,3.6,3.6,2.2];
@@ -573,9 +573,9 @@ function aACh(i,k,p){const v=Math.floor(i/3),o=AOFF[i%3],E=[AVM[v][0]+o[0]*2.2,1
  const R_=ABIND[i]!=null?[AREC[ABIND[i]],178]:null,Bn=ABOUNCE[i],at4=R_||AD[i];
  if(k===4){if(R_)return{xy:pathAt([E,[R_[0],160],R_],seg(p,0,.55)),st:p>.55?"bound":"free"};if(Bn)return{xy:pathAt([E,Bn,AD[i]],seg(p,0,.8)),st:"free",hit:p>.35&&p<.5,hp:Bn};return{xy:pathAt([E,AD[i]],seg(p,0,.75)),st:"free"};}
  if(k<8)return{xy:at4,st:R_?"bound":"free"};
- const Z=AACHE[at4[0]<185?0:1],top=[Z+(i%2?6:-6),127],inn=[Z+(i%3-1)*10,112-(i%4)*4];
- if(k===8){if(p<.45)return{xy:pathAt([at4,[Z,180]],seg(p,0,.4)),st:"free"};return{xy:pathAt([[Z,180],top,inn],seg(p,.5,1)),st:"split",sp:seg(p,.45,.6)};}
- return{xy:inn,st:"split",sp:1};}
+ const Z=AACHE[at4[0]<185?0:1],top=[Z+(i%2?6:-6),127],inn=[Z+(i%3-1)*10,112-(i%4)*4],away=[Z+(Z<185?-1:1)*(35+(i%3)*8),150+(i%2)*10];
+ if(k===8){if(p<.45)return{xy:pathAt([at4,[Z,180]],seg(p,0,.4)),st:"free"};const q=seg(p,.5,1);return{xy:pathAt([[Z,180],top,inn],q),acetate:pathAt([[Z,180],away],q),st:"split",sp:seg(p,.45,.6)};}
+ return{xy:inn,acetate:away,st:"split",sp:1};}
 function aNa(i,k,p){if(k<4)return ANA[i];if(k===4)return pathAt([ANA[i],[AREC[i]+(i?0:0),176],[AREC[i],196],ANAIN[i]],seg(p,.6,1));return ANAIN[i];}
 function aCaSR(i,k,p){const c=ASRC[i%3],q=ASRP[i%2];if(k<6)return ASR[i];if(k===6)return pathAt([ASR[i],[286,c],[270,c],ASQ[i]],seg(p,(i%4)*.06,.7+(i%4)*.06));
  if(k<9)return ASQ[i];if(k===9)return pathAt([ASQ[i],[272,q],[288,q],ASR[i]],seg(p,(i%4)*.07,.7+(i%4)*.07));return ASR[i];}
@@ -590,7 +590,7 @@ function drawAStep(){const k=A.k,p=A.p,t=A.clock;
  if(k===6)g+=waveSVG(1,.45);
  for(let v=0;v<3;v++){const s=aVes(v,k,p);if(s.f<1){const[x,y]=s.xy;g+=s.f>0?`<path class="a-ves" style="opacity:${(1-s.f).toFixed(2)}" d="M${x-11} ${y} a11 11 0 1 1 22 0"/>`:`<circle class="a-ves${k===3?" hl":""}" cx="${x}" cy="${y}" r="11"/>`;}}
  for(let i=0;i<9;i++){const a=aACh(i,k,p);let[x,y]=a.xy;if(a.st==="free"&&k!==3&&k!==4&&k!==8){const j=jit(i,1.1,t);x+=j[0];y+=j[1];}
-  if(a.st==="split"){const d=4*(a.sp||1);g+=`<circle class="i-cho" cx="${(x-d).toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/><path class="i-ach" d="M${(x+d).toFixed(1)} ${(y-2.6).toFixed(1)} l2.2 2.6 l-2.2 2.6 l-2.2 -2.6 Z"/>`;}
+  if(a.st==="split"){const d=4*a.sp,[ax,ay]=a.acetate;g+=`<circle class="i-cho" cx="${(x-d).toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/><rect class="i-acetate" x="${(ax+d-2.4).toFixed(1)}" y="${(ay-2.4).toFixed(1)}" width="4.8" height="4.8"/>`;}
   else g+=achD(x,y,a.st==="bound")+(a.hit?`<path class="a-hit" d="M${a.hp[0]-7} ${a.hp[1]+2} h14"/>`:"");}
  if(k>=4)for(let i=0;i<3;i++){const[x,y]=aNa(i,k,p);g+=naD(x,y,k>=6?.45:1);}else for(let i=0;i<3;i++){const[x,y]=ANA[i];g+=naD(x,y);}
  for(let i=0;i<4;i++){const[x,y]=aCaPre(i,k,p);const j=(k===2||k===10)?[0,0]:jit(i+20,1,t);g+=caPill(x+j[0],y+j[1]);}
@@ -615,8 +615,9 @@ function drawALive(){const S=BL,t=S.t,ages=S.aps.map(a=>t-a.t);let g="";
   // a vesicle fuses; three ACh molecules cross the cleft, two bind receptors, then acetylcholinesterase breaks them down
   const v=n%3;if(age>=T_ACH-.06&&age<T_ACH+.7){for(let i=0;i<3;i++){const o=AOFF[i],st=[AVM[v][0]+o[0]*2,134+i*3],rx=AREC[(v+i)%4],tgt=i<2?[rx,178]:[AREC[(v+2)%4]+12,186],en=AACHE[rx<185?0:1];
     const q=age-T_ACH;let xy,bd=false,op=1;
-    if(q<0)continue;if(q<.1)xy=pathAt([st,[st[0],150],tgt],q/.1);else if(q<.2){xy=tgt;bd=i<2;}else if(q<.3)xy=pathAt([tgt,[en,180]],(q-.2)/.1);else{xy=pathAt([[en,180],[en+(i-1)*8,127]],(q-.3)/.3);op=1-(q-.3)/.4;}
-    g+=q>=.3?`<g opacity="${Math.max(0,op).toFixed(2)}"><circle class="i-cho" cx="${(xy[0]-3).toFixed(1)}" cy="${xy[1].toFixed(1)}" r="2.4"/><path class="i-ach" d="M${(xy[0]+3).toFixed(1)} ${(xy[1]-2.4).toFixed(1)} l2 2.4 l-2 2.4 l-2 -2.4 Z"/></g>`:achD(xy[0],xy[1],bd);}}
+    if(q<0)continue;if(q<.1)xy=pathAt([st,[st[0],150],tgt],q/.1);else if(q<.2){xy=tgt;bd=i<2;}else if(q<.3)xy=pathAt([tgt,[en,180]],(q-.2)/.1);else{xy=pathAt([[en,180],[en+(i-1)*8,127],[en+(i-1)*8,110]],(q-.3)/.3);op=1-seg(q,.6,.7);}
+    const away=[en+(en<185?-1:1)*(35+i*8),150+(i%2)*10],acetate=q>=.3?pathAt([[en,180],away],(q-.3)/.3):null;
+    g+=q>=.3?`<g opacity="${Math.max(0,op).toFixed(2)}"><circle class="i-cho" cx="${(xy[0]-3).toFixed(1)}" cy="${xy[1].toFixed(1)}" r="2.4"/><rect class="i-acetate" x="${(acetate[0]+.6).toFixed(1)}" y="${(acetate[1]-2.4).toFixed(1)}" width="4.8" height="4.8"/></g>`:achD(xy[0],xy[1],bd);}}
   // Na⁺ in through the opened receptor channels
   if(age>=T_ACH+.1&&age<T_ACH+.45){const q=(age-T_ACH-.1)/.2,i=n%3;const xy=pathAt([ANA[i],[AREC[i],176],[AREC[i],196],ANAIN[i]],Math.min(1,q));g+=naD(+xy[0].toFixed(1),+xy[1].toFixed(1),q<1?1:1-(q-1)/.75);}
   // the muscle action potential along the sarcolemma and down the T-tubule
@@ -1334,9 +1335,9 @@ const SECTIONS=[
  {id:"h1",type:"mcq",title:"Rigor mortis",skill:"Apply the model to rigor mortis",
   v:[{q:"After death, respiration stops and ATP is used up. Ca²⁺ leaks out of the SR. Hours later, muscles become stiff. Which explanation is best?",opts:[K("Ca²⁺ exposes binding sites so heads attach, but without ATP they cannot detach, so the filaments are locked"),O("Without ATP, all the heads detach, so the muscles stiffen","Detached heads would let the filaments slide freely."),O("Without ATP, tropomyosin locks the filaments","Ca²⁺ is high, so tropomyosin has moved; the heads lock on.")],why:"Ca²⁺ cannot be pumped back without ATP; heads bind; without ATP they cannot detach: rigor."}]},
  {id:"h2",type:"mcq",title:"An enzyme inhibitor",skill:"Predict the effect of a drug at a neuromuscular junction",
-  v:[{q:"Some insecticides inhibit acetylcholinesterase. Suggest the effect on an insect's muscles.",opts:[K("ACh stays in the cleft and keeps stimulating the end plate, so the muscles keep contracting"),O("No ACh is released, so the muscles cannot contract","The inhibitor acts on the enzyme, not on release."),O("Ca²⁺ cannot be pumped back into the SR","The pumps are not affected.")],why:"ACh is not broken down, so the end plate stays depolarised, Ca²⁺ keeps being released, and the muscle cannot relax."}]},
+  v:[{q:"A drug inhibits acetylcholinesterase at a mammalian neuromuscular junction. An impulse arrives at the nerve terminal. What is the most direct effect?",opts:[K("ACh is hydrolysed more slowly, so it can stimulate the end plate for longer"),O("No ACh is released, so the muscle cannot contract","Inhibiting the enzyme slows ACh hydrolysis; it does not necessarily prevent ACh release."),O("Ca²⁺ cannot be pumped back into the SR","The named target is acetylcholinesterase, not the SR calcium pump.")],why:"Less hydrolysis leaves ACh in the cleft for longer, so it can stimulate receptors for longer and prolong depolarisation. The eventual effect on contraction depends on the conditions; prolonged stimulation does not prove that the muscle keeps contracting."}]},
  {id:"h3",type:"mcq",title:"A receptor blocker",skill:"Predict the effect of a drug at a neuromuscular junction",
-  v:[{q:"A drug binds to the ACh receptors on the end plate without opening them. Suggest the effect.",opts:[K("The end plate is not depolarised, so no Ca²⁺ is released from the SR and the muscle does not contract"),O("The muscle contracts more strongly","Blocking receptors prevents depolarisation."),O("Cross-bridges form but cannot detach","No Ca²⁺ is released, so they never form.")],why:"No ACh binding → no Na⁺ entry → no action potential in the sarcolemma → no Ca²⁺ release: paralysis."}]},
+  v:[{q:"At this dose, a drug blocks all functional ACh receptors on the end plate without opening them. Suggest the effect of a motor neurone impulse.",opts:[K("The end plate is not depolarised, so no Ca²⁺ is released from the SR and the muscle does not contract"),O("The muscle contracts more strongly","Blocking receptors prevents depolarisation."),O("Cross-bridges form but cannot detach","No Ca²⁺ is released, so they never form.")],why:"With all functional end-plate receptors blocked, ACh cannot open their channels. Without the end-plate depolarisation needed to trigger a muscle action potential, the SR does not release Ca²⁺ and this muscle does not contract."}]},
  {id:"h4",type:"mcq",title:"Reduced Ca²⁺ release",skill:"Apply the model to an unfamiliar drug",
   v:[{q:"A drug reduces Ca²⁺ release from the SR, but action potentials still spread along the sarcolemma. Explain the effect.",opts:[K("Fewer binding sites are exposed, so fewer cross-bridges form and the force is lower"),O("No effect, because the sarcolemma still depolarises","Depolarisation works through Ca²⁺ release."),O("Heads cannot detach","Detachment depends on ATP.")],why:"Less Ca²⁺ means tropomyosin is moved off fewer binding sites, so fewer cross-bridges form. Try Ca²⁺ release: Blocked in the live model."}]},
  {id:"h5",type:"num",panel:{diag:"bands"},title:"Micrograph data",skill:"Use band changes to calculate a width",unit:"µm",tol:.006,

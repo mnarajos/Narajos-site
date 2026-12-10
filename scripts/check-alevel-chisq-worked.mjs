@@ -14,21 +14,27 @@ try {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(`${base}/alevel/#${route}`, { waitUntil: 'domcontentloaded' });
-      const worked = page.getByRole('button', { name: 'See worked example' });
+      // Step-by-step lesson: each step has a heading, a figure that fits a phone and a checked question.
+      const worked = page.getByRole('button', { name: /^(See worked example|Start step by step)$/ });
       await worked.focus();
       await page.keyboard.press('Enter');
-      for (let step = 0; step < 3; step++) {
-        const svg = page.locator('figure').filter({ hasText: 'Compare observed and expected counts' }).first().locator('svg');
-        assert.ok((await svg.boundingBox()).width <= 320);
-        assert.match(await svg.getAttribute('aria-label'), /observed counts are 28 and 12/);
-        if (step < 2) {
+      const steps = await page.evaluate(() => window.ALevelTeachingFamilies.a7chisq.model.length);
+      for (let step = 0; step < steps; step++) {
+        assert.equal(await page.locator('.al-model .al-step-check').count(), 1, 'every step has a check');
+        for (const svg of await page.locator('.al-model figure svg').all()) {
+          assert.ok((await svg.boundingBox()).width <= 320);
+          assert.ok((await svg.getAttribute('aria-label')).length > 40, 'figure has a text description');
+        }
+        if (step < steps - 1) {
           await page.getByRole('button', { name: 'Next step', exact: true }).focus();
           await page.keyboard.press('Enter');
         }
       }
-      await page.getByRole('button', { name: 'Previous step', exact: true }).focus();
-      await page.keyboard.press('Enter');
-      assert.ok(await page.getByText('2 of 3', { exact: true }).isVisible());
+      for (let step = steps - 1; step > 1; step--) {
+        await page.getByRole('button', { name: 'Previous step', exact: true }).focus();
+        await page.keyboard.press('Enter');
+      }
+      assert.ok(await page.locator('.al-model .al-step-heading').filter({ hasText: 'What the test is for' }).isVisible());
       assert.deepEqual(errors, []);
       await page.close();
     }

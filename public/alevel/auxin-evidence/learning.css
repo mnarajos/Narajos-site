@@ -1,0 +1,9 @@
+.auxin-chart { margin:1rem 0; }
+.auxin-chart svg { display:block; width:100%; max-width:38rem; height:auto; font:14px system-ui,sans-serif; color:var(--ink,#1f2937); }
+.auxin-chart figcaption { margin-top:.4rem; }
+@media(max-width:30rem){
+ main #auxin-evidence-pilot .osm-routes>a{padding-inline:.2rem}
+ main #auxin-evidence-pilot .auxin-table table{min-width:0;width:100%;table-layout:fixed}
+ main #auxin-evidence-pilot .auxin-table th:first-child{width:48%}
+ main #auxin-evidence-pilot .auxin-table th,main #auxin-evidence-pilot .auxin-table td{padding:.45rem .25rem;overflow-wrap:anywhere}
+}
