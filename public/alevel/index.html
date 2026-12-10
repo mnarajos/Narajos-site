@@ -6516,7 +6516,7 @@ function checkExtra(q,f){
   var P=L.cur.place;if(P.some(function(x){return x<0;})){msg.textContent="Place a label on every numbered circle first.";return null;}
   var wr2=0,res="";P.forEach(function(l,k){var b=$('.tgt[data-k="'+k+'"]',f),okk=l===k,lt=l<q.labels.length?q.labels[l]:q.extra[l-q.labels.length];if(!okk)wr2++;b.classList.add(okk?"right":"wrong");
    b.classList.add("full");b.innerHTML=fmt(q.labels[k]);b.setAttribute("aria-label","Position "+(k+1)+": "+plain(q.labels[k])+(okk?", correct":", you put "+plain(lt)));
-   if(!okk)res+='<li>Position '+(k+1)+': you put '+fmt(lt)+'. It is '+fmt(q.labels[k])+'.</li>';});
+   res+=okk?'<li>'+fmt(q.labels[k])+' (correct).</li>':'<li>You put '+fmt(lt)+'. It is '+fmt(q.labels[k])+'.</li>';});
   $$(".tgt,.chip",f).forEach(function(b){b.disabled=true;});var tr=$("#tapres");tr.innerHTML=res;tr.hidden=!res;
   var ok3=wr2===0;
   return {ok:ok3,head:(ok3?"✓ ":"✗ ")+(q.labels.length-wr2)+" of "+q.labels.length+" correct",note:ok3?"":"The diagram now shows the correct labels; red ones were wrong."};
@@ -7743,7 +7743,7 @@ function answerHTML(q,idk){
   if(q.t==="two")return '<p><strong>Answer:</strong> '+fmt(q.opts[q.a])+'</p><p><strong>Best reason:</strong> '+fmt(q.opts2[q.a2])+'</p>';
   if(q.t==="match")return '<p><strong>Pairs:</strong></p><ul class="presl">'+q.pairs.map(function(p){return '<li>'+fmt(p[0])+' = '+fmt(p[1])+'</li>';}).join("")+'</ul>';
   if(q.t==="cloze")return '<p><strong>Answer:</strong> '+fmt(String(q.text).replace(/\{([^}|]+)[^}]*\}/g,"**$1**")).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")+'</p>';
-  if(q.t==="tap"&&q.mode!=="spot"){$$("#qf .tgt").forEach(function(b){var k=+b.dataset.k;b.classList.add("full","right");b.innerHTML=fmt(q.labels[k]);b.disabled=true;b.setAttribute("aria-label","Position "+(k+1)+": "+plain(q.labels[k]));});$$("#qf .chip").forEach(function(c){c.disabled=true;});return '<p><strong>The correct labels</strong> are shown on the diagram.</p>';}
+  if(q.t==="tap"&&q.mode!=="spot"){$$("#qf .tgt").forEach(function(b){var k=+b.dataset.k;b.classList.add("full","right");b.innerHTML=fmt(q.labels[k]);b.disabled=true;b.setAttribute("aria-label","Position "+(k+1)+": "+plain(q.labels[k]));});$$("#qf .chip").forEach(function(c){c.disabled=true;});return '<p><strong>The correct labels</strong> are shown on the diagram.</p><ol>'+q.labels.map(function(l){return '<li>'+fmt(l)+'</li>';}).join('')+'</ol>';}
   if(q.t==="tap"){var g=$('.tgt[data-k="'+q.a+'"]');if(g)g.classList.add("right");return '<p><strong>The correct answer</strong> is shown in green on the diagram.</p>';}
   if(q.t==="tick")return '<p><strong>Answer:</strong></p><ul class="presl">'+q.rows.map(function(r){return '<li>'+fmt(r[0])+': '+r[1].map(function(j){return fmt(q.cols[j]);}).join(", ")+'</li>';}).join("")+'</ul>';
   if(q.t==="sort"&&q.venn){var vd=$(".vennfig");if(vd)vd.outerHTML=vennSVG(q,true);}
