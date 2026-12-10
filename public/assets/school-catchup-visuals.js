@@ -73,7 +73,7 @@ function activeTransport() {
     <path d="M310 61H227Q198 61 186 81L86 92Q72 95 77 104Q80 111 92 110L195 107Q209 126 228 128H310Z"
       fill="#d8efe3" stroke="${teal}" stroke-width="4"/>
     ${circle(252,94,12,"#b496cd",violet)}
-    ${line(150,108,150,138,ink,1.7)}${text(150,160,"Root hair",ink,19)}
+    ${line(172,108,172,142,ink,1.7)}${text(172,163,"Root hair",ink,19)}
     ${text(63,25,"Soil",ink,19)}
     ${text(263,51,"Root cell",teal,19)}
     <rect x="89" y="83" width="45" height="33" rx="5" fill="none" stroke="${rust}" stroke-width="2" stroke-dasharray="4 4"/>`,320,172);
