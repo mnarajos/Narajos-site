@@ -1407,7 +1407,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "A shorter diffusion distance links the thin surface to a higher diffusion rate when other factors are constant.",
-        hints: ["Ask how far a particle must travel across a thinner surface.", "A useful explanation names the change in the route between the two sides."],
+        hints: ["Ask how far a particle must travel across a thinner surface.", "How could that path length affect diffusion rate if other factors stay the same?"],
         guided: true,
       },
       {
