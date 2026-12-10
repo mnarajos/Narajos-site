@@ -2536,7 +2536,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     ],
     tasks: [
       {"kind": "choice", "guided": true, "prompt": "Which part of the membrane allows cells to recognise each other?", "options": ["Glycoproteins", "Cholesterol", "Phospholipid tails"], "answer": 0, "hints": ["How might an outward-facing part of the membrane carry a recognition signal?"], "why": "Glycoproteins act as recognition sites and receptors."},
-      {"kind": "choice", "prompt": "In RP4, which reading shows the most damaged membranes?", "options": ["The highest absorbance", "The lowest absorbance", "An absorbance of zero"], "answer": 0, "hints": ["More pigment, more colour."], "why": "More pigment leaks out, so the solution absorbs more light."},
+      {"kind": "choice", "prompt": "In RP4, which reading shows the most damaged membranes?", "options": ["The highest absorbance", "The lowest absorbance", "An absorbance of zero"], "answer": 0, "hints": ["How does the amount of pigment in solution affect the light absorbed?"], "why": "More pigment leaks out, so the solution absorbs more light."},
       {"kind": "writing", "prompt": "Explain why increasing temperature increases the permeability of beetroot cell membranes.", "hints": ["How might temperature affect phospholipid movement and protein structure, and what could that mean for pigment escape?"], "points": ["Phospholipids gain kinetic energy and move more, so the bilayer becomes more fluid.", "Gaps form, so pigment can leak out.", "At high temperatures, membrane proteins denature.", "This leaves holes in the membrane, so more pigment leaks out."]},
     ],
     catchup: "a2-membrane",
