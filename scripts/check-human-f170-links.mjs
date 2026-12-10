@@ -81,7 +81,9 @@ try {
         const result = results.find(item => item.title === title);
         assert(result, `${title} remains discoverable`);
         assert(result.actions.some(([label]) => label === "Learn"));
-        assert(!result.actions.some(([label]) => label === "Practise"), `${title} does not imply an exact practice match`);
+        // Both lessons now have their own lesson Revise set, so search may offer Practise for that set only.
+        const practise = result.actions.find(([label]) => label === "Practise");
+        assert(!practise || /lesson-1\.1\.1\.(?:signals|muscle)-revise/.test(practise[1]), `${title} practice opens only its own lesson set`);
       }
     } finally { await page.close(); }
   }
