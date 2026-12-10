@@ -126,6 +126,14 @@
       "Speech and language therapy can support swallowing as well as communication. An assessment can guide an individual plan.",
       ["Which therapy includes swallowing?"], "Review the therapy roles above.");
 
+    const remission = mc("remission", "Interpret", "A person with Crohn's disease has no symptoms for a period. What does remission show?", 2,
+      "Symptoms are absent for now; the disease may flare again.",
+      [["The disease has definitely been cured permanently.", "Remission does not by itself establish a cure."],
+       ["Management cannot help while symptoms are absent.", "The care plan can be reviewed even in remission."],
+       ["Symptoms must be present continuously.", "Remission can be a period without symptoms."]],
+      "Remission is a reduction or absence of signs or symptoms for a time. In Crohn's disease, symptoms can return.",
+      ["Does feeling well now prove the disease cannot return?"], "Review the explanation of remission.");
+
     const set1 = [
       mc("dialysis", "Recall", "What does dialysis do in kidney failure?", 0,
         "Removes some wastes and fluid, replacing part of the function.",
@@ -175,6 +183,8 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "outcomes", heading: "What a management therapy can change", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "ask", id: "value", q: value },
+      { type: "input", key: "palliation-remission", heading: "Care aims and remission", paragraphs: [lesson.explain[4]] },
+      { type: "ask", id: "remission", q: remission },
       { type: "input", key: "dialysis", heading: "Dialysis and what a result shows", paragraphs: [lesson.explain[1], lesson.explain[2]] },
       { type: "set", id: "dialysis", heading: "Judge what the improvement shows", reteachInput: "dialysis", qs: set1 },
       { type: "input", key: "therapy-roles", heading: "Choose support for the person's goals", paragraphs: [lesson.explain[3]] },
