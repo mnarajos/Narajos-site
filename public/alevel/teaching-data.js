@@ -2493,7 +2493,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     tasks: [
       {"kind": "choice", "guided": true, "prompt": "What is the purpose of the hydrochloric acid in a root-tip squash?", "options": ["To separate the cells", "To stain the chromosomes", "To stop the cells dividing"], "answer": 0, "hints": ["The stain is a separate step."], "why": "Acid breaks down the material holding cells together."},
       {"kind": "choice", "prompt": "40 out of 250 cells are in mitosis. What is the mitotic index?", "options": ["0.16", "0.625", "6.25"], "answer": 0, "hints": ["Cells in mitosis ÷ total."], "why": "40 ÷ 250 = 0.16."},
-      {"kind": "writing", "prompt": "Describe how to prepare a root-tip squash to observe mitosis.", "hints": ["Acid, rinse, stain, squash, observe."], "points": ["Cut the tip of a root (the meristem).", "Put it in hydrochloric acid to separate the cells, then rinse.", "Stain it (for example with toluidine blue) to make chromosomes visible.", "Squash it under a coverslip, pressing straight down, to make a single layer of cells.", "Observe with an optical microscope at high power."]},
+      {"kind": "writing", "prompt": "Describe how to prepare a root-tip squash to observe mitosis.", "hints": ["How are the cells separated, made visible and spread for viewing?"], "points": ["Cut the tip of a root (the meristem).", "Put it in hydrochloric acid to separate the cells, then rinse.", "Stain it (for example with toluidine blue) to make chromosomes visible.", "Squash it under a coverslip, pressing straight down, to make a single layer of cells.", "Observe with an optical microscope at high power."]},
     ],
     catchup: "a2-mitindex",
     misconception: "Dividing by the number of cells not in mitosis, or forgetting to multiply by the cycle length.",
@@ -2622,7 +2622,7 @@ Object.assign(window.ALevelTeachingFamilies, {
     tasks: [
       {"kind": "choice", "guided": true, "prompt": "Put phagocytosis in order. What happens straight after the pathogen is engulfed?", "options": ["A lysosome fuses with the phagosome", "The phagocyte recognises the pathogen", "The phagocyte presents antigens"], "answer": 0, "hints": ["Recognition comes before engulfing."], "why": "Engulf → lysosome fuses → enzymes digest → antigens presented."},
       {"kind": "choice", "prompt": "Which can the immune system recognise as foreign?", "options": ["Cells from another person", "The person's own healthy cells", "Water molecules"], "answer": 0, "hints": ["Whose antigens are they?"], "why": "Another person's cells have different antigens."},
-      {"kind": "writing", "prompt": "Describe phagocytosis.", "hints": ["Recognise, engulf, digest, present."], "points": ["The phagocyte recognises the pathogen's antigens.", "It engulfs the pathogen, forming a phagosome.", "A lysosome fuses with the phagosome.", "Hydrolytic enzymes (lysozymes) break down the pathogen.", "The phagocyte presents the pathogen's antigens on its surface."]},
+      {"kind": "writing", "prompt": "Describe phagocytosis.", "hints": ["What happens to the pathogen after it is engulfed, and what can the phagocyte display afterwards?"], "points": ["The phagocyte recognises the pathogen's antigens.", "It engulfs the pathogen, forming a phagosome.", "A lysosome fuses with the phagosome.", "Hydrolytic enzymes (lysozymes) break down the pathogen.", "The phagocyte presents the pathogen's antigens on its surface."]},
     ],
     catchup: "a2-phago",
     misconception: "Saying antibodies digest pathogens, or confusing antigens and antibodies.",
