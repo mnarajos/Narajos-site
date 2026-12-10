@@ -749,7 +749,7 @@
           panel.append(visual("countercurrent", 2));
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
-        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7hweq", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
+        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7hweq", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id) || family.keyFigure != null) {
           const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : family.stepFigures ? -1 : 0);
           if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
@@ -2465,7 +2465,6 @@
     "a2-osmosis": "osmosis",
     "a2-euk": "a2euk",
     "a2-prok": "a2prok",
-    "a2-mitosis": "a2mitosis",
     "a2-mitindex": "a2mitindex",
     "a2-membrane": "a2membrane",
     "a2-diffusion": "a2diffusion",
