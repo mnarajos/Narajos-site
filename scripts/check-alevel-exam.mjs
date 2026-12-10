@@ -86,7 +86,7 @@ export async function checkALevelExam(browser, base) {
     const practiceFamilies = families.filter(family => family.id !== "interpret");
     const relatedFamilies = ["practical", "precision", "evidence", "extended"];
     assert.equal(practiceFamilies.filter(family => !relatedFamilies.includes(family.id))
-      .reduce((total, family) => total + family.tasks.length, 0), 53);
+      .reduce((total, family) => total + family.tasks.length, 0), 55);
     assert.equal(practiceFamilies.filter(family => relatedFamilies.includes(family.id))
       .reduce((total, family) => total + family.tasks.length, 0), 14);
     const bank = await page.evaluate(() =>
@@ -105,13 +105,42 @@ export async function checkALevelExam(browser, base) {
       assert.equal(await scope.locator(".al-journey-stage .al-stages").count(), 0);
       if (["regulation", "calvin", "osmosis", "hardy"].includes(family.id))
         assert.equal(await scope.locator(".al-key .al-guided-visual figure.kc-visual").count(), ["regulation", "osmosis"].includes(family.id) ? 2 : 1);
-      await scope.getByRole("button", { name: "See worked example", exact: true }).press("Enter");
-      assert.equal(await scope.locator(".al-journey-stage > .al-model > h2").innerText(), "Worked example");
+      await scope.getByRole("button", { name: family.checks ? "Start step by step" : "See worked example", exact: true }).press("Enter");
+      assert.equal(await scope.locator(".al-journey-stage > .al-model > h2").innerText(), family.checks ? "Step by step" : "Worked example");
       assert(await scope.getByRole("button", { name: "Key idea", exact: true }).isVisible());
       assert(await scope.getByRole("button", { name: "Go straight to questions", exact: true }).isVisible());
       const art = scope.locator(".al-model-visual");
+      // Step-by-step lessons open with a check of earlier learning that has no figure.
+      const figureCount = i => family.stepFigures && family.stepFigures[i] == null ? 0 : 1;
+      if (family.checks) {
+        assert.equal(await scope.locator(".al-model .al-step-check").count(), 1);
+        assert.equal(await scope.locator(".al-model .al-step-check .al-task-prompt").innerText(), family.checks[0].prompt);
+        // Input then check: a likely slip gets targeted feedback, the right answer is accepted,
+        // and Next step becomes the main action only once the question is answered.
+        const card = scope.locator(".al-model .al-step-check");
+        const nextStep = scope.getByRole("button", { name: "Next step", exact: true });
+        assert.equal(await nextStep.evaluate(el => el.classList.contains("primary")), false);
+        const first = family.checks[0];
+        let expected;
+        if (first.kind === "choice") {
+          const wrong = first.answer === 0 ? 1 : 0;
+          await card.getByRole("radio").nth(wrong).check();
+          expected = first.options[wrong][1];
+        } else {
+          const slip = Object.keys(first.numberFeedback)[0];
+          await card.getByRole("textbox").fill(slip);
+          expected = first.numberFeedback[slip];
+        }
+        await card.getByRole("button", { name: "Check", exact: true }).click();
+        assert.match(await card.locator(".al-feedback").innerText(), new RegExp(expected.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+        if (first.kind === "choice") await card.getByRole("radio").nth(first.answer).check();
+        else await card.getByRole("textbox").fill(String(first.answer));
+        await card.getByRole("button", { name: "Try again", exact: true }).click();
+        assert.equal(await card.locator('.al-feedback[data-kind="correct"]').count(), 1);
+        assert.equal(await nextStep.evaluate(el => el.classList.contains("primary")), true);
+      }
       if (["regulation", "calvin", "osmosis", "hardy"].includes(family.id))
-        assert.equal(await art.locator("figure.kc-visual").count(), 1);
+        assert.equal(await art.locator("figure.kc-visual").count(), figureCount(0));
       if (family.id === "calvin") {
         const supply = art.locator("figure.kc-visual").filter({hasText: "From light-dependent reactions to the cycle"});
         assert.match(await supply.getByRole("img").getAttribute("aria-label"), /ATP and reduced NADP.*Calvin cycle in the stroma/i);
@@ -127,7 +156,7 @@ export async function checkALevelExam(browser, base) {
       for (let i = 1; i < family.model.length; i++) {
         await scope.getByRole("button", { name: "Next step", exact: true }).click();
         if (["regulation", "calvin", "hardy"].includes(family.id) || (family.id === "osmosis" && i < 2))
-          assert.equal(await art.locator("figure.kc-visual").count(), 1);
+          assert.equal(await art.locator("figure.kc-visual").count(), figureCount(i));
         if (family.id === "osmosis" && i >= 2)
           assert.equal(await art.locator("figure.al-science-plot").count(), 1);
         if (family.id === "dihybrid" && i === 2)

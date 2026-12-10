@@ -77,6 +77,26 @@ function parseSkillRoute(route){
  return match?{unit:match[1],skillId:match[2],returnTo:match[3]||null}:null;
 }
 function saveProgress(){try{localStorage.setItem(PK,JSON.stringify(progress));}catch(_){}}
+// A sixth-form Revise set for one idea: the warm-up and diagnostic first, then rotating core
+// questions and other questions from the same section, with the idea's challenge last (up to 15).
+function pointQueue(point){
+ var core=rotatePool(point.core.map(function(id){return byId[id];}));
+ if(point.unit!=="f170"||point.fixed)return [point.foundation,point.diagnostic,core[0].id,point.challenge];
+ var fixed=[point.foundation,point.diagnostic,point.challenge],ids=[point.foundation,point.diagnostic];
+ ids.push(core[0].id);
+ var order={warmup:0,core:1,apply:2,stretch:3};
+ var extra=shuffle(window.KeystoneHumanChallenges.questions.filter(function(q){
+  return q.unit===point.unit&&q.section===point.section&&!q.point&&q.family!==point.anchor&&ids.indexOf(q.id)<0&&fixed.indexOf(q.id)<0&&q.level!=="warmup"&&!q.retired;
+ })).sort(function(a,b){return (order[a.level]||2)-(order[b.level]||2);});
+ // One variant per question family, so a set does not repeat the same question in new numbers.
+ var families={};ids.forEach(function(id){var f=byId[id]&&byId[id].family;if(f)families[f]=1;});
+ extra.forEach(function(q){
+  if(ids.length>=14||(q.family&&families[q.family]))return;
+  if(q.family)families[q.family]=1;ids.push(q.id);
+ });
+ ids.push(point.challenge);
+ return ids;
+}
 function rotatePool(list){
  var groups={},keys=[];list.forEach(function(q){var key=q.family||q.id;if(!groups[key]){groups[key]=[];keys.push(key);}groups[key].push(q);});
  return keys.map(function(key){var group=shuffle(groups[key]),recent=rotation[key]||[];
@@ -420,7 +440,7 @@ function makeSession(unit,scope,route,origin){
  if(point&&point.unit!==unit)return intro(unit);
  var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
  var learning=scopedLearning(scope);
- var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:8;
+ var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:8;
  // Mixed sessions deliberately span question formats; the sample-informed mode
  // also spreads questions across topic areas where the bank permits.
  var pool=shuffle(selected),chosen=[];
@@ -440,7 +460,7 @@ function makeSession(unit,scope,route,origin){
   })[0];if(!next)break;chosen.push(next);
  }
  var ids;
- if(point){ids=[point.foundation,rotatePool(point.core.map(function(id){return byId[id];}))[0].id];ids=[ids[0],point.diagnostic,ids[1],point.challenge];}
+ if(point)ids=pointQueue(point);
  else if(scope==="methods"){ids=selected.sort(function(a,b){return a.methodOrder-b.methodOrder;}).map(function(q){return q.id;});}
  else if(scope==="focus-glucose-tolerance"){ids=ensureGlucoseQuestions().map(function(q){return q.id;});}
  else if(scope==="all"){ids=quickMixQueue(unit,size);}
@@ -456,8 +476,11 @@ function makeSession(unit,scope,route,origin){
   function stage(q){return q.warmup||q.level==="warmup"?0:q.level==="core"?1:q.level==="apply"?2:3;}
   selected.forEach(function(q){buckets[stage(q)].push(q);});
   buckets=buckets.map(shuffle);
+  // Mixed revision favours questions answered wrongly before, then spreads across areas.
   function take(i){
-   if(scope==="unit-revise")buckets[i].sort(function(a,b){
+   buckets[i].sort(function(a,b){
+    var weak=(needsPractice(progress[b.id])?1:0)-(needsPractice(progress[a.id])?1:0);
+    if(weak||scope!=="unit-revise")return weak;
     return arr.filter(function(q){return q.area===a.area;}).length-arr.filter(function(q){return q.area===b.area;}).length;
    });
    return buckets[i].shift();
