@@ -20,6 +20,9 @@ load("human-biology/challenge-bank.js");
 load("human-biology/content-knowledge.js");
 load("human-biology/knowledge-revise-f172.js");
 load("human-biology/knowledge-revise-f173.js");
+load("human-biology/knowledge-revise-f174.js");
+load("human-biology/knowledge-revise-f175.js");
+load("human-biology/knowledge-mark-notes.js");
 load("human-biology/challenge-extension.js");
 load("human-biology/lesson-sets-f170.js");
 load("human-biology/lesson-sets-f171.js");
@@ -162,6 +165,8 @@ for(const q of db.questions){
 }
 assert(Object.keys(db.markNotes).every(id=>db.questions.some(q=>q.id===id&&q.type==="written")),"Marking notes refer to a missing written question");
 assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nine-mark question needs marking notes");
+assert(Object.keys(db.markNotes).every(id=>db.questions.find(q=>q.id===id).markNotes),"Every entry in the marking notes file must attach to its question (knowledge-unit questions included)");
+{const bare=db.questions.filter(q=>q.type==="written"&&Array.isArray(q.markPoints)&&q.markPoints.length&&!q.markNotes).map(q=>q.id);console.log(bare.length?"Written questions still without marking notes: "+bare.join(", "):"Every written question with mark points has marking notes ("+db.questions.filter(q=>q.type==="written"&&q.markPoints&&q.markPoints.length).length+").");}
 assert.equal(db.questions.filter(q=>q.warmup).length,86,"Warm-up coverage");
 assert.equal(db.questions.filter(q=>q.type==="best").length,19,"Two-step reasoning coverage");
 assert.equal(db.questions.filter(q=>q.subtype==="error").length,4,"Misconception correction coverage");
