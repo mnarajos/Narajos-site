@@ -134,6 +134,14 @@
       "Remission is a reduction or absence of signs or symptoms for a time. In Crohn's disease, symptoms can return.",
       ["Does feeling well now prove the disease cannot return?"], "Review the explanation of remission.");
 
+    const reflux = mc("reflux-medicine", "Apply", "An acid-reducing medicine helps a person with reflux. Which conclusion follows most directly?", 0,
+      "It can reduce acidity; it does not show the hernia has moved back.",
+      [["It necessarily returns the stomach to its original position.", "Reducing acid does not itself move the stomach."],
+       ["It guarantees reflux can never recur.", "The response and future symptoms can vary."],
+       ["It treats all possible causes of chest discomfort.", "The medicine's effect does not identify every cause of discomfort."]],
+      "The medicine can reduce acidity and symptoms. This does not establish that the anatomical hernia has been corrected.",
+      ["Does the medicine act on acidity or move the stomach?"], "Review the management explanation.");
+
     const crohnEpisode = {
       prompt: "A person with confirmed Crohn's disease has kept the same prescribed medicine during two 28-day periods. In the first they recorded 3 days with abdominal symptoms and attended college on 18 days. In the second they recorded 11 symptom days and attended on 12 days. Explain what the comparison shows, how management could respond to the person's needs, and what the records cannot establish. You may plan a six-mark-style response on paper before comparing it with the model.",
       points: [
@@ -199,6 +207,8 @@
       { type: "ask", id: "value", q: value },
       { type: "input", key: "palliation-remission", heading: "Care aims and remission", paragraphs: [lesson.explain[4]] },
       { type: "ask", id: "remission", q: remission },
+      { type: "input", key: "hiatus-management", heading: "Manage reflux symptoms", paragraphs: [lesson.explain[5]] },
+      { type: "ask", id: "reflux-medicine", q: reflux },
       { type: "input", key: "dialysis", heading: "Dialysis and what a result shows", paragraphs: [lesson.explain[1], lesson.explain[2]] },
       { type: "set", id: "dialysis", heading: "Judge what the improvement shows", reteachInput: "dialysis", qs: set1 },
       { type: "input", key: "therapy-roles", heading: "Choose support for the person's goals", paragraphs: [lesson.explain[3]] },
