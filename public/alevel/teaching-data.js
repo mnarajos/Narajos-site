@@ -747,7 +747,7 @@ window.ALevelTeachingFamilies = {
         ),
         answer: 0.4,
         why: "q² = 0.16, so q = √0.16 = 0.4.",
-        hints: ["Identify the recessive phenotype frequency before taking a square root.", "q² = 0.16, so q = √0.16 = 0.4."],
+        hints: ["Identify the recessive phenotype frequency before taking a square root.", "The affected frequency represents q². What operation reverses squaring?"],
         guided: true,
         unit: "frequency",
       },
@@ -759,7 +759,7 @@ window.ALevelTeachingFamilies = {
         ),
         answer: 0.32,
         why: "q² = 0.04, q = 0.2, p = 0.8, and 2pq = 0.32.",
-        hints: ["Find q and p separately before multiplying the two frequencies.", "q² = 0.04, q = 0.2, p = 0.8, and 2pq = 0.32."],
+        hints: ["What does the recessive phenotype tell you about q², and how could you find q and p?", "Which term represents heterozygotes, and how can you use it after finding p and q?"],
         unit: "frequency",
       },
       {
@@ -770,7 +770,7 @@ window.ALevelTeachingFamilies = {
         ),
         answer: 250,
         why: "q = 0.5, p = 0.5, 2pq = 0.5, and 0.5 × 500 = 250.",
-        hints: ["Write q² for the recessive genotype and compare it with 2pq.", "q = 0.5, p = 0.5, 2pq = 0.5, and 0.5 × 500 = 250."],
+        hints: ["How can you find both allele frequencies from the given q²?", "After finding q and p, which genotype frequency should you multiply by the population size?"],
         unit: "individuals",
       },
       {
@@ -781,7 +781,7 @@ window.ALevelTeachingFamilies = {
         ),
         answer: 0.095,
         why: "q² = 1 ÷ 400 = 0.0025, so q = 0.05 and p = 0.95. Then 2pq = 2 × 0.95 × 0.05 = 0.095, or 9.5%.",
-        hints: ["Convert 1 in 400 to q² first, then find q and p.", "q² = 0.0025, so q = 0.05 and p = 0.95; carriers are 2pq."],
+        hints: ["Convert 1 in 400 to q² first, then find q and p.", "Once you have q and p, which term gives the carrier frequency?"],
         unit: "frequency",
         numberFeedback: {
           0.05: "0.05 is q, the recessive allele frequency. Carriers are heterozygotes, so use 2pq.",
