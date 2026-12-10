@@ -390,7 +390,13 @@ function practiceScope(unit,id){
  return point&&window.KeystoneHumanProgressions?.get(point)?point:null;
 }
 function topicPracticeScope(unit,id){
- if(lessonFor(unit,id)?.practice===false)return null;
+ // Lessons marked practice:false use their own authored Revise set when one exists (catchup = lesson id, non-stretch).
+ // These lessons' earlier mapped scopes did not open a Revise set, so they use their own lesson set.
+ const ownRevise={"f171/1.3.1.bacteria":1,"f171/1.3.1.protozoa":1,"f171/1.3.1.worms":1};
+ if(lessonFor(unit,id)?.practice===false||ownRevise[unit+"/"+id]){
+  const own=(window.KeystoneHumanChallenges?.questions||[]).some(q=>q.unit===unit&&q.catchup===id&&q.level!=="stretch");
+  return own?"lesson-"+id+"-revise":null;
+ }
  return focusedLessons[unit+"/"+id]?.practice||lessonFor(unit,id)?.practice||({"f173/a3":"3.4","f177/a3":"2.6","f174/3.1.2":"a3","f174/4.3.3":"a4"})[unit+"/"+id]||id;
 }
 function buildLink(unit,id,origin){
@@ -428,9 +434,9 @@ function simulationLink(unit,id){
  var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
  return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
 }
-// The unit overview shows the simulation under the last bacteria lesson, so it can be found without opening a lesson first.
+// The unit overviews show the simulation under the last F170 bacteria lesson (4.1.4) and under F171 Area 2 (treating disease), so it can be found without opening a lesson first.
 function simulationRow(unit,id){
- if(unit!=="f170"||id!=="4.1.4")return "";
+ if(!((unit==="f170"&&id==="4.1.4")||(unit==="f171"&&id==="a2")))return "";
  return '<a class="lesson hb-lesson-link hb-lesson-sub" data-hb-simulation-row href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener"><div><span class="hb-sub-kicker">Simulation</span><strong>Bacteria and antibiotics: open simulation<span class="sr-only"> (opens in a new tab)</span></strong></div></a>';
 }
 function relatedLinks(unit,id,origin,practice,label,back){
@@ -490,6 +496,7 @@ function areaLessons(unit,a,heading){
    }
    if(unit==="f171"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/2.1">Choosing a treatment</a><a class="button secondary" href="#catchup/f171/2.2">Managing symptoms and function</a><a class="button secondary" href="#catchup/f171/2.3">Prevention and early detection</a></div>';
+    h+=simulationRow(unit,a.code);
    }
    if(unit==="f171"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/4.1">Choosing a physiological measurement</a><a class="button secondary" href="#catchup/f171/4.2.1">Interpreting screening results</a><a class="button secondary" href="#catchup/f171/4.2.2">Taking repeat measurements</a></div>';

@@ -14,6 +14,20 @@
    file: "vaccination-injection", width: 640, height: 640,
    alt: "A healthcare worker in blue gloves injects a syringe into the upper arm of a person seen from behind."
   },
+  "pea-flowers": {
+   file: "pea-flowers-purple-white", width: 800, height: 800,
+   alt: "Two patches of garden pea plants side by side. The plants on the left have purple and blue-purple flowers. The plants on the right have white flowers. Green pods hang on both.",
+   caption: "Two flower colours in garden peas: two phenotypes of one characteristic."
+  },
+  "lichen-rock": {
+   file: "lichen-rock-succession", width: 800, height: 800,
+   alt: "Cracked grey rock covered in orange and grey patches of lichen. Moss grows in the cracks and a single small green seedling grows from one crack."
+  },
+  "marked-snails": {
+   file: "marked-snails", width: 800, height: 800,
+   alt: "Three brown-shelled snails on a stone surface. Each has a small white dot stuck on its shell.",
+   caption: "Marked individuals: each snail carries a small mark that does not harm it and stays visible."
+  },
   "oral-polio": {
    file: "oral-polio-vaccine", width: 640, height: 640,
    alt: "A health worker drops a vaccine from a dropper into the open mouth of a toddler held by his mother.",
@@ -22,7 +36,10 @@
  };
  const placements = {
   "a4/aseptic/0": ["streak-plate"],
-  "a2/vaccines/0": ["vaccination-injection", "oral-polio"]
+  "a2/vaccines/0": ["vaccination-injection", "oral-polio"],
+  "a7/genterms/0": ["pea-flowers"],
+  "a7/succession/0": ["lichen-rock"],
+  "a7/mrrc/0": ["marked-snails"]
  };
  window.ALevelLessonPhotos = {
   render(topic, concept, group) {

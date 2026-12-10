@@ -87,7 +87,7 @@
     explain: "Separation of homologues in meiosis I is what puts R and r into different gametes.",
     misconception: "Both processes separate sister chromatids, so that alone does not tell them apart.",
     hintCue: "Which process separates the homologues?" });
-  S("a1-dna", "1.1", "core", "recognise", "learn-gap: 1.1-r02", "C:L R:H A:M S:L",
+  S("a1-dna", "1.1", "core", "recognise", "f172/a1#dna", "C:L R:H A:M S:L",
     "One strand of DNA has the base sequence ATGC. What is the sequence on the complementary strand?",
     [["TACG", ""],
      ["ATGC", "The complementary strand pairs each base with its partner, so it is not identical."],
@@ -95,13 +95,13 @@
      ["GCAT", "A pairs with T and G pairs with C, base by base in order."]],
     "A pairs with T and C pairs with G, so ATGC pairs with TACG.",
     "Pair each base in turn.");
-  X("a1-transcription", "1.1", "core", "complete", "learn-gap: 1.1-r03", "C:L R:H A:M S:L", {
+  X("a1-transcription", "1.1", "core", "complete", "f172/a1#dna", "C:L R:H A:M S:L", {
     type: "short", stem: "Name the process in which the base sequence of a gene is copied into messenger RNA.",
     accepted: ["transcription"], model: "Transcription",
     explain: "Transcription copies a gene's sequence into mRNA. Translation then uses the mRNA to make a polypeptide.",
     misconception: "Translation is the step at the ribosome, not the copying of DNA.",
     hintCue: "It happens in the nucleus, before the ribosome is involved." });
-  S("a1-expression", "1.2", "apply", "produce", "learn-gap: 1.2-r01", "C:M R:H A:H S:M",
+  S("a1-expression", "1.2", "apply", "produce", "f172/a1#expression", "C:M R:H A:H S:M",
     "A liver cell and a muscle cell contain the same genes but make different proteins. What explains this?",
     [["Different genes are expressed in each cell type", ""],
      ["Each cell type has lost the genes it does not use", "Both cells keep the full set of genes."],
@@ -109,7 +109,7 @@
      ["Muscle cells have no DNA in their nucleus", "Muscle cells contain DNA."]],
     "Specialised cells contain the same genes but switch different genes on, so they make different proteins.",
     "Do the cells have different genes, or use them differently?");
-  S("a1-environment", "1.3.1", "apply", "produce", "learn-gap: 1.3.1-r01", "C:M R:M A:M S:M",
+  S("a1-environment", "1.3.1", "apply", "produce", "f172/a1#expression", "C:M R:M A:M S:M",
     "Identical twins have the same alleles but one is noticeably heavier than the other. What does this show?",
     [["Environment can contribute to phenotype as well as genotype", ""],
      ["The twins must have different genotypes", "Identical twins share the same alleles."],
@@ -117,7 +117,7 @@
      ["Genotype has no effect on body mass", "The shared genotype still contributes. The difference comes from environment."]],
     "Same genotype with different phenotype points to environmental effects, such as diet and activity.",
     "What is the same, and what differs?");
-  X("a1-crossing", "1.3.1", "stretch", "transfer", "learn-gap: 1.3.1-r02", "C:H R:M A:H S:H", {
+  X("a1-crossing", "1.3.1", "stretch", "transfer", "f172/a1#variation", "C:H R:M A:H S:H", {
     type: "written", stem: "Two siblings have the same parents but different combinations of alleles. Explain two events in meiosis that produce this variation.",
     markPoints: ["Crossing over exchanges sections between homologous chromosomes, giving new combinations of alleles on a chromosome.", "Independent assortment means each homologous pair separates independently, so gametes get different mixes of maternal and paternal chromosomes.", "Random fertilisation then combines any one sperm with any one egg."],
     model: "Crossing over and independent assortment give each gamete a different combination of alleles, and random fertilisation adds further variation.",
@@ -146,7 +146,7 @@
     explain: "The child is not rr, so the possible outcomes are RR, Rr and Rr. Two of these three are carriers.",
     misconception: "Using 1/2 forgets that rr has already been ruled out.",
     hintCue: "Remove the outcome the phenotype rules out, then count again." });
-  S("a2-codominance", "2.1.1", "core", "recognise", "learn-gap: 2.1.1-r03", "C:M R:H A:M S:L",
+  S("a2-codominance", "2.1.1", "core", "recognise", "f172/a2#patterns", "C:M R:H A:M S:L",
     "A person has blood group AB. What does this show about the alleles for A and B?",
     [["They are codominant, so both are expressed", ""],
      ["A is dominant to B", "If A were dominant, the person would be group A."],
@@ -154,7 +154,7 @@
      ["The person must have three alleles", "Each person has two alleles of this gene."]],
     "With codominance both alleles are expressed in the phenotype, so both A and B antigens are present.",
     "Are both antigens present or only one?");
-  S("a2-sexlinked", "2.1.1", "apply", "produce", "learn-gap: 2.1.1-r05", "C:H R:H A:M S:M",
+  S("a2-sexlinked", "2.1.1", "apply", "produce", "f172/a2#patterns", "C:H R:H A:M S:M",
     "Red–green colour blindness is X-linked recessive. Why is it more common in males?",
     [["Males have one X chromosome, so one recessive allele is expressed", ""],
      ["Males have two X chromosomes", "Males are XY, with a single X."],
@@ -162,14 +162,14 @@
      ["Females cannot inherit the allele", "Females can inherit it and are usually carriers."]],
     "A male has no second X to carry a dominant allele, so a single recessive allele produces the condition.",
     "How many X chromosomes does a male have?");
-  X("a2-sort-pattern", "2.3.1", "apply", "complete", "learn-gap: 2.3.1-r02 to r05", "C:H R:H A:M S:M", {
+  X("a2-sort-pattern", "2.3.1", "apply", "complete", "f172/a2#pedigree", "C:H R:H A:M S:M", {
     type: "sort", stem: "Sort each pedigree clue to the pattern it most suggests.", groups: ["Autosomal dominant", "Autosomal recessive"],
     rows: [["Affected children with two unaffected parents", 1], ["Every affected person has an affected parent", 0], ["Condition appears in every generation", 0], ["Condition skips a generation", 1]],
     model: "Skipping generations and unaffected parents suggest recessive; affected in every generation suggests dominant.",
     explain: "A recessive condition can be carried by unaffected parents. A dominant one is usually visible in each generation.",
     misconception: "One pedigree feature on its own rarely proves the pattern.",
     hintCue: "Can an unaffected parent pass on the condition?" });
-  S("a2-mutation", "2.2.1", "core", "recognise", "learn-gap: 2.2.1-r03", "C:M R:H A:M S:L",
+  S("a2-mutation", "2.2.1", "core", "recognise", "f172/a2#mutation", "C:M R:H A:M S:L",
     "A DNA sequence changes from TAC CGA to TAC CTA. What type of mutation is this?",
     [["Substitution", ""],
      ["Deletion", "No base is lost. The number of bases is the same."],
@@ -177,7 +177,7 @@
      ["Inversion", "A section is not reversed. One base has changed."]],
     "One base is replaced by another (G to T), which is a substitution.",
     "Count the bases before and after.");
-  S("a2-frameshift", "2.2.1", "apply", "produce", "learn-gap: 2.2.1-r05", "C:H R:H A:H S:M",
+  S("a2-frameshift", "2.2.1", "apply", "produce", "f172/a2#mutation", "C:H R:H A:H S:M",
     "Why does a deletion of one base usually affect a protein more than a substitution?",
     [["It shifts the reading frame, changing every codon after it", ""],
      ["It always produces exactly the same protein", "A frame shift usually changes many amino acids."],
@@ -185,7 +185,7 @@
      ["Substitutions never change an amino acid", "A substitution can change one amino acid, or none."]],
     "Bases are read in threes. Losing one shifts all later codons, so many amino acids can change.",
     "How are bases read on the way to amino acids?");
-  S("a2-chromosome", "2.3.2", "core", "recognise", "learn-gap: 2.3.2-r01", "C:M R:H A:M S:L",
+  S("a2-chromosome", "2.3.2", "core", "recognise", "f172/a2#mutation", "C:M R:H A:M S:L",
     "A karyotype shows three copies of chromosome 21. Which change is this?",
     [["A change in chromosome number", ""],
      ["A substitution in one gene", "A substitution changes one base, not a whole chromosome."],
@@ -193,7 +193,7 @@
      ["A change only in chromosome shape", "There is an extra whole chromosome, so the number has changed."]],
     "An extra chromosome 21 (trisomy 21) is a change in chromosome number, as in Down syndrome.",
     "Count the copies.");
-  X("a2-polygenic", "2.3.3", "stretch", "transfer", "learn-gap: 2.3.3-r01 to r03", "C:H R:M A:H S:H", {
+  X("a2-polygenic", "2.3.3", "stretch", "transfer", "f172/a2#mutation", "C:H R:M A:H S:H", {
     type: "written", stem: "A family pedigree for type 2 diabetes does not fit a simple dominant or recessive pattern. Explain why.",
     markPoints: ["Type 2 diabetes is influenced by many genes, each with a small effect (polygenic).", "Environmental factors such as diet and activity also affect whether it develops.", "So relatives share some risk alleles, but the condition does not follow single-gene ratios."],
     model: "Many genes and environmental factors contribute, so inheritance raises risk rather than following a single-gene pattern.",
@@ -233,7 +233,7 @@
      ["The variant cannot be passed to children", "Whether it can be inherited does not depend on knowing its effect."]],
     "A result may identify a variant without establishing what effect it will have, so uncertainty is reported.",
     "Does finding a variant tell you its effect?");
-  S("a3-family", "3.3.1", "apply", "produce", "learn-gap: 3.3.1-r01", "C:M R:H A:H S:M",
+  S("a3-family", "3.3.1", "apply", "produce", "f172/a3#privacy", "C:M R:H A:H S:M",
     "Why can a person's genetic result raise issues for their relatives?",
     [["Relatives may share the same variant", ""],
      ["Relatives' results are always identical to the person's", "Relatives share some but not all alleles."],
@@ -241,7 +241,7 @@
      ["Genetic variants cannot be inherited", "Many variants are inherited, so relatives may carry them."]],
     "Because variants are inherited, one person's result can carry information about relatives' risk, which raises consent and privacy questions.",
     "Who else could carry the same allele?");
-  S("a3-screen", "3.2.2", "core", "recognise", "learn-gap: 3.2.2-r01", "C:M R:H A:M S:L",
+  S("a3-screen", "3.2.2", "core", "recognise", "f172/a3#timing", "C:M R:H A:M S:L",
     "What is the difference between a prenatal screening test and a diagnostic test?",
     [["Screening estimates risk; a diagnostic test confirms whether a condition is present", ""],
      ["Screening gives a definite diagnosis", "Screening estimates likelihood. Diagnosis needs a further test."],
@@ -249,7 +249,7 @@
      ["They are the same test with different names", "They have different purposes and accuracy."]],
     "Screening identifies higher chance. A diagnostic test gives a definite answer, often with more risk or cost.",
     "Which one gives a definite answer?");
-  S("a3-newborn", "3.2.2", "apply", "produce", "learn-gap: 3.2.2-r02", "C:M R:H A:M S:M",
+  S("a3-newborn", "3.2.2", "apply", "produce", "f172/a3#timing", "C:M R:H A:M S:M",
     "Why are newborn babies screened for some genetic conditions, such as PKU?",
     [["Early treatment can prevent harm before symptoms appear", ""],
      ["Screening cures the condition", "Screening identifies babies; treatment follows."],
@@ -257,7 +257,7 @@
      ["It tells parents which conditions their other children have", "It tests the newborn only."]],
     "For conditions such as PKU, early diet changes can prevent damage, so finding them early matters.",
     "Why does timing matter?");
-  S("a3-pgd", "3.2.3", "apply", "produce", "learn-gap: 3.2.3-r01", "C:H R:H A:H S:M",
+  S("a3-pgd", "3.2.3", "apply", "produce", "f172/a3#timing", "C:H R:H A:H S:M",
     "In preimplantation testing, what is tested?",
     [["Cells from embryos made by IVF, before one is transferred to the uterus", ""],
      ["The fetus during pregnancy", "That is prenatal testing."],
@@ -265,7 +265,7 @@
      ["Sperm cells before fertilisation", "Testing is done on early embryos."]],
     "Embryos are produced by IVF, a few cells are tested, and an embryo without the variant can be chosen for transfer.",
     "When is the embryo tested?");
-  X("a3-insurance", "3.3.2", "stretch", "transfer", "learn-gap: 3.3.2-r01 to r02", "C:H R:M A:H S:H", {
+  X("a3-insurance", "3.3.2", "stretch", "transfer", "f172/a3#privacy", "C:H R:M A:H S:H", {
     type: "written", stem: "An employer asks to see applicants' genetic test results. Evaluate whether this would be justified.",
     markPoints: ["Genetic results are confidential and sharing them needs consent.", "Most variants change risk, not certainty, so a result does not predict future health or ability to work.", "Using results could lead to discrimination against people who are, and may stay, healthy."],
     model: "It would not be justified: results are private, usually show risk rather than certainty, and could be used to discriminate.",
@@ -305,7 +305,7 @@
      ["The patient's genotype has changed in every cell", "Only treated cells are changed."]],
     "Delivery and the proportion of target cells reached affect the outcome.",
     "How many cells received the gene?");
-  S("a4-exvivo", "4.1", "apply", "produce", "learn-gap: 4.1-r03", "C:M R:H A:H S:M",
+  S("a4-exvivo", "4.1", "apply", "produce", "f172/a4#delivery", "C:M R:H A:H S:M",
     "In ex vivo gene therapy, blood stem cells are removed, treated and returned. What is an advantage?",
     [["Treated cells can be checked before they are returned", ""],
      ["No cells need to leave the body", "That describes in vivo delivery."],
@@ -313,7 +313,7 @@
      ["It changes the patient's gametes", "Blood stem cells are somatic cells."]],
     "Treating cells outside the body lets the cells be checked before return. In vivo delivery treats cells inside the body.",
     "Where are the cells treated?");
-  S("a4-engineering", "4.2.1", "core", "recognise", "learn-gap: 4.2.1-r01", "C:M R:H A:M S:L",
+  S("a4-engineering", "4.2.1", "core", "recognise", "f172/a4#engineering", "C:M R:H A:M S:L",
     "Bacteria are given the human insulin gene to make insulin. How does this differ from gene therapy?",
     [["It uses an engineered organism to make a product, not to treat a person's cells", ""],
      ["It changes the patient's own insulin genes", "The gene is put into bacteria, not the patient."],
@@ -321,7 +321,7 @@
      ["It changes human gametes", "Only bacteria are changed."]],
     "Genetic engineering can produce useful products in other organisms. Gene therapy changes gene activity in the patient's own cells.",
     "Whose cells are changed?");
-  S("a4-editing", "4.2.2", "apply", "produce", "learn-gap: 4.2.2-r01", "C:H R:H A:H S:M",
+  S("a4-editing", "4.2.2", "apply", "produce", "f172/a4#engineering", "C:H R:H A:H S:M",
     "Which is a limitation of genome editing in human cells?",
     [["Edits can occur at unintended sites in the genome", ""],
      ["It can only change bacterial DNA", "It is used in human cells too."],
@@ -329,7 +329,7 @@
      ["It cannot change any DNA sequence", "It can change a chosen sequence."]],
     "Editing tools can act at unintended sites (off-target effects), so results must be checked.",
     "Is every edit exactly where it was intended?");
-  X("a4-germline", "4.2.2", "stretch", "transfer", "learn-gap: 4.1-r02, 4.2.2-r02", "C:H R:M A:H S:H", {
+  X("a4-germline", "4.2.2", "stretch", "transfer", "f172/a4#delivery", "C:H R:M A:H S:H", {
     type: "written", stem: "Compare editing an embryo with somatic gene therapy for an inherited disorder. Evaluate one benefit and two concerns of editing the embryo.",
     markPoints: ["Embryo editing could change every cell, including gametes, so the change could be inherited and prevent the disorder in later generations.", "Unintended edits would also be inherited and could cause harm that is hard to predict.", "Future generations cannot consent, and there are concerns about non-medical uses."],
     model: "Embryo editing could prevent inheritance, but off-target changes would be passed on and future generations cannot consent.",
@@ -338,7 +338,7 @@
     hintCue: "Which change can be passed to children, and why does that matter?" });
 
   // ------------------------------------------------------------ further Area 3 and 4
-  S("a3-chromtest", "3.1.2", "core", "recognise", "learn-gap: 3.1.2-r02", "C:M R:H A:M S:L",
+  S("a3-chromtest", "3.1.2", "core", "recognise", "f172/a3#kinds", "C:M R:H A:M S:L",
     "Which test would show an extra whole chromosome?",
     [["A karyotype of the person's chromosomes", ""],
      ["A test for one base substitution in a gene", "That looks at one site and would miss whole-chromosome changes in other places."],
@@ -346,7 +346,7 @@
      ["A test of enzyme activity in the liver", "A biochemical test does not count chromosomes."]],
     "A karyotype shows the number and structure of chromosomes, so it detects an extra chromosome.",
     "Which test looks at whole chromosomes?");
-  S("a3-predictive", "3.2.1", "apply", "produce", "learn-gap: 3.2.1-r01", "C:M R:H A:H S:M",
+  S("a3-predictive", "3.2.1", "apply", "produce", "f172/a3#kinds", "C:M R:H A:H S:M",
     "A healthy adult with a family history is tested for a variant linked to a late-onset condition. What type of test is this?",
     [["A predictive test", ""],
      ["A diagnostic test, because the person already has symptoms of the condition", "The person is healthy, so the test is not confirming a present condition."],
@@ -354,7 +354,7 @@
      ["A newborn screening test", "The person is an adult."]],
     "A predictive test looks for a variant before symptoms appear. A diagnostic test confirms a suspected condition.",
     "Does the person have symptoms yet?");
-  S("a4-invivo", "4.1", "core", "recognise", "learn-gap: 4.1-r03", "C:M R:H A:M S:L",
+  S("a4-invivo", "4.1", "core", "recognise", "f172/a4#delivery", "C:M R:H A:M S:L",
     "Which describes in vivo gene therapy?",
     [["The gene is delivered to cells while they are inside the body", ""],
      ["Cells are removed, treated in a laboratory and returned to the body", "That describes ex vivo therapy."],
@@ -369,7 +369,7 @@
     explain: "The first three are ways gene therapy changes gene activity. Engineering bacteria makes a product instead.",
     misconception: "Engineering bacteria does not change the patient's cells.",
     hintCue: "Which one changes cells outside the patient?" });
-  S("a4-immune", "4.1", "apply", "produce", "learn-gap: 4.1-r04", "C:H R:H A:H S:M",
+  S("a4-immune", "4.1", "apply", "produce", "f172/a4#delivery", "C:H R:H A:H S:M",
     "Some therapies use a modified virus to deliver a gene. Why can a second dose work less well?",
     [["The immune system may respond to the virus used for delivery", ""],
      ["The gene is lost from every cell after the first dose", "Loss of the gene does not explain why delivery is weaker."],
@@ -377,7 +377,7 @@
      ["The patient's genotype changes in every cell", "Only treated cells are changed."]],
     "An immune response to the delivery virus can reduce how well later doses reach cells.",
     "How does the body respond to a virus it has met before?");
-  X("a4-benefit-risk", "4.1", "apply", "complete", "learn-gap: 4.1-r04", "C:M R:M A:H S:M", {
+  X("a4-benefit-risk", "4.1", "apply", "complete", "f172/a4#delivery", "C:M R:M A:H S:M", {
     type: "sort", stem: "Sort each point into a benefit or a limitation of gene therapy.", groups: ["Benefit", "Limitation"],
     rows: [["Can treat the cause rather than only symptoms", 0], ["Only some target cells may be reached", 1], ["An immune response to the delivery method", 1], ["A single treatment may last a long time", 0]],
     model: "Benefits: treats the cause, may last. Limitations: partial delivery, immune response.",
