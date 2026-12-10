@@ -13,7 +13,7 @@
       route:'challenge',title:'Follow the material',intro:setup,
       prompt:'A student transfers the first pellet instead of its supernatant to the second tube. What is the consequence?',kind:'choice',
       choices:[['liquid','The material still in the first supernatant is not included in the second spin'],['same','The same material is tested because the pellet and supernatant are identical'],['pure','The second pellet must consist of pure mitochondria']],answer:'liquid',
-      hints:['Which part of the first tube was supposed to move to the next spin?'],
+      hints:['What happens to material left behind when the pellet is transferred?'],
       correct:'The first supernatant contains material that has not sedimented; transferring the pellet instead leaves that material out of the second spin.',
       retry:'Trace the material transferred: the first pellet and the liquid above it are different fractions.',
       model:'The first supernatant is left out, so its suspended material is not included in the second spin.',next:'challenge-enrichment'
