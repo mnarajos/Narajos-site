@@ -119,7 +119,7 @@ try{
  assert(await scienceSkills.getByRole("heading",{name:"Measure the distance",exact:true}).isVisible());
  assert(await pilotPage.getByRole("heading",{name:"Check your understanding",exact:true}).isVisible());
  assert.equal(await pilotPage.locator("[data-ks3-transfer] textarea").count(),1);
- assert(await pilotPage.getByRole("button",{name:"Try the written Challenge",exact:true}).isVisible());
+ assert(await pilotPage.locator("[data-ks3-transfer] textarea").isVisible());
  await pilotPage.goto(base+"/science-catch-up/?year=8");
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),13);
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
@@ -1947,6 +1947,7 @@ try{
  await navPage.waitForURL(/\/ks3\/lesson\/\?topic=separating-techniques/);
  const desktopSequence=desktop.locator("[data-separation-order]");
  await desktop.goto(base+"/ks3/lesson/?topic=separating-techniques");
+ await desktop.getByText("More practice (optional)",{exact:true}).click();
  await desktopSequence.locator(".writing-order-board").evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
  const firstGrip=bankCard(desktopSequence,"Pour the mixture").locator(".writing-order-grip");
  const firstSlot=slot(desktopSequence,0);

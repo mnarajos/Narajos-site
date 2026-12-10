@@ -13,7 +13,9 @@ The lesson sequence and year-based catalogue are school-dependent. Do not assume
 
 ## Lesson structure review
 
-Review against main `8f8ec5fd`. Year 7–8 already received an inline teaching and question layout in the [language audit](ks3-language-audit.md); retain that work. Year 9 remains accessible through Science by year, not the main KS3 navigation. PR #416 is changing the states-of-matter animation placement; PR #420 is correcting labels including Year 9 gas exchange and active transport. Recheck those heads and integrate their changes before editing the same material. The assessment register above remains the owner of substantial question and content gaps.
+Review against main `8f8ec5fd`. Year 7–8 already received an inline teaching and question layout in the [language audit](ks3-language-audit.md); retain that work. Year 9 remains accessible through Science by year, not the main KS3 navigation. PR #416 is changing the states-of-matter animation placement. PR #420's merged diagram changes were checked together with the Year 9 enquiries and visual-integrity tests on current main. The assessment register above remains the owner of substantial question and content gaps.
+
+The later #447 route change moved Year 7–8 written application to Challenge only. To retain the requested Learn journey as well as that Challenge access, the same writing task and saved draft are now available in both routes; Revise and its Reteach view remain focused on the question. All 25 lessons were checked at 390 and 1280 px for route switching, direct Challenge entry, keyboard model review, return and draft restoration. Models remain closed until opened.
 
 | Lesson | Confirmed barrier | Change | Verification | Remaining issue |
 | --- | --- | --- | --- | --- |
@@ -27,14 +29,42 @@ The following Year 9 lessons also omitted the enquiry in the inline layout. Each
 | --- | --- | --- | --- |
 | Year 9 · Cell structures | Enquiry absent; restored above the opening comparison. | Checked the written application, model reveal and restoration as well as the core journey. | The application repeats a taught structure; assessment workstream to consider a fresh transfer. |
 | Year 9 · Osmosis | Enquiry absent; restored beside the key idea and membrane model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
-| Year 9 · Active transport | Enquiry absent; restored beside the root-hair model. | Core journey checks above. | No separate written independent task; #420 changes a diagram label. Recheck the combined result. |
+| Year 9 · Active transport | Enquiry absent; restored beside the root-hair model. | Core journey checks above, including the merged #420 diagram change. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Mitosis | Enquiry absent; restored above the cell-division model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Atomic number | Enquiry absent; restored beside the particle comparison. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Periodic table | Enquiry absent; a full 118-element table preceded the shell models named in the instruction. Restored the enquiry and moved the full table to an optional reference after those models. | Core journey checks; opened the reference by keyboard and checked element positions and horizontal keyboard scrolling at 320 and 1280 px. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Energy stores | Enquiry absent; restored beside the falling-ball model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
 | Year 9 · Power and energy | Enquiry absent; restored beside the power model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
-| Year 9 · Gas exchange | Enquiry absent; extra models preceded all questions and writing was collapsed after onward links. Restored the enquiry, placed the concentration and surface-area models between the first and second checks, and moved writing before onward navigation. | Core journey checks plus written draft and concealed model; #420's diagram changes are separate. | Recheck with #420's final head; assessment and independent scientific review remain. |
+| Year 9 · Gas exchange | Enquiry absent; extra models preceded all questions and writing was collapsed after onward links. Restored the enquiry, placed the concentration and surface-area models between the first and second checks, and moved writing before onward navigation. | Core journey checks plus written draft and concealed model, including the merged #420 diagram changes. | Assessment and independent scientific review remain. |
 
-Year 7–8 journeys still require completion of this structure review. The prior language audit is useful evidence, but does not by itself establish completion of this commission.
+| Lesson | Confirmed barrier | Change | Verification | Remaining issue |
+| --- | --- | --- | --- | --- |
+| Year 8 · Separating techniques | Diagram practice and a full ordering activity appeared between the core checks and the written application, making the next task hard to find on a phone. | Put the written application first; retain diagram and ordering exercises together as optional More practice. Keep later-lesson diagram work as a separate extension. | Chromium 390 and 1280 px: core checks, incorrect feedback, Hint, Reteach/return, retry, independent draft and model, keyboard access to both practice types, reload and saved placements. A main-version draft and placements survived upgrade. | Assessment batch 2 notes the guided and written contexts are similar; review a fresh transfer there. |
+| Year 8 · Electricity and electromagnetism | A full diagram activity interrupted the route from the core checks to written application. | Put the written application first and retain circuit-diagram work in optional More practice. | Same core, keyboard, return and saved-placement checks at 390 and 1280 px; a main-version draft and placement survived upgrade. A scratch integration with #416 at `7513c2cb` merged cleanly and passed practice-flow and particle-animation checks. | Recheck against the final #416 head when integrating. |
+| Year 7 · Space | No structure change: the day/night enquiry, model, two checks and written application are already in a clear sequence; optional home work follows. | No change. | Rendered journey inspected; core wrong feedback, Hint, retry and draft restoration checked at both widths, and model comparison by keyboard at 390 px. | Broader assessment and independent scientific review remain. |
+
+All 25 Year 7–8 pages were loaded at 390 and 1280 px, with core wrong-answer feedback, Hint, Reteach, retry and writing-draft restoration exercised. Each written model was checked closed before keyboard review at 390 px. No page-level overflow or script error appeared. Phone renders were inspected for the following decisions. These are structure reviews, not independent scientific or complete accessibility reviews; existing assessment and diagram work remains open.
+
+| Lesson | Barrier / decision | Change | Verification | Remaining issue |
+| --- | --- | --- | --- | --- |
+| 7 Science Skills | Ramp model, variable explanations and checks form a purposeful sequence. | Reviewed; no change. | Render and core journey as above. | Long page; pupil testing may inform staging. |
+| 7 Atoms and compounds | Model, worked classification, checks and written classification follow in order. | Reviewed; no change. | As above. | Diagram/assessment review remains. |
+| 7 Forces | Balanced and unbalanced examples support the checks and transfer. | Reviewed; no change. | As above. | Wider force contexts remain in assessment register. |
+| 7 Energy transfers | Lamp model and worked accounting lead to a new comparison. | Reviewed; no change. | As above. | Assessment review remains. |
+| 7 Reproduction | Prediction, pollen model and fertilisation diagrams precede application. | Reviewed; no change. | As above. | Review the diagram with the scientific workstream. |
+| 7 Acids and alkalis | pH model, neutralisation explanation and written application are visible in sequence. | Reviewed; no change. | As above. | Further evidence interpretation is an assessment question. |
+| 7 Chemical reactions | Sealed/open comparison supports conservation and written application. | Reviewed; no change. | As above. | Additional reaction types remain for assessment review. |
+| 7 Light and sound | The model switches support the prediction; checks and independent comparison follow. | Reviewed; no change. | As above. | Later refraction practice remains optional. |
+| 8 Periodic table | Focused groups are visible; the complete table is optional. | Reviewed; no change. | As above. | Assessment register notes the guided-context issue. |
+| 8 Adaptation | Models distinguish individual variation from population change before application. | Reviewed; no change. | As above. | Assessment review remains. |
+| 8 Work done | Trolley comparisons and worked calculation lead to independent calculation. | Reviewed; no change. | As above. | Review the longer Learn/Revise route in assessment work. |
+| 8 Respiration | Breathing and cellular respiration are distinguished before the checks. | Reviewed; no change. | As above. | Assessment register notes similar seed contexts. |
+| 8 Earth structure | Rock examples and formation diagrams support the checks and evidence task. | Reviewed; no change. | As above. | Other rock evidence and diagrams remain for specialist review. |
+| 8 Photosynthesis | Inputs, light and uses of glucose are visible before application. | Reviewed; no change. | As above. | Later leaf-diagram practice remains optional. |
+| 8 Metals | Displacement comparison and worked reactivity order support the checks. | Reviewed; no change. | As above. | Assessment review remains. |
+| 8 Speed | Calculation and equal-distance comparison precede independent calculation. | Reviewed; no change. | As above. | Assessment review remains. |
+| 8 Moments | Seesaw, worked moments and written balance task form a sequence. | Reviewed; no change. | As above. | Assessment review remains. |
+
+Further structure work remains: Year 7 Cells and The Body are long before the first check; Year 8 Health and Lifestyle presents three large photos before teaching, and Gas Pressure places a diagram activity before its written task. Year 7 States of Matter needs re-review after #416's animation placement. These are not marked complete by the automated pass.
 
 For enzymes, ionic conduction, molecular melting and gas exchange, an old-main session with an incorrect checked response and a written draft was loaded into the updated page; both were restored. The written task continues to use the existing local progress key, and guided selections and feedback remain tab-session data. Reteach in these inline lessons is an in-page link; browser Back returns to the question. Full screen-reader and pupil testing have not been performed.

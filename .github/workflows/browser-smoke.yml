@@ -256,6 +256,8 @@ jobs:
         run: node scripts/check-ks3-energy-light-electricity-routes.mjs
       - name: Test KS3 guided and written practice
         run: node scripts/check-ks3-learn-practice.mjs
+      - name: Test KS3 shared writing routes
+        run: node scripts/check-ks3-shared-writing.mjs
       - name: Test KS3 Help restoration
         run: node scripts/check-ks3-help-return.mjs
       - name: Test KS3 Learn return to question
