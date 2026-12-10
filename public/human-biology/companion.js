@@ -985,26 +985,26 @@ function reteachFor(q,answer){
  var area3Point=q.point||(q.family?"p-"+q.family:"");
  if(area3Point==="p-endo-reflex-arc")return {route:"catchup/f170/3.2.1",href:"catchup/f170/3.2.1?explain=reflex",label:"Reteach"};
  if(q.id==="endo-ms-myelin"||q.family==="endo-ms-myelin")return {route:"catchup/f170/3.2.1",href:"catchup/f170/3.2.1?explain=myelin",label:"Reteach"};
- if(area3Point==="p-endo-brain")return {route:"catchup/f170/3.2.2",href:"catchup/f170/3.2.2",label:"Reteach"};
+ if(area3Point==="p-endo-brain")return {route:"catchup/f170/3.2.2",href:"catchup/f170/3.2.2?review=2",label:"Reteach"};
  if(q.id==="cell-testis-photo-evidence")return {route:"catchup/f170/3.3.1",href:"catchup/f170/3.3.1?explain=testis",label:"Reteach"};
  if(q.id==="f170-gamete-contributions")return {route:"catchup/f170/3.3.1",href:"catchup/f170/3.3.1?explain=gamete-contributions",label:"Reteach"};
  if(area3Point==="p-endo-gametes")return {route:"catchup/f170/3.3.1/1",href:"catchup/f170/3.3.1/1",label:"Reteach"};
  if(area3Point==="p-endo-repro-hormones")return {route:"catchup/f170/3.3.2",href:"catchup/f170/3.3.2?explain=reproductive-hormones",label:"Reteach"};
- if(area3Point==="p-endo-menopause")return {route:"catchup/f170/3.3.3",href:"catchup/f170/3.3.3",label:"Reteach"};
+ if(area3Point==="p-endo-menopause")return {route:"catchup/f170/3.3.3",href:"catchup/f170/3.3.3?review=1",label:"Reteach"};
  // The focused sequences use the explanation that teaches the question's idea.
  if(q.point==="p-endo-insulin-loop"||q.family==="endo-insulin-loop")return {route:"catchup/f170/3.1.1",href:"catchup/f170/3.1.1?review="+(q.stage==="foundation"?1:q.stage==="diagnostic"?3:4),label:"Reteach"};
  if(q.point==="p-endo-type1"||q.family==="endo-type1")return {route:"catchup/f170/3.1.2",href:"catchup/f170/3.1.2?explain=diabetes",label:"Reteach"};
  if(["learn-glucose-guided","learn-glucose-followup","learn-glucose-apply"].includes(q.id))return {route:"catchup/f170/3.1.2",href:"catchup/f170/3.1.2?review=3",label:"Reteach"};
- if(q.id==="p-phys-tissue-order-diagnostic")return {route:"catchup/f170/2.2.1",href:"catchup/f170/2.2.1",label:"Reteach"};
+ if(q.id==="p-phys-tissue-order-diagnostic")return {route:"catchup/f170/2.2.1",href:"catchup/f170/2.2.1?review=1",label:"Reteach"};
  if(q.family==="phys-ventilation")return {route:"catchup/f170/2.2.3",href:"catchup/f170/2.2.3?review=2",label:"Reteach"};
  if(q.point==="p-phys-homeostasis-cross"||q.family==="phys-homeostasis-cross")return {route:"catchup/f170/2.2.2",href:"catchup/f170/2.2.2?review="+(q.stage==="foundation"?2:3),label:"Reteach"};
  var organPoint=q.point||(q.family?"p-"+q.family:"");
  if(organPoint==="p-phys-heart-septum")return {route:"catchup/f170/2.1.2",href:"catchup/f170/2.1.2?explain=septum",label:"Reteach"};
- var organTeaching={"p-f170-physiology-function":"catchup/f170/2.1.1","p-phys-bone-dexa":"catchup/f170/2.1.3/2","p-phys-transplant":"catchup/f170/2.1.4"}[organPoint];
- if(organTeaching)return {route:organTeaching,href:organTeaching,label:"Reteach"};
- var tissueTeaching=q.id==="p-cell-organoid-foundation"?"catchup/f170/1.2.3/1":
-  {"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2","p-cell-organoid":"catchup/f170/1.2.3/2"}[q.point||(q.family?"p-"+q.family:"")];
- if(tissueTeaching)return {route:tissueTeaching,href:tissueTeaching,label:"Reteach"};
+ var organTeaching={"p-f170-physiology-function":"catchup/f170/2.1.1?review=1","p-phys-bone-dexa":"catchup/f170/2.1.3/2","p-phys-transplant":"catchup/f170/2.1.4?review=1"}[organPoint];
+ if(organTeaching)return {route:organTeaching.split("?")[0],href:organTeaching,label:"Reteach"};
+ var tissueTeaching=q.id==="p-cell-organoid-foundation"?"catchup/f170/1.2.3?review=2":
+  {"p-f170-tissue-hierarchy":"catchup/f170/1.2.1","p-cell-epithelium":"catchup/f170/1.2.2?review=1","p-cell-organoid":"catchup/f170/1.2.3?review=3"}[q.point||(q.family?"p-"+q.family:"")];
+ if(tissueTeaching)return {route:tissueTeaching.split("?")[0],href:tissueTeaching,label:"Reteach"};
  var targets={
   "f170/1.1.2":[3,"Revisit the scale-bar calculation"],
   "f170/1.1.3":[2,"Revisit how proteins move through the cell"],
