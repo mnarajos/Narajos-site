@@ -356,6 +356,15 @@
     if (family.stepFigures) {
       const chosen = index < 0 ? family.keyFigure : family.stepFigures[index];
       if (chosen == null) return null;
+      // A step can name a drawn step figure ("family/index") alongside the lesson's own figures.
+      if (typeof chosen === "string") {
+        const [fig, figIndex] = chosen.split("/");
+        const box = node("div", null, "al-guided-visual");
+        box.innerHTML = window.ALevelGuidedFigures?.render(fig, Number(figIndex)) || "";
+        const diagram = box.querySelector("svg");
+        if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+        return box.firstElementChild ? box : null;
+      }
       index = chosen;
     }
     if (family.figureFamily) {
@@ -406,8 +415,11 @@
       const group = family.stepFigures ? index : topic7[2];
       box.innerHTML = topic7[0].render("a7", topic7[1], group);
       if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7chisq", "a7ecosystem", "a7interact", "a7conserve", "a7familytrees"].includes(family.id)) {
-        const diagram = box.querySelector(".kc-visual-art-compact svg");
-        if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+        // Step lessons cap every figure at phone width; older lessons only the compact ones.
+        for (const diagram of box.querySelectorAll(family.stepFigures ? "svg" : ".kc-visual-art-compact svg")) {
+          diagram.style.maxWidth = "320px"; diagram.style.margin = "auto";
+          if (!family.stepFigures) break;
+        }
       }
       return box.firstElementChild ? box : null;
     }
@@ -625,6 +637,8 @@
         relevantVisual.querySelector("figure")?.remove();
         const diagram = relevantVisual.querySelector(".kc-visual-art-compact svg");
         if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+      } else if (checks) {
+        // Step lessons pick a figure for each step, so the older "this diagram is a different example" notes do not apply.
       } else if (family.id === "a7selection" && relevantVisual) {
         relevantVisual.prepend(node("p", "This diagram shows a separate diploid population, not the bacteria in the worked example."));
       } else if (family.id === "a7fieldwork" && relevantVisual) {
