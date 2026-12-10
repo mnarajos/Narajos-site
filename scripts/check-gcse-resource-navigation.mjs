@@ -64,7 +64,6 @@ try {
     assert.match(await main.locator(".kr-subtle").first().innerText(), /Physics Paper 1/);
     await capture("physics-paper-cards");
     await activate(main.getByRole("link", {name: /Leave flashcards/}));
-    await activate(page.getByRole("button", {name: "Leave", exact: true}));
     await within("flashcards-p", "Physics flashcards");
 
     await activate(resources.getByRole("link", {name: "By paper", exact: true}));
