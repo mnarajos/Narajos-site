@@ -88,7 +88,12 @@ export async function checkHumanCatchup(browser, base) {
         const href = await morePractice.getAttribute("href");
         assert(href.includes("-transfer?from=catchup/" + key), key);
       }
-      if (lesson.revision && !focused && !lesson.title && (key.startsWith("f170/") || key.startsWith("f171/"))) {
+      if (key === "f170/1.2.3") {
+        for (const [route, label] of lesson.further) {
+          assert.equal(await page.getByRole("link", {name:label, exact:true}).getAttribute("href"), "#"+route, `${key}: retain the authored culture support destination`);
+        }
+      }
+      if (lesson.revision && !focused && !lesson.title && key !== "f170/1.2.3" && (key.startsWith("f170/") || key.startsWith("f171/"))) {
         const authoredPractice = {
           "f170/4.1.2": ["Practise fungal structure and nutrition", "p-micro-hypha"],
           "f170/4.1.5": ["Practise viral dependence on host cells", "p-micro-virus"],
