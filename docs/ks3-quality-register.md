@@ -10,3 +10,31 @@ Coordination record for Years 7–9; retain topic IDs, direct URLs, learner prog
 | P1 | Scientific diagrams and accessibility. | Existing diagram audit PR #198 owns its changes. Review and integrate its relevant work; do not duplicate its discovery. | In progress in #198; inspect final head, overlapping files and remaining coverage once ready. A schematic's presence alone does not establish scientific accuracy. |
 
 The lesson sequence and year-based catalogue are school-dependent. Do not assume a universal teaching order or redesign the catalogue as part of these scientific corrections.
+
+## Lesson structure review
+
+Review against main `8f8ec5fd`. Year 7–8 already received an inline teaching and question layout in the [language audit](ks3-language-audit.md); retain that work. Year 9 remains accessible through Science by year, not the main KS3 navigation. PR #416 is changing the states-of-matter animation placement; PR #420 is correcting labels including Year 9 gas exchange and active transport. Recheck those heads and integrate their changes before editing the same material. The assessment register above remains the owner of substantial question and content gaps.
+
+| Lesson | Confirmed barrier | Change | Verification | Remaining issue |
+| --- | --- | --- | --- | --- |
+| Year 9 · Enzymes | The inline page omitted its enquiry; independent writing was collapsed after the onward links. | Show the enquiry and key idea with the opening model; put the existing written application before onward navigation. | Chromium 390 and 1280 px: teaching, each check, incorrect feedback, Hint, timed Show answer, Reteach, retry, keyboard review, return and session restoration; no page overflow. | The separate assessment audit remains outstanding. |
+| Year 9 · Ionic conduction | The enquiry was absent and the written task was hidden after onward links. The large photograph separated teaching from the first check. | Show the enquiry and key idea with the models, place writing before onward links, and constrain the photograph's displayed width. | Same journey checks at both widths; reviewed the model and photograph at phone and desktop sizes. | Review assessment and scientific diagram coverage in their respective workstreams. |
+| Year 9 · Molecular melting | The enquiry was absent and the written task was hidden after onward links. | Show the enquiry and key idea with the model; put writing before onward navigation. | Same journey checks at both widths; model answers remain concealed until requested. | The separate assessment audit remains outstanding. |
+
+The following Year 9 lessons also omitted the enquiry in the inline layout. Each now shows its authored enquiry and key idea before the opening model. Chromium checks at 390 and 1280 px exercised every core choice with an incorrect response, Hint, timed Show answer, Reteach, retry, reload and return; the key idea and model were checked for visibility and the page for overflow. These are structural checks, not independent scientific validation.
+
+| Lesson | Confirmed barrier and change | Verification | Remaining issue |
+| --- | --- | --- | --- |
+| Year 9 · Cell structures | Enquiry absent; restored above the opening comparison. | Checked the written application, model reveal and restoration as well as the core journey. | The application repeats a taught structure; assessment workstream to consider a fresh transfer. |
+| Year 9 · Osmosis | Enquiry absent; restored beside the key idea and membrane model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
+| Year 9 · Active transport | Enquiry absent; restored beside the root-hair model. | Core journey checks above. | No separate written independent task; #420 changes a diagram label. Recheck the combined result. |
+| Year 9 · Mitosis | Enquiry absent; restored above the cell-division model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
+| Year 9 · Atomic number | Enquiry absent; restored beside the particle comparison. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
+| Year 9 · Periodic table | Enquiry absent; a full 118-element table preceded the shell models named in the instruction. Restored the enquiry and moved the full table to an optional reference after those models. | Core journey checks; opened the reference by keyboard and checked element positions and horizontal keyboard scrolling at 320 and 1280 px. | No separate written independent task; assessment workstream to review application. |
+| Year 9 · Energy stores | Enquiry absent; restored beside the falling-ball model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
+| Year 9 · Power and energy | Enquiry absent; restored beside the power model. | Core journey checks above. | No separate written independent task; assessment workstream to review application. |
+| Year 9 · Gas exchange | Enquiry absent; extra models preceded all questions and writing was collapsed after onward links. Restored the enquiry, placed the concentration and surface-area models between the first and second checks, and moved writing before onward navigation. | Core journey checks plus written draft and concealed model; #420's diagram changes are separate. | Recheck with #420's final head; assessment and independent scientific review remain. |
+
+Year 7–8 journeys still require completion of this structure review. The prior language audit is useful evidence, but does not by itself establish completion of this commission.
+
+For enzymes, ionic conduction, molecular melting and gas exchange, an old-main session with an incorrect checked response and a written draft was loaded into the updated page; both were restored. The written task continues to use the existing local progress key, and guided selections and feedback remain tab-session data. Reteach in these inline lessons is an in-page link; browser Back returns to the question. Full screen-reader and pupil testing have not been performed.

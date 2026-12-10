@@ -15,7 +15,7 @@ function questions(start, end) {
 }
 const lipids = questions('lipids', 'proteins'), enzymes = questions('enzymes', 'enzfactors');
 const traps = questions('traps1', 'ctx1');
-assert.equal(lipids.length, 16); assert.equal(enzymes.length, 14); assert.equal(traps.length, 16);
+assert.equal(lipids.length, 17); assert.equal(enzymes.length, 14); assert.equal(traps.length, 16);
 const lipidSort = lipids[5], lipid = lipids[6], lipidPick = lipids[13];
 const specificity = enzymes[5], inducedFit = enzymes[9], mixed = traps[10];
 assert.equal(lipidSort.q, 'Sort each feature: triglyceride or phospholipid?');

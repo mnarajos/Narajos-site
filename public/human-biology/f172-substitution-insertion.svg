@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="280" height="350" viewBox="0 0 280 350" role="img" aria-labelledby="title desc">
+<title id="title">A substitution changes one codon; an insertion shifts every later codon</title><desc id="desc">An original sequence is read in codons TAC CGA TTG. A substitution changes one base, giving TAC CTA TTG, so only one codon changes. An insertion of one extra base gives TAC GCG ATT G, so every codon after the insertion is read differently.</desc>
+<rect width="280" height="350" rx="12" fill="#f5faf9"/>
+<g font-family="system-ui,sans-serif" font-size="16" fill="#243e49" text-anchor="middle">
+<text x="140" y="25" font-weight="700">Bases are read in threes</text>
+<text x="140" y="56" font-size="14">Original</text>
+<g font-family="ui-monospace,monospace" font-size="20"><text x="140" y="84">TAC CGA TTG</text></g>
+<text x="140" y="124" font-size="14" font-weight="700">Substitution (G → T)</text>
+<g font-family="ui-monospace,monospace" font-size="20"><text x="140" y="152">TAC C<tspan fill="#a34843" font-weight="700">T</tspan>A TTG</text></g>
+<text x="140" y="176" font-size="14">1 codon changes</text>
+<text x="140" y="222" font-size="14" font-weight="700">Insertion (extra G)</text>
+<g font-family="ui-monospace,monospace" font-size="20"><text x="140" y="250">TAC <tspan fill="#a34843" font-weight="700">G</tspan>CG ATT G…</text></g>
+<text x="140" y="274" font-size="14">every later codon changes</text>
+<rect x="30" y="296" width="220" height="40" rx="8" fill="#fff" stroke="#7b8b88"/>
+<text x="140" y="321" font-size="14">A deletion also shifts the frame</text>
+</g></svg>

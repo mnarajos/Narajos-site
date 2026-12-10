@@ -27,7 +27,7 @@ try {
       }
       const routes = page.getByRole('navigation', {name: 'Learning routes'});
       assert.equal(await routes.getByRole('link', {name: 'Learn', exact: true}).getAttribute('aria-current'), 'page');
-      for (const name of ['Learn', 'Revise', 'Challenge (in development)']) {
+      for (const name of ['Learn', 'Revise', 'Challenge']) {
         const target = new URL(await routes.getByRole('link', {name, exact: true}).getAttribute('href'));
         assert.equal(target.searchParams.get('guided'), '1', `${id}: ${name} keeps guided context`);
       }
@@ -48,6 +48,7 @@ try {
         assert.match(await followUp.locator('.school-check-feedback').innerText(), /50 − 20 = 30/);
         await page.goto(url(id));
       }
+      await page.goto(url(id) + '&route=challenge');
       const writing = page.locator('[data-ks3-transfer]');
       assert.match(await writing.innerText(), new RegExp(writingPrompt));
       const draft = `My ${id} draft at ${width}`;
@@ -56,8 +57,7 @@ try {
       assert((await writing.innerText()).includes(model), `${id}: authored model`);
       await page.reload();
       assert.equal(await writing.getByLabel('Your answer').inputValue(), draft, `${id}: draft restored`);
-      await page.goto(url(id) + '&route=challenge');
-      assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
+      assert(await page.getByRole('heading', {name: 'Challenge', exact: true}).isVisible());
       await page.getByRole('button', {name: 'Back to Revise'}).click();
       assert.equal(new URL(page.url()).searchParams.get('guided'), '1');
       assert(await page.locator('.school-check').getByRole('button', {name: 'Check', exact: true}).isVisible());

@@ -22,7 +22,7 @@ export function cras(q,c){
  const concrete=/\d/.test(stem)||q.fig||/Required practical|\bstudent\b|\bscientists?\b|\bpatient\b|\bfarmer|\bgrower/i.test(stem);
  const transfer=/^(ctx|pass|link|b[a-z])/.test(c.id)||/new context|unfamiliar|Suggest/i.test(stem);
  const A=transfer?3:concrete&&!H?1:2;
- const S=t==='short'?(q.marks.length>=4?3:2):['order','multi','num','gen','punnett','plot','build','two'].includes(t)?(H?3:2):1;
+ const S=t==='short'?(q.marks.length>=4?3:2):['order','multi','num','gen','punnett','flow','table','build','two'].includes(t)?(H?3:2):1;
  return {C,R,A,S,total:C+R+A+S};
 }
 const rows=[],topics=[];
