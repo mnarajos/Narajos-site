@@ -16,7 +16,7 @@ function greenhouse() {
     '<path d="M0 172 Q160 142 320 172 V235 H0Z" fill="#c7e3d2" stroke="'+teal+'" stroke-width="2"/>'+
     text(160,210,'Earth’s surface',ink,15)+
     arrow(200,152,211,92,blue,3)+text(158,126,'Infrared',blue,14)+
-    circle(222,80,10,'#dbe8f7',blue)+text(150,28,'Greenhouse',ink,13)+text(150,50,'gas',ink,13)+line(176,50,213,72,ink,1.5)+
+    circle(222,80,10,'#dbe8f7',blue)+text(150,26,'Greenhouse',ink,14)+text(150,56,'gas',ink,14)+line(176,56,213,73,ink,1.5)+
     arrow(226,90,262,150,blue,2)+arrow(232,76,300,62,blue,2)+text(268,48,'Escapes',blue,14),
     'Blue arrows show infrared. The gas absorbs some and re-emits it in all directions. Some returns to the surface and some escapes to space.',235);
 }
