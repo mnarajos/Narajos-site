@@ -2,7 +2,7 @@
   <title id="title">Green leaf palisade cell</title>
   <desc id="description">An elongated cell with a thick wall and a thin membrane just inside it. A large vacuole presses the cytoplasm towards the edges. The cytoplasm contains oval chloroplasts with short internal stacks, oval mitochondria with folded interiors and small dot-like ribosomes. Fine threads represent DNA in the nucleus.</desc>
   <style>
-    .label { fill:#203842; font:600 17px system-ui,sans-serif; }
+    .label { fill:#203842; font:600 18px system-ui,sans-serif; }
     .leader { stroke:#435c68; stroke-width:1.5; fill:none; stroke-linecap:round; stroke-linejoin:round; }
   </style>
   <path d="M127 20Q177 15 227 22Q239 24 240 38L240 242Q239 257 227 260Q173 265 128 259Q118 257 117 243L117 37Q117 24 127 20Z"
@@ -51,15 +51,15 @@
         stroke="#664182" stroke-width="2.3" fill="none" stroke-linecap="round"/>
 
   <g class="leader">
-    <path d="M79 37H102L119 32"/>
-    <path d="M89 98H104L126 83"/>
-    <path d="M101 148H121L143 147"/>
-    <path d="M101 239H110L133 232"/>
+    <path d="M85 37H102L119 32"/>
+    <path d="M109 98H112L126 83"/>
+    <path d="M105 148H121L143 147"/>
+    <path d="M107 239H110L133 232"/>
     <path d="M246 43H235L224 46"/>
     <path d="M246 103H234L192 91"/>
     <path d="M246 150H234L219 156"/>
     <path d="M246 191H236L213 175"/>
-    <path d="M229 268H210L199 233"/>
+    <path d="M216 268H210L199 233"/>
   </g>
   <g class="label">
     <text x="7" y="42">Cell wall</text>
