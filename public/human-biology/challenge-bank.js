@@ -1624,12 +1624,7 @@ window.KeystoneHumanChallenges={
       "level": "warmup",
       "warmup": true,
       "stem": "Which structure controls movement into and out of a human cell?",
-      "options": [
-        "Cell-surface membrane",
-        "Nuclear envelope",
-        "Ribosome",
-        "Nucleolus"
-      ],
+      "options": ["Cell-surface membrane","Nuclear envelope","Golgi apparatus","Mitochondrial matrix"],
       "correct": 0,
       "model": "Cell-surface membrane",
       "explain": "Its lipid bilayer and proteins support selective exchange.",
@@ -1730,12 +1725,7 @@ window.KeystoneHumanChallenges={
       "level": "warmup",
       "warmup": true,
       "stem": "Which is a symptom rather than a sign?",
-      "options": [
-        "Pain reported by a patient",
-        "A measured pulse rate",
-        "An observed rash",
-        "A measured fever"
-      ],
+      "options": ["Pain reported by a patient","A pulse rate measured by a nurse","A rash observed by a doctor","A fever measured by a thermometer"],
       "correct": 0,
       "model": "Pain reported by a patient",
       "explain": "Symptoms are experiences reported by patients; signs can be observed or measured.",

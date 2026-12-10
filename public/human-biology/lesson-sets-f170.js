@@ -58,7 +58,7 @@ q({id:"ls-f170-muscle-adaptations",area:1,section:"1.1.1",catchup:"1.1.1.muscle"
  misconception:"Skeletal muscle fibres are long and contain many nuclei.",hintCue:"What does contraction need, and what moves?"}),
 q({id:"ls-f170-muscle-together",area:1,section:"1.1.1",catchup:"1.1.1.muscle",type:"single",level:"apply",
  stem:"Why do many muscle cells need to contract at the same time to lift a heavy object?",
- options:["Each cell produces only a small force, so many together give a large force.","One cell can lift the object, but others protect it.","Cells take turns so they never need energy.","Only the largest cell contracts; the rest stretch."],correct:0,
+ options:["Each cell produces only a small force, so many together give a large force.","One cell can lift the object, but the others contract only to protect it.","Cells take turns to contract so that they never need any energy from ATP.","Only the largest cell contracts to lift the object; the rest stretch."],correct:0,
  model:"Small forces from many cells add up.",
  explain:"Each muscle cell shortens with a small force. Many cells contracting together, joined into a tissue, produce enough force to move a bone.",
  optionFeedback:["","A single cell is far too small to lift an object.","Every contracting cell uses ATP.","Many cells contract together, not just one."],

@@ -387,12 +387,7 @@ var additions=[
     "type": "single",
     "level": "apply",
     "stem": "Polycystic kidney disease damages kidney tissue over time. Which body function may be reduced?",
-    "options": [
-      "Removing metabolic wastes and regulating body-fluid composition",
-      "Secreting digestive enzymes into the stomach",
-      "Moving air into and out of the lungs",
-      "Producing antibodies in lymph nodes"
-    ],
+    "options": ["Removing metabolic wastes and regulating body-fluid composition","Secreting digestive enzymes into the small intestine","Moving air into and out of the lungs during breathing","Producing antibodies in the lymph nodes and spleen"],
     "correct": 0,
     "model": "Kidney filtration and regulation of body-fluid composition.",
     "explain": "Loss of functioning kidney tissue can impair removal of wastes and regulation of water and dissolved ions.",
@@ -1175,7 +1170,7 @@ additions.push({
  stem:"A teammate says the first and last visits prove that resting pressure rose. Which conclusion follows from these fictional records?",
  evidenceTable:{caption:"Systolic readings (mmHg)",columns:["Visit","First","Second","Conditions"],
   rows:[["1","132","134","Rested"],["2","131","133","Rested"],["3","151","Missing","Just after cycling"]],focus:[[0,3],[1,3],[2,3]]},
- options:["The rested readings overlap. Visit 3 gives insufficient evidence about resting change.","Visit 3 shows a higher resting pressure because the first reading was 151.","The missing value can be treated as zero to estimate the visit 3 mean.","The higher value proves a systematic instrument error."],
+ options:["The rested readings overlap. Visit 3 gives insufficient evidence about resting change.","Visit 3 shows a higher resting pressure because the first reading was 151.","The missing value can be treated as zero to estimate the visit 3 mean.","The higher value proves a systematic error in the monitor, which should be recalibrated."],
  correct:0,model:"The comparable rested readings overlap. A measurement under different conditions does not establish a resting trend.",
  explain:"Visits 1 and 2 used comparable conditions. A single post-activity value cannot establish resting pressure. The second value is unknown.",
  optionFeedback:[null,"The conditions differ. The value of 151 was taken after activity, not under the rested conditions used earlier.","Zero is a value. A missing measurement cannot be included as measured evidence.","There is no instrument comparison. A physiological response to exercise could account for the difference."],
@@ -1249,7 +1244,7 @@ additions.push({
 additions.push({
  id:"f170-microscopy-preparation-transfer",unit:"f170",area:1,section:"1.1.2",type:"single",level:"apply",
  stem:"A team needs to compare the beating of cilia on living epithelial cells over a short period. Which preparation would let them record the required observation?",
- options:["A living specimen observed with a light microscope.","A fixed, thin section examined with TEM.","A prepared surface examined with SEM.","An enlarged print of a stained section."],
+ options:["A living specimen observed with a light microscope.","A fixed, very thin section examined with a TEM.","A prepared, coated surface examined with SEM.","An enlarged print of a stained, fixed section."],
  correct:0,model:"Light microscopy of a living specimen can show movement over time.",
  explain:"The required evidence is change in position. A fixed electron micrograph can reveal detail of a structure, and an enlarged still image cannot record its movement.",
  optionFeedback:[null,"TEM can show internal structure in a thin fixed section. That does not record live movement.","SEM can show surface detail. The preparation does not show living cilia beating.","A larger still image cannot supply a record over time."],
@@ -1260,7 +1255,7 @@ additions.push({
  stem:"Two fictional records show technically acceptable readings under comparable conditions. Which comparison is supported?",
  evidenceTable:{caption:"Fictional respiratory measurements",columns:["Record","Peak expiratory flow (L/min)","Volume expired in the first second (L)","Estimated oxygen saturation (%)"],
   rows:[["A","400","2.0","97"],["B","400","2.6","97"]],focus:[[0,2],[1,2]]},
- options:["A and B must have expelled the same volume in the first second.","B had the higher peak expiratory flow.","B expelled more air in the first second, despite reaching the same recorded peak flow.","B achieved higher oxygen saturation because the expired volume was larger."],
+ options:["A and B must have expelled the same volume in the first second.","B had the higher peak expiratory flow, because it expelled more air overall.","B expelled more air in the first second, despite reaching the same recorded peak flow.","B achieved higher oxygen saturation because the expired volume was larger."],
  correct:2,model:"Record B shows 2.6 L in the first second, compared with 2.0 L in A. The highest measured flow was the same.",
  explain:"Peak expiratory flow is the highest recorded rate. The volume over the first second depends on flow throughout that second. The recorded saturations are also equal.",
  optionFeedback:["The first-second volumes are shown in their own column. A matching peak rate does not imply matching volumes.","The peak-flow column is 400 L/min for both records.",null,"The recorded estimates are both 97%. Volume expired is a different measurement."],
@@ -1290,7 +1285,7 @@ additions.push({
 },{
  id:"f171-hodgkin-mechanism-transfer",unit:"f171",area:1,section:"1.2.1",catchup:"1.2.1.hodgkin",type:"single",level:"apply",
  stem:"In a fictional case, a biopsy confirms Hodgkin lymphoma. Imaging shows enlarged lymph nodes alongside the oesophagus. The person reports difficulty swallowing. Which conclusion is best supported?",
- options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing proves that the cancer began in the oesophagus.","Lymphoma can only affect immunity, so the location of the nodes cannot explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining."],
+ options:["Expansion of affected lymphatic tissue can press on the oesophagus and contribute to the swallowing difficulty.","Difficulty swallowing proves that the cancer began in the oesophagus rather than in the lymph nodes.","Lymphoma can only affect immunity, so the location of the nodes cannot explain the symptom.","Enlarged nodes establish that stomach acid has damaged the oesophageal lining and caused the symptom."],
  correct:0,model:"The enlarged lymph nodes could compress the adjacent oesophagus.",
  explain:"Tumour tissue and accompanying inflammation can enlarge lymph nodes. A nearby structure may then be compressed, providing a plausible mechanism for the symptom. The symptom alone would not identify the cause.",
  optionFeedback:["","The biopsy identifies the disease in lymphatic tissue. A symptom can come from pressure outside the oesophagus.","An enlarged node can have a local effect on another structure as well as lymphatic or immune effects.","Neither the location of the nodes nor the report of difficulty swallowing measures reflux or injury to the lining."],
@@ -1319,7 +1314,7 @@ additions.push({
 },{
  id:"f170-microscopy-slide-transfer",unit:"f170",area:1,section:"1.1.2",type:"single",level:"apply",
  stem:"A wet mount drifts and wrinkles on its slide, and its cell boundaries are difficult to see. A separate thick fixed tissue sample shows many overlapping layers. Which plan best addresses the problems?",
- options:["Stain both samples more strongly; stronger staining makes the fixed tissue thinner.","Use a coverslip to improve contrast and cut thicker fixed sections to keep cells in view.","Use a coverslip to hold the wet mount flat and a suitable stain if compatible with the aim; cut a thin fixed section with a microtome.","Use higher magnification for the wet mount and increase lamp brightness for the fixed sample."],
+ options:["Stain both samples more strongly, because stronger staining makes the fixed tissue thinner and keeps the wet mount still.","Use a coverslip to improve contrast, and cut thicker fixed sections so that more cells stay in view in each layer.","Use a coverslip to hold the wet mount flat and a suitable stain if compatible with the aim; cut a thin fixed section with a microtome.","Use higher magnification for the wet mount and increase lamp brightness for the fixed sample so the layers separate."],
  correct:2,model:"Use physical support for the wet mount, suitable contrast and a thin section for overlapping layers.",
  explain:"The slide supports the sample and the coverslip steadies and flattens it. A stain can improve contrast. In the fixed sample, cutting a thin slice reduces overlapping layers and lets transmitted light pass through.",
  optionFeedback:["Stain changes contrast. It does not remove overlapping layers.","A coverslip holds the mount flat. Cutting a thicker section increases overlap.","","Magnification and brightness do not stabilise a wet mount or remove overlying cells."],
@@ -1328,7 +1323,7 @@ additions.push({
 },{
  id:"f171-bmi-interpretation-transfer",unit:"f171",area:4,section:"4.1",type:"single",level:"apply",
  stem:"A fictional adult has a mass of 75.0 kg and a height of 1.65 m. The adult asks whether BMI shows how much of their mass is body fat. Which result and interpretation are appropriate?",
- options:["45.5 kg/m²; the result cannot distinguish fat from muscle.","27.5 kg/m²; the number gives the percentage of body mass made up of fat.","1.4 kg/m²; the result describes mass relative to height.","27.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle."],
+ options:["45.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle.","27.5 kg/m²; the number gives the percentage of body mass that is fat rather than muscle.","1.4 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle.","27.5 kg/m²; the result describes mass relative to height but cannot distinguish fat from muscle."],
  correct:3,model:"75.0 ÷ (1.65 × 1.65) ≈ 27.5 kg/m². BMI does not give the percentage of body fat.",
  explain:"Use height squared in metres. The result represents mass relative to height. It can be used alongside other evidence but it does not measure body composition directly.",
  optionFeedback:["The limitation is right, but this value uses the height only once.","The number is right, but BMI and percentage body fat are different quantities.","Square the height alone, then divide the mass by it.",""],
@@ -1356,7 +1351,7 @@ additions.push({
 },{
  id:"f171-route-prevention-transfer",unit:"f171",area:1,section:"1.3.1",type:"single",level:"apply",
  stem:"A youth centre improves ventilation to reduce respiratory infection risk. Its report calls this an HIV prevention measure too, since HIV and SARS-CoV-2 are both viruses. Which revision is justified?",
- options:["Keep the claim because ventilation reduces exposure to all viruses.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation cannot guarantee that nobody will become infected."],
+ options:["Keep the claim because ventilation reduces exposure to all viruses, including HIV and SARS-CoV-2.","Explain the respiratory benefit. For HIV, describe a measure such as condom use that addresses sexual transmission.","Replace ventilation with blood-product screening to prevent both infections in shared air.","Remove both claims because ventilation cannot guarantee that nobody will become infected."],
  correct:1,model:"Ventilation addresses shared air. Condoms address one route by which HIV can be transmitted.",
  explain:"The biological group does not specify the exposure. HIV is not acquired by sharing air. Blood-product screening addresses a blood route.",
  optionFeedback:["Viral classification does not imply a shared route.","","Screening donated blood does not reduce exposure to respiratory particles in a room.","A measure can reduce risk without preventing every case."],
@@ -1496,7 +1491,7 @@ additions.push({
 },{
  id:"f171-risk-evidence-transfer",unit:"f171",area:1,section:"1.2.2",catchup:"1.2.1.airways",type:"single",level:"apply",
  stem:"In a fictional observational study, COPD was more common in a group exposed to workplace dust than in a group without that exposure. Smoking histories and ages were not recorded. Which conclusion is justified?",
- options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the sole cause of every COPD case in the first group.","Smoking cannot affect COPD because dust exposure was measured.","The association proves that changing dust exposure will prevent every case."],correct:0,
+ options:["Dust exposure is associated with COPD in these groups, but age or smoking could contribute to the difference.","Dust exposure is the sole cause of every COPD case in the first group, since the groups differ in exposure.","Smoking cannot affect COPD because dust exposure was measured and smoking was not recorded.","The association proves that changing dust exposure will prevent every case of COPD in future."],correct:0,
  model:"The groups show an association. The unmeasured differences prevent this comparison alone from establishing the size of a causal effect.",
  explain:"A risk factor changes the probability of an outcome, not the certainty for an individual. COPD can involve multiple factors; an observational difference can also reflect differences between groups.",
  optionFeedback:["","A group association does not establish a sole cause for each individual.","The study did not measure smoking, so it cannot rule out its contribution.","An association alone does not establish causation or guarantee prevention."],
@@ -1504,7 +1499,7 @@ additions.push({
 },{
  id:"f170-receptor-response-transfer",unit:"f170",area:1,section:"1.1.4",catchup:"1.1.4.surface",type:"single",level:"apply",
  stem:"In a fictional experiment, cells exposed to a signalling molecule normally increase glucose uptake. A treatment blocks the molecule's binding to a surface receptor; uptake no longer rises. The cells still take up glucose without the signal. Which interpretation best fits?",
- options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor must be the glucose channel because uptake changed.","The treatment stopped all glucose transport.","The signal must have passed through the lipid bilayer to bind DNA."],correct:0,
+ options:["The receptor helps trigger a response that increases uptake; the evidence does not show it transports glucose itself.","The receptor must be the glucose channel because uptake changed when its binding was blocked.","The treatment stopped all glucose transport into the cells, so the receptor is essential for uptake.","The signal must have passed through the lipid bilayer to bind DNA and change gene expression."],correct:0,
  model:"Surface binding contributes to the response that increases uptake. Baseline uptake continues, and the experiment does not identify the glucose transporter.",
  explain:"A receptor can relay a signal to processes inside the cell. A change in uptake after blocking binding does not establish that the receptor carries glucose across the membrane.",
  optionFeedback:["","The response depends on binding, but the experiment does not identify the protein that transports glucose.","Baseline glucose uptake continues.","The stated observation concerns binding at the cell surface, not entry to the nucleus."],
@@ -1520,7 +1515,7 @@ additions.push({
 },{
  id:"f171-tb-symptom-evidence-transfer",unit:"f171",area:1,section:"1.3.2",catchup:"1.3.1.bacteria",type:"single",level:"apply",
  stem:"A fictional patient reports a persistent cough and fatigue, and has a measured fever. A student concludes that these findings alone prove pulmonary tuberculosis. Which evaluation is best?",
- options:["The findings can occur in TB but also have other causes; further investigation is needed.","Fever proves TB because it is measured rather than reported.","Fatigue rules out TB because it is a symptom rather than a sign.","A cough proves TB is present and infectious."],correct:0,
+ options:["The findings can occur in TB but also have other causes; further investigation is needed.","Fever proves TB because it is measured rather than reported by the patient.","Fatigue rules out TB because it is a symptom rather than a sign.","A cough proves TB is present and that the patient is infectious to others."],correct:0,
  model:"The findings are compatible with TB but are not specific enough to establish the diagnosis.",
  explain:"A measured fever is an observable sign; fatigue and cough are experienced or reported symptoms. These findings can prompt investigation, but other illnesses can produce them too.",
  optionFeedback:["","An objective sign is not necessarily specific to one disease.","A symptom can be relevant evidence, even though it is not sufficient on its own.","Cough has several possible causes and cannot establish infectiousness by itself."],
