@@ -51,6 +51,14 @@
   height: auto;
   margin: auto;
 }
+/* Navigation arrows are icons, rather than full-width teaching figures. */
+.al-teaching .rows > li > a > svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin: 0;
+}
+.al-teaching .rows .rt { min-width: 0; overflow-wrap: anywhere; }
 .al-teaching svg text {
   font-family: inherit;
   font-size: 17px;
