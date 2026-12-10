@@ -824,7 +824,7 @@ const curRun=()=>{const at=typeof activeTask==="function"?activeTask():null,pinn
 function calSVG(r,o){o=o||{};const W=o.w||360,H=o.h||290,x0=o.mini?40:56,x1=W-(o.mini?14:62),y0=16,y1=H-(o.mini?36:46),Y=o.Y||"A",line=o.line||"none";
  const cmax=Math.max(...r.std.map(p=>p.c),1),XM=cmax<=3?3:cmax<=6?6:12,XS=XM===3?.5:XM===6?1:2,XN=XM===3?.1:XM===6?.2:.5;
  const vals=r.std.map(p=>yv(p.A,Y)).concat(r.unk.map(u=>yv(u.A,Y)));let lo,hi,step;
- if(Y==="T"){lo=0;hi=Math.max(100,Math.ceil(Math.max(...vals,0)/20)*20);step=20;}else{step=.2;lo=Math.min(0,Math.floor((Math.min(...vals,0)+.04)/.2)*.2);hi=Math.max(.6,Math.ceil((Math.max(...vals,0)+.05)/.2)*.2);if(hi-lo>2.4)step=.4;}
+ if(Y==="T"){lo=0;hi=Math.max(100,Math.ceil(Math.max(...vals,0)/20)*20);step=20;}else{step=.2;lo=Math.min(0,Math.floor((Math.min(...vals,0)+.04)/.2)*.2);hi=Math.max(.6,Math.ceil((Math.max(...vals,0)+.05)/.2)*.2);hi=Math.max(hi,o.minHi||0);if(hi-lo>2.4)step=.4;}
  const X=c=>x0+(x1-x0)*c/XM,Yp=v=>y1-(y1-y0)*(v-lo)/(hi-lo),cid="cp"+(++calN);let g=`<clipPath id="${cid}"><rect x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/></clipPath>`;
  for(let k=0;k<=Math.round(XM/XN);k++){const c=k*XN,mj=Math.abs(c/XS-Math.round(c/XS))<1e-6;g+=`<line class="${mj?"g-maj":"g-min"}" x1="${X(c)}" y1="${y0}" x2="${X(c)}" y2="${y1}"/>`;}
  const mn=Y==="T"?5:step/4,nl=Math.round((hi-lo)/mn);for(let k=0;k<=nl;k++){const v=lo+k*mn;const maj=Math.abs(v/step-Math.round(v/step))<1e-6;g+=`<line class="${maj?"g-maj":"g-min"}" x1="${x0}" y1="${Yp(v)}" x2="${x1}" y2="${Yp(v)}"/>`;if(maj)g+=`<text class="f-sm" style="font-size:${o.mini?9:10}px" x="${x0-4}" y="${Yp(v)+3}" text-anchor="end">${Y==="T"?Math.round(v):(+v.toFixed(1)).toFixed(1).replace("-","−")}</text>`;}
@@ -974,9 +974,9 @@ const PAIRS={
   b:{s:NQ({}),seed:11,line:"curve",txt:"Quantitative Benedict's, 680 nm, zeroed with water. Absorbance falls as the blue Cu²⁺ is used up, in close to a straight line."}},
  dil:{same:"Qualitative Benedict's. In each set, one volume went wrong.",a:{s:N0({pip:"slip"}),seed:5,line:"curve",txt:"Proportional: the 2 tube got 0.2 cm³ of standard instead of 0.4 cm³ (plus 1.6 cm³ water), so it held 1.8 cm³ of 1.11 mmol dm⁻³. That point is low; the others are not affected."},
   b:{s:N0({dil:"serial",pip:"slip"}),seed:5,line:"curve",txt:"Serial: 1 cm³ of the 2 cm³ transfer into the 2.5 tube was spilled, so it held 1.67 mmol dm⁻³. That point, and every tube made from it (0.83 and 0.42 instead of 1.25 and 0.63), is low."}},
- blank:{same:"Same qualitative Benedict's tubes, zeroed two ways.",a:{s:N0({}),seed:3,line:"curve",txt:"Zeroed with the heated 0 mmol dm⁻³ tube, which cancels the Benedict's own absorbance: the 0 standard reads 0.00."},
+ blank:{minHi:1.8,same:"Same qualitative Benedict's tubes, zeroed two ways.",a:{s:N0({}),seed:3,line:"curve",txt:"Zeroed with the heated 0 mmol dm⁻³ tube, which cancels the Benedict's own absorbance: the 0 standard reads 0.00."},
   b:{s:N0({blank:"water"}),seed:3,line:"curve",txt:"Zeroed with distilled water, which does not cancel it: every reading is about 0.30 higher, because the blue Benedict's in every tube absorbs some light too."}},
- filt:{same:"Quantitative Benedict's, zeroed with water, the same tubes read with two filters.",a:{s:NQ({}),seed:8,line:"curve",txt:"Red filter, 680 nm: absorbance falls from about 0.80 to 0.10 across the standards."},
+ filt:{minHi:1.0,same:"Quantitative Benedict's, zeroed with water, the same tubes read with two filters.",a:{s:NQ({}),seed:8,line:"curve",txt:"Red filter, 680 nm: absorbance falls from about 0.80 to 0.10 across the standards."},
   b:{s:NQ({filt:"600"}),seed:8,line:"curve",txt:"Orange filter, 600 nm: absorbance falls only from about 0.30 to 0.04."}},
  trans:{same:"One set of qualitative Benedict's readings, plotted two ways.",a:{s:N0({}),seed:2,line:"curve",txt:"Absorbance against concentration."},
   b:{s:N0({}),seed:2,line:"curve",Y:"T",txt:"% transmission against concentration: the same data. More light absorbed means less transmitted."}},
@@ -986,8 +986,8 @@ const PAIRS={
   b:{s:N0({tech:"bad"}),seed:6,line:"curve",txt:"Not shaken: the precipitate settled, more in the tubes sampled later. Readings are lower and scattered."}}};
 const pairRun=x=>simRun(x.s,x.seed);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-try]");if(!b)return;cApply(b.dataset.try==="quant"?QSTD:CSTD);setPanel("lab");$("#ptabs [data-p=lab]").focus();});
-function pairCard(x,L){const r=pairRun(x);return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${calSVG(r,{mini:true,w:230,h:200,line:x.line,Y:x.Y||"A",guides:x.guides,allowPoor:x.line==="straight",aria:"Example "+L+": calibration graph, "+cdesc(x.s)})}</div><p class="pres">${x.txt}</p><button type="button" class="btn small" data-load="${L}">Make this in the model</button></article>`;}
-function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same} Simulated.</p>`:""}<div class="pair">${pairCard(P.a,"A")}${pairCard(P.b,"B")}</div>${P.info?`<p class="info">${P.info}</p>`:""}`;}
+function pairCard(x,L,minHi){const r=pairRun(x);return`<article class="pcard"><h4>Example ${L}</h4><div class="pfig">${calSVG(r,{mini:true,w:230,h:200,line:x.line,Y:x.Y||"A",guides:x.guides,allowPoor:x.line==="straight",minHi,aria:"Example "+L+": calibration graph, "+cdesc(x.s)})}</div><p class="pres">${x.txt}</p><button type="button" class="btn small" data-load="${L}">Make this in the model</button></article>`;}
+function pairHTML(id){const P=PAIRS[id];return`${P.same?`<p class="spec">${P.same} Simulated.</p>`:""}<div class="pair">${pairCard(P.a,"A",P.minHi)}${pairCard(P.b,"B",P.minHi)}</div>${P.info?`<p class="info">${P.info}</p>`:""}`;}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if(!b)return;const P=PAIRS[curPair];if(!P)return;const x=b.dataset.load==="A"?P.a:P.b;cApply(x.s);gLine=x.line;gY=x.Y||"A";$$("#gctrls input").forEach(i=>i.checked=(i.name==="gline"?gLine:gY)===i.value);setPanel("lab");});
 /* fresh diagrams */
 const DCENT={std:[0,2,4,6,8,10].map((c,i)=>({c,A:[.81,.66,.53,.37,.25,.10][i]})),unk:[{n:"Sample S",A:.42}]};
