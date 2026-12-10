@@ -364,11 +364,10 @@
    art: `<rect x="14" y="10" width="272" height="42" rx="10" fill="#fff" stroke="#80938d" stroke-width="2" stroke-dasharray="5 4"/><circle cx="33" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="33" y="36" text-anchor="middle">A</text><circle cx="59" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="59" y="36" text-anchor="middle">A</text><circle cx="85" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="85" y="36" text-anchor="middle">A</text><circle cx="111" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="111" y="36" text-anchor="middle">A</text><circle cx="137" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="137" y="36" text-anchor="middle">A</text><circle cx="163" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="163" y="36" text-anchor="middle">A</text><circle cx="189" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="189" y="36" text-anchor="middle">A</text><circle cx="215" cy="31" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="215" y="36" text-anchor="middle">a</text><circle cx="241" cy="31" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="241" y="36" text-anchor="middle">a</text><circle cx="267" cy="31" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="267" y="36" text-anchor="middle">a</text><text x="150" y="84" text-anchor="middle">p = frequency of A (dominant)</text><text x="150" y="112" text-anchor="middle">q = frequency of a (recessive)</text><text x="150" y="148" text-anchor="middle" font-weight="700">p + q = 1</text>`
   },
   "hardy/1": {
-   h: 214,
    title: "Two equations",
-   alt: "Two boxes. The first, labelled alleles, shows p plus q equals 1. The second, labelled genotypes, shows p squared plus 2pq plus q squared equals 1.",
    caption: "",
-   art: `<rect x="10" y="14" width="280" height="86" rx="10" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="150" y="42" text-anchor="middle" font-size="14">Alleles</text><text x="150" y="78" text-anchor="middle" font-weight="700">p + q = 1</text><rect x="10" y="118" width="280" height="86" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="146" text-anchor="middle" font-size="14">Genotypes</text><text x="150" y="182" text-anchor="middle" font-weight="700">p² + 2pq + q² = 1</text>`
+   // HTML, not a drawing: each term is a button that explains itself.
+   html: `<div class="hw-eqs"><div class="hw-box hw-box-alleles"><span class="hw-label">Alleles</span><p class="hw-line"><button type="button" class="hw-term hw-p" aria-label="p: what it means" data-meaning="<strong>p</strong> is the frequency of the dominant allele (A): the proportion of all the alleles of this gene in the gene pool that are A.">p</button> + <button type="button" class="hw-term hw-q" aria-label="q: what it means" data-meaning="<strong>q</strong> is the frequency of the recessive allele (a): the proportion of all the alleles of this gene in the gene pool that are a.">q</button> = <button type="button" class="hw-term hw-one" aria-label="1 in p + q = 1: what it means" data-meaning="<strong>1</strong> is all the alleles of this gene in the gene pool. Every copy is A or a, so p + q = 1.">1</button></p></div><div class="hw-box hw-box-genotypes"><span class="hw-label">Genotypes</span><p class="hw-line"><button type="button" class="hw-term hw-p2" aria-label="p squared: what it means" data-meaning="<strong>p²</strong> is the frequency of homozygous dominant individuals (AA): p × p, because both alleles are A.">p²</button> + <button type="button" class="hw-term hw-pq" aria-label="2pq: what it means" data-meaning="<strong>2pq</strong> is the frequency of heterozygous individuals (Aa), the carriers. Aa can form two ways: A from the mother and a from the father, or a from the mother and A from the father. So pq + qp = 2pq.">2pq</button> + <button type="button" class="hw-term hw-q2" aria-label="q squared: what it means" data-meaning="<strong>q²</strong> is the frequency of homozygous recessive individuals (aa): q × q, because both alleles are a. These individuals show the recessive phenotype.">q²</button> = <button type="button" class="hw-term hw-one" aria-label="1 in p² + 2pq + q² = 1: what it means" data-meaning="<strong>1</strong> is the whole population. Every individual is AA, Aa or aa, so p² + 2pq + q² = 1.">1</button></p></div><p class="hw-meaning" aria-live="polite">Tap or point to a term to see what it means.</p></div>`
   },
   "hardy/2": {
    h: 130,
@@ -436,6 +435,26 @@
  };
  window.ALevelGuidedFigures = {render(family,index) {
   const f=figures[family+"/"+index]; if(!f)return "";
+  if(f.html)return `<figure class="kc-visual hw-figure"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact">${f.html}</div>${f.caption ? `<figcaption>${f.caption}</figcaption>` : ""}</figure>`;
   return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 ${f.h||290}" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c${["osmosis", "dihybrid", "hardy"].includes(family) || (family === "pressures" && index === 0) ? ";max-width:320px;margin:auto" : ""}">${f.art}</svg></div>${f.caption ? `<figcaption>${f.caption}</figcaption>` : ""}</figure>`;
  }};
+})();
+
+// Hardy–Weinberg terms: tap, click, hover or focus a term to show its meaning under the equations.
+(function () {
+ function show(term) {
+  const box = term.closest(".hw-eqs");
+  if (!box) return;
+  box.querySelectorAll(".hw-term[aria-pressed]").forEach(other => other.removeAttribute("aria-pressed"));
+  term.setAttribute("aria-pressed", "true");
+  const meaning = box.querySelector(".hw-meaning");
+  meaning.innerHTML = term.dataset.meaning;
+  meaning.className = "hw-meaning " + [...term.classList].find(name => name !== "hw-term" && name.startsWith("hw-"));
+ }
+ if (typeof document === "undefined") return;
+ for (const type of ["click", "focusin", "mouseover"])
+  document.addEventListener(type, event => {
+   const term = event.target.closest?.(".hw-term");
+   if (term) show(term);
+  });
 })();
