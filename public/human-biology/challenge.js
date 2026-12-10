@@ -309,9 +309,10 @@ function intro(unit,mode="learn",areaCode){
  const back=area?["challenge/"+unit,titleText]:["home","Human Biology overview"];
  let h='<div class="k-wrap hb-unit-overview" data-unit="'+esc(unit)+'"><p class="crumb"><a href="#'+esc(back[0])+'">← '+esc(back[1])+'</a></p>'+
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
-  '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&mode==="learn"&&!knowledge?'<p>Study explanations and worked examples by topic.</p>':"")+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
-  routeNav(unit,mode,area?.code);
- if(mode==="learn"&&area)h+=companion?.areaRows?'<p class="hb-area-route-note">Choose a lesson to start with Learn, then use its Revise and Challenge tabs. Revise and Challenge above mix every lesson in this topic.</p><section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+  '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
+  // Unit overview (Learn): topics come first; whole-unit practice is a quieter second step, so no competing route tabs here.
+  (area||mode!=="learn"?routeNav(unit,mode,area?.code):"");
+ if(mode==="learn"&&area)h+=companion?.areaRows?'<p class="hb-area-route-note"><strong>Work down the list.</strong> Each lesson opens on Learn. The tabs above practise the whole topic.</p><section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
   const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;
@@ -329,12 +330,20 @@ function intro(unit,mode="learn",areaCode){
    h+='<div class="hb-route-start"><p>'+purpose+'</p><a class="button primary learning-primary" href="#'+prefix+scope+'">'+action+'</a></div>';
   }
  }
- if(!area&&!knowledge)h+='<p class="hb-model-link"><a href="#'+(f170?"flashcards":"flashcards/f171")+'">Flashcards</a>'+(skills?' · <a href="#skills/'+unit+'">Skills Practice</a>':'')+'</p>';
- if(!area)h+='<section class="hb-unit-topics" aria-labelledby="hb-topics-heading"><h2 id="hb-topics-heading">Topics</h2>'+
-  '<ul class="hb-link-list">'+areas.map(item=>unitRow(learningLocation(unit,mode,item.code),item.title,item.code.slice(1))).join("")+'</ul></section>';
+ if(!area){
+  const prog=code=>{const a=areas.find(x=>x.code===code),pr=a&&companion?.areaProgress?companion.areaProgress(unit,a):null;return pr&&pr.total?'<small class="hb-topic-progress">'+pr.done+' of '+pr.total+' lessons done</small>':'';};
+  h+='<section class="hb-unit-topics hb-step" aria-labelledby="hb-topics-heading"><h2 id="hb-topics-heading"><span class="hb-step-num" aria-hidden="true">1</span>'+(mode==="learn"?'Start with a topic':'Choose a topic')+'</h2>'+
+   '<ul class="hb-link-list hb-topic-cards">'+areas.map(item=>'<li><a href="#'+esc(learningLocation(unit,mode,item.code))+'"><span class="hb-unit-code">'+esc(item.code.slice(1))+'</span><span class="hb-topic-text"><strong>'+esc(item.title)+'</strong>'+prog(item.code)+'</span>'+icon("chevron")+'</a></li>').join("")+'</ul></section>';
+ }
+ if(!area&&!knowledge&&mode==="learn"){
+  const pill=(href,label,ic)=>'<a class="hb-practice-pill" href="#'+esc(href)+'">'+icon(ic)+'<span>'+esc(label)+'</span></a>';
+  h+='<section class="hb-step hb-step-practice" aria-labelledby="hb-mix-heading"><h2 id="hb-mix-heading"><span class="hb-step-num" aria-hidden="true">2</span>Then practise the whole unit</h2><div class="hb-practice-pills">'+
+   pill(learningLocation(unit,"revise"),"Revise","layers")+pill(learningLocation(unit,"challenge"),"Challenge","target")+
+   pill((f170?"flashcards":"flashcards/f171"),"Flashcards","book")+(skills?pill("skills/"+unit,"Skills practice","calc"):"")+'</div></section>';
+ }
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
-  h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">More practice</h2><ul class="hb-link-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
+  h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">Other ways to practise</h2><ul class="hb-link-list hb-quiet-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
   // Transplant activities live in lesson 2.1.4 (Related learning) and F170 Skills practice, not on the unit page.
   if(!knowledge)h+=source();
  }
