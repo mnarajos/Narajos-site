@@ -11,13 +11,14 @@ const fig = (title,alt,art,caption,h=185) => picture(title,diagram(alt,readableL
 
 function greenhouse() {
   return fig('Radiation and greenhouse gases',
-    'Short-wave radiation from the Sun reaches and warms Earth’s surface. The surface emits infrared radiation. Greenhouse gases absorb some infrared and re-emit it in all directions, including back towards the surface.',
-    circle(43,35,20,'#ffe1a2',rust)+text(43,40,'Sun',rust,14)+arrow(62,49,119,116,rust,3)+text(75,83,'Sunlight',rust,14)+
-    '<path d="M0 149 Q160 91 320 149 V185 H0Z" fill="#c7e3d2" stroke="'+teal+'" stroke-width="2"/>'+
-    text(161,170,'Earth’s surface',ink,15)+arrow(156,132,191,90,blue,3)+text(213,38,'Infrared',blue,14)+
-    circle(199,81,10,'#dbe8f7',blue)+text(254,75,'Greenhouse',ink,13)+text(254,107,'gas',ink,13)+
-    arrow(205,88,248,120,blue,2)+arrow(195,91,175,126,blue,2),
-    'Follow sunlight to the surface, then infrared from the surface. The gas re-emits absorbed radiation in different directions.');
+    'Short-wave radiation from the Sun reaches and warms Earth’s surface. The surface emits infrared radiation upwards. A greenhouse gas absorbs some infrared and re-emits it in all directions: some goes back down to the surface and some escapes to space.',
+    circle(38,34,20,'#ffe1a2',rust)+text(38,40,'Sun',rust,14)+arrow(55,50,104,150,rust,3)+text(135,88,'Sunlight',rust,14)+
+    '<path d="M0 172 Q160 142 320 172 V235 H0Z" fill="#c7e3d2" stroke="'+teal+'" stroke-width="2"/>'+
+    text(160,210,'Earth’s surface',ink,15)+
+    arrow(200,152,211,92,blue,3)+text(158,126,'Infrared',blue,14)+
+    circle(222,80,10,'#dbe8f7',blue)+text(150,28,'Greenhouse',ink,13)+text(150,50,'gas',ink,13)+line(176,50,213,72,ink,1.5)+
+    arrow(226,90,262,150,blue,2)+arrow(232,76,300,62,blue,2)+text(268,48,'Escapes',blue,14),
+    'Blue arrows show infrared. The gas absorbs some and re-emits it in all directions. Some returns to the surface and some escapes to space.',235);
 }
 function filtration() {
   return fig('Filtration and sterilisation',
@@ -25,10 +26,10 @@ function filtration() {
     '<path d="M35 28 H142 L100 83 V126 H78 V83 Z" fill="#eef5ee" stroke="'+ink+'" stroke-width="2"/>'+
     line(53,49,124,49,teal,2)+circle(75,43,4,rust)+circle(95,38,4,rust)+circle(110,43,4,rust)+
     '<path d="M65 128 H114 V166 H65 Z" fill="#d7edf4" stroke="'+ink+'" stroke-width="2"/>'+
-    text(89,24,'Filter',ink,15)+text(80,181,'Filtered water',blue,14)+arrow(121,143,174,143,blue)+
-    '<circle cx="231" cy="119" r="35" fill="#e6f2ed" stroke="'+teal+'" stroke-width="2"/>'+
-    text(231,108,'Sterilise',teal,17)+text(231,140,'microbes',teal,16)+
-    text(229,185,'Dissolved salts',ink,17)+text(229,215,'remain',ink,17),
+    text(89,24,'Filter',ink,15)+text(80,181,'Filtered water',blue,14)+arrow(121,143,190,143,blue)+
+    '<circle cx="240" cy="112" r="56" fill="#e6f2ed" stroke="'+teal+'" stroke-width="2"/>'+
+    text(240,107,'Sterilise',teal,17)+text(240,133,'microbes',teal,16)+
+    text(236,193,'Dissolved salts',ink,17)+text(236,219,'remain',ink,17),
     'The filter catches suspended particles; sterilisation acts on microbes. Removing dissolved salts requires desalination.',235);
 }
 function quadrat() {
@@ -483,8 +484,8 @@ function circuitMeters() {
     line(147,11,147,33)+line(164,15,164,29)+circle(68,105,14,'white',ink)+text(68,110,'A',ink,16)+
     circle(159,105,17,'white',ink)+line(148,94,170,116)+line(148,116,170,94)+
     circle(159,159,14,'white',ink)+text(159,164,'V',ink,16)+circle(102,105,3,ink)+circle(215,105,3,ink)+
-    text(88,82,'Ammeter',ink,14)+line(177,160,207,172,ink,1)+text(250,179,'Voltmeter',ink,14),
-    'Trace the main loop through the ammeter; the voltmeter connects across the lamp.',195);
+    text(104,64,'Ammeter',ink,14)+line(86,70,73,92,ink,1)+line(177,160,212,180,ink,1)+text(254,190,'Voltmeter',ink,14),
+    'Trace the main loop through the ammeter; the voltmeter connects across the lamp.',200);
 }
 function shield() {
   return fig('Penetration of radiation',
