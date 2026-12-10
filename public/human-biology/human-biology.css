@@ -594,3 +594,7 @@ main .k-wrap h2,.hb-next-steps,.hb-practice-pill{overflow-wrap:anywhere}
 .hb-lesson-heading strong{font-size:1.06rem}
 @media (max-width:520px){.hb-lesson-row .hb-lesson-title{column-gap:8px}}
 .hb-lesson-row-sub .hb-lesson-title .num{white-space:nowrap;font-weight:600}
+.hb-done-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:10px 0 4px}
+.hb-done-top .hb-done-btn{min-height:38px;padding:6px 12px;font-size:.85rem}
+/* A little more room in one-line rows (less dense than 10 Dec first pass). */
+.hb-lesson-row .hb-lesson-title{padding-top:13px;padding-bottom:13px}
