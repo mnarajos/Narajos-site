@@ -11,6 +11,7 @@ Source files for [narajos.com](https://narajos.com/).
 - `public/gcse/flashcards-app.js` — GCSE topic, paper, mixed, weak and due-card review modes
 - `public/alevel/index.html` — A-level Biology revision, plus an optional stepwise catch-up companion using the already-authored AQA concept notes (existing question progression and post-error reteach preserved)
 - `public/alevel/spaced-review-app.js` — spaced-review dashboard built on its existing flashcard bank
+- `public/human-biology/key-terms.js`, `key-terms-app.js` — one-clue, one-word key-term decks (603 cards over 46 decks, one for every F170 section and F171 subtopic heading) with Untimed, Timed (five levels, adaptive difficulty), Reverse and Quick 2 minutes rounds; check with `node scripts/check-human-key-terms.mjs`
 - `public/human-biology/` — Cambridge OCR AAQ revision app: paper-first F170/F171 navigation, original diagram, calculation and application challenges, and separate recall cards. F170 has 28 learning sections, 112 flashcards and 28 explanation-only prompts; exam-question bank currently has 156 F170 and 130 F171 challenges. The independent F172–F177 pathway has 78 introductory knowledge checks (13 per unit), including original diagram questions. Across the eight units the app supports ten answer formats. Every F170 and F171 specification subtopic heading now has at least one varied-format question, but the banks remain starters: coverage of each individual content statement, examination skill and misconception is not complete.
 - `public/human-biology/companion.js` — optional short catch-up recaps for F170–F177, including dedicated F171 immune dysfunction and vaccine explanations, without accounts or assessed coursework support
 - `public/human-biology/reproduction-simulation.js` and `.css` — optional original F175 knowledge-only interactive model of pituitary FSH-supported follicle growth, LH-triggered ovulation, oocyte/sperm transport and possible fertilisation; a teaching schematic, not a live coursework task or a physiological timing model.
@@ -24,8 +25,10 @@ Source files for [narajos.com](https://narajos.com/).
 - `docs/ORACLE_KEYSTONE_PEDAGOGY.md` — pedagogical and privacy standard for all Keystone apps: explicit sequencing, retrieval, scaffold fading, diagnostic reteach, transferable application and strictly local progress (no AI marking or learner telemetry).
 - `public/teacher/index.html` — Focused Questions for teachers
 - `public/teaching/simulations/` — simulation catalogue and five interactive models
+- `sim-src/bacteria-antibiotics/` and `scripts/build-bacteria-sim.mjs` — shared source and build for the antibiotics-on-agar simulation, which produces `public/alevel/antimicrobial-agar/index.html` (AQA RP6) and `public/human-biology/bacteria-antibiotics/index.html` (Cambridge OCR AAQ Human Biology). Edit the source and rebuild; `node scripts/build-bacteria-sim.mjs --check` fails if a committed page is out of date. Review: `docs/reviews/bacteria-antibiotics-integration.md`
 - `public/assets/site.css` — shared main-site styles
 - `public/assets/simulation-shell.css` — shared simulation navigation styles
+- `public/assets/lesson-animation.js`, `.css` and `public/assets/animations/` — KS3/KS4 lesson animations (MP4 shown as a still until the picture is tapped, then looping; tap again to pause); placements and audit in `docs/ks3-ks4-animation-audit.md`
 - `public/assets/spaced-review.js` — shared local spaced-review scheduler and exact-answer matcher
 - `public/assets/spaced-review.css` — shared flashcard styling
 - `public/privacy/index.html` — privacy information

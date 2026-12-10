@@ -78,7 +78,12 @@ export async function checkAboutNavigation(browser, base) {
  await page.goto(base+"/science-catch-up/?year=9");
  assert.equal(await page.locator('.site-nav [aria-current="page"]').textContent(),"Year 9");
  await page.goto(base+"/about/");
- assert.deepEqual(await page.locator("main h2").allTextContents(),["Educational philosophy","About me","Influences","Feedback and suggestions"]);
+ assert.deepEqual(await page.locator("main h2").allTextContents(),["About me","Educational philosophy","Influences","Support the development of these resources","Feedback and suggestions"]);
+ const support=page.getByRole("complementary",{name:"Support the development of these resources"});
+ assert(await support.isVisible());
+ assert.match(await support.innerText(),/cost money to produce.*educator.*optional contribution.*neither requested nor accepted from students/s);
+ assert.equal(await support.getByRole("link",{name:"Support on Ko-fi"}).getAttribute("href"),"/support/");
+ {const headings=await page.locator("main h2").allTextContents();assert(headings.indexOf("Support the development of these resources")>headings.indexOf("Influences")&&headings.indexOf("Support the development of these resources")<headings.indexOf("Feedback and suggestions"));}
  assert.equal(await page.getByRole("link",{name:"Feedback is not a gift"}).getAttribute("href"),"https://my.chartered.college/impact_article/feedback-is-not-a-gift/");
  assert.equal(await page.getByRole("link",{name:"Solving the Problem of Feedback"}).getAttribute("href"),"https://www.sagepub.com/shop/buy-a-book/teaching-hacks-fixing-everyday-classroom-issues-with-metacognition-1-285877");
  await page.screenshot({path:"/tmp/narajos-about-desktop.png",fullPage:true});

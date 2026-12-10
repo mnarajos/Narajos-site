@@ -243,7 +243,7 @@ export function mountElectrolysisRevise(host, model, lesson) {
     const hint = action("Hint", () => hintHelp.showHint());
     hint.disabled = Boolean(state.hintOpened);
     hint.hidden = Boolean(state.correct);
-    const help = action("Help (shows answer explanation)", () => hintHelp.showHelp());
+    const help = action("Show answer", () => hintHelp.showHelp());
     help.hidden = true;
     controls.append(check, hint, help);
     const hints = el("div", "", "school-b4-hint");

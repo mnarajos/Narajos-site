@@ -244,11 +244,16 @@ body:has(> .topbar) > .footer .footer-inner > p { margin: 0; }
 .support-confirmation [aria-disabled="true"]{background:#e5e9e6;color:#47584f;border-color:#92a49a;box-shadow:none;transform:none;cursor:default}
 
 .home-support{display:flex;align-items:center;justify-content:space-between;gap:.55rem 1.25rem;flex-wrap:wrap;margin-block-start:1.55rem;padding-block-start:1.1rem;border-top:1px solid var(--line)}
+.home-support,.support-callout{border:1px solid #d8e7df;border-inline-start:4px solid #43846c;border-radius:14px;background:#f1f7f3;padding:1rem 1.15rem}
+.support-callout{margin-block:1rem}
 .home-support>div{flex:1 1 24rem;min-width:0}
 .home-support h2{margin:0 0 .35rem;font-size:1.05rem}
-.home-support p{max-width:65ch;margin:0 0 .25rem;color:var(--muted)}
+.home-support p,.support-callout p{max-width:65ch;margin:0 0 .5rem;color:var(--muted)}
+.support-callout h3{margin:0 0 .35rem;font-size:1rem}
+.support-callout a:not(.btn){font-weight:700}
 .home-support .home-support-note,.teacher-support{font-size:.875rem}
 .home-support .btn{flex:none;min-height:44px}
+.support-callout .btn{min-height:44px}
 .teacher-support{margin-block:.75rem 1.25rem}
 
 

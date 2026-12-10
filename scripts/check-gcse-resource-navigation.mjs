@@ -167,7 +167,7 @@ try {
       await main.getByRole("heading", {name: /Cell biology/i, level: 1}).waitFor();
       assert.equal(await activeTier.innerText(), tier);
       await activate(main.getByRole("link", {name: "Learn: Cell structures", exact: true}));
-      await activate(page.getByRole("link", {name: "Revise: Animal and plant cells", exact: true}));
+      await activate(page.getByRole("navigation", {name: "Learning routes"}).getByRole("link", {name: "Revise: Animal and plant cells", exact: true}));
       await main.locator("#qf").waitFor();
       assert.equal(await activeTier.innerText(), tier);
       await page.goto(course + new URL(page.url()).search + "#topic-c3?route=revise");

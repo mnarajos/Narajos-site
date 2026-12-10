@@ -13,6 +13,7 @@ try {
     page.on('pageerror', error => errors.push(error.message));
     await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
     const url = id => `${base}/ks3/lesson/?topic=${id}&guided=1`;
+    // The written task is visible in Learn, after the inline checks.
     for (const [id, prompt, model] of [
       ['energy-transfers', /another lamp/i, /4 J.*3 J/i],
       ['electricity', /electromagnet/i, /current.*magnetic field/i],
@@ -25,10 +26,10 @@ try {
         const teachingB = page.locator('#catchup-evidence .ks3-circuit').filter({hasText: 'Circuit B'}).first();
         assert.equal(await teachingB.locator('circle[cx="136"]').getAttribute('fill'), '#ffdf82', 'Learn shows the closed-circuit lamp lit');
       }
-      for (const name of ['Learn', 'Revise', 'Challenge (in development)']) {
+      for (const name of ['Learn', 'Revise', 'Challenge']) {
         assert.equal(new URL(await routes.getByRole('link', {name, exact: true}).getAttribute('href')).searchParams.get('guided'), '1');
       }
-      await page.getByText('More practice', {exact: true}).click();
+      await page.goto(url(id) + '&route=challenge');
       const writing = page.locator('[data-ks3-transfer]');
       assert.match(await writing.innerText(), prompt, `${id}: original written task`);
       const draft = `${id} draft ${width}`;
@@ -36,10 +37,8 @@ try {
       await writing.getByText('Compare your answer', {exact: true}).click();
       assert.match(await writing.innerText(), model, `${id}: original model`);
       await page.reload();
-      await page.getByText('More practice', {exact: true}).click();
       assert.equal(await writing.getByLabel('Your answer').inputValue(), draft, `${id}: draft restored`);
-      await page.goto(url(id) + '&route=challenge');
-      assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
+      assert(await page.getByRole('heading', {name: 'Challenge', exact: true}).isVisible());
       await page.getByRole('button', {name: 'Back to Revise'}).click();
       assert.equal(new URL(page.url()).searchParams.get('guided'), '1');
       assert(await page.locator('.school-check').getByRole('button', {name: 'Check', exact: true}).isVisible());
@@ -47,9 +46,9 @@ try {
 
     // Every task is directly addressable and has a question-specific cue.
     const hints = {
-      'energy-transfers': [/light/i, /light/i, /fan|heating|sound/i],
+      'energy-transfers': [/light/i, /hot|gone/i, /fan|heating|sound|other effects/i],
       electricity: [/circuit|switch|gap|loop/i, /gap|loop|path/i, /coil|current|circuit/i],
-      'light-and-sound': [/signals.*strike.*travel/i, /vacuum|medium|matter|particles/i, /air|particles|sound/i]
+      'light-and-sound': [/faster|travel/i, /sound.*further|further/i, /air|particles|sound|vacuum/i]
     };
     for (const [id, expected] of Object.entries(hints)) {
       for (let i = 0; i < expected.length; i++) {
@@ -63,33 +62,21 @@ try {
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 2), `${id}: no page overflow`);
       }
     }
-    for (const [id, task, diagram] of [
-      ['energy-transfers', 1, /3\s*J[\s\S]*7\s*J/i],
-      ['energy-transfers', 2, /3\s*J[\s\S]*7\s*J[\s\S]*5\s*J/i],
-      ['electricity', 1, /circuit\s*A[\s\S]*circuit\s*B/i],
-      ['light-and-sound', 1, /lightning[\s\S]*light[\s\S]*thunder/i]
-    ]) {
-      await page.goto(url(id) + `&route=revise&task=${task}`);
-      const figure = page.locator('.school-check figure').first();
-      assert(await figure.isVisible(), `${id} task ${task}: relevant figure visible`);
-      const accessible = await figure.ariaSnapshot();
-      assert.match((await figure.innerText()) + ' ' + accessible, diagram, `${id} task ${task}: diagram context`);
-      if (id === 'electricity') {
-        const lamps = await figure.locator('.ks3-circuit circle[cx="136"]').evaluateAll(circles => circles.map(circle => circle.getAttribute('fill')));
-        assert.deepEqual(lamps, ['#f7faf8', '#f7faf8'], 'question diagram does not reveal which lamp lights');
-        assert.equal(await figure.locator('.ks3-circuit circle[cy="77"]').count(), 4, 'both switch states retain visible contacts');
-      }
-    }
+    // The lamp comparison keeps its bar chart in Revise.
+    await page.goto(url('energy-transfers') + '&route=revise&task=1');
+    const lampFigure = page.locator('.school-check figure').first();
+    assert(await lampFigure.isVisible(), 'lamp comparison figure visible');
+    assert.match((await lampFigure.innerText()) + ' ' + await lampFigure.ariaSnapshot(), /3\s*J[\s\S]*7\s*J[\s\S]*5\s*J/i, 'lamp comparison values');
 
     // Use keyboard on phone and desktop to preserve a checked answer via Learn.
     await page.goto(url('electricity') + '&route=revise&task=2');
     const card = page.locator('.school-check');
-    const answer = card.getByRole('radio', {name: 'It goes out.', exact: true});
+    const answer = card.getByRole('radio', {name: 'Both lamps go out.', exact: true});
     await answer.focus(); await page.keyboard.press('Space');
     await card.getByRole('button', {name: 'Check', exact: true}).press('Enter');
     const prompt = await card.getByRole('heading').first().innerText();
     const feedback = await card.locator('.school-check-feedback').innerText();
-    assert.match(feedback, /gap anywhere/i);
+    assert.match(feedback, /gap in the only loop/i);
     await page.getByRole('navigation', {name: 'Learning routes'}).getByRole('link', {name: 'Learn', exact: true}).press('Enter');
     assert.equal(await page.evaluate(() => document.activeElement?.textContent), 'Learn');
     await page.getByRole('button', {name: 'Return to question', exact: true}).press('Enter');

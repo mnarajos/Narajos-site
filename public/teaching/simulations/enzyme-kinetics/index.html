@@ -300,7 +300,7 @@
       </div>
       <div class="msg" id="coach"><span class="ic">💡</span><span id="coach-text">Press Start. Watch a substrate slot into an active site, get cut, and leave as product.</span></div>
     </div>
-    <div class="hint-strip">Each active site is shaped to fit one substrate. A wrong-shaped enzyme collides and bounces off — watch for the red ✗.</div>
+    <div class="hint-strip">In this model, each enzyme matches one of the substrates shown. A wrong-shaped enzyme collides and bounces off — watch for the red ✗.</div>
   </section>
 
   <aside class="panel">
@@ -357,7 +357,7 @@
 
     <details class="notes lvl3">
       <summary>The science behind the model</summary>
-      <p><b>Specificity.</b> Each enzyme has a differently shaped active site. Only a substrate with a complementary shape can bind, so amylase cannot digest protein however much of it you add.</p>
+      <p><b>Specificity.</b> In this model, amylase acts on starch but not protein. Active-site shape and chemical interactions help determine which substrates bind and react; some enzymes act on more than one related substrate.</p>
       <p><b>Two different temperature effects.</b> Cold isn't denaturing — molecules simply move slowly, so there are fewer collisions, and warming restores the rate. At sufficiently high temperatures enzymes can <em>denature</em>: their shape changes and may not return on cooling.</p>
       <p><b>pH and activity.</b> Changes in pH can alter ionisation and the active site, reducing binding or catalysis. Extreme pH can disrupt protein structure and denature an enzyme; whether it recovers depends on the enzyme and conditions. Salivary amylase works less well in acidic stomach conditions, while pepsin is adapted to low pH and works poorly in the more alkaline small intestine.</p>
       <p><b>Arbitrary units.</b> Rate is shown in AU, scaled so that the standard conditions (the default concentrations, 37 °C, optimum pH) give a rate of 1.00 AU. Real rates would be measured as product formed per unit volume per second (mol dm<sup>-3</sup> s<sup>-1</sup>); AU lets you compare conditions without inventing units the model can't justify.</p>
@@ -905,12 +905,12 @@ function coach(dead,free,rate){
   }
   else if(!S.running){msg="Press Start. Watch a substrate slot into a matching active site, get cut, and leave as product.";}
   else if(total===0){msg="There are no enzymes in the mixture. Add some using the steppers on the right.";}
-  else if(wrongOnly){c.className="msg hot";ic="🔒";msg="None of these enzymes has an active site shaped to fit "+d.label.toLowerCase()+", so nothing is digested. Add "+ENZ[matching].name.toLowerCase()+".";}
+  else if(wrongOnly){c.className="msg hot";ic="🔒";msg="In this model, none of these enzymes has an active site shaped to fit "+d.label.toLowerCase()+", so nothing is digested. Add "+ENZ[matching].name.toLowerCase()+".";}
   else if(S.temp<=14){c.className="msg cold";ic="❄️";msg="It's cold, so molecules move slowly and collide less often. The enzyme is NOT damaged — warm it up and it works again.";}
   else if(fitOf(matching)<0.12){c.className="msg hot";ic="⚗️";msg="The pH is far from the optimum for "+ENZ[matching].name.toLowerCase()+", so its active site is distorted and the substrate can't fit.";}
   else if(free===0&&bound===0){msg="All the substrate has been used up — the reaction is finished. The enzymes are unharmed and could carry on. Press Restart or add more substrate.";}
   else if(free===0){msg="Nearly finished — the enzymes are working through the last substrate molecules.";}
-  else if(S.counts[matching]>0&&ENZ_KEYS.filter(k=>S.counts[k]>0).length>1){msg="Only "+ENZ[matching].name.toLowerCase()+" fits this substrate. Watch the others bounce off with a red ✗ — that's specificity.";}
+  else if(S.counts[matching]>0&&ENZ_KEYS.filter(k=>S.counts[k]>0).length>1){msg="In this model, only "+ENZ[matching].name.toLowerCase()+" of these enzymes fits this substrate. Watch the others bounce off with a red ✗.";}
   else {msg="Reaction running. Change one variable at a time and watch the rate rise then fall as substrate runs out.";}
   t.textContent=msg;c.querySelector(".ic").textContent=ic;
 }
@@ -973,7 +973,7 @@ function setSubstrate(key){
   document.getElementById("lbl-substrate").textContent=d.label+" left";
   document.getElementById("lbl-product").textContent=d.product+" made";
   document.getElementById("predict-text").textContent=
-    "Only "+ENZ[d.enzyme].name.toLowerCase()+" can digest "+d.label.toLowerCase()+
+    "In this model, only "+ENZ[d.enzyme].name.toLowerCase()+" of the enzymes shown can digest "+d.label.toLowerCase()+
     ". Add a different enzyme too and predict what it will do before you press Start.";
   refreshMix();buildChips();updateOptimumText();
   if(S.level===1)autoPH();
