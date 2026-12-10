@@ -24,6 +24,13 @@
       licence: "Public domain", alt: "Cells on a black background. Each nucleus glows blue, a network of fibres glows green and the cell edges glow red.",
       caption: "Each colour is a different label: blue binds DNA in the nucleus, green labels microtubules and red labels actin. Unlabelled parts stay dark."
     },
+    gel: {
+      src: "/assets/micrographs/hb-gel-electrophoresis.webp", width: 720, height: 540,
+      source: commons + "Gel_electrophoresis_2.jpg", credit: "Mnolf",
+      licence: "CC BY-SA 2.0", licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+      alt: "A gel lit with ultraviolet light, showing six vertical lanes of glowing pink DNA bands. The left lane has many evenly spaced bands of known sizes; the other lanes have fewer bands at different positions.",
+      caption: "The left lane is a ladder of known fragment sizes. Compare how far each band has moved: bands further from the wells are smaller fragments."
+    },
     ultrasound: {
       src: "/assets/micrographs/hb-ultrasound-12-weeks.webp", width: 720, height: 434,
       source: commons + "CRL_Crown_rump_length_12_weeks_ecografia_Dr._Wolfgang_Moroder.jpg", credit: "Wolfgang Moroder",
