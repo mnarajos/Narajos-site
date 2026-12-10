@@ -40,7 +40,6 @@ export async function checkHumanAssessment(browser, base) {
     assert.equal((await read(session)).outcomes[0], "incorrect");
 
     await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
     await page.locator(".hb-sequence").waitFor({ state: "visible" });
     const resume = page.getByRole("link", { name: "Resume question set" });
     await resume.press("Enter");
