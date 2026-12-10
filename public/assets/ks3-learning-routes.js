@@ -17,6 +17,11 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
   let task = parseTask(params.get("task"));
   const parseReturnTask = value => /^[1-9]\d*$/.test(value || "") && Number(value) <= steps.length ? Number(value) : null;
   let returnTask = parseReturnTask(params.get("returnTask"));
+  const writing = document.querySelector("[data-ks3-transfer]");
+  const writingHome = writing && document.createComment("ks3-writing");
+  if (writing) writing.before(writingHome);
+  let writingLink = null;
+  function supportBox(){const support=el("aside","","support-callout");support.setAttribute("aria-labelledby","ks3-support-development-heading");support.append(el("h3","Support the development of these resources"),el("p","These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."));const supportLink=el("a","Support on Ko-fi","school-secondary");supportLink.href="/support/";support.append(supportLink);return support;}
   const key = "narajos.ks3.routes." + lesson.id;
   let states = {}, storageAvailable = true;
   try { states = JSON.parse(sessionStorage.getItem(key) || "{}"); } catch (_) { storageAvailable = false; }
@@ -126,8 +131,10 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
       const origin = value === "learn" && route !== "learn" ? (route === "revise" ? task : null) : returnTask;
       const a = el("a", name, "school-secondary");
       if (value === "challenge") {
-        a.setAttribute("aria-label", "Challenge (in development)");
-        a.append(el("small", "In development"));
+        if (!writing) {
+          a.setAttribute("aria-label", "Challenge (in development)");
+          a.append(el("small", "In development"));
+        }
       }
       a.href = urlFor(value, destinationTask, origin).href;
       if (value === route) a.setAttribute("aria-current", "page");
@@ -142,11 +149,28 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
     morePractice.hidden = route !== "learn" || reteach;
     topic.hidden = Boolean(original && route === "learn");
     storage.hidden = route !== "revise" && !reteach;
+    if (writing) {
+      if (route === "challenge") {
+        const heading = el("h2", "Challenge"); heading.tabIndex = -1;
+        content.append(heading, el("p", "Write your answer in your own words. Then compare it with the model answer, one idea at a time."), writing);
+        writing.hidden = false;
+        content.append(supportBox(), button("Back to Revise", () => navigate("revise"), "school-secondary"));
+        if (focus) heading.focus();
+        return;
+      }
+      writingHome.after(writing);
+      writing.hidden = true;
+      if (!writingLink) {
+        writingLink = el("p", "", "ks3-challenge-link");
+        writingLink.append(button("Try the written Challenge", () => navigate("challenge"), "school-secondary"));
+        writingHome.after(writingLink);
+      }
+    }
     if (route === "challenge") {
       const heading = el("h2", "Site in development"); heading.tabIndex = -1;
       content.append(heading, el("p", "The KS3 " + lesson.unit + " Challenge route is in development."));
       const back=button("Back to Revise", () => navigate("revise"), "school-primary");
-      const support=el("aside","","support-callout");support.setAttribute("aria-labelledby","ks3-support-development-heading");support.append(el("h3","Support the development of these resources"),el("p","These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."));const supportLink=el("a","Support on Ko-fi","school-secondary");supportLink.href="/support/";support.append(supportLink);content.append(support,back);if(focus)heading.focus();return;
+      const support=supportBox();content.append(support,back);if(focus)heading.focus();return;
     }
     if (route === "learn" || reteach) {
       if (reteach) {
