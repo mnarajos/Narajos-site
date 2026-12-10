@@ -6686,6 +6686,7 @@ function isEnzymeEvidenceConcept(t,c){return t==='a1'&&!!c&&['enzfactors','enzfa
 function isHIVEvidenceConcept(t,c){return t==='a2'&&!!c&&c.id==='hiv';}
 function isNeuralEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='synapse';}
 function isReplicationEvidenceConcept(t,c){return t==='a1'&&!!c&&c.id==='replication';}
+function isHardyExplorerConcept(t,c){return t==='a7'&&!!c&&c.id==='hardy';}
 function isPopulationEvidenceConcept(t,c){return t==='a7'&&!!c&&['varsel','speciation'].includes(c.id);}
 function isProductivityConcept(t,c){return t==='a5'&&!!c&&['productivity','farming'].includes(c.id);}
 function isProbeConcept(t,c){return t==='a8'&&!!c&&c.id==='probes';}
@@ -6882,6 +6883,7 @@ function showTopic(t,focus){
    if(isHIVEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: HIV evidence, opens in a new tab</span></a>';
    if(isNeuralEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: neural signalling, opens in a new tab</span></a>';
    if(isReplicationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: replication evidence, opens in a new tab</span></a>';
+   if(isHardyExplorerConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/hardy-weinberg-explorer/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: Hardy–Weinberg explorer, opens in a new tab</span></a>';
    if(isPopulationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/population-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: population evidence, opens in a new tab</span></a>';
    if(isProductivityConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/productivity-evidence/">Independent Practice<span class="sr-only">: productivity and farming evidence</span></a>';
    if(isProbeConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/">Independent Practice<span class="sr-only">: DNA probes and screening</span></a>';
