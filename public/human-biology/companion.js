@@ -583,13 +583,13 @@ function areaRows(unit,a){
    (label?'<span class="num">'+esc(label)+'</span>':'')+'<strong>'+esc(title)+'</strong><span class="hb-row-chev" aria-hidden="true">›</span></a></li>';
  }).join("")+'</ul>'+(unit==="f170"?a.sections.map(s=>simulationRow(unit,s.id)).join(""):"")+areaSkillLinks(unit,items);
 }
-function lessonNextSteps(unit,id){
+function lessonNextSteps(unit,id,resuming){
  const seq=lessonSequence(unit),i=seq.findIndex(item=>item.id===id);
  const t=lessonRouteTargets(unit,id),prev=i>0?seq[i-1]:null,next=i>=0?seq[i+1]:null;
  if(!t.revise&&!prev&&!next)return "";
  const label=item=>esc(specTitles[unit]?rowLabel(unit,item).title:item.title)+(seq[i]&&item.area!==seq[i].area?' <span class="lp-dir">(next topic)</span>':'');
  return '<section class="hb-next-steps" aria-labelledby="hb-next-steps-heading"><h2 id="hb-next-steps-heading">Next steps</h2>'+
-  (t.revise?'<a class="button primary learning-primary" href="#'+esc(t.revise)+'">Revise this lesson</a>':'')+
+  (t.revise&&!resuming?'<a class="button primary learning-primary" href="#'+esc(t.revise)+'">Revise this lesson</a>':'')+
   ((prev||next)?'<nav class="lesson-pager" aria-label="Previous and next lessons">'+
    (prev?'<a class="lp-prev" href="#catchup/'+unit+'/'+esc(prev.id)+'"><span class="lp-dir">← Previous lesson</span><strong>'+label(prev)+'</strong></a>':'')+
    (next?'<a class="lp-next" href="#catchup/'+unit+'/'+esc(next.id)+'"><span class="lp-dir">Next lesson →</span><strong>'+label(next)+'</strong></a>':'')+'</nav>':'')+
@@ -598,7 +598,8 @@ function lessonNextSteps(unit,id){
 function withNextSteps(render,unit,id){
  return function(html){
   if(typeof html==="string"&&!/class="hb-next-steps"/.test(html)){
-   const steps=lessonNextSteps(unit,id),marker='<nav class="hb-teach-related"';
+   // While a question set is unfinished, the page already has one Resume link; do not add a second route back.
+   const steps=lessonNextSteps(unit,id,/data-hb-resume/.test(html)),marker='<nav class="hb-teach-related"';
    if(steps)html=html.includes(marker)?html.replace(marker,steps+marker):html.replace(/(<\/div>\s*)$/,steps+"$1");
   }
   return render(html);
