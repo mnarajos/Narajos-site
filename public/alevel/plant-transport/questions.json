@@ -217,7 +217,7 @@
           "id": "b",
           "marks": 2,
           "prompt": "Calculate the percentage decrease in the mean number of cells containing detectable tracer.",
-          "hint": "Use the untreated mean as the starting value.",
+          "hint": "Find the fall in the mean number of cells, then divide it by the untreated mean.",
           "points": [
             "Decrease = 50 − 30 = 20 cells.",
             "Percentage decrease = 20 ÷ 50 × 100 = 40%."
@@ -294,7 +294,7 @@
           "id": "b",
           "marks": 2,
           "prompt": "Calculate the percentage decrease in mean xylem pressure after treatment with R. Give your answer to one decimal place.",
-          "hint": "Use the control pressure as the starting value.",
+          "hint": "Find the fall in pressure, then divide it by the control value.",
           "points": [
             "Decrease = 120 − 45 = 75 kPa.",
             "Percentage decrease = 75 ÷ 120 × 100 = 62.5%."
@@ -454,7 +454,7 @@
           "id": "b",
           "marks": 2,
           "prompt": "Calculate the mean speed of movement of the labelled peak between points A and B. Give your answer in cm h⁻¹.",
-          "hint": "Use the distance between the points and the time between the two peaks.",
+          "hint": "Divide the distance between the points by the time between the two peaks; check the units.",
           "points": [
             "Distance = 50 − 20 = 30 cm; time = 7.0 − 4.0 = 3.0 h.",
             "Mean speed = 30 ÷ 3.0 = 10 cm h⁻¹."
