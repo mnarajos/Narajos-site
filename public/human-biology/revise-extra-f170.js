@@ -315,16 +315,16 @@
     ["There are not enough donor hearts for everyone who needs one", "Donor hearts never cause rejection", "Artificial hearts have no risk of clotting", "Transplants are not possible for adults"], 0,
     "Donor organs are scarce. Artificial devices can support patients while they wait, or when no organ is available.", "What limits the number of transplants?");
   Q("tr-own-cells", "2.1.4", "apply", "Why might tissue grown from a patient's own stem cells reduce rejection?",
-    ["Its cells carry the patient's own antigens", "It has no cells at all", "It destroys the immune system", "It is always made of plastic"], 0,
+    ["Its cells carry the patient's own antigens", "Its cells have no antigens of any kind on their surface", "It contains cells that switch off the patient's immune response permanently", "It grows faster than donor tissue, so the immune system cannot respond in time"], 0,
     "Cells derived from the patient carry their own antigens, so the immune system is less likely to recognise them as foreign.", "Whose antigens are on the cells?");
   Q("tr-liver", "2.1.4", "core", "Part of a liver can be donated by a living person. Why is this possible?",
-    ["The liver can regenerate lost tissue", "The liver has no blood supply", "The liver is not needed by adults", "The liver cannot be rejected"], 0,
+    ["The liver can regenerate lost tissue", "The liver is made of one cell type, so any piece works the same", "The liver's functions are shared with the spleen, which takes over", "The liver cannot be rejected"], 0,
     "Liver tissue can regrow, so both the remaining and the transplanted part can increase in size.", "What can liver tissue do after damage?");
   Q("tr-cross", "2.1.4", "apply", "Before a transplant, the recipient's blood is mixed with donor cells to check for a reaction. What is this test checking?",
     ["Whether the recipient already has antibodies against donor antigens", "Whether the donor organ is the right size for the recipient's body", "Whether the recipient has diabetes that would damage a new kidney", "Whether the donor organ is still alive after being transported"], 0,
     "A cross-match checks for existing antibodies that would attack donor cells and cause rapid rejection.", "What would react with donor cells?");
   Q("tr-valve-mech", "2.1.4", "apply", "A patient receives a mechanical heart valve. Why might they take anticoagulant medicine for life?",
-    ["Blood can clot on the artificial surface", "The valve contains donor antigens", "The valve stops the heart beating", "Anticoagulants prevent infection"], 0,
+    ["Blood can clot on the artificial surface", "The valve contains donor antigens that trigger an immune attack", "The valve stops the heart beating", "Anticoagulants make the valve last longer by reducing wear"], 0,
     "Artificial surfaces can trigger clotting. Anticoagulants reduce the risk of clots forming on the valve.", "What risk do artificial surfaces bring?");
 
   // 2.2.1 organ systems
@@ -338,7 +338,7 @@
     ["Circulatory system", "Digestive system", "Respiratory system", "Musculoskeletal system"], 0,
     "Urea is carried in the blood plasma from the liver to the kidneys.", "How do substances travel between organs?");
   Q("os-exercise", "2.2.1", "apply", "During exercise, breathing rate and heart rate both increase. Why must both systems respond?",
-    ["More oxygen must enter the blood and be delivered to muscles", "The lungs pump blood to the muscles", "The heart makes oxygen for the muscles", "Only the respiratory system supplies muscles"], 0,
+    ["More oxygen must enter the blood and be delivered to muscles", "The lungs pump extra blood straight to the working muscle cells", "The heart absorbs oxygen from the air into the blood", "Only the respiratory system supplies muscles"], 0,
     "The respiratory system loads oxygen into blood; the circulatory system delivers it. Both must increase for supply to rise.", "What does each system contribute?");
   Q("os-co2", "2.2.1", "apply", "Carbon dioxide made in muscle cells is removed from the body. Which systems are involved?",
     ["Circulatory then respiratory", "Digestive then excretory", "Respiratory then digestive", "Nervous then endocrine"], 0,
@@ -364,7 +364,7 @@
     ["Muscles need more oxygen and glucose for respiration","The gut needs more oxygen during exercise","Blood cannot flow to the gut during exercise","Muscles produce their own oxygen during exercise"], 0,
     "Blood is redirected to the tissues with the greatest demand, the working muscles.", "Which tissues have the highest demand?");
   Q("ex-recovery", "2.2.2", "apply", "Breathing stays fast for several minutes after exercise stops. Which explanation fits?",
-    ["Extra oxygen is needed to remove lactate and restore the muscles", "The lungs need time to stop pumping blood", "Carbon dioxide is no longer produced", "The heart has stopped"], 0,
+    ["Extra oxygen is needed to remove lactate and restore the muscles", "The lungs need time to stop pumping blood once exercise has ended", "Carbon dioxide is no longer produced", "The heart rate falls quickly, so breathing must stay high to compensate"], 0,
     "After intense exercise, extra oxygen is used to break down lactate and restore stores, so breathing remains raised.", "What built up during exercise?");
 
   // 2.2.3 ventilation and peak flow
