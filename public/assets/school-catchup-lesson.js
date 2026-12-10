@@ -181,11 +181,11 @@ function loadLesson() {
   const nativeModes = id === "respiration-exercise" || id === "salt-electrolysis";
   if (!(nativeModes || questionReturn || mountLessonRoutes(heading, host, lesson, pair, matchingRevision))) return;
   const title = document.createElement("h2");
-  // These Year 9 lessons use the inline Learn journey. Keep their enquiry at
-  // the start of the teaching, where the old staged journey showed it.
-  const inlineWritingLessons = ["enzymes", "ionic-conduction", "molecular-melting"];
-  title.textContent = !senior && inlineWritingLessons.includes(id) ? lesson.hook : "Lesson notes";
-  if (!senior && inlineWritingLessons.includes(id)) title.className = "school-opening-hook";
+  // The inline Year 9 journey keeps the enquiry that introduced the earlier
+  // staged journey, together with the opening explanation and model.
+  const inlineWritingLessons = ["enzymes", "ionic-conduction", "molecular-melting", "gas-exchange"];
+  title.textContent = senior ? "Lesson notes" : lesson.hook;
+  if (!senior) title.className = "school-opening-hook";
   const notice = document.createElement("p");
   notice.className = "ks3-instruction";
   const noticeLabel = document.createElement("strong");
@@ -196,10 +196,23 @@ function loadLesson() {
   label.textContent = "The key idea. ";
   idea.append(label, lesson.idea);
   model.append(title, notice);
-  if (!senior && inlineWritingLessons.includes(id)) model.append(idea);
+  if (!senior) model.append(idea);
   // Looping animations come first; the still diagram that follows stays as the labelled reference.
   model.append(...openingAnimations(id));
   const visual = senior ? readableGcseFigure(() => gcseVisual(lesson.visual)) : year9Visual(id);
+  if (!senior && id === "periodic-table") {
+    // The full table is useful reference, but the opening task concerns the
+    // two shell models. Keep the reference available after those models.
+    const table = visual.querySelector(".catchup-periodic-scroll")?.parentElement;
+    if (table) {
+      const reference = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = "Explore the full periodic table (optional)";
+      table.replaceWith(reference);
+      reference.append(summary, table);
+      visual.firstElementChild.append(reference);
+    }
+  }
   if (visual) model.append(visual);
   if (!senior && lesson.visual) {
     const [caption, columns, rows] = lesson.visual;
@@ -232,11 +245,9 @@ function loadLesson() {
       model.append(tableView);
     } else model.append(box);
   }
-  if (senior || !inlineWritingLessons.includes(id)) model.append(idea);
-  if (!senior) {
-    const supplemental = year9OpeningSupplement(id);
-    if (supplemental) model.append(supplemental);
-  }
+  if (senior) model.append(idea);
+  const supplemental = senior ? null : year9OpeningSupplement(id);
+  if (supplemental) model.append(supplemental);
   const earlier = lesson.earlier ? [lesson.earlier[0], "/science-catch-up/lesson/?topic=" + lesson.earlier[1]] : {
     osmosis: ["States of matter", "/ks3/lesson/?topic=states-of-matter&guided=1"],
     "active-transport": ["Osmosis and partially permeable membranes", "/science-catch-up/lesson/?topic=osmosis"],
@@ -321,6 +332,11 @@ function loadLesson() {
   // The pilot and the two native-route lessons keep their own flows.
   if (nativeModes || lesson.commonSupportPilot) mountJourney(model, model, journey);
   else mountInlineJourney(model, model, journey);
+  if (id === "gas-exchange" && supplemental) {
+    // The concentration and surface-area models extend the first check;
+    // keep them before the folded-surface application, not all at the start.
+    model.querySelector("#catchup-q1").closest("[data-catchup-check]").after(supplemental);
+  }
   // Put the existing independent application before onward navigation. Its
   // draft and model use the same keys and reveal as the former disclosure.
   if (!senior && inlineWritingLessons.includes(id)) {
