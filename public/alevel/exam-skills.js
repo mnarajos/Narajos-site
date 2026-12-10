@@ -358,11 +358,16 @@
       if (chosen == null) return null;
       // A step can name a drawn step figure ("family/index") alongside the lesson's own figures.
       if (typeof chosen === "string") {
-        const [fig, figIndex] = chosen.split("/");
+        // "fig/i" is a guided figure; "Registry:group/i" reuses a figure from another
+        // catch-up registry, such as "ALevelCatchupFigures:mitosis/1".
+        const [registry, ref] = chosen.includes(":") ? chosen.split(":") : [null, chosen];
+        const [fig, figIndex] = ref.split("/");
         const box = node("div", null, "al-guided-visual");
-        box.innerHTML = window.ALevelGuidedFigures?.render(fig, Number(figIndex)) || "";
-        const diagram = box.querySelector("svg");
-        if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+        box.innerHTML = (registry ? window[registry]?.render(family.topics?.[0], fig, Number(figIndex))
+          : window.ALevelGuidedFigures?.render(fig, Number(figIndex))) || "";
+        // One figure per step; wide scrollable diagrams keep their own layout.
+        [...box.querySelectorAll(":scope > figure")].slice(1).forEach(extra => extra.remove());
+        for (const diagram of box.querySelectorAll(registry ? ".kc-visual-art-compact svg, figure > img" : "svg")) { diagram.style.maxWidth = "min(320px, 100%)"; diagram.style.margin = "auto"; diagram.style.display = "block"; }
         return box.firstElementChild ? box : null;
       }
       index = chosen;
@@ -2458,6 +2463,14 @@
   const catchupMap = {
     "a2-fract": "a2fractionation",
     "a2-osmosis": "osmosis",
+    "a2-euk": "a2euk",
+    "a2-prok": "a2prok",
+    "a2-mitosis": "a2mitosis",
+    "a2-mitindex": "a2mitindex",
+    "a2-membrane": "a2membrane",
+    "a2-diffusion": "a2diffusion",
+    "a2-phago": "a2phago",
+    "a2-active": "a2active",
     "a2-active": "a2active",
     "a2-micro": "a2micro",
     "a2-hiv": "a2hiv",
