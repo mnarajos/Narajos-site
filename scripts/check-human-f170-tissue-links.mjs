@@ -68,7 +68,8 @@ try {
   {
     const page = await browser.newPage({ viewport: { width: 320, height: 820 } });
     try {
-      const unavailable = "catchup/f170/1.1.2.counting";
+      // Any lesson still without a Challenge set (F170 lessons now all have one).
+      const unavailable = "catchup/f176/a1";
       await page.goto(root + "#" + unavailable + "?route=challenge");
       await page.getByRole("heading", { name: "Site in development" }).waitFor();
       assert.equal(await page.getByRole("link", { name: "Support on Ko-fi" }).getAttribute("href"), "/support/");
