@@ -944,7 +944,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "110 > 90 opens the aortic valve. Volume falls during ejection.",
-        hints: ["For ejection, compare pressure in the ventricle with pressure in the aorta.", "110 > 90 opens the aortic valve. Volume falls during ejection."],
+        hints: ["For ejection, compare pressure in the ventricle with pressure in the aorta.", "Which pressure must be greater to drive blood from the ventricle into the aorta?"],
       },
       {
         kind: "group",
@@ -972,7 +972,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "9 > 4 permits atrial-to-ventricular flow and opens the mitral valve. Aortic pressure exceeding ventricular pressure keeps the aortic valve closed.",
-        hints: ["Compare the sides of the mitral valve separately from the sides of the aortic valve.", "9 > 4 permits atrial-to-ventricular flow and opens the mitral valve. Aortic pressure exceeding ventricular pressure keeps the aortic valve closed."],
+        hints: ["Compare the sides of the mitral valve separately from the sides of the aortic valve.", "For each valve, which side has higher pressure, and would flow in that direction open it or press it shut?"],
       },
       {
         kind: "choice",
@@ -1002,7 +1002,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semilunar valve.",
-        hints: ["At D, decide which trace is higher just to the right of the crossing.", "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semilunar valve."],
+        hints: ["At D, decide which trace is higher just to the right of the crossing.", "Which way would blood tend to move after the crossing, and how does the valve respond to backflow?"],
         visual: "pressure",
       },
       {
