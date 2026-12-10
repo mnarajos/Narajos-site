@@ -20,7 +20,6 @@
       "a1-environment": "The twins must have different genotypes, even though they are identical",
       "a2-codominance": "A is dominant to B, so the B allele is only partly expressed",
       "a2-sexlinked": "Males have two X chromosomes, so they inherit two copies of the allele",
-      "a2-frameshift": "It always produces exactly the same protein, so it is less harmful",
       "a3-scope": "The person has no genetic variants at all in any of their genes",
       "a3-counsel": "To decide on the person's behalf whether they should have the test",
       "a3-uncertain": "The person will definitely develop the condition linked to that gene",
@@ -29,7 +28,6 @@
       "a4-aim": "To replace every gene in every cell of the body with a new copy",
       "a4-somatic": "It changes every cell in the body, including those that make gametes",
       "a4-delivery": "The gene copy must be faulty, because a working copy always succeeds",
-      "a4-exvivo": "No cells need to leave the body, so the risk of infection is lower",
       "a4-engineering": "It changes the patient's own insulin genes in the cells of the pancreas",
       "a4-editing": "It can only change bacterial DNA and cannot be used in human cells"
   };
@@ -178,12 +176,12 @@
     "One base is replaced by another (G to T), which is a substitution.",
     "Count the bases before and after.");
   S("a2-frameshift", "2.2.1", "apply", "produce", "f172/a2#mutation", "C:H R:H A:H S:M",
-    "Why does a deletion of one base usually affect a protein more than a substitution?",
-    [["It shifts the reading frame, changing every codon after it", ""],
-     ["It always produces exactly the same protein", "A frame shift usually changes many amino acids."],
-     ["It changes only the final amino acid", "Every codon after the deletion is read differently."],
-     ["Substitutions never change an amino acid", "A substitution can change one amino acid, or none."]],
-    "Bases are read in threes. Losing one shifts all later codons, so many amino acids can change.",
+    "Gene A has one base inserted near its start. Gene B has one base substituted near its start. Which protein is likely to be more changed, and why?",
+    [["Gene A's, because the insertion shifts every later codon", ""],
+     ["Gene B's, because a substitution always changes every amino acid", "A substitution changes one codon at most, so few amino acids change."],
+     ["Neither, because single-base changes never affect proteins", "Single-base changes can change a protein, especially an insertion that shifts the frame."],
+     ["Both equally, because each changes one base", "Each changes one base, but only the insertion shifts every later codon."]],
+    "Bases are read in threes. An inserted base shifts every later codon, so many amino acids change. A substitution changes one codon at most.",
     "How are bases read on the way to amino acids?");
   S("a2-chromosome", "2.3.2", "core", "recognise", "f172/a2#mutation", "C:M R:H A:M S:L",
     "A karyotype shows three copies of chromosome 21. Which change is this?",
@@ -306,11 +304,11 @@
     "Delivery and the proportion of target cells reached affect the outcome.",
     "How many cells received the gene?");
   S("a4-exvivo", "4.1", "apply", "produce", "f172/a4#delivery", "C:M R:H A:H S:M",
-    "In ex vivo gene therapy, blood stem cells are removed, treated and returned. What is an advantage?",
-    [["Treated cells can be checked before they are returned", ""],
-     ["No cells need to leave the body", "That describes in vivo delivery."],
-     ["Every cell in the body is changed", "Only the treated cells are changed."],
-     ["It changes the patient's gametes", "Blood stem cells are somatic cells."]],
+    "A clinic must check that cells have taken up a new gene before the patient receives them. Which approach allows this?",
+    [["Ex vivo: cells are treated outside the body and checked first", ""],
+     ["In vivo: the gene is delivered to cells inside the body", "Cells treated inside the body cannot be checked before treatment."],
+     ["Germline editing of the patient's embryo", "The patient is already born, and germline editing would not let the clinic check the patient's cells first."],
+     ["Engineering bacteria to make the protein", "That makes a product in bacteria and does not change the patient's cells."]],
     "Treating cells outside the body lets the cells be checked before return. In vivo delivery treats cells inside the body.",
     "Where are the cells treated?");
   S("a4-engineering", "4.2.1", "core", "recognise", "f172/a4#engineering", "C:M R:H A:M S:L",
