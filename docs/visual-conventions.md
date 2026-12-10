@@ -38,3 +38,5 @@ Figures checked on 10 December 2026:
 
 - The two drawn electrolysis figures ("Electron gain at the cathode" and "Electrode half-equations" in `gcse-more-step-visuals.js`) already have the cathode on the left and the anode on the right.
 - The Human Biology circulation figure (`f170-circulation-path.svg`) shaded the right side of the heart purple and the left side orange. It has been recoloured to blue and red to follow the blood convention.
+- The KS3 and GCSE photosynthesis and respiration figures, the KS3 photosynthesis diagram (`ks3-diagrams/photosynthesis.svg`) and the two combustion and fossil fuel carbon dioxide labels have been brought in line: oxygen red, carbon dioxide dark ink, water blue.
+- Some figures use colour for a role, not for a substance, and were left alone. Examples are blue for reactants and teal for products in the respiration equations, and blue for every carbon dioxide arrow in the carbon cycle, where the black arrows already show the movement of carbon in food. The blood figures that draw oxygen entering red blood or red capillaries keep a blue oxygen arrow, so it stays visible against the red.
