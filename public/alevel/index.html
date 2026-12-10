@@ -6291,7 +6291,7 @@ function wireTap(q){var f=$("#qf");L.cur.place=q.labels?q.labels.map(function(){
  function lab(l){return l<q.labels.length?q.labels[l]:q.extra[l-q.labels.length];}
  function draw(){$$(".tgt",f).forEach(function(b){var k=+b.dataset.k,l=L.cur.place[k];b.classList.toggle("full",l>=0);b.classList.toggle("sel",q.mode!=="spot"&&k===L.cur.tg);b.innerHTML=l>=0?fmt(lab(l)):String(k+1);b.setAttribute("aria-label",q.mode==="spot"?(q.fig==="apGraph"?"Position "+(k+1):(q.names?q.names[k]:"position "+(k+1))):"Position "+(k+1)+": "+(l>=0?plain(lab(l))+". Tap to remove.":"empty"));});
   $$(".chip",f).forEach(function(c){var l=+c.dataset.l,k=L.cur.place.indexOf(l),u=k>=0;c.classList.toggle("used",u);c.classList.toggle("sel",l===L.cur.chip);c.setAttribute("aria-pressed",l===L.cur.chip?"true":"false");
-   c.innerHTML=fmt(lab(l))+(u?'<span class="cpos" aria-hidden="true">'+(k+1)+'</span>':'');if(u)c.setAttribute("aria-label",plain(lab(l))+", placed at position "+(k+1));else c.removeAttribute("aria-label");});}
+   c.innerHTML=fmt(lab(l))+(u?'<span class="cpos" aria-hidden="true">✓</span>':'');if(u)c.setAttribute("aria-label",plain(lab(l))+", placed on the diagram");else c.removeAttribute("aria-label");});}
  function place(l,k){L.cur.place=L.cur.place.map(function(x){return x===l?-1:x;});L.cur.place[k]=l;L.cur.chip=-1;L.cur.tg=-1;draw();$("#msg").textContent="";say(plain(lab(l))+" placed at position "+(k+1));
   var nx=$(".chip:not(.used)",f);if(nx)nx.focus({preventScroll:true});}
  var drag=null,skipClick=false;
