@@ -3687,6 +3687,8 @@ ATP bond recheck: inspected the actual Topic 1 question in the normal A-level re
 
 Coordination: open PR #457 owns the recorded P0 GCSE same-mass particle and A-level mitochondrion repairs and also updates this audit document. Reconcile its current head and preserve both sets of audit entries when integrating these branches; do not duplicate those product changes. PR #443.
 
+Integration rehearsal: `git merge-tree --write-tree` between this branch at `3736040` and PR #457 head `c8c917a` reports content conflicts in this document and `public/alevel/catchup-figures.js`. This is a dry run, not an integrated or tested result. Recheck both current heads and resolve each conflict while preserving both PRs' scientific changes and audit history. PR #443.
+
 | Diagram and current context | Finding and proposed change | Priority / status | Could a short GIF help? |
 | --- | --- | --- | --- |
 | A-level ATP bond question, `FIGS.atpS` in `public/alevel/index.html`, Topic 1 ATP | Pupils identify the bond hydrolysed when ATP becomes ADP. The three numbered targets crowd phosphate circles and letters on a phone. Provide a roomier arrangement while preserving each bond association, touch size and the assessed task. | P1 — Deferred: assessment-sensitive responsive layout needs verification. | **No for this repair.** A readable still is needed to identify the bond; motion would not separate the targets and must not indicate the answer. |
