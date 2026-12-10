@@ -28,8 +28,8 @@ var diagrams={
    '<path d="M96 42H114V129Q126 133 137 127Q166 111 179 144Q193 174 163 193Q135 213 94 193L67 203L63 190Q101 176 99 148Z"/>'+
    '<path d="M326 42H344V85Q360 77 370 92Q379 105 363 116Q396 135 393 166Q391 197 352 199Q329 201 309 191L286 203L280 190Q321 169 320 145Q316 130 320 111Q317 99 326 85Z"/>'+
    '</g><g fill="#192f3c"><circle cx="105" cy="131" r="5"/><circle cx="335" cy="87" r="5"/></g>'+
-   text(145,65,"Oesophagus",13,600)+text(376,65,"Oesophagus",13,600)+
-   text(50,103,"Diaphragm",13,650)+text(281,103,"Diaphragm",13,650)+
+   text(122,65,"Oesophagus",15,600,null,"start")+text(354,65,"Oesophagus",15,600,null,"start")+
+   text(50,103,"Diaphragm",15,650)+text(468,103,"Diaphragm",15,650,null,"end")+
    text(144,168,"Stomach",15,650)+text(355,168,"Stomach",15,650),230)
  },
 
@@ -41,11 +41,11 @@ var diagrams={
    '<path d="M240 35V173" stroke="#45677c" stroke-width="7" stroke-dasharray="9 9"/>'+
    '<g fill="#7a56a6"><circle cx="77" cy="108" r="6"/><circle cx="138" cy="85" r="6"/><circle cx="175" cy="133" r="6"/>'+
    '<circle cx="290" cy="84" r="6"/><circle cx="317" cy="123" r="6"/><circle cx="350" cy="95" r="6"/><circle cx="395" cy="120" r="6"/><circle cx="420" cy="83" r="6"/><circle cx="436" cy="138" r="6"/></g>'+
-   text(121,29,"Higher water potential",14,700)+text(364,29,"Lower water potential",14,700)+
+   text(121,29,"Higher water potential",15,700)+text(364,29,"Lower water potential",15,700)+
    '<path d="M167 111H310" stroke="#15796f" stroke-width="4" stroke-linecap="round"/>'+arrow(285,111,310,111,palettes.teal)+
    text(240,194,"Net movement of water →",15,700,palettes.teal)+
-   text(240,217,"Equal pressure; purple dots represent dissolved solute.",12,500),
-   239)
+   text(240,217,"Equal pressure; purple dots represent dissolved solute.",15,500),
+   241)
  },
  chemiosmosis:{
   label:"Proton gradient and ATP synthase",
@@ -54,7 +54,7 @@ var diagrams={
    box(16,13,448,78,"#e7f3fc")+box(16,137,448,79,"#edf6e8")+
    '<path d="M17 116H210M275 116H463" stroke="#a5aab3" stroke-width="10" stroke-linecap="round"/>'+
    '<rect x="208" y="96" width="69" height="40" rx="15" fill="#efd9ad" stroke="#b67b23" stroke-width="3"/>'+
-   '<path d="M278 108L292 101" stroke="#344958" stroke-width="1.5"/>'+text(297,103,"ATP synthase",13,700,"#344958","start")+text(116,40,"High H⁺",18,800)+text(362,181,"Low H⁺",18,800)+
+   '<path d="M278 108L292 101" stroke="#344958" stroke-width="1.5"/>'+text(297,103,"ATP synthase",15,700,"#344958","start")+text(116,40,"High H⁺",18,800)+text(362,181,"Low H⁺",18,800)+
    '<g fill="#396da8"><circle cx="90" cy="69" r="7"/><circle cx="144" cy="69" r="7"/><circle cx="200" cy="61" r="7"/><circle cx="272" cy="65" r="7"/><circle cx="351" cy="64" r="7"/><circle cx="430" cy="67" r="7"/><circle cx="120" cy="187" r="7"/><circle cx="205" cy="191" r="7"/></g>'+
    arrow(242,78,242,149,palettes.blue)+text(240,239,"ADP + Pi → ATP",15,700,palettes.teal),
    256)
@@ -83,15 +83,15 @@ var diagrams={
    [14,134,254,374].map(function(x,i){return box(x,60,92,67,["#e5f3ec","#e9f1fc","#fff0df","#eee9f9"][i]);}).join("")+
    ["Cell","Tissue","Organ","System"].map(function(t,i){return text(60+120*i,99,t,16,700);}).join("")+
    arrow(107,93,130,93)+arrow(227,93,250,93)+arrow(347,93,370,93)+
-   text(240,161,"A tissue is more than one cell; an organ contains multiple tissue types.",13,500),
-   185)
+   text(240,161,"A tissue is more than one cell;",15,500)+text(240,183,"an organ contains multiple tissue types.",15,500),
+   203)
  },
  condensation:{
   label:"Condensation and hydrolysis",
   caption:"Condensation forms a covalent link and releases water; hydrolysis uses water to break that link. On narrow screens, scroll sideways to see each complete equation.",
   image:svg("Condensation: A-OH and H-B form A-B and water. Hydrolysis reverses the reaction.",
-   box(18,20,444,76,"#e4f2ed")+text(240,42,"CONDENSATION",14,800,palettes.teal)+text(240,76,"A–OH + H–B   →   A–B + H₂O",20,700)+
-   box(18,109,444,76,"#fff0e0")+text(240,131,"HYDROLYSIS",14,800,palettes.orange)+text(240,165,"A–B + H₂O   →   A–OH + H–B",20,700),
+   box(18,20,444,76,"#e4f2ed")+text(240,42,"CONDENSATION",15,800,palettes.teal)+text(240,76,"A–OH + H–B   →   A–B + H₂O",20,700)+
+   box(18,109,444,76,"#fff0e0")+text(240,131,"HYDROLYSIS",15,800,palettes.orange)+text(240,165,"A–B + H₂O   →   A–OH + H–B",20,700),
    205)
  },
  enzyme:{
@@ -103,8 +103,8 @@ var diagrams={
    '<path d="M260 45H439" stroke="'+palettes.orange+'" stroke-width="2" stroke-dasharray="5 5" fill="none"/>'+
    text(280,211,"Substrate concentration",16,600)+
    '<text x="23" y="118" transform="rotate(-90 23 118)" fill="#344958" font-family="system-ui" font-size="15" font-weight="600" text-anchor="middle">Initial rate</text>'+
-   text(350,34,"Plateau",14,700,palettes.orange)+text(240,236,"Fixed enzyme concentration · schematic, not experimental data",12,500),
-   250)
+   text(350,34,"Plateau",15,700,palettes.orange)+text(240,236,"Fixed enzyme concentration",15,500)+text(240,258,"Schematic, not experimental data",15,500),
+   270)
  },
  dna:{
   label:"Semi-conservative DNA replication",
@@ -129,8 +129,8 @@ var diagrams={
    box(10,55,102,57,"#e9effb")+box(135,55,102,57,"#e7f5ee")+box(260,55,102,57,"#f8ebf8")+box(385,55,85,57,"#fff0df")+
    text(61,89,"DNA",19,800)+text(186,89,"pre-mRNA",15,700)+text(311,89,"mRNA",19,800)+text(427,89,"Protein",16,700)+
    arrow(115,82,132,82)+arrow(240,82,257,82)+arrow(365,82,382,82)+
-   text(125,40,"Transcription",12,500)+text(250,133,"Splicing",12,500)+text(389,40,"Translation",12,500)+
-   text(235,177,"Eukaryotic cells: RNA processing occurs before translation.",14,500),
+   text(125,40,"Transcription",15,500)+text(250,133,"Splicing",15,500)+text(389,40,"Translation",15,500)+
+   text(235,177,"Eukaryotic cells: RNA processing occurs before translation.",15,500),
    201)
  },
  photosynthesis:{
@@ -138,11 +138,11 @@ var diagrams={
   caption:"Light-dependent reactions generate ATP and reduced NADP; these support carbon fixation in the Calvin cycle. On narrow screens, scroll sideways to see both stages.",
   image:svg("Light and water support light-dependent reactions in the thylakoid membranes, generating oxygen, ATP, and reduced NADP. ATP and reduced NADP support the Calvin cycle in the stroma where carbon dioxide is fixed.",
    box(16,65,198,88,"#e4f1fa")+box(266,65,198,88,"#e9f4e4")+
-   text(115,90,"Light-dependent",18,700)+text(115,113,"reactions",18,700)+text(115,138,"Thylakoid membranes",13,500)+
-   text(365,92,"Calvin cycle",18,700)+text(365,117,"Stroma",14,500)+
-   arrow(218,104,263,104)+text(242,42,"ATP + reduced NADP",13,600)+
-   text(113,47,"Light + H₂O in",13,600)+text(365,47,"CO₂ in",13,600)+
-   text(113,186,"O₂ released",14,600,palettes.blue)+text(365,186,"Triose phosphate produced",14,600,palettes.teal),
+   text(115,90,"Light-dependent",18,700)+text(115,113,"reactions",18,700)+text(115,138,"Thylakoid membranes",15,500)+
+   text(365,92,"Calvin cycle",18,700)+text(365,117,"Stroma",15,500)+
+   arrow(218,104,263,104)+text(240,27,"ATP +",15,600)+text(240,47,"reduced NADP",15,600)+
+   text(113,47,"Light + H₂O in",15,600)+text(365,47,"CO₂ in",15,600)+
+   text(113,186,"O₂ released",15,600,palettes.blue)+text(365,186,"Triose phosphate produced",15,600,palettes.teal),
    209)
  },
  respiration:{
@@ -150,37 +150,37 @@ var diagrams={
   caption:"Glycolysis occurs in the cytoplasm. The link reaction and Krebs cycle occur in the mitochondrial matrix; oxidative phosphorylation takes place at the inner membrane. On narrow screens, scroll sideways to see all stages.",
   image:svg("Simplified sequence: glycolysis in cytoplasm, then link reaction and Krebs cycle in mitochondrial matrix, then oxidative phosphorylation at inner mitochondrial membrane.",
    box(11,55,141,91,"#eef3ff")+box(169,55,141,91,"#e7f5ee")+box(327,55,141,91,"#fff0df")+
-   text(81,83,"Glycolysis",17,700)+text(81,110,"Cytoplasm",13,500)+
-   text(239,79,"Link + Krebs",16,700)+text(239,106,"Matrix",13,500)+
-   text(397,77,"Oxidative",16,700)+text(397,99,"phosphorylation",15,700)+text(397,124,"Inner membrane",12,500)+
+   text(81,83,"Glycolysis",17,700)+text(81,110,"Cytoplasm",15,500)+
+   text(239,79,"Link + Krebs",16,700)+text(239,106,"Matrix",15,500)+
+   text(397,77,"Oxidative",16,700)+text(397,99,"phosphorylation",15,700)+text(397,124,"Inner membrane",15,500)+
    arrow(154,100,166,100)+arrow(312,100,324,100)+
-   text(240,178,"O₂ is the final electron acceptor in the electron transport chain.",13,500),
-   198)
+   text(240,176,"O₂ is the final electron acceptor",15,500)+text(240,198,"in the electron transport chain.",15,500),
+   212)
  },
  heart:{
   label:"The cardiac cycle",
   caption:"Atrial systole tops up ventricular filling; ventricular systole ejects blood. Ventricular diastole allows the ventricles to relax and fill. Atrial and ventricular relaxation overlap. On narrow screens, scroll sideways to see all three stages.",
   image:svg("Simplified cardiac-cycle sequence: atrial systole tops up ventricular filling; ventricular systole ejects blood; ventricular diastole allows ventricles to relax and fill. Atria and ventricles do not share identical contraction phases.",
    box(8,54,148,95,"#e6f3f0")+box(166,54,148,95,"#fce8eb")+box(324,54,148,95,"#ecedfa")+
-   text(82,77,"Atrial",17,700)+text(82,97,"systole",17,700)+text(82,123,"Atria contract",13,500)+
-   text(240,77,"Ventricular",17,700)+text(240,97,"systole",17,700)+text(240,123,"Blood ejected",13,500)+
-   text(398,77,"Ventricular",16,700)+text(398,97,"diastole",16,700)+text(398,121,"Relax + fill",13,500)+
-   text(240,184,"Valve opening depends on pressure differences.",14,600),
+   text(82,77,"Atrial",17,700)+text(82,97,"systole",17,700)+text(82,123,"Atria contract",15,500)+
+   text(240,77,"Ventricular",17,700)+text(240,97,"systole",17,700)+text(240,123,"Blood ejected",15,500)+
+   text(398,77,"Ventricular",16,700)+text(398,97,"diastole",16,700)+text(398,121,"Relax + fill",15,500)+
+   text(240,184,"Valve opening depends on pressure differences.",15,600),
    205)
  },
  heartAnatomy:{
   label:"Heart chambers and septum",
   caption:"The right side of the heart sends blood towards the lungs and the left towards the body. The interventricular septum separates the ventricles; the myocardium is the muscular wall. On narrow screens, scroll sideways to see both sides.",
   image:svg("Simplified frontal heart-chamber diagram: the anatomical right side is shown on the left of the image. A right atrium sits above a right ventricle, and a left atrium sits above a left ventricle. Arrows show blood passing from each atrium to its corresponding ventricle, and a vertical septum separates the ventricles.",
-   text(240,24,"Front view (anatomical right appears on left)",14,600)+
+   text(240,24,"Front view (anatomical right appears on left)",15,600)+
    box(23,40,204,65,"#e4f1fc")+box(252,40,204,65,"#fae8eb")+
    box(23,140,204,65,"#dceaf9")+box(252,140,204,65,"#f5dadd")+
    text(125,76,"Right atrium",17,700)+text(354,76,"Left atrium",17,700)+
    text(125,176,"Right ventricle",17,700)+text(354,176,"Left ventricle",17,700)+
    arrow(125,110,125,136,palettes.blue)+arrow(354,110,354,136,palettes.orange)+
    '<path d="M240 142V211" stroke="#586575" stroke-width="7" stroke-linecap="round"/>'+
-   text(240,232,"Interventricular septum",14,600)+
-   text(125,261,"To lungs",14,700,palettes.blue)+text(354,261,"To body",14,700,palettes.orange),
+   text(240,232,"Interventricular septum",15,600)+
+   text(125,261,"To lungs",15,700,palettes.blue)+text(354,261,"To body",15,700,palettes.orange),
    284)
  },
  systems:{
@@ -188,12 +188,12 @@ var diagrams={
   caption:"Respiratory exchange, digestive absorption and renal regulation are linked through blood circulation. This is a systems overview, not an anatomical illustration. On narrow screens, scroll sideways to see all the systems.",
   image:svg("Three organ systems are shown at the top: respiratory system exchanging oxygen and carbon dioxide, digestive system absorbing digested nutrients, and kidneys controlling water, ions, and waste. Lines connect each to the circulatory system below because blood transport links their functions.",
    box(9,33,146,89,"#e5f1fc")+box(167,33,146,89,"#f0ebf9")+box(325,33,146,89,"#e9f3ea")+
-   text(82,59,"Respiratory",16,700)+text(82,79,"O₂ in / CO₂ out",13,500)+
-   text(240,59,"Digestive",16,700)+text(240,79,"Nutrients",13,500)+
-   text(398,59,"Renal",16,700)+text(398,79,"Water and waste",12,500)+
+   text(82,59,"Respiratory",16,700)+text(82,79,"O₂ in / CO₂ out",15,500)+
+   text(240,59,"Digestive",16,700)+text(240,79,"Nutrients",15,500)+
+   text(398,59,"Renal",16,700)+text(398,79,"Water and waste",15,500)+
    '<path d="M82 122L190 168M240 122V161M398 122L290 168" stroke="#6c8795" stroke-width="3" fill="none" stroke-linecap="round"/>'+
-   box(145,166,190,78,"#fff0df")+text(240,193,"Circulatory",18,700)+text(240,216,"Blood transport",14,600)+
-   text(240,267,"Interacting functions, not separate isolated organs",12,500),
+   box(145,166,190,78,"#fff0df")+text(240,193,"Circulatory",18,700)+text(240,216,"Blood transport",15,600)+
+   text(240,267,"Interacting functions, not separate isolated organs",15,500),
    285)
  },
  alveolus:{
@@ -213,25 +213,25 @@ var diagrams={
   caption:"A reflex response follows a defined pathway from receptor to effector. Sensory and motor neurones communicate through the CNS. On narrow screens, scroll sideways to see the full pathway.",
   image:svg("Reflex arc: stimulus detected by receptor; sensory neurone sends impulses into CNS where synaptic processing occurs; motor neurone carries impulses to effector.",
    box(12,52,100,76,"#edf3ff")+box(135,52,100,76,"#e7f4ef")+box(258,52,100,76,"#f2eafa")+box(381,52,87,76,"#fff0df")+
-   text(62,81,"Receptor",16,700)+text(62,104,"detects",13,500)+
+   text(62,81,"Receptor",16,700)+text(62,104,"detects",15,500)+
    text(185,76,"Sensory",16,700)+text(185,96,"neurone",16,700)+
-   text(308,76,"CNS",16,700)+text(308,101,"synapse(s)",12,500)+
+   text(308,76,"CNS",16,700)+text(308,101,"synapse(s)",15,500)+
    text(424,77,"Motor",15,700)+text(424,99,"neurone",15,700)+
    arrow(114,89,132,89)+arrow(237,89,255,89)+arrow(360,89,378,89)+
-   text(240,163,"Motor neurone then activates an effector (muscle or gland).",14,600),
-   187)
+   text(240,161,"Motor neurone then activates",15,600)+text(240,183,"an effector (muscle or gland).",15,600),
+   203)
  },
  vaccines:{
   label:"Vaccination and immune memory",
   caption:"Different vaccines present antigens or instructions for producing them. The ensuing adaptive immune response can form memory cells. On narrow screens, scroll sideways to see the full sequence.",
   image:svg("Vaccine antigen or genetic instructions lead to specific immune activation and memory B and T cells; later exposure may provoke a faster response.",
    box(12,55,137,83,"#e9f1fd")+box(171,55,137,83,"#e6f4ee")+box(330,55,138,83,"#f1ebfa")+
-   text(80,81,"Vaccine",18,700)+text(80,106,"antigen / instructions",12,500)+
+   text(80,81,"Vaccine",18,700)+text(80,105,"antigen /",15,500)+text(80,125,"instructions",15,500)+
    text(239,82,"Adaptive",17,700)+text(239,104,"response",17,700)+
    text(399,82,"Memory B",16,700)+text(399,103,"and T cells",16,700)+
    arrow(151,94,168,94)+arrow(310,94,327,94)+
-   text(240,177,"Later exposure may trigger a faster, specific response.",14,600),
-   200)
+   text(240,177,"Later exposure may trigger",15,600)+text(240,199,"a faster, specific response.",15,600),
+   215)
  },
  reproduction:{
   label:"Female reproductive anatomy (schematic)",
