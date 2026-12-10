@@ -40,3 +40,12 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 | f174-r-a1-lipid | 1 | single | recognise | C:M R:M A:M S:L | f174/a1#macro |
 | f174-r-a4-percentile | 4 | single | recognise | C:M R:M A:M S:L | f174/a4#monitoring |
 | f174-r-a4-obesity | 4 | single | produce | C:M R:H A:H S:M | f174/a4#imaging |
+
+## Diagrams for the added teaching
+
+- `f174-villus-lacteal.svg` (f174/a3, villi): capillary and lacteal in a villus, and what each absorbs.
+- `f174-deamination-urea.svg` (f174/a3, liver): amino acid to urea, in order.
+- `f174-adh-feedback.svg` (f174/a3, liver and hormones): ADH negative feedback after water loss.
+
+Checked against the diagram standard and rendered at 320 and 390 px.
+- `f174-energy-per-gram.svg` (f174/a1, macronutrients): fat about 37 kJ/g, carbohydrate and protein about 17 kJ/g.
