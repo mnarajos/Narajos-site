@@ -119,6 +119,7 @@ try{
  assert(await scienceSkills.getByRole("heading",{name:"Measure the distance",exact:true}).isVisible());
  assert(await pilotPage.getByRole("heading",{name:"Check your understanding",exact:true}).isVisible());
  assert.equal(await pilotPage.locator("[data-ks3-transfer] textarea").count(),1);
+ assert(await pilotPage.getByRole("button",{name:"Try the written Challenge",exact:true}).isVisible());
  await pilotPage.goto(base+"/science-catch-up/?year=8");
  assert.equal(await pilotPage.locator(".school-topic-list > li").count(),13);
  assert.equal(await pilotPage.getByRole("link",{name:"Open GCSE revision"}).count(),0);
@@ -131,6 +132,7 @@ try{
  await pilotPage.goto(base+"/ks3/cells/");
  assert.match(await pilotPage.locator(".page-hero .lead").innerText(),/What do cells look like\?/);
  assert.match((await pilotPage.locator(".ks3-cell-functions").allInnerTexts()).join(" "),/Mitochondria\s+are the site of aerobic respiration/);
+ await pilotPage.goto(base+"/ks3/cells/?route=challenge");
  const cellsAnswer=pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true});
  await cellsAnswer.fill("A cell wall supports the leaf cell.");
  await pilotPage.reload();
@@ -139,6 +141,7 @@ try{
  assert(await pilotPage.locator("[data-ks3-transfer]").getByText(/The cell wall supports the plant cell/).isVisible());
  await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1");
  assert(await pilotPage.getByRole("heading",{name:"Warm the ice",exact:true}).isVisible());
+ await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1&route=challenge");
  assert(await pilotPage.locator("[data-ks3-transfer]").getByRole("textbox",{name:"Your answer",exact:true}).isVisible());
  // The boiling application is the third Revise question.
  await pilotPage.goto(base+"/ks3/lesson/?topic=states-of-matter&guided=1&route=revise&task=3");
@@ -530,11 +533,11 @@ try{
  assert.equal(await desktop.locator(".hb-nea-list a").count(),6);
  assert.equal(await desktop.locator("main").evaluate(el=>getComputedStyle(el).outlineStyle),"none","Main-content focus outline should not frame the whole app");
  await desktop.goto(base+"/human-biology/#challenge/f170");
- const f170Routes=desktop.getByRole("navigation",{name:"Learning routes"});
- assert.deepEqual(await f170Routes.locator("a").evaluateAll(links=>links.map(a=>a.hash)),
-  ["#unit/f170","#unit/f170?route=revise","#unit/f170?route=challenge"]);
- assert.equal(await f170Routes.locator('[aria-current="page"]').textContent(),"Learn");
- assert(await desktop.getByRole("heading",{name:"Topics",exact:true}).isVisible());
+ // Unit overview: step 1 topics, step 2 whole-unit Revise/Challenge links (no competing route tabs).
+ assert.equal(await desktop.getByRole("navigation",{name:"Learning routes"}).count(),0);
+ assert(await desktop.getByRole("heading",{name:/Start with a topic/}).isVisible());
+ assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=revise"]').count(),1);
+ assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=challenge"]').count(),1);
  const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
  assert(await examFocus.isVisible());
  await desktop.setViewportSize({width:320,height:800});
@@ -568,8 +571,8 @@ try{
  await desktop.getByRole("link",{name:"Skills Practice",exact:true}).click();
  await desktop.getByRole("link",{name:"All skills",exact:true}).click();
  await desktop.waitForURL("**/#skills");
- await desktop.locator(".k-skill-card").nth(13).waitFor();
- assert.equal(await desktop.locator(".k-skill-card").count(),14);
+ await desktop.locator(".k-skill-card").nth(21).waitFor();
+ assert.equal(await desktop.locator(".k-skill-card").count(),22);
  await screen(desktop,"human-skills-desktop");
  await desktop.locator('a[href="#skills/f170/magnification"]').click();
  await desktop.getByRole("heading",{name:"Worked example",exact:true}).waitFor();
@@ -617,7 +620,10 @@ try{
  assert((await desktop.locator("main").innerText()).includes("Key idea 2"),"Catch-up step did not advance");
  await screen(desktop,"human-vaccines");
  await desktop.goto(base+"/human-biology/#catchup/f170/3.2.1",{waitUntil:"load"});
- await desktop.locator("[data-hb-model-step]").waitFor({state:"visible"});
+ // One-page lesson: the reflex tracer sits with the pathway teaching, after the opening check.
+ const reflexOpening=desktop.locator('[data-hb-seq-card="pre"]');
+ await reflexOpening.getByText("A muscle or gland that produces a response.").click();
+ await reflexOpening.getByRole("button",{name:"Check",exact:true}).click();
  await desktop.getByText("Trace a withdrawal reflex",{exact:true}).click();
  const reflex=desktop.locator('science-sequence[kind="reflex"]');
  await reflex.locator("svg").waitFor({state:"visible"});
@@ -627,16 +633,14 @@ try{
  assert.equal(await reflexNext.getAttribute("aria-disabled"),"true");
  await reflex.getByRole("button",{name:"Previous step"}).press("Enter");
  await reflex.getByRole("status").filter({hasText:"Motor neurone"}).waitFor();
+ // 1.1.2 is a one-page lesson: its micrographs load beside the comparison table.
  await desktop.goto(base+"/human-biology/#catchup/f170/1.1.2",{waitUntil:"load"});
- await desktop.locator("[data-hb-model-step]").waitFor({state:"visible"});
- const microscope=desktop.locator("[data-hb-model-step]");
- const workedMicrograph=microscope.locator(".micrograph-single img");
- await workedMicrograph.scrollIntoViewIfNeeded();
- assert(await workedMicrograph.evaluate(async img=>{await img.decode();return img.naturalWidth===386;}));
- assert(await microscope.locator(".hb-bar-length").isVisible());
- await microscope.getByRole("button",{name:"Show next step"}).press("Enter");
- await microscope.getByRole("button",{name:"Show next step"}).press("Enter");
- await microscope.getByText(/≈ 8 µm/).waitFor();
+ await desktop.locator(".hb-sequence").waitFor();
+ const microscopeSection=desktop.locator(".hb-seq-input",{hasText:"What kind of representation am I reading?"});
+ for(const micrograph of await microscopeSection.locator("img[src$='.webp']").all()){
+  await micrograph.scrollIntoViewIfNeeded();
+  assert(await micrograph.evaluate(async img=>{await img.decode();return img.naturalWidth>0;}));
+ }
  await desktop.goto(base+"/human-biology/#catchup/f170/2.1.2",{waitUntil:"load"});
  await desktop.locator(".kc-simulation-link").waitFor({state:"visible"});
  assert((await desktop.locator(".kc-simulation-link").getAttribute("href"))==="/teaching/simulations/cardiac-cycle/","Heart concept should link to cardiac-cycle simulation");
@@ -1152,9 +1156,15 @@ try{
  const route="/human-biology/#challenge/f170/p-cell-stage-metaphase";
  await navPage.goto(base+route);
  let chosenCore;
- for(let i=0;i<4;i++){
+ // Answer the first two, then move to the final challenge question; the set can hold up to 15.
+ for(let i=0;i<3;i++){
   await navPage.locator(".k-question-view").waitFor();
-  const state=await navPage.evaluate(()=>JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session")));
+  let state=await navPage.evaluate(()=>JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session")));
+  if(i===2){
+   assert(state.queue.length<=15,"Revise sets stay at 15 questions or fewer");
+   state=await navPage.evaluate(()=>{const s=JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session"));s.index=s.queue.length-1;s.phase="ask";localStorage.setItem("narajos-human-challenge-v2-session",JSON.stringify(s));return s;});
+   await navPage.reload();await navPage.locator(".k-question-view").waitFor();
+  }
   if(i===0){chosenCore=state.queue[2];assert((await navPage.locator(".k-sequence-note").innerText()).includes("1 ·"));}
   const task=await navPage.evaluate(id=>window.KeystoneHumanChallenges.questions.find(q=>q.id===id),state.queue[state.index]);
   if(task.type==="written"){
@@ -1632,6 +1642,7 @@ try{
  await navPage.getByText("Compare with an example plan",{exact:true}).press("Enter");
  assert(await navPage.getByText(/Other valid controls include/).isVisible());
  assert.equal(await releasePlan.inputValue(),"Keep the ramp surface and ramp angle the same.");
+ await navPage.goto(base+"/ks3/lesson/?topic=fair-tests&route=challenge");
  await navPage.locator("#sugar-investigation-plan").fill("Keep the mass of sugar and volume of water the same.");
  await navPage.setViewportSize({width:320,height:800});
  await checkReadingSpacing(navPage,"KS3 fair-test variables");
@@ -1833,6 +1844,7 @@ try{
  await cellCheck.getByRole("button",{name:"Check",exact:true}).click();
  const cellFeedback=cellCheck.locator(".ks3-feedback").filter({hasText:"The cell wall gives the cell support"});
  await cellFeedback.locator('[data-learning-feedback="correct"]').waitFor();
+ await navPage.goto(base+"/ks3/cells/?route=challenge");
  await navPage.getByText("Compare your explanation",{exact:true}).click();
  assert(await navPage.getByText(/The cell wall supports the plant cell/).isVisible());
 

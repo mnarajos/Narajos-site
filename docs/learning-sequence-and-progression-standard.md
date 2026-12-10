@@ -15,7 +15,7 @@ The site's distinctive feature is that students meet a small piece of teaching (
 
 ## 2. Page behaviour
 
-- **No "Question n of N".** Learn is a place where learning happens to include questions, not a test. Do not show a question count or a score-style progress label on Learn pages.
+- **No "Question n of N" on the page.** Learn is a place where learning happens to include questions, not a test. Do not show a question count or a score-style progress label on Learn pages. The one exception is a set of questions shown one at a time in a single frame (for example the A-level practice frame): there an "n of N" counter may show how many questions are in that frame. Nothing else carries a count.
 - **Several questions after one input** appear one at a time in the same frame. The student answers, then continues, and the next question slides in. The page does not grow longer. Earlier answers and feedback remain recoverable using Back.
 - **Prior-knowledge check.** If a lesson is tagged as depending on a particular earlier section, ask a short check on that earlier idea immediately before the new input, labelled as a check of earlier learning. Use it to decide whether to offer Reteach on the earlier section before the new input, not to block the student.
 - **First question after any input is accessible.** It is a quick recall or comprehension check (did the student take in what they just met?), with strong cues available. It is never the hardest question.
@@ -60,7 +60,24 @@ Support is the amount of scaffolding around each question: cues in the stem, a w
 
 A-level is not treated as "more exam-like" in Learn. It differs by what students already know, how much input a chunk can carry and how quickly support fades. Exam-style demand belongs mainly in Revise and Challenge.
 
-## 6. Visual standard across ages
+## 6. Question level in sixth-form Learn pages
+
+Applies to Human Biology (OCR Cambridge Advanced National, Level 3). The same principle should be applied to A-level Biology Learn pages when they are converted.
+
+Sixth-form Learn starts supported, but it must not stay at GCSE level. A page of GCSE-level questions under-uses the teaching and does not prepare students for the course's assessment.
+
+- **Only the opening check may be GCSE level.** The first question on a page is the prior-knowledge check. It may test an idea students met at GCSE, with strong cues.
+- **Every later question tests the course.** Each one needs the specification's content or a Level 3 use of it: precise terminology, a function with its reason, a prediction, an interpretation of evidence, or a comparison. "Which pair is correct?", "Where do X occur?" and "What does Y do?" with options anyone could eliminate are GCSE questions.
+- **The recall check after each new input stays, but it recalls this lesson's content.** It is still the easiest question in its set and has strong cues. It asks for the new Level 3 idea (for example, that a quiescent stem cell is resting and can be activated by a local signal), not a fact students already knew.
+- **After the recall check, raise one or two CRAS dimensions per question.** Typical moves are: link two ideas, give a new case or a short table instead of the teaching's own example, ask for a prediction, remove the method, or ask the student to choose between two reasonable explanations.
+- **Do not re-ask what the input just said.** A set of three questions on one idea is a repeated retrieval. Each question in a set needs a different demand.
+- **Four options, each a real alternative conception.** Write distractors that a student who half-understands might choose, such as a reversed cause, a feature given the wrong job, or an explanation that fits a different cell or step. A distractor that a Year 10 student would dismiss at once ("the nucleolus becomes a mitochondrion") gives no information. Keep the stem short; the difficulty should come from the reasoning, not the reading.
+- **The written question comes last and asks for linked reasoning.** It explains or predicts in a new context and is marked against a model, never automatically.
+- **Check before a lesson is offered for review.** List each question's demand (recall, link, apply, interpret, evaluate). Confirm that the only GCSE-level question is the opening check, that no set repeats a retrieval, and that every wrong option has a stated reason in its feedback.
+
+All new questions are drafts for teacher review.
+
+## 7. Visual standard across ages
 
 The shared base is the same for every course, so that students moving between key stages meet one familiar site. See the [visual conventions](visual-conventions.md): Poppins, the `#faf9f6` background, `#24323e` text, flat controls, thin borders and shared radii. Course colours are kept for orientation.
 
@@ -72,7 +89,7 @@ What may differ by age is density and tone, not the system:
 
 Do not change control names, control behaviour, feedback structure or the feedback colours between courses.
 
-## 7. Applying the standard
+## 8. Applying the standard
 
 - Use it when writing new Learn pages and whenever an existing Learn page is edited.
 - Where a Learn page has questions only on a separate Revise page (currently A-level and some Human Biology content), plan the move of suitable questions into the Learn sequence page by page, starting with one pilot topic that a teacher reviews before wider rollout.

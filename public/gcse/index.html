@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AQA GCSE Combined Science (Trilogy) – Narajos Keystone</title>
+<title>AQA GCSE Combined Science (Trilogy) | Narajos Keystone</title>
 <meta name="description" content="Free AQA GCSE Combined Science (Trilogy) biology, chemistry and physics revision, and exam practice.">
 <link rel="canonical" href="https://narajos.com/gcse/">
 <meta property="og:type" content="website">
@@ -122,6 +122,7 @@ fieldset.q legend{font-size:1.18rem;font-weight:700;line-height:1.4;margin-botto
 .opt.wrong,.mrow.wrong,.oitem.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .right .mark{color:var(--good)}
 .wrong .mark{color:var(--bad)}
+.sae{position:sticky;top:.5rem;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin:.75rem 0;max-height:40vh;overflow:auto}.sae-h{margin:0 0 .3rem;font-size:.9rem}.sae p{margin:0}.sae mark{background:var(--warn-soft);color:inherit;border-radius:3px;box-shadow:0 0 0 1px #d98a00 inset}.sae-s.best{text-decoration:underline;text-decoration-color:#d98a00;text-decoration-thickness:2px;text-underline-offset:3px}.mk-num{display:inline-block;min-width:1.5em;text-align:center;border-radius:50%;background:var(--acc-soft);font-weight:700;margin-right:.35rem}.opt.mk-cur{outline:3px solid #d98a00;outline-offset:2px}
 .opt.missed{border-color:var(--good);border-style:dashed}
 .opt.missed .mark{color:var(--good)}
 [hidden]{display:none!important}
@@ -193,7 +194,7 @@ details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sc
 .actions{position:sticky;bottom:0;padding:.75rem 0 calc(.75rem + env(safe-area-inset-bottom));background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
 .endbtns{display:grid;gap:.6rem;margin-top:1.25rem}
 .score{font-size:1.15rem}
-footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}.settings.gear{position:relative;margin:0 0 0 auto;padding:0;border:0;background:none}.settings.gear>summary{list-style:none;width:44px;height:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);color:var(--ink);padding:0}.gear>summary::-webkit-details-marker{display:none}.gear>summary svg{width:24px;height:24px}.gear[open]>summary{border-color:var(--acc);color:var(--acc)}.gearpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(320px,calc(100vw - 2rem));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;box-shadow:0 10px 30px rgba(0,0,0,.18)}.gearh{font-size:1.05rem;margin:.2rem 0 .3rem}body.inl .gear{display:none}
+footer{padding-bottom:2.5rem;color:var(--muted);font-size:.9rem}.settings.gear{position:relative;margin:0 0 0 auto;padding:0;border:0;background:none}.settings.gear>summary{list-style:none;width:44px;height:44px;min-height:44px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);border-bottom-width:4px;border-radius:12px;background:var(--card);color:var(--ink);padding:0}.gear>summary::-webkit-details-marker{display:none}.gear>summary svg{width:24px;height:24px}.gear[open]>summary{border-color:var(--acc);color:var(--acc)}.gearpanel{position:absolute;right:0;top:calc(100% + 8px);z-index:30;width:min(320px,calc(100vw - 2rem));background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.6rem 1rem;box-shadow:0 10px 30px rgba(0,0,0,.18)}.gearh{font-size:1.05rem;margin:.2rem 0 .3rem}body.inl .gear,body.inl .header-dictionary{display:none}
 .settings{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.4rem 1rem;margin:1rem 0}
 .settings summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink)}
 .settings label{display:flex;gap:.6rem;align-items:center;margin:.5rem 0;color:var(--ink);min-height:36px}
@@ -453,6 +454,9 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <style>
 @media(max-width:480px){
  .top-inner{gap:.5rem}
+@media(max-width:360px){.brand{font-size:.95rem;min-width:0}.brand .logo{display:none}.brand .btxt,.brand .hdtxt{min-width:0;overflow-wrap:anywhere}}
+@media(max-width:360px){.top-inner{gap:.3rem}}
+@media(max-width:430px){#gcse-tier-summary{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#gear>summary{min-width:44px;justify-content:center;padding-inline:.5rem}}
  .top-inner>a.narajos-home{min-width:44px;padding:7px}
  .top-inner>a.narajos-home span{display:none}
 }
@@ -473,6 +477,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
   <div class="wrap top-inner">
     <a class="brand" href="#" aria-label="GCSE revision home"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="hdtxt"><span class="eyebrow">Narajos Keystone</span>GCSE Combined Science</span></a>
     <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+  <a class="header-dictionary" href="/dictionary/?course=gcse" aria-label="Science Dictionary" title="Science Dictionary"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5V5.5M8 7h8"/></svg></a>
   <details class="settings gear" id="gear">
       <summary aria-label="Settings" aria-describedby="gcse-tier-summary" title="Settings"><span id="gcse-tier-summary">Higher</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.42 10.34 L22.11 10.68 L22.11 13.32 L19.42 13.66 L18.42 16.07 L20.09 18.22 L18.22 20.09 L16.07 18.42 L13.66 19.42 L13.32 22.11 L10.68 22.11 L10.34 19.42 L7.93 18.42 L5.78 20.09 L3.91 18.22 L5.58 16.07 L4.58 13.66 L1.89 13.32 L1.89 10.68 L4.58 10.34 L5.58 7.93 L3.91 5.78 L5.78 3.91 L7.93 5.58 L10.34 4.58 L10.68 1.89 L13.32 1.89 L13.66 4.58 L16.07 5.58 L18.22 3.91 L20.09 5.78 L18.42 7.93Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.9"/></svg></summary><div class="gearpanel"><h2 class="gearh">Settings</h2>
     <fieldset class="tier">
@@ -5984,6 +5989,8 @@ var KW_STOP=" about above after again against also another answer because been b
  "number amount level levels part parts point points break breaks broken form forms formed takes gives helps keeps shows goes gets puts move moves increase increases increased decrease decreases decreased change changes changed higher lower greater smaller large larger small";
 function kwStem(w){w=w.toLowerCase().replace(/[’']s$/,"").replace(/[^a-z]/g,"");if(w.length>5&&/(ies|ing|ed|es|ly)$/.test(w))return w.replace(/ies$/,"y").replace(/(ing|ed|es|ly)$/,"");if(w.length>4)w=w.replace(/s$/,"");return w;}
 function kwOk(w){var l=w.toLowerCase().replace(/[^a-z]/g,"");return l.length>=4&&KW_STOP.indexOf(" "+l+" ")<0;}
+function ansEcho(ans,words){var ss=ans.split(/(?<=[.!?])\s+|\n+/).filter(function(x){return x.trim();}),bi=-1,bs=0,out=ss.map(function(sen,i){var hits=0,h=esc(sen).replace(/[A-Za-z][A-Za-z\-’']*/g,function(w){if(w.length<4)return w;if(words.some(function(k){return kwUsed(k,w);})){hits++;return '<mark>'+w+'</mark>';}return w;});if(hits>bs){bs=hits;bi=i;}return h;});
+ return out.map(function(h,i){return '<span class="sae-s'+(i===bi?' best':'')+'">'+h+'</span>';}).join(" ");}
 function kwList(t){var out=[],seen={};(plain(t).match(/[A-Za-z][A-Za-z\-’]*/g)||[]).forEach(function(w){if(kwOk(w)){var k=kwStem(w);if(!seen[k]){seen[k]=1;out.push(w);}}});return out;}
 function kwUsed(w,ans){if(!kwOk(w))return "";var k=kwStem(w),ws=(ans.match(/[A-Za-z][A-Za-z\-’']*/g)||[]);for(var i=0;i<ws.length;i++){var a=kwStem(ws[i]);if(a.length<4)continue;if(a===k||(Math.min(a.length,k.length)>=4&&Math.abs(a.length-k.length)<=3&&(a.indexOf(k)===0||k.indexOf(a)===0)))return w.toLowerCase();}return "";}
 function eqNorm(t,chem){var j=t.join(" ").replace(/\s+/g," ").trim(),sp=chem?(j.indexOf("⇌")>=0?"⇌":"→"):"=",sides=j.split(sp);if(chem&&j.indexOf("⇌")>=0&&j.indexOf("→")>=0)return null;if(sides.length!==2)return null;
@@ -6131,8 +6138,10 @@ function checkExtra(q,f){
    var mh=q.marks.map(function(m2,i){var hit=0,need=Math.max(1,Math.ceil(kwa[i].length/2)),html=fmt(m2).replace(/(<[^>]+>)|([A-Za-z][A-Za-z\-’]*)/g,function(x,tag,w){if(tag)return tag;var u=kwUsed(w,ans);if(u){used[u]=1;hit++;return '<mark>'+w+'</mark>';}return w;});
     return '<label class="opt"><input type="checkbox" name="mk" value="'+i+'"><span class="otext">'+html+(hit>=need?'<span class="kwnote">Related words found · compare the whole point</span>':'')+'</span></label>';});
    var ul=Object.keys(used);
-   $("#ms").innerHTML='<h2 class="q2" tabindex="-1">Compare your answer with the model points</h2>'+(ul.length?'<p class="kwused">Related words found in your answer: '+ul.map(function(w){return '<mark>'+esc(w)+'</mark>';}).join(" ")+'</p>':'<p class="kwused">Compare your wording with each model point, including ideas expressed in different words.</p>')+
-    '<p class="hint">Tick the points you think your answer explains. Check the scientific relationship and its direction. A highlighted word is only a prompt for comparison.</p>'+mh.join("");
+   $("#ms").innerHTML='<h2 class="q2" tabindex="-1">Compare your answer with the model points</h2>'+'<div class="sae"><p class="sae-h"><strong>Your answer</strong> <span class="saeN"></span></p><p class="saeT" data-word-help-ignore></p></div><p class="hint">Go through the points one at a time. For each one, find where your answer makes it, then tick it if it does. Highlighted words are only a prompt: check the meaning and the direction.</p>'+mh.join("");
+   (function(box){var labs=$$("label.opt",box);function cur(i){labs.forEach(function(l,j){l.classList.toggle("mk-cur",j===i);});$(".saeN",box).textContent="· comparing with point "+(i+1)+" of "+labs.length;$(".saeT",box).innerHTML=ansEcho(ans,kwa[i]);}
+    labs.forEach(function(l,i){$(".otext",l).insertAdjacentHTML("afterbegin",'<span class="mk-num" aria-hidden="true">'+(i+1)+'</span>');l.addEventListener("focusin",function(){cur(i);});l.addEventListener("pointerenter",function(){cur(i);});$("input",l).addEventListener("change",function(){if(i+1<labs.length)cur(i+1);});});
+    if(labs.length)cur(0);})($("#ms"));
    L.cur.compareDraft($("#ms"));
    $("#act").textContent="Finish self-review";$("#ms h2").focus();return null;
   }
@@ -7218,8 +7227,10 @@ function legacyCheckExtra(q,f){
    var mh=q.marks.map(function(m2,i){var hit=0,need=Math.max(1,Math.ceil(kwa[i].length/2)),html=fmt(m2).replace(/(<[^>]+>)|([A-Za-z][A-Za-z\-’]*)/g,function(x,tag,w){if(tag)return tag;var u=kwUsed(w,ans);if(u){used[u]=1;hit++;return '<mark>'+w+'</mark>';}return w;});
     return '<label class="opt"><input type="checkbox" name="mk" value="'+i+'"><span class="otext">'+html+(hit>=need?'<span class="kwnote">Related words found · compare the whole point</span>':'')+'</span></label>';});
    var ul=Object.keys(used);
-   $("#ms").innerHTML='<h2 class="q2" tabindex="-1">Compare your answer with the model points</h2>'+(ul.length?'<p class="kwused">Related words found in your answer: '+ul.map(function(w){return '<mark>'+esc(w)+'</mark>';}).join(" ")+'</p>':'<p class="kwused">Compare your wording with each model point, including ideas expressed in different words.</p>')+
-    '<p class="hint">Tick the points you think your answer explains. Check the scientific relationship and its direction. A highlighted word is only a prompt for comparison.</p>'+mh.join("");
+   $("#ms").innerHTML='<h2 class="q2" tabindex="-1">Compare your answer with the model points</h2>'+'<div class="sae"><p class="sae-h"><strong>Your answer</strong> <span class="saeN"></span></p><p class="saeT" data-word-help-ignore></p></div><p class="hint">Go through the points one at a time. For each one, find where your answer makes it, then tick it if it does. Highlighted words are only a prompt: check the meaning and the direction.</p>'+mh.join("");
+   (function(box){var labs=$$("label.opt",box);function cur(i){labs.forEach(function(l,j){l.classList.toggle("mk-cur",j===i);});$(".saeN",box).textContent="· comparing with point "+(i+1)+" of "+labs.length;$(".saeT",box).innerHTML=ansEcho(ans,kwa[i]);}
+    labs.forEach(function(l,i){$(".otext",l).insertAdjacentHTML("afterbegin",'<span class="mk-num" aria-hidden="true">'+(i+1)+'</span>');l.addEventListener("focusin",function(){cur(i);});l.addEventListener("pointerenter",function(){cur(i);});$("input",l).addEventListener("change",function(){if(i+1<labs.length)cur(i+1);});});
+    if(labs.length)cur(0);})($("#ms"));
    L.cur.compareDraft($("#ms"));
    $("#act").textContent="Finish self-review";$("#ms h2").focus();return null;
   }

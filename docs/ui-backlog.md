@@ -28,5 +28,5 @@ Open visual and interface items found during the Human Biology consistency work 
 
 ## Human Biology lesson formats
 
-- Nine F170 lessons (1.2.2, 1.2.3, 2.1.1, 2.1.4, 2.2.1, 3.2.2, 3.3.3, 4.1.2, 4.1.3) use the older "Recap" card format, and the rest use the longer staged format apart from 1.1.1, which is one-page. Convert them to the one-page layout over time, topic by topic.
+- All F170 and F171 to F177 Learn lessons now use the one-page layout. The nine F170 lessons that were short Recap cards (1.2.2, 1.2.3, 2.1.1, 2.1.4, 2.2.1, 3.2.2, 3.3.3, 4.1.2, 4.1.3) were rewritten as teaching plus Level 3 questions. All new questions are drafts for teacher review.
 - Several specification requirements in F170 section 1.1.1 still have no lesson (cell as a living unit, prokaryote and eukaryote comparison, endosymbiosis). See `docs/human-biology-curriculum/f170.md`.

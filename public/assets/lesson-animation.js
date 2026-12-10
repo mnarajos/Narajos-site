@@ -75,6 +75,12 @@
       caption: "Each lamp in parallel has its own branch and is as bright as a single lamp. The cell supplies a larger current, so its energy store empties faster.",
       description: "Two circuits side by side with identical cells. The left circuit has one lamp. The right circuit has two lamps in parallel, each on its own branch. With the switches closed, both lamps on the right are as bright as the single lamp, and the main wire carries a larger current. The cell's energy store bar goes down faster on the right. With the switches open, no current flows in either circuit."
     },
+    "enzyme-binding": {
+      width: 960, height: 540,
+      title: "How a substrate binds to an enzyme",
+      caption: "Lock and key: the active site already has the shape of the substrate. Induced fit: the active site changes shape slightly as the substrate binds. In both models the substrate becomes products, the products leave, and the enzyme can act again.",
+      description: "Two blue enzyme molecules side by side. The left one is labelled Lock and key and the right one Induced fit. An orange substrate molecule approaches the active site of each. In the lock and key enzyme the active site has the same shape as the substrate. In the induced fit enzyme the active site is a different, rounder shape that changes as the substrate binds. The substrate sits in the active site and is converted into two green product molecules. The products move away from each enzyme, and each active site is empty and ready for another substrate."
+    },
     "greenhouse-steps": {
       width: 800, height: 500,
       title: "The greenhouse effect in steps",

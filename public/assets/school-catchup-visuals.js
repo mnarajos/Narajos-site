@@ -1,5 +1,6 @@
 import { airSac, arrow, blue, circle, compare, diagram, ink, line, node, periodicOutline,
   picture, rust, steps, teal, text, violet } from "./catchup-models.js";
+import { photo } from "./catchup-photos.js";
 
 function cells() {
   const host = node("div");
@@ -72,7 +73,7 @@ function activeTransport() {
     <path d="M310 61H227Q198 61 186 81L86 92Q72 95 77 104Q80 111 92 110L195 107Q209 126 228 128H310Z"
       fill="#d8efe3" stroke="${teal}" stroke-width="4"/>
     ${circle(252,94,12,"#b496cd",violet)}
-    ${line(150,108,150,138,ink,1.7)}${text(150,160,"Root hair",ink,19)}
+    ${line(172,108,172,142,ink,1.7)}${text(172,163,"Root hair",ink,19)}
     ${text(63,25,"Soil",ink,19)}
     ${text(263,51,"Root cell",teal,19)}
     <rect x="89" y="83" width="45" height="33" rx="5" fill="none" stroke="${rust}" stroke-width="2" stroke-dasharray="4 4"/>`,320,172);
@@ -113,7 +114,7 @@ function mitosis() {
 function atom(title, neutrons, shellCounts, note, highlightNeutron = false, lostElectron = false, protons = 11) {
   const centreX = 160, centreY = 120;
   const drawing = shellCounts.map((count, shell) => {
-    const radius = 39 + shell * 32;
+    const radius = 46 + shell * 30;
     return circle(centreX,centreY,radius,"none","#95acb2") + Array.from({length:count}, (_, index) => {
       const angle = -Math.PI / 2 + index * (2*Math.PI / count);
       const x = centreX + radius * Math.cos(angle), y = centreY + radius * Math.sin(angle);
@@ -121,8 +122,8 @@ function atom(title, neutrons, shellCounts, note, highlightNeutron = false, lost
       return circle(x,y,outer ? 6 : 4.5,outer && count === 1 ? "#edab65" : blue,outer && count === 1 ? rust : blue);
     }).join("");
   }).join("") + circle(centreX,centreY,34,"#e5eeef",teal,2) +
-    text(160,114,protons + " p⁺",teal,21) + text(160,139,neutrons + " n",highlightNeutron ? rust : ink,21) +
-    (lostElectron ? circle(160,17,6,"white",rust,2) + line(155,21,165,12,rust,2) : "");
+    text(160,114,protons + " p⁺",teal,19) + text(160,137,neutrons + " n",highlightNeutron ? rust : ink,19) +
+    (lostElectron ? circle(160,14,6,"white",rust,2) + line(155,18,165,9,rust,2) : "");
   return picture(title,diagram(title + ". " + protons + " protons, " + neutrons + " neutrons, electron arrangement " + shellCounts.filter(Boolean).join(", ") + ".",drawing,320,229),note);
 }
 
@@ -217,6 +218,18 @@ export function year9OpeningSupplement(id) {
     const media = node("lesson-media");
     media.setAttribute("resource", "atom-symbol");
     return media;
+  }
+  if (id === "mitosis") {
+    return photo("onion-root-mitosis", "Cells dividing in an onion root tip",
+      "The root tip grows by mitosis. Most cells show a round nucleus. In a few, the chromosomes can be seen as dark threads: some lined up across the middle, some being pulled apart.");
+  }
+  if (id === "ionic-conduction") {
+    return photo("molten-salt", "A molten salt",
+      "This salt has been heated until it melted. As a solid its ions were held in place. Now they can move, so the liquid can conduct electricity.");
+  }
+  if (id === "periodic-table") {
+    return photo("potassium-water", "Potassium reacting with water",
+      "A Group 1 metal in water gives off hydrogen and leaves an alkaline solution, which turns the indicator pink. Lithium and sodium react in the same way, but less vigorously.");
   }
   return id === "energy-transfer" ? efficiencyNote() : id === "gas-exchange" ? maintainedGradient() : null;
 }
