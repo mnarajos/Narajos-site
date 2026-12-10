@@ -434,9 +434,9 @@ function simulationLink(unit,id){
  var eye=window.KeystoneHumanChallenge&&window.KeystoneHumanChallenge.icon?window.KeystoneHumanChallenge.icon("eye"):"";
  return '<p class="hb-model-link"><a data-hb-simulation href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener">'+eye+'Open simulation<span class="sr-only"> (opens in a new tab)</span></a></p>';
 }
-// The unit overview shows the simulation under the last bacteria lesson, so it can be found without opening a lesson first.
+// The unit overviews show the simulation under the last F170 bacteria lesson (4.1.4) and under F171 Area 2 (treating disease), so it can be found without opening a lesson first.
 function simulationRow(unit,id){
- if(unit!=="f170"||id!=="4.1.4")return "";
+ if(!((unit==="f170"&&id==="4.1.4")||(unit==="f171"&&id==="a2")))return "";
  return '<a class="lesson hb-lesson-link hb-lesson-sub" data-hb-simulation-row href="/human-biology/bacteria-antibiotics/" target="_blank" rel="noopener"><div><span class="hb-sub-kicker">Simulation</span><strong>Bacteria and antibiotics: open simulation<span class="sr-only"> (opens in a new tab)</span></strong></div></a>';
 }
 function relatedLinks(unit,id,origin,practice,label,back){
@@ -496,6 +496,7 @@ function areaLessons(unit,a,heading){
    }
    if(unit==="f171"&&a.code==="a2"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/2.1">Choosing a treatment</a><a class="button secondary" href="#catchup/f171/2.2">Managing symptoms and function</a><a class="button secondary" href="#catchup/f171/2.3">Prevention and early detection</a></div>';
+    h+=simulationRow(unit,a.code);
    }
    if(unit==="f171"&&a.code==="a4"){
     h+='<div class="companion-lesson-actions"><a class="button secondary" href="#catchup/f171/4.1">Choosing a physiological measurement</a><a class="button secondary" href="#catchup/f171/4.2.1">Interpreting screening results</a><a class="button secondary" href="#catchup/f171/4.2.2">Taking repeat measurements</a></div>';
