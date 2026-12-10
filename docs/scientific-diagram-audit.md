@@ -3617,3 +3617,37 @@ Rechecked the guided teaching view at 320, 768 and 1280 px. The schematic and de
 ### A-level osmosis learning graph follow-up
 
 Rechecked the `learn-graph` figure in its actual question at 320, 768 and 1280 px. The plotted +7, +3, −1 and −5% values agree with the adjacent accessible table; straight interpolation gives 0.275 mol dm⁻³, and the prompt states the straight-line assumption. The figure is hidden from assistive technology in favour of the table, which supplies the data without stating the assessed crossing. At each width, entering 0.275 and activating Check by keyboard returned correct feedback. A 320 px grayscale view retained the plotted line, points, dashed zero line and labels. Calculated plot-line and axis-text contrast against white is 6.22:1 and 13.12:1; the pale grid is supplementary. **Reviewed — no change.** Actual zoom, additional colour-vision simulation, manual screen-reader review and other placements remain outstanding. PR #230.
+
+### Remaining lessons audit, 10 December 2026
+
+Ran the diagram checklist over all 48 GCSE and 37 KS3 lesson pages and all 171 A-level concept pages at 390 px, with a script that flags text struck through by a line or shape, and text drawn below 13.5 px. Every figure flagged for an overlap was then looked at, because the script also flags labels that sit properly inside their own circles. All GCSE and KS3 lessons open with a figure.
+
+**Updated and verified — P1** (a label ran over its own line or shape, or an arrow struck a label). Each was checked again at 390 and 320 px:
+
+- GCSE photosynthesis inputs and product: the leaf is wider so “Glucose” sits inside it, and the arrows no longer touch “Water” and “Carbon dioxide”.
+- GCSE pondweed (both figures): “Gas” moved inside the collecting tube, clear of the beaker wall. “Pondweed” and “CO₂ in solution” moved down off the beaker base.
+- GCSE inverse square: lamp circles are large enough for “Lamp”, and the distance labels no longer touch the circles.
+- GCSE heating curve: “Melting” sits above the plateau, not on it.
+- GCSE carbon cycle: the arrows into the decomposers stop striking “Dead material”, the feeding arrow stops short of “Animals”, and the respiration curve starts clear of “Decomposers”.
+- GCSE menstrual hormones: oestrogen and progesterone now sit beside the ovary-to-uterus arrow, not over the uterus.
+- GCSE hormone feedback: “Pituitary” moved under its circle, and the feedback text has more room.
+- GCSE vaccine memory: “Vaccine” sits under its circle and the memory-cell circle is large enough for its label.
+- GCSE domestic electricity fault path: the metal case, fuse and fault-contact labels now fit their shapes.
+- GCSE dilution: “Add water” is on two lines between the beakers.
+- GCSE electrode half-equations: the ion circles are large enough for “Cu²⁺” and “OH⁻”.
+- GCSE half-life ratio: the ratio line no longer touches the bars.
+- GCSE alpha decay: the nucleus circles fit “238 / 92” and “234 / 90”.
+- GCSE ionising radiation: the atom circle fits “Atom”.
+- GCSE three emissions: the labels clear the alpha icon.
+- GCSE chromatography (both figures): “Pencil baseline” no longer crosses the beaker wall, and “8 cm” no longer crosses the paper edge.
+- GCSE velocity-time graphs: axis numbers raised from 13 to 16 units so they read at phone width.
+- KS3 gas exchange: “Air in the air sac” no longer crosses the sac outline, and the exchange surface labels are larger.
+- KS3 active transport: the “Root hair” label no longer touches a soil particle.
+- A-level spread around a mean: the dashed mean line no longer strikes “Narrower spread”.
+
+**Reviewed — no change.** The other flags were labels inside their own shapes: ion and atom symbols, numbered organelles, immune-contact nodes, glucose ring atoms and nucleotide letters. Also left: the thermometer and insulated-cup leader lines in GCSE reaction profiles (they touch the start of the label, which is still legible), the ruler “0” in the reaction-time figure, and the “Example: (1, 3)” label over pale grid lines in the A-level quadrat figure.
+
+**Deferred — P2.** Some shared A-level flow figures in `catchup-visuals.js` draw labels at 11 to 13 px on a phone, below the 14 px standard. They appear on about 17 concept pages: condensation and hydrolysis, the enzyme substrate-concentration graph (“Plateau” and the fixed-enzyme note), osmosis and water potential, vaccination and immune memory, the cardiac cycle, eukaryotic gene expression, the two stages of photosynthesis, the stages of aerobic respiration, the proton gradient and ATP synthase, and the reflex arc. Raising the sizes means re-laying out each figure, because several labels would no longer fit.
+
+**Coverage note.** `docs/catchup-visual-coverage-alevel.md` counts only shared figures, so it shows 151 of 171 A-level concepts with “No shared figure mapped”. In the rendered site, 149 of 171 concept pages show at least one figure before the learner starts. Of the other 22, 16 are passage-reading and consolidation pages. The rest are the microscope, active transport, cell-mediated response, B-cell and HIV pages, which have figures in their steps, and species and courtship behaviour, which has a photograph.
+
