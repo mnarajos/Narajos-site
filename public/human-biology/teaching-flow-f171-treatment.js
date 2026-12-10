@@ -118,6 +118,14 @@
       "Management therapy can reduce symptoms, help function or improve quality of life. A change in one outcome can be valuable even if the disease persists.",
       ["What can a therapy improve besides the disease itself?"], "Read the first paragraph and the diagram.");
 
+    const swallowing = mc("swallowing-support", "Apply", "A person with a long-term condition reports difficulty swallowing. Which professional could assess this difficulty and help with a suitable plan?", 1,
+      "A speech and language therapist.",
+      [["A therapist assessing only the person's balance.", "Balance assessment does not address the stated swallowing difficulty."],
+       ["A radiographer interpreting an image without assessing swallowing.", "The need described is support for swallowing."],
+       ["A pharmacist supplying only an antibiotic.", "An antibiotic is not the stated support for swallowing."]],
+      "Speech and language therapy can support swallowing as well as communication. An assessment can guide an individual plan.",
+      ["Which therapy includes swallowing?"], "Review the therapy roles above.");
+
     const set1 = [
       mc("dialysis", "Recall", "What does dialysis do in kidney failure?", 0,
         "Removes some wastes and fluid, replacing part of the function.",
@@ -169,6 +177,8 @@
       { type: "ask", id: "value", q: value },
       { type: "input", key: "dialysis", heading: "Dialysis and what a result shows", paragraphs: [lesson.explain[1], lesson.explain[2]] },
       { type: "set", id: "dialysis", heading: "Judge what the improvement shows", reteachInput: "dialysis", qs: set1 },
+      { type: "input", key: "therapy-roles", heading: "Choose support for the person's goals", paragraphs: [lesson.explain[3]] },
+      { type: "ask", id: "swallowing-support", q: swallowing },
       { type: "input", key: "worked", heading: "Linking a therapy to a measured function", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "input", key: "paragraph", heading: lesson.writing.title, paragraphs: paragraph(lesson) },
