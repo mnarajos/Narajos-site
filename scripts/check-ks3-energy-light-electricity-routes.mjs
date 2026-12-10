@@ -26,9 +26,10 @@ try {
         const teachingB = page.locator('#catchup-evidence .ks3-circuit').filter({hasText: 'Circuit B'}).first();
         assert.equal(await teachingB.locator('circle[cx="136"]').getAttribute('fill'), '#ffdf82', 'Learn shows the closed-circuit lamp lit');
       }
-      for (const name of ['Learn', 'Revise', 'Challenge (in development)']) {
+      for (const name of ['Learn', 'Revise', 'Challenge']) {
         assert.equal(new URL(await routes.getByRole('link', {name, exact: true}).getAttribute('href')).searchParams.get('guided'), '1');
       }
+      await page.goto(url(id) + '&route=challenge');
       const writing = page.locator('[data-ks3-transfer]');
       assert.match(await writing.innerText(), prompt, `${id}: original written task`);
       const draft = `${id} draft ${width}`;
@@ -37,8 +38,7 @@ try {
       assert.match(await writing.innerText(), model, `${id}: original model`);
       await page.reload();
       assert.equal(await writing.getByLabel('Your answer').inputValue(), draft, `${id}: draft restored`);
-      await page.goto(url(id) + '&route=challenge');
-      assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
+      assert(await page.getByRole('heading', {name: 'Challenge', exact: true}).isVisible());
       await page.getByRole('button', {name: 'Back to Revise'}).click();
       assert.equal(new URL(page.url()).searchParams.get('guided'), '1');
       assert(await page.locator('.school-check').getByRole('button', {name: 'Check', exact: true}).isVisible());
