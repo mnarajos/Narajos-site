@@ -142,6 +142,10 @@
 .catchup-picture img.catchup-photo[src$="/molten-salt.webp"] { max-width: 400px; margin-inline: auto; }
 .catchup-picture img.catchup-photo[src$="/potassium-water.webp"] { max-width: 400px; margin-inline: auto; }
 .catchup-picture img.catchup-photo-tile { aspect-ratio: 4 / 3; object-fit: contain; }
+@media (max-width: 40rem) {
+  .ks3-food-comparison .catchup-picture { display: flex; align-items: center; }
+  .ks3-food-comparison .catchup-picture img.catchup-photo { width: 6rem; height: 6rem; object-fit: contain; flex: none; }
+}
 .catchup-periodic { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: clamp(1px,.35vw,4px); margin: .4rem auto .6rem; max-width: 28rem; }
 .catchup-periodic span { background: #dbe6e5; border-radius: 1px; aspect-ratio: 1; }
 .catchup-periodic .catchup-group-one { background: #21636b; }

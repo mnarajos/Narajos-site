@@ -20,12 +20,12 @@ try {
       ['euk','eukCell',['nucleolus','rough endoplasmic reticulum','Golgi apparatus','mitochondrion','lysosome']],
       ['prok','prokA',['capsule','cell wall','flagellum','plasmid','circular DNA']],
       ['membrane','fluidMosaic',['glycoprotein','channel protein','cholesterol','glycolipid']],
-      ['humoral','antibodyFig',['antigen-binding site','variable region','constant region','disulfide bridge']],
+      ['humoral','antibodyFig',['antigen-binding site','variable region','constant region','disulfide bridge','light chain','heavy chain']],
       ['hiv','hivFig',['attachment protein','lipid envelope','capsid','RNA','reverse transcriptase']]
     ]) {
       await page.evaluate(([c,f]) => window.__auditShow(c,f),[concept,fig]);
       const svg = page.locator('svg[role="img"]').last();
-      assert.match(await svg.getAttribute('aria-label'), /Positions 1 to [45] point, respectively/);
+      assert.match(await svg.getAttribute('aria-label'), /Positions 1 to [456] point, respectively/);
       if (fig === 'prokA') assert.equal(await svg.locator('line[x1="272"][y1="100"][x2="286"][y2="100"]').count(),1);
       for (const [i,name] of labels.entries()) {
         await page.getByRole('button',{name,exact:true}).click();
