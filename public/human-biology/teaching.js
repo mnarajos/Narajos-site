@@ -92,7 +92,7 @@
     // A looping animation (see /assets/lesson-animation.js) shown in place of a still figure.
     if (item.animation) return '<lesson-animation resource="' + escape(item.animation) + '"></lesson-animation>';
     return '<figure class="hb-teach-photo"' + (item.assessmentSensitive ? ' data-hb-assessment-sensitive' : '') + '><div class="hb-teaching-diagram' + (item.compact ? ' hb-teaching-diagram-compact' : '') + '"' + (item.compact ? '' : ' role="region" tabindex="0" aria-label="Scrollable teaching diagram"') + '><img src="' + escape(item.src) + '" alt="' + escape(item.alt) +
-      '" width="' + item.width + '" height="' + item.height + '"></div>' + (item.compact ? '' : '<span class="hb-diagram-scroll-hint">Scroll sideways to see the whole diagram.</span>') + '<figcaption>' + escape(item.caption) + '</figcaption></figure>';
+      '" width="' + item.width + '" height="' + item.height + '"></div>' + (item.compact ? '' : '<span class="hb-diagram-scroll-hint">Scroll sideways to see the whole diagram.</span>') + (item.caption ? '<figcaption>' + escape(item.caption) + '</figcaption>' : '') + '</figure>';
   }
 
   function teachingDiagrams(items) {

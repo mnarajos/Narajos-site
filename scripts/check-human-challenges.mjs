@@ -19,6 +19,9 @@ load("human-biology/content-f170.js");
 load("human-biology/challenge-bank.js");
 load("human-biology/content-knowledge.js");
 load("human-biology/challenge-extension.js");
+load("human-biology/photo-questions.js");
+load("human-biology/exam-precision-questions.js");
+load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
 load("human-biology/challenge.js");
@@ -74,7 +77,7 @@ for(const id of baselineIds)assert(loadedIds.has(id),"Existing question missing:
 assert(db.questions.length>=baselineIds.length,"Question bank unexpectedly reduced");
 assert(db.questions.filter(q=>q.unit==="f170").length>=278,"F170 question bank unexpectedly reduced");
 assert(db.questions.filter(q=>q.unit==="f171").length>=240,"F171 question bank unexpectedly reduced");
-for(const u of ["f172","f173","f174","f175","f176","f177"])assert.equal(db.questions.filter(q=>q.unit===u).length,u==="f175"?15:["f172","f173","f176","f177"].includes(u)?14:13,u+" knowledge bank missing");
+for(const u of ["f172","f173","f174","f175","f176","f177"])assert(db.questions.filter(q=>q.unit===u).length>=(u==="f175"?15:["f172","f173","f176","f177"].includes(u)?14:13),u+" knowledge bank missing");
 assert.deepEqual([...new Set(db.questions.map(q=>q.type))].sort(),["best","diagram","match","multi","number","order","short","single","sort","written"].sort());
 const ids=new Set();
 const validUnits=new Set(["f170","f171","f172","f173","f174","f175","f176","f177"]);
@@ -167,7 +170,7 @@ for (const unit of ["f170", "f171"]) {
 }
 app.route("challenge/f170/core", html=>{main.innerHTML=html;});
 const legacyCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
-legacyCore.answers[legacyCore.queue[0]]={text:"saved draft"};
+legacyCore.answers[legacyCore.queue[legacyCore.queue.length-1]]={text:"saved draft"};
 data.set("narajos-human-challenge-v2-session",JSON.stringify(legacyCore));
 app.pause();
 app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
@@ -199,7 +202,7 @@ assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),lega
 app.route("challenge/f170/core", html=>{main.innerHTML=html;});
 const restoredCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
 assert.deepEqual(restoredCore.queue,legacyCore.queue,"Existing core session should resume unchanged");
-assert.equal(restoredCore.answers[legacyCore.queue[0]].text,"saved draft","Existing core draft should resume unchanged");
+assert.equal(restoredCore.answers[legacyCore.queue[legacyCore.queue.length-1]].text,"saved draft","Existing core draft should resume unchanged");
 app.discard();
 data.delete("narajos-human-challenge-v2-session-unit-revise-f170");
 data.delete("narajos-human-challenge-v2-session-unit-revise-f171");
@@ -555,7 +558,7 @@ for(const point of ladders.points){
  const first=JSON.parse(data.get("narajos-human-challenge-v2-session"));
  assert.equal(first.point,point.id);
  assert.deepEqual(first.queue.slice(0,2),[point.foundation,point.diagnostic]);
- assert(point.core.includes(first.queue[2]));assert.equal(first.queue[3],point.challenge);
+ assert(point.core.includes(first.queue[2]));assert.equal(first.queue.at(-1),point.challenge);assert(first.queue.length<=15,"Revise sets stay at 15 questions or fewer");
  assert(first.queue.every(id=>db.questions.find(q=>q.id===id).section===point.section));
  app.pause();app.route(r,h=>main.innerHTML=h);
  assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,first.queue,"Resume must preserve this sequence's selected variant");
@@ -565,7 +568,7 @@ for(const point of ladders.points){
   assert.deepEqual(second.queue,first.queue,"Fixed sequences must keep all scenarios in order");
  }else{
   assert.notEqual(second.queue[2],first.queue[2],"Repeat must rotate the same-idea core question");
-  assert.equal(db.questions.find(q=>q.id===second.queue[3]).level,"stretch");
+  assert.equal(db.questions.find(q=>q.id===second.queue.at(-1)).level,"stretch");
  }
  assert.equal(db.questions.find(q=>q.id===second.queue[0]).stage,"foundation");
 }

@@ -568,8 +568,8 @@ try{
  await desktop.getByRole("link",{name:"Skills Practice",exact:true}).click();
  await desktop.getByRole("link",{name:"All skills",exact:true}).click();
  await desktop.waitForURL("**/#skills");
- await desktop.locator(".k-skill-card").nth(13).waitFor();
- assert.equal(await desktop.locator(".k-skill-card").count(),14);
+ await desktop.locator(".k-skill-card").nth(18).waitFor();
+ assert.equal(await desktop.locator(".k-skill-card").count(),19);
  await screen(desktop,"human-skills-desktop");
  await desktop.locator('a[href="#skills/f170/magnification"]').click();
  await desktop.getByRole("heading",{name:"Worked example",exact:true}).waitFor();
@@ -1153,9 +1153,15 @@ try{
  const route="/human-biology/#challenge/f170/p-cell-stage-metaphase";
  await navPage.goto(base+route);
  let chosenCore;
- for(let i=0;i<4;i++){
+ // Answer the first two, then move to the final challenge question; the set can hold up to 15.
+ for(let i=0;i<3;i++){
   await navPage.locator(".k-question-view").waitFor();
-  const state=await navPage.evaluate(()=>JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session")));
+  let state=await navPage.evaluate(()=>JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session")));
+  if(i===2){
+   assert(state.queue.length<=15,"Revise sets stay at 15 questions or fewer");
+   state=await navPage.evaluate(()=>{const s=JSON.parse(localStorage.getItem("narajos-human-challenge-v2-session"));s.index=s.queue.length-1;s.phase="ask";localStorage.setItem("narajos-human-challenge-v2-session",JSON.stringify(s));return s;});
+   await navPage.reload();await navPage.locator(".k-question-view").waitFor();
+  }
   if(i===0){chosenCore=state.queue[2];assert((await navPage.locator(".k-sequence-note").innerText()).includes("1 ·"));}
   const task=await navPage.evaluate(id=>window.KeystoneHumanChallenges.questions.find(q=>q.id===id),state.queue[state.index]);
   if(task.type==="written"){

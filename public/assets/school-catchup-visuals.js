@@ -1,5 +1,6 @@
 import { airSac, arrow, blue, circle, compare, diagram, ink, line, node, periodicOutline,
   picture, rust, steps, teal, text, violet } from "./catchup-models.js";
+import { photo } from "./catchup-photos.js";
 
 function cells() {
   const host = node("div");
@@ -217,6 +218,18 @@ export function year9OpeningSupplement(id) {
     const media = node("lesson-media");
     media.setAttribute("resource", "atom-symbol");
     return media;
+  }
+  if (id === "mitosis") {
+    return photo("onion-root-mitosis", "Cells dividing in an onion root tip",
+      "The root tip grows by mitosis. Most cells show a round nucleus. In a few, the chromosomes can be seen as dark threads: some lined up across the middle, some being pulled apart.");
+  }
+  if (id === "ionic-conduction") {
+    return photo("molten-salt", "A molten salt",
+      "This salt has been heated until it melted. As a solid its ions were held in place. Now they can move, so the liquid can conduct electricity.");
+  }
+  if (id === "periodic-table") {
+    return photo("potassium-water", "Potassium reacting with water",
+      "A Group 1 metal in water gives off hydrogen and leaves an alkaline solution, which turns the indicator pink. Lithium and sodium react in the same way, but less vigorously.");
   }
   return id === "energy-transfer" ? efficiencyNote() : id === "gas-exchange" ? maintainedGradient() : null;
 }
