@@ -34,3 +34,4 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 - `f173-gel-electrophoresis.svg` (f173/a3, separation): fragments move from the negative wells towards the positive end; smaller ones move further.
 
 Checked against the diagram standard and rendered at 320 and 390 px.
+- `f173-tissue-prep.svg` (f173/a2, preparing): fix, section, stain, mount and examine, in order.
