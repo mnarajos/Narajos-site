@@ -844,3 +844,46 @@ html:has(.al-revision, .al-completed-review[open]) {
   overflow-wrap: normal;
   white-space: nowrap;
 }
+
+/* Keep single causal relationships together on narrow screens. */
+@media (max-width: 400px) {
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    justify-content: start;
+  }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-node:first-child { grid-area: 1 / 1; }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-edge { grid-area: 2 / 1; justify-self: center; transform: rotate(90deg); }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-edge-label { grid-area: 2 / 2; }
+  .al-causal-line:has(> .al-causal-node:nth-child(4):last-child) > .al-causal-node:last-child { grid-area: 3 / 1; }
+}
+
+/* Step-by-step lessons: a short input, then a checked question in its own card. */
+.al-model .al-step-heading { font-size: 1.05rem; margin-block: 0 .4rem; }
+.al-model .al-step > p { margin-block: 0 .6rem; }
+.al-step-check {
+  margin-block: .9rem .6rem;
+  padding: .8rem .9rem;
+  border: 1px solid var(--line, #97aaa5);
+  border-inline-start: 4px solid var(--acc, #276a62);
+  border-radius: .6rem;
+  background: var(--card, #fff);
+}
+.al-step-check .al-step-check-label {
+  font-size: .8rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted, #52656c);
+  margin-block: 0 .3rem;
+}
+.al-step-check .al-task-prompt { font-weight: 600; margin-block: 0 .5rem; }
+.al-step-check fieldset { border: 0; padding: 0; margin: 0 0 .4rem; }
+.al-step-check legend { font-size: .9rem; color: var(--muted, #52656c); margin-bottom: .2rem; }
+.al-step-check input[type="text"] { display: block; margin-top: .3rem; max-width: 10rem; min-height: 44px; }
+/* Keep the praise tick inline inside a step check (figure SVG rules would enlarge it). */
+.al-step-check .learning-feedback__icon { width: 1.9rem; height: 1.55rem; max-width: none; margin: 0 .22rem 0 0; display: inline-block; }
+/* Worked example attached to a posed question in a step-by-step lesson. */
+.al-step-worked { margin-top: .7rem; border-top: 1px solid var(--line, #97aaa5); padding-top: .5rem; }
+.al-step-worked > summary { cursor: pointer; font-weight: 650; color: var(--acc, #276a62); min-height: 44px; display: flex; align-items: center; }
+.al-step-worked ol { margin: .3rem 0 0; padding-left: 1.4rem; }
+.al-step-worked li { margin-bottom: .35rem; }

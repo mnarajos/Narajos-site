@@ -1,5 +1,5 @@
 import { airSac, arrow, blue, circle, compare, diagram, ink, line, node, periodicOutline,
-  picture, rust, steps, teal, text, violet } from "./catchup-models.js";
+  picture, red, rust, steps, teal, text, violet } from "./catchup-models.js";
 import { photo } from "./catchup-photos.js";
 
 export function cyclist(reduced, {showExplanation = true} = {}) {
@@ -80,7 +80,7 @@ function lightningModel() {
       ${arrow(85,151,sound ? 281 : light ? 126 : 104,151,rust,3)}
       ${text(5,125,"Light",blue,17,"start")}${text(5,156,"Sound",rust,17,"start")}`,320,169);
     return picture(["Both signals start together","Light reaches you first","Thunder arrives later"][stage],drawing,
-      ["Advance the model to follow the two signals.","Light is much faster in air.","The timing is illustrative. The same strike produced both signals."][stage]);
+      ["Press “Flash reaches you” to follow the two signals.","Light is much faster in air.","The timing is illustrative. The same strike produced both signals."][stage]);
   };
   const host = node("div");
   host.append(steps("Watch how the two signals travel", [
@@ -137,10 +137,10 @@ function respiration(root) {
     <ellipse cx="160" cy="109" rx="31" ry="15" fill="#e1ccea" stroke="${violet}" stroke-width="2"/>
     <path d="M138 108q5-11 10 0t10 0t10 0t10 0" fill="none" stroke="${violet}" stroke-width="2"/>
     ${line(160,125,160,207,violet,1.5)}${text(160,230,"Mitochondrion",violet,17)}
-    ${text(67,26,"Oxygen",blue)}${text(250,26,"Glucose",teal)}
-    ${arrow(78,35,139,93,blue)}${arrow(239,35,183,93,teal)}
-    ${arrow(134,117,63,175,blue)}${arrow(186,118,251,176,teal)}
-    ${text(69,199,"Carbon dioxide",blue,17)}${text(249,199,"Water",teal,17)}
+    ${text(67,26,"Oxygen",red)}${text(250,26,"Glucose",teal)}
+    ${arrow(78,35,139,93,red)}${arrow(239,35,183,93,teal)}
+    ${arrow(134,117,63,175,ink)}${arrow(186,118,251,176,blue)}
+    ${text(69,199,"Carbon dioxide",ink,17)}${text(249,199,"Water",blue,17)}
     `,320,245),
     root ? "Oxygen reaches the root cell from the soil. Aerobic respiration transfers energy for the cell’s activities."
       : "Oxygen arrives in the blood. Aerobic respiration transfers energy for muscle cell activities.");
@@ -190,11 +190,11 @@ function leaf(dark) {
       : "Carbon dioxide and water reach the leaf. Light transfers energy to the leaf. It makes glucose and releases oxygen.", `
     <path d="M108 118q20-75 121-73q2 105-95 94Z" fill="${dark ? "#c0d4cc" : "#b8d9a4"}" stroke="${teal}" stroke-width="3"/>
     <path d="M100 150l104-84 M146 115l3-30 M168 96l31 3" fill="none" stroke="${teal}" stroke-width="3"/>
-    ${arrow(29,76,115,91,blue)}${text(60,40,"Carbon",blue,17)}${text(60,60,"dioxide",blue,17)}
+    ${arrow(29,76,115,91,ink)}${text(60,40,"Carbon",ink,17)}${text(60,60,"dioxide",ink,17)}
     ${arrow(27,128,100,128,blue)}${text(56,149,"Water",blue,17)}
-    ${dark ? text(190,29,"No light reaches the leaf",rust,15) : arrow(163,27,163,55,rust)+text(163,22,"Light",rust)}
-    ${dark ? "" : arrow(223,85,298,85,teal)+text(270,71,"Oxygen",teal,17)}
-    ${text(163,183,dark ? "Photosynthesis stops" : "Glucose is made in the leaf",teal)}`,320,198),
+    ${dark ? text(208,19,"No light",rust,18)+text(208,39,"reaches the leaf",rust,18) : arrow(163,27,163,55,rust)+text(163,22,"Light",rust)}
+    ${dark ? "" : arrow(223,85,298,85,red)+text(270,71,"Oxygen",red,17)}
+    ${dark ? text(163,188,"Photosynthesis stops",teal,20) : text(163,185,"Glucose is made",teal,20)+text(163,207,"in the leaf",teal,20)}`,320,220),
     dark ? "There is no light energy for photosynthesis. Respiration continues." : "Light supplies energy for photosynthesis.");
 }
 
@@ -226,6 +226,18 @@ function metals(reversed) {
   return host;
 }
 
+// The three-group comparison answers the opening question. Keep the complete
+// table one tap away so it does not add a sideways-scrolling grid of 118
+// elements before the teaching starts, especially on phones.
+function optionalPeriodicTable() {
+  const details = document.createElement("details");
+  details.className = "ks3-full-periodic";
+  const summary = document.createElement("summary");
+  summary.textContent = "Show the complete periodic table (optional)";
+  details.append(summary, periodicOutline());
+  return details;
+}
+
 const openingModels = {
   forces: () => cyclist(false),
   reproduction: () => steps("Follow pollen through the flower",[
@@ -234,7 +246,7 @@ const openingModels = {
   "chemical-reactions": () => reaction(false),
   "light-and-sound": lightningModel,
   "health-and-lifestyle": food,
-  "periodic-table": periodicOutline,
+  "periodic-table": optionalPeriodicTable,
   "work-done": () => cartModel(false),
   respiration: () => respiration(false),
   "earth-structure": () => rocks(false),
@@ -248,7 +260,7 @@ const changedModels = {
   reproduction: () => flower(true),
   "chemical-reactions": () => reaction(true),
   "light-and-sound": vacuum,
-  "periodic-table": periodicOutline,
+  "periodic-table": optionalPeriodicTable,
   "separating-techniques": evaporation,
   "work-done": () => cartModel(true),
   respiration: () => respiration(true),

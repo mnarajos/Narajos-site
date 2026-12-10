@@ -3,16 +3,17 @@ import {existsSync,readFileSync} from 'node:fs';
 import {chromium} from 'playwright';
 import {servePublic} from './browser-test-site.mjs';
 const ids=['lightdep','chemios','calvin','limiting','chromat','dcpip','glycolysis','anaerobic','krebs','oxphos','substrates','respiro','biomass','productivity','farming','nitrogen','phosphorus','fertil'];
+const learnHref=id=>['nitrogen','phosphorus','fertil'].includes(id)?`#nutrient-${id}?route=learn`:`#catchup-a5-${id}`;
 const {server,base}=await servePublic();
 const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
 const app=base+'/alevel/';
 try{
  const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(app+'#topic-a5');
- const rendered=await page.locator('.concept-links a[href^="#catchup-a5-"]').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href').slice('#catchup-a5-'.length)).sort());
- assert.deepEqual(rendered,[...ids].sort(),'all Topic 5 mappings are covered');
+ const rendered=await page.locator('.concept-links a').evaluateAll(links=>links.filter(a=>a.textContent.trim().startsWith('Learn')).map(a=>a.getAttribute('href')).sort());
+ assert.deepEqual(rendered,ids.map(learnHref).sort(),'all Topic 5 mappings are covered');
  for(const id of ids){
-  const learn='#catchup-a5-'+id,revise='#lesson-a5-'+id;
+  const learn=learnHref(id),revise='#lesson-a5-'+id;
   const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="${learn}"]`)});
   assert.equal(await card.count(),1,`${id}: card`);
   const title=(await card.locator('h3 a').innerText()).trim();
@@ -170,7 +171,7 @@ try{
   await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
   await p.locator('#qf').waitFor();assert(await oxygen.isChecked(),'RP9 simulator leaves original draft intact');
   const seekTarget=async(id,href,alternate,related=false)=>{
-   await p.goto(app+'#topic-a5');await p.locator(`h3 a[href="#catchup-a5-${id}"]`).waitFor();
+   await p.goto(app+'#topic-a5');await p.locator(`h3 a[href="${learnHref(id)}"]`).waitFor();
    await p.goto(app+`#lesson-a5-${id}`);
    if(await p.locator('#go').count())await p.locator('#go').press('Enter');
    await p.locator('#qf').waitFor();

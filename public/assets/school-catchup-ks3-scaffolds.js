@@ -21,7 +21,7 @@ export const ks3Scaffolds = {
     {},
     {guide: "The syringe is sealed and the temperature stays the same. Track what changes about the space between the walls.",
       reference: {label: "Gas particles before and after compression", render: compressedGas}},
-    {...q("The same gas is in a sealed piston. The piston moves out and the gas keeps the same temperature. What happens to the pressure?", "It falls because wall collisions become less frequent.",
+    {...q("The same gas is sealed in a cylinder with a piston. The piston moves out and the gas keeps the same temperature. What happens to the pressure?", "It falls because wall collisions become less frequent.",
       "The same particles move at the same average speed in a larger volume. They reach the walls less often.",
       ["It rises because the gas has more room to move.", "With more space between the walls, particles travel farther before reaching a wall."],
       ["It stays the same because the temperature is fixed.", "Average speed stays the same, but changing the volume changes the rate of wall collisions."]),
@@ -46,7 +46,7 @@ export const ks3Scaffolds = {
       "Opposite forces subtract: 40 N − 40 N = 0 N.", "The cyclist is already moving. With zero resultant force, they continue at the same speed in a straight line."),
       reference: {label: "Force diagram", render: () => cyclist(false, {showExplanation: false})}},
     {guide: "Subtract the smaller force from the larger one. Compare the direction of the larger arrow with the cyclist’s motion.",
-      worked: worked("When forces are unequal", "If 35 N acts forwards and 25 N acts backwards, the resultant is 10 N forwards.",
+      worked: worked("A different unequal-force example", "If 35 N acts forwards and 25 N acts backwards, the resultant is 10 N forwards.",
         "The resultant is in the direction of motion, so the cyclist speeds up."),
       reference: {label: "Force diagram", render: () => cyclist(true, {showExplanation: false})}},
     {clue: "Compare the sizes of the forces before deciding what friction does to the motion.", hint: "Subtract 30 N from 70 N. The resultant points towards the larger force."}
@@ -68,7 +68,7 @@ export const ks3Scaffolds = {
       "At the muscle, oxygen diffuses out of the blood and into muscle cells."), visual: oxygenRoute}},
     {guide: "Find the long middle leg of the journey. Which part moves oxygen around the body?",
       reference: {label: "Oxygen’s route", render: () => oxygenRoute(false)}},
-    {clue: "Blood already brings oxygen to the muscle. Think about what lets it cross the short gap into a cell.", hint: "Oxygen moves down its concentration gradient."}
+    {clue: "Blood already brings oxygen to the muscle. Think about what lets it cross the short gap into a cell.", hint: "Oxygen diffuses from where it is more concentrated to where it is less concentrated."}
   ],
   "separating-techniques": [
     {worked: {...worked("Recover salt and sand", "Stir in water. The salt dissolves and the sand stays solid.",
@@ -112,8 +112,8 @@ export const ks3Scaffolds = {
       clue: "Start with one pair. Use Y to connect both comparisons.", hint: "The first result puts Y above X. The second puts Z above Y."}
   ],
   "work-done": [
-    {worked: worked("Find the work done on Cart A", "The 10 N push acts along the 2 m movement.", "Work done = force × distance, so 10 N × 2 m = 20 J."),
-      guide: "Use the same method with the distance for Cart B.", diagram: {...bars("Both carts are pushed with 10 N", ["Cart A", 2, "m"], ["Cart B", 4, "m"]), max: 4}}
+    {worked: worked("Find the work done on Trolley A", "The 10 N push acts along the 2 m movement.", "Work done = force × distance, so 10 N × 2 m = 20 J."),
+      guide: "Use the same method with the distance for Trolley B.", diagram: {...bars("Both trolleys are pushed with 10 N", ["Trolley A", 2, "m"], ["Trolley B", 4, "m"]), max: 4}}
   ],
   electricity: [
     {diagram: {type: "circuits", caption: "Circuit A and Circuit B before changing either switch", neutralLamp: true},
@@ -129,7 +129,7 @@ export const ks3Scaffolds = {
     {guide: "Divide distance by time to find the distance covered in one second."},
     {},
     {clue: "Compare how far each pupil travels in one second.", hint: "Calculate 20 ÷ 4 for P, and 20 ÷ 5 for Q.",
-      diagram: {caption: "Readings from two straight distance–time lines", headers: ["Pupil", "Distance", "Time"], rows: [["P", "20 m", "4 s"], ["Q", "20 m", "5 s"]]}}
+      diagram: {caption: "Distance and time for two pupils running at steady speeds", headers: ["Pupil", "Distance", "Time"], rows: [["P", "20 m", "4 s"], ["Q", "20 m", "5 s"]]}}
   ]
 };
 
@@ -227,7 +227,7 @@ export function withKS3Scaffolds(id, steps, renderVisual) {
         "energy-transfers": () => renderVisual({...figure, reference: true}),
         forces: index === 0 ? () => cyclist(false) : unequalForces,
         "balanced-moments": () => seesaw("10 N", "2 m", "10 N", "3 m"),
-        "work-done": () => ks3CatchupModel("work-done", true),
+        "work-done": () => renderVisual({...figure, reference: true}),
         "separating-techniques": filtrationWorked
       };
       if (map[id]) result.worked = {...result.worked, visual: map[id]};

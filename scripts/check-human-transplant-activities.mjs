@@ -20,12 +20,10 @@ export async function checkHumanTransplantActivities(browser, base) {
     await page.emulateMedia({reducedMotion: "reduce"});
     await page.goto(`${base}/human-biology/`);
     await f170();
-    await main.getByText("More practice options", {exact: true}).click();
     await main.getByRole("link", {name: "Build Understanding", exact: true}).click();
     await activity(kidneyTitle).waitFor();
     assert(await activity(judgementTitle).isVisible());
     await main.getByRole("link", {name: /Unit overview/}).click();
-    await main.getByText("More practice options", {exact: true}).click();
     await main.getByRole("link", {name: "Skills Practice", exact: true}).click();
     await activity(kidneyTitle).click();
     await main.getByRole("heading", {name: kidneyTitle}).waitFor();
@@ -35,7 +33,7 @@ export async function checkHumanTransplantActivities(browser, base) {
     await page.getByRole("link", {name: "Overview", exact: true}).click();
     await f170();
     await main.getByRole("link", {name: /Human physiology, organs, and systems/}).click();
-    await main.getByRole("link", {name: /2\.1\.4.*Transplants and artificial organs/}).click();
+    await main.getByRole("link", {name: /2\.1\.4.*Transplanted and artificial organs/}).click();
     await activity(kidneyTitle).click();
     await main.getByRole("img", {name: /Blood creatinine concentration \(µmol\/L\).*days after transplant/i}).waitFor();
     await main.getByText("Graph values in a table", {exact: true}).press("Enter");
@@ -93,6 +91,8 @@ export async function checkHumanTransplantActivities(browser, base) {
 
     await page.getByRole("link", {name: "Overview", exact: true}).click();
     await f170();
+    // The F170 unit page no longer lists transplant activities; they stay on Build Understanding, lesson 2.1.4 and Skills.
+    await main.getByRole("link", {name: "Build Understanding", exact: true}).click();
     await activity(judgementTitle).click();
     await main.getByRole("heading", {name: judgementTitle}).waitFor();
     for (const [conclusion, mechanism] of [["benefit", "waste"], ["risk", "water"]]) {

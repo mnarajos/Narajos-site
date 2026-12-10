@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
+import { completeInlineLesson } from './senior-lesson-helpers.mjs';
 
 const pairs = [
   {id:'cells', learn:'cell-structures', title:'Animal and plant cells', learnTitle:'Cell structures'},
@@ -55,7 +56,7 @@ try {
     await page.waitForURL(`**/science-catch-up/lesson/?topic=${pair.learn}&from=gcse`);
     assert.match(await page.locator('h1').innerText(),new RegExp(pair.learnTitle,'i'));
     assert.equal(await page.locator('.resource-breadcrumb').getByRole('link',{name:'Cell biology'}).getAttribute('href'),'/gcse/#topic-b1');
-    const backToRevise=page.getByRole('link',{name:`Revise: ${pair.title}`});
+    const backToRevise=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:`Revise: ${pair.title}`});
     assert.equal(await backToRevise.getAttribute('href'),`/gcse/#lesson-b1-${pair.id}`);
     await backToRevise.press('Enter');
     await page.waitForURL(`**/gcse/#lesson-b1-${pair.id}`);
@@ -70,12 +71,12 @@ try {
     await page.goto(base+`/science-catch-up/lesson/?topic=${pair.learn}`);
     assert.equal(await page.locator('.school-breadcrumb').getAttribute('href'),'/science-catch-up/?year=9');
     assert.match(await page.locator('.school-breadcrumb').innerText(),/Year 9/);
-    assert.equal(await page.getByRole('link',{name:`Revise: ${pair.title}`}).getAttribute('href'),`/gcse/#lesson-b1-${pair.id}`);
+    assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:`Revise: ${pair.title}`}).getAttribute('href'),`/gcse/#lesson-b1-${pair.id}`);
   }
   await page.goto(base+'/gcse/#lesson-b1-osmosis2');
   assert(await page.locator('#qf').isVisible(), 'Osmosis practical and data direct link still works');
   await page.goto(base+'/gcse/#topic-b1');
-  assert.equal(await page.locator('.concept').filter({has:page.locator('a[href="#lesson-b1-osmosis2"]')}).locator('.b1-routes').count(),0,'Part 2 is not linked to introductory Learn');
+  assert.equal(await page.locator('.concept').filter({has:page.locator('a[href="#lesson-b1-osmosis2"]')}).locator('.b1-routes a[aria-label^="Learn"]').count(),0,'Part 2 is not linked to introductory Learn');
   // Each actual question offers its corresponding teaching and returns to it.
   for (const pair of pairs) {
     await page.goto(base+`/gcse/#lesson-b1-${pair.id}`);
@@ -134,13 +135,7 @@ try {
   // direct entry and from a suspended question. Broader pairs are checked below.
   const cellAnswers=['Ribosomes','Mitochondria','Its job is absorption, and it usually grows out of the light.','A'];
   async function completeCellLesson(surface) {
-    for (let i=0;i<cellAnswers.length;i++) {
-      await surface.locator('.school-current-stage').getByRole('button',{name:'Check',exact:true}).press('Enter');
-      const dialog=surface.locator('dialog.school-check');
-      await dialog.locator(`input[name="answer"][value=${JSON.stringify(cellAnswers[i])}]`).check();
-      await dialog.getByRole('button',{name:'Check answer',exact:true}).press('Enter');
-      await dialog.getByRole('button',{name:i===cellAnswers.length-1?'Finish guided checks':'Continue',exact:true}).press('Enter');
-    }
+    await completeInlineLesson(surface,cellAnswers);
     await surface.locator('.school-completion').waitFor();
   }
   await page.evaluate(() => localStorage.removeItem('narajos.catchup.v1.9.cell-structures'));

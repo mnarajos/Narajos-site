@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RP1 colorimeter and initial rate – Narajos</title>
+<meta name="description" content="Use a simulated colorimeter and progress curves to compare initial rates and endpoint times.">
+<link rel="canonical" href="https://narajos.com/alevel/enzyme-rate/colorimeter/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Narajos"><meta property="og:title" content="RP1 colorimeter and initial rate – Narajos"><meta property="og:description" content="Use a simulated colorimeter and progress curves to compare initial rates and endpoint times."><meta property="og:url" content="https://narajos.com/alevel/enzyme-rate/colorimeter/"><meta property="og:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="RP1 colorimeter and initial rate – Narajos"><meta name="twitter:description" content="Use a simulated colorimeter and progress curves to compare initial rates and endpoint times."><meta name="twitter:image" content="https://narajos.com/assets/social/alevel-v1.png"><meta name="twitter:image:alt" content="Narajos Keystone logo with AQA A-level Biology">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/assets/home-link.css"><link rel="stylesheet" href="/assets/learning-feedback.css">
+<style>
+/* Narajos.com site tokens and components, copied from the RP11 page so this page matches it. */
+:root{--bg:#F8F7F3;--card:#fff;--ink:#1F2937;--brand:#0a6b66;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--amb:#d98a2b;--amb-soft:#fff0dc;--grey-soft:#ecebe6;--focus:#1f4fd1;color-scheme:light dark;
+--shadow:0 1px 2px rgba(28,28,30,.05),0 4px 14px rgba(28,28,30,.05);--tc:#2e7a33;
+--o2:#2f6fb5;--co2:#b8691c;--cc:#4a5565;--water:#d6eaf8;--susp:#f7f1d6;--oil:#f0cf5e;--yeast:#c9a86a;--yeast-b:#a49d90;--yeast-s:#7d6536;--pellet:#f4f1ea;--dye:#c2513b;--bung:#5a6372;--glass:#fbfdff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}}
+:root[data-theme=dark]{color-scheme:dark;--brand:#5ccfc4;--bg:#131518;--card:#1c1f23;--ink:#eceef0;--muted:#b6b9c0;--line:#3b3f46;--acc:#5ccfc4;--acc-ink:#0b1a19;--acc-soft:#163331;--good:#80dc99;--good-soft:#15301e;--bad:#ff9d93;--bad-soft:#3a1d1a;--warn-soft:#3a3218;--amb:#d39a52;--amb-soft:#3a2a15;--grey-soft:#26292d;--focus:#9db9ff;--shadow:0 1px 2px rgba(0,0,0,.4);--tc:#8fd694;
+--o2:#8db6f2;--co2:#f0a271;--cc:#b4bdc9;--water:#1f3a4d;--susp:#3a3624;--oil:#8a7420;--yeast:#a8875a;--yeast-b:#6f6a62;--yeast-s:#d8c08e;--pellet:#cfcac0;--dye:#e2735c;--bung:#8a93a3;--glass:#20252b}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+header.top{background:var(--card);border-bottom:1px solid var(--line)}
+.top-inner{display:flex;align-items:center;padding-top:.55rem;padding-bottom:.55rem}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem;min-height:44px;display:inline-flex;align-items:center}
+.brand .btxt{display:flex;flex-direction:column;line-height:1.15}.brand .eyebrow{display:block;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.brand .logo{width:2.3em;height:1.45em;margin-right:.45rem;flex:none}
+.lg-arch{fill:var(--ink);stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round}
+main{padding-top:1.25rem;padding-bottom:2rem}
+h1{font-size:1.6rem;line-height:1.2;margin:.25rem 0 .5rem;font-weight:800;letter-spacing:-.01em;border-bottom:4px solid var(--tc);padding-bottom:.35rem;display:inline-block}
+h2{font-size:1.25rem;margin:1.5rem 0 .6rem}
+h3{font-size:1.06rem;margin:0 0 .4rem}
+.lead{color:var(--muted)}
+.spec{color:var(--muted);font-size:.86rem;margin:.15rem 0 .3rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:.55rem 1.1rem;border-radius:12px;border:2px solid var(--acc);background:var(--card);color:var(--acc);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 3px 0 rgba(28,28,30,.18);transition:transform .08s,box-shadow .08s}
+.btn.primary{background:var(--acc);color:var(--acc-ink);box-shadow:0 4px 0 rgba(0,0,0,.28)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(28,28,30,.18)}
+.btn:disabled{opacity:.45;cursor:default;transform:none}
+.btn[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}
+.seg{display:inline-flex;flex-wrap:wrap;border:2px solid var(--acc);border-radius:999px;overflow:hidden}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;min-height:40px;padding:.3rem .9rem;font-weight:700;font-size:.92rem;color:var(--acc)}
+.seg input:checked+span{background:var(--acc);color:var(--acc-ink)}
+.seg input:focus-visible+span{outline:3px solid var(--focus);outline-offset:-5px}
+.seg input:disabled+span{opacity:.55;cursor:default}
+.note{background:var(--warn-soft);border-radius:10px;padding:.65rem .85rem;font-size:.93rem;margin:1rem 0}
+.gate{background:var(--acc-soft);padding:.6rem .8rem;border-radius:10px;margin:.8rem 0 0}
+.badge{font-size:.78rem;padding:.08rem .55rem;border-radius:99px;background:var(--warn-soft);color:var(--ink);border:1px solid var(--line);font-weight:700}
+.opt{display:flex;align-items:flex-start;gap:.75rem;padding:.75rem 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--line);border-radius:12px;cursor:pointer;box-shadow:0 3px 0 var(--line);transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--tc)}
+.opt input{width:1.3rem;height:1.3rem;margin:.15rem 0 0;flex:none;accent-color:var(--acc)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt .otext{flex:1}
+.mark{font-weight:700;font-size:.9rem;white-space:nowrap}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.right .mark{color:var(--good)}.wrong .mark{color:var(--bad)}
+.opt.out{opacity:.6;cursor:default}
+fieldset.q{border:0;padding:0;margin:0;min-width:0}
+fieldset.q legend{font-size:1.1rem;font-weight:700;line-height:1.4;margin-bottom:.4rem;padding:0}
+.fb{border-radius:14px;padding:.2rem 1rem .7rem;margin:.6rem 0;border:2px solid}
+.fb.good{background:var(--good-soft);border-color:var(--good)}
+.fb.bad{background:var(--bad-soft);border-color:var(--bad)}
+.fb.good.new{animation:pop .4s ease-out}.fb.bad.new{animation:nudge .3s ease-in-out}
+.fb.idk{background:var(--acc-soft);border-color:var(--acc)}
+.fb h3{margin:.6rem 0 .3rem;font-size:1.1rem}
+@keyframes pop{0%{transform:scale(.94);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-6px)}70%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.good,.fb.bad{animation:none}}
+input[type=text]{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+.numlab{font-weight:700;display:block;margin:.3rem 0}
+.numrow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.numrow input{max-width:12rem}
+.unit{font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.chip{font:inherit;min-height:44px;padding:.45rem .85rem;border:2px solid var(--line);border-radius:12px;background:var(--card);color:inherit;cursor:pointer;box-shadow:0 2px 0 var(--line);font-weight:600}
+.chip.sel{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.chip .tick{color:var(--good);font-weight:800}.chip.sel .tick{color:inherit}
+.fig{margin:.25rem 0 1rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.6rem;box-shadow:var(--shadow)}
+.fig table{border-collapse:collapse;margin:.4rem 0;font-size:.92rem;width:100%}
+.fig caption{caption-side:top;text-align:left;font-size:.88rem;color:var(--muted);padding-bottom:.35rem}
+.fig th,.fig td{border:1px solid var(--line);padding:.25rem .6rem;text-align:left}
+.fig td.n{text-align:right;font-variant-numeric:tabular-nums}
+.f-ink{stroke:var(--ink);fill:none;stroke-width:2}
+.f-thin{stroke:var(--ink);fill:none;stroke-width:1.3}
+.f-txt{fill:var(--ink);font:600 15px system-ui,sans-serif}
+.f-sm{fill:var(--muted);font:500 12px system-ui,sans-serif}
+.f-grid{stroke:var(--line);stroke-width:1}
+.f-axis{stroke:var(--ink);stroke-width:1.6}
+.f-line{fill:none;stroke:var(--acc);stroke-width:2.5}
+.f-line2{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-dasharray:7 4}
+.f-zero{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 3}
+.f-dot{fill:var(--acc)}.f-dot2{fill:var(--ink)}
+/* Page-specific: task cards, apparatus, controls */
+.task{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tc);border-radius:14px;padding:.85rem 1rem;margin:.75rem 0;box-shadow:var(--shadow)}
+.task.done{border-left-color:var(--good)}
+.task p{margin:.3rem 0}
+.task .need{font-size:.93rem;margin:.5rem 0}
+.task .row{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+.msg{color:var(--bad);font-weight:700;margin:.4rem 0 0}.msg:empty{display:none}
+.ok{color:var(--good);font-weight:700}.notyet{color:var(--muted);font-weight:600}
+.readout{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline;padding:.1rem .2rem .4rem}
+.readout b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.readout .st{margin-left:auto;font-size:.9rem;font-weight:700;padding:.15rem .6rem;border-radius:99px;background:var(--acc-soft)}
+.app svg{display:block;width:100%;height:auto;max-width:34rem;margin:0 auto}
+.runbar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0 .2rem}
+.runbar .btn{flex:1 1 7rem}
+.legend{display:flex;flex-wrap:wrap;gap:.3rem 1rem;font-size:.9rem;margin:.3rem .2rem}
+.legend svg{width:2.2rem;height:1rem;vertical-align:-.2em}
+.tally{font-size:.9rem;color:var(--muted);margin:.2rem .2rem 0}
+.ctrls{display:grid;gap:.7rem;margin:.3rem 0}
+.ctrls .cl{font-weight:700;font-size:.93rem;margin:0 0 .25rem}
+.ctrls fieldset{border:0;margin:0;padding:0;min-width:0}
+.ctrls .seg{border-radius:14px}
+.gsvg svg{display:block;width:100%;height:auto;max-width:28rem;margin:0 auto}
+.gsvg .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+.a-water{fill:var(--water)}.a-susp{fill:var(--susp)}.a-oil{fill:var(--oil);opacity:.9}
+.a-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1}.boiled .a-cell{fill:var(--yeast-b)}
+.a-pel{fill:var(--pellet);stroke:var(--ink);stroke-width:1}
+.a-gauze{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.a-glass{fill:var(--glass);stroke:var(--ink);stroke-width:2}
+.a-bung{fill:var(--bung)}
+.a-cap{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round}
+.a-bore{fill:none;stroke:var(--glass);stroke-width:4;stroke-linecap:round}
+.a-dye{stroke:var(--dye);stroke-width:4.5;stroke-linecap:butt}
+.m-o2{fill:var(--o2)}.m-co2{fill:var(--co2)}.m-c{fill:var(--cc)}
+.a-note{fill:var(--ink);font:700 12px system-ui,sans-serif}
+
+/* Wide screens: tasks beside the apparatus, results side by side */
+@media (min-width:68rem){.wrap{max-width:78rem}
+ .lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.5rem;align-items:start}
+ .col-app{position:sticky;top:.75rem;max-height:calc(100vh - 1.5rem);overflow-y:auto;padding:0 .3rem .3rem}
+ .col-app>h2:first-child,.col-tasks>.chips:first-child{margin-top:0}
+ .res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;align-items:start}
+ .lead{max-width:60rem}
+ .col-app .app svg{max-width:27rem}}
+/* RP9 v2: sections, panels, paired examples, worked examples, written answers */
+.phases{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.phases .ph{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75;margin-right:.25rem}
+.ptabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 .5rem}
+.sechead{margin-bottom:.4rem}.sechead h2{margin:.1rem 0 .2rem}.sechead .phase{margin:0;font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--tc)}
+.prog{margin:.2rem 0;font-size:.88rem;color:var(--muted)}.pbar{height:6px;border-radius:9px;background:var(--grey-soft);overflow:hidden}.pbar span{display:block;height:100%;background:var(--tc)}
+.task h3{margin:.1rem 0 .5rem;font-size:1.08rem}
+.steps{margin:.3rem 0 .6rem;padding-left:1.3rem}.steps li{margin:.35rem 0}
+.worked{background:var(--acc-soft);border-radius:10px;padding:.55rem .85rem;margin:.6rem 0}.worked p{margin:.25rem 0}.wlab{font-weight:800;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--acc)}
+.fresh{font-weight:800;color:var(--acc);margin:.2rem 0}
+.help{margin:.4rem 0 0}.hint{background:var(--warn-soft);border-radius:10px;padding:.5rem .8rem}
+fieldset.q legend.sub{font-size:1rem;margin-top:.6rem}
+.donelist{margin:.8rem 0;font-size:.93rem}.donelist summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}.donelist li{margin:.25rem 0}
+.badge.b-ind{background:var(--good-soft);border-color:var(--good)}.badge.b-sup{background:var(--amb-soft);border-color:var(--amb)}.badge.b-self{background:var(--acc-soft);border-color:var(--acc)}
+.btn.small{min-height:40px;padding:.35rem .8rem;font-size:.92rem}
+textarea{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.55rem .7rem;width:100%;resize:vertical}
+textarea:disabled{opacity:.85}
+.crit{margin:.7rem 0}.copt{display:flex;gap:.6rem;align-items:flex-start;padding:.5rem .7rem;margin:.35rem 0;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.copt input{width:1.25rem;height:1.25rem;flex:none;margin-top:.15rem;accent-color:var(--acc)}.copt em{display:block;font-style:normal;font-size:.85rem;font-weight:700}
+.pair{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+@media (min-width:34rem){.pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.pcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.6rem;display:flex;flex-direction:column;gap:.4rem}
+.pcard h4{margin:0;font-size:1rem;color:var(--tc)}.pcard svg{width:100%;height:auto;display:block}.pres{margin:0;font-size:.93rem}
+.info{background:var(--warn-soft);border-radius:10px;padding:.6rem .85rem;font-size:.95rem}
+#p-task svg{width:100%;height:auto;display:block;max-width:34rem;margin:0 auto}
+.figh{margin:.2rem .2rem .4rem;font-size:1rem}.sumh{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}
+#assume ul{margin:.4rem 0 .2rem;padding-left:1.2rem}#assume li{margin:.3rem 0}
+.f-open{fill:var(--card);stroke:var(--ink);stroke-width:1.6}
+.a-tube{fill:none;stroke:var(--ink);stroke-width:2}.a-therm{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.a-thermb{fill:var(--dye);stroke:var(--ink);stroke-width:1.2}
+.a-bubble{fill:none;stroke:var(--ink);stroke-width:.9;opacity:.65}
+.m-sol{fill:var(--susp);opacity:.55}.m-cell{fill:var(--yeast);stroke:var(--yeast-s);stroke-width:1.2}
+.k-mbb{fill:#2858be;stroke:var(--ink);stroke-width:.8}.k-mbr{fill:var(--card);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.k-o2{fill:var(--o2)}.k-co2{fill:var(--co2)}.k-c{fill:var(--cc)}.k-fl{fill:none;stroke:var(--amb);stroke-width:1.5}
+.a-koh{fill:#cfe3ef;stroke:var(--ink);stroke-width:.8}.a-chemx{fill:#e7d9f2;stroke:var(--ink);stroke-width:.8}
+.a-seed{fill:#c9a86a;stroke:var(--ink);stroke-width:.8}.a-bead{fill:var(--card);stroke:var(--ink);stroke-width:1}.a-louse{fill:#7a7f87;stroke:var(--ink);stroke-width:.8}
+.a-plunger{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1}.a-dyeline{fill:none;stroke:var(--dye);stroke-width:4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-koh{fill:#2a4352}:root:not([data-theme=light]) .a-chemx{fill:#3f3150}}
+:root[data-theme=dark] .a-koh{fill:#2a4352}:root[data-theme=dark] .a-chemx{fill:#3f3150}
+/* RP11 glucose calibration */
+.t-glass{fill:none;stroke:var(--ink);stroke-width:1.4}.t-lab{font-size:10px}.t-rack{fill:var(--bung)}
+.t-bath{fill:var(--card);stroke:var(--ink);stroke-width:1.4}.t-bathw{fill:var(--water);opacity:.7}
+.t-bottle{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.t-barrel{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}
+.t-cuv{fill:var(--glass);stroke:var(--ink);stroke-width:1.1}.t-fp{fill:rgba(120,110,100,.35);stroke:none}
+.t-colo{fill:var(--grey-soft);stroke:var(--ink);stroke-width:1.4}.t-slot{fill:var(--ink)}.t-disp{fill:#1d2b24;stroke:var(--ink)}.t-dtxt{fill:#7df0a4;font:700 14px ui-monospace,Menlo,monospace}
+.g-maj{stroke:var(--line);stroke-width:.9}.g-min{stroke:var(--line);stroke-width:.45;opacity:.7}.g-line{fill:none;stroke:var(--acc);stroke-width:2.2}
+.g-pt{fill:none;stroke:var(--ink);stroke-width:1.8}.g-umark{fill:var(--amb);stroke:var(--ink);stroke-width:.6}.g-guide{fill:none;stroke:var(--amb);stroke-width:1.4;stroke-dasharray:4 3}.g-gtxt{fill:var(--ink);font-weight:700}
+.z-box{fill:var(--card);stroke:var(--line);stroke-width:1.4}.z-cu2{fill:#3a70ce;stroke:var(--ink);stroke-width:.7}.z-cu1{fill:#a5432a;stroke:var(--ink);stroke-width:.5}.z-cu1q{fill:#f6f6f4;stroke:var(--ink);stroke-width:.8}
+.z-glu{fill:#f4d35e;stroke:var(--ink);stroke-width:.9}.z-used{fill:#bfbfbf;stroke:var(--ink);stroke-width:.9}.z-suc{fill:#e8c7e8;stroke:var(--ink);stroke-width:.9}
+.z-flok{fill:none;stroke:#e0592a;stroke-width:2}.z-flno{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:2 2}
+.l-lamp{fill:#ffe27a;stroke:var(--ink)}.l-cuv{fill:none;stroke:var(--ink);stroke-width:1.4}.l-det{fill:var(--grey-soft);stroke:var(--ink)}
+#p-lab .runbar{display:grid;grid-template-columns:repeat(auto-fill,minmax(8.5rem,1fr));gap:.5rem;align-items:stretch}
+#p-lab .runbar .btn{width:100%;margin:0;line-height:1.25;padding:.55rem .6rem}
+.pfig svg{width:100%;height:auto;display:block;max-width:24rem;margin:0 auto}.dfig svg{max-width:30rem}
+.meth{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem .6rem 2rem}
+#p-rx .tsel{margin:.2rem 0 .5rem}#zsvg,#lsvg,#gsvg{display:block;width:100%;height:auto;max-width:30rem;margin:0 auto}
+#gfig .ctrls{margin-top:.4rem}
+
+.app .legend svg{display:inline-block;width:2.2rem;height:1rem;margin:0;vertical-align:-.2em}
+
+/* RP11 v2: areas, hub, method comparison, visual strip */
+.phases .cnt{font-size:.8rem;font-weight:700;opacity:.8;margin-left:.2rem}
+.hub{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}@media (min-width:40rem){.hub{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.vcard{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.35rem}.vcard.key{border-color:var(--tc)}
+.vcard h3{margin:0;font-size:1.02rem;display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}.vcard p{margin:0}.vcard .btn{align-self:flex-start;margin-top:auto}
+.strip{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.5rem;padding:0;margin:.3rem 0 .6rem}
+.strip li{background:var(--acc-soft);border-radius:10px;padding:.4rem;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:.86rem;gap:.2rem}
+.strip svg{width:3.4rem;height:auto}.ic{fill:none;stroke:var(--ink);stroke-width:1.6}.icl{fill:var(--acc);stroke:none}.icb{fill:#3a70ce;stroke:none}.icc{stroke:var(--acc);stroke-width:2.4}.ict{fill:var(--ink);stroke:none;font:700 9px system-ui,sans-serif}
+.mcomp{display:grid;gap:.6rem;grid-template-columns:minmax(0,1fr)}@media (min-width:30rem){.mcomp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.mcol{border:2px solid var(--line);border-radius:12px;padding:.5rem .7rem}.mcol h4{margin:.1rem 0 .3rem;color:var(--tc)}
+.mcol dl{margin:0}.mcol dt{font-weight:800;font-size:.82rem;margin-top:.4rem}.mcol dd{margin:0;font-size:.9rem}
+.mvis svg{width:100%;max-width:14rem;height:auto;display:block}.mv-g{fill:var(--glass);stroke:var(--ink);stroke-width:1.2}.mv-d{fill:#7a2a18}.mv-a{fill:none;stroke:var(--ink);stroke-width:1.2}.mv-c{fill:none;stroke:var(--acc);stroke-width:2.4}.mv-t{fill:var(--ink);font:700 10px system-ui,sans-serif}
+.mline{font-size:.9rem;margin:.3rem 0}.chg{color:var(--bad);font-weight:700}
+.obs{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem}
+#cadvw{margin-top:.4rem}#cadvw .ctrls{margin-top:.3rem}
+.strip .sn{display:inline-flex;align-items:center;justify-content:center;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:800;font-size:.8rem}
+
+/* v3: hide the lab on the optional-methods hub */
+.hubmode .col-app,.hubmode #resh,.hubmode #results,.hubmode #assume{display:none}
+@media (min-width:68rem){.hubmode .lab{display:block}}
+.opt-note{background:var(--acc-soft);border-radius:10px;padding:.5rem .75rem;margin:.3rem 0}
+.tsel{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4rem .6rem;align-items:center}.tsel label{font-weight:700}
+select{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--muted);border-radius:10px;padding:.5rem .7rem;min-height:44px;width:100%}
+/* RP3 water potential */
+.a-sol{fill:var(--water)}
+.a-cyl{fill:#ecd9a0;stroke:var(--ink);stroke-width:.8}.a-skin{fill:#8a6a3c;stroke:none}
+.a-tile{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.a-potato{fill:#b8935a;stroke:var(--ink);stroke-width:1.2}.a-potin{fill:#ecd9a0;stroke:none}
+.a-borer{fill:#b9bec6;stroke:var(--ink);stroke-width:1}.a-borerh{fill:var(--bung);stroke:var(--ink);stroke-width:1}
+.a-towel{fill:#f5f1e6;stroke:var(--line);stroke-width:1.2}.a-pan{fill:#c9ced6;stroke:var(--ink);stroke-width:1}
+.g-eb{fill:none;stroke:var(--ink);stroke-width:1.3}.g-rep{fill:var(--card);stroke:var(--muted);stroke-width:1.2}.g-mean{fill:var(--acc);stroke:var(--ink);stroke-width:.8}
+.g-line2{fill:none;stroke:var(--acc);stroke-width:2.2}.g-rdot{fill:var(--ink)}
+.k-w{fill:#3a86d6}.k-sol{fill:#8d8f96;stroke:var(--ink);stroke-width:.5}
+.k-mem{fill:none;stroke:#d98a2b;stroke-width:2.2}.k-mem2{fill:none;stroke:#d98a2b;stroke-width:1.2;opacity:.7}.k-wall{fill:none;stroke:#2e7a33;stroke-width:5;opacity:.6}
+.z-out{fill:var(--water);opacity:.35}.z-in{fill:#eef4dd;opacity:.8}.z-wallb{fill:#2e7a33;opacity:.18}.z-fib{stroke:#2e7a33;stroke-width:1.2;opacity:.7}
+.z-push{fill:none;stroke:var(--bad);stroke-width:1.6}
+.scroll{overflow-x:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .a-towel{fill:#3a372f}:root:not([data-theme=light]) .z-in{fill:#25301c}:root:not([data-theme=light]) .a-cyl,:root:not([data-theme=light]) .a-potin{fill:#c9b47a}}
+:root[data-theme=dark] .a-towel{fill:#3a372f}:root[data-theme=dark] .z-in{fill:#25301c}:root[data-theme=dark] .a-cyl,:root[data-theme=dark] .a-potin{fill:#c9b47a}
+/* keep the three section buttons on one line on phones */
+@media (max-width:480px){.phases{flex-wrap:nowrap;gap:.35rem}.phases .chip{padding:.4rem .55rem;font-size:.92rem;white-space:nowrap}.phases .cnt{font-size:.72rem;margin-left:.1rem}}
+@media (max-width:380px){.phases .chip{padding:.35rem .4rem;font-size:.86rem}.phases .cnt{font-size:.68rem}#zsel .seg span{padding:.3rem .6rem;font-size:.86rem}}
+.player{margin-top:.5rem;padding:.4rem .5rem;border:1.5px dashed var(--line);border-radius:10px}.player .row{flex-wrap:nowrap!important}.player .pi{margin-right:.35rem}.player .pi.r{margin:0 0 0 .35rem}.player .btn{white-space:nowrap}
+@media (max-width:480px){.player .ws{display:none}.player .btn{padding-left:.5rem;padding-right:.5rem;font-size:.85rem}}
+
+.badge.b-beyond{background:var(--acc-soft);border-color:var(--acc);font-size:.72rem;vertical-align:middle}.beyondnote{font-size:.9rem;color:var(--muted);margin:.1rem 0 .5rem}
+.opts{display:grid;gap:.45rem;margin:.4rem 0}
+.q{font-weight:700;font-size:1.05rem;margin:.6rem 0 .3rem}
+.ins{display:grid;gap:.6rem;margin:.5rem 0}
+.inp{display:grid;gap:.2rem}.inp>span:first-child{font-weight:600}
+.iw{display:flex;align-items:center;gap:.4rem}
+.iw input{width:8rem;font:inherit;font-size:1.05rem;padding:.45rem .55rem;border:2px solid var(--acc);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.iw input:disabled{border-color:var(--line);opacity:.85}
+.u{color:var(--muted);font-weight:600}
+details.hint,details.alt{margin:.5rem 0;border:1.5px dashed var(--line);border-radius:10px;padding:.4rem .7rem}
+details.hint summary,details.alt summary{cursor:pointer;font-weight:700;color:var(--acc);min-height:32px;display:flex;align-items:center}
+.tan{stroke:var(--amb);stroke-width:2.4;stroke-dasharray:7 4;fill:none}
+.mk{fill:var(--amb);stroke:var(--ink);stroke-width:1.2}
+.endl{stroke:var(--muted);stroke-width:1.3;stroke-dasharray:3 3;fill:none}
+.lab-t{fill:var(--ink);font:600 11.5px system-ui,sans-serif}.lab-s{fill:var(--muted);font:500 10.5px system-ui,sans-serif}
+.sim-badge{display:inline-block;font-size:.8rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--amb-ink,#7a4a00);background:var(--amb-soft);border:1.5px solid var(--amb);border-radius:999px;padding:.1rem .6rem;margin-left:.4rem;vertical-align:2px}
+#graph svg{max-width:none!important;width:100%;display:block}
+.col-app{display:block!important}
+.figh{margin:.2rem 0 .4rem}
+.task h3:focus{outline:none}
+@media(max-width:40rem){#graph .lab-t{font-size:14px}#graph .f-sm{font-size:13px}}
+@media(max-width:52rem){.lab{display:flex;flex-direction:column}.lab .col-app{order:-1;position:sticky;top:0;z-index:5;background:var(--bg)}.lab .col-app .fig{margin-bottom:.4rem}.lab .col-app .spec{display:none}}
+@media(prefers-color-scheme:dark){.sim-badge{color:#ffd08a;background:rgba(224,160,74,.18)}}
+.g-ghost{stroke:var(--muted);stroke-width:2;stroke-dasharray:2 4;fill:none}
+.colbody{fill:#e8edf1;stroke:var(--ink);stroke-width:1.5}.colslot{fill:#2b3138}.cuv{fill:#fbfdff;stroke:var(--ink);stroke-width:1.2}
+.colbtn{fill:var(--card);stroke:var(--acc);stroke-width:2}.colbtn.on{fill:var(--acc-soft)}
+.colctl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}
+@media(prefers-color-scheme:dark){.colbody{fill:#2b3238}.cuv{fill:#2a2f35}}
+</style>
+</head>
+<body data-tc="a2">
+<header class="top">
+  <div class="wrap top-inner">
+    <a href="/" id="site-home" class="narajos-home" aria-label="Narajos homepage" title="Narajos homepage"><img src="/favicon.svg" alt=""><span>Narajos</span></a>
+    <a class="brand" href="/alevel/" aria-label="AQA A-level Biology, Narajos.com"><svg class="logo" viewBox="4 12 92 60" aria-hidden="true" focusable="false"><path class="lg-arch" stroke-width="2.6" stroke-linejoin="round" d="M6 70 A44 44 0 0 1 7.7 57.9 L28 65.1 A22.5 22.5 0 0 0 27.5 70 ZM92.3 57.9 A44 44 0 0 1 94 70 L72.5 70 A22.5 22.5 0 0 0 72 65.1 ZM9.5 52.8 A44 44 0 0 1 14.4 44.1 L31.1 57.9 A22.5 22.5 0 0 0 29.9 60 ZM85.6 44.1 A44 44 0 0 1 90.5 52.8 L70.2 60 A22.5 22.5 0 0 0 69 57.9 ZM17.8 40 A44 44 0 0 1 25.1 33.8 L36.2 52.2 A22.5 22.5 0 0 0 34.5 53.7 ZM74.9 33.8 A44 44 0 0 1 82.2 40 L65.5 53.7 A22.5 22.5 0 0 0 63.8 52.2 Z"/><path fill="#F97316" stroke="#F97316" stroke-width="2.6" stroke-linejoin="round" d="M26.6 21 Q50 13 73.4 21 L61.6 48 L38.4 48 Z"/><circle cx="42.4" cy="38.6" r="5.2" fill="none" stroke="#fff" stroke-width="3.9"/><path d="M46.3 35.1 L58 24.6" stroke="#fff" stroke-width="3.9" stroke-linecap="round"/><path d="M53.2 28.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M56.7 25.8 l2.9 3.3" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><span class="btxt"><span class="eyebrow">Narajos.com</span>AQA A-level&nbsp;Biology</span></a>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <p class="spec">3.1.4.2 · Required practical 1 · Investigate further</p>
+  <h1>Colorimeter and initial rate: trypsin and milk</h1>
+  <p class="lead">How fast does the milk start to clear? Find the initial rate from a tangent, and compare it with 1 ÷ time. These simulated curves use a separate illustrative model from the RP1 practical, so their values can differ.</p>
+  <p><a href="/alevel/enzyme-rate/">← Return to the RP1 enzyme simulation</a> · <a href="/alevel/#practical-1">Required practical 1</a></p>
+  <p class="spec">Progress is saved in this browser on this device when storage is available.</p><p class="note" id="storage-warning" role="status" hidden>Browser storage is unavailable. Progress will be lost when you leave or reload.</p>
+  <div class="lab">
+  <div class="col-tasks"><div class="sechead"><p class="phase">Investigate further</p><h2>Initial rate from a progress curve</h2><p class="prog" id="prog"></p><div class="pbar"><span id="pbar"></span></div></div><section id="task" aria-live="polite"></section></div>
+  <div class="col-app"><div class="fig app"><h3 class="figh"><span id="gtitle"></span><span class="sim-badge">Simulated</span></h3><div id="graph"></div>
+    <p class="spec" id="gcap">Points every 20 s from a simulated colorimeter run. Dashed line: tangent at t = 0, drawn for you.</p></div></div>
+  </div>
+  <details class="note" id="assume">
+    <summary class="sumh">These results are simulated: the model's assumptions and limits</summary>
+    <ul>
+      <li><b>Simulated, not measured.</b> The curves come from a simple model, not from a real colorimeter. They are shaped to behave like the trypsin and milk practical, not to match any particular data set.</li>
+      <li><b>Absorbance (side note).</b> Milk is cloudy because casein clusters scatter light. The colorimeter cannot tell scattering from absorption, so it reports the light lost as absorbance (strictly, apparent absorbance or turbidity). The reading falls as casein is hydrolysed and the milk clears.</li>
+      <li><b>Not a direct measure of product.</b> The model makes the reading fall in proportion to the casein left (from 1.85 at the start to 0.12 when clear). Real cloudiness depends on the size and number of particles, so it need not change in proportion to the peptide bonds hydrolysed. Use the gradient to compare tubes under the same conditions, not to calculate an amount of product.</li>
+      <li><b>The tangent is drawn for you.</b> On paper you would draw it yourself; here it is drawn so the activity is about reading and interpreting the gradient.</li>
+      <li><b>The end point</b> for 1 ÷ time is a fixed apparent absorbance of 0.70. It is an illustrative threshold, not a prediction of when an X would be visible. The main activity uses a separate visual cut-off.</li>
+      <li><b>Kinetics.</b> This illustrative model differs from the RP1 practical simulation, so their numerical results need not agree. Here the rate slows as casein is used; we assume no loss of activity at 25–40 °C. For the 60 °C example we assume a starting rate 1.8 times that at 40 °C and rapid loss of most activity. These assumptions are not universal trypsin properties or experimental data.</li><li><b>Zeroing.</b> The blank's reading before zeroing (0.06) is invented for illustration.</li>
+    </ul>
+  </details>
+</main>
+<footer class="wrap"><p>Educational simulation; not produced or endorsed by AQA.</p><p class="site-copyright">© 2026 <strong>Narajos</strong> <em>/nerr-RA-hoss/</em></p><nav aria-label="Footer navigation"><a href="/privacy/">Privacy</a> · <a href="/about/">About</a></nav></footer>
+<script src="/assets/learning-feedback.js"></script>
+<script>
+{
+/* RP1 · Colorimeter and initial rate (prototype). Simulated data only. */
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=v=>{if(v==null)return NaN;v=String(v).trim().replace(/−/g,"-").replace(/\s/g,"");if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(v))return NaN;return parseFloat(v);};
+const SKEY="nj-rp1-colorimeter-v1";
+let ST={step:0,done:{},ans:{},tries:{},help:{},seed:Math.floor(Math.random()*3)};
+try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&typeof d==="object")ST={...ST,...d};}catch(e){}
+const save=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST));}catch(e){$("#storage-warning").hidden=false;}};
+
+/* ---------- model: apparent absorbance of the milk (light lost to scattering) ----------
+ S = casein remaining (1 at the start). dS/dt = -k·S/(Km+S)·(1+Km), so the initial dS/dt = -k.
+ Apparent absorbance A = A_end + (A0 - A_end)·S: a simplification. Real turbidity is not exactly proportional to casein remaining. */
+const A0=1.85,AEND=.12,KM=.6,TEND_A=.70;
+/* Illustrative model distinct from the RP1 Core simulation: at 60 °C the starting rate is 1.8 times the 40 °C rate; 85% of the trypsin is denatured
+ at 0.049 s⁻¹ and 15% at a fifteenth of that, so the reaction slows sharply but the milk still clears slowly. */
+const RES=.15;
+function curve(slope,kd=0,tmax=240){const k=-slope/(A0-AEND);let S=1;const pts=[];for(let i=0;i<=tmax*10;i++){const t=i/10;if(i%10===0)pts.push([t,AEND+(A0-AEND)*S]);const E=(1-RES)*Math.exp(-kd*t)+RES*Math.exp(-kd*t/15);S-=k*E*S/(KM+S)*(1+KM)*.1;}return pts;}
+const HOT={lab:"60 °C, 0.5% trypsin",slope:-.03,kd:.049};
+const HT=(()=>{const p=curve(HOT.slope,HOT.kd,600).find(q=>q[1]<=TEND_A);return p?p[0]:null;})();
+const W={lab:"40 °C, 0.5% trypsin",slope:-1/60,p2:[60,.85]};
+const VAR=[{lab:"30 °C, 0.5% trypsin",slope:-1.4/120,tx:120,ty:.45,cmp:"lower",why:"At 30 °C molecules have less kinetic energy, so there are fewer successful collisions and fewer enzyme–substrate complexes form each second."},
+ {lab:"25 °C, 0.5% trypsin",slope:-1/160,tx:160,ty:.85,cmp:"lower",why:"At 25 °C molecules have less kinetic energy, so there are fewer successful collisions and fewer enzyme–substrate complexes form each second."},
+ {lab:"40 °C, 0.25% trypsin",slope:-1/120,tx:120,ty:.85,cmp:"lower",why:"Half the trypsin means fewer active sites, so fewer enzyme–substrate complexes form each second while casein is in excess."}];
+const V=VAR[ST.seed%3];
+const tEnd=s=>{const c=curve(s);const p=c.find(q=>q[1]<=TEND_A);return p?p[0]:null;};
+const WT=tEnd(W.slope); // 86 s
+
+/* ---------- graph ---------- */
+function graph(o){const TM=o.tmax||240,Wd=440,H=300,x0=54,y0=250,x1=425,y1=16,X=t=>x0+t/TM*(x1-x0),Y=a=>y0-a/2*(y0-y1);
+ let s=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="${esc(o.aria)}">`;
+ for(let t=0;t<=TM;t+=20)s+=`<path class="${t%60?"g-min":"g-maj"}" d="M${X(t)} ${y0} V${y1}"/>`;
+ for(let a=0;a<=2.0001;a+=.1)s+=`<path class="${Math.round(a*10)%5?"g-min":"g-maj"}" d="M${x0} ${Y(a)} H${x1}"/>`;
+ for(let t=0;t<=TM;t+=60)s+=`<text class="f-sm" x="${X(t)}" y="${y0+16}" text-anchor="middle">${t}</text>`;
+ for(let a=0;a<=2.0001;a+=.5)s+=`<text class="f-sm" x="${x0-6}" y="${Y(a)+4}" text-anchor="end">${a.toFixed(1)}</text>`;
+ s+=`<path class="f-axis" fill="none" d="M${x0} ${y1} V${y0} H${x1}"/><text class="f-sm" x="${(x0+x1)/2}" y="${H-8}" text-anchor="middle">Time / s</text><text class="f-sm" transform="translate(14,${(y0+y1)/2}) rotate(-90)" text-anchor="middle">Absorbance (arbitrary units)</text>`;
+ if(o.ghost){const g=curve(o.ghost.slope,o.ghost.kd||0,TM);s+=`<path class="g-ghost" d="M${g.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" L")}"/><text class="lab-s" x="${X(TM*.6)}" y="${Y(g[Math.round(TM*.6)][1])+16}">${o.ghost.lab}</text>`;}
+ const c=curve(o.slope,o.kd||0,TM);if(o.clab)s+=`<text class="lab-t" x="${X(TM*.6)}" y="${Y(c[Math.round(TM*.6)][1])-10}">${o.clab}</text>`;s+=`<path class="g-line" d="M${c.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" L")}"/>`;
+ c.filter(p=>p[0]%(TM>240?30:20)===0).forEach(p=>s+=`<circle class="g-pt" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6"/>`);
+ const te=Math.min(TM,(A0-0.02)/-o.slope);if(o.notan){}else{s+=`<path class="tan" d="M${X(0)} ${Y(A0)} L${X(te).toFixed(1)} ${Y(A0+o.slope*te).toFixed(1)}"/>`;
+ {const tm=te*.9;s+=`<text class="lab-t tanl" x="${(X(tm)-10).toFixed(1)}" y="${(Y(A0+o.slope*tm)+4).toFixed(1)}" text-anchor="end">tangent at t = 0</text>`;}}
+ if(o.marks)o.marks.forEach(([t,a],i)=>s+=`<circle class="mk" cx="${X(t)}" cy="${Y(a)}" r="5"/><text class="lab-t" x="${i?X(t)-10:X(t)+10}" y="${i?Y(a)+18:Y(a)+16}" text-anchor="${i?'end':'start'}">(${t} s, ${a.toFixed(2)})</text>`);
+ if(o.endp){const t=o.endp;s+=`<path class="endl" d="M${x0} ${Y(TEND_A)} H${X(t)} V${y0}"/><text class="lab-s" x="${X(t)-4}" y="${Y(TEND_A)+(TM>240?15:-6)}" text-anchor="end">fixed endpoint, ${t} s</text>`;}
+ return s+`</svg>`;}
+
+/* ---------- colorimeter (zeroing step) ---------- */
+const BLANK=.06;
+function colRead(){const c=ST.col||{};if(!c.in)return null;const raw=c.in==="blank"?BLANK:A0+BLANK;return Math.max(0,raw-(c.z?BLANK:0));}
+function colSVG(){const c=ST.col||{},r=colRead();let s=`<svg viewBox="0 0 440 300" role="img" aria-label="Colorimeter. ${c.in?(c.in==="blank"?"The blank is in.":"The milk tube is in."):"Empty."} Reading ${r==null?"none":r.toFixed(2)}.${c.z?" Zero has been set.":""}">`;
+ s+=`<rect x="70" y="120" width="300" height="150" rx="16" class="colbody"/><rect x="180" y="112" width="80" height="16" rx="4" class="colslot"/>`;
+ s+=`<rect x="105" y="160" width="150" height="56" rx="8" class="t-disp"/><text x="180" y="200" text-anchor="middle" class="t-dtxt" style="font-size:30px">${r==null?"– – –":r.toFixed(2)}</text><text x="180" y="236" text-anchor="middle" class="lab-s">absorbance</text>`;
+ s+=`<rect x="280" y="168" width="64" height="40" rx="20" class="colbtn${c.z?" on":""}"/><text x="312" y="193" text-anchor="middle" class="lab-t">${c.z?"zeroed":"zero"}</text>`;
+ const cuv=(x,y,milk,lab)=>`<g><rect x="${x}" y="${y}" width="34" height="60" rx="3" class="cuv"/><rect x="${x+2}" y="${y+14}" width="30" height="44" fill="${milk?"#efe3c4":"#d6eaf8"}" opacity="${milk?.95:.6}"/><text x="${x+17}" y="${y-6}" text-anchor="middle" class="lab-s">${lab}</text></g>`;
+ if(c.in)s+=cuv(203,62,c.in==="milk",c.in==="milk"?"milk":"blank");
+ if(c.in!=="blank")s+=cuv(30,40,false,"blank");if(c.in!=="milk")s+=cuv(376,40,true,"milk");
+ return s+`</svg>`;}
+function colCtl(st){const c=ST.col||{},d=ST.done[st.id];if(d)return"";
+ return`<div class="colctl" role="group" aria-label="Colorimeter controls"><button type="button" class="btn" data-col="blank">Put in the blank</button><button type="button" class="btn" data-col="zero">Set zero</button><button type="button" class="btn" data-col="milk">Put in the milk</button></div><p class="spec" aria-live="polite">${esc(colMsg())}</p>`;}
+function colMsg(){const c=ST.col||{},r=colRead();if(ST.colwarn&&!c.z&&c.in!=="blank"){return"Set zero with the blank in the colorimeter, not the milk.";}if(!c.in)return"Nothing in the colorimeter yet.";
+ if(c.in==="blank")return c.z?"Blank reads 0.00: zero is set.":`Blank reads ${r.toFixed(2)}. Set zero now.`;
+ return c.z?`Milk reads ${r.toFixed(2)}. That is the starting absorbance on the graph.`:`Milk reads ${r.toFixed(2)}, but zero was not set: this includes ${BLANK.toFixed(2)} from the tube, water, buffer and trypsin.`;}
+const colDone=()=>{const c=ST.col||{};return c.in==="milk"&&c.z;};
+/* ---------- steps ---------- */
+const STEPS=[
+ {id:"s1",title:"What the colorimeter reads",type:"mcq",graph:"w",
+  lead:`Trypsin at 40 °C in milk, read every 20 s by a colorimeter. The colorimeter shows how cloudy the milk is as <b>absorbance</b>: cloudy milk, high absorbance.`,
+  q:"As trypsin hydrolyses casein, the absorbance falls. What does this show?",
+  opts:[["The milk is clearing",1,""],["The milk is getting cloudier","Cloudier milk would give a higher absorbance, not a lower one."],["The products are coloured","The simulated falling reading is associated with clearing, not a coloured product."],["Trypsin is being used up","Enzymes are not used up; the casein is being hydrolysed."]],
+  why:"Trypsin hydrolyses casein into soluble products, so the milk clears and the absorbance falls.",
+  note:"Side note: the milk’s cloudiness mainly scatters light, so less reaches the detector. The instrument reports apparent absorbance; milk can also absorb some light."},
+ {id:"s2",title:"Zero, then read",type:"zero",graph:"col",
+  lead:"Set the colorimeter to zero with a blank, then read the milk.",
+  q:"Why is the blank (water, buffer and trypsin, no milk) used to set zero?",
+  opts:[["To correct for the blank’s contribution before measuring the milk mixture",1,""],["So the trypsin is activated","The blank corrects the instrument reading; it does not activate the trypsin."],["So the milk reads zero","The milk is cloudy and gives a high reading; zero is set for everything except the milk."],["To keep the temperature constant","The water bath does that."]],
+  why:"The blank corrects for the contribution of the cuvette and other blank components. In a real assay, choose and match the blank to the method; the reading is apparent absorbance and need not measure cloudiness alone."},
+ {id:"s3",type:"grad",title:"Worked example: initial rate from the tangent",graph:"w",marks:true,
+  lead:"The tangent touches the curve at t = 0. Its gradient is the initial rate of change of absorbance. Two points on it are marked."},
+ {id:"s4",title:"Sign and units",type:"mcq",graph:"w",marks:true,
+  q:"Your gradient is −0.0167 per second. Which is the best way to report the initial rate?",
+  opts:[["Absorbance fell at 0.0167 absorbance units per second (gradient −0.0167 s⁻¹)",1,""],["The initial rate is −0.0167 s","The unit is per second (s⁻¹), because it is a change in absorbance divided by a time."],["0.0167 units of product formed per second","Absorbance shows how cloudy the milk is, not the amount of product."],["The initial rate is 60 s","60 s is just the time between the two points you used."]],
+  why:"Absorbance has no unit, so the gradient is in s⁻¹ (often written “absorbance units per second”). A negative gradient, or a positive rate of decrease, both say the absorbance is falling: the milk is clearing."},
+ {id:"s5",type:"endp",title:"Compare with 1 ÷ time",graph:"w",endp:true,
+  lead:`For this comparison, the fixed endpoint is an apparent absorbance of ${TEND_A.toFixed(2)}.`},
+ {id:"s6",title:"Why the two numbers differ",type:"mcq",graph:"w",endp:true,
+  q:"The initial rate of fall (0.0167 per second) is greater than the average rate of fall up to the end point. Why?",
+  opts:[["The reaction slows as casein is hydrolysed, so the average over the whole interval is lower than the rate at the start",1,""],["Trypsin is used up during the reaction","Enzymes are not used up. At 40 °C, the rate falls because less casein is left."],["The X method is less accurate","Both are calculated from the same simulated curve; they measure different things."],["The tangent was drawn incorrectly","The tangent matches the start of the curve; the curve itself gets less steep."]],
+  why:"For the same fixed change in reading, 1 ÷ time is proportional to the average rate of change over the interval. It is not itself the average absorbance change per second. The initial rate is the rate at the very start, when the casein concentration is known and highest, before it falls."},
+ {id:"h1",title:"At 60 °C",type:"mcq",graph:"hot",
+  lead:"A tube at 60 °C, with the 40 °C curve for comparison. The time axis now runs to 360 s.",
+  q:"The 60 °C curve starts steeper than the 40 °C curve, then slows sharply while the milk is still cloudy. Which explanation matches this model’s assumptions?",
+  opts:[["Most of the trypsin is denatured in the first minute, so hydrolysis slows while casein is still left",1,""],["Most of the casein has been hydrolysed","Then the milk would be nearly clear, with an absorbance near 0.12."],["The trypsin has been used up","Enzymes are not used up; in this model, some activity is lost at 60 °C."],["The colorimeter stops working when hot","The reading is correct: the milk stays cloudy for longer."]],
+  why:"In this constructed example the 60 °C tube is assumed to start faster, then most activity is lost during the first minute. That behaviour is a model assumption, not a universal prediction for real trypsin."},
+ {id:"h2",title:"Two measures, two answers",type:"mcq",graph:"hot",endp:true,
+  lead:`At the illustrative fixed endpoint (apparent absorbance 0.70), the 60 °C tube reaches the end point at ${HT} s, so 1 ÷ time = ${(1/HT).toFixed(4)} s⁻¹. At 40 °C it was 1 ÷ ${WT} = ${(1/WT).toFixed(4)} s⁻¹.`,
+  q:"1 ÷ time says 60 °C is much slower than 40 °C. The tangents say 60 °C starts faster (−0.030 s⁻¹ against −0.0167 s⁻¹). Which statement is right?",
+  opts:[["Both are right: 60 °C starts faster, but trypsin denatures, so it takes longer to reach the end point",1,""],["Only 1 ÷ time is right: the tangent is misleading","The tangent correctly shows the rate at the start, before denaturation."],["Only the initial rate is right: 1 ÷ time is wrong","1 ÷ time correctly shows how long the whole change took; it just includes the time after denaturation."],["They should be the same, so the experiment failed","They measure different things, so they can disagree."]],
+  why:"The initial rate shows how fast the reaction starts. 1 ÷ time also includes everything that happens later, such as denaturation. The two measures can rank temperatures differently under these assumptions; two curves do not establish an optimum."},
+ {id:"s7",type:"apply",title:"Your turn",graph:"v"},
+ {id:"s8",title:"Compare the two tubes",type:"mcq",graph:"v",
+  q:`Your tube (${V.lab}) has a ${V.cmp} initial rate than the worked example (40 °C, 0.5% trypsin). Which explanation is right?`,
+  opts:[[V.why,1,""],["The trypsin in your tube was denatured","The model assumes no loss of activity in these examples; the falling curve alone cannot rule out denaturation in a real tube."],["There was less casein in your tube","Both tubes had the same milk; that is why they start at the same absorbance."],["Your tube was measured for longer","Initial rate is taken at t = 0, so the length of the run does not matter."]],
+  why:"Here each initial rate is measured at the start, with the same modelled starting milk concentration. A fair real comparison also controls relevant conditions and the measurement method."}];
+
+/* ---------- rendering ---------- */
+function opts(st){const o=ST.ans[st.id];return st.opts.map((op,i)=>`<label class="opt${o!=null&&o==i?" sel":""}"><input type="radio" name="${st.id}" value="${i}"${o!=null&&o==i?" checked":""}${ST.done[st.id]?" disabled":""}> <span>${op[0]}</span></label>`).join("");}
+function fbHTML(st){const f=ST.fb&&ST.fb[st.id];if(!f)return"";return`<div class="fb ${f.ok?"good":"bad"}" role="status"><h3>${f.ok?(window.KeystoneFeedback?.markup("correct",{key:st.id})||"Correct!"):"Not yet"}</h3><p>${f.msg}</p></div>`;}
+function stepHTML(i){const st=STEPS[i],done=ST.done[st.id];let h=`<div class="task cur"><h3>${st.title}</h3>`;
+ if(st.lead)h+=`<p>${st.lead}</p>`;
+ if(st.type==="zero")h+=colCtl(st);
+ if(st.type==="mcq"||st.type==="zero"){h+=`<p class="q">${st.q}</p><div class="opts" role="radiogroup" aria-label="${esc(st.q)}">${opts(st)}</div>`;}
+ if(st.note)h+=`<details class="alt"><summary>Side note</summary><p>${st.note}</p></details>`;
+ if(st.type==="grad"){h+=`<p class="q">Use the two marked points: (0 s, 1.85) and (60 s, 0.85).</p>`+inRow([["dA","Change in absorbance (final − initial)","",""],["dt","Change in time","s",""],["g","Negative gradient or positive rate of decrease","s⁻¹",""]],st);
+  h+=help(st,`Change in absorbance = 0.85 − 1.85 = −1.00. Change in time = 60 − 0 = 60 s. Gradient = −1.00 ÷ 60 = −0.0167 s⁻¹ (3 significant figures).`);}
+ if(st.type==="endp"){h+=`<p class="q">The end point was at ${WT} s.</p>`+inRow([["r","1 ÷ time","s⁻¹",""],["av","Average rate of fall of absorbance to the end point","s⁻¹",""]],st);
+  h+=`<p class="spec">Average rate of fall = (${A0.toFixed(2)} − ${TEND_A.toFixed(2)}) ÷ ${WT} s.</p>`+help(st,`1 ÷ ${WT} = ${(1/WT).toFixed(4)} s⁻¹. Average rate of fall = 1.15 ÷ ${WT} = ${(1.15/WT).toFixed(4)} per second.`);}
+ if(st.type==="apply"){h+=`<p>A new tube: <b>${V.lab}</b>. The tangent at t = 0 is drawn. Read it yourself from the grid.</p><p class="q">Read the absorbance where the tangent crosses t = ${V.tx} s, then work out the gradient.</p>`+inRow([["ya",`Absorbance on the tangent at ${V.tx} s`,"",""],["ga","Negative gradient or positive rate of decrease","s⁻¹",""]],st);
+  h+=help(st,`Start at (0 s, ${A0.toFixed(2)}). Follow the dashed tangent to t = ${V.tx} s and read across to the absorbance axis. Gradient = (your reading − ${A0.toFixed(2)}) ÷ ${V.tx}.`);
+  h+=`<details class="alt"><summary>Tangent values as text</summary><p>The tangent passes through (0 s, ${A0.toFixed(2)}) and (${V.tx} s, ${V.ty.toFixed(2)}).</p></details>`;}
+ if(st.type==="mcq"||st.type==="zero")h+=help(st,`${st.opts.find(o=>o[1]===1)[0]}. ${st.why}`);
+ const reteach={s1:"A turbid sample scatters light; compare readings using the same instrument settings and a suitable blank.",s2:"The blank provides a reference reading for the cuvette and blank components before the sample is measured.",s3:"A tangent represents the curve’s slope at one instant. Find its gradient by dividing the change in reading by the change in time.",s4:"The gradient is negative when the reading falls. A rate of decrease expresses the same magnitude as a positive number.",s5:"A fixed change divided by the time gives the mean change in reading per second. Reciprocal time is a comparative endpoint measure.",s6:"A curve becoming less steep shows that the instantaneous rate is changing; the initial tangent only describes the start.",h1:"The shape of this example follows assumptions about initial activity and activity lost with time. Observed curves alone do not prove a mechanism.",h2:"The initial tangent and the time to a fixed endpoint use different parts of a progress curve.",s7:"Read two points on the tangent, then calculate change in reading divided by change in time.",s8:"Compare the starting conditions and the factor varied; control the remaining conditions in a real investigation."};
+ h+=`<details class="alt"><summary>Reteach</summary><p>${reteach[st.id]}</p></details>`;
+ h+=fbHTML(st);
+ h+=`<div class="row">${done?`<button type="button" class="btn primary" id="next">${i<STEPS.length-1?"Next":"Finish"}</button>`:`<button type="button" class="btn primary" id="check">Check</button>`}${i>0?`<button type="button" class="btn" id="back">Back</button>`:""}</div>`;
+ if(done&&st.why&&st.type!=="mcq"&&st.type!=="zero")h+=`<p class="spec">${st.why}</p>`;
+ return h+`</div>`;}
+function inRow(fields,st){const d=ST.done[st.id];return`<div class="ins">${fields.map(([k,l,u])=>{const v=(ST.ans[st.id]||{})[k]??"";return`<label class="inp"><span>${l}</span><span class="iw"><input inputmode="decimal" data-k="${k}" value="${esc(v)}"${d?" disabled":""} aria-label="${esc(l)}${u?" in "+u:""}">${u?`<span class="u">${u}</span>`:""}</span></label>`;}).join("")}</div>`;}
+const hintText={s1:"Consider how cloudiness affects light reaching the detector.",s2:"Think about which parts of the reading are present in the blank.",s3:"Subtract the first value from the second, then divide by the change in time.",s4:"Distinguish a negative gradient from a positive rate of decrease.",s5:"Compare one over time with the change in reading divided by time.",s6:"Look at how the slope of the curve changes during the run.",h1:"Compare the early and later slopes and consider the model’s activity assumption.",h2:"One measure uses the tangent at the start; the other uses the whole time to the endpoint.",s7:"Read both tangent points, then divide their difference by the time difference.",s8:"Compare the factor changed between your example and the worked example."};
+let helpTimer=null;
+function help(st,txt){const state=ST.help[st.id];if(!state||typeof state!=="object")return `<div class="row"><button type="button" class="btn" data-hint="${st.id}">Hint</button></div>`;
+ let h=`<p class="hint"><b>Hint:</b> ${hintText[st.id]}</p>`;const remaining=10000-(Date.now()-state.at);
+ if(remaining>0){clearTimeout(helpTimer);helpTimer=setTimeout(()=>{if(STEPS[ST.step].id===st.id)render();},remaining+20);}else{h+=`<div class="row"><button type="button" class="btn" data-reveal="${st.id}">Show answer</button></div>`;if(state.open)h+=`<div class="hint"><b>Answer and explanation:</b> ${txt}</div>`;}return h;}
+function render(focus){const i=Math.min(ST.step,STEPS.length-1),st=STEPS[i];
+ $("#prog").textContent=`Step ${i+1} of ${STEPS.length}`;$("#pbar").style.width=((Object.keys(ST.done).length)/STEPS.length*100).toFixed(0)+"%";
+ if(ST.finished){$("#task").innerHTML=`<div class="task cur"><h3>Done</h3><p>You calculated an initial rate from a tangent and compared it with 1 ÷ time.</p><p class="spec">Your tube: ${esc(V.lab)}. Initial rate: ${(-V.slope).toFixed(4)} absorbance units per second (gradient ${V.slope.toFixed(4).replace('-','−')} s⁻¹).</p><div class="row"><a class="btn" href="/alevel/enzyme-rate/">Return to RP1</a></div></div>`;}
+ else $("#task").innerHTML=stepHTML(i);
+ const gk=ST.finished?"v":st.graph;let g,ttl;
+ if(gk==="col"){ttl="Colorimeter";$("#graph").innerHTML=colSVG();}
+ else{if(gk==="v"){g={slope:V.slope,aria:`Simulated absorbance against time for ${V.lab}, falling from 1.85 and levelling off, with a tangent drawn at time zero.`};ttl=`Simulated: ${V.lab}`;}
+  else if(gk==="hot"){g={tmax:360,slope:HOT.slope,kd:HOT.kd,clab:"60 °C",ghost:{slope:W.slope,lab:"40 °C"},endp:st.endp?HT:null,aria:`Simulated absorbance against time over 360 s. At 60 °C it falls steeply at first, then slows sharply and only reaches 0.70 at ${HT} s; the 40 °C curve keeps falling to about 0.12. A tangent is drawn at time zero for the 60 °C curve.`};ttl="Simulated: 60 °C and 40 °C, 0.5% trypsin";}
+  else{g={slope:W.slope,marks:st.marks?[[0,1.85],[60,.85]]:null,endp:st.endp?WT:null,aria:`Simulated absorbance against time for trypsin at 40 °C: the reading falls from 1.85 and levels off near 0.12. A tangent is drawn at time zero.`};ttl=`Simulated: ${W.lab}`;}
+  $("#graph").innerHTML=graph(g);}
+ $("#gtitle").textContent=ttl;$(".sim-badge").hidden=gk==="col";const cap=$("#gcap");if(cap){cap.hidden=gk==="col";cap.textContent=`Points every ${gk==="hot"?30:20} s from a simulated colorimeter run. Dashed line: tangent at t = 0, drawn for you.`;}
+ if(focus){const h=$("#task h3");if(h){h.tabIndex=-1;h.focus({preventScroll:false});}}}
+function setFb(id,ok,msg){ST.fb=ST.fb||{};ST.fb[id]={ok,msg};if(ok)ST.done[id]=1;ST.tries[id]=(ST.tries[id]||0)+(ok?0:1);save();render();}
+function check(){const st=STEPS[ST.step],a=ST.ans[st.id]||{};
+ if(st.type==="zero"&&!colDone()){setFbMissing(st,"First put in the blank, set zero, then put in the milk.");return;}
+ if(st.type==="mcq"||st.type==="zero"){const v=ST.ans[st.id];if(v==null){setFbMissing(st,"Choose an answer first.");return;}const op=st.opts[v];if(op[1]===1)setFb(st.id,true,st.why);else setFb(st.id,false,(typeof op[1]==="string"?op[1]:op[2])+" Try again.");return;}
+ if(st.type==="grad"){const dA=num(a.dA),dt=num(a.dt),g=num(a.g);if([dA,dt,g].some(isNaN)){setFbMissing(st,"Fill in all three boxes with numbers.");return;}
+  if(Math.abs(dA+1)>.01)return setFb(st.id,false,"Change in absorbance: second value minus first, 0.85 − 1.85.");
+  if(Math.abs(dt-60)>.5)return setFb(st.id,false,"Change in time: 60 − 0.");
+  if(Math.abs(Math.abs(g)-1/60)>.0003)return setFb(st.id,false,Math.abs(Math.abs(g)-60)<1?"Divide the change in absorbance by the change in time, not the other way round.":"Gradient = change in absorbance ÷ change in time.");
+  return setFb(st.id,true,g<0?"−1.00 ÷ 60 = −0.0167 s⁻¹. The negative sign shows the absorbance is falling.":"Yes: a fall of 1.00 in 60 s, so absorbance decreases at 0.0167 per second. As a gradient, that is −0.0167 s⁻¹.");}
+ if(st.type==="endp"){const r=num(a.r),av=num(a.av);if([r,av].some(isNaN)){setFbMissing(st,"Fill in both boxes with numbers.");return;}
+  if(Math.abs(r-1/WT)/(1/WT)>.02)return setFb(st.id,false,Math.abs(r-WT)<1?"1 ÷ time means 1 divided by the time, not the time itself.":`1 ÷ ${WT} = ?`);
+  if(Math.abs(av-1.15/WT)/(1.15/WT)>.03)return setFb(st.id,false,`Average rate of fall = change in absorbance (1.85 − 0.70 = 1.15) ÷ time (${WT} s).`);
+  return setFb(st.id,true,`1 ÷ time = ${(1/WT).toFixed(4)} s⁻¹. It contains no absorbance: it only compares how long tubes take to make the same change. The average rate of fall to the end point, ${(1.15/WT).toFixed(4)} per second, can be compared with the initial rate, 0.0167 per second: it is smaller, because the rate slows as casein is hydrolysed.`);}
+ if(st.type==="apply"){const ya=num(a.ya),ga=num(a.ga);if([ya,ga].some(isNaN)){setFbMissing(st,"Fill in both boxes with numbers.");return;}
+  if(Math.abs(ya-V.ty)>.035)return setFb(st.id,false,`Look again at where the dashed tangent crosses t = ${V.tx} s, and read across to the absorbance axis (small squares are 0.1).`);
+  const own=(ya-A0)/V.tx;if(Math.abs(Math.abs(ga)-Math.abs(own))/Math.abs(own)>.03)return setFb(st.id,false,Math.abs(Math.abs(ga)-V.tx/Math.abs(ya-A0))<2?"Divide the change in absorbance by the change in time, not the other way round.":`Gradient = (${ya} − ${A0.toFixed(2)}) ÷ ${V.tx}.`);
+  return setFb(st.id,true,`Initial rate: absorbance falls at ${Math.abs(own).toFixed(4)} units per second (gradient ${own.toFixed(4).replace('-','−')} s⁻¹). The worked example was 0.0167 per second.`);}}
+function setFbMissing(st,msg){ST.fb=ST.fb||{};ST.fb[st.id]={ok:false,msg};save();render();}
+$("#task").addEventListener("change",e=>{const st=STEPS[ST.step];if(e.target.type==="radio"){ST.ans[st.id]=+e.target.value;if(ST.fb)delete ST.fb[st.id];save();render();const r=$(`#task input[value="${e.target.value}"]`);if(r)r.focus();}});
+$("#task").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const st=STEPS[ST.step];ST.ans[st.id]={...(ST.ans[st.id]||{}),[k]:e.target.value};save();});
+$("#task").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.dataset.k){e.preventDefault();check();}});
+$("#task").addEventListener("toggle",e=>{const d=e.target.closest("details[data-help]");if(d){ST.help[d.dataset.help]=d.open?1:0;save();}},true);
+$("#task").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.hint){ST.help[b.dataset.hint]={at:Date.now(),open:false};save();render();return;}
+ if(b.dataset.reveal){const x=ST.help[b.dataset.reveal];if(x&&Date.now()-x.at>=10000){x.open=true;save();render();}return;}
+ if(b.dataset.col){const c=ST.col=ST.col||{};const k=b.dataset.col;if(k==="zero"){if(c.in==="blank")c.z=1;else{c.z=0;ST.colwarn=1;}}else{c.in=k;ST.colwarn=0;}if(ST.fb)delete ST.fb[STEPS[ST.step].id];save();render();const nb=$(`[data-col="${k}"]`);if(nb)nb.focus();return;}
+ if(b.id==="check")check();
+ if(b.id==="next"){if(ST.step<STEPS.length-1){ST.step++;history.replaceState(null,"",`#step-${ST.step+1}`);}else ST.finished=1;save();render(true);}
+ if(b.id==="back"){ST.finished=0;ST.step=Math.max(0,ST.step-1);history.replaceState(null,"",`#step-${ST.step+1}`);save();render(true);}
+ });
+/* Direct entry: each step may be opened independently. */
+function fromHash(){const m=/^#step-(\d+)$/.exec(location.hash);if(!m)return;const n=Math.max(1,Math.min(STEPS.length,+m[1]))-1;ST.step=n;ST.finished=0;save();}
+addEventListener("hashchange",()=>{fromHash();render(true);});
+fromHash();render();
+window.__col={ST:()=>ST,V,WT,STEPS,check};
+}
+
+</script>
+</body>
+</html>

@@ -96,7 +96,7 @@ function render(focus=false){
  const fields=(t.fields||[]).map(field=>'<div class="field"><label for="field-'+esc(field.id)+'">'+field.label+'</label><input type="text" id="field-'+esc(field.id)+'" data-field="'+esc(field.id)+'" autocomplete="off" spellcheck="false" value="'+esc(s.values[field.id]||'')+'" aria-describedby="feedback-'+esc(field.id)+'"><p class="field-feedback" id="feedback-'+esc(field.id)+'">'+feedbackHtml(field,s.feedback?.[field.id])+'</p></div>').join('');
  const review=t.type==='review';
  const figure=getFigure(t);
- host.innerHTML='<section class="practice-card" aria-labelledby="step-title"><p class="step-meta">'+esc(t.stage)+' · '+esc(t.kind)+' · Step '+(idx+1)+' of '+tasks.length+'</p><h2 id="step-title" tabindex="-1">'+esc(t.title)+'</h2><div class="scenario"><p>'+t.context+'</p>'+(figure?'<details><summary>View a related visual</summary>'+figure+'</details>':'')+'</div><p>'+t.prompt+'</p>'+
+ host.innerHTML='<section class="practice-card" aria-labelledby="step-title"><p class="step-meta">'+esc(t.stage)+' · '+esc(t.kind)+' · Step '+(idx+1)+' of '+tasks.length+'</p><h2 id="step-title" tabindex="-1">'+esc(t.title)+'</h2><div class="scenario"><p>'+t.context+'</p>'+(figure?'<details><summary>View a related visual</summary>'+(t.figureNote?'<p>'+esc(t.figureNote)+'</p>':'')+figure+'</details>':'')+'</div><p>'+t.prompt+'</p>'+
  (review?'<label for="draft">Your working (optional; you can use paper)</label><textarea id="draft" rows="5">'+esc(s.values.draft||'')+'</textarea><p class="small">Your response is for your own comparison; the site does not mark written diagrams or explanations.</p>':'<form id="answer-form" novalidate><div class="fields">'+fields+'</div><div class="actions"><button type="submit" class="primary">Check</button></div><p id="check-status" role="status">'+esc(s.checkMessage||'')+'</p><button type="button" id="retry"'+(s.checkMessage && Object.values(s.feedback).some(x=>!x.ok)?'':' hidden')+'>Try again</button></form>')+
  '<div class="support"><details id="hint"'+(s.hintOpen?' open':'')+'><summary>Hint</summary><p>'+t.hint+'</p></details>'+
  (!review?'<div id="help-slot"></div>':'<details id="review"'+(s.modelOpen?' open':'')+'><summary>Review answer: show model and criteria</summary><div class="model">'+t.model+'</div><button type="button" id="reviewed">I have compared my answer</button><p id="review-status" role="status">'+(s.reviewed?'Recorded: compared by you.':'')+'</p></details>')+
@@ -122,7 +122,7 @@ function renderHelp(t,s){
  if(!s.hinted){slot.innerHTML='';return;}
  const delay=Math.max(0,10000-(Date.now()-(s.hintTime||Date.now())));
  if(delay>0){slot.innerHTML='';helpTimer=setTimeout(()=>renderHelp(t,s),delay);return;}
- slot.innerHTML='<details id="help"'+(s.helpOpen?' open':'')+'><summary>Help: reveal and explain this answer</summary><div class="model">'+t.model+'</div></details>';
+ slot.innerHTML='<details id="help"'+(s.helpOpen?' open':'')+'><summary>Show answer</summary><div class="model">'+t.model+'</div></details>';
  const help=document.getElementById('help');help.addEventListener('toggle',()=>{s.helpOpen=help.open;if(help.open)s.helped=true;save();});
 }
 window.addEventListener('storage',event=>{if(event.key===key && event.newValue===null){data={tasks:{}};render();storageStatus.textContent='Genetic crosses work was cleared by the A-level progress reset in another tab.';}});

@@ -2,6 +2,8 @@ export const ink = "#263e4a";
 export const teal = "#23656c";
 export const rust = "#98451e";
 export const blue = "#23558c";
+// Oxygen is red wherever a gas is drawn or labelled by its identity (see docs/visual-conventions.md).
+export const red = "#b23a2f";
 export const violet = "#69447f";
 
 export function node(tag, text, className) {
@@ -88,9 +90,9 @@ export function airSac(detailed = false, thick = false) {
     <path d="M31 ${115 + offset} Q66 ${164 + offset} 119 ${165 + offset} H190 Q249 ${165 + offset} 288 ${116 + offset}
       L301 ${134 + offset} Q254 ${189 + offset} 194 ${190 + offset} H117 Q58 ${190 + offset} 17 ${136 + offset} Z"
       fill="#f8e2de" stroke="${rust}" stroke-width="2.5"/>
-    ${text(160, 76, "Air in the air sac", ink, 20)}
-    ${text(160, 108, "Oxygen", blue, 20)}
-    ${arrow(160, 117, 160, 174 + offset, blue, 3)}
+    ${text(160, 88, "Air in the air sac", ink, 20)}
+    ${text(160, 120, "Oxygen", blue, 20)}
+    ${arrow(160, 128, 160, 174 + offset, blue, 3)}
     ${text(160, 250 + offset, "Blood in the capillary", rust, 20)}
     ${detailed ? arrow(187, 179 + offset, 236, 169 + offset, rust) + text(255, 215 + offset, "Blood flow", rust, 20) : ""}`;
   return picture(thick ? "Thicker barrier" : "An air sac and its capillary",

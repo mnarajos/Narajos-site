@@ -39,6 +39,7 @@
     <text x="300" y="225" text-anchor="middle">Co-transporter</text><path d="M246 213l-55-69" stroke="#344958"/><text x="440" y="225">ATP-powered pump</text><path d="M480 211l-55-106" stroke="#344958"/>`
   },
   "a2/euk/0": {
+   largeLabels: true,
    title: "Inside a eukaryotic cell",
    alt: "Schematic animal cell with a cell-surface membrane, nucleus containing a nucleolus, a mitochondrion, rough endoplasmic reticulum studded with ribosomes, and a Golgi apparatus.",
    caption: "Locate the nucleus, mitochondrion, rough ER and Golgi apparatus. This simplified animal cell omits many structures; many plant and algal cells also contain chloroplasts.",
@@ -50,6 +51,7 @@
     <text x="60" y="240">Rough ER + ribosomes</text><path d="M208 226l20-42" stroke="#344958"/><text x="370" y="240">Golgi apparatus</text><path d="M405 226l-35-40" stroke="#344958"/>`
   },
   "a2/prok/0": {
+   largeLabels: true,
    title: "A bacterial cell",
    alt: "Schematic bacterial cell with a cell-surface membrane inside a cell wall. Its cytoplasm contains small ribosomes, circular DNA free in the cytoplasm, and a plasmid. A flagellum extends from the cell.",
    caption: "Locate the free circular DNA and the smaller plasmid: neither is enclosed in a nucleus. Some bacteria have flagella and plasmids. The shapes and relative sizes are simplified.",
@@ -117,10 +119,11 @@
     <text x="45" y="222">The downstream reading frame has shifted.</text>`
   },
   "a2/diffusion/0": {
+   largeLabels: true,
    title: "Two routes down a concentration gradient",
    alt: "A membrane separates higher and lower solute concentrations. Small lipid-soluble molecules pass directly through the bilayer; ions pass through a channel protein. Both arrows point from higher to lower concentration.",
    caption: "Follow both arrows from higher to lower concentration. The channel gives ions a route through the membrane; neither route uses ATP.",
-   art: `<text x="300" y="30" text-anchor="middle">Higher concentration</text><g fill="#b66f24"><rect x="84" y="49" width="12" height="12"/><rect x="144" y="54" width="12" height="12"/><rect x="204" y="44" width="12" height="12"/></g><g fill="#396da8"><circle cx="370" cy="55" r="6"/><circle cx="430" cy="60" r="6"/><circle cx="490" cy="50" r="6"/></g><text x="70" y="85">O₂ molecules</text><text x="365" y="85">Ions</text>
+   art: `<text x="300" y="30" text-anchor="middle">Higher concentration</text><g fill="#b66f24"><rect x="84" y="49" width="12" height="12"/><rect x="144" y="54" width="12" height="12"/><rect x="204" y="44" width="12" height="12"/></g><g fill="#396da8"><circle cx="370" cy="55" r="6"/><circle cx="430" cy="60" r="6"/><circle cx="490" cy="50" r="6"/></g><text x="136" y="85" text-anchor="end">O₂ molecules</text><text x="365" y="85">Ions</text>
     <rect x="25" y="92" width="550" height="65" rx="8" fill="#d4ebe6" stroke="#32776d" stroke-width="2"/><path d="M398 92h65v65h-65z" fill="#b9c9ee" stroke="#516eaa" stroke-width="3"/><path d="M427 92v65" stroke="white" stroke-width="9"/>
     <path d="M150 65v120m-7-8 7 8 7-8M430 65v120m-7-8 7 8 7-8" fill="none" stroke="#344958" stroke-width="3"/>
     <text x="150" y="210" text-anchor="middle">Through bilayer</text><text x="430" y="210" text-anchor="middle">Through channel</text><text x="300" y="250" text-anchor="middle">Lower concentration</text>`
@@ -137,6 +140,6 @@
   const key = topic === "a1" && id === "enzfactors" && group === 1 ? "a1/enzfactors2/1" : topic + "/" + id + "/" + group;
   const f = figures[key];
   if (!f) return "";
-  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art${f.compact ? ' kc-visual-art-compact' : ''}"${f.compact ? '' : ' tabindex="0" role="region" aria-label="Scrollable science diagram"'}><svg viewBox="${f.compact ? '0 0 260 292' : '0 0 600 265'}" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font: 15px system-ui, sans-serif; fill:#233e4c">${f.art}</svg></div><figcaption>${f.caption}</figcaption></figure>`;
+  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art${f.compact ? ' kc-visual-art-compact' : ''}"${f.compact ? '' : ' tabindex="0" role="region" aria-label="Scrollable science diagram"'}><svg${f.largeLabels ? ' class="kc-labels-lg"' : ''} viewBox="${f.compact ? '0 0 260 292' : '0 0 600 265'}" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font: 15px system-ui, sans-serif; fill:#233e4c">${f.art}</svg></div><figcaption>${f.caption}</figcaption></figure>`;
  }};
 })();

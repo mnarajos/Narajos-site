@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Focused Questions – Narajos Keystone</title>
+<title>Focused Questions | Narajos Keystone</title>
 <meta name="description" content="Generate science Do Now and mini-whiteboard questions for Years 7–11, with answers and presentation mode.">
 <link rel="canonical" href="https://narajos.com/teacher/">
 <meta property="og:type" content="website">
@@ -167,6 +167,9 @@ dialog textarea{width:100%;height:260px;font:14px/1.4 ui-monospace,Menlo,Consola
 .rt-svg .sm{font:700 14px var(--body);fill:#fff;text-anchor:middle}
 .rt-svg .isotope-charge{font:700 17px var(--body);fill:#1f2937;text-anchor:middle}
 .rt-svg .lb{font:17px var(--body);fill:var(--ink)}.rt-svg .b{font-weight:700}.rt-svg .c{text-anchor:middle}.rt-svg .hl{fill:var(--warn);font-weight:700}
+.rt-radtypes .lb{font-size:21px}
+.rt-contam .lb{font-size:22px}
+.rt-seesaw .sm{font-size:24px}.rt-seesaw .lb{font-size:24px}
 .rt-svg .foil{stroke:var(--gold);stroke-width:4}.rt-svg .ray{stroke:var(--brand);stroke-width:3;fill:none}.rt-svg .hlr{stroke:var(--warn)}.rt-svg .dash{stroke-dasharray:6 6}
 .rt-svg .bar1{fill:#e8dcc0}.rt-svg .bar2{fill:#b9c3c8}.rt-svg .bar3{fill:#6d7478}
 .rt-svg .wave{fill:none;stroke:var(--brand);stroke-width:3}.rt-svg .body{fill:var(--brand-soft);stroke:var(--line);stroke-width:2}
@@ -721,8 +724,8 @@ isotopes:`<svg viewBox="0 0 520 260" class="rt-svg" role="img" aria-label="Carbo
 scatter:`<svg viewBox="0 0 520 280" class="rt-svg" role="img" aria-label="Alpha particles fired at gold foil: most pass straight through, a few are deflected, a very few bounce back">
  <line x1="300" y1="20" x2="300" y2="260" class="foil"/><text x="292" y="16" class="lb" text-anchor="end">gold foil</text>
  ${[50,90,130,170,210,250].map(y=>`<circle cx="300" cy="${y}" r="5" class="nuc"/>`).join("")}
- ${[40,70,110,150,190,230].map((y,i)=>`<line x1="20" y1="${y}" x2="500" y2="${y}" class="ray pop d${i%3}"/>`).join("")}
- <polyline points="20,130 296,130 500,70" class="ray hlr pop d2"/><polyline points="20,170 292,170 60,250" class="ray hlr pop d3"/>
+ ${[40,70,110,150,190,230].map((y,i)=>`<g class="ray pop d${i%3}"><line x1="20" y1="${y}" x2="500" y2="${y}"/><path d="M140 ${y-7}l10 7-10 7"/></g>`).join("")}
+ <g class="ray hlr pop d2"><polyline points="20,130 296,130 500,70"/><path d="M140 123l10 7-10 7M389 97l11 2-8 8"/></g><g class="ray hlr pop d3"><polyline points="20,170 292,170 60,250"/><path d="M140 163l10 7-10 7M191 211l-11-2 8-8"/></g>
  <text x="505" y="32" class="lb" text-anchor="end">most go straight through</text><text x="505" y="136" class="lb hl" text-anchor="end">a few deflected</text><text x="70" y="275" class="lb hl">a very few bounce back</text>
 </svg>`,
 penetration:`<svg viewBox="0 0 560 260" class="rt-svg" role="img" aria-label="Alpha is stopped by paper, beta by a thin sheet of aluminium, gamma is reduced by thick lead">
@@ -732,23 +735,24 @@ penetration:`<svg viewBox="0 0 560 260" class="rt-svg" role="img" aria-label="Al
  <text x="20" y="135" class="lb b">β</text><line x1="40" y1="130" x2="288" y2="130" class="ray pop d1"/>
  <text x="20" y="195" class="lb b">γ</text><line x1="40" y1="190" x2="428" y2="190" class="ray pop d2"/><line x1="466" y1="190" x2="545" y2="190" class="ray dash pop d3"/>
 </svg>`,
-radtypes:`<svg viewBox="0 0 560 230" class="rt-svg" role="img" aria-label="Alpha: two protons and two neutrons. Beta: a fast electron from the nucleus. Gamma: an electromagnetic wave">
+radtypes:`<svg viewBox="0 0 560 285" class="rt-svg rt-radtypes" role="img" aria-label="Alpha: two protons and two neutrons. Beta: a fast electron from the nucleus. Gamma: an electromagnetic wave">
  <g class="pop"><circle cx="80" cy="90" r="13" class="pr"/><circle cx="106" cy="90" r="13" class="ne"/><circle cx="80" cy="116" r="13" class="ne"/><circle cx="106" cy="116" r="13" class="pr"/>
- <text x="93" y="170" class="lb b c">alpha (α)</text><text x="93" y="195" class="lb c">2 protons + 2 neutrons</text><text x="93" y="218" class="lb c">(a helium nucleus)</text></g>
+ <text x="80" y="96" class="isotope-charge">+</text><text x="106" y="122" class="isotope-charge">+</text>
+ <text x="93" y="170" class="lb b c">alpha (α)</text><text x="93" y="202" class="lb c">2 protons (+)</text><text x="93" y="234" class="lb c">2 neutrons</text><text x="93" y="266" class="lb c">(a helium nucleus)</text></g>
  <g class="pop d1"><circle cx="280" cy="103" r="9" class="el"/><line x1="240" y1="103" x2="268" y2="103" class="ray"/>
- <text x="280" y="170" class="lb b c">beta (β)</text><text x="280" y="195" class="lb c">a fast electron</text><text x="280" y="218" class="lb c">from the nucleus</text></g>
+ <text x="280" y="170" class="lb b c">beta (β)</text><text x="280" y="202" class="lb c">a fast electron</text><text x="280" y="234" class="lb c">from the nucleus</text></g>
  <g class="pop d2"><path d="M410 103 q10 -30 20 0 t20 0 t20 0 t20 0 t20 0" class="wave"/>
- <text x="460" y="170" class="lb b c">gamma (γ)</text><text x="460" y="195" class="lb c">electromagnetic</text><text x="460" y="218" class="lb c">radiation</text></g>
+ <text x="460" y="170" class="lb b c">gamma (γ)</text><text x="460" y="202" class="lb c">electromagnetic</text><text x="460" y="234" class="lb c">radiation</text></g>
 </svg>`,
-contam:`<svg viewBox="0 0 560 250" class="rt-svg" role="img" aria-label="Contamination: radioactive atoms stay on or in you. Irradiation: you are exposed to rays but nothing stays">
+contam:`<svg viewBox="0 0 560 300" class="rt-svg rt-contam" role="img" aria-label="Contamination: radioactive atoms are on or in you. Irradiation: exposure to radiation without radioactive material being deposited">
  <g class="pop"><text x="140" y="28" class="lb b c">Contamination</text>
  <circle cx="140" cy="80" r="22" class="body"/><rect x="115" y="104" width="50" height="80" rx="18" class="body"/>
  ${[[128,120],[150,140],[136,160],[158,112],[124,92]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" class="dot"/>`).join("")}
- <text x="140" y="215" class="lb c">radioactive atoms on or in you</text><text x="140" y="238" class="lb c hl">they keep decaying</text></g>
+ <text x="140" y="216" class="lb c">radioactive atoms</text><text x="140" y="245" class="lb c">on or in you</text><text x="140" y="277" class="lb c hl">they keep decaying</text></g>
  <g class="pop d1"><text x="420" y="28" class="lb b c">Irradiation</text>
  <rect x="300" y="105" width="26" height="26" class="src"/>${[95,118,141].map(y=>`<line x1="330" y1="${y}" x2="388" y2="${y+(118-y)*0.2}" class="ray"/>`).join("")}
  <circle cx="420" cy="80" r="22" class="body"/><rect x="395" y="104" width="50" height="80" rx="18" class="body"/>
- <text x="420" y="215" class="lb c">exposed to radiation</text><text x="420" y="238" class="lb c hl">nothing stays – not radioactive</text></g>
+ <text x="420" y="216" class="lb c">exposed to</text><text x="420" y="245" class="lb c">radiation</text><text x="420" y="277" class="lb c hl">no material deposited</text></g>
 </svg>`,
 states:`<svg viewBox="0 0 560 220" class="rt-svg" role="img" aria-label="Solid: particles touching in a regular pattern. Liquid: touching, random. Gas: far apart, random">
  ${["solid","liquid","gas"].map((n,k)=>`<g class="pop d${k}"><rect x="${20+k*185}" y="20" width="150" height="140" rx="8" class="box"/><text x="${95+k*185}" y="190" class="lb b c">${n}</text></g>`).join("")}
@@ -779,7 +783,7 @@ gammadecay:{key:"Gamma emission: no change to the mass or the charge of the nucl
 halflife:{key:"Half-life is the time it takes for the number of nuclei of the isotope in a sample to halve, or for the count rate to fall to half its initial level.",vis:{t:"steps",steps:["Start: 800 counts per second","After 1 half-life: 400 (half of 800)","After 2 half-lives: 200 (half of 400)","After 3 half-lives: 100 (half of 200)","Halve what is left each time – it never jumps to zero"]},aid:{big:"Halve what remains.",explain:"Each half-life halves what is left now, not what you started with: 1 → ½ → ¼ → ⅛."},say:"Write the chain out every time: start, then one arrow per half-life.",slip:"Pupils think two half-lives means it has all gone."},
 random:{key:"Radioactive decay is random: you cannot predict when a particular nucleus will decay. With a very large number of nuclei, the pattern is predictable.",vis:{t:"pic",big:"Popcorn in a pan: you can’t say which kernel pops next, but you can say roughly when half will have popped.",explain:"One nucleus is unpredictable; billions together follow a reliable pattern – that is why half-life works."},say:"Random for one; predictable for lots.",slip:"Pupils think random means the half-life changes."},
 activity:{key:"Activity is the rate at which a source of unstable nuclei decays, measured in becquerels (Bq). Count rate is the number of decays recorded each second by a detector, such as a Geiger–Müller tube.",vis:{t:"aid",big:"1 Bq = 1 decay per second.",explain:"Becquerel is named after the scientist who discovered radioactivity; it simply counts decays each second."},say:"Activity is about the source; count rate is what the detector picks up.",slip:"Pupils confuse activity with half-life."},
-contam:{key:"Contamination: unwanted radioactive atoms on or in other materials. Irradiation: exposing an object to nuclear radiation – the object does not become radioactive.",vis:{t:"svg",svg:"contam"},aid:{big:"Contamination = Contact. Irradiation = Rays.",explain:"Contamination means the radioactive stuff is on you or in you. Irradiation means rays passed through – nothing stays behind."},say:"Ask: is anything radioactive left behind?",slip:"Pupils think irradiated objects become radioactive."},
+contam:{key:"Contamination: unwanted radioactive atoms on or in other materials. Irradiation: exposure to nuclear radiation; radioactive material need not be deposited.",vis:{t:"svg",svg:"contam"},aid:{big:"Contamination = radioactive material. Irradiation = exposure.",explain:"Contamination means radioactive material is on you or in you. Irradiation means exposure to radiation, without necessarily depositing radioactive material."},say:"Ask: has radioactive material been deposited?",slip:"Pupils confuse exposure with radioactive material being deposited."},
 hazard:{key:"Outside the body, gamma (and beta) are more dangerous because alpha is stopped by the skin. Inside the body, alpha is the most dangerous because it is the most ionising.",vis:{t:"steps",steps:["Outside the body: alpha stopped by skin → little harm","Gamma passes in and can reach organs → more hazardous outside","Inside the body: nothing protects the cells","Alpha is the most ionising → most damage inside"]},say:"First ask: where is the source – inside or outside?",slip:"Pupils say alpha is always the most dangerous."},
 safety:{key:"Precautions: keep sources shielded, keep your distance (use tongs), and limit the time of exposure. Studies of radiation effects are published and peer reviewed so others can check them.",vis:{t:"aid",big:"Shielding, distance, time.",explain:"Something between you and the source, as far away as possible, for as short a time as possible."},say:"Turn each precaution into a reason: why does distance help?",slip:"Pupils give vague answers like ‘be careful’."},
 // ----- earlier topics
@@ -2345,7 +2349,7 @@ fd:{key:"Fractional distillation separates crude oil into fractions: hydrocarbon
 cracking:{key:"Cracking breaks long-chain hydrocarbons into shorter, more useful molecules (alkanes and alkenes), by catalytic cracking or steam cracking. It is needed because demand for short chains is greater than supply.",vis:{t:"steps",steps:["C₁₀H₂₂ → C₈H₁₈ + ?","Carbons: 10 − 8 = 2","Hydrogens: 22 − 18 = 4","Missing alkene: C₂H₄","Atoms are conserved on both sides"]},say:"Count each element on both sides of the arrow.",slip:"Pupils confuse cracking with fractional distillation."},
 purity:{key:"In chemistry, a pure substance is a single element or compound, not mixed with any other substance. Pure substances melt and boil at specific temperatures.",vis:{t:"steps",steps:["Pure: one substance only","Pure → melts at one sharp temperature","Impure → melts over a range (often lower)","Everyday ‘pure’ (nothing added) ≠ chemistry ‘pure’"]},say:"Use the melting point as the evidence.",slip:"Pupils use the everyday meaning of pure."},
 formulations:{key:"A formulation is a mixture designed as a useful product. Each component is added in a measured quantity. Examples: fuels, cleaning agents, paints, medicines, alloys, fertilisers, foods.",vis:{t:"pic",big:"A formulation is a recipe.",explain:"Like a cake, every ingredient is measured and has a job; change the amounts and the product no longer works properly."},say:"Ask: what job does each ingredient do?",slip:"Pupils think any mixture is a formulation."},
-chromatography:{key:"Paper chromatography separates mixtures. Rf = distance moved by substance ÷ distance moved by solvent. A pure compound gives one spot in all solvents.",vis:{t:"svg",svg:"chrom"},aid:{big:"Spot on top, solvent below.",explain:"In the Rf fraction, the spot’s distance goes on top. The spot does not pass the solvent front, so Rf is at most 1."},say:"Measure both distances from the start line.",slip:"Pupils divide the wrong way round or measure from the paper’s edge."},
+chromatography:{key:"Paper chromatography separates mixtures. Keep the solvent below the pencil start line so the spots do not dissolve into it. Rf = distance moved by substance ÷ distance moved by solvent. A pure compound gives one spot in all solvents.",vis:{t:"svg",svg:"chrom"},aid:{big:"Spot on top, solvent below.",explain:"In the Rf fraction, the spot’s distance goes on top. The spot does not pass the solvent front, so Rf is at most 1."},say:"Measure both distances from the start line.",slip:"Pupils divide the wrong way round or measure from the paper’s edge."},
 gastests:{key:"Hydrogen: burning splint → squeaky pop. Oxygen: glowing splint relights. Carbon dioxide: limewater turns milky. Chlorine: damp litmus paper is bleached.",vis:{t:"aid",big:"Hydrogen pops, oxygen relights, CO₂ clouds limewater, chlorine bleaches.",explain:"One verb for each gas: pops (burning splint), relights (glowing splint), clouds (limewater), bleaches (damp litmus)."},say:"Name the test and the result – both are needed.",slip:"Pupils swap the hydrogen and oxygen splints."},
 atmosphere:{key:"Today: about 80% nitrogen, 20% oxygen, small amounts of carbon dioxide, water vapour, and noble gases. Early atmosphere: mainly carbon dioxide from volcanoes, little or no oxygen.",vis:{t:"steps",steps:["Volcanoes release CO₂, water vapour, some nitrogen","Water vapour condenses → oceans","CO₂ dissolves in oceans → carbonate rocks","Algae and plants photosynthesise: CO₂ down, oxygen up","CO₂ locked in sedimentary rocks and fossil fuels"]},say:"Follow the carbon: where did it go?",slip:"Pupils think oxygen came from volcanoes."},
 greenhouse:{key:"Water vapour, carbon dioxide, and methane are greenhouse gases: they absorb and re-emit infrared radiation, keeping the Earth warm enough for life. Human activities increase carbon dioxide and methane.",vis:{t:"steps",steps:["Sunlight reaches the Earth","Earth emits infrared radiation","Greenhouse gases absorb and re-emit it","The atmosphere warms","More greenhouse gases → more warming"]},say:"Name the gas, the human source, and one effect.",slip:"Pupils blame the hole in the ozone layer."},
@@ -2398,12 +2402,12 @@ dtgraph:`<svg viewBox="0 0 560 300" class="rt-svg" role="img" aria-label="Distan
  <polyline points="200,175 330,175" class="ray pop d1"/><text x="215" y="160" class="lb b pop d1">stationary</text>
  <polyline points="330,175 410,45" class="ray hlr pop d2"/><text x="420" y="85" class="lb b hl pop d2">steeper = faster</text>
 </svg>`,
-seesaw:`<svg viewBox="0 0 560 280" class="rt-svg" role="img" aria-label="Balanced see-saw: 300 N at 1 m on the left, 150 N at 2 m on the right; both moments are 300 Nm">
+seesaw:`<svg viewBox="0 0 560 280" class="rt-svg rt-seesaw" role="img" aria-label="Balanced see-saw: 300 N at 1 m on the left, 150 N at 2 m on the right; both moments are 300 Nm">
  <rect x="70" y="140" width="440" height="12" rx="4" class="body"/><polygon points="280,152 255,200 305,200" class="nuc"/>
- <g class="pop d0"><rect x="150" y="90" width="60" height="50" rx="6" class="bar3"/><text x="180" y="122" class="sm">300 N</text>
- <line x1="180" y1="175" x2="280" y2="175" class="ray dash"/><text x="230" y="195" class="lb c b">1 m</text></g>
- <g class="pop d1"><rect x="447" y="100" width="56" height="40" rx="6" class="bar3"/><text x="475" y="128" class="sm">150 N</text>
- <line x1="280" y1="175" x2="475" y2="175" class="ray dash"/><text x="380" y="195" class="lb c b">2 m</text></g>
+ <g class="pop d0"><rect x="135" y="90" width="90" height="50" rx="6" class="bar3"/><text x="180" y="124" class="sm">300 N</text>
+ <line x1="180" y1="175" x2="280" y2="175" class="ray dash"/><text x="218" y="210" class="lb c b">1 m</text></g>
+ <g class="pop d1"><rect x="430" y="90" width="90" height="50" rx="6" class="bar3"/><text x="475" y="124" class="sm">150 N</text>
+ <line x1="280" y1="175" x2="475" y2="175" class="ray dash"/><text x="380" y="210" class="lb c b">2 m</text></g>
  <text x="150" y="245" class="lb c pop d2">300 N × 1 m = 300 Nm</text><text x="420" y="245" class="lb c pop d2">150 N × 2 m = 300 Nm</text>
  <text x="280" y="272" class="lb c b hl pop d3">Equal moments → balanced</text>
 </svg>`
@@ -2462,7 +2466,7 @@ pressure8:{key:"Pressure = force ÷ area. The same force on a smaller area gives
 gaspressure8:{key:"Gas pressure is caused by particles hitting the walls of their container. Hotter gas → faster particles → more frequent, harder hits → more pressure.",vis:{t:"steps",steps:["Gas particles move randomly","They hit the walls","Each hit pushes on the wall","More hits, harder hits → more pressure"]},say:"Link each step with ‘so’.",slip:"Pupils think particles push because they expand."},
 resultant8:{key:"Resultant force: add forces in the same direction; subtract forces in opposite directions. Zero resultant force: still, or moving at a steady speed.",vis:{t:"steps",steps:["10 N left, 4 N right","Opposite directions → subtract","10 − 4 = 6 N","Direction of the bigger force → 6 N to the left"]},say:"Always give the direction as well as the size.",slip:"Pupils add opposite forces."},
 weight8:{key:"Weight = mass × gravitational field strength. On Earth, g = 10 N/kg, so a 1 kg mass weighs 10 N.",vis:{t:"steps",steps:["Mass: kg – the amount of matter","Weight: N – the pull of gravity","50 kg × 10 N/kg = 500 N","On the Moon, g is smaller → less weight, same mass"]},say:"Mass stays the same everywhere; weight changes.",slip:"Pupils give weight in kg."},
-moments8:{key:"Moment = force × distance from the pivot. It balances when clockwise moments = anticlockwise moments.",vis:{t:"svg",svg:"seesaw"},say:"Distance is always measured to the pivot.",slip:"Pupils measure distance to the end of the bar."},
+moments8:{key:"Moment = force × perpendicular distance from the pivot to the force’s line of action. It balances when clockwise moments = anticlockwise moments.",vis:{t:"svg",svg:"seesaw"},say:"Here the forces act downwards, so measure horizontally from each weight to the pivot.",slip:"Pupils measure distance to the end of the bar."},
 speed8:{key:"Speed = distance ÷ time, in m/s. Average speed = total distance ÷ total time.",vis:{t:"steps",steps:["A car travels 100 m in 5 s","speed = distance ÷ time","= 100 ÷ 5","= 20 m/s"]},say:"Ask: how many metres each second?",slip:"Pupils multiply, or divide time by distance."},
 dtgraph8:{key:"On a distance–time graph the slope shows the speed: steeper means faster, flat means stationary, and a line going down means coming back towards the start.",vis:{t:"svg",svg:"dtgraph"},say:"Trace the journey and tell its story.",slip:"Pupils read a flat line as steady speed."},
 inherit8:{key:"Nucleus → chromosomes → genes → DNA. A gene is a section of DNA. Each sex cell carries 23 chromosomes, so you inherit half from each parent (46 in total).",vis:{t:"steps",steps:["Cell → nucleus","Nucleus → 46 chromosomes (23 pairs)","Chromosome → many genes","Gene → a section of DNA","Egg 23 + sperm 23 → 46"]},say:"Zoom in one level at a time.",slip:"Pupils mix up the order, or think all genes come from one parent."},

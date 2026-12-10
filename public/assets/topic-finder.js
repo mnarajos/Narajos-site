@@ -20,6 +20,10 @@
       option.value = group.id;
       filter.append(option);
     }
+    // Name the filter after what it filters by. School-year pages list years.
+    if (options.groups.length && options.groups.every(group => /^Year \d+$/.test(group.label))) {
+      filter.parentElement.firstChild.textContent = "Year";
+    }
 
     function update() {
       const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);

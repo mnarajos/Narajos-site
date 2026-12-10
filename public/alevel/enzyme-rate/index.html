@@ -308,6 +308,7 @@ svg.inl{width:20px;height:20px;display:inline!important;max-width:none!important
   <p class="spec">3.1.4.2 · Required practical 1</p>
   <h1>Rate of an enzyme-controlled reaction: trypsin and milk</h1>
   <p class="lead">How does temperature affect how fast trypsin clears milk?</p>
+  <p><a href="/alevel/enzyme-rate/colorimeter/">Explore colorimeter readings and initial rates</a></p>
   <p class="spec">Progress is saved on this device when browser storage is available. An interrupted experiment may need to be repeated.</p><p id="storage-warning" class="note" role="status" hidden>Browser storage is unavailable. Progress will be lost when you leave this page.</p>
   <nav class="phases" id="nav" aria-label="Sections"></nav>
   <div class="lab">
@@ -701,7 +702,7 @@ function optList(t,name,opts,seed,dis,wrongs,rightIdx){const ord=shuffled(opts.l
 const nw=id=>fresh===id?" new":"";
 const resultBadge=id=>{const r=ST.res[id];return r==="ind"?'<span class="badge b-ind">Right first time</span>':r==="sup"?'<span class="badge b-sup">Right after support</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} points</span>`:r==="seen"?'<span class="badge">Viewed</span>':"";};
 const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div>`;
-const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Show a hint (counts as help)</button></div>`):"";
+const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint (counts as help)</button></div>`):"";
 const okIdx=opts=>opts.findIndex(o=>o.ok);
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;if(t.title)h+=`<h3>${t.title}${t.beyond?' <span class="badge b-beyond">Beyond the written exam</span>':""}</h3>`;if(t.beyond)h+=`<p class="beyondnote">${t.beyond}</p>`;h+=lostNote(t);
@@ -776,6 +777,7 @@ function activeTask(){if(ST.sec==null)return null;const sec=SECTIONS[ST.sec];ret
 function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p class="phase">Investigate further</p><h2>Other methods and variables</h2><p class="opt-note">Each card covers a kind of exam question about this practical. Open them in any order.</p></div><div class="hub">`;
  ix.forEach(i=>{const s=SECTIONS[i],n=s.tasks.length,d=s.tasks.filter(t=>ST.adv[t.id]).length,st=d===n?'<span class="badge b-ind">Done</span>':d?`<span class="badge b-sup">${d} of ${n}</span>`:'<span class="badge">Not started</span>';
   h+=`<article class="vcard${s.key?" key":""}"><h3>${s.name} ${st}</h3><p>${s.card}</p>${s.exam?`<p class="spec"><b>In the exam:</b> ${s.exam}</p>`:""}<p class="spec">${n} short tasks.</p><button type="button" class="btn${d===n?"":" primary"}" data-act="open" data-sec="${i}">${d===n?"Review":d?"Continue":"Open"}</button></article>`;});
+ h+=`<article class="vcard"><h3>Colorimeter and progress curves</h3><p>Zero a simulated colorimeter, calculate an initial rate from a tangent, and compare it with a fixed-endpoint time.</p><p><a class="btn primary" href="/alevel/enzyme-rate/colorimeter/">Open colorimeter activity</a></p></article>`;
  return h+"</div>";}
 let shownFor=null;
 function syncTaskView(at){if(panel==="data")renderData();}
