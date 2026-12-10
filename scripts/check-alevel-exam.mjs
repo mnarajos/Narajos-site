@@ -152,10 +152,15 @@ export async function checkALevelExam(browser, base) {
       if (family.id === "dihybrid") assert.equal(await art.locator("figure").count(), 0);
       for (let i = 1; i < family.model.length; i++) {
         await scope.getByRole("button", { name: "Next step", exact: true }).click();
-        if (["regulation", "calvin", "hardy"].includes(family.id) || (family.id === "osmosis" && i < 2))
+        if (["regulation", "calvin", "hardy"].includes(family.id))
           assert.equal(await art.locator("figure.kc-visual").count(), figureCount(i));
-        if (family.id === "osmosis" && i >= 2)
-          assert.equal(await art.locator("figure.al-science-plot").count(), 1);
+        // Osmosis steps use the membrane diagrams (figures 0–1) or the calibration graph (2–3).
+        if (family.id === "osmosis") {
+          const chosen = family.stepFigures[i];
+          if (chosen === 0 || chosen === 1) assert(await art.locator("figure.kc-visual").count() >= 1);
+          if (chosen >= 2) assert.equal(await art.locator("figure.al-science-plot").count(), 1);
+          if (chosen == null) assert.equal(await art.locator("figure").count(), 0);
+        }
         if (family.id === "dihybrid" && i === 1)
           assert.match(await art.getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
         if (family.id === "dihybrid" && i === 4)

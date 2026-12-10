@@ -7208,6 +7208,8 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
   render(h+'<div class="al-catchup-journey"></div>',focus);
   var recap=document.createElement('details');
   recap.className='al-key-notes';
+  // Arriving from a question (with a return link), open the notes so the reference is in view.
+  if(suspendedA1Lesson)recap.open=true;
   recap.innerHTML='<summary>Review key knowledge</summary>'+catchupChunks(notes,false,t,c.id)+(c.gate?'<p class="gate"><strong>Why it matters</strong> '+fmt(c.gate)+'</p>':'');
   var extra=document.createElement('div');
   var visuals=window.KeystoneCatchupVisuals&&window.KeystoneCatchupVisuals.render(t,c.id);

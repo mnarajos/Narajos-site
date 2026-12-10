@@ -882,3 +882,8 @@ html:has(.al-revision, .al-completed-review[open]) {
 .al-step-check input[type="text"] { display: block; margin-top: .3rem; max-width: 10rem; min-height: 44px; }
 /* Keep the praise tick inline inside a step check (figure SVG rules would enlarge it). */
 .al-step-check .learning-feedback__icon { width: 1.9rem; height: 1.55rem; max-width: none; margin: 0 .22rem 0 0; display: inline-block; }
+/* Worked example attached to a posed question in a step-by-step lesson. */
+.al-step-worked { margin-top: .7rem; border-top: 1px solid var(--line, #97aaa5); padding-top: .5rem; }
+.al-step-worked > summary { cursor: pointer; font-weight: 650; color: var(--acc, #276a62); min-height: 44px; display: flex; align-items: center; }
+.al-step-worked ol { margin: .3rem 0 0; padding-left: 1.4rem; }
+.al-step-worked li { margin-bottom: .35rem; }

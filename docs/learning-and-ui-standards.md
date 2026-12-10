@@ -42,6 +42,8 @@ Practicals use the same grouped Learn / Revise / Challenge routes as topics. Whe
 
 Keep explanations concise while retaining causal reasoning. Place a scientifically accurate, readable diagram near the explanation or question it supports; label its parts, axes, units and arrow meanings as applicable. Provide equivalent text or data; do not rely on colour alone. Reuse suitable diagrams, scientific models, styles and components. Make motion controllable and allow time to inspect a still.
 
+**Worked examples need a reason to exist.** In Learn, teach in short input chunks, each followed by a check for understanding, before any worked example. Then pose the exam-style question the learner is about to learn to solve, and let them try it. Attach the worked example to that question under the **Show an example** control, closed by default so that a learner who is refreshing can skip it; it opens automatically after an incorrect attempt or Show answer. Follow it with a matched question that uses the same method with different values. Lessons that explain a process rather than a method (for example the immune response) need no worked example: the input-and-check steps do that job. A2 and A7 step-by-step lessons (December 2026) use this pattern; other worked examples across the site are to move to it.
+
 Worked examples expose decisions and reasoning, not only the result. Do not add a second example control if the relevant example is already visible. Keep earlier teaching easy to revisit without dominating the current task. In a question, state the expected response, relevant units and precision. Keep the response, optional help and resulting feedback together. Reveals are individually controlled and do not expose unrelated answers.
 
 | Control | Meaning |
