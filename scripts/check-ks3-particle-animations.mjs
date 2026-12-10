@@ -23,6 +23,14 @@ try {
           assert.equal(await image.evaluate(element => element.naturalWidth), 360);
           assert(await figures.nth(index).locator("figcaption").innerText());
         }
+        for (const group of await groups.all()) {
+          const control = group.getByRole("button");
+          if (motion !== "reduce") await control.press("Enter");
+          for (const image of await group.locator("img").all()) { await image.evaluate(el => el.decode()); assert.match(await image.evaluate(el => el.currentSrc), /-still\.png$/); }
+          await control.press("Enter");
+          for (const image of await group.locator("img").all()) { await image.evaluate(el => el.decode()); assert.match(await image.evaluate(el => el.currentSrc), /\.gif$/); }
+          await control.press("Enter");
+        }
         const x = await groups.first().locator("figure").evaluateAll(nodes => nodes.map(node => node.getBoundingClientRect().x));
         assert(x[1] > x[0], "solid models should be side by side");
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 2), false);

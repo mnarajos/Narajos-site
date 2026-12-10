@@ -10,6 +10,7 @@ export function particleAnimations(names) {
   const group = document.createElement("div");
   group.className = "ks3-particle-models";
   if (names.length === 1) group.classList.add("ks3-particle-models-single");
+  const frames = [];
   for (const file of names) {
     const [name, description] = models[file];
     const figure = document.createElement("figure");
@@ -26,6 +27,7 @@ export function particleAnimations(names) {
     image.src = `${base}.gif`;
     image.alt = `${name} particle model. ${description}`;
     picture.append(still, image);
+    frames.push({still, image, base});
     const caption = document.createElement("figcaption");
     const title = document.createElement("strong");
     title.textContent = name;
@@ -35,6 +37,24 @@ export function particleAnimations(names) {
     figure.append(picture, caption);
     group.append(figure);
   }
+  let running = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const control = document.createElement("button");
+  control.type = "button";
+  control.className = "button secondary";
+  const scope = names.length > 1 ? "solid" : names[0];
+  function motion(active) {
+    running = active;
+    for (const {still, image, base} of frames) {
+      const src = base + (running ? ".gif" : "-still.png");
+      still.srcset = src;
+      image.src = src;
+    }
+    control.textContent = running ? "Stop" : "Play";
+    control.setAttribute("aria-label", `${running ? "Stop" : "Play"} ${scope} animation`);
+  }
+  control.addEventListener("click", () => motion(!running));
+  motion(running);
+  group.append(control);
   const note = document.createElement("p");
   note.className = "ks3-particle-note";
   note.textContent = names.includes("liquid")
