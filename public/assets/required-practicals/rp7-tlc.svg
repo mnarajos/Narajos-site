@@ -14,11 +14,11 @@
   <g fill="none" stroke="#365266" stroke-width="2">
     <path d="M258 59H285M205 95H285M160 141H285M205 197H285M245 226H285"/>
   </g>
-  <g fill="#173148" font-family="system-ui,sans-serif" font-size="22">
-    <text x="298" y="67">Lid</text>
-    <text x="298" y="103">Silica-coated plate</text>
-    <text x="298" y="149">Solvent rises</text>
-    <text x="298" y="205">Pencil baseline</text>
-    <text x="298" y="234">Solvent level</text>
+  <g fill="#173148" font-family="system-ui,sans-serif" font-size="28">
+    <text x="291" y="67">Lid</text>
+    <text x="291" y="103">Silica-coated plate</text>
+    <text x="291" y="149">Solvent rises</text>
+    <text x="291" y="205">Pencil baseline</text>
+    <text x="291" y="242">Solvent level</text>
   </g>
 </svg>

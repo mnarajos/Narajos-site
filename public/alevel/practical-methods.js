@@ -92,7 +92,7 @@
       svg("title", {}, description),
       svg("rect", {x: 1, y: 1, width: 392, height: 238, rx: 12, fill: "#f1f6f8", stroke: "#bdcdd5"})
     );
-    const marks = svg("g", {"font-family": "system-ui, sans-serif", "font-size": 16, fill: "#203c4c"});
+    const marks = svg("g", {"font-family": "system-ui, sans-serif", "font-size": 18, fill: "#203c4c"});
     yTicks.forEach(value => {
       marks.append(
         svg("path", {
@@ -110,7 +110,7 @@
     });
     marks.append(
       svg("path", {d: "M62 33V185H372", fill: "none", stroke: "#56707e", "stroke-width": 1.5}),
-      svg("text", {x: 20, y: 110, transform: "rotate(-90 20 110)", "text-anchor": "middle"}, yLabel),
+      svg("text", {x: 20, y: 105, transform: "rotate(-90 20 105)", "text-anchor": "middle", "font-size": 16}, yLabel),
       svg("text", {x: 218, y: 229, "text-anchor": "middle"}, xLabel),
       svg("polyline", {
         points: points.map(([a, b]) => x(a) + "," + y(b)).join(" "),

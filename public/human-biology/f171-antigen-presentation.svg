@@ -20,7 +20,7 @@
   <text x="80" y="169">MHC</text><path d="M93 162L107 127" fill="none" stroke="#233e4c" stroke-width="1.5"/>
   <text x="195" y="169">T-cell receptor</text><path d="M181 157L154 113" fill="none" stroke="#233e4c" stroke-width="1.5"/><circle cx="154" cy="113" r="2" fill="#233e4c"/>
  </g>
- <text x="140" y="193" font-size="14">The receptor recognises the</text><text x="140" y="212" font-size="14">peptide displayed on MHC.</text>
+ <text x="140" y="193" font-size="16">The receptor recognises the</text><text x="140" y="212" font-size="16">peptide displayed on MHC.</text>
  <path d="M20 224h240" stroke="#bfd4cf"/>
  <text x="140" y="249" font-size="15">B-cell recognition</text>
  <!-- The second example shows direct binding to intact antigen. -->
@@ -31,7 +31,7 @@
  <text x="68" y="292" font-size="17">Intact</text><text x="68" y="311" font-size="17">antigen</text>
  <path d="M98 300h20" fill="none" stroke="#233e4c" stroke-width="1.5"/>
  <text x="127" y="343" font-size="17">B-cell receptor</text><path d="M164 333l-9-35" fill="none" stroke="#233e4c" stroke-width="1.5"/><circle cx="155" cy="298" r="2" fill="#233e4c"/>
- <text x="140" y="367" font-size="14">The B-cell receptor binds a</text><text x="140" y="386" font-size="14">matching feature of intact antigen.</text>
- <text x="140" y="408" font-size="13">Shapes and sizes are simplified.</text>
+ <text x="140" y="367" font-size="16">The B-cell receptor binds a</text><text x="140" y="386" font-size="16">matching feature of intact antigen.</text>
+ <text x="140" y="408" font-size="15">Shapes and sizes are simplified.</text>
 </g>
 </svg>
