@@ -209,7 +209,9 @@ jobs:
       - name: Test RP11 Challenge and practice routes
         run: node scripts/check-rp11-challenge-routes.mjs
       - name: Test A-level vocabulary support
-        run: node scripts/check-alevel-vocabulary.mjs
+        run: |
+          node scripts/check-alevel-vocabulary.mjs
+          node scripts/check-glucose-carrier-vocabulary.mjs
       - name: Test vocabulary across courses
         run: node scripts/check-site-vocabulary.mjs
       - name: Test science dictionary and personal flashcards

@@ -22,6 +22,14 @@ content is paused and is not part of this completion work.
 | Refine: insulin transport wording, 3.6.4.2 | Current teaching already distinguishes AQA's channel wording from GLUT4 carrier proteins. A remaining sorting item and a diabetes distractor still used “glucose channels”. | Corrected those items to carrier proteins, retaining their positions and answers; Topic 6 precision browser checks and site validation passed. This is a precision correction, not evidence that the glucose topic lacks teaching. |
 | Investigation required: remaining assignment suitability | Existing genetic-crosses, co-transport, plant-transport, RP2, RP7–RP12 and evidence assignments cover substantial overlapping objectives. The later checkpoint below identifies microscope transfer, lipid absorption, biodiversity, muscle and receptor/cardiac applications requiring narrower adequacy decisions. | Inspect representative actual tasks before ranking; no new whole-topic bank is authorised merely by a missing direct Challenge link. |
 
+Terminology clarification: use **glucose carrier** for facilitated-diffusion
+transport in the Topic 2/6 questions, insulin teaching, figure and essay example.
+The existing vocabulary panel now provides the AQA wording note on the clickable
+term in teaching, rather than a separate visible paragraph. The official June
+2019 7402/2 mark scheme, Q05.3, explicitly accepts carrier proteins or GLUT4 for
+channel proteins; the note is scoped to insulin-stimulated uptake. Sodium–glucose
+co-transport remains distinct. Existing assessment vocabulary restrictions apply.
+
 The next bounded package is glucose/insulin evidence: reuse `glucose`,
 `secondmsg`, `diabetes`, RP11 and the shared learning pilot; do not rebuild the
 assay. Planned task IDs are `glucose-compare`, `glucose-response`,
