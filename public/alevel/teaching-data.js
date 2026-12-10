@@ -283,7 +283,7 @@ window.ALevelTeachingFamilies = {
         options: ["Ab", "ab", "AB", "Aa"],
         answer: [0, 1],
         why: "The first locus contributes A or a. The second can contribute only b.",
-        hints: ["Take one allele from each of the two loci.", "Both gametes end in b."],
+        hints: ["Take one allele from each of the two loci.", "Which locus is homozygous, and what alleles can it contribute to a gamete?"],
         guided: true,
       },
       {
