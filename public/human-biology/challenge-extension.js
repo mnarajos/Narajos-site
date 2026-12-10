@@ -1521,6 +1521,36 @@ additions.push({
  optionFeedback:["","An objective sign is not necessarily specific to one disease.","A symptom can be relevant evidence, even though it is not sufficient on its own.","Cough has several possible causes and cannot establish infectiousness by itself."],
  misconception:"A genuine sign or symptom can be useful evidence without identifying one disease.",hintCue:"Consider whether the same findings could have another cause."
 });
+additions.push({
+ id:"f170-phage-micrograph-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"diagram",level:"apply",
+ stem:"Which identification is best supported by the shapes visible in this electron micrograph?",
+ figure:{src:"/assets/micrographs/hb-phage-tem.png",width:893,height:1214,
+  alt:"A grey electron micrograph shows several small particles. Many have a roughly polygonal head with a narrow tail-like extension. Two particles have numbered pointers; a scale bar is shown.",
+  credit:"Šimoliūnas and colleagues",licenceName:"CC BY 4.0",adaptation:"Unchanged Commons extract",
+  source:"https://commons.wikimedia.org/wiki/File:Viruses-07-02932-g002B-T4.png",licence:"https://creativecommons.org/licenses/by/4.0/"},
+ options:["Tailed bacteriophages, because several particles have a head and a narrow tail","Bacterial cells, because each particle shows a cell wall surrounding cytoplasm","Mitochondria, because each particle shows folded inner membranes","Red blood cells, because each particle has a biconcave disc shape"],
+ correct:0,model:"The repeated head-and-tail shapes support identification as tailed bacteriophages.",
+ explain:"Several particles show a roughly polygonal head joined to a thin tail. This visible arrangement is consistent with a tailed bacteriophage. The image alone does not show the genetic material or prove how any particle interacts with a host.",
+ optionFeedback:[null,"A cell wall and cytoplasm cannot be distinguished in these particles; the repeated head-and-tail arrangement supports a different identification.","The image does not show the internal folded membranes used to recognise a mitochondrion.","The particles have narrow tail-like extensions, rather than the biconcave disc form of a red blood cell."],
+ misconception:"Identify structures from visible evidence; do not infer a feature that the image does not resolve.",
+ hintCue:"Compare the outline of several particles, including the extension attached to each head."
+},{
+ id:"f170-microbe-scale-comparison",unit:"f170",area:4,section:"4.1.5",type:"number",level:"apply",
+ stem:"In one image, a scale bar representing 200 nm spans 24 image units and a bacterium spans 144 of the same units. A virus is 80 nm across. How many times greater is the bacterium's stated linear dimension?",
+ correct:15,answerUnit:"times",tolerance:0.001,
+ model:"15 times",
+ explain:"The bacterium spans 144 ÷ 24 = 6 scale-bar lengths. Its stated length is 6 × 200 = 1200 nm. Compare like units: 1200 ÷ 80 = 15. This is a comparison of linear dimensions, not volumes.",
+ misconception:"Use the ratio between the bacterium and the scale bar in the same image; do not compare image units directly with nanometres.",
+ hintCue:"First find how many scale-bar lengths span the bacterium, then compare the actual dimensions in the same unit."
+},{
+ id:"f170-phage-entry-evidence",unit:"f170",area:4,section:"4.1.5",catchup:"4.1.5",type:"written",level:"stretch",
+ stem:"Equal numbers of two phage types are mixed with comparable bacterial cultures. Later, less phage genetic material is detected inside cells in the culture given type B. Does this establish that type B attached less well? Suggest an observation that would help distinguish possible explanations.",
+ model:"No. The result could reflect less attachment, less delivery after attachment, or a change in the amount of detectable viral material after entry. Compare how many particles of each type bind to bacterial surfaces under comparable conditions. Less binding would support an attachment explanation; similar binding would leave delivery and post-entry changes as possible explanations. Neither observation alone proves a unique cause.",
+ explain:"The evidence concerns material detected inside cells at a later time. Attachment, delivery and changes after entry are distinct possibilities, and the result does not measure attachment directly. Other valid observations that distinguish the steps can also be credited.",
+ markPoints:["Less genetic material detected inside cells does not by itself establish less attachment to the surface.","Reduced delivery after attachment, or a change in detectable material after entry, could also explain the result.","A count of particles bound to bacterial surfaces under comparable conditions would test attachment more directly. Less binding would support that explanation; similar binding would leave delivery or post-entry changes possible. Neither result establishes a unique cause."],
+ misconception:"A result after several steps does not on its own identify which earlier step differed.",
+ hintCue:"Which step has actually been measured? What could be observed before genetic material enters?"
+});
 var ids=new Set(bank.questions.map(function(q){return q.id;}));
 additions.forEach(function(q){if(!ids.has(q.id)){bank.questions.push(q);ids.add(q.id);}});
 })();
