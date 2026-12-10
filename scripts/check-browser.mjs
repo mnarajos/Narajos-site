@@ -530,11 +530,11 @@ try{
  assert.equal(await desktop.locator(".hb-nea-list a").count(),6);
  assert.equal(await desktop.locator("main").evaluate(el=>getComputedStyle(el).outlineStyle),"none","Main-content focus outline should not frame the whole app");
  await desktop.goto(base+"/human-biology/#challenge/f170");
- const f170Routes=desktop.getByRole("navigation",{name:"Learning routes"});
- assert.deepEqual(await f170Routes.locator("a").evaluateAll(links=>links.map(a=>a.hash)),
-  ["#unit/f170","#unit/f170?route=revise","#unit/f170?route=challenge"]);
- assert.equal(await f170Routes.locator('[aria-current="page"]').textContent(),"Learn");
- assert(await desktop.getByRole("heading",{name:"Topics",exact:true}).isVisible());
+ // Unit overview: step 1 topics, step 2 whole-unit Revise/Challenge links (no competing route tabs).
+ assert.equal(await desktop.getByRole("navigation",{name:"Learning routes"}).count(),0);
+ assert(await desktop.getByRole("heading",{name:/Start with a topic/}).isVisible());
+ assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=revise"]').count(),1);
+ assert.equal(await desktop.locator('.hb-practice-pills a[href="#unit/f170?route=challenge"]').count(),1);
  const examFocus=desktop.getByRole("link",{name:/Exam-style focus/});
  assert(await examFocus.isVisible());
  await desktop.setViewportSize({width:320,height:800});
