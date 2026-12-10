@@ -1,0 +1,28 @@
+# F173 Biomedical techniques: Revise questions and their Learn sources
+
+Written to `claude/question-audit-checklist.md` (project doc). Each question records the Learn input it tests, its CRAS demand (Complexity, Resources, Abstractness, Strategy: L, M or H) and its support stage (recognise, complete, produce, transfer). Teaching for questions the Learn pages did not cover was added in `public/human-biology/teaching-flow-f173-gaps.js`, including a new one-page f173/a1 lesson. Areas 4 and 5 (investigation planning and report writing) are excluded coursework skills.
+
+| Question | Area | Format | Support | CRAS | Learn source |
+| --- | --- | --- | --- | --- | --- |
+| f173-r-a1-chem | 1 | single | recognise | C:L R:M A:L S:L | f173/a1#roles |
+| f173-r-a1-match | 1 | match | complete | C:M R:M A:L S:L | f173/a1#roles |
+| f173-r-a1-anaemia | 1 | single | recognise | C:M R:M A:M S:L | f173/a1#roles |
+| f173-r-a1-integrity | 1 | single | recognise | C:M R:M A:M S:L | f173/a1#samples |
+| f173-r-a1-delay | 1 | single | produce | C:M R:M A:M S:M | f173/a1#samples |
+| f173-r-a1-potassium | 1 | single | produce | C:H R:M A:M S:M | f173/a1#samples |
+| f173-r-a1-refpop | 1 | single | recognise | C:M R:M A:M S:L | f173/a1#reference |
+| f173-r-a1-within | 1 | single | produce | C:M R:M A:H S:M | f173/a1#reference |
+| f173-r-a1-confound | 1 | single | produce | C:H R:H A:H S:M | f173/a1#reference |
+| f173-r-a1-written | 1 | written | transfer | C:H R:M A:H S:H | f173/a1#samples |
+| f173-r-a2-confocal | 2 | single | recognise | C:M R:M A:M S:L | f173/a2#fluorescence |
+| f173-r-a2-cytology | 2 | single | recognise | C:M R:M A:M S:L | f173/a2#preparing |
+| f173-r-a2-prep-order | 2 | order | complete | C:M R:M A:M S:M | f173/a2#preparing |
+| f173-r-a2-fbc | 2 | single | produce | C:M R:H A:M S:M | f173/a2#preparing |
+| f173-r-a2-elisa | 2 | single | produce | C:H R:H A:H S:M | f173/a2#preparing |
+| f173-r-a2-asepsis | 2 | single | recognise | C:M R:H A:M S:L | f173/a2#preparing |
+| f173-r-a3-iodine | 3 | single | recognise | C:L R:M A:L S:L | f173/a3#tests |
+| f173-r-a3-sort | 3 | match | complete | C:M R:M A:L S:L | f173/a3#tests |
+| f173-r-a3-strip | 3 | single | produce | C:M R:M A:M S:M | f173/a3#tests |
+| f173-r-a3-rf | 3 | number | produce | C:M R:M A:M S:M | f173/a3#worked |
+| f173-r-a3-ms | 3 | single | produce | C:H R:H A:H S:M | f173/a3#separation |
+| f173-r-a3-written | 3 | written | transfer | C:H R:M A:H S:H | f173/a3#separation |
