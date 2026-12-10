@@ -134,6 +134,20 @@
       "Remission is a reduction or absence of signs or symptoms for a time. In Crohn's disease, symptoms can return.",
       ["Does feeling well now prove the disease cannot return?"], "Review the explanation of remission.");
 
+    const crohnEpisode = {
+      prompt: "A person with confirmed Crohn's disease has kept the same prescribed medicine during two 28-day periods. In the first they recorded 3 days with abdominal symptoms and attended college on 18 days. In the second they recorded 11 symptom days and attended on 12 days. Explain what the comparison shows, how management could respond to the person's needs, and what the records cannot establish. You may plan a six-mark-style response on paper before comparing it with the model.",
+      points: [
+        "Compare equal periods: symptom days rose by 8 and college attendance fell by 6 days.",
+        "Link the change to the person's reported symptoms and participation; Crohn's involves inflammation in the digestive tract.",
+        "Explain that a previous quieter period does not establish cure and that management can be reviewed with the person.",
+        "Suggest relevant further information or support, such as symptom details and the person's priorities, without prescribing a particular change.",
+        "Qualify the conclusion: timing and the two records do not prove the medicine caused either change or that symptoms caused every missed day. Other justified interpretations are possible."
+      ],
+      explanation: "In equal 28-day periods, symptom days increased from 3 to 11, while attendance decreased from 18 to 12 days. The person reports more symptoms and attends college less often. Crohn's disease involves inflammation in the digestive tract; a quieter period may be remission but does not establish cure. The team could discuss symptoms, the person's goals and any barriers, then review management and support together. These records alone do not show why symptoms changed or why every college day was missed; further information is needed. Other justified responses to the limited evidence are possible.",
+      hints: ["Compare the same-length periods first. Then separate what is recorded from what you can only suggest."],
+      reteach: "Compare symptom and attendance days, link the findings to management goals, and say what the two records cannot prove."
+    };
+
     const set1 = [
       mc("dialysis", "Recall", "What does dialysis do in kidney failure?", 0,
         "Removes some wastes and fluid, replacing part of the function.",
@@ -192,7 +206,8 @@
       { type: "input", key: "worked", heading: "Linking a therapy to a measured function", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "input", key: "paragraph", heading: lesson.writing.title, paragraphs: paragraph(lesson) },
-      { type: "ask", id: "apply", heading: "Try it yourself", q: apply }
+      { type: "ask", id: "apply", heading: "Try it yourself", q: apply },
+      { type: "ask", id: "crohn-care-episode", heading: "Compare a care episode", q: crohnEpisode }
     ]);
   })();
 
