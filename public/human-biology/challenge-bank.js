@@ -341,12 +341,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Why must a cultured cell model be tested further before use to predict patient outcomes?",
-      "options": [
-        "It omits some whole-body physiology",
-        "No cultured cell has a membrane",
-        "All human tissue culture is genetically identical",
-        "A culture cannot contain proteins"
-      ],
+      "options": ["It omits some whole-body physiology","Cultured cells never respond to drugs","Cultured cells are always cancerous, so results are never valid","Cultured cells cannot be kept alive for more than a few minutes"],
       "correct": 0,
       "model": "It omits some whole-body physiology",
       "explain": "Cell models may miss the effects of other organs, circulation, and immune responses.",
@@ -512,12 +507,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "What does the hepatic portal vein mainly transport to the liver?",
-      "options": [
-        "Nutrient-rich blood from the gut",
-        "Oxygenated blood from the left ventricle",
-        "Urine from the kidneys",
-        "Bile to the gallbladder"
-      ],
+      "options": ["Nutrient-rich blood from the gut","Oxygenated blood from the left ventricle","Deoxygenated blood from the kidneys","Bile to the gallbladder"],
       "correct": 0,
       "model": "Nutrient-rich venous blood from the gut",
       "explain": "The portal vein connects digestive capillary beds to the liver.",

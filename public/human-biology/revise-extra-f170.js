@@ -105,7 +105,7 @@
     "Differentiation is the process by which a cell becomes specialised. Different genes are expressed, so the cell develops a structure suited to one function.",
     "What changes in a cell as it becomes specialised?");
   Q("stem-adult-limits", "1.1.1", "apply", "Adult stem cells from bone marrow are used to replace blood cells. Why are they less suitable for replacing nerve cells in the brain?",
-    ["Adult stem cells cannot divide at all in the body", "Bone marrow stem cells mainly produce blood cell types", "Nerve cells are not specialised cells in the brain", "Brain tissue has no cells that need replacing"], 1,
+    ["Adult stem cells cannot divide at all in the body", "Bone marrow stem cells mainly produce blood cell types", "Bone marrow stem cells lack the genes needed to make nerve cells", "Brain tissue has no cells that need replacing"], 1,
     "Adult stem cells usually produce a limited range of cell types related to their tissue. Bone marrow stem cells mainly give rise to blood cells.",
     "What range of cell types can an adult stem cell produce?");
   Q("stem-rbc", "1.1.1", "apply", "A mature red blood cell has no nucleus. Which consequence follows?",
@@ -155,7 +155,7 @@
     "Mitosis produces genetically identical cells for growth and repair, such as replacing skin cells. Gametes are made by meiosis.",
     "Which process makes identical body cells?");
   Q("div-variation", "1.1.5", "apply", "Why are the four cells produced by meiosis genetically different from each other?",
-    ["Each cell receives two copies of every chromosome", "Crossing over and independent assortment mix the alleles", "DNA is not copied before meiosis begins, so the cells differ", "Mitosis follows meiosis in every gamete to add variation"], 1,
+    ["Each cell receives two copies of every chromosome", "Crossing over and independent assortment mix the alleles", "DNA is not copied before meiosis begins, so the cells differ", "Random mutations change every chromosome in each division"], 1,
     "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologue goes to each cell.",
     "What happens to homologous chromosomes in meiosis?");
 
@@ -213,7 +213,7 @@
     "Microorganisms in a culture can outgrow or harm the human cells. Aseptic technique keeps them out.",
     "What could get into the culture from outside?");
   Q("cul-medium", "1.2.3", "core", "Which condition must be controlled for human cells to grow in culture?",
-    ["Light intensity, because cells photosynthesise", "Temperature and pH of the medium", "The number of organs in the dish", "The blood supply to the dish"], 1,
+    ["Light intensity, because cells photosynthesise", "Temperature and pH of the medium", "Salt concentration, which should be as high as possible", "The blood supply to the dish"], 1,
     "Human cells need a medium with nutrients at a suitable temperature and pH, kept free of microorganisms.",
     "What conditions do enzymes in cells depend on?");
   Q("cul-invitro", "1.2.3", "core", "What does in vitro mean?",
@@ -249,7 +249,7 @@
     ["The posture of the person at the time", "Only the higher of the two readings", "The colour of the cuff used", "Nothing, because blood pressure is constant"], 0,
     "Posture can change blood pressure, so it is part of the conditions that must be recorded for a reading to be interpreted.", "What differed between the two readings?");
   Q("ap-time", "2.1.1", "apply", "A study compares morning and evening body temperature in the same people. Why should every person be measured at the same two times?",
-    ["Body temperature varies with time of day", "Thermometers only work at certain times", "People are taller in the morning", "Temperature cannot change during a day"], 0,
+    ["Body temperature varies with time of day", "Thermometers read higher in the evening whatever the person's temperature", "The room is always warmer in the morning", "Temperature cannot change during a day"], 0,
     "Many physiological variables change through the day. Using the same times makes readings comparable.", "Is body temperature constant through the day?");
   Q("ap-hydration", "2.1.1", "apply", "An athlete's heart rate during a run is higher than usual on a hot day when they drank little. Which explanation is most likely?",
     ["Dehydration and heat can raise heart rate", "Heart rate is fixed for each person", "The athlete's heart has become smaller", "The watch measured breathing rate instead"], 0,
@@ -266,7 +266,7 @@
 
   // 2.1.2 heart and circulation
   Q("hs-double", "2.1.2", "core", "Why is human circulation called a double circulation?",
-    ["Blood passes through the heart twice in each complete circuit", "Blood travels in two separate sets of vessels that never join", "The heart has two chambers only", "Blood is pumped twice per second"], 0,
+    ["Blood passes through the heart twice in each complete circuit", "Blood travels in two separate sets of vessels that never join", "The heart has two chambers only", "Blood is filtered twice, once in the lungs and once in the kidneys"], 0,
     "Blood goes heart → lungs → heart → body → heart, passing through the heart twice per circuit.", "How many times does blood pass through the heart in one circuit?");
   Q("hs-wall", "2.1.2", "core", "Why is the wall of the left ventricle thicker than the wall of the right ventricle?",
     ["It pumps blood at higher pressure around the whole body", "It pumps blood only to the lungs", "It receives blood from the body", "It contains the valves of the heart"], 0,
