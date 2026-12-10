@@ -3647,7 +3647,22 @@ Ran the diagram checklist over all 48 GCSE and 37 KS3 lesson pages and all 171 A
 
 **Reviewed — no change.** The other flags were labels inside their own shapes: ion and atom symbols, numbered organelles, immune-contact nodes, glucose ring atoms and nucleotide letters. Also left: the thermometer and insulated-cup leader lines in GCSE reaction profiles (they touch the start of the label, which is still legible), the ruler “0” in the reaction-time figure, and the “Example: (1, 3)” label over pale grid lines in the A-level quadrat figure.
 
-**Deferred — P2.** Some shared A-level flow figures in `catchup-visuals.js` draw labels at 11 to 13 px on a phone, below the 14 px standard. They appear on about 17 concept pages: condensation and hydrolysis, the enzyme substrate-concentration graph (“Plateau” and the fixed-enzyme note), osmosis and water potential, vaccination and immune memory, the cardiac cycle, eukaryotic gene expression, the two stages of photosynthesis, the stages of aerobic respiration, the proton gradient and ATP synthase, and the reflex arc. Raising the sizes means re-laying out each figure, because several labels would no longer fit.
+**Updated and verified — P2, second pass on 10 December 2026.** The shared A-level flow figures in `public/assets/catchup-visuals.js` drew supporting labels at 11 to 13 px on a phone. Every label in them is now at least 15 units, which displays at about 14 px. Lines that no longer fit were split in two, and a few were moved to keep clear of each other. Checked at 390 and 320 px, with the figures seen at full width. They appear on about 17 concept pages:
+
+- Condensation and hydrolysis.
+- Substrate concentration and enzyme activity. The note is now two lines: “Fixed enzyme concentration” and “Schematic, not experimental data”.
+- Osmosis and water potential.
+- Vaccination and immune memory.
+- The cardiac cycle.
+- Gene expression in eukaryotes.
+- The two stages of photosynthesis. “ATP + reduced NADP” is now on two lines above the arrow.
+- Proton gradient and ATP synthase.
+- Stages of aerobic respiration.
+- The reflex arc.
+
+The same pass raised the smaller labels in four Human Biology diagrams in the same file (the sliding hiatus hernia, the levels of organisation, the heart chambers and the organ-systems figure), each now at least 15 units. A full re-scan of all 171 A-level concept pages then found three wide figures still at about 13 px, because A-level pages force all figure text to 17 units: the eukaryotic cell, the bacterial cell and the two routes down a concentration gradient. They now use a `kc-labels-lg` class that sets 19 units (about 14.4 px on a phone). In the diffusion figure the “O₂ molecules” label moved left of its arrow.
+
+**Reviewed — no change.** The “P” phosphate labels in the first glycolysis figure (`a5/glycolysis/0`) draw at about 12.8 px, inside small circles that also count carbons. Enlarging them would mean redrawing the figure, and a single capital letter in a circle remains legible.
 
 **Coverage note.** `docs/catchup-visual-coverage-alevel.md` counts only shared figures, so it shows 151 of 171 A-level concepts with “No shared figure mapped”. In the rendered site, 149 of 171 concept pages show at least one figure before the learner starts. Of the other 22, 16 are passage-reading and consolidation pages. The rest are the microscope, active transport, cell-mediated response, B-cell and HIV pages, which have figures in their steps, and species and courtship behaviour, which has a photograph.
 
