@@ -133,7 +133,9 @@ jobs:
       - name: Test A-level Family trees Learn
         run: node scripts/check-alevel-family-trees.mjs
       - name: Test A-level Topic 7 navigation journeys
-        run: node scripts/check-alevel-topic7-navigation.mjs
+        run: |
+          node scripts/check-alevel-topic7-navigation.mjs
+          node scripts/check-topic-section-navigation.mjs
       - name: Test A-level Topic 6 learning routes and precision
         run: |
           node scripts/check-alevel-topic6-routes.mjs
@@ -169,6 +171,8 @@ jobs:
         run: node scripts/check-alevel-topic8-routes.mjs
       - name: Check A-level Topic 8 gene-technology precision
         run: node scripts/check-alevel-topic8-precision.mjs
+      - name: Check the A-level CRAS profile is up to date
+        run: node scripts/alevel-cras-profile.mjs --check
       - name: Test A-level Punnett, flow-diagram and table questions
         run: node scripts/check-alevel-new-formats.mjs
       - name: Test A-level genetic fingerprint evidence

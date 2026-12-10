@@ -257,7 +257,6 @@ export async function checkHumanCatchup(browser, base) {
       await page.getByRole("button", {name: "Check", exact: true}).press("Enter");
       await page.getByText(diagnosis).waitFor();
       await page.getByRole("link", {name: "Reteach", exact: true}).press("Enter");
-      await page.locator("#leave-confirm").press("Enter");
       await page.locator("[data-hb-model-step]:not([hidden]), .hb-sequence").first().waitFor({state: "visible"});
       await page.getByRole("link", {name: "Resume question set", exact: true}).press("Enter");
       await page.getByText(diagnosis).waitFor();
@@ -304,15 +303,9 @@ export async function checkHumanCatchup(browser, base) {
     const skill = await saved(skillKey);
     assert.equal(skill.returnTo, "catchup/f170/1.1.2");
     const returnToLesson = page.getByRole("link", { name: "Return to lesson" });
+    // Saved work: leaving needs no confirmation box.
     await returnToLesson.press("Enter");
-    assert(await page.locator("#leave-stay").evaluate(el => el === document.activeElement));
-    await page.keyboard.press("Shift+Tab");
-    assert(await page.locator("#leave-confirm").evaluate(el => el === document.activeElement));
-    await page.keyboard.press("Tab");
-    await page.keyboard.press("Escape");
-    assert(await returnToLesson.evaluate(el => el === document.activeElement));
-    await returnToLesson.press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
+    assert(await page.locator("#leave-dialog").isHidden());
     await page.getByRole("heading", { name: "Microscopy and cell measurements", exact: true }).waitFor();
     assert.deepEqual((await saved(practiceKey)).queue, standard.queue);
     await page.getByText("Practise a related method", { exact: true }).click();
@@ -330,7 +323,6 @@ export async function checkHumanCatchup(browser, base) {
     await page.getByRole("button", { name: "Hint" }).click();
     await page.getByRole("button", { name: /Show answer/ }).click({timeout: 15000});
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
-    await page.locator("#leave-confirm").click();
     await page.getByRole("heading", { name: "Microscopy and cell measurements", exact: true }).waitFor();
     // Reteach returns to the one-page lesson, which offers the way back to the question set.
     assert(await page.locator(".hb-sequence").isVisible());
@@ -349,7 +341,6 @@ export async function checkHumanCatchup(browser, base) {
     const queueWithRetry = (await saved(buildKey)).queue;
     assert.deepEqual(queueWithRetry.slice(0, build.queue.length), build.queue);
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
-    await page.locator("#leave-confirm").click();
     await page.locator(".hb-sequence").waitFor({state: "visible"});
     await page.getByRole("link", { name: "Build understanding", exact: true }).click();
     await page.locator("[data-help-content]").waitFor({state: "visible"});
@@ -359,7 +350,6 @@ export async function checkHumanCatchup(browser, base) {
     await open("cards/f171-2.3");
     await page.getByRole("textbox").fill("A saved flashcard draft.");
     await page.getByRole("link", { name: "Overview", exact: true }).click();
-    await page.locator("#leave-confirm").click();
     await page.getByRole("region", { name: "Continue learning" }).getByRole("link", { name: /Resume F171 Flashcards/ }).click();
     assert.equal(await page.getByRole("textbox").inputValue(), "A saved flashcard draft.");
 
@@ -464,7 +454,6 @@ export async function checkHumanCatchup(browser, base) {
     const transportFeedback = page.getByText(/Find the next step after release that depends on the fimbriae/);
     await transportFeedback.waitFor();
     await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
     await checkpoint.waitFor();
     assert.equal(await checkpoint.inputValue(), "ovulation");
     assert(await checkpoint.evaluate(select => document.activeElement === select));
@@ -532,7 +521,6 @@ export async function checkHumanCatchup(browser, base) {
     await page.getByRole("radio", { name: "Guarantee the treatment works" }).check();
     await page.getByRole("button", { name: /^Check$/ }).press("Enter");
     await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
     await page.locator(".hb-sequence").waitFor({state: "visible"});
     assert(await page.getByText(/Random allocation reduces systematic differences/).first().isVisible());
     assert.equal(await page.locator('a[href="#' + f177Route + '"]').count(), 1, "Show just one return to the same question");

@@ -28,7 +28,6 @@ async function openPair(page,section,scope,origin,label){
 
 async function showTeachingAndReturn(page,origin,target,teaching,returnPath){
   await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');
-  await page.locator('#leave-confirm').press('Enter');
   await page.locator('.k-catchup-concept').waitFor();
   assert.equal(new URL(page.url()).hash,`#${target}`,'Reteach opens the question-specific explanation');
   await page.getByText(teaching).first().waitFor({state:'visible'});
@@ -157,7 +156,7 @@ try {
       const wrong=(q.correct+1)%q.options.length;await page.locator(`input[name="kchoice"][value="${wrong}"]`).check();
       await page.getByRole('button',{name:'Check',exact:true}).press('Enter');await page.locator('.k-feedback.incorrect').waitFor();
       const before=await page.locator('.k-feedback').innerText();
-      await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');await page.locator('#leave-confirm').press('Enter');
+      await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');
       await page.locator('.k-catchup-concept').waitFor();assert.equal(new URL(page.url()).hash,'#catchup/f170/3.1.2?explain=diabetes');
       const teaching=page.locator('[data-hb-explanation="diabetes"]');await teaching.waitFor({state:'visible'});
       assert(await teaching.evaluate(el=>document.activeElement===el));

@@ -418,7 +418,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 @media(max-width:370px){.top-inner{padding-right:7rem}.dict-shortcut{right:calc(.35rem + 52px)}}
 @media(max-width:360px){.brand{font-size:.95rem;min-width:0}.brand .logo{display:none}.brand .btxt,.brand .hdtxt{min-width:0;overflow-wrap:anywhere}}
 @media(max-width:360px){.top-inner{gap:.3rem;padding-right:6.6rem}}
-.al-extra-links{list-style:none;padding:0;margin:.5rem 0 1rem;}.al-extra-links+.al-extra-links{margin-top:-.65rem}.al-extra-links{display:grid;gap:.35rem}.al-extra-links a{display:inline-block;padding:.15rem 0;font-weight:600}.al-extra-links a::before{content:"→ ";}
+.al-extra-links{list-style:none;padding:0;margin:.5rem 0 1rem;}.al-extra-links+.al-extra-links{margin-top:-.65rem}.al-extra-links{display:grid;gap:.35rem}.al-extra-links a{display:inline-block;padding:.15rem 0;font-weight:600}.al-extra-links a:not(.al-video)::before{content:"→ ";}.al-sr{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
 .course-content-tabs.course-content-tabs-all{display:flex;flex-wrap:wrap;gap:.5rem;max-width:none;margin-block:.75rem 1rem}
 .course-content-tabs.course-content-tabs-all a{flex:1 1 0;min-width:max-content;padding-inline:1rem}
 @media(max-width:599px){.course-content-tabs.course-content-tabs-all{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.course-content-tabs.course-content-tabs-all a{min-width:0}.course-content-tabs.course-content-tabs-all a:last-child:nth-child(odd){grid-column:1/-1}}
@@ -700,6 +700,8 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/plan-investigation-data.js"></script>
 <script src="/alevel/plan-investigation-progression.js"></script>
 <script src="/alevel/plan-investigation.js"></script>
+<link rel="stylesheet" href="/alevel/topic-navigation.css">
+<script src="/alevel/topic-navigation.js"></script>
 <script src="/alevel/course-navigation.js"></script>
 <script src="/alevel/exam-skills.js"></script>
 <script>
@@ -4728,12 +4730,20 @@ FIGS.chloroFig=function(){var g='<ellipse cx="170" cy="110" rx="150" ry="85" sty
  [[210,150],[220,160],[130,60],[268,140],[60,110]].forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" style="fill:var(--ink)"/>';});
  g+='<path class="f-thin" d="M280 52L304 20M168 56L132 12M206 128L232 214M84 158L38 206"/>';
  return svg("0 0 340 232","Diagram of a chloroplast with lines ending in numbered circles. Positions 1 to 4 point, respectively, to: the double membrane around the outside; a stack of flattened discs; the fluid around the stacks of discs; and a pale oval grain.",g);};
-FIGS.mitoFig=function(){var g='<ellipse cx="180" cy="100" rx="150" ry="80" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><ellipse class="f-mito" cx="180" cy="100" rx="138" ry="68"/>';
- [80,140,200,260].forEach(function(x){g+='<rect x="'+(x-4)+'" y="30" width="9" height="46" rx="4" style="fill:var(--card);stroke:var(--ink)"/>';});
- [110,170,230,290].forEach(function(x){g+='<rect x="'+(x-4)+'" y="124" width="9" height="46" rx="4" style="fill:var(--card);stroke:var(--ink)"/>';});
- [[120,95],[180,104],[245,92],[150,140]].forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.2" style="fill:var(--ink)"/>';});
- g+='<path class="f-thin" d="M270 36L320 10M200 62L232 8M120 120L104 196M36 112L18 186"/>';
- return svg("0 0 360 210","Diagram of a mitochondrion with lines ending in numbered circles. Positions 1 to 4 point, respectively, to: the outer layer; one of the narrow shapes near the upper edge; the fluid inside the inner membrane; and the narrow gap between the outer and inner membranes.",g);};
+FIGS.mitoFig=function(){var cx=180,cy=100,rx=138,ry=68,w=5.5,dp=38,k=Math.PI/180,
+  pt=function(u){return [cx+rx*Math.cos(u*k),cy+ry*Math.sin(u*k)];},
+  folds=[37,69,94,120,224,253,278,305],d="M"+pt(0).join(" "),u=0,i,f,P,T,N,m,A,B,C,D,e=function(a){return a[0].toFixed(1)+" "+a[1].toFixed(1);};
+  for(i=0;i<folds.length;i++){f=folds[i];
+   for(u+=3;u<f-3;u+=3)d+="L"+e(pt(u));
+   P=pt(f);T=[-rx*Math.sin(f*k),ry*Math.cos(f*k)];m=Math.hypot(T[0],T[1]);T=[T[0]/m,T[1]/m];
+   N=[-(P[0]-cx)/(rx*rx),-(P[1]-cy)/(ry*ry)];m=Math.hypot(N[0],N[1]);N=[N[0]/m,N[1]/m];
+   A=[P[0]-w*T[0],P[1]-w*T[1]];B=[A[0]+dp*N[0],A[1]+dp*N[1]];D=[P[0]+w*T[0],P[1]+w*T[1]];C=[D[0]+dp*N[0],D[1]+dp*N[1]];
+   d+="L"+e(A)+"L"+e(B)+"A"+w+" "+w+" 0 0 0 "+e(C)+"L"+e(D);u=f+3;}
+  for(;u<360;u+=3)d+="L"+e(pt(u));
+  var g='<ellipse cx="180" cy="100" rx="150" ry="80" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><path class="f-mito" style="stroke-width:1.5;stroke-linejoin:round" d="'+d+'Z"/>';
+ [[105,98],[170,92],[225,98],[205,118]].forEach(function(p){g+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2.2" style="fill:var(--ink)"/>';});
+ g+='<path class="f-thin" d="M270 36L320 10M200 62L232 8M146 114L104 196M36 112L18 186"/>';
+ return svg("0 0 360 210","Diagram of a mitochondrion with lines ending in numbered circles. Positions 1 to 4 point, respectively, to: the outer layer; one of the finger-like folds of the inner membrane near the upper edge; the fluid inside the inner membrane; and the narrow gap between the outer and inner membranes.",g);};
 FIGS.calvinFig=function(nl){var g=bx(70,60,96,34,"RuBP",nl)+bx(270,60,96,34,"GP",nl)+bx(170,196,130,34,"Triose phosphate",nl);
  g+=arw([[120,60],[220,60]])+arw([[270,78],[214,180]])+arw([[124,180],[70,78]])+arw([[170,214],[170,238]]);
  if(!nl)g+='<text class="f-txt" x="170" y="18" text-anchor="middle">Carbon dioxide</text>';
@@ -6536,6 +6546,7 @@ var main=$("#main");
 window.ALevelVocabulary.mount(main);
 var L=null;
 function render(h,focus){
+ window.ALevelTopicNavigation.clear();
  window.ALevelVocabulary.setPage({topic:L&&L.t,concept:L&&L.c&&L.c.id});
  var hold=$("#hold");["#setbox"].forEach(function(x){var e=$(x);if(e&&main.contains(e))hold.appendChild(e);});
  document.body.classList.toggle("inl",!!L);var tc=L&&L.t?L.t:(window._tc||"");window._tc="";if(tc)document.body.setAttribute("data-tc",tc);else document.body.removeAttribute("data-tc");main.innerHTML=h;wirePilotChecks(main);if(L&&L.t&&L.c&&L.phase==="rt"&&!L.fin){var teachLink=document.createElement("a");teachLink.className="btn";teachLink.href="#catchup-"+L.t+"-"+L.c.id;teachLink.textContent="Reteach";main.append(teachLink);}main.classList.remove("pgin");void main.offsetWidth;main.classList.add("pgin");window.scrollTo(0,0);navMark();keepRanges(main);addLearnPager();
@@ -7069,7 +7080,7 @@ function showTopic(t,focus){
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t);
  if(window.ALevelExamSkills){h+='<details class="al-teaching"><summary>Exam Skills</summary><div class="actions">'+window.ALevelExamSkills.links(t)+'</div><a class="btn" href="#exam-drawings">Biological drawings</a></details>';}
  render(h,focus);
- 
+ window.ALevelTopicNavigation.mount(main);
 }
 
 
@@ -7327,7 +7338,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(isPopulationEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/population-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: population evidence (opens in a new tab)</a></p>';
  // Trusted AQA videos (Miss Estruch) linked at the top of Learn for lessons that are hard to catch up on.
  var learnVideo={'a7/hweq':['mpm8-pTEmJ4','the Hardy–Weinberg equation'],'a7/hardy':['mpm8-pTEmJ4','the Hardy–Weinberg equation'],'a7/dihybrid':['_1H9S7QixwY','dihybrid inheritance and autosomal linkage'],'a7/linkage':['_1H9S7QixwY','dihybrid inheritance and autosomal linkage'],'a7/epistasis':['PnKPj0pkzdU','epistasis'],'a7/chisq':['8LrPbBkflfU','chi-squared in inheritance'],'a2/active':['zn9ypKnhQZA','co-transport and active transport'],'a2/phago':['GTbqp5La8ls','phagocytosis'],'a2/cellmed':['VtMguo7P_k0','the cell-mediated response'],'a2/humoral':['mrCnPEHFCs4','the humoral response']}[t+'/'+c.id];
- if(learnVideo)practicalAction+='<ul class="al-extra-links" aria-label="More for this lesson"><li><a href="https://www.youtube.com/watch?v='+learnVideo[0]+'" target="_blank" rel="noopener noreferrer">Video: '+learnVideo[1]+' (Miss Estruch, opens YouTube in a new tab)</a></li></ul>';
+ if(learnVideo)practicalAction+='<ul class="al-extra-links" aria-label="More for this lesson"><li><a class="al-video" href="https://www.youtube.com/watch?v='+learnVideo[0]+'" target="_blank" rel="noopener noreferrer"><span class="al-sr">Video by Miss Estruch: </span><span aria-hidden="true">▶ </span>'+learnVideo[1].charAt(0).toUpperCase()+learnVideo[1].slice(1)+'<span aria-hidden="true"> · Miss Estruch ↗</span><span class="al-sr"> (opens YouTube in a new tab)</span></a></li></ul>';
  if(t==='a7'&&(c.id==='genepool'||c.id==='hweq'||c.id==='hardy'))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/hardy-weinberg-explorer/" target="_blank" rel="noopener noreferrer">Interactive: Hardy–Weinberg explorer (opens in a new tab)</a></p>';
  if(isProductivityConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/productivity-evidence/">Independent Practice: productivity and farming evidence</a></p>';
  if(isProbeConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/probe-screening/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>';
