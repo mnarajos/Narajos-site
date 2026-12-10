@@ -106,13 +106,14 @@ Ask of every figure: **what will a less secure student take from this that is wr
 
 ## 11. Consistency across the site
 
-Students move between topics, so conventions should not change between pages. These need a single answer recorded in the [visual conventions](visual-conventions.md) when they are settled:
+Students move between topics, so conventions should not change between pages. The settled ones are recorded in the [visual conventions](visual-conventions.md#science-figure-conventions):
 
-- the side and sign of electrodes in electrolysis diagrams
-- the colour of oxygen, carbon dioxide, water, glucose and the main ions
-- the shape and colour of sodium, chloride and other common ion symbols
-- how a nucleus, proton, neutron and electron are drawn in atom diagrams
-- the direction of the arrow for blood flow, light, heat and current
+- the cathode on the left and the anode on the right in electrolysis
+- oxygen red, carbon dioxide black, and glucose green, purple or light brown, adjusted only when a figure needs the items kept apart
+- atoms, ions, electron shells and lattices drawn as they are in AQA GCSE exam papers
+- conventional current as the default, with electron flow only when the lesson is about electrons, and each labelled when both appear
+
+Still to settle: the colour of water, and the direction of the arrows for blood flow, light and heat.
 
 Until a convention is settled, follow the one already used on the course and do not mix them within a lesson.
 
