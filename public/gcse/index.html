@@ -122,6 +122,7 @@ fieldset.q legend{font-size:1.18rem;font-weight:700;line-height:1.4;margin-botto
 .opt.wrong,.mrow.wrong,.oitem.wrong{border-color:var(--bad);background:var(--bad-soft)}
 .right .mark{color:var(--good)}
 .wrong .mark{color:var(--bad)}
+.sae{position:sticky;top:.5rem;z-index:2;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.6rem .8rem;margin:.75rem 0;max-height:40vh;overflow:auto}.sae-h{margin:0 0 .3rem;font-size:.9rem}.sae p{margin:0}.sae mark{background:var(--warn-soft);color:inherit;border-radius:3px;box-shadow:0 0 0 1px #d98a00 inset}.sae-s.best{text-decoration:underline;text-decoration-color:#d98a00;text-decoration-thickness:2px;text-underline-offset:3px}.mk-num{display:inline-block;min-width:1.5em;text-align:center;border-radius:50%;background:var(--acc-soft);font-weight:700;margin-right:.35rem}.opt.mk-cur{outline:3px solid #d98a00;outline-offset:2px}
 .opt.missed{border-color:var(--good);border-style:dashed}
 .opt.missed .mark{color:var(--good)}
 [hidden]{display:none!important}
@@ -5988,6 +5989,8 @@ var KW_STOP=" about above after again against also another answer because been b
  "number amount level levels part parts point points break breaks broken form forms formed takes gives helps keeps shows goes gets puts move moves increase increases increased decrease decreases decreased change changes changed higher lower greater smaller large larger small";
 function kwStem(w){w=w.toLowerCase().replace(/[’']s$/,"").replace(/[^a-z]/g,"");if(w.length>5&&/(ies|ing|ed|es|ly)$/.test(w))return w.replace(/ies$/,"y").replace(/(ing|ed|es|ly)$/,"");if(w.length>4)w=w.replace(/s$/,"");return w;}
 function kwOk(w){var l=w.toLowerCase().replace(/[^a-z]/g,"");return l.length>=4&&KW_STOP.indexOf(" "+l+" ")<0;}
+function ansEcho(ans,words){var ss=ans.split(/(?<=[.!?])\s+|\n+/).filter(function(x){return x.trim();}),bi=-1,bs=0,out=ss.map(function(sen,i){var hits=0,h=esc(sen).replace(/[A-Za-z][A-Za-z\-’']*/g,function(w){if(w.length<4)return w;if(words.some(function(k){return kwUsed(k,w);})){hits++;return '<mark>'+w+'</mark>';}return w;});if(hits>bs){bs=hits;bi=i;}return h;});
+ return out.map(function(h,i){return '<span class="sae-s'+(i===bi?' best':'')+'">'+h+'</span>';}).join(" ");}
 function kwList(t){var out=[],seen={};(plain(t).match(/[A-Za-z][A-Za-z\-’]*/g)||[]).forEach(function(w){if(kwOk(w)){var k=kwStem(w);if(!seen[k]){seen[k]=1;out.push(w);}}});return out;}
 function kwUsed(w,ans){if(!kwOk(w))return "";var k=kwStem(w),ws=(ans.match(/[A-Za-z][A-Za-z\-’']*/g)||[]);for(var i=0;i<ws.length;i++){var a=kwStem(ws[i]);if(a.length<4)continue;if(a===k||(Math.min(a.length,k.length)>=4&&Math.abs(a.length-k.length)<=3&&(a.indexOf(k)===0||k.indexOf(a)===0)))return w.toLowerCase();}return "";}
 function eqNorm(t,chem){var j=t.join(" ").replace(/\s+/g," ").trim(),sp=chem?(j.indexOf("⇌")>=0?"⇌":"→"):"=",sides=j.split(sp);if(chem&&j.indexOf("⇌")>=0&&j.indexOf("→")>=0)return null;if(sides.length!==2)return null;
@@ -6135,8 +6138,10 @@ function checkExtra(q,f){
    var mh=q.marks.map(function(m2,i){var hit=0,need=Math.max(1,Math.ceil(kwa[i].length/2)),html=fmt(m2).replace(/(<[^>]+>)|([A-Za-z][A-Za-z\-’]*)/g,function(x,tag,w){if(tag)return tag;var u=kwUsed(w,ans);if(u){used[u]=1;hit++;return '<mark>'+w+'</mark>';}return w;});
     return '<label class="opt"><input type="checkbox" name="mk" value="'+i+'"><span class="otext">'+html+(hit>=need?'<span class="kwnote">Related words found · compare the whole point</span>':'')+'</span></label>';});
    var ul=Object.keys(used);
-   $("#ms").innerHTML='<h2 class="q2" tabindex="-1">Compare your answer with the model points</h2>'+(ul.length?'<p class="kwused">Related words found in your answer: '+ul.map(function(w){return '<mark>'+esc(w)+'</mark>';}).join(" ")+'</p>':'<p class="kwused">Compare your wording with each model point, including ideas expressed in different words.</p>')+
-    '<p class="hint">Tick the points you think your answer explains. Check the scientific relationship and its direction. A highlighted word is only a prompt for comparison.</p>'+mh.join("");
+   $("#ms").innerHTML='<h2 class="q2" tabindex="-1">Compare your answer with the model points</h2>'+'<div class="sae"><p class="sae-h"><strong>Your answer</strong> <span class="saeN"></span></p><p class="saeT" data-word-help-ignore></p></div><p class="hint">Go through the points one at a time. For each one, find where your answer makes it, then tick it if it does. Highlighted words are only a prompt: check the meaning and the direction.</p>'+mh.join("");
+   (function(box){var labs=$$("label.opt",box);function cur(i){labs.forEach(function(l,j){l.classList.toggle("mk-cur",j===i);});$(".saeN",box).textContent="· comparing with point "+(i+1)+" of "+labs.length;$(".saeT",box).innerHTML=ansEcho(ans,kwa[i]);}
+    labs.forEach(function(l,i){$(".otext",l).insertAdjacentHTML("afterbegin",'<span class="mk-num" aria-hidden="true">'+(i+1)+'</span>');l.addEventListener("focusin",function(){cur(i);});l.addEventListener("pointerenter",function(){cur(i);});$("input",l).addEventListener("change",function(){if(i+1<labs.length)cur(i+1);});});
+    if(labs.length)cur(0);})($("#ms"));
    L.cur.compareDraft($("#ms"));
    $("#act").textContent="Finish self-review";$("#ms h2").focus();return null;
   }
@@ -7222,8 +7227,10 @@ function legacyCheckExtra(q,f){
    var mh=q.marks.map(function(m2,i){var hit=0,need=Math.max(1,Math.ceil(kwa[i].length/2)),html=fmt(m2).replace(/(<[^>]+>)|([A-Za-z][A-Za-z\-’]*)/g,function(x,tag,w){if(tag)return tag;var u=kwUsed(w,ans);if(u){used[u]=1;hit++;return '<mark>'+w+'</mark>';}return w;});
     return '<label class="opt"><input type="checkbox" name="mk" value="'+i+'"><span class="otext">'+html+(hit>=need?'<span class="kwnote">Related words found · compare the whole point</span>':'')+'</span></label>';});
    var ul=Object.keys(used);
-   $("#ms").innerHTML='<h2 class="q2" tabindex="-1">Compare your answer with the model points</h2>'+(ul.length?'<p class="kwused">Related words found in your answer: '+ul.map(function(w){return '<mark>'+esc(w)+'</mark>';}).join(" ")+'</p>':'<p class="kwused">Compare your wording with each model point, including ideas expressed in different words.</p>')+
-    '<p class="hint">Tick the points you think your answer explains. Check the scientific relationship and its direction. A highlighted word is only a prompt for comparison.</p>'+mh.join("");
+   $("#ms").innerHTML='<h2 class="q2" tabindex="-1">Compare your answer with the model points</h2>'+'<div class="sae"><p class="sae-h"><strong>Your answer</strong> <span class="saeN"></span></p><p class="saeT" data-word-help-ignore></p></div><p class="hint">Go through the points one at a time. For each one, find where your answer makes it, then tick it if it does. Highlighted words are only a prompt: check the meaning and the direction.</p>'+mh.join("");
+   (function(box){var labs=$$("label.opt",box);function cur(i){labs.forEach(function(l,j){l.classList.toggle("mk-cur",j===i);});$(".saeN",box).textContent="· comparing with point "+(i+1)+" of "+labs.length;$(".saeT",box).innerHTML=ansEcho(ans,kwa[i]);}
+    labs.forEach(function(l,i){$(".otext",l).insertAdjacentHTML("afterbegin",'<span class="mk-num" aria-hidden="true">'+(i+1)+'</span>');l.addEventListener("focusin",function(){cur(i);});l.addEventListener("pointerenter",function(){cur(i);});$("input",l).addEventListener("change",function(){if(i+1<labs.length)cur(i+1);});});
+    if(labs.length)cur(0);})($("#ms"));
    L.cur.compareDraft($("#ms"));
    $("#act").textContent="Finish self-review";$("#ms h2").focus();return null;
   }

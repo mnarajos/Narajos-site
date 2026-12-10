@@ -777,7 +777,7 @@ function writtenReview(q,a){
  return '<div class="k-feedback pending"><h2 data-feedback-heading tabindex="-1">'+(finished?"Self-review complete":"Compare your reasoning")+'</h2><div class="k-review-grid">'+student+model+'</div>'+
   (q.levelsNote?'<p class="k-level-guidance">'+esc(q.levelsNote)+'</p>':'')+
   (q.comparison?'<p>Use the criteria to assess how well your answer applies biology and evidence across the whole response.</p>':'')+
-  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend><p>Rate each point against your first answer. Then improve one missing link in the box below.</p>'+criteria+'</fieldset>'+
+  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend><p>Take the points one at a time. When you choose a rating, the words in your answer that match that point are highlighted. Highlighted words are only a prompt: check the meaning. Then improve one missing link in the box below.</p>'+criteria+'</fieldset>'+
   '<label class="k-field" for="k-revised">Improve your answer</label><textarea id="k-revised" rows="5"'+(finished?' readonly':'')+'>'+esc(review.revised==null?a.text||"":review.revised)+'</textarea>'+
   (finished?'<p role="status">Self-reviewed'+(session.outcomes[session.index]==="review-needs-work"?' · further practice useful':'')+'</p>':'')+'</div>';
 }
@@ -1240,6 +1240,15 @@ main.addEventListener("click",function(e){
  if(btn.dataset.kAction==="self-weak")gradeSelf(false);
 });
 main.addEventListener("keydown",function(e){if(e.target&&e.target.closest&&e.target.closest('[data-k-action="hint"]'))return;if(e.key!=="Tab"&&e.key!=="Shift")noteAnswerActivity();});
+var HB_STOP=" about after again because before being between could their there these those which while where would should other through using during from have into more most less than that them then they this were what when with your cells cell molecules molecule water ";
+function hbStem(w){w=w.toLowerCase().replace(/[^a-z]/g,"");return w.slice(0,Math.max(5,Math.min(w.length,7)));}
+function hbEcho(draft,point){var keys=(point.match(/[A-Za-z][A-Za-z-]*/g)||[]).filter(function(w){return w.length>=5&&HB_STOP.indexOf(" "+w.toLowerCase()+" ")<0;}).map(hbStem);
+ var text=draft.dataset.text==null?(draft.dataset.text=draft.textContent):draft.dataset.text;
+ var ss=text.split(/(?<=[.!?])\s+|\n+/),bi=-1,bs=0,out=ss.map(function(sen,i){var hits=0,h=esc(sen).replace(/[A-Za-z][A-Za-z-]*/g,function(w){if(w.length>=5&&keys.some(function(k){var st=hbStem(w);return st.indexOf(k)===0||k.indexOf(st)===0;})){hits++;return "<mark>"+w+"</mark>";}return w;});if(hits>bs){bs=hits;bi=i;}return h;});
+ draft.innerHTML=out.map(function(h,i){return '<span class="k-echo-s'+(i===bi?' best':'')+'">'+h+'</span>';}).join(" ");}
+function hbCurrent(sel){var fb=sel.closest(".k-feedback");if(!fb)return;var draft=fb.querySelector(".k-review-draft"),labs=[].slice.call(fb.querySelectorAll(".k-review-criteria label"));if(!draft)return;labs.forEach(function(l){l.classList.toggle("k-cur",l.contains(sel));});var lab=sel.closest("label");hbEcho(draft,lab.querySelector("span").textContent);}
+document.addEventListener("focusin",function(e){var sel=e.target.closest&&e.target.closest("[data-review-criterion]");if(sel)hbCurrent(sel);});
+document.addEventListener("change",function(e){var sel=e.target.closest&&e.target.closest("[data-review-criterion]");if(!sel)return;var labs=[].slice.call(main.querySelectorAll("[data-review-criterion]")),i=labs.indexOf(sel);if(labs[i+1]&&!labs[i+1].disabled)hbCurrent(labs[i+1]);});
 window.addEventListener("beforeunload",function(e){if(isActive()){e.preventDefault();e.returnValue="";}});
 window.KeystoneHumanChallenge={route:route,isActive:isActive,discard:discard,pause:pause,prepareLeave:prepareLeave,prepareReteach:prepareReteach,confirmReteach:confirmReteach,saveFailed:function(){return saveFailed;},stats:unitStats,questionCount:all.length,types:Array.from(new Set(all.map(function(q){return q.type;}))),icon:icon,resumeActivities:resumeActivities,localSessionKeys:localSessionKeys,hasResume:function(){return !!savedSession();},resumeRoute:function(origin){var old=savedSession(origin);return old?old.route:null;},canReviseLesson,lessonChallengeRoute,learningDevelopment};
 })();
