@@ -127,6 +127,7 @@ try {
     assert.deepEqual(violations,[],name);
   }
   await page.goto(base+"/ks3/lesson/?topic=separating-techniques");
+  await page.getByText("More practice (optional)",{exact:true}).tap();
   const diagram=page.locator('diagram-practice[topic="filtration"] .dp-question').first();
   await diagram.locator(":scope > summary").tap();
   await diagram.getByRole("button",{name:"Enlarge diagram"}).tap();
