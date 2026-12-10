@@ -19,6 +19,12 @@ load("human-biology/content-f170.js");
 load("human-biology/challenge-bank.js");
 load("human-biology/content-knowledge.js");
 load("human-biology/challenge-extension.js");
+load("human-biology/lesson-sets-f170.js");
+load("human-biology/lesson-sets-f171.js");
+load("human-biology/lesson-sets-nea.js");
+load("human-biology/photo-questions.js");
+load("human-biology/exam-precision-questions.js");
+load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
 load("human-biology/challenge.js");
@@ -74,7 +80,7 @@ for(const id of baselineIds)assert(loadedIds.has(id),"Existing question missing:
 assert(db.questions.length>=baselineIds.length,"Question bank unexpectedly reduced");
 assert(db.questions.filter(q=>q.unit==="f170").length>=278,"F170 question bank unexpectedly reduced");
 assert(db.questions.filter(q=>q.unit==="f171").length>=240,"F171 question bank unexpectedly reduced");
-for(const u of ["f172","f173","f174","f175","f176","f177"])assert.equal(db.questions.filter(q=>q.unit===u).length,u==="f175"?15:["f172","f173","f176","f177"].includes(u)?14:13,u+" knowledge bank missing");
+for(const u of ["f172","f173","f174","f175","f176","f177"])assert(db.questions.filter(q=>q.unit===u).length>=(u==="f175"?15:["f172","f173","f176","f177"].includes(u)?14:13),u+" knowledge bank missing");
 assert.deepEqual([...new Set(db.questions.map(q=>q.type))].sort(),["best","diagram","match","multi","number","order","short","single","sort","written"].sort());
 const ids=new Set();
 const validUnits=new Set(["f170","f171","f172","f173","f174","f175","f176","f177"]);
@@ -151,6 +157,58 @@ function route(hash){location.hash="#"+hash;events.hashchange();
  const modal=elem("leave-dialog");
  if(!modal.hidden&&typeof elem("leave-confirm").onclick==="function"){elem("leave-confirm").onclick();events.hashchange();}
 }
+// Unit Revise must combine retrieval and application without selecting stretch.
+for (const unit of ["f170", "f171"]) {
+ for (let i=0; i<10; i++) {
+  app.discard(); app.route("challenge/"+unit+"/unit-revise", html=>{main.innerHTML=html;});
+  const state=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-"+unit));
+  const questions=state.queue.map(id=>db.questions.find(q=>q.id===id));
+  assert(questions.some(q=>q.level==="core"),unit+" unit Revise lacks retrieval");
+  assert(questions.some(q=>q.level==="apply"),unit+" unit Revise lacks application");
+  assert(questions.every(q=>q.level!=="stretch"),unit+" unit Revise selected stretch");
+  assert(new Set(questions.map(q=>q.area)).size>=3,unit+" unit Revise lacks topic breadth");
+  assert(questions.every((q,index)=>!index || (questions[index-1].level!=="apply" || q.level==="apply")),unit+" application should follow retrieval");
+ }
+ app.discard();
+}
+app.route("challenge/f170/core", html=>{main.innerHTML=html;});
+const legacyCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
+legacyCore.answers[legacyCore.queue[legacyCore.queue.length-1]]={text:"saved draft"};
+data.set("narajos-human-challenge-v2-session",JSON.stringify(legacyCore));
+app.pause();
+app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
+const f170Revise=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170"));
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Starting mixed revision must not overwrite a legacy core draft");
+app.pause();
+app.route("challenge/f171/unit-revise", html=>{main.innerHTML=html;});
+const f171Revise=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f171"));
+assert(f171Revise.queue.length,"F171 unit Revise needs its own saved queue");
+const resumable=app.resumeActivities().map(item=>item.route);
+for(const savedRoute of ["challenge/f170/core","challenge/f170/unit-revise","challenge/f171/unit-revise"]){
+ assert(resumable.includes(savedRoute),"Missing saved activity: "+savedRoute);
+}
+app.pause();
+app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170")).queue,f170Revise.queue,"F170 mixed revision must resume after F171 starts");
+app.discard();
+assert(!data.has("narajos-human-challenge-v2-session-unit-revise-f170"),"Discard should remove the active F170 mixed queue");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f171")).queue,f171Revise.queue,"Discarding F170 must retain F171 mixed revision");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Discarding F170 must retain the legacy core draft");
+app.route("challenge/f170/unit-revise", html=>{main.innerHTML=html;});
+const replacementF170=JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170"));
+app.pause();
+app.route("challenge/f171/unit-revise", html=>{main.innerHTML=html;});
+app.discard();
+assert(!data.has("narajos-human-challenge-v2-session-unit-revise-f171"),"Discard should remove the active F171 mixed queue");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session-unit-revise-f170")).queue,replacementF170.queue,"Discarding F171 must retain F170 mixed revision");
+assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")),legacyCore,"Discarding F171 must retain the legacy core draft");
+app.route("challenge/f170/core", html=>{main.innerHTML=html;});
+const restoredCore=JSON.parse(data.get("narajos-human-challenge-v2-session"));
+assert.deepEqual(restoredCore.queue,legacyCore.queue,"Existing core session should resume unchanged");
+assert.equal(restoredCore.answers[legacyCore.queue[legacyCore.queue.length-1]].text,"saved draft","Existing core draft should resume unchanged");
+app.discard();
+data.delete("narajos-human-challenge-v2-session-unit-revise-f170");
+data.delete("narajos-human-challenge-v2-session-unit-revise-f171");
 route("challenge/f170");
 assert(main.innerHTML.includes("Exam-style focus")&&main.innerHTML.includes("Fix mistakes"),"F170 mode chooser missing");
 route("challenge/f170/all");
@@ -503,7 +561,7 @@ for(const point of ladders.points){
  const first=JSON.parse(data.get("narajos-human-challenge-v2-session"));
  assert.equal(first.point,point.id);
  assert.deepEqual(first.queue.slice(0,2),[point.foundation,point.diagnostic]);
- assert(point.core.includes(first.queue[2]));assert.equal(first.queue[3],point.challenge);
+ assert(point.core.includes(first.queue[2]));assert.equal(first.queue.at(-1),point.challenge);assert(first.queue.length<=15,"Revise sets stay at 15 questions or fewer");
  assert(first.queue.every(id=>db.questions.find(q=>q.id===id).section===point.section));
  app.pause();app.route(r,h=>main.innerHTML=h);
  assert.deepEqual(JSON.parse(data.get("narajos-human-challenge-v2-session")).queue,first.queue,"Resume must preserve this sequence's selected variant");
@@ -513,7 +571,7 @@ for(const point of ladders.points){
   assert.deepEqual(second.queue,first.queue,"Fixed sequences must keep all scenarios in order");
  }else{
   assert.notEqual(second.queue[2],first.queue[2],"Repeat must rotate the same-idea core question");
-  assert.equal(db.questions.find(q=>q.id===second.queue[3]).level,"stretch");
+  assert.equal(db.questions.find(q=>q.id===second.queue.at(-1)).level,"stretch");
  }
  assert.equal(db.questions.find(q=>q.id===second.queue[0]).stage,"foundation");
 }

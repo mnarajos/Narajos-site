@@ -70,9 +70,9 @@ try {
     await host.getByRole("button", { name: "Hint", exact: true }).focus();
     await page.keyboard.press("Enter");
     assert(await host.locator(".osm-hints p").first().isVisible());
-    assert.equal(await host.getByRole("button", { name: "Help (shows answer explanation)" }).count(), 0);
+    assert.equal(await host.getByRole("button", { name: "Show answer", exact: true }).count(), 0);
     await page.clock.fastForward(10000);
-    await host.getByRole("button", { name: "Help (shows answer explanation)" }).press("Enter");
+    await host.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.match(await host.locator(".osm-hints").innerText(), /Help:/);
     assert.equal(await feedback.locator('[data-learning-feedback="correct"]').count(), 0, "Help does not mark an answer");
     assert(await host.getByRole("link", { name: /Continue:/ }).isVisible());

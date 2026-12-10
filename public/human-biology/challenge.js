@@ -42,6 +42,8 @@ function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.flo
 const methodKey=SK+"-mixed-method";
 function scopedLearning(scope){return /^(a[1-5])-(revise|challenge)$/.exec(scope);}
 function challengeLessonId(scope){return /^lesson-([a-z0-9.]+)-challenge$/.exec(scope)?.[1];}
+// Lesson Revise sets authored for one lesson: non-stretch questions whose catchup is that lesson.
+function reviseLessonId(scope){return /^lesson-([a-z0-9.]+)-revise$/.exec(scope)?.[1];}
 function learningLocation(unit,mode,area){
  return "unit/"+unit+(area?"/"+area:"")+(mode==="learn"?"":"?route="+mode);
 }
@@ -49,15 +51,17 @@ const reviewedStretchCase="case-visual-cast-comparison";
 function contextualKey(skillId){return SK+"-catchup-"+skillId;}
 function topicKey(unit,scope){return SK+"-topic-"+unit+"/"+scope;}
 function reviseKey(unit,scope){return SK+"-revise-"+unit+"/"+scope;}
+function unitReviseKey(unit){return SK+"-unit-revise-"+unit;}
 function sessionKey(item){
  if(item&&item.scope==="methods")return methodKey;
+ if(item&&item.scope==="unit-revise")return unitReviseKey(item.unit);
  if(item&&item.route?.startsWith("revise/f170/"))return reviseKey(item.unit,item.scope);
  if(item&&(item.topicContext||scopedLearning(item.scope)))return topicKey(item.unit,item.scope);
  return item&&item.skillId&&item.returnTo?contextualKey(item.skillId):SK;
 }
 function localSessionKeys(){
  var keys=[CK,methodKey].concat(skills?skills.definitions.map(function(skill){return contextualKey(skill.id);}):[]);
- try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-")||key.startsWith(SK+"-revise-"))keys.push(key);}}catch(_){}
+ try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);if(key.startsWith(SK+"-topic-")||key.startsWith(SK+"-revise-")||key.startsWith(SK+"-unit-revise-"))keys.push(key);}}catch(_){}
  return keys;
 }
 var saveFailed=false,pausedSession=null,pendingReteachSession=null,reteachReturn=null;
@@ -75,6 +79,26 @@ function parseSkillRoute(route){
  return match?{unit:match[1],skillId:match[2],returnTo:match[3]||null}:null;
 }
 function saveProgress(){try{localStorage.setItem(PK,JSON.stringify(progress));}catch(_){}}
+// A sixth-form Revise set for one idea: the warm-up and diagnostic first, then rotating core
+// questions and other questions from the same section, with the idea's challenge last (up to 15).
+function pointQueue(point){
+ var core=rotatePool(point.core.map(function(id){return byId[id];}));
+ if(point.unit!=="f170"||point.fixed)return [point.foundation,point.diagnostic,core[0].id,point.challenge];
+ var fixed=[point.foundation,point.diagnostic,point.challenge],ids=[point.foundation,point.diagnostic];
+ ids.push(core[0].id);
+ var order={warmup:0,core:1,apply:2,stretch:3};
+ var extra=shuffle(window.KeystoneHumanChallenges.questions.filter(function(q){
+  return q.unit===point.unit&&q.section===point.section&&!q.point&&q.family!==point.anchor&&ids.indexOf(q.id)<0&&fixed.indexOf(q.id)<0&&q.level!=="warmup"&&!q.retired;
+ })).sort(function(a,b){return (order[a.level]||2)-(order[b.level]||2);});
+ // One variant per question family, so a set does not repeat the same question in new numbers.
+ var families={};ids.forEach(function(id){var f=byId[id]&&byId[id].family;if(f)families[f]=1;});
+ extra.forEach(function(q){
+  if(ids.length>=14||(q.family&&families[q.family]))return;
+  if(q.family)families[q.family]=1;ids.push(q.id);
+ });
+ ids.push(point.challenge);
+ return ids;
+}
 function rotatePool(list){
  var groups={},keys=[];list.forEach(function(q){var key=q.family||q.id;if(!groups[key]){groups[key]=[];keys.push(key);}groups[key].push(q);});
  return keys.map(function(key){var group=shuffle(groups[key]),recent=rotation[key]||[];
@@ -154,7 +178,7 @@ function savedSession(origin){
 }
 function resumeActivities(){
  const keys=[SK,...(pausedSession?[sessionKey(pausedSession)]:[]),...localSessionKeys().filter(key=>key!==CK).sort()];
- const labels={all:"Quick mix",core:"Core questions",sam:"Exam-style questions",stretch:"Challenge",weak:"Fix mistakes",methods:"Choosing a method"};
+ const labels={all:"Quick mix","unit-revise":"Mixed revision",core:"Core questions",sam:"Exam-style questions",stretch:"Challenge",weak:"Fix mistakes",methods:"Choosing a method"};
  return Array.from(new Set(keys)).map(key=>restore(key)).filter(Boolean).map(item=>{
   const question=byId[item.queue[item.index]];
   const skill=item.skillId&&skills?.get(item.skillId);
@@ -203,12 +227,14 @@ function filter(unit,scope){
  var learning=scopedLearning(scope);
  const lesson=challengeLessonId(scope);
  if(lesson)list=list.filter(q=>q.level==="stretch"&&(q.catchup||q.section)===lesson);
+ else if(reviseLessonId(scope))list=list.filter(q=>q.level!=="stretch"&&q.catchup===reviseLessonId(scope));
  else if(learning)list=list.filter(q=>q.area===Number(learning[1].slice(1))&&(learning[2]==="challenge"?q.level==="stretch":q.level!=="stretch"));
  else if(/^a[1-5]$/.test(scope))list=list.filter(function(q){return q.area===Number(scope.slice(1));});
  else if(/^\d+(?:\.\d+)*$/.test(scope))list=list.filter(function(q){return q.section===scope;});
  else if(scope==="methods")list=list.filter(function(q){return q.methodOrder;});
  else if(scope==="focus-system-hierarchy")list=list.filter(function(q){return q.id==="p-phys-tissue-order-diagnostic";});
  else if(scope==="focus-ventilation")list=list.filter(function(q){return q.family==="phys-ventilation";});
+ else if(scope==="unit-revise")list=list.filter(function(q){return ["warmup","core","apply"].includes(q.level);});
  else if(scope==="core"||scope==="apply"||scope==="stretch")list=list.filter(function(q){return q.level===scope;});
  else if(scope.startsWith("case-"))list=list.filter(q=>q.id===scope&&q.caseTitle);
  else if(scope==="f175-transport"||byId[scope]?.catchup||byId[scope]?.family==="phys-ventilation"||["cell-microscope-method","f170-microscopy-preparation-transfer","f170-microvilli-transfer"].includes(scope))list=list.filter(q=>q.id===scope);
@@ -220,6 +246,7 @@ function canReviseLesson(unit,id,scope){
  if(!scope)return false;
  const paired=window.KeystoneHumanCatchup?.topicPracticeScope(unit,id)===scope;
  const topicScope=(id===scope||paired)&&/^(?:a[1-5]|\d+(?:\.\d+)*)$/.test(scope);
+ if(paired&&reviseLessonId(scope)===id)return filter(unit,scope).length>0;
  const exactQuestion=paired&&byId[scope]?.unit===unit&&byId[scope].catchup===id;
  return (topicScope||exactQuestion)&&filter(unit,scope).length>0;
 }
@@ -231,7 +258,7 @@ function unitStats(u){var qs=filter(u,"all"),seen=0,weak=0;
  qs.forEach(function(q){var p=progress[q.id];if(p&&p.seen){seen++;if(needsPractice(p))weak++;}});
  return {questions:qs.length,seen:seen,weak:weak};}
 function source(){return '<p class="k-source">Original revision questions mapped against <a href="https://www.ocr.org.uk/Images/697578-specification-cambridge-advanced-national-in-human-biology.pdf" target="_blank" rel="noopener">OCR specification v8</a> and informed by the <a href="https://www.ocr.org.uk/qualifications/cambridge-advanced-nationals/human-biology-level-3-h049-h149/assessment/" target="_blank" rel="noopener">public sample assessment materials</a>. Examples are not official OCR questions, and sample alignment does not imply exam frequency.</p>';}
-function title(u){var U=unitMeta(u);return u.toUpperCase()+" · "+(U?U.title:"Human Biology");}
+function title(u){var U=unitMeta(u),code=u.toUpperCase(),name=U?String(U.title).replace(new RegExp("^"+code+"\\s*[·:\\-–]?\\s*","i"),""):"Human Biology";return code+" · "+name;}
 function show(html){if(render)render(html);}
 function unitRow(route,label,number){
  return '<li><a href="#'+esc(route)+'">'+(number?'<span class="hb-unit-code">'+esc(number)+'</span>':"")+
@@ -262,8 +289,7 @@ function learningDevelopment(title,mode,back,backLabel){
  return '<section class="paper panel"><h2>Site in development</h2>'+
   '<p>The '+esc(mode)+' route for '+esc(title)+' is in development.</p>'+
   '<a class="button primary learning-primary" href="#'+esc(back)+'">'+esc(backLabel)+'</a>'+
-  '<p>These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p>'+
-  '<a href="/support/">Support on Ko-fi</a></section>';
+  '<aside class="support-callout" aria-labelledby="human-support-development-heading"><h3 id="human-support-development-heading">Support the development of these resources</h3><p>These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students.</p><a href="/support/">Support on Ko-fi</a></aside></section>';
 }
 function intro(unit,mode="learn",areaCode){
  const f170=unit==="f170",knowledge=isKnowledge(unit),meta=unitMeta(unit),prefix="challenge/"+unit+"/";
@@ -285,9 +311,9 @@ function intro(unit,mode="learn",areaCode){
   '<div class="k-unit-hero"><p class="k-eyebrow">'+unit.toUpperCase()+(knowledge?" · NEA knowledge support":" · Externally assessed")+
   '</p><h1>'+esc(area?.title||titleText)+'</h1>'+(!area&&mode==="learn"&&!knowledge?'<p>Study explanations and worked examples by topic.</p>':"")+(!area&&knowledge?'<p>General biology for independent study. Follow your school or college’s guidance for assessed coursework.</p>':"")+'</div>'+
   routeNav(unit,mode,area?.code);
- if(mode==="learn"&&area)h+='<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
+ if(mode==="learn"&&area)h+=companion?.areaRows?'<p class="hb-area-route-note">Choose a lesson to start with Learn, then use its Revise and Challenge tabs. Revise and Challenge above mix every lesson in this topic.</p><section class="hb-area-lessons" aria-labelledby="hb-area-lessons-heading"><h2 id="hb-area-lessons-heading">Lessons</h2>'+companion.areaRows(unit,area)+'</section>':'<div class="lesson-list">'+(companion?.areaLessons(unit,area,false)||"")+'</div>';
  if(mode!=="learn"){
-  const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"core"):"stretch";
+  const scope=area?area.code+"-"+mode:mode==="revise"?(knowledge?"all":"unit-revise"):"stretch";
   const available=filter(unit,scope).length>0;
   if(area && available){
    location.replace("#"+prefix+scope);
@@ -308,10 +334,8 @@ function intro(unit,mode="learn",areaCode){
   '<ul class="hb-link-list">'+areas.map(item=>unitRow(learningLocation(unit,mode,item.code),item.title,item.code.slice(1))).join("")+'</ul></section>';
  if(unit==="f175"&&(!area||area.code==="a1"))h+='<p class="hb-model-link"><a href="#catchup/f175/a1?stage=follicle">'+icon("eye")+'Open simulation</a></p>';
  if(!area){
-  h+='<details class="hb-more-practice"><summary>More practice options</summary><ul class="hb-link-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></details>';
-  if(f170&&transplantActivities)h+='<section class="hb-unit-topics" aria-labelledby="hb-transplant-heading"><h2 id="hb-transplant-heading">Transplants and artificial organs</h2><ul class="hb-link-list">'+
-   transplantRows("challenge/f170",["kidney-evidence","dialysis-judgement"])+
-   unitRow("challenge/f170/p-phys-treatment-types","Classify surgery, transplantation and artificial support")+'</ul></section>';
+  h+='<section class="hb-more-practice" aria-labelledby="hb-more-practice-heading"><h2 id="hb-more-practice-heading">More practice</h2><ul class="hb-link-list">'+shortcuts.map(t=>unitRow(...t)).join("")+'</ul></section>';
+  // Transplant activities live in lesson 2.1.4 (Related learning) and F170 Skills practice, not on the unit page.
   if(!knowledge)h+=source();
  }
  show(h+'</div>');
@@ -420,7 +444,7 @@ function makeSession(unit,scope,route,origin){
  if(point&&point.unit!==unit)return intro(unit);
  var selected=filter(unit,scope);if(scope!=="focus-ventilation")selected=rotatePool(selected);if(!selected.length){show('<div class="k-wrap"><p class="crumb"><a href="#challenge/'+unit+'">← Exam unit</a></p><div class="paper panel"><h1>No questions here yet</h1><p>Try a mixed set or choose another area.</p><a class="button primary" href="#challenge/'+unit+'/all">Start mixed questions</a></div></div>');return;}
  var learning=scopedLearning(scope);
- var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:8;
+ var size=scope==="all"?8:scope==="sam"?10:scope==="stretch"||learning?.[2]==="challenge"?6:scope==="unit-revise"||learning?.[2]==="revise"?15:8;
  // Mixed sessions deliberately span question formats; the sample-informed mode
  // also spreads questions across topic areas where the bank permits.
  var pool=shuffle(selected),chosen=[];
@@ -440,7 +464,7 @@ function makeSession(unit,scope,route,origin){
   })[0];if(!next)break;chosen.push(next);
  }
  var ids;
- if(point){ids=[point.foundation,rotatePool(point.core.map(function(id){return byId[id];}))[0].id];ids=[ids[0],point.diagnostic,ids[1],point.challenge];}
+ if(point)ids=pointQueue(point);
  else if(scope==="methods"){ids=selected.sort(function(a,b){return a.methodOrder-b.methodOrder;}).map(function(q){return q.id;});}
  else if(scope==="focus-glucose-tolerance"){ids=ensureGlucoseQuestions().map(function(q){return q.id;});}
  else if(scope==="all"){ids=quickMixQueue(unit,size);}
@@ -449,15 +473,24 @@ function makeSession(unit,scope,route,origin){
   const formatOrder={single:0,multi:1,diagram:1,sort:2,match:2,order:2,number:2,short:3,best:4,written:5};
   ids=chosen.sort((a,b)=>(a.marks||1)-(b.marks||1)||(formatOrder[a.type]||0)-(formatOrder[b.type]||0)).map(q=>q.id);
  }
- else if(/^a[1-5]$/.test(scope)||learning?.[2]==="revise"){
+ else if(scope==="unit-revise"||/^a[1-5]$/.test(scope)||learning?.[2]==="revise"){
   // Topic practice is instructionally sequenced; unlike the mixed revision mode,
   // it must not begin with the hardest randomly selected application task.
   var buckets=[[],[],[],[]],quota=[1,2,3,2],arr=[];
   function stage(q){return q.warmup||q.level==="warmup"?0:q.level==="core"?1:q.level==="apply"?2:3;}
   selected.forEach(function(q){buckets[stage(q)].push(q);});
   buckets=buckets.map(shuffle);
-  quota.forEach(function(n,i){for(var j=0;j<n&&buckets[i].length;j++)arr.push(buckets[i].shift());});
-  for(var b=0;b<buckets.length&&arr.length<size;b++)while(buckets[b].length&&arr.length<size)arr.push(buckets[b].shift());
+  // Mixed revision favours questions answered wrongly before, then spreads across areas.
+  function take(i){
+   buckets[i].sort(function(a,b){
+    var weak=(needsPractice(progress[b.id])?1:0)-(needsPractice(progress[a.id])?1:0);
+    if(weak||scope!=="unit-revise")return weak;
+    return arr.filter(function(q){return q.area===a.area;}).length-arr.filter(function(q){return q.area===b.area;}).length;
+   });
+   return buckets[i].shift();
+  }
+  quota.forEach(function(n,i){for(var j=0;j<n&&buckets[i].length;j++)arr.push(take(i));});
+  for(var b=0;b<buckets.length&&arr.length<size;b++)while(buckets[b].length&&arr.length<size)arr.push(take(b));
   ids=arr.sort(function(a,b){return stage(a)-stage(b);}).map(function(q){return q.id;});
  }else ids=shuffle(chosen).map(function(x){return x.id;});
  session={unit:unit,scope:scope,route:route,queue:ids,index:0,first:{},outcomes:{},objectiveFirst:{},evidenceVersion:2,correctFirst:0,guidedFirst:0,phase:"ask",answers:{},retries:{},hintsUsed:{},quickCheckIds:{},quickCheckLinks:{},quickChecksPassed:0,quickChecksSeen:0,quickMixVersion:scope==="all"?2:null,quickMixBase:scope==="all"?ids.slice():null,quickMixFinalId:scope==="all"?ids[ids.length-1]:null,quickMixAdjusted:false,complete:false,started:Date.now()};
@@ -602,8 +635,9 @@ const practiceFigures={
 };
 function figure(name,reveal){
  if(typeof name==="object"){
+  // A photograph without a credit shows the picture only: no caption in questions.
   return '<figure class="k-figure k-question-photo"><img width="'+name.width+'" height="'+name.height+'" src="'+esc(name.src)+'" alt="'+esc(name.alt)+'">'+
-   '<figcaption><a href="'+esc(name.source)+'">'+esc(name.credit)+'</a> · <a href="'+esc(name.licence)+'">'+esc(name.licenceName)+'</a> · '+esc(name.adaptation)+'</figcaption></figure>';
+   (name.credit?'<figcaption><a href="'+esc(name.source)+'">'+esc(name.credit)+'</a> · <a href="'+esc(name.licence)+'">'+esc(name.licenceName)+'</a> · '+esc(name.adaptation)+'</figcaption>':'')+'</figure>';
  }
  var art=practiceFigures[name];
  if(art)return '<figure class="k-figure"><img width="600" height="360" style="width:100%;height:auto;max-width:600px" src="/assets/practice-diagrams/'+art[0]+'.svg" alt="'+esc(art[1])+'"></figure>';
@@ -895,7 +929,7 @@ function drawQuestion(animateFeedback=false){
  if(catchup&&!((tissue||learning)&&showing&&session.lastResult===true))h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
- if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Help · reveal and explain the answer</button>':'')+'</div>';
+ if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Show answer the answer</button>':'')+'</div>';
  else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button></div>';
  else if(session.lastResult===false&&!session.wasSkipped)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button><button class="button secondary" data-k-action="next" type="button">Continue →</button></div>';
  else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button></div>';
@@ -1137,7 +1171,7 @@ function route(r,renderer){
  if(learning&&(!studyArea(unit,learning[1])||!filter(unit,scope).length)){
   visible=false;return intro(unit,learning[2],learning[1]);
  }
- var key=entry?reviseKey(unit,scope):scope==="methods"?methodKey:(origin||learning)?topicKey(unit,scope):SK;
+ var key=entry?reviseKey(unit,scope):scope==="methods"?methodKey:scope==="unit-revise"?unitReviseKey(unit):(origin||learning)?topicKey(unit,scope):SK;
  var old=sessionKey(session)===key?session:null;
  old=old||restore(key);
  if(origin&&!old&&!entry)old=restore();

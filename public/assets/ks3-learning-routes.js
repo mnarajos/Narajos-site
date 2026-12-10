@@ -1,43 +1,7 @@
 import { createHintHelp } from "./school-catchup-revise-support.js";
 
 // Each entry corresponds to the authored, scaffolded question at that index.
-const questionHints = {
-  "journey-speed": [
-    "Divide the 15 m distance by the 5 s time to find the distance covered each second.",
-    "The distances are equal. What does taking less time mean for the average speed?",
-    "Calculate 20 ÷ 4 for P and 20 ÷ 5 for Q. Compare the speeds."
-  ],
-  "balanced-moments": [
-    "Compare the force and its distance from the pivot on each side.",
-    "Find the left moment, then calculate the distance that gives the same moment on the right.",
-    "Calculate 40 × 1 and 20 × 2. Compare the moments and their directions."
-  ],
-  forces: [
-    "Compare the opposite forces. What effect would a zero resultant have on a cyclist who is already moving?",
-    "Compare 20 N forwards with 40 N backwards. Which way is the resultant relative to the cyclist’s travel?",
-    "Subtract the 30 N friction from the 70 N pull, then compare the resultant with the crate’s direction of travel."
-  ],
-  "work-done": [
-    "The push is 10 N in the direction of movement. Multiply it by Cart B’s distance and give the energy transferred in joules.",
-    "Both carts are pushed with the same force in the direction of movement. Compare the distances moved.",
-    "The 12 N force acts in the direction of movement. Multiply 12 N by 5 m and give the energy transferred in joules."
-  ],
-  "energy-transfers": [
-    "Look at the light and heating bars. Which transfer helps light the room?",
-    "Both lamps have the same input. Compare the energy transferred by light for each one.",
-    "Think about the effects you can notice besides the fan moving air."
-  ],
-  electricity: [
-    "Trace each loop from one terminal of the cell to the other. Is there a gap at either switch?",
-    "Trace the whole loop. Does the position of a gap change whether there is a complete path?",
-    "Think about what happens to current in the coil when the switch opens."
-  ],
-  "light-and-sound": [
-    "Both signals start at the same strike and travel through air. Compare how quickly they travel.",
-    "Which signal needs vibrating particles to pass it on? A vacuum has no particles to do that.",
-    "Think about what sound needs to travel, and whether light needs the same thing."
-  ]
-};
+// Revise hints come from each question's own clue (see school-catchup-ks3.js).
 
 // Keep the original guided Learn where an older lesson already has a staged journey.
 export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOriginalLearn) {
@@ -107,7 +71,7 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
       guided.setAttribute("aria-labelledby", heading.id);
       guided.append(el("h2", isFollowUp ? "Follow-up practice" : "Guided practice"), heading);
       if (step.guide) guided.append(el("p", step.guide, "school-guided-prompt"));
-      if (!isFollowUp && lesson.id === "work-done" && index === 0) guided.append(el("p", "Each 10 N push acts in the direction the cart moves. Cart A moves 2 m; Cart B moves 4 m."));
+      if (!isFollowUp && lesson.id === "work-done" && index === 0) guided.append(el("p", "Each 10 N push acts in the direction the trolley moves. Trolley A moves 2 m; Trolley B moves 4 m."));
       if (step.reference) guided.append(step.reference.render());
       if (step.image) { const img = el("img"); [img.src, img.alt] = step.image; guided.append(img); }
       const choices = el("ul", "", "ks3-choices");
@@ -180,8 +144,9 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
     storage.hidden = route !== "revise" && !reteach;
     if (route === "challenge") {
       const heading = el("h2", "Site in development"); heading.tabIndex = -1;
-      content.append(heading, el("p", "The KS3 " + lesson.unit + " Challenge route is in development."), el("p", "These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."));
-      const support = el("a", "Support on Ko-fi", "school-secondary"); support.href = "/support/"; content.append(support, button("Back to Revise", () => navigate("revise"), "school-primary")); if (focus) heading.focus(); return;
+      content.append(heading, el("p", "The KS3 " + lesson.unit + " Challenge route is in development."));
+      const back=button("Back to Revise", () => navigate("revise"), "school-primary");
+      const support=el("aside","","support-callout");support.setAttribute("aria-labelledby","ks3-support-development-heading");support.append(el("h3","Support the development of these resources"),el("p","These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."));const supportLink=el("a","Support on Ko-fi","school-secondary");supportLink.href="/support/";support.append(supportLink);content.append(support,back);if(focus)heading.focus();return;
     }
     if (route === "learn" || reteach) {
       if (reteach) {
@@ -196,21 +161,11 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
       return;
     }
     const q = {...steps[task - 1]}, state = states[task] ||= {};
-    q.hint = questionHints[lesson.id]?.[task - 1] || q.clue || q.hint || q.guide;
+    q.hint = q.clue || q.hint || q.guide;
     const panel = el("section", "", "school-check school-check-inline");
     const heading = el("h2", q.prompt, "school-check-question"); heading.tabIndex = -1; panel.append(el("p", "Revise · Question " + task + " of " + steps.length), heading);
-    if (lesson.id === "balanced-moments" && task === 1) {
-      panel.append(el("p", "Each weight is 10 N. The left weight is 2 m from the pivot. Both forces act downwards."));
-      if (q.worked?.visual) panel.append(q.worked.visual());
-    }
-    if (lesson.id === "work-done" && task <= 2) {
-      panel.append(el("p", "Each 10 N push acts in the direction the cart moves. Cart A moves 2 m; Cart B moves 4 m."));
-    }
     if (q.image) { const img = el("img"); [img.src, img.alt] = q.image; panel.append(img); }
     else if (q.reference) panel.append(q.reference.render());
-    // Both cart questions refer to the same force and distances in the first
-    // authored question diagram, including on a direct link to question 2.
-    else if (lesson.id === "work-done" && task === 2) panel.append(steps[0].reference.render());
     const form = el("form"), choices = el("fieldset", "", "school-check-options"); choices.append(el("legend", "Choose your answer", "school-visually-hidden"));
     const options = [...q.options]; options.splice((task - 1) % (options.length + 1), 0, {label:q.answer});
     for (const option of options) {
@@ -219,10 +174,10 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
     }
     const controls = el("div", "", "school-journey-actions"), check = el("button", "Check", state.helpViewed ? "school-secondary" : "school-primary"); check.type = "submit"; check.hidden = !!state.correct;
     const hint = button("Hint", () => support.showHint()); hint.disabled = !!state.hintOpened; hint.hidden = !!state.correct;
-    const help = button("Help (shows answer explanation)", () => support.showHelp()); help.hidden = true;
+    const help = button("Show answer", () => support.showHelp()); help.hidden = true;
     controls.append(check, hint, help, button("Reteach", () => render(true, true)));
     const hints = el("div"), hintStatus = el("p", "", "school-visually-hidden"); hintStatus.setAttribute("role", "status");
-    const answer = el("div"); answer.tabIndex = -1; if (state.helpViewed) answer.append(el("p", "Help: " + q.answer + " " + q.reasoning));
+    const answer = el("div"); answer.tabIndex = -1; if (state.helpViewed) answer.append(el("p", "Answer: " + q.answer + " " + q.reasoning));
     const feedback = el("p", "", "school-check-feedback"); feedback.setAttribute("role", "status");
     function drawFeedback(animate = false) {
       feedback.replaceChildren();

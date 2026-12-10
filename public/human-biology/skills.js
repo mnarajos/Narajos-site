@@ -17,7 +17,12 @@ var definitions=[
  ["graph","f171",5,"5.2","Read a graph","Read axes and values, then compare groups and changes.","M1.6, M3.1"],
  ["rate","f171",3,"3.2.2","Rates from graphs","Calculate change over time using a labelled graph.","M3.5"],
  ["variables","f171",5,"5.2","Practical design","Identify variables, controls, fair comparisons, and useful repeats.","HSW3, HSW4, HSW6"],
- ["evidence","f171",5,"5.2","Evaluate evidence","Distinguish association, causation, sample limitations, and conclusions.","HSW5, HSW6"]
+ ["evidence","f171",5,"5.2","Evaluate evidence","Distinguish association, causation, sample limitations, and conclusions.","HSW5, HSW6"],
+ ["heartrate","f170",2,"2.2.3","Heart rate from a trace","Turn beats and seconds into beats per minute.","M0.1, M2.3; ECG interpretation"],
+ ["anomaly","f170",1,"1.1.2","Mean without the anomaly","Spot the anomalous reading, leave it out, then round as asked.","M1.2, M0.2"],
+ ["commands","f170",1,"1.1","Command words","Match your answer to state, outline, describe, explain, compare and other command words.","Assessment command words"],
+ ["reference","f171",4,"4.2","Compare with a normal range","Use values to say how a result compares with the normal range or another patient.","M1.6; HSW5"],
+ ["precise","f171",1,"1.1","Say it precisely","Choose the wording that earns the mark, and see why a vague answer does not.","Precise scientific terminology"]
 ].map(function(d){return {id:d[0],unit:d[1],area:d[2],section:d[3],name:d[4],description:d[5],reference:d[6]};});
 function get(id){return definitions.filter(function(s){return s.id===id;})[0];}
 function random(seed){var n=seed>>>0;return function(){n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
@@ -102,6 +107,103 @@ function generate(id,level,seed){
   else if(level===3)q=choice("A study of "+context+" recruits "+n+" volunteers from one sports club. What limits generalisation?",["The sample may not represent the wider population","The sample guarantees a causal conclusion","Volunteering removes all selection bias","A large sample always represents everyone"],"Recruiting from one club may select people with shared characteristics. Sample size does not fix a biased sampling method.","A representative sample matters as well as the number of participants.");
   else q=choice("A trial reports recovery in "+a+"% of a treatment group and "+(a-b)+"% of a control group. Which extra information best helps judge the difference?",["Group sizes and uncertainty around each estimate","Only the name of the treatment","Only the colours used on the chart","Only the order of the results in the report"],"Sample size and uncertainty help judge how consistent the data are with a real difference. Percentages alone do not establish statistical significance.","A numerical difference does not by itself demonstrate a reliable treatment effect.");
   q.hintCue=level<3?"Could another factor explain an observed association without a direct causal link?":level===3?"What might people in one sports club have in common that differs from other people?":"What information would help you judge how precisely the percentages estimate each group?";
+
+ }else if(id==="heartrate"){
+  if(level<3){
+   var t=pick([6,10,12,15,20,30]),k=60/t,lo=Math.ceil(50/k),hi=Math.floor(150/k);n=int(lo,hi);out=n*k;
+   q=number("An ECG strip shows "+n+" heartbeats in "+t+" seconds. Calculate the heart rate in beats per minute.",out,"beats per minute","Beats per second = "+n+" ÷ "+t+". There are 60 seconds in a minute, so heart rate = "+n+" ÷ "+t+" × 60 = "+fmt(out)+" beats per minute.",[n/t,t/n*60,n*t]);
+   q.hintCue="The answer must be per minute, not per second. How many seconds are in a minute?";
+   q.misconception="Dividing beats by seconds gives beats per second. Multiply by 60 to get beats per minute.";
+  }else if(level===3){
+   a=pick([0.4,0.5,0.6,0.75,0.8,1.2]);out=60/a;
+   q=number("On an ECG, the time from one heartbeat to the next is "+fmt(a)+" s. Calculate the heart rate in beats per minute.",out,"beats per minute","One beat takes "+fmt(a)+" s, so the number of beats in 60 s is 60 ÷ "+fmt(a)+" = "+fmt(out)+" beats per minute.",[a*60,1/a,60*a/10]);
+   q.hintCue="If one beat takes this many seconds, how many beats fit into 60 seconds?";
+  }else{
+   a=pick([0.5,0.6,0.75,0.8,1.2]);n=int(6,11);b=int(1,5)/10;var t2=round(b+(n-1)*a);out=60/a;
+   q=number("On an ECG, the 1st heartbeat peak is at "+fmt(b)+" s and the "+n+"th peak is at "+fmt(t2)+" s. Calculate the heart rate in beats per minute.",out,"beats per minute","From the 1st to the "+n+"th peak there are "+(n-1)+" beat-to-beat intervals, not "+n+". Time = "+fmt(t2)+" − "+fmt(b)+" = "+fmt(round(t2-b))+" s. Heart rate = "+(n-1)+" ÷ "+fmt(round(t2-b))+" × 60 = "+fmt(out)+" beats per minute.",[round(n/(t2-b)*60),round((n-1)/t2*60),round(n/t2*60)]);
+   q.hintCue="Count the gaps between peaks, not the peaks. Start timing from the first peak.";
+   q.misconception="Between the 1st and the nth peak there are n − 1 complete beats.";
+  }
+ }else if(id==="anomaly"){
+  var ctxs=[["Diameter of red blood cells","µm",70,4],["Time for a pulse to return to resting rate","min",4,3],["Thickness of a tissue layer","µm",50,6],["Time for a small cut to stop bleeding","min",5,4],["Mass of a tissue sample","g",25,3]];
+  var c=pick(ctxs),count=level<4?6:8,base=c[2]*10,vals=[],i;
+  for(i=0;i<count;i++)vals.push(base+int(-c[3],c[3]));
+  var spot=int(0,count-1),dir=pick([-1,1]);vals[spot]=base+dir*int(c[3]*4,c[3]*6);
+  var shown=vals.map(function(v){return (v/10).toFixed(1);}),others=vals.filter(function(_,j){return j!==spot;});
+  var sum=others.reduce(function(x,y){return x+y;},0),dp=level===2?1:2,mean=Math.round(sum*Math.pow(10,dp)/(10*others.length))/Math.pow(10,dp);
+  var allMean=Math.round(vals.reduce(function(x,y){return x+y;},0)*Math.pow(10,dp)/(10*count))/Math.pow(10,dp);
+  var cut=Math.floor(sum*Math.pow(10,dp)/(10*others.length))/Math.pow(10,dp);
+  var table=c[0]+" ("+c[1]+") for "+count+" samples: "+shown.join(", ")+".";
+  if(level===1){
+   var opts=[shown[spot]];others.slice().sort(function(x,y){return Math.abs(y-base)-Math.abs(x-base);}).forEach(function(v){var f=(v/10).toFixed(1);if(opts.indexOf(f)<0&&opts.length<4)opts.push(f);});
+   while(opts.length<4)opts.push(((base+opts.length*7)/10).toFixed(1));
+   q=choice(table+" Which reading is anomalous?",opts.map(function(o){return o+" "+c[1];}),shown[spot]+" "+c[1]+" is far from all the other readings, which are close together. Leave it out of the mean.","An anomaly is a reading that does not fit the pattern of the others, not simply the biggest or smallest number.");
+   q.hintCue="Most readings are close together. Which one is far away from the rest?";
+  }else{
+   q=number(table+(level===2?" The anomalous reading is "+shown[spot]+" "+c[1]+". Leave it out and calculate the mean to 1 decimal place.":" One reading is anomalous. Leave it out and calculate the mean to 2 decimal places."),mean,c[1],"Leave out "+shown[spot]+" "+c[1]+". Add the other "+others.length+" readings: "+fmt(sum/10)+". Divide by "+others.length+" (not "+count+"): "+fmt(sum/10)+" ÷ "+others.length+" = "+fmt(round(sum/10/others.length))+". Rounded to "+dp+" decimal place"+(dp>1?"s":"")+": "+mean.toFixed(dp)+" "+c[1]+".",[allMean,cut!==mean?cut:round(mean+Math.pow(10,-dp)),round(sum/10/count)]);
+   q.hintCue=level===2?"Remove the anomaly, then divide by the number of readings that are left.":"Find the reading that does not fit, remove it, divide by the number left, then look at the next digit to round.";
+   q.misconception="Divide by the number of readings you kept, and round rather than cut off the digits.";
+   q.model=mean.toFixed(dp)+" "+c[1];
+  }
+ }else if(id==="commands"){
+  var words=[["State","Give a short fact or name, with no explanation needed."],["Identify","Name or pick out a feature, often from the information given."],["Outline","Give a short summary of the main points."],["Describe","Say what something is like or what happens, step by step."],["Explain","Give reasons or causes: say why or how it happens."],["Compare","Give similarities or differences, mentioning both things in each point."],["Calculate","Work out a number and show your working."],["Justify","Give reasons that support your choice or conclusion."],["Analyse","Break information into parts and explain how they link or what they show."],["Discuss","Give points for and against, then reach a reasoned judgement."]];
+  var tasks=[
+   ["Outline the function of the respiratory system. [2]","It brings air into the body and provides a surface for gas exchange, taking in oxygen and removing carbon dioxide.","The diaphragm contracts and flattens, which increases the volume of the chest.","The lungs are found in the chest, protected by the ribs.","Air goes down the trachea, into the bronchi and then the bronchioles.","The question asks for the job the system does. Describing how breathing movements happen is the mechanism, not the function."],
+   ["Explain why someone with a high temperature might breathe faster. [2]","Their cells respire faster, so more oxygen is needed and more carbon dioxide has to be removed.","They breathe faster and their face goes red.","Breathing rate is measured in breaths per minute.","A high temperature is above 37.5 °C.","Explain needs a reason: link the faster breathing to more respiration and gas exchange."],
+   ["Compare bone and cartilage. [2]","Both contain a matrix with fibres; bone's matrix is hard because it is calcified, but cartilage's matrix is flexible.","Bone is hard.","Cartilage is found at the end of bones and in the ear.","Bone is made by osteocytes. Cartilage helps joints.","Each comparison point mentions both tissues, using words like both, whereas or but."],
+   ["State one organ that is commonly transplanted. [1]","Kidney","Organs from a donor","An organ made in a laboratory","Organs that are needed by the body","State needs one precise fact: here, a named organ. A general description is not a named organ."],
+   ["Describe how the number of measles cases changed between 2000 and 2010. [2]","Cases fell from about 900 to about 200, then stayed low.","Cases fell because more children were vaccinated.","The graph shows measles cases.","Measles is caused by a virus.","Describe asks what the data do, with values. Giving a reason is explaining, which the question did not ask for."],
+   ["Identify one piece of evidence in the diagram that the cell is dividing by meiosis. [1]","Chromosomes are lined up in matching (homologous) pairs.","Meiosis makes four cells that are not identical.","The cell has a nucleus.","Meiosis happens in the testes and ovaries.","Identify from a diagram: point to something you can see in the picture, not a fact you have learned."],
+   ["Justify which patient is most likely to have kidney disease. [2]","Patient 2, because their creatinine is above the normal range and higher than patient 1's.","Patient 2.","Patient 2 has kidney disease and needs dialysis.","Kidney disease means the kidneys do not filter the blood properly.","Justify needs your choice plus a reason based on the evidence."],
+   ["Calculate the magnification of an image 30 mm wide of a cell 60 µm wide. [2]","30 mm = 30 000 µm; 30 000 ÷ 60 = ×500","30 × 60 = 1800","60 ÷ 30 000 = 0.002","30 ÷ 60 = 0.5","Put both lengths in the same unit, then divide image by actual size. Showing the working keeps a method mark even if the final answer slips."]
+  ];
+  if(level===1){var w=pick(words),others2=words.filter(function(x){return x!==w;}),wrong=[];
+   while(wrong.length<3){var x2=pick(others2);if(wrong.indexOf(x2[1])<0)wrong.push(x2[1]);}
+   q=choice("What does the command word "+w[0]+" ask you to do?",[w[1]].concat(wrong),w[0]+": "+w[1],"Command words tell you what kind of answer earns the marks.");
+   q.hintCue="Think about whether the word asks for a fact, a summary, a reason, a comparison or a judgement.";
+  }else{var tk=pick(tasks);
+   if(level<4)q=choice("Which answer best fits this question? "+tk[0],tk.slice(1,5),tk[5],"An answer can be true but still not do what the command word asks.");
+   else q=choice("A student answered: “"+tk[pick([2,3,4])]+"” to the question “"+tk[0]+"” Why might this not earn full marks?",[tk[5],"It is too short; longer answers always score more.","It uses scientific words, which examiners do not credit.","It should have been written as a list of single words."],tk[5],"Marks follow the command word and the science, not the length of the answer.");
+   q.hintCue="Look at the command word first. Does it ask for a fact, a description, a reason, a comparison or a calculation?";
+  }
+ }else if(id==="reference"){
+  var tests=[["haemoglobin","g/L",120,160,1],["fasting blood glucose","mmol/L",4.0,5.4,0.1],["creatinine","µmol/L",60,110,1],["white blood cell count","× 10⁹ per litre",4.0,11.0,0.1],["platelet count","× 10⁹ per litre",150,400,1],["sodium","mmol/L",135,145,1],["potassium","mmol/L",3.5,5.0,0.1],["C-reactive protein (CRP)","mg/L",0,5,1]];
+  var tt=pick(tests),st=tt[4],sc=Math.round(1/st),loI=Math.round(tt[2]*sc),hiI=Math.round(tt[3]*sc),span=hiI-loI,where=tt[2]===0?1:pick([-1,1]);
+  var val=function(d){return d>0?hiI+int(Math.max(1,Math.round(span*0.1)),Math.max(2,Math.round(span*0.6))):d<0?loI-int(Math.max(1,Math.round(span*0.1)),Math.max(2,Math.round(Math.min(span*0.6,loI*0.5)))):int(loI+1,hiI-1);};
+  var show=function(i){return fmt(i/sc);},rng2=tt[0].charAt(0).toUpperCase()+tt[0].slice(1)+" normal range in this laboratory: "+show(loI)+"–"+show(hiI)+" "+tt[1]+".";
+  if(level===1){var d1=pick([-1,0,1]);if(tt[2]===0&&d1<0)d1=1;var v1=val(d1);
+   q=choice(rng2+" A patient's result is "+show(v1)+" "+tt[1]+". How does it compare with the normal range?",[d1>0?"Above the normal range":d1<0?"Below the normal range":"Within the normal range",d1>0?"Below the normal range":"Above the normal range",d1===0?"Below the normal range":"Within the normal range","Exactly at the limit of the normal range"],"The range runs from "+show(loI)+" to "+show(hiI)+" "+tt[1]+". "+show(v1)+" is "+(d1>0?"higher than the upper limit.":d1<0?"lower than the lower limit.":"between the two limits."),"Compare the result with both limits of the range.");
+   q.hintCue="Is the result bigger than the top value, smaller than the bottom value, or between them?";
+  }else if(level===2){var v2=val(where);out=where>0?(v2-hiI)/sc:(loI-v2)/sc;
+   q=number(rng2+" A patient's result is "+show(v2)+" "+tt[1]+". By how much is it "+(where>0?"above the upper":"below the lower")+" limit?",round(out),tt[1],(where>0?show(v2)+" − "+show(hiI):show(loI)+" − "+show(v2))+" = "+fmt(round(out))+" "+tt[1]+". Quoting this difference makes a comparison precise.",[round(where>0?v2/sc-tt[2]:tt[3]-v2/sc),v2/sc,round(Math.abs(v2/sc-(tt[2]+tt[3])/2))]);
+   q.hintCue="Subtract the nearest limit of the range from the result, or the result from the nearest limit.";
+  }else if(level===3){var v3=val(where),word=where>0?"higher than the upper limit":"lower than the lower limit",lim=where>0?show(hiI):show(loI);
+   q=choice(rng2+" Patient A's "+tt[0]+" is "+show(v3)+" "+tt[1]+". Which sentence is a comparison that would earn credit?",["Patient A's "+tt[0]+" is "+show(v3)+" "+tt[1]+", which is "+word+" of the normal range ("+lim+" "+tt[1]+").","Patient A's "+tt[0]+" is "+show(v3)+" "+tt[1]+".","Patient A's "+tt[0]+" is not normal.","The normal range for "+tt[0]+" is "+show(loI)+"–"+show(hiI)+" "+tt[1]+"."],"A creditworthy comparison uses a comparing word (higher, lower) and gives both values: the patient's result and the limit it is compared with.","Describing one value is not a comparison. Say what it is higher or lower than, with numbers.");
+   q.hintCue="Look for a sentence that uses a comparing word and includes both numbers.";
+  }else{var a4=val(where),b4=val(where);while(b4===a4)b4=val(where);var far=where>0?(a4>b4?"A":"B"):(a4<b4?"A":"B"),near=far==="A"?"B":"A",fv=far==="A"?a4:b4,nv=far==="A"?b4:a4;
+   var cmp=where>0?"higher":"lower";
+   q=choice(rng2+" Patient A: "+show(a4)+" "+tt[1]+". Patient B: "+show(b4)+" "+tt[1]+". Which answer best justifies which patient's result is further from the normal range?",["Patient "+far+", because "+show(fv)+" "+tt[1]+" is "+cmp+" than Patient "+near+"'s "+show(nv)+" "+tt[1]+", and further outside the "+(where>0?"upper":"lower")+" limit of "+(where>0?show(hiI):show(loI))+" "+tt[1]+".","Patient "+near+", because "+show(nv)+" "+tt[1]+" is outside the normal range.","Patient "+far+", because their result is abnormal.","Neither, because both results are outside the normal range."],"The best justification names the patient and compares the values with each other and with the limit of the range.","Use both patients' values and the range limit in one comparative sentence.");
+   q.hintCue="Work out how far each result is from the nearest limit, then choose the answer that uses the numbers to compare.";
+  }
+ }else if(id==="precise"){
+  var pairs2=[
+   ["A patient takes several medicines at once. State a limitation of this.","There is an increased risk of side effects or interactions between medicines.","There may be side effects.","The medicines cure each condition faster.","It is called polypharmacy.","Side effects can happen with one medicine too. The limitation is the increased risk when several are taken together."],
+   ["Explain why an antibiotic may stop working against some bacteria.","Some bacteria are resistant to the antibiotic, so they survive and multiply.","The bacteria become immune to the antibiotic.","The antibiotic kills the virus instead.","The patient becomes immune to the antibiotic.","Immunity belongs to the body's immune system. Bacteria become resistant, not immune."],
+   ["State how an immunosuppressant drug affects the immune system.","It reduces the activity of the immune system.","It stops the immune system working.","It reduces pain.","It kills all white blood cells.","Immunosuppressants reduce or regulate immune activity. They do not switch it off completely."],
+   ["Name the sign of tissue damage seen in the gut of someone with Crohn's disease.","Inflammation of the gut lining","Swelling","A rash","An infection","Inflammation is the precise term, and naming the gut says where the damage is."],
+   ["After surgery, a wound becomes red and hot, with pus, and the patient has a fever. Suggest what is happening.","The wound has a bacterial infection that may spread into the blood (sepsis).","The patient has an infection.","The wound is healing normally.","The patient is allergic to the dressing.","‘Infection’ alone is too vague. The signs point to a bacterial infection of the wound."],
+   ["Give one precaution to stop a wound infection from spreading.","Change the dressing using sterile gloves and a sterile dressing.","Keep things clean.","Sterilise the environment.","Give the patient more food.","Precautions must say exactly what is done and with what. ‘Keep things clean’ could mean anything."],
+   ["State the cause of rickets in children who rarely go outside.","A lack of vitamin D","A lack of vitamins","An inherited faulty gene","Too much calcium","The word vitamin D is needed. Rickets in this context is a nutritional deficiency, not a genetic disease."],
+   ["Explain why polycystic kidney disease (PKD) cannot be cured.","It is a genetic disease, so the faulty gene is in the person's DNA; treatment can only manage the symptoms.","There is no medicine for it yet.","The kidneys are too damaged to fix.","It spreads too quickly.","Genetic diseases cannot be cured because the DNA cannot be changed in all cells; treatment manages symptoms and quality of life."],
+   ["State what triggers the release of insulin.","A high blood glucose concentration detected by the pancreas","A low blood glucose concentration detected by the brain","A signal from the nervous system","Eating any food","Beta cells in the pancreas both detect the high glucose and release insulin. The brain is not involved."],
+   ["State the role of mitochondria.","They release energy from glucose by aerobic respiration, making ATP.","They produce energy.","They make proteins.","They control the cell.","Energy cannot be produced or made. Mitochondria release energy (by making ATP)."],
+   ["Explain how the ribs are moved up and out when breathing in.","The external intercostal muscles contract.","The ribs move up and out.","The diaphragm flattens.","The lungs push the ribs out.","The question asks how. The intercostal muscles between the ribs do this; the diaphragm does not move the ribs."],
+   ["State the evidence that one side of a membrane is the outside of the cell.","Glycoproteins and glycolipids are on that side.","Phospholipids are on that side.","Cholesterol is on that side.","It has proteins.","Phospholipids form both layers, so they are on both sides. Carbohydrate chains on glycoproteins and glycolipids face outwards."]
+  ];
+  var pr=pick(pairs2);
+  if(level<3)q=choice(pr[0]+" Which answer is precise enough to earn the mark?",pr.slice(1,5),pr[5],"A true but vague answer often does not earn the mark.");
+  else q=choice(pr[0]+" A student wrote: “"+pr[2]+"” Why does this not earn the mark?",[pr[5],"It is too short; it needs more words.","It does not use a full sentence.","It should mention the patient's name."],pr[5],"Marks depend on precise science, not length.");
+  q.hintCue=level<3?"Several answers may sound right. Which one uses the exact scientific word and says exactly what happens?":"Compare the student's words with the precise term an examiner looks for.";
  }
  if(!q)throw new Error("Missing generator");
  q.id="skill-"+id+"-"+level+"-"+(seed>>>0);q.skillId=id;q.unit=sk.unit;q.area=sk.area;q.section=sk.section;

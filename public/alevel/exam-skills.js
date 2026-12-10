@@ -338,9 +338,26 @@
   function workedStepVisual(family, index) {
     const control = window.ALevelGeneControlFigures;
     const energy = window.ALevelEnergyMechanismFigures;
+    // Step-by-step lessons name each step's figure; a step without one (such as
+    // the opening check of earlier learning) shows none.
+    if (family.stepFigures) {
+      const chosen = index < 0 ? family.keyFigure : family.stepFigures[index];
+      if (chosen == null) return null;
+      index = chosen;
+    }
+    if (family.figureFamily) {
+      const box = node("div", null, "al-guided-visual");
+      box.innerHTML = window.ALevelGuidedFigures?.render(family.figureFamily, index) || "";
+      // Keep step diagrams phone-sized on wide screens, like the other Topic 7 figures.
+      const diagram = box.querySelector("svg");
+      if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+      return box.firstElementChild ? box : null;
+    }
     if (family.id === "hardy" || (family.id === "pressures" && index === 0) || (["osmosis", "dihybrid"].includes(family.id) && index < 2)) {
       const box = node("div", null, "al-guided-visual");
       box.innerHTML = window.ALevelGuidedFigures?.render(family.id, index) || "";
+      // Osmosis, net movement: the looping animation sits above the still figure, which stays.
+      if (family.id === "osmosis" && index === 1 && box.firstElementChild) box.insertAdjacentHTML("afterbegin", '<lesson-animation resource="osmosis-utube-ks5"></lesson-animation>');
       return box.firstElementChild ? box : null;
     }
     if (family.id === "a2fractionation" && index === 0 && window.ALevelCatchupFigures) {
@@ -364,6 +381,7 @@
       a7speciation: [window.ALevelPopulationProcesses, "speciation", 0],
       a7succession: [window.ALevelEnergyNeuralFigures, "succession", 0],
       a7mono: [window.ALevelPopulationFigures, "genterms", 1],
+      a7genepool: [window.ALevelPopulationProcesses, "genepool", 0],
       a7chisq: [window.ALevelChiSquaredFigures, "chisq", 0],
       a7ecosystem: [window.ALevelPopulationProcesses, "ecosys", 0],
       a7interact: [window.ALevelPopulationFigures, "interact", 1],
@@ -372,8 +390,9 @@
     const topic7 = topic7Figures[family.id];
     if (topic7?.[0]) {
       const box = node("div", null, "al-guided-visual");
-      box.innerHTML = topic7[0].render("a7", topic7[1], topic7[2]);
-      if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7chisq", "a7ecosystem", "a7interact", "a7conserve", "a7familytrees"].includes(family.id)) {
+      const group = family.stepFigures ? index : topic7[2];
+      box.innerHTML = topic7[0].render("a7", topic7[1], group);
+      if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7chisq", "a7ecosystem", "a7interact", "a7conserve", "a7familytrees"].includes(family.id)) {
         const diagram = box.querySelector(".kc-visual-art-compact svg");
         if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
       }
@@ -395,7 +414,12 @@
   function model(host, family, state, persist, finish, finishLabel = "Try with support", backToIdea = null) {
     const paper = paperRoutes[family.id] || (family.id === "geneExpression" ? { stimulus: "Investigation" } : null);
     const block = node("section", null, "al-teaching al-model");
-    const heading = node("h2", "Worked example");
+    // Step-by-step lessons alternate a short input (text and figure) with a
+    // checked question, as the learning sequence standard asks.
+    const checks = family.checks || null;
+    const heading = node("h2", checks ? "Step by step" : "Worked example");
+    if (checks && (!state.stepChecks || typeof state.stepChecks !== "object")) state.stepChecks = {};
+    const checkHost = node("div", null, "al-step-check-host");
     const panel = node("div", null, "al-step");
     const announcement = node("div", null, "sr-only");
     announcement.setAttribute("aria-live", "polite");
@@ -415,7 +439,7 @@
     next.classList.add("primary");
     previous.classList.add("al-secondary");
     controls.append(next, previous);
-    block.append(heading, panel, announcement, art, controls);
+    block.append(heading, panel, announcement, art, checkHost, controls);
     const count = node("span", null, "al-task-count");
     if (paper) {
       const context = node("div", null, "al-task-stimulus");
@@ -426,12 +450,137 @@
       block.replaceChildren(heading, context, node("h3", family.modelQuestion, "al-task-prompt"), panel, announcement, controls);
     }
     host.append(block);
+    function renderCheck(i) {
+      checkHost.replaceChildren();
+      const c = checks[i];
+      if (!c) return true;
+      const saved = state.stepChecks[i] ||= {};
+      const done = Boolean(saved.correct || saved.revealed);
+      const box = node("div", null, "al-step-check");
+      box.append(node("h3", c.label || "Check", "al-step-check-label"));
+      const prompt = node("p", c.prompt, "al-task-prompt");
+      prompt.id = "al-step-check-" + family.id + "-" + i;
+      const form = node("form");
+      form.setAttribute("aria-labelledby", prompt.id);
+      if (c.kind === "choice") {
+        const field = node("fieldset");
+        field.append(node("legend", "Choose one answer"));
+        c.options.forEach(([text], j) => {
+          const label = node("label", null, "al-choice");
+          const input = node("input");
+          input.type = "radio";
+          input.name = "step-answer";
+          input.value = j;
+          input.checked = saved.response === j;
+          input.disabled = done;
+          label.append(input, node("span", text));
+          field.append(label);
+        });
+        form.append(field);
+      } else {
+        const label = node("label", "Your answer" + (c.unit ? " (" + c.unit + ")" : ""));
+        const input = node("input");
+        input.type = "text";
+        input.inputMode = "decimal";
+        input.name = "number";
+        input.autocomplete = "off";
+        input.value = saved.response ?? "";
+        input.disabled = done;
+        label.append(input);
+        form.append(label);
+      }
+      const status = node("div", null, "al-feedback");
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-atomic", "true");
+      function announce(text, kind) {
+        const symbol = { improve: "retry", hint: "bulb", explained: "model" }[kind];
+        status.replaceChildren();
+        if (symbol) status.append(icon(symbol));
+        if (text) status.append(node("span", text));
+        status.dataset.kind = kind;
+      }
+      if (saved.correct) {
+        const message = node("span");
+        message.innerHTML = KeystoneFeedback.markup("correct", { key: family.id + "-step-" + i, animate: false });
+        message.append(" " + c.why);
+        status.dataset.kind = "correct";
+        status.append(message);
+      } else if (saved.revealed) announce("Answer: " + c.why, "explained");
+      else if (saved.wrong) announce("Review and improve. " + saved.wrong, "improve");
+      else if (saved.hint) announce("Clue · " + c.hints[0], "hint");
+      else announce("", "");
+      form.append(status);
+      const buttons = node("div", null, "al-controls");
+      if (!done) {
+        const submit = node("button", saved.wrong ? "Try again" : "Check", "btn primary");
+        submit.type = "submit";
+        buttons.append(submit);
+        if (c.hints?.length && !saved.hint) {
+          const hint = button("", () => {
+            saved.hint = true;
+            saved.hintAt = Date.now();
+            persist();
+            update();
+            focus(checkHost.querySelector('[role="status"]'));
+          });
+          hint.replaceChildren(icon("bulb"), node("span", "Hint"));
+          hint.classList.add("al-secondary");
+          buttons.append(hint);
+        }
+        // Show answer becomes available 10 seconds after the hint is opened.
+        if (saved.hint) {
+          const reveal = button("Show answer", () => {
+            saved.revealed = true;
+            persist();
+            update();
+            focus(checkHost.querySelector('[role="status"]'));
+          });
+          reveal.classList.add("al-secondary");
+          const remaining = Math.max(0, 10000 - (Date.now() - (saved.hintAt || 0)));
+          reveal.hidden = remaining > 0;
+          if (remaining) setTimeout(() => { if (reveal.isConnected) reveal.hidden = false; }, remaining);
+          buttons.append(reveal);
+        }
+      }
+      form.append(buttons);
+      form.onsubmit = event => {
+        event.preventDefault();
+        let correct, feedback;
+        if (c.kind === "choice") {
+          const picked = form.querySelector('input[name="step-answer"]:checked');
+          if (!picked) { announce("Choose an answer first.", "improve"); return; }
+          saved.response = +picked.value;
+          correct = saved.response === c.answer;
+          feedback = c.options[saved.response][1];
+        } else {
+          const raw = form.elements.number.value;
+          const reading = NarajosAssessment.parse(raw, c.unit, c.prompt);
+          if (!Number.isFinite(reading.value)) { announce(reading.message, "improve"); return; }
+          saved.response = raw;
+          correct = NarajosAssessment.matches(reading.value, c.answer, 1e-6, c.prompt, c.unit);
+          feedback = c.numberFeedback?.[reading.value];
+        }
+        if (correct) { saved.correct = true; delete saved.wrong; }
+        else saved.wrong = feedback || c.retry || "Look again at the text and the diagram above, then try again.";
+        persist();
+        update();
+        focus(checkHost.querySelector('[role="status"]'));
+      };
+      box.append(prompt, form);
+      checkHost.append(box);
+      return done;
+    }
     function update() {
       // Keep the opening context beside each new step. Earlier steps remain
       // available with Previous without making the controls recede down a phone.
       if (paper) {
         count.textContent = "Step " + (index + 1) + " of " + (last + 1);
         panel.replaceChildren(node("p", family.model[index]));
+      } else if (checks) {
+        // A step with no teaching text (the check of earlier learning) is
+        // introduced by its question card alone.
+        panel.replaceChildren(...(family.model[index]
+          ? [node("h3", family.stepHeadings?.[index] || "", "al-step-heading"), node("p", family.model[index])] : []));
       } else {
         const steps = node("ol", null, "al-model-steps");
         family.model.forEach((text, i) => {
@@ -443,7 +592,8 @@
         });
         panel.replaceChildren(steps, node("p", (index + 1) + " of " + (last + 1), "al-task-count"));
       }
-      announcement.textContent = "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
+      announcement.textContent = checks ? (family.stepHeadings?.[index] || "") + ". " + family.model[index]
+        : "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
       const relevantVisual = workedStepVisual(family, index);
       if (family.id === "a7pedigree" && relevantVisual) {
         // The first figure uses a different cross; the second matches this worked example.
@@ -459,7 +609,21 @@
       } else if (family.id === "a7mono" && relevantVisual) {
         relevantVisual.prepend(node("p", "The diagram uses A and a for the same cross pattern as T and t in the worked example."));
       }
-      art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
+      if (checks && relevantVisual) {
+        // Do not repeat the step heading as the figure title.
+        const title = relevantVisual.querySelector(".kc-visual-heading");
+        if (title && title.textContent.trim() === family.stepHeadings?.[index]) title.remove();
+      }
+      if (checks) art.replaceChildren(...(relevantVisual ? [relevantVisual] : []));
+      else art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
+      art.hidden = checks ? !relevantVisual : false;
+      if (checks) {
+        // Next step stays available (nothing is blocked), but Check is the main
+        // action until the question is answered or its answer is shown.
+        const done = renderCheck(index);
+        next.classList.toggle("primary", done);
+        next.classList.toggle("al-secondary", !done);
+      }
       previous.disabled = index === 0 && !backToIdea;
       previous.textContent = index === 0 && backToIdea ? "Key idea" : "Previous step";
       next.textContent = index < last ? "Next step" : finishLabel;
@@ -518,7 +682,7 @@
       if (state.phase === "idea") {
         const heading = node("h2", "Key idea");
         const panel = node("section", null, "al-teaching al-key");
-        const start = button("See worked example", () => {
+        const start = button(family.checks ? "Start step by step" : "See worked example", () => {
           state.phase = "model";
           persist();
           show(true);
@@ -538,8 +702,8 @@
           panel.append(visual("countercurrent", 2));
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
-        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
-          const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : 0);
+        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7hweq", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
+          const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : family.stepFigures ? -1 : 0);
           if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
             const inheritance = node("div", null, "al-guided-visual");
@@ -1288,18 +1452,18 @@
           state.results[i] = { ...state.results[i], clue: true };
           announce("Clue · " + hints[count - 1], "hint");
           focus(status);
-          labelHint(count < hints.length ? "Another clue" : "Clues shown");
+          labelHint(count < hints.length ? "Another hint" : "Clues shown");
           hint.setAttribute("aria-disabled", String(count >= hints.length));
           persist();
           if (topic7Learn) render();
         });
-        labelHint(topic7Learn ? (state.hints[i] ? "Hint shown" : "Hint") : (state.hints[i] ? "Another clue" : "Need a clue?"));
+        labelHint(topic7Learn ? (state.hints[i] ? "Hint shown" : "Hint") : (state.hints[i] ? "Another hint" : "Hint"));
         hint.classList.add("al-secondary");
         if (topic7Learn) {
           if (!review.open && !state.hints[i]) controls.append(hint);
         } else if ((!flow.interpretation || q.hints) && (!writing || (q.hints && !review.open)) && (state.hints[i] || 0) < hints.length) help.append(hint);
         if (!writing) {
-          const reveal = button(topic7Learn ? "Help: reveal and explain the answer" : "Show explanation", () => {
+          const reveal = button("Show answer", () => {
             state.results[i] = { kind: "revealed" };
             state.outcomes[i] = "needs-practice";
             persist();
@@ -1314,7 +1478,7 @@
             if (remaining) setTimeout(() => { if (block.isConnected && state.index === i) reveal.hidden = false; }, remaining);
           } else if (!topic7Learn && (!flow.interpretation || state.attempts[i])) help.append(reveal);
         } else if (topic7Learn && state.hintOpenedAt[i] && !review.open) {
-          const reveal = button("Help: reveal and explain the answer", () => {
+          const reveal = button("Show answer", () => {
             announce("Model points: " + q.points.join(" "), "explained");
             focus(status);
           });
@@ -2252,10 +2416,15 @@
   const catchupMap = {
     "a2-fract": "a2fractionation",
     "a2-osmosis": "osmosis",
+    "a2-active": "a2active",
+    "a2-cellmed": "a2cellmed",
+    "a2-humoral": "a2humoral",
     "a3-fish": "countercurrent",
     "a5-calvin": "calvin",
     "a7-dihybrid": "dihybrid",
     "a7-hardy": "hardy",
+    "a7-genepool": "a7genepool",
+    "a7-hweq": "a7hweq",
     "a7-pedigree": "a7familytrees",
     "a7-sexlink": "a7pedigree",
     "a7-varsel": "a7selection",
@@ -2341,7 +2510,7 @@
     catchup(host, topic, concept, options) {
       const source = topic + "-" + concept;
       const family = families[catchupMap[source]];
-      if (family) journey(host, family, { ...options, topic7Learn: topic === "a7" || source === "a2-fract", context: contextualLink(family, "catchup-" + source) });
+      if (family) journey(host, family, { ...options, topic7Learn: topic === "a7" || source === "a2-fract" || Boolean(family.checks), context: contextualLink(family, "catchup-" + source) });
     },
     searchActivities,
     validFamily(route) {
