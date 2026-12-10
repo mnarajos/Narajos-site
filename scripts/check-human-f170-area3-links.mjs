@@ -11,10 +11,10 @@ const key=scope=>`narajos-human-challenge-v2-session-revise-f170/${scope}`;
 const saved=(page,scope)=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key(scope));
 const cases=[
   {section:'3.2.1',scope:'p-endo-reflex-arc',label:/reflex pathways/i,origin:'catchup/f170/3.2.1/1',target:'catchup/f170/3.2.1?explain=reflex',teaching:/motor neurone.*muscle/i},
-  {section:'3.2.2',scope:'p-endo-brain',label:/brain regions.*functions/i,origin:'catchup/f170/3.2.2/1',target:'catchup/f170/3.2.2',teaching:/cerebellum.*coordination/i},
+  {section:'3.2.2',scope:'p-endo-brain',label:/brain regions.*functions/i,origin:'catchup/f170/3.2.2',target:'catchup/f170/3.2.2?review=2',teaching:/cerebellum.*coordination/i},
   {section:'3.3.1',scope:'cell-testis-photo-evidence',label:/recognis.*testicular tissue/i,origin:'catchup/f170/3.3.1/1',target:'catchup/f170/3.3.1?explain=testis',teaching:/layers.*germ cells/i},
   {section:'3.3.2',scope:'p-endo-repro-hormones',label:/reproductive hormones.*ovulation/i,origin:'catchup/f170/3.3.2/1',target:'catchup/f170/3.3.2?explain=reproductive-hormones',teaching:/surge.*ovulation/i},
-  {section:'3.3.3',scope:'p-endo-menopause',label:/ovarian ageing.*menopause/i,origin:'catchup/f170/3.3.3/1',target:'catchup/f170/3.3.3',teaching:/ovarian follicular/i}
+  {section:'3.3.3',scope:'p-endo-menopause',label:/ovarian ageing.*menopause/i,origin:'catchup/f170/3.3.3',target:'catchup/f170/3.3.3?review=1',teaching:/function of the ovarian follicles/i}
 ];
 
 async function openPair(page,item){
