@@ -15,9 +15,9 @@
   <circle cx="140" cy="280" r="27" fill="#e9c99d"/>
   <circle cx="140" cy="280" r="16" fill="#fff" stroke="#a5792e" stroke-width="1"/>
   <path d="M174 259l36-12M162 280l47 6M95 286l-35 9" stroke="#344958" stroke-width="1.5"/>
-  <text x="235" y="246" font-size="13">Muscle</text>
-  <text x="231" y="290" font-size="13">Mucus</text>
-  <text x="37" y="300" font-size="13">Wall</text>
+  <text x="240" y="246" font-size="15">Muscle</text>
+  <text x="236" y="290" font-size="15">Mucus</text>
+  <text x="33" y="300" font-size="15">Wall</text>
   <text x="140" y="354" font-size="15">White: space for airflow</text>
   <text x="140" y="380" font-size="14">Outer width is kept the same.</text>
  </g>
