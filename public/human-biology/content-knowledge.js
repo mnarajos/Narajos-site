@@ -317,9 +317,9 @@ window.KeystoneHumanKnowledge={
       "stem": "What does carrier testing look for?",
       "options": [
         "A recessive allele in an unaffected person",
-        "Current blood glucose level",
-        "A person's heart rhythm",
-        "Current body temperature"
+        "Whether a person is currently showing symptoms of the condition",
+        "A dominant allele in a person who has the condition",
+        "The number of chromosomes in a cell from an affected child"
       ],
       "correct": 0,
       "model": "A recessive disease-associated allele",
@@ -464,8 +464,8 @@ window.KeystoneHumanKnowledge={
       "options": [
         "To link results to the correct sample",
         "To change the colour of the sample",
-        "To sterilise the sample",
-        "To make the sample larger"
+        "To sterilise the sample before it is tested",
+        "To make the sample larger so more tests can be done"
       ],
       "correct": 0,
       "model": "Correct sample identification",
@@ -519,8 +519,8 @@ window.KeystoneHumanKnowledge={
       "options": [
         "To make structures easier to distinguish",
         "To enlarge every cell permanently",
-        "To make a slide sterile",
-        "To measure pH directly"
+        "To make the slide sterile before it is viewed",
+        "To measure the pH of the tissue directly"
       ],
       "correct": 0,
       "model": "Increase contrast between structures",
@@ -673,7 +673,7 @@ window.KeystoneHumanKnowledge={
         "A substance most soluble in the mobile phase",
         "A substance fixed tightly to the stationary phase",
         "A substance that does not dissolve at all",
-        "A substance with no detectable molecules"
+        "A substance with the darkest colour on the chromatogram"
       ],
       "correct": 0,
       "model": "The one moving most with the mobile phase",
@@ -711,9 +711,9 @@ window.KeystoneHumanKnowledge={
       "stem": "Which food group is the main source of amino acids?",
       "options": [
         "Protein",
-        "Fat",
-        "Starch",
-        "Water"
+        "Fats and oils",
+        "Starchy carbohydrate",
+        "Vitamins and minerals"
       ],
       "correct": 0,
       "model": "Protein",
@@ -946,8 +946,8 @@ window.KeystoneHumanKnowledge={
       "options": [
         "It does not distinguish fat from muscle",
         "It directly measures blood glucose",
-        "It measures vitamin levels",
-        "It detects all illnesses"
+        "It measures the levels of vitamins in the blood",
+        "It detects every illness that affects body weight"
       ],
       "correct": 0,
       "model": "It does not distinguish fat from muscle",
@@ -1030,7 +1030,7 @@ window.KeystoneHumanKnowledge={
         "Exchange of substances",
         "Mixing of all maternal and foetal blood",
         "Production of every foetal organ",
-        "Replacement of the foetal heart"
+        "Pumping of blood around the foetus"
       ],
       "correct": 0,
       "model": "Exchange of substances",
@@ -1161,9 +1161,9 @@ window.KeystoneHumanKnowledge={
       "stem": "Which scan uses sound waves during antenatal care?",
       "options": [
         "Ultrasound",
-        "CT",
-        "X-ray",
-        "PET"
+        "CT scan",
+        "X-ray imaging",
+        "PET scan"
       ],
       "correct": 0,
       "model": "Ultrasound",
@@ -1364,9 +1364,9 @@ window.KeystoneHumanKnowledge={
       "stem": "What is the role of a motor neurone?",
       "options": [
         "Send signals to effectors",
-        "Carry oxygen in blood",
-        "Secrete insulin",
-        "Make bone matrix"
+        "Carry oxygen around the body in the blood",
+        "Secrete insulin to control blood glucose",
+        "Make the matrix of bone tissue"
       ],
       "correct": 0,
       "model": "Signals to effectors",
@@ -1460,9 +1460,9 @@ window.KeystoneHumanKnowledge={
       "stem": "What crosses most chemical synapses?",
       "options": [
         "Neurotransmitter",
-        "Red blood cell",
-        "Antibody",
-        "Chromosome"
+        "The action potential itself, jumping the gap",
+        "A hormone carried in the blood to the next cell",
+        "Myelin passed from one neurone to the next"
       ],
       "correct": 0,
       "model": "Neurotransmitter",
@@ -1639,9 +1639,9 @@ window.KeystoneHumanKnowledge={
       "stem": "What is a pharmaceutical drug?",
       "options": [
         "A substance used to treat or prevent disease",
-        "A mineral needed in all bones",
-        "A type of white blood cell",
-        "A hormone always made in the body"
+        "A mineral that is needed to build strong bones",
+        "A type of white blood cell that fights infection",
+        "A hormone that is always made inside the body"
       ],
       "correct": 0,
       "model": "A substance used medically",
@@ -2072,8 +2072,8 @@ window.KeystoneHumanKnowledge={
       "options": [
         "Half are predicted to show both symbols and half to show squares.",
         "Half are predicted to show circles and half to show squares.",
-        "All are predicted to show both symbols.",
-        "All are predicted to show squares."
+        "All are predicted to show both symbols, because one parent shows both.",
+        "All are predicted to show squares, because square is dominant."
       ],
       "correct": 0,
       "model": "Half are predicted to show both symbols and half to show squares.",
@@ -2154,13 +2154,13 @@ window.KeystoneHumanKnowledge={
       "level": "apply",
       "stem": "Two fictional medicines have 24 and 12 suspected adverse-event reports. The records lack the number of people exposed and were collected over different periods. Which interpretation fits the evidence?",
       "options": [
-        "The first medicine caused twice as many adverse events.",
-        "An individual taking the first medicine is twice as likely to have the event.",
-        "The first medicine generated more reports, and a frequency comparison needs suitable denominators and observation periods.",
-        "The second medicine was used by exactly half as many people."
+        "The first medicine caused twice as many adverse events, because it has twice as many reports.",
+        "An individual taking the first medicine is twice as likely to have the event, so it is twice as risky.",
+        "The first medicine has more reports, but a fair comparison needs how many people were exposed and for how long.",
+        "The second medicine was used by exactly half as many people, which explains its 12 reports."
       ],
       "correct": 2,
-      "model": "The first medicine generated more reports, and a frequency comparison needs suitable denominators and observation periods.",
+      "model": "The first medicine has more reports, but a fair comparison needs how many people were exposed and for how long.",
       "explain": "The counts describe reports. Meaningful frequency comparisons need comparable people, exposure denominators and follow-up. Suspected reports can flag a safety concern, but a causal conclusion needs further investigation.",
       "misconception": "Counts of reports are different from rates or proven effects.",
       "hintCue": "Find what is missing from the comparison before interpreting the counts.",

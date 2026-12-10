@@ -10,6 +10,7 @@
   const L = window.KeystoneHumanLessons;
   if (!kit || !T || !L) return;
   const input = (key, heading, paragraphs, review) => Object.assign({ type: "input", key, heading, paragraphs }, review ? { review } : {});
+  const fig = (file, height, alt, caption) => ({ src: "/human-biology/" + file + ".svg", width: 280, height, compact: true, alt, caption });
   const ask = (id, q, heading) => Object.assign({ type: "ask", id, q }, heading ? { heading } : {});
   // The Recap figures for f173/a1 (lab-sample workflow and contained specimen) stay with the teaching.
   const recapFigs = () => window.KeystoneF172F173RecapFigures?.["f173/a1/1"] || [];
@@ -96,7 +97,7 @@
       ask("discipline", discipline),
       Object.assign(input("samples", "Sample labelling, handling and storage", [lesson.explain[1]], [2]), { figures: () => recapFigs().slice(1) }),
       { type: "set", id: "handling", heading: "Why handling matters", reteachInput: "samples", qs: handling },
-      input("reference", "Reference ranges", [lesson.explain[2]], [3]),
+      Object.assign(input("reference", "Reference ranges", [lesson.explain[2]], [3]), { figures: [fig("f173-reference-range", 360, "A bell-shaped spread of values from healthy people, with dashed lines marking the middle 95%, the reference range. Some healthy people fall outside it.", "A value outside the range is not a diagnosis on its own.")] }),
       { type: "set", id: "ranges", heading: "Read a result against a range", reteachInput: "reference", qs: ranges },
       ask("recap", recap, "Check the lesson"),
       ask("apply", lesson.apply, "Try it yourself")
@@ -136,10 +137,10 @@
   ]);
 
   add("f173/a3", mc => [
-    input("tests", "Tests for biological molecules", [
+    Object.assign(input("tests", "Tests for biological molecules", [
       "Benedict's reagent is blue. Heated with a reducing sugar such as glucose it changes to green, yellow, orange or brick-red, depending on how much sugar is present. Biuret reagent turns from blue to purple with protein. Iodine solution turns from orange-brown to blue-black with starch. For lipids, the emulsion test gives a cloudy white layer when the sample in ethanol is added to water.",
       "Reagent strips give quick results on urine or blood, for example for glucose, protein, ketones or pH. The colour of each pad is compared with a chart after a set time. A strip is a quick screen; a positive result is usually confirmed with a laboratory method."
-    ]),
+    ]), { figures: [fig("f173-food-tests", 418, "Four food tests with negative and positive colours: Benedict's blue to brick-red, Biuret blue to purple, iodine orange-brown to blue-black, emulsion clear to cloudy white.", "Each colour is named as well as shown.")] }),
     ask("sugar-colour", mc("sugar-colour", "Interpret", "After heating with Benedict's reagent, sample P stays blue and sample Q turns brick-red. What can you conclude?", 0,
       "Q contains much more reducing sugar than P.",
       [["P contains more reducing sugar than Q.", "Blue means no reducing sugar was detected. Brick-red means a lot."],
@@ -147,9 +148,9 @@
        ["Q contains starch.", "Starch is tested with iodine. It is not a reducing sugar."]],
       "Blue means no reducing sugar detected. The colour moves towards brick-red as more reducing sugar is present.",
       ["What does each colour mean?"], "Read the paragraph on tests for molecules.")),
-    input("separation", "Separating and identifying molecules", [
+    Object.assign(input("separation", "Separating and identifying molecules", [
       "Several methods separate the parts of a mixture. Gas and liquid chromatography (GC and LC) separate substances as they move with a gas or liquid past a stationary phase; a mass spectrometer can then identify them by their mass. Electrophoresis separates molecules such as DNA or proteins by size in a gel using an electric field; smaller pieces move further. Differential centrifugation spins a sample so heavier parts settle first."
-    ]),
+    ]), { figures: [fig("f173-gel-electrophoresis", 358, "Two DNA samples run from wells at the negative end towards the positive end of a gel. Bands further from the wells are smaller fragments.", "Smaller fragments move further in the same time.")] }),
     ask("gel", mc("gel", "Interpret", "In a gel, DNA fragment X has moved further than fragment Y. What does this show?", 2,
       "X is smaller than Y.",
       [["X is larger than Y.", "Larger fragments move more slowly through the gel."],

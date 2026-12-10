@@ -39,7 +39,7 @@
       "br-cord-injury": "Loss of vision and of memory for recent events",
       "br-cerebrum-damage": "Loss of automatic control of the breathing rate",
       "br-temperature": "Medulla oblongata",
-      "br-meningitis": "The meninges pump blood around the brain and to the heart",
+      "br-meningitis": "The meninges carry impulses between the brain and the spinal cord",
       "br-pituitary": "It produces insulin and releases it into the blood",
       "ga-sperm-make": "The prostate gland below the bladder",
       "ga-acrosome": "It provides the energy for the tail to beat and move the sperm",
@@ -50,7 +50,7 @@
       "hm-pill": "They kill sperm directly in the vagina before they reach the egg",
       "hm-ivf": "To prevent ovulation entirely so the lining can be prepared instead",
       "ag-fsh-up": "The ovaries make more FSH as the number of follicles falls",
-      "ag-eggs": "Sperm cannot reach the uterus in older women",
+      "ag-eggs": "Older women make too much oestrogen, which blocks ovulation",
       "ag-male": "It stops completely at a fixed age for every man",
       "ag-hrt-risk": "Only the cost of treatment and the price of the patch",
       "ag-down": "Every pregnancy has a chromosomal condition, so all must be tested",
@@ -72,7 +72,7 @@
       "sm-lid": "To keep all air out so that only anaerobic bacteria can grow on the agar",
       "sm-mucus": "Mucus feeds the bacteria so they stay outside the body",
       "gr-lag": "All the bacteria are dying because of the new medium",
-      "gr-decline": "Oxygen increases and the cells start dividing faster",
+      "gr-decline": "The temperature of the culture keeps rising until it kills the cells",
       "vi-antibiotic": "Viruses are larger than bacteria, so antibiotics cannot reach them",
       "vi-spike": "The genome of the virus is destroyed",
       "vi-release": "The infection stops once one cell is destroyed",
@@ -83,7 +83,7 @@
       "mb-cdiff": "Antibiotics produced the bacterium inside the gut of the patient",
       "mb-claim": "The bacterium is shown to cure depression in human patients",
       "mb-probiotic": "The number of bacteria in each bottle of the drink",
-      "mb-vary": "It depends only on the blood group of each person"
+      "mb-vary": "It is fixed at birth by the genes inherited from the parents"
   };
   // Place the correct option at a position that varies between questions.
   const Q = (id, section, level, stem, list, answer, explain, hintCue, misconception) => {
@@ -105,7 +105,7 @@
     "Differentiation is the process by which a cell becomes specialised. Different genes are expressed, so the cell develops a structure suited to one function.",
     "What changes in a cell as it becomes specialised?");
   Q("stem-adult-limits", "1.1.1", "apply", "Adult stem cells from bone marrow are used to replace blood cells. Why are they less suitable for replacing nerve cells in the brain?",
-    ["Adult stem cells cannot divide at all in the body", "Bone marrow stem cells mainly produce blood cell types", "Nerve cells are not specialised cells in the brain", "Brain tissue has no cells that need replacing"], 1,
+    ["Adult stem cells cannot divide at all in the body", "Bone marrow stem cells mainly produce blood cell types", "Bone marrow stem cells lack the genes needed to make nerve cells", "Brain tissue has no cells that need replacing"], 1,
     "Adult stem cells usually produce a limited range of cell types related to their tissue. Bone marrow stem cells mainly give rise to blood cells.",
     "What range of cell types can an adult stem cell produce?");
   Q("stem-rbc", "1.1.1", "apply", "A mature red blood cell has no nucleus. Which consequence follows?",
@@ -155,7 +155,7 @@
     "Mitosis produces genetically identical cells for growth and repair, such as replacing skin cells. Gametes are made by meiosis.",
     "Which process makes identical body cells?");
   Q("div-variation", "1.1.5", "apply", "Why are the four cells produced by meiosis genetically different from each other?",
-    ["Each cell receives two copies of every chromosome", "Crossing over and independent assortment mix the alleles", "DNA is not copied before meiosis begins, so the cells differ", "Mitosis follows meiosis in every gamete to add variation"], 1,
+    ["Each cell receives two copies of every chromosome", "Crossing over and independent assortment mix the alleles", "DNA is not copied before meiosis begins, so the cells differ", "Random mutations change every chromosome in each division"], 1,
     "Crossing over swaps sections between homologous chromosomes, and independent assortment shuffles which homologue goes to each cell.",
     "What happens to homologous chromosomes in meiosis?");
 
@@ -213,7 +213,7 @@
     "Microorganisms in a culture can outgrow or harm the human cells. Aseptic technique keeps them out.",
     "What could get into the culture from outside?");
   Q("cul-medium", "1.2.3", "core", "Which condition must be controlled for human cells to grow in culture?",
-    ["Light intensity, because cells photosynthesise", "Temperature and pH of the medium", "The number of organs in the dish", "The blood supply to the dish"], 1,
+    ["Light intensity, because cells photosynthesise", "Temperature and pH of the medium", "Salt concentration, which should be as high as possible", "The blood supply to the dish"], 1,
     "Human cells need a medium with nutrients at a suitable temperature and pH, kept free of microorganisms.",
     "What conditions do enzymes in cells depend on?");
   Q("cul-invitro", "1.2.3", "core", "What does in vitro mean?",
@@ -249,7 +249,7 @@
     ["The posture of the person at the time", "Only the higher of the two readings", "The colour of the cuff used", "Nothing, because blood pressure is constant"], 0,
     "Posture can change blood pressure, so it is part of the conditions that must be recorded for a reading to be interpreted.", "What differed between the two readings?");
   Q("ap-time", "2.1.1", "apply", "A study compares morning and evening body temperature in the same people. Why should every person be measured at the same two times?",
-    ["Body temperature varies with time of day", "Thermometers only work at certain times", "People are taller in the morning", "Temperature cannot change during a day"], 0,
+    ["Body temperature varies with time of day", "Thermometers read higher in the evening whatever the person's temperature", "The room is always warmer in the morning", "Temperature cannot change during a day"], 0,
     "Many physiological variables change through the day. Using the same times makes readings comparable.", "Is body temperature constant through the day?");
   Q("ap-hydration", "2.1.1", "apply", "An athlete's heart rate during a run is higher than usual on a hot day when they drank little. Which explanation is most likely?",
     ["Dehydration and heat can raise heart rate", "Heart rate is fixed for each person", "The athlete's heart has become smaller", "The watch measured breathing rate instead"], 0,
@@ -266,7 +266,7 @@
 
   // 2.1.2 heart and circulation
   Q("hs-double", "2.1.2", "core", "Why is human circulation called a double circulation?",
-    ["Blood passes through the heart twice in each complete circuit", "Blood travels in two separate sets of vessels that never join", "The heart has two chambers only", "Blood is pumped twice per second"], 0,
+    ["Blood passes through the heart twice in each complete circuit", "Blood travels in two separate sets of vessels that never join", "The heart has two chambers only", "Blood is filtered twice, once in the lungs and once in the kidneys"], 0,
     "Blood goes heart → lungs → heart → body → heart, passing through the heart twice per circuit.", "How many times does blood pass through the heart in one circuit?");
   Q("hs-wall", "2.1.2", "core", "Why is the wall of the left ventricle thicker than the wall of the right ventricle?",
     ["It pumps blood at higher pressure around the whole body", "It pumps blood only to the lungs", "It receives blood from the body", "It contains the valves of the heart"], 0,
@@ -315,16 +315,16 @@
     ["There are not enough donor hearts for everyone who needs one", "Donor hearts never cause rejection", "Artificial hearts have no risk of clotting", "Transplants are not possible for adults"], 0,
     "Donor organs are scarce. Artificial devices can support patients while they wait, or when no organ is available.", "What limits the number of transplants?");
   Q("tr-own-cells", "2.1.4", "apply", "Why might tissue grown from a patient's own stem cells reduce rejection?",
-    ["Its cells carry the patient's own antigens", "It has no cells at all", "It destroys the immune system", "It is always made of plastic"], 0,
+    ["Its cells carry the patient's own antigens", "Its cells have no antigens of any kind on their surface", "It contains cells that switch off the patient's immune response permanently", "It grows faster than donor tissue, so the immune system cannot respond in time"], 0,
     "Cells derived from the patient carry their own antigens, so the immune system is less likely to recognise them as foreign.", "Whose antigens are on the cells?");
   Q("tr-liver", "2.1.4", "core", "Part of a liver can be donated by a living person. Why is this possible?",
-    ["The liver can regenerate lost tissue", "The liver has no blood supply", "The liver is not needed by adults", "The liver cannot be rejected"], 0,
+    ["The liver can regenerate lost tissue", "The liver is made of one cell type, so any piece works the same", "The liver's functions are shared with the spleen, which takes over", "The liver cannot be rejected"], 0,
     "Liver tissue can regrow, so both the remaining and the transplanted part can increase in size.", "What can liver tissue do after damage?");
   Q("tr-cross", "2.1.4", "apply", "Before a transplant, the recipient's blood is mixed with donor cells to check for a reaction. What is this test checking?",
     ["Whether the recipient already has antibodies against donor antigens", "Whether the donor organ is the right size for the recipient's body", "Whether the recipient has diabetes that would damage a new kidney", "Whether the donor organ is still alive after being transported"], 0,
     "A cross-match checks for existing antibodies that would attack donor cells and cause rapid rejection.", "What would react with donor cells?");
   Q("tr-valve-mech", "2.1.4", "apply", "A patient receives a mechanical heart valve. Why might they take anticoagulant medicine for life?",
-    ["Blood can clot on the artificial surface", "The valve contains donor antigens", "The valve stops the heart beating", "Anticoagulants prevent infection"], 0,
+    ["Blood can clot on the artificial surface", "The valve contains donor antigens that trigger an immune attack", "The valve stops the heart beating", "Anticoagulants make the valve last longer by reducing wear"], 0,
     "Artificial surfaces can trigger clotting. Anticoagulants reduce the risk of clots forming on the valve.", "What risk do artificial surfaces bring?");
 
   // 2.2.1 organ systems
@@ -338,7 +338,7 @@
     ["Circulatory system", "Digestive system", "Respiratory system", "Musculoskeletal system"], 0,
     "Urea is carried in the blood plasma from the liver to the kidneys.", "How do substances travel between organs?");
   Q("os-exercise", "2.2.1", "apply", "During exercise, breathing rate and heart rate both increase. Why must both systems respond?",
-    ["More oxygen must enter the blood and be delivered to muscles", "The lungs pump blood to the muscles", "The heart makes oxygen for the muscles", "Only the respiratory system supplies muscles"], 0,
+    ["More oxygen must enter the blood and be delivered to muscles", "The lungs pump extra blood straight to the working muscle cells", "The heart absorbs oxygen from the air into the blood", "Only the respiratory system supplies muscles"], 0,
     "The respiratory system loads oxygen into blood; the circulatory system delivers it. Both must increase for supply to rise.", "What does each system contribute?");
   Q("os-co2", "2.2.1", "apply", "Carbon dioxide made in muscle cells is removed from the body. Which systems are involved?",
     ["Circulatory then respiratory", "Digestive then excretory", "Respiratory then digestive", "Nervous then endocrine"], 0,
@@ -364,7 +364,7 @@
     ["Muscles need more oxygen and glucose for respiration","The gut needs more oxygen during exercise","Blood cannot flow to the gut during exercise","Muscles produce their own oxygen during exercise"], 0,
     "Blood is redirected to the tissues with the greatest demand, the working muscles.", "Which tissues have the highest demand?");
   Q("ex-recovery", "2.2.2", "apply", "Breathing stays fast for several minutes after exercise stops. Which explanation fits?",
-    ["Extra oxygen is needed to remove lactate and restore the muscles", "The lungs need time to stop pumping blood", "Carbon dioxide is no longer produced", "The heart has stopped"], 0,
+    ["Extra oxygen is needed to remove lactate and restore the muscles", "The lungs need time to stop pumping blood once exercise has ended", "Carbon dioxide is no longer produced", "The heart rate falls quickly, so breathing must stay high to compensate"], 0,
     "After intense exercise, extra oxygen is used to break down lactate and restore stores, so breathing remains raised.", "What built up during exercise?");
 
   // 2.2.3 ventilation and peak flow
@@ -456,14 +456,14 @@
     ["It cushions it against impact", "It forms a hard shell around it", "It carries impulses to muscles", "It digests damaged cells"], 0,
     "CSF surrounds the brain and spinal cord and absorbs shocks.", "What does a fluid layer do in a knock?");
   Q("br-meningitis", "3.2.2", "apply", "Meningitis is inflammation of the meninges. Why is it serious?",
-    ["The meninges surround and protect the brain and spinal cord", "The meninges pump blood around the brain and to the heart", "The meninges produce insulin that the brain needs", "The meninges are in the lungs and protect the airways"], 0,
+    ["The meninges surround and protect the brain and spinal cord", "The meninges carry impulses between the brain and the spinal cord", "The meninges are the part of the brain that controls breathing", "The meninges make hormones that control the pituitary gland"], 0,
     "Inflammation of the coverings of the CNS can affect the brain and spinal cord beneath them.", "Where are the meninges?");
   Q("br-pituitary", "3.2.2", "core", "How does the hypothalamus influence the endocrine system?",
-    ["It controls hormone release by the pituitary gland", "It produces insulin", "It stores bile", "It contracts the heart"], 0,
+    ["It controls hormone release by the pituitary gland", "It produces insulin and releases it into the blood", "It releases adrenaline into the blood during stress", "It receives hormones from the pituitary and passes them on to target organs"], 0,
     "The hypothalamus sends signals to the pituitary, which releases hormones that act on other glands.", "Which gland lies below the hypothalamus?");
 
   // 3.3.1 reproductive tissues and gametes
-  Q("ga-sperm-make", "3.3.1", "core", "Where are sperm produced?",
+  Q("ga-sperm-make", "3.3.1", "core", "In which part of the male reproductive system are sperm produced?",
     ["Seminiferous tubules of the testes", "The prostate gland", "The urethra", "The bladder"], 0,
     "Sperm are produced in the seminiferous tubules. They mature in the epididymis.", "Where in the testis are sperm made?");
   Q("ga-epididymis", "3.3.1", "core", "What happens to sperm in the epididymis?",
@@ -476,7 +476,7 @@
     ["To release energy for the tail to move", "To store the sperm's DNA in the midpiece", "To make enzymes for fertilisation", "To attach the sperm to the egg"], 0,
     "Mitochondria release energy by respiration, which powers the beating tail.", "What does the tail need?");
   Q("ga-egg-size", "3.3.1", "apply", "Why is the egg cell much larger than a sperm cell?",
-    ["It contains cytoplasm with nutrients for early development", "It must swim further", "It has more chromosomes", "It contains many tails"], 0,
+    ["It contains cytoplasm with nutrients for early development", "It must swim much further than the sperm to reach the uterus", "It has more chromosomes", "It needs a large surface to be detected by the sperm"], 0,
     "The egg provides the cytoplasm and stored nutrients for the early embryo.", "What does the early embryo need?");
   Q("ga-haploid", "3.3.1", "core", "How many chromosomes does a human gamete contain?",
     ["23", "46", "92", "12"], 0,
@@ -499,27 +499,27 @@
     ["To maintain the uterine lining", "To trigger ovulation", "To stimulate follicle development", "To make sperm"], 0,
     "Progesterone, released by the corpus luteum, maintains the thickened lining.", "What must stay in place for implantation?");
   Q("hm-fall", "3.3.2", "apply", "If no pregnancy occurs, progesterone falls. What follows?",
-    ["The uterine lining breaks down and menstruation occurs", "Ovulation occurs immediately", "The lining thickens further", "FSH stops permanently"], 0,
+    ["The uterine lining breaks down and menstruation occurs", "Ovulation occurs immediately and the lining thickens further", "The corpus luteum begins to make more progesterone", "FSH stops permanently"], 0,
     "Without progesterone, the lining is not maintained, so it is shed.", "What did progesterone maintain?");
   Q("hm-pill", "3.3.2", "apply", "Combined contraceptive pills contain oestrogen and progesterone. How do they prevent pregnancy?",
-    ["They inhibit FSH and LH release, so ovulation does not occur", "They kill sperm directly", "They destroy the ovaries", "They increase LH to cause many ovulations"], 0,
+    ["They inhibit FSH and LH release, so ovulation does not occur", "They kill sperm directly in the vagina before they reach the egg", "They block the oviduct so sperm cannot reach the egg", "They increase LH to cause many ovulations"], 0,
     "High levels of these hormones inhibit FSH and LH, so follicles do not mature and no egg is released.", "Which hormones trigger ovulation?");
   Q("hm-graph", "3.3.2", "apply", "A hormone graph shows a sharp peak in LH on day 14. What is the most likely event on day 15?",
     ["An egg has been released", "Menstruation begins", "A new follicle starts to develop", "The corpus luteum disappears"], 0,
     "The LH surge triggers ovulation shortly after the peak.", "What does LH trigger?");
   Q("hm-ivf", "3.3.2", "apply", "In IVF, a woman is given FSH. Why?",
-    ["To stimulate several follicles to mature so eggs can be collected", "To prevent ovulation entirely", "To thicken the sperm", "To shed the uterine lining"], 0,
+    ["To stimulate several follicles to mature so eggs can be collected", "To prevent ovulation entirely so the lining can be prepared instead", "To make the sperm swim faster towards the egg", "To shed the uterine lining"], 0,
     "FSH stimulates follicle development, so more eggs are available for collection.", "What does FSH stimulate?");
 
   // 3.3.3 reproduction and ageing
   Q("ag-fsh-up", "3.3.3", "apply", "After menopause, FSH levels in the blood are high. Which explanation fits?",
-    ["Less oestrogen means less negative feedback on FSH release", "The ovaries make more FSH", "The uterus releases FSH", "FSH is no longer broken down"], 0,
+    ["Less oestrogen means less negative feedback on FSH release", "The ovaries make more FSH as the number of follicles falls", "The uterus releases FSH", "Oestrogen levels rise, which stimulates FSH release"], 0,
     "Oestrogen normally inhibits FSH. With fewer active follicles, oestrogen falls and FSH rises.", "What normally inhibits FSH?");
   Q("ag-bone", "3.3.3", "apply", "Why are women after menopause at greater risk of osteoporosis?",
     ["Lower oestrogen is linked to loss of bone density", "Higher oestrogen weakens bone after menopause", "Menopause stops calcium absorption completely", "Menstruation adds calcium to bone each month"], 0,
     "Oestrogen helps maintain bone density, so lower levels are linked to increased bone loss.", "Which hormone falls?");
   Q("ag-eggs", "3.3.3", "core", "Why does female fertility decline with age?",
-    ["The number and quality of eggs decrease", "The uterus stops existing", "Sperm cannot reach the uterus", "FSH is no longer made"], 0,
+    ["The number and quality of eggs decrease", "Older women make too much oestrogen, which blocks ovulation", "The uterus can no longer hold an embryo in any woman over 35", "FSH is no longer made"], 0,
     "Follicle numbers fall and egg quality declines with age, reducing fertility.", "What happens to follicles with age?");
   Q("ag-male", "3.3.3", "core", "How does fertility usually change with age in males?",
     ["It declines gradually, but sperm production continues", "It stops completely at a fixed age for every man", "It increases steadily with age as more sperm are made", "It is not affected at all by the age of the man"], 0,
@@ -546,7 +546,7 @@
     ["A small ring of DNA in some bacteria", "The protein coat of a virus", "A fungal spore", "A membrane around the nucleus"], 0,
     "Plasmids are small circular DNA molecules separate from the main bacterial chromosome.", "Where is extra DNA found in bacteria?");
   Q("bc-gram-pos", "4.1.1", "core", "Why do Gram-positive bacteria stain purple?",
-    ["Their thick peptidoglycan wall retains the crystal violet stain", "They have an outer membrane that holds the stain", "They have no cell wall", "They contain chlorophyll"], 0,
+    ["Their thick peptidoglycan wall retains the crystal violet stain", "They have an outer membrane that holds the crystal violet stain", "They are smaller than Gram-negative cells, so the dye is held in more tightly", "They contain more DNA, which binds the purple dye"], 0,
     "A thick peptidoglycan layer keeps the crystal violet stain after decolourising.", "Which layer is thick in Gram-positive bacteria?");
   Q("bc-gram-neg", "4.1.1", "core", "Why do Gram-negative bacteria appear pink or red after Gram staining?",
     ["Their thin wall loses crystal violet, so they take up the counterstain", "They are larger than Gram-positive bacteria, so the dye spreads out", "They lack a cell membrane, so the crystal violet leaks straight out", "They make a pink pigment that hides the purple dye after staining"], 0,
@@ -572,13 +572,13 @@
     ["By releasing spores", "By flagella", "By photosynthesis", "By binary fission only"], 0,
     "Fungi release spores that can be carried by air or water.", "What do fungi release?");
   Q("fg-aspergillus", "4.1.2", "apply", "Why is aspergillosis more likely in people with weakened immune systems?",
-    ["Inhaled spores are less effectively cleared", "Spores only grow in healthy people", "Aspergillus is a virus", "Weak immunity prevents breathing"], 0,
+    ["Inhaled spores are less effectively cleared", "Spores only grow in people with healthy immunity", "Aspergillus is a virus", "Weak immunity makes the spores more numerous in the air"], 0,
     "Many people inhale spores without harm. A weakened immune system clears them less effectively.", "Who is exposed to spores?");
   Q("fg-candida", "4.1.2", "apply", "A course of broad-spectrum antibiotics can lead to oral thrush. Why?",
     ["Antibiotics reduce bacteria that normally compete with Candida", "Antibiotics contain sugars that Candida uses as its main food", "Antibiotics feed fungi directly, which makes the fungi multiply", "Candida is a bacterium, so the antibiotics should have killed it"], 0,
     "Antibiotics do not kill fungi but reduce competing bacteria, so Candida can overgrow.", "Do antibiotics act on fungi?");
   Q("fg-antifungal", "4.1.2", "apply", "Many antifungal drugs target ergosterol in fungal membranes. Why does this limit harm to human cells?",
-    ["Human membranes use cholesterol rather than ergosterol", "Human cells have no membranes", "Fungal cells have no membranes", "Ergosterol is in human DNA"], 0,
+    ["Human membranes use cholesterol rather than ergosterol", "Human cells have no membranes for the drugs to bind to", "Human cells have a cell wall that protects them from the drug", "Ergosterol is also in human membranes, but in smaller amounts"], 0,
     "A target that differs between fungal and human cells allows selective action.", "Do human cells use ergosterol?");
   Q("fg-athlete", "4.1.2", "apply", "Why is athlete's foot more common when feet stay warm and damp?",
     ["These conditions favour fungal growth on the skin", "Dry skin feeds the fungus", "Cold kills the skin cells", "Dampness kills dermatophytes"], 0,
@@ -624,7 +624,7 @@
     ["Cells are making enzymes and adjusting before dividing", "All the bacteria are dying because of the new medium", "The nutrients have already run out and the cells have stopped dividing", "Waste has built up and is slowing the growth of the cells"], 0,
     "In the lag phase, bacteria prepare for growth by making enzymes and other molecules.", "What must happen before division?");
   Q("gr-decline", "4.1.4", "apply", "Why does a closed culture eventually enter a decline phase?",
-    ["Nutrients run out and toxic wastes build up", "The bacteria become a fungus", "Oxygen increases", "Cells divide faster"], 0,
+    ["Nutrients run out and toxic wastes build up", "The temperature of the culture keeps rising until it kills the cells", "Oxygen increases", "Cells divide faster"], 0,
     "In a closed system, resources are used up and wastes accumulate, so death rate exceeds division.", "What happens to nutrients in a closed system?");
 
   // 4.1.5 viruses
@@ -632,22 +632,22 @@
     ["An electron microscope", "A hand lens", "A light microscope at low power", "No microscope, they are visible"], 0,
     "Most viruses are too small to resolve with a light microscope.", "How small are most viruses?");
   Q("vi-antibiotic", "4.1.5", "apply", "Why are antibiotics not used to treat viral infections?",
-    ["Viruses lack the bacterial structures that antibiotics target", "Viruses are larger than bacteria", "Antibiotics make viruses grow", "Viruses are fungi"], 0,
+    ["Viruses lack the bacterial structures that antibiotics target", "Viruses are larger than bacteria, so antibiotics cannot reach them", "Viruses have a cell wall that antibiotics cannot break down", "Viruses are too small for antibiotics to bind to"], 0,
     "Antibiotics target features such as bacterial walls and ribosomes, which viruses do not have.", "What do antibiotics act on?");
   Q("vi-host", "4.1.5", "core", "What does a virus need in order to make new virus particles?",
     ["A suitable living host cell", "A culture medium with glucose only", "Sunlight", "Its own ribosomes"], 0,
     "Viruses use the host cell's ribosomes and metabolism to make new particles.", "What does a virus lack?");
   Q("vi-spike", "4.1.5", "apply", "Antibodies bind to spike proteins on a virus. Why can this stop infection?",
-    ["The virus can no longer attach to host cells", "The genome of the virus is destroyed", "The genome of the virus is destroyed by antibodies", "The antibodies take over the host cell's receptors"], 0,
+    ["The virus can no longer attach to host cells","The genome of the virus is destroyed","Antibodies make the virus too large to enter the bloodstream","The antibodies take over the host cell's receptors"], 0,
     "Spikes help the virus attach to host cells. Blocking them prevents attachment and entry.", "What do spikes normally do?");
   Q("vi-release", "4.1.5", "apply", "New virus particles leave a host cell, and the cell is destroyed. What follows in the tissue?",
-    ["New particles can infect neighbouring cells", "The infection stops at once", "The virus becomes a bacterium", "The host cell divides"], 0,
+    ["New particles can infect neighbouring cells", "The infection stops once one cell is destroyed", "The virus particles are broken down inside the neighbouring cells", "The host cell divides"], 0,
     "Released particles can reach and infect other cells, spreading the infection.", "Where do released particles go?");
   Q("vi-rna", "4.1.5", "core", "Which statement about viral genetic material is correct?",
     ["It can be DNA or RNA", "It is always DNA", "It is always protein", "Viruses have no genetic material"], 0,
     "Different viruses have DNA or RNA genomes.", "Is it the same for all viruses?");
   Q("vi-phage-use", "4.1.5", "apply", "Bacteriophages are being studied as treatments for infections resistant to antibiotics. Why could they work?",
-    ["They infect and destroy specific bacteria", "They infect human cells instead", "They make antibiotics", "They strengthen bacterial walls"], 0,
+    ["They infect and destroy specific bacteria", "They infect human cells and make antibiotics", "They boost the immune system so that it can kill any bacterium", "They strengthen bacterial walls"], 0,
     "Phages infect particular bacteria and can kill them, regardless of antibiotic resistance.", "What do phages infect?");
 
   // 4.2 gut microbiota
@@ -667,9 +667,9 @@
     ["An association was found in mice that needs testing in humans", "The bacterium is shown to cure depression in human patients", "Gut bacteria control all behaviour in mice and humans", "Mice and humans have identical gut microbiota, so the result applies"], 0,
     "An animal association does not establish a cause in humans.", "What was actually shown?");
   Q("mb-probiotic", "4.2", "apply", "A probiotic drink claims to improve gut health. What evidence would best support this?",
-    ["Controlled trials in people measuring health outcomes", "The number of bacteria in each bottle of the drink", "The number of bacteria in the drink alone", "A single customer review on the company's website"], 0,
+    ["Controlled trials in people measuring health outcomes", "The number of bacteria in each bottle of the drink", "The packaging claims that the drink is natural and gentle on the stomach", "A single customer review on the company's website"], 0,
     "Health claims need controlled human trials with measured outcomes.", "What kind of study tests a claim?");
   Q("mb-vary", "4.2", "core", "Why does gut microbiota differ between people?",
-    ["Diet, environment, age and medicines affect it", "Everyone has an identical microbiota", "It depends only on blood group", "It never changes after birth"], 0,
+    ["Diet, environment, age and medicines affect it", "It is fixed at birth by the genes inherited from the parents", "It depends only on blood group", "It never changes after birth"], 0,
     "Many factors shape the microbiota, so communities vary between people and over time.", "What affects which microbes live in the gut?");
 })();
