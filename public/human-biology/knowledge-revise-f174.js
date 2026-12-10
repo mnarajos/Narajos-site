@@ -1,0 +1,306 @@
+/* F174 Nutrition and metabolism Revise questions, written to claude/question-audit-checklist.md.
+   Each question records:
+   - source: the Learn input it tests ("f172/a2#square"), or "learn-gap: <spec ref>" where the
+     Learn page does not yet teach the idea. Gap questions are kept; the Learn page is what needs
+     extending (see docs/human-biology-curriculum/f172-learn-gaps.md).
+   - cras: demand on Complexity, Resources, Abstractness and Strategy, each L, M or H.
+   - support: recognise, complete, produce or transfer, so each area fades support in that order.
+   Wrong options carry their own feedback. All are Level 3 drafts for teacher review; ids are stable. */
+(function () {
+  "use strict";
+  const K = window.KeystoneHumanKnowledge;
+  if (!K) return;
+  const base = (id, section, level, support, source, cras) => ({
+    id: "f174-r-" + id, unit: "f174", area: Number(section[0]), section, level, support, source, cras,
+    samAligned: false, knowledgeOnly: true
+  });
+  // Longer wording for one wrong option, so the correct answer is not given away by its length.
+  const LONGER = {
+      "a1-surface": "It breaks every large molecule into glucose before the food is swallowed",
+      "a1-hydrolysis": "Oxygen, to burn the molecules in the same way as respiration",
+      "a1-assimilation": "Absorption, because the molecules have entered the body",
+      "a2-protein-energy": "Muscles store all the body's glucose, so they shrink first",
+      "a2-coeliac": "The teeth, which cannot chew gluten properly",
+      "a2-pku": "Phenylalanine causes an allergic reaction that damages the gut",
+      "a3-deamination": "They are stored as extra protein in the liver for later use",
+      "a3-leptin": "Leptin causes hunger, so high leptin explains why they are hungry",
+      "a4-biosensor": "It turns glucose into insulin so the meter can measure it",
+      "a4-cgm": "Finger-prick tests always read too low compared with blood",
+      "a4-mri": "MRI uses more X-rays than CT to give sharper images"
+  };
+  // Single choice: options are [text, feedback]; the correct option has empty feedback.
+  const S = (id, section, level, support, source, cras, stem, options, explain, hintCue) => {
+    if (LONGER[id]) options = options.map((o, i) => i === 1 ? [LONGER[id], o[1]] : o);
+    let shift = 0;
+    for (const ch of id) shift = (shift + ch.charCodeAt(0)) % options.length;
+    const list = options.map((_, i) => options[(i + shift) % options.length]);
+    const correct = list.findIndex(o => !o[1]);
+    K.questions.push(Object.assign(base(id, section, level, support, source, cras), {
+      type: "single", stem, options: list.map(o => o[0]), optionFeedback: list.map(o => o[1] || null),
+      correct, model: list[correct][0], explain, misconception: list.find(o => o[1])[1], hintCue
+    }));
+  };
+  const X = (id, section, level, support, source, cras, rest) =>
+    K.questions.push(Object.assign(base(id, section, level, support, source, cras), rest));
+
+
+
+  // ------------------------------------------------------------ Area 1 nutrients and health
+  S("a1-protein", "1.1", "warmup", "recognise", "f174/a1#macro", "C:L R:M A:L S:L",
+    "What are proteins made of?",
+    [["Chains of amino acids", ""],
+     ["Chains of glucose units", "Chains of glucose form starch or glycogen."],
+     ["Glycerol and three fatty acids", "That describes a triglyceride, a lipid."],
+     ["Single sugar molecules", "Single sugars are monosaccharides, such as glucose."]],
+    "Proteins are chains of amino acids folded into a particular shape.", "What units join to make a protein?");
+  X("a1-match", "1.2", "core", "complete", "f174/a1#micro", "C:M R:M A:L S:L", {
+    type: "match", stem: "Match each vitamin or mineral to a function.",
+    pairs: [["Vitamin A", "Vision in dim light"], ["Vitamin D", "Absorbing calcium"], ["Iodine", "Making thyroxine"], ["Calcium", "Bones, teeth and clotting"]],
+    model: "Vitamin A: vision; vitamin D: calcium absorption; iodine: thyroxine; calcium: bones, teeth and clotting.",
+    explain: "Each vitamin or mineral is needed for particular functions.",
+    misconception: "Vitamin D and calcium are linked but different: vitamin D helps absorb calcium.",
+    hintCue: "Which one is a hormone ingredient?" });
+  S("a1-vitmin", "1.2", "core", "recognise", "f174/a1#micro", "C:M R:M A:M S:L",
+    "What is the difference between a vitamin and a mineral?",
+    [["Vitamins are organic compounds; minerals are inorganic elements", ""],
+     ["Vitamins supply energy; minerals do not", "Neither vitamins nor minerals supply significant energy."],
+     ["Minerals are needed in larger amounts than all nutrients", "Minerals are needed in small amounts too."],
+     ["Vitamins are only found in meat", "Vitamins are found in many foods, including fruit and vegetables."]],
+    "Vitamins are organic compounds; minerals such as iron and calcium are inorganic elements.", "Which is a single element?");
+  X("a1-energy", "3.1.1", "apply", "produce", "f174/a1#macro", "C:M R:M A:L S:M", {
+    type: "number", stem: "A snack contains 12 g of carbohydrate and 4 g of fat. Using 17 kJ/g for carbohydrate and 37 kJ/g for fat, calculate the energy in kJ.",
+    correct: 352, tolerance: 0, answerUnit: "kJ", model: "352 kJ",
+    explain: "12 × 17 = 204 kJ and 4 × 37 = 148 kJ, giving 352 kJ.",
+    misconception: "Using one energy value for both nutrients gives the wrong total.",
+    hintCue: "Work out each nutrient separately, then add." });
+  S("a1-surface", "1.3.1", "core", "recognise", "f174/a3#digestion", "C:M R:H A:M S:L",
+    "How does chewing help chemical digestion?",
+    [["It breaks food into smaller pieces, giving enzymes more surface to act on", ""],
+     ["It breaks all large molecules into glucose", "Chewing breaks food up; enzymes break the molecules."],
+     ["It absorbs nutrients into the blood", "Absorption happens in the small intestine."],
+     ["It removes the need for enzymes", "Enzymes are still needed to hydrolyse large molecules."]],
+    "Mechanical digestion increases the surface area that enzymes can act on.", "What does chewing change about the food pieces?");
+  S("a1-hydrolysis", "1.3.1", "core", "recognise", "f174/a3#digestion", "C:M R:M A:M S:L",
+    "Digestive enzymes break large food molecules by hydrolysis. What does hydrolysis use?",
+    [["Water, to break bonds between units", ""],
+     ["Oxygen, to burn the molecules", "That describes respiration, not hydrolysis."],
+     ["Heat from the stomach", "Enzymes work at body temperature; hydrolysis uses water."],
+     ["Light energy", "Light is not involved in digestion."]],
+    "Hydrolysis breaks bonds by adding water, splitting polymers into their units.", "Hydro- means water.");
+  S("a1-villi", "1.3.2", "apply", "produce", "f174/a3#villi", "C:M R:M A:M S:M",
+    "Which feature of villi most directly increases the rate of absorption?",
+    [["A large surface area from villi and microvilli", ""],
+     ["A thick wall to protect against acid", "A thin wall speeds absorption; acid is in the stomach."],
+     ["A small blood supply to keep nutrients in the gut", "A good blood supply carries nutrients away and keeps gradients steep."],
+     ["Muscle that pushes food back to the stomach", "Gut muscle moves food onwards, and it does not absorb."]],
+    "More surface area means more membrane for nutrients to cross, so absorption is faster.", "What do the folds increase?");
+  S("a1-assimilation", "1.3.2", "apply", "produce", "f174/a3#villi", "C:H R:M A:H S:M",
+    "Amino acids absorbed from the gut are used by muscle cells to build new proteins. What is this step called?",
+    [["Assimilation", ""],
+     ["Absorption", "Absorption moves molecules from the gut into the blood; using them comes after."],
+     ["Digestion", "Digestion breaks molecules down; this step builds them up."],
+     ["Egestion", "Egestion removes undigested waste from the body."]],
+    "Assimilation is when cells use absorbed molecules, for example to build proteins.", "Is this breaking down, taking in or using?");
+
+  // ------------------------------------------------------------ Area 2 diets and disorders
+  S("a2-drv", "2.1.1", "warmup", "recognise", "f174/a2#labels", "C:L R:M A:M S:L",
+    "Why do dietary reference values differ between a teenager and an older adult?",
+    [["Needs change with age, growth and activity", ""],
+     ["Older adults need no vitamins", "Adults still need vitamins; amounts may differ."],
+     ["Teenagers do not need protein", "Growing teenagers need protein for new tissue."],
+     ["Reference values are the same for everyone", "Values depend on age, sex, pregnancy and activity."]],
+    "Growth, age, sex, pregnancy and activity all change how much of a nutrient a person needs.", "What changes as people grow and age?");
+  X("a2-label-calc", "2.1.2", "core", "produce", "f174/a2#labels", "C:M R:M A:L S:M", {
+    type: "number", stem: "A cereal has 20 g of sugars per 100 g. How many grams of sugars are in a 45 g portion?",
+    correct: 9, tolerance: 0, answerUnit: "g", model: "9 g",
+    explain: "45 g is 0.45 of 100 g, so 0.45 × 20 = 9 g of sugars.",
+    misconception: "Reading 20 g as the portion value forgets the label is per 100 g.",
+    hintCue: "Scale from 100 g to the portion size." });
+  S("a2-scurvy", "2.2.1", "core", "recognise", "f174/a2#deficiency", "C:M R:M A:M S:L",
+    "Why does a lack of vitamin C cause poor wound healing?",
+    [["Vitamin C is needed to make collagen", ""],
+     ["Vitamin C carries oxygen in the blood", "Haemoglobin carries oxygen; vitamin C helps make collagen."],
+     ["Vitamin C makes platelets stick together", "Platelets clot blood; collagen strengthens tissues."],
+     ["Vitamin C is a source of energy for cells", "Vitamins do not supply significant energy."]],
+    "Collagen strengthens skin, gums and blood vessels, so too little slows healing.", "Which protein needs vitamin C?");
+  S("a2-protein-energy", "2.2.1", "apply", "produce", "f174/a2#deficiency", "C:M R:M A:H S:M",
+    "During long-term starvation, why do muscles waste?",
+    [["Muscle protein is broken down to supply energy and amino acids", ""],
+     ["Muscles store all the body's glucose", "Glycogen stores are small and are used early."],
+     ["Starvation causes muscles to fill with fat", "Fat stores are used up, not added to muscle."],
+     ["Muscles stop receiving oxygen", "The cause is lack of food energy, not oxygen."]],
+    "When energy and protein intake are too low, the body breaks down muscle protein.", "Where does the body get energy when food runs out?");
+  S("a2-coeliac", "2.2.2", "core", "recognise", "f174/a2#handling", "C:M R:M A:M S:L",
+    "In coeliac disease, which structures are damaged by the immune reaction to gluten?",
+    [["The villi of the small intestine", ""],
+     ["The teeth", "The reaction affects the small intestine lining."],
+     ["The stomach muscles", "The villi are damaged, not the stomach muscle."],
+     ["The kidney tubules", "The kidneys are not the site of the reaction."]],
+    "Damage to the villi reduces the surface for absorption.", "Where are nutrients absorbed?");
+  X("a2-sort", "2.2.2", "apply", "complete", "f174/a2#handling", "C:H R:M A:M S:M", {
+    type: "sort", stem: "Sort each feature into food allergy or lactose intolerance.", groups: ["Food allergy", "Lactose intolerance"],
+    rows: [["Involves the immune system", 0], ["Caused by too little lactase", 1], ["Can cause anaphylaxis", 0], ["Bacteria ferment undigested sugar", 1]],
+    model: "Allergy: immune response and anaphylaxis. Intolerance: too little lactase and fermentation.",
+    explain: "An allergy is an immune response; lactose intolerance is a shortage of an enzyme.",
+    misconception: "Both cause symptoms after eating, but only an allergy involves the immune system.",
+    hintCue: "Which one involves an enzyme shortage?" });
+  S("a2-anaphylaxis", "2.2.2", "apply", "produce", "f174/a2#handling", "C:M R:H A:M S:M",
+    "A person with a peanut allergy has swelling of the throat after eating. What is the immediate treatment?",
+    [["An injection of adrenaline", ""],
+     ["A glass of milk", "Milk does not reverse an allergic reaction."],
+     ["An injection of insulin", "Insulin lowers glucose; it does not treat anaphylaxis."],
+     ["A lactase tablet", "Lactase helps lactose intolerance, not allergy."]],
+    "Anaphylaxis is life-threatening and is treated with adrenaline, then emergency care.", "Which hormone opens the airways?");
+  S("a2-pku", "2.2.3", "apply", "produce", "f174/a2#excess", "C:H R:H A:H S:M",
+    "Why do people with PKU follow a diet low in phenylalanine?",
+    [["They cannot convert phenylalanine, so it builds up and harms the brain", ""],
+     ["Phenylalanine causes an allergic reaction", "PKU is an enzyme disorder, not an allergy."],
+     ["They cannot absorb any amino acids", "Other amino acids are absorbed normally."],
+     ["Phenylalanine is a sugar they cannot digest", "Phenylalanine is an amino acid."]],
+    "A missing enzyme means phenylalanine accumulates; limiting it in the diet prevents harm.", "What does the missing enzyme normally do?");
+  X("a2-written", "2.2.3", "stretch", "transfer", "f174/a2#excess", "C:H R:M A:H S:H", {
+    type: "written", stem: "Explain how a long-term energy intake greater than energy use can increase the risk of type 2 diabetes.",
+    markPoints: ["Extra energy is stored as fat, so body fat increases.", "Obesity is linked to target cells responding less to insulin.", "Reduced insulin response means blood glucose stays high."],
+    model: "Excess energy is stored as fat; obesity is linked to reduced response to insulin, so blood glucose stays raised, which is type 2 diabetes.",
+    explain: "Link the stored energy to obesity, then obesity to insulin response.",
+    misconception: "Do not credit 'eating sugar causes diabetes' on its own; the link is through energy balance and insulin response.",
+    hintCue: "What happens to extra energy, and what does that change about insulin?" });
+
+  // ------------------------------------------------------------ Area 3 metabolism and its control
+  S("a3-glycogen", "3.2.2", "warmup", "recognise", "f174/a3#liver", "C:L R:M A:M S:L",
+    "In which form does the liver store glucose?",
+    [["Glycogen", ""],
+     ["Glucagon", "Glucagon is a hormone; glycogen is the store. The words look alike."],
+     ["Starch", "Starch is the plant store."],
+     ["Urea", "Urea is a waste product from amino acids."]],
+    "The liver stores glucose as glycogen and releases it when blood glucose falls.", "Glyco-gen: generates glucose.");
+  S("a3-deamination", "3.2.1", "core", "recognise", "f174/a3#liver", "C:M R:M A:M S:L",
+    "What happens to excess amino acids in the liver?",
+    [["The amino group is removed and turned into urea", ""],
+     ["They are stored as protein in the liver", "The body cannot store excess amino acids as protein."],
+     ["They are excreted unchanged in urine", "They are deaminated first; urea is excreted."],
+     ["They are turned into bile", "Bile is made from other substances and emulsifies fat."]],
+    "Deamination removes the amino group, which becomes ammonia and then urea.", "What contains nitrogen?");
+  S("a3-bile", "3.2.3", "core", "recognise", "f174/a3#liver", "C:M R:M A:M S:L",
+    "What does bile do in the small intestine?",
+    [["Emulsifies fats into small droplets", ""],
+     ["Digests proteins into amino acids", "Proteases digest proteins."],
+     ["Absorbs glucose into the blood", "Villi absorb glucose."],
+     ["Makes urea from ammonia", "That happens in the liver."]],
+    "Emulsifying gives lipase a larger surface of fat to act on.", "What does an emulsion do to fat?");
+  X("a3-order", "3.2.3", "core", "complete", "f174/a3#liver", "C:M R:M A:M S:M", {
+    type: "order", stem: "Put the steps from excess amino acid to excretion in order.",
+    items: ["Amino group removed in the liver", "Ammonia formed", "Ammonia converted to urea", "Urea filtered and excreted by the kidneys"],
+    model: "Deamination → ammonia → urea → excretion in urine",
+    explain: "Ammonia is toxic, so the liver converts it to urea, which the kidneys excrete.",
+    misconception: "Urea is made in the liver, not the kidneys.",
+    hintCue: "Start in the liver." });
+  S("a3-ghrelin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:M R:H A:M S:M",
+    "Ghrelin levels rise before a meal and fall after eating. What effect does this have?",
+    [["Hunger increases before a meal and falls after", ""],
+     ["Blood glucose falls before a meal", "Ghrelin affects appetite, not glucose directly."],
+     ["Water reabsorption increases", "That is ADH."],
+     ["Fat stores release leptin before a meal", "Leptin comes from fat tissue and reduces appetite."]],
+    "Ghrelin from the stomach increases hunger; levels fall after eating.", "Which hormone signals hunger?");
+  S("a3-leptin", "3.3.1", "apply", "produce", "f174/a3#liver", "C:H R:H A:H S:M",
+    "A study finds high leptin in some people with obesity, yet they still feel hungry. What is a cautious conclusion?",
+    [["Their response to leptin may be reduced; more evidence is needed", ""],
+     ["Leptin causes hunger", "Leptin normally reduces appetite."],
+     ["Leptin has no link to appetite", "Leptin is linked to reduced appetite."],
+     ["Their fat tissue makes no leptin", "The study found high leptin."]],
+    "High leptin with continued hunger suggests reduced response, but one study cannot show cause.", "What normally happens when leptin is high?");
+  S("a3-glucagon", "3.3.2", "core", "recognise", "f174/a3#liver", "C:M R:M A:M S:L",
+    "Blood glucose falls during exercise. Which hormone acts on the liver to raise it?",
+    [["Glucagon", ""],
+     ["Insulin", "Insulin lowers blood glucose."],
+     ["Glycogen", "Glycogen is the store, not a hormone."],
+     ["Leptin", "Leptin affects appetite."]],
+    "Glucagon stimulates the liver to break down glycogen and release glucose.", "Which hormone opposes insulin?");
+  X("a3-written", "3.3.3", "stretch", "transfer", "f174/a3#liver", "C:H R:M A:H S:H", {
+    type: "written", stem: "Explain how the body responds to drinking a large volume of water.",
+    markPoints: ["Blood water potential rises.", "The pituitary releases less ADH.", "The kidneys reabsorb less water.", "A larger volume of dilute urine is produced."],
+    model: "Water potential rises, less ADH is released, the kidneys reabsorb less water, so more dilute urine is made.",
+    explain: "This is negative feedback: the response brings water potential back towards normal.",
+    misconception: "Do not credit 'more ADH' — ADH falls when there is extra water.",
+    hintCue: "Does ADH go up or down?" });
+
+  // ------------------------------------------------------------ Area 4 nutrition and metabolic conditions
+  X("a4-bmi", "4.2.1", "warmup", "produce", "f174/a4#bmi", "C:L R:M A:L S:L", {
+    type: "number", stem: "Calculate the BMI of an adult with mass 81 kg and height 1.8 m. Give your answer to 1 decimal place.",
+    correct: 25, tolerance: 0.05, answerUnit: "kg/m²", model: "25.0 kg/m²",
+    explain: "1.8² = 3.24, and 81 ÷ 3.24 = 25.0.",
+    misconception: "Dividing by 1.8 instead of 1.8² gives 45.",
+    hintCue: "Square the height first." });
+  S("a4-athlete", "4.2.1", "core", "recognise", "f174/a4#bmi", "C:M R:M A:M S:L",
+    "A rugby player has a BMI of 31 but little body fat. Why?",
+    [["BMI cannot tell muscle mass from fat mass", ""],
+     ["The player must have too much body fat", "BMI does not measure fat directly."],
+     ["BMI is only calculated for children", "BMI is used for adults."],
+     ["Muscle has no mass", "Muscle is dense and adds to mass."]],
+    "BMI uses total mass, so a lot of muscle can give a high BMI without much fat.", "Does BMI separate muscle from fat?");
+  S("a4-biosensor", "4.2.3", "core", "recognise", "f174/a4#monitoring", "C:M R:M A:M S:L",
+    "Why does a glucose biosensor use the enzyme glucose oxidase?",
+    [["It reacts only with glucose, so the signal reflects glucose", ""],
+     ["It turns glucose into insulin", "No enzyme turns glucose into insulin."],
+     ["It works on any sugar equally", "Its specificity is why it is used."],
+     ["It stores glucose for later", "It is used to measure glucose, not store it."]],
+    "The enzyme's specificity means the electrical signal depends on glucose concentration.", "What makes the reading specific?");
+  S("a4-cgm", "4.2.3", "apply", "produce", "f174/a4#monitoring", "C:H R:M A:H S:M",
+    "A continuous monitor reads normal while a finger-prick test, taken just after exercise, reads low. Which explanation fits?",
+    [["The monitor reads tissue fluid, which lags behind blood glucose", ""],
+     ["Finger-prick tests always read too low", "The difference is explained by timing, not a fixed error."],
+     ["The monitor measures insulin, not glucose", "It measures glucose in tissue fluid."],
+     ["Exercise raises blood glucose", "Exercise usually lowers blood glucose."]],
+    "Glucose in tissue fluid follows blood glucose after a delay, so rapid changes show first in blood.", "Where does each device measure?");
+  S("a4-endoscopy", "4.1.2", "core", "recognise", "f174/a4#imaging", "C:M R:H A:M S:L",
+    "Which investigation shows bone best?",
+    [["An X-ray", ""],
+     ["An endoscopy", "Endoscopy views the inside of the gut."],
+     ["A blood glucose test", "This measures glucose, not structure."],
+     ["A growth chart", "Growth charts track size over time."]],
+    "Dense bone absorbs X-rays, so it shows clearly.", "Which method passes through soft tissue?");
+  S("a4-mri", "4.1.2", "apply", "produce", "f174/a4#imaging", "C:H R:H A:M S:M",
+    "Why might MRI be chosen over CT to look at the liver of a young patient?",
+    [["MRI images soft tissue in detail without ionising radiation", ""],
+     ["MRI uses more X-rays to give sharper images", "MRI uses magnets and radio waves, not X-rays."],
+     ["CT cannot image any organ", "CT gives detailed cross-sections."],
+     ["MRI takes a biopsy at the same time", "Endoscopy or a needle takes a biopsy."]],
+    "MRI avoids ionising radiation and shows soft tissue well.", "Which method avoids radiation?");
+  X("a4-sort", "4.3.1", "apply", "complete", "f174/a4#imaging", "C:M R:H A:M S:M", {
+    type: "sort", stem: "Sort each approach to the condition it mainly targets.", groups: ["Type 1 diabetes", "Malnutrition"],
+    rows: [["Regular insulin replacement", 0], ["Energy- and protein-rich feeding", 1], ["Monitoring blood glucose before meals", 0], ["Supplements for missing vitamins and minerals", 1]],
+    model: "Type 1 diabetes: insulin and monitoring. Malnutrition: nutrient-rich feeding and supplements.",
+    explain: "Management targets the cause: missing insulin, or missing nutrients.",
+    misconception: "Type 1 diabetes is not treated by diet alone because insulin is missing.",
+    hintCue: "What is missing in each condition?" });
+  X("a4-written", "4.2.2", "stretch", "transfer", "f174/a4#records", "C:H R:M A:H S:H", {
+    type: "written", stem: "A patient's food diary suggests a good iron intake, but a blood test shows low iron. Suggest two explanations.",
+    markPoints: ["The diary may not record what was actually eaten.", "Iron may be poorly absorbed, for example because of coeliac disease.", "Iron may be lost, for example through bleeding.", "Sampling or measurement conditions may affect the blood result."],
+    model: "The diary may be inaccurate, or iron may be poorly absorbed or lost, or the sample conditions may affect the result.",
+    explain: "A record shows intake; a biomarker shows status. Absorption, loss and measurement link the two.",
+    misconception: "Do not credit 'the test is wrong' without a reason.",
+    hintCue: "What happens between eating iron and it appearing in blood?" });
+
+  // ------------------------------------------------------------ further Area 1 and 4
+  S("a1-lipid", "1.1", "core", "recognise", "f174/a1#macro", "C:M R:M A:M S:L",
+    "Which molecule forms the main structure of cell membranes?",
+    [["Phospholipid", ""],
+     ["Triglyceride, the main fat stored for energy", "Triglycerides are energy stores; membranes are mainly phospholipid."],
+     ["Glycogen", "Glycogen is a carbohydrate store in liver and muscle."],
+     ["Collagen", "Collagen is a structural protein in skin and tendons."]],
+    "Phospholipids form the bilayer of cell membranes.", "Which lipid has a phosphate group?");
+  S("a4-percentile", "4.2.1", "core", "recognise", "f174/a4#monitoring", "C:M R:M A:M S:L",
+    "A girl's height is on the 75th percentile. What does this mean?",
+    [["She is taller than about 75% of girls of her age", ""],
+     ["She is 75% of her adult height", "Percentiles compare with other children, not adult height."],
+     ["She is shorter than about 75% of girls of her age", "The 75th percentile is above most girls."],
+     ["Her height is 75 cm", "A percentile is a position, not a measurement."]],
+    "A percentile shows position compared with children of the same age and sex.", "Compared with whom?");
+  S("a4-obesity", "4.3.1", "apply", "produce", "f174/a4#imaging", "C:M R:H A:H S:M",
+    "Which approach mainly targets the cause of fatty liver linked to obesity?",
+    [["Reducing energy intake and increasing activity", ""],
+     ["Regular insulin injections for everyone with the condition", "Insulin replaces a missing hormone; it is not the main approach here."],
+     ["A low-phenylalanine diet", "That is for PKU."],
+     ["Iron supplements", "Iron treats iron deficiency, not fatty liver."]],
+    "Losing excess fat by changing energy balance can reduce fat in the liver.", "What caused the excess fat?");
+})();
