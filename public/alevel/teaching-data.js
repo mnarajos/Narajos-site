@@ -92,6 +92,7 @@ window.ALevelTeachingFamilies = {
         kind: "writing",
         prompt:
           "Explain why a tissue gains mass at −200 kPa if its initial water potential is −600 kPa.",
+        hints: ["Compare the two water potentials, including their signs. What does the difference suggest about net water movement?"],
         points: [
           "The solution has the higher water potential.",
           "Water enters cells by osmosis across partially permeable membranes.",
