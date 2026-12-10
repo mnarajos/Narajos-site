@@ -28,8 +28,9 @@ try {
         await card.getByRole('button', {name: 'Check', exact: true}).click();
         assert.match(await card.locator('.ks3-feedback').innerText(), /Not quite/i, `${id}: incorrect feedback`);
         const hint = card.locator('summary').filter({hasText: /^Hint$/});
+        await hint.evaluate(el => el.closest('details').addEventListener('toggle', event => { event.currentTarget.dataset.testToggled = 'true'; }, {once: true}));
         await hint.focus(); await page.keyboard.press('Enter');
-        await page.waitForTimeout(100); // Let the disclosure's toggle event schedule the timer.
+        await card.locator('details[data-test-toggled="true"]').waitFor();
         const answer = card.locator('summary').filter({hasText: /^Show answer$/});
         assert.equal(await answer.isVisible(), false, `${id}: answer initially concealed`);
         if (index === 0) { await page.clock.fastForward(10000); assert(await answer.isVisible(), `${id}: answer follows Hint`); }
