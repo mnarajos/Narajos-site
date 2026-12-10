@@ -67,3 +67,11 @@ Also worth considering later: counselling in F172 genetic counselling (3.1.1-r01
 
 ## Still to do in the A-level, GCSE and KS3 pass
 Photos for these pages need a photo mechanism first: the GCSE and A-level catch-up figures are SVG and have no photo support without a credit.
+
+## A-level photos (separate PR, stacked on the clinical photos PR)
+
+`alevel/lesson-photos.js` places photos by topic, concept and note group, beside main's animation map. No visible credit.
+- `a4/aseptic/0`: streak plate (labelled). The image text uses US spelling ("Sterilize"); consider re-exporting with "Sterilise".
+- `a2/vaccines/0`: vaccination injection and oral polio drops.
+
+GCSE and KS3: the catch-up lessons have no disease, vaccine or aseptic lesson, so nothing was placed. Held: fungal culture plate, bacteria joined by a pilus, handwashing photos for a hygiene lesson.
