@@ -113,9 +113,9 @@
   }
 
   add("f173/a2", mc => [
-    input("fluorescence", "Fluorescence and confocal microscopy", [
+    Object.assign(input("fluorescence", "Fluorescence and confocal microscopy", [
       "In fluorescence microscopy, a fluorescent dye or antibody binds a chosen molecule and glows when lit with light of a particular wavelength, so only the labelled structures show. A confocal microscope uses a laser and a pinhole to collect light from one thin plane, giving sharp optical sections that can be stacked into a 3D image."
-    ]),
+    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and the same cell with a DNA label against a dark background where only the nucleus glows.", "Only the labelled molecule glows; unlabelled parts stay dark.")] }),
     ask("fluor", mc("fluor", "Link", "Why does a fluorescence image show only some structures in a cell?", 1,
       "Only structures bound by the fluorescent label glow.",
       [["The other structures are too small for any microscope.", "Size is not the reason. Unlabelled structures simply do not glow."],
@@ -123,10 +123,10 @@
        ["Fluorescence uses electrons instead of light.", "Fluorescence microscopy uses light, not electrons."]],
       "The dye or antibody binds chosen molecules, so only those structures give out light.",
       ["What makes a structure glow?"], "Read the paragraph on fluorescence.")),
-    input("preparing", "Cells, tissues and blood", [
+    Object.assign(input("preparing", "Cells, tissues and blood", [
       "Cytology examines individual cells, for example cells brushed from the cervix (exfoliative sampling). Histopathology examines a piece of tissue, such as a biopsy, so the arrangement of cells can be seen. Tissue is fixed to preserve it, cut into thin sections so light passes through, and stained to make structures visible.",
       "A full blood count reports the numbers of red cells, white cells and platelets and the haemoglobin concentration, each compared with a reference range. A stained blood film lets a scientist look at the cells' size and shape. Antibody-based tests, such as ELISA, use antibodies that bind one specific molecule; a control with a known positive confirms the test worked. Used cultures and samples are sterilised, for example in an autoclave, before disposal so that microorganisms cannot spread."
-    ]),
+    ]), { figures: [fig("f173-tissue-prep", 346, "Four steps in order: fix the tissue, cut thin sections, stain them, then mount on a slide and examine.", "Thin sections let light pass through, and stains add contrast.")] }),
     ask("biopsy", mc("biopsy", "Link", "Why is a biopsy examined as a thin stained section rather than as a whole lump?", 3,
       "Light must pass through, and staining makes structures visible.",
       [["A whole lump would be too heavy for the slide.", "The issue is light passing through and contrast, not weight."],
