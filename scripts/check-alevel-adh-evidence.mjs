@@ -104,6 +104,8 @@ try {
  for(const width of [320,1280]){
   const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});page.on('pageerror',e=>errors.push(e.message));
   try{
+   // Pin the first variant of the rotating ADH receptor family for this selection-restoration check.
+   await page.addInitScript(() => { Math.random = () => 0.25; });
    await findQuestion(page,app+'#lesson-a6-adh',page.locator('#qf legend').filter({hasText:'ADH reaches cells of the collecting duct'}));
    const answer=page.locator('#qf label.opt input').first();
    await checkQuestionReturns(page,{answer:async()=>{await answer.focus();await page.keyboard.press('Space');},readAnswer:()=>answer.isChecked(),detours:[async()=>{
