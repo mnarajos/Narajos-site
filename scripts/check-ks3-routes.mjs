@@ -23,7 +23,7 @@ try {
     const routes = page.getByRole('navigation', {name: 'Learning routes'});
     assert.equal(await routes.getByRole('link', {name: 'Learn', exact: true}).getAttribute('aria-current'), 'page', `${id}: Learn defaults`);
     assert.equal(await page.getByRole('link', {name: 'KS3 topics', exact: true}).getAttribute('href'), '/ks3/');
-    for (const label of ['Learn', 'Revise', 'Challenge (in development)']) {
+    for (const label of ['Learn', 'Revise', 'Challenge']) {
       const target = new URL(await routes.getByRole('link', {name: label, exact: true}).getAttribute('href'), base);
       assert.equal(target.searchParams.get('guided'), '1', `${id}: ${label} retains guided mode`);
       assert.equal(target.searchParams.get('topic'), id);
@@ -73,7 +73,8 @@ try {
     assert.equal(await page.locator('.school-check').getByRole('heading').first().innerText(), heading, `${id}: Back restores question`);
     assert(await page.locator('.school-check').getByRole('radio', {name: correct, exact: true}).isChecked(), `${id}: Back restores response`);
     await page.goto(url + '&route=challenge');
-    assert(await page.getByRole('heading', {name: 'Site in development'}).isVisible());
+    assert(await page.getByRole('heading', {name: 'Challenge', exact: true}).isVisible());
+    assert(await page.locator('[data-ks3-transfer] textarea').isVisible());
     assert.match(await page.locator('main').innerText(), /educator.*optional contribution.*neither requested nor accepted from students/i);
     await page.getByRole('button', {name: 'Back to Revise'}).press('Enter');
     await page.locator('.school-check').getByRole('heading').first().waitFor();
