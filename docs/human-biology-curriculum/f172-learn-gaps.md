@@ -49,3 +49,16 @@ Written to `claude/question-audit-checklist.md` (project doc). Each Revise quest
 | f172-r-a4-match | 4 | match | complete | C:M R:M A:M S:L | f172/a4#methods |
 | f172-r-a4-immune | 4 | single | produce | C:H R:H A:H S:M | f172/a4#delivery |
 | f172-r-a4-benefit-risk | 4 | sort | complete | C:M R:M A:H S:M | f172/a4#delivery |
+
+## Diagrams for the added teaching
+
+Original schematics, checked against the diagram standard (one idea each, labels beside parts, no colour-only meaning, 14 px minimum text) and rendered at 320 and 390 px:
+
+- `f172-base-pairing.svg` (f172/a1, DNA): A–T and C–G pairing and transcription of the template strand into mRNA with U.
+- `f172-x-linked-cross.svg` (f172/a2, codominance and sex linkage): carrier mother × unaffected father; half of the sons affected.
+- `f172-substitution-insertion.svg` (f172/a2, mutations): one codon changed by a substitution; every later codon changed by an insertion.
+- `f172-in-vivo-ex-vivo.svg` (f172/a4, delivery): where cells are treated; ex vivo cells can be checked first; both somatic.
+
+The pedigree, testing, privacy, expression, variation and engineering inputs remain text only.
+- `f172-pedigree-patterns.svg` (f172/a2, reading a pedigree): unaffected parents with an affected child (fits recessive) and affected in every generation (fits dominant), with a key.
+- `f172-crossing-over.svg` (f172/a1, variation): homologues swap matching sections, giving new combinations; independent assortment of 23 pairs gives over 8 million kinds of gamete.

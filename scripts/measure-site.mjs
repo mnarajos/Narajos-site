@@ -18,7 +18,25 @@ const device = [
 const round = value => value == null ? null : Math.round(value);
 
 try {
-  async function measure(site, profile, [path, ready, action, result], fallbackFonts = false) {
+  // Retry only a timed-out initial navigation in a fresh context, at most three times.
+  // Readiness and interaction failures propagate immediately. Report attempts with the
+  // successful sample so a navigation timeout is never hidden by the final timings.
+  async function measure(site, profile, route, fallbackFonts = false) {
+    let lastError;
+    for (let attempt = 1; attempt <= 3; attempt++) {
+      const pending = new Set();
+      try {
+        return {...await measureOnce(site, profile, route, fallbackFonts, pending), navigationAttempts: attempt, navigationTimeouts: attempt - 1};
+      } catch (error) {
+        if (error.name !== "TimeoutError" || !error.initialNavigationTimeout) throw error;
+        lastError = error;
+        console.log(`Load timed out for ${route[0]} (${profile.label}, attempt ${attempt} of 3). Still waiting on: ${[...pending].slice(0, 8).join(", ") || "nothing listed"}`);
+      }
+    }
+    throw lastError;
+  }
+
+  async function measureOnce(site, profile, [path, ready, action, result], fallbackFonts, pending) {
     const context = await browser.newContext({
       viewport: { width: profile.width, height: profile.height },
       isMobile: profile.width < 500,
@@ -27,6 +45,9 @@ try {
     });
     try {
       const page = await context.newPage();
+      page.on("request", request => pending.add(request.url()));
+      page.on("requestfinished", request => pending.delete(request.url()));
+      page.on("requestfailed", request => pending.delete(request.url()));
       if (fallbackFonts) await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//, route => route.abort());
       const cdp = await context.newCDPSession(page);
       await cdp.send("Network.enable");
@@ -49,7 +70,12 @@ try {
           }).observe({ type, buffered: true, ...(type === "event" ? { durationThreshold: 16 } : {}) });
         }
       });
-      await page.goto(site.base + path, { waitUntil: "domcontentloaded", timeout: 30000 });
+      try {
+        await page.goto(site.base + path, { waitUntil: "domcontentloaded", timeout: 30000 });
+      } catch (error) {
+        if (error.name === "TimeoutError") error.initialNavigationTimeout = true;
+        throw error;
+      }
       await page.locator(ready).first().waitFor({ state: ready === "#lesson option" ? "attached" : "visible", timeout: 15000 });
       const readyMs = await page.evaluate(() => performance.now());
       await page.waitForTimeout(650);

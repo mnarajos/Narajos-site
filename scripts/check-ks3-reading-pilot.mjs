@@ -55,6 +55,7 @@ try {
         await check.waitFor({state: 'visible'});
         assert.equal(await check.locator('button[data-correct]').getAttribute('aria-checked'), 'true', `${path}: choice restored after reload`);
         assert.equal(await check.locator('.ks3-feedback').innerText(), feedback, `${path}: feedback restored after reload`);
+        await page.goto(base + path + (path.includes('?') ? '&' : '?') + 'route=challenge');
         const writing = page.locator('[data-ks3-transfer] textarea').first();
         const draft = 'A sample answer for this task.';
         await writing.fill(draft);

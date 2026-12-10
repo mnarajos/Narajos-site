@@ -18,6 +18,8 @@ load("assets/learning-feedback.js");
 load("human-biology/content-f170.js");
 load("human-biology/challenge-bank.js");
 load("human-biology/content-knowledge.js");
+load("human-biology/knowledge-revise-f172.js");
+load("human-biology/knowledge-revise-f173.js");
 load("human-biology/challenge-extension.js");
 load("human-biology/lesson-sets-f170.js");
 load("human-biology/lesson-sets-f171.js");
@@ -27,6 +29,8 @@ load("human-biology/exam-precision-questions.js");
 load("human-biology/revise-extra-f170.js");
 load("human-biology/question-families.js");
 load("human-biology/progressions.js");
+load("human-biology/mark-notes.js");
+load("human-biology/option-feedback.js");
 load("human-biology/challenge.js");
 load("human-biology/companion.js");
 const db=window.KeystoneHumanChallenges,app=window.KeystoneHumanChallenge,companion=window.KeystoneHumanCatchup;
@@ -115,6 +119,15 @@ for(const q of db.questions){
   assert(q.options.length===choices&&q.reasons.length===choices&&q.correct>=0&&q.correct<q.options.length&&q.reasonCorrect>=0&&q.reasonCorrect<q.reasons.length,"Two-stage reasoning needs a valid answer in both steps: "+q.id);
  }
  if(q.warmup)assert(q.level==="warmup"&&q.type==="single","Warm-up should be a low-load single-answer question");
+ if((q.type==="single"||q.type==="diagram")&&Array.isArray(q.options)){
+  assert(Array.isArray(q.optionFeedback)&&q.options.every((_,i)=>i===q.correct||String(q.optionFeedback[i]||"").trim()),q.id+" needs its own feedback line for every wrong option");
+  assert.equal(new Set(q.options.map(o=>String(o).trim().toLowerCase())).size,q.options.length,q.id+" repeats an option");
+  if(db.optionFeedbackIds&&db.optionFeedbackIds.includes(q.id)){
+   const right=String(q.options[q.correct]).trim().toLowerCase();
+   if(right.length>=14)q.options.forEach((_,i)=>{if(i!==q.correct)assert(!String(q.optionFeedback[i]).toLowerCase().includes(right),q.id+" feedback for option "+i+" gives away the correct option");});
+   assert(q.safeOptionFeedback.every(i=>i!==q.correct),q.id+" marks the correct option as safe feedback");
+  }
+ }
  if(q.optionFeedback){
   assert.equal(q.optionFeedback.length,q.options.length,q.id);
   const correct=[].concat(q.correct);
@@ -135,7 +148,17 @@ for(const q of db.questions){
  if(q.type==="order")assert(q.items.length>=3,"Too short sequence: "+q.id);
  if(q.type==="written")assert(q.markPoints.length>=2,"Unscaffolded written response: "+q.id);
  if(q.marks)assert(q.type==="written"&&(q.marks===6||q.marks===9),"Unexpected extended-answer mark count: "+q.id);
+ if(q.type==="written"){
+  assert(q.markPoints.every(p=>!/^(Explain|Link|Consider|Identify|Describe|Make|Discuss|Reach|Weigh|Recommend|Evaluate|Justify|Relate)\b/.test(p)),"Mark points must state content, not instructions: "+q.id);
+  if(q.marks)assert(q.markPoints.length>=(q.marks===6?6:7)&&q.model!==q.markPoints.join(" "),"Six- and nine-mark questions need enough indicative content and a written model answer: "+q.id);
+  if(q.markNotes){
+   assert.equal(q.markNotes.length,q.markPoints.length,"Marking notes must match the mark points: "+q.id);
+   assert(q.markNotes.every(n=>Array.isArray(n.accept)&&n.accept.length>=1&&Array.isArray(n.notEnough)),"Each mark point needs an accepted wording: "+q.id);
+  }
+ }
 }
+assert(Object.keys(db.markNotes).every(id=>db.questions.some(q=>q.id===id&&q.type==="written")),"Marking notes refer to a missing written question");
+assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nine-mark question needs marking notes");
 assert.equal(db.questions.filter(q=>q.warmup).length,86,"Warm-up coverage");
 assert.equal(db.questions.filter(q=>q.type==="best").length,12,"Two-step reasoning coverage");
 assert.equal(db.questions.filter(q=>q.subtype==="error").length,4,"Misconception correction coverage");
@@ -316,8 +339,11 @@ mainEvents.change({target:{matches:selector=>selector==="[data-review-criterion]
 mainEvents.input({target:{matches:selector=>selector==="#k-revised",value:"Revision after comparing."}});
 app.pause();app.route("challenge/f171/a2",html=>{main.innerHTML=html;});
 assert(main.innerHTML.includes("Revision after comparing.")&&main.innerHTML.includes('value="work" selected'));
+assert(main.innerHTML.includes("What counts for this point")&&main.innerHTML.includes("Not enough on its own"),"Each mark point with a marking note shows what counts and what is too vague");
+assert(main.innerHTML.includes('<option value="partly"'),"Self-review offers a Partly included rating");
 clickAction("finish-review");
 assert(main.innerHTML.includes("Self-review complete"));
+assert(main.innerHTML.includes("Even better if")&&main.innerHTML.includes(written.markPoints[0].replace(/&/g,"&amp;")),"Finished review names the first point that was not fully included");
 assert.doesNotMatch(main.innerHTML,/data-learning-feedback/,"Written self-review must not show correctness feedback");
 clickAction("finish-review");
 clickAction("next");

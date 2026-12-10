@@ -1,5 +1,13 @@
 # F170/F171 programme coordination register
 
+## Coordination checkpoint · 10 December 2026
+
+Owner: coordinating chat. #368's F171 simulation link and #369's corrected feedback documentation are merged; Cloudflare reported successful builds for both. Combined Human Biology, question-bank and site checks passed, as did the full bacteria-simulation browser walkthrough for A-level and Human Biology using installed Chromium. Main contains 132 F170 and 68 F171 flashcards at this checkpoint; these are card counts, not distinct objectives.
+
+Priority review queue: #381 → #382 → #384 (121 proposed varied-format questions) needs scientific, feedback and demand review before release. Initial #381 findings include the unsupported rule that only organism evidence confirms a diagnosis (`var-f171-fasciolosis-evidence`), an overconfident inhibitory-substance conclusion (`var-f170-microbiota-mechanism`), and ordinary-demand items labelled stretch (for example `var-f171-syndrome-best` and `var-f170-scale-bar`). These are initial findings, not an exhaustive review of all three batches. #401's hosted validation failed the written-draft/review recovery assertion; 15 candidate and 15 baseline local runs passed, and the failed hosted job was rerun for diagnosis. Keep it unmerged until validation and browser review are complete.
+
+Remaining coordinator work: reconcile the independently reviewed viral batch #293 with the merged question-growth safeguard and current main; review overlapping older #257/#264/#266/#279 drafts against the newer bank batches; update assessed-objective and route inventories after integration; retain progress compatibility. F170-owned teaching drafts remain for staged review. Wider F171 content work and full assistive-technology testing remain deferred under the user's instructions; the complete statement-level audit is still unfinished. F172–F177 changes such as #400 need their separately commissioned scope and are not part of this examined-unit release queue.
+
 Updated 4 December 2026. Owner: coordinating chat. This is a working coordination record, not a second curriculum or diagram audit.
 
 ## Baseline and evidence

@@ -213,6 +213,19 @@
     return box;
   }
 
+  // Number answers: accept sensible rounding (the shared 0.5% tolerance, or the
+  // question's stated precision), and explain a percentage typed as a decimal
+  // or the other way round instead of just marking it wrong.
+  function markNumber(value, item) {
+    if (NarajosAssessment.matches(value, item.answer, undefined, item.prompt, item.unit)) return { correct: true };
+    const near = target => NarajosAssessment.matches(target, item.answer, undefined, "", item.unit);
+    let feedback = item.numberFeedback?.[value];
+    if (!feedback && item.unit === "%" && near(value * 100))
+      feedback = "That is the decimal. Give it as a percentage: multiply by 100.";
+    if (!feedback && item.unit !== "%" && Math.abs(item.answer) <= 1 && near(value / 100))
+      feedback = "That looks like a percentage. Give it as a decimal: divide by 100.";
+    return { correct: false, feedback };
+  }
   function visual(type, step = 99) {
     if (type === "calibration") return graph();
     if (type === "pressure") return pressureGraph(step);
@@ -343,6 +356,23 @@
     if (family.stepFigures) {
       const chosen = index < 0 ? family.keyFigure : family.stepFigures[index];
       if (chosen == null) return null;
+      // A step can name a drawn step figure ("family/index") alongside the lesson's own figures.
+      if (typeof chosen === "string") {
+        // "fig/i" is a guided figure; "Registry:group/i" reuses a figure from another
+        // catch-up registry, such as "ALevelCatchupFigures:mitosis/1".
+        const [registry, ref] = chosen.includes(":") ? chosen.split(":") : [null, chosen];
+        const [fig, figIndex] = ref.split("/");
+        const box = node("div", null, "al-guided-visual");
+        box.innerHTML = (registry ? window[registry]?.render(family.topics?.[0], fig, Number(figIndex))
+          : window.ALevelGuidedFigures?.render(fig, Number(figIndex))) || "";
+        // The key figure keeps any looping animations placed above that note group's still figure.
+        if (index < 0 && registry === "ALevelCatchupFigures" && box.firstElementChild)
+          box.insertAdjacentHTML("afterbegin", window.ALevelLessonAnimations?.render(family.topics?.[0], fig, Number(figIndex)) || "");
+        // One figure per step; wide scrollable diagrams keep their own layout.
+        [...box.querySelectorAll(":scope > figure")].slice(1).forEach(extra => extra.remove());
+        for (const diagram of box.querySelectorAll(registry ? ".kc-visual-art-compact svg, figure > img" : "svg")) { diagram.style.maxWidth = "min(320px, 100%)"; diagram.style.margin = "auto"; diagram.style.display = "block"; }
+        return box.firstElementChild ? box : null;
+      }
       index = chosen;
     }
     if (family.figureFamily) {
@@ -393,8 +423,11 @@
       const group = family.stepFigures ? index : topic7[2];
       box.innerHTML = topic7[0].render("a7", topic7[1], group);
       if (["a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7chisq", "a7ecosystem", "a7interact", "a7conserve", "a7familytrees"].includes(family.id)) {
-        const diagram = box.querySelector(".kc-visual-art-compact svg");
-        if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+        // Step lessons cap every figure at phone width; older lessons only the compact ones.
+        for (const diagram of box.querySelectorAll(family.stepFigures ? "svg" : ".kc-visual-art-compact svg")) {
+          diagram.style.maxWidth = "320px"; diagram.style.margin = "auto";
+          if (!family.stepFigures) break;
+        }
       }
       return box.firstElementChild ? box : null;
     }
@@ -557,8 +590,7 @@
           const reading = NarajosAssessment.parse(raw, c.unit, c.prompt);
           if (!Number.isFinite(reading.value)) { announce(reading.message, "improve"); return; }
           saved.response = raw;
-          correct = NarajosAssessment.matches(reading.value, c.answer, 1e-6, c.prompt, c.unit);
-          feedback = c.numberFeedback?.[reading.value];
+          ({ correct, feedback } = markNumber(reading.value, c));
         }
         if (correct) { saved.correct = true; delete saved.wrong; }
         else saved.wrong = feedback || c.retry || "Look again at the text and the diagram above, then try again.";
@@ -567,6 +599,19 @@
         focus(checkHost.querySelector('[role="status"]'));
       };
       box.append(prompt, form);
+      // A posed question can carry its worked example. It stays closed for
+      // learners who can already solve it, and opens after an incorrect
+      // attempt or Show answer, using the site's "Show an example" control.
+      if (c.worked?.length) {
+        const example = node("details", null, "al-step-worked");
+        example.append(node("summary", "Show an example"));
+        const list = node("ol", null, "al-model-steps");
+        c.worked.forEach(line => list.append(node("li", line)));
+        example.append(list);
+        example.open = Boolean(saved.wrong || saved.revealed || saved.exampleOpen);
+        example.addEventListener("toggle", () => { saved.exampleOpen = example.open; persist(); });
+        box.append(example);
+      }
       checkHost.append(box);
       return done;
     }
@@ -595,11 +640,13 @@
       announcement.textContent = checks ? (family.stepHeadings?.[index] || "") + ". " + family.model[index]
         : "Step " + (index + 1) + " of " + (last + 1) + ". " + family.model[index];
       const relevantVisual = workedStepVisual(family, index);
-      if (family.id === "a7pedigree" && relevantVisual) {
+      if (family.id === "a7pedigree" && relevantVisual && !family.figureFamily) {
         // The first figure uses a different cross; the second matches this worked example.
         relevantVisual.querySelector("figure")?.remove();
         const diagram = relevantVisual.querySelector(".kc-visual-art-compact svg");
         if (diagram) { diagram.style.maxWidth = "320px"; diagram.style.margin = "auto"; }
+      } else if (checks) {
+        // Step lessons pick a figure for each step, so the older "this diagram is a different example" notes do not apply.
       } else if (family.id === "a7selection" && relevantVisual) {
         relevantVisual.prepend(node("p", "This diagram shows a separate diploid population, not the bacteria in the worked example."));
       } else if (family.id === "a7fieldwork" && relevantVisual) {
@@ -614,9 +661,12 @@
         const title = relevantVisual.querySelector(".kc-visual-heading");
         if (title && title.textContent.trim() === family.stepHeadings?.[index]) title.remove();
       }
-      if (checks) art.replaceChildren(...(relevantVisual ? [relevantVisual] : []));
+      // A step can instead use the family's own graph (for example the osmosis calibration line).
+      const stepGraph = checks && !relevantVisual && family.visual && family.stepFigures?.[index] != null
+        ? visual(family.visual, family.stepFigures[index]) : null;
+      if (checks) art.replaceChildren(...(relevantVisual ? [relevantVisual] : stepGraph ? [stepGraph] : []));
       else art.replaceChildren(relevantVisual || (family.evidence ? table(...family.evidence, family.evidenceHighlights?.[index], paper, family.id === "geneExpression") : visual(family.visual, index)));
-      art.hidden = checks ? !relevantVisual : false;
+      art.hidden = checks ? !(relevantVisual || stepGraph) : false;
       if (checks) {
         // Next step stays available (nothing is blocked), but Check is the main
         // action until the question is answered or its answer is shown.
@@ -702,7 +752,7 @@
           panel.append(visual("countercurrent", 2));
         } else if (family.id === "causal") {
           panel.append(visual("pathway", 0));
-        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7hweq", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id)) {
+        } else if (["osmosis", "hardy", "dihybrid", "pressures", "a2fractionation", "a7pedigree", "a7familytrees", "a7selection", "a7fieldwork", "a7recapture", "a7codom", "a7linkage", "a7speciation", "a7succession", "a7mono", "a7genepool", "a7hweq", "a7epistasis", "a7chisq", "a7ecosystem", "a7interact", "a7conserve"].includes(family.id) || family.keyFigure != null) {
           const example = workedStepVisual(family, family.id === "dihybrid" ? 1 : family.stepFigures ? -1 : 0);
           if (example) panel.append(example);
           if (family.id === "a7selection" && window.ALevelVariationPool) {
@@ -717,7 +767,8 @@
             }
           }
           if (family.id === "osmosis") {
-            const membrane = workedStepVisual(family, 1);
+            // The membrane figure with its animation (figure 1), wherever the steps place it.
+            const membrane = workedStepVisual(family, family.stepFigures ? family.stepFigures.indexOf(1) : 1);
             if (membrane) panel.append(membrane);
           }
         }
@@ -787,7 +838,7 @@
         if (moveFocus) focus(content.querySelector(".al-stimulus-heading, .al-task-prompt") || content.querySelector("h2"));
       }
       if (state.phase !== "practice" && (!options.paper || pendingIndependent().length)) {
-        const skip = button(options.paper ? skipLabel() : options.topic7Learn ? "Try without support" : "Go straight to questions", () => practiseNow(true, true));
+        const skip = button(options.paper ? skipLabel() : "Go straight to questions", () => practiseNow(true, true));
         skip.classList.add("al-secondary");
         secondary.append(skip);
       }
@@ -1572,8 +1623,7 @@
           }
           state.responses[i] = form.elements.number.value;
           const value = reading.value;
-          correct = NarajosAssessment.matches(value, q.answer, 1e-6, q.prompt, q.unit);
-          if (!correct) feedback = q.numberFeedback?.[value];
+          ({ correct, feedback } = markNumber(value, q));
         } else if (q.kind === "group") {
           const values = [...form.querySelectorAll("select")].map(select => select.value);
           if (values.some(value => value === "")) {
@@ -2416,7 +2466,16 @@
   const catchupMap = {
     "a2-fract": "a2fractionation",
     "a2-osmosis": "osmosis",
+    "a2-euk": "a2euk",
+    "a2-prok": "a2prok",
+    "a2-mitindex": "a2mitindex",
+    "a2-membrane": "a2membrane",
+    "a2-diffusion": "a2diffusion",
+    "a2-phago": "a2phago",
     "a2-active": "a2active",
+    "a2-active": "a2active",
+    "a2-micro": "a2micro",
+    "a2-hiv": "a2hiv",
     "a2-cellmed": "a2cellmed",
     "a2-humoral": "a2humoral",
     "a3-fish": "countercurrent",
@@ -2506,6 +2565,9 @@
     practise,
     hasCatchup(topic, concept) {
       return Boolean(catchupMap[topic + "-" + concept]);
+    },
+    isStepLesson(topic, concept) {
+      return Boolean(families[catchupMap[topic + "-" + concept]]?.checks);
     },
     catchup(host, topic, concept, options) {
       const source = topic + "-" + concept;
