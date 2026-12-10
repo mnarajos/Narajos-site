@@ -18,19 +18,17 @@ const device = [
 const round = value => value == null ? null : Math.round(value);
 
 try {
-  // Under the emulated network and CPU limits a page load sometimes hangs for good: about one load in ten on the A-level page when tried
-  // locally, and never when the limits are off, so it is the throttled browser, not the site, the test server or the font request.
-  // A longer wait does not help (a 60 second wait still hung), so a hung load is retried in a fresh browser context, up to three
-  // times. Only the attempt that loads is reported, so the figures stay comparable. If all three hang the check still fails, and
-  // the requests it was waiting on are printed.
+  // Retry only a timed-out initial navigation in a fresh context, at most three times.
+  // Readiness and interaction failures propagate immediately. Report attempts with the
+  // successful sample so a navigation timeout is never hidden by the final timings.
   async function measure(site, profile, route, fallbackFonts = false) {
     let lastError;
     for (let attempt = 1; attempt <= 3; attempt++) {
       const pending = new Set();
       try {
-        return await measureOnce(site, profile, route, fallbackFonts, pending);
+        return {...await measureOnce(site, profile, route, fallbackFonts, pending), navigationAttempts: attempt, navigationTimeouts: attempt - 1};
       } catch (error) {
-        if (error.name !== "TimeoutError") throw error;
+        if (error.name !== "TimeoutError" || !error.initialNavigationTimeout) throw error;
         lastError = error;
         console.log(`Load timed out for ${route[0]} (${profile.label}, attempt ${attempt} of 3). Still waiting on: ${[...pending].slice(0, 8).join(", ") || "nothing listed"}`);
       }
@@ -72,7 +70,12 @@ try {
           }).observe({ type, buffered: true, ...(type === "event" ? { durationThreshold: 16 } : {}) });
         }
       });
-      await page.goto(site.base + path, { waitUntil: "domcontentloaded", timeout: 30000 });
+      try {
+        await page.goto(site.base + path, { waitUntil: "domcontentloaded", timeout: 30000 });
+      } catch (error) {
+        if (error.name === "TimeoutError") error.initialNavigationTimeout = true;
+        throw error;
+      }
       await page.locator(ready).first().waitFor({ state: ready === "#lesson option" ? "attached" : "visible", timeout: 15000 });
       const readyMs = await page.evaluate(() => performance.now());
       await page.waitForTimeout(650);
