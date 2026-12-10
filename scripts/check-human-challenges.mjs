@@ -18,6 +18,8 @@ load("assets/learning-feedback.js");
 load("human-biology/content-f170.js");
 load("human-biology/challenge-bank.js");
 load("human-biology/content-knowledge.js");
+load("human-biology/knowledge-revise-f172.js");
+load("human-biology/knowledge-revise-f173.js");
 load("human-biology/challenge-extension.js");
 load("human-biology/lesson-sets-f170.js");
 load("human-biology/lesson-sets-f171.js");
@@ -117,6 +119,15 @@ for(const q of db.questions){
   assert(q.options.length===choices&&q.reasons.length===choices&&q.correct>=0&&q.correct<q.options.length&&q.reasonCorrect>=0&&q.reasonCorrect<q.reasons.length,"Two-stage reasoning needs a valid answer in both steps: "+q.id);
  }
  if(q.warmup)assert(q.level==="warmup"&&q.type==="single","Warm-up should be a low-load single-answer question");
+ if((q.type==="single"||q.type==="diagram")&&Array.isArray(q.options)){
+  assert(Array.isArray(q.optionFeedback)&&q.options.every((_,i)=>i===q.correct||String(q.optionFeedback[i]||"").trim()),q.id+" needs its own feedback line for every wrong option");
+  assert.equal(new Set(q.options.map(o=>String(o).trim().toLowerCase())).size,q.options.length,q.id+" repeats an option");
+  if(db.optionFeedbackIds&&db.optionFeedbackIds.includes(q.id)){
+   const right=String(q.options[q.correct]).trim().toLowerCase();
+   if(right.length>=14)q.options.forEach((_,i)=>{if(i!==q.correct)assert(!String(q.optionFeedback[i]).toLowerCase().includes(right),q.id+" feedback for option "+i+" gives away the correct option");});
+   assert(q.safeOptionFeedback.every(i=>i!==q.correct),q.id+" marks the correct option as safe feedback");
+  }
+ }
  if(q.optionFeedback){
   assert.equal(q.optionFeedback.length,q.options.length,q.id);
   const correct=[].concat(q.correct);

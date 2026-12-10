@@ -1494,12 +1494,7 @@ window.KeystoneHumanChallenges={
       "type": "single",
       "level": "apply",
       "stem": "Which process most directly selects for existing antibiotic-resistant bacteria during antibiotic exposure?",
-      "options": [
-        "Susceptible bacteria die while resistant variants survive and multiply",
-        "Every bacterium deliberately mutates its DNA until it becomes resistant",
-        "Antibiotic exposure changes viruses into antibiotic-resistant bacterial cells",
-        "Immune cells transfer genes for antibiotic resistance into bacterial genomes"
-      ],
+      "options": ["Susceptible bacteria die while resistant variants survive and multiply","Every bacterium deliberately mutates its DNA until it becomes resistant","Resistant bacteria are produced by the antibiotic itself during treatment","The patient's body becomes resistant to the antibiotic, not the bacteria"],
       "correct": 0,
       "model": "Selection of resistant variants",
       "explain": "Antibiotic pressure favours bacteria carrying resistance determinants.",

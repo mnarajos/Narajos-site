@@ -463,7 +463,7 @@
     "The hypothalamus sends signals to the pituitary, which releases hormones that act on other glands.", "Which gland lies below the hypothalamus?");
 
   // 3.3.1 reproductive tissues and gametes
-  Q("ga-sperm-make", "3.3.1", "core", "Where are sperm produced?",
+  Q("ga-sperm-make", "3.3.1", "core", "In which part of the male reproductive system are sperm produced?",
     ["Seminiferous tubules of the testes", "The prostate gland", "The urethra", "The bladder"], 0,
     "Sperm are produced in the seminiferous tubules. They mature in the epididymis.", "Where in the testis are sperm made?");
   Q("ga-epididymis", "3.3.1", "core", "What happens to sperm in the epididymis?",
