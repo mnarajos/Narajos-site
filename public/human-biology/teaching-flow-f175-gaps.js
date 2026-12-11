@@ -13,7 +13,7 @@
     screening: [fig("f175-antenatal-tests", 390, "A timeline of weeks 8 to 24. Dating scan and nuchal test with blood test are screening at 11 to 14 weeks; CVS at 11 to 14 weeks and amniocentesis from 15 weeks are diagnostic.", "Screening gives a chance; diagnostic tests take cells and give a definite answer.")],
     contraception: [fig("f175-contraception", 392, "Barrier methods stop sperm reaching the oocyte; the combined pill stops ovulation; an IUD stops fertilisation or implantation; emergency contraception mainly delays ovulation; sterilisation blocks the route.", "Each method blocks a different step. Only condoms also reduce STI spread.")],
     causes: [fig("f175-fertility-steps", 326, "Four steps where fertility can fail: sperm production, ovulation, gametes meeting and implantation, each with examples.", "Tests check each step in turn.")],
-    compare: [fig("f175-iui-ivf-icsi", 344, "IUI: sperm placed in the uterus, gametes meet in an oviduct. IVF: oocytes mixed with sperm in a dish, embryo transferred. ICSI: one sperm injected per oocyte.", "The difference is where the sperm and oocyte meet.")]
+    compare: [fig("f175-iui-ivf-icsi", 344, "IUI: sperm placed in the uterus; gametes may meet in an oviduct. IVF: oocytes mixed with sperm in a dish; a suitable embryo may be transferred to the uterus. ICSI: one sperm injected per oocyte.", "The difference is where the sperm and oocyte meet.")]
   };
   const PHOTOS = {
     screening: () => [].concat(window.KeystoneCourseworkPhotos?.ultrasound || []),
@@ -106,7 +106,7 @@
   // ------------------------------------------------------------ a4 assisted reproduction
   add("f175/a4", mc => [
     input("compare", "IUI, IVF and ICSI compared", [
-      "In intrauterine insemination (IUI), prepared sperm are placed in the uterus, and fertilisation still happens in an oviduct, so at least one oviduct must be open. In IVF, oocytes are collected after hormone stimulation and mixed with sperm in a dish. In ICSI, one sperm is injected into each oocyte, which helps when sperm are few or move poorly. In both IVF and ICSI, an embryo is later transferred to the uterus.",
+      "In intrauterine insemination (IUI), prepared sperm are placed in the uterus, and fertilisation, if it happens, takes place in an oviduct, so at least one oviduct must be open. In IVF, oocytes are collected after hormone stimulation and mixed with sperm in a dish. In ICSI, one sperm is injected into each oocyte, which helps when sperm are few or move poorly. After IVF or ICSI, if a suitable embryo develops, it may be transferred to the uterus.",
       "Success rates need a clear denominator: per cycle started, per egg collection or per embryo transfer give different percentages. Eligibility rules decide who is offered treatment; they are not the same as the chance of success. In the UK the Human Fertilisation and Embryology Authority (HFEA) licenses clinics, and written consent is needed for treatment and for storing gametes or embryos."
     ]),
     ask("x-iui", mc("x-iui", "Apply", "A woman has both oviducts blocked. Why is IUI unlikely to work for her?", 2,
