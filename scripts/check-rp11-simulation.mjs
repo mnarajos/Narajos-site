@@ -367,11 +367,15 @@ try {
   const answer=await page.evaluate(id=>window.__rp11.SECTIONS[10].tasks.find(t=>t.id===id).v[0].ans(),id);
   await page.locator(`#in-${id}`).fill(String(answer));await page.locator('[data-act="num"]').click();await next();
  }
+ await page.locator('#tasks input[data-multi="a4"][value="0"]').check();
+ await page.getByRole('button',{name:'Hint',exact:true}).focus();await page.keyboard.press('Enter');
+ assert.match(await page.locator('#tasks').innerText(),/standards and samples/);assert(await page.locator('#tasks input[data-multi="a4"][value="0"]').isChecked());
  for(let i=0;i<4;i++)await page.locator(`#tasks input[data-multi="a4"][value="${i}"]`).check();
  await page.locator('[data-act="multi"]').click();await next();await page.locator('#in-a5').fill('0.02');await page.locator('[data-act="num"]').click();await next();
  for(const id of ['a6','a7']){await choose(`${id}:0`,0);await check();await next();}
  for(let i=0;i<4;i++)await page.locator(`#tasks input[data-multi="a8"][value="${i}"]`).check();await page.locator('[data-act="multi"]').click();await next();
  await page.locator('#wr-a9').fill('This is a partly written response about uncertainty.');await page.reload();assert.equal(await page.locator('#wr-a9').inputValue(),'This is a partly written response about uncertainty.');
+ await page.getByRole('button',{name:'Hint',exact:true}).click();assert.match(await page.locator('#tasks').innerText(),/urine test measure/);assert.equal(await page.locator('#wr-a9').inputValue(),'This is a partly written response about uncertainty.');
  await page.locator('[data-act="write"]').click();assert.match(await page.locator('#tasks').innerText(),/not marked automatically/);await page.locator('[data-self="a9"]').first().check();await page.locator('[data-act="selfdone"]').click();await next();
  assert.match(await page.locator('#tasks').innerText(),/complete/i);assert(!/all sections complete/i.test(await page.locator('#tasks').innerText()));assert.equal((await state()).runs.length,0);assert.equal((await state()).st.adv.c1,undefined);
 
