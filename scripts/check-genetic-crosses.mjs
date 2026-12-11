@@ -51,6 +51,9 @@ try {
      for(const [field,value] of Object.entries(wrong[id]))await page.locator('#field-'+field).fill(value);
      await page.getByRole('button',{name:'Check',exact:true}).click();
      for(const field of Object.keys(wrong[id]))assert.match(await page.locator('#feedback-'+field).innerText(),/Not quite.+Try again/s,`${id}.${field} wrong feedback`);
+     if(id==='mono'){const text=await page.locator('#feedback-ratio').innerText();assert.match(text,/Which offspring genotypes/);assert.doesNotMatch(text,/Map Pp and pp/);}
+     if(id==='dihybrid'){for(const field of ['gametes1','gametes2']){const text=await page.locator('#feedback-'+field).innerText();assert.match(text,/alleles can the/);assert.doesNotMatch(text,/as well as/);}assert.doesNotMatch(await page.locator('#feedback-p').innerText(),/only in aabb/);}
+     if(id==='sex-transfer')assert.doesNotMatch(await page.locator('#feedback-son').innerText(),/receives Y.*Xᴺ/);
     }
     for(const [field,value] of Object.entries(cases[id]))await page.locator('#field-'+field).fill(value);
     await page.getByRole('button',{name:'Check',exact:true}).click();
