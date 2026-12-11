@@ -22,7 +22,9 @@ try{
   const area=await page.evaluate(id=>{const z=window.__rp2,s=z.SECTIONS.find(s=>s.tasks.some(t=>t.id===id)),st=z.ST;st.adv={};for(const t of s.tasks){if(t.id===id)break;st.adv[t.id]=true;}st.res={};st.wr={};st.pick={};st.hint={};return s.area;},id);
   await page.locator(`[data-area="${area}"]`).click();const task=page.locator('#task-'+id),first=task.locator(`input[data-multi="${id}"][value="0"]`);
   await first.check();await task.getByRole('button',{name:/Hint/}).press('Enter');assert.equal(await first.isChecked(),true);assert.equal(await task.locator('.hint').count(),1);
-  await task.locator('[data-act="multi"]').click();assert.match(await task.innerText(),/Not quite/);assert.equal(await task.locator('.hint').count(),1);
+  await task.locator(`input[data-multi="${id}"][value="4"]`).check();
+  await task.locator('[data-act="multi"]').click();assert.match(await task.innerText(),/Some correct choices are still missing/);assert.doesNotMatch(await task.locator('.fb.bad').innerText(),/Missing:/);assert.doesNotMatch(await page.locator('#announce').innerText(),/Missing:/);assert.match(await task.locator('.fb.bad').innerText(),/Not this one/);assert.equal(await task.locator('.hint').count(),1);
+  await task.locator(`input[data-multi="${id}"][value="4"]`).uncheck();
   for(const i of [1,2,3])await task.locator(`input[data-multi="${id}"][value="${i}"]`).check();await task.locator('[data-act="multi"]').click();assert.match(await task.innerText(),/Correct/);
  }
  for(const id of ['s5','a8']){
