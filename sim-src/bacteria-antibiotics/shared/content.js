@@ -327,7 +327,11 @@ SECTIONS.push(
 //@@ human
  {id:"s2",type:"mcq",title:"Dilution factor",beyond:BEY,skill:"Work out a dilution factor",panel:{diag:"w:dil"},v:[
 //@@ end
+//@@ alevel
+  {q:"How many times more dilute than the broth is the fourth tube?",opts:[K("10 000 times (10⁴): it has been diluted by ten four times"),O("40 times","Each step multiplies the dilution by ten; it does not add ten."),O("4 times","Four is the number of transfers. What happens to the dilution at each transfer?"),O("1000 times","Count the steps: there are four.")],
+//@@ human
   {q:"How many times more dilute than the broth is the fourth tube?",opts:[K("10 000 times (10⁴): it has been diluted by ten four times"),O("40 times","Each step multiplies the dilution by ten; it does not add ten."),O("4 times","Each step dilutes it ten times, not twice."),O("1000 times","Count the steps: there are four.")],
+//@@ end
    why:"1 cm³ into 9 cm³ makes 10 cm³, a tenfold dilution. Four tenfold dilutions: 10 × 10 × 10 × 10 = 10⁴, so the fourth tube is 10⁻⁴ of the broth's concentration."}]},
 //@@ alevel
  {id:"s3",type:"run",title:"Find a countable plate",skill:"Choose a plate to count",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},
@@ -341,7 +345,11 @@ SECTIONS.push(
 //@@ human
  {id:"s4",type:"mcq",title:"Why 20 to 100 colonies?",beyond:BEY,skill:"Justify the choice of plate",panel:{diag:"w:dil"},v:[
 //@@ end
+//@@ alevel
+  {q:"Why count a plate with 20 to 100 colonies, not one with more or fewer?",opts:[K("With more, colonies touch and merge so they cannot be counted accurately; with fewer, chance has a big effect on the estimate"),O("Fewer than 20 colonies means the plate is contaminated","A low count alone does not establish contamination. How can a very small count affect an estimate?"),O("More than 100 colonies would use up all the nutrients","Merging, not nutrients, is the problem for counting."),O("It is quicker to count","Accuracy, not speed, is the reason.")],
+//@@ human
   {q:"Why count a plate with 20 to 100 colonies, not one with more or fewer?",opts:[K("With more, colonies touch and merge so they cannot be counted accurately; with fewer, chance has a big effect on the estimate"),O("Fewer than 20 colonies means the plate is contaminated","A low count is from a dilute sample, not contamination."),O("More than 100 colonies would use up all the nutrients","Merging, not nutrients, is the problem for counting."),O("It is quicker to count","Accuracy, not speed, is the reason.")],
+//@@ end
    why:"Crowded colonies overlap and merge, so the count is too low. With very few colonies, a small chance difference makes a big percentage difference to the estimate."}]},
 //@@ alevel
  {id:"s5",type:"num",title:"Count the colonies",skill:"Count colonies",hint:"How can you keep track of which colonies you have already counted?",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
