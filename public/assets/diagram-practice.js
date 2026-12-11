@@ -435,19 +435,34 @@ function makeOrder(section, task, report) {
 function makeCheck(section, task, report) {
   if (task.type === "order") return makeOrder(section, task, report);
   let receivedFeedback = false;
+  const storageKey = "narajos-diagram-response:v1:" + section.closest("diagram-practice").getAttribute("topic") + ":" + task.prompt;
+  const signature = JSON.stringify([task.type, task.options, task.answer, task.points]);
+  let saved = null;
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey));
+    if (value?.signature === signature) saved = value;
+  } catch {}
   if (task.type === "choice") {
     const options = el("div", "", "dp-answers");
     options.setAttribute("role", "radiogroup");
     options.setAttribute("aria-labelledby", section.closest(".dp-question").querySelector("summary").id);
     const name = "dp-choice-" + ++choiceGroupId;
-    let selected = null;
+    let selected = Number.isInteger(saved?.selected) && saved.selected >= 0 && saved.selected < task.options.length ? saved.selected : null;
+    receivedFeedback = saved?.receivedFeedback === true;
+    let checked = saved?.checked === true && selected === task.answer;
+    function saveChoice() {
+      try { localStorage.setItem(storageKey, JSON.stringify({signature, selected, receivedFeedback, checked})); } catch {}
+    }
     task.options.forEach((option, i) => {
       const choice = el("label");
       const input = el("input");
       input.type = "radio";
       input.name = name;
+      input.checked = selected === i;
       input.addEventListener("change", () => {
         selected = i;
+        checked = false;
+        saveChoice();
         report.textContent = "";
       });
       choice.append(input, el("span", option));
@@ -456,10 +471,20 @@ function makeCheck(section, task, report) {
     section.append(options);
     checkButton(section, report, () => {
       if (selected === null) return "Choose an answer first.";
-      if (selected === task.answer) return { corrected: receivedFeedback, explanation: task.feedback };
+      if (selected === task.answer) {
+        checked = true;
+        saveChoice();
+        return { corrected: receivedFeedback, explanation: task.feedback };
+      }
       receivedFeedback = true;
+      checked = false;
+      saveChoice();
       return "Recheck “" + task.options[selected] + "”. " + (task.optionFeedback?.[selected] || task.feedback);
-    });
+    }, checked);
+    if (checked) {
+      showCorrect(report, false, false);
+      report.append(" " + task.feedback);
+    }
     return;
   }
   const field = el("label", "", "dp-field");
@@ -480,9 +505,14 @@ function makeCheck(section, task, report) {
     return;
   }
   input.rows = 3;
+  input.value = typeof saved?.value === "string" ? saved.value : "";
   const points = el("ul", "", "dp-model-points");
-  points.hidden = true;
+  points.hidden = !(saved?.pointsShown === true && input.value.trim());
   points.replaceChildren(...task.points.map(point => el("li", point)));
+  function saveWriting() {
+    try { localStorage.setItem(storageKey, JSON.stringify({signature, value: input.value, pointsShown: !points.hidden})); } catch {}
+  }
+  input.addEventListener("input", saveWriting);
   section.append(button("Compare with explanation points", () => {
     if (!input.value.trim()) {
       report.textContent = "Write your explanation first.";
@@ -490,6 +520,7 @@ function makeCheck(section, task, report) {
       return;
     }
     points.hidden = false;
+    saveWriting();
     report.textContent = "Check your explanation against the points below.";
   }), report, points);
 }
