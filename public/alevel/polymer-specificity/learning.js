@@ -19,7 +19,7 @@
       intro:`<p>Start with the information supplied, even when a carbohydrate is unfamiliar. Polymer P is a hypothetical chain containing many fructose units. Sucrose contains one glucose and one fructose.</p>${structures}<p><strong>Worked comparison:</strong> P has many fructose units joined by glycosidic bonds, so it is a polysaccharide. Sucrose has two monosaccharides and one glycosidic bond, so it is a disaccharide. P is not assumed to contain glucose.</p>`,
       prompt:'Which statement describes the repeating units in P?',kind:'choice',
       choices:[['fructose','Fructose units'],['glucose','Glucose units'],['both','Alternating glucose and fructose units']],answer:'fructose',
-      hints:['Use the labels on P, not the units in sucrose.'],
+      hints:['How does the diagram distinguish the individual units from the bonds joining them?'],
       correct:'The supplied structure identifies fructose as the repeated monosaccharide in P.',retry:'Read the labels in the P chain; sucrose is the separate two-unit molecule.',model:'P is made of repeated fructose units.',next:'learn-specificity'
     },
     'learn-specificity': {
