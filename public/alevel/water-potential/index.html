@@ -904,7 +904,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
-  const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+  const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
   if(issues.length){ST.wr[t.id]=issues;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
   renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
  if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
