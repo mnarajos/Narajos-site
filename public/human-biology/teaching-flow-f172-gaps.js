@@ -22,7 +22,7 @@
     dna: [fig("f172-base-pairing", 330, "DNA strands A T G C and T A C G pair base by base. Messenger RNA copied from the bottom strand reads A U G C.", "A pairs with T and C pairs with G. In transcription the template strand is copied into mRNA, with U in place of T.")],
     patterns: [fig("f172-x-linked-cross", 340, "A Punnett square of a carrier mother and an unaffected father. The two possible son genotypes are unaffected or affected; each son has a 1 in 2 chance of being affected.", "Sons receive their X from their mother, so half of this couple's sons are expected to be affected.")],
     mutation: [fig("f172-substitution-insertion", 350, "TAC CGA TTG becomes TAC CTA TTG after a substitution, changing one codon, and TAC GCG ATT G after an insertion, changing every later codon.", "A substitution changes one codon at most. Inserting or deleting one base shifts the reading frame.")],
-    variation: [fig("f172-crossing-over", 358, "Homologous chromosomes A B and a b swap matching sections, giving A b and a B. Each pair also lines up independently, so 23 pairs give over 8 million kinds of gamete.", "Crossing over and independent assortment make each gamete different.")],
+    variation: [fig("f172-crossing-over", 358, "Homologous chromosomes A B and a b swap matching sections, giving A b and a B. Each pair also lines up independently, so 23 pairs give over 8 million kinds of gamete.", "Crossing over and independent assortment produce genetic variation in gametes.")],
     pedigree: [fig("f172-pedigree-patterns", 480, "Two pedigrees. Unaffected parents with an affected daughter fit recessive inheritance. An affected father whose affected children each have an affected parent fits dominant inheritance.", "Use several clues together: one family can fit more than one pattern.")],
     delivery: [fig("f172-in-vivo-ex-vivo", 360, "In vivo therapy treats cells inside the body. Ex vivo therapy removes cells, treats and checks them, then returns them.", "Ex vivo lets cells be checked before they are returned. Both treat body cells, so the change is not inherited.")]
   };
@@ -59,15 +59,15 @@
       "The gene is present but switched off. Specialised cells differ in which genes are expressed.",
       ["Does the cell lack the gene, or not use it?"], "Read the paragraph on gene expression.")),
     input("variation", "How meiosis creates variation", [
-      "In meiosis I, homologous chromosomes pair up and can exchange sections. This crossing over makes new combinations of alleles on a chromosome. Each pair then lines up and separates independently of the other pairs, so each gamete receives a different mixture of chromosomes from the mother and the father. This is independent assortment.",
+      "In meiosis I, homologous chromosomes pair up and can exchange sections. This crossing over makes new combinations of alleles on a chromosome. Each pair then lines up and separates independently of the other pairs, so gametes can receive different mixtures of chromosomes from the mother and the father. This is independent assortment.",
       "Random fertilisation then joins any one sperm with any one egg, adding further variation between siblings."
     ]),
     ask("variation", mc("variation", "Link", "Why can two children of the same parents carry different combinations of alleles?", 0,
-      "Crossing over and independent assortment make each gamete different.",
+      "Crossing over and independent assortment produce genetic variation in gametes.",
       [["Mitosis in the parents shuffles the alleles in every body cell.", "Mitosis gives identical cells. The shuffling happens when gametes form by meiosis."],
        ["Each child receives every allele carried by both parents.", "Each gamete carries one allele of each gene, so children receive half of each parent's alleles."],
        ["Alleles change at random every time a child is born.", "Variation comes mainly from recombining existing alleles, not from new changes each birth."]],
-      "Crossing over and independent assortment in meiosis make each gamete's alleles different, and random fertilisation combines them.",
+      "Crossing over and independent assortment in meiosis produce different combinations of alleles in gametes, and random fertilisation combines them.",
       ["Which events in meiosis I mix the alleles?"], "Read the paragraph on meiosis and variation."))
   ]);
 
