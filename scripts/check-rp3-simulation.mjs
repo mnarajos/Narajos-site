@@ -90,7 +90,9 @@ try {
   await page.getByText('The cylinders start with slightly different masses, so percentage change makes them comparable',{exact:true}).click();
   await page.locator('#tasks [data-act="check"]').click();await next();
   await page.locator('#task-c6 input[value="0"]').check();await page.getByRole('button',{name:/Hint/}).click();
-  assert(await page.locator('#task-c6 input[value="0"]').isChecked());await page.locator('#task-c6 input[value="0"]').uncheck();
+  assert(await page.locator('#task-c6 input[value="0"]').isChecked());await page.locator('#task-c6 input[value="6"]').check();
+  await page.locator('#task-c6 [data-act="multi"]').click();assert.match(await page.locator('#task-c6 .fb.bad').innerText(),/Some correct choices are still missing/);assert.doesNotMatch(await page.locator('#announce').innerText(),/Missing:/);assert.match(await page.locator('#task-c6 .fb.bad').innerText(),/Not this one/);
+  await page.locator('#task-c6 input[value="6"]').uncheck();await page.locator('#task-c6 input[value="0"]').uncheck();
   for(const text of ['Potato the cylinders are cut from','Length and diameter of the cylinders','Time in the solution','Temperature','Volume of solution, enough to cover the cylinder','How the cylinders are blotted before each weighing']) await page.getByText(text,{exact:true}).click();
   await page.locator('#tasks [data-act="multi"]').click();
   assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();
