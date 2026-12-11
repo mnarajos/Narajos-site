@@ -1236,9 +1236,9 @@ function examDish(zones,opts={}){const R=90,cx=110,cy=105,sc=R/45;let s=`<svg vi
  zones.forEach(z=>s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="11" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="${cx+z.x*sc}" y="${cy+z.y*sc+4}" text-anchor="middle" class="ecode">${z.L}</text>`);
  return s+(opts.extra||"")+`</svg>`;}
 function diagHTML(k){
- if(k==="res"){const z=[{L:"P",x:-20,y:-14,d:22},{L:"Q",x:16,y:-18,d:0},{L:"R",x:-12,y:20,d:26},{L:"S",x:20,y:16,d:14}];
+ if(k==="res"){const z=[{L:"P",x:-20,y:-14,d:22},{L:"Q",x:16,y:-18,d:0},{L:"R",x:-12,y:20,d:26},{L:"S",x:20,y:16,d:18}];
   const cols=[[-21,13],[-4,27],[-18,27]];
-  return`<div class="fig app"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
+  return`<div class="fig app"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,outline:true,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
  if(k==="ctrl"){const z=[{L:"A",x:-18,y:-16,d:23},{L:"S",x:18,y:-16,d:21},{L:"T",x:18,y:18,d:29},{L:"C",x:-18,y:18,d:20}];
   return`<div class="fig app"><h3 class="figh">Another student's plate</h3>${examDish(z,{outline:true,aria:"Exam-style plate with four discs: A, S and T antibiotics, and C the control disc. All four discs, including the control, have clear zones."})}<p class="spec">C is the control disc. Exam-style diagram: lawn grey, clear zones white.</p></div>`;}
  if(k==="micro")return microHTML();if(k==="shapes")return shapesHTML();if(k==="streak")return streakHTML();if(k==="koch")return kochHTML();if(k==="milk")return milkHTML();

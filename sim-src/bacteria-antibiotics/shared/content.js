@@ -73,9 +73,15 @@ function examDish(zones,opts={}){const R=90,cx=110,cy=105,sc=R/45;let s=`<svg vi
  zones.forEach(z=>s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="11" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="${cx+z.x*sc}" y="${cy+z.y*sc+4}" text-anchor="middle" class="ecode">${z.L}</text>`);
  return s+(opts.extra||"")+`</svg>`;}
 function diagHTML(k){
+//@@ alevel
  if(k==="res"){const z=[{L:"P",x:-20,y:-14,d:22},{L:"Q",x:16,y:-18,d:0},{L:"R",x:-12,y:20,d:26},{L:"S",x:20,y:16,d:14}];
   const cols=[[-21,13],[-4,27],[-18,27]];
   return`<div class="fig app"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
+//@@ human
+ if(k==="res"){const z=[{L:"P",x:-20,y:-14,d:22},{L:"Q",x:16,y:-18,d:0},{L:"R",x:-12,y:20,d:26},{L:"S",x:20,y:16,d:18}];
+  const cols=[[-21,13],[-4,27],[-18,27]];
+  return`<div class="fig app"><h3 class="figh">Plate after 48 hours</h3>${examDish(z,{cols,outline:true,aria:"Exam-style plate with four discs P, Q, R and S. P, R and S have clear zones; Q has none. Inside the clear zone round R there are three small colonies.",extra:`<path class="ldr" d="M${110-4*2+3} ${105+27*2} L244 170" stroke="#222"/><text class="elab" x="256" y="174">Colonies</text>`})}<p class="spec">Exam-style diagram: bacterial lawn grey, clear zones white.</p></div>`;}
+//@@ end
 //@@ alevel
  if(k==="stats"){const B=[24,26,22,25,23],H=[22,21,25,20,23];const row=(n,a)=>`<tr><th scope="row">${n}</th>${a.map(v=>`<td>${v}</td>`).join("")}</tr>`;
   return`<div class="fig app"><h3 class="figh">Class results: diameter of clear zone / mm</h3><div class="scroll"><table class="dt"><thead><tr><th>Plate</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${row("B chloramphenicol",B)}${row("H tetracycline",H)}</tbody></table></div><table class="dt" style="margin-top:.5rem"><thead><tr><th></th><th>Mean</th><th>Standard deviation</th></tr></thead><tbody><tr><th scope="row">B</th><td>24.0</td><td>1.6</td></tr><tr><th scope="row">H</th><td>22.2</td><td>1.9</td></tr></tbody></table><p class="spec">Mean ± 2 standard deviations includes about 95% of the data.</p></div>`;}
