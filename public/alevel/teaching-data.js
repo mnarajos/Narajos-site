@@ -1055,7 +1055,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Less reversible inhibition allows more catalytic activity when substrate remains available.",
-        hints: ["First ask what the reversible inhibitor normally does to the enzyme.", "Less reversible inhibition allows more catalytic activity when substrate remains available."],
+        hints: ["First ask what the reversible inhibitor normally does to the enzyme.", "How could less inhibition affect enzyme activity when substrate is available?"],
         guided: true,
       },
       {
@@ -1073,7 +1073,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Protease activity rises, hydrolysing peptide bonds faster, leaving less protein substrate.",
-        hints: ["Trace the change in protease activity before predicting how much protein remains.", "Protease activity rises, hydrolysing peptide bonds faster, leaving less protein substrate."],
+        hints: ["Trace the change in protease activity before predicting how much protein remains.", "If activity changes, how would that affect the breakdown of intact protein over the same time?"],
       },
       {
         catchup: "a1-enzfactors",
@@ -1090,7 +1090,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Removing free inhibitor does not necessarily reverse an irreversible chemical modification of enzyme molecules.",
-        hints: ["Distinguish the free inhibitor from enzyme molecules it has already inactivated.", "Removing free inhibitor does not necessarily reverse an irreversible chemical modification of enzyme molecules."],
+        hints: ["Distinguish the free inhibitor from enzyme molecules it has already inactivated.", "What does irreversible inactivation imply about the affected enzyme after free inhibitor is removed?"],
       },
       {
         catchup: "a1-enzfactors",
@@ -1106,7 +1106,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Relieving inhibition cannot create substrate. Increased enzyme activity only increases product formation when substrate is available.",
-        hints: ["Which reactant does the enzyme need in order to form product?", "Relieving inhibition cannot create substrate. Increased enzyme activity only increases product formation when substrate is available."],
+        hints: ["Which reactant does the enzyme need in order to form product?", "Can reducing inhibition replace a reactant that has already been used up?"],
       },
       {
         visual: "pathway-double",
@@ -1140,7 +1140,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Less A releases B from inhibition. More active B inhibits C more strongly, so C can decrease.",
-        hints: ["Start with the effect of less A on B.", "Less A releases B from inhibition. More active B inhibits C more strongly, so C can decrease."],
+        hints: ["Start with the effect of less A on B.", "How would a change in B affect its inhibitory effect on C?"],
       },
       {
         visual: "pathway-neural",
@@ -1189,7 +1189,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Opposing influences occur together. Their relative effects are needed to predict the net rate.",
-        hints: ["Decide whether the two effects push enzyme activity in the same direction.", "Opposing influences occur together. Their relative effects are needed to predict the net rate."],
+        hints: ["Decide whether the two effects push enzyme activity in the same direction.", "What would you need to compare about the two effects to predict their combined result?"],
       },
       {
         catchup: "a6-homeo",
