@@ -299,7 +299,12 @@ try {
  assert.equal((await state()).st.res.c3,'sup');await next();
  for(let i=0;i<6;i++)await page.locator(`#tasks input[data-multi="c4"][value="${i}"]`).check();
  await page.locator('[data-act="multi"]').click();assert.equal((await state()).st.res.c4,'ind');await next();
- await chooseSetting(page,'gline','curve');await page.locator('[data-act="ctl"]').click();await next();
+ await page.locator('#task-c5 [data-act="hint"]').focus();await page.keyboard.press('Enter');
+ assert.match(await page.locator('#task-c5 .hint').innerText(),/constant rate of change/);
+ await chooseSetting(page,'gline','curve');await page.reload();assert(await page.locator('input[name="gline"][value="curve"]').isChecked());
+ await page.getByRole('link',{name:'Glucose calibration theory',exact:true}).click();await page.waitForURL('**/alevel/#catchup-a6-glucal');await page.goBack();
+ assert(await page.locator('input[name="gline"][value="curve"]').isChecked());await page.locator('[data-act="ctl"]').click();
+ assert.match(await page.locator('#task-c5').innerText(),/Correct/);await next();
  let s=await state(),first=s.st.bind.c6;assert.equal(first,1);
  const oldQuestion=await page.locator('#task-c6').innerText();
  await page.emulateMedia({reducedMotion:'no-preference'});await chooseSetting(page,'speed','fast');await page.locator('#call').click();
