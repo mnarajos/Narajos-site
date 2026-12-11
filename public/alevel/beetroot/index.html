@@ -1179,7 +1179,7 @@ const SECTIONS=[
   worked:"<p>The colour standards (0 to 100% extract) give the calibration graph. Find the sample's absorbance on the y-axis, go across to the curve, then down to % extract.</p>",
   q:r=>`The 60 °C sample's absorbance was ${f2(aAt(r,60))}. Read its % extract using your selected calibration fit. Give a whole number.`,
   ans:r=>eAt(r,60),errs:r=>[[eAt(r,50),"That is the 50 °C sample."],[aAt(r,60)*100,"That is the absorbance × 100. Read across to the curve, then down."]],
-  help:"Across from the 60 °C mark on the right-hand side to the curve, then down.",why:r=>estimateFeedback("c5",r,60)}
+  help:"Which quantity enters the calibration graph, and what does the horizontal axis show?",why:r=>estimateFeedback("c5",r,60)}
  ]},
  {id:"published",name:"Compare published and simulated results",area:"Measurement",intro:"Compare the handbook’s ethanol example with model output.",start:N({iv:"eth"}),model:"lab",tasks:[
   {id:"x2",type:"mcq",panel:{pair:"eth"},title:"Published or simulated?",skill:"Distinguish published data from simulated data",
@@ -1225,7 +1225,7 @@ const SECTIONS=[
   worked:"<p>Percentage increase = (new − original) ÷ original × 100.</p>",
   q:r=>`Absorbance was ${f2(aAt(r,40))} at 40 °C and ${f2(aAt(r,60))} at 60 °C. Calculate the percentage increase. Give a whole number.`,
   ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Divide by the original value, the 40 °C reading."],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
-  help:"(60 °C reading − 40 °C reading) ÷ 40 °C reading × 100.",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}
+  help:"Which reading is the starting value, and how does the change compare with it?",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}
  ]},
  {id:"design",name:"Design a pH investigation",area:"Challenge",intro:"Decide how to compare pigment release across buffers.",start:null,model:"lab",tasks:[
   {id:"a6",type:"multi",title:"Plan an investigation",skill:"Plan a valid investigation into a new variable",
