@@ -750,6 +750,10 @@ window.ALevelTeachingFamilies = {
         hints: ["Identify the recessive phenotype frequency before taking a square root.", "q² = 0.16, so q = √0.16 = 0.4."],
         guided: true,
         unit: "frequency",
+        numberFeedback: {
+          4: "You have taken the square root of 16. 16% is 0.16 (16 ÷ 100), so take the square root of 0.16.",
+          0.16: "0.16 is the share of the population with the recessive phenotype, which is q². Take the square root to find q.",
+        },
       },
       {
         kind: "number",
@@ -761,6 +765,24 @@ window.ALevelTeachingFamilies = {
         why: "q² = 0.04, q = 0.2, p = 0.8, and 2pq = 0.32.",
         hints: ["Find q and p separately before multiplying the two frequencies.", "q² = 0.04, q = 0.2, p = 0.8, and 2pq = 0.32."],
         unit: "frequency",
+      },
+      {
+        kind: "number",
+        ...withStimulus(
+          "In a population of beetles, 49% had red wing cases. Red wing cases are caused by a recessive allele. Assume the population is in Hardy–Weinberg equilibrium.",
+          "Use the Hardy–Weinberg equation to calculate the frequency of the recessive allele. Show your working.",
+          { examQuestion: true },
+        ),
+        answer: 0.7,
+        why: "Only beetles that are homozygous recessive have red wing cases. 49% is 0.49 as a decimal, so q² = 0.49. Then q = √0.49 = 0.7.",
+        hints: ["Write 49% as a decimal before you do anything else: divide by 100.", "Red wing cases need two copies of the recessive allele, so the 0.49 is q². Take its square root."],
+        unit: "frequency",
+        numberFeedback: {
+          7: "You have taken the square root of 49. Change 49% to a decimal first: 49 ÷ 100 = 0.49. Then take the square root of 0.49.",
+          70: "70 is 0.7 as a percentage. An allele frequency is a decimal, so give 0.7.",
+          0.49: "0.49 is the proportion of beetles with red wing cases, which is q². Take the square root to find q.",
+          0.3: "0.3 is p, the frequency of the dominant allele. The question asks for the recessive allele, q.",
+        },
       },
       {
         kind: "number",
