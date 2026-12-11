@@ -135,13 +135,27 @@ W.dil={html(){const p=wd.plate,grow=p&&wd.t<48;let h=`<h3 class="figh">Serial di
   else if(p.tube===7)h+=`<p class="cap1">Only ${p.n} colonies: too few to give a reliable estimate. Choose a less dilute tube.</p>`;
   else h+=`<div class="row mrow"><span class="ctr" aria-live="polite">Marked: <b>${wd.marks.length}</b></span><button type="button" class="btn small" data-wact="dclear">Clear marks</button></div><p class="cap1">Between 20 and 100 separate colonies: countable. Tap each colony once to mark it while you count.</p>`;}
  return h+`<p class="spec">Simulated: each colony is drawn where one living bacterium, or a small clump, landed.</p>`;},
+//@@ alevel
+ step(dt){if(wd.anim>0){wd.anim+=dt*1.6;wd.made=Math.min(7,Math.floor(wd.anim-1));if(wd.anim-1>=7){wd.made=7;wd.anim=0;save();wRender();return;}const s=$("#wrack");if(s)s.innerHTML=rackSVG();}
+  if(wd.play){wd.t=Math.min(48,wd.t+dt*16);if(wd.t>=48){wd.play=false;save();wRender();}else{const s=$("#wdsvg");if(s)s.innerHTML=dilDish(wd.plate,wd.t);}}},
+//@@ human
  step(dt){if(wd.anim>0){wd.anim+=dt*1.6;wd.made=Math.min(7,Math.floor(wd.anim-1));if(wd.anim-1>=7){wd.made=7;wd.anim=0;wRender();return;}const s=$("#wrack");if(s)s.innerHTML=rackSVG();}
   if(wd.play){wd.t=Math.min(48,wd.t+dt*16);if(wd.t>=48){wd.play=false;wRender();}else{const s=$("#wdsvg");if(s)s.innerHTML=dilDish(wd.plate,wd.t);}}},
+//@@ end
  act(b){const a=b.dataset.wact;if(a==="dmake"){if(RM.matches){wd.made=7;wRender();}else{wd.anim=1;wRender();}addRun("dmade",{});return;}
+//@@ alevel
+  if(b.dataset.tube){wd.tube=+b.dataset.tube;save();wRender();return;}
+//@@ human
   if(b.dataset.tube){wd.tube=+b.dataset.tube;wRender();return;}
+//@@ end
   if(a==="dinc"){wd.n++;wd.plate=dilPlate(wd.tube,hash("d"+cId+":"+wd.n));wd.marks=[];wd.t=0;wd.play=true;wRender();addRun("dil",{tube:wd.tube,seed:wd.plate.seed,n:wd.plate.n||0});return;}
+//@@ alevel
+  if(a==="dclear"){wd.marks=[];save();wRender();}},
+ tap(i){const j=wd.marks.indexOf(i);if(j<0)wd.marks.push(i);else wd.marks.splice(j,1);save();const s=$("#wdsvg");if(s)s.innerHTML=dilDish(wd.plate,48);const c=$("#wk .ctr b");if(c)c.textContent=wd.marks.length;}};
+//@@ human
   if(a==="dclear"){wd.marks=[];wRender();}},
  tap(i){const j=wd.marks.indexOf(i);if(j<0)wd.marks.push(i);else wd.marks.splice(j,1);const s=$("#wdsvg");if(s)s.innerHTML=dilDish(wd.plate,48);const c=$("#wk .ctr b");if(c)c.textContent=wd.marks.length;}};
+//@@ end
 const dilRun=()=>latestRun("x",{ev:"dil"},r=>r.d.tube===6);
 /* ---------- 3. Wells ---------- */
 let ww={d:6,h:1.0,filled:null};
@@ -187,7 +201,11 @@ W.conc={html(){const p=wn.plate,grow=p&&wn.t<48;let h=`<h3 class="figh">Discs so
    h+=wSvg("wkg",concGraph(p),"Graph of mean clear-zone diameter against concentration. No zone at 0 and 1 per cent; the diameter then rises steeply, and rises by less and less at higher concentrations.","0 0 400 240")+`<p class="spec">0 means no clear zone.</p>`;}
   else h+=`<p class="cap1">Incubating at 25 °C…</p>`;}
  return h+`<p class="spec">Simulated: a disinfectant that stops growth wherever it is above a set concentration.</p>`;},
+//@@ alevel
+ step(dt){if(wn.play){wn.t=Math.min(48,wn.t+dt*16);if(wn.t>=48){wn.play=false;save();wRender();}else{const s=$("#wksvg");if(s)s.innerHTML=concDish(wn.plate,wn.t);}}},
+//@@ human
  step(dt){if(wn.play){wn.t=Math.min(48,wn.t+dt*16);if(wn.t>=48){wn.play=false;wRender();}else{const s=$("#wksvg");if(s)s.innerHTML=concDish(wn.plate,wn.t);}}},
+//@@ end
  act(b){if(b.dataset.wact==="kinc"){wn.n++;wn.plate=concPlate(hash("k"+wn.n));wn.t=0;wn.play=true;wRender();addRun("conc",{seed:wn.plate.seed});}}};
 /* ---------- events ---------- */
 $("#p-task").addEventListener("click",e=>{if(!wk.key||!W[wk.key])return;const h=e.target.closest(".hit");if(h&&W[wk.key].tap){W[wk.key].tap(+h.dataset.col);return;}const b=e.target.closest("button");if(b&&W[wk.key].act)W[wk.key].act(b);});
