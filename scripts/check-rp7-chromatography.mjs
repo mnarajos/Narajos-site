@@ -22,6 +22,8 @@ try {
   await page.locator('[data-act="adv"]').click();
   await page.locator('input[name="l2o"][value="1"]').check();
   await page.locator('input[name="l2r"][value="1"]').check();
+  await page.locator("#task-l2").getByRole("button",{name:"Hint",exact:true}).press("Enter");
+  assert.match(await page.locator("#task-l2 .hint").innerText(),/solubility.*attraction/);
   await page.locator('[data-act="lock"]').click();
   await page.locator('input[name="cspeed"][value="fast"]').check({ force: true });
 
@@ -93,6 +95,8 @@ try {
   await page.locator('[data-act="adv"]').click();
   await page.locator('input[name="l8o"][value="0"]').check();
   await page.locator('input[name="l8r"][value="0"]').check();
+  await page.locator("#task-l8").getByRole("button",{name:"Hint",exact:true}).press("Enter");
+  assert.match(await page.locator("#task-l8 .hint").innerText(),/both distances.*ratio/);
   await page.locator('[data-act="lock"]').click();
   // Fix the short-run starting condition while paused, then exercise the real
   // removal and marking controls. At the fast speed, waiting for a displayed
@@ -118,7 +122,7 @@ try {
   assert.equal(shortRun.spots.find(x => x.p === "car").overlap, undefined);
   assert.match(await page.locator("#tasks").innerText(), /separated carotene spot.*Rf/i);
   assert.match(await page.locator("#results tbody tr").last().innerText(), /Overlapping spots cannot be measured separately/i);
-  assert((await stored()).state.res.l8);
+  assert.equal((await stored()).state.res.l8, "sup");
 
   // Invalid records stay invalid in the apparatus, measured view and miniature.
   await page.locator('[data-sec="1"]').click();
