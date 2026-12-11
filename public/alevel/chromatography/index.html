@@ -652,7 +652,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?evidence(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(r)h+=`<p class="spec">Using saved run ${r.id}: ${esc(cshort(r.s))}. The same run is shown in the measurement view.</p>`;
@@ -719,7 +719,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt=ST.rt||{};ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
-  const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+  const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
   if(issues.length){ST.wr[t.id]=issues;ST.tried=ST.tried||{};ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,true,!!(ST.tried&&ST.tried[t.id]));}
   renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
  if(act==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?evidence(t):null,v=parseNum(ST.txt[t.id+":"+vi]),key=t.id+":"+vi;fresh=t.id;
@@ -833,6 +833,7 @@ const SECTIONS=[
    {q:"A student's spot is faint from the start because the leaf was crushed too lightly. What should they change?",opts:[K("Crush more firmly on the same small starting area."),O("Switch to propanone only to make all spots separate.","Propanone alone would make the spots run together near the front."),O("Shorten the run even though the initial spot was faint.","Spreading during a longer run can reduce local colour intensity. Here the spot was already faint because too little pigment was loaded."),O("Mark the solvent front later to increase spot colour.","Marking the front later does not add pigment or increase its colour, and the front may no longer be visible.")]}],
   why:"A small, concentrated spot is both visible and well separated."},
  {id:"e5",type:"multi",title:"Reliable Rf values",skill:"Identify what makes Rf values reliable and comparable",
+  hint:"What makes chromatography conditions and distance measurements comparable?",
   q:"Which of these help make your Rf values reliable and comparable with published values? Select all that apply.",
   opts:[{t:"Use the same solvent and type of paper as the published values",ok:true,fb:"Rf depends on the solvent and the stationary phase."},{t:"Draw the starting line in pencil",ok:true,fb:"Ink dissolves and contaminates the chromatogram."},{t:"Keep the solvent below the starting line",ok:true,fb:"Otherwise the pigments dissolve into the solvent in the tube."},{t:"Keep the bung on during the run",ok:true,fb:"Evaporation makes the front slow and uneven."},{t:"Mark the solvent front immediately",ok:true,fb:"The front may disappear as the solvent evaporates."},{t:"Measure to the centre of each spot",ok:true,fb:"Measuring to an edge gives a different, wrong distance."},{t:"Run every chromatogram for exactly the same time",ok:false,fb:"Rf is a ratio, so the run time does not need to match."},{t:"Use exactly the same mass of leaf each time",ok:false,fb:"The amount affects how dark the spots are, not their Rf."}],
   why:"Rf is a ratio, so time and amount do not need to match. Solvent, paper, technique and measuring point all do."},
@@ -887,6 +888,7 @@ const SECTIONS=[
   v:[{q:"On this plate, xanthophyll (Rf 0.28) is below the chlorophylls, but on paper with the reference mixture it is above them (0.71). Why?",opts:[K("The solvent and stationary phase change the partitioning."),O("The plate changes each pigment into a completely different molecule.","They are the same pigments. What has changed?"),O("One result must be wrong because Rf cannot change.","Both can be correct for their own systems."),O("The pigment breaks down whenever it meets silica.","Nothing here suggests breakdown.")]}],
   why:"Compare Rf with references for matched stationary phase, solvent and conditions. A match supports, but does not prove, identification."},
  {id:"a3",type:"multi",panel:{diag:"flawed"},title:"Diagnose a set-up",skill:"Identify errors in an unfamiliar chromatography set-up",
+  hint:"What might prevent the sample and solvent front from being measured reliably?",
   q:"Identify every error in this student's method. Select all that apply.",
   opts:[{t:"The starting line is drawn in ink",ok:true,fb:"Ink dyes dissolve and run with the pigments."},{t:"The solvent is above the starting line",ok:true,fb:"The pigments will dissolve into the solvent in the tube."},{t:"There is no bung on the tube",ok:true,fb:"Solvent evaporates, so the front rises slowly and unevenly."},{t:"The front was marked after the paper dried",ok:true,fb:"By then the solvent has evaporated, so the front position is a guess."},{t:"The paper is 12 cm long",ok:false,fb:"That is a sensible length."},{t:"A leaf disc was crushed onto the line",ok:false,fb:"That is the AQA method."}],
   why:"Four errors: each would spoil the Rf values in a different way."},
