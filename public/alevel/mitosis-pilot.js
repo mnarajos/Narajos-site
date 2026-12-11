@@ -27,7 +27,7 @@
     "learn-size": {
       route: "learn", title: "Estimate actual cell size", intro: `<p class="osm-eyebrow">Worked example</p>${sizeTeaching}<p>On a printed micrograph, an image of a root-tip cell is 18.0 mm long. The magnification is ×300 at this exact printed size.</p>`,
       prompt: "Calculate the cell's actual length. Enter a number in µm.", kind: "number", answer: 60, tolerance: 0.01,
-      hints: ["Divide the image length by the stated magnification, then convert millimetres to micrometres."],
+      hints: ["If the image length is in millimetres, what unit will the calculated size be in, and what unit does the answer require?"],
       correct: "Correct. 18.0 ÷ 300 = 0.060 mm; 0.060 × 1,000 = 60 µm.",
       retry: "Divide image size by magnification first. One millimetre is 1,000 micrometres.",
       model: "18.0 mm ÷ 300 = 0.060 mm = 60 µm. The stated magnification applies to the printed image at its given size.", next: "revise-index"
