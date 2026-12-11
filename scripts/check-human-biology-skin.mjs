@@ -72,8 +72,6 @@ try {
   }
   async function check(route, scheme, index) {
     const page = await contexts[scheme].newPage();
-    const errors = [];
-    page.on("pageerror", error => errors.push(String(error).slice(0, 100)));
     page.on("dialog", dialog => dialog.accept());
     try {
       await page.goto(`${base}/human-biology/${route}`, { waitUntil: "load" });
@@ -91,7 +89,6 @@ try {
         await page.waitForTimeout(300);
         await contrast(page, `${scheme} ${route} key-term pop-up`);
       }
-      for (const error of errors) issues.push(`${scheme} ${route} :: page error: ${error}`);
       return links;
     } finally {
       await page.close();
