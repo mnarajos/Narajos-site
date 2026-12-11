@@ -201,6 +201,13 @@ try {
   assert.doesNotMatch(await page.locator("#tasks").innerText(), /then check it against the table|identify the pigment/i);
   await page.locator("#in-a1").fill("0.55"); await page.locator('[data-act="num"]').click();
   assert.match(await page.locator("#tasks").innerText(), /supports chlorophyll a as a possible identification/);
+  for (const c of [{id:"e5",sec:1,adv:{e1:true,e2:true,e3:true,e4:true},wrong:6,right:[0,1,2,3,4,5]},{id:"a3",sec:3,adv:{a1:true,a2:true},wrong:4,right:[0,1,2,3]}]) {
+    data = await stored(); data.state = {sec:c.sec,res:{},adv:c.adv,pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},evidence:{},review:{},attempts:{},rt:{}}; await seed(data);
+    const task=page.locator("#task-"+c.id);await task.locator(`input[data-multi="${c.id}"][value="0"]`).check();await task.locator(`input[data-multi="${c.id}"][value="${c.wrong}"]`).check();
+    await task.getByRole("button",{name:"Hint",exact:true}).press("Enter");assert(await task.locator(`input[data-multi="${c.id}"][value="0"]`).isChecked());await task.locator('[data-act="multi"]').click();
+    assert.match(await task.locator(".fb.bad").innerText(),/Some correct choices are still missing/);assert.match(await task.locator(".fb.bad").innerText(),/Not this one/);assert.doesNotMatch(await page.locator("#announce").innerText(),/Missing:/);
+    await task.locator(`input[data-multi="${c.id}"][value="${c.wrong}"]`).uncheck();for(const i of c.right)await task.locator(`input[data-multi="${c.id}"][value="${i}"]`).check();await task.locator('[data-act="multi"]').click();assert.match(await task.innerText(),/Correct/);
+  }
   data = await stored(); data.state.sec = 3; data.state.adv = { a1: true, a2: true, a3: true }; data.state.res = {}; data.state.vr = {};
   await seed(data);
   assert.doesNotMatch(await page.locator("#tasks").innerText(), /identify the pigment/i);
