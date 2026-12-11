@@ -742,7 +742,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
@@ -887,6 +887,7 @@ const SECTIONS=[
  {id:"c9",type:"run",title:"Time every tube",m:"x",need:{ev:"all15",scen:"core"},text:"Run all five baths, three tubes each. Your cut-off times them; tap the eye on a tube to judge it yourself.",
   res:r=>`All 15 tubes recorded. Open the Data tab.`},
  {id:"c10",type:"control",title:"Mean time and rate",skill:"Calculate means and rates",panel:"data",m:"x",need:{ev:"all15",scen:"core"},missing:"Record all 15 tubes first.",
+  hint:"Which tubes have an observed clearing time? How can you combine those times before finding the rate?",
   q:"In the Data tab, work out each mean time and rate = 1 ÷ mean time, then press Check.",get:()=>dataDone()?"ok":"no",ok:"ok",fb:{no:"Some rows are not checked yet. Fill them in and press Check in the Data tab."},
   why:"For the same end point, 1 ÷ time is a comparative measure of rate, in s⁻¹. It is not an initial rate."},
  {id:"c11",type:"mcq",title:"Tubes that did not clear",skill:"Handle a result with no end point",panel:"data",hint:"Does the observation justify an exact value, and what should be recorded or checked?",v:[
