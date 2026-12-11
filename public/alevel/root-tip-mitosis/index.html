@@ -1343,11 +1343,12 @@ const SECTIONS=[
    why:"Nucleic acids stain dark blue and other material lilac, so nuclei and chromosomes stand out against the cytoplasm and cell walls."}]},
  fieldTask("c5"),
  {id:"c6",type:"custom",panel:"micro",m:"slide",need:N({}),bindRun:true,micro:"guided",title:"Identify five cells",skill:"Identify the stages of mitosis in stained root tip cells",missing:"You need a slide made by the handbook method.",
+  hint:"What shape and position does the genetic material have, and is a nucleus visible?",
   onShow(r){if(!r)return;const sl=slideOf(r);if(!ST.gd||ST.gd.rid!==r.id){ST.gd={rid:r.id,ids:pickGuide(sl)};ST.gi=0;ST.gres=[];ST.gdone=0;}
    MS.guide=ST.gd.ids;MS.gi=ST.gi||0;MS.gres=ST.gres||[];if(!ST.gdone&&MS.rid===r.id){MS.obj=40;const c=sl.cells[MS.guide[MS.gi]];if(c)moveTo(c.x,c.y);}},
   render(t){const r=taskRun(t);if(!r)return needSlide(t);const g=ST.gres||[];
-   if(ST.gdone){if(!ST.res[t.id]){ST.res[t.id]=g.every(x=>x===1)?"ind":"sup";delete ST.lost[t.id];save();}return doneFb(t,`${g.filter(x=>x===1).length} of ${g.length} right first time. Each stage has features you can see: the shape and position of the chromosomes, and whether there is a nucleus.`);}
-   return`<p>The microscope moves to five cells in turn (Microscope tab). Tap the outlined cell or choose it below, then select its stage. Each answer gets feedback on what the cell shows.</p><p class="spec">Cell ${(ST.gi||0)+1} of ${ST.gd?ST.gd.ids.length:5}.</p><div class="row">${btn(t,"show","Go to the microscope",1)}</div>`;},
+   if(ST.gdone){if(!ST.res[t.id]){ST.res[t.id]=g.every(x=>x===1)&&!ST.hint[t.id]?"ind":"sup";delete ST.lost[t.id];save();}return doneFb(t,`${g.filter(x=>x===1).length} of ${g.length} right first time. Each stage has features you can see: the shape and position of the chromosomes, and whether there is a nucleus.`);}
+   return`<p>The microscope moves to five cells in turn (Microscope tab). Tap the outlined cell or choose it below, then select its stage. Each answer gets feedback on what the cell shows.</p><p class="spec">Cell ${(ST.gi||0)+1} of ${ST.gd?ST.gd.ids.length:5}.</p>${hintBtn(t)}<div class="row">${btn(t,"show","Go to the microscope",1)}</div>`;},
   act(){if(MS.rid!==taskRun(this).id)MS.rid=taskRun(this).id;setPanel("micro");}},
  {id:"c7",type:"predict",obs:"field",panel:"micro",micro:()=>"c7" in ST.lock&&!ST.seen.c7?"count1":null,title:"Predict, then count field 1",skill:"Predict which stage most cells are in, and explain why",gate:"Now count field 1, cell by cell.",
   hint:"How might time spent in each stage affect a snapshot of many cells? Individual fields can vary.",
