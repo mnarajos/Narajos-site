@@ -53,7 +53,7 @@
       prompt: "Calculate the mitotic index. Enter the proportion as a decimal.", kind: "number", answer: 0.2, tolerance: 0.000001,
       hints: ["Use all 70 clearly classified cells as the denominator."],
       correct: "Correct. The mitotic index is 14 ÷ 70 = 0.20, equivalent to 20%.",
-      retry: "Divide the 14 cells in mitosis by the 70 classified cells and enter a decimal proportion.",
+      retry: "Which cells belong in the numerator, and which counted cells belong in the denominator? Enter a decimal proportion.",
       model: "14 ÷ 70 = 0.20. This means 20% of the clearly classified cells counted were in mitosis.", next: "revise-size"
     },
     "revise-size": {
