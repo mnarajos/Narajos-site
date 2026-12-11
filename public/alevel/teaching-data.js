@@ -720,7 +720,7 @@ window.ALevelTeachingFamilies = {
     ],
     model: [
       "",
-      "Exam questions usually tell you the share of a population with the recessive phenotype. Only aa individuals show it, so that share is q². Write a percentage as a decimal.",
+      "Exam questions usually tell you the share of a population with the recessive phenotype. Only aa individuals show it, so that share is q². Write the percentage as a decimal by dividing by 100: 9% is 0.09, because 1 means 100%.",
       "Take the square root of q² to find q: the number that gives q² when it is multiplied by itself.",
       "Then use p + q = 1 to find p.",
       "Now put p and q into the term you need. Carriers are heterozygous (Aa), so their frequency is 2pq.",
