@@ -343,11 +343,11 @@ function graph(o){const TM=o.tmax||240,Wd=440,H=300,x0=54,y0=250,x1=425,y1=16,X=
  for(let t=0;t<=TM;t+=60)s+=`<text class="f-sm" x="${X(t)}" y="${y0+16}" text-anchor="middle">${t}</text>`;
  for(let a=0;a<=2.0001;a+=.5)s+=`<text class="f-sm" x="${x0-6}" y="${Y(a)+4}" text-anchor="end">${a.toFixed(1)}</text>`;
  s+=`<path class="f-axis" fill="none" d="M${x0} ${y1} V${y0} H${x1}"/><text class="f-sm" x="${(x0+x1)/2}" y="${H-8}" text-anchor="middle">Time / s</text><text class="f-sm" transform="translate(14,${(y0+y1)/2}) rotate(-90)" text-anchor="middle">Absorbance (arbitrary units)</text>`;
- if(o.ghost){const g=curve(o.ghost.slope,o.ghost.kd||0,TM);s+=`<path class="g-ghost" d="M${g.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" L")}"/><text class="lab-s" x="${X(TM*.6)}" y="${Y(g[Math.round(TM*.6)][1])+16}">${o.ghost.lab}</text>`;}
+ if(o.ghost){const g=curve(o.ghost.slope,o.ghost.kd||0,TM);s+=`<path class="g-ghost" d="M${g.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" L")}"/><text class="lab-s" x="${X(TM*.6)}" y="${Y(g[Math.round(TM*.6)][1])-8}">${o.ghost.lab}</text>`;}
  const c=curve(o.slope,o.kd||0,TM);if(o.clab)s+=`<text class="lab-t" x="${X(TM*.6)}" y="${Y(c[Math.round(TM*.6)][1])-10}">${o.clab}</text>`;s+=`<path class="g-line" d="M${c.map(p=>X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join(" L")}"/>`;
  c.filter(p=>p[0]%(TM>240?30:20)===0).forEach(p=>s+=`<circle class="g-pt" cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="2.6"/>`);
  const te=Math.min(TM,(A0-0.02)/-o.slope);if(o.notan){}else{s+=`<path class="tan" d="M${X(0)} ${Y(A0)} L${X(te).toFixed(1)} ${Y(A0+o.slope*te).toFixed(1)}"/>`;
- {const tm=te*.9;s+=`<text class="lab-t tanl" x="${(X(tm)-10).toFixed(1)}" y="${(Y(A0+o.slope*tm)+4).toFixed(1)}" text-anchor="end">tangent at t = 0</text>`;}}
+ {const tm=te*.9;if(TM>240)s+=`<path class="tan" d="M${x1-150} ${y1+16} h16"/>`;s+=`<text class="lab-t tanl" x="${(TM>240?x1-8:X(tm)-10).toFixed(1)}" y="${(TM>240?y1+20:Y(A0+o.slope*tm)+4).toFixed(1)}" text-anchor="end">tangent at t = 0</text>`;}}
  if(o.marks)o.marks.forEach(([t,a],i)=>s+=`<circle class="mk" cx="${X(t)}" cy="${Y(a)}" r="5"/><text class="lab-t" x="${i?X(t)-10:X(t)+10}" y="${i?Y(a)+18:Y(a)+16}" text-anchor="${i?'end':'start'}">(${t} s, ${a.toFixed(2)})</text>`);
  if(o.endp){const t=o.endp;s+=`<path class="endl" d="M${x0} ${Y(TEND_A)} H${X(t)} V${y0}"/><text class="lab-s" x="${X(t)-4}" y="${Y(TEND_A)+(TM>240?15:-6)}" text-anchor="end">fixed endpoint, ${t} s</text>`;}
  return s+`</svg>`;}
