@@ -26,7 +26,10 @@
     pedigree: [fig("f172-pedigree-patterns", 480, "Two pedigrees. Unaffected parents with an affected daughter fit recessive inheritance. An affected father whose affected children each have an affected parent fits dominant inheritance.", "Use several clues together: one family can fit more than one pattern.")],
     delivery: [fig("f172-in-vivo-ex-vivo", 360, "In vivo therapy treats cells inside the body. Ex vivo therapy removes cells, treats and checks them, then returns them.", "Ex vivo lets cells be checked before they are returned. Both treat body cells, so the change is not inherited.")]
   };
-  const PHOTOS = { mutation: () => [].concat(window.KeystoneCourseworkPhotos?.karyotype || []) };
+  const PHOTOS = {
+    mutation: () => [].concat(window.KeystoneCourseworkPhotos?.karyotype || []),
+    expression: () => [].concat(window.KeystoneCourseworkPhotos?.rabbitKits || [])
+  };
   const input = (key, heading, paragraphs) => Object.assign({ type: "input", key, heading, paragraphs }, FIGS[key] ? { figures: FIGS[key] } : {}, PHOTOS[key] ? { photos: PHOTOS[key] } : {});
   const ask = (id, q) => ({ type: "ask", id, q });
 
@@ -45,7 +48,8 @@
       ["Pair each base with its partner in turn."], "Read the first paragraph on base pairing.")),
     input("expression", "Gene expression and environment", [
       "Almost every body cell contains the same genes, but different cell types switch on different genes. A gene is expressed when it is transcribed and translated into its product. Which genes are expressed, and how much, decides what a specialised cell makes.",
-      "Phenotype depends on genotype and environment together. Identical twins share the same alleles, yet differences in diet, activity or exposure can make their phenotypes differ."
+      "Phenotype depends on genotype and environment together. Identical twins share the same alleles, yet differences in diet, activity or exposure can make their phenotypes differ.",
+      "Temperature can change expression. In Himalayan rabbits the enzyme that makes dark pigment works only in cool skin, so the ears, nose and feet darken while the warm body stays pale."
     ]),
     ask("express", mc("express", "Link", "Skin cells make keratin and do not make insulin, although they contain the insulin gene. Which explanation is correct?", 2,
       "The insulin gene is not expressed in skin cells.",
