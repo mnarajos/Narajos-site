@@ -9,6 +9,7 @@ const executablePath = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH || (!exis
 const browser = await chromium.launch({ headless: true, executablePath });
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+  await page.addInitScript(()=>{const seed=sessionStorage.getItem('rp3-hint-test-seed');if(seed){localStorage.setItem('nj-rp3-v1',seed);sessionStorage.removeItem('rp3-hint-test-seed');}});
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   for (const route of ['', '?route=revise', '?route=challenge']) {
@@ -95,7 +96,7 @@ try {
   await page.reload();
   assert.match(await page.locator('#tasks').innerText(), /Correct/);
   // The written Apply hint preserves a draft through self-check and revision.
-  await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem('nj-rp3-v1'));for(const id of ['a1','a2','a3','a4','a5','a6','a7'])d.st.adv[id]=true;localStorage.setItem('nj-rp3-v1',JSON.stringify(d));});await page.reload();
+  await page.evaluate(()=>{const d=JSON.parse(localStorage.getItem('nj-rp3-v1'));for(const id of ['a1','a2','a3','a4','a5','a6','a7'])d.st.adv[id]=true;sessionStorage.setItem('rp3-hint-test-seed',JSON.stringify(d));});await page.reload();
   await page.locator('#wr-a8').fill('Consider the size of the sample and variation.');
   await page.getByRole('button',{name:/Hint/}).click();assert.equal(await page.locator('#wr-a8').inputValue(),'Consider the size of the sample and variation.');
   await page.getByRole('button',{name:'Compare with the checklist'}).click();await page.getByRole('button',{name:'Revise my answer'}).click();
