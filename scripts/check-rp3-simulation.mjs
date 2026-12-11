@@ -124,6 +124,8 @@ try {
   await potatoes.getByRole('button',{name:'Continue'}).click();
   assert.match(await page.locator('#tasks').innerText(), /If a potato loses water during storage/);
   await page.getByText('It could become more negative as cells lose turgor and their solutes become more concentrated',{exact:true}).click();
+  await page.getByRole('button',{name:/Hint/}).focus();await page.keyboard.press('Enter');
+  assert.match(await page.locator('#tasks').innerText(),/properties of potato cells/);assert(await page.locator('#task-p4 input[value="0"]').isChecked());
   await page.locator('#tasks [data-act="check"]').click();
   assert.match(await page.locator('#tasks').innerText(), /not a rule for every stored potato/);
   assert.doesNotMatch(await page.locator('#tasks').innerText(), /stored potatoes usually/i);
