@@ -1306,12 +1306,13 @@ function fieldTask(id,o={}){return{id,type:"custom",panel:"micro",m:"slide",need
   const p=P0(),su=suitability(slideOf(r),p.x,p.y);finish(t,su.ok,su.msg);}};}
 function calibTask(id,obj){const ans=obj===40?{n:100,d:26,e:2.6}:{n:50,d:52,e:10.4};
  return{id,type:"custom",panel:"micro",micro:"calib",title:`Calibrate the graticule at ×${obj*10}`,skill:`Calibrate an eyepiece graticule with a stage micrometer at ×${obj*10}`,
+ hint:"Once the zeros match, compare the scales at the given eyepiece mark. How can you share the stage scale length across those eyepiece units?",
  onShow(){if(!ST.res[id]){MS.grat=true;mUI();}},
  render(t){const on=MS.rid==="mic",hi=on&&MS.obj===obj,fo=hi&&inFocus(),p=P0(),lined=on&&Math.abs(p.x-50*EPU[obj])<1&&Math.abs(p.y+3)<1;
   let h=`<p>The eyepiece graticule's units have no fixed size: one eyepiece unit covers a different length of specimen with each objective. A stage micrometer is a slide with a scale 1 mm long in 100 divisions, so <b>1 division = 10 µm</b>.</p>
   <ol class="steps"><li class="${on?"ok":""}">${on?"Stage micrometer on the stage.":btn(t,"mic","Put the stage micrometer on the stage")}</li><li class="${fo?"ok":""}">Magnification ×${obj*10}, in focus, graticule on.</li><li class="${lined?"ok":""}">${lined?"Zero marks lined up.":btn(t,"line","Line up the zero marks")}</li><li>Read where the two scales line up exactly again.${matchMedia("(pointer:coarse)").matches?" Pinch to zoom to read the scales.":""}</li></ol>`;
   if(ST.res[t.id])return h+doneFb(t,`${ans.n} eyepiece units = ${ans.d} divisions = ${ans.d*10} µm, so 1 eyepiece unit = ${ans.d*10} ÷ ${ans.n} = ${ans.e} µm at ×${obj*10}.`);
-  return h+numIn(t,"d",`How many stage micrometer divisions line up with ${ans.n} eyepiece units?`,"divisions")+numIn(t,"e","So one eyepiece unit at this magnification is","µm")+badFb(t)+`<div class="row">${btn(t,"check","Check",1)}</div>`;},
+  return h+numIn(t,"d",`How many stage micrometer divisions line up with ${ans.n} eyepiece units?`,"divisions")+numIn(t,"e","So one eyepiece unit at this magnification is","µm")+hintBtn(t)+badFb(t)+`<div class="row">${btn(t,"check","Check",1)}</div>`;},
  act(a){const t=this;if(a==="mic"){if(Object.keys(MS.marks).length){MS.note="Record or clear your marks first.";return mUI();}MS.rid="mic";MS.obj=obj;MS.grat=true;setPanel("micro");mSize();mUI();renderTasks();return;}
   if(a==="line"){if(MS.rid!=="mic"){MS.rid="mic";}MS.obj=obj;MS.grat=true;setPanel("micro");moveTo(50*EPU[obj],-3,.6);setTimeout(()=>renderTasks(),900);return;}
   const p=P0();if(MS.rid!=="mic"||MS.obj!==obj||!MS.grat)return finish(t,false,`Put the stage micrometer on the stage at ×${obj*10}, with the graticule on.`);
