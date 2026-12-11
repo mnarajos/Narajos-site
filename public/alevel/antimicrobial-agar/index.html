@@ -1226,29 +1226,29 @@ SECTIONS.push(
  {id:"s1",type:"run",title:"Make a serial dilution",skill:"Carry out a serial dilution",m:"x",need:{ev:"dmade"},panel:{diag:"w:dil"},
   text:"In the Activity tab, make the dilutions: each time, 1 cm³ of the previous tube goes into 9 cm³ of sterile water and is mixed.",
   res:()=>"Seven dilutions. Each tube is ten times more dilute than the one before."},
- {id:"s2",type:"mcq",title:"Dilution factor",skill:"Work out a dilution factor",panel:{diag:"w:dil"},v:[
+ {id:"s2",type:"mcq",title:"Dilution factor",skill:"Work out a dilution factor",panel:{diag:"w:dil"},hint:"What happens to the dilution factor at each transfer, and how many transfers have taken place?",v:[
   {q:"How many times more dilute than the broth is the fourth tube?",opts:[K("10 000 times (10⁴): it has been diluted by ten four times"),O("40 times","Each step multiplies the dilution by ten; it does not add ten."),O("4 times","Each step dilutes it ten times, not twice."),O("1000 times","Count the steps: there are four.")],
    why:"1 cm³ into 9 cm³ makes 10 cm³, a tenfold dilution. Four tenfold dilutions: 10 × 10 × 10 × 10 = 10⁴, so the fourth tube is 10⁻⁴ of the broth's concentration."}]},
  {id:"s3",type:"run",title:"Find a countable plate",skill:"Choose a plate to count",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},
   text:"Choose a tube, spread 0.1 cm³ of it on a plate and incubate. Keep going until you have a plate with between 20 and 100 separate colonies.",
   res:r=>`The 10⁻⁶ plate: separate colonies that you can count.`},
- {id:"s4",type:"mcq",title:"Why 20 to 100 colonies?",skill:"Justify the choice of plate",panel:{diag:"w:dil"},v:[
+ {id:"s4",type:"mcq",title:"Why 20 to 100 colonies?",skill:"Justify the choice of plate",panel:{diag:"w:dil"},hint:"How might crowding or very small counts affect the reliability of an estimate?",v:[
   {q:"Why count a plate with 20 to 100 colonies, not one with more or fewer?",opts:[K("With more, colonies touch and merge so they cannot be counted accurately; with fewer, chance has a big effect on the estimate"),O("Fewer than 20 colonies means the plate is contaminated","A low count is from a dilute sample, not contamination."),O("More than 100 colonies would use up all the nutrients","Merging, not nutrients, is the problem for counting."),O("It is quicker to count","Accuracy, not speed, is the reason.")],
    why:"Crowded colonies overlap and merge, so the count is too low. With very few colonies, a small chance difference makes a big percentage difference to the estimate."}]},
  {id:"s5",type:"num",title:"Count the colonies",skill:"Count colonies",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
   q:"Count the colonies on your 10⁻⁶ plate. Tap each colony as you count it.",unit:"colonies",tol:1,
   ans:r=>r.d.n,errs:()=>[],generic:"Count again: tap each colony once, working across the plate in strips so you do not miss any or count one twice.",
   why:r=>`There are <b>${r.d.n}</b> colonies. Counting in strips, and marking each colony, stops you missing one or counting one twice.`},
- {id:"s6",type:"num",title:"Bacteria in the broth",skill:"Calculate the number of bacteria in the original culture",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
+ {id:"s6",type:"num",title:"Bacteria in the broth",skill:"Calculate the number of bacteria in the original culture",hint:"What volume was plated, and how can the diluted count be scaled back to the original broth?",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
   pre:r=>`<p>Your 10⁻⁶ plate had <b>${r?r.d.n:"—"}</b> colonies, from 0.1 cm³ of the 10⁻⁶ tube.</p>`,
   q:"Estimate the number of bacteria in 1 cm³ of the original broth. Standard form such as 4.5 × 10^8 or 4.5e8 is fine.",unit:"per cm³",rel:.02,
   ans:r=>r.d.n*1e7,errs:r=>[[r.d.n*1e6,"You found the number in 0.1 cm³. Divide by 0.1 (multiply by 10) for 1 cm³."],[r.d.n*1e5,"Divide by the volume spread, 0.1 cm³: do not multiply by it."],[r.d.n*10,"Multiply by the dilution factor, 10⁶, as well."],[r.d.n*1e8,"Check the dilution factor: the tube is 10⁻⁶, so multiply by 10⁶."]],
   why:r=>`${r.d.n} colonies in 0.1 cm³ of the 10⁻⁶ dilution. In 1 cm³ of that tube: ${r.d.n} ÷ 0.1 = ${r.d.n*10}. In the broth: ${r.d.n*10} × 10⁶ = <b>${(r.d.n*1e7).toExponential(2).replace("e+"," × 10^")}</b> per cm³.`},
- {id:"s7",type:"mcq",title:"An underestimate?",skill:"Evaluate a colony count",panel:{diag:"w:dil"},v:[
+ {id:"s7",type:"mcq",title:"An underestimate?",skill:"Evaluate a colony count",panel:{diag:"w:dil"},hint:"What must be true about colony formation for the count to equal the total number of bacteria?",v:[
   {q:"Why is this likely to underestimate the number of bacteria in the broth?",opts:[K("Two or more bacteria close together grow into one colony, and dead bacteria do not form colonies"),O("Some colonies are contaminants","That would make it an overestimate."),O("The colonies keep dividing after 48 hours","The plate is counted once, after incubation."),O("Each colony is a single bacterium","A colony is millions of cells grown from one bacterium, or from a clump.")],
    why:"Each colony grows from one living bacterium or a clump of them. Clumps, and cells that land close together, give one colony, and dead cells give none: so the count underestimates the total."}]}]},
 {id:"wells",area:"explore",group:"skills",name:"Wells instead of discs",model:"lab",intro:"Plant extracts in wells cut with a cork borer: volume, depth and anomalies.",card:"Cut a well, fill it with 50 mm³ of plant extract, and find out how deep it must be.",exam:"The volume of a cylinder, and choosing the median when there is an anomaly.",tasks:[
- {id:"w1",type:"num",title:"How deep?",skill:"Use the volume of a cylinder",panel:{diag:"w:well"},
+ {id:"w1",type:"num",title:"How deep?",skill:"Use the volume of a cylinder",panel:{diag:"w:well"},hint:"Which radius corresponds to the diameter, and how can the cylinder-volume relationship be rearranged for depth?",
   q:"A student cuts wells with a 6 mm cork borer and puts 50 mm³ of plant extract in each. What is the minimum depth of each well? Use π = 3.14 and give your answer to 2 significant figures.",unit:"mm",tol:.03,
   ans:()=>1.8,errs:()=>[[50/(3.14*36),"You used the diameter. The radius is 3 mm."],[50/(3.14*3),"Square the radius: volume = πr²h."],[50/(2*3.14*3),"Use πr², the area of the circle, not 2πr."]],
   why:()=>"Volume = πr²h, so h = 50 ÷ (3.14 × 3²) = 50 ÷ 28.26 = 1.77 mm, which is <b>1.8 mm</b> to 2 significant figures."},
@@ -1261,15 +1261,15 @@ SECTIONS.push(
  {id:"w4",type:"mcq",title:"Why use wells?",skill:"Compare wells with paper discs",panel:{diag:"w:well"},v:[
   {q:"Suggest an advantage of putting plant extract in wells rather than soaking it into paper discs.",opts:[K("A known, equal volume of extract goes into every well"),O("Wells let the bacteria reach the extract more easily","The extract diffuses into the agar either way."),O("Wells do not need aseptic technique","Aseptic technique is still needed."),O("Wells always give bigger clear zones","Not necessarily: it depends on the extract.")],
    why:"With discs, the volume absorbed depends on the paper and the soaking time. A well is filled with a measured volume, so every well gets the same amount."}]},
- {id:"w5",type:"num",title:"The median",skill:"Find a median",panel:{diag:"anom"},
+ {id:"w5",type:"num",title:"The median",skill:"Find a median",panel:{diag:"anom"},hint:"How does ordering the values help locate the median?",
   q:"Find the median diameter of the clear zones.",unit:"mm",tol:.01,
   ans:()=>15,errs:()=>[[12.6,"That is the mean. For the median, put the values in order and take the middle one."],[3,"Put the values in order first: 3, 14, 15, 15, 16."]],
   why:()=>"In order: 3, 14, 15, 15, 16. The middle value is <b>15 mm</b>. The mean is 12.6 mm."},
- {id:"w6",type:"mcq",title:"Mean or median?",skill:"Choose an average",panel:{diag:"anom"},v:[
+ {id:"w6",type:"mcq",title:"Mean or median?",skill:"Choose an average",panel:{diag:"anom"},hint:"How does an extreme value affect the two averages differently?",v:[
   {q:"Why is the median a better average than the mean for these results?",opts:[K("Plate 4 is anomalous: it pulls the mean down, but hardly affects the median"),O("The median is always more accurate than the mean","Without an anomaly, the mean uses all the data."),O("The median includes every result","The mean uses every value; the median is the middle one."),O("The mean cannot be used for diameters","It can, when there are no anomalies.")],
    why:"3 mm is far below the others: perhaps the extract leaked out, or was not added. It lowers the mean to 12.6 mm, but the median, 15 mm, is unaffected."}]}]},
 {id:"conc",area:"explore",group:"wider",name:"Concentration of disinfectant",model:"lab",intro:"Discs soaked in five concentrations: making the dilutions, and what the zones show.",card:"Five concentrations of a disinfectant on one plate. How does zone size change with concentration?",exam:"Making dilutions from a stock, describing a non-linear relationship, and interpreting what a disc test can show.",tasks:[
- {id:"k1",type:"num",title:"Make the dilutions",skill:"Calculate volumes for a dilution",panel:{diag:"dilt"},
+ {id:"k1",type:"num",title:"Make the dilutions",skill:"Calculate volumes for a dilution",panel:{diag:"dilt"},hint:"What fraction of the final solution must be stock, based on the target and stock concentrations?",
   q:"Using a 10% stock, how much stock solution do you need to make 20 cm³ of 2.5% disinfectant?",unit:"cm³",tol:.01,
   ans:()=>5,errs:()=>[[15,"That is the volume of water. The stock is 4 times more concentrated, so you need a quarter of 20 cm³."],[2.5,"2.5% is a quarter of 10%, so use a quarter of 20 cm³."],[8,"The stock is 4 times more concentrated than you need: 20 ÷ 4."]],
   why:()=>"2.5% is a quarter of 10%, so a quarter of the 20 cm³ is stock: <b>5 cm³</b> of stock and 15 cm³ of sterile water."},
