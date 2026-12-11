@@ -14,6 +14,7 @@
 <h3>Change the allele frequency</h3>
 <p><label for="q-slider">Frequency of the recessive allele, q: <output id="q-out" for="q-slider">0.30</output></label></p>
 <input type="range" id="q-slider" min="0.05" max="0.95" step="0.05" value="0.30" aria-describedby="q-help"><p id="q-help">Move the slider in steps of 0.05. The dominant allele frequency is p = 1 − q.</p>
+<p>Frequencies are rounded to two decimal places and percentages to whole numbers. A displayed 0.00 or 0% can represent a small nonzero value.</p>
 <svg class="bar" id="bar" viewBox="0 0 300 64" role="img" aria-label="Genotype frequencies"><rect id="bar-AA" y="2" height="60" fill="#e6eef9" stroke="#2a5aa6" stroke-width="2"/><rect id="bar-Aa" y="2" height="60" fill="#f1e8f6" stroke="#7b3c9e" stroke-width="2"/><rect id="bar-aa" y="2" height="60" fill="#f8e6ec" stroke="#a3264f" stroke-width="2"/><text id="lab-AA" y="38" text-anchor="middle">AA</text><text id="lab-Aa" y="38" text-anchor="middle">Aa</text><text id="lab-aa" y="38" text-anchor="middle">aa</text></svg>
 <div class="data-wrap" role="region" tabindex="0" aria-label="Allele and genotype frequencies"><table><caption>Expected frequencies at Hardy–Weinberg equilibrium</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Meaning</th><th scope="col">Frequency</th></tr></thead><tbody>
 <tr><th scope="row"><span class="hwc hwc-p">p</span></th><td>Dominant allele A</td><td id="v-p"></td></tr>
