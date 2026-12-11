@@ -73,6 +73,8 @@ try {
   await page.locator('input[name="gline"][value="curve"]').locator('..').click();
   await page.getByRole('button',{name:/Hint/}).click();assert.match(await page.locator('#task-c7').innerText(),/overall trend/);
   assert(await page.locator('input[name="gline"][value="curve"]').isChecked());
+  await page.getByRole('link',{name:/Back to required practical 3/}).click();await page.waitForURL('**/alevel/#practical-3');await page.goBack();
+  assert(await page.locator('input[name="gline"][value="curve"]').isChecked());
   await page.locator('#tasks [data-act="ctl"]').click();
   assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();
   await number('c8',model.zero.toFixed(2));
