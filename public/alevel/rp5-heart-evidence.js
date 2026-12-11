@@ -30,7 +30,7 @@
     "learn-reteach": {route:"learn",title:"Revisit heart structures",intro:teaching,
       prompt:"What can a still photograph of an opened heart directly establish?",kind:"choice",
       choices:[["structure","The visible arrangement of exposed tissue in that prepared specimen"],["flow","The direction and speed of blood flow during contraction"],["pressure","The pressure in each chamber"]],answer:"structure",
-      hints:["Which feature is visible without observing a working heart or taking measurements?"],
+      hints:["What does the photograph directly record, and what would need other evidence?"],
       correct:"The image records exposed structure in that preparation. Flow and pressure need separate evidence.",retry:"Consider what can be observed in a still, dissected specimen.",model:"A still image shows exposed tissue in the prepared specimen; it does not directly measure pressure or flow.",next:null}
   };
   window.RP5HeartEvidence = window.NarajosLearningPilot.create({
