@@ -191,5 +191,7 @@ body.course-human-biology[data-skin-dark] :is(.button.primary,.k-foot-actions .b
 body.course-human-biology[data-skin-dark] figure video{background:#fff}
 body.course-human-biology[data-skin-dark] :is(.dp-practice,.topic-diagram-activity){padding:.75rem}
 body.course-human-biology[data-skin-dark] :is(main,form,details) img{background:#fff}
+/* The header stays solid navy with white text, as in light mode. */
+body.course-human-biology[data-skin-dark] header.top:has(> .bar > nav[aria-label]){background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
 
 }
