@@ -68,7 +68,7 @@
       route: "challenge", title: "Choose fields fairly", intro: `<p>A student wants an estimate of the mitotic index for the meristem of an onion root tip. The slide contains many microscope fields.</p>`,
       prompt: "Which sampling decision best reduces bias towards dividing cells?", kind: "choice",
       choices: [["positions", "Choose field positions across the meristem before looking for dividing cells"], ["clusters", "Choose only fields with many clear chromosome clusters"], ["first", "Count one field chosen because it gives the highest index"]], answer: "positions",
-      hints: ["Would choosing fields because of the dividing cells already visible affect the sample?"],
+      hints: ["How can the way fields are chosen affect whether the sample reflects the meristem?"],
       correct: "Correct. Choosing positions without selecting for visible dividing cells reduces selection bias. Use the same region and consistent counting rules.",
       retry: "Consider whether selecting fields because they contain many dividing cells makes them representative of the meristem. Try again.",
       model: "Choose field positions across the same meristem region without selecting for visible dividing cells. This reduces selection bias; it does not guarantee a representative sample.", next: "challenge-evaluate"
