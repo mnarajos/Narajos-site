@@ -1175,7 +1175,7 @@ const SECTIONS=[
   {id:"k2",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the 50 °C sample",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
   q:r=>`Read the 50 °C sample's % extract using your selected calibration fit (absorbance ${f2(aAt(r,50))}). Whole number.`,
   ans:r=>eAt(r,50),errs:r=>[[eAt(r,60),"That is the 60 °C sample."]],
-  help:"Across from the 50 °C mark to the curve, then down.",why:r=>estimateFeedback("k2",r,50)},
+  help:"Which reading locates this sample on the calibration graph, and what does the horizontal axis show?",why:r=>estimateFeedback("k2",r,50)},
   {id:"c5",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the calibration graph",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
   worked:"<p>The colour standards (0 to 100% extract) give the calibration graph. Find the sample's absorbance on the y-axis, go across to the curve, then down to % extract.</p>",
   q:r=>`The 60 °C sample's absorbance was ${f2(aAt(r,60))}. Read its % extract using your selected calibration fit. Give a whole number.`,
