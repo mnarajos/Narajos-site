@@ -4269,3 +4269,5 @@ A-level proximal-tubule recheck on main `19a42718`: inspected the actual kidney 
 
 
 A-level Pacinian section contrast follow-up: draft PR #541 (`18c162e0`) darkens the three inner lamella outlines from `#7aa49e` to `#5f8b85`; contrast against `#e6f0ee` rises from 2.37:1 to 3.27:1. Compared the actual teaching view before and after at 320 px and inspected the updated view at 768 and 1280 px plus phone dark and grayscale views. The layer geometry, label, alternative and question content are unchanged. Site, catch-up visual-integrity and diff checks passed. The adjacent pressure-to-signal figure and its threshold condition were re-inspected at the same widths without changes. Actual browser zoom, colour-vision simulation beyond grayscale, other reuses and manual screen-reader checks remain. GIF: no for layer contrast.
+
+PR #536 CI follow-up: all required checks passed at `fe3a6dbe`; it was marked ready for review.
