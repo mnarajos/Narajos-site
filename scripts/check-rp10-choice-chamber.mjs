@@ -43,6 +43,11 @@ try{
  assert.match(await journey.locator('#tasks').innerText(),/complete/i);assert.deepEqual(journeyErrors,[]);await journey.close();
  const keyboard=await browser.newPage();await keyboard.goto(base+'/alevel/choice-chamber/');await keyboard.getByRole('tab',{name:'Practical'}).click();await keyboard.locator('#stepbox [data-step="0"]').focus();await keyboard.keyboard.press('Enter');await keyboard.waitForFunction(()=>window.__rp10.cr().step===1,null,{timeout:10000});await keyboard.close();
  const page=await browser.newPage();await page.goto(base+'/alevel/choice-chamber/');
+ await page.evaluate(()=>{const z=window.__rp10,st=z.st(),sec=z.SECTIONS[0];st.adv={};for(const t of sec.tasks){if(t.id==='c7')break;st.adv[t.id]=true;}st.res={};st.wr={};st.vr={};st.pick={};st.rt={};st.hintAt={};z.goArea('core');});
+ const trackTask=page.locator('#task-c7');await trackTask.locator('input[value="1"]').check();await trackTask.getByRole('button',{name:'Hint',exact:true}).press('Enter');
+ assert.match(await trackTask.locator('.hint').innerText(),/distance travelled in equal times/);assert.equal(await trackTask.locator('input[value="1"]').isChecked(),true);
+ await trackTask.locator('[data-act="check"]').click();await trackTask.getByRole('button',{name:'Try a fresh question'}).click();
+ await trackTask.getByRole('button',{name:'Hint',exact:true}).press('Enter');assert.match(await trackTask.locator('.hint').innerText(),/track key to identify stop marks/);
  const values=await page.evaluate(()=>{const x=window.__rp10;const a=x.find('a2'),b=x.find('a3');return {speed:a.ans(),chi:b.ans(),q:x.find('q5').v[0].why};});
  assert.ok(Math.abs(values.speed-4.6666666667)<1e-8);assert.equal(values.chi,3);assert.match(values.q,/does not establish/);
  await page.getByRole('button',{name:/Investigate further/}).first().click();assert.equal(await page.locator('.vcard').count(),4);
