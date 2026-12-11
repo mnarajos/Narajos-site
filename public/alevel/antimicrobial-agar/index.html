@@ -884,7 +884,7 @@ W.conc={html(){const p=wn.plate,grow=p&&wn.t<48;let h=`<h3 class="figh">Discs so
    h+=wSvg("wkg",concGraph(p),"Graph of mean clear-zone diameter against concentration. No zone at 0 and 1 per cent; the diameter then rises steeply, and rises by less and less at higher concentrations.","0 0 400 240")+`<p class="spec">0 means no clear zone.</p>`;}
   else h+=`<p class="cap1">Incubating at 25 °C…</p>`;}
  return h+`<p class="spec">Simulated: a disinfectant that stops growth wherever it is above a set concentration.</p>`;},
- step(dt){if(wn.play){wn.t=Math.min(48,wn.t+dt*16);if(wn.t>=48){wn.play=false;wRender();}else{const s=$("#wksvg");if(s)s.innerHTML=concDish(wn.plate,wn.t);}}},
+ step(dt){if(wn.play){wn.t=Math.min(48,wn.t+dt*16);if(wn.t>=48){wn.play=false;save();wRender();}else{const s=$("#wksvg");if(s)s.innerHTML=concDish(wn.plate,wn.t);}}},
  act(b){if(b.dataset.wact==="kinc"){wn.n++;wn.plate=concPlate(hash("k"+wn.n));wn.t=0;wn.play=true;wRender();addRun("conc",{seed:wn.plate.seed});}}};
 /* ---------- events ---------- */
 $("#p-task").addEventListener("click",e=>{if(!wk.key||!W[wk.key])return;const h=e.target.closest(".hit");if(h&&W[wk.key].tap){W[wk.key].tap(+h.dataset.col);return;}const b=e.target.closest("button");if(b&&W[wk.key].act)W[wk.key].act(b);});
@@ -916,8 +916,9 @@ try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST
   const p=v.plate,run=p&&Number.isInteger(p.tube)&&Number.isInteger(p.seed)&&cRuns.find(r=>r.s&&r.s.ev==="dil"&&r.d&&r.d.tube===p.tube&&r.d.seed===p.seed);
   if(run){wd.plate=dilPlate(p.tube,p.seed);wd.t=Number.isFinite(v.t)?Math.max(0,Math.min(48,v.t)):0;wd.play=!!v.play&&wd.t<48;wd.marks=Array.isArray(v.marks)?[...new Set(v.marks.filter(i=>Number.isInteger(i)&&i>=0&&i<wd.plate.cols.length))]:[];}
  }
+ const k=d.concentration;if(k&&typeof k==="object"){wn.n=Number.isInteger(k.n)&&k.n>=0?k.n:0;const run=Number.isInteger(k.seed)&&cRuns.find(r=>r.s&&r.s.ev==="conc"&&r.d&&r.d.seed===k.seed);if(run){wn.plate=concPlate(k.seed);wn.t=Number.isFinite(k.t)?Math.max(0,Math.min(48,k.t)):0;wn.play=!!k.play&&wn.t<48;}}
 }}catch(e){}
-function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns.slice(-30),cid:cId,dilution:{made:wd.made,tube:wd.tube,n:wd.n,anim:wd.anim,plate:wd.plate?{tube:wd.plate.tube,seed:wd.plate.seed}:null,t:wd.t,play:wd.play,marks:wd.marks}}));}catch(e){}}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns.slice(-30),cid:cId,dilution:{made:wd.made,tube:wd.tube,n:wd.n,anim:wd.anim,plate:wd.plate?{tube:wd.plate.tube,seed:wd.plate.seed}:null,t:wd.t,play:wd.play,marks:wd.marks},concentration:{n:wn.n,seed:wn.plate?wn.plate.seed:null,t:wn.t,play:wn.play}}));}catch(e){}}
 const WKEV={contam:1,dil:1,dmade:1,well:1,conc:1};
 function setOK(m,n){return n&&WKEV[n.ev]?true:!!cr&&cr.step<6;}
 function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
