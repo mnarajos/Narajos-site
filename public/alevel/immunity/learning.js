@@ -23,7 +23,7 @@
       choices:[['helper','A matching helper T cell'],['red','A red blood cell carrying haemoglobin'],['platelet','A platelet forming a blood clot']], answer:'helper',
       hints:['What must match the displayed antigen for a cell to recognise it?'],
       correct:'A helper T cell with a complementary receptor can bind to the presented antigen and be activated.',
-      retry:'Look for the receptor complementary to the displayed antigen, rather than a cell involved in oxygen transport or clotting.',
+      retry:'Which cell has a receptor that could match the displayed antigen?',
       model:'A matching helper T cell binds using its complementary receptor.', next:'learn-clone'
     },
     'learn-clone': {
@@ -53,7 +53,7 @@
       choices:[['wash','To reduce signal from unbound enzyme-linked antibody'],['fix','To attach the patient antigen to the well'],['diagnose','To prove the patient is protected from illness']],answer:'wash',
       hints:['What could unbound enzyme still do when substrate is added?'],
       correct:'Unbound enzyme-linked antibody can produce colour even without patient antibody retained in the well. Washing reduces that unwanted signal.',
-      retry:'The wash removes unbound material; a colour result alone is not proof of clinical protection.',
+      retry:'Consider what can happen to unbound enzyme-linked antibody before substrate is added.',
       model:'The wash removes unbound enzyme-linked antibody, reducing colour that would otherwise arise without bound patient antibody.',next:'learn-transfer'
     },
     'learn-transfer': {
