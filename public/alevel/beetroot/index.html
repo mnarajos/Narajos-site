@@ -636,7 +636,7 @@ function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm
 const GCTRL=[["gy","Show",[["cal","Calibration graph"],["res","Results graph"]]]];
 $("#gctrls").innerHTML=GCTRL.map(segHTML).join("")+`<div id="gline">${segHTML(["gline","Calibration line",[["curve","Curve of best fit"],["straight","Straight line"]]])}</div><div id="gres">${segHTML(["gres","Results: plot",[["E","% extract"],["A","Absorbance"]]])}</div>`;
 function gSync(){$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);$$("#gctrls input[name=gres]").forEach(i=>i.checked=i.value===gR);}
-$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gy")gY=i.value;if(i.name==="gline")gLine=i.value;if(i.name==="gres")gR=i.value;gSync();gDraw();renderResults();});
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gy")gY=i.value;if(i.name==="gline"){gLine=i.value;ST.calibrationFit=gLine;save();}if(i.name==="gres")gR=i.value;gSync();gDraw();renderResults();});
 $("#gguide").onclick=()=>{guides=!guides;if(extensionId)renderTasks();else {gDraw();renderResults();} $("#gguide").setAttribute("aria-pressed",String(guides));$("#gguide").textContent=guides?"Hide construction lines":"Show construction lines";};
 
 /* ---------- results table ---------- */
@@ -857,6 +857,7 @@ let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},t
 const SKEY="kst-rp4-v1";
 try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);
 }}catch(e){}
+if(ST.calibrationFit==="curve"||ST.calibrationFit==="straight")gLine=ST.calibrationFit;
 function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns,cid:cId,ethanolCore:true}));}catch(e){$("#save-warning").hidden=false;}}
 function setOK(m,n){return cmatch(cr.s,n);}
 function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
