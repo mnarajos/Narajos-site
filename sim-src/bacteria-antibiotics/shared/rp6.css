@@ -86,6 +86,7 @@ html,body{overflow-x:hidden}
 @media(max-width:560px){.ptabs.n5{flex-wrap:wrap;overflow:visible}.ptabs.n5 .chip{flex:1 1 auto;justify-content:center}}
 /*@@ human */
 .dgm.bact .elab.small{font-size:19px}
+.dgm.shapes .elab{font-size:24px}
 /*@@ end */
 /* scene labels sit on fixed, light-coloured drawings: fixed dark ink plus a light halo, in both themes */
 #bench .lab-t,#bench .lab-s,#csvg .lab-t,#csvg .lab-s,.gsv .lab-s,.wsvg .lab-s{fill:#1f2a33!important;paint-order:stroke;stroke:#f6f3ea;stroke-width:3.5px;stroke-linejoin:round}
