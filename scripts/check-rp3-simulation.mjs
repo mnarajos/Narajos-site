@@ -71,6 +71,8 @@ try {
   await number('c4',Math.round((cylinder.m1-cylinder.m0)/cylinder.m0*1000)/10);
   assert(await page.locator('#graph-options').evaluate(el=>el.open));
   await page.locator('input[name="gline"][value="curve"]').locator('..').click();
+  await page.getByRole('button',{name:/Hint/}).click();assert.match(await page.locator('#task-c7').innerText(),/overall trend/);
+  assert(await page.locator('input[name="gline"][value="curve"]').isChecked());
   await page.locator('#tasks [data-act="ctl"]').click();
   assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();
   await number('c8',model.zero.toFixed(2));
@@ -85,6 +87,8 @@ try {
   await number('c2',6);
   await page.getByText('The cylinders start with slightly different masses, so percentage change makes them comparable',{exact:true}).click();
   await page.locator('#tasks [data-act="check"]').click();await next();
+  await page.locator('#task-c6 input[value="0"]').check();await page.getByRole('button',{name:/Hint/}).click();
+  assert(await page.locator('#task-c6 input[value="0"]').isChecked());await page.locator('#task-c6 input[value="0"]').uncheck();
   for(const text of ['Potato the cylinders are cut from','Length and diameter of the cylinders','Time in the solution','Temperature','Volume of solution, enough to cover the cylinder','How the cylinders are blotted before each weighing']) await page.getByText(text,{exact:true}).click();
   await page.locator('#tasks [data-act="multi"]').click();
   assert.match(await page.locator('#tasks').innerText(),/Correct/);await next();
