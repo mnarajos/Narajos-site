@@ -2,7 +2,7 @@ const part=(x,y,cue,name,role)=>({x,y,cue,name,role});
 const label=(parts,feedback)=>({type:"label",prompt:"Put each label where its line ends.",parts,feedback});
 const match=(prompt,assignments,feedback)=>({type:"label",prompt,parts:Object.keys(assignments),assignments,feedback});
 const point=(prompt,answer,feedback)=>({type:"point",prompt,answer,feedback});
-const choice=(prompt,options,answer,feedback)=>({type:"choice",prompt,options,answer,feedback});
+const choice=(prompt,options,answer,feedback,optionFeedback)=>({type:"choice",prompt,options,answer,feedback,optionFeedback});
 const order=(prompt,items,feedback)=>({type:"order",prompt,items,feedback});
 const number=(prompt,answer,unit,feedback)=>({type:"number",prompt,answer,unit,feedback});
 const written=(prompt,points)=>({type:"written",prompt,points});
@@ -87,7 +87,7 @@ export const depthTopics={
   match("Place each process where it happens.",{A:"Stores acetylcholine before release",B:"Acetylcholine crosses by diffusion",C:"Acetylcholine binds here"},"The electrical signal leads to chemical transmission across the gap."),
   point("Where does acetylcholine bind after release?","C","Receptors in the postsynaptic membrane bind it."),
   order("Order the events leading to postsynaptic depolarisation.",["Action potential reaches the terminal","Voltage-gated calcium channels open","Calcium entry triggers vesicle fusion","Acetylcholine binds to receptors and sodium enters"],"Calcium acts at the presynaptic terminal and sodium entry depolarises the receiving membrane."),
-  choice("Presynaptic calcium channels are blocked. What happens to transmitter release?",["It decreases","It increases","It stays the same because the arriving action potential remains"],0,"Less calcium entry leads to less vesicle fusion."),
+  choice("Presynaptic calcium channels are blocked. What happens to transmitter release?",["It decreases","It increases","It stays the same because the arriving action potential remains"],0,"Less calcium entry leads to less vesicle fusion.",[null,"What role does calcium have between the impulse and vesicle fusion?","What must happen after the impulse arrives for vesicles to release transmitter?"]),
   written("Explain why inhibiting acetylcholinesterase can prolong the response.",["Acetylcholine is broken down more slowly.","It remains available in the cleft longer and can continue to bind receptors.","Sodium entry and depolarising stimulation may last longer."])
  ]),
  trolley:topic("Focused Writing","A fair test of force and acceleration","Trace the string to the hanging mass. Locate the device used to measure motion.",[
