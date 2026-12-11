@@ -201,6 +201,12 @@ try {
   assert.doesNotMatch(await page.locator("#tasks").innerText(), /then check it against the table|identify the pigment/i);
   await page.locator("#in-a1").fill("0.55"); await page.locator('[data-act="num"]').click();
   assert.match(await page.locator("#tasks").innerText(), /supports chlorophyll a as a possible identification/);
+  // Fresh versions must receive their own hint without the earlier catch-up giving away the answer.
+  for (const c of [{id:"l4",sec:0,adv:{l1:true,l2:true,l3:true},first:/solvent after the paper/,fresh:/visibility of a spot/,avoid:/pigments break down in light/i},{id:"k3",sec:2,adv:{k1:true,k2:true},first:/pigment positions.*intensities/,fresh:/chromatogram measure/,avoid:/absorption needs separate evidence/i}]) {
+    data=await stored();data.state={sec:c.sec,res:{},adv:c.adv,pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},evidence:{},review:{},attempts:{},rt:{}};await seed(data);
+    const task=page.locator("#task-"+c.id);await task.locator('input[value="1"]').check();await task.getByRole("button",{name:"Hint",exact:true}).press("Enter");assert.match(await task.locator(".hint").innerText(),c.first);
+    await task.locator('[data-act="check"]').click();assert.doesNotMatch(await task.locator(".fb.bad").innerText(),c.avoid);await task.getByRole("button",{name:"Try a fresh question"}).click();assert.match(await task.locator(".hint").innerText(),c.fresh);
+  }
   for (const c of [{id:"e5",sec:1,adv:{e1:true,e2:true,e3:true,e4:true},wrong:6,right:[0,1,2,3,4,5]},{id:"a3",sec:3,adv:{a1:true,a2:true},wrong:4,right:[0,1,2,3]}]) {
     data = await stored(); data.state = {sec:c.sec,res:{},adv:c.adv,pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},evidence:{},review:{},attempts:{},rt:{}}; await seed(data);
     const task=page.locator("#task-"+c.id);await task.locator(`input[data-multi="${c.id}"][value="0"]`).check();await task.locator(`input[data-multi="${c.id}"][value="${c.wrong}"]`).check();
