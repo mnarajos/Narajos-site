@@ -779,7 +779,7 @@ window.ALevelTeachingFamilies = {
         unit: "frequency",
         numberFeedback: {
           7: "You have taken the square root of 49. Change 49% to a decimal first: 49 ÷ 100 = 0.49. Then take the square root of 0.49.",
-          70: "70 is 0.7 as a percentage. An allele frequency is a decimal, so give 0.7.",
+          70: "That is a percentage. How do you express it as a frequency between 0 and 1?",
           0.49: "0.49 is the proportion of beetles with red wing cases, which is q². Take the square root to find q.",
           0.3: "0.3 is p, the frequency of the dominant allele. The question asks for the recessive allele, q.",
         },
