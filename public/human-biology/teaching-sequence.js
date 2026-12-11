@@ -38,11 +38,11 @@
 
   function inputHTML(lesson, item, headingId, context) {
     const parts = [];
-    (item.paragraphs || []).forEach(text => parts.push('<p>' + esc(text) + '</p>'));
+    (item.paragraphs || []).forEach(text => window.KeystoneSplitParagraph(text).forEach(part => parts.push('<p>' + esc(part) + '</p>')));
     (typeof item.figures === "function" ? item.figures() : item.figures || []).forEach(figure => parts.push(T().renderDiagram(figure)));
     (typeof item.photos === "function" ? item.photos() : item.photos || []).forEach(photo => parts.push(T().renderPhoto(photo)));
     (item.explain || []).forEach(index => {
-      parts.push('<p>' + esc(lesson.explain[index]) + '</p>');
+      window.KeystoneSplitParagraph(lesson.explain[index]).forEach(part => parts.push('<p>' + esc(part) + '</p>'));
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
@@ -108,7 +108,7 @@
         (item.intro ? '<p>' + esc(item.intro) + '</p>' : '') +
         item.qs.map((q, i) => card(q, q.id || base + "-" + i, back, i > 0)).join("") + '</section>';
     }).join("");
-    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + body +
+    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + window.KeystoneTakeHome(lesson, esc) + body +
       (context.method || "") + (context.related || "") + '</div>';
   }
 

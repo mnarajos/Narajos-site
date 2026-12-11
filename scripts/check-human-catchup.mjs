@@ -749,7 +749,7 @@ export async function checkHumanCatchup(browser, base) {
         ]) {
           const paragraph = explanation.locator("p").filter({hasText: phrase});
           assert.equal(await paragraph.count(), 1, phrase);
-          assert(await paragraph.locator(`xpath=following-sibling::*[1]`).locator(`img[src$="/${image}"]`).isVisible(), image + " stays with its explanation");
+          assert(await paragraph.locator(`xpath=following-sibling::*[not(self::p)][1]`).locator(`img[src$="/${image}"]`).isVisible(), image + " stays with its explanation");
         }
         continue;
       }
