@@ -610,7 +610,7 @@ function gDraw(){const r=curRun();if(!r||!runStats(r).length){$("#gsvg").innerHT
  $("#gnote").textContent=(r.live?"Plotting as each cylinder is reweighed. ":`Showing run ${r.id}: ${cshort(r.s)}. `)+(gLine==="none"?"Choose a line of best fit through the means.":gl?"Construction lines are switched off for this task: read the graph yourself.":guides?(z==null?"The line does not cross zero between the lowest and highest concentrations.":"The construction line marks where the line crosses zero change in mass."):"Turn on construction lines to mark where the line crosses zero.");}
 const GCTRL=[["gline","Line of best fit through the means",[["none","No line"],["curve","Curve"],["straight","Straight line"]]],["geb","Error bars",[["none","None"],["range","Range"],["sd","± 1 standard deviation"]]]];
 $("#gctrls").innerHTML=GCTRL.map(([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"${(k==="gline"?gLine:gEB)===v?" checked":""}><span>${t}</span></label>`).join("")}</div></fieldset>`).join("");
-$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gline")gLine=i.value;if(i.name==="geb")gEB=i.value;renderTasks();});
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gline")gLine=i.value;if(i.name==="geb")gEB=i.value;const t=activeTask();if(t&&t.type==="control"){ST.graphPick=ST.graphPick||{};ST.graphPick[t.id]={line:gLine,eb:gEB};save();}renderTasks();});
 $("#gguide").onclick=()=>{guides=!guides;renderTasks();};
 function syncGraphCtrls(){$$("#gctrls input").forEach(i=>i.checked=(i.name==="gline"?gLine:gEB)===i.value);}
 
@@ -850,7 +850,7 @@ function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p cla
 let shownFor=null;
 function syncTaskView(at){// graph shows the run the task uses; construction lines count as help on reading tasks
  const tr=at&&at.m&&(at.type==="num"||at.type==="predict")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
- if(at&&at.id!==shownFor){if(at.line&&gLine!==at.line)gLine=at.line;if(at.eb&&gEB!==at.eb)gEB=at.eb;syncGraphCtrls();if(at.zc!=null&&!zIs(at.zc))zSet(at.zc);
+ if(at&&at.id!==shownFor){const saved=at.type==="control"&&ST.graphPick&&ST.graphPick[at.id];if(at.line)gLine=saved&&saved.line||at.line;if(at.eb)gEB=saved&&saved.eb||at.eb;syncGraphCtrls();if(at.zc!=null&&!zIs(at.zc))zSet(at.zc);
   if(at.id==="c7")$("#graph-options").open=true;if(at.id==="c9"||at.id==="p2")$("#rfig").open=true;}
  shownFor=at&&at.id;const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
  $("#gfig").hidden=!curRun();
