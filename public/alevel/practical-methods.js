@@ -143,7 +143,7 @@
   practicals.register(1, function (host, ui) {
     const setup = section(host, "Time the clearing of milk");
     setup.append(node("p", "Trypsin breaks down casein, a milk protein that makes the mixture cloudy. Compare temperatures by timing how long it takes for a cross marked on the tube to become visible through the liquid. This is the endpoint, the observation that stops the timer."));
-    apparatus(setup, 1, "Separate tubes of milk and buffered trypsin in one water bath, then one mixed tube and a stopwatch. A cross is visible in the clear mixed tube.",
+    apparatus(setup, 1, "Separate tubes of milk and buffered trypsin in one water bath, then one mixed tube and a stopwatch. At the endpoint, the cross is visible in the mixed tube.",
       "Repeat at each temperature with the same pH, reagent volumes, viewing conditions and cross.");
     const evidence = section(host, "Read the endpoint");
     table(evidence, "Simulated tube views at 15-second intervals", ["Time", "30 °C cross", "40 °C cross"], [
