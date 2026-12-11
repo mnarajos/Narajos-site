@@ -937,8 +937,14 @@ const DIAG={
   note:"Mean ± standard deviation: stored 0.23 ± 0.016; old, soft 0.30 ± 0.016 mol dm⁻³."},
  interp:{t:"Part of the reference table",cap:"Water potential of sucrose solutions.",head:["Sucrose / mol dm⁻³","Water potential / kPa"],rows:[["0.20","−540"],["0.25","−680"],["0.30","−860"],["0.35","−970"]]}};
 (()=>{const d=DIAG.bars;d.rows=runStats(d.run).map(s=>[s.c.toFixed(1),sgn1(s.mean),f1(s.sd)]);})();
+// Give the fixed Apply graph room for larger labels without altering live graphs.
+function readableBars(svg){return svg.replace('viewBox="0 0 360 290"','viewBox="-18 0 382 315"')
+ .replaceAll('font-size:10px','font-size:15px').replaceAll('font-size:11px','font-size:15px')
+ .replaceAll('x="46"','x="42"').replace('translate(13 ','translate(2 ')
+ .replace(/(font-size:15px" x="[^"]+" )y="257"/g,'$1y="270"')
+ .replace('y="274" text-anchor="middle">Sucrose','y="296" text-anchor="middle">Sucrose');}
 function diagHTML(k){const d=DIAG[k];if(!d)return"";let h=`<div class="fig app"><h3 class="figh">${d.t}</h3>`;
- if(d.run)h+=`<div class="gsvg">${pctSVG(d.run,{eb:"sd",reps:false,aria:"Mean percentage change in mass against sucrose concentration, 0 to 0.5 mol dm⁻³, with error bars of plus or minus one standard deviation. The means fall from about +4% to about −6%, crossing zero between 0.2 and 0.3."})}</div>`;
+ if(d.run)h+=`<div class="gsvg">${readableBars(pctSVG(d.run,{eb:"sd",reps:false,aria:"Mean percentage change in mass against sucrose concentration, 0 to 0.5 mol dm⁻³, with error bars of plus or minus one standard deviation. The means fall from about +4% to about −6%, crossing zero between 0.2 and 0.3."}))}</div>`;
  h+=`<div class="scroll" role="region" aria-label="Scrollable data table" tabindex="0"><table><caption>${d.cap}</caption><thead><tr>${d.head.map(x=>`<th scope="col">${x}</th>`).join("")}</tr></thead><tbody>${d.rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?"n":""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
  if(d.note)h+=`<p class="spec">${d.note}</p>`;return h+`<p class="spec">Illustrative data, made up for these questions.</p></div>`;}
 
