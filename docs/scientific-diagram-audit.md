@@ -4256,3 +4256,5 @@ RP9 absorber, low-movement and methods comparison follow-up on main `19a42718`: 
 
 
 A-level retinal pathway alias and recap reconciliation on main `19a42718`: traced `a6/eye/1` to the same source as `a6/eye/0` and `ctx6/1` to a separate recap reuse. Inspected both actual eye lesson groups and the recap at 320, 768 and 1280 px. The repeated still sits with the rod explanation and then the cone explanation; its shapes and connections distinguish convergence from separate foveal pathways, and its caption and alternative explicitly qualify the simplified circuitry. The same still supports the recap’s summation text. No source or assessment changed; deciding whether to reduce repeated placement is deferred because it also keeps the comparison close to both explanations. Other indirect uses, measured contrast, colour vision, actual browser zoom and manual screen-reader checks remain. GIF: no for this static connectivity comparison.
+
+PR #535 CI follow-up: all required checks passed at `181a2fbb`; it was marked ready for review.
