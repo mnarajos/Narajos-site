@@ -370,6 +370,9 @@ try {
  await page.locator('#tasks input[data-multi="a4"][value="0"]').check();
  await page.getByRole('button',{name:'Hint',exact:true}).focus();await page.keyboard.press('Enter');
  assert.match(await page.locator('#tasks').innerText(),/standards and samples/);assert(await page.locator('#tasks input[data-multi="a4"][value="0"]').isChecked());
+ await page.locator('#tasks input[data-multi="a4"][value="4"]').check();await page.locator('[data-act="multi"]').click();
+ assert.match(await page.locator('#tasks .fb.bad').innerText(),/Some correct choices are still missing/);assert.match(await page.locator('#tasks .fb.bad').innerText(),/Not this one/);assert.doesNotMatch(await page.locator('#announce').innerText(),/Missing:/);
+ await page.locator('#tasks input[data-multi="a4"][value="4"]').uncheck();
  for(let i=0;i<4;i++)await page.locator(`#tasks input[data-multi="a4"][value="${i}"]`).check();
  await page.locator('[data-act="multi"]').click();await next();await page.locator('#in-a5').fill('0.02');await page.locator('[data-act="num"]').click();await next();
  for(const id of ['a6','a7']){await choose(`${id}:0`,0);await check();await next();}
