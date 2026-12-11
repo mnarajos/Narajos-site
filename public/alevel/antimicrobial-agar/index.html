@@ -1173,12 +1173,12 @@ const SECTIONS=[
   why:()=>{const d=md("H");return`r = ${f1(d)} ÷ 2 = ${f2(d/2)} mm. Area = 3.14 × ${f2(d/2)}² = <b>${Math.round(area(d))} mm²</b>.`;}},
  {id:"c11",type:"num",title:"How many times bigger?",skill:"Compare zones using areas",m:"x",need:PLATE,panel:"data",missing:"Incubate a plate first.",
   pre:()=>`<p>Mean diameters: B <b>${f1(md("B"))} mm</b>, A <b>${f1(md("A"))} mm</b>.</p>`,
-  hint:"Compare the areas, not the diameters. Work out each area first, then divide one by the other.",q:"Use the areas of the clear zones to work out how many times bigger the clear zone round B is than the clear zone round A. Give your answer to 2 significant figures.",unit:"times",rel:.03,
+  hint:"How does area depend on diameter, and which zone is the reference for the ratio?",q:"Use the areas of the clear zones to work out how many times bigger the clear zone round B is than the clear zone round A. Give your answer to 2 significant figures.",unit:"times",rel:.03,
   ans:()=>area(md("B"))/area(md("A")),errs:()=>[[md("B")/md("A"),"You compared diameters. Compare areas: square the radii first."],[area(md("B"))-area(md("A")),"That is the difference. Divide one area by the other."]],
   why:()=>`Area B = ${Math.round(area(md("B")))} mm², area A = ${Math.round(area(md("A")))} mm². ${Math.round(area(md("B")))} ÷ ${Math.round(area(md("A")))} = <b>${(area(md("B"))/area(md("A"))).toPrecision(2)}</b>. Because area depends on r², the ratio of areas is the ratio of diameters squared.`},
  {id:"c12",type:"num",title:"Where did bacteria not grow?",skill:"Subtract the disc",m:"x",need:PLATE,panel:{diag:"minus"},missing:"Incubate a plate first.",
   pre:()=>`<p>Exam questions use the whole clear zone, disc included. But the disc itself is not agar, so the area where bacteria were actually stopped from growing is the clear zone minus the disc. Mean diameter of H: <b>${f1(md("H"))} mm</b>; the disc is 6 mm across.</p>`,
-  hint:"The diameter you measured includes the disc. Work out the area of the whole circle first, then think about what you need to take away.",q:"Calculate the area of agar around H where bacteria did not grow. Use π = 3.14 and give your answer to the nearest whole number.",unit:"mm²",tol:1,
+  hint:"Which quantities should be subtracted: diameters or areas? How can each area be found from its diameter?",q:"Calculate the area of agar around H where bacteria did not grow. Use π = 3.14 and give your answer to the nearest whole number.",unit:"mm²",tol:1,
   ans:()=>Math.round(area(md("H"))-area(DISC)),errs:()=>{const d=md("H");return[[area(d),"That is the whole clear zone. Take away the area of the 6 mm disc."],[3.14*((d-DISC)/2)**2,"You subtracted the diameters first. Work out both areas, then subtract."],[area(d-DISC),"Subtract the areas, not the diameters."]];},
   why:()=>{const d=md("H");return`Whole zone ${Math.round(area(d))} mm² − disc ${Math.round(area(DISC))} mm² (3.14 × 3²) = <b>${Math.round(area(d)-area(DISC))} mm²</b>.`;}},
  {id:"c13",type:"mcq",title:"A bigger zone, a better antibiotic?",skill:"Interpret zone size",panel:"close",v:[
@@ -1254,10 +1254,10 @@ SECTIONS.push(
  {id:"w2",type:"run",title:"Test your answer",skill:"Check a calculation by experiment",m:"x",need:{ev:"well"},filt:r=>r.d.d===6&&r.d.spill===0,panel:{diag:"w:well"},
   text:"In the Activity tab, use the 6 mm borer. Set the depth, then add 50 mm³ of extract. Try a depth that is too shallow first, then find one that holds all 50 mm³.",
   res:r=>`A 6 mm well ${r.d.h.toFixed(1)} mm deep holds ${Math.round(3.14*9*r.d.h)} mm³: all 50 mm³ fits.`},
- {id:"w3",type:"mcq",title:"An overflowing well",skill:"Explain the effect of overfilling",panel:{diag:"w:well"},v:[
+ {id:"w3",type:"mcq",title:"An overflowing well",skill:"Explain the effect of overfilling",panel:{diag:"w:well"},hint:"How might extract on the surface change what the clear zone represents?",v:[
   {q:"Why would overflowing extract make the result invalid?",opts:[K("The extract spreads over the agar surface, so the clear zone is not just from extract diffusing out of the well"),O("The bacteria would drown","Overflow spreads the extract; it does not drown the lawn."),O("The extract would evaporate","The problem is where the extract goes."),O("It would make the agar deeper","The agar depth does not change.")],
    why:"The clear zone should come only from extract diffusing out of the well. Extract that spills across the surface makes the zone bigger or irregular."}]},
- {id:"w4",type:"mcq",title:"Why use wells?",skill:"Compare wells with paper discs",panel:{diag:"w:well"},v:[
+ {id:"w4",type:"mcq",title:"Why use wells?",skill:"Compare wells with paper discs",panel:{diag:"w:well"},hint:"What can be measured or controlled about the extract applied to a well or a disc?",v:[
   {q:"Suggest an advantage of putting plant extract in wells rather than soaking it into paper discs.",opts:[K("A known, equal volume of extract goes into every well"),O("Wells let the bacteria reach the extract more easily","The extract diffuses into the agar either way."),O("Wells do not need aseptic technique","Aseptic technique is still needed."),O("Wells always give bigger clear zones","Not necessarily: it depends on the extract.")],
    why:"With discs, the volume absorbed depends on the paper and the soaking time. A well is filled with a measured volume, so every well gets the same amount."}]},
  {id:"w5",type:"num",title:"The median",skill:"Find a median",panel:{diag:"anom"},hint:"How does ordering the values help locate the median?",
