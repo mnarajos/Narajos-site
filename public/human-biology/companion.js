@@ -606,7 +606,7 @@ function areaRows(unit,a){
    else{
     // An In context lesson whose specification section has no main lesson gets that section as an unlinked heading.
     if(section&&section!==current&&mainSpecTitle(unit,section)){current=section;n=0;head='<li class="hb-lesson-row hb-lesson-heading"><span class="num">'+esc(section)+'</span><strong>'+esc(mainSpecTitle(unit,section))+'</strong></li>';}
-    label="In context ("+(++n)+")";
+    label="Applied:";
    }
   }
   const done=isDone(unit,item.id),next=!done&&!upNext;if(next)upNext=item.id;
