@@ -58,7 +58,7 @@
       route:'challenge',title:'Compare the assay results',
       intro:`<p>P and Q are hypothetical fructose polymers with β(2→1) and β(2→6) links respectively; K is a purified enzyme. For each substrate, a simulated assay uses the same volume, fructose-unit concentration, enzyme K amount, pH and temperature. The no-enzyme tubes are otherwise matched. At time zero, adding K does not change the initial fructose amount. The amounts are fructose detected at 5 minutes, including background. One measurement is shown per condition.</p>${table}`,
       prompt:'Subtract the matching no-enzyme result for each substrate. Calculate the net amount per minute over the 5-minute interval, and compare the results.',kind:'written',
-      hints:['Subtract the background in each row, then divide by five. This is an average over the interval.'],
+      hints:['Why subtract the no-enzyme amount, and what does an average per minute describe?'],
       criteria:'Calculate both background-corrected amounts and interval averages; compare them with units.',
       model:'P: 18 − 1 = 17 µmol, or 17 ÷ 5 = 3.4 µmol min⁻¹. Q: 2 − 1 = 1 µmol, or 1 ÷ 5 = 0.2 µmol min⁻¹. Under these assay conditions the corrected interval average is higher for P. These are interval averages, not necessarily initial rates.',next:'challenge-limits'
     },
