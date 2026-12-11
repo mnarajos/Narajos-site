@@ -44,6 +44,14 @@ try {
   await design.locator('[data-act="multi"]').click();
   assert.equal(await feedbackPage.locator('#announce').innerText(),'Not quite. Reconsider the selected steps and the comparison they would allow.');
   assert(await design.locator('input[data-multi="a6"][value="0"]').isChecked());await feedbackPage.close();
+  // A selected calibration fit must still drive checking after a teaching return.
+  const fitPage=await browser.newPage();await fitPage.goto(base+'/alevel/beetroot/?activity=cal');
+  await fitPage.locator('#task-k1 input[value="0"]').check();await fitPage.locator('#task-k1 [data-act="check"]').click();await fitPage.locator('#task-k1 [data-act="adv"]').click();
+  await fitPage.locator('#call').click();await fitPage.locator('#skip-run').click();await fitPage.locator('#in-k2').waitFor();
+  await fitPage.locator('input[name="gline"][value="straight"]').check();
+  const estimate=await fitPage.evaluate(()=>{const z=window.__rp4,r=JSON.parse(localStorage.getItem('kst-rp4-v1')).runs.at(-1);return Math.round(z.readE(r,r.samp.find(x=>x.x===50).A,'straight'));});
+  await fitPage.locator('#in-k2').fill(String(estimate));await fitPage.locator('#tasks [data-act="hint"]').click();await fitPage.getByRole('link',{name:'Review membrane structure and permeability'}).click();await fitPage.waitForURL('**/alevel/#catchup-a2-membrane');await fitPage.goBack();
+  assert(await fitPage.locator('input[name="gline"][value="straight"]').isChecked());assert.equal(await fitPage.locator('#in-k2').inputValue(),String(estimate));await fitPage.locator('#task-k2 [data-act="num"]').click();assert.match(await fitPage.locator('#task-k2').innerText(),/Using the straight fit/);await fitPage.close();
   const readRuns = p => p.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs);
   const selectVariable = async (p, value) => p.locator('input[name="iv"][value="'+value+'"]').check();
   const run = async p => {
