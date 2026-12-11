@@ -72,7 +72,7 @@ window.GeneticCrossesTasks = [
  context:'A group A parent and a group B parent have a group O child. Assume the usual ABO model, inheritance from both biological parents and no rare variants.',
  prompt:'Use the child’s phenotype to infer each parent’s genotype. Then calculate the probability that their next child has group AB.',
  fields:[geno('a','Group A parent genotype',['IAIO'],['IA','IB','IO'],'The O child needs Iᴼ from each parent. Which other allele gives group A?','The group A parent is IᴬIᴼ.'),geno('b','Group B parent genotype',['IBIO'],['IA','IB','IO'],'The O child needs Iᴼ from each parent. Which other allele gives group B?','The group B parent is IᴮIᴼ.'),prob('p','Probability of group AB',1/4,'Group AB requires Iᴬ from one parent and Iᴮ from the other. Consider their independent gametes.','IᴬIᴼ × IᴮIᴼ gives AB in one of four equally likely combinations: 1/4.')],
- hint:'A group O child is IᴼIᴼ. Each parent must have supplied one Iᴼ allele.',
+ hint:'What alleles must a group O child inherit from its parents, and how does that constrain each parent’s genotype?',
  model:'The O child requires Iᴼ from each parent, so the parents are IᴬIᴼ and IᴮIᴼ. Their gametes are Iᴬ/Iᴼ and Iᴮ/Iᴼ. Offspring: AB, A, B, O, each 1/4. The probability of AB is <b>1/4</b>.'
 },
 {
