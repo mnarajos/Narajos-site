@@ -1,0 +1,195 @@
+/* Human Biology dark skin. Applies only when the device asks for dark mode.
+   Most rules below were generated from the light stylesheets by mapping each
+   hard-coded colour to its dark equivalent, then checked page by page for
+   contrast. Diagrams and photographs keep a white panel. See
+   docs/course-skin-standard.md. */
+@media (prefers-color-scheme: dark){
+/* from human-biology/human-biology.css */
+body.course-human-biology[data-skin-dark]{--bg:#38321f;--paper:var(--paper);--ink:#b2c3d2;--muted:var(--muted);--line:#1d2a3d;--brand:#9ce8e6;--brandlight:#1b3c35;--soft:var(--paper);--danger:#e0aaa4;--ring:#e8bb9c}
+body.course-human-biology[data-skin-dark] .skip{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .top{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .brand{color:var(--ink)}
+body.course-human-biology[data-skin-dark] .nav a{color:#b5cacf}
+body.course-human-biology[data-skin-dark] .foot{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .lead{color:var(--muted)}
+body.course-human-biology[data-skin-dark] .hero .sub{color:var(--muted)}
+body.course-human-biology[data-skin-dark] .pilot{background:#3e2f19;color:#d1c1b2}
+body.course-human-biology[data-skin-dark] .pilot a{color:#e8c59c}
+body.course-human-biology[data-skin-dark] .metric{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .button.primary{color:var(--skin-on-accent)}
+body.course-human-biology[data-skin-dark] .button.secondary{background:var(--paper);border-color:var(--line)}
+body.course-human-biology[data-skin-dark] .button.quiet{color:#b3c9d1;background:var(--paper)}
+body.course-human-biology[data-skin-dark] .pill{background:var(--paper);color:var(--muted)}
+body.course-human-biology[data-skin-dark] .keylines li{border-left:3px solid var(--line)}
+body.course-human-biology[data-skin-dark] .callout{color:#add7d3}
+body.course-human-biology[data-skin-dark] .progress-track{background:#1d2a3d}
+body.course-human-biology[data-skin-dark] .answer{color:#a1e2db}
+body.course-human-biology[data-skin-dark] .answer-box{background:#20372f;border:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .typed{border:1px solid var(--line);background:var(--paper)}
+body.course-human-biology[data-skin-dark] .feedback{color:var(--muted)}
+body.course-human-biology[data-skin-dark] .field select{background:var(--paper);border:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .empty{border:1px dashed var(--line);background:var(--paper)}
+body.course-human-biology[data-skin-dark] .modal{background:var(--paper)}
+body.course-human-biology[data-skin-dark]{--k-teal:#9ce8e4;--k-teal-soft:#1d3a36;--k-blue:#a5b8de;--k-blue-soft:#19243e;--k-orange:#e8c59c;--k-orange-soft:#3e2f19;--k-purple:#beacd8;--k-purple-soft:#28193e;--k-good:#9ce8be;--k-good-bg:#193d26;--k-bad:#e5a79f;--k-bad-bg:#3e2119}
+body.course-human-biology[data-skin-dark] .k-continue{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-shortcut{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-shortcut.primary{border-color:var(--line)}
+body.course-human-biology[data-skin-dark] .k-shortcut.secondary{border-color:#374d81}
+body.course-human-biology[data-skin-dark] .k-shortcut.secondary .k-mini-symbol{background:#19273e}
+body.course-human-biology[data-skin-dark] .k-action{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-action:hover{background:#1f3832}
+body.course-human-biology[data-skin-dark] .k-mini-stats span{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-area{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-area:hover{border-color:var(--line)}
+body.course-human-biology[data-skin-dark] .k-area>svg{color:var(--muted)}
+body.course-human-biology[data-skin-dark] .k-question-paper{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-level{background:var(--paper);color:var(--muted)}
+body.course-human-biology[data-skin-dark] .k-option{border:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .k-option:hover{border-color:var(--line)}
+body.course-human-biology[data-skin-dark] .k-option.selected{background:#1a3c31}
+body.course-human-biology[data-skin-dark] .k-option-letter{background:var(--paper);color:var(--muted)}
+body.course-human-biology[data-skin-dark] .k-option.selected .k-option-letter{background:#193d35;color:#9ce8e1}
+body.course-human-biology[data-skin-dark] .k-foot-actions .button.primary{color:var(--skin-on-accent)}
+body.course-human-biology[data-skin-dark] .k-foot-actions .button.quiet{background:var(--paper);color:var(--muted);border-color:var(--line)}
+body.course-human-biology[data-skin-dark] .k-order li{border:1px solid var(--line);background:#2b3621}
+body.course-human-biology[data-skin-dark] .k-small-btn{background:var(--paper);border:1px solid var(--line);color:#9ce8e2}
+body.course-human-biology[data-skin-dark] .k-match{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-match select{background:var(--paper);border:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .k-field{color:var(--muted)}
+body.course-human-biology[data-skin-dark] .k-field input,body.course-human-biology[data-skin-dark] .k-field textarea{background:var(--paper);border:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .k-feedback{border:1px solid var(--line);color:#a9dbc6}
+body.course-human-biology[data-skin-dark] .k-feedback.incorrect{border-color:#814637;color:#d5b3af}
+body.course-human-biology[data-skin-dark] .k-feedback.pending{border-color:#375381;color:#a7bcdc}
+body.course-human-biology[data-skin-dark] .k-misconception{background:#3e3119;border-left:3px solid #d8af79;color:#dec5a6}
+body.course-human-biology[data-skin-dark] .k-step-num{background:#1a3d33;color:#9ce8e2}
+body.course-human-biology[data-skin-dark] .k-hint-box{background:#2b193e;border:1px solid #563781;color:#bdabd9}
+body.course-human-biology[data-skin-dark] .k-level.warmup{background:#1c3b26;color:#9de6c1}
+body.course-human-biology[data-skin-dark] .k-quick-label{border-left:4px solid #79d8d3;background:#1b3c35}
+body.course-human-biology[data-skin-dark] .k-diagnostic-note{background:#2b193e}
+body.course-human-biology[data-skin-dark] .k-level-guidance{border-top:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .k-feedback.pending{color:#a7c2dd}
+body.course-human-biology[data-skin-dark] .k-options .k-option:has(input:checked){background:#1a3c31}
+body.course-human-biology[data-skin-dark] .k-calculator-note{color:#bbafd5;background:#2a193e;border:1px solid #543781}
+body.course-human-biology[data-skin-dark] .k-hint-box p+p{border-top:1px solid #553781}
+body.course-human-biology[data-skin-dark] .k-sort-row{border:1px solid var(--line);background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-sort-choices span{border:2px solid var(--line);color:#b3c9d1;background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-sort-choices input:checked+span{background:#1a3d33;color:#9ee5e0}
+body.course-human-biology[data-skin-dark] .k-diagram-answer{border-left:4px solid #79d8cd;background:#193e2e;color:#a8dcd4}
+body.course-human-biology[data-skin-dark] .k-option-out{background:var(--paper)!important;border-color:var(--line)!important;color:var(--muted)}
+body.course-human-biology[data-skin-dark] .k-option-out .k-option-letter{background:#1d2a3d}
+body.course-human-biology[data-skin-dark] .k-ruled-out{color:var(--muted)}
+body.course-human-biology[data-skin-dark] .k-catchup-after{border-top:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .k-skill-example{background:#192d3e;border:1px solid #375e81;border-inline-start:4px solid #85accb}
+body.course-human-biology[data-skin-dark] .k-skill-example h2{color:#a1c5e2}
+body.course-human-biology[data-skin-dark] .k-review-grid section{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-review-draft mark{background:#3e3419;color:#b1bfd3}
+body.course-human-biology[data-skin-dark] .k-echo-s.best{text-decoration-color:#e8cc9c}
+body.course-human-biology[data-skin-dark] .k-point+.k-point{border-top:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .k-model-answer{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-even-better{border-left:4px solid #d8b579;background:var(--paper)}
+body.course-human-biology[data-skin-dark] .k-review-criteria select{color:#a7c2dd;background:var(--paper);border:1px solid #95a6bb}
+body.course-human-biology[data-skin-dark] .k-outcome-stats div{background:var(--paper);border:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .hb-continue{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .hb-lesson-link:hover{background:#1e3830}
+body.course-human-biology[data-skin-dark] .hb-sequence .hb-seq-ask,body.course-human-biology[data-skin-dark] .hb-sequence .hb-seq-set{border-left:4px solid var(--teal,#79d8d1)}
+body.course-human-biology[data-skin-dark] .hb-seq-label{color:var(--muted,var(--muted))}
+body.course-human-biology[data-skin-dark]{--hb-read-bg:var(--paper);--hb-read-edge:#1d2a3d;--hb-ask-bg:#1c3b37;--hb-ask-edge:#9ce8e2;--hb-ask-line:#1e3936;--hb-ask-label:#9ce8e1;--hb-ask-ink:#b2c3d2;--hb-primary-bg:#9ce8e2;--hb-primary-ink:var(--paper);--hb-opt-bg:var(--paper)}
+body.course-human-biology[data-skin-dark] .hb-zone-read{color:var(--muted,var(--muted))}
+body.course-human-biology[data-skin-dark] .hb-sub-kicker{color:var(--muted,var(--muted))}
+body.course-human-biology[data-skin-dark] .hb-lesson-row-routes a,body.course-human-biology[data-skin-dark] .hb-route-pending{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .hb-next-steps{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .hb-area-skills a{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .kt-fs{border:1px solid var(--line,var(--line))}
+body.course-human-biology[data-skin-dark] .kt-seg span{border:2px solid var(--line,var(--line))}
+body.course-human-biology[data-skin-dark] .kt-time.low{color:#e8a09c}
+body.course-human-biology[data-skin-dark] .kt-ok{color:#9ce7af}
+body.course-human-biology[data-skin-dark] .kt-no{color:#e8a09c}
+body.course-human-biology[data-skin-dark] .hb-step-num{color:var(--skin-on-accent)}
+body.course-human-biology[data-skin-dark] .hb-practice-pill{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .hb-row-done{background:#1b3e19;color:#a0e4aa}
+body.course-human-biology[data-skin-dark] .hb-lesson-row.is-next .hb-lesson-title{background:#3e2b19}
+body.course-human-biology[data-skin-dark] .hb-done-btn[aria-pressed="true"]{background:#1b3e19;border-color:var(--line);color:#a0e4aa}
+/* from human-biology/teaching.css */
+body.course-human-biology[data-skin-dark] .hb-teaching[data-common-support] .hb-route-current{border-block-end:1px solid var(--line, var(--line))}
+body.course-human-biology[data-skin-dark] .hb-teaching[data-common-support] .hb-hints:not([hidden]){border-inline-start:4px solid var(--line, var(--line));background:var(--grey-soft, var(--paper))}
+body.course-human-biology[data-skin-dark] .hb-teaching[data-common-support] .hb-pilot-scroll-cue{color:var(--muted, var(--muted))}
+body.course-human-biology[data-skin-dark] .hb-teach-option{border:1px solid var(--line, var(--line))}
+body.course-human-biology[data-skin-dark] .hb-teach-table th,body.course-human-biology[data-skin-dark] .hb-teach-table td{border:1px solid var(--line, var(--line))}
+body.course-human-biology[data-skin-dark] .hb-compare-group{border-block-start:1px solid var(--line, var(--line))}
+/* from human-biology/membrane-components-revise.css */
+body.course-human-biology[data-skin-dark] .membrane-revise .feedback{border-left:.3rem solid #8db2c3;background:#1e3539}
+body.course-human-biology[data-skin-dark] .membrane-route-group > span[aria-current]{background:#1d363a;color:#a3cfe1}
+body.course-human-biology[data-skin-dark] .membrane-revise .word-help button{color:#9cd8e8}
+/* from assets/home-link.css */
+body.course-human-biology[data-skin-dark] a.narajos-home{border:1px solid var(--line);background:var(--paper);color:#b3c4d1}
+body.course-human-biology[data-skin-dark] a.narajos-home:hover{color:#e8b89c;border-color:#d8a179;background:#3e2b19}
+body.course-human-biology[data-skin-dark] header.top:has(> .top-inner > a.narajos-home),body.course-human-biology[data-skin-dark] header.top:has(> .bar > nav[aria-label="Human Biology app navigation"]),body.course-human-biology[data-skin-dark] header.brand:has(> h1 .eyebrow):has(> a.narajos-home){background:color-mix(in srgb, var(--card, var(--paper)) 93%, #daa36f)}
+body.course-human-biology[data-skin-dark]{--narajos-focus-ring:#e8b69c;--narajos-choice-fill:var(--paper);--narajos-choice-selected:#1c3a34}
+body.course-human-biology[data-skin-dark] main :is(.learning-primary, .osmosis-pilot .osm-primary, .school-journey .school-primary,
+  .school-check .school-primary, .k-foot-actions .button.primary,
+  .membrane-revise .actions .button.primary):where(:not(nav *)):hover:not(:disabled){background:color-mix(in srgb, var(--learning-accent) 87%, var(--acc-ink, var(--paper)))}
+body.course-human-biology[data-skin-dark] main :is(.learning-routes, .osm-routes, .rp-shared-nav, .hb-learning-routes,
+  .membrane-route-group, nav.school-journey-actions, .school-b1-routes){border-block-end:1px solid var(--line, var(--line))}
+body.course-human-biology[data-skin-dark] .learning-routes > a > small{color:var(--muted, var(--muted))}
+body.course-human-biology[data-skin-dark] main .opt:has(input:enabled):not(:has(input:checked)),body.course-human-biology[data-skin-dark] main .k-option:has(input:enabled):not(.selected):not(:has(input:checked)){background:color-mix(in srgb, var(--card, var(--paper)) 93%, var(--acc, var(--brand, #146c69)))}
+body.course-human-biology[data-skin-dark] .keystone-lockup .keystone-type .keystone-second{color:#e8b99c}
+body.course-human-biology[data-skin-dark] a.header-dictionary{border:1px solid var(--line);background:var(--paper);color:#b3c4d1}
+body.course-human-biology[data-skin-dark] a.header-dictionary:hover{color:#e8b89c;border-color:#d8a179;background:#3e2b19}
+/* from assets/learning-publication.css */
+body.course-human-biology[data-skin-dark]{--course-model:#a9c5db;--course-guided:#beacd8}
+/* from assets/vocabulary-panel.css */
+body.course-human-biology[data-skin-dark] .vocabulary-control{color:var(--acc, var(--brand, var(--teal, #9ce8e6)))}
+body.course-human-biology[data-skin-dark] .vocabulary-panel{border:1px solid var(--line, var(--line))}
+body.course-human-biology[data-skin-dark] .vocabulary-panel-header{border-bottom:1px solid var(--line, var(--line))}
+body.course-human-biology[data-skin-dark] .vocabulary-excerpt{border-inline-start:2px solid var(--line, var(--line))}
+body.course-human-biology[data-skin-dark] .vocabulary-result{border-bottom:1px solid var(--line, var(--line))}
+body.course-human-biology[data-skin-dark] .vocabulary-settings{border-bottom:1px solid var(--line, var(--line))}
+/* from assets/learning-feedback.css */
+body.course-human-biology[data-skin-dark] .learning-feedback{--feedback-gold:#e8c49c}
+/* from assets/lesson-animation.css */
+body.course-human-biology[data-skin-dark] lesson-animation .lesson-animation-picture{border:1px solid var(--line, var(--line));background:var(--paper)}
+body.course-human-biology[data-skin-dark] lesson-animation video{background:var(--paper)}
+body.course-human-biology[data-skin-dark] lesson-animation .lesson-animation-badge::before{border-color:transparent transparent transparent var(--line)}
+/* from assets/topic-finder.css */
+body.course-human-biology[data-skin-dark] .study-finder{border:1px solid var(--line);background:var(--paper,var(--paper))}
+body.course-human-biology[data-skin-dark] .study-finder input,body.course-human-biology[data-skin-dark] .study-finder select,body.course-human-biology[data-skin-dark] .study-route-links select{color:#b3c4d1;background:var(--paper)}
+body.course-human-biology[data-skin-dark] .study-finder-result{border-top:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .study-finder-result small{color:var(--muted)}
+/* from assets/catchup-visuals.css */
+body.course-human-biology[data-skin-dark] .kc-catchup-extra{color:var(--ink,#b3c4d0)}
+body.course-human-biology[data-skin-dark] .kc-visual{border:1px solid var(--line,var(--line));background:var(--card,var(--paper,var(--paper)))}
+body.course-human-biology[data-skin-dark] .kc-visual-icon{background:#19263e;color:#a6bedd}
+body.course-human-biology[data-skin-dark] .kc-visual figcaption{color:var(--muted,var(--muted))}
+body.course-human-biology[data-skin-dark] .kc-simulation-links{border:1px solid var(--line,var(--line));background:var(--card,var(--paper,var(--paper)))}
+body.course-human-biology[data-skin-dark] .kc-simulation-link{border:1px solid var(--line);background:#192e3e;color:#a1cce3!important}
+body.course-human-biology[data-skin-dark] .kc-simulation-link:hover,body.course-human-biology[data-skin-dark] .kc-simulation-link:focus-visible{background:#192e3e;color:#9cc8e8!important}
+body.course-human-biology[data-skin-dark] .kc-simulation-links small{color:var(--muted,var(--muted))}
+body.course-human-biology[data-skin-dark] .kc-visual-check{border-top:1px solid var(--line)}
+body.course-human-biology[data-skin-dark] .hw-eqs{color:#abc9d8}
+body.course-human-biology[data-skin-dark] .hw-box{border:2px solid #85ccc1;background:#1e3933}
+body.course-human-biology[data-skin-dark] .hw-box-genotypes{border-color:#90adc1;background:#1d2a3a}
+body.course-human-biology[data-skin-dark] .hw-term{background:var(--paper)}
+body.course-human-biology[data-skin-dark] .hw-p{--hw:#9ce8de}
+body.course-human-biology[data-skin-dark] .hw-q{--hw:#e8b29c}
+body.course-human-biology[data-skin-dark] .hw-p2{--hw:#9dbae6}
+body.course-human-biology[data-skin-dark] .hw-pq{--hw:#caa6dd}
+body.course-human-biology[data-skin-dark] .hw-q2{--hw:#e89cb5}
+body.course-human-biology[data-skin-dark] .hw-one{--hw:var(--muted)}
+body.course-human-biology[data-skin-dark] .hw-meaning{border-left:5px solid var(--hw,var(--line));background:var(--paper)}
+/* skin variables */
+body.course-human-biology[data-skin-dark]{color-scheme:dark;--bg:var(--skin-bg);--paper:var(--skin-panel);--card:var(--skin-panel);--ink:#e8ecef;--muted:#a9b4be;--line:var(--skin-line);--brand:var(--skin-accent);--acc:var(--skin-accent);--acc-soft:#22324a;--brandlight:#22324a;--soft:#1d2a3d;--danger:#ff9c8f;--ring:#ffb37a;--good:#7edc98;--k-teal:var(--skin-accent);--k-teal-soft:#22324a;--k-good:#7edc98;--k-good-bg:#14321f;--k-bad:#ff9c8f;--k-bad-bg:#3a1a17;--teal:var(--skin-accent);--hb-read-bg:var(--skin-panel);--hb-read-edge:var(--skin-line);--hb-ask-bg:#15243a;--hb-ask-edge:var(--skin-accent);--hb-ask-line:var(--skin-line);--hb-ask-label:var(--skin-accent);--hb-ask-ink:#e8ecef;--hb-primary-bg:var(--skin-accent);--hb-primary-ink:var(--skin-on-accent);--hb-opt-bg:var(--skin-panel);--learning-surface:var(--skin-panel);--learning-ink:#e8ecef;--learning-accent:var(--skin-accent);--course-accent:var(--skin-accent);--course-surface:var(--skin-panel);--feedback-green:#7edc98;--feedback-gold:#f0b860}
+body.course-human-biology[data-skin-dark]{background:var(--skin-bg);color:#e8ecef}
+/* hand-written fixes */
+/* Diagrams, photographs, graphs and simulations stay light: a white panel with
+   dark labels, exactly as in light mode. */
+body.course-human-biology[data-skin-dark] :is(.hb-teaching-diagram,.kc-visual-art,.k-skill-graph,.k-figure,.krp-root,.ks-sequence-art,.dp-practice,.topic-diagram-activity,.micrograph-measurement,.micrograph-single,.micrograph-grid){color-scheme:light;--bg:#faf9f6;--paper:#fff;--card:#fff;--ink:#24323e;--muted:#59656d;--line:#dadfda;--brand:#1f3a5f;--acc:#1f3a5f;--acc-soft:#e5ecf4;--brandlight:#e5ecf4;--soft:#f1f2ef;--danger:#993f34;--ring:#dd6b1b;--good:#17672f;--k-teal:#1f3a5f;--k-teal-soft:#e5ecf4;--k-good:#18693c;--k-good-bg:#e7f5ec;--k-bad:#9e392b;--k-bad-bg:#fff0ec;--teal:#1f3a5f;--skin-accent:#1f3a5f;--skin-on-accent:#fff;--skin-panel:#fff;--skin-line:#cbd3dc;--hb-read-bg:#fff;--hb-read-edge:#e3e4e2;--hb-ask-bg:#eef3f9;--hb-ask-edge:#1f3a5f;--hb-ask-line:#c3d0e0;--hb-ask-label:#1f3a5f;--hb-ask-ink:#24323e;--hb-primary-bg:#1f3a5f;--hb-primary-ink:#fff;--hb-opt-bg:#fff;--learning-surface:#fff;--learning-ink:#24323e;--learning-accent:#1f3a5f;--course-accent:#1f3a5f;--course-surface:#fff;background:#fff;color:#24323e;border-radius:8px}
+body.course-human-biology[data-skin-dark] figure img{background:#fff}
+/* Unit tiles keep a solid navy with white text. */
+body.course-human-biology[data-skin-dark] :is(.k-home-unit.teal,.k-unit-tile.teal){background:#1f3a5f;border:1px solid #34455c}
+/* Filled buttons use the light accent with dark text. */
+body.course-human-biology[data-skin-dark] :is(.button.primary,.k-foot-actions .button.primary,.k-foot-actions .button.primary.k-cta){color:var(--skin-on-accent)}
+body.course-human-biology[data-skin-dark] figure video{background:#fff}
+body.course-human-biology[data-skin-dark] :is(.dp-practice,.topic-diagram-activity){padding:.75rem}
+body.course-human-biology[data-skin-dark] :is(main,form,details) img{background:#fff}
+
+}

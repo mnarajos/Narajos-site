@@ -1,6 +1,6 @@
 # Course skin standard
 
-Status: approved by the teacher for a Human Biology pilot on 11 December 2026. Human Biology light mode is the only skin built so far.
+Status: approved by the teacher for a Human Biology pilot on 11 December 2026. Human Biology is the only skin built so far, in light and dark (`public/human-biology/human-biology-dark.css`).
 
 Most students use one course. Each course should feel like a place of its own, so a student who lands in the wrong course notices and their own course feels familiar. Younger courses are more playful; sixth-form courses are calmer. The way the site works must not change between courses.
 
