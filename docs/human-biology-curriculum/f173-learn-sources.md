@@ -35,3 +35,7 @@ Written to `claude/question-audit-checklist.md` (project doc). Each question rec
 
 Checked against the diagram standard and rendered at 320 and 390 px.
 - `f173-tissue-prep.svg` (f173/a2, preparing): fix, section, stain, mount and examine, in order.
+
+## Photograph for sample labelling
+
+- `hb-blood-tube.webp` (f173/a1, samples): a blood collection tube with its printed label. "Blood Collection Tube 01.JPG" by AfroBrazilian on Wikimedia Commons, CC BY-SA 3.0 (also GFDL). Cropped, resized and converted to WebP.

@@ -95,7 +95,7 @@
       ask("pre", pre, "Check your prior understanding"),
       Object.assign(input("roles", "Laboratory disciplines", [lesson.explain[0]], [1]), { figures: () => recapFigs().slice(0, 1) }),
       ask("discipline", discipline),
-      Object.assign(input("samples", "Sample labelling, handling and storage", [lesson.explain[1]], [2]), { figures: () => recapFigs().slice(1) }),
+      Object.assign(input("samples", "Sample labelling, handling and storage", [lesson.explain[1]], [2]), { figures: () => recapFigs().slice(1), photos: () => [].concat(window.KeystoneCourseworkPhotos?.bloodTube || []) }),
       { type: "set", id: "handling", heading: "Why handling matters", reteachInput: "samples", qs: handling },
       Object.assign(input("reference", "Reference ranges", [lesson.explain[2]], [3]), { figures: [fig("f173-reference-range", 360, "A bell-shaped spread of values from healthy people, with dashed lines marking the middle 95%, the reference range. Some healthy people fall outside it.", "A value outside the range is not a diagnosis on its own.")] }),
       { type: "set", id: "ranges", heading: "Read a result against a range", reteachInput: "reference", qs: ranges },
