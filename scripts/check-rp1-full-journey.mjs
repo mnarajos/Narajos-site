@@ -12,8 +12,8 @@ try{
  async function run(scenario){return page.evaluate(scenario=>{const x=window.__rp1;x.cApply({scen:scenario});const baths=scenario==='core'?x.BATHS:[40];for(const T of baths){const c=x.cr();c.sel=T;for(let i=0;i<3;i++){x.doStep();for(let j=0;j<50;j++)x.cStep(.05);}if(scenario==='practice'){for(let j=0;j<350;j++)x.cStep(.05);x.record(c.baths[T],c.baths[T].tubes[0],true);}else for(let j=0;j<2500&&!c.baths[T].tubes.filter(t=>t.kind==='rep').every(t=>t.done);j++)x.cStep(.05);}return x.runs().map(r=>r.s.ev);},scenario);}
  await next();await mcq('c2');await mcq('c3');await multi('c4',[0,1,2,3]);await mcq('c5');
  for(const [id,scenario] of [['c6','control'],['c7','noeq']]){
-  await page.locator(`input[name="${id}o"][value="0"]`).check();await page.locator(`input[name="${id}r"][value="0"]`).check();await page.locator(`#task-${id} [data-act="lock"]`).click();
-  assert.ok((await run(scenario)).includes(scenario));assert.match(await page.locator(`#task-${id}`).innerText(),/Your prediction and reason were right/);await next();
+  await page.locator(`input[name="${id}o"][value="0"]`).check();await page.locator(`input[name="${id}r"][value="0"]`).check();await page.locator(`#task-${id}`).getByRole("button",{name:/Hint/}).press("Enter");assert(await page.locator(`#task-${id} .hint`).isVisible());await page.locator(`#task-${id} [data-act="lock"]`).click();
+  assert.ok((await run(scenario)).includes(scenario));assert.match(await page.locator(`#task-${id}`).innerText(),/Your prediction and reason were right/);assert.equal(await page.evaluate(id=>window.__rp1.st().res[id],id),'sup');await next();
  }
  await run('practice');await page.evaluate(()=>window.__rp1.filmPick(window.__rp1.cr().film.tap));await page.locator('#fuse').click();assert.match(await page.locator('#task-c8').innerText(),/Your cut-off/);await next();
  assert.ok((await run('core')).includes('all15'));assert.match(await page.locator('#task-c9').innerText(),/All 15 tubes recorded/);await next();
