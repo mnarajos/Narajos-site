@@ -64,7 +64,11 @@ function milkHTML(){const X=t=>50+t/72*320,Y=v=>190-(v-2)/7*170;let s=`<svg view
  return`<div class="fig app"><h3 class="figh">Bacteria in milk at two temperatures</h3>${s}<p class="spec">Simulated data, log scale.</p></div>`;}
 //@@ end
 function examDish(zones,opts={}){const R=90,cx=110,cy=105,sc=R/45;let s=`<svg viewBox="0 0 ${opts.w||330} 220" role="img" aria-label="${esc(opts.aria||"Agar plate")}"><circle cx="${cx}" cy="${cy}" r="${R}" fill="#c9c9c9" stroke="#222" stroke-width="1.4"/>`;
+//@@ alevel
  zones.forEach(z=>{if(z.d)s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="${z.d/2*sc}" fill="#fff"/>`;});
+//@@ human
+ zones.forEach(z=>{if(z.d)s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="${z.d/2*sc}" fill="#fff"${opts.outline?' stroke="#555" stroke-width="1.5"':""}/>`;});
+//@@ end
  (opts.cols||[]).forEach(([x,y])=>s+=`<circle cx="${cx+x*sc}" cy="${cy+y*sc}" r="2.6" fill="#8a8a8a" stroke="#555" stroke-width=".6"/>`);
  zones.forEach(z=>s+=`<circle cx="${cx+z.x*sc}" cy="${cy+z.y*sc}" r="11" fill="#fff" stroke="#222" stroke-width="1.1"/><text x="${cx+z.x*sc}" y="${cy+z.y*sc+4}" text-anchor="middle" class="ecode">${z.L}</text>`);
  return s+(opts.extra||"")+`</svg>`;}
@@ -77,8 +81,8 @@ function diagHTML(k){
   return`<div class="fig app"><h3 class="figh">Class results: diameter of clear zone / mm</h3><div class="scroll"><table class="dt"><thead><tr><th>Plate</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead><tbody>${row("B chloramphenicol",B)}${row("H tetracycline",H)}</tbody></table></div><table class="dt" style="margin-top:.5rem"><thead><tr><th></th><th>Mean</th><th>Standard deviation</th></tr></thead><tbody><tr><th scope="row">B</th><td>24.0</td><td>1.6</td></tr><tr><th scope="row">H</th><td>22.2</td><td>1.9</td></tr></tbody></table><p class="spec">Mean ± 2 standard deviations includes about 95% of the data.</p></div>`;}
  if(k==="minus"){return`<div class="fig app"><h3 class="figh">Clear zone and disc</h3><svg viewBox="0 0 320 200" role="img" aria-label="A clear zone with the disc at its centre. The whole clear zone has diameter D; the disc has diameter 6 mm. The ring between them is where bacteria were stopped from growing."><rect width="320" height="200" fill="#c9c9c9" rx="8"/><circle cx="110" cy="100" r="80" fill="#fff"/><circle cx="110" cy="100" r="22" fill="#f4efe0" stroke="#222"/><path d="M30 100 H190" stroke="#c0392b" stroke-width="1.6"/><path d="M30 94 v12 M190 94 v12" stroke="#c0392b" stroke-width="1.6"/><text x="62" y="92" text-anchor="middle" class="elab small">D</text><path d="M88 128 H132" stroke="#2f6f9f" stroke-width="1.6"/><text x="110" y="146" text-anchor="middle" class="elab small">6 mm</text><path class="ldr" d="M168 60 L212 40" stroke="#222"/><text class="elab small" x="216" y="38">area where</text><text class="elab small" x="216" y="54">bacteria did</text><text class="elab small" x="216" y="70">not grow</text></svg></div>`;}
 //@@ human
- if(k==="ctrl"){const z=[{L:"A",x:-18,y:-16,d:15},{L:"S",x:18,y:-16,d:13},{L:"T",x:18,y:18,d:21},{L:"C",x:-18,y:18,d:12}];
-  return`<div class="fig app"><h3 class="figh">Another student's plate</h3>${examDish(z,{aria:"Exam-style plate with four discs: A, S and T antibiotics, and C the control disc. All four discs, including the control, have clear zones."})}<p class="spec">C is the control disc. Exam-style diagram: lawn grey, clear zones white.</p></div>`;}
+ if(k==="ctrl"){const z=[{L:"A",x:-18,y:-16,d:23},{L:"S",x:18,y:-16,d:21},{L:"T",x:18,y:18,d:29},{L:"C",x:-18,y:18,d:20}];
+  return`<div class="fig app"><h3 class="figh">Another student's plate</h3>${examDish(z,{outline:true,aria:"Exam-style plate with four discs: A, S and T antibiotics, and C the control disc. All four discs, including the control, have clear zones."})}<p class="spec">C is the control disc. Exam-style diagram: lawn grey, clear zones white.</p></div>`;}
  if(k==="micro")return microHTML();if(k==="shapes")return shapesHTML();if(k==="streak")return streakHTML();if(k==="koch")return kochHTML();if(k==="milk")return milkHTML();
  if(k==="anom")return anomHTML();if(k==="dilt")return diltHTML();
 //@@ end
