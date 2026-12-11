@@ -30,6 +30,9 @@ try {
   assert(!(await page.locator('#raw-results').evaluate(el=>el.open)));
   await page.getByText('They gain mass in water and lose mass in 1.0 mol dm⁻³',{exact:true}).click();
   await page.getByText('Water moves by osmosis from a higher to a lower water potential, across the cell membranes',{exact:true}).click();
+  await page.getByRole('button',{name:/Hint/}).focus();await page.keyboard.press('Enter');
+  assert.match(await page.locator('#task-c3').innerText(),/inside and outside/);
+  assert(await page.locator('#task-c3 input[name="c3o"][value="0"]').isChecked());assert(await page.locator('#task-c3 input[name="c3r"][value="0"]').isChecked());
   await page.getByRole('button',{name:'Lock prediction and reason'}).click();
   assert.equal(await page.locator('#journey [aria-current="step"]').innerText(),'Run experiment');
   assert(await page.locator('#call').isEnabled());
