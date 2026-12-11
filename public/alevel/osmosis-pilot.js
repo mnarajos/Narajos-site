@@ -33,7 +33,7 @@
     "learn-graph": {
       route: "learn", title: "Interpret a mass-change graph", intro: `<p>The graph and table show simulated means from separate cylinders. Look for the point where the mean percentage mass change is zero. The line joins neighbouring points; for this estimate, assume it is straight between them.</p>${learningGraph}`,
       prompt: "Estimate the sucrose concentration at zero mean mass change. Enter a number in mol dm⁻³.", kind: "number", answer: 0.275, tolerance: 0.012,
-      hints: ["Find the neighbouring concentrations where the mean changes sign, then estimate between them."],
+      hints: ["What fraction of the change between the neighbouring readings reaches zero, and how does that fraction apply to the concentration interval?"],
       correct: "Correct. Zero is three-quarters of the way from +3% to −1%, giving about 0.275 mol dm⁻³ (approximately 0.28). This is a concentration, not a water potential in kPa.",
       retry: "The zero is between the +3% and −1% points. Estimate its position between those concentrations.",
       model: "Zero is three-quarters of the way from 0.20 to 0.30 mol dm⁻³, so the estimate is 0.275 mol dm⁻³. A calibration is needed to express water potential in kPa.", next: "learn-transfer"
@@ -64,7 +64,7 @@
     "challenge-interpret": {
       route: "challenge", title: "Estimate the matching concentration", intro: `<p>Comparable potato cylinders were placed in different sucrose concentrations and weighed before and after soaking. The table shows simulated means from separate cylinders at each concentration.</p>${table}`,
       prompt: "Estimate the sucrose concentration at which the mean percentage mass change is zero. Enter a number in mol dm⁻³.", kind: "number", answer: 0.28, tolerance: 0.015,
-      hints: ["Estimate the zero-change point between the neighbouring concentrations where the sign changes.", "From +4 to −1, zero is four-fifths of the way between 0.20 and 0.30 mol dm⁻³."], correct: "Correct. Zero lies four-fifths of the way from +4 to −1, so the estimate is 0.28 mol dm⁻³. This is a concentration, not a numerical water potential.", retry: "Locate the sign change and interpolate between the two neighbouring values. Try again.", model: "Approximately 0.28 mol dm⁻³: zero is four-fifths of the way between 0.20 and 0.30 mol dm⁻³. This is a concentration, not a numerical water potential.", next: "challenge-explain"
+      hints: ["What fraction of the change between the neighbouring readings reaches zero, and how does that fraction apply to the concentration interval?", "From +4 to −1, zero is four-fifths of the way between 0.20 and 0.30 mol dm⁻³."], correct: "Correct. Zero lies four-fifths of the way from +4 to −1, so the estimate is 0.28 mol dm⁻³. This is a concentration, not a numerical water potential.", retry: "Locate the sign change and interpolate between the two neighbouring values. Try again.", model: "Approximately 0.28 mol dm⁻³: zero is four-fifths of the way between 0.20 and 0.30 mol dm⁻³. This is a concentration, not a numerical water potential.", next: "challenge-explain"
     },
     "challenge-explain": {
       route: "challenge", title: "Interpret and evaluate", intro: `<p>A student estimates that zero mean mass change occurs at 0.28 mol dm⁻³ sucrose. The estimate comes from the simulated potato data in the preceding task.</p>${table}`,
