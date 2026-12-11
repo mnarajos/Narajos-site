@@ -1388,11 +1388,12 @@ const SECTIONS=[
    why:"The simple estimate requires a representative sample, comparable cycle lengths, reliable classification and a suitable distribution of cell-cycle ages. Non-cycling or synchronised cells and an expanding population can bias it."}]},
  calibTask("c14",40),
  {id:"c15",type:"custom",panel:"micro",m:"slide",need:N({}),bindRun:true,micro:"measure",title:"Measure a cell",skill:"Measure a cell with a calibrated graticule",missing:"You need a slide made by the handbook method.",
+  hint:"How many divisions lie between the end walls? How can the length of one division convert that count to micrometres?",
   onShow(r){if(!r)return;const sl=slideOf(r);if(!ST.mt||ST.mt.rid!==r.id)ST.mt={rid:r.id,id:pickMeasure(sl,MS.pos[r.id]||{x:0,y:0})};MS.tgt=ST.mt.id;if(!ST.res.c15){MS.grat=true;}},
   render(t){const r=taskRun(t);if(!r)return needSlide(t);const c=slideOf(r).cells[ST.mt&&ST.mt.id],ep=c?c.h/2.6:0;
    let h=`<p>On slide ${r.id} at ×400, the outlined cell lies across the graticule. Measure its length from end wall to end wall in eyepiece units, then convert with your calibration (1 eyepiece unit = 2.6 µm at ×400).</p><div class="row">${btn(t,"go","Show the outlined cell under the scale")}</div>`;
    if(ST.res[t.id])return h+doneFb(t,`About ${ep.toFixed(1)} eyepiece units × 2.6 = ${(ep*2.6).toFixed(0)} µm. Meristem cells are about 15 to 25 µm long.`);
-   return h+numIn(t,"e","Length in eyepiece units (to the nearest half unit)","epu")+numIn(t,"u","Length in µm","µm")+badFb(t)+`<div class="row">${btn(t,"check","Check",1)}</div>`;},
+   return h+numIn(t,"e","Length in eyepiece units (to the nearest half unit)","epu")+numIn(t,"u","Length in µm","µm")+hintBtn(t)+badFb(t)+`<div class="row">${btn(t,"check","Check",1)}</div>`;},
   act(a){const t=this,r=taskRun(t),sl=slideOf(r),c=sl.cells[ST.mt.id];
    if(a==="go"){MS.rid=r.id;MS.obj=40;MS.grat=true;MS.tgt=c.id;setPanel("micro");mSize();moveTo(c.x,c.y,.6);return;}
    const e=parseNum(ST.txt[t.id+"-e"]),u=parseNum(ST.txt[t.id+"-u"]),te=c.h/2.6;if(isNaN(e)||isNaN(u))return finish(t,false,"Type both numbers.");
