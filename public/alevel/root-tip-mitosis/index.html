@@ -1328,7 +1328,7 @@ const STRIP=`<ol class="steps meth"><li>About 2 cm of root tip in <b>5 M HCl for
 const SECTIONS=[
 {id:"core",area:"core",name:"Mitotic index of a root tip",model:"lab",help:true,intro:"The AQA handbook method, from root tip to mitotic index, with measuring and drawing.",
  outro:'<p class="note">Next: investigate further, with poor preparations, distance from the tip, measuring, and how many fields and roots to sample. Then Apply.</p>',tasks:[
- {id:"c1",type:"info",title:"The method and the root",need:N({}),btn:"Use the handbook method",html:STRIP+DIAG.zones()+'<p class="spec">The final 1 mm holds the root cap and the meristem, where cells divide. Further back, cells elongate and then differentiate instead of dividing.</p>'},
+ {id:"c1",type:"info",title:"The method and the root",need:N({}),btn:"Use the handbook method",html:STRIP+DIAG.zones()+'<p class="spec">From the tip: root cap → meristem → elongation zone → differentiation zone (root hairs). The final 1 mm holds the root cap and the meristem, where cells divide. Further back, cells elongate and then differentiate instead of dividing.</p>'},
  {id:"c2",type:"run",m:"slide",need:N({}),title:"Make the slide",text:"Make a slide by the handbook method in the Practical tab: step by step, or with Make the slide.",res:r=>`Slide ${r.id} is on the microscope stage. The acid has killed and fixed the cells, so each stays at the stage it had reached.`},
  {id:"c3",type:"mcq",title:"Why the acid?",skill:"Explain the purpose of hydrochloric acid in a root tip squash",
   hint:"What problems could overlapping or damaged cells cause when identifying stages?",
