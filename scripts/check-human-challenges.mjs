@@ -165,6 +165,14 @@ for(const q of db.questions){
 }
 assert(Object.keys(db.markNotes).every(id=>db.questions.some(q=>q.id===id&&q.type==="written")),"Marking notes refer to a missing written question");
 assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nine-mark question needs marking notes");
+{const clean=t=>String(t).replace(/\s*\(.*\)\s*$/,"").trim().toLowerCase();
+ const ids=Object.keys(db.doNotCredit||{});
+ assert(ids.length>=30,"Do-not-credit wordings should cover a worthwhile set of questions");
+ ids.forEach(id=>{const q=db.questions.find(x=>x.id===id);assert(q&&q.markNotes,"Do-not-credit entry for an unknown or note-less question: "+id);
+  Object.keys(db.doNotCredit[id]).forEach(i=>{const list=db.doNotCredit[id][i],n=q.markNotes[i];
+   assert(n&&n.doNotCredit===list,"Do-not-credit point "+i+" must attach to "+id);
+   assert(Array.isArray(list)&&list.length&&list.every(t=>typeof t==="string"&&t.trim().length>8),"Do-not-credit wordings must be real sentences: "+id);
+   list.forEach(t=>{const c=clean(t);assert(![].concat(n.accept,n.notEnough).some(o=>clean(o)===c||clean(o).includes(c)||c.includes(clean(o))),"A do-not-credit wording must not repeat an accepted or not-enough wording: "+id+" / "+t);});});});}
 assert(Object.keys(db.markNotes).every(id=>db.questions.find(q=>q.id===id).markNotes),"Every entry in the marking notes file must attach to its question (knowledge-unit questions included)");
 {const bare=db.questions.filter(q=>q.type==="written"&&Array.isArray(q.markPoints)&&q.markPoints.length&&!q.markNotes).map(q=>q.id);console.log(bare.length?"Written questions still without marking notes: "+bare.join(", "):"Every written question with mark points has marking notes ("+db.questions.filter(q=>q.type==="written"&&q.markPoints&&q.markPoints.length).length+").");}
 assert.equal(db.questions.filter(q=>q.warmup).length,86,"Warm-up coverage");
@@ -338,6 +346,10 @@ clickAction("check");
 assert.match(main.innerHTML,/data-learning-feedback="correct" data-feedback-animate/,"Two-step answer should require both correct components");
 assert(main.innerHTML.includes("Expected answer"));
 assert(JSON.parse(data.get("narajos-human-challenge-v2-progress"))[best.id].independent===1,"Correct independent reasoning should be counted");
+const dncQuestion=forcedQuestion("var3-f171-dialysis-management");
+main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Dialysis helps."}:null;
+clickAction("reveal");
+assert(main.innerHTML.includes("Do not credit:")&&main.innerHTML.includes("dialysis repairs the kidneys"),"A mark point with a do-not-credit wording shows it in its note: "+dncQuestion.id);
 const written=forcedQuestion("health-parkinsons-therapy");
 main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Treatment can reduce tremor."}:null;
 clickAction("reveal");
