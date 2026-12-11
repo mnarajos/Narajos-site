@@ -25,5 +25,13 @@ try{
   await task.locator('[data-act="multi"]').click();assert.match(await task.innerText(),/Not quite/);assert.equal(await task.locator('.hint').count(),1);
   for(const i of [1,2,3])await task.locator(`input[data-multi="${id}"][value="${i}"]`).check();await task.locator('[data-act="multi"]').click();assert.match(await task.innerText(),/Correct/);
  }
+ for(const id of ['s5','a8']){
+  const dest=await page.evaluate(id=>{const z=window.__rp2,si=z.SECTIONS.findIndex(s=>s.tasks.some(t=>t.id===id)),s=z.SECTIONS[si],st=z.ST;st.adv={};for(const t of s.tasks){if(t.id===id)break;st.adv[t.id]=true;}st.res={};st.wr={};st.pick={};st.hint={};st.txt={};st.self={};return {si,area:s.area};},id);
+  await page.locator(`[data-area="${dest.area}"]`).click();if(dest.area==='explore')await page.locator(`[data-sec="${dest.si}"]`).click();
+  const task=page.locator('#task-'+id),input=task.locator('#wr-'+id),draft='Compare the samples and consider variation.';
+  await input.fill(draft);await task.getByRole('button',{name:/Hint/}).press('Enter');assert.equal(await input.inputValue(),draft);assert.equal(await task.locator('.hint').count(),1);
+  await task.getByRole('button',{name:'Compare with the checklist'}).click();assert.equal(await input.inputValue(),draft);
+  await task.getByRole('button',{name:'Revise my answer'}).click();assert.equal(await input.inputValue(),draft);assert.equal(await task.locator('.hint').count(),1);
+ }
  assert.deepEqual(errors,[]);console.log(`RP2: all four card entry points and ${cases.length} MCQ variants tested for incorrect and correct feedback.`);
 }finally{await browser.close();await new Promise(r=>server.close(r));}
