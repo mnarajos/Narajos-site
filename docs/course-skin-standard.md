@@ -1,0 +1,65 @@
+# Course skin standard
+
+Status: approved by the teacher for a Human Biology pilot on 11 December 2026. Human Biology light mode is the only skin built so far.
+
+Most students use one course. Each course should feel like a place of its own, so a student who lands in the wrong course notices and their own course feels familiar. Younger courses are more playful; sixth-form courses are calmer. The way the site works must not change between courses.
+
+**The skeleton is identical everywhere. Only the skin changes.**
+
+Skin values live in `public/assets/course-skins.css`, keyed by the course class on `<body>` (`course-ks3`, `course-gcse`, `course-alevel`, `course-human-biology`). A course's own stylesheet maps its existing variables to those values.
+
+## The skeleton (identical in every course)
+
+- Body text: Poppins, 16px, left-aligned, ink `#24323e`. Question stem 18px, weight 600. Options 16px and at least 48px tall. Buttons 48px tall, 16px, weight 600. Font sizes, alignment, indentation and line spacing never differ by course.
+- Tabs in this order: Learn, Revise, Challenge.
+- After a correct answer: **Continue** (filled), then **Reteach** (outlined). After a wrong answer: **Try again** (filled), then **Hint**, then **Reteach** (outlined).
+- One filled button per screen. It means "do this next". Buttons keep their words; icons are never used alone.
+- Correct is green `#17672f` on `#e4f3e8`. Wrong is red `#a3221a` on `#fbe9e7`. These are the same in every course and are used for nothing else. A wrong answer is never animated or celebrated.
+- "Question n of N" appears only inside a frame that steps through several questions one at a time. It does not appear on questions spread down a page.
+- A plain panel means read. A tinted or bordered question panel means answer.
+- Key-term pop-up, in this order: the term, **Close**, the definition, an optional small diagram on a white panel (only when scientifically accurate for the term), **Add to flashcards**, **Dictionary**. It does not repeat the sentence the student tapped. It takes the course skin.
+- A celebration appears at the end of a Revise lesson: "Lesson complete", one line naming what was finished, and "Next lesson". It plays once, does not block the page, is a coded animation (not a GIF) and is off under reduced motion.
+- Topic lists have no Challenge button until every lesson in the topic has Challenge content.
+- Every diagram sits on a white panel with dark labels, in light and dark mode.
+- The Dictionary page and flashcards keep one shared look and take no course skin, because a student may use more than one course.
+
+## Light skins
+
+| | KS3 Science | GCSE Combined Science | A-level Biology | Human Biology |
+| --- | --- | --- | --- | --- |
+| Page background | `#fff1cc` | `#faf9f6` | `#faf9f6` | `#f6f8fa` |
+| Accent | `#0b7a75` | Biology `#1e7d36`, Chemistry `#6a3fc0`, Physics `#1a66c2` | `#0a6b66` | `#1f3a5f`, orange detail `#e97620` |
+| Header | Solid accent, white text | White, 3px accent line, subject tag | White, thin grey line | Solid navy, white text |
+| Heading font | Fredoka bold | Poppins extra bold | Poppins bold | Poppins semi-bold |
+| Panel corners | 22px | 14px | 8px | 10px |
+| Option corners | 16px | 12px | 8px | 10px |
+| Buttons | Pill | 12px | 8px | 10px |
+| Borders | 2px | 1.5px `#d3d1c8` | 1px `#d3d1c8` | 1px `#cbd3dc` |
+
+| | Correct-answer praise | Wrong-answer wording | End of a Revise lesson |
+| --- | --- | --- | --- |
+| KS3 | Informal rotating list, for example "Nailed it!", with a pulsing gold star | "Not quite – have another go!" | Confetti, spinning rays, pulsing star, bobbing heading |
+| GCSE | Informal rotating list, for example "You cooked!", with a pulsing sparkle | "Not quite – try again" | Lighter confetti, pulsing tick |
+| A-level | "Nicely done!" with a drawn, gently pulsing tick | "Not quite." | A flowing DNA double helix, pulsing tick |
+| Human Biology | "That's right." with a short pulse trace | "Not quite." | A heartbeat line that draws across |
+
+Keep each praise list in one place so slang can be swapped as it dates. The science explanation always uses exam wording.
+
+## Dark skins
+
+Dark mode follows the device setting in every course. There is no switch on the site. **Text must never be lost:** every text and button pairing must reach 4.5:1 on the built page. A course carries `data-skin-dark` on `<body>` only once every page of that course has passed that check.
+
+Text is `#e8ecef`, quieter text `#a9b4be`. Filled buttons use the light accent with dark text `#0f1a1e`. Correct is `#7edc98` (words) and `#4cc274` (border and tick) on `#14321f`. Wrong is `#ff9c8f` (words) and `#e5645a` (border and cross) on `#3a1a17`.
+
+| | KS3 Science | GCSE Combined Science | A-level Biology | Human Biology |
+| --- | --- | --- | --- | --- |
+| Page background | `#14232b` | `#151a1e` | `#121a1b` | `#0f1722` |
+| Panels | `#1e3440` | `#1f262c` | `#1b2526` | `#182435` |
+| Borders | `#3f5866` | `#3a444c` | `#364345` | `#34455c` |
+| Accent | `#5fd4c9` | Biology `#63c97a`, Chemistry `#b39bf0`, Physics `#7db5f5` | `#5ccfc4` | `#8fb4e8` |
+| Header | Solid `#0b7a75`, white text | Panel colour, 3px subject line | Panel colour, thin line | Solid `#1f3a5f`, white text |
+
+## Not yet decided
+
+- Hint timing (immediate, or after a wait).
+- Simulations are not covered.

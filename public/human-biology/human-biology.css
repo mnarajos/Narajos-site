@@ -599,3 +599,17 @@ main .k-wrap h2,.hb-next-steps,.hb-practice-pill{overflow-wrap:anywhere}
 .hb-done-top .hb-done-btn{min-height:38px;padding:6px 12px;font-size:.85rem}
 /* A little more room in one-line rows (less dense than 10 Dec first pass). */
 .hb-lesson-row .hb-lesson-title{padding-top:13px;padding-bottom:13px}
+
+/* Course skin: Human Biology (navy). Values come from /assets/course-skins.css;
+   see docs/course-skin-standard.md. Light mode only for now. */
+body.course-human-biology{--bg:var(--skin-bg);--line:var(--skin-line);--brand:var(--skin-accent);--brandlight:var(--skin-accent-soft);--k-teal:var(--skin-accent);--k-teal-soft:var(--skin-accent-soft);--teal:var(--skin-accent);--hb-ask-bg:#eef3f9;--hb-ask-edge:var(--skin-accent);--hb-ask-line:#c3d0e0;--hb-ask-label:var(--skin-accent);--hb-primary-bg:var(--skin-accent);--hb-primary-ink:var(--skin-on-accent)}
+body.course-human-biology header.top:has(> .bar > nav[aria-label]){background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
+body.course-human-biology .top .brand,body.course-human-biology .top .nav a{color:var(--skin-header-ink)}
+body.course-human-biology header.top .nav a:hover,body.course-human-biology header.top .nav a[aria-current]{background:rgba(255,255,255,.18);color:var(--skin-header-ink)}
+body.course-human-biology .top .brand .eyebrow{color:#d5deea}
+body.course-human-biology .button{border-radius:var(--skin-radius-control)}
+body.course-human-biology .panel,body.course-human-biology .k-question-paper,body.course-human-biology .hb-next-steps{border-radius:var(--skin-radius-panel)}
+body.course-human-biology .hb-teach-option,body.course-human-biology .k-option{border-radius:var(--skin-radius-option)}
+.hb-row-next{background:#b8451f}
+body.course-human-biology .top .brand .lg-arch{fill:#fff;stroke:#fff}
+body.course-human-biology .k-home-unit.teal,body.course-human-biology .k-unit-tile.teal{background:var(--skin-accent)}
