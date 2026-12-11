@@ -7474,6 +7474,7 @@ function startLesson(t,c,firstQuestion,prerequisite){
  // An explicit task link starts here, then continues with the rest of the learner's set.
  if(firstQuestion&&!prerequisite)qq=[firstQuestion].concat(qq.filter(function(q){return q!==firstQuestion;}));
  L={fromRP12:t==="a7"&&c.id==="fieldwork"&&/^practical-12(?:\?|$)/.test(practicalReturn),t:t,c:c,queue:qq,total:qq.length,prerequisite:!!prerequisite,i:0,first:new Map(),retried:new Set(),phase:"intro",before:before,tier:S.tier};
+ if(!firstQuestion&&!prerequisite&&restorePaused(t,c)){showQ();return;}
  if(!prerequisite&&!L.fromRP12&&(t.charAt(0)==="p"||/\(RP\d/.test(c.title)||c.passage))showIntro();else{L.phase="q";showQ();}
 }
 
@@ -7964,7 +7965,7 @@ function finish(){
  releaseNestedPractice(L);
  NarajosAssessment.finishWrittenDrafts();
  var animate=!L.fin;
- L.fin=true;var t=L.t,c=L.c,result=NarajosAssessment.lessonEvidence(L),correct=result.independent;
+ L.fin=true;clearPaused(L.t,L.c);var t=L.t,c=L.c,result=NarajosAssessment.lessonEvidence(L),correct=result.independent;
  if(L.prerequisite){
   render('<h1>Prerequisite check complete</h1><p>This check does not change your recorded topic progress.</p><p><a class="btn primary" href="#lesson-'+t+'-'+c.id+'">Open Revise: '+esc(c.title)+'</a> <a class="btn" href="#topic-'+t+'">Back to '+esc(DATA[t].code)+'</a></p>');
   return;
@@ -8794,7 +8795,41 @@ function siteWorkActive(){
  if(B&&!B.over&&!!document.getElementById("bf"))return true;
  return false;
 }
+/* Leaving saves the lesson so it resumes later; the confirmation box appears only when nothing could be saved. */
+var PAUSE_KEY="keystone-aqa-alevel-paused-lessons-v1";
+function pausedLessons(){try{return JSON.parse(localStorage.getItem(PAUSE_KEY)||"{}")||{};}catch(_){return {};}}
+function snapLesson(){
+ if(!L||L.slop||L.fin||L.prerequisite||!L.c||!L.c.qs)return false;
+ if(!L.first||!L.first.size)return true; // nothing answered yet: nothing to lose
+ var qs=L.c.qs,ix=function(q){return qs.indexOf(q);},queue=L.queue.map(ix);
+ if(queue.some(function(i){return i<0;}))return false;
+ var snap={queue:queue,i:L.i,total:L.total,first:[],retried:[],extra:{}};
+ var ok=true;L.first.forEach(function(v,k){var i=ix(k);if(i<0)ok=false;snap.first.push([i,v]);});
+ L.retried.forEach(function(k){var i=ix(k);if(i<0)ok=false;snap.retried.push(i);});
+ if(!ok)return false;
+ Object.keys(L).forEach(function(k){var v=L[k];if(["queue","first","retried","t","c","before","cur","i","total","phase"].indexOf(k)<0&&(typeof v==="number"||typeof v==="string"||typeof v==="boolean"))snap.extra[k]=v;});
+ var all=pausedLessons();all[bkey(L.t,L.c)]=snap;
+ try{localStorage.setItem(PAUSE_KEY,JSON.stringify(all));return JSON.parse(localStorage.getItem(PAUSE_KEY))[bkey(L.t,L.c)]!=null;}catch(_){return false;}
+}
+function clearPaused(t,c){var all=pausedLessons();if(all[bkey(t,c)]){delete all[bkey(t,c)];try{localStorage.setItem(PAUSE_KEY,JSON.stringify(all));}catch(_){}}}
+function restorePaused(t,c){
+ if(window.__ksNoResume)return false;
+ var snap=pausedLessons()[bkey(t,c)];if(!snap||!L)return false;
+ var qs=c.qs,q=function(i){return qs[i];};
+ if(snap.queue.some(function(i){return !q(i);}))return false;
+ L.queue=snap.queue.map(q);L.i=Math.min(snap.i,L.queue.length-1);L.total=snap.total;
+ L.first=new Map(snap.first.map(function(p){return [q(p[0]),p[1]];}));L.retried=new Set(snap.retried.map(q));
+ Object.keys(snap.extra).forEach(function(k){L[k]=snap.extra[k];});
+ if(L.first.has(L.queue[L.i])&&L.i<L.queue.length-1)L.i++; // the last question was already answered
+ L.phase="q";clearPaused(t,c);return true;
+}
+function siteWorkSaved(){
+ if(KSReview.isActive())return true;
+ if(L&&!L.fin&&!L.slop)return snapLesson();
+ return false;
+}
 function siteLeavePrompt(onStay,onLeave){
+ if(siteWorkSaved()){siteLeaveAllowed=true;onLeave();return;}
  if(document.querySelector(".navleave-overlay"))return;
  var previous=document.activeElement,cover=document.createElement("div");
  cover.className="navleave-overlay";
@@ -8831,7 +8866,7 @@ document.addEventListener("click",function(e){
  });
 },true);
 window.addEventListener("beforeunload",function(e){
- if(siteWorkActive()&&!siteLeaveAllowed){e.preventDefault();e.returnValue="";}
+ if(siteWorkActive()&&!siteLeaveAllowed&&!siteWorkSaved()){e.preventDefault();e.returnValue="";}
 });
 
 route(false);
