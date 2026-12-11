@@ -185,7 +185,7 @@
       ],
       "context": [
         "The symplast is the cytoplasm of living plant cells connected by channels called plasmodesmata.",
-        "Researchers placed a small fluorescent tracer into one root cell. The tracer could diffuse through open plasmodesmata but could not cross the cell-surface membrane. A treatment closed some plasmodesmata without damaging the cell membranes.",
+        "Researchers placed a small fluorescent tracer into one root cell. The tracer could not cross the cell-surface membrane. A treatment closed some plasmodesmata without damaging the cell membranes.",
         "They counted how many cells contained detectable tracer after ten minutes. The same starting concentration and conditions were used. The table shows illustrative means from three roots in each group."
       ],
       "table": [
@@ -207,7 +207,7 @@
           "id": "a",
           "marks": 2,
           "prompt": "Explain how the tracer can spread between adjacent cells even though it cannot cross the cell-surface membrane.",
-          "hint": "Use the description of the cytoplasmic connections.",
+          "hint": "What connects the cytoplasm of adjacent cells, and how could the tracer move through it?",
           "points": [
             "Open plasmodesmata connect the cytoplasm of adjacent cells.",
             "The tracer can diffuse through these connections without crossing a cell-surface membrane between the connected cells."
@@ -217,7 +217,7 @@
           "id": "b",
           "marks": 2,
           "prompt": "Calculate the percentage decrease in the mean number of cells containing detectable tracer.",
-          "hint": "Use the untreated mean as the starting value.",
+          "hint": "Find the fall in the mean number of cells, then divide it by the untreated mean.",
           "points": [
             "Decrease = 50 − 30 = 20 cells.",
             "Percentage decrease = 20 ÷ 50 × 100 = 40%."
@@ -294,7 +294,7 @@
           "id": "b",
           "marks": 2,
           "prompt": "Calculate the percentage decrease in mean xylem pressure after treatment with R. Give your answer to one decimal place.",
-          "hint": "Use the control pressure as the starting value.",
+          "hint": "Find the fall in pressure, then divide it by the control value.",
           "points": [
             "Decrease = 120 − 45 = 75 kPa.",
             "Percentage decrease = 75 ÷ 120 × 100 = 62.5%."
@@ -334,7 +334,7 @@
         "3.3.4.2 water transport"
       ],
       "context": [
-        "Aquaporins are membrane proteins that provide channels through which water can cross a cell-surface membrane. They do not pump water.",
+        "Aquaporins are membrane proteins that provide channels through which water can cross a cell-surface membrane.",
         "A researcher measured water uptake across the outer root-cell membranes of similar seedlings. The water potential outside the cells was −0.10 MPa and inside the cells was −0.50 MPa. A treatment reduced the number of functioning aquaporins without changing these water potentials.",
         "The table shows illustrative mean rates from five root samples in each group. No measure of variation is given."
       ],
@@ -454,7 +454,7 @@
           "id": "b",
           "marks": 2,
           "prompt": "Calculate the mean speed of movement of the labelled peak between points A and B. Give your answer in cm h⁻¹.",
-          "hint": "Use the distance between the points and the time between the two peaks.",
+          "hint": "Divide the distance between the points by the time between the two peaks; check the units.",
           "points": [
             "Distance = 50 − 20 = 30 cm; time = 7.0 − 4.0 = 3.0 h.",
             "Mean speed = 30 ÷ 3.0 = 10 cm h⁻¹."
@@ -477,7 +477,7 @@
           "id": "d",
           "marks": 2,
           "prompt": "A student says that detecting radioactivity in the sap proves that the sap contains labelled sucrose. Explain why this conclusion is not justified.",
-          "hint": "The question states what else may happen to the labelled carbon.",
+          "hint": "What does detecting radioactive carbon show, and how could you identify the molecule carrying it?",
           "points": [
             "Radioactivity shows that the sap contains ¹⁴C, but the labelled carbon could be present in several organic substances.",
             "The sap would need to be analysed to identify which substance contains the label."
@@ -487,7 +487,7 @@
           "id": "e",
           "marks": 3,
           "prompt": "The student says that sap flowing without suction proves the mass-flow hypothesis. Evaluate this conclusion.",
-          "hint": "Consider what this observation measures and what the hypothesis predicts along the sieve tube.",
+          "hint": "What does the outflow suggest at the cut end, and what would you need to establish along the sieve tube?",
           "points": [
             "Outflow supports the idea that the sap is under pressure relative to the surroundings.",
             "It does not by itself demonstrate a hydrostatic pressure difference from source to sink or establish the whole transport mechanism.",

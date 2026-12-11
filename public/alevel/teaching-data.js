@@ -145,11 +145,12 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "The local concentration difference permits diffusion along the whole exchange surface.",
-        hints: ["Can you find any point along the membrane where the two concentrations are equal?", "The local concentration difference permits diffusion along the whole exchange surface."],
+        hints: ["Can you find any point along the membrane where the two concentrations are equal?", "What does the concentration difference at each position suggest about net diffusion there?"],
       },
       {
         kind: "writing",
         prompt: "Use the model to explain why changing from parallel to countercurrent blood flow can improve oxygen uptake.",
+        hints: ["In the worked example, compare water and blood at matching positions. How does the gradient change along each surface?"],
         points: [
           "With countercurrent flow, water has a higher dissolved oxygen reading than the adjacent blood at each position in the model.",
           "Countercurrent flow maintains a gradient from water to blood along the lamella. In the parallel-flow model the gradient reaches zero at the end.",
@@ -965,7 +966,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "110 > 90 opens the aortic valve. Volume falls during ejection.",
-        hints: ["For ejection, compare pressure in the ventricle with pressure in the aorta.", "110 > 90 opens the aortic valve. Volume falls during ejection."],
+        hints: ["For ejection, compare pressure in the ventricle with pressure in the aorta.", "Which pressure must be greater to drive blood from the ventricle into the aorta?"],
       },
       {
         kind: "group",
@@ -993,7 +994,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "9 > 4 permits atrial-to-ventricular flow and opens the mitral valve. Aortic pressure exceeding ventricular pressure keeps the aortic valve closed.",
-        hints: ["Compare the sides of the mitral valve separately from the sides of the aortic valve.", "9 > 4 permits atrial-to-ventricular flow and opens the mitral valve. Aortic pressure exceeding ventricular pressure keeps the aortic valve closed."],
+        hints: ["Compare the sides of the mitral valve separately from the sides of the aortic valve.", "For each valve, which side has higher pressure, and would flow in that direction open it or press it shut?"],
       },
       {
         kind: "choice",
@@ -1023,7 +1024,7 @@ window.ALevelTeachingFamilies = {
         ],
         answer: 0,
         why: "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semilunar valve.",
-        hints: ["At D, decide which trace is higher just to the right of the crossing.", "Aortic pressure now exceeds ventricular pressure, tending to drive blood back and closing the semilunar valve."],
+        hints: ["At D, decide which trace is higher just to the right of the crossing.", "Which way would blood tend to move after the crossing, and how does the valve respond to backflow?"],
         visual: "pressure",
       },
       {
