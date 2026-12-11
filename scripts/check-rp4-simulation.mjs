@@ -38,6 +38,12 @@ try {
   await destinations.goto(base + '/alevel/#practical-4-practice');
   await destinations.locator('[data-rp-practice] h2').first().waitFor();
   await destinations.close();
+  // Partial multi-select feedback must not reveal missing answers to screen readers.
+  const feedbackPage=await browser.newPage();await feedbackPage.goto(base+'/alevel/beetroot/?activity=design');
+  const design=feedbackPage.locator('#task-a6');await design.locator('input[data-multi="a6"][value="0"]').check();
+  await design.locator('[data-act="multi"]').click();
+  assert.equal(await feedbackPage.locator('#announce').innerText(),'Not quite. Reconsider the selected steps and the comparison they would allow.');
+  assert(await design.locator('input[data-multi="a6"][value="0"]').isChecked());await feedbackPage.close();
   const readRuns = p => p.evaluate(() => JSON.parse(localStorage.getItem('kst-rp4-v1')).runs);
   const selectVariable = async (p, value) => p.locator('input[name="iv"][value="'+value+'"]').check();
   const run = async p => {
