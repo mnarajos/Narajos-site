@@ -18,6 +18,22 @@ permissions:
   contents: read
 
 jobs:
+  human-biology-skin:
+    runs-on: ubuntu-24.04
+    # Kept apart from chromium-checks so that job stays inside its time limit.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Check Human Biology skin contrast in dark and light
+        run: node scripts/check-human-biology-skin.mjs
+
   chromium-checks:
     runs-on: ubuntu-24.04
     # The full route suite and fresh browser installation can exceed 18 minutes.
@@ -33,8 +49,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check learning feedback and reduced motion
         run: node scripts/check-learning-feedback.mjs
-      - name: Check Human Biology skin contrast in dark and light
-        run: node scripts/check-human-biology-skin.mjs
       - name: Check diagram practice clarity
         run: node scripts/check-diagram-clarity.mjs
       - name: Check instructional layouts
