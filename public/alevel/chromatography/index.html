@@ -620,7 +620,7 @@ function optList(t,name,opts,seed,dis,wrongs){const ord=shuffled(opts.length,has
 const nw=id=>fresh===id?" new":"";
 const resultBadge=id=>{const r=ST.res[id];return r==="ind"?'<span class="badge b-ind">Answered correctly first time</span>':r==="sup"?'<span class="badge b-sup">Right after support</span>':String(r||"").startsWith("self")?`<span class="badge b-self">Self-checked: ${r.slice(5)} criteria</span>`:r==="seen"?'<span class="badge">Read</span>':"";};
 const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next task</button></div>`;
-const hintBtn=t=>t.hint&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${t.hint}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`):"";
+const hintBtn=t=>{const cue=variantHints[t.id]?.[ST.vr[t.id]||0]||t.hint;return cue&&!ST.res[t.id]?(ST.hint[t.id]?`<p class="hint"><b>Hint:</b> ${cue}</p>`:`<div class="row"><button type="button" class="btn small" data-act="hint" data-id="${t.id}">Hint</button></div>`):"";};
 
 function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" id="task-${t.id}">`;
  if(t.title)h+=`<h3>${t.title}</h3>`;
@@ -645,7 +645,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   if(vi>0)h+=`<p class="fresh">Fresh question on the same idea:</p>`;
   h+=`<fieldset class="q"><legend>${V.q}</legend>${optList(t,key,V.opts,key,!!res,w)}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${V.why||t.why}</p></div>${t.extra||""}${nextBtn(t)}</div>`;
-  const ack=(ST.rt&&ST.rt[key])||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${t.help?`<p class="help"><b>Catch-up:</b> ${t.help}</p>`:""}</div>`;
+  const ack=(ST.rt&&ST.rt[key])||0;if(last!=null&&ack<w.length){h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${V.opts[last].fb}</p>${(variantHelp[t.id]?.[vi]||t.help)?`<p class="help"><b>Catch-up:</b> ${variantHelp[t.id]?.[vi]||t.help}</p>`:""}</div>`;
    if(vi+1<t.v.length)return h+`<div class="row"><button type="button" class="btn primary" data-act="freshq" data-id="${t.id}">Try a fresh question</button><button type="button" class="btn" data-act="retry" data-id="${t.id}">Try this one again</button></div></div>`;}
   return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="check" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
  if(t.type==="multi"){const res=ST.res[t.id],sel=ST.pick[t.id]||[],fb=ST.wr[t.id];
@@ -793,7 +793,7 @@ const SECTIONS=[
   because:"In this simplified model each pigment spends the same fraction of its time moving, so it covers the same fraction of the front's distance. Real measurements can vary. That is why Rf, rather than distance alone, can support identification against matched references."},
  {id:"l9",type:"mcq",title:"Overlapping spots",skill:"Explain how to separate pigments with close Rf values",
   help:"Spots separate by a distance that grows with the run, but each spot also has a width. Separation wins when the spots move far apart compared with their size.",
-  v:[{q:"On a short run, the xanthophyll (Rf 0.71) and chlorophyll a (Rf 0.65) spots overlap. How can you separate them better?",opts:[K("Use a longer run and load a small, concentrated spot."),O("Use deeper solvent so it covers the entire starting line.","Deeper solvent would cover the starting line and dissolve the pigments."),O("Use a larger leaf disc to make the spots wider.","Bigger spots overlap more."),O("Stop the run earlier so spot centres stay closer.","Stopping earlier keeps the spots closer together.")]},
+  v:[{q:"On a short run, the xanthophyll (Rf 0.71) and chlorophyll a (Rf 0.65) spots overlap. How can you separate them better?",opts:[K("Use a longer run and load a small, concentrated spot."),O("Use deeper solvent so it covers the entire starting line.","Deeper solvent would cover the starting line and dissolve the pigments."),O("Use a larger leaf disc to make the spots wider.","How would changing the loaded area affect the width of each spot?"),O("Stop the run earlier so spot centres stay closer.","Stopping earlier keeps the spots closer together.")]},
    {q:"Two students' chromatograms both ran to 90 mm. Student X's spots are small; student Y smeared the disc over a wide area. Whose xanthophyll and chlorophyll a spots are more likely to overlap?",opts:[K("Y: its wider spots can overlap across the gap."),O("X: its smaller spots are always harder to see.","Small, concentrated spots are easy to see and better separated."),O("Neither: equal run length prevents any overlap.","The gap is the same, but the spot sizes differ."),O("Both: equal Rf always makes spot widths equal.","Same Rf means the same centres, but wider spots overlap.")]}],
   why:"Longer runs and smaller spots both improve separation."},
  {id:"l10",type:"mcq",title:"Identify a spot",skill:"Use Rf and colour to support a possible pigment identification",
@@ -848,7 +848,7 @@ const SECTIONS=[
 {phase:"Compare",name:"Paired examples",model:"chr",help:true,intro:"Two chromatograms side by side. Find the difference that matters, then explain what it means.",tasks:[
  {id:"k1",type:"mcq",panel:{pair:"length"},title:"Short run and full run",skill:"Compare chromatograms of different lengths using Rf",
   help:"Work out chlorophyll a's Rf on both: distance ÷ front.",
-  v:[{q:"Compare A and B. Which statement is correct?",opts:[K("The Rf is similar; the longer run separates these spots."),O("The Rf is higher in B because its spot travelled further.","It moved further, but so did the solvent. Calculate both Rf values."),O("A is more accurate because its spots overlap more closely.","Closer spots overlap, which makes them harder to measure."),O("The leaves contain different pigments because distances differ.","Same leaf, same solvent. The difference is the length of the run.")]},
+  v:[{q:"Compare A and B. Which statement is correct?",opts:[K("The Rf is similar; the longer run separates these spots."),O("The Rf is higher in B because its spot travelled further.","It moved further, but so did the solvent. Calculate both Rf values."),O("A is more accurate because its spots overlap more closely.","What happens when neighbouring spots are less well separated?"),O("The leaves contain different pigments because distances differ.","Same leaf, same solvent. The difference is the length of the run.")]},
    {q:"A student only has time for a run to 45 mm. What can they still do reliably?",opts:[K("Calculate Rf for separated spots; overlapping ones are uncertain."),O("Reject every value because short runs always give incorrect Rf for all pigments.","Rf is a ratio, so short runs give the same Rf for separate spots."),O("Measure each overlapping spot as if its centre were distinct.","The overlapping spots have no distinct individual centres, so their distances cannot be measured reliably."),O("Double all measured distances and treat them as a new run.","With equal Rf, a 90 mm front gives twice the spot distance of a 45 mm front in this model. Doubling a measurement is not a new observation and cannot resolve overlapping spots; elapsed times do not simply double.")]}],
   why:"Same Rf, different separation: longer runs separate pigments with close Rf values."},
  {id:"k2",type:"mcq",panel:{pair:"solvent"},title:"Two solvents",skill:"Explain why Rf depends on the solvent",
@@ -858,7 +858,7 @@ const SECTIONS=[
   why:"A good solvent dissolves the pigments to different extents. Rf values only compare within one solvent and paper."},
  {id:"k3",type:"mcq",panel:{pair:"shade"},title:"Shade-tolerant and shade-intolerant leaves",skill:"Interpret differences in pigment composition between leaves",
   help:"In these model specimens, relative spot strengths are drawn to represent relative amounts. A real chromatogram needs matched standards and calibrated measurement; absorption needs separate evidence.",
-  v:[{q:"In these model specimens, what differs between A and B, and what does that suggest?",opts:[K("B has a stronger chlorophyll b spot in these model specimens."),O("B has higher Rf values for every pigment in these model specimens.","The Rf values are the same: same pigments, same solvent."),O("B has a new pigment absent from A in these model specimens.","Both have the same four spots. Compare their strength."),O("A has the stronger chlorophyll b spot in these specimens.","In these model specimens, chlorophyll b is stronger in B, not A.")]},
+  v:[{q:"In these model specimens, what differs between A and B, and what does that suggest?",opts:[K("B has a stronger chlorophyll b spot in these model specimens."),O("B has higher Rf values for every pigment in these model specimens.","The Rf values are the same: same pigments, same solvent."),O("B has a new pigment absent from A in these model specimens.","Both have the same four spots. Compare their strength."),O("A has the stronger chlorophyll b spot in these specimens.","Compare the intensity at the same labelled position on both chromatograms.")]},
    {q:"Can these chromatograms show how much more light the shade-tolerant leaf absorbs?",opts:[K("No: absorption needs separate spectral measurements."),O("Yes: a larger Rf directly measures light absorption.","Rf is about solubility and attraction to the paper, not light absorption."),O("Yes: spot size alone gives the absorbed wavelengths.","Spot strength suggests amount, but not which wavelengths are absorbed or how much."),O("No: neither specimen contains a carotene pigment.","Both leaves have carotene.")]}],
   why:"The model shows a stronger chlorophyll b spot in B. Real spot intensity is not a calibrated amount, and absorption requires separate evidence."},
  {id:"k4",type:"mcq",panel:{pair:"beet"},title:"Spinach and red beet leaf",skill:"Explain a pigment that stays on the starting line",
@@ -912,6 +912,20 @@ const SECTIONS=[
    {t:"Evidence: Rf values change when the solvent changes, although molecule size does not",re:[/solvent/i]}],
   model:"The conclusion is not established by this chromatogram. In this model, differences in solubility in the solvent and attraction to the paper explain the separation. Carotene spends a greater proportion of time moving with the solvent. The changed Rf values in another solvent support a role for the chromatography system; size alone is not established as the cause."}]}];
 
+const variantHints={
+ l3:["What are the molecules doing when they are not moving with the solvent?","How does the fraction of time moving relate to the distance compared with the solvent front?"],
+ l4:["What happens to the solvent after the paper is removed?","How might the visibility of a spot change after the paper is removed?"],
+ l9:["How do the gap between spot centres and the widths of the spots affect overlap?","How do the gap between spot centres and the widths of the spots affect overlap?"],
+ k1:["Compare each spot’s distance with its solvent-front distance, and look at overlap.","Which measurements remain reliable when two spots overlap?"],
+ k2:["What differs between the systems, and how might that affect pigment movement?","How can you judge separation from the spacing of the spots?"],
+ k3:["Compare the same pigment positions and their relative intensities.","What does a chromatogram measure, and what would need a different measurement?"]
+};
+const variantHelp={
+ l4:["What changes at the wet edge as the paper dries?","What could make a spot’s boundary harder to judge later?"],
+ k1:[null,"How could overlap make an individual spot’s centre hard to locate?"],
+ k2:[null,"Compare how distinct the individual spots are in each model run."],
+ k3:["Compare the same pigment positions; what further evidence would a real sample need?","Which measurement would quantify absorbed light rather than pigment separation?"]
+};
 const variantWhy={
  l3:["In this simplified model, greater retention leaves chlorophyll b moving with the solvent for a smaller fraction of time.","In this simplified model, the moving fraction is 0.65, so the model Rf is about 0.65."],
  l4:["Mark the solvent front promptly because evaporation can make its position invisible.","Outline the spots before fading makes their positions and centres hard to judge."],
