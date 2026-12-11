@@ -1275,7 +1275,7 @@ SECTIONS.push(
  {id:"k2",type:"run",title:"Run it",skill:"Collect results",m:"x",need:{ev:"conc"},panel:{diag:"w:conc"},
   text:"In the Activity tab, make the plate and incubate it. The results table and graph appear after 48 hours.",
   res:()=>"Results are in the table and on the graph under the plate."},
- {id:"k3",type:"mcq",title:"Describe the pattern",skill:"Describe a relationship",panel:{diag:"w:conc"},v:[
+ {id:"k3",type:"mcq",title:"Describe the pattern",skill:"Describe a relationship",panel:{diag:"w:conc"},hint:"How do changes in diameter compare with changes in concentration, including where no zone appears?",v:[
   {q:"Which best describes the relationship between concentration and clear-zone diameter?",opts:[K("Above 1%, the diameter increases with concentration, but by less and less: it is not proportional"),O("The diameter is directly proportional to concentration","Doubling the concentration from 5% to 10% does not double the diameter."),O("The diameter increases steadily from 0%","There is no zone at 0% or 1%."),O("There is no relationship","Higher concentrations do give bigger zones.")],
    why:"Concentration falls steeply with distance from the disc, so doubling the concentration only moves the edge of the zone a little further out. There is no zone at all at 1%."}]},
  {id:"k4",type:"mcq",title:"What the disc test shows",skill:"Interpret disc concentrations and their limits",panel:{diag:"w:conc"},hint:"Which discs show visible zones, and does a disc concentration tell you the concentration throughout the agar?",v:[
