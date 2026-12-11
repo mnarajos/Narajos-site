@@ -561,10 +561,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-load]");if
 function plate(spots,F,opt){const sc=2.2,y0=240,Y=d=>y0-d*sc;let g=`<rect class="c-plate" x="60" y="${Y(96)}" width="90" height="${sc*106}" rx="2"/>`;
  g+=`<line class="c-pencil" x1="60" y1="${Y(0)}" x2="150" y2="${Y(0)}"/><line class="c-pencil" x1="60" y1="${Y(F)}" x2="150" y2="${Y(F)}"/>`;
  for(const[d,c]of spots)g+=`<ellipse cx="105" cy="${Y(d)}" rx="13" ry="5" fill="rgb(${c})"/>`;
- g+=labSVG([...spots.map(([d,c,l])=>({y:Y(d),t:l})),{y:Y(F),t:"solvent front"},{y:Y(0),t:"starting line"}],15,151,166,0);
- for(let mm=0;mm<=90;mm+=10)g+=`<line class="f-thin" x1="42" y1="${Y(mm)}" x2="56" y2="${Y(mm)}"/><text class="f-sm" x="38" y="${Y(mm)+4}" text-anchor="end">${mm}</text>`;
+ g+=labSVG([...spots.map(([d,c,l])=>({y:Y(d),t:l})),{y:Y(F),t:"solvent front"},{y:Y(0),t:"starting line"}],19,151,166,15);
+ for(let mm=0;mm<=90;mm+=10)g+=`<line class="f-thin" x1="42" y1="${Y(mm)}" x2="56" y2="${Y(mm)}"/><text class="f-sm" style="font-size:15px" x="38" y="${Y(mm)+5}" text-anchor="end">${mm}</text>`;
  for(let mm=0;mm<=90;mm+=2)g+=`<line class="f-thin" x1="${mm%10?50:42}" y1="${Y(mm)}" x2="56" y2="${Y(mm)}"/>`;
-  return`<svg viewBox="0 0 340 260" role="img" aria-label="${esc(opt.aria)}">${g}</svg>`;}
+  return`<svg viewBox="0 0 340 280" role="img" aria-label="${esc(opt.aria)}">${g}</svg>`;}
 const DIAG={
  tlc:()=>plate([[75,PIG.car.c,"spot 1"],[44,PIG.cha.c,"spot 2"],[34,PIG.chb.c,"spot 3"],[22,PIG.xan.c,"spot 4"]],80,{aria:"A thin-layer chromatography plate with a ruler. Solvent front at 80 mm; spots at 75, 44, 34 and 22 mm."}),
  unknown:()=>plate([[80,PIG.car.c,"spot P"],[55,PIG.cha.c,"spot Q"],[38,PIG.chb.c,"spot R"],[0,PIG.red.c,"spot S"]],84,{aria:"A paper chromatogram with a ruler. Solvent front at 84 mm; spots at 80, 55, 38 and 0 mm."}),
