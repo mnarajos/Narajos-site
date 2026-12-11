@@ -1105,7 +1105,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<fieldset class="q"><legend>${t.q}</legend>${shuffled(t.opts.length,hash(t.id)).map(i=>`<label class="opt${res&&t.opts[i].ok?" right":""}${res?" out":""}"><input type="checkbox" data-multi="${t.id}" value="${i}"${sel.includes(i)?" checked":""}${res?" disabled":""}><span class="otext">${t.opts[i].t}</span></label>`).join("")}</fieldset>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   if(fb)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><ul>${fb.map(f=>`<li>${f}</li>`).join("")}</ul></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="multi" data-id="${t.id}">Check</button></div><p class="msg" id="m-${t.id}"></p></div>`;}
  if(t.type==="control"){const res=ST.res[t.id],r=t.m?taskRun(t):true;if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
@@ -1125,7 +1125,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+hintBtn(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
-  if(editing)return h+`<p class="spec">Write 2–4 sentences, then review them against the criteria.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Review answer</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+  if(editing)return h+hintBtn(t)+`<p class="spec">Write 2–4 sentences, then review them against the criteria.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Review answer</button></div><p class="msg" id="m-${t.id}"></p></div>`;
   h+=`<div class="crit"><p><b>Self-review (not marked automatically).</b> Tick each point you made.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Edit answer</button>`;
   if(res)return h+`<p class="spec">Review complete. You identified ${res.slice(5)} points in your answer.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
@@ -1438,29 +1438,38 @@ const SECTIONS=[
 /* ---------------- Apply: no runs needed ---------------- */
 {id:"apply",area:"apply",name:"Unfamiliar data and methods",model:"lab",help:false,intro:"New graphs, methods and plans, with less support. No simulation runs are needed.",tasks:[
  {id:"a1",type:"num",panel:{diag:"cent"},title:"Supernatant readings",skill:"Read an unfamiliar calibration graph",unit:"mmol dm⁻³",tol:.2,
+  hint:"Find the sample’s absorbance on the vertical axis. How can the line give a concentration?",
   v:[{q:"Use the calibration line to find the glucose concentration of sample S. 1 decimal place.",ans:()=>Math.round(readOff(DCENT,.42,"straight","A")*10)/10,errs:()=>[[10-Math.round(readOff(DCENT,.42,"straight","A")*10)/10,"Absorbance falls as concentration rises on this graph."]],why:()=>`About ${readOff(DCENT,.42,"straight","A").toFixed(1)} mmol dm⁻³.`}]},
  {id:"a2",type:"mcq",panel:{diag:"cent"},title:"Why centrifuge?",skill:"Explain a method variant",
+  hint:"What does spinning separate, and what could suspended particles do to light?",
   v:[{q:"Why did the student centrifuge the tubes and measure the supernatant?",opts:[K("To remove precipitate that would scatter the light"),O("To mix the precipitate evenly through the liquid","Centrifuging separates; it does not mix."),O("To speed up the reaction with the glucose","The reaction happened in the water bath."),O("To cool the tubes down before they are read","That is not what a centrifuge does.")],
     why:"Centrifuging packs the precipitate at the bottom, so the reading of the clear supernatant measures the remaining blue Cu²⁺ without interference from suspended precipitate."}]},
  {id:"a3",type:"num",panel:{diag:"trans"},title:"Reading % transmission",skill:"Read a calibration curve plotted as % transmission",unit:"mmol dm⁻³",tol:.4,
+  hint:"Find the sample’s transmission on the vertical axis. How can the curve give a concentration?",
   v:[{q:"Sample W has 50% transmission. Use the curve to find its glucose concentration. 1 decimal place.",ans:()=>Math.round(readOff(DTRANS,DTRANS.unk[0].A,"curve","T")*10)/10,errs:()=>[],why:()=>`About ${readOff(DTRANS,DTRANS.unk[0].A,"curve","T").toFixed(1)} mmol dm⁻³.`}]},
  {id:"a4",type:"multi",panel:{diag:"flawed"},title:"Diagnose a method",skill:"Identify errors in an unfamiliar method",
+  hint:"Compare how standards and samples are handled, and consider what might change a reading.",
   q:"Which steps would make the urine results unreliable? Select all that apply.",
   opts:[{t:"Different volumes of Benedict's for urine and standards",ok:true,fb:"Different amounts of Cu²⁺."},{t:"Urine tubes heated for 2 minutes less",ok:true,fb:"Less reaction than the standards had."},{t:"Holding cuvettes by the clear sides",ok:true,fb:"Fingerprints scatter light."},{t:"Leaving the urine tubes to stand for 30 minutes",ok:true,fb:"The precipitate settles."},{t:"Zeroing with the heated 0 mmol dm⁻³ tube",ok:false,fb:"That is the AQA handbook's blank."},{t:"Using a 600 nm filter",ok:false,fb:"The handbook's filter for qualitative Benedict's."}],
   why:"Four steps treat the urine differently from the standards, or add error to the readings."},
  {id:"a5",type:"num",title:"Another serial dilution",skill:"Calculate concentrations in an unfamiliar serial dilution",unit:"mmol dm⁻³",tol:.0011,
+  hint:"What happens to the concentration at each 1-in-10 step, and how many steps are there?",
   v:[{q:"A 20 mmol dm⁻³ stock is diluted 1 in 10 three times in a row. What is the final concentration?",ans:()=>.02,errs:()=>[[.2,"That is after 2 steps."],[2,"That is after 1 step."],[6.67,"Each step divides by 10."]],why:()=>"20 → 2 → 0.2 → 0.02 mmol dm⁻³."}]},
  {id:"a6",type:"mcq",title:"Glucose in urine",skill:"Link the practical to kidney function",
+  hint:"What normally happens to glucose in the filtrate, and could that process have a limit?",
   v:[{q:"Why can the urine of a person with untreated diabetes contain glucose?",opts:[K("Filtrate glucose exceeds what PCT carriers can reabsorb"),O("Glucose molecules are too large to pass into the filtrate","Glucose is small enough to be filtered."),O("Insulin is needed to filter glucose out of the blood","Filtration does not need insulin."),O("The loop of Henle secretes extra glucose","Glucose is normally all reabsorbed in the PCT.")],
     why:"Blood glucose is so high that the co-transport proteins in the proximal convoluted tubule are saturated, so some glucose stays in the filtrate."}]},
  {id:"a7",type:"mcq",title:"A different test",skill:"Apply the idea of a reagent blank to a new context",
+  hint:"What components are present in standards besides the substance being measured?",
   v:[{q:"Biuret reagent and a colorimeter are used to find the protein concentration in urine. Which blank cancels the reagent's own colour?",opts:[K("Water plus biuret reagent, treated like the standards"),O("Distilled water on its own, in a clean and dry cuvette","Water does not cancel the reagent's colour; that is included in every reading, though a calibration can still work if all readings share it."),O("The most concentrated of the protein standards","That would make the standards read below zero; it is not a reference for protein-free solution."),O("An empty cuvette, with no liquid in it at all","Air is not like the samples, and it cancels nothing.")],
     why:"A reagent blank (water plus biuret, treated like the standards) cancels the reagent's own colour, as the heated 0 tube does for Benedict's. Distilled water is a different reference: it leaves the reagent's colour in every reading."}]},
  {id:"a8",type:"multi",title:"Plan an investigation",skill:"Plan a reliable calibration for an unfamiliar sample",
+  hint:"How could the sample be brought within the standards, and how would the result be converted back?",
   q:"A sample is expected to contain 20 to 40 mmol dm⁻³ glucose. Which steps belong in a reliable plan? Select all that apply.",
   opts:[{t:"Dilute the sample 1 in 4 as a first attempt",ok:true,fb:"20 to 40 should become 5 to 10; check the reading really is within the standards."},{t:"Treat the diluted sample exactly like the standards",ok:true,fb:"Same volumes, heating and reading."},{t:"Check the diluted reading is within the standards, then multiply by the dilution factor",ok:true,fb:"Converts back to the original sample, once you know the reading can be trusted."},{t:"Repeat the test and use a mean",ok:true,fb:"Repeats reduce the effect of random error."},{t:"Make standards up to 40 from the 10 mmol dm⁻³ stock",ok:false,fb:"Dilution cannot make anything above 10."},{t:"Read the undiluted sample by extending the curve",ok:false,fb:"That is extrapolating beyond the standards."}],
   why:"Dilute into range, treat identically, convert back and repeat."},
  {id:"a9",type:"write",title:"Evaluate a conclusion",skill:"Evaluate a conclusion drawn from calibration data",
+  hint:"What does this urine test measure, and what else affects how confidently it can support a diagnosis?",
   q:"In a hypothetical case, a student uses qualitative Benedict's to estimate a urine sample at 7.0 mmol dm⁻³. The calibration curve flattens at higher concentrations. The student concludes that the person has diabetes. Evaluate this conclusion.",
   crit:[{t:"Glucose in urine may be consistent with diabetes, but there are other possible causes"},{t:"It is one sample: repeat it"},{t:"The reading is uncertain (the curve is flatter here; method errors)"},{t:"Benedict’s also responds to other reducing sugars"},{t:"Diagnosis needs further tests, such as blood glucose"}],
   model:"Glucose in urine may be consistent with diabetes but can have other causes, so it warrants further investigation rather than a diagnosis. Benedict’s also detects other reducing sugars. It is one sample, and the reading is uncertain because the curve is flatter at higher concentrations and the method has errors. Repeats and further tests, such as blood glucose measurements, would be needed before diagnosing diabetes."}]}];
