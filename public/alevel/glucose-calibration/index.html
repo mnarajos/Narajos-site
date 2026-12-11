@@ -850,7 +850,7 @@ function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm
  const issue=!r.live&&gLine!=="none"?calibrationIssue(r,gLine,gY):"";$("#gnote").textContent=(cr.status==="measuring"&&!r.live?"A new run is being measured; this graph remains linked to the current question. ":"")+(issue?issue+" Concentrations are withheld. ":gLine==="dots"?"Joined points can follow measurement noise; check the trend. ":"")+(r.live?"Plotting as each reading comes in. ":`Showing run ${r.id}: ${cshort(r.s)}. `)+(gLine==="none"?"Choose a line to draw through the standards.":gl?"Construction lines are switched off for this task: read the graph yourself.":guides?"Construction lines go across from each sample's reading to your line, then down to the concentration axis.":"Turn on construction lines to read each sample off your line.");}
 const GCTRL=[["gline","Line through the standards",[["none","No line"],["curve","Curve of best fit"],["straight","Straight line of best fit"],["dots","Join the points"]]],["gy","Plot",[["A","Absorbance"],["T","% transmission"]]]];
 $("#gctrls").innerHTML=GCTRL.map(([k,l,o])=>`<fieldset><legend class="cl">${l}</legend><div class="seg">${o.map(([v,t])=>`<label><input type="radio" name="${k}" value="${v}"${(k==="gline"?gLine:gY)===v?" checked":""}><span>${t}</span></label>`).join("")}</div></fieldset>`).join("");
-$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gline")gLine=i.value;if(i.name==="gy")gY=i.value;gDraw();renderResults();save();});
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gline")gLine=i.value;if(i.name==="gy")gY=i.value;const at=activeTask();if(at&&at.type==="control"){ST.graphPick=ST.graphPick||{};ST.graphPick[at.id]={line:gLine,axis:gY};}gDraw();renderResults();save();});
 $("#gguide").onclick=()=>{guides=!guides;renderTasks();};
 
 /* ---------- results ---------- */
@@ -1110,7 +1110,7 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   h+=`<p><b>${t.q}</b></p>`;
   if(res)return h+`<div class="fb good${nw(t.id)}"><h3>Correct.</h3><p>${t.why}</p></div>${nextBtn(t)}</div>`;
   const wm=ST.wr[t.id];if(wm)h+=`<div class="fb bad${nw(t.id)}"><h3>Not quite.</h3><p>${wm}</p></div>`;
-  return h+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
+  return h+hintBtn(t)+`<div class="row"><button type="button" class="btn primary" data-act="ctl" data-id="${t.id}">Check</button></div></div>`;}
  if(t.type==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,res=ST.res[t.id];
   if(t.m&&!r)return h+`<p>${t.missing}</p>${needLine(t,help)}</div>`;
   if(t.worked)h+=`<div class="worked"><p class="wlab">Worked example</p>${t.worked}</div>`;
@@ -1149,7 +1149,7 @@ function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p cla
 let shownFor=null;
 function syncTaskView(at){// graph shows the run the task uses; reading tasks use the curve of best fit; construction lines count as help
  const tr=at&&at.m&&(at.type==="num"||at.type==="predict"||at.type==="control"||at.type==="run")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
- if(at&&at.line&&at.id!==shownFor&&gLine!==at.line){gLine=at.line;$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
+ if(at&&at.line&&at.id!==shownFor){const saved=at.type==="control"&&ST.graphPick&&ST.graphPick[at.id];gLine=saved?saved.line:at.line;$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
  const wantY=at&&(at.gy||(at.read?"A":null));if(wantY&&at.id!==shownFor&&gY!==wantY){gY=wantY;$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);}
  shownFor=at&&at.id;const lockedGraph=!!(at&&at.read&&tr);$$("#gctrls input").forEach(i=>i.disabled=lockedGraph);const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
  if(at&&at.read&&tr&&guides&&!gl&&gLine!=="none"&&!ST.res[at.id])ST.peek[at.id]=1;
@@ -1259,6 +1259,7 @@ const SECTIONS=[
   opts:[{t:"Volume of sample (2 cm³)",ok:true,fb:"Less sample means less glucose."},{t:"Volume of Benedict's (2 cm³)",ok:true,fb:"More Benedict's means more Cu²⁺."},{t:"Water bath temperature",ok:true,fb:"Temperature changes how much reacts in the time."},{t:"Heating time",ok:true,fb:"Less time, less reaction."},{t:"Shaking and time before reading",ok:true,fb:"The precipitate settles."},{t:"Filter",ok:true,fb:"Absorbance depends on the wavelength."},{t:"Glucose concentration",ok:false,fb:"That is the independent variable: it must differ."},{t:"Colour after heating",ok:false,fb:"The colour is what you are measuring."}],
   why:"Keeping these conditions matched helps make the sample readings comparable with the standards. Random variation and other reducing sugars can still affect a reading."},
  {id:"c5",type:"control",m:"lab",need:N({}),filt:full,line:"none",title:"Choose the line",skill:"Choose a suitable line for a calibration graph",missing:"You need a run with the AQA set-up.",
+  hint:"Does the pattern follow a constant rate of change across the whole range?",
   q:"Under the graph, choose the line for your calibration graph, then press Check.",get:()=>gLine,ok:"curve",
   fb:{none:"Choose a line under the graph first.",straight:"A straight line misses the pattern: your points curve, so the line runs above some points and below others.",dots:"Joining the points copies every small error in the readings. A line of best fit shows the trend."},
   why:"Your points curve, so a smooth curve of best fit shows the trend without following every small error."},
