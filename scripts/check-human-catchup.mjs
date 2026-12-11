@@ -10,6 +10,16 @@ export async function checkHumanCatchup(browser, base) {
   page.on("pageerror", error => errors.push(error.message));
   let visits = 0;
   const open = route => page.goto(base + "/human-biology/?check=" + (++visits) + "#" + route);
+  // Show answer needs one checked attempt as well as Hint.
+  const wrongAttempt = async () => {
+    const correct = await page.evaluate(() => {
+      const task = document.querySelector(".k-question-view h1").textContent.trim();
+      return window.KeystoneHumanChallenges.questions.find(q => q.stem.includes(task)).correct;
+    });
+    await page.locator(`input[name="kchoice"]:not([value="${correct}"])`).first().check();
+    await page.getByRole("button", { name: "Check", exact: true }).click();
+    await page.getByRole("button", { name: "Try again", exact: true }).click();
+  };
   const stage = name => page.locator('[data-hb-stage="' + name + '"]');
   const feedback = (loc, kind) => loc.locator('[data-learning-feedback="' + kind + '"]');
   async function help(loc) {
@@ -320,8 +330,9 @@ export async function checkHumanCatchup(browser, base) {
     await page.locator(".k-question-view").waitFor();
     assert.deepEqual((await saved(practiceKey)).queue, standard.queue);
 
+    await wrongAttempt();
     await page.getByRole("button", { name: "Hint" }).click();
-    await page.getByRole("button", { name: /Show answer/ }).click({timeout: 15000});
+    await page.getByRole("button", { name: "Show answer", exact: true }).click({timeout: 15000});
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
     await page.getByRole("heading", { name: "Microscopy and cell measurements", exact: true }).waitFor();
     // Reteach returns to the one-page lesson, which offers the way back to the question set.
@@ -336,8 +347,9 @@ export async function checkHumanCatchup(browser, base) {
     const build = await saved(buildKey);
     assert.equal(build.queue.length, 4);
     assert.equal(build.returnTo, "catchup/f171/4.2.1");
+    await wrongAttempt();
     await page.getByRole("button", { name: "Hint" }).click();
-    await page.getByRole("button", { name: /Show answer/ }).click({timeout: 15000});
+    await page.getByRole("button", { name: "Show answer", exact: true }).click({timeout: 15000});
     const queueWithRetry = (await saved(buildKey)).queue;
     assert.deepEqual(queueWithRetry.slice(0, build.queue.length), build.queue);
     await page.getByRole("link", { name: "Reteach", exact: true }).click();
@@ -525,7 +537,7 @@ export async function checkHumanCatchup(browser, base) {
     assert(await page.getByText(/Random allocation reduces systematic differences/).first().isVisible());
     assert.equal(await page.locator('a[href="#' + f177Route + '"]').count(), 1, "Show just one return to the same question");
     await page.getByRole("link", { name: "Resume question set" }).press("Enter");
-    await page.getByRole("heading", { name: "Not yet" }).waitFor();
+    await page.getByRole("heading", { name: "Not quite." }).waitFor();
     assert.equal((await saved(f177Key)).outcomes[0], "incorrect");
 
     for (const width of [320, 390, 768, 1280]) {

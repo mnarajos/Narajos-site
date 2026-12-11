@@ -720,13 +720,15 @@ function hintFor(q){
  if(Array.isArray(q.hints))return q.hints.find(function(h){return typeof h==="string"&&h.trim()&&!/rule out|eliminat|decide which explanation is scientifically accurate before looking at the reasons/i.test(h);})||null;
  return null;
 }
+/* Show answer needs a Hint, the wait after it, and one checked attempt. */
+function helpReady(state){return !!state.openedAt&&!!state.attempted&&Date.now()-state.openedAt>=HINT_DELAY;}
 function updateHintButton(){
- if(!session||!visible||session.phase!=="ask")return;
- var b=main.querySelector('[data-k-action="help"]'),state=supportState();
+ if(!session||!visible)return;
+ var b=main.querySelector('[data-k-action="help"],[data-k-action="help-reveal"]'),state=supportState();
  if(b){
-  var ready=!!state.openedAt&&Date.now()-state.openedAt>=HINT_DELAY;
+  var ready=helpReady(state);
   var wasHidden=b.hidden;b.hidden=!ready;
-  var status=main.querySelector("[data-help-status]");if(status&&ready&&wasHidden)status.textContent="Help is now available.";
+  var status=main.querySelector("[data-help-status]");if(status&&ready&&wasHidden)status.textContent="Show answer is now available.";
  }
 }
 function startHintTimer(){
@@ -746,7 +748,7 @@ function showNextHint(){
 }
 function showHelp(){
  if(!session||session.phase!=="ask")return;
- var state=supportState();if(!state.openedAt||Date.now()-state.openedAt<HINT_DELAY)return;
+ var state=supportState();if(!helpReady(state))return;
  readForm();state.help=true;session.hintsUsed[current().id]=1;save();drawQuestion();
  var help=main.querySelector('[data-help-content]');if(help)help.focus();
 }
@@ -910,7 +912,7 @@ function drawQuestion(animateFeedback=false){
   h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">Review and improve</h2><p>'+reviewCount+' '+(q.type==="order"?(reviewCount===1?"position needs":"positions need"):(reviewCount===1?"row needs":"rows need"))+' another look. Your choices are saved.</p><p>'+esc(correctionCue(q,rows))+'</p>'+(hint?'<p>'+esc(hint)+'</p>':'')+'</div>';
  }
  else if(session.lastResult===false&&!session.wasSkipped){
-  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+(q.type==="short"?'Answer not recognised':'Not yet')+'</h2>'+
+  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+(q.type==="short"?'Answer not recognised':'Not quite.')+'</h2>'+
    (q.type==="short"?'<p>Your wording did not match the accepted terms. Try another term or use support to compare your answer.</p>':'<p>Review your response and try again.</p>')+
    (safeRetryFeedback(q,a)||(hint?'<p>'+esc(hint)+'</p>':'<p>Review the relevant teaching and reconsider the question.</p>'))+'</div>';
  }
@@ -918,7 +920,7 @@ function drawQuestion(animateFeedback=false){
   var correct=session.lastResult===true,subjective=!session.wasSkipped&&(session.lastResult===null||q.type==="written");
   var unknown=!!session.wasSkipped;
   var neutral=unknown||subjective;
-  var header=unknown?icon("book")+"Explanation":subjective?icon("book")+"Check your explanation":icon("alert")+"Not yet";
+  var header=unknown?icon("book")+"Explanation":subjective?icon("book")+"Check your explanation":icon("alert")+"Not quite.";
   if(correct){
    const outcome=session.outcomes[session.index];
    const earlierIndex=session.queue.slice(0,session.index).lastIndexOf(q.id);
@@ -949,22 +951,22 @@ function drawQuestion(animateFeedback=false){
  var catchup=window.KeystoneHumanCatchup?.reteachFor(q,a);
  // The grouped Learn link remains available after success. Avoid a second
  // teaching prompt there, while retaining targeted Reteach during support and retry.
- if(catchup&&!((tissue||learning)&&showing&&session.lastResult===true))h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
+ var reteachButton=catchup&&!((tissue||learning)&&showing&&session.lastResult===true)?'<a class="button secondary k-reteach-button" href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a>':'';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
- if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Show answer the answer</button>':'')+'</div>';
- else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button></div>';
- else if(session.lastResult===false&&!session.wasSkipped)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button><button class="button secondary" data-k-action="next" type="button">Continue →</button></div>';
- else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button></div>';
- else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button></div>';
- else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&(session.lastResult===true||((tissueSection[1].startsWith("2.")||tissueSection[1].startsWith("3."))&&q.type==="written"&&["reviewed","review-needs-work"].includes(session.outcomes[session.index])))?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button></div>';
+ if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+reteachButton+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
+ else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button>'+reteachButton+'</div>';
+ else if(session.lastResult===false&&!session.wasSkipped)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint-retry">Hint</button>':'')+reteachButton+(state.openedAt?'<button class="button secondary" type="button" data-k-action="help-reveal"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
+ else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button>'+reteachButton+'</div>';
+ else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button>'+reteachButton+'</div>';
+ else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&(session.lastResult===true||((tissueSection[1].startsWith("2.")||tissueSection[1].startsWith("3."))&&q.type==="written"&&["reviewed","review-needs-work"].includes(session.outcomes[session.index])))?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button>'+reteachButton+'</div>';
  h+='</div><p class="k-question-footer">Topic '+q.area+' · '+esc(areaName(q.unit,q.area))+(q.knowledgeOnly?' · Knowledge practice only':q.samAligned?' · Skills reflected in OCR sample material':' · Specification coverage')+' · Original question</p></div>';
  show(h);
  // Only individually reviewed incidental definitions are available on Hint.
  // Assessed terms remain restricted, including in the glossary search.
  var paper=main.querySelector('.k-question-paper');
  if(paper&&window.SiteVocabulary)window.SiteVocabulary.setAssessment(paper,{incidental:state.openedAt&&q.wordHelp&&Array.isArray(q.wordHelp.incidental)?q.wordHelp.incidental:[]});
- if(!showing&&state.openedAt&&!state.help)startHintTimer();
+ if(state.openedAt&&!state.help&&(!showing||(session.lastResult===false&&!session.wasSkipped)))startHintTimer();
 }
 function norm(s){return String(s||"").normalize("NFKC").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,"").replace(/\s+/g," ");}
 function validateAnswer(q,a){
@@ -1077,6 +1079,7 @@ function check(skip){
  var a=readForm()||{},v=validateAnswer(q,a);
  if(!skip&&!v.ready){if(v.incompatibleUnit){a.unitCorrection ||= a.text;save();}var msg=main.querySelector(".k-error");if(!msg){msg=document.createElement("p");msg.className="k-error";msg.setAttribute("role","alert");main.querySelector(".k-foot-actions").prepend(msg);}msg.textContent=v.msg||"Choose an answer before checking.";return;}
  session.lastResult=skip?false:v.correct;
+ if(!skip&&v.correct===false)supportState().attempted=true;
  session.wasSkipped=!!skip;
  session.phase="feedback";
  if(skip)record(q,"revealed");
@@ -1252,6 +1255,12 @@ main.addEventListener("click",function(e){
   session.phase="feedback";session.lastResult=false;session.wasSkipped=true;record(current(),"revealed");next();return;
  }
  if(btn.dataset.kAction==="retry"){delete session.outcomes[session.index];session.phase="ask";save();drawQuestion();}
+ // Hint after a wrong answer: return to the question with its hint open.
+ if(btn.dataset.kAction==="hint-retry"&&session.phase==="feedback"&&session.lastResult===false&&!session.wasSkipped){delete session.outcomes[session.index];session.phase="ask";save();showNextHint();return;}
+ // Show answer after a wrong answer: reveal it, record it as revealed, and let the question return later.
+ if(btn.dataset.kAction==="help-reveal"&&session.phase==="feedback"&&session.lastResult===false&&!session.wasSkipped&&helpReady(supportState())){
+  delete session.outcomes[session.index];session.wasSkipped=true;session.hintsUsed[current().id]=1;record(current(),"revealed");save();drawQuestion();focusFeedback();return;
+ }
  if(btn.dataset.kAction==="check")check(false);
  if(btn.dataset.kAction==="reveal")check(false);
 

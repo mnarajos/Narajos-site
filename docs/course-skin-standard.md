@@ -12,8 +12,11 @@ Skin values live in `public/assets/course-skins.css`, keyed by the course class 
 
 - Body text: Poppins, 16px, left-aligned, ink `#24323e`. Question stem 18px, weight 600. Options 16px and at least 48px tall. Buttons 48px tall, 16px, weight 600. Font sizes, alignment, indentation and line spacing never differ by course.
 - Tabs in this order: Learn, Revise, Challenge.
-- After a correct answer: **Continue** (filled), then **Reteach** (outlined). After a wrong answer: **Try again** (filled), then **Hint**, then **Reteach** (outlined).
+- Before answering: **Check** (filled), then **Hint**, **Reteach** and **Show answer** (outlined). After a wrong answer: **Try again** (filled), then **Hint**, **Reteach** and **Show answer**. There is no way to skip a wrong answer without seeing the answer.
+- After a correct answer where questions come one at a time: **Continue** or **Next question** (filled), then **Reteach**. On a one-page Learn lesson the buttons disappear after a correct answer, because the lesson carries on below.
+- **Show answer** must not become a crutch. It appears 10 seconds after **Hint** is opened, with no countdown. In Revise and Challenge it also needs one checked attempt, and a question whose answer was shown comes back later in the set. A Learn question with no hint offers it after a wrong answer.
 - One filled button per screen. It means "do this next". Buttons keep their words; icons are never used alone.
+- The wrong-answer heading is "Not quite." in every route.
 - Correct is green `#17672f` on `#e4f3e8`. Wrong is red `#a3221a` on `#fbe9e7`. These are the same in every course and are used for nothing else. A wrong answer is never animated or celebrated.
 - "Question n of N" appears only inside a frame that steps through several questions one at a time. It does not appear on questions spread down a page.
 - A plain panel means read. A tinted or bordered question panel means answer.
