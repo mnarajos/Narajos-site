@@ -1149,7 +1149,7 @@ function hubHTML(){const ix=inArea("explore");let h=`<div class="sechead"><p cla
 let shownFor=null;
 function syncTaskView(at){// graph shows the run the task uses; reading tasks use the curve of best fit; construction lines count as help
  const tr=at&&at.m&&(at.type==="num"||at.type==="predict"||at.type==="control"||at.type==="run")?taskRun(at):null;if(tr&&showRun!==tr)showRun=tr;
- if(at&&at.line&&at.id!==shownFor){const saved=at.type==="control"&&ST.graphPick&&ST.graphPick[at.id];gLine=saved?saved.line:at.line;$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
+ if(at&&at.line&&at.id!==shownFor){const saved=at.type==="control"&&ST.graphPick&&ST.graphPick[at.id];gLine=saved?saved.line:at.line;$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);}
  const wantY=at&&(at.gy||(at.read?"A":null));if(wantY&&at.id!==shownFor&&gY!==wantY){gY=wantY;$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);}
  shownFor=at&&at.id;const lockedGraph=!!(at&&at.read&&tr);$$("#gctrls input").forEach(i=>i.disabled=lockedGraph);const gl=guidesLocked();$("#gguide").disabled=gl;$("#gguide").textContent=guides&&!gl?"Hide construction lines":"Show construction lines";$("#gguide").setAttribute("aria-pressed",guides&&!gl);
  if(at&&at.read&&tr&&guides&&!gl&&gLine!=="none"&&!ST.res[at.id])ST.peek[at.id]=1;
