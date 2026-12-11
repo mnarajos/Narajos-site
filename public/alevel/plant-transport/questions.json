@@ -477,7 +477,7 @@
           "id": "d",
           "marks": 2,
           "prompt": "A student says that detecting radioactivity in the sap proves that the sap contains labelled sucrose. Explain why this conclusion is not justified.",
-          "hint": "The question states what else may happen to the labelled carbon.",
+          "hint": "What does detecting radioactive carbon show, and how could you identify the molecule carrying it?",
           "points": [
             "Radioactivity shows that the sap contains ¹⁴C, but the labelled carbon could be present in several organic substances.",
             "The sap would need to be analysed to identify which substance contains the label."
