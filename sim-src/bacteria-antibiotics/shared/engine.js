@@ -26,8 +26,21 @@ const SKEY="nj-rp6-v1";
 //@@ human
 const SKEY="nj-hb-micro-v1";
 //@@ end
+//@@ alevel
+try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);
+ const v=d.dilution;if(v&&typeof v==="object"){
+  wd.made=Number.isInteger(v.made)?Math.max(0,Math.min(7,v.made)):0;wd.tube=Number.isInteger(v.tube)&&v.tube>=4&&v.tube<=7?v.tube:6;
+  wd.n=Number.isInteger(v.n)&&v.n>=0?v.n:0;wd.anim=Number.isFinite(v.anim)&&v.anim>0&&v.anim<8?v.anim:0;
+  const p=v.plate,run=p&&Number.isInteger(p.tube)&&Number.isInteger(p.seed)&&cRuns.find(r=>r.s&&r.s.ev==="dil"&&r.d&&r.d.tube===p.tube&&r.d.seed===p.seed);
+  if(run){wd.plate=dilPlate(p.tube,p.seed);wd.t=Number.isFinite(v.t)?Math.max(0,Math.min(48,v.t)):0;wd.play=!!v.play&&wd.t<48;wd.marks=Array.isArray(v.marks)?[...new Set(v.marks.filter(i=>Number.isInteger(i)&&i>=0&&i<wd.plate.cols.length))]:[];}
+ }
+ const k=d.concentration;if(k&&typeof k==="object"){wn.n=Number.isInteger(k.n)&&k.n>=0?k.n:0;const run=Number.isInteger(k.seed)&&cRuns.find(r=>r.s&&r.s.ev==="conc"&&r.d&&r.d.seed===k.seed);if(run){wn.plate=concPlate(k.seed);wn.t=Number.isFinite(k.t)?Math.max(0,Math.min(48,k.t)):0;wn.play=!!k.play&&wn.t<48;}}
+}}catch(e){}
+function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns.slice(-30),cid:cId,dilution:{made:wd.made,tube:wd.tube,n:wd.n,anim:wd.anim,plate:wd.plate?{tube:wd.plate.tube,seed:wd.plate.seed}:null,t:wd.t,play:wd.play,marks:wd.marks},concentration:{n:wn.n,seed:wn.plate?wn.plate.seed:null,t:wn.t,play:wn.play}}));}catch(e){}}
+//@@ human
 try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);}}catch(e){}
 function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns.slice(-30),cid:cId}));}catch(e){}}
+//@@ end
 const WKEV={contam:1,dil:1,dmade:1,well:1,conc:1};
 function setOK(m,n){return n&&WKEV[n.ev]?true:!!cr&&cr.step<6;}
 function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
