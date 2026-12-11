@@ -1236,7 +1236,7 @@ const ICON={
  heat:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="6" y="18" width="48" height="22" rx="3"/><path d="M14 14 q3 -4 0 -8 M30 14 q3 -4 0 -8 M46 14 q3 -4 0 -8"/><text x="30" y="34" text-anchor="middle" class="ict">90 °C</text></g></svg>',
  col:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><rect x="8" y="10" width="44" height="30" rx="4"/><rect x="16" y="4" width="8" height="12" class="icb"/><rect x="30" y="18" width="16" height="10" rx="2"/></g></svg>',
  graph:'<svg viewBox="0 0 60 44" aria-hidden="true"><g class="ic"><path d="M10 6 V38 H54"/><path d="M10 38 C18 18 30 12 50 9" class="icc"/><path d="M30 13 V38" stroke-dasharray="3 2"/></g></svg>'};
-const STRIP=`<ol class="strip">${[["dil","Dilute the 10 mmol dm⁻³ standard: 0 to 10"],["ben","2 cm³ Benedict's in every tube"],["heat","All tubes together, 4 min"],["col","Zero with a blank, then read each tube"],["graph","Plot, draw the line, read the samples"]].map(([k,t],i)=>`<li><span class="sn">${i+1}</span>${ICON[k]}<span>${t}</span></li>`).join("")}</ol>`;
+const STRIP=`<ol class="strip">${[["dil","Dilute the 10 mmol dm⁻³ standard: 0 to 10"],["ben","2 cm³ Benedict's in every tube"],["heat","Heat all tubes together at 90&nbsp;°C for 4 min"],["col","Zero with a blank, then read each tube"],["graph","Plot, draw the line, read the samples"]].map(([k,t],i)=>`<li><span class="sn">${i+1}</span>${ICON[k]}<span>${t}</span></li>`).join("")}</ol>`;
 const SECTIONS=[
 /* ---------------- Core investigation ---------------- */
 {id:"core",area:"core",name:"The AQA method, start to finish",model:"lab",help:true,intro:"Make standards, test them with Benedict's, measure absorbance, plot a calibration curve and read the urine samples.",
