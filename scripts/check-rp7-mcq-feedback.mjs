@@ -9,21 +9,21 @@ const expected = {
   "l3:1": [[/0\.35.*retained/, /0\.35.*stuck/i], [/1\.00.*front/, /falls behind.*front/i], [/without.*mass/, /mass is not needed/i]],
   "l4:0": [[/spots.*dry/, /without solvent.*stop moving/i], [/pencil.*dry/, /pencil works on dry paper/i], [/increases.*Rf/, /does not change.*distance/i]],
   "l4:1": [[/travel further/, /spots have stopped moving/i], [/reveals.*front/, /front is marked separately/i], [/stops.*spreading/, /spots stop spreading/i]],
-  "l9:0": [[/deeper solvent/, /cover.*starting line.*dissolve/i], [/larger.*wider/, /bigger spots overlap more/i], [/earlier.*closer/, /earlier.*closer/i]],
+  "l9:0": [[/deeper solvent/, /cover.*starting line.*dissolve/i], [/larger.*wider/, /loaded area.*width.*spot/i], [/earlier.*closer/, /earlier.*closer/i]],
   "l9:1": [[/smaller spots.*harder/, /small.*spots.*see.*separated/i], [/equal run length/, /gap.*same.*spot sizes differ/i], [/equal Rf.*widths/, /same Rf.*centres.*wider spots/i]],
   "l10:0": [[/certain.*closest/, /supports.*identification.*cannot prove/i], [/new pigment/, /Rf values can differ/i], [/no inference/i, /Rf and colour support/i]],
   "e4:0": [[/smear.*quickly/, /crushing affects the spot/i], [/molecules.*fragments/, /breaks cells.*not change.*molecules/i], [/below.*solvent/, /above the solvent/i]],
   "e4:1": [[/propanone only/, /propanone.*spots run together/i], [/shorten.*faint/i, /already faint.*too little pigment/i], [/front later/, /later.*does not add pigment.*front/i]],
-  "k1:0": [[/Rf is higher/, /further.*solvent/i], [/overlap more/, /overlap.*harder to measure/i], [/different pigments/, /same leaf.*same solvent/i]],
+  "k1:0": [[/Rf is higher/, /further.*solvent/i], [/overlap more/, /neighbouring spots.*less well separated/i], [/different pigments/, /same leaf.*same solvent/i]],
   "k1:1": [[/short runs.*incorrect/, /ratio.*short runs.*same Rf/i], [/overlapping spot.*centre/, /overlapping spots.*no distinct.*centres/i], [/double.*new run/i, /doubling.*not a new observation.*times do not simply double/i]],
   "k2:0": [[/Rf is fixed/, /not fixed across solvents.*matched conditions/i], [/mass.*lighter/, /does not make pigment molecules lighter.*partitioning/i], [/darkness.*different amounts/, /same leaf.*amount.*darkness.*solvent.*Rf/i]],
   "k2:1": [[/propanone.*further/i, /further.*not the aim/i], [/equally distinct/, /spots are bunched/i], [/water.*moves further/i, /little movement in water/i]],
-  "k3:0": [[/higher Rf/, /Rf values are the same/i], [/new pigment/, /same four spots/i], [/A.*stronger/, /stronger in B, not A/i]],
+  "k3:0": [[/higher Rf/, /Rf values are the same/i], [/new pigment/, /same four spots/i], [/A.*stronger/, /intensity.*same labelled position/i]],
   "k3:1": [[/Rf.*light absorption/, /Rf.*not light absorption/i], [/spot size.*wavelengths/, /not which wavelengths.*absorbed/i], [/neither.*carotene/, /both leaves have carotene/i]],
-  "k4:0": [[/too heavy/, /weight is not what matters/i], [/front never reaches/, /solvent passed.*starting line/i], [/chlorophyll.*converted/, /different pigment/i]],
+  "k4:0": [[/too heavy/, /solvent.*paper.*pigment movement/i], [/front never reaches/, /solvent passed.*starting line/i], [/chlorophyll.*converted/, /different pigment/i]],
   "a2:0": [[/different molecule/, /same pigments/i], [/Rf cannot change/, /both can be correct/i], [/breaks down/, /nothing here suggests breakdown/i]],
   "a5:0": [[/mass alone/, /mass alone does not determine.*solubility.*retention/i], [/front never passed/, /front passed.*starting line/i], [/omitted.*measurement/, /starting line.*distance is zero.*does not mean.*omitted/i]],
-  "a6:0": [[/new carotene/, /cannot establish when carotene was made/i], [/no chlorophyll/, /faint chlorophyll spots/i], [/stayed at the origin/, /chlorophyll spots.*usual places.*faint/i]]
+  "a6:0": [[/new carotene/, /one chromatogram.*when.*pigment.*made/i], [/no chlorophyll/, /labelled position.*concluding.*absent/i], [/stayed at the origin/, /spot.s position.*intensity/i]]
 };
 
 const html = await readFile("public/alevel/chromatography/index.html", "utf8");
