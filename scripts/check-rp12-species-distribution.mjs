@@ -86,6 +86,9 @@ try {
   await lightTask.getByRole('button',{name:/Hint/}).press('Enter');
   assert.equal(await lightTask.locator('input[data-multi="l2"][value="0"]').isChecked(),true);
   assert.match(await lightTask.locator('.hint').innerText(),/change light measurements/);
+  await lightTask.locator('input[data-multi="l2"][value="3"]').check();await lightTask.locator('[data-act="multi"]').click();
+  assert.match(await lightTask.locator('.fb.bad').innerText(),/Some correct choices are still missing/);assert.match(await lightTask.locator('.fb.bad').innerText(),/Not this one/);assert.doesNotMatch(await page.locator('#announce').innerText(),/Missing:/);
+  await lightTask.locator('input[data-multi="l2"][value="3"]').uncheck();
   for(const i of [1,2])await lightTask.locator(`input[data-multi="l2"][value="${i}"]`).check();
   await lightTask.locator('[data-act="multi"]').click();assert.match(await lightTask.innerText(),/Correct/);
   const samplingReview=await page.evaluate(()=>window.__rp12.SECTIONS.find(s=>s.id==='enum').tasks.find(t=>t.id==='n2').v[0]);
