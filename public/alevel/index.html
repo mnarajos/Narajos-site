@@ -690,6 +690,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/nutrient-cycles/learning.js"></script>
 <script src="/alevel/productivity-evidence/learning.js"></script>
 <script src="/alevel/population-evidence/challenge.js"></script>
+<script src="/alevel/hardy-challenge/challenge.js"></script>
 <script src="/alevel/replication-evidence/learning.js"></script>
 <script src="/alevel/neural-evidence/learning.js"></script>
 <script src="/alevel/hiv-evidence/learning.js"></script>
@@ -6951,7 +6952,7 @@ var _learnSeq=null;
    if(h)main.insertAdjacentHTML("beforeend",h);
   }
   function topicChallengeAvailable(t,c){
- return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
+ return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isHardyExplorerConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
 }
 function topicRouteNav(t,c,current){
  var osmosis=t==="a2"&&c.id==="osmosis";
@@ -7008,6 +7009,13 @@ function showReplicationEvidence(params,focus){
  var host=$('#replication-evidence-pilot');leaveOsmosisPilot=window.ALevelReplicationEvidence.mount(host,{task:params.get('task')});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
+function showHardyChallenge(params,focus){
+ var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a7-hardy';
+ L=null;window._tc='a7';
+ render('<p class="crumb"><a href="#topic-a7">← Topic 7</a></p><h1 id="hardy-challenge-heading">Hardy–Weinberg challenge</h1><p class="spec">AQA A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a7-hardy">Return to your question</a></p>':'')+'<div id="hardy-challenge-pilot"></div><p><a href="/alevel/independent-practice/hardy-weinberg-explorer/" target="_blank" rel="noopener noreferrer">Independent Practice: Hardy–Weinberg explorer (opens in a new tab)</a></p>',focus);
+ var host=$('#hardy-challenge-pilot');leaveOsmosisPilot=window.ALevelHardyChallenge.mount(host,{task:params.get('task')});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
 function showPopulationEvidence(concept,params,focus){
  var c=DATA.a7.byId[concept],returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a7-'+concept;
  L=null;window._tc='a7';
@@ -7062,7 +7070,7 @@ function showTopic(t,focus){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
     h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel||'Questions')+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
-   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isReplicationEvidenceConcept(t,c)||isNeuralEvidenceConcept(t,c)||isAuxinEvidenceConcept(t,c)||isTransectEvidenceConcept(t,c)||isHIVEvidenceConcept(t,c)||isEnzymeEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
+   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isHardyExplorerConcept(t,c)||isReplicationEvidenceConcept(t,c)||isNeuralEvidenceConcept(t,c)||isAuxinEvidenceConcept(t,c)||isTransectEvidenceConcept(t,c)||isHIVEvidenceConcept(t,c)||isEnzymeEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(isGeneExpressionConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/gene-expression-evidence/">Independent Practice<span class="sr-only">: DNA and protein evidence</span></a>';
    if(isEnergyConcept(t,c))h+='<a class="al-quiet-link" href="#energy-practice">Independent Practice<span class="sr-only">: energy transfers</span></a>';
    if(isNutrientConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice<span class="sr-only">: nutrient cycles</span></a>';
@@ -8506,6 +8514,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isNeuralEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-synapse(?:\?|$)/.test(hash))return true;
  if(isReplicationEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a1-replication(?:\?|$)/.test(hash))return true;
  if(isPopulationEvidenceConcept(lesson.t,lesson.c)&&new RegExp('^challenge-a7-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
+ if(isHardyExplorerConcept(lesson.t,lesson.c)&&/^challenge-a7-hardy(?:\?|$)/.test(hash))return true;
  if(isEnergyConcept(lesson.t,lesson.c)&&/^energy-practice(?:\?|$)/.test(hash))return true;
  if(isNutrientConcept(lesson.t,lesson.c)&&new RegExp('^(?:nutrient-|challenge-a5-)'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
  if(isProductivityConcept(lesson.t,lesson.c)&&new RegExp('^productivity-'+lesson.c.id+'(?:\\?|$)').test(hash))return true;
@@ -8706,6 +8715,7 @@ function route(focus){
  if((m=/^challenge-a6-synapse(?:\?(.*))?$/.exec(h)))return showNeuralEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a1-replication(?:\?(.*))?$/.exec(h)))return showReplicationEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a7-(varsel|speciation)(?:\?(.*))?$/.exec(h)))return showPopulationEvidence(m[1],new URLSearchParams(m[2]||''),focus);
+ if((m=/^challenge-a7-hardy(?:\?(.*))?$/.exec(h)))return showHardyChallenge(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a5-(productivity|farming)(?:\?(.*))?$/.exec(h)))return showProductivityEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^productivity-(productivity|farming)(?:\?(.*))?$/.exec(h)))return showProductivityEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a5-(nitrogen|phosphorus|fertil)(?:\?(.*))?$/.exec(h))){var nutrientParams=new URLSearchParams(m[2]||'');nutrientParams.set('route','challenge');return showNutrientCycles(m[1],nutrientParams,focus);}
