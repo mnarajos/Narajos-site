@@ -299,7 +299,12 @@ try {
  assert.equal((await state()).st.res.c3,'sup');await next();
  for(let i=0;i<6;i++)await page.locator(`#tasks input[data-multi="c4"][value="${i}"]`).check();
  await page.locator('[data-act="multi"]').click();assert.equal((await state()).st.res.c4,'ind');await next();
- await chooseSetting(page,'gline','curve');await page.locator('[data-act="ctl"]').click();await next();
+ await page.locator('#task-c5 [data-act="hint"]').focus();await page.keyboard.press('Enter');
+ assert.match(await page.locator('#task-c5 .hint').innerText(),/constant rate of change/);
+ await chooseSetting(page,'gline','curve');await page.reload();assert(await page.locator('input[name="gline"][value="curve"]').isChecked());
+ await page.getByRole('link',{name:'Glucose calibration theory',exact:true}).click();await page.waitForURL('**/alevel/#catchup-a6-glucal');await page.goBack();
+ assert(await page.locator('input[name="gline"][value="curve"]').isChecked());await page.locator('[data-act="ctl"]').click();
+ assert.match(await page.locator('#task-c5').innerText(),/Correct/);await next();
  let s=await state(),first=s.st.bind.c6;assert.equal(first,1);
  const oldQuestion=await page.locator('#task-c6').innerText();
  await page.emulateMedia({reducedMotion:'no-preference'});await chooseSetting(page,'speed','fast');await page.locator('#call').click();
@@ -367,11 +372,18 @@ try {
   const answer=await page.evaluate(id=>window.__rp11.SECTIONS[10].tasks.find(t=>t.id===id).v[0].ans(),id);
   await page.locator(`#in-${id}`).fill(String(answer));await page.locator('[data-act="num"]').click();await next();
  }
+ await page.locator('#tasks input[data-multi="a4"][value="0"]').check();
+ await page.getByRole('button',{name:'Hint',exact:true}).focus();await page.keyboard.press('Enter');
+ assert.match(await page.locator('#tasks').innerText(),/standards and samples/);assert(await page.locator('#tasks input[data-multi="a4"][value="0"]').isChecked());
+ await page.locator('#tasks input[data-multi="a4"][value="4"]').check();await page.locator('[data-act="multi"]').click();
+ assert.match(await page.locator('#tasks .fb.bad').innerText(),/Some correct choices are still missing/);assert.match(await page.locator('#tasks .fb.bad').innerText(),/Not this one/);assert.doesNotMatch(await page.locator('#announce').innerText(),/Missing:/);
+ await page.locator('#tasks input[data-multi="a4"][value="4"]').uncheck();
  for(let i=0;i<4;i++)await page.locator(`#tasks input[data-multi="a4"][value="${i}"]`).check();
  await page.locator('[data-act="multi"]').click();await next();await page.locator('#in-a5').fill('0.02');await page.locator('[data-act="num"]').click();await next();
  for(const id of ['a6','a7']){await choose(`${id}:0`,0);await check();await next();}
  for(let i=0;i<4;i++)await page.locator(`#tasks input[data-multi="a8"][value="${i}"]`).check();await page.locator('[data-act="multi"]').click();await next();
  await page.locator('#wr-a9').fill('This is a partly written response about uncertainty.');await page.reload();assert.equal(await page.locator('#wr-a9').inputValue(),'This is a partly written response about uncertainty.');
+ await page.getByRole('button',{name:'Hint',exact:true}).click();assert.match(await page.locator('#tasks').innerText(),/urine test measure/);assert.equal(await page.locator('#wr-a9').inputValue(),'This is a partly written response about uncertainty.');
  await page.locator('[data-act="write"]').click();assert.match(await page.locator('#tasks').innerText(),/not marked automatically/);await page.locator('[data-self="a9"]').first().check();await page.locator('[data-act="selfdone"]').click();await next();
  assert.match(await page.locator('#tasks').innerText(),/complete/i);assert(!/all sections complete/i.test(await page.locator('#tasks').innerText()));assert.equal((await state()).runs.length,0);assert.equal((await state()).st.adv.c1,undefined);
 
