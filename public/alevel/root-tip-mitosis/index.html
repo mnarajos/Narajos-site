@@ -1270,7 +1270,9 @@ function modelDrawing(sl,ids,layer=4){const cs=ids.map(i=>sl.cells[i]).filter(Bo
  const c0=cs[0];L.unshift(["cell wall",...T(corner(c0,c0.w/2,0)).map(Number)]);
  const seen=new Set(),LL=L.filter(([t])=>!seen.has(t)&&seen.add(t)).sort((a,b)=>a[2]-b[2]),gap=Math.min(30,170/Math.max(1,LL.length));let ly=Math.max(44,Math.min(...LL.map(l=>l[2]))-10);const lab=LL.map(([t,x,y])=>{const s=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} L262 ${ly.toFixed(1)}" stroke="#111" stroke-width=".8"/><text x="266" y="${(ly+4).toFixed(1)}" font-size="10.5">${t}</text>`;ly+=gap;return s;}).join("");
  const bar=10*k;const stg=[...new Set(cs.map(c=>SNAME[c.ob].toLowerCase()))].join(" and ");
- return`<div class="drw"><svg viewBox="0 0 400 250" role="img" aria-label="Model drawing of the cells you chose">${hC}${layer>1?h:""}${layer>2?lab:""}${layer>3?`<path d="M20 236 h${bar.toFixed(1)}" stroke="#111" stroke-width="2"/><text x="${(20+bar+4).toFixed(1)}" y="240" font-size="10">10 µm</text><text x="20" y="14" font-size="11.5" font-weight="700">Onion root tip cells, toluidine blue squash</text><text x="20" y="28" font-size="10.5">Stages: ${stg}</text>`:""}</svg></div>`;}
+ const features=LL.map(([name])=>name).join(", ");
+ const description=`Model drawing of ${cs.length} selected ${cs.length===1?"cell":"cells"}. `+(layer===1?"Cell outlines only.":`Outlined features: ${features}.`)+(layer>2?` Ruled label lines identify ${features}.`:"")+(layer>3?` Titled onion root tip cells, toluidine blue squash. Stages: ${stg}. Scale bar: 10 micrometres.`:"");
+ return`<div class="drw"><svg viewBox="0 0 400 250" role="img" aria-label="${description}">${hC}${layer>1?h:""}${layer>2?lab:""}${layer>3?`<path d="M20 236 h${bar.toFixed(1)}" stroke="#111" stroke-width="2"/><text x="${(20+bar+4).toFixed(1)}" y="240" font-size="10">10 µm</text><text x="20" y="14" font-size="11.5" font-weight="700">Onion root tip cells, toluidine blue squash</text><text x="20" y="28" font-size="10.5">Stages: ${stg}</text>`:""}</svg></div>`;}
 /* ================= Panel switching ================= */
 let panel="lab",curTaskPanel=null,taskShown=null;
 const PANES=[["lab","Practical"],["micro","Microscope"],["close","Close-up"],["snap","Snapshots"]];
@@ -1415,7 +1417,7 @@ const SECTIONS=[
    if(D.step===4){const real=Math.round(Math.max(dv.w,dv.h));return dots+`<p><b>Title and magnification.</b> Measured with the graticule, your longest cell is about <b>${real} µm</b> long. Measure it on your drawing in mm.</p>${numIn(t,"mm","Length on your drawing","mm")}${numIn(t,"mg","Magnification of your drawing","×")}${numIn(t,"bar","Length of a 10 µm scale bar on your drawing","mm")}${msg}<div class="row">${btn(t,"s4","Check",1)}</div><p class="spec">Add a title, such as "Onion root tip cells in mitosis (toluidine blue squash)", with the magnification.</p>`;}
    const S=ST.self[t.id]||{ticks:[]},res=ST.res[t.id],ly=D.layer||1;
    return dots+`<div class="crit"><p><b>Check your paper drawing.</b> Tick each point it meets.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c}</span></label>`).join("")}</div>
-    <div class="worked"><p class="wlab">Model drawing, built step by step</p>${modelDrawing(sl,D.ids,ly)}<div class="row">${btn(t,"lyb","◀")}<span class="spec">${["Outlines","Nucleus or chromosomes","Labels","Title and scale bar"][ly-1]}</span>${btn(t,"lyf","▶")}</div></div>
+    <div class="worked"><p class="wlab">Model drawing, built step by step</p>${modelDrawing(sl,D.ids,ly)}<div class="row"><button type="button" class="btn" data-act="cust" data-id="${t.id}" data-a="lyb" aria-label="Previous drawing stage">◀</button><span class="spec">${["Outlines","Nucleus or chromosomes","Labels","Title and scale bar"][ly-1]}</span><button type="button" class="btn" data-act="cust" data-id="${t.id}" data-a="lyf" aria-label="Next drawing stage">▶</button></div></div>
     ${res?`<p class="spec">Saved: by your own check, your drawing meets ${res.slice(5).split("/")[0]} of the ${t.crit.length} points.</p>${nextBtn(t)}`:`<div class="row">${btn(t,"save","Save my check",1)}</div>`}`;},
   act(a,b){const t=this,D=drState(),sn=drSnap();const fail=m=>{D.msg=m;D.err=(D.err||0)+1;save();renderTasks();};D.msg="";
    if(a==="mic"){setPanel("micro");return;}if(a==="open"){SNAP.sel=sn.id;setPanel("snap");return;}
@@ -1429,7 +1431,7 @@ const SECTIONS=[
     if(Math.abs(br-M*10/1000)>M*10/1000*.05)return fail("Scale bar length = 10 µm × magnification, then convert µm to mm (÷ 1000).");D.step=5;D.layer=1;}
    else if(a==="lyf"){D.layer=Math.min(4,(D.layer||1)+1);}else if(a==="lyb"){D.layer=Math.max(1,(D.layer||1)-1);}
    else if(a==="save"){const n=((ST.self[t.id]||{}).ticks||[]).length;ST.res[t.id]=`self:${n}/${t.crit.length}`;delete ST.lost[t.id];fresh=t.id;}
-   save();renderTasks();if(panel==="snap")renderSnaps();}}]},
+   save();renderTasks();if(a==="lyf"||a==="lyb"){const control=$(`#task-${t.id} [data-a="${a}"]`),drawing=$(`#task-${t.id} .worked svg`);if(control)control.focus();if(drawing)say(`Drawing stage ${D.layer} of 4. ${drawing.getAttribute("aria-label")}`);}if(panel==="snap")renderSnaps();}}]},
 
 /* ---------------- Investigate further ---------------- */
 {id:"trb",area:"explore",key:true,name:"Troubleshooting a poor preparation",card:"Make a poor slide, diagnose what went wrong from what you see, and correct the method.",start:N({acid:"2",mac:"no"}),model:"lab",help:true,intro:"A slide made with only 2 minutes in the acid and hardly any breaking up.",tasks:[

@@ -31,4 +31,5 @@ jobs:
           node scripts/check-rp2-troubleshooting.mjs
           node scripts/check-rp2-variants.mjs
           node scripts/check-rp2-cell-descriptions.mjs
+          node scripts/check-rp2-model-description.mjs
           node scripts/check-rp2-rounding.mjs
