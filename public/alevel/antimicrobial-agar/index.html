@@ -1235,7 +1235,7 @@ SECTIONS.push(
  {id:"s4",type:"mcq",title:"Why 20 to 100 colonies?",skill:"Justify the choice of plate",panel:{diag:"w:dil"},hint:"How might crowding or very small counts affect the reliability of an estimate?",v:[
   {q:"Why count a plate with 20 to 100 colonies, not one with more or fewer?",opts:[K("With more, colonies touch and merge so they cannot be counted accurately; with fewer, chance has a big effect on the estimate"),O("Fewer than 20 colonies means the plate is contaminated","A low count is from a dilute sample, not contamination."),O("More than 100 colonies would use up all the nutrients","Merging, not nutrients, is the problem for counting."),O("It is quicker to count","Accuracy, not speed, is the reason.")],
    why:"Crowded colonies overlap and merge, so the count is too low. With very few colonies, a small chance difference makes a big percentage difference to the estimate."}]},
- {id:"s5",type:"num",title:"Count the colonies",skill:"Count colonies",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
+ {id:"s5",type:"num",title:"Count the colonies",skill:"Count colonies",hint:"How can you keep track of which colonies you have already counted?",m:"x",need:{ev:"dil"},filt:r=>r.d.tube===6,panel:{diag:"w:dil"},missing:"Make a 10⁻⁶ plate first.",
   q:"Count the colonies on your 10⁻⁶ plate. Tap each colony as you count it.",unit:"colonies",tol:1,
   ans:r=>r.d.n,errs:()=>[],generic:"Count again: tap each colony once, working across the plate in strips so you do not miss any or count one twice.",
   why:r=>`There are <b>${r.d.n}</b> colonies. Counting in strips, and marking each colony, stops you missing one or counting one twice.`},
