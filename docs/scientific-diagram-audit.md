@@ -4286,3 +4286,5 @@ Membrane integration rehearsal on main `19a42718`: locally merged PR #486 head `
 Membrane filled-layout feasibility check: in the isolated main + #486 + #525 rehearsal, measured the filled control and drawing bounds after keyboard submission. At 320 px four of six labels intersect the drawing’s bounding region; the cholesterol and phospholipid labels also intersect that region at 768 and 1280 px. Bounding-box overlap alone does not prove each intersection obscures a meaningful feature; the inspected phone render confirms membrane parts are covered. Filled edge labels expand inward from the numbered target anchors, and pushing them outward risks clipping. A roomier figure or differently arranged feedback needs coordinated shared-renderer and assessment review; reducing text or removing the existing on-diagram feedback was not applied. The numbered feedback list remains available in the #525 integration rehearsal. No product source changed.
 
 PR #540 CI follow-up: all required checks passed at `d007a250`; it was marked ready for review.
+
+PR #538 CI follow-up: all required checks passed at `63c9b1fc`; it was marked ready for review.
