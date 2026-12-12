@@ -1124,7 +1124,7 @@ const SECTIONS=[
  {id:"prep",name:"Disc preparation",area:"Method investigation",intro:"Compare the same temperature series with and without rinsing.",start:N({rinse:"no"}),model:"lab",tasks:[
   {id:"p1",type:"predict",m:"lab",need:N({rinse:"no"}),title:"Discs not rinsed",skill:"Predict the effect of not rinsing the discs",
   q:"Skip the rinsing. Predict the readings compared with rinsed discs.",
-  out:[K("Higher at every temperature, even 20 °C"),O("Higher only at the highest temperatures","Where does the extra pigment come from?"),O("No different from rinsed discs","Cut cells release pigment straight away.")],
+  out:[K("Higher at every temperature, even 20 °C"),O("Higher only at the highest temperatures","Where does the extra pigment come from?"),O("No different from rinsed discs","What happens to material released from cut cells when rinsing is skipped?")],
   why:[K("Pigment from cells cut open is still on the discs"),O("Unrinsed discs stay warmer, so their cells leak more","Rinsing does not change their temperature for long."),O("Rinsing water makes the membranes less permeable","Rinsing removes pigment; it does not change membranes.")],
   res:r=>`the 20 °C tube read ${f2(aAt(r,20))}; with rinsed discs it reads about ${f2(aAt(BASE,20))}.`,
   because:"The extra pigment comes from cells burst by cutting, not from leaky membranes, so it raises every reading."},
@@ -1132,13 +1132,13 @@ const SECTIONS=[
   v:[{q:"Why do B's points scatter about the trend?",opts:[K("Thicker discs contain more cells to leak pigment"),O("Thinner discs absorb more of the colorimeter's light beam","The discs are removed before reading."),O("Uneven discs change the water temperature","The water baths keep the temperature."),O("Thick discs contain less pigment per cell","The cells are the same: the number differs.")],
     why:"Disc size sets how many cells can leak, so it must be controlled: cut with the same cork borer to the same thickness."}]},
   {id:"p3",type:"mcq",title:"Number of discs",skill:"Explain why the number of discs is controlled",
-  v:[{q:"A student puts 4 discs in some tubes and 2 in others. What happens?",opts:[K("Four discs can give a higher reading at the same temperature"),O("Tubes with 4 discs read lower at the same temperature","More cells, more pigment."),O("No change: only temperature affects leakage","The number of cells affects how much pigment there is."),O("The colorimeter cannot read tubes that held 4 discs at all","The discs are removed before reading.")],
+  v:[{q:"A student puts 4 discs in some tubes and 2 in others. What happens?",opts:[K("Four discs can give a higher reading at the same temperature"),O("Tubes with 4 discs read lower at the same temperature","How does pigment concentration affect the absorbance reading?"),O("No change: only temperature affects leakage","The number of cells affects how much pigment there is."),O("The colorimeter cannot read tubes that held 4 discs at all","The discs are removed before reading.")],
     why:"With comparable discs, more tissue can release more pigment into the same volume. Keep the number of discs constant."}]}
  ]},
  {id:"time",name:"Exposure time and warming",area:"Method investigation",intro:"Compare a longer exposure with the five-minute method.",start:N({time:"10"}),model:"lab",tasks:[
   {id:"t1",type:"predict",m:"lab",need:N({time:"10"}),title:"10 minutes instead of 5",skill:"Predict the effect of a longer time",
   q:"Leave the discs for 10 minutes. Predict the readings compared with 5 minutes.",
-  out:[K("Higher where membranes are damaged"),O("Lower at every temperature","More time, more leakage."),O("No different from the 5-minute readings","Pigment keeps leaking while the discs are in the water.")],
+  out:[K("Higher where membranes are damaged"),O("Lower at every temperature","How does the amount of pigment released relate to the absorbance reading?"),O("No different from the 5-minute readings","Would leakage necessarily finish as soon as the five minutes has elapsed?")],
   why:[K("Pigment keeps leaking for as long as the discs are in"),O("Longer times let the membranes repair themselves","Damaged membranes do not repair in minutes."),O("The water evaporates, making the pigment more concentrated","In 5 extra minutes, evaporation is tiny.")],
   res:r=>`the 70 °C tube read ${f2(aAt(r,70))}; after 5 minutes it reads about ${f2(aAt(BASE,70))}.`,
   because:"Leakage goes on while damaged cells are in the water, so the time must be the same for every tube and the discs must be removed at the end."},
