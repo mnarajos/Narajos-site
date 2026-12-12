@@ -1,6 +1,7 @@
 import { curriculum, motionLessons, extraChecks, rampAngleQuestion } from "./ks3-lessons.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
+import { ks3TakeHomeBox } from "./ks3-take-home.js";
 import { scienceParagraph } from "./ks3-words.js";
 import { explore } from "./ks3-explorations.js";
 import { fairTestPractice, fairTestPlan } from "./ks3-fair-tests.js";
@@ -448,6 +449,8 @@ function renderLesson(lesson, year, index) {
   teaching.append(element("h2", lesson.title, "school-opening-hook"));
   // Activate prior knowledge before the new material.
   teaching.append(recallFor(lesson.id));
+  const takeHome = ks3TakeHomeBox(lesson.id);
+  if (takeHome) teaching.append(takeHome);
   const explanation = element("section", "", "ks3-explanation");
   explanation.append(element("h3", fairTests ? "Worked example · testing ramp angle" : "The key idea"));
   if (fairTests) {
