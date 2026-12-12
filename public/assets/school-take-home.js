@@ -97,7 +97,7 @@ export const schoolTakeHome = {
  ],
  "respiration-exercise": [
   "Aerobic respiration: glucose reacts with oxygen to produce carbon dioxide and water, transferring energy for cellular processes.",
-  "During exercise breathing rate rises to bring in more oxygen and remove more carbon dioxide.",
+  "Breathing rate rises with exercise, so the lungs take in more oxygen and remove more carbon dioxide.",
   "If the oxygen supply cannot meet demand, muscle cells also respire anaerobically and produce lactic acid; yeast respire anaerobically too, but their products differ."
  ],
  "density-and-gas-pressure": [
