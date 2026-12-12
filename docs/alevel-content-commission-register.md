@@ -1013,3 +1013,25 @@ recorded with the package PR. This is a bounded scientific correction, not a
 completed audit of every qualitative-test task, validated classroom timing or
 learning-outcome evidence. #615 owns the separate biodiversity route work;
 reconcile the register after integration. Topic 8 remains paused.
+
+### Microscopy provision checkpoint · 12 December 2026
+
+On main `1eb3133b` plus the pending #615/#618 integration, preserve the existing
+seven-step `a2micro` Learn sequence. Its 320px journey was completed through
+units, rearrangement, wavelength, TEM/SEM and two calculations with different
+unknowns; the entry was also inspected at 1280px. RP2 already supplies calibration
+at two objectives, measurement and Apply `a6` (12.5 µm). Biological drawings
+already progresses from a licensed observation and worked drawing to paper work
+and scale-bar transfer; `#practice-magu` supplies worked-to-independent arithmetic.
+These are existing provision, not missing teaching to replace.
+
+The direct `#challenge-a2-micro` still displays a development state at both widths.
+This confirms an entrance limitation, not absence of all demanding microscopy
+work. A separate microscopy assignment was not found in the inspected IP index;
+whether one adds value beyond RP2/drawing work remains **Investigate**, not a
+confirmed instruction to create another calculator or bank. Judge an integrated
+calibration/resolution/evidence sequence against those activities before ranking.
+AS June 2023 Paper 1 Q04.1–04.2 was checked internally for measurement under an
+explicit shape assumption and linking visible detail to resolution; its context,
+image and measurements are not reused. Learner duration and manual screen-reader
+quality remain unverified. This checkpoint does not complete the wider audit.
