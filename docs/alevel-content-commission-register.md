@@ -1035,3 +1035,25 @@ AS June 2023 Paper 1 Q04.1–04.2 was checked internally for measurement under a
 explicit shape assumption and linking visible detail to resolution; its context,
 image and measurements are not reused. Learner duration and manual screen-reader
 quality remain unverified. This checkpoint does not complete the wider audit.
+
+### Remaining-provision review · 12 December 2026
+
+Baseline: main `1eb3133b`, with the reviewed #615/#618 integration. These are
+bounded decisions, not completion of every Topic 1–7 objective.
+
+| Objective / classification | Evidence retained and remaining work |
+| --- | --- |
+| Lipid structure → digestion → absorption, §§3.1.3/3.3.3 · **P2 candidate: Extend application; Refine Learn** | Lipid Learn has ester/saturation/bilayer/oxidation representations and 17 source questions; digestion/absorption already teach bile, lipase, micelles, ER/Golgi and lacteals. The co-transport assignment develops glucose transport, not lipid passage. Direct lipid/absorption Challenge routes remain development pages. Assess one integrated fresh-evidence assignment and guided perturbation sequence rather than another structure-recognition bank. Reuse the diagrams and coordinate with pending #565 before editing micelles. Assessment calibration and wider assignment suitability still need checking. |
+| Receptor and autonomic evidence, §§3.6.1.2–3.6.1.3 · **P2 candidate: Extend independent application** | Pacinian and heart-rate Learn explicitly teach causal chains with diagrams. Existing Revise, the flytrap passage and caffeine evaluation are useful; the neural evidence assignment concerns synapses, not mechanical transduction or autonomic regulation. Direct Pacinian and heart-rate Challenge remain development pages. The cardiac model supports electrical conduction and does not replace autonomic teaching. Scope sustained intervention/evidence work after assessment calibration; keep myogenic initiation distinct from rate modulation and Pacinian structure distinct from arterial receptor anatomy. |
+| Muscle, §3.6.3 · **Preserve; Refine access** | The maintained model already has Learn, Revise and six Challenge tasks, including enzyme/receptor perturbations, band calculations and an extended explanation. Do not duplicate these because the theory Challenge entrance is a development page. Investigate stable direct entry/return into the existing model's Challenge before adding tasks; separate book-work assignment value and duration remain unverified. |
+| Local precision · **Correct** | `heartrate.key[3]` calls the apex the “base”; use consistent apex wording (the take-home message already does). `fibres` source Q9 feedback asserts “Only 5%” without an identifiable report/question: verify or remove the figure and retain the structural-comparison reasoning. These are queued local corrections, not implemented in #615/#618. |
+
+Verification: the named Learn and development entrances were rendered at 320 and
+1280px without page overflow; the complete seven-step microscopy journey was
+followed. Source review included the muscle Challenge and relevant mixed,
+passage, neural and co-transport work. This does not claim all answers,
+assistive-technology states or model controls were exercised. The current AQA
+7402 response specification was fetched on 12 December: it requires receptor
+generator potentials, myogenic/autonomic control and muscle mechanisms; troponin
+is explicitly not required. Preserve that scope. Pending hint/diagram work must
+be reconciled before implementation. Topic 8 remains paused.
