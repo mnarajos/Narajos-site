@@ -142,13 +142,11 @@
     {type: "input", heading: "Stem cells", paragraphs: [
       "Adult stem cells occur in tissues including bone marrow, skin and the intestinal lining. They supply replacement cells: marrow stem cells supply blood cells, while skin and intestinal stem cells renew their linings. Some remain quiescent for long periods: alive but not actively dividing.",
       "A local signal, for example after cells are lost, can activate a stem cell. It divides, and one of the new cells can differentiate into a specialised cell. The other can remain a stem cell, so the store is renewed.",
-      "Pluripotent stem cells, for example from an early embryo, can form most of the cell types in the body. Adult stem cells usually form a more restricted range of cell types associated with their tissue. Their main role is maintenance and repair, whereas embryonic stem cells contribute to development."
-    ], figures: () => window.HumanF170StemRecapFigures?.["f170/1.1.1/2"] || []},
-    {type: "set", id: "stem", qs: stem},
-    {type: "input", key: "stem-culture", heading: "Maintain a supply, then specialise", paragraphs: [
+      "Pluripotent stem cells, for example from an early embryo, can form most of the cell types in the body. Adult stem cells usually form a more restricted range of cell types associated with their tissue. Their main role is maintenance and repair, whereas embryonic stem cells contribute to development.",
       "In vitro means outside the body. Under suitable culture conditions, human pluripotent stem cells can multiply for long periods while remaining undifferentiated. This expands the supply of stem cells. Changing signals in the culture can then induce differentiation into specialised cells; the outcome depends on the cells and conditions.",
       "For example, researchers needing repeated supplies of a specialised cell can first expand the stem-cell population, then guide some cells to differentiate. Self-renewal maintains a source; differentiation produces cells with the required specialised features. These are different outcomes."
-    ]},
+    ], figures: () => window.HumanF170StemRecapFigures?.["f170/1.1.1/2"] || []},
+    {type: "set", id: "stem", qs: stem},
     {type: "ask", id: "stem-culture-apply", heading: "Use the research plan", q: Object.assign(window.KeystoneHumanTeaching.choice(
       "Researchers keep one pluripotent cell population undifferentiated and induce differentiation in a separate group. Which account explains both parts of the plan?", 2,
       [["Both groups must stop dividing before either can supply cells for research.", "The undifferentiated population can multiply to maintain the source."],
