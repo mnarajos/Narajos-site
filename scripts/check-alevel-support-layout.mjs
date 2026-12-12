@@ -27,16 +27,16 @@ try{
   await page.locator('#hint').press('Enter');
   assert.match(await panel.locator('#hintbox').innerText(),/binding sites/);
   assert(await answer.isChecked(),'Hint preserves the selected answer');
-  const actionStyle=await panel.locator('.actions').evaluate(el=>getComputedStyle(el).position);
+  const actionStyle=await panel.locator('.q-support').evaluate(el=>getComputedStyle(el).position);
   assert.equal(actionStyle,'static','Support controls must not inherit sticky task actions');
-  const buttons=await panel.locator('.actions button').evaluateAll(bs=>bs.filter(b=>!b.hidden).map(b=>b.getBoundingClientRect().toJSON()));
+  const buttons=await panel.locator('.q-support button').evaluateAll(bs=>bs.filter(b=>!b.hidden).map(b=>b.getBoundingClientRect().toJSON()));
   if(buttons.length===2)assert(Math.abs(buttons[0].y-buttons[1].y)<8,'Support buttons share a tidy row');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await panel.screenshot({path:`/tmp/alevel-support-${width}.png`});
   await leave.screenshot({path:`/tmp/alevel-leave-${width}.png`});
   await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
   assert(await page.locator('#fb').isVisible());
-  assert(await panel.isHidden(),'Support closes after checking');
+  assert(await page.locator('#hint').isHidden()&&await page.locator('#idk').isHidden(),'Hint and Show answer close after checking');
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log('A-level Leave control, authored antibody hint, support layout, selection and checked feedback passed at 320/1280px.');

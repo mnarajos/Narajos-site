@@ -196,8 +196,8 @@ body.inl main{padding-top:.75rem}
 .qtop{display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-height:44px;margin:0 0 .3rem}.qtop .qh{margin:0}
 .hintic{flex:none;min-height:40px;padding:.3rem .9rem;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
 .hintic:hover{border-color:var(--acc)}.hintic.wait,.btn.wait{cursor:default;color:var(--muted,#667);border-color:var(--line)}
-/* One row of question controls in every course: Check, then Hint, Reteach and Show answer (docs/course-skin-standard.md). */
-.actions.q-actions{display:flex;flex-wrap:wrap;gap:.5rem}.q-actions #act{flex:1 0 100%}.q-actions .btn:not(#act){flex:1 1 0;width:auto;min-width:0;margin-top:0}.q-actions .btn[hidden]{display:none}.hintic.wait:hover{border-color:var(--line)}
+/* Question controls in every course: Check, then one row of Hint, Reteach and Show answer (docs/course-skin-standard.md). Only Check stays in the sticky bar, so the bar is no taller on a phone. */
+.q-support{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .75rem}.q-support .btn{flex:1 1 0;width:auto;min-width:0;margin-top:0;text-align:center}.q-support .btn[hidden]{display:none}.q-support:not(:has(.btn:not([hidden]))){display:none}.hintic.wait:hover{border-color:var(--line)}
 details.sci{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:.6rem 0;padding:0 .9rem}
 details.sci summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;cursor:pointer;font-weight:700;font-size:1.1rem}
 details.sci .sprog{font-weight:400;font-size:.9rem;color:var(--muted)}details.sci[open]{padding-bottom:.6rem}
@@ -4981,13 +4981,13 @@ function hintWait(resume){var b=$("#hint");if(!b||!L||!L.cur)return;var me=L.cur
 function idkGate(){var b=$("#idk"),me=L&&L.cur;if(!b||!me||!me.hintAt)return;
  if(me.q.t==="mcq"&&!L.slop&&!me.tries)return;
  clearTimeout(me.idkT);me.idkT=setTimeout(function(){if(L&&L.cur===me&&(L.phase==="q"||L.phase==="retry")&&document.body.contains(b))b.hidden=false;},Math.max(0,10000-(Date.now()-me.hintAt)));}
-/* Try again on a multiple-choice question: back to the question with the choice cleared. */
+/* Try again on a multiple-choice question: back to the question. The choice is kept, and each option already tried stays marked. */
 function retryQ(){var f=$("#qf");if(!f)return;
- $$(".opt",f).forEach(function(l){l.classList.remove("right","wrong");var mk=$(".mark",l);if(mk)mk.textContent="";});
- $$("input",f).forEach(function(x){x.disabled=false;x.checked=false;});
+ $$(".opt.wrong",f).forEach(function(l){var mk=$(".mark",l);if(mk)mk.textContent="✗ Not this one";});
+ $$("input",f).forEach(function(x){x.disabled=false;});
  $("#fb").hidden=true;$("#msg").textContent="";$("#act").textContent="Check";L.phase="q";
  var h=$("#hint");if(h&&!(L.cur.rungs&&L.cur.rung>=L.cur.rungs.length))h.hidden=false;
- idkGate();var first=$("input[name=a]",f);if(first)first.focus({preventScroll:true});}
+ idkGate();var first=$("input[name=a]:checked",f)||$("input[name=a]",f);if(first)first.focus({preventScroll:true});}
 function showHint(silent){
  var q=L.cur.q,box=$("#hintbox"),btn=$("#hint");
  if(!L.cur.rungs||L.cur.rungFor!==(L.cur.step||0)){L.cur.rungs=hintRungs(q);L.cur.rungFor=L.cur.step||0;L.cur.rung=0;L.cur.hintHTML="";}
@@ -7578,7 +7578,7 @@ document.addEventListener("keydown",function(e){
  if((e.key!=="ArrowLeft"&&e.key!=="ArrowRight")||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||$(".lvdlg"))return;
  var t=e.target,tag=(t&&t.tagName)||"";if(tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||(t&&(t.isContentEditable||t.closest(".context-vocabulary-term,.vocabulary-toolbar,.vocabulary-panel"))))return;
  if(e.key==="ArrowLeft"){var b=$("#qback")||$("#cback");if(b&&!b.disabled&&!b.hidden&&b.offsetParent){e.preventDefault();b.click();}return;}
- var a=$("#act");if(a&&!a.disabled&&a.offsetParent&&!/^Check/.test(a.textContent.trim())){e.preventDefault();a.click();}});
+ var a=$("#act");if(a&&!a.disabled&&a.offsetParent&&!/^(Check|Try again)/.test(a.textContent.trim())){e.preventDefault();a.click();}});
 // Keep live question controls and their event handlers while navigating this lesson.
 // This also retains unsubmitted inputs, checked feedback and generated question values.
 function topic6AnswerReturn(activity){return !!(activity&&!activity.slop&&activity.c&&((activity.t==="a6"&&activity.c.id==="pass6")||(activity.t==="p3w"&&activity.c.id==="ebeyond")));}
@@ -7592,12 +7592,12 @@ function saveTopicOneQuestion(){
 function suspendTopicOneLesson(){
  if(!topicLessonRestorable(L))return null;
  // A teaching visit before checking is support for this attempt.
- if(L.phase==="q"&&L.cur&&$("#qf"))L.cur.teachingViewed=true;
+ if((L.phase==="q"||L.phase==="retry")&&L.cur&&$("#qf"))L.cur.teachingViewed=true;
  var nodes=document.createDocumentFragment();while(main.firstChild)nodes.appendChild(main.firstChild);
  return {lesson:L,nodes:nodes};
 }
 function resumeTopicOneHint(){
- var hint=$("#hint");if(L&&L.phase==="q"&&hint&&!hint.hidden&&hint.disabled&&hint.classList.contains("wait"))hintWait(true);
+ var hint=$("#hint");if(L&&(L.phase==="q"||L.phase==="retry")&&hint&&!hint.hidden&&hint.disabled&&hint.classList.contains("wait"))hintWait(true);
 }
 function resumeTopicOneLesson(saved){
  if(!saved)return false;L=saved.lesson;main.replaceChildren(saved.nodes);
@@ -7712,7 +7712,7 @@ function showQ(){
   '<fieldset class="q"><legend>'+fmt(q.q)+(q.t==="short"?' <span class="mk">('+q.marks.length+' marks)</span>':'')+'</legend>'+(q.criticalValues?'<div class="question-table-scroll" role="region" tabindex="0" aria-label="Critical values"><table><caption>Upper critical values of χ²</caption><thead><tr><th scope="col">Degrees of freedom</th><th scope="col">P = 0.05</th><th scope="col">P = 0.01</th></tr></thead><tbody>'+q.criticalValues.map(function(row){return '<tr><th scope="row">'+esc(String(row[0]))+'</th><td>'+esc(Number(row[1]).toFixed(2))+'</td><td>'+esc(Number(row[2]).toFixed(2))+'</td></tr>';}).join('')+'</tbody></table></div>':'')+body+'</fieldset>'+
   /* (GCSE physics equation sheet removed: Paper 3 ids also start with p) */
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions q-actions"><button class="btn primary big" id="act" type="submit">'+(q.t==="short"?"Review answer":"Check")+'</button><button type="button" class="btn" id="hint">Hint</button>'+(!L.slop&&q.teaching?'<a class="btn q-reteach" href="'+esc(q.teaching)+'">'+esc(q.teachingLabel||'Reteach')+'</a>':!L.slop&&L.t&&L.c?'<a class="btn q-reteach" href="#catchup-'+L.t+'-'+L.c.id+'">Reteach</a>':'')+'<button class="btn" id="idk" type="button"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button></div><div id="hintbox" class="hintbox" tabindex="-1" hidden></div></form>';
+  '<div class="actions"><button class="btn primary big" id="act" type="submit">'+(q.t==="short"?"Review answer":"Check")+'</button></div><div class="q-support"><button type="button" class="btn" id="hint">Hint</button>'+(!L.slop&&q.teaching?'<a class="btn q-reteach" href="'+esc(q.teaching)+'">'+esc(q.teachingLabel||'Reteach')+'</a>':'')+'<button class="btn" id="idk" type="button"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button></div><div id="hintbox" class="hintbox" tabindex="-1" hidden></div></form>';
  render(h);wireTop();
  if(q.staticActions)$("#qf").classList.add("static-actions-question");
  questionWordHelp($("#qf"));
@@ -7924,7 +7924,9 @@ function check(){
  var fb=$("#fb");
  if(retry){L.phase="retry";L.cur.tries=(L.cur.tries||0)+1;fb.className="fb bad";
   fb.innerHTML='<h2 tabindex="-1">Not quite.</h2>'+(whyNot?'<p class="why-not"><strong>About your answer:</strong> '+fmt(whyNot)+'</p>':'<p>Look again at the question, then try again.</p>')+(L.retried.has(q0)?'<p class="small">This question will come back at the end of the lesson.</p>':'');
-  fb.hidden=false;$("#act").textContent="Try again";var rh=$("#hint");if(rh&&!(L.cur.rungs&&L.cur.rung>=L.cur.rungs.length))rh.hidden=false;idkGate();
+  fb.hidden=false;$("#act").textContent="Try again";
+  /* After a wrong answer Reteach joins the row, unless the question already has its own teaching link there. */
+  if(L.t&&L.c&&q.teaching==null&&!$(".q-reteach",f)){var ri=$("#idk");if(ri)ri.insertAdjacentHTML("beforebegin",'<a class="btn q-reteach" href="#catchup-'+L.t+'-'+L.c.id+'">Reteach</a>');}var rh=$("#hint");if(rh&&!(L.cur.rungs&&L.cur.rung>=L.cur.rungs.length))rh.hidden=false;idkGate();
   var rold=$(".ltop .bar");if(rold)rold.outerHTML=bar(L.first.size,L.total,"Lesson progress");
   $("h2",fb).focus({preventScroll:true});
   var rtop=fb.getBoundingClientRect().top+window.scrollY-80,rend=document.documentElement.scrollHeight-window.innerHeight;
@@ -7932,7 +7934,7 @@ function check(){
  L.phase="fb";
  fb.className="fb "+(written||L.cur.idk?"idk":ok?"good":"bad");
  fb.innerHTML='<h2 tabindex="-1">'+(head||"Not quite.")+'</h2>'+(fastOK(ok)?fastHTML():'')+(backOK(ok)?backHTML():'')+(ok?'':answerHTML(q,L.cur.idk))+(whyNot?'<p class="why-not"><strong>About your answer:</strong> '+fmt(whyNot)+'</p>':'')+(note?'<p>'+fmt(note)+'</p>':'')+(q.why?'<p>'+fmt(q.why)+'</p>':'')+(!ok&&q.aqa?aqaHTML(q.aqa):'')+((ok||L.slop||q.warm||!(L.reteachQ===q&&reteachLines(q).length))?mnemHTML(mnemQ(q)):'')+(requeue?'<p class="small">This question will come back at the end of the lesson.</p>':'');
- if(!L.slop&&L.t&&L.c&&q.teaching==null&&(!ok||hinted)){fb.insertAdjacentHTML("beforeend",'<p><a class="al-quiet-link" href="#catchup-'+L.t+'-'+L.c.id+'">'+((L.t==="a4"||L.t==="a5"||L.t==="a6"||L.c.learnRoutes)&&topicLearnAvailable(L.t,L.c)?"Reteach":"Revisit the catch-up explanation")+'</a></p>');}
+ if(!L.slop&&L.t&&L.c&&q.teaching==null&&(!ok||hinted)&&!$(".q-reteach",f)){fb.insertAdjacentHTML("beforeend",'<p><a class="al-quiet-link" href="#catchup-'+L.t+'-'+L.c.id+'">'+((L.t==="a4"||L.t==="a5"||L.t==="a6"||L.c.learnRoutes)&&topicLearnAvailable(L.t,L.c)?"Reteach":"Revisit the catch-up explanation")+'</a></p>');}
  fb.hidden=false;
  window.ALevelVocabulary?.setAssessment(f,{completed:true});
  if(L.slop&&L.lvMsg){fb.insertAdjacentHTML("beforeend",'<p class="lvmsg"><strong>'+esc(L.lvMsg)+'</strong></p>');L.lvMsg="";}
