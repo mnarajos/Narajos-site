@@ -345,7 +345,7 @@
   "mono/2": {
    title: "Tt × Tt: the four boxes",
    alt: "A Punnett square. Gametes T and t from one parent are along the top and T and t from the other parent are down the side. The boxes show TT, Tt, Tt and tt.",
-   caption: "Each box is ¼ of the offspring. Dominant T is teal; recessive t is orange.",
+   caption: "Each box has probability ¼. Dominant T is teal; recessive t is orange.",
    html: crossTable({genes:["Tt"],top:["T","t"],side:["T","t"],caption:"Punnett square for Tt × Tt"})
   },
   "mono/3": {
