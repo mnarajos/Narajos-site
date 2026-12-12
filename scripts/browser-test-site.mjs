@@ -23,7 +23,7 @@ export async function servePublic({directory="public", compress=false, resume=fa
    if(meta?.isDirectory()||url.pathname.endsWith("/"))path=resolve(path,"index.html");
    let content=await readFile(path);
    if(!resume&&/[\\/](alevel|gcse)[\\/]index\.html$/.test(path))content=Buffer.from(String(content).replace("<head>","<head><script>window.__ksNoResume=true</script>"));
-   if(!supportWait&&/[\\/]alevel[\\/]index\.html$/.test(path))content=Buffer.from(String(content).replace("<head>","<head><script>window.__ksNoSupportWait=true</script>"));
+   if(!supportWait&&/[\\/](alevel|gcse)[\\/]index\.html$/.test(path))content=Buffer.from(String(content).replace("<head>","<head><script>window.__ksNoSupportWait=true</script>"));
    const extension=extname(path);
    const headers={"Content-Type":types[extension]||"application/octet-stream","Cache-Control":"no-store"};
    if(compress && [".html",".css",".js",".svg",".json"].includes(extension) && req.headers["accept-encoding"]?.includes("gzip")){

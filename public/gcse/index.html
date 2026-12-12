@@ -359,7 +359,7 @@ a.topic[href^="#topic-b"] .code{color:var(--bio-s)}a.topic[href^="#topic-c"] .co
 .snd{color:var(--muted);border-radius:12px}.snd svg{display:block}
 .hintic{border-width:1px}
 .opt{border-width:1px;border-radius:.55rem}
-.opt:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
 .btn.primary.big{min-height:56px;font-size:1.1rem;letter-spacing:.02em}
 .fb{border-radius:18px}
 .ptile,.tile,.chip{border-width:1px}
@@ -4590,16 +4590,18 @@ function recordQuickCheck(independent){L.qcN=(L.qcN||0)+1;if(independent)L.qcOk=
 /* Each part starts with an immediate hint. Help is unlocked only after the hint is opened. */
 var HINT_FIRST=10,HINT_NEXT=10;
 function legacyHintWait(sec){var b=$("#hint");if(!b)return;clearTimeout(window.__hintT);var cur=L&&L.cur;
- b.hidden=false;b.disabled=true;b.textContent="Hint available shortly";b.classList.add("wait");b.style.setProperty("--wait",sec+"s");b.title="A hint will be ready in "+sec+" seconds";
- b.classList.remove("ring");void b.offsetWidth;b.classList.add("ring");
- window.__hintT=setTimeout(function(){if(!L||L.cur!==cur)return;b.disabled=false;b.textContent="Hint";b.classList.remove("wait","ring");b.title=b.getAttribute("aria-label")||"Hint";},sec*1000);}
+ /* The wait is silent: the button is greyed out, with no timer, countdown or fill (decided 12 December 2026). */
+ b.hidden=false;b.disabled=true;b.textContent="Hint";b.classList.add("wait");b.classList.remove("ring");b.removeAttribute("title");
+ window.__hintT=setTimeout(function(){if(!L||L.cur!==cur)return;b.disabled=false;b.textContent="Hint";b.classList.remove("wait","ring");},sec*1000);}
 
 function hintWait(sec){
  if(!L.cur.supportStandard)return legacyHintWait(sec);
  clearTimeout(window.__hintT);
  var hint=$("#hint"),help=$("#help-answer"),box=$("#hintbox"),answer=$("#helpbox");
- if(hint){hint.hidden=false;hint.disabled=false;}
- if(help)help.hidden=true;
+ var cur=L.cur;
+ if(hint){hint.hidden=false;hint.disabled=!window.__ksNoSupportWait;
+  if(hint.disabled)window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&hint.isConnected)hint.disabled=false;},sec*1000);}
+ if(help)help.hidden=!window.__ksNoSupportWait;
  if(box)box.hidden=true;
  if(answer)answer.hidden=true;
 }
@@ -4667,7 +4669,22 @@ function legacyShowHint(){
  var kr=L.cur.kgReveal&&L.cur.kgReveal.step===(L.cur.step||0);box.innerHTML=h;box.hidden=false;if(kr){$("#hint").setAttribute("aria-label","Next hint: the key idea in full");hintWait(HINT_NEXT);}else $("#hint").hidden=true;L.hints=(L.hints||0)+1;box.focus({preventScroll:true});box.scrollIntoView({block:"center"});
 }
 
+/* Every multiple-choice question in a Revise lesson uses the agreed pattern (decided 12 December 2026): a wrong answer keeps
+   the correct option hidden and offers Try again, and the question returns at the end. A question without its own reviewed
+   hint (specificHint) uses the general hints it already had. */
+var GENERAL_MCQ_HINT="Before you look at the options, say the answer to yourself in your own words. Then find the option that matches it.";
 function standardHint(q){
+ var own=specificHint(q);if(own)return own;
+ return L&&L.c&&q.t==="mcq"?(q.hint||GENERAL_MCQ_HINT):"";
+}
+function generalHintParts(q){var kg=keyGapHint(q),parts=[kg&&kg.t?kg.t:GENERAL_MCQ_HINT];if(q.hint)parts.push(q.hint);return parts;}
+/* Show answer: 10 s after Hint, with no countdown; a multiple-choice question also needs one checked attempt. */
+function offerAnswer(cur){
+ if(!cur||!cur.hintAt||cur.answerRevealed||(cur.q.t==="mcq"&&!cur.attempted))return;
+ clearTimeout(window.__hintT);
+ window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&!cur.answerRevealed&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},window.__ksNoSupportWait?0:Math.max(0,10000-(Date.now()-cur.hintAt)));
+}
+function specificHint(q){
  if(!L||!L.c)return "";
  if(L.t==="b1"&&L.c.id==="cells"&&q.t==="mcq"&&q.q==="Root hair cells grow underground. Why do they have no chloroplasts?")return "What do chloroplasts do, and what conditions does that process need?";
  if(L.t==="b1"&&L.c.id==="osmosis"&&q.t==="tap"&&q.mode==="spot"&&q.fig==="osmoAnom"&&q.q==="A student plotted her osmosis results. Tap the anomalous result.")return q.hint;
@@ -4678,10 +4695,11 @@ function standardHint(q){
 function showHint(){
  if(!L.cur.supportStandard)return legacyShowHint();
  var box=$("#hintbox"),cur=L.cur;
- box.innerHTML='<p><strong>Hint</strong></p><p>'+fmt(standardHint(cur.q))+'</p>';box.hidden=false;
+ var own=specificHint(cur.q),parts=own?[own]:generalHintParts(cur.q);
+ box.innerHTML='<p><strong>Hint</strong></p>'+parts.map(function(p){return p.split("¶").map(function(x){return '<p>'+fmt(x)+'</p>';}).join("");}).join("");box.hidden=false;
  cur.hinted=true;L.hints=(L.hints||0)+1;$("#hint").hidden=true;
- clearTimeout(window.__hintT);
- window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},10000);
+ if(!cur.hintAt)cur.hintAt=Date.now();
+ offerAnswer(cur);
  box.focus({preventScroll:true});
 }
 
@@ -7092,7 +7110,7 @@ function showQ(){
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+(!learnPair?teachingForQuestion(q,q0):''):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="question-learn" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
+  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="question-learn" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  var vocabPolicy={
@@ -7130,7 +7148,7 @@ function showQ(){
   }
   next();
  };}hintWait(HINT_FIRST);if($(".dgap"))wireDnd($("#qf"));
- $("#qf").onsubmit=function(e){e.preventDefault();if(current.supportStandard&&!$("#continue-help").hidden){$("#continue-help").click();return;}if(L.phase==="q")check();else next();};
+ $("#qf").onsubmit=function(e){e.preventDefault();if(current.supportStandard&&!$("#continue-help").hidden){$("#continue-help").click();return;}if(L.phase==="q")check();else if(L.phase==="fb"&&current.lastIncorrect&&current.tryAgain&&current.q.t==="mcq"&&!current.answerRevealed&&!L.rvMode)current.tryAgain();else next();};
 }
 
 function drawOrder(done){
@@ -7477,7 +7495,8 @@ function check(){
   var retryNotes={mcq:"Reconsider your selected option against the question.",multi:"Review the selected statements and the number requested.",num:"Recheck the quantities, calculation and units.",order:"Recheck the positions marked above.",match:"Recheck the pairs marked above.",cloze:"Recheck the gaps marked above.",balance:"Count each element on both sides again.",ions:"Recheck the total positive and negative charges.",estruct:"Recheck the electron count and shell order.",build:"Recheck the tiles and their order.",tap:"Recheck your selection against the diagram."};
   note=retryNotes[q.t]||"Review your answer and the question before trying again.";
  }
- if(!ok&&q.q==="Root hair cells grow underground. Why do they have no chloroplasts?"&&whyNot)note=whyNot;
+ /* Every multiple-choice question shows its note about the chosen option; the correct option stays hidden. */
+ if(!ok&&q.t==="mcq"&&whyNot)note=whyNot;
  if(!ok&&q.t==="tap"&&(q.fig==="osmoAnom"||q.fig==="springAnom"))note="That point lies on the line of best fit. Look for a point that does not follow the pattern.";
  if(!ok&&q.t==="num"&&q.fig==="osmoAnom")note="No change in mass corresponds to 0% on the vertical axis. Find where the line crosses it and read the concentration on the horizontal axis.";
  $("#msg").textContent="";if(ok||L.dk){$("#hint").hidden=true;$("#help-answer").hidden=true;}else{$("#hint").disabled=false;$("#help-answer").disabled=false;}var dkb=$("#dk");if(dkb)dkb.hidden=true;
@@ -7508,7 +7527,7 @@ function check(){
  if((!ok||helped)&&!isQC){if(L.slop)L.qcNext=true;else if(!L.qc)scheduleQC(q0);}
  if(L.slop&&!L.cur.accounted){L.n++;if(independent)L.right++;var tl=$("#tally");if(tl&&!L.rvMode)tl.textContent="Score: "+L.right+" of "+L.n;L.lvMsg=L.rvMode?"":lvStep(independent,q0);}
  L.cur.accounted=true;
- L.cur.lastIncorrect=!ok&&!L.dk;L.phase="fb";
+ L.cur.lastIncorrect=!ok&&!L.dk;L.cur.attempted=true;L.cur.tryAgain=null;L.phase="fb";
  window.SiteVocabulary?.setAssessment(f,L.cur.lastIncorrect?L.cur.vocabPolicy:{completed:true});
  if(!L.rvMode&&!L.cur.pastRecorded){(L.past=L.past||[]).push({q:q,q0:q0});L.cur.pastRecorded=true;}
  var fb=$("#fb");fb.className="fb "+(written||L.dk?"dk":ok?"good":"bad");
@@ -7522,17 +7541,21 @@ function check(){
   (requeue&&!L.dk?'<p class="small">This question will come back at the end of the lesson.</p>':'');
  fb.hidden=false;
  if(!ok&&!L.dk&&q.t!=="two"&&q.t!=="pick"&&!(q.t==="match"&&q.tp)){
-  fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try this answer again</button>');
-  $("#retry-current").onclick=function(){
+  /* Multiple choice: Try again is the one filled action, the choice is kept and each option already tried stays marked. */
+  var mcqRetry=q.t==="mcq"&&!L.rvMode;
+  if(!mcqRetry)fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try this answer again</button>');
+  L.cur.tryAgain=function(){
    enabledBefore.forEach(function(el){if(el.isConnected)el.disabled=false;});
-   $$(".right,.wrong,.missed,.should,.shouldnot",f).forEach(function(el){el.classList.remove("right","wrong","missed","should","shouldnot");});
-   $$(".mark,.gmark,.tmark",f).forEach(function(el){el.textContent="";});
+   if(mcqRetry)$$(".opt.wrong .mark",f).forEach(function(el){el.textContent="✗ Not this one";});
+   else{$$(".right,.wrong,.missed,.should,.shouldnot",f).forEach(function(el){el.classList.remove("right","wrong","missed","should","shouldnot");});
+   $$(".mark,.gmark,.tmark",f).forEach(function(el){el.textContent="";});}
    if(q.t==="order")drawOrder(false);
    if(q.t==="tap"){var tr=$("#tapres");if(tr)tr.hidden=true;}
    fb.hidden=true;L.cur.lastIncorrect=false;L.phase="q";$("#act").textContent="Check";
    var target=$("input:not([disabled]),select:not([disabled]),textarea:not([disabled]),.mv:not([disabled]),.tgt:not([disabled]),.tile:not([disabled])",f);
    if(target)target.focus();
   };
+  if(!mcqRetry)$("#retry-current").onclick=L.cur.tryAgain;
  }
  var old=$(".ltop .bar");if(old)old.outerHTML=bar(L.first.size,L.total,"Lesson progress");
  if(L.slop&&!L.rvMode&&!$("#act").nextElementSibling.classList.contains("finpr"))$("#act").insertAdjacentHTML("afterend",'<button type="button" class="btn big finpr fin2">Finish practice</button>'),$(".fin2").onclick=finishSlop;
@@ -7540,6 +7563,7 @@ function check(){
  $("#act").textContent=L.slop?(L.slop.mix&&L.n>=L.mixN?"See results":L.mastered?"Keep going":"Next question"):
   L.qc&&L.queue[L.i+1]===L.qc?"Try a quick check":L.i+1<L.queue.length?"Continue":"See results";
  if(L.rvMode)$("#act").textContent=rvAtEnd()?"Back to where I was":"Next";
+ if(L.cur.tryAgain&&q.t==="mcq"&&!L.rvMode){$("#act").textContent="Try again";offerAnswer(L.cur);}
  var fbt=$("#fast");if(fbt)fbt.onclick=fastFinish;var bbt=$("#back");if(bbt)bbt.onclick=backFinish;
  $("h2",fb).focus({preventScroll:true});
  var top=fb.getBoundingClientRect().top+window.scrollY-80;
