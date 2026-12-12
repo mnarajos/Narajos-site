@@ -163,8 +163,12 @@ export async function checkALevelExam(browser, base) {
         }
         if (family.id === "dihybrid" && i === 1)
           assert.match(await art.getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
-        if (family.id === "dihybrid" && i === 4)
-          assert.equal(await art.getByText("RRYY", { exact: true }).count(), 1);
+        // The full 16-box square is no longer drawn for the learner: this step has no figure and the check is the build-it square.
+        if (family.id === "dihybrid" && i === 4) {
+          assert.equal(await art.locator("figure").count(), 0);
+          assert.equal(await page.locator("table.gen-table.gen-two").count(), 1);
+          assert.equal(await page.locator("table.gen-table .gen-pick").count(), 8);
+        }
         if (family.id === "dihybrid" && i === 6) {
           const testCross = art.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
           assert(await testCross.isVisible());

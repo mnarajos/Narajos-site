@@ -347,7 +347,7 @@ window.KeystoneHumanKeyTermData = [
   ["The description of fungi that live on the outside of a host and harm it", "ectoparasitic", ["ectoparasite"], 4],
   ["The description of fungi that feed on dead organic matter", "saprophytic", ["saprotrophic"], 3],
   ["The lung disease caused by Aspergillus", "aspergillosis", [], 4],
-  ["The skin infection of the feet caused by Tinea", "athlete's foot", ["athletes foot", "tinea pedis"], 2],
+  ["The fungal skin infection of the feet", "athlete's foot", ["athletes foot", "tinea pedis"], 2],
   ["The fungal infection of the vagina caused by Candida", "vaginal candidiasis", ["vaginal thrush", "thrush"], 3]]],
  ["f170","4.1.3","Where bacteria are found",[
   ["The community of microorganisms living in and on the human body","microbiota",["microbiome","human microbiota","human biome","biome"],3],
