@@ -149,10 +149,13 @@
       "In vitro means outside the body. Under suitable culture conditions, human pluripotent stem cells can multiply for long periods while remaining undifferentiated. This expands the supply of stem cells. Changing signals in the culture can then induce differentiation into specialised cells; the outcome depends on the cells and conditions.",
       "For example, researchers needing repeated supplies of a specialised cell can first expand the stem-cell population, then guide some cells to differentiate. Self-renewal maintains a source; differentiation produces cells with the required specialised features. These are different outcomes."
     ]},
-    {type: "ask", id: "stem-culture-apply", heading: "Explain the research plan", q: Object.assign(window.KeystoneHumanTeaching.written(
-      "Researchers need specialised human cells for several investigations over time. Why could they keep some pluripotent cells undifferentiated while inducing others to differentiate?",
-      ["Undifferentiated cells can self-renew and expand the supply for later investigations.", "Induced differentiation produces specialised cells for the current investigation.", "Both outcomes require suitable culture conditions; pluripotency does not mean every cell differentiates spontaneously into every type."],
-      "Keeping a self-renewing population provides a continuing source of cells. Changing the signals for a separate group can produce specialised cells for study. Accept equivalent explanations linking maintenance of the source to production of the required cells; a particular clinical treatment is not required.",
+    {type: "ask", id: "stem-culture-apply", heading: "Use the research plan", q: Object.assign(window.KeystoneHumanTeaching.choice(
+      "Researchers keep one pluripotent cell population undifferentiated and induce differentiation in a separate group. Which account explains both parts of the plan?", 2,
+      [["Both groups must stop dividing before either can supply cells for research.", "The undifferentiated population can multiply to maintain the source."],
+       ["Differentiation maintains the stem-cell source; self-renewal makes specialised cells.", "These roles are reversed. Self-renewal maintains stem cells; differentiation produces specialised features."],
+       ["Self-renewal maintains a continuing source; changed signals produce specialised cells in the separate group.", ""],
+       ["Pluripotency means every cell becomes the required type without changing the conditions.", "Pluripotency is a capacity. Suitable conditions and signals are needed to guide the outcome."]],
+      "Keeping a self-renewing population provides a continuing source. Changed signals can guide a separate group to specialise for current investigations.",
       ["Separate maintaining a source from producing cells for a particular job."]), {id: "stem-culture-apply", reteach: "Return to the culture example and distinguish expansion from differentiation."})},
     {type: "set", id: "q7", heading: "Check the lesson", qs: recap},
     {type: "ask", id: "q6", heading: "Try it yourself", q: lesson.apply}
