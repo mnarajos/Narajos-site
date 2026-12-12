@@ -30,7 +30,9 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 ## 3. Labels and label lines
 
 - Put the label as close to the part as possible. Use a leader line only when it cannot sit beside the part.
-- A leader line ends on the part it names, ideally with a small dot, and is a thin straight or gently angled line.
+- A leader line ends on the part it names. It has no dot, arrowhead or other mark at the end, and it is a thin, straight line. Use one elbow only in the rare case where the layout needs it to reach the label.
+- Labels and leader lines are black. Colour belongs to the drawing, so students can tell what is part of the drawing and what is a label. Do not colour a label to match its part.
+- Approach a part from an angle that cannot be mistaken for part of it. A leader line must not run along, or continue the line of, a bond, edge or arrow, so that it seems to be part of that line.
 - Leader lines must not cross each other, or cross other parts, where they can be avoided. Fan them out.
 - Text must never sit on top of a line, edge, shading or another label. If a label does not fit inside a shape, make the shape bigger or move the label outside.
 - Text must be readable on a phone: supporting labels at least 14px as displayed, as set in the [visual conventions](visual-conventions.md), and larger where there is room.
@@ -43,6 +45,7 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 ## 4. Arrows and symbols
 
 - Give each arrow type one meaning in a figure: movement, causation, heat flow, or net change. Say what it means, in a label or the caption.
+- Arrows that show a substance moving into or out of a cell are thick, coloured and cross the cell membrane, and the cell wall as well in a plant cell, so they cannot be mistaken for leader lines. Name the substance in black text beside the arrow, with no leader line.
 - Arrows that run next to each other are hard to tell apart. Separate them and label them, or use different styles for different meanings.
 - Direction must be unambiguous. Arrowheads must be clearly visible at phone size.
 - Draw arrows from the start of the process to the end.
