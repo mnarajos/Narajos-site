@@ -18,7 +18,7 @@ window.KeystoneHumanData={
           "points": [
             "Most differentiated human cells have a membrane, cytoplasm, and nucleus. A mature erythrocyte is an important exception: it lacks a nucleus and mitochondria.",
             "Rough endoplasmic reticulum carries ribosomes; the Golgi modifies and packages cell products. Mitochondria supply ATP by aerobic respiration.",
-            "Adult stem cells may remain quiescent, then divide and differentiate in response to local signals; pluripotent stem cells can form a wider range of cell types."
+            "Adult stem cells can self-renew and form specialised cells. In bone marrow they replace blood cells; stem cells in skin and the intestinal lining help renew or repair those tissues. Local signals can activate quiescent stem cells. Pluripotent stem cells have wider developmental potential and can be maintained undifferentiated in suitable culture conditions before differentiation is induced."
           ],
           "cards": [
             {
@@ -54,6 +54,48 @@ window.KeystoneHumanData={
                 "Mitochondrion"
               ],
               "explain": ""
+            },
+            {
+              "id": "1.1.1-05",
+              "q": "What two abilities distinguish a stem cell from most fully specialised cells?",
+              "a": "It can self-renew and give rise to specialised cells through differentiation.",
+              "aliases": [],
+              "explain": "Self-renewal maintains a stem-cell population; differentiation produces cells with specialised roles."
+            },
+            {
+              "id": "1.1.1-06",
+              "q": "After skin damage, local signals activate quiescent stem cells. How can their descendants support repair and maintain the stem-cell supply?",
+              "a": "Some descendants differentiate to replace skin cells; others remain stem cells through self-renewal.",
+              "aliases": [],
+              "explain": "Quiescent means alive but not actively dividing. A signal can change stem-cell activity; it does not mean every descendant must specialise."
+            },
+            {
+              "id": "1.1.1-07",
+              "q": "How does the potential of an embryonic stem cell compare with a blood-forming adult stem cell?",
+              "a": "An embryonic stem cell is pluripotent and can form many body cell types; a blood-forming adult stem cell normally produces a more restricted range of blood cells.",
+              "aliases": [],
+              "explain": "Embryonic stem cells contribute to development; adult blood-forming stem cells maintain and repair the blood-cell supply."
+            },
+            {
+              "id": "1.1.1-08",
+              "q": "How can a laboratory increase a population of pluripotent stem cells before producing a specialised cell type?",
+              "a": "Maintain and multiply the cells in conditions that keep them undifferentiated, then change the conditions to induce differentiation.",
+              "aliases": [],
+              "explain": "Growth of the undifferentiated population and directing differentiation are distinct stages."
+            },
+            {
+              "id": "1.1.1-09",
+              "q": "A stem cell has remained quiescent for years. What can local signals change when replacement cells are needed?",
+              "a": "They can activate the stem cell to divide, giving rise to cells that self-renew or differentiate.",
+              "aliases": [],
+              "explain": "A quiescent cell is alive but not actively dividing; it is not necessarily dead or permanently inactive."
+            },
+            {
+              "id": "1.1.1-10",
+              "q": "Name two adult tissues containing stem cells and identify a cell type each can replace.",
+              "a": "For example, bone marrow stem cells replace blood cells, and intestinal stem cells replace cells of the intestinal lining.",
+              "aliases": [],
+              "explain": "Skin stem cells renewing the epidermis are another example. Accept other accurate tissue and replacement-cell pairings."
             }
           ],
           "scenario": {
