@@ -465,6 +465,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/assets/gcse-course-href.js"></script>
 <script src="/assets/topic-finder.js"></script>
 <link rel="stylesheet" href="/assets/learning-publication.css">
+<link rel="stylesheet" href="/assets/cross-builder.css">
 <link rel="stylesheet" href="/gcse/course-navigation.css">
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
 <link rel="stylesheet" href="/assets/vocabulary-panel.css">
@@ -514,6 +515,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/assets/vocabulary-courses.js"></script>
 <script src="/assets/science-answer.js"></script>
 <script src="/assets/learning-feedback.js"></script>
+<script src="/alevel/cross-builder.js"></script>
 <script src="/assets/spaced-review.js"></script>
 <script src="/gcse/cards-biology.js"></script>
 <script src="/gcse/cards-chemistry.js"></script>
@@ -2212,7 +2214,9 @@ DATA.b6={
    {"t":"mcq","tier":"H","q":"Why do genetic crosses give a probability, not a certain result?","opts":["Which gametes fuse at fertilisation is random","The alleles change during fertilisation","Dominant alleles are passed on more often","The environment decides which alleles are inherited"],"a":0,"fb":[null,"Alleles do not change at fertilisation.","Each allele has an equal chance of being passed on.","The environment does not choose alleles."],"why":"Each fertilisation is an independent, random event."},
    {"t":"mcq","tier":"F","q":"In a model of mouse fur colour, one gene has alleles B and b. Which statement about these alleles is correct?","opts":["B and b are different forms of the same gene","Each allele is a separate chromosome in the nucleus","The fur-colour gene is made up of several chromosomes","A mouse inherits only one copy of this gene in total"],"a":0,"fb":[null,"A chromosome carries many genes. B and b are versions of one gene.","This gene is a section of DNA on a chromosome.","In this model, a mouse inherits one copy from each parent."],"mt":[null,"Mixed up","Mixed up","Wrong idea"],"why":"In this model, B and b are alternative forms of the same gene. A mouse inherits one allele from each parent.","seq":"gen"},
    {"t":"mcq","tier":"HT","q":"In a mouse-fur model, black fur (B) is dominant to white fur (b). Two Bb mice are crossed. What is the probability that an offspring has white fur?","opts":["0.25 (25%)","0.5 (50%)","0.75 (75%)","1.0 (100%)"],"a":0,"fb":[null,"Two of the four boxes are Bb. These mice have black fur.","Three of the four boxes give black fur. The question asks about white fur.","Only the bb box gives white fur."],"mt":[null,"Off the question","Off the question","Wrong idea"],"why":"The equally likely outcomes are BB, Bb, Bb and bb. Only bb gives white fur, so the probability for each offspring is 1/4 = 0.25 = 25%.","fixed":true,"seq":"gen"},
-   {"t":"mcq","tier":"HT","q":"Same idea, new context: cystic fibrosis is caused by a recessive allele (f). Both parents are carriers (Ff). What is the probability that their child is a carrier?","opts":["0.25 (25%)","0.5 (50%)","0.75 (75%)","1.0 (100%)"],"a":1,"fb":["0.25 is the chance of a child with cystic fibrosis (ff), not a carrier.",null,"0.75 is the chance of a child without the disorder (FF or Ff), but FF children are not carriers.","Only Ff children are carriers: 2 of the 4 boxes."],"mt":["Off the question",null,"Off the question","Wrong idea"],"why":"FF, Ff, Ff, ff: carriers are Ff, 2 out of 4 = 0.5 (50%).","fixed":true,"seq":"gen"}
+   {"t":"mcq","tier":"HT","q":"Same idea, new context: cystic fibrosis is caused by a recessive allele (f). Both parents are carriers (Ff). What is the probability that their child is a carrier?","opts":["0.25 (25%)","0.5 (50%)","0.75 (75%)","1.0 (100%)"],"a":1,"fb":["0.25 is the chance of a child with cystic fibrosis (ff), not a carrier.",null,"0.75 is the chance of a child without the disorder (FF or Ff), but FF children are not carriers.","Only Ff children are carriers: 2 of the 4 boxes."],"mt":["Off the question",null,"Off the question","Wrong idea"],"why":"FF, Ff, Ff, ff: carriers are Ff, 2 out of 4 = 0.5 (50%).","fixed":true,"seq":"gen"},
+   {"t":"square","tier":"F","q":"Two heterozygous mice (Bb × Bb) are crossed. B is the dominant allele for black fur. b is the recessive allele for white fur. Two boxes of the Punnett square are already filled in. Complete the other two boxes.","genes":["Bb"],"top":["B","b"],"side":["B","b"],"given":[[0,0],[1,1]],"caption":"Cross between two heterozygous mice (Bb × Bb). The gametes are along the top and down the side.","why":"Each box takes one allele from the gamete at the top and one from the gamete at the side. The two empty boxes are Bb and Bb."},
+   {"t":"square","tier":"HT","q":"A heterozygous black mouse (Bb) is crossed with a white mouse (bb). The Punnett square shows the gametes from each parent. Complete all four boxes.","genes":["Bb"],"top":["B","b"],"side":["b","b"],"caption":"Cross between a heterozygous black mouse (Bb) and a white mouse (bb).","why":"Every box takes one allele from the top and one from the side. The bb parent only makes b gametes, so the boxes are Bb, bb, Bb and bb."}
   ]},
 
  {id:"disorders",st:3,title:"Inherited disorders and sex determination",spec:"4.6.1.5 · 4.6.1.6",needs:["alleles"],key:["Some disorders are inherited. <b>Polydactyly</b> (extra fingers or toes) is caused by a <b>dominant</b> allele. <b>Cystic fibrosis</b> (a disorder of cell membranes) is caused by a <b>recessive</b> allele.","A person with one recessive cystic fibrosis allele is a <b>carrier</b>: they do not have the disorder but can pass the allele on.","<b>Embryo screening</b> can test embryos for the alleles that cause disorders. This raises economic, social, and ethical issues.","Human body cells have <b>23 pairs</b> of chromosomes. 22 pairs control characteristics only; one pair carries the genes that determine <b>sex</b>. Females have <b>XX</b>; males have <b>XY</b>."],gate:"Applies genetic crosses to real medical decisions.",
@@ -2224,7 +2228,8 @@ DATA.b6={
    {"t":"num","tier":"F","q":"What is the percentage probability that a baby will be female?","a":50,"unit":"%","why":"Half of sperm carry X and half carry Y. All eggs carry X. So half of babies are XX."},
    {"t":"cloze","tier":"F","q":"Complete the sentences about inheritance.","text":"Polydactyly is caused by a/an {dominant} allele. Cystic fibrosis is caused by a/an {recessive} allele. Human body cells have {23} pairs of chromosomes.","extra":["46","mutated"],"why":"Polydactyly – dominant. Cystic fibrosis – recessive."},
    {"t":"num","tier":"F","q":"Look at the Punnett square. What is the probability that a child is male? Give your answer as a percentage.","a":50,"unit":"%","why":"Two of the four boxes are XY (male), so the probability is 2 in 4, or 50%.","fig":"sexPunnett"},
-   {"t":"short","tier":"H","q":"Give arguments for and against embryo screening.","marks":["For: it can reduce suffering / prevent a child being born with a serious disorder","For: it avoids the high cost of treating a serious disorder","Against: embryos with the allele may be destroyed, which some people believe is wrong","Against: it could lead to people choosing other characteristics / it is expensive"]}
+   {"t":"short","tier":"H","q":"Give arguments for and against embryo screening.","marks":["For: it can reduce suffering / prevent a child being born with a serious disorder","For: it avoids the high cost of treating a serious disorder","Against: embryos with the allele may be destroyed, which some people believe is wrong","Against: it could lead to people choosing other characteristics / it is expensive"]},
+   {"t":"square","tier":"HT","q":"Cystic fibrosis is caused by a recessive allele (f). Two carriers (Ff × Ff) have children. Complete the Punnett square for their offspring.","genes":["Ff"],"top":["F","f"],"side":["F","f"],"caption":"Cross between two carriers of cystic fibrosis (Ff × Ff).","why":"Each box takes one allele from the top and one from the side: FF, Ff, Ff and ff. Only ff has cystic fibrosis."}
   ]},
 
  {id:"variation",st:2,title:"Variation and mutation",spec:"4.6.2.1",needs:["dna"],key:["Differences in the characteristics of individuals in a population are called <b>variation</b>. It may be due to: the <b>genes</b> they inherited (genetic causes); the conditions in which they developed (<b>environmental</b> causes); or a <b>combination</b> of both.","There is usually extensive genetic variation within a population of a species.","All variants arise from <b>mutations</b> – changes to DNA. Mutations occur continuously. Most have <b>no effect</b> on the phenotype; some influence it; very few determine it.","Very rarely, a mutation leads to a new phenotype. If it suits an environmental change, it can lead to a relatively rapid change in the species."],gate:"Without variation there is nothing for natural selection to select.",
@@ -4481,6 +4486,7 @@ function qText(q){return [q.q,q.why,q.opts&&q.opts[q.a],q.opts2&&q.opts2[q.a2],q
 function bestKey(q){var ks=L.c&&L.c.key;if(!ks||!ks.length)return -1;var qs=stemSet(qText(q)),bi=0,bs=-1;
  ks.forEach(function(k,i){var sc=overlap(stemSet(k),qs);if(sc>bs){bs=sc;bi=i;}});return bi;}
 function dkAnswer(q){var A=function(t){return '<p><strong>Answer:</strong> '+t+'</p>';};
+ if(q.t==="square")return sqAnswer(q);
  if(q.t==="two")return A(fmt(q.opts[q.a]))+'<p><strong>Reason:</strong> '+fmt(q.opts2[q.a2])+'</p>';
  if(q.t==="match")return '<p><strong>Answer:</strong></p><ul>'+q.pairs.map(function(p){return '<li>'+fmt(p[0])+' – '+fmt(p[1])+'</li>';}).join("")+'</ul>';
  if(q.t==="cloze")return A('the missing words, in order: '+L.cur.gaps.map(function(w,g){return fmt(caseAt(w,(L.cur.gstart||[])[g]));}).join(", "));
@@ -4646,6 +4652,7 @@ function legacyShowHint(){
   parts.push("There are "+q.marks.length+" marks, so make "+q.marks.length+" separate points.");
   if(kws.length)parts.push("Try to use these key words: "+shuffle(kws).slice(0,8).sort().join(", ")+".");}
  else if(q.t==="tap"&&q.mode!=="spot"){var fr=L.cur.place.map(function(l,k){return l===k?-1:k;}).filter(function(k){return k>=0;});if(fr.length){var hk=fr[0];parts.push("Position "+(hk+1)+" is the "+q.labels[hk]+".");}}
+ else if(q.t==="square")parts.push("Do one box at a time. Take one allele from the gamete at the top of its column and one from the gamete at the side of its row. Write the capital letter first.");
  else if(q.t==="build")parts.push("Your answer uses "+q.tiles.length+" tiles. It starts with “"+q.tiles[0]+"”.");
  else if(q.t==="balance")parts.push("Count the atoms of each element on both sides. Change one number at a time.");
  else if(q.t==="ions")parts.push("The total positive charge must equal the total negative charge.");
@@ -6045,12 +6052,28 @@ function pairLines(f){var P=f&&$(".pairs",f);if(!P)return;var sv=$(".plines",P);
   if(a.dataset.i===b.dataset.i){[a,b].forEach(function(x){x.classList.add("done");x.disabled=true;});L.cur.done++;pairLines(f);
    if(L.cur.done===q.pairs.length)setTimeout(function(){var c=$("#act");if(c&&c.textContent==="Check")c.click();},250);}
   else{L.cur.miss++;[a,b].forEach(function(x){x.classList.add("bad");setTimeout(function(){x.classList.remove("bad");},450);});}});}
+// Build-it Punnett square (question type "square"): shares the tap-to-fill builder with the A-level lessons.
+function sqCfg(q){return {genes:q.genes,top:q.top,side:q.side,given:q.given||[],caption:q.caption||""};}
+function sqHTML(q){L.cur.sq={cross:{}};return '<p class="hint">Press a box to choose its genotype. Press again to change it. Write the capital letter first.</p><div id="sqhost"></div>';}
+function wireSquare(q){var h=$("#sqhost");if(h&&window.ALevelCross)h.appendChild(ALevelCross.square(sqCfg(q),L.cur.sq,function(){var m=$("#msg");if(m)m.textContent="";},false));}
+function sqCheck(q){
+ var cfg=sqCfg(q),m=ALevelCross.mark(cfg,L.cur.sq.cross);
+ if(m.empty){$("#msg").textContent="Fill every empty box first.";return null;}
+ $("#msg").textContent="";L.cur.sq.crossWrong=m.wrong;
+ var h=$("#sqhost");h.innerHTML="";h.appendChild(ALevelCross.square(cfg,L.cur.sq,null,true));
+ if(m.correct)return {ok:true,head:""};
+ var seen={};m.wrong.forEach(function(k){seen[k.split("-").slice(0,2).join("-")]=1;});
+ var n=Object.keys(seen).length,p=m.wrong[0].split("-");
+ return {ok:false,head:"✗ "+n+" box"+(n===1?"":"es")+" to check",note:"Check the boxes marked ✗. For example, in the row for "+q.side[+p[0]]+" and the column for "+q.top[+p[1]]+", take one allele from the row and one from the column. Write the capital letter first."};
+}
+function sqAnswer(q){return '<p><strong>The completed Punnett square:</strong></p>'+ALevelCross.table(sqCfg(q));}
 function gPath(pts){return pts.map(function(p,i){return (i?"L":"M")+(16+p[0]*9.6).toFixed(1)+" "+(74-p[1]*6.6).toFixed(1);}).join(" ");}
 function gSvg(q,i){var g=q.graphs[i],ln=(g[0]&&typeof g[0][0]==="object")?g:[g];
  return '<svg class="gsk" viewBox="0 0 120 90" aria-hidden="true"><path class="ax" d="'+(q.axc?'M16 39 H116 M66 4 V74':'M16 4 V74 H116')+'"/>'+ln.map(function(l){return '<path class="ln" d="'+gPath(l)+'"/>';}).join("")+
   '<text x="66" y="86" text-anchor="middle">'+esc(q.ax[0])+'</text><text x="12" y="40" text-anchor="middle" transform="rotate(-90 12 40)">'+esc(q.ax[1])+'</text></svg><span class="sr-only">'+fmt(q.opts[i])+'</span>';}
 function renderExtra(q){
  if(q.t==="tick")return tickHTML(q);
+ if(q.t==="square")return sqHTML(q);
  if(q.t==="dotx")return dxHTML(q);
  if(q.t==="match"&&q.tp)return pairsHTML(q);
  if(q.t==="balance"){var k=0;
@@ -6098,6 +6121,7 @@ function markOpts(box,name,a){
  return v===a;
 }
 function checkExtra(q,f){
+ if(q.t==="square")return sqCheck(q);
  if(q.t==="dotx")return dxCheck(q,f);
  if(q.t==="match"&&q.tp){
   if(L.cur.done<q.pairs.length){$("#msg").textContent="Match every pair first.";return null;}
@@ -7097,7 +7121,7 @@ function showQ(){
  }
  if(q.t==="short")L.cur.compareDraft=NarajosAssessment.bindWrittenDraft(q.q,$("#sa"));
  if(q.t==="order")drawOrder(false);
- var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
+ var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="square")wireSquare(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
  $("#hint").onclick=showHint;if(L.cur.supportStandard){$("#help-answer").onclick=showAnswerHelp;$("#continue-help").onclick=function(){
   if(!L.rvMode){
    if(!L.cur.pastRecorded){(L.past=L.past||[]).push({q:L.cur.q,q0:L.cur.q0});L.cur.pastRecorded=true;}
@@ -7130,6 +7154,7 @@ document.addEventListener("click",function(e){var b=e.target.closest?e.target.cl
 function answerHTML(q){
  if(q.t==="pick")return "";
  if(q.t==="tap")return q.mode==="spot"?'<p><strong>The correct answer</strong> is shown in green on the diagram.</p>':"";
+ if(q.t==="square")return sqAnswer(q);
  if(q.t==="build")return '<p><strong>Answer:</strong> '+q.tiles.map(fmt).join(" ")+'</p>';
  if(q.t==="sort")return '<p><strong>Answer:</strong> '+q.cats.map(function(c,j){return fmt(c)+': '+q.items.filter(function(it){return it[1]===j;}).map(function(it){return fmt(it[0]);}).join(", ");}).join("; ")+'</p>';
  if(q.t==="mcq"&&q.dc)return '<p><strong>Answer:</strong> the diagram marked in green above ('+fmt(q.opts[q.a])+').</p>';
@@ -7188,6 +7213,7 @@ function legacyMarkOpts(box,name,a){
  return v===a;
 }
 function legacyCheckExtra(q,f){
+ if(q.t==="square")return sqCheck(q);
  if(q.t==="dotx")return legacyDxCheck(q,f);
  if(q.t==="match"&&q.tp){
   if(L.cur.done<q.pairs.length){$("#msg").textContent="Match every pair first.";return null;}
