@@ -550,6 +550,12 @@
         buttons.append(submit);
         if (c.hints?.length && !saved.hint) {
           const hint = button("", () => {
+            if (c.kind === "choice") {
+              const selected = form.querySelector('input[name="step-answer"]:checked');
+              if (selected) saved.response = +selected.value;
+            } else {
+              saved.response = form.elements.number.value;
+            }
             saved.hint = true;
             saved.hintAt = Date.now();
             persist();
