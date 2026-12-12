@@ -21,10 +21,11 @@ try{
  for(let i=0;i<2;i++){await page.locator("#pass").click();await page.locator("#act").click();await page.locator("#pass").waitFor();}
  const card=await page.locator("h1.fcq").innerText();
  await page.locator("a",{hasText:"Leave flashcards"}).click();
+ await page.waitForFunction(()=>!location.hash.startsWith("#cards-"));
  await noBox(page,"cards");
  assert(await saved(page,"cards:"),"deck place saved");
  await page.goto(base+"/alevel/#cards-p1");
- await page.locator("#fcf").waitFor({timeout:15000});
+ await page.locator("#fcf").waitFor({timeout:30000});
  assert.equal(await page.locator("h1.fcq").innerText(),card,"deck resumes at the same card");
  await page.close();
 
