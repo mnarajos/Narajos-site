@@ -11,6 +11,7 @@ import { addStepAnimations, openingAnimations } from "./lesson-animation-placeme
 
 const params = new URLSearchParams(location.search);
 const id = params.get("topic");
+const genericLearn = params.get("generic") === "1";
 // These reviewed connections reuse existing teaching. Keep the original
 // year-based URLs and progress keys; GCSE context changes navigation only.
 const gcsePairs = {
@@ -120,7 +121,39 @@ function mountLessonRoutes(heading, host, lesson, pair, matchingRevision) {
   return false;
 }
 
+function mountGenericLearn() {
+  if (!genericLearn) return false;
+  const title = params.get("title") || "GCSE science lesson";
+  const code = params.get("code") || "GCSE";
+  document.body.dataset.sci = (code[0] || "").toLowerCase();
+  const heading = document.querySelector("h1");
+  heading.textContent = title;
+  document.title = code + " · " + title + " | Narajos";
+  document.querySelector("[data-lesson-breadcrumb]").textContent = title;
+  const host = document.querySelector("[data-catchup-lesson]");
+  host.replaceChildren();
+  const routes = document.createElement("nav"); routes.className = "learning-routes"; routes.setAttribute("aria-label", "Learning routes");
+  const learn = document.createElement("a"); learn.href = location.pathname + location.search; learn.textContent = "Learn"; learn.setAttribute("aria-current", "page");
+  const revise = document.createElement("a"); revise.href = window.GcseTierJourney.courseHref("#lesson-" + id); revise.textContent = "Revise";
+  routes.append(learn, revise); heading.after(routes);
+  const specFocus = {
+    B: "the relevant AQA GCSE Biology subject content and required vocabulary",
+    C: "the relevant AQA GCSE Chemistry subject content, equations and practical contexts",
+    P: "the relevant AQA GCSE Physics subject content, relationships and units"
+  }[code[0]] || "the relevant GCSE Science specification";
+  const card = document.createElement("section"); card.className = "practice-card";
+  card.innerHTML = '<p class="route-status">Learn · unfinished draft</p><h2>Specification focus</h2><p>This starter lesson is aligned to '+specFocus+'. It is a short foundation for the fuller explanation that will be added later.</p><h2>Key ideas</h2><p>Begin by identifying the scientific terms in the lesson title, the relationships between them and the evidence or examples used in the GCSE specification. The matching Revise route remains available for retrieval practice.</p><h2>Planned development</h2><ul><li>Write a concise, specification-checked explanation.</li><li>Add an accessible visual or worked example where useful.</li><li>Add checks for understanding and links to the matching Revise questions.</li></ul>';
+  const takeHome = schoolTakeHomeBox("__generic__", [
+    "This is an unfinished Learn draft for the GCSE specification area shown above.",
+    "Use the lesson title and the matching Revise route to identify the required terms, relationships and examples.",
+    "Future updates will add fuller teaching, visuals and checks while keeping this page as the stable Learn entry point."
+  ]);
+  if (takeHome) card.append(takeHome);
+  const note = document.createElement("p"); note.className = "support-note"; note.textContent = "This page is deliberately marked unfinished so future improvements are easy to identify."; card.append(note); host.append(card); return true;
+}
+
 function loadLesson() {
+  if (mountGenericLearn()) return;
   if (!Object.hasOwn(year9, id) && !Object.hasOwn(gcseCatchup, id)) return;
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];

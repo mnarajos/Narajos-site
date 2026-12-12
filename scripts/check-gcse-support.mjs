@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
 import { servePublic } from './browser-test-site.mjs';
 
-const {server, base} = await servePublic();
+const {server, base} = await servePublic({supportWait:true});
 let browser;
 try {
   browser = await chromium.launch({headless:true, ...(!existsSync(chromium.executablePath()) && existsSync('/usr/bin/chromium') ? {executablePath:'/usr/bin/chromium'} : {})});
@@ -22,6 +22,15 @@ try {
   async function load(topic, concept, prompt) {
     await page.evaluate(({topic, concept, prompt}) => window.__k.ev(`LIVE=null; RV=null; L.over=false; L.rvMode=false; L.t=${JSON.stringify(topic)}; L.c=DATA[L.t].byId[${JSON.stringify(concept)}]; L.queue=[L.c.qs.find(q=>q.q===${JSON.stringify(prompt)}), DATA.b1.byId.cells.qs[0]]; L.i=0; L.total=2; L.first=new Map(); L.retried=new Set(); L.corrections=new Set(); L.answerReveals=new Set(); L.past=[]; L.phase="q"; showQ()`), {topic, concept, prompt});
     assert.equal(await page.locator('#qf').count(), 1);
+    // Hint waits ten seconds after the question appears, greyed out, with nothing counting down.
+    const waiting = page.locator('#hint');
+    assert(await waiting.isDisabled(), 'Hint waits when the question appears');
+    assert.equal((await waiting.innerText()).trim(), 'Hint');
+    assert.equal(await waiting.getAttribute('title'), null, 'No countdown in the tooltip');
+    await page.clock.fastForward(9999);
+    assert(await waiting.isDisabled(), 'Hint still waits just before ten seconds');
+    await page.clock.fastForward(1);
+    assert(await waiting.isEnabled(), 'Hint is available after ten seconds');
   }
   const tapGraph = 'A student plotted her osmosis results. Tap the anomalous result.';
   const numeric = 'Use the line of best fit. At what sugar concentration is there no change in the mass of the potato?';
@@ -109,7 +118,12 @@ try {
   assert.doesNotMatch(await page.locator('#fb').innerText(), /no light underground/i, 'Incorrect check does not reveal the correct option');
   assert.equal(await page.locator('.opt[data-i="0"].right').count(), 0);
   await checkChloroplastLookup(false);
-  await page.getByRole('button', {name:'Try this answer again'}).press('Enter');
+  // Multiple choice: Try again is the one filled action, and Continue is not offered until the answer is corrected or shown.
+  assert.equal(await page.getByRole('button', {name:'Try this answer again'}).count(), 0);
+  assert.equal(await page.getByRole('button', {name:'Continue', exact:true}).filter({visible:true}).count(), 0, 'A wrong answer cannot be skipped');
+  await page.getByRole('button', {name:'Try again', exact:true}).press('Enter');
+  assert(await page.locator('input[name=a][value="2"]').isChecked(), 'Try again keeps the earlier choice');
+  assert.match(await page.locator('.opt.wrong .mark').innerText(), /Not this one/);
   await checkChloroplastLookup(false);
   await page.locator('input[name=a][value="0"]').press('Space');
   await page.locator('#act').press('Enter');
@@ -150,30 +164,63 @@ try {
   await load('b1','cells',rootHair);
   await page.locator('input[name=a][value="2"]').press('Space');
   await page.locator('#act').press('Enter');
-  await useHelp();
-  await onePrimaryContinue();
+  // Show answer on multiple choice is a recorded reveal: the answer and explanation appear, and the question returns.
+  await hint().press('Enter');
+  await page.clock.fastForward(9999);
+  assert(!(await help().isVisible()), 'Show answer waits ten seconds after Hint');
+  await page.clock.fastForward(1);
+  await help().tap();
+  assert.match(await page.locator('#fb').innerText(), /^Explanation/);
+  assert.match(await page.locator('.opt.right').innerText(), /Correct answer/, 'Show answer gives the answer');
+  assert.equal(await page.locator('.opt.right').count(), 1, 'Show answer marks the correct option');
+  assert.equal(await page.locator('#fb [data-learning-feedback]').count(), 0, 'A shown answer is not praised as checked');
+  assert.equal(await page.evaluate(() => NarajosAssessment.lessonEvidence(window.__k.L()).independent), 0, 'A shown answer earns no independent credit');
+  assert.equal(await page.evaluate(() => window.__k.L().queue.filter(q => q.q === 'Root hair cells grow underground. Why do they have no chloroplasts?').length), 2, 'A question whose answer was shown returns');
+  assert.equal(await page.getByRole('button', {name:'Try again', exact:true}).count(), 0);
 
   await load('b1','cells',rootHair);
   await page.locator('input[name=a][value="2"]').press('Space');
   await page.locator('#act').press('Enter');
-  await page.locator('#act').press('Enter');
-  await page.getByRole('button', {name:'Previous question'}).press('Enter');
-  assert(await page.locator('#fb').isVisible(), 'Back restores incorrect feedback');
+  // A wrong multiple-choice answer stays on the question: pressing the filled action is Try again, not Continue.
+  assert.equal((await page.locator('#act').innerText()).trim(), 'Try again');
   await checkChloroplastLookup(false);
-  await page.getByRole('button', {name:'Try this answer again'}).press('Enter');
+  await page.locator('#act').press('Enter');
+  assert(await page.locator('#fb').isHidden(), 'Try again returns to the same question');
+  assert.match(await page.locator('#qf legend').innerText(), /Root hair cells/);
   await checkChloroplastLookup(false);
 
-  // An unreviewed item keeps the earlier support interface and is not falsely
-  // counted as hinted when the new interaction is unavailable.
+  // Every lesson multiple-choice question uses the agreed pattern, with its general hint where it has no reviewed one.
+  const osmosisAnswer = 'Diffusion of water from a dilute to a concentrated solution through a partially permeable membrane';
   await load('b1','osmosis','Which is the correct definition of osmosis?');
-  assert.equal(await help().count(), 0, 'Unreviewed item retains legacy support');
-  await page.locator('#question-help summary').press('Enter');
-  assert(await page.locator('#hint').isDisabled(), 'Legacy hint is initially unavailable');
-  await page.locator('#hint').evaluate(button => button.click());
-  assert.equal(await page.evaluate(() => Boolean(window.__k.L().cur.hinted)), false);
+  assert.equal(await page.locator('#question-help').count(), 0, 'The "Hint and answer" fold-out is not used');
+  assert.equal(await page.locator('#dk').count(), 0);
+  await hint().press('Enter');
+  const generalHint = await page.locator('#hintbox').innerText();
+  assert(generalHint.replace(/^Hint\s*/, '').trim().length > 20, 'A general hint is shown');
+  assert(!generalHint.includes(osmosisAnswer), 'The general hint does not state the answer');
+  await page.clock.fastForward(20000);
+  assert(!(await help().isVisible()), 'Show answer on multiple choice also needs one checked attempt');
+  await page.locator('input[name=a][value="3"]').press('Space');
+  await page.locator('#act').press('Enter');
+  const wrongFeedback = await page.locator('#fb').innerText();
+  assert.match(wrongFeedback, /^Not quite\./);
+  assert.match(wrongFeedback, /needs no energy from respiration/, 'The note about the chosen option is shown');
+  assert.match(wrongFeedback, /come back at the end of the lesson/);
+  assert.doesNotMatch(wrongFeedback, /Osmosis is only about water/, 'The explanation waits for a corrected or shown answer');
+  assert.equal(await page.locator('.opt.right').count(), 0, 'The correct option stays hidden');
+  assert.equal((await page.locator('#act').innerText()).trim(), 'Try again');
+  await page.clock.fastForward(1);
+  assert(await help().isVisible(), 'Show answer follows Hint, the wait and a checked attempt');
+  await page.locator('#act').press('Enter');
+  assert(await page.locator('input[name=a][value="3"]').isChecked() && await page.locator('input[name=a][value="3"]').isEnabled());
+  await page.locator('input[name=a][value="0"]').press('Space');
+  await page.locator('#act').press('Enter');
+  assert.equal(await page.locator('#fb [data-learning-feedback]').count(), 1, 'A corrected answer is checked');
+  assert.equal(await page.evaluate(() => window.__k.L().queue.filter(q => q.q === 'Which is the correct definition of osmosis?').length), 2, 'The question returns at the end');
+  assert.equal((await page.locator('#act').innerText()).trim(), 'Continue');
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, 'Phone layout fits viewport');
   assert.deepEqual(errors, []);
-  console.log('GCSE support: reviewed real questions, continuation, feedback, history and legacy flow.');
+  console.log('GCSE support: silent Hint wait, reviewed and general multiple-choice questions, Try again, continuation, feedback and history.');
   await context.close();
 } finally {
   await browser?.close();

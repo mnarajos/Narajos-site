@@ -5,7 +5,7 @@ import { servePublic } from './browser-test-site.mjs';
 
 // Index of diversity, production and efficiency, and dilutions: every step takes
 // its right answer, and a typical wrong answer gets specific feedback.
-const lessons = [['a4', 'biodiv', 'a4biodiv'], ['a5', 'productivity', 'a5prodeff'], ['a6', 'glucal', 'a6dilution'], ['a6', 'muscle', 'a6sarcomere'], ['a6', 'taxes', 'a6taxes']];
+const lessons = [['a4', 'biodiv', 'a4biodiv'], ['a5', 'productivity', 'a5prodeff'], ['a6', 'glucal', 'a6dilution'], ['a6', 'muscle', 'a6sarcomere'], ['a6', 'taxes', 'a6taxes'], ['a7', 'linkage', 'a7linkage']];
 const { server, base } = await servePublic();
 let browser;
 try {
