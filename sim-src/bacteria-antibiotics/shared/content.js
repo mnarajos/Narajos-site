@@ -366,7 +366,11 @@ SECTIONS.push(
 //@@ end
   pre:r=>`<p>Your 10⁻⁶ plate had <b>${r?r.d.n:"—"}</b> colonies, from 0.1 cm³ of the 10⁻⁶ tube.</p>`,
   q:"Estimate the number of bacteria in 1 cm³ of the original broth. Standard form such as 4.5 × 10^8 or 4.5e8 is fine.",unit:"per cm³",rel:.02,
+//@@ alevel
+  ans:r=>r.d.n*1e7,errs:r=>[[r.d.n*1e6,"You found the number in 0.1 cm³. Divide by 0.1 (multiply by 10) for 1 cm³."],[r.d.n*1e5,"Have you divided by the plated volume and scaled back using the dilution factor?"],[r.d.n*10,"Multiply by the dilution factor, 10⁶, as well."],[r.d.n*1e8,"Check the dilution factor: the tube is 10⁻⁶, so multiply by 10⁶."]],
+//@@ human
   ans:r=>r.d.n*1e7,errs:r=>[[r.d.n*1e6,"You found the number in 0.1 cm³. Divide by 0.1 (multiply by 10) for 1 cm³."],[r.d.n*1e5,"Divide by the volume spread, 0.1 cm³: do not multiply by it."],[r.d.n*10,"Multiply by the dilution factor, 10⁶, as well."],[r.d.n*1e8,"Check the dilution factor: the tube is 10⁻⁶, so multiply by 10⁶."]],
+//@@ end
   why:r=>`${r.d.n} colonies in 0.1 cm³ of the 10⁻⁶ dilution. In 1 cm³ of that tube: ${r.d.n} ÷ 0.1 = ${r.d.n*10}. In the broth: ${r.d.n*10} × 10⁶ = <b>${(r.d.n*1e7).toExponential(2).replace("e+"," × 10^")}</b> per cm³.`},
 //@@ alevel
  {id:"s7",type:"mcq",title:"An underestimate?",skill:"Evaluate a colony count",panel:{diag:"w:dil"},hint:"What must be true about colony formation for the count to equal the total number of bacteria?",v:[
