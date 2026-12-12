@@ -662,7 +662,7 @@ function figure(name,reveal){
  else if(name==="hb-alleles")tag+='<svg viewBox="0 0 440 210" role="img" aria-label="Two homologous chromosome diagrams with the same labelled location on each, marked A on one and a on the other."><g stroke="#516b84" stroke-width="4" fill="#d7e5f0"><rect x="124" y="30" width="38" height="147" rx="18"/><rect x="272" y="30" width="38" height="147" rx="18"/></g><path d="M132 97H154M280 97H302" stroke="#bc5c59" stroke-width="8" stroke-linecap="round"/><path d="M168 97H197M310 97H341" stroke="#50687a" stroke-width="2"/><g fill="#243d4d" font-size="25" font-weight="700"><text x="201" y="106">A</text><text x="349" y="106">a</text></g><text x="220" y="200" text-anchor="middle" fill="#536874" font-size="19">Simplified chromosome pair · not to scale</text></svg>';
  else if(name==="hb-blood")tag+='<svg viewBox="0 0 440 216" role="img" aria-label="Schematic blood film with several smaller circular cells, tiny fragments and one larger nucleated cell marked B."><rect x="15" y="9" width="408" height="190" rx="16" fill="#fbf5f5"/><g fill="#f4a7a2" stroke="#c47373" stroke-width="2"><circle cx="65" cy="53" r="24"/><circle cx="130" cy="138" r="23"/><circle cx="363" cy="133" r="24"/><circle cx="96" cy="178" r="17"/><circle cx="365" cy="48" r="22"/></g><g fill="#ffddd6"><circle cx="65" cy="53" r="10"/><circle cx="130" cy="138" r="10"/><circle cx="363" cy="133" r="10"/><circle cx="365" cy="48" r="10"/></g><circle cx="254" cy="95" r="51" fill="#e0c8ed" stroke="#8b6bb8" stroke-width="3"/><path d="M235 63Q212 97 239 109Q259 137 282 105Q302 73 265 68Z" fill="#78549e"/><g fill="#8568aa"><circle cx="185" cy="164" r="5"/><circle cx="205" cy="169" r="4"/></g><path d="M291 70L304 34" stroke="#304c61" stroke-width="3"/><text x="309" y="32" fill="#304c61" font-size="26" font-weight="800">B</text></svg>';
  else if(name==="hb-glucose")tag+='<svg viewBox="0 0 440 260" role="img" aria-label="Plasma glucose graph after a meal. It rises from baseline, reaches a peak and then gradually returns towards baseline over two hours."><path d="M55 19V191H424" stroke="#394c5a" stroke-width="3" fill="none"/><g stroke="#d5dedc" stroke-width="1"><path d="M55 149H415M55 99H415M55 49H415"/></g><g fill="#455965" font-size="22"><text x="33" y="154">4</text><text x="33" y="104">6</text><text x="33" y="54">8</text><text x="42" y="213">0</text><text x="139" y="213">30</text><text x="229" y="213">60</text><text x="312" y="213">90</text><text x="397" y="213">120</text><text x="135" y="251">Time after meal (min)</text><text x="64" y="22">Blood glucose (mmol/L)</text></g><path d="M56 149C91 147 116 118 151 68S192 40 211 57S292 147 418 144" fill="none" stroke="#11766d" stroke-width="5" stroke-linecap="round"/><path d="M55 149H418" stroke="#b6c2bf" stroke-dasharray="4 7" stroke-width="2"/></svg>';
- else if(name==="hb-oviduct")tag+='<svg viewBox="0 0 440 220" role="img" aria-label="Simplified front view of a uterus with two curved tubes leading towards two round structures. Arrow A identifies one of the curved tubes."><path d="M166 76C157 62 133 54 96 68Q83 73 72 91M271 77C290 55 323 55 345 66Q362 73 373 92" stroke="#b45c83" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="66" cy="105" r="18" fill="#eab4ce" stroke="#ad6082" stroke-width="3"/><circle cx="377" cy="105" r="18" fill="#eab4ce" stroke="#ad6082" stroke-width="3"/><path d="M174 67Q220 40 264 67Q270 113 247 146L234 185H207L192 145Q165 112 174 67Z" fill="#e9b4c2" stroke="#ad617d" stroke-width="4"/><path d="M192 78Q220 60 246 77Q251 114 228 147V177H213V147Q190 115 192 78Z" fill="#fbe6eb" stroke="#bd7c97" stroke-width="2"/><path d="M114 67L81 22" stroke="#314f64" stroke-width="3"/><text x="60" y="23" font-size="24" font-weight="800" fill="#314f64">A</text></svg>';
+ else if(name==="hb-oviduct")tag+='<svg viewBox="0 0 440 220" role="img" aria-label="Simplified front view of a uterus with two curved tubes leading towards two round ovaries. Each tube ends in finger-like projections close to its ovary but not joined to it. Arrow A identifies one of the curved tubes."><path d="M166 76C157 62 133 54 96 68Q88 72 84 84M271 77C290 55 323 55 345 66Q352 72 356 84" stroke="#b45c83" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M84 84l-12 4M84 84l-7 11M84 84l0 12M356 84l12 4M356 84l7 11M356 84l0 12" stroke="#b45c83" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="52" cy="112" r="18" fill="#eab4ce" stroke="#ad6082" stroke-width="3"/><circle cx="388" cy="112" r="18" fill="#eab4ce" stroke="#ad6082" stroke-width="3"/><path d="M174 67Q220 40 264 67Q270 113 247 146L234 185H207L192 145Q165 112 174 67Z" fill="#e9b4c2" stroke="#ad617d" stroke-width="4"/><path d="M192 78Q220 60 246 77Q251 114 228 147V177H213V147Q190 115 192 78Z" fill="#fbe6eb" stroke="#bd7c97" stroke-width="2"/><path d="M114 67L81 22" stroke="#314f64" stroke-width="3"/><text x="60" y="23" font-size="24" font-weight="800" fill="#314f64">A</text></svg>';
  else if(name==="hb-brain")tag+='<svg viewBox="0 0 440 220" role="img" aria-label="Side view schematic of a brain. The larger upper folded region, a smaller folded region at the back and a lower brain stem are shown; label A marks the small folded region."><path d="M73 116Q43 79 80 54Q104 22 150 31Q187 8 221 30Q258 12 302 40Q354 55 344 105Q335 130 315 133Q299 149 272 140Q238 165 184 150Q154 174 122 151Q83 153 73 116Z" fill="#e8d8f0" stroke="#8d69a8" stroke-width="4"/><path d="M114 48Q101 76 129 85M172 35Q183 59 161 80M229 33Q245 61 227 84M291 48Q303 70 278 93M91 109Q115 96 126 122M197 106Q222 92 240 121" fill="none" stroke="#a78cba" stroke-width="3"/><path d="M261 139Q255 185 282 190L298 202" stroke="#8d69a8" stroke-width="18" fill="none" stroke-linecap="round"/><ellipse cx="323" cy="150" rx="41" ry="29" fill="#c5b0e2" stroke="#8055a5" stroke-width="4"/><path d="M292 145L350 145M294 155L350 155" stroke="#9a7ac4" stroke-width="2"/><path d="M359 151L402 164" stroke="#314f64" stroke-width="3"/><text x="407" y="169" fill="#314f64" font-size="24" font-weight="800">A</text></svg>';
  else if(name==="hb-trial")tag+='<svg viewBox="0 0 440 285" role="img" aria-label="Flow chart: eligible participants are randomly allocated between two groups, one receiving a new treatment and the other a comparison. Outcomes are recorded."><rect x="115" y="12" width="210" height="55" rx="10" fill="#dceee9" stroke="#32887d" stroke-width="2"/><text x="220" y="34" text-anchor="middle" fill="#23554c" font-size="23" font-weight="700">Participants</text><text x="220" y="55" text-anchor="middle" fill="#23554c" font-size="18">enrolled with consent</text><path d="M220 67V72M220 96V110M220 110H115V130M220 110H325V130" fill="none" stroke="#526779" stroke-width="3"/><text x="220" y="91" text-anchor="middle" font-size="18" fill="#344e5e">Random allocation</text><rect x="20" y="130" width="190" height="62" rx="10" fill="#d9e9fd" stroke="#6292cc" stroke-width="2"/><rect x="230" y="130" width="190" height="62" rx="10" fill="#fbe6d7" stroke="#cb9767" stroke-width="2"/><text x="115" y="168" text-anchor="middle" fill="#2c557a" font-size="21" font-weight="700">New medicine</text><text x="325" y="155" text-anchor="middle" fill="#78553b" font-size="22" font-weight="700">Comparison</text><text x="325" y="179" text-anchor="middle" fill="#78553b" font-size="22" font-weight="700">group</text><path d="M115 192V220M325 192V220" stroke="#526779" stroke-width="3"/><rect x="25" y="220" width="180" height="55" rx="8" fill="#f5f7f6" stroke="#becdc6"/><rect x="235" y="220" width="180" height="55" rx="8" fill="#f5f7f6" stroke="#becdc6"/><g font-size="21" fill="#354a50"><text x="115" y="242" text-anchor="middle">Measure</text><text x="115" y="265" text-anchor="middle">outcomes</text><text x="325" y="242" text-anchor="middle">Measure</text><text x="325" y="265" text-anchor="middle">outcomes</text></g></svg>';
 
@@ -720,13 +720,15 @@ function hintFor(q){
  if(Array.isArray(q.hints))return q.hints.find(function(h){return typeof h==="string"&&h.trim()&&!/rule out|eliminat|decide which explanation is scientifically accurate before looking at the reasons/i.test(h);})||null;
  return null;
 }
+/* Show answer needs a Hint, the wait after it, and one checked attempt. */
+function helpReady(state){return !!state.openedAt&&!!state.attempted&&Date.now()-state.openedAt>=HINT_DELAY;}
 function updateHintButton(){
- if(!session||!visible||session.phase!=="ask")return;
- var b=main.querySelector('[data-k-action="help"]'),state=supportState();
+ if(!session||!visible)return;
+ var b=main.querySelector('[data-k-action="help"],[data-k-action="help-reveal"]'),state=supportState();
  if(b){
-  var ready=!!state.openedAt&&Date.now()-state.openedAt>=HINT_DELAY;
+  var ready=helpReady(state);
   var wasHidden=b.hidden;b.hidden=!ready;
-  var status=main.querySelector("[data-help-status]");if(status&&ready&&wasHidden)status.textContent="Help is now available.";
+  var status=main.querySelector("[data-help-status]");if(status&&ready&&wasHidden)status.textContent="Show answer is now available.";
  }
 }
 function startHintTimer(){
@@ -746,7 +748,7 @@ function showNextHint(){
 }
 function showHelp(){
  if(!session||session.phase!=="ask")return;
- var state=supportState();if(!state.openedAt||Date.now()-state.openedAt<HINT_DELAY)return;
+ var state=supportState();if(!helpReady(state))return;
  readForm();state.help=true;session.hintsUsed[current().id]=1;save();drawQuestion();
  var help=main.querySelector('[data-help-content]');if(help)help.focus();
 }
@@ -779,26 +781,30 @@ function compareCase(q){
 function writtenReview(q,a){
  var review=a.review||{},finished=!!session.outcomes[session.index];
  var student='<section><h3>Your answer</h3><p class="k-review-draft">'+esc(a.text||"No draft was saved.")+'</p></section>';
- var model=q.comparison?compareCase(q):'<section><h3>Expected ideas</h3><p>'+esc(q.model)+'</p><p>'+esc(q.explain)+'</p></section>';
+ var model=q.comparison?compareCase(q):'';
+ var foldedModel=q.comparison?'':'<details class="k-model-answer"><summary>Show the model answer</summary><p>'+esc(q.model)+'</p><p>'+esc(q.explain)+'</p></details>';
  var notes=q.markNotes||[];
  var criteria=q.markPoints.map(function(point,i){
   var value=(review.criteria||{})[i],note=notes[i],noteHtml="";
-  if(note&&((note.accept||[]).length||(note.notEnough||[]).length)){
+  if(note&&((note.accept||[]).length||(note.notEnough||[]).length||(note.doNotCredit||[]).length)){
    noteHtml='<details class="k-mark-note"><summary>What counts for this point</summary>'+
     ((note.accept||[]).length?'<p><strong>Accept:</strong> '+note.accept.map(esc).join('; ')+'</p>':'')+
-    ((note.notEnough||[]).length?'<p><strong>Not enough on its own:</strong> '+note.notEnough.map(esc).join('; ')+'</p>':'')+'</details>';
+    ((note.notEnough||[]).length?'<p><strong>Not enough on its own:</strong> '+note.notEnough.map(esc).join('; ')+'</p>':'')+
+    ((note.doNotCredit||[]).length?'<p class="k-do-not-credit"><strong>Do not credit:</strong> '+note.doNotCredit.map(esc).join('; ')+'</p>':'')+'</details>';
   }
   return '<div class="k-point"><label><span>'+esc(point)+'</span><select data-review-criterion="'+i+'"'+(finished?' disabled':'')+'><option value=""'+(!value?' selected':'')+'>Choose a rating</option><option value="met"'+(value==="met"?' selected':'')+'>Included</option><option value="partly"'+(value==="partly"?' selected':'')+'>Partly included</option><option value="work"'+(value==="work"?' selected':'')+'>Needs work</option></select></label>'+noteHtml+'</div>';
  }).join("");
  var gapIndex=-1;
  if(finished)q.markPoints.some(function(_,i){if((review.criteria||{})[i]!=="met"){gapIndex=i;return true;}return false;});
  var evenBetter=gapIndex>=0?'<p class="k-even-better"><strong>Even better if</strong> your answer also made this point: '+esc(q.markPoints[gapIndex])+'</p>':'';
- return '<div class="k-feedback pending"><h2 data-feedback-heading tabindex="-1">'+(finished?"Self-review complete":"Compare your reasoning")+'</h2><div class="k-review-grid">'+student+model+'</div>'+
+ var result=finished?'<div class="k-review-result"><p role="status">Self-reviewed'+(session.outcomes[session.index]==="review-needs-work"?' · further practice useful':'')+'</p>'+evenBetter+'</div>':'';
+ var guide=finished?'':'<p class="k-review-guide">Rate each point. Words in your answer that match it are highlighted: check they mean the same. Open a note to see what counts, then add one missing point in the box below.</p>';
+ return '<div class="k-feedback pending"><h2 data-feedback-heading tabindex="-1">'+(finished?"Self-review complete":"Compare your reasoning")+'</h2>'+result+'<div class="k-review-grid">'+student+model+'</div>'+
   (q.levelsNote?'<p class="k-level-guidance">'+esc(q.levelsNote)+'</p>':'')+
   (q.comparison?'<p>Use the criteria to assess how well your answer applies biology and evidence across the whole response.</p>':'')+
-  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend><p>Take the points one at a time. When you choose a rating, the words in your answer that match that point are highlighted. Highlighted words are only a prompt: check the meaning. Where a point has a note, open "What counts for this point" to see wordings that earn it and wordings that are too vague. Then improve one missing link in the box below.</p>'+criteria+'</fieldset>'+
+  '<fieldset class="k-review-criteria"><legend>Key points to look for</legend>'+guide+criteria+'</fieldset>'+foldedModel+
   '<label class="k-field" for="k-revised">Improve your answer</label><textarea id="k-revised" rows="5"'+(finished?' readonly':'')+'>'+esc(review.revised==null?a.text||"":review.revised)+'</textarea>'+
-  (finished?'<p role="status">Self-reviewed'+(session.outcomes[session.index]==="review-needs-work"?' · further practice useful':'')+'</p>'+evenBetter:'')+'</div>';
+  '</div>';
 }
 function focusFeedback(){
  var heading=main.querySelector("[data-feedback-heading]");if(heading)heading.focus();
@@ -906,7 +912,7 @@ function drawQuestion(animateFeedback=false){
   h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">Review and improve</h2><p>'+reviewCount+' '+(q.type==="order"?(reviewCount===1?"position needs":"positions need"):(reviewCount===1?"row needs":"rows need"))+' another look. Your choices are saved.</p><p>'+esc(correctionCue(q,rows))+'</p>'+(hint?'<p>'+esc(hint)+'</p>':'')+'</div>';
  }
  else if(session.lastResult===false&&!session.wasSkipped){
-  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+(q.type==="short"?'Answer not recognised':'Not yet')+'</h2>'+
+  h+='<div class="k-feedback incorrect"><h2 class="k-feedback-head" data-feedback-heading tabindex="-1">'+(q.type==="short"?'Answer not recognised':'Not quite.')+'</h2>'+
    (q.type==="short"?'<p>Your wording did not match the accepted terms. Try another term or use support to compare your answer.</p>':'<p>Review your response and try again.</p>')+
    (safeRetryFeedback(q,a)||(hint?'<p>'+esc(hint)+'</p>':'<p>Review the relevant teaching and reconsider the question.</p>'))+'</div>';
  }
@@ -914,7 +920,7 @@ function drawQuestion(animateFeedback=false){
   var correct=session.lastResult===true,subjective=!session.wasSkipped&&(session.lastResult===null||q.type==="written");
   var unknown=!!session.wasSkipped;
   var neutral=unknown||subjective;
-  var header=unknown?icon("book")+"Explanation":subjective?icon("book")+"Check your explanation":icon("alert")+"Not yet";
+  var header=unknown?icon("book")+"Explanation":subjective?icon("book")+"Check your explanation":icon("alert")+"Not quite.";
   if(correct){
    const outcome=session.outcomes[session.index];
    const earlierIndex=session.queue.slice(0,session.index).lastIndexOf(q.id);
@@ -945,22 +951,22 @@ function drawQuestion(animateFeedback=false){
  var catchup=window.KeystoneHumanCatchup?.reteachFor(q,a);
  // The grouped Learn link remains available after success. Avoid a second
  // teaching prompt there, while retaining targeted Reteach during support and retry.
- if(catchup&&!((tissue||learning)&&showing&&session.lastResult===true))h+='<p class="k-catchup-after"><a href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a></p>';
+ var reteachButton=catchup&&!((tissue||learning)&&showing&&session.lastResult===true)?'<a class="button secondary k-reteach-button" href="#'+esc(catchup.href)+'" data-reteach-to="'+esc(catchup.route)+'">Reteach</a>':'';
  const followUp=showing&&session.outcomes[session.index]&&transplantActivities?.get(q.followUpActivity);
  if(followUp)h+='<p class="k-catchup-after"><a href="#challenge/f170/'+followUp.id+'">'+esc(followUp.title)+'</a></p>';
- if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(Date.now()-state.openedAt<HINT_DELAY?' hidden':'')+'>Show answer the answer</button>':'')+'</div>';
- else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button></div>';
- else if(session.lastResult===false&&!session.wasSkipped)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button><button class="button secondary" data-k-action="next" type="button">Continue →</button></div>';
- else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button></div>';
- else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button></div>';
- else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&(session.lastResult===true||((tissueSection[1].startsWith("2.")||tissueSection[1].startsWith("3."))&&q.type==="written"&&["reviewed","review-needs-work"].includes(session.outcomes[session.index])))?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button></div>';
+ if(!showing)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions">'+(state.help?'<button class="button primary k-cta" type="button" data-k-action="continue-help">Continue →</button>':'')+'<button class="button '+(state.help?'secondary':'primary k-cta')+'" type="button" data-k-action="'+(q.type==="written"?"reveal":"check")+'">'+(q.type==="written"?"Review answer":"Check")+'</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint">Hint</button>':'')+reteachButton+(state.openedAt&&!state.help?'<button class="button secondary" type="button" data-k-action="help"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
+ else if(canCorrect(q,a))h+='<div class="k-foot-actions"><button class="button primary" data-k-action="correct" type="button">Try again</button>'+reteachButton+'</div>';
+ else if(session.lastResult===false&&!session.wasSkipped)h+='<span class="sr-only" role="status" data-help-status></span><div class="k-foot-actions"><button class="button primary" data-k-action="retry" type="button">Try again</button>'+(!state.openedAt?'<button class="button secondary k-hint-button" type="button" data-k-action="hint-retry">Hint</button>':'')+reteachButton+(state.openedAt?'<button class="button secondary" type="button" data-k-action="help-reveal"'+(helpReady(state)?'':' hidden')+'>Show answer</button>':'')+'</div>';
+ else if(!session.wasSkipped&&q.type==="written"&&!session.outcomes[session.index])h+='<div class="k-foot-actions"><button class="button primary" data-k-action="finish-review" type="button">Finish review</button>'+reteachButton+'</div>';
+ else if(!session.wasSkipped&&q.type==="short"&&session.lastResult===null)h+='<div class="k-foot-actions"><button class="button primary" data-k-action="self-good" type="button">I included the key ideas</button><button class="button secondary" data-k-action="self-weak" type="button">I need more practice</button>'+reteachButton+'</div>';
+ else h+='<div class="k-foot-actions"><button class="button primary k-cta" data-k-action="next" type="button">'+(tissue&&(session.lastResult===true||((tissueSection[1].startsWith("2.")||tissueSection[1].startsWith("3."))&&q.type==="written"&&["reviewed","review-needs-work"].includes(session.outcomes[session.index])))?(session.index+1<session.queue.length?'Continue':'Finish'):(session.lastPlannedCheck?'Try a quick check':'Next question'))+' →</button>'+reteachButton+'</div>';
  h+='</div><p class="k-question-footer">Topic '+q.area+' · '+esc(areaName(q.unit,q.area))+(q.knowledgeOnly?' · Knowledge practice only':q.samAligned?' · Skills reflected in OCR sample material':' · Specification coverage')+' · Original question</p></div>';
  show(h);
  // Only individually reviewed incidental definitions are available on Hint.
  // Assessed terms remain restricted, including in the glossary search.
  var paper=main.querySelector('.k-question-paper');
  if(paper&&window.SiteVocabulary)window.SiteVocabulary.setAssessment(paper,{incidental:state.openedAt&&q.wordHelp&&Array.isArray(q.wordHelp.incidental)?q.wordHelp.incidental:[]});
- if(!showing&&state.openedAt&&!state.help)startHintTimer();
+ if(state.openedAt&&!state.help&&(!showing||(session.lastResult===false&&!session.wasSkipped)))startHintTimer();
 }
 function norm(s){return String(s||"").normalize("NFKC").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?]+$/,"").replace(/\s+/g," ");}
 function validateAnswer(q,a){
@@ -1073,6 +1079,7 @@ function check(skip){
  var a=readForm()||{},v=validateAnswer(q,a);
  if(!skip&&!v.ready){if(v.incompatibleUnit){a.unitCorrection ||= a.text;save();}var msg=main.querySelector(".k-error");if(!msg){msg=document.createElement("p");msg.className="k-error";msg.setAttribute("role","alert");main.querySelector(".k-foot-actions").prepend(msg);}msg.textContent=v.msg||"Choose an answer before checking.";return;}
  session.lastResult=skip?false:v.correct;
+ if(!skip&&v.correct===false)supportState().attempted=true;
  session.wasSkipped=!!skip;
  session.phase="feedback";
  if(skip)record(q,"revealed");
@@ -1248,6 +1255,12 @@ main.addEventListener("click",function(e){
   session.phase="feedback";session.lastResult=false;session.wasSkipped=true;record(current(),"revealed");next();return;
  }
  if(btn.dataset.kAction==="retry"){delete session.outcomes[session.index];session.phase="ask";save();drawQuestion();}
+ // Hint after a wrong answer: return to the question with its hint open.
+ if(btn.dataset.kAction==="hint-retry"&&session.phase==="feedback"&&session.lastResult===false&&!session.wasSkipped){delete session.outcomes[session.index];session.phase="ask";save();showNextHint();return;}
+ // Show answer after a wrong answer: reveal it, record it as revealed, and let the question return later.
+ if(btn.dataset.kAction==="help-reveal"&&session.phase==="feedback"&&session.lastResult===false&&!session.wasSkipped&&helpReady(supportState())){
+  delete session.outcomes[session.index];session.wasSkipped=true;session.hintsUsed[current().id]=1;record(current(),"revealed");save();drawQuestion();focusFeedback();return;
+ }
  if(btn.dataset.kAction==="check")check(false);
  if(btn.dataset.kAction==="reveal")check(false);
 
