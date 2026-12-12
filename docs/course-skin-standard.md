@@ -1,6 +1,15 @@
 # Course skin standard
 
-Status: approved by the teacher on 11 December 2026. Built so far, in light and dark: Human Biology (`public/human-biology/human-biology-dark.css`) and the A-level Biology course app (`public/alevel/alevel-skin.css`). The A-level practical simulations and independent-practice pages are separate pages and are not skinned yet.
+Status: approved by the teacher on 11 December 2026. Built in light and dark:
+
+- **Human Biology**: `public/human-biology/human-biology.css` and `human-biology-dark.css`.
+- **A-level Biology** course app: `public/alevel/alevel-skin.css`.
+- **GCSE Combined Science** course app: `public/gcse/gcse-skin.css`. The subject colour comes from the page being viewed.
+- **KS3 lessons, GCSE Learn lessons and Science by year**: `public/assets/course-skin-learn.css` (hand-written) and `course-skin-learn-generated.css`. Years 7 and 8 use the KS3 skin; Years 9 to 11 use the GCSE skin, with the subject colour taken from the lesson's topic code. `public/assets/course-skin.js` names the course on Science by year, where the year is chosen after the page loads.
+
+`course-skin-learn-generated.css` is built by `sh scripts/generate-course-skin-learn.sh` from the shared Learn stylesheets. It maps the shared teal to the course accent and gives every hard-coded colour a dark equivalent. Run it again after changing a colour in one of those stylesheets; `scripts/check-course-skins.mjs` fails if the file is out of date. Pictures and models are "light islands" (listed in `scripts/course-skin-colours.py` and in `course-skin-learn.css`): the generated dark rules skip them and they keep a white panel with dark labels. A new kind of picture container must be added to both lists.
+
+Light skin only (they stay light when the device is dark): the A-level independent-practice, evidence and pilot pages and the GCSE practicals page, because their own stylesheets have not been mapped. Not skinned: the practical simulations, the KS3 topic tiles with icons, and the course-specific praise, celebration and pop-up changes.
 
 Most students use one course. Each course should feel like a place of its own, so a student who lands in the wrong course notices and their own course feels familiar. Younger courses are more playful; sixth-form courses are calmer. The way the site works must not change between courses.
 
