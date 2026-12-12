@@ -600,7 +600,7 @@ window.KeystoneHumanLessons = {
   Object.assign(window.KeystoneHumanLessons, {
     "f170/1.1.1": {
       revision: 1,
-      goal: "Use blood-cell features and stem-cell potential to explain how cells function and are replaced.",
+      goal: "Use the shape and contents of a blood cell to predict what it can do.",
       activate: ["What is a structural adaptation?", "A feature can help a cell perform a particular job. Explain the step between the feature and the job."],
       explain: [
         "A mature erythrocyte (red blood cell) is a flexible biconcave disc. Its thin centre shortens the diffusion distance for oxygen. Loss of the nucleus leaves room for haemoglobin, which binds oxygen. Its flexible membrane helps it pass through narrow capillaries.",
@@ -625,11 +625,6 @@ window.KeystoneHumanLessons = {
         ["Lymphocyte", "Many small lymphocytes have a large rounded nucleus and little visible cytoplasm. Specific receptors on B and T cells recognise particular antigens. Activated B cells can give rise to antibody-secreting plasma cells."],
         ["Eosinophil", "Often has two nuclear lobes and conspicuous granules. Releasing granule proteins outside the cell helps it act against parasites too large to engulf."],
         ["Monocyte", "A large cell with an indented nucleus and ample cytoplasm. It can engulf material and can develop into a macrophage after entering tissue."]
-      ]},
-      afterComparison: {heading: "Where do replacement cells come from?", lines: [
-        "Stem cells can self-renew, producing more stem cells, and can give rise to specialised cells. Adult blood-forming stem cells in bone marrow replace blood cells. Stem cells also occur in tissues such as skin and the intestinal lining, where they contribute to renewal or repair.",
-        "Some adult stem cells remain quiescent: they are alive but not actively dividing. Signals from their local environment can help activate them when replacement cells are needed. Some descendants remain stem cells; others differentiate.",
-        "Embryonic stem cells are obtained from an early embryo. They are pluripotent: they can form cell types from many body tissues, supporting early development. Adult stem cells mainly maintain and repair established tissues and usually have a more restricted range of outcomes. In suitable culture conditions, human pluripotent stem cells can multiply while remaining undifferentiated; changing the conditions can guide differentiation."
       ]},
       modelTitle: "Trace oxygen from the surface into a red cell",
       nodes: ["Distance", "Capacity", "Limit"],
@@ -856,11 +851,6 @@ window.KeystoneHumanLessons = {
   const lesson = window.KeystoneHumanLessons["f170/1.1.1"];
   lesson.explainPhotos = {0:[lesson.explanationPhoto]};
   lesson.explainDiagrams = {0:[lesson.teachingDiagram], 1:[lesson.comparisonDiagram, ...lesson.comparisonDiagrams]};
-  lesson.afterComparisonDiagrams = {2:[{
-    src:"/human-biology/f170-stem-cell-states.svg",width:280,height:420,compact:true,
-    alt:"An adult stem cell is shown resting, then responding to a local signal and dividing; a descendant differentiates. A separate pluripotent cell branches to examples of nerve, gut and muscle cells.",
-    caption:"Follow the adult stem-cell example from quiescence to a specialised descendant. Compare the wider potential of the pluripotent cell. These are examples, not complete lineages."
-  }]};
   lesson.teachingDiagramModelOnly = true;
   delete lesson.explanationPhoto;
   delete lesson.comparisonDiagram;
