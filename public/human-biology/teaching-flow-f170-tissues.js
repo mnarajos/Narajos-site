@@ -196,6 +196,7 @@
     const k = kit.begin("f170/1.2.3");
     if (!k) return;
     const { lesson, mc } = k;
+    lesson.further = [...(lesson.further || []), ["challenge/f170/f170-culture-maintenance-needs", "Apply: culture maintenance"]];
     lesson.apply.reteach = "Say what the organoid models. Then say what a whole body adds that the organoid does not test.";
 
     const pre = mc("pre", "", "What does a culture medium supply to cells growing in a laboratory?", 3,
@@ -281,7 +282,7 @@
         "Nutrients may have become depleted or waste may have accumulated; the result alone does not distinguish these possibilities.",
         [["The cells must have changed their genes because the medium is old.", "A growth difference does not establish a genetic change."],
          ["More frequent replacement proves that nutrients alone caused the difference.", "Replacement changes both nutrient supply and accumulated waste, so it does not isolate either cause."],
-         ["Less growth shows the culture has become a complete organ.", "Reduced growth does not demonstrate tissue self-organisation or a whole organ."]],
+         ["Only contamination could explain the lower growth; changes in nutrient supply and waste cannot.", "Contamination is possible, but nutrient depletion or waste accumulation can also reduce growth. The observation does not isolate one cause."]],
         "Refreshing medium supplies nutrients and removes some waste. Both mechanisms could contribute; an additional comparison would be needed to distinguish them.",
         ["What two changes does replacing medium make?"], "Return to the paragraph on maintaining a culture.") },
       { type: "ask", id: "cloudy", q: cloudy },
@@ -402,9 +403,4 @@
       { type: "ask", id: "apply", heading: "Try it yourself", q: lesson.apply }
     ]);
   })();
-})();
-
-(function () {
-  const lesson = window.KeystoneHumanLessons?.["f170/1.2.3"];
-  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-culture-maintenance-needs", "Apply: culture maintenance"]];
 })();
