@@ -201,6 +201,7 @@ jobs:
           node scripts/check-take-home.mjs
           node scripts/check-alevel-take-home.mjs
           node scripts/check-school-take-home.mjs
+          node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
       - name: Test RP5 heart-dissection evidence
