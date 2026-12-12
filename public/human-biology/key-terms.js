@@ -642,14 +642,14 @@ window.KeystoneHumanKeyTermData = [
   ["The number of participants in a study", "sample size", [], 2],
   ["The reason, based on current science, for carrying out a study", "scientific rationale", ["rationale"], 3]]],
  ["f171","5.3","Confidentiality and data sharing",[
-  ["Keeping patient information private and sharing it only with permission","confidentiality",[],2],
+  ["Keeping patient information private and sharing it only when appropriately justified","confidentiality",[],2],
   ["The law that controls how personal data may be processed","data protection",["GDPR","Data Protection Act"],3],
   ["Information that can identify a living person","personal data",["personal information"],2],
-  ["Data from which names and identifying details have been removed","anonymised data",["anonymized data","anonymised","anonymous data"],3],
+  ["Data from which people cannot be identified using reasonably likely means","anonymised data",["anonymized data","anonymised","anonymous data"],3],
   ["The written agreement that sets out how data will be shared","data sharing agreement",["data-sharing agreement"],3],
   ["A person's free agreement to take part or share their data","consent",["informed consent"],2],
   ["The sharing of information with someone not involved in a patient's care","third-party disclosure",["disclosure","third party disclosure"],4],
   ["The rules set by a profession for how its members must behave","professional standards",["code of conduct"],3],
   ["The 2018 UK law that governs the use of personal data", "Data Protection Act", ["DPA", "Data Protection Act 2018", "DPA 2018"], 3],
-  ["The unwritten legal duty that stops a professional from sharing what a patient has told them", "Common Law Duty of Confidentiality", ["CLDC", "common law duty"], 4]]]
+  ["The common-law duty to protect information given in confidence unless disclosure is justified", "Common Law Duty of Confidentiality", ["CLDC", "common law duty"], 4]]]
 ];
