@@ -5198,3 +5198,79 @@ Familya2micro, Learn#catchup-a2-micro, fourunique micro/0–3 withplacements[nul
 - micro/3 TEM/SEM: Deferred—subjectprecisionandremainingverification. PhoneSVGtablelegiblebut“highest/lower”resolutionand“3D”surfacewordingareunqualified; conventionalGCSE/A-levelcomparisonneedsreliablecourse/referencecheckbeforechanging. Vacuum/deadspecimensscopedtoconventionalmethods; donotintroduceexceptionaltechniqueswithoutpedagogicalneed. Adjacentprosescope/activePRownershipmustbechecked. StaticcomparisonpreferabletoGIF.
 
 Resolution repair experiment—reverted: isolated/workspace/Narajos-resolution-comparison branchaudit/resolution-comparison basedmain974e5d67. Guardedknownsharedpatches#630/#629/#631/#628/#564; no changedmicro/2 lines (#631mentionedmicroonlyunchangedhunkcontext). Triedlow-rescx60/100toequalhigh-res40-unitseparation, retainingellipse/radii. Actual320px before/after lesson/question inspection showed distinct low-res spots nowmoreobvious, stilllabelled“oneblur”: localcoordinatechangewouldintroduceanotherpedagogicalcontradiction. Revertedtrackedsourcefully; worktreeclean, noPR/codecommit. Site/visualintegritypassedbutcannotestablishscientificmodelquality. **Deferred—P1 subject/representationrepair**: needsreviewedblurprofilesatafixedobjectseparationandappropriatecontrast; notafont/coordinate-onlyfix. Donotpublishscreensasapprovedorcountupdated. Capture/tmp/micro-after-2-320.png isrejectedexperiment, script/tmp/micro-after.mjs finished. OthercorrectedstaticPRs unaffected.
+
+
+## Guided source-to-lesson mapping snapshot — main974e5d67, 2026-12-12
+
+Executed the current teaching-data registry and matched explicit stepFigures/keyFigure references against all66literal guided definitions. This is a discovery index, not rendered verification or a replacement for per-source statuses above.62definitions have explicit references;4 need indirect/fallback tracing: pressures/0,dihybrid/0,dihybrid/1,dihy/3. Do not mark them unused or reviewed merely from this result. Legacy dihybrid/0,/1 differ from active dihy/0,/1; preserve distinction. The five HTMLdefinitions include static tables/equations and interactive hardy/11,/12, whose behaviour stays in the separate simulation audit. A metadata keyFigure reference doesnotprove its disclosure is reachable/rendered. Model indices are zero-based. Each source listedonce; repeated indices are reuses. Common source public/alevel/catchup-guided-figures.js, consumer metadata public/alevel/teaching-data.js. Prior science/layout statuses remain authoritative until actualcontext review.
+
+| Source | Diagram / teaching focus | Explicit metadata contexts |
+|---|---|---|
+| `osmosis/0` | Comparing water potentials | osmosis (a2-osmosis): model 1,2; key figure |
+| `osmosis/1` | Net water movement across a membrane | osmosis (a2-osmosis): model 3 |
+| `pressures/0` | Pressure and a one-way valve | No explicit mapping: trace fallbacks before inclusion/exclusion. |
+| `dihybrid/0` | Two heterozygous parents | No explicit mapping: trace fallbacks before inclusion/exclusion. |
+| `dihybrid/1` | One allele at each locus | No explicit mapping: trace fallbacks before inclusion/exclusion. |
+| `dihy/0` | Two genes on two chromosome pairs | dihybrid (a7-dihybrid): model 1 |
+| `dihy/1` | One allele of each gene in each gamete | dihybrid (a7-dihybrid): model 2; key figure |
+| `dihy/2` | Independent assortment | dihybrid (a7-dihybrid): model 3 |
+| `dihy/3` | A 4 × 4 Punnett square | No explicit mapping: trace fallbacks before inclusion/exclusion. |
+| `dihy/4` | Grouping the 16 boxes by phenotype | dihybrid (a7-dihybrid): model 5 |
+| `dihy/5` | A dihybrid test cross | dihybrid (a7-dihybrid): model 6 |
+| `link/0` | Two linked genes | a7linkage (a7-linkage): model 1; key figure |
+| `link/1` | Parental gametes | a7linkage (a7-linkage): model 2 |
+| `link/2` | Crossing over makes recombinants | a7linkage (a7-linkage): model 3 |
+| `link/3` | A test cross with linked genes | a7linkage (a7-linkage): model 4 |
+| `link/4` | Linked or unlinked? | a7linkage (a7-linkage): model 5 |
+| `epi/0` | A pathway with two genes | a7epistasis (a7-epistasis): model 1,2; key figure |
+| `epi/1` | Four genotype classes | a7epistasis (a7-epistasis): model 3 |
+| `epi/2` | Masking changes the ratio | a7epistasis (a7-epistasis): model 4 |
+| `epi/3` | Dominant epistasis | a7epistasis (a7-epistasis): model 5 |
+| `chi/0` | Observed and expected | a7chisq (a7-chisq): model 1,2; key figure |
+| `chi/1` | Expected counts | a7chisq (a7-chisq): model 3 |
+| `chi/2` | Calculating χ² | a7chisq (a7-chisq): model 4 |
+| `chi/3` | Degrees of freedom | a7chisq (a7-chisq): model 5 |
+| `chi/4` | Compare with the critical value | a7chisq (a7-chisq): model 6 |
+| `act/0` | Active transport | a2active (a2-active): model 1,2 |
+| `act/1` | Co-transport | a2active (a2-active): model 3 |
+| `act/2` | Glucose absorption in the ileum | a2active (a2-active): model 4,5,6,7; key figure |
+| `tcell/0` | An antigen-presenting cell | a2cellmed (a2-cellmed): model 1 |
+| `tcell/1` | A matching helper T cell | a2cellmed (a2-cellmed): model 2; key figure |
+| `tcell/2` | Clonal expansion | a2cellmed (a2-cellmed): model 3 |
+| `tcell/3` | What activated helper T cells do | a2cellmed (a2-cellmed): model 4 |
+| `bcell/0` | Clonal selection | a2humoral (a2-humoral): model 1; key figure |
+| `bcell/1` | Plasma cells and memory cells | a2humoral (a2-humoral): model 2 |
+| `bcell/2` | Antibody structure | a2humoral (a2-humoral): model 3 |
+| `bcell/3` | Agglutination | a2humoral (a2-humoral): model 4 |
+| `bcell/4` | Primary and secondary responses | a2humoral (a2-humoral): model 5 |
+| `micro/0` | The magnification triangle | a2micro (a2-micro): model 1,5; key figure |
+| `micro/1` | Converting units | a2micro (a2-micro): model 2 |
+| `micro/2` | Resolution | a2micro (a2-micro): model 3 |
+| `micro/3` | TEM and SEM | a2micro (a2-micro): model 4 |
+| `hiv/0` | The structure of HIV | a2hiv (a2-hiv): model 1; key figure |
+| `hiv/1` | How HIV replicates | a2hiv (a2-hiv): model 2 |
+| `hiv/2` | Indirect ELISA | a2hiv (a2-hiv): model 5,6 |
+| `sexl/0` | Sex chromosomes | a7pedigree (a7-pedigree): model 1; key figure |
+| `sexl/1` | Writing sex-linked genotypes | a7pedigree (a7-pedigree): model 2,3 |
+| `sexl/2` | A sex-linked cross | a7pedigree (a7-pedigree): model 5,6 |
+| `mono/0` | Alleles at a locus | a7mono (a7-genterms): model 1 |
+| `mono/1` | Gametes carry one allele | a7mono (a7-genterms): model 4 |
+| `mono/2` | Tt × Tt: the four boxes | a7mono (a7-genterms): model 6 |
+| `mono/3` | Genotypes and phenotypes | a7mono (a7-genterms): model 7 |
+| `codom/0` | ABO blood groups | a7codom (a7-codom): model 2,3,4,5 |
+| `sel/0` | Two types of selection | a7selection (a7-varsel): model 3,4 |
+| `hardy/0` | Letters for allele frequencies | a7hweq (a7-hweq): model 2 |
+| `hardy/1` | Two equations | a7hweq (a7-hweq): model 1; key figure |
+| `hardy/2` | From q to p | a7hweq (a7-hweq): model 3; hardy (a7-hardy): model 3 |
+| `hardy/3` | Each genotype has its own term | a7hweq (a7-hweq): model 4 |
+| `hardy/4` | Putting numbers into the terms | a7hweq (a7-hweq): model 5 |
+| `hardy/5` | The genotypes add up to 1 | a7hweq (a7-hweq): model 6 |
+| `hardy/6` | Allele or genotype? | a7hweq (a7-hweq): model 8 |
+| `hardy/7` | Who shows the recessive phenotype? | hardy (a7-hardy): model 1; key figure |
+| `hardy/8` | From q² to q | hardy (a7-hardy): model 2 |
+| `hardy/9` | Carriers | hardy (a7-hardy): model 4 |
+| `hardy/10` | From a frequency to a number | hardy (a7-hardy): model 5 |
+| `hardy/11` | Move q and watch the genotypes | a7hweq (a7-hweq): model 7 |
+| `hardy/12` | Estimate q from a sample | hardy (a7-hardy): model 8 |
+
+Reproducible scratch /tmp/guided-mapping-inventory.mjs and.json; mapping alone doesnotclose generated-state/reuse discovery. Microscope desktop follow-up: inspected allfour first-use diagrams and repeatformula in actual1280px model/question captures; no newcollision. The repeated formula supports calculation without supplying its numeric answer. Resolution andTEM/SEM scientificdeferralsremain; no sourcechanges.
