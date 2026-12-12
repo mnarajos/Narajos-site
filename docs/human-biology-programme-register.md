@@ -92,7 +92,7 @@ For both units audit the full progression from labelled teaching to independent 
 
 ## Updated fixed-bank inventory · 12 December 2026
 
-Loaded data at Human Biology release `70f40ce9`; later main `f4674904` changes only A-level files/workflow checks. Same scope as the original baseline below: authored bank, extensions, families and progression items; excludes flashcards, generated skills and Learn checks.
+Loaded data at Human Biology release `70f40ce9`; later main `f4674904` changes only A-level files/workflow checks. Same scope as the original baseline above: authored bank, extensions, families and progression items; excludes flashcards, generated skills and Learn checks.
 
 | Unit | Fixed questions | Legacy warmup / core / apply / stretch | Formats | Tagged families / extra variants | Cards |
 | --- | ---: | --- | --- | --- | ---: |
