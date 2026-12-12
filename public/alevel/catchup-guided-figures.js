@@ -10,6 +10,7 @@
   ["RrYy", "Rryy", "rrYy", "rryy"]
  ];
  const dihybridTable = `<details><summary>Read the genotype table</summary><table style="width:100%;table-layout:fixed;border-collapse:collapse;font:14px system-ui,sans-serif;color:#233e4c;background:#fff"><caption>RrYy × RrYy: one gamete from each parent</caption><thead><tr><td style="width:14%"></td>${dihybridGametes.map(g=>`<th scope="col" style="padding:4px 2px;border:1px solid #6d8680">${g}</th>`).join("")}</tr></thead><tbody>${dihybridGenotypes.map((row,i)=>`<tr><th scope="row" style="padding:4px 2px;border:1px solid #6d8680">${dihybridGametes[i]}</th>${row.map(g=>`<td style="padding:4px 2px;border:1px solid #6d8680;text-align:center">${g}</td>`).join("")}</tr>`).join("")}</tbody></table></details>`;
+ const numTable = (caption, head, rows, total) => `<table class="num-table"><caption>${caption}</caption><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>${total ? `<tfoot><tr><th scope="row">${total[0]}</th>${total.slice(1).map(c => `<td>${c}</td>`).join("")}</tr></tfoot>` : ""}</table>`;
  const figures = {
   "osmosis/0": {
    title: "Comparing water potentials",
@@ -350,6 +351,24 @@
    alt: "A Tt parent makes gametes with T or t, half each. A tt parent makes only t gametes.",
    caption: "",
    art: `<text x="80" y="24" text-anchor="middle" font-weight="700">Tt parent</text><text x="222" y="24" text-anchor="middle" font-weight="700">tt parent</text><path d="M80 36L50 70M51.8 62.2L50 70L57.5 67.3" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M80 36L110 70M102.5 67.3L110 70L108.2 62.2" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="27.0" y="76" width="46" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="50" y="98" text-anchor="middle" font-weight="700">T</text><rect x="87.0" y="76" width="46" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="110" y="98" text-anchor="middle" font-weight="700">t</text><path d="M222 36L222 70M218.2 63.0L222 70L225.8 63.0" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="199.0" y="76" width="46" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="222" y="98" text-anchor="middle" font-weight="700">t</text><text x="80" y="140" text-anchor="middle">T and t: ½ each</text><text x="222" y="140" text-anchor="middle">only t</text>`
+  },
+  "idiv/0": {
+   title: "Same richness, different evenness",
+   alt: "",
+   caption: "Both communities have 3 species and 30 individuals. In Q one species makes up almost all of them.",
+   html: numTable("Number of individuals of each species in communities P and Q", ["Species", "Community P", "Community Q"], [["A", 10, 28], ["B", 10, 1], ["C", 10, 1]], ["Total", 30, 30])
+  },
+  "idiv/1": {
+   title: "How to set out the working",
+   alt: "",
+   caption: "A different sample. N = 4 + 2 + 1 = 7, so N(N − 1) = 7 × 6 = 42. Then d = 42 ÷ 14 = 3.",
+   html: numTable("Working for a sample of three species", ["Species", "n", "n − 1", "n(n − 1)"], [["A", 4, 3, 12], ["B", 2, 1, 2], ["C", 1, 0, 0]], ["Total", "N = 7", "", "Σn(n − 1) = 14"])
+  },
+  "dil/0": {
+   title: "Standards for the glucose practical",
+   alt: "",
+   caption: "More glucose leaves a paler solution, so the absorbance falls as the concentration rises.",
+   html: numTable("Absorbance of treated glucose standards", ["Glucose concentration (mmol dm⁻³)", "Absorbance"], [[0, "0.90"], [2, "0.72"], [4, "0.54"], [6, "0.36"], [8, "0.18"]])
   },
   "mono/2": {
    title: "Tt × Tt: the four boxes",
