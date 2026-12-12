@@ -185,6 +185,14 @@
 
   lesson.flow = [
     {type: "ask", id: "pre", heading: "Check your prior understanding", q: units},
+    {type: "input", key: "instrument", heading: "Find and focus the specimen", explain: [3, 4]},
+    {type: "ask", id: "instrument-focus", q: choice("instrument-focus", "Apply", "A specimen is near the edge of the low-power field. What should a student do before selecting a higher-power objective?", 1,
+      [["Switch to higher power first, then use coarse focus to search for it.", "Higher power gives a narrower field, so the specimen may be lost. A large focus movement risks contact with the slide."],
+       ["Centre the specimen at low power, then use fine focus after changing objective.", ""],
+       ["Keep it at the edge, because higher power makes the field wider.", "Higher power normally narrows the field of view."],
+       ["Move the eyepiece farther from the objective instead of centring the specimen.", "Changing this distance is not the method for locating the specimen or selecting magnification."]],
+      "Centring at low power keeps the specimen within the narrower high-power field. Fine focus makes small adjustments after the change, reducing the risk of an abrupt movement towards the slide.",
+      ["Compare the field of view before and after changing objective."], "Return to the focusing sequence and the light-path model.")},
     {type: "input", key: "scale", heading: "Scale bars", explain: [0]},
     {type: "set", id: "scale", heading: "Use a scale bar", reteachInput: "scale", qs: scale},
     {type: "input", key: "magres", heading: "Magnification and resolution", explain: [1]},
@@ -208,4 +216,9 @@
   ];
   delete lesson.activate;
   lesson.skipModelTeachingDiagram = true;
+})();
+
+(function () {
+  const lesson = window.KeystoneHumanLessons?.["f170/1.1.2"];
+  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-microscope-final-magnification", "Apply: microscope magnification"]];
 })();
