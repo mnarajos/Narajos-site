@@ -98,9 +98,8 @@ provision audit remains open; do not mark the programme complete from this table
 
 **P2: sustained community-diversity interpretation, 7401/7402 §3.4.6.**
 Bounded source and rendered review on `abf885e9`, with the glucose package
-preserved on dependent branch `codex/biodiversity-evidence`. Do not implement
-another overlapping A-level-page package until #606 and the support-layout
-repair #478 have been safely integrated or otherwise sequenced.
+preserved on dependent branch `codex/biodiversity-evidence`. Implementation is isolated on this dependent branch; integrate it only after
+#606 and the support-layout repair #478, then recheck the combined journeys.
 
 - **Preserve:** `#catchup-a4-biodiv` explicitly teaches richness, abundance,
   the specified index and farming/conservation, with a useful richness/evenness
@@ -138,8 +137,41 @@ is bounded by species richness, infer statistical significance from two indices,
 or treat within-plot quadrats as independent management replicates. Counts and
 sampling units must be explicit; label invented data simulated. This is a
 bounded P2 finding for an integrated evidence objective, not a claim that the
-whole topic or all its teaching is missing. No new learning content has been
-implemented by this register entry.
+whole topic or all its teaching is missing. The local package below addresses this bounded objective; integration remains pending.
+
+### Local community-diversity package
+
+`#challenge-a4-biodiv` now has four progressive tasks: `diversity-read`,
+`diversity-calculate`, `diversity-sample` and `diversity-decision`. A fresh
+nine-question `/alevel/independent-practice/diversity-evidence/` changes the
+representation to seed-bank germination and a crop/flower-margin trial. Each
+written response has question-specific criteria and a defensible model; no
+prose marking or performance-calibration claim is made. The 25–45-minute time
+estimate is not learner-tested. Existing `biodiv`, `ctx4`, `traps4`, RP12,
+worked calculation and generators remain. The worked calculation opens in a
+labelled new tab, preserving the task. One repeated Learn figure is removed,
+while its maintained original remains. The unsupported numerical performance
+claim in `stock`'s evaluation prompt is replaced by a specific reasoning cue.
+
+All counts and trial results are labelled simulated. The specified reciprocal
+index is retained; observed richness and abundance, treatment replication,
+method detection limits, crop yield versus profit and statistical inference
+are kept distinct. Challenge counts give d = 552/140 = 3.94 and 552/312 = 1.77;
+the independent counts give 1560/600 = 2.60 and 1560/560 = 2.79. Yield declines
+are 8% and 2.5%; visits rise 75% while seed formation rises four percentage
+points. These are original contexts and data, not the AS examination's soil
+and sequencing scenario.
+
+Local Chromium checks passed at 320/1280 CSS pixels: all four tasks, nine
+independent reviews, independently recalculated keys, Hint/answer timing,
+wrong/correct/retry, Learn returns, checked and unchecked Revise restoration,
+reload, unavailable storage, the worked-calculation new tab, keyboard table
+scrolling, scoped axe and page reflow, plus 150% base-text table scrolling at
+320 px. All 17 existing Topic 4 mappings and
+RP6 journeys passed; site and diff checks passed. Rendered desktop/narrow
+Challenge and assignment pages were inspected. CI and production are pending;
+manual screen-reader, physical-device, learner-duration and outcome evidence
+remain unavailable.
 
 ## Rules and evidence
 
