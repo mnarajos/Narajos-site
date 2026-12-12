@@ -303,6 +303,7 @@
     const k = kit.begin("f170/2.1.1");
     if (!k) return;
     const { lesson, mc } = k;
+    lesson.further = [...(lesson.further || []), ["challenge/f170/f170-physiologist-setting-purpose", "Apply: physiologist roles"]];
     lesson.apply.reteach = "Compare the conditions of the two readings. Then say what must be kept the same for a fair comparison.";
 
     const pre = mc("pre", "", "What does a person's pulse rate measure?", 0,
@@ -392,9 +393,4 @@
       { type: "ask", id: "apply", heading: "Try it yourself", q: lesson.apply }
     ]);
   })();
-})();
-
-(function () {
-  const lesson = window.KeystoneHumanLessons?.["f170/2.1.1"];
-  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-physiologist-setting-purpose", "Apply: physiologist roles"]];
 })();
