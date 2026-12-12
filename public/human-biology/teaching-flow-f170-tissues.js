@@ -182,7 +182,7 @@
       revision: 1,
       goal: "Explain what cultures and organoids show about human tissue, and why their results need further testing.",
       explain: [
-        "Cell and tissue cultures grow cells outside the body (in vitro). The cells are kept in a suitable medium that supplies nutrients, at a controlled temperature and pH, and aseptic technique keeps out microorganisms that could outgrow or harm them. Human cultures let researchers test how human cells respond to a substance under controlled conditions, and cultured stem cells can be encouraged to specialise into cell types for study. The cells are no longer part of a whole body, so they receive none of its wider signals.",
+        "Cell and tissue cultures grow cells outside the body (in vitro). The cells are kept in a suitable medium that supplies nutrients, at a controlled temperature and pH, and aseptic handling reduces contamination by microorganisms that could outgrow or harm them. Human cultures let researchers test how human cells respond to a substance under controlled conditions, and cultured stem cells can be encouraged to specialise into cell types for study. The cells are no longer part of a whole body, so the model does not reproduce all of its wider signals and interactions.",
         "Organoids are three-dimensional, self-organised tissue models. They reproduce selected structural or functional features of an organ, such as an organised layer of cells around a lumen. Different organoids represent different tissues, and none is a whole organ.",
         "Human-based models can reduce the use of animals and improve relevance to human tissue. Organoids and cultures often lack a complete blood supply, immune interactions or whole-body physiology. A result from a model is therefore evidence about the features it represents. It needs validation before it is applied to a person."
       ],
@@ -196,6 +196,7 @@
     const k = kit.begin("f170/1.2.3");
     if (!k) return;
     const { lesson, mc } = k;
+    lesson.further = [...(lesson.further || []), ["challenge/f170/f170-culture-maintenance-needs", "Apply: culture maintenance"]];
     lesson.apply.reteach = "Say what the organoid models. Then say what a whole body adds that the organoid does not test.";
 
     const pre = mc("pre", "", "What does a culture medium supply to cells growing in a laboratory?", 3,
@@ -211,7 +212,7 @@
       [["The cells have become an organoid, which makes the medium cloudy.", "Organoids are three-dimensional models and do not cloud a medium."],
        ["The temperature is too low for any cells to survive.", "37 °C is a suitable temperature for human cells."],
        ["The medium has run out of nutrients and the cells have disappeared.", "Cloudiness within a night points to rapid growth of something, not to cells disappearing."]],
-      "Rapid cloudiness suggests that microorganisms have entered and multiplied. This is why aseptic technique is used with cultures.",
+      "Rapid cloudiness can suggest microorganisms have entered and multiplied, but cloudiness alone does not establish contamination: debris or precipitated material can also cloud medium. Additional observations would be needed. Aseptic handling reduces the risk of contamination.",
       ["Which change in a liquid happens when microorganisms multiply?"], "Read the sentence on aseptic technique.");
 
     const set1 = [
@@ -273,12 +274,26 @@
     k.finish([
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "culture", review: [1], heading: "Growing cells outside the body", paragraphs: [lesson.explain[0]], figures: FIGS["f170/1.2.3/0"] },
+      { type: "input", key: "maintenance", heading: "Establish and maintain a culture", paragraphs: [
+        "A primary culture starts with tissue pieces or cells separated from a human tissue sample, placed in a suitable vessel and nutrient medium. Cells differ in their requirements and not every type divides readily in culture. This is a conceptual account, not a laboratory protocol.",
+        "Cells consume nutrients and release waste. Replacing medium replenishes nutrients and helps remove wastes. Where cells can multiply, transfer to a fresh vessel (subculture or passage) can provide more space and suitable medium. Temperature, pH and other conditions must suit the cells, with aseptic handling throughout."
+      ]},
+      { type: "ask", id: "medium-refresh", q: mc("medium-refresh", "Apply", "Two otherwise comparable cultures receive different schedules of medium replacement. Cells grow less in the culture whose medium is changed less often. Which explanation is consistent with this observation?", 1,
+        "Nutrients may have become depleted or waste may have accumulated; the result alone does not distinguish these possibilities.",
+        [["The cells must have changed their genes because the medium is old.", "A growth difference does not establish a genetic change."],
+         ["More frequent replacement proves that nutrients alone caused the difference.", "Replacement changes both nutrient supply and accumulated waste, so it does not isolate either cause."],
+         ["Only contamination could explain the lower growth; changes in nutrient supply and waste cannot.", "Contamination is possible, but nutrient depletion or waste accumulation can also reduce growth. The observation does not isolate one cause."]],
+        "Refreshing medium supplies nutrients and removes some waste. Both mechanisms could contribute; an additional comparison would be needed to distinguish them.",
+        ["What two changes does replacing medium make?"], "Return to the paragraph on maintaining a culture.") },
       { type: "ask", id: "cloudy", q: cloudy },
       { type: "set", id: "culture", heading: "What a culture can show", reteachInput: "culture", qs: set1 },
       { type: "input", key: "organoid", review: [2], heading: "Organoids", paragraphs: [lesson.explain[1]], figures: FIGS["f170/1.2.3/1"] },
       { type: "set", id: "organoid", heading: "What an organoid models", reteachInput: "organoid", qs: set2 },
       { type: "input", key: "limits", review: [3], heading: "What models leave out", paragraphs: [lesson.explain[2]], figures: FIGS["f170/1.2.3/2"] },
       { type: "ask", id: "recap", heading: "Check the lesson", q: recap },
+      { type: "input", key: "animal-comparison", heading: "What does an animal model add?", paragraphs: [
+        "An animal model can show interactions between organs in a living body, including circulation and responses elsewhere. However, another species may respond differently from humans, and animal research has welfare limitations. Human cultures offer evidence about human cells and may reduce animal use, but omit some whole-body interactions. Suitability depends on the question being investigated; neither model alone guarantees a patient outcome."
+      ]},
       { type: "ask", id: "apply", heading: "Try it yourself", q: lesson.apply }
     ]);
   })();
