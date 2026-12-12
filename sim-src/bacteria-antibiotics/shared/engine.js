@@ -122,7 +122,11 @@ function renderTask(t,help){let h=`<div class="task${ST.res[t.id]?" done":""}" i
   return h+hintBtn(t)+"</div>";}
  if(t.type==="write"){const S=ST.self[t.id],editing=!S||S.rev,res=ST.res[t.id];
   h+=`<p><b>${t.q}</b></p><label class="numlab" for="wr-${t.id}">Your answer</label><textarea id="wr-${t.id}" rows="5"${editing?"":" disabled"}>${esc(ST.txt[t.id]||"")}</textarea>`;
+//@@ alevel
+  if(editing)return h+hintBtn(t)+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+//@@ human
   if(editing)return h+`<p class="spec">Write 2 to 4 sentences. You will then compare it with a checklist yourself: it is not marked automatically.</p><div class="row"><button type="button" class="btn primary" data-act="write" data-id="${t.id}">Compare with the checklist</button></div><p class="msg" id="m-${t.id}"></p></div>`;
+//@@ end
   h+=`<div class="crit"><p><b>Self-check (not marked automatically).</b> Tick each point your answer makes. You decide: the page does not judge your wording.</p>${t.crit.map((c,i)=>`<label class="copt"><input type="checkbox" data-self="${t.id}" value="${i}"${(S.ticks||[]).includes(i)?" checked":""}${res?" disabled":""}><span>${c.t}</span></label>`).join("")}</div><div class="worked"><p class="wlab">Example answer</p><p>${t.model}</p></div>`;
   const rv=`<button type="button" class="btn" data-act="revise" data-id="${t.id}">Revise my answer</button>`;
   if(res)return h+`<p class="spec">Saved: you judged that your answer makes ${res.slice(5)} points.</p><div class="row">${rv}<button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Next</button></div></div>`;
@@ -197,7 +201,11 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="freshq"){ST.vr[t.id]=(ST.vr[t.id]||0)+1;delete ST.hint[t.id];renderTasks();return;}
  if(act==="retry"){const key=t.id+":"+(ST.vr[t.id]||0);ST.rt[key]=(ST.wr[key]||[]).length;renderTasks();return;}
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
+//@@ alevel
+  const issues=[];let missing=false;t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)missing=true;if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});if(missing)issues.push("Some correct choices are still missing. Revisit the question and hint.");
+//@@ human
   const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
+//@@ end
   if(issues.length){ST.wr[t.id]=issues;ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
   renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
  if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
