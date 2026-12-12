@@ -386,6 +386,18 @@
    caption: "The A band stays the same. The I band is the sarcomere length minus the A band.",
    html: numTable("Sarcomere lengths in µm", ["Part", "Relaxed", "Contracted"], [["Sarcomere (Z line to Z line)", "2.4", "1.8"], ["A band (myosin)", "1.6", "1.6"], ["I band (actin only)", "0.8", "0.2"], ["H zone (myosin only)", "0.4", "0"]])
   },
+  "wood/0": {
+   title: "Woodlice on the damp side",
+   alt: "",
+   caption: "Ten woodlice were placed in a choice chamber with a damp side and a dry side.",
+   html: numTable("Woodlice on the damp side of the chamber", ["Time (minutes)", "On the damp side", "On the dry side"], [[0, 5, 5], [5, 7, 3], [10, 8, 2], [15, 9, 1]])
+  },
+  "wood/1": {
+   title: "Three repeats of the test",
+   alt: "",
+   caption: "Each repeat used 10 woodlice and the same conditions.",
+   html: numTable("Woodlice on the damp side after 10 minutes", ["Repeat", "On the damp side"], [[1, 6], [2, 8], [3, 7]], ["Total", 21])
+  },
   "mono/2": {
    title: "Tt × Tt: the four boxes",
    alt: "A Punnett square. Gametes T and t from one parent are along the top and T and t from the other parent are down the side. The boxes show TT, Tt, Tt and tt.",
