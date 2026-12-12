@@ -8,7 +8,7 @@
   const tasks = {
     'glucose-compare': {
       route:'challenge', title:'Compare the response', intro:meal,
-      kind:'choice', prompt:'Question: At 120 minutes, how far above its own initial glucose concentration is X?',
+      kind:'choice', prompt:'At 120 minutes, how far above its own initial glucose concentration is X?',
       choices:[['5','5 mmol dm⁻³'],['10','10 mmol dm⁻³'],['2','2 mmol dm⁻³']], answer:'5',
       hints:['Find X’s value at 120 minutes, then subtract its value at time zero.'],
       correct:'10 − 5 = 5 mmol dm⁻³ above its initial concentration. Control has returned to its initial mean at this sampled time.',
@@ -17,21 +17,21 @@
     },
     'glucose-response': {
       route:'challenge', title:'Test a response', intro:tissue,
-      kind:'written', prompt:'Question: Calculate the increase in mean uptake with insulin for each source. Explain how insulin could increase uptake in control muscle, and what the smaller increase in X suggests.',
+      kind:'written', prompt:'Calculate the increase in mean uptake with insulin for each source. Explain how insulin could increase uptake in control muscle, and what the smaller increase in X suggests.',
       hints:['Compare with and without insulin within each source, then link receptor activation to membrane glucose carriers.'],
       criteria:'Give both increases with units; connect insulin, receptors and facilitated diffusion; distinguish reduced responsiveness from proof of a particular defect.',
       model:'The increases are 8 − 2 = 6 µmol g⁻¹ min⁻¹ in control and 4 − 2 = 2 µmol g⁻¹ min⁻¹ in X. Insulin binds receptors and can increase the number of glucose carriers in muscle cell membranes, increasing glucose uptake by facilitated diffusion. X has a smaller mean increase under these conditions, consistent with reduced responsiveness. Uptake alone does not establish receptor failure: carrier insertion, downstream metabolism or changing gradients could contribute. Variation is needed to assess consistency.', next:'glucose-limit'
     },
     'glucose-limit': {
       route:'challenge', title:'Limit the conclusion', intro:meal,
-      kind:'written', prompt:'Question: A student concludes: “X secretes the same amount of insulin as control, so faulty insulin receptors prove X has diabetes.” Evaluate this conclusion using the measurements and two alternative explanations.',
+      kind:'written', prompt:'A student concludes: “X secretes the same amount of insulin as control, so faulty insulin receptors prove X has diabetes.” Evaluate this conclusion using the measurements and two alternative explanations.',
       hints:['Separate concentration from secretion, and blood glucose from its possible causes. What else changes entry to or removal from blood?'],
       criteria:'Use the limited sampling; reject a unique receptor inference or diagnosis; give two biologically plausible alternatives.',
       model:'Equal sampled insulin concentrations do not establish equal secretion: clearance and changes between samples also matter. Higher glucose with similar sampled insulin is compatible with reduced insulin responsiveness, but does not locate a receptor defect. Different glucose absorption or liver glucose release could also contribute; differences in tissue uptake or storage are further possibilities. Means from a small simulated investigation, with no variation or validated diagnostic assessment, do not establish diabetes.', next:'glucose-design'
     },
     'glucose-design': {
       route:'challenge', title:'Distinguish explanations', intro:tissue,
-      kind:'written', prompt:'Question: Design a follow-up to distinguish reduced glucose-carrier insertion from reduced response at another stage. State a comparison, a measurement beyond uptake, two controls and one limitation.',
+      kind:'written', prompt:'Design a follow-up to distinguish reduced glucose-carrier insertion from reduced response at another stage. State a comparison, a measurement beyond uptake, two controls and one limitation.',
       hints:['Measure the proposed intermediate as well as the outcome. How would a no-insulin comparison help?'],
       criteria:'Compare both sources with and without matched insulin; measure membrane carriers separately from uptake; explain controls, independent repeats and a limit of causal inference.',
       model:'Compare control and X muscle with and without the same insulin concentration. Measure membrane glucose-carrier abundance and uptake over the same interval. Match initial extracellular glucose concentration and temperature, using equal viable tissue mass and independent biological samples. Report individual results and variation. A smaller insulin-associated increase in membrane carriers in X would support reduced insertion or retention, but an abundance measurement alone does not establish transport activity or identify the cause. A normal carrier increase with lower uptake would direct attention to other stages, without uniquely locating a defect.', next:null
@@ -43,6 +43,7 @@
     const id=Object.hasOwn(tasks,options.task)?options.task:'glucose-compare';
     host.classList.add('glucose-evidence');
     const unmount=pilot.mount(host,{...options,route:'challenge',task:id});
+    host.querySelector('.osm-eyebrow').textContent='Question '+(Object.keys(tasks).indexOf(id)+1)+' of '+Object.keys(tasks).length;
     host.querySelector('.osm-routes').innerHTML=`<a href="#catchup-a6-glucose?from-glucose=${id}">Learn</a><a href="#lesson-a6-glucose">Revise</a><a href="#challenge-a6-glucose?route=challenge&amp;task=${id}" aria-current="page">Challenge</a>`;
     return unmount;
   }};

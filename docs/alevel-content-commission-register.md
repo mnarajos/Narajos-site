@@ -6,9 +6,9 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
-## Current Topics 1–7 checkpoint · 10 December 2026
+## Current Topics 1–7 checkpoint · 12 December 2026
 
-Reconciled against main and successful production build `57ada6a3`. This section
+Reconciled against main through #606 and #478; see the release evidence below. This section
 supersedes older **integration** labels such as “local” and “awaiting integration”
 below; the historical scientific and verification limitations still apply. Topic 8
 content is paused and is not part of this completion work.
@@ -99,92 +99,68 @@ shared styles. Browser verification used the execution proxy certificate bypass,
 not a physical phone. The next biodiversity package aligns the new sequences'
 visible Question labels with the latest shared standard.
 
+Shared support release: [#478](https://github.com/mnarajos/Narajos-site/pull/478)
+passed all final-head checks on `047b720a` and merged as
+`f4674904d7e4564abcf7a718a4dfc11ae1c186d3`. Its production build succeeded.
+Live 320/1280 checks verified the Leave lesson control, the grouped support
+panel, the question-specific antibody hint, retained selection and checked
+feedback. The newer six-label antibody diagram was retained when reconciling
+the branch. Current shared styles and #604's cross builder are preserved.
+The production browser checks used the same execution-proxy certificate bypass.
+
 These live checks are representative release checks, not a statement-level audit
 of the whole course. Browser automation used a 320 px viewport rather than a
 physical phone, and bypassed the execution proxy's certificate error. No lasting
 learning gain or verified assignment duration is claimed. The objective-level
 provision audit remains open; do not mark the programme complete from this table.
 
-## Next scoped priority · community diversity evidence (12 December)
+## Community-diversity evidence · 12 December 2026
 
-**P2: sustained community-diversity interpretation, 7401/7402 §3.4.6.**
-Bounded source and rendered review on `abf885e9`, with the glucose package
-preserved on dependent branch `codex/biodiversity-evidence`. Implementation is isolated on this dependent branch; integrate it only after
-#606 and the support-layout repair #478, then recheck the combined journeys.
+**P2 addressed locally; CI and release pending.** AQA 7401/7402 §3.4.6.
+Source and rendered review on `abf885e9` found useful richness/evenness teaching,
+fixed/generated calculations in `biodiv` and `ctx4`, and a complete worked →
+independent calculation at `#practice-indiv`. These remain. Existing transect,
+population and productivity assignments assess different objectives; none of
+those inspected assignments sustains a multi-species community comparison.
+The new work joins the calculation to sampling limits and conservation decisions,
+rather than building another index calculator or replacing RP12.
 
-- **Preserve:** `#catchup-a4-biodiv` explicitly teaches richness, abundance,
-  the specified index and farming/conservation, with a useful richness/evenness
-  figure. `#practice-indiv` already provides a complete worked calculation,
-  including each n(n − 1), followed by graded independent calculations. Do not
-  author another basic index calculator or claim this reasoning is absent.
-- **Refine:** connect that existing mathematical modelling from the relevant
-  Learn context. The current teaching renders the same richness/evenness visual
-  twice; remove only the redundant instance when touching this sequence,
-  preserving the maintained figure and its explanation.
-- **Extend:** the inspected `biodiv` bank has definitions, several fixed/generated
-  calculations, formula construction and evenness comparisons; `ctx4` adds
-  two snail calculations, while `traps4` contrasts richness and index. Preserve
-  these. The direct Challenge is a development state, and these inspected
-  resources do not supply a sustained multi-community sampling/conservation
-  argument. Add a short progressive sequence that joins calculation,
-  interpretation, sampling assumptions and a justified management decision.
-- **Independent Practice gap:** the existing transect assignment evaluates
-  access barriers and one plant's cover; population evidence evaluates allele
-  frequencies and competing mechanisms; productivity evidence evaluates energy
-  budgets, animal housing and crop production. None of these is a coherent
-  assignment on multi-species community diversity. Reuse their relevant
-  teaching links and RP12 sampling, rather than replacing them. A fresh
-  multi-species assignment should compare richness and abundance distributions,
-  calculate the specified index, distinguish samples from full communities,
-  evaluate independent replication and weigh crop production against
-  conservation. Time remains an estimated 25–45 minutes.
+`#challenge-a4-biodiv` has four progressive tasks, directly linkable with
+`?task=diversity-read`, `diversity-calculate`, `diversity-sample` or
+`diversity-decision`. A separate nine-question assignment at
+`/alevel/independent-practice/diversity-evidence/` changes the representation to
+seed-bank germination and a crop/flower-margin trial. Its book-work review gives
+criteria and models without marking writing. The estimated 25–45 minutes has
+not been measured with learners. Learn links the maintained worked calculation
+in a labelled new tab, preserving the current task. One duplicate Learn figure
+is removed; its original remains. An unsupported numerical examination-performance
+claim in the `stock` evaluation prompt is replaced by a reasoning cue. The new
+glucose and diversity sequences also receive explicit Question labels.
 
-Authority: the current [AQA §3.4.6](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms)
-requires calculating and interpreting d = N(N − 1) / Σn(n − 1), and balancing
-conservation and farming. The official [June 2023 AS Paper 1](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-QP-JUN23.PDF), Q7.1–7.3, and its [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-MS-JUN23.PDF) were rechecked on 12 December: they combine definitions, biological-data comparison, sampling reach and conservation/production trade-offs. Their soil/DNA context and numerical data must not be reused. The reported index is not identified as the specified reciprocal index; do not transplant its scale. The mark scheme’s inference from SD-bar overlap is not a general statistical rule.
+Authority/calibration: [AQA §3.4.6](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms),
+[June 2023 AS Paper 1 Q7.1–7.3](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-QP-JUN23.PDF)
+and its [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-MS-JUN23.PDF)
+were checked. Their soil/DNA context and data are not reused. The reported index
+is not identified as the specified reciprocal index; its scale is not transplanted.
+SD-bar overlap is not taught as a general statistical test.
 
-Do not silently substitute a different Simpson index, claim a value
-is bounded by species richness, infer statistical significance from two indices,
-or treat within-plot quadrats as independent management replicates. Counts and
-sampling units must be explicit; label invented data simulated. This is a
-bounded P2 finding for an integrated evidence objective, not a claim that the
-whole topic or all its teaching is missing. The local package below addresses this bounded objective; integration remains pending.
+Scientific checks retain d = N(N − 1) / Σn(n − 1) and distinguish observed
+richness, abundance, detection limits and independent management replicates.
+All new counts/results are simulated. Challenge indices are 552/140 = 3.94 and
+552/312 = 1.77; independent indices are 1560/600 = 2.60 and 1560/560 = 2.79.
+Yield declines are 8% and 2.5%; visits rise 75% and seed formation rises four
+percentage points. A sample does not establish whole-community diversity or a
+management mechanism. Means do not establish significance; yield is not profit.
 
-### Local community-diversity package
-
-`#challenge-a4-biodiv` now has four progressive tasks: `diversity-read`,
-`diversity-calculate`, `diversity-sample` and `diversity-decision`. A fresh
-nine-question `/alevel/independent-practice/diversity-evidence/` changes the
-representation to seed-bank germination and a crop/flower-margin trial. Each
-written response has question-specific criteria and a defensible model; no
-prose marking or performance-calibration claim is made. The 25–45-minute time
-estimate is not learner-tested. Existing `biodiv`, `ctx4`, `traps4`, RP12,
-worked calculation and generators remain. The worked calculation opens in a
-labelled new tab, preserving the task. The two new evidence sequences have explicit Question labels in line with the
-current shared standard. One repeated Learn figure is removed,
-while its maintained original remains. The unsupported numerical performance
-claim in `stock`'s evaluation prompt is replaced by a specific reasoning cue.
-
-All counts and trial results are labelled simulated. The specified reciprocal
-index is retained; observed richness and abundance, treatment replication,
-method detection limits, crop yield versus profit and statistical inference
-are kept distinct. Challenge counts give d = 552/140 = 3.94 and 552/312 = 1.77;
-the independent counts give 1560/600 = 2.60 and 1560/560 = 2.79. Yield declines
-are 8% and 2.5%; visits rise 75% while seed formation rises four percentage
-points. These are original contexts and data, not the AS examination's soil
-and sequencing scenario.
-
-Local Chromium checks passed at 320/1280 CSS pixels: all four tasks, nine
-independent reviews, independently recalculated keys, Hint/answer timing,
-wrong/correct/retry, Learn returns, checked and unchecked Revise restoration,
-reload, unavailable storage, the worked-calculation new tab, keyboard table
-scrolling, scoped axe and page reflow, plus 150% base-text table scrolling at
-320 px. All 17 existing Topic 4 mappings and
-RP6 journeys passed; site and diff checks passed. Rendered desktop/narrow
-Challenge and assignment pages were inspected. The combined local tree including #606 and #478 also passed the glucose,
-support-layout and diversity suites and site validation. CI and production are
-pending; manual screen-reader, physical-device, learner-duration and outcome evidence
-remain unavailable.
+Local checks passed: four tasks, nine reviews, independent recalculation,
+Hint/answer timing, wrong/correct/retry, checked/unchecked Revise returns, Learn
+returns, reload, unavailable storage, the worked-calculation new tab, keyboard
+scrolling, scoped axe and reflow at 320/1280px, plus 150% base-text tables at 320px.
+All 17 existing Topic 4 mappings and RP6 journeys passed. Combined glucose,
+support-layout, diversity, site and diff checks passed; rendered desktop/narrow
+pages were inspected. The branch includes #606 and #478 and has been reconciled
+against current main. Topic 8 remains untouched. CI, production, physical-device,
+manual screen-reader, learner-duration and outcome evidence remain outstanding.
 
 ## Rules and evidence
 
