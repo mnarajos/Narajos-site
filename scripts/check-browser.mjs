@@ -90,7 +90,8 @@ try{
  const selectedYear=yearNavigation.locator('[aria-current="page"]');
  assert.equal(await selectedYear.textContent(),"Year 7");
  const selectedStyle=await selectedYear.evaluate(el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el,"::before").content]);
- assert.equal(selectedStyle[0],"rgb(23, 84, 102)");
+ // Year 7 takes the KS3 course accent (docs/course-skin-standard.md).
+ assert.equal(selectedStyle[0],"rgb(11, 122, 117)");
  assert.match(selectedStyle[1],/✓/);
  await selectedYear.press("Tab");
  await pilotPage.keyboard.press("Shift+Tab");
@@ -246,7 +247,8 @@ try{
   await catalogueWithoutGroupBy.goto(base+"/science-catch-up/?year="+year);
   const yearCurrent=catalogueWithoutGroupBy.locator(".school-years [aria-current=page]");
   assert.equal(await yearCurrent.textContent(),"Year "+year);
-  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 84, 102)");
+  // Years 7 and 8 use the KS3 accent; Years 9 to 11 use the GCSE accent.
+  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),year<=8?"rgb(11, 122, 117)":"rgb(30, 125, 54)");
   assert.equal(await catalogueWithoutGroupBy.locator(".site-nav [aria-current=page]").textContent(),"Year "+year);
   const topic=catalogueWithoutGroupBy.locator(".school-topic-list").getByRole("link").first();
   await topic.click();
