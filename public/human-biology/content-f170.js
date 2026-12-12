@@ -1318,10 +1318,10 @@ window.KeystoneHumanData={
             },
             {
               "id": "4.1.2-14",
-              "q": "What does the term tinea pedis name?",
-              "a": "Athlete's foot, a fungal infection of foot skin",
-              "aliases": ["Athlete's foot", "Athletes foot"],
-              "explain": "Tinea names the infection, not the genus of fungus. Dermatophytes such as Trichophyton commonly cause it."
+              "q": "A fungus obtains nutrients from a living foot-skin surface. Another feeds on shed dead skin in the environment. Compare their nutritional relationships.",
+              "a": "The first is an ectoparasite obtaining resources from a living host; the second is a saprotroph using non-living organic material.",
+              "aliases": [],
+              "explain": "Distinguish both the source of nutrients and the relationship with a living host. External digestion occurs in both; it does not make every fungus a parasite."
             }
           ],
           "scenario": {

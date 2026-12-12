@@ -564,6 +564,45 @@
     ["Gram-positive and Gram-negative bacteria differ in which antibiotics work well", "Gram staining kills the bacteria so the patient needs no antibiotic", "It identifies the exact species and strain in every case", "It measures the number of bacteria in the sample, so the dose can be chosen"], 0,
     "Wall structure affects which antibiotics can act, so the Gram result helps guide early treatment.", "Why might wall structure matter for a drug?");
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-fungal-pore-consequences",
+  "unit": "f170",
+  "area": 4,
+  "section": "4.1.2",
+  "catchup": "4.1.2",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "Three hyphal compartments, A–B–C, lie in a row. B is damaged. The pore between B and C closes, but the pore between A and B stays open. Explain how this affects movement of material and isolation of the damage.",
+  "markPoints": [
+    "Closing the B–C pore restricts movement of molecules and ions through it and can help isolate C from the damaged compartment.",
+    "A remains connected to B through the open pore, so the same isolation is not provided on that side."
+  ],
+  "model": "The closed B–C pore restricts exchange and can help protect C from material in damaged B. The open A–B pore still allows movement between A and B, so B has not been isolated from A.",
+  "explain": "Follow each connection separately. Closing one pore does not isolate the damaged compartment from every neighbour or guarantee survival.",
+  "markNotes": [
+    {
+      "accept": [
+        "C has a closed connection to B; exchange through it is restricted."
+      ],
+      "notEnough": [
+        "C is protected, without linking protection to the closed connection."
+      ]
+    },
+    {
+      "accept": [
+        "A is still linked to B, so damage has not been isolated on that side."
+      ],
+      "notEnough": [
+        "All compartments are isolated, despite the open A–B pore."
+      ]
+    }
+  ],
+  "misconception": "Follow each connection separately. Closing one pore does not isolate the damaged compartment from every neighbour or guarantee survival.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 4.1.2 fungi
   Q("fg-yeast", "4.1.2", "core", "Yeast is a fungus. How does its body form differ from most moulds?",
     ["Yeast is mostly single-celled, while moulds form hyphae", "Yeast forms large mycelia", "Yeast is a bacterium", "Yeast has no cell wall"], 0,
