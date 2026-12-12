@@ -6,6 +6,10 @@
 "use strict";
 var db=window.KeystoneHumanChallenges;if(!db)return;
 var notes={
+"f170-phage-entry-evidence":[
+ [["later detection inside cells is not a direct measurement of attachment","less intracellular material does not prove fewer particles bound"],["type B attached less well (without qualification)"]],
+ [["less delivery even if attachment was similar","detectable material could change after entry"],["something else happened (without identifying a possible step)"]],
+ [["compare bound particles under comparable conditions: fewer supports reduced attachment; similar counts leave later steps possible","another sound observation distinguishing attachment from a later step, with an appropriately qualified interpretation"],["do another test (without specifying an observation)","a binding count proves a unique cause"]]],
 /* ---------- Six- and nine-mark questions ---------- */
 "health-care-records":[
  [["staff in different services can see results quickly","less delay getting results or histories"],["it is better","it is more modern"]],
@@ -484,7 +488,7 @@ var notes={
 /* ---------- Written questions from the first varied-format batch ---------- */
 "var-f171-who-apply":[
  [["health means physical, mental and social wellbeing", "it is more than the absence of disease"],["health means being well"]],
- [["working full time and playing in a band suggest social wellbeing", "enjoying a band suggests mental wellbeing"],["Sam is busy"]],
+ [["work and a band show social participation but do not establish wellbeing", "ask about Sam's experiences and feelings before judging mental or social wellbeing"],["Sam is busy", "working and playing in a band prove good mental health"]],
  [["type 1 diabetes is a physical condition that needs ongoing management", "Sam has to control blood glucose"],["Sam is ill"]],
  [["Sam can have good wellbeing in some aspects while living with a condition", "health is not just having or lacking a disease"],["Sam is both healthy and unhealthy (with no aspects named)"]]],
 "var-f171-copd-impact":[
@@ -518,8 +522,8 @@ var notes={
 "var-f170-microbiota-mechanism":[
  [["the resident bacterium uses up nutrients that Salmonella needs", "competition for nutrients or space"],["they fight"]],
  [["the resident bacterium releases a substance, such as an acid or toxin, that inhibits Salmonella"],["the resident bacterium kills Salmonella (with no mechanism)"]],
- [["grow the resident bacterium in liquid, remove the bacteria, then add fresh nutrients and Salmonella"],["grow them together again"]],
- [["if Salmonella is still slowed, an inhibitory substance is more likely", "if it grows normally, competition for nutrients is more likely"],["repeat the test"]]]
+ [["compare replenished cell-free growth liquid with fresh medium, matching pH, temperature and starting Salmonella numbers"],["grow them together again", "use growth liquid without a matched control"]],
+ [["reduced growth supports a retained inhibitor", "normal growth is consistent with nutrient competition but an inhibitor may have been lost or inactivated"],["repeat the test", "either result proves a unique cause"]]]
 };
 /* Wordings that must not be credited because they state a wrong idea (point number -> wordings, in the same order as markPoints). */
 var doNotCredit={

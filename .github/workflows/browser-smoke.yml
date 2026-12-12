@@ -84,7 +84,9 @@ jobs:
       - name: Test A-level Topic 2 learning routes
         run: node scripts/check-alevel-topic2-routes.mjs
       - name: Test A-level immunity accuracy and returns
-        run: node scripts/check-alevel-immunity-precision.mjs
+        run: |
+          node scripts/check-alevel-immunity-precision.mjs
+          node scripts/check-alevel-support-layout.mjs
       - name: Test A-level specific immunity learning and evidence
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
@@ -147,7 +149,9 @@ jobs:
       - name: Test replication evidence practice
         run: node scripts/check-alevel-replication-evidence.mjs
       - name: Test neural signalling evidence practice
-        run: node scripts/check-alevel-neural-evidence.mjs
+        run: |
+          node scripts/check-alevel-neural-evidence.mjs
+          node scripts/check-alevel-glucose-evidence.mjs
       - name: Test A-level Topic 7 learning routes
         run: node scripts/check-alevel-topic7-routes.mjs
       - name: Test A-level speciation precision

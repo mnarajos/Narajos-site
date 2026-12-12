@@ -1,6 +1,7 @@
 /* Original worked representations for water potential and allele frequencies. */
 (function () {
  "use strict";
+ const crossTable = cfg => (typeof window !== "undefined" && window.ALevelCross) ? window.ALevelCross.table(cfg) : "";
  const figures = {
   "osmosis/0": {
    title: "Comparing water potentials",
@@ -340,6 +341,18 @@
    alt: "A Tt parent makes gametes with T or t, half each. A tt parent makes only t gametes.",
    caption: "",
    art: `<text x="80" y="24" text-anchor="middle" font-weight="700">Tt parent</text><text x="222" y="24" text-anchor="middle" font-weight="700">tt parent</text><path d="M80 36L50 70M51.8 62.2L50 70L57.5 67.3" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M80 36L110 70M102.5 67.3L110 70L108.2 62.2" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="27.0" y="76" width="46" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="50" y="98" text-anchor="middle" font-weight="700">T</text><rect x="87.0" y="76" width="46" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="110" y="98" text-anchor="middle" font-weight="700">t</text><path d="M222 36L222 70M218.2 63.0L222 70L225.8 63.0" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="199.0" y="76" width="46" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="222" y="98" text-anchor="middle" font-weight="700">t</text><text x="80" y="140" text-anchor="middle">T and t: ½ each</text><text x="222" y="140" text-anchor="middle">only t</text>`
+  },
+  "mono/2": {
+   title: "Tt × Tt: the four boxes",
+   alt: "A Punnett square. Gametes T and t from one parent are along the top and T and t from the other parent are down the side. The boxes show TT, Tt, Tt and tt.",
+   caption: "Each box is ¼ of the offspring. Dominant T is teal; recessive t is orange.",
+   html: crossTable({genes:["Tt"],top:["T","t"],side:["T","t"],caption:"Punnett square for Tt × Tt"})
+  },
+  "mono/3": {
+   title: "Genotypes and phenotypes",
+   alt: "The same Punnett square with phenotypes. TT, Tt and Tt are tall and tt is dwarf.",
+   caption: "Three boxes are tall and one is dwarf: 3 tall : 1 dwarf.",
+   html: crossTable({genes:["Tt"],top:["T","t"],side:["T","t"],caption:"Phenotypes for Tt × Tt",labels:b=>b[0].includes("T")?"tall":"dwarf"})
   },
   "codom/0": {
    h: 196,

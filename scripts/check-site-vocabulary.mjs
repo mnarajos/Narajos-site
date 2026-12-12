@@ -136,7 +136,7 @@ async function checkCourseContexts(page) {
   await page.goto(base + "/science-catch-up/lesson/?topic=atomic-number");
   const chemistry = await lookup(page, "ion", "Ion");
   assert.match(chemistry, /charged particle/i);
-  assert.equal(await panel(page).getByRole("link", {name:"Open catch-up lesson"}).count(), 0,
+  assert.equal(await panel(page).getByRole("link", {name:"Open lesson"}).count(), 0,
     "The current catch-up lesson is not offered as a link to itself");
   await close(page).click();
   await page.goto(base + "/science-catch-up/lesson/?topic=energy-stores");
@@ -432,7 +432,7 @@ async function checkMobile(page) {
   await target.scrollIntoViewIfNeeded();
   const scrollBefore = await page.evaluate(() => scrollY);
   await target.tap();
-  assert(await panel(page).locator(".vocabulary-excerpt").isVisible());
+  assert.equal(await panel(page).locator(".vocabulary-excerpt").count(), 0);
   assert.match(await panel(page).innerText(), /bonded/i);
   const bounds = await panel(page).boundingBox();
   assert(Math.abs(bounds.y + bounds.height - 844) < 3);
