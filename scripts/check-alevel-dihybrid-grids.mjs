@@ -11,7 +11,7 @@ const expected = [
 ];
 const checks = [
   ['choice', 'RY', 'RrYy'], ['choice', 'RY', 'Rr'],
-  ['number', '0.5', '0.25'], ['number', '8', '16'],
+  ['number', '0.5', '0.25'], ['square', '', ''],
   ['choice', '1/4', '1/16']
 ];
 const { server, base } = await servePublic();
@@ -22,8 +22,31 @@ try {
       const page = await browser.newPage({ viewport: { width, height: 1000 }, colorScheme, reducedMotion: 'reduce' });
       await page.goto(base + '/alevel/#' + route);
       await page.getByRole('button', { name: 'Start step by step', exact: true }).press('Enter');
+      const buildsSquare = await page.evaluate(() => window.ALevelTeachingFamilies.dihybrid.checks[4].kind === 'square');
       for (let step = 0; step < 5; step++) {
         await page.getByRole('button', { name: 'Next step', exact: true }).press('Enter');
+        if (step === 3 && buildsSquare) {
+          // Main #611 replaced the static practice grid with a buildable square.
+          const card = page.locator('.al-step-check');
+          const picks = card.locator('.gen-pick');
+          assert.equal(await picks.count(), 8);
+          assert.equal(await card.locator('.gen-given').count(), 24);
+          await card.getByRole('button', { name: 'Check', exact: true }).press('Enter');
+          assert.match(await card.locator('[role=status]').innerText(), /Fill every box/);
+          const wanted = ['RR', 'yy', 'Rr', 'Yy', 'Rr', 'Yy', 'rr', 'YY'];
+          for (let k = 0; k < wanted.length; k++) {
+            for (let attempt = 0; attempt < 4 && (await picks.nth(k).innerText()).trim() !== wanted[k]; attempt++)
+              await picks.nth(k).press('Enter');
+            assert.equal((await picks.nth(k).innerText()).trim(), wanted[k]);
+          }
+          await page.getByRole('button', { name: 'Previous step', exact: true }).press('Enter');
+          await page.getByRole('button', { name: 'Next step', exact: true }).press('Enter');
+          assert.deepEqual(await picks.allTextContents(), wanted);
+          await card.getByRole('button', { name: 'Check', exact: true }).press('Enter');
+          await card.locator('.al-feedback[data-kind="correct"]').waitFor();
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+          continue;
+        }
         const figure = page.locator('.al-model-visual figure.kc-visual');
         await figure.waitFor({ state: 'visible' });
         if (step === 2) {
@@ -63,7 +86,7 @@ try {
           }
         }
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-        const card = page.locator('.al-step-check'), [kind, wrong, right] = checks[step];
+        const card = page.locator('.al-step-check'), [kind, wrong, right] = step === 3 ? ['number', '8', '16'] : checks[step];
         const answer = async value => {
           if (kind === 'choice') { await card.getByRole('radio', { name: value, exact: true }).focus(); await page.keyboard.press('Space'); }
           else await card.getByRole('textbox').fill(value);
