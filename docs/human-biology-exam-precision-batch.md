@@ -1,6 +1,6 @@
 # Human Biology exam-precision batch
 
-December 2026. Implements the first stage of the Human Biology improvement plan: the weak spots named in the 2026 examiner reports (F170 January and June, F171 June) and the candidate exemplars, plus a home-page entrance to Skills practice. Live papers, mark schemes, reports and candidate work were used as internal evidence only; every question and context here is original.
+December 2026. Implements the first stage of the Human Biology improvement plan: the weak spots named in the 2026 examiner reports (F170 January and June, F171 June) and the candidate exemplars, plus a home-page entrance to Skills practice. Live papers, mark schemes, reports and candidate work are internal calibration evidence. The coordinator review below supersedes the original claim that every context was sufficiently independent of that evidence.
 
 ## What changed
 
@@ -20,3 +20,17 @@ December 2026. Implements the first stage of the Human Biology improvement plan:
 ## Not in this batch
 
 The coordinator register and unit ledgers are not edited here; the new ids should be recorded against the rows above at integration. Layout changes to unit and topic-area pages (per-lesson Learn/Revise/Challenge rows, Next-step buttons) and the remaining skills strands (case-study reading, diagram interpretation, extended answers) are later batches.
+
+
+## Coordinator correction · 12 December 2026
+
+Reviewing commentary from the supplied F170 January/June and F171 June examiner reports exposed scientific qualifications and source-independence problems in this batch. The original reports remain internal; no live-paper wording, numerical data or candidate response is reproduced here. This was an initial review of report overviews and selected question commentary, not a complete visual review of all candidate exemplars or style-answer guides.
+
+- **Science:** qualify the limits of current PKD treatment without claiming DNA is unalterable or all genetic conditions incurable. Correct the LH explanation and replace a scientifically defensible distractor: LH contributes to ovarian oestrogen production as well as its other roles. Clarify the fluid space sampled in lumbar puncture and remove a misleading assertion about the word cisternae. Explain that wound findings can warrant assessment for possible sepsis without confirming sepsis or bacteria in the blood.
+- **Source independence:** replace the postoperative and child-growth case-study contexts and the vaccine-trend and remote-consultation extended-response contexts with independently designed wound, activity/measurement, infection-prevention and aggregated-data contexts. This changes the setting or reasoning task, not merely names or numerical values. Supply the evidence needed for the selected COPD comparison rather than referring to an unseen graph or introducing unsupported figures in its model.
+- **Inventory and demand:** revise four fixed questions and eight curated source entries across four existing generated families (`precise`, `casestudy`, `diagrams`, `extended`). No bank items, variants, families or card IDs are added. Move `xp-f171-wound-infection` from `stretch` to `apply`: selecting a contextual interpretation is ordinary application. These revisions do not establish unit-wide distinct-objective counts or empirical difficulty. The extended-answer family is selected-response guidance on component skills, not evidence of independent extended writing.
+- **Progress:** keep existing IDs, seed generation, global skills version, storage keys and recorded history. Tag only changed questions with the existing `assessmentRevision` mechanism. Obsolete selections are cleared for the changed item; a previously recorded outcome remains and feedback identifies it as belonging to earlier wording. No global progress reset or new storage system is introduced.
+
+Scientific checks: [Society for Endocrinology, LH](https://www.yourhormones.info/hormones/luteinising-hormone/), [NIDDK, ADPKD](https://www.niddk.nih.gov/health-information/kidney-disease/polycystic-kidney-disease/autosomal-dominant-pkd) and [NHS, lumbar puncture](https://www.nhs.uk/conditions/lumbar-puncture/). Use clinical sources to correct scientific absolutes; do not import specialist treatment details into AAQ content. Report wording is not authority to teach bacterial mitosis, to describe LH as an oestrogen inhibitor, or to claim genetic information cannot be changed.
+
+Current content, question-bank/register, 35,200-seed skills and site checks pass with 132 F170 and 83 F171 cards. Targeted Chromium checks passed all four fixed items at 320/1280px. An actual earlier fixed-item submission and an earlier seeded case session retained their IDs, recorded outcomes, queue and history after update, with the existing earlier-version notice. Exact-head hosted checks remain required before release. Whole-bank source-independence review, the remainder of candidate-response evidence and full assistive-technology testing remain outstanding.
