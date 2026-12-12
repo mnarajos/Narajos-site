@@ -107,6 +107,8 @@ jobs:
         run: node scripts/check-alevel-topic3-routes.mjs
       - name: Test A-level Topic 4 learning routes
         run: node scripts/check-alevel-topic4-routes.mjs
+      - name: Test community diversity evidence
+        run: node scripts/check-alevel-diversity-evidence.mjs
       - name: Test Topic 4 strand-to-protein learning and evidence
         run: |
           node scripts/check-gene-expression-learn.mjs

@@ -6,9 +6,9 @@ before each package. This is a **partial source-level audit**, not a claim that
 every existing question, rendered journey or specification statement has been
 reviewed. Keep unfinished objectives visible until inspected.
 
-## Current Topics 1–7 checkpoint · 10 December 2026
+## Current Topics 1–7 checkpoint · 12 December 2026
 
-Reconciled against main and successful production build `57ada6a3`. This section
+Reconciled against main through #606 and #478; see the release evidence below. This section
 supersedes older **integration** labels such as “local” and “awaiting integration”
 below; the historical scientific and verification limitations still apply. Topic 8
 content is paused and is not part of this completion work.
@@ -18,7 +18,7 @@ content is paused and is not part of this completion work.
 | Delivered: fractionation, 3.2.1 | #283 is in production. Existing Learn and marker/recovery work, progressive `#challenge-a2-fract` and the distinct `/alevel/independent-practice/fractionation-evidence/` are maintained. Live 320/1280 CSS-pixel checks opened Challenge Hint/Help and the assignment's first review. | Preserve; no duplicate fractionation package. Full screen-reader and learner timing evidence remain unavailable. |
 | Delivered: ADH, 3.6.4.3 | #286 is in production. Existing Learn, five-task `#challenge-a6-adh` and ten-question `/alevel/independent-practice/adh-evidence/` are maintained. Live 320/1280 checks opened Hint/Help and the first independent review. | Preserve; distinguish the medullary gradient from duct response. The shared MCQ-variant regression repair is already on main as `f936d71b`; its full focused check passed again on 12 December. The redundant #475 was closed without adding a duplicate change. |
 | Delivered: RP5, 3.3.4.1 | #295 is in production. The maintained practical retains the lamb-heart teaching, porcine Challenge and `/alevel/independent-practice/heart-dissection-evidence/`. Its independent first review was exercised live at 320/1280; the credited Challenge entrance also rendered. | Retain the existing source attribution and limits. Online observation does not demonstrate practical competence. Live 320/1280 checks also exercised incorrect/correct feedback and a Learn → Challenge return restoring the checked selection and feedback. |
-| **P2: sustained blood-glucose evidence, 3.6.4.2** | The inspected Learn and Revise explicitly teach insulin, glycogenesis, glucagon and second-messenger mechanisms. Existing meal graphs and clinical application questions remain useful. The direct `#challenge-a6-glucose` was confirmed live as a development state at 320/1280; no substantial glucose/insulin comparison assignment was found among current IP resources. RP11's calibration tasks assess a different objective. | Develop a coherent Challenge sequence and separately assignable comparison, reusing current teaching and RP11. Use the supplied commission's control 5→8→5 versus X 5→12→10 example with stated time points and insulin sampling, then fresh independent contexts. Do not diagnose diabetes or infer receptor failure uniquely from these data. |
+| **Delivered: sustained blood-glucose evidence, 3.6.4.2** | The inspected Learn and Revise explicitly teach insulin, glycogenesis, glucagon and second-messenger mechanisms. Existing meal graphs and clinical application questions remain useful. Before #606, the direct `#challenge-a6-glucose` was a development state at 320/1280 and no substantial glucose/insulin comparison assignment was found among current IP resources. RP11's calibration tasks assess a different objective. | Delivered in #606: four linked Challenge tasks and a distinct nine-question comparison assignment reuse teaching and RP11. Final-head CI and live 320/1280 checks passed. Do not diagnose diabetes or infer receptor failure uniquely from these data. |
 | Refine: insulin transport wording, 3.6.4.2 | Current teaching already distinguishes AQA's channel wording from GLUT4 carrier proteins. A remaining sorting item and a diabetes distractor still used “glucose channels”. | Corrected those items to carrier proteins, retaining their positions and answers; Topic 6 precision browser checks and site validation passed. This is a precision correction, not evidence that the glucose topic lacks teaching. |
 | Investigation required: remaining assignment suitability | Existing genetic-crosses, co-transport, plant-transport, RP2, RP7–RP12 and evidence assignments cover substantial overlapping objectives. The later checkpoint below identifies microscope transfer, lipid absorption, biodiversity, muscle and receptor/cardiac applications requiring narrower adequacy decisions. | Inspect representative actual tasks before ranking; no new whole-topic bank is authorised merely by a missing direct Challenge link. |
 
@@ -32,8 +32,8 @@ co-transport remains distinct. Existing assessment vocabulary restrictions apply
 
 ### Blood-glucose evidence · 12 December 2026
 
-**P2 addressed locally, integration pending.** AQA 7402 §3.6.4.2 and RP11.
-Current main `abf885e9` retains the developed glucose, second-messenger and diabetes
+**P2 delivered in [#606](https://github.com/mnarajos/Narajos-site/pull/606).** AQA 7402 §3.6.4.2 and RP11.
+The inspected baseline `abf885e9` retained the developed glucose, second-messenger and diabetes
 Learn/Revise, meal figures, RP11 calibration and their question identifiers. Open
 #500 and #544 revise existing hints; this package does not edit those questions,
 practical simulators or shared support components. #599 changes shared components
@@ -88,11 +88,83 @@ learner timing and learning-outcome evidence remain unavailable. The remaining
 assignment-suitability investigations above are still open; this package is not
 completion of the whole Topics 1–7 audit.
 
+Glucose release: all final-head checks passed on `fd79de32`; merged as
+`88695ae38fa2e1a9f9880d4a6b2a4ff9f836d5b3`. Cloudflare successfully deployed
+that commit and descendant `d3a5438d`. The live four-task Challenge, nine
+independent reviews, wrong/correct/retry, Hint/answer timing, reload, unavailable
+storage, checked/unchecked Revise returns and scoped axe passed at 320/1280px.
+The glucose-carrier panel also passed keyboard, focus-return and reflow checks;
+its rendered narrow panel and desktop Challenge were inspected with the newer
+shared styles. Browser verification used the execution proxy certificate bypass,
+not a physical phone. The next biodiversity package aligns the new sequences'
+visible Question labels with the latest shared standard.
+
+Shared support release: [#478](https://github.com/mnarajos/Narajos-site/pull/478)
+passed all final-head checks on `047b720a` and merged as
+`f4674904d7e4564abcf7a718a4dfc11ae1c186d3`. Its production build succeeded.
+Live 320/1280 checks verified the Leave lesson control, the grouped support
+panel, the question-specific antibody hint, retained selection and checked
+feedback. The newer six-label antibody diagram was retained when reconciling
+the branch. Current shared styles and #604's cross builder are preserved.
+The production browser checks used the same execution-proxy certificate bypass.
+
 These live checks are representative release checks, not a statement-level audit
 of the whole course. Browser automation used a 320 px viewport rather than a
 physical phone, and bypassed the execution proxy's certificate error. No lasting
 learning gain or verified assignment duration is claimed. The objective-level
 provision audit remains open; do not mark the programme complete from this table.
+
+## Community-diversity evidence · 12 December 2026
+
+**P2 addressed locally; CI and release pending.** AQA 7401/7402 §3.4.6.
+Source and rendered review on `abf885e9` found useful richness/evenness teaching,
+fixed/generated calculations in `biodiv` and `ctx4`, and a complete worked →
+independent calculation at `#practice-indiv`. These remain. Existing transect,
+population and productivity assignments assess different objectives; none of
+those inspected assignments sustains a multi-species community comparison.
+The new work joins the calculation to sampling limits and conservation decisions,
+rather than building another index calculator or replacing RP12.
+
+`#challenge-a4-biodiv` has four progressive tasks, directly linkable with
+`?task=diversity-read`, `diversity-calculate`, `diversity-sample` or
+`diversity-decision`. A separate nine-question assignment at
+`/alevel/independent-practice/diversity-evidence/` changes the representation to
+seed-bank germination and a crop/flower-margin trial. Its book-work review gives
+criteria and models without marking writing. The estimated 25–45 minutes has
+not been measured with learners. Learn links the maintained worked calculation
+in a labelled new tab, preserving the current task. One duplicate Learn figure
+is removed; its original remains. An unsupported numerical examination-performance
+claim in the `stock` evaluation prompt is replaced by a reasoning cue. The new
+glucose and diversity sequences also receive explicit Question labels.
+
+Authority/calibration: [AQA §3.4.6](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms),
+[June 2023 AS Paper 1 Q7.1–7.3](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-QP-JUN23.PDF)
+and its [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-MS-JUN23.PDF)
+were checked. Their soil/DNA context and data are not reused. The reported index
+is not identified as the specified reciprocal index; its scale is not transplanted.
+SD-bar overlap is not taught as a general statistical test.
+
+Scientific checks retain d = N(N − 1) / Σn(n − 1) and distinguish observed
+richness, abundance, detection limits and independent management replicates.
+All new counts/results are simulated. Challenge indices are 552/140 = 3.94 and
+552/312 = 1.77; independent indices are 1560/600 = 2.60 and 1560/560 = 2.79.
+Yield declines are 8% and 2.5%; visits rise 75% and seed formation rises four
+percentage points. A sample does not establish whole-community diversity or a
+management mechanism. Means do not establish significance; yield is not profit.
+
+Local checks passed: four tasks, nine reviews, independent recalculation,
+Hint/answer timing, wrong/correct/retry, checked/unchecked Revise returns, Learn
+returns, reload, unavailable storage, the worked-calculation new tab, keyboard
+scrolling, scoped axe and reflow at 320/1280px, plus 150% base-text tables at 320px.
+All 17 existing Topic 4 mappings and RP6 journeys passed. The initial CI
+validation exposed a stale figure contract requiring the removed duplicate at
+`biodiv/1`; it now requires the maintained `biodiv/0` image and an empty second
+placement. All eleven scripts in the complete validation step passed locally
+(the co-transport check used local-server permission). Combined glucose,
+support-layout, diversity, site and diff checks passed; rendered desktop/narrow
+pages were inspected. The branch includes #606 and #478 and has been reconciled
+against current main. Topic 8 remains untouched. CI, production, physical-device,
+manual screen-reader, learner-duration and outcome evidence remain outstanding.
 
 ## Rules and evidence
 
