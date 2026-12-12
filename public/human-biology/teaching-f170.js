@@ -799,7 +799,8 @@ window.KeystoneHumanLessons = {
       revision: 1,
       goal: "Distinguish copying DNA from separating chromosomes and trace the chromatids in a model.",
       activate: ["What changes during interphase?", "Cells grow, make proteins and copy their DNA during S (synthesis) phase. They continue preparing for division in G2. Individual chromosomes are usually too diffuse to distinguish in an ordinary light micrograph of interphase."],
-      explain: ["One unreplicated chromosome contains one double-stranded DNA molecule. After S phase it has two sister chromatids held together around their centromere regions. It is still one replicated chromosome. A chromatid runs lengthways along the chromosome.",
+      prior: ["f170/1.1.5.dna", "Learn how DNA carries and copies information"],
+      explain: ["DNA has two complementary strands: A pairs with T and C with G. During S phase each existing strand can guide the construction of a new strand. One unreplicated chromosome contains one double-stranded DNA molecule. After S phase it has two sister chromatids held together around their centromere regions. It is still one replicated chromosome. A chromatid runs lengthways along the chromosome.",
         "In prophase, chromosomes condense and the spindle begins to form. Once the nuclear envelope breaks down, spindle fibres attach at the centromere regions. In metaphase the chromosomes align at the equator. In anaphase sister chromatids separate. Each is now a daughter chromosome. In telophase nuclei re-form around the two sets.",
         "Mitosis divides the nucleus. Cytokinesis divides the cytoplasm and can overlap the end of mitosis. An animal cell forms a cleavage furrow. A plant cell forms a cell plate. Early erythroblasts in marrow can divide. Mature human erythrocytes have lost their nucleus and cannot enter another mitosis."],
       modelTitle: "Count one replicated chromosome in a model",
@@ -815,7 +816,40 @@ window.KeystoneHumanLessons = {
         ["Use the positions of the stained structures. Which claim would require tracking DNA synthesis?"]),
         photo: {src:"/assets/micrographs/hb-root-field.webp",width:840,height:630,alt:"Light micrograph of onion-root cells. Above the centre and slightly to the right, dark short curved rods cluster across one cell. Several neighbouring cells have rounded nuclei with a diffuse, speckled interior.",source:commons+"Mitosis_in_Onion_Root_various_stages_(Metaphase).jpg",credit:"Natalierussell77",licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/"}
       },
-      further: [["catchup/f170/1.1.5.meiosis","Compare the two meiotic divisions"],["catchup/f170/1.1.2","Revisit microscope choice and resolution"]]
+      further: [["catchup/f170/1.1.5.dna","Learn how DNA carries and copies information"],["catchup/f170/1.1.5.meiosis","Compare the two meiotic divisions"],["catchup/f170/1.1.2","Revisit microscope choice and resolution"]]
+    },
+    "f170/1.1.5.dna": {
+      revision: 1, title: "How does DNA carry and copy information?",
+      goal: "Use complementary base pairing to explain how DNA information can be copied before cell division.",
+      activate: ["What is copied before a cell divides?", "During S phase the cell copies its DNA. Each resulting chromatid contains a DNA molecule."],
+      explain: [
+        "DNA is a long molecule made from repeating units called nucleotides. Each nucleotide contains a deoxyribose sugar, a phosphate group and one base. Two nucleotide strands coil into a double helix. Their sugar–phosphate backbones lie on the outside and the paired bases face inwards.",
+        "There are four DNA bases: adenine (A), thymine (T), cytosine (C) and guanine (G). A pairs with T, and C pairs with G. Hydrogen bonds link the paired bases between the two strands. This is complementary base pairing: the order of bases on one strand determines the partners on the other.",
+        "A gene is a sequence of DNA that contains information for a functional product, such as a protein. The base sequence carries that information. A genome is the complete set of an organism's DNA, including genes and other DNA.",
+        "Before cell division the strands separate. Each existing strand acts as a template: complementary bases are used to make a new strand alongside it. Each resulting DNA molecule contains an existing strand and a new strand, allowing genetic information to be passed to new cells and, through gametes, to the next generation.",
+        "The Human Genome Project produced a reference human DNA sequence for research. Comparing DNA with a reference helps scientists investigate genes associated with conditions and can support the development of tests or treatments. A reference does not mean every person has an identical genome or that DNA alone predicts every aspect of health."
+      ],
+      explainDiagrams: {1:[{src:"/human-biology/f170-dna-pairing.svg",width:360,height:260,compact:true,
+        alt:"Flattened DNA model: sugar–phosphate backbones are on the outside. The paired bases from top to bottom are A opposite T, C opposite G, T opposite A, and G opposite C. Dotted links represent hydrogen bonds without showing their number. Twist and strand directions are omitted.",
+        caption:"Read across the model to compare each pair. The backbone line stands for repeating sugar and phosphate units. Dotted links represent hydrogen bonds without showing their number. The helix and strand directions are omitted."}]},
+      modelTitle: "Use one strand as a template",
+      model: [
+        "Imagine three bases on one strand, read from top to bottom: A, G, T.",
+        "A pairs with T, G with C and T with A. Read in the same top-to-bottom direction, the partners are T, C, A.",
+        "The pairing rule selects a complementary partner for each position. During copying, each original strand can guide the construction of a new complementary strand."
+      ],
+      guided: choice("One DNA strand has the bases T, C, A from top to bottom. Which partners pair with them in that same order?", 1,
+        [["T, G, A", "C pairs with G, but check the partner of each A and T as well."], ["A, G, T", ""], ["A, C, T", "A pairs with T, but C pairs with G rather than C."], ["T, C, A", "Repeating the existing strand does not give its complementary partner. Match each base across."]],
+        "T pairs with A, C with G and A with T. Match each position in the order shown.", ["Match one base at a time across the two strands."]),
+      apply: written("Before a cell divides, its two DNA strands separate. Explain how complementary base pairing helps genetic information to be copied into two DNA molecules.",
+        ["Each existing strand acts as a template.", "A pairs with T and C pairs with G, determining the order of bases in a new strand.", "A complementary new strand is made alongside each original strand, so the information can be passed to the new cells."],
+        "Each original strand guides the order of its new partner: A pairs with T and C with G. The two resulting DNA molecules each contain an original strand and a new complementary strand, allowing the information to be passed to daughter cells.",
+        ["What determines the base added opposite each position on an existing strand?"]),
+      followup: choice("After DNA has been copied, which describes each resulting molecule?", 0,
+        [["One original strand and one new complementary strand.", ""], ["Two original strands, with no newly made strands.", "The original strands separate and each guides a new strand."], ["Two new strands, with both original strands discarded.", "Each original strand remains in one of the resulting molecules."], ["One strand only, because the original molecule has split in two.", "A new complementary strand is built alongside each existing strand, restoring two strands per molecule."]],
+        "Each original strand acts as a template for a new partner; the original strands are not discarded."),
+      practice: false,
+      further: [["cards/1.1.5","Recall DNA and cell-division ideas"],["catchup/f170/1.1.5","Trace chromosomes through mitosis"]]
     },
     "f170/1.1.5.meiosis": {
       revision: 1, title: "Follow homologues and sister chromatids through meiosis",
