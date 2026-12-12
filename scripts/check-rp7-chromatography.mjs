@@ -22,6 +22,8 @@ try {
   await page.locator('[data-act="adv"]').click();
   await page.locator('input[name="l2o"][value="1"]').check();
   await page.locator('input[name="l2r"][value="1"]').check();
+  await page.locator("#task-l2").getByRole("button",{name:"Hint",exact:true}).press("Enter");
+  assert.match(await page.locator("#task-l2 .hint").innerText(),/solubility.*attraction/);
   await page.locator('[data-act="lock"]').click();
   await page.locator('input[name="cspeed"][value="fast"]').check({ force: true });
 
@@ -93,6 +95,8 @@ try {
   await page.locator('[data-act="adv"]').click();
   await page.locator('input[name="l8o"][value="0"]').check();
   await page.locator('input[name="l8r"][value="0"]').check();
+  await page.locator("#task-l8").getByRole("button",{name:"Hint",exact:true}).press("Enter");
+  assert.match(await page.locator("#task-l8 .hint").innerText(),/both distances.*ratio/);
   await page.locator('[data-act="lock"]').click();
   // Fix the short-run starting condition while paused, then exercise the real
   // removal and marking controls. At the fast speed, waiting for a displayed
@@ -118,7 +122,7 @@ try {
   assert.equal(shortRun.spots.find(x => x.p === "car").overlap, undefined);
   assert.match(await page.locator("#tasks").innerText(), /separated carotene spot.*Rf/i);
   assert.match(await page.locator("#results tbody tr").last().innerText(), /Overlapping spots cannot be measured separately/i);
-  assert((await stored()).state.res.l8);
+  assert.equal((await stored()).state.res.l8, "sup");
 
   // Invalid records stay invalid in the apparatus, measured view and miniature.
   await page.locator('[data-sec="1"]').click();
@@ -201,6 +205,19 @@ try {
   assert.doesNotMatch(await page.locator("#tasks").innerText(), /then check it against the table|identify the pigment/i);
   await page.locator("#in-a1").fill("0.55"); await page.locator('[data-act="num"]').click();
   assert.match(await page.locator("#tasks").innerText(), /supports chlorophyll a as a possible identification/);
+  // Fresh versions must receive their own hint without the earlier catch-up giving away the answer.
+  for (const c of [{id:"l4",sec:0,adv:{l1:true,l2:true,l3:true},first:/solvent after the paper/,fresh:/visibility of a spot/,avoid:/pigments break down in light/i},{id:"k3",sec:2,adv:{k1:true,k2:true},first:/pigment positions.*intensities/,fresh:/chromatogram measure/,avoid:/absorption needs separate evidence/i}]) {
+    data=await stored();data.state={sec:c.sec,res:{},adv:c.adv,pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},evidence:{},review:{},attempts:{},rt:{}};await seed(data);
+    const task=page.locator("#task-"+c.id);await task.locator('input[value="1"]').check();await task.getByRole("button",{name:"Hint",exact:true}).press("Enter");assert.match(await task.locator(".hint").innerText(),c.first);
+    await task.locator('[data-act="check"]').click();assert.doesNotMatch(await task.locator(".fb.bad").innerText(),c.avoid);await task.getByRole("button",{name:"Try a fresh question"}).click();assert.match(await task.locator(".hint").innerText(),c.fresh);
+  }
+  for (const c of [{id:"e5",sec:1,adv:{e1:true,e2:true,e3:true,e4:true},wrong:6,right:[0,1,2,3,4,5]},{id:"a3",sec:3,adv:{a1:true,a2:true},wrong:4,right:[0,1,2,3]}]) {
+    data = await stored(); data.state = {sec:c.sec,res:{},adv:c.adv,pick:{},vr:{},wr:{},lock:{},hint:{},txt:{},self:{},seen:{},evidence:{},review:{},attempts:{},rt:{}}; await seed(data);
+    const task=page.locator("#task-"+c.id);await task.locator(`input[data-multi="${c.id}"][value="0"]`).check();await task.locator(`input[data-multi="${c.id}"][value="${c.wrong}"]`).check();
+    await task.getByRole("button",{name:"Hint",exact:true}).press("Enter");assert(await task.locator(`input[data-multi="${c.id}"][value="0"]`).isChecked());await task.locator('[data-act="multi"]').click();
+    assert.match(await task.locator(".fb.bad").innerText(),/Some correct choices are still missing/);assert.match(await task.locator(".fb.bad").innerText(),/Not this one/);assert.doesNotMatch(await page.locator("#announce").innerText(),/Missing:/);
+    await task.locator(`input[data-multi="${c.id}"][value="${c.wrong}"]`).uncheck();for(const i of c.right)await task.locator(`input[data-multi="${c.id}"][value="${i}"]`).check();await task.locator('[data-act="multi"]').click();assert.match(await task.innerText(),/Correct/);
+  }
   data = await stored(); data.state.sec = 3; data.state.adv = { a1: true, a2: true, a3: true }; data.state.res = {}; data.state.vr = {};
   await seed(data);
   assert.doesNotMatch(await page.locator("#tasks").innerText(), /identify the pigment/i);
