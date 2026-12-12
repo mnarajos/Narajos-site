@@ -120,7 +120,7 @@ try {
     await page.getByRole('link',{name:'Review membrane structure and permeability',exact:true}).click();
     assert.equal(new URL(page.url()).hash,'#catchup-a2-membrane');
     await page.getByRole('heading',{name:/fluid-mosaic model and membrane permeability/i}).waitFor();
-    await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
+    await page.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).first().click();
     await page.getByRole('link',{name:/Back to membrane teaching/}).waitFor();
     assert.equal(await page.getByRole('link',{name:/Back to Catch up/}).count(),0);
     await page.goto(base+'/alevel/#catchup-a2-membrane-1');
@@ -146,7 +146,7 @@ try {
     }
     for(const [topic,number] of [['a5-chromat',7],['a6-glucal',11]]) {
       await page.goto(base+`/alevel/#catchup-${topic}`);
-      await page.getByRole('link',{name:'Explore the practical',exact:true}).click();
+      await page.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).first().click();
       assert.equal(new URL(page.url()).hash,`#practical-${number}`);
       await page.getByRole('link',{name:/Back to Learn/}).click();
       assert.equal(new URL(page.url()).hash,`#catchup-${topic}`);
