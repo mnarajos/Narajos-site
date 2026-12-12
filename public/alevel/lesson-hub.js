@@ -26,7 +26,7 @@
   if(x.practical)also.push("required practical "+x.practical);
   var second=o.second||{href:o.revise,label:"Revise"};
   return '<li class="concept lesson-row '+esc(o.cls||"ready")+'">'+
-   '<h3><a class="lesson-row-title" href="'+esc(o.href)+'">'+esc(o.title)+'</a></h3>'+
+   '<div class="chead"><h3><a class="lesson-row-title" href="'+esc(o.href)+'">'+esc(o.title)+'</a></h3></div>'+
    '<a class="lesson-row-revise" href="'+esc(second.href)+'">'+esc(second.label)+'<span class="sr-only">: '+esc(o.title)+'</span></a>'+
    '<p class="lesson-row-meta">'+[o.stretch?'<span class="badge">Stretch</span>':'',o.spec?'<em>AQA spec '+esc(o.spec)+'</em>':'',o.questionsOnly?'Questions only':'',o.status?esc(o.status):'',o.best!=null?'Recorded best '+o.best+'%':''].filter(Boolean).join(' · ')+'</p>'+
    (also.length?'<p class="lesson-row-also">Also: '+esc(also.join(", "))+'</p>':'')+

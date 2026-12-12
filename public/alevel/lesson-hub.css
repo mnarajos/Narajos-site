@@ -1,6 +1,7 @@
 /* Lesson hub pilot: one row per lesson on a topic page, and "More for this lesson" on a Learn page. */
 .concept.lesson-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.75rem;row-gap:.15rem;align-items:center;padding:.5rem .75rem .6rem 1rem}
-.lesson-row h3{margin:0;font-size:1.06rem;grid-column:1}
+.lesson-row .chead{grid-column:1;display:block;min-width:0}
+.lesson-row h3{margin:0;font-size:1.06rem}
 .lesson-row-title{display:flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}
 .lesson-row-title:hover,.lesson-row-title:focus-visible{text-decoration-color:currentColor}
 .lesson-row-revise{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:4.75rem;padding:.3rem .8rem;border:1px solid var(--acc);border-radius:.55rem;background:var(--card);color:var(--acc);font-weight:700;text-decoration:none}
