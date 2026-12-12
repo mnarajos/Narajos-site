@@ -1125,7 +1125,7 @@ const SECTIONS=[
   {id:"p1",type:"predict",m:"lab",need:N({rinse:"no"}),title:"Discs not rinsed",skill:"Predict the effect of not rinsing the discs",
   q:"Skip the rinsing. Predict the readings compared with rinsed discs.",
   out:[K("Higher at every temperature, even 20 °C"),O("Higher only at the highest temperatures","Where does the extra pigment come from?"),O("No different from rinsed discs","What happens to material released from cut cells when rinsing is skipped?")],
-  why:[K("Pigment from cells cut open is still on the discs"),O("Unrinsed discs stay warmer, so their cells leak more","Rinsing does not change their temperature for long."),O("Rinsing water makes the membranes less permeable","Rinsing removes pigment; it does not change membranes.")],
+  why:[K("Pigment from cells cut open is still on the discs"),O("Unrinsed discs stay warmer, so their cells leak more","Rinsing does not change their temperature for long."),O("Rinsing water makes the membranes less permeable","What is rinsing intended to remove from the cut surfaces before the discs enter the tubes?")],
   res:r=>`the 20 °C tube read ${f2(aAt(r,20))}; with rinsed discs it reads about ${f2(aAt(BASE,20))}.`,
   because:"The extra pigment comes from cells burst by cutting, not from leaky membranes, so it raises every reading."},
   {id:"p2",type:"mcq",panel:{pair:"size"},title:"Uneven discs",skill:"Explain why the discs must be the same size",
