@@ -7,7 +7,7 @@
   :where(body[data-skin-learn][data-skin-dark]){--skin-accent:#7fc8d8;--skin-accent-soft:#1c2b30;--skin-on-accent:#0f1a1e;--skin-bg:#15191c;--skin-panel:#1e2428;--skin-line:#3a444c;--skin-header-bg:#1e2428;--skin-header-ink:#e8ecef}
 }
 
-html body[data-skin-learn]{--bg:var(--skin-bg);--surface:var(--skin-panel);--narajos-control-radius:var(--skin-radius-control);--narajos-panel-radius:var(--skin-radius-panel);background:var(--skin-bg)}
+html body[data-skin-learn]{--bg:var(--skin-bg);--surface:var(--skin-panel);--card:var(--skin-panel);--narajos-control-radius:var(--skin-radius-control);--narajos-panel-radius:var(--skin-radius-panel);background:var(--skin-bg)}
 html body[data-skin-learn] main :is(h1,h2){font-family:var(--skin-heading-font);font-weight:var(--skin-heading-weight)}
 
 /* Corners */
@@ -30,7 +30,7 @@ html body.course-gcse[data-skin-learn] :is(.school-check,.school-check-inline){b
 /* Dark mode. Most dark rules are generated (course-skin-learn-generated.css);
    the rules here put the course values on top and keep pictures on white. */
 @media (prefers-color-scheme:dark){
-  html body[data-skin-learn][data-skin-dark]{color-scheme:dark;--bg:var(--skin-bg);--surface:var(--skin-panel);--line:var(--skin-line);--ink:#e8ecef;--muted:#a9b4be;background:var(--skin-bg);color:#e8ecef}
+  html body[data-skin-learn][data-skin-dark]{color-scheme:dark;--bg:var(--skin-bg);--surface:var(--skin-panel);--card:var(--skin-panel);--line:var(--skin-line);--ink:#e8ecef;--muted:#a9b4be;background:var(--skin-bg);color:#e8ecef}
   html body[data-skin-learn][data-skin-dark] .topbar{background:var(--skin-header-bg);border-bottom-color:var(--skin-line)}
   /* Pictures and models are light islands: white panel, dark labels, light-mode values inside.
      The generated dark rules leave everything inside these alone. */
@@ -52,3 +52,6 @@ html body[data-skin-learn] .school-code{background:var(--skin-accent-soft);color
 }
 html body[data-skin-learn] :is([aria-current],.school-primary,.learning-primary) small{color:inherit}
 html body[data-skin-learn] main nav.learning-routes a[aria-current] small{color:inherit}
+@media (prefers-color-scheme:dark){
+  html body[data-skin-learn][data-skin-dark] .vocabulary-panel .vocabulary-control.vocabulary-flashcard{color:var(--skin-on-accent)}
+}
