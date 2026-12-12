@@ -3707,4 +3707,291 @@ Object.assign(window.ALevelTeachingFamilies, {
     "specification": "3.6.3",
     "schemaVersion": 1
   },
+  a6taxes: {
+    "id": "a6taxes",
+    "title": "Taxes, kineses and choice-chamber data",
+    "topics": [
+      "a6"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "A taxis is a directional movement towards or away from a stimulus. A kinesis is a change in the speed or turning of movement that does not depend on direction. A choice chamber records where animals end up, so the counts alone cannot tell you which response happened.",
+    "stepFigures": [
+      null,
+      null,
+      null,
+      null,
+      "wood/0",
+      null,
+      "wood/1",
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Taxis and kinesis",
+      "Woodlice and kinesis",
+      "The choice chamber (RP10)",
+      "Counts to percentages",
+      "What no preference looks like",
+      "Repeats and the mean",
+      "What the counts cannot show",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "A taxis is a movement of the whole organism towards a stimulus (positive taxis) or away from it (negative taxis). The movement is directional. A kinesis is not directional. The animal changes how fast it moves or how often it turns, depending on how strong the stimulus is.",
+      "Woodlice lose water easily. In dry air they move faster and turn less, so they leave dry places quickly. In damp air they move more slowly and turn more, so they stay. This is a kinesis. Over time more woodlice end up in the damp places, even though no animal heads towards the damp on purpose.",
+      "In required practical 10 you put animals in a choice chamber with two sides that differ in one factor, such as damp and dry. You count how many are on each side at set times. Keep everything else the same, such as temperature, light and the number of animals. Handle the animals gently and return them to their habitat afterwards.",
+      "Counts depend on how many animals you used, so change them to percentages. Percentage on one side = number on that side ÷ total number of animals × 100. The table shows one student's results for 10 woodlice.",
+      "If the animals had no preference for either side, you would expect about half on each side by chance: 50%. Results that are very different from 50%, and that are repeated, suggest the animals do respond to the difference between the two sides.",
+      "One trial can be affected by chance, so repeat it and calculate a mean. Mean = total of the repeats ÷ number of repeats. Use the same total number of animals in each repeat so you can compare them. The table shows three repeats.",
+      "The counts show where the animals ended up. They do not show how they got there. To decide between a taxis and a kinesis you need extra observations, such as the speed of movement or the number of turns on each side.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "A woodlouse is placed in a dry chamber. It moves around quickly and settles in a damp corner. What is a likely reason it ends up in the damp corner?",
+        "options": [
+          [
+            "It moves more slowly in damp air, so it stays there",
+            ""
+          ],
+          [
+            "Its legs only work in damp air",
+            "Woodlice can move in dry air. They move faster there."
+          ],
+          [
+            "Damp air pulls it towards the corner",
+            "Nothing pulls the woodlouse. It changes how it moves in response to the conditions."
+          ]
+        ],
+        "answer": 0,
+        "why": "Woodlice move faster in dry air and slower in damp air, so they tend to stay in damp places.",
+        "hints": [
+          "How does a woodlouse move differently in dry and in damp air?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "An animal turns more often and moves more slowly when the stimulus is strong. It does not head in any one direction. This is a…",
+        "options": [
+          [
+            "kinesis",
+            ""
+          ],
+          [
+            "positive taxis",
+            "A taxis is a directional movement towards a stimulus."
+          ],
+          [
+            "negative taxis",
+            "A taxis is a directional movement away from a stimulus."
+          ]
+        ],
+        "answer": 0,
+        "why": "The animal changes its speed and turning rate with the strength of the stimulus. It does not move in a particular direction, so this is a kinesis.",
+        "hints": [
+          "Is the movement directional, or does only the speed or turning change?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which statement about woodlice is best?",
+        "options": [
+          [
+            "They move faster in dry air and slower in damp air, so more end up in damp places",
+            ""
+          ],
+          [
+            "They sense the damp side and move straight towards it",
+            "That describes a taxis. Woodlice show a kinesis."
+          ],
+          [
+            "They stop moving as soon as they reach any damp place",
+            "They slow down and turn more in damp air. They do not stop completely."
+          ]
+        ],
+        "answer": 0,
+        "why": "Faster movement in dry air and slower movement in damp air lets woodlice gather in damp places without moving towards them in a particular direction.",
+        "hints": [
+          "Remember what happens to their speed in dry and in damp air."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "In a choice chamber experiment on humidity, which of these should be kept the same on both sides?",
+        "options": [
+          [
+            "The temperature and the light level",
+            ""
+          ],
+          [
+            "The humidity",
+            "Humidity is the variable being investigated, so it differs between the two sides."
+          ],
+          [
+            "Nothing, because the animals move around",
+            "Control variables should still be the same on both sides."
+          ]
+        ],
+        "answer": 0,
+        "why": "Only the humidity should differ. Temperature, light and the number of animals are control variables.",
+        "hints": [
+          "Which factor is being tested, and which factors are not?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "After 10 minutes, 8 of the 10 woodlice are on the damp side. Calculate the percentage on the damp side.",
+        "answer": 80,
+        "why": "8 ÷ 10 × 100 = 80%.",
+        "hints": [
+          "Divide the number on the damp side by the total number of woodlice and multiply by 100."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "0.8": "That is the answer as a fraction. Multiply by 100 to give a percentage.",
+          "8": "That is the number of woodlice. Divide by the total (10) and multiply by 100.",
+          "20": "That is the percentage on the dry side. Use the damp side."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "With no preference, how many of 10 woodlice would you expect on the damp side?",
+        "options": [
+          [
+            "About 5",
+            ""
+          ],
+          [
+            "All 10",
+            "If the animals have no preference, the numbers on each side should be similar."
+          ],
+          [
+            "None",
+            "If the animals have no preference, the numbers on each side should be similar."
+          ]
+        ],
+        "answer": 0,
+        "why": "With no preference you expect about half on each side: about 5 of 10, which is 50%.",
+        "hints": [
+          "How would a coin toss split 10 animals?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "In three repeats, 6, 8 and 7 of 10 woodlice are on the damp side. Calculate the mean number on the damp side.",
+        "answer": 7,
+        "why": "Total = 6 + 8 + 7 = 21. Mean = 21 ÷ 3 = 7.",
+        "hints": [
+          "Add the three numbers and divide by 3."
+        ],
+        "numberFeedback": {
+          "21": "That is the total. Divide it by the number of repeats (3).",
+          "8": "That is the largest value. Add all three and divide by 3."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "More woodlice end up on the damp side. Which extra observation would help to show that this is a kinesis and not a taxis?",
+        "options": [
+          [
+            "Measure how fast they move and how often they turn on each side",
+            ""
+          ],
+          [
+            "Count them again after 15 minutes",
+            "Another count gives only positions. It does not show how they move."
+          ],
+          [
+            "Use more woodlice",
+            "More woodlice improve reliability. They do not show the type of response."
+          ]
+        ],
+        "answer": 0,
+        "why": "A kinesis is a change in speed or turning. Measuring speed and turning on each side shows whether the movement changes with the humidity.",
+        "hints": [
+          "A kinesis is about how the animal moves, not just where it ends up."
+        ]
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "A student puts 20 woodlice in a choice chamber with a damp side and a dry side. After 10 minutes, 14 woodlice are on the damp side. The student repeats the test twice. In the repeats there are 15 and 16 woodlice on the damp side. Calculate the mean percentage of the woodlice on the damp side.",
+        "answer": 75,
+        "why": "Mean number on the damp side = (14 + 15 + 16) ÷ 3 = 15. Percentage = 15 ÷ 20 × 100 = 75%.",
+        "hints": [
+          "Find the mean number on the damp side first. Then change it to a percentage of 20."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "15": "That is the mean number of woodlice. Divide by 20 and multiply by 100 to give a percentage.",
+          "0.75": "That is the answer as a fraction. Multiply by 100 to give a percentage.",
+          "45": "That is the total number on the damp side. Find the mean, then change it to a percentage of 20."
+        },
+        "worked": [
+          "Total on the damp side = 14 + 15 + 16 = 45.",
+          "Mean = 45 ÷ 3 = 15 woodlice.",
+          "Percentage = 15 ÷ 20 × 100 = 75%."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "In a choice chamber with 12 maggots, the numbers on the dark side in three repeats are 10, 11 and 9. Calculate the mean percentage of maggots on the dark side. Give your answer to 3 significant figures.",
+        "answer": 83.3,
+        "why": "Mean = (10 + 11 + 9) ÷ 3 = 10. Percentage = 10 ÷ 12 × 100 = 83.3%.",
+        "hints": [
+          "Mean first, then the percentage of 12."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "10": "That is the mean number. Divide by 12 and multiply by 100.",
+          "30": "That is the total. Find the mean, then change it to a percentage of 12.",
+          "0.833": "That is the answer as a fraction. Multiply by 100 to give a percentage."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "In a choice chamber, 7 of 8 woodlice are on the damp side. Calculate the percentage on the damp side.",
+        "answer": 87.5,
+        "unit": "%",
+        "hints": [
+          "Divide 7 by 8, then multiply by 100."
+        ],
+        "why": "7 ÷ 8 × 100 = 87.5%."
+      },
+      {
+        "kind": "number",
+        "prompt": "Three repeats of a choice chamber test with 10 woodlice give 7, 9 and 8 on the damp side. Calculate the mean percentage on the damp side.",
+        "answer": 80,
+        "unit": "%",
+        "hints": [
+          "Find the mean number first. Then divide by 10 and multiply by 100."
+        ],
+        "why": "Mean = (7 + 9 + 8) ÷ 3 = 8. 8 ÷ 10 × 100 = 80%."
+      }
+    ],
+    "catchup": "a6-taxes",
+    "specification": "3.6.1.1",
+    "schemaVersion": 1
+  },
 });
