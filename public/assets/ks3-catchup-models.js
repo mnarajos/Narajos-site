@@ -139,12 +139,12 @@ function respiration(root) {
   const lab = (x, y, value, anchor = "middle") => `<text x="${x}" y="${y}" fill="${K}" font-size="17" text-anchor="${anchor}" font-weight="600">${value}</text>`;
   const label = (x1, y1, x2, y2) => line(x1, y1, x2, y2, K, 1.3);
   const wavy = (x1, y1, x2, y2, color) => {
-    const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux, head = 13, body = L - head;
+    const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, nx = -uy, ny = ux, head = 10, body = L - head;
     let d = `M${x1} ${y1}`;
-    for (let i = 1; i <= 40; i++) { const t = body * i / 40, w = 3.2 * Math.sin(t / body * Math.PI * 4); d += `L${(x1 + ux * t + nx * w).toFixed(1)} ${(y1 + uy * t + ny * w).toFixed(1)}`; }
+    for (let i = 1; i <= 40; i++) { const t = body * i / 40, w = 2.6 * Math.sin(t / body * Math.PI * 4); d += `L${(x1 + ux * t + nx * w).toFixed(1)} ${(y1 + uy * t + ny * w).toFixed(1)}`; }
     const bx = x1 + ux * body, by = y1 + uy * body;
-    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="4.5" stroke-linecap="round"/>` +
-      `<path d="M${(bx + nx * 8).toFixed(1)} ${(by + ny * 8).toFixed(1)}L${x2} ${y2}L${(bx - nx * 8).toFixed(1)} ${(by - ny * 8).toFixed(1)}Z" fill="${color}"/>`;
+    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round"/>` +
+      `<path d="M${(bx + nx * 5.5).toFixed(1)} ${(by + ny * 5.5).toFixed(1)}L${x2} ${y2}L${(bx - nx * 5.5).toFixed(1)} ${(by - ny * 5.5).toFixed(1)}Z" fill="${color}"/>`;
   };
   const mito = (x, y, turn = 0, size = 1) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})">` +
     `<ellipse rx="12" ry="6.5" fill="#f3c27a" stroke="${rust}" stroke-width="1.8"/>` +
@@ -153,40 +153,40 @@ function respiration(root) {
   if (!root) {
     const cell = `<path d="M14 120C66 54 254 54 306 120C254 186 66 186 14 120Z" fill="#f3ded9" stroke="${rust}" stroke-width="3"/>`;
     const nucleus = `<ellipse cx="222" cy="148" rx="22" ry="9" fill="#e1ccea" stroke="${violet}" stroke-width="2"/>` + dna(208, 146, 28) + dna(208, 151, 28, -1);
-    const mitochondria = [[72, 112, -8], [96, 132, 6], [110, 98, 0], [150, 114, 4], [168, 92, -6], [140, 142, 0], [206, 112, 8], [236, 98, -4], [250, 128, 6], [272, 114, 0]]
+    const mitochondria = [[72, 112, -8], [96, 132, 6], [110, 98, 0], [162, 124, 4], [168, 92, -6], [140, 142, 0], [206, 112, 8], [236, 98, -4], [250, 128, 6], [272, 114, 0]]
       .map(([x, y, t]) => mito(x, y, t)).join("");
     return picture("Inside a muscle cell",
       diagram("A long, spindle-shaped muscle cell with a small nucleus to one side and many mitochondria, where aerobic respiration mostly happens. Oxygen and glucose cross the cell membrane into the cell. Carbon dioxide crosses the cell membrane out of the cell.", `
       ${cell}${mitochondria}${nucleus}
-      ${wavy(44, 34, 50, 112, O2)}${wavy(130, 34, 128, 86, GLU)}${wavy(164, 150, 162, 214, CO2)}
-      ${lab(42, 22, "Oxygen")}${lab(132, 22, "Glucose")}${lab(156, 236, "Carbon dioxide")}
-      ${lab(314, 22, "Cell membrane", "end")}${label(268, 30, 262, 85)}
-      ${lab(314, 236, "Nucleus", "end")}${label(286, 220, 238, 156)}
+      ${wavy(44, 34, 48, 124, O2)}${wavy(134, 34, 134, 102, GLU)}${wavy(164, 150, 162, 214, CO2)}
+      ${lab(42, 22, "Oxygen")}${lab(134, 22, "Glucose")}${lab(156, 236, "Carbon dioxide")}
+      ${lab(314, 22, "Cell membrane", "end")}${label(270, 30, 262, 88.5)}
+      ${lab(314, 236, "Nucleus", "end")}${label(286, 220, 237.6, 154.4)}
       ${lab(8, 212, "Mitochondrion", "start")}${label(46, 196, 70, 119)}
       `, 320, 248),
       "Oxygen and glucose arrive in the blood. Aerobic respiration, mostly in the many mitochondria, transfers energy for muscle cell activities.");
   }
   const outline = (i) => {
-    const l = 16 + i, r = 152 - i, t = 62 + i, b = 160 - i, ht = 96 + i, hb = 126 - i, tip = 312 - i, rr = 15 - i;
+    const l = 56 + i, r = 160 - i, t = 60 + i, b = 220 - i, ht = 158 + i, hb = 190 - i, tip = 312 - i, rr = 16 - i;
     return `M${l + 12} ${t}H${r - 12}Q${r} ${t} ${r} ${t + 12}V${ht}H${tip - rr}A${rr} ${rr} 0 0 1 ${tip - rr} ${hb}H${r}V${b - 12}Q${r} ${b} ${r - 12} ${b}H${l + 12}Q${l} ${b} ${l} ${b - 12}V${t + 12}Q${l} ${t} ${l + 12} ${t}Z`;
   };
   const drawing = `
     <path d="${outline(0)}" fill="#d6ecdd" stroke="${teal}" stroke-width="6" stroke-linejoin="round"/>
-    <path d="${outline(6)}" fill="none" stroke="#3b8a68" stroke-width="1.6" stroke-linejoin="round"/>
-    <rect x="34" y="78" width="72" height="66" rx="18" fill="#dfeaf6" stroke="#7fa5cc" stroke-width="1.8"/>
-    <ellipse cx="128" cy="140" rx="12" ry="8" fill="#e1ccea" stroke="${violet}" stroke-width="2"/>${dna(120, 139, 16)}${dna(120, 143, 16, -1)}
-    ${[[128, 80, 0], [124, 104, 90], [178, 111, 0]].map(([x, y, t]) => mito(x, y, t, .75)).join("")}
-    ${wavy(36, 26, 48, 92, GLU)}${wavy(94, 96, 96, 30, CO2)}
-    ${wavy(186, 178, 186, 114, O2)}${wavy(236, 202, 236, 114, H2O)}${wavy(294, 178, 294, 114, MIN)}
-    ${lab(4, 18, "Glucose", "start")}${lab(80, 20, "Carbon dioxide", "start")}
-    ${lab(186, 196, "Oxygen")}${lab(236, 220, "Water")}${lab(316, 196, "Minerals", "end")}
-    ${lab(316, 24, "Root hair", "end")}${label(300, 32, 299, 96)}
-    ${lab(8, 196, "Vacuole", "start")}${label(36, 180, 58, 140)}
-    ${lab(8, 236, "Cell wall", "start")}${label(30, 220, 22, 160)}
-    ${lab(160, 236, "Nucleus", "end")}${label(140, 220, 129, 148)}
-    ${lab(160, 54, "Mitochondrion", "start")}${label(176, 60, 137, 77)}`;
+    <path d="${outline(5)}" fill="none" stroke="#2f7d5c" stroke-width="1.6" stroke-linejoin="round"/>
+    <rect x="72" y="82" width="52" height="56" rx="14" fill="#dfeaf6" stroke="#7fa5cc" stroke-width="1.8"/>
+    <ellipse cx="92" cy="172" rx="14" ry="9" fill="#e1ccea" stroke="${violet}" stroke-width="2"/>${dna(83, 171, 18)}${dna(83, 175, 18, -1)}
+    ${[[140, 146, 90], [98, 202, 0]].map(([x, y, t]) => mito(x, y, t, .75)).join("")}
+    ${wavy(140, 30, 140, 96, GLU)}${wavy(128, 196, 128, 256, CO2)}
+    ${wavy(188, 236, 188, 169, O2)}${wavy(236, 256, 236, 169, H2O)}${wavy(284, 236, 284, 169, MIN)}
+    ${lab(140, 22, "Glucose")}${lab(128, 276, "Carbon dioxide")}
+    ${lab(188, 252, "Oxygen")}${lab(236, 274, "Water")}${lab(318, 252, "Minerals", "end")}
+    ${lab(176, 46, "Cell wall", "start")}${label(172, 46, 161, 78)}
+    ${lab(176, 84, "Cell membrane", "start")}${label(172, 82, 155, 104)}
+    ${lab(176, 118, "Vacuole", "start")}${label(172, 113, 124, 113)}
+    ${lab(176, 146, "Mitochondrion", "start")}${label(172, 142, 149, 145)}
+    ${lab(2, 252, "Nucleus", "start")}${label(30, 236, 81, 177)}`;
   return picture("Inside a root hair cell",
-    diagram("A root hair cell lying on its side, with a cell wall, cell membrane, large vacuole and nucleus in the main part, and a long thin root hair reaching right into the soil. Oxygen, water and minerals cross into the root hair. Glucose enters the cell and carbon dioxide leaves it. Aerobic respiration happens mostly in the mitochondria.", drawing, 320, 248),
+    diagram("A root hair cell lying on its side, with a cell wall, cell membrane, vacuole and nucleus in the main part, and a long thin root hair reaching right into the soil. Oxygen, water and minerals cross into the root hair. Glucose enters the cell and carbon dioxide leaves it. Aerobic respiration happens mostly in the mitochondria.", drawing, 320, 286),
     "A root hair cell takes in oxygen, water and minerals from the soil. Aerobic respiration, mostly in the mitochondria, transfers energy for the cell’s activities.");
 }
 
