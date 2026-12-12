@@ -15,7 +15,7 @@ try {
     await page.addInitScript(() => { window.name = 'kstest'; });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    const wanted = [['alleles', 'F'], ['alleles', 'HT'], ['disorders', 'HT']];
+    const wanted = [['alleles', 'F'], ['alleles', 'HT'], ['disorders', 'HT'], ['disorders', 'F']];
     for (const [concept, tier] of wanted) {
       for (const mode of ['empty', 'wrong', 'right', 'reveal']) {
         await page.goto(`${base}/gcse/#lesson-b6-${concept}`);
@@ -38,7 +38,7 @@ try {
           assert.equal(open.length, count, 'one button per open box');
           for (let k = 0; k < count; k++) {
             const [s, t] = open[k];
-            const want = [s, t].sort((a, b) => (a === a.toUpperCase() ? 0 : 1) - (b === b.toUpperCase() ? 0 : 1)).join('');
+            const want = q.mode ? [s, t].sort().join('') : [s, t].sort((a, b) => (a === a.toUpperCase() ? 0 : 1) - (b === b.toUpperCase() ? 0 : 1)).join('');
             const target = mode === 'wrong' && k === 0 ? (want === q.genes[0][0] + q.genes[0][0] ? q.genes[0] : q.genes[0][0] + q.genes[0][0]) : want;
             for (let n = 0; n < 4 && (await picks.nth(k).innerText()).replace(/\s/g, '') !== target; n++) await picks.nth(k).click();
             assert.equal((await picks.nth(k).innerText()).replace(/\s/g, ''), target);
@@ -47,7 +47,7 @@ try {
           if (mode === 'wrong') {
             assert.equal(await page.locator('#sqhost .gen-wrong').count(), 1, 'only the wrong box is flagged');
             assert.match(await page.locator('#fb').innerText(), /1 box to check/);
-            assert.match(await page.locator('#fb').innerText(), /capital letter first/);
+            assert.match(await page.locator('#fb').innerText(), q.mode ? /one sex chromosome from the row/ : /capital letter first/);
             assert.equal(await page.locator('#sqhost .gen-pick:not([disabled])').count(), 0, 'square locked after checking');
             assert.equal(await page.evaluate(() => window.__k.ev('L.queue.length')), 2, 'a wrong square is asked again');
           } else {
