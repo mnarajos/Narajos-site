@@ -62,3 +62,7 @@ Original schematics, checked against the diagram standard (one idea each, labels
 The pedigree, testing, privacy, expression, variation and engineering inputs remain text only.
 - `f172-pedigree-patterns.svg` (f172/a2, reading a pedigree): unaffected parents with an affected child (fits recessive) and affected in every generation (fits dominant), with a key.
 - `f172-crossing-over.svg` (f172/a1, variation): homologues swap matching sections, giving new combinations; independent assortment of 23 pairs gives over 8 million kinds of gamete.
+
+## Photograph for gene expression
+
+- `hb-himalayan-kits.webp` (f172/a1, expression): two Himalayan rabbit kits, one chilled and one kept warm. "Chilled and Warm Himalayan rabbit kits.JPG" by SableSteel on Wikimedia Commons, CC BY-SA 3.0. Resized and converted to WebP. The added sentence that the pigment enzyme works only in cool skin is supported by general descriptions of acromelanism and the Himalayan rabbit and cat colour points.

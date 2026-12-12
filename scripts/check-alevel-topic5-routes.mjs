@@ -230,7 +230,6 @@ try{
   assert.equal(await p.locator('#numin').inputValue(),'9.87');
   // Leaving the lesson ends its retained practice session; a fresh entry starts anew.
   await p.locator('a.exit').press('Enter');
-  await p.getByRole('dialog',{name:'Leave this activity?'}).getByRole('button',{name:'Leave',exact:true}).press('Enter');
   await p.waitForURL(/#topic-a5$/);
   await seekTarget('respiro','#practice-respvol');
   await p.locator('#numin').fill('1.23');

@@ -249,11 +249,11 @@ export const topics = {
   nephron: {
     group: "A-level Biology", title: "The nephron and selective reabsorption",
     cue: "Trace the filtrate from the cup around the capillary knot to the collecting duct.",
-    states: [["nephron", "Blood and filtrate routes", "The red route shows vessels around the glomerulus. The blue route shows the tubule and collecting duct. The short red vessels alongside the tubule are examples of capillaries that receive reabsorbed substances. The arrows show filtration and selected movements out of the tubule.", "A red capillary knot sits inside a blue cup at upper left. A coiled tube leaves it, loops down, returns upwards and joins a straight collecting duct."]],
-    parts: { A: part(174, 94, "Red capillary knot within the cup", "Glomerulus", "Provides the high-pressure capillary bed for ultrafiltration."),
-      B: part(133, 132, "Blue cup enclosing the knot", "Bowman’s capsule", "Receives the ultrafiltrate."),
-      C: part(300, 146, "First coiled tubule after the cup", "Proximal convoluted tubule", "Selectively reabsorbs glucose and other useful solutes."),
-      D: part(505, 225, "Straight tube leading away on the right", "Collecting duct", "Water permeability changes in response to ADH.") },
+    states: [["nephron", "Blood and filtrate routes", "The red route shows the blood vessels: an afferent arteriole into the glomerulus, an efferent arteriole leaving it, capillary beds wrapped around both coiled tubules, a hairpin vessel alongside the loop of Henle and a venule carrying blood away. The blue route shows the tubule and collecting duct. The green arrows show substances moving out of the tubule into the nearby capillaries.", "A red knot of capillaries sits inside a blue cup at upper left, with a wide vessel entering it and a narrower vessel leaving. A coiled tube leaves the cup, loops down in a U and returns upwards into a second coiled tube, then joins a straight collecting duct on the right. Fine red capillaries wrap around both coiled tubes, a thin hairpin vessel runs inside the U and a thick red venule leaves downwards. Two green arrows point from the tubule into the nearby capillaries."]],
+    parts: { A: part(158, 124, "Red capillary knot within the cup", "Glomerulus", "Provides the high-pressure capillary bed for ultrafiltration."),
+      B: part(188, 89, "Blue cup enclosing the knot", "Bowman’s capsule", "Receives the ultrafiltrate."),
+      C: part(237, 150, "First coiled tubule after the cup", "Proximal convoluted tubule", "Selectively reabsorbs glucose and other useful solutes."),
+      D: part(520, 225, "Straight tube leading away on the right", "Collecting duct", "Water permeability changes in response to ADH.") },
     questions: [
       label(["A", "B", "C", "D"], "Keep the capillaries, the receiving capsule and the following tubule distinct."),
       point("Where does the filtrate first collect after crossing the filtration barrier?", "B", "The filtrate enters Bowman’s capsule before passing into the proximal tubule."),
