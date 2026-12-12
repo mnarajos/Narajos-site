@@ -42,6 +42,17 @@ Working memory holds only a few new items at once. Spend it on the science, not 
 - Label axes with the quantity and the unit, and put units on every value that has one.
 - Number parts only when a legend or text refers to the numbers, and make the numbers match.
 
+## Cells and organelles
+
+Draw organelles as AQA question papers do, so students meet the same shapes in exams:
+
+- Nucleus: a solid filled shape, clearly darker than the cytoplasm, with no detail inside unless DNA is being taught.
+- Mitochondrion: a small rounded capsule with a zig-zag line along it; plain capsules are acceptable where many are drawn.
+- Ribosomes: tiny solid black dots.
+- Cytoplasm: a pale fill. Vacuole: white, irregular outline.
+- Cell membrane: one thin line, close against the cell wall in plant cells. Cell wall: a pale band between two lines.
+- Colour: strong colour at KS3; soft colour at GCSE and A-level. Same shapes at every key stage.
+
 ## 4. Arrows and symbols
 
 - Give each arrow type one meaning in a figure: movement, causation, heat flow, or net change. Say what it means, in a label or the caption.
