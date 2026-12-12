@@ -874,6 +874,18 @@
         secondary.append(skip);
       }
       if (options.extra && state.phase !== "practice") secondary.append(options.extra);
+      // A step lesson can always be reopened from its questions, so the earlier steps
+      // (and the information in them) are never lost.
+      if (state.phase === "practice" && family.checks) {
+        const back = button("Back to the steps", () => {
+          state.phase = "model";
+          state.modelIndex = family.model.length - 1;
+          persist();
+          show(true);
+        });
+        back.classList.add("al-secondary");
+        secondary.prepend(back);
+      }
     }
     show();
   }
