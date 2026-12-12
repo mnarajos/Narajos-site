@@ -57,6 +57,7 @@
     const k = kit.begin("f170/1.2.2");
     if (!k) return;
     const { lesson, mc, fig } = k;
+    lesson.further = [...(lesson.further || []), ["challenge/f170/f170-epithelial-repair-support", "Apply: epithelial repair"]];
     lesson.apply.reteach = "State the function of each lining. Then link one structural feature to that function.";
 
     const pre = mc("pre", "", "Which process moves oxygen from the air in the alveoli into the blood?", 1,
@@ -202,7 +203,6 @@
     const k = kit.begin("f170/1.2.3");
     if (!k) return;
     const { lesson, mc } = k;
-    lesson.further = [...(lesson.further || []), ["challenge/f170/f170-epithelial-repair-support", "Apply: epithelial repair"]];
     lesson.apply.reteach = "Say what the organoid models. Then say what a whole body adds that the organoid does not test.";
 
     const pre = mc("pre", "", "What does a culture medium supply to cells growing in a laboratory?", 3,
