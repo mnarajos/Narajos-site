@@ -156,11 +156,14 @@
       { type: "set", id: "feeding", heading: "Extracellular digestion", reteachInput: "feeding", qs: set2 },
       { type: "input", key: "disease", review: [3], heading: "Fungal disease", paragraphs: [lesson.explain[2]], figures: FIGS["f170/4.1.2/2"] },
       { type: "set", id: "disease", heading: "Name and match infections", reteachInput: "disease", qs: set3 },
-      { type: "ask", id: "septal-closure", heading: "Use the structure to explain a consequence", q: Object.assign(written(
-        "Three compartments of a hypha are connected in a row. The middle compartment is damaged and the pores on both sides close. Explain one benefit and one cost of closing these pores.",
-        ["Closure can isolate the damaged middle compartment and limit the spread of its contents or damage.", "Molecules and ions can no longer move through these pores, limiting exchange between the compartments."],
-        "Closing the connections can protect neighbouring compartments by isolating the damaged one. It also restricts the movement of molecules and ions through those pores. Accept equivalent benefit-and-cost explanations; closure does not guarantee survival of the entire fungus.",
-        ["What can normally pass through an open pore?"]), {id: "septal-closure", reteach: "Return to the septum paragraph and compare an open connection with a closed one."})},
+      { type: "ask", id: "septal-closure", heading: "Use the structure to predict a consequence", q: mc("septal-closure", "Apply",
+        "The middle of three connected hyphal compartments is damaged. Pores on both sides close. Which prediction uses both isolation and exchange?", 2,
+        "Closure can isolate the damage, but also restricts movement of molecules and ions through those pores.",
+        [["Closure isolates the damage while leaving all exchange through those pores unchanged.", "The same pores used for exchange have closed, so movement through them is restricted."],
+         ["Closure stops reproduction but cannot affect movement between compartments.", "A septal pore connects compartments; spore reproduction is a different process."],
+         ["The neighbouring compartments must also be damaged because all hyphae share one open cytoplasm.", "The closed pores can restrict movement from the damaged compartment; not all connections remain open."]],
+        "Closing the connections can help isolate damage while restricting exchange through those pores. It does not guarantee survival of the entire fungus.",
+        ["What can normally pass through an open pore?"], "Return to the septum paragraph and compare an open connection with a closed one.")},
       { type: "ask", id: "apply", heading: "Try it yourself", q: lesson.apply }
     ]);
   })();
