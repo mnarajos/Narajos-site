@@ -202,6 +202,7 @@
     const k = kit.begin("f170/1.2.3");
     if (!k) return;
     const { lesson, mc } = k;
+    lesson.further = [...(lesson.further || []), ["challenge/f170/f170-epithelial-repair-support", "Apply: epithelial repair"]];
     lesson.apply.reteach = "Say what the organoid models. Then say what a whole body adds that the organoid does not test.";
 
     const pre = mc("pre", "", "What does a culture medium supply to cells growing in a laboratory?", 3,
@@ -394,9 +395,4 @@
       { type: "ask", id: "apply", heading: "Try it yourself", q: lesson.apply }
     ]);
   })();
-})();
-
-(function () {
-  const lesson = window.KeystoneHumanLessons?.["f170/1.2.2"];
-  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-epithelial-repair-support", "Apply: epithelial repair"]];
 })();
