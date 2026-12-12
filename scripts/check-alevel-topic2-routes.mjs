@@ -14,7 +14,8 @@ try {
   const errors=[];
   page.on('pageerror',e=>errors.push(e.message));
   await page.goto(app+'#topic-a2');
-  const rendered = await page.locator('.concept-links a').evaluateAll(links => links.filter(a => a.textContent.trim().startsWith('Learn') && a.getAttribute('href') !== '#theory-a2-osmosis').map(a => a.getAttribute('href')).sort());
+  // Lesson hub: the row's title opens Learn and the shortcut beside it opens Revise.
+  const rendered = await page.locator('.lesson-row').evaluateAll(rows => rows.filter(row => row.querySelector('.lesson-row-revise').textContent.trim().startsWith('Revise')).map(row => row.querySelector('.lesson-row-title').getAttribute('href')).filter(href => href !== '#theory-a2-osmosis').sort());
   assert.deepEqual(rendered,ids.map(learnHref).sort(),'all ordinary Learn mappings are covered');
   for(const id of ids){
     const learn=learnHref(id), revise='#lesson-a2-'+id;
@@ -22,8 +23,8 @@ try {
     assert.equal(await card.count(),1,`${id}: concept card`);
     await card.locator('h3 a').waitFor({state:'attached'});
     const title=(await card.locator('h3 a').textContent()).trim();
-    assert.equal(await card.locator(`.concept-links a[href="${learn}"]`).count(),1,`${id}: Learn`);
-    assert.equal(await card.locator(`.concept-links a[href="${revise}"]`).count(),1,`${id}: Revise`);
+    assert.equal(await card.locator(`a.lesson-row-title[href="${learn}"]`).count(),1,`${id}: Learn`);
+    assert.equal(await card.locator(`a.lesson-row-revise[href="${revise}"]`).count(),1,`${id}: Revise`);
     await page.goto(app+learn);
     await page.getByRole('heading',{name:title,level:1,exact:true}).waitFor();
     assert.equal((await page.locator('main h1').first().innerText()).trim(),title,`${id}: teaching title`);
@@ -34,8 +35,8 @@ try {
   }
   const osmosis=page.locator('.concept').filter({has:page.locator('h3 a[href="#theory-a2-osmosis"]')});
   assert.equal(await osmosis.count(),1,'osmosis retains its theory pilot');
-  assert.equal(await osmosis.locator('.concept-links a[href="#theory-a2-osmosis"]').count(),1);
-  assert.equal(await osmosis.locator('.concept-links a[href="#lesson-a2-osmosis"]').count(),1);
+  assert.equal(await osmosis.locator('a.lesson-row-title[href="#theory-a2-osmosis"]').count(),1);
+  assert.equal(await osmosis.locator('a.lesson-row-revise[href="#lesson-a2-osmosis"]').count(),1);
   await page.goto(app+'#lesson-a2-osmosis');
   assert(await page.locator('#qf, #go').count(),'old direct osmosis questions remain available');
   for(const [id,title] of [['pass2','Cholera'],['pass2b','']]){
@@ -78,7 +79,7 @@ try {
     await mitAnswer.focus(); await p.keyboard.press('Space');
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.getByRole('link',{name:/^(Explore the practical|Required practical 2)$/}).first().press('Enter');
     await p.locator('#mitosis-pilot').waitFor();
     await p.goBack();
     await p.getByRole('link',{name:'Return to your question',exact:true}).press('Enter');
@@ -118,7 +119,7 @@ try {
     const outerFeedback=await p.locator('#fb').innerText();
     await p.getByRole('link',{name:'Learn',exact:true}).press('Enter');
     await p.getByRole('link',{name:'Return to your question',exact:true}).waitFor();
-    await p.getByRole('link',{name:'Explore the practical',exact:true}).press('Enter');
+    await p.getByRole('link',{name:/^(Explore the practical|Required practical \d+)$/}).first().press('Enter');
     await p.locator('#rp-activity').waitFor();
     await p.locator('.osm-routes').getByRole('link',{name:'Revise',exact:true}).press('Enter');
     const nested=p.locator('#membrane-pilot');

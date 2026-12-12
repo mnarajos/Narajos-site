@@ -36,7 +36,9 @@ export async function checkPilotTransfer(browser, base) {
     let theory = page.locator("#osmosis-theory-pilot");
     await theory.getByRole("heading", { name: "Compare water potentials" }).waitFor();
     await go("topic-a2");
-    await page.getByRole("link", { name: /^Learn\s*:\s*Osmosis and water potential \(RP3\)$/i }).press("Enter");
+    // Lesson hub: the row has the title and a Revise shortcut; the title is the way into Learn.
+    assert.equal(await page.getByRole("link", { name: /^Revise\s*:\s*Osmosis and water potential \(RP3\)$/i }).getAttribute("href"), "#lesson-a2-osmosis");
+    await page.getByRole("link", { name: "Osmosis and water potential (RP3)", exact: true }).press("Enter");
     await theory.getByRole("heading", { name: "Compare water potentials" }).waitFor();
     assert.equal(await theory.locator('.osm-routes [aria-current="page"]').innerText(), "Learn");
     assert(await theory.getByRole("img", { name: /number line.*minus 600.*minus 200/i }).isVisible(), "the theory guide should reuse the labelled comparison visual");

@@ -50,10 +50,12 @@ try {
         const card=page.locator('.concept').filter({has:page.locator(`h3 a[href="#immunity-${concept}?route=learn"]`)});
         assert.equal(await card.count(),1,`${concept} Learn entry`);
         assert.equal(await card.getByRole('link',{name:/^Revise/}).getAttribute('href'),`#lesson-a2-${concept}`);
-        assert.equal(await card.getByRole('link',{name:/^Challenge/}).getAttribute('href'),`#immunity-${concept}?route=challenge`);
-        assert.equal(await card.getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/immunity-evidence/');
-        await card.getByRole('link',{name:/^Learn/}).press('Enter');
+        // Lesson hub: Challenge and Independent Practice are reached from the lesson page.
+        assert.equal(await card.locator('.lesson-row-also').innerText(),'Also: Challenge, Independent Practice');
+        await card.locator('h3 a').press('Enter');
         await pilot.getByRole('heading',{name:heading}).waitFor();
+        assert.equal(await pilot.locator('.osm-routes').getByRole('link',{name:'Challenge',exact:true}).getAttribute('href').then(href=>href.split('&')[0]),`#immunity-${concept}?route=challenge`);
+        assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:/^Independent Practice/}).getAttribute('href'),'/alevel/independent-practice/immunity-evidence/');
         assert.equal(await pilot.locator('.osm-routes [aria-current="page"]').innerText(),'Learn');
         assert.equal(await pilot.locator('.osm-routes').getByRole('link',{name:'Revise',exact:true}).getAttribute('href'),`#lesson-a2-${concept}`);
         await page.goto(app+'#topic-a2');
