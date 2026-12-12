@@ -35,6 +35,22 @@
       "Identify the problem and the goal before comparing treatments.",
       ["What does a treatment need to achieve?"], "Read the first paragraph and the diagram.");
 
+    const koch = mc("koch-carrier", "Interpret", "A bacterium associated with illness is also found in some healthy people. What does this mean for the first of Koch's postulates?", 1,
+      "Healthy carriage challenges the postulate; the bacterium could still contribute to disease.",
+      [["The bacterium cannot be associated with disease.", "Some people can carry a pathogen without symptoms."],
+       ["Its presence alone proves the cause of illness in every person.", "Presence alone does not establish causation in each case."],
+       ["Healthy carriers must immediately develop the same illness.", "Carriage can occur without symptoms."]],
+      "The first postulate expects absence from healthy hosts. Asymptomatic carriage is a limitation, not proof that the organism cannot cause disease; assess other evidence.",
+      ["Can a person carry a pathogen without symptoms?"], "Review the postulates and their limitations.");
+
+    const resistance = mc("resistance-selection", "Apply", "A population includes a few bacteria with resistance before an antibiotic is used. Susceptible bacteria are killed, while resistant bacteria survive and multiply. What has happened?", 2,
+      "The antibiotic has selected bacteria already able to resist it.",
+      [["The person's body has become resistant to the antibiotic.", "Resistance here is a property of the bacteria."],
+       ["The antibiotic made every bacterium acquire the same resistance gene.", "The resistant bacteria were already present."],
+       ["The resistant bacteria were all killed by the antibiotic.", "The case says they survived and multiplied."]],
+      "The antibiotic killed susceptible bacteria, leaving resistant bacteria more likely to reproduce. The proportion of resistant bacteria can increase.",
+      ["Which bacteria were already present and which survived?"], "Review the explanation of resistance.");
+
     const set1 = [
       mc("supportive", "Apply", "A treatment manages effects or helps recovery without aiming to resolve the condition. Which type is it?", 0,
         "Supportive care.",
@@ -86,6 +102,10 @@
       { type: "ask", id: "goal", q: goal },
       { type: "input", key: "choice", heading: "Choosing between mechanisms", paragraphs: [lesson.explain[1]], figures: () => fig(lesson.explainDiagrams, 1) },
       { type: "set", id: "choice", heading: "Weigh the mechanism and the risk", reteachInput: "choice", qs: set1 },
+      { type: "input", key: "resistance", heading: "Antibiotics and resistance", paragraphs: [lesson.explain[2]] },
+      { type: "ask", id: "resistance-selection", q: resistance },
+      { type: "input", key: "koch", heading: "Investigate a possible microbial cause", paragraphs: [lesson.explain[3]] },
+      { type: "ask", id: "koch-carrier", q: koch },
       { type: "input", key: "worked", heading: lesson.modelTitle || "Compare immobilisation with surgical fixation", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: recap },
       { type: "input", key: "paragraph", heading: lesson.writing.title, paragraphs: paragraph(lesson) },
@@ -180,6 +200,22 @@
         ["What was actually measured?"], "Go back to the paragraph on outcomes.")
     ];
 
+    const retinalLink = mc("retinal-link", "Link", "Why might a specialist offer eye injections for some people with retinal disease?", 1,
+      "To treat the particular retinal change and protect vision.",
+      [["To guarantee that all lost vision returns permanently.", "Treatment can slow worsening or improve vision for some people, but a full recovery is not guaranteed."],
+       ["To replace the whole retina with a donor organ.", "An injection delivers medicine; it is not a retinal transplant."],
+       ["To show that every type of retinal disease has the same treatment.", "The condition, stage and assessment affect the choice."]],
+      "Anti-VEGF medicine can reduce abnormal blood-vessel growth and leakage in selected retinal conditions. The aim and likely benefit depend on the condition and stage.",
+      ["Consider what the medicine targets and what outcome matters."], "Review the retinal management explanation.");
+
+    const retinalApply = mc("retinal-apply", "Apply", "A fictional patient has wet age-related macular degeneration and finds reading difficult. After a specialist recommends anti-VEGF injections, the patient asks whether the plan guarantees normal sight. Which response best links treatment to their goal?", 2,
+      "Injections can help limit worsening or sometimes improve vision; discuss reading support too.",
+      [["Every person recovers normal vision, so reading support is unnecessary.", "Response varies and full recovery is not guaranteed."],
+       ["Injections are a cure for every form of macular degeneration.", "Treatment depends on the type and stage; this is not a guaranteed cure."],
+       ["Vision support can help only if the underlying condition has been cured.", "Low-vision support can help with daily tasks while disease persists."]],
+      "Anti-VEGF injections may slow worsening or improve vision in some people with wet AMD. They do not guarantee normal vision. Discussing magnification or other low-vision support can address the person's reading goal alongside specialist treatment.",
+      ["Separate the treatment's possible effect from the person's daily goal."], "Review the retinal management explanation.");
+
     const recap = [
       mc("physio", "Interpret", "After physiotherapy, balance improves and a person stands from a chair more easily. Which conclusion fits?", 1,
         "The person shows improvement in two measured functions.",
@@ -211,6 +247,9 @@
       { type: "ask", id: "reflux-medicine", q: reflux },
       { type: "input", key: "dialysis", heading: "Dialysis and what a result shows", paragraphs: [lesson.explain[1], lesson.explain[2]] },
       { type: "set", id: "dialysis", heading: "Judge what the improvement shows", reteachInput: "dialysis", qs: set1 },
+      { type: "input", key: "retinal-management", heading: "Managing retinal disease and daily life", paragraphs: ["Diabetic retinopathy damages blood vessels in the retina. Management depends on the stage: an eye specialist may monitor the condition or offer treatment such as laser or injections for particular changes. Managing diabetes and attending follow-up are also important. Treatment may reduce the risk of further sight loss; it does not guarantee that sight already lost will return.", "Age-related macular degeneration (AMD) affects central vision. In wet AMD, abnormal blood vessels can leak. Anti-VEGF medicine injected into the eye can reduce vessel growth and leakage and may slow sight loss or improve vision for some people. Care depends on the type and stage; the response varies. Low-vision support, such as magnification or adapted lighting, may help with a person's daily goals alongside specialist care."] },
+      { type: "ask", id: "retinal-link", q: retinalLink },
+      { type: "ask", id: "retinal-apply", q: retinalApply },
       { type: "input", key: "therapy-roles", heading: "Choose support for the person's goals", paragraphs: [lesson.explain[3]] },
       { type: "ask", id: "swallowing-support", q: swallowing },
       { type: "input", key: "worked", heading: "Linking a therapy to a measured function", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1, 2]) },
@@ -245,6 +284,29 @@
        ["Diagnosis of whether it is present.", "The condition has already been established."]],
       "Monitoring uses repeated observations to track change. Prevention reduces risk, screening flags people for assessment and diagnosis investigates whether a condition is present.",
       ["Has the condition already been established?"], "Read the paragraph and the diagrams.");
+
+    const child = mc("child-growth", "Apply", "At a well-child visit, a clinician plots a child's measurements alongside earlier ones. Why use the earlier measurements?", 1,
+      "They help show the pattern of growth over time.",
+      [["They prove a diagnosis from a single point.", "A single measurement does not establish a diagnosis."],
+       ["They make future observations unnecessary.", "Further visits can show later changes."],
+       ["They ensure every child grows at the same rate.", "Children's growth can vary."]],
+      "A series can show a growth pattern; one measurement is only a single point. A concerning pattern can prompt further assessment.",
+      ["What can a series show that one point cannot?"], "Review the paragraph on well-child visits.");
+    const plan = mc("plan-support", "Apply", "A person says the foods in a suggested meal plan cost more than they can afford. What is the best next step?", 2,
+      "Discuss affordable alternatives and review the plan together.",
+      [["Keep the plan unchanged because cost does not affect its use.", "Cost can affect whether the person can follow the plan."],
+       ["Assume the person does not want to improve their health.", "A practical barrier does not establish motivation."],
+       ["Stop listening and prescribe the same foods again.", "Counselling includes listening and adapting goals."]],
+      "Counselling can identify practical barriers. An affordable plan agreed with the person may be easier to use and can be reviewed.",
+      ["What barrier has the person described?"], "Review the paragraph on plans and counselling.");
+
+    const allergy = mc("allergy-history", "Interpret", "Two people report abdominal discomfort after eating. What can that symptom alone establish about food allergy or intolerance?", 1,
+      "Neither is established; a clinical history and suitable assessment are needed.",
+      [["An immune-mediated food allergy is certain in both people.", "A shared symptom does not establish the mechanism."],
+       ["Food intolerance is certain in both people.", "The same symptom can have more than one explanation."],
+       ["Neither person needs any further assessment.", "A clinician can use the history to decide what assessment is appropriate."]],
+      "Allergy and intolerance can share symptoms. The history and appropriate assessment help distinguish possible causes.",
+      ["Can one symptom identify the mechanism?"], "Review the allergy and intolerance explanation.");
 
     const set1 = [
       mc("who", "Apply", "A programme invites apparently well people to a test. What are the key facts for its purpose?", 1,
@@ -295,6 +357,12 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "purposes", heading: "Four different purposes", paragraphs: [lesson.explain[0]], figures: () => fig(lesson.explainDiagrams, 0), prior: true },
       { type: "ask", id: "purpose", q: purpose },
+      { type: "input", key: "well-child", heading: "Check health and development over time", paragraphs: [lesson.explain[1]] },
+      { type: "ask", id: "child-growth", q: child },
+      { type: "input", key: "meal-plan", heading: "Make a plan practical", paragraphs: [lesson.explain[2]] },
+      { type: "ask", id: "plan-support", q: plan },
+      { type: "input", key: "food-reactions", heading: "Investigate food reactions", paragraphs: [lesson.explain[3]] },
+      { type: "ask", id: "allergy-history", q: allergy },
       { type: "input", key: "worked", heading: "Following one programme through its stages", paragraphs: lesson.model, figures: () => flat(lesson.modelDiagrams, [0, 1]) },
       { type: "set", id: "stages", heading: "Name the purpose of each stage", reteachInput: "worked", qs: set1 },
       { type: "set", id: "recap", heading: "Check the lesson", reteachInput: "worked", qs: set2 },
