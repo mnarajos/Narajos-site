@@ -6786,7 +6786,49 @@ var B2_REVIEWED_STEMS={
  lungs:["Which gas diffuses from the alveoli into the blood for use in respiration?","Which three features make the alveoli efficient at gas exchange?","Why are the walls of the alveoli very thin?","Explain how the alveoli are adapted for gas exchange."],
  transpiration:["In simple words, what is translocation?","Now in exam wording. What is translocation?","What is transpiration?","Complete the sentences about transport in plants.","A plant is moved from still air into moving air. What happens to its rate of transpiration?","Why does transpiration slow down when the air is very humid?"]
 };
+// Reuse available teaching at lesson level as well as in the topic directory.
+// These links describe teaching scope, not reviewed question-level reteach matches.
+var ADDITIONAL_GCSE_LEARN={
+ "c3": {
+  "conserve":[{"id":"mass-conservation","title":"Conservation of mass and formula mass","year":10,"route":"learn"}],
+  "mr":[{"id":"mass-conservation","title":"Conservation of mass and formula mass","year":10,"route":"learn"}],
+  "gasmass":[{"id":"mass-conservation","title":"Conservation of mass and formula mass","year":10,"route":"learn"}]
+ },
+ "c4": {
+  "series":[{"id":"salts-and-reactivity","title":"Making salts and comparing metal reactivity","year":10,"route":"learn"}],
+  "neutral":[{"id":"salts-and-reactivity","title":"Making salts and comparing metal reactivity","year":10,"route":"learn"}],
+  "solsalt":[{"id":"salts-and-reactivity","title":"Making salts and comparing metal reactivity","year":10,"route":"learn"}],
+  "electro":[{"id":"salt-electrolysis","title":"Electrolysis of molten salt and salt solution","year":10,"route":"learn"}],
+  "aqueous":[{"id":"salt-electrolysis","title":"Electrolysis of molten salt and salt solution","year":10,"route":"learn"}]
+ },
+ "c5": {
+  "exoendo":[{"id":"reaction-profiles","title":"Exothermic and endothermic reaction profiles","year":10,"route":"learn"}],
+  "profiles":[{"id":"reaction-profiles","title":"Exothermic and endothermic reaction profiles","year":10,"route":"learn"}]
+ },
+ "p3": {
+  "states":[{"id":"latent-heat","title":"Heating and changes of state","year":10,"route":"learn"}],
+  "internal":[{"id":"latent-heat","title":"Heating and changes of state","year":10,"route":"learn"}],
+  "latent":[{"id":"latent-heat","title":"Heating and changes of state","year":10,"route":"learn"}],
+  "density":[{"id":"density-and-gas-pressure","title":"Density and the pressure of a gas","year":10,"route":"learn"}],
+  "gas":[{"id":"density-and-gas-pressure","title":"Density and the pressure of a gas","year":10,"route":"learn"}]
+ },
+ "p4": {
+  "halflife":[{"id":"decay-half-life","title":"Random decay and half-life","year":10,"route":"learn"}],
+  "contam":[{"id":"decay-half-life","title":"Random decay and half-life","year":10,"route":"learn"}],
+  "decay":[{"id":"radiation-types","title":"Alpha, beta, and gamma radiation","year":10,"route":"learn"}],
+  "equations":[{"id":"radiation-types","title":"Alpha, beta, and gamma radiation","year":10,"route":"learn"}]
+ },
+ "p5": {
+  "dtgraph":[{"id":"motion-graphs","title":"Distance–time and velocity–time graphs","year":11,"route":"learn"}],
+  "vtgraph":[{"id":"motion-graphs","title":"Distance–time and velocity–time graphs","year":11,"route":"learn"}]
+ },
+ "p7": {
+  "motor":[{"id":"motor-effect","title":"Motor effect and electric motors · Higher Tier","year":11,"route":"learn"}],
+  "motors":[{"id":"motor-effect","title":"Motor effect and electric motors · Higher Tier","year":11,"route":"learn"}]
+ }
+};
 function gcseLearnPairs(t,c){
+ if(ADDITIONAL_GCSE_LEARN[t])return ADDITIONAL_GCSE_LEARN[t][c]||[];
  if(t==="b6")return B6_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="c2"||t==="p2")return CP2_TEACHING[t].filter(pair=>Object.hasOwn(pair.questions,c));
  if(t==="b1"&&B1_LEARN[c])return [B1_LEARN[c]];if(t==="b2")return B2_LEARN[c]||[];if(t==="b3")return B3_LEARN[c]||[];if(t==="b4")return B4_LEARN[c]||[];if(t==="b5")return B5_TEACHING.filter(pair=>Object.hasOwn(pair.questions,c));if(t==="c1")return C1_LEARN[c]||[];if(t==="p1")return P1_LEARN[c]||[];return [];}
@@ -6938,12 +6980,13 @@ function showTopic(t,focus,route="learn"){
   h+='<section class="stage" aria-labelledby="st'+d+'"><h2 id="st'+d+'">'+STN[d]+'</h2><ul class="concepts">';
   list.forEach(function(c){
    var pairs=route==="learn"?gcseLearnPairs(t,c.id):[];
+   var inline=route==="learn"&&inlineGcseLearn(t,c);
    var phys=true,physRevise=phys&&route==="learn"&&!pairs.length;
    h+=(pairs.length||physRevise)?'<li class="concept ready"><div class="chead"><h3>'+esc(c.title)+(c.tier==="HT"?htBadge():"")+'</h3></div>':'<li class="concept ready tapcard"><div class="chead"><h3><a class="cardlink" href="#lesson-'+t+'-'+c.id+'">'+esc(c.title)+'</a>'+(c.tier==="HT"?htBadge():"")+'</h3><span class="chev" aria-hidden="true">›</span></div>';
    var ndp=phys?c.needs.filter(function(x){return avail(T.byId[x]);}):[];
    h+='<p class="spec">'+qsFor(c).length+' questions'+(ndp.length?' · Builds on '+esc(names(t,ndp).join(", ")):'')+'</p>';var lp=linkPaper(t,c.id);if(lp)h+='<p class="rel">'+esc(linkNote(lp))+'</p>';
-   if(physRevise)h+='<div class="b1-routes"><a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';
-   if(pairs.length){if(t==="b2"&&(c.id==="enzymes"||c.id==="enzymes2"))h+='<p class="rel">These Learn lessons cover different parts of this mixed question set: enzyme action and temperature, or the amylase pH practical.</p>';
+   if(physRevise)h+='<div class="b1-routes">'+(inline?'<a class="btn" href="#subtopic-'+t+'-'+c.id+'?route=learn" aria-label="Learn: '+esc(c.title)+'">Learn</a>':'<a class="btn" href="/science-catch-up/lesson/?generic=1&topic='+encodeURIComponent(t+'-'+c.id)+'&title='+encodeURIComponent(c.title)+'&code='+encodeURIComponent(T.code)+'&year=10&from=gcse" aria-label="Learn: '+esc(c.title)+'">Learn</a>')+'<a class="btn" href="#lesson-'+t+'-'+c.id+'" aria-label="Revise: '+esc(c.title)+'">Revise</a></div>';
+   if(pairs.length){if(ADDITIONAL_GCSE_LEARN[t])h+='<p class="rel">Learn: '+esc(pairs.map(p=>p.title).join("; "))+'. Revise includes further questions on this lesson.</p>';if(t==="b2"&&(c.id==="enzymes"||c.id==="enzymes2"))h+='<p class="rel">These Learn lessons cover different parts of this mixed question set: enzyme action and temperature, or the amylase pH practical.</p>';
     if(t==="b2"&&c.id==="lungs")h+='<p class="rel">Revise also includes airways and carbon dioxide data.</p>';
     if(t==="b2"&&c.id==="transpiration")h+='<p class="rel">Revise also includes further factors and rate calculations.</p>';
     if((t==="b4"||t==="c1"||t==="p1")&&pairs[0].scope)h+='<p class="rel">'+esc(reviseOnly(pairs[0].scope))+'</p>';
