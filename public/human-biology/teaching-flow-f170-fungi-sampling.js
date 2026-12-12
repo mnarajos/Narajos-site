@@ -38,9 +38,9 @@
       revision: 1,
       goal: "Describe fungal structure and feeding, and link them to how fungi spread and cause disease.",
       explain: [
-        "Fungi are eukaryotes. Their cell walls contain chitin, whereas bacterial walls contain peptidoglycan. Many fungi grow as hyphae, which are long branching filaments that extend through a substrate. A network of branching hyphae is a mycelium. In some fungi, cross-walls called septa divide a hypha into compartments.",
-        "Fungi digest material outside their cells. A hypha releases extracellular enzymes, which hydrolyse large molecules in the surroundings into smaller soluble molecules, and the hypha absorbs the products. A saprotroph uses non-living material, such as dead leaves. A parasite obtains resources from a living host.",
-        "Fungal diseases include aspergillosis, which can affect the lungs, candidiasis caused by Candida, which can affect the mouth as thrush, and athlete's foot (tinea pedis), which affects the skin of the foot. Athlete's foot is typically caused by dermatophytes such as Trichophyton. The specification lists 'Tinea sp.', but tinea names the infection and is not a fungal genus."
+        "Fungi are eukaryotes. Their cell walls contain chitin, whereas bacterial walls contain peptidoglycan. Many fungi grow as hyphae, which are long branching filaments that extend through a substrate. A network of branching hyphae is a mycelium. The cytoplasm fills the cell interior and is a site of many reactions. In some fungi, cross-walls called septa divide a hypha into compartments. Perforations (pores) allow molecules and ions to move between compartments. Closing a pore can help isolate a damaged or non-functioning compartment, while also limiting movement through that connection. Spores help reproduction and dispersal; detailed spore formation is not required here.",
+        "Fungi digest material outside their cells. A hypha releases extracellular enzymes, which hydrolyse large molecules in the surroundings into smaller soluble molecules, and the hypha absorbs the products. A saprotroph uses non-living material, such as dead leaves. A parasite obtains resources from a living host. An ectoparasite lives on the outside of a host, whereas an endoparasite lives inside. These terms describe location, not a different digestion process.",
+        "Fungal diseases include aspergillosis, which can affect the lungs, vaginal candidiasis caused by Candida, which can cause irritation and discharge, and athlete's foot (tinea pedis), which affects the skin of the foot. Athlete's foot is typically caused by dermatophytes such as Trichophyton. The specification lists 'Tinea sp.', but tinea names the infection and is not a fungal genus. Candida can also cause oral thrush, shown in the figure; this is a different site from the required vaginal example. Symptoms alone do not establish a diagnosis."
       ],
       compare: { caption: "Compare a fungus with a bacterium", head: ["Feature", "Fungus", "Bacterium"], rows: [
         ["Type of cell", "Eukaryotic, with a nucleus", "Prokaryotic, with no nucleus"],
@@ -133,10 +133,10 @@
         ["Is tinea the name of the infection or of the fungus?"], "Read the final paragraph."),
       mc("sites", "Link", "Which pairing of disease and usual site of infection is correct?", 0,
         "Aspergillosis: the lungs.",
-        [["Candidiasis: the foot skin.", "Candidiasis is described here as affecting the mouth as thrush. Athlete's foot affects the foot skin."],
+        [["Candidiasis: the foot skin.", "The required Candida example is vaginal candidiasis; oral thrush is another site. Athlete's foot affects the foot skin."],
          ["Athlete's foot: the lungs.", "Athlete's foot affects the skin of the foot."],
          ["Aspergillosis: the mouth only.", "Aspergillosis can affect the lungs."]],
-        "The examples are aspergillosis in the lungs, candidiasis in the mouth as thrush and athlete's foot on the skin of the foot. These are examples, not the only sites.",
+        "The examples are aspergillosis in the lungs, vaginal candidiasis and athlete's foot on the skin of the foot. These are examples, not the only sites.",
         ["Match each disease to the site shown in the figure."], "Look at the disease figure."),
       mc("one-fungus", "Evaluate", "A student says candidiasis and athlete's foot are caused by the same fungus because both are fungal infections. Which response is best?", 2,
         "Disagree: different fungi are involved, such as Candida and Trichophyton.",
@@ -156,6 +156,14 @@
       { type: "set", id: "feeding", heading: "Extracellular digestion", reteachInput: "feeding", qs: set2 },
       { type: "input", key: "disease", review: [3], heading: "Fungal disease", paragraphs: [lesson.explain[2]], figures: FIGS["f170/4.1.2/2"] },
       { type: "set", id: "disease", heading: "Name and match infections", reteachInput: "disease", qs: set3 },
+      { type: "ask", id: "septal-closure", heading: "Use the structure to predict a consequence", q: mc("septal-closure", "Apply",
+        "The middle of three connected hyphal compartments is damaged. Pores on both sides close. Which prediction uses both isolation and exchange?", 2,
+        "Closure can isolate the damage, but also restricts movement of molecules and ions through those pores.",
+        [["Closure isolates the damage while leaving all exchange through those pores unchanged.", "The same pores used for exchange have closed, so movement through them is restricted."],
+         ["Closure stops reproduction but cannot affect movement between compartments.", "A septal pore connects compartments; spore reproduction is a different process."],
+         ["The neighbouring compartments must also be damaged because all hyphae share one open cytoplasm.", "The closed pores can restrict movement from the damaged compartment; not all connections remain open."]],
+        "Closing the connections can help isolate damage while restricting exchange through those pores. It does not guarantee survival of the entire fungus.",
+        ["What can normally pass through an open pore?"], "Return to the septum paragraph and compare an open connection with a closed one.")},
       { type: "ask", id: "apply", heading: "Try it yourself", q: lesson.apply }
     ]);
   })();
@@ -282,4 +290,9 @@
       { type: "ask", id: "apply", heading: "Try it yourself", q: lesson.apply }
     ]);
   })();
+})();
+
+(function () {
+  const lesson = window.KeystoneHumanLessons?.["f170/4.1.2"];
+  if (lesson) lesson.further = [...(lesson.further || []), ["challenge/f170/f170-fungal-pore-consequences", "Apply: septal connections"]];
 })();
