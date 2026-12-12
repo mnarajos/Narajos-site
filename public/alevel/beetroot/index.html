@@ -1225,7 +1225,7 @@ const SECTIONS=[
   {id:"c8",type:"num",m:"lab",need:N({}),filt:full,title:"Percentage increase",skill:"Calculate a percentage change",missing:"You need a run with the standard set-up.",unit:"%",rel:.03,
   worked:"<p>Percentage increase = (new − original) ÷ original × 100.</p>",
   q:r=>`Absorbance was ${f2(aAt(r,40))} at 40 °C and ${f2(aAt(r,60))} at 60 °C. Calculate the percentage increase. Give a whole number.`,
-  ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Divide by the original value, the 40 °C reading."],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
+  ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Have you divided the change by the starting reading and converted the result to a percentage?"],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
   help:"Which reading is the starting value, and how does the change compare with it?",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}
  ]},
  {id:"design",name:"Design a pH investigation",area:"Challenge",intro:"Decide how to compare pigment release across buffers.",start:null,model:"lab",tasks:[
