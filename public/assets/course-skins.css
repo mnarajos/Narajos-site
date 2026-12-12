@@ -41,6 +41,9 @@ body.course-gcse {
   --skin-heading-weight: 800;
 }
 
+body.course-gcse[data-sci="c"] { --skin-accent: #6a3fc0; --skin-accent-soft: #eee8fa; }
+body.course-gcse[data-sci="p"] { --skin-accent: #1a66c2; --skin-accent-soft: #e2ecf9; }
+
 body.course-alevel {
   --skin-accent: #0a6b66;
   --skin-accent-soft: #e1f0ee;
@@ -97,6 +100,9 @@ body.course-human-biology {
     --skin-header-bg: #1f262c;
     --skin-header-ink: #e8ecef;
   }
+
+  body.course-gcse[data-skin-dark][data-sci="c"] { --skin-accent: #b39bf0; }
+  body.course-gcse[data-skin-dark][data-sci="p"] { --skin-accent: #7db5f5; }
 
   body.course-alevel[data-skin-dark] {
     --skin-accent: #5ccfc4;

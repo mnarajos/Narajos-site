@@ -123,6 +123,8 @@ function loadLesson() {
   if (!Object.hasOwn(year9, id) && !Object.hasOwn(gcseCatchup, id)) return;
   const senior = Object.hasOwn(gcseCatchup, id);
   const lesson = senior ? gcseCatchup[id] : year9[id];
+  // The course skin takes its subject colour from the lesson's topic code (B, C or P).
+  if (/^[BCP]/.test(lesson.code || "")) document.body.dataset.sci = lesson.code[0].toLowerCase();
   const back = senior && params.get("year") === "11" && [ "B5", "C4" ].includes(lesson.code) ? 11 : lesson.year;
   const canonicalLink = document.querySelector('link[rel="canonical"]');
   const canonical = new URL(canonicalLink.href);

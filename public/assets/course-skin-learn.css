@@ -1,0 +1,54 @@
+/* Course skins for the shared Learn pages (KS3 lessons, GCSE Learn lessons and
+   Science by year). The page names its course on <body>; values come from
+   /assets/course-skins.css. See docs/course-skin-standard.md.
+   A page with no course yet (the year chooser) uses the neutral values below. */
+:where(body[data-skin-learn]){--skin-accent:#175466;--skin-accent-soft:#e7f1f0;--skin-on-accent:#fff;--skin-bg:#faf9f6;--skin-panel:#fff;--skin-line:#d4dcd8;--skin-border:1px;--skin-radius-panel:.875rem;--skin-radius-option:8px;--skin-radius-control:.55rem;--skin-header-bg:#fbf5ec;--skin-header-ink:#24323e;--skin-heading-font:inherit;--skin-heading-weight:800}
+@media (prefers-color-scheme:dark){
+  :where(body[data-skin-learn][data-skin-dark]){--skin-accent:#7fc8d8;--skin-accent-soft:#1c2b30;--skin-on-accent:#0f1a1e;--skin-bg:#15191c;--skin-panel:#1e2428;--skin-line:#3a444c;--skin-header-bg:#1e2428;--skin-header-ink:#e8ecef}
+}
+
+html body[data-skin-learn]{--bg:var(--skin-bg);--surface:var(--skin-panel);--narajos-control-radius:var(--skin-radius-control);--narajos-panel-radius:var(--skin-radius-panel);background:var(--skin-bg)}
+html body[data-skin-learn] main :is(h1,h2){font-family:var(--skin-heading-font);font-weight:var(--skin-heading-weight)}
+
+/* Corners */
+html body[data-skin-learn] :is(.practice-card,.school-journey,.school-check,.school-completion,.school-continue,.study-finder,.school-topic-list > li,.school-year-grid li,.ks3-year-menu details,.ks3-explore,.spo-intro){border-radius:var(--skin-radius-panel)}
+html body[data-skin-learn] :is(.ks3-choices button,.school-check-options label,.practice-card .ks3-fair-options label,.practice-choices a,.ks3-topic-list a){border-radius:var(--skin-radius-option)}
+html body[data-skin-learn] :is(.ks3-check-button,.school-primary,.school-secondary,.ks3-year-menu summary,.school-years a,.writing-check button,.ks3-model-button,.study-finder input,.study-finder select){border-radius:var(--skin-radius-control)}
+html body[data-skin-learn] :is(.practice-card,.school-journey,.school-check,.school-topic-list > li,.ks3-choices button,.school-check-options label){border-width:var(--skin-border)}
+
+/* KS3: solid teal header, teal year buttons, a bold question panel. */
+html body.course-ks3[data-skin-learn] .topbar{background:var(--skin-header-bg);border-top-color:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
+html body.course-ks3[data-skin-learn] .topbar .site-nav > details > summary{color:var(--skin-header-ink)}
+html body.course-ks3[data-skin-learn] .topbar .site-nav > details:is([open],.site-section-current) > summary{background:#fff;color:#0b5f5b}
+html body.course-ks3[data-skin-learn] .ks3-year-menu summary{background:var(--skin-accent);color:var(--skin-on-accent);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+html body.course-ks3[data-skin-learn] :is(.school-check,.ks3-lesson [data-catchup-check]){border:3px solid var(--skin-accent)}
+
+/* GCSE: white header with a subject-colour line, and a subject-colour top edge on question panels. */
+html body.course-gcse[data-skin-learn] .topbar{background:var(--skin-header-bg);border-top:0;border-bottom:3px solid var(--skin-accent)}
+html body.course-gcse[data-skin-learn] :is(.school-check,.school-check-inline){border-top:5px solid var(--skin-accent)}
+
+/* Dark mode. Most dark rules are generated (course-skin-learn-generated.css);
+   the rules here put the course values on top and keep pictures on white. */
+@media (prefers-color-scheme:dark){
+  html body[data-skin-learn][data-skin-dark]{color-scheme:dark;--bg:var(--skin-bg);--surface:var(--skin-panel);--line:var(--skin-line);--ink:#e8ecef;--muted:#a9b4be;background:var(--skin-bg);color:#e8ecef}
+  html body[data-skin-learn][data-skin-dark] .topbar{background:var(--skin-header-bg);border-bottom-color:var(--skin-line)}
+  /* Pictures and models are light islands: white panel, dark labels, light-mode values inside.
+     The generated dark rules leave everything inside these alone. */
+  html body[data-skin-learn][data-skin-dark] main :is(figure,.ks3-diagram,.ks3-diagram-panels,.ks3-states-model,.gas-model,.gas-exploration,.catchup-picture,.school-question-diagram,.school-evidence-visual,.ks-sequence-art,.trolley-setup,.writing-visual,.ks3-cell-diagrams,.enzyme-drawing,.dp-question,.topic-diagram-activity,.lesson-animation,.ks3-model,svg,canvas,img,video){color-scheme:light;background-color:#fff;color:#24323e;--bg:#faf9f6;--surface:#fff;--ink:#24323e;--muted:#586677;--line:#e3e4e2;--skin-accent:#175466;--skin-accent-soft:#e7f1f0;--skin-on-accent:#fff;--skin-panel:#fff;--skin-line:#d4dcd8;--narajos-choice-fill:#eff5f4;--narajos-choice-line:#78938f;--narajos-choice-selected:#dceeea;--narajos-focus-ring:#a34b1c}
+  html body[data-skin-learn][data-skin-dark] main :is(svg,canvas,img,video,figure){border-radius:8px}
+  html body[data-skin-learn][data-skin-dark] :is(.vocabulary-open,.narajos-word-help){color:var(--skin-accent)}
+}
+@media (prefers-color-scheme:dark){
+  html body[data-skin-learn][data-skin-dark] .vocabulary-open{color:var(--skin-accent)}
+  html body[data-skin-learn][data-skin-dark] :is(.school-primary,.learning-primary) small{color:inherit}
+}
+html body[data-skin-learn] .school-code{background:var(--skin-accent-soft);color:var(--ink)}
+@media (prefers-color-scheme:dark){
+  html body[data-skin-learn][data-skin-dark] .topbar{border-top-color:var(--skin-header-bg)}
+  html body.course-ks3[data-skin-learn][data-skin-dark] .topbar{background:var(--skin-header-bg);border-bottom-color:var(--skin-header-bg)}
+  html body.course-ks3[data-skin-learn][data-skin-dark] .ks3-year-menu summary{background:var(--skin-accent);color:var(--skin-on-accent)}
+  html body.course-gcse[data-skin-learn][data-skin-dark] .topbar{border-bottom:3px solid var(--skin-accent)}
+  html body[data-skin-learn][data-skin-dark] .footer{background:var(--skin-panel);border-color:var(--skin-line)}
+}
+html body[data-skin-learn] :is([aria-current],.school-primary,.learning-primary) small{color:inherit}
+html body[data-skin-learn] main nav.learning-routes a[aria-current] small{color:inherit}
