@@ -20,7 +20,6 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
   const writing = document.querySelector("[data-ks3-transfer]");
   const writingHome = writing && document.createComment("ks3-writing");
   if (writing) writing.before(writingHome);
-  let writingLink = null;
   function supportBox(){const support=el("aside","","support-callout");support.setAttribute("aria-labelledby","ks3-support-development-heading");support.append(el("h3","Support the development of these resources"),el("p","These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."));const supportLink=el("a","Support on Ko-fi","school-secondary");supportLink.href="/support/";support.append(supportLink);return support;}
   const key = "narajos.ks3.routes." + lesson.id;
   let states = {}, storageAvailable = true;
@@ -159,12 +158,9 @@ export function mountKS3LearningRoutes(model, lesson, steps, followUp, mountOrig
         return;
       }
       writingHome.after(writing);
-      writing.hidden = true;
-      if (!writingLink) {
-        writingLink = el("p", "", "ks3-challenge-link");
-        writingLink.append(button("Try the written Challenge", () => navigate("challenge"), "school-secondary"));
-        writingHome.after(writingLink);
-      }
+      // Use the same task and saved draft in Learn and Challenge. Revise and
+      // its Reteach view stay focused on the question being revisited.
+      writing.hidden = route !== "learn" || reteach;
     }
     if (route === "challenge") {
       const heading = el("h2", "Site in development"); heading.tabIndex = -1;

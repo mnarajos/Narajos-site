@@ -16,7 +16,15 @@
     '<path class="learning-feedback__accent learning-feedback__accent--small" d="M26.5 14.5a3 3 0 0 0 2.5 2.5 3 3 0 0 0-2.5 2.5A3 3 0 0 0 24 17a3 3 0 0 0 2.5-2.5Z"/>';
   const glints = '<path class="learning-feedback__glints" d="M5 5 3.4 3.6M4.4 17l-2 .8M20.2 20.6l2 1.6"/>';
 
+  // Calmer courses use their own praise; see docs/course-skin-standard.md.
+  const coursePraise = { "course-human-biology": ["That’s right."] };
+  function praiseList() {
+    const classes = root.document?.body?.classList;
+    for (const course of Object.keys(coursePraise)) if (classes?.contains(course)) return coursePraise[course];
+    return praise;
+  }
   function praiseFor(key) {
+    const praise = praiseList();
     let index = Number.isSafeInteger(key) ? key : 0;
     if (typeof key === "string") {
       for (const character of key) index = (31 * index + character.codePointAt(0)) >>> 0;

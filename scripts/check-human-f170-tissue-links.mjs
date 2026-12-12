@@ -175,6 +175,11 @@ try {
     try {
       await page.clock.install({ time: new Date("2026-01-01T12:00:00Z") });
       const state = await openPair(page, item);
+      // Show answer needs one checked attempt as well as Hint.
+      const right = await page.evaluate(id => window.KeystoneHumanChallenges.questions.find(q => q.id === id).correct, state.queue[0]);
+      await page.locator(`input[name="kchoice"]:not([value="${right}"])`).first().check();
+      await page.getByRole("button", { name: "Check", exact: true }).press("Enter");
+      await page.getByRole("button", { name: "Try again", exact: true }).press("Enter");
       await page.getByRole("button", { name: "Hint", exact: true }).press("Enter");
       await page.clock.fastForward(10010);
       await page.locator('[data-k-action="help"]').press("Enter");

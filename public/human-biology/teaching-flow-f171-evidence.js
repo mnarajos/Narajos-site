@@ -54,6 +54,14 @@
         ["What does each design feature address?"], "Go back to how the groups were formed.")
     ];
 
+    const sourceChoice = mc("data-source-choice", "Link", "A health team wants to explore whether pollution levels and asthma admissions change together across a region. Which sources are relevant?", 2,
+      "Environmental measurements and appropriately obtained admission records.",
+      [["Only one person's social-media post.", "A single post cannot describe regional pollution and admissions."],
+       ["Only the admission records, without pollution data.", "The question compares two types of information."],
+       ["Only a wearable step count from one person.", "A step count does not supply both regional measures."]],
+      "Environmental monitoring and appropriately obtained health records can describe both patterns. An association alone does not establish that pollution caused an individual admission.",
+      ["Which two quantities are being compared?"], "Review the sources and their limits.");
+
     const workflow = [
       mc("blank", "Interpret", "A record has a blank in the attendance column. How should it be treated?", 1,
         "As unknown, not zero.",
@@ -105,6 +113,8 @@
       { type: "ask", id: "pre", heading: "Check your prior understanding", q: pre },
       { type: "input", key: "compare", heading: "Compare the groups before judging cause", paragraphs: [lesson.explain[0]], dataTable: true, figures: () => fig(lesson.explainDiagrams, 0) },
       { type: "set", id: "compare", heading: "Use the comparison", reteachInput: "compare", qs: compare },
+      { type: "input", key: "health-data-sources", heading: "Where health data comes from", paragraphs: ["Health professionals may gather clinical-trial results and survey responses, enter records on paper or electronically, and use national databases or disease registries. Each source has a purpose and may include different people. Research can help services describe needs, compare outcomes and plan care, provided the data is appropriate for the question.", "People can contribute through apps, screening or dietary records, wearable devices and social-media posts. A wearable may send readings to an app for display and storage. Regular readings can reveal patterns, but a device can be inaccurate or unworn and a post represents only what someone chose to share. Screening flags people who may need further assessment; it does not confirm a diagnosis. Dietary records can omit or misreport intake. Privacy and appropriate permission or another lawful basis matter when identifiable information is handled.", "Paper records can be used without a device but handwriting, storage and searching may be difficult. Electronic records can be shared or searched when appropriately authorised, but access controls, outages and inconsistent entries matter. Climate and air-pollution monitoring provides wider information: comparing environmental changes with health records can help identify patterns for public-health investigation, but cannot by itself prove what caused a person's illness. Social media can influence attitudes to health information without making a claim reliable."] },
+      { type: "ask", id: "data-source-choice", q: sourceChoice },
       { type: "input", key: "workflow", heading: "From records to a reported finding", paragraphs: [lesson.explain[1]], table: true },
       { type: "set", id: "workflow", heading: "Follow the workflow", reteachInput: "workflow", qs: workflow.slice(0, 2) },
       { type: "input", key: "analytics", heading: "Four kinds of analytics", paragraphs: [lesson.explain[2]] },
