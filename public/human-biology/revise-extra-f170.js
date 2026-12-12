@@ -193,6 +193,45 @@
     "Blood is made of several kinds of cell in plasma that work together for transport and defence, so it is a tissue.",
     "What are the components of blood?");
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-epithelial-repair-support",
+  "unit": "f170",
+  "area": 1,
+  "section": "1.2.2",
+  "catchup": "1.2.2",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "After a shallow injury to an epithelial lining, viable epithelial cells remain beside the gap and the basement membrane is intact. Explain how these features can help the lining to be restored.",
+  "markPoints": [
+    "Surviving epithelial cells can spread and divide to replace lost cells.",
+    "The basement membrane supports attachment and organisation of the replacement epithelial sheet."
+  ],
+  "model": "The surviving cells can spread into the gap and divide to supply replacement cells. The intact basement membrane provides support for attachment, helping rebuild a continuous epithelial sheet.",
+  "explain": "Replacement cells come from viable cells, not from division of the non-cellular basement membrane. These features support repair; they do not guarantee complete healing in every injury.",
+  "markNotes": [
+    {
+      "accept": [
+        "Remaining cells spread or migrate and divide to replace lost cells."
+      ],
+      "notEnough": [
+        "The cells heal, without describing replacement."
+      ]
+    },
+    {
+      "accept": [
+        "The basement membrane anchors or supports the new sheet."
+      ],
+      "notEnough": [
+        "The basement membrane divides to make epithelial cells."
+      ]
+    }
+  ],
+  "misconception": "Replacement cells come from viable cells, not from division of the non-cellular basement membrane. These features support repair; they do not guarantee complete healing in every injury.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 1.2.2 tissue structure and function
   Q("ep-ciliated-damage", "1.2.2", "apply", "Smoking damages the cilia in the trachea. Which consequence is most likely?",
     ["Mucus and trapped particles are cleared more slowly", "Oxygen diffuses more slowly across the alveoli", "The trachea collapses inwards during each breath", "Goblet cells stop making mucus in the trachea"], 0,

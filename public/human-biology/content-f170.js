@@ -351,7 +351,7 @@ window.KeystoneHumanData={
           "title": "Tissue structure and function",
           "summary": "The organisation of epithelia, muscle, connective tissues, and blood explains their different roles.",
           "points": [
-            "A thin squamous epithelium gives substances a short path for exchange. Where a surface faces abrasion, multiple epithelial layers can protect underlying tissues as surface cells are lost. Ciliated epithelium moves surface materials; cuboidal epithelium is common in secretion and absorption.",
+            "A thin squamous epithelium gives substances a short path for exchange. Simple squamous means one layer of flat cells; multiple layers can protect against abrasion. Ciliated epithelium moves material along surfaces; cuboidal cells often absorb or secrete. The basement membrane is a non-cellular layer between epithelium and connective tissue that helps anchor the sheet. After superficial injury, some surviving epithelial cells can spread and divide over an intact membrane to replace lost cells; the membrane itself does not divide. Repair varies with the injury.",
             "Skeletal muscle is typically voluntary and striated; cardiac muscle is striated and interconnected; smooth muscle occurs in hollow organs.",
             "Bone and cartilage are specialised connective tissues. Blood is a tissue composed of plasma, erythrocytes, leukocytes, and platelets."
           ],
@@ -363,7 +363,7 @@ window.KeystoneHumanData={
               "aliases": [
                 "Simple squamous epithelium"
               ],
-              "explain": ""
+              "explain": "Squamous describes flattened cells. A simple squamous epithelium has one layer; some squamous epithelia have several layers."
             },
             {
               "id": "1.2.2-02",
@@ -386,7 +386,42 @@ window.KeystoneHumanData={
               "q": "Membrane supporting epithelial cells and helping tissue repair",
               "a": "Basement membrane",
               "aliases": [],
-              "explain": ""
+              "explain": "This non-cellular layer helps anchor the epithelium. Surviving epithelial cells, rather than the membrane, divide to replace cells; repair depends on the injury."
+            },
+            {
+              "id": "1.2.2-05",
+              "q": "Give the precise name for an epithelium with one layer of flattened cells.",
+              "a": "Simple squamous epithelium",
+              "aliases": ["Simple squamous"],
+              "explain": "Simple means one layer; squamous describes the flattened shape. Squamous alone does not specify how many layers there are."
+            },
+            {
+              "id": "1.2.2-06",
+              "q": "Where is the basement membrane in relation to an epithelium and its underlying connective tissue?",
+              "a": "Between the basal surface of the epithelium and the connective tissue",
+              "aliases": ["Between the epithelium and connective tissue"],
+              "explain": "The basement membrane is a thin non-cellular layer underneath the epithelial sheet. It helps anchor the cells to the supporting tissue."
+            },
+            {
+              "id": "1.2.2-07",
+              "q": "An epithelial sheet detaches unusually easily from the tissue beneath it. Its cells can still divide. Explain why cell division alone may not restore a stable lining.",
+              "a": "Replacement cells also need support and attachment. A damaged basement membrane or impaired attachment could prevent a stable sheet, so the support or attachment may also need to be restored.",
+              "aliases": [],
+              "explain": "The basement membrane helps anchor the epithelial sheet; it does not produce replacement cells by dividing. Easy detachment alone does not establish which component is affected."
+            },
+            {
+              "id": "1.2.2-08",
+              "q": "Name one site where simple cuboidal epithelial cells contribute to absorption or secretion.",
+              "a": "Kidney tubules, such as the proximal tubule",
+              "aliases": ["Kidney tubules", "Kidney tubule", "Renal tubules", "Renal tubule", "Proximal tubule", "Proximal renal tubule", "Small gland ducts", "Small ducts of glands", "Thyroid follicles", "Thyroid follicle"],
+              "explain": "Some cuboidal cells in kidney tubules absorb and secrete substances. Other valid sites can include small gland ducts and thyroid follicles; shape alone does not establish the exact function of a cell."
+            },
+            {
+              "id": "1.2.2-09",
+              "q": "Describe the arrangement and shape of cells in simple cuboidal epithelium as seen in a section.",
+              "a": "One layer of cells that are roughly as tall as they are wide",
+              "aliases": ["A single layer of roughly cube-shaped cells"],
+              "explain": "Simple refers to the number of layers. Cuboidal describes the approximate cell shape; the appearance can vary with the plane of section."
             }
           ],
           "scenario": {
