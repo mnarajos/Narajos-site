@@ -6967,7 +6967,6 @@ function showTopic(t,focus,route="learn"){
    if(pp?.ctx)h+='<p><a href="#lesson-'+pp.ctx.join("-")+'">Unfamiliar questions from '+esc(pp.name)+'</a></p>';
    return render(h,focus);
  }
- if(route==="learn")h+=(true?'<details class="gcse-teaching topic-more-practice"><summary id="gcse-teaching-heading">Teaching and worked examples</summary><ul class="gcse-teaching-links" data-topic-teaching></ul></details>':'<section class="gcse-teaching" aria-labelledby="gcse-teaching-heading"><h2 id="gcse-teaching-heading">Teaching and worked examples</h2><ul class="gcse-teaching-links" data-topic-teaching></ul></section>');
  var relatedPracticals=RPS.filter(function(r){return r[2]===t;});
  if(relatedPracticals.length)h+='<details class="topic-more-practice"><summary>Required practicals</summary><ul class="concepts">'+relatedPracticals.map(function(r){return rpItem(r);}).join("")+'</ul></details>';
  if(route==="revise")h+='<h2>Choose a question set</h2>';
@@ -7013,24 +7012,6 @@ function showTopic(t,focus,route="learn"){
  h+='</details>';
  if(window.NarajosTopicFinder)h+=window.NarajosTopicFinder.topicPractice(t, false);
  render(h,focus);
- if(route==="learn"){
-   var list=main.querySelector("[data-topic-teaching]");
-   import("/gcse/learning-directory.js").then(function({lessonsForTopic}){
-     if(!list.isConnected)return;
-     var lessons=lessonsForTopic(t.toUpperCase(),S.tier==="F");
-     if(!lessons.length){
-       list.parentElement.innerHTML=gcseDevelopment(T.title,"Learn",path+"?route=revise");
-       return;
-     }
-     list.innerHTML=(t==="b2"?'<li><a href="#subtopic-b2-digestion?route=learn">Digestive enzymes and bile</a></li><li><a href="#subtopic-b2-foodtests?route=learn">Food tests</a></li>':"")+lessons.map(function([id,title,year]){
-       var higher=/ · Higher Tier$/i.test(title);
-       return '<li><a href="'+esc(gcseLearnHref({id:id,year:year,route:"learn"}))+'">'+
-        esc(title.replace(/ · Higher Tier$/i,""))+(higher?htBadge():"")+'</a></li>';
-     }).join("");
-   }).catch(function(){
-     if(list.isConnected)list.parentElement.innerHTML='<p><a href="/science-catch-up/?topic='+t+'">Browse teaching</a></p>';
-   });
- }
 }
 
 /* ---------- Lesson ---------- */
