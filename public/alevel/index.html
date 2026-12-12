@@ -608,6 +608,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <link rel="stylesheet" href="/alevel/population-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/neural-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/glucose-evidence/learning.css">
+<link rel="stylesheet" href="/alevel/diversity-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/hiv-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/enzyme-rate-evidence/learning.css">
 <link rel="stylesheet" href="/alevel/auxin-evidence/learning.css">
@@ -708,6 +709,7 @@ main #setbox{border:0;padding:0}main #setbox>summary{display:none}
 <script src="/alevel/replication-evidence/learning.js"></script>
 <script src="/alevel/neural-evidence/learning.js"></script>
 <script src="/alevel/glucose-evidence/learning.js"></script>
+<script src="/alevel/diversity-evidence/learning.js"></script>
 <script src="/alevel/hiv-evidence/learning.js"></script>
 <script src="/alevel/enzyme-rate-evidence/learning.js"></script>
 <script src="/alevel/auxin-evidence/learning.js"></script>
@@ -2144,7 +2146,7 @@ DATA.a4={
    {"t":"cloze","tier":"F","alt":"a4-taxonomy-b1","q":"Complete the sentences about phylogenetic classification.","text":"Phylogenetic classification groups species by their {evolutionary} history. Two species that share a more recent common {ancestor} are more closely related. Their DNA base sequences and the amino acid sequences of their {proteins} are more {similar}.","extra":["different","habitats","lipids"],"why":"Closely related species have had less time since their common ancestor for mutations to build up."}
   ]},
 
- {id:"biodiv",title:"Biodiversity and the index of diversity",spec:"3.4.6",needs:[],key:["Biodiversity can relate to a range of habitats, from a small local habitat to the whole Earth.","<b>Species richness</b> is a measure of the number of different species in a community.","An <b>index of diversity</b> describes the relationship between the number of species in a community and the number of individuals in each species: <b>d = N(N − 1) ÷ Σn(n − 1)</b>, where N is the total number of organisms of all species and n is the number of each species.","Farming techniques (removing hedgerows, monoculture, pesticides, herbicides) reduce biodiversity. Conservation must be balanced with farming."],gate:"Species richness ignores how evenly individuals are spread; the index of diversity does not. That is the whole point of the formula.",st:1,
+ {id:"biodiv",title:"Biodiversity and the index of diversity",spec:"3.4.6",needs:[],key:["Biodiversity can relate to a range of habitats, from a small local habitat to the whole Earth.","<b>Species richness</b> is a measure of the number of different species in a community.","An <b>index of diversity</b> describes the relationship between the number of species in a community and the number of individuals in each species: <b>d = N(N − 1) ÷ Σn(n − 1)</b>, where N is the total number of organisms of all species and n is the number of each species. <a href='#practice-indiv' target='_blank' rel='noopener noreferrer'>Worked calculation and practice (opens in a new tab)</a>","Farming techniques (removing hedgerows, monoculture, pesticides, herbicides) reduce biodiversity. Conservation must be balanced with farming."],gate:"Species richness ignores how evenly individuals are spread; the index of diversity does not. That is the whole point of the formula.",st:1,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"From GCSE: what is biodiversity?","opts":["The variety of living things in an area","The number of trees in a forest","The mass of living things in an area","The size of a habitat"],"a":0,"why":"Biodiversity is the variety of all the different species in an area."},
    {"t":"mcq","tier":"F","q":"What is species richness?","opts":["The number of different species living together in a community","The number of individuals of each species found in the habitat","The total number of organisms in a habitat","The number of different alleles in a population"],"a":0,"fb":[null,"That is used in the index of diversity, but it is not species richness.","That is N in the formula.","That is genetic diversity."],"why":"Species richness counts species only."},
@@ -3894,7 +3896,7 @@ DATA.p3e={
  title:"Evaluating evidence",code:"Paper 3",paper:"Paper 3",
  note:"Each lesson gives a short, unfamiliar investigation. Use the information given – generic criticisms that do not fit the data score nothing.",
  concepts:[
- {id:"stock",title:"Which criticisms really apply?",spec:"Evaluation",needs:[],key:["Examiners report the same stock criticisms in almost every answer: ‘small sample’, ‘no statistical test’, ‘correlation is not causation’, ‘long-term effects unknown’.","They only earn marks when they <b>apply to the data in the question</b> – and many questions are written so that they do not.","Before writing a criticism, check: is it true here? Can I point to the evidence?","Strengths count too: a large sample, a control group or a significant test result support the conclusion."],gate:"Fewer than 1 in 100 students got full marks on a recent evaluation of biodiversity data – mostly because of generic answers.",st:1,
+ {id:"stock",title:"Which criticisms really apply?",spec:"Evaluation",needs:[],key:["Examiners report the same stock criticisms in almost every answer: ‘small sample’, ‘no statistical test’, ‘correlation is not causation’, ‘long-term effects unknown’.","They only earn marks when they <b>apply to the data in the question</b> – and many questions are written so that they do not.","Before writing a criticism, check: is it true here? Can I point to the evidence?","Strengths count too: a large sample, a control group or a significant test result support the conclusion."],gate:"Link each criticism to the evidence and explain how it limits the conclusion.",st:1,
   qs:[
    {"t":"mcq","tier":"F","warm":true,"q":"A study tested 5000 people. Is ‘the sample was too small’ a sensible criticism?","opts":["No – 5000 is a large sample","Yes – samples are always too small","Yes – it should be 50 000","Only if the people were adults"],"a":0,"why":"Check the numbers before writing a stock criticism."},
    {"t":"sort","tier":"F","q":"A study of 4000 adults over 10 years found that those who walked daily had 30% fewer heart attacks (P < 0.01). Sort each criticism.","cats":["Applies here","Does not apply here"],"items":[["The sample is too small",1],["No statistical test was done",1],["People who walk may also eat better, so diet could explain it",0],["The study was too short to see an effect",1],["It shows a correlation, not that walking causes fewer heart attacks",0]],"why":"The data give a large sample, a long study and a test result. Only the criticisms about other factors and causation fit."},
@@ -6890,6 +6892,7 @@ function isTransectEvidenceConcept(t,c){return t==='a7'&&!!c&&c.id==='fieldwork'
 function isAuxinEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='tropisms';}
 function isEnzymeEvidenceConcept(t,c){return t==='a1'&&!!c&&['enzfactors','enzfactors2'].includes(c.id);}
 function isHIVEvidenceConcept(t,c){return t==='a2'&&!!c&&c.id==='hiv';}
+function isDiversityEvidenceConcept(t,c){return t==='a4'&&!!c&&c.id==='biodiv';}
 function isGlucoseEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='glucose';}
 function isNeuralEvidenceConcept(t,c){return t==='a6'&&!!c&&c.id==='synapse';}
 function isReplicationEvidenceConcept(t,c){return t==='a1'&&!!c&&c.id==='replication';}
@@ -6970,7 +6973,7 @@ var _learnSeq=null;
    if(h)main.insertAdjacentHTML("beforeend",h);
   }
   function topicChallengeAvailable(t,c){
- return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isHardyExplorerConcept(t,c)&&!isCrossChallengeConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isGlucoseEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
+ return !(topicChallengeHref(t,c).startsWith("#challenge-")&&!isEnergyConcept(t,c)&&!isFractionationConcept(t,c)&&!isHaemoglobinConcept(t,c)&&!isADHEvidenceConcept(t,c)&&!isProductivityConcept(t,c)&&!isPopulationEvidenceConcept(t,c)&&!isHardyExplorerConcept(t,c)&&!isCrossChallengeConcept(t,c)&&!isReplicationEvidenceConcept(t,c)&&!isDiversityEvidenceConcept(t,c)&&!isGlucoseEvidenceConcept(t,c)&&!isNeuralEvidenceConcept(t,c)&&!isTransectEvidenceConcept(t,c)&&!isHIVEvidenceConcept(t,c)&&!isEnzymeEvidenceConcept(t,c));
 }
 function topicRouteNav(t,c,current){
  var osmosis=t==="a2"&&c.id==="osmosis";
@@ -7011,6 +7014,13 @@ function showHIVEvidence(params,focus){
  L=null;window._tc='a2';
  render('<p class="crumb"><a href="#topic-a2">← Topic 2</a></p><h1 id="hiv-evidence-heading">HIV intervention evidence</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a2-hiv">Return to your question</a></p>':'')+'<div id="hiv-evidence-pilot"></div><p><a href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a> · <a href="/alevel/independent-practice/immunity-evidence/">Immunity evidence practice</a></p>',focus);
  var host=$('#hiv-evidence-pilot');leaveOsmosisPilot=window.ALevelHIVEvidence.mount(host,{task:params.get('task')});
+ if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
+}
+function showDiversityEvidence(params,focus){
+ var returning=suspendedA1Lesson&&suspendedA1Lesson.lesson==='lesson-a4-biodiv';
+ L=null;window._tc='a4';
+ render('<p class="crumb"><a href="#topic-a4">← Topic 4</a></p><h1 id="diversity-evidence-heading">Biodiversity evidence</h1><p class="spec">AQA AS and A-level Biology · Challenge</p>'+(returning?'<p><a href="#lesson-a4-biodiv">Return to your question</a></p>':'')+'<div id="diversity-evidence-pilot"></div><p><a href="/alevel/independent-practice/diversity-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice (opens in a new tab)</a></p>',focus);
+ var host=$('#diversity-evidence-pilot');leaveOsmosisPilot=window.ALevelDiversityEvidence.mount(host,{task:params.get('task')});
  if(focus!==false)host.querySelector('#osm-task-heading')?.focus();
 }
 function showGlucoseEvidence(params,focus){
@@ -7102,7 +7112,7 @@ function showTopic(t,focus){
     var guidance=c.passage?'Passage guidance':'Review key ideas';
     h+='<div class="concept-links"><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">'+esc(c.practiceLabel||'Questions')+'</a><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">'+guidance+'</a>';
    }else h+='<div class="concept-links">'+(subtopicHasLearn(t,c)?'<a class="al-quiet-link" href="'+topicLearnHref(t,c)+'">Learn<span class="sr-only">: '+esc(c.title)+'</span></a><a class="al-quiet-link" href="#lesson-'+t+'-'+c.id+'">Revise<span class="sr-only">: '+esc(c.title)+'</span></a>':'<a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Review key ideas<span class="sr-only">: '+esc(c.title)+'</span></a>');
-   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isHardyExplorerConcept(t,c)||isCrossChallengeConcept(t,c)||isReplicationEvidenceConcept(t,c)||isGlucoseEvidenceConcept(t,c)||isNeuralEvidenceConcept(t,c)||isAuxinEvidenceConcept(t,c)||isTransectEvidenceConcept(t,c)||isHIVEvidenceConcept(t,c)||isEnzymeEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
+   if(t==='a2'&&c.id==='osmosis'||isGeneExpressionConcept(t,c)||isPlantConcept(t,c)||isEnergyConcept(t,c)||isNutrientConcept(t,c)||isProductivityConcept(t,c)||isProbeConcept(t,c)||isFingerprintConcept(t,c)||isImmunityConcept(t,c)||isFractionationConcept(t,c)||isHaemoglobinConcept(t,c)||isADHEvidenceConcept(t,c)||isPolymerConcept(t,c)||isPopulationEvidenceConcept(t,c)||isHardyExplorerConcept(t,c)||isCrossChallengeConcept(t,c)||isReplicationEvidenceConcept(t,c)||isDiversityEvidenceConcept(t,c)||isGlucoseEvidenceConcept(t,c)||isNeuralEvidenceConcept(t,c)||isAuxinEvidenceConcept(t,c)||isTransectEvidenceConcept(t,c)||isHIVEvidenceConcept(t,c)||isEnzymeEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="'+esc(topicChallengeHref(t,c))+'">Challenge<span class="sr-only">: '+esc(c.title)+'</span></a>';
    if(isGeneExpressionConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/gene-expression-evidence/">Independent Practice<span class="sr-only">: DNA and protein evidence</span></a>';
    if(isEnergyConcept(t,c))h+='<a class="al-quiet-link" href="#energy-practice">Independent Practice<span class="sr-only">: energy transfers</span></a>';
    if(isNutrientConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice<span class="sr-only">: nutrient cycles</span></a>';
@@ -7110,6 +7120,7 @@ function showTopic(t,focus){
    if(isAuxinEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/auxin-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: IAA evidence, opens in a new tab</span></a>';
    if(isEnzymeEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/enzyme-rate-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: enzyme-rate evidence, opens in a new tab</span></a>';
    if(isHIVEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: HIV evidence, opens in a new tab</span></a>';
+   if(isDiversityEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/diversity-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: community-diversity evidence, opens in a new tab</span></a>';
    if(isGlucoseEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/glucose-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: blood-glucose evidence, opens in a new tab</span></a>';
    if(isNeuralEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: neural signalling, opens in a new tab</span></a>';
    if(isReplicationEvidenceConcept(t,c))h+='<a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice<span class="sr-only">: replication evidence, opens in a new tab</span></a>';
@@ -7398,6 +7409,7 @@ function showCatchup(t,c,step,focus,returnRoute,fractionationReturn,adhReturn){
  if(isNutrientConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/nutrient-cycles/">Independent Practice: nutrient cycles</a></p>';
  if(isEnzymeEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/enzyme-rate-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: enzyme-rate evidence (opens in a new tab)</a></p>';
  if(isHIVEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/hiv-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: HIV evidence (opens in a new tab)</a></p>';
+ if(isDiversityEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/diversity-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: community-diversity evidence (opens in a new tab)</a></p>';
  if(isGlucoseEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/glucose-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: blood-glucose evidence (opens in a new tab)</a></p>';
  if(isNeuralEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/neural-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: neural signalling (opens in a new tab)</a></p>';
  if(isReplicationEvidenceConcept(t,c))practicalAction+='<p><a class="al-quiet-link" href="/alevel/independent-practice/replication-evidence/" target="_blank" rel="noopener noreferrer">Independent Practice: replication evidence (opens in a new tab)</a></p>';
@@ -8543,6 +8555,7 @@ function isLessonTeachingRoute(lesson,hash){
  if(isAuxinEvidenceConcept(lesson.t,lesson.c)&&/^auxin-evidence(?:\?|$)/.test(hash))return true;
  if(isEnzymeEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a1-(?:enzfactors|enzfactors2)(?:\?|$)/.test(hash))return true;
  if(isHIVEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a2-hiv(?:\?|$)/.test(hash))return true;
+ if(isDiversityEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a4-biodiv(?:\?|$)/.test(hash))return true;
  if(isGlucoseEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-glucose(?:\?|$)/.test(hash))return true;
  if(isNeuralEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a6-synapse(?:\?|$)/.test(hash))return true;
  if(isReplicationEvidenceConcept(lesson.t,lesson.c)&&/^challenge-a1-replication(?:\?|$)/.test(hash))return true;
@@ -8577,6 +8590,7 @@ function suspendedPracticalMatches(saved,hash){
  if(saved.lesson==='lesson-a6-tropisms'&&/^auxin-evidence(?:\?|$)/.test(hash))return true;
  if(/^lesson-a1-(?:enzfactors|enzfactors2)$/.test(saved.lesson)&&(/^(?:challenge-a1-(?:enzfactors|enzfactors2)|catchup-a1-(?:enzfactors|enzfactors2)\?from-enzyme=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a2-hiv'&&(/^(?:challenge-a2-hiv|catchup-a2-hiv\?from-hiv=)(?:\?|challenge-|$)/.test(hash)))return true;
+ if(saved.lesson==='lesson-a4-biodiv'&&(/^(?:challenge-a4-biodiv|catchup-a4-biodiv\?from-diversity=)(?:\?|diversity-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a6-glucose'&&(/^(?:challenge-a6-glucose|catchup-a6-glucose\?from-glucose=)(?:\?|glucose-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a6-synapse'&&(/^(?:challenge-a6-synapse|catchup-a6-synapse\?from-neural=)(?:\?|challenge-|$)/.test(hash)))return true;
  if(saved.lesson==='lesson-a1-replication'&&(/^(?:challenge-a1-replication|catchup-a1-replication\?from-replication=)(?:\?|challenge-|$)/.test(hash)))return true;
@@ -8713,6 +8727,7 @@ function route(focus){
  if((m=/^catchup-a6-adh\?from-adh=(challenge-(?:feedback|response|interpret|gradient|design))$/.exec(h)))return showCatchup("a6",DATA.a6.byId.adh,null,focus,null,null,m[1]);
  if((m=/^catchup-a1-(enzfactors|enzfactors2)\?from-enzyme=(challenge-(?:pattern|inference|design))$/.exec(h)))return showCatchup('a1',DATA.a1.byId[m[1]],null,focus,'challenge-a1-'+m[1]+'?task='+m[2]);
  if((m=/^catchup-a2-hiv\?from-hiv=(challenge-(?:pattern|inference|design))$/.exec(h)))return showCatchup('a2',DATA.a2.byId.hiv,null,focus,'challenge-a2-hiv?task='+m[1]);
+ if((m=/^catchup-a4-biodiv\?from-diversity=(diversity-(?:read|calculate|sample|decision))$/.exec(h)))return showCatchup('a4',DATA.a4.byId.biodiv,null,focus,'challenge-a4-biodiv?task='+m[1]);
  if((m=/^catchup-a6-glucose\?from-glucose=(glucose-(?:compare|response|limit|design))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.glucose,null,focus,'challenge-a6-glucose?task='+m[1]);
  if((m=/^catchup-a6-synapse\?from-neural=(challenge-(?:control|compare|direct|threshold|evaluate))$/.exec(h)))return showCatchup('a6',DATA.a6.byId.synapse,null,focus,'challenge-a6-synapse?task='+m[1]);
  if((m=/^catchup-a1-replication\?from-replication=(challenge-(?:prediction|first|second|third|evaluate))$/.exec(h)))return showCatchup('a1',DATA.a1.byId.replication,null,focus,'challenge-a1-replication?task='+m[1]);
@@ -8748,6 +8763,7 @@ function route(focus){
  if((m=/^challenge-a6-tropisms(?:\?(.*))?$/.exec(h))){var auxinParams=new URLSearchParams(m[1]||'');auxinParams.set('route','challenge');return showAuxinEvidence(auxinParams,focus);}
  if((m=/^challenge-a1-(enzfactors|enzfactors2)(?:\?(.*))?$/.exec(h)))return showEnzymeEvidence(m[1],new URLSearchParams(m[2]||''),focus);
  if((m=/^challenge-a2-hiv(?:\?(.*))?$/.exec(h)))return showHIVEvidence(new URLSearchParams(m[1]||''),focus);
+ if((m=/^challenge-a4-biodiv(?:\?(.*))?$/.exec(h)))return showDiversityEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a6-glucose(?:\?(.*))?$/.exec(h)))return showGlucoseEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a6-synapse(?:\?(.*))?$/.exec(h)))return showNeuralEvidence(new URLSearchParams(m[1]||''),focus);
  if((m=/^challenge-a1-replication(?:\?(.*))?$/.exec(h)))return showReplicationEvidence(new URLSearchParams(m[1]||''),focus);

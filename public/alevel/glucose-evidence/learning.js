@@ -43,6 +43,7 @@
     const id=Object.hasOwn(tasks,options.task)?options.task:'glucose-compare';
     host.classList.add('glucose-evidence');
     const unmount=pilot.mount(host,{...options,route:'challenge',task:id});
+    host.querySelector('.osm-eyebrow').textContent='Question '+(Object.keys(tasks).indexOf(id)+1)+' of '+Object.keys(tasks).length;
     host.querySelector('.osm-routes').innerHTML=`<a href="#catchup-a6-glucose?from-glucose=${id}">Learn</a><a href="#lesson-a6-glucose">Revise</a><a href="#challenge-a6-glucose?route=challenge&amp;task=${id}" aria-current="page">Challenge</a>`;
     return unmount;
   }};
