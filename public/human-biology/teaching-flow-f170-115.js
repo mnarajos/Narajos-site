@@ -162,14 +162,15 @@
     "A gene carries information for a functional product, such as this protein. The genome is the complete DNA set and includes genes and other DNA.",
     ["Compare a sequence carrying one set of instructions with the complete set."],
     "Return to the paragraph distinguishing genes from the genome.");
-  const project = Object.assign(T.written(
-    "A team uses the human reference genome to investigate a condition. Explain one way the reference can help, and why having a reference does not guarantee a treatment for every person with the condition.",
-    ["The reference supports comparisons that help locate or investigate genes associated with the condition.",
-     "Understanding an association can support research into tests or treatments, but does not itself demonstrate a successful treatment.",
-     "People's DNA and other influences on health vary; a reference is not an identical genome shared by everyone."],
-    "Comparing sequences with a reference can help researchers investigate genes associated with a condition. This is a starting point for research: it does not establish that a proposed treatment works or is suitable for every person. Accept another relevant use of the reference, linked to a sound limitation; all three illustrative points are not compulsory.",
-    ["Distinguish a research resource from evidence that a treatment works."]),
-    {id: "project-context", label: "Explain", reteach: "Return to the paragraph on what the Human Genome Project provides and what it cannot guarantee."});
+  const project = choice("project-context", "Apply",
+    "A team finds a DNA sequence difference by comparison with the human reference genome. Which conclusion is justified?", 1,
+    [["The comparison proves that a treatment for the condition will work.", "A sequence comparison is not a test of treatment effectiveness."],
+     ["The reference can support investigation of relevant genes, but further evidence is needed for a treatment claim.", ""],
+     ["Finding any difference means a reference sequence has no research use.", "Differences can be investigated using the reference as a comparison."],
+     ["A reference requires every person's genome to be identical to it.", "People's genomes vary. A reference supports comparison; it is not identical to everyone."]],
+    "The reference supports comparisons and gene research. An association or difference does not itself establish a cause or prove that a treatment works for a person.",
+    ["Distinguish a research resource from evidence that a treatment works."],
+    "Return to the paragraph on what the Human Genome Project provides and what it cannot guarantee.");
   Object.assign(lesson.guided, {id: "guided", label: "Apply", reteach: "Match each base with its complementary partner using the worked example."});
   Object.assign(lesson.apply, {id: "apply", label: "Explain", reteach: "Trace how each original strand guides a new complementary strand."});
   Object.assign(lesson.followup, {id: "followup", label: "Link", reteach: "Follow one original strand into a copied DNA molecule."});
@@ -180,10 +181,10 @@
     {type: "input", key: "gene-genome", heading: "A gene within a genome", explain: [2]},
     {type: "ask", id: "gene-context", q: gene},
     {type: "input", key: "copying", heading: "How does pairing preserve information?", explain: [3]},
-    {type: "ask", id: "apply", heading: "Explain it independently", q: lesson.apply},
     {type: "ask", id: "followup", q: lesson.followup},
     {type: "input", key: "genome-project", heading: "What can a reference genome help us do?", explain: [4]},
-    {type: "ask", id: "project-context", heading: "Use the idea in research", q: project}
+    {type: "ask", id: "project-context", heading: "Use the idea in research", q: project},
+    {type: "ask", id: "apply", heading: "Explain copying independently", reteachInput: "copying", q: lesson.apply}
   ];
   delete lesson.activate;
   lesson.skipModelTeachingDiagram = true;
