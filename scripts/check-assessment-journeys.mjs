@@ -155,7 +155,6 @@ export async function checkAssessmentJourneys(browser,base) {
     assert.equal(await feedback.locator("[data-feedback-animate]").count(),0);
 
     await openElement("hint");
-    await gcse.locator("#question-help summary").press("Enter");
     await gcse.locator("#hint").click();
     assert(await gcse.locator("#hintbox").isVisible());
     await answer(element);
@@ -175,8 +174,8 @@ export async function checkAssessmentJourneys(browser,base) {
     assert(retry>0,"The missed question must be scheduled again");
     await gcse.evaluate(index=>window.__k.jump(index),retry);
     await answer(element);
-    await expectCorrect("corrected");
-    assert.equal(await title.innerText(),"You corrected your mistake!");
+    // The returned question gets the same unqualified praise; the first attempt stays recorded as a correction.
+    await expectCorrect();
     assert.equal((await evidence()).corrected,1);
     assert.equal((await evidence()).independent,0);
 
@@ -207,8 +206,9 @@ export async function checkAssessmentJourneys(browser,base) {
       }]
     ]){
       await gcse.goto(base+route,{waitUntil:"domcontentloaded"});
-      await gcse.locator("#question-help summary").press("Enter");
-      await gcse.locator("#dk").press("Enter");
+      // Multiple choice has Show answer in the button row; other question types keep the fold-out.
+      if(await gcse.locator("#question-help").count()){await gcse.locator("#question-help summary").press("Enter");await gcse.locator("#dk").press("Enter");}
+      else await gcse.locator("#help-answer").press("Enter");
       assert.equal(await title.innerText(),"Explanation");
       assert(await title.evaluate(el=>document.activeElement===el));
       assert.doesNotMatch(await feedback.innerText(),/No worries|No problem|Reteach:/i);
