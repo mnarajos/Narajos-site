@@ -264,6 +264,45 @@
     ["The scan shows structure and the test shows the effect on function", "Both show exactly the same information", "Only the scan is needed to diagnose a problem", "Only the flow test shows where the artery is"], 0,
     "Anatomy and physiology together show what is changed and what effect it has.", "What does each test add?");
 
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-cardiac-delay-timing",
+  "unit": "f170",
+  "area": 2,
+  "section": "2.1.2",
+  "catchup": "2.1.2",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "Electrical activity starts normally in the SA node and reaches the AV node. The signal still passes through the AV node, but with a longer delay. Other conduction intervals are unchanged. Explain the expected change in the timing of ventricular contraction, and why this does not show that a heart valve has failed.",
+  "markPoints": [
+    "Ventricular contraction follows atrial activation after a longer interval because the AV-node delay has increased.",
+    "The observation concerns electrical conduction; valves control blood flow in response to pressure differences, so changed timing alone does not establish valve failure."
+  ],
+  "model": "With the other intervals unchanged, the ventricles contract later relative to atrial activation. The AV node carries an electrical signal. A heart valve opens or closes with pressure differences, so evidence about the node delay does not by itself show a faulty valve.",
+  "explain": "Use the stated timing assumption. Do not confuse the AV node with an atrioventricular valve or infer that the ventricles stop when the signal is delayed but still passes.",
+  "markNotes": [
+    {
+      "accept": [
+        "A longer atrial-to-ventricular interval under the stated conditions."
+      ],
+      "notEnough": [
+        "The heart changes, without specifying the relative timing."
+      ]
+    },
+    {
+      "accept": [
+        "Electrical conduction and pressure-driven valve function are different, so more evidence is needed for valve failure."
+      ],
+      "notEnough": [
+        "The valve delays the electrical signal."
+      ]
+    }
+  ],
+  "misconception": "Use the stated timing assumption. Do not confuse the AV node with an atrioventricular valve or infer that the ventricles stop when the signal is delayed but still passes.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 2.1.2 heart and circulation
   Q("hs-double", "2.1.2", "core", "Why is human circulation called a double circulation?",
     ["Blood passes through the heart twice in each complete circuit", "Blood travels in two separate sets of vessels that never join", "The heart has two chambers only", "Blood is filtered twice, once in the lungs and once in the kidneys"], 0,
