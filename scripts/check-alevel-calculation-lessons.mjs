@@ -5,7 +5,7 @@ import { servePublic } from './browser-test-site.mjs';
 
 // Index of diversity, production and efficiency, and dilutions: every step takes
 // its right answer, and a typical wrong answer gets specific feedback.
-const lessons = [['a4', 'biodiv', 'a4biodiv'], ['a5', 'productivity', 'a5prodeff'], ['a6', 'glucal', 'a6dilution'], ['a6', 'muscle', 'a6sarcomere']];
+const lessons = [['a4', 'biodiv', 'a4biodiv'], ['a5', 'productivity', 'a5prodeff'], ['a6', 'glucal', 'a6dilution'], ['a6', 'muscle', 'a6sarcomere'], ['a6', 'taxes', 'a6taxes']];
 const { server, base } = await servePublic();
 let browser;
 try {
@@ -51,7 +51,7 @@ try {
       await page.close();
     }
   }
-  console.log('A-level calculation lessons: index of diversity, production and efficiency, dilutions and sarcomeres verified at phone and desktop widths.');
+  console.log('A-level calculation lessons: index of diversity, production and efficiency, dilutions, sarcomeres and choice-chamber data verified at phone and desktop widths.');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));
