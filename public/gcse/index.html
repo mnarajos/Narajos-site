@@ -4718,6 +4718,15 @@ function showAnswerHelp(){
  var retry=$("#retry-current");if(retry)retry.hidden=true;
  $("#continue-help").hidden=false;box.focus({preventScroll:true});
 }
+/* Show answer on a multiple-choice question is a checked reveal: the answer and explanation appear in the feedback box,
+   the reveal is recorded, and the question comes back later in the lesson. */
+function showAnswerChecked(){
+ var cur=L.cur,f=$("#qf");if(!(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect)))return;
+ L.phase="q";cur.lastIncorrect=false;cur.tryAgain=null;cur.hinted=true;cur.answerRevealed=true;
+ var b=$("#help-answer");if(b)b.hidden=true;var h=$("#hint");if(h)h.hidden=true;
+ dontKnow();
+ var right=$('.opt[data-i="'+cur.q.a+'"]',f);if(right){right.classList.add("right");var mk=$(".mark",right);if(mk)mk.textContent="✓ Correct answer";}
+}
 function teachingForQuestion(q,q0){
  if(!isSk()&&L.c&&L.c.key&&L.c.key.length)return '<details class="question-help"><summary>Reteach: lesson key ideas</summary><ul>'+L.c.key.map(function(k){return '<li>'+rich(k)+'</li>';}).join("")+'</ul></details>';
  var method=isSk()?SKH[L.slop.id]:(q0.t==="gen"?SKH[q0.g]:"");
@@ -7142,7 +7151,7 @@ function showQ(){
  if(q.t==="short")L.cur.compareDraft=NarajosAssessment.bindWrittenDraft(q.q,$("#sa"));
  if(q.t==="order")drawOrder(false);
  var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="square")wireSquare(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
- $("#hint").onclick=showHint;if(L.cur.supportStandard){$("#help-answer").onclick=showAnswerHelp;$("#continue-help").onclick=function(){
+ $("#hint").onclick=showHint;if(L.cur.supportStandard){$("#help-answer").onclick=function(){if(current.q.t==="mcq"&&!L.rvMode)showAnswerChecked();else showAnswerHelp();};$("#continue-help").onclick=function(){
   if(!L.rvMode){
    if(!L.cur.pastRecorded){(L.past=L.past||[]).push({q:L.cur.q,q0:L.cur.q0});L.cur.pastRecorded=true;}
   }
@@ -7533,7 +7542,7 @@ function check(){
  var fb=$("#fb");fb.className="fb "+(written||L.dk?"dk":ok?"good":"bad");
  var explanation=q.why&&(L.dk||(ok&&!q.answerInWhy))?'<p>'+fmt(q.why)+'</p>':'';
  fb.innerHTML='<h2 tabindex="-1">'+(head||"Not quite.")+'</h2>'+
-  (L.dk?dkAnswer(q):'')+explanation+
+  (L.dk&&!(q.t==="mcq"&&L.cur.answerRevealed)?dkAnswer(q):'')+explanation+
   (!ok&&L.mtype?'<p><span class="mtype">'+esc(L.mtype)+'</span></p>':'')+
   (note?'<p>'+fmt(note)+'</p>':'')+
   (L.dk?reteachHTML(q0.t==="gen"?q:q0,Boolean(explanation)):'')+

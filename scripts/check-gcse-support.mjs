@@ -164,8 +164,19 @@ try {
   await load('b1','cells',rootHair);
   await page.locator('input[name=a][value="2"]').press('Space');
   await page.locator('#act').press('Enter');
-  await useHelp();
-  await onePrimaryContinue();
+  // Show answer on multiple choice is a recorded reveal: the answer and explanation appear, and the question returns.
+  await hint().press('Enter');
+  await page.clock.fastForward(9999);
+  assert(!(await help().isVisible()), 'Show answer waits ten seconds after Hint');
+  await page.clock.fastForward(1);
+  await help().tap();
+  assert.match(await page.locator('#fb').innerText(), /^Explanation/);
+  assert.match(await page.locator('.opt.right').innerText(), /Correct answer/, 'Show answer gives the answer');
+  assert.equal(await page.locator('.opt.right').count(), 1, 'Show answer marks the correct option');
+  assert.equal(await page.locator('#fb [data-learning-feedback]').count(), 0, 'A shown answer is not praised as checked');
+  assert.equal(await page.evaluate(() => NarajosAssessment.lessonEvidence(window.__k.L()).independent), 0, 'A shown answer earns no independent credit');
+  assert.equal(await page.evaluate(() => window.__k.L().queue.filter(q => q.q === 'Root hair cells grow underground. Why do they have no chloroplasts?').length), 2, 'A question whose answer was shown returns');
+  assert.equal(await page.getByRole('button', {name:'Try again', exact:true}).count(), 0);
 
   await load('b1','cells',rootHair);
   await page.locator('input[name=a][value="2"]').press('Space');

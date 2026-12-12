@@ -631,7 +631,8 @@ export async function checkGCSECatchup(browser, base) {
     await page.locator("#hint").press("Enter");
     assert(await page.locator("#hintbox").isVisible());
     await revisionHelp.press("Enter");
-    assert(await page.locator("#helpbox").isVisible());
+    assert(await page.locator("#fb").isVisible());
+    assert.match(await page.locator("#fb").innerText(), /^Explanation/);
     assert(!(await revisionHelp.isVisible()));
     await page.reload();
     await page.getByText("Mitochondria", {exact: true}).click();
