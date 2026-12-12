@@ -205,7 +205,7 @@ the source check is not an exhaustive rendered-site audit. Sources include the
 | Objective and AQA scope | Existing provision and decision to verify | Priority |
 |---|---|---|
 | **1. Unfamiliar polymer and enzyme specificity** · 3.1.1–3.1.2 / 3.1.4.2 | At baseline, `polysac` and `enzymes` explained known structures and active sites; `polysac`, `ctx1` and `pass1` supplied chitin, invertase and lactose application, but the inspected worked-to-independent comparison, sustained evidence sequence and separate assignment were incomplete. The deployed package adds these while retaining the existing resources and `#exam-causal`. | P1 at baseline; reassess remaining scope |
-| Molecular bonds, sugars and tests · 3.1.1–3.1.2 | L/R `monopoly`, `sugars`, `polysac`, `tests` and the existing figures. RP11 and `/alevel/glucose-calibration/` teach standards and both Benedict's methods; their seven calibration-design and nine Apply tasks already provide substantial evidence practice, linked from the practical Challenge in [#261](https://github.com/mnarajos/Narajos-site/pull/261). `#lesson-a1-tests` includes mixed sugars. Check further qualitative-test evidence and whether a separate book-work assignment is needed; its timing is unverified. | P2? for qualitative-test evidence; U otherwise |
+| Molecular bonds, sugars and tests · 3.1.1–3.1.2 | L/R `monopoly`, `sugars`, `polysac`, `tests` and the existing figures. RP11 and `/alevel/glucose-calibration/` teach standards and both Benedict's methods; their seven calibration-design and nine Apply tasks already provide substantial evidence practice, linked from the practical Challenge in [#261](https://github.com/mnarajos/Narajos-site/pull/261). `#lesson-a1-tests` includes mixed sugars. The 12 December review confirms existing mixture/hydrolysis and lactose-control reasoning; retain these rather than creating another question bank. Correct the negative-result, quantitative-estimate and clinical-control overclaims as recorded below. A longer multi-assay book-work assignment remains unverified. | Correct targeted inference; no additional P2 established by this review; wider assignment U |
 | Lipids · 3.1.3 | L/R `lipids`, with ester/bilayer/oxidation figures and a hot-spring membrane question. RP4 Challenge and practice apply membrane ideas but are mainly practical evidence, not a demonstrated lipid-structure assignment. Check wider matching work before ranking. | U |
 | Protein structure and function · 3.1.4.1 | L/R `proteins` and `ctx1`; `pass1b` has eight spider-silk questions after its warm-up, including calculations, structure–function reasoning and evaluation. `#exam-essaywriting` includes a guided protein comparison. Preserve these and `#exam-causal`; check the passage's suitability and duration as an assignment before adding work. | U; P3? if further assignment is needed |
 | Enzyme rates and inhibition · 3.1.4.2 / RP1 | L/R `enzymes`, `enzfactors`, `enzfactors2`, `#exam-causal`, RP1 and the enzyme model. `ctx1`, the lactose passage and `#exam-investigations` provide demanding applications. The RP1 practice hash opens an in-page application and `/teaching/enzyme-investigations/alevel/` offers a saturation model; neither is established as the longer book-work assignment. Check progressive inhibitor-data evidence and assignment scope before adding work. | P2? |
@@ -907,3 +907,37 @@ The RP2 simulation's Apply section contains eight tasks on cell stages, indices,
 Population, transect, auxin and neural evidence assignments from #305, #312, #311 and #310 are merged; the older objective rows describing those packages as missing or pending are historical. Muscle contraction already includes six Challenge tasks; a separately assignable muscle activity and its duration remain unverified. RP12 Apply includes interpretation and a written evaluation, but its timing and suitability as a longer book-work assignment are unverified.
 
 A targeted precision correction specifies complete receptor blockade for the muscle question's stated outcome; qualifies the RP12 transect P-value interpretation by its assumptions and possible spatial dependence; and identifies glycerol and three fatty acids as a triglyceride rather than a description of all lipids. These corrections do not establish complete specification coverage. Existing simulation and site tests were run; consult the integration PR for final checks and deployment. Multi-species biodiversity evidence, lipid transfer, and the remaining direct Challenge development states need further investigation against existing resources before deciding whether new content is justified.
+
+
+### Biochemical-test and lactose inference precision · 12 December 2026
+
+AQA 7401/7402 §§3.1.2–3.1.4.1; source baseline `f4674904`. The existing 15
+biochemical-test questions, 12 lactose-passage questions, mixed contexts, visuals
+and RP11 already provide useful method and application work. Preserve them.
+This review does not justify another broad test bank.
+
+**Correct:** the negative-test question now specifies glucose/sucrose, detectable
+concentrations and valid tests; its two keyed indices remain 0/0. Learn and
+feedback distinguish non-detection from proof of absence. The clinical-control
+question retains its keyed glucose comparison, but a normal response supports
+rather than uniquely proves the hydrolysis explanation or a diagnosis. Its new
+hints separate hydrolysis, absorption and the glucose response. The calibration
+explanation now requires a matched method and validated range and describes a
+numerical estimate with uncertainty. The unsupported “every paper” frequency
+claim is removed. Existing question positions, figures, calculation variants,
+practical links, support behaviour and progress handling remain.
+
+Checked sources: [AQA biological molecules](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/biological-molecules)
+requires interpretation of reducing/non-reducing sugar, starch, biuret and
+emulsion tests. [MedlinePlus lactose-tolerance tests](https://medlineplus.gov/lab-tests/lactose-tolerance-tests/)
+describes possible test outcomes and limitations; the site does not turn this
+teaching comparison into clinical diagnosis. No external question/data is copied.
+
+Focused Chromium checks passed at 320/1280px for preserved counts/keys, both
+stages, wrong/correct feedback, authored hints, keyboard selection, checked
+Learn returns, feedback restoration, scoped axe and reflow. Rendered narrow
+feedback was inspected. Broader Topic 1 precision and site validation are
+recorded with the package PR. This is a bounded scientific correction, not a
+completed audit of every qualitative-test task, validated classroom timing or
+learning-outcome evidence. #615 owns the separate biodiversity route work;
+reconcile the register after integration. Topic 8 remains paused.
