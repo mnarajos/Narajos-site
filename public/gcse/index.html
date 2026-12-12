@@ -4599,8 +4599,8 @@ function hintWait(sec){
  clearTimeout(window.__hintT);
  var hint=$("#hint"),help=$("#help-answer"),box=$("#hintbox"),answer=$("#helpbox");
  var cur=L.cur;
- if(hint){hint.hidden=false;hint.disabled=!window.__ksNoSupportWait;
-  if(hint.disabled)window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&hint.isConnected)hint.disabled=false;},sec*1000);}
+ if(hint){hint.hidden=false;hint.disabled=true;
+  window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&hint.isConnected)hint.disabled=false;},sec*1000);}
  if(help)help.hidden=!window.__ksNoSupportWait;
  if(box)box.hidden=true;
  if(answer)answer.hidden=true;
