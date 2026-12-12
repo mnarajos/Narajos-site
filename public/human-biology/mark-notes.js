@@ -6,6 +6,10 @@
 "use strict";
 var db=window.KeystoneHumanChallenges;if(!db)return;
 var notes={
+"f170-phage-entry-evidence":[
+ [["later detection inside cells is not a direct measurement of attachment","less intracellular material does not prove fewer particles bound"],["type B attached less well (without qualification)"]],
+ [["less delivery even if attachment was similar","detectable material could change after entry"],["something else happened (without identifying a possible step)"]],
+ [["compare bound particles under comparable conditions: fewer supports reduced attachment; similar counts leave later steps possible","another sound observation distinguishing attachment from a later step, with an appropriately qualified interpretation"],["do another test (without specifying an observation)","a binding count proves a unique cause"]]],
 /* ---------- Six- and nine-mark questions ---------- */
 "health-care-records":[
  [["staff in different services can see results quickly","less delay getting results or histories"],["it is better","it is more modern"]],
