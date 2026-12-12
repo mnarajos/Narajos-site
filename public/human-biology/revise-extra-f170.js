@@ -238,6 +238,54 @@
     "What does the organoid lack?");
 
   // ---------------------------------------------------------------- Area 2
+  // Original ordinary examination application; written responses use self-review.
+  db.questions.push({
+  "id": "f170-physiologist-setting-purpose",
+  "unit": "f170",
+  "area": 2,
+  "section": "2.1.1",
+  "catchup": "2.1.1",
+  "type": "written",
+  "level": "apply",
+  "samAligned": false,
+  "stem": "A general wellbeing clinic and a sports team both record heart-rate responses during a standard activity. Suggest a useful purpose for each setting, and explain why the measurement alone does not determine one plan suitable for everyone.",
+  "markPoints": [
+    "The clinic can use the response with other information to help plan suitable activity for wellbeing.",
+    "The sports team can monitor training responses and discuss adjustments to training with the athlete and coach.",
+    "Individual circumstances, goals and other relevant findings are needed; the same measurement can serve overlapping purposes."
+  ],
+  "model": "The clinic could use the response to help plan suitable activity for the person. The sports team could use it to review training and discuss adjustments. Health, goals and other findings differ between people, so one response cannot determine a universal plan.",
+  "explain": "Accept other realistic purposes linked to the two settings. A clinic can support performance and a sports service can support health: the distinction is contextual, not an absolute division of roles.",
+  "markNotes": [
+    {
+      "accept": [
+        "Suitable activity or health support matched to the person."
+      ],
+      "notEnough": [
+        "They measure pulse, without saying how it is used."
+      ]
+    },
+    {
+      "accept": [
+        "Review of training or performance with athlete and coach."
+      ],
+      "notEnough": [
+        "Sport makes heart rate better, without a role for the measurements."
+      ]
+    },
+    {
+      "accept": [
+        "Different needs, conditions or goals require individual interpretation."
+      ],
+      "notEnough": [
+        "A single result proves everyone needs the same programme."
+      ]
+    }
+  ],
+  "misconception": "Accept other realistic purposes linked to the two settings. A clinic can support performance and a sports service can support health: the distinction is contextual, not an absolute division of roles.",
+  "hintCue": "Link each biological feature or process to its consequence in this case."
+});
+
   // 2.1.1 anatomy and physiology
   Q("ap-ecg", "2.1.1", "core", "An ECG records the electrical activity of the heart over time. What kind of information does it give?",
     ["Physiological information about how the heart is working", "Anatomical information about the shape of the valves", "The exact position of the heart in the chest", "The number of chambers in the heart"], 0,

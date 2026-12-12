@@ -303,6 +303,7 @@
     const k = kit.begin("f170/2.1.1");
     if (!k) return;
     const { lesson, mc } = k;
+    lesson.further = [...(lesson.further || []), ["challenge/f170/f170-physiologist-setting-purpose", "Apply: physiologist roles"]];
     lesson.apply.reteach = "Compare the conditions of the two readings. Then say what must be kept the same for a fair comparison.";
 
     const pre = mc("pre", "", "What does a person's pulse rate measure?", 0,
@@ -382,6 +383,10 @@
       { type: "input", key: "anatomy", review: [1], heading: "Structure and function", paragraphs: [lesson.explain[0]], figures: FIGS["f170/2.1.1/0"] },
       { type: "ask", id: "split", q: split },
       { type: "set", id: "function", heading: "Anatomy or physiology?", reteachInput: "anatomy", qs: set1 },
+      { type: "input", key: "roles", heading: "How does the purpose change with the setting?", paragraphs: [
+        "In health and social care, a physiologist might measure lung function or record the heart's electrical activity and share the findings with the care team to support assessment or monitor change. The role depends on the service and the practitioner's training; one measurement does not establish every possible cause.",
+        "In a general wellbeing clinic, an exercise physiologist might assess responses to activity and use the person's circumstances to help plan suitable physical activity. In sport, a physiologist might monitor an athlete's responses to training and discuss adjustments with the athlete and coach. The same measurement can serve different purposes, and the settings can overlap."
+      ]},
       { type: "input", key: "context", review: [2], heading: "Measurements and context", paragraphs: [lesson.explain[1], lesson.explain[2]], figures: FIGS["f170/2.1.1/1"] },
       { type: "set", id: "context", heading: "Compare readings fairly", reteachInput: "context", qs: set2 },
       { type: "ask", id: "recap", heading: "Check the lesson", q: recap },
