@@ -131,8 +131,9 @@ repair #478 have been safely integrated or otherwise sequenced.
 
 Authority: the current [AQA §3.4.6](https://www.aqa.org.uk/subjects/biology/a-level/biology-7402/specification/subject-content/genetic-information-variation-and-relationships-between-organisms)
 requires calculating and interpreting d = N(N − 1) / Σn(n − 1), and balancing
-conservation and farming. Assessment references need checking before authoring
-new tasks. Do not silently substitute a different Simpson index, claim a value
+conservation and farming. The official [June 2023 AS Paper 1](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-QP-JUN23.PDF), Q7.1–7.3, and its [mark scheme](https://filestore.aqa.org.uk/sample-papers-and-mark-schemes/2023/june/AQA-74011-MS-JUN23.PDF) were rechecked on 12 December: they combine definitions, biological-data comparison, sampling reach and conservation/production trade-offs. Their soil/DNA context and numerical data must not be reused. The reported index is not identified as the specified reciprocal index; do not transplant its scale. The mark scheme’s inference from SD-bar overlap is not a general statistical rule.
+
+Do not silently substitute a different Simpson index, claim a value
 is bounded by species richness, infer statistical significance from two indices,
 or treat within-plot quadrats as independent management replicates. Counts and
 sampling units must be explicit; label invented data simulated. This is a
