@@ -6249,7 +6249,7 @@ function slopFinish(){
 function startSlop(sk,example){
  // A speed question needs the conduction-speed example within the combined nerve skill.
  if(sk.id==="nerve"&&suspendedA1Lesson&&suspendedA1Lesson.practice==="practice-nerve")example="cv";
- L={slop:sk,t:sk.t,queue:[],total:0,i:-1,first:new Map(),retried:new Set(),phase:"ex",n:0,right:0,tier:S.tier,lv:1,streak:0,lvWrong:false,maxLv:1,top:0,seenQ:{},targetExample:example||null};showSlopExample(sk);}
+ L={slop:sk,t:sk.t,queue:[],total:0,i:-1,first:new Map(),retried:new Set(),phase:"ex",n:0,right:0,tier:S.tier,lv:1,streak:0,lvWrong:false,maxLv:1,top:0,seenQ:{},targetExample:example||null};if(restoreSlop(sk))return;showSlopExample(sk);}
 function showSlopExample(sk){
  var q=L.targetExample==="consumer"?GEN.npp(true):genQ({g:L.targetExample||sk.id,h:false});L.ex=q;L.exShape=qShape(q);L.exQ=q.q;var ans=q.t==="num"?String(q.a)+(q.unit?" "+q.unit:""):q.opts?plain(q.opts[q.a]):"";
  var bk0=ORIGIN&&ORIGIN.h!==""?ORIGIN:{h:"practice",label:"Back to Skills practice"},h='<p class="crumb"><a href="#'+bk0.h+'">← '+esc(bk0.label.replace(/^Back to /,""))+'</a></p><h1>'+esc(sk.name)+'</h1>'+(sk.id==="logs"?'<div class="note"><p><b>Optional warm-up: Why a log scale in biology?</b> A short lesson on reading log scales: the same graph on a normal and a log scale, tapping where numbers go, bacteria, HIV, and antibodies. Taking A-level Maths and confident with logs? Skip it.</p><p><a class="btn" href="#lesson-p3s-logscale">Do the warm-up first</a></p></div>':'')+'<p class="lead">Start here. This one is worked through for you. Then you try some, starting with the easiest. They get harder one step at a time, and if one goes wrong, the next one is easier.</p>'+
@@ -7564,7 +7564,7 @@ window.addEventListener("popstate",function(e){
  if($(".lvdlg")){guardOn();return;}
  var canBack=L.slop?L.i>0:L.phase!=="intro";
  if(canBack){goBack();guardOn();return;}
- if(L&&!L.fin){askLeave({stay:guardOn,leave:function(){history.back();}});return;}
+ if(L&&!L.fin){if(siteWorkSaved()){siteLeaveAllowed=true;history.back();return;}askLeave({stay:guardOn,leave:function(){history.back();}});return;}
  history.back();});
 function askLeave(o){var d=document.createElement("div");d.className="lvdlg";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","lvh");
  d.innerHTML='<div class="lvbox"><h2 id="lvh">Leave this lesson?</h2><p>Your answers in this lesson so far will not be saved.</p><div class="actions"><button type="button" class="btn primary" id="lvstay">Keep going</button><button type="button" class="btn" id="lvgo">Leave</button></div></div>';
@@ -8186,6 +8186,7 @@ function startCards(k,direct){
  var paper=PAPERS.find(function(p){return p.id===k;});
  var deck=paper?mixDeck(paperDecks(paper)):CARDS[k];
  F={k:k,q:shuffle(deck),n:deck.length,done:0,cur:null,phase:"q",hist:[],missed:new Set(),accepted:new Set(),direct:!!paper||direct===true};
+ restoreDeck(deck);
  guardOn();
  if(F.direct)showCard();
  else countdown(backHref(k),showCard);
@@ -8196,7 +8197,7 @@ var F=null;
 /* Reverse cards: key word shown, pupil gives the definition and marks it themselves */
 var RV=null;
 function revDef(c){var d=String(c[0]);return d.indexOf("…")>=0?d.replace("…",c[1]):d;}
-function startRev(k){stopTimer();L=null;RV={k:k,q:shuffle(CARDS[k].slice()),n:CARDS[k].length,done:0,cur:null,tries:0};guardOn();countdown(backHref(k),showRev,true);}
+function startRev(k){stopTimer();L=null;RV={k:k,q:shuffle(CARDS[k].slice()),n:CARDS[k].length,done:0,cur:null,tries:0};restoreRev();guardOn();countdown(backHref(k),showRev,true);}
 function showRev(){
  var back=backHref(RV.k);
  if(!RV.q.length){render('<p class="crumb"><a href="'+back+'">← Back</a></p><div class="fb"><h1>'+KeystoneFeedback.markup("complete",{label:"Set complete",animate:true})+'</h1><p>You reviewed all '+RV.n+' definitions. Cards you marked “Not yet” came back for another look.</p></div><p><button type="button" class="btn primary big" id="again">Do the set again</button></p><p><a class="btn big" href="'+back+'">Back</a></p>');$("#again").onclick=function(){startRev(RV.k);};return;}
@@ -8231,7 +8232,7 @@ function cardResult(r){KSReview.trackExisting(F.k,F.cur,r==="exact"||r==="near",
 
 /* Brainstorm: name as many as you can in a chosen time */
 function showBrainMenu(){stopTimer();L=null;
- var h='<p class="crumb"><a href="'+(ORIGIN&&ORIGIN.h==="flashcards"?"#flashcards":"#paper-p3")+'">← '+(ORIGIN&&ORIGIN.h==="flashcards"?"Flashcards":"Paper 3")+'</a></p><h1>Brainstorm</h1><p class="lead">Choose a category and a time. Type as many examples from the specification as you can. Nothing is saved – it is just for you.</p>';
+ var h='<p class="crumb"><a href="'+(ORIGIN&&ORIGIN.h==="flashcards"?"#flashcards":"#paper-p3")+'">← '+(ORIGIN&&ORIGIN.h==="flashcards"?"Flashcards":"Paper 3")+'</a></p><h1>Brainstorm</h1><p class="lead">Choose a category and a time. Type as many examples from the specification as you can. Leave and it resumes where you stopped – it is just for you.</p>';
  h+='<fieldset class="bstime"><legend>Time</legend>'+[30,60,90,120].map(function(t,i){return '<label class="schip"><input type="radio" name="bt" value="'+t+'"'+(i===1?' checked':'')+'><span>'+(t<60?t+" s":(t/60)+" min")+'</span></label>';}).join("")+'</fieldset>';
  h+='<h2>Choose a category</h2><p class="sklinks">'+BRAIN.map(function(b){return '<button type="button" class="btn" data-b="'+b.id+'">'+esc(b.name)+' ('+b.a.length+')</button>';}).join("")+'</p>';
  h+='<p><a href="#flashcards">All flashcard decks</a></p>';
@@ -8239,11 +8240,13 @@ function showBrainMenu(){stopTimer();L=null;
 var B=null;
 function startBrain(id,secs){stopTimer();var cat=BRAIN.filter(function(x){return x.id===id;})[0];
  countdown("#brain",function(){startBrain0(id,secs);},false,{label:"✕ Stop",head:'<h1>'+esc(cat.name)+'</h1><p class="lead">'+esc(cat.prompt)+'</p>'});}
-function startBrain0(id,secs){stopTimer();var cat=BRAIN.filter(function(x){return x.id===id;})[0];B={cat:cat,found:[],left:secs,secs:secs,over:false};guardOn();
+function startBrain0(id,secs){stopTimer();var cat=BRAIN.filter(function(x){return x.id===id;})[0];B={cat:cat,found:[],left:secs,secs:secs,over:false};var savedBrain=takeAct("brain:"+id+":"+secs);if(savedBrain&&savedBrain.found&&savedBrain.left>0){B.found=savedBrain.found.filter(function(i){return cat.a[i];});B.left=savedBrain.left;}guardOn();
  var h='<p class="crumb"><a href="#brain">✕ Stop</a></p><h1>'+esc(cat.name)+'</h1><p class="lead">'+esc(cat.prompt)+'</p><p class="timer" id="tm" aria-live="off">'+secs+' s</p>'+
   '<form id="bf" novalidate><label class="numlab" for="bin">Type one, then press Enter</label><div class="numrow"><input id="bin" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div><p id="msg" class="msg" aria-live="polite"></p>'+
   '<div class="actions"><button class="btn primary big" type="submit">Add</button><button class="btn big" type="button" id="bstop">I’ve finished</button></div></form><p class="spec" id="bcount" role="status" aria-atomic="true">Found: 0</p><ul class="bfound" id="bfound"></ul>';
  render(h,false);var inp=$("#bin");inp.focus();
+ $("#tm").textContent=B.left+" s";
+ if(B.found.length){B.found.forEach(function(hit){var li=document.createElement("li");li.innerHTML=KeystoneFeedback.markup("correct",{label:B.cat.a[hit][0],animate:false});$("#bfound").appendChild(li);});$("#bcount").textContent="Found: "+B.found.length;}
  $("#bstop").onclick=endBrain;
  $("#bf").onsubmit=function(e){e.preventDefault();if(B.over)return;var v=inp.value.trim();if(!v)return;var hit=-1,near=false;
   var note="";B.cat.a.forEach(function(x,i){if(hit>=0)return;var r=fmatch(v,[x[0]].concat(x[1]));if(FNOTE)note=FNOTE;if(r){hit=i;near=r==="near";}});
@@ -8314,7 +8317,7 @@ function pickRound(topics){var tf=tfState(),pool=[];topics.forEach(function(t){C
  out.sort(function(a,b){return cardDiff(a)-cardDiff(b);});return out;}
 function startTimed(topics,lv){stopTimer();if(G)G.over=true;countdown(FCP?"#flash-"+FCP.id:"#flashcards",function(){startTimed0(topics,lv);});}
 function startTimed0(topics,lv){stopTimer();var tf=tfState();tf.lv=lv;save();
- G={topics:topics,lv:lv,cards:pickRound(topics),i:0,got:0,log:[],left:LEVELS[lv].s,over:false,busy:false,tok:{}};guardOn();
+ G={topics:topics,lv:lv,cards:pickRound(topics),i:0,got:0,log:[],left:LEVELS[lv].s,over:false,busy:false,tok:{}};restoreTimed();guardOn();
  var h='<p class="crumb"><button type="button" class="linkbtn" id="tstop">✕ Stop</button></p><div class="tbar"><span class="timer" id="tm">'+secs(G.left)+'</span><span class="tgot" id="tgot"></span></div><div class="ttrack"><div id="tfill"></div></div>'+
   '<form id="gf" novalidate><h1 class="fcq" id="gq"></h1>'+fcInput()+'<p id="msg" class="msg" aria-live="assertive"></p><div class="actions"><button class="btn primary big" type="submit">Check</button><button class="btn big" type="button" id="gpass">Pass</button></div></form>';
  render(h,false);var me=G;showTimedCard();
@@ -8914,9 +8917,77 @@ function restorePaused(t,c){
  if(L.first.has(L.queue[L.i])&&L.i<L.queue.length-1)L.i++; // the last question was already answered
  L.phase="q";clearPaused(t,c);return true;
 }
+/* Decks, timed games, Brainstorm and skills practice save where you stopped, like lessons do. */
+var ACT_KEY="keystone-aqa-alevel-paused-activities-v1";
+function pausedActs(){try{return JSON.parse(localStorage.getItem(ACT_KEY)||"{}")||{};}catch(_){return {};}}
+function putAct(key,snap){var all=pausedActs();all[key]=snap;try{localStorage.setItem(ACT_KEY,JSON.stringify(all));return JSON.parse(localStorage.getItem(ACT_KEY))[key]!=null;}catch(_){return false;}}
+function takeAct(key){if(window.__ksNoResume)return null;var all=pausedActs(),v=all[key];if(!v)return null;delete all[key];try{localStorage.setItem(ACT_KEY,JSON.stringify(all));}catch(_){}return v;}
+function cKey(c){return JSON.stringify(c);}
+function cMap(deck){var m={};deck.forEach(function(c){var k=cKey(c);if(!m[k])m[k]=c;});return m;}
+function cardGetter(deck){var m=cMap(deck),bad=false;return {get:function(k){var c=m[k];if(!c)bad=true;return c;},bad:function(){return bad;}};}
+function snapDeck(){
+ if(!F)return false;
+ if(!F.hist.length&&!F.done&&!F.missed.size)return true; // nothing answered yet
+ try{
+  var q=(F.phase==="q"&&F.cur?[F.cur]:[]).concat(F.q).map(cKey);
+  return putAct("cards:"+F.k,{n:F.n,done:F.done,q:q,hist:F.hist.map(function(h){return {c:cKey(h.card),ok:h.ok};}),missed:Array.from(F.missed).map(cKey),accepted:Array.from(F.accepted).map(cKey)});
+ }catch(_){return false;}
+}
+function restoreDeck(deck){
+ var sv=takeAct("cards:"+F.k);if(!sv)return;
+ var g=cardGetter(deck),q=sv.q.map(g.get),hist=sv.hist.map(function(h){return {card:g.get(h.c),ok:h.ok};}),miss=sv.missed.map(g.get),acc=sv.accepted.map(g.get);
+ if(g.bad()||!q.length)return;
+ F.q=q;F.n=sv.n;F.done=sv.done;F.hist=hist;F.missed=new Set(miss);F.accepted=new Set(acc);
+}
+function snapRev(){
+ if(!RV)return false;
+ if(!RV.done&&RV.q.length+1>=RV.n&&!RV.tries)return true;
+ try{return putAct("rev:"+RV.k,{n:RV.n,done:RV.done,q:(RV.cur?[RV.cur]:[]).concat(RV.q).map(cKey)});}catch(_){return false;}
+}
+function restoreRev(){
+ var sv=takeAct("rev:"+RV.k);if(!sv)return;
+ var g=cardGetter(CARDS[RV.k]),q=sv.q.map(g.get);if(g.bad()||!q.length)return;
+ RV.q=q;RV.n=sv.n;RV.done=sv.done;
+}
+function timedKey(topics,lv){return "timed:"+lv+":"+topics.slice().sort().join(",");}
+function snapTimed(){
+ if(!G||G.over)return false;
+ if(!G.i&&!G.log.length)return true;
+ try{return putAct(timedKey(G.topics,G.lv),{cards:G.cards.map(cKey),i:G.i,got:G.got,log:G.log.slice(0,G.i).map(function(x){return {c:cKey(x.c),a:x.a,r:x.r,note:x.note};}),left:G.left});}catch(_){return false;}
+}
+function restoreTimed(){
+ var sv=takeAct(timedKey(G.topics,G.lv));if(!sv||sv.left<=0)return;
+ var pool=[];G.topics.forEach(function(t){(CARDS[t]||[]).forEach(function(c){pool.push(c);});});
+ var g=cardGetter(pool),cards=sv.cards.map(g.get),log=sv.log.map(function(x){return {c:g.get(x.c),a:x.a,r:x.r,note:x.note};});
+ if(g.bad()||!cards.length||sv.i>=cards.length)return;
+ G.cards=cards;G.i=sv.i;G.got=sv.got;G.log=log;G.left=sv.left;
+}
+function snapBrain(){
+ if(!B||B.over)return false;
+ if(!B.found.length&&B.left===B.secs)return true;
+ return putAct("brain:"+B.cat.id+":"+B.secs,{found:B.found.slice(),left:B.left});
+}
+function slopKey(sk,ex){return "slop:"+sk.id+":"+(ex||"");}
+function snapSlop(){
+ if(!L||!L.slop||L.fin)return false;
+ if(!L.n)return true;
+ var keep={};["n","right","lv","streak","lvWrong","maxLv","top","seenQ","exShape","exQ","targetExample"].forEach(function(k){keep[k]=L[k];});
+ return putAct(slopKey(L.slop,L.targetExample),keep);
+}
+function restoreSlop(sk){
+ var sv=takeAct(slopKey(sk,L.targetExample));if(!sv||!sv.n)return false;
+ Object.keys(sv).forEach(function(k){L[k]=sv[k];});
+ L.phase="q";nextSlop();return true;
+}
 function siteWorkSaved(){
+ var h=location.hash;
+ if(L&&!L.fin&&L.slop)return snapSlop();
+ if(L&&!L.fin)return snapLesson();
+ if(/^#cards-/.test(h)&&F&&document.getElementById("fcf"))return snapDeck();
+ if(/^#rev-/.test(h)&&RV&&document.getElementById("revact"))return snapRev();
+ if(G&&!G.over&&document.getElementById("tstop"))return snapTimed();
+ if(B&&!B.over&&document.getElementById("bf"))return snapBrain();
  if(KSReview.isActive())return true;
- if(L&&!L.fin&&!L.slop)return snapLesson();
  return false;
 }
 function siteLeavePrompt(onStay,onLeave){
