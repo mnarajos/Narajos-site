@@ -176,11 +176,11 @@ function respiration(root) {
     <path d="${outline(5)}" fill="#bfe3a8" stroke="#2f6d3a" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M74 84Q98 76 122 86Q128 112 118 136Q96 142 76 134Q68 110 74 84Z" fill="#fff" stroke="#2f6d3a" stroke-width="1.6"/>
     <ellipse cx="92" cy="172" rx="14" ry="9" fill="#8b5fb0" stroke="${violet}" stroke-width="2"/>
-    ${dots([[70, 150], [118, 168], [140, 116], [66, 108], [112, 140], [148, 184]])}
+    ${dots([[70, 150], [118, 168], [140, 116], [66, 108], [112, 140], [110, 196]])}
     ${[[140, 146, 90], [120, 172, 90]].map(([x, y, t]) => mito(x, y, t, .75)).join("")}
-    ${wavy(140, 30, 140, 96, GLU)}${wavy(136, 196, 136, 270, CO2)}${wavy(100, 256, 100, 194, O2)}
+    ${wavy(140, 30, 140, 96, GLU)}${wavy(146, 196, 146, 266, CO2)}${wavy(100, 256, 100, 194, O2)}
     ${wavy(214, 226, 214, 169, H2O)}${wavy(284, 226, 284, 169, MIN)}
-    ${lab(150, 22, "Glucose")}${lab(148, 276, "Carbon dioxide", "start")}${lab(92, 274, "Oxygen")}
+    ${lab(150, 22, "Glucose")}${lab(141, 286, "Carbon dioxide", "start")}${lab(92, 274, "Oxygen")}
     ${lab(214, 244, "Water")}${lab(284, 244, "Minerals")}
     ${lab(176, 46, "Cell wall", "start")}${label(172, 46, 158, 78)}
     ${lab(176, 84, "Cell membrane", "start")}${label(172, 82, 155, 104)}
@@ -188,7 +188,7 @@ function respiration(root) {
     ${lab(176, 146, "Mitochondrion", "start")}${label(172, 142, 149, 145)}
     ${lab(2, 252, "Nucleus", "start")}${label(30, 236, 81, 177)}`;
   return picture("Inside a root hair cell",
-    diagram("A root hair cell lying on its side, with a cell wall, cell membrane, vacuole and nucleus in the main part, and a long thin root hair reaching right into the soil. Oxygen, water and minerals cross into the root hair. Glucose enters the cell and carbon dioxide leaves it. Aerobic respiration happens mostly in the mitochondria.", drawing, 320, 290),
+    diagram("A root hair cell lying on its side, with a cell wall, cell membrane, vacuole and nucleus in the main part, and a long thin root hair reaching right into the soil. Oxygen, water and minerals cross into the root hair. Glucose enters the cell and carbon dioxide leaves it. Aerobic respiration happens mostly in the mitochondria.", drawing, 320, 296),
     "A root hair cell takes in oxygen, water and minerals from the soil. Aerobic respiration, mostly in the mitochondria, transfers energy for the cell’s activities.");
 }
 
