@@ -6999,7 +6999,6 @@ function topicRouteNav(t,c,current){
  return courseLearningRoutes({
   learn:hasLearn?topicLearnHref(t,c):"#learn-"+t+"-"+c.id,revise:"#lesson-"+t+"-"+c.id,challenge:challenge
  },current,unavailable)+
- ((osmosis||isPlantConcept(t,c))&&current==="revise"?'<p><a class="al-quiet-link" href="#catchup-'+t+'-'+c.id+'">Reteach</a></p>':'') +
  (t==='a6'&&['muscle','sliding','sliding2'].includes(c.id)&&current==='revise'?'<p><a class="al-quiet-link" href="/alevel/muscle-contraction/" target="_blank" rel="noopener noreferrer">Open muscle contraction model (opens in a new tab)</a></p>':'');
 }
 function showTransectEvidence(params,focus){

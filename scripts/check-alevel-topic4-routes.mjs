@@ -202,7 +202,7 @@ try {
       await p.locator('#act').press('Enter');
     }
     assert(found,'reached a mean + SD question');
-    assert.equal(await p.getByRole('link',{name:'Reteach',exact:true}).count(),0,'no unrelated calculation-specific teaching');
+    for(const h of await p.getByRole('link',{name:'Reteach',exact:true}).evaluateAll(a=>a.map(x=>x.getAttribute('href'))))assert.equal(h,'#catchup-a4-sampling','Reteach goes to the lesson Learn page, not unrelated calculation teaching');
     assert.equal(await p.getByRole('link',{name:'Learn',exact:true}).getAttribute('href'),'#catchup-a4-sampling','general sampling recap remains available');
     await p.close();
   }
