@@ -572,14 +572,22 @@ class ClockDate extends Date {static now(){return fakeNow;}}
 c.Date=ClockDate;c.setTimeout=(fn,delay=0)=>{const id=nextTimer++;timers.set(id,{fn,at:fakeNow+delay});return id;};c.clearTimeout=id=>timers.delete(id);
 function tick(ms){fakeNow+=ms;for(const [id,t] of [...timers])if(t.at<=fakeNow){timers.delete(id);t.fn();}}
 const helpButton={hidden:false,disabled:false,textContent:"",setAttribute(){}};
-main.querySelector=sel=>sel==='[data-k-action="help"]'?helpButton:null;
+main.querySelector=sel=>sel==='[data-k-action="help"],[data-k-action="help-reveal"]'?helpButton:null;
 main.querySelectorAll=()=>[];
 forcedQuestion("cell-ser");
 assert(main.innerHTML.includes('data-k-action="hint"'));
 assert(!main.innerHTML.includes('data-k-action="skip"'));
 clickAction("hint");
 assert(main.innerHTML.includes(db.questions.find(q=>q.id==="cell-ser").hintCue || db.questions.find(q=>q.id==="cell-ser").hints[0]),"Hint uses authored biological guidance");
-assert(helpButton.hidden,"Help is initially hidden after Hint");
+assert(helpButton.hidden,"Show answer is initially hidden after Hint");
+tick(10005);assert(helpButton.hidden,"Show answer needs a checked attempt as well as Hint");
+// After a wrong attempt, Show answer follows Hint by ten seconds.
+const helpQuestion=forcedQuestion("cell-ser");
+main.querySelectorAll=()=>[{value:String((helpQuestion.correct+1)%helpQuestion.options.length)}];
+clickAction("check");clickAction("retry");
+main.querySelectorAll=()=>[];
+clickAction("hint");
+assert(helpButton.hidden,"Show answer is hidden straight after Hint");
 clickAction("help");
 assert(!main.innerHTML.includes('data-help-content'),"Help cannot open before ten seconds");
 tick(9999);assert(helpButton.hidden);

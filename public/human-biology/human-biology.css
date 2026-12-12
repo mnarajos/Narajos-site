@@ -613,3 +613,6 @@ body.course-human-biology .hb-teach-option,body.course-human-biology .k-option{b
 .hb-row-next{background:#b8451f}
 body.course-human-biology .top .brand .lg-arch{fill:#fff;stroke:#fff}
 body.course-human-biology .k-home-unit.teal,body.course-human-biology .k-unit-tile.teal{background:var(--skin-accent)}
+
+/* Reteach sits in the action row as a button, in the same place on every question. */
+.k-foot-actions .k-reteach-button{font-size:inherit}
