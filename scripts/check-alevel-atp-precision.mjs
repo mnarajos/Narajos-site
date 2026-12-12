@@ -15,7 +15,7 @@ function questions(start, end) {
 // Positions and zero-based keys preserve the existing banks and lesson progress.
 const atp = questions('atp', 'water'), contexts = questions('ctx1', 'pass1');
 const essay = questions('efix2', 'erel');
-assert.equal(atp.length, 13);
+assert.equal(atp.length, 14);
 assert.equal(contexts.length, 14);
 assert.equal(essay.length, 7);
 const phosphorylation = atp[6], swab = atp[12], comparison = contexts[11];

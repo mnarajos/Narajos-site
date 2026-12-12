@@ -1,0 +1,22 @@
+/* Course skin: A-level Biology (calm teal). Values come from
+   /assets/course-skins.css; see docs/course-skin-standard.md. */
+body.course-alevel{--bg:var(--skin-bg);--card:var(--skin-panel);--line:var(--skin-line);--acc:var(--skin-accent);--acc-ink:var(--skin-on-accent);--brand:var(--skin-accent)}
+body.course-alevel header.top{background:var(--skin-header-bg);border-bottom:1px solid var(--skin-line)}
+
+/* Corners: 8px on panels, options and controls. Pills and circles keep their shape. */
+body.course-alevel :is(.btn,.lesson-pager a,.site-home,.settings-shortcut,.dict-shortcut,.snd,.qback,select,input[type=text],textarea){border-radius:var(--skin-radius-control)}
+body.course-alevel .opt{border-radius:var(--skin-radius-option)}
+body.course-alevel :is(.topic,.concept,.key,.note,.gate,.passage,.worked,.sae,.suggbox,.hintbox,.mrow,.oitem,.fb,.fast,details.sci,.fctop,.srow,.pick,.chip,.tile,.ptile,.chip-ghost,.bline,.pcard,.settings,.modebar,.fig,.bank,.ionrow,.lvbox,.aqarule,.qcard,.rows,.navleave-card){border-radius:var(--skin-radius-panel)}
+body.course-alevel h1{font-weight:var(--skin-heading-weight)}
+
+@media (prefers-color-scheme:dark){
+  /* Lesson tables that fall back to a pale heading row need dark values. */
+  body.course-alevel{--osm-soft:#163331;--osm-ink:#eceef0;--osm-line:#364345;--osm-accent:#5ccfc4}
+  body.course-alevel .haemo-table thead{background:#163331}
+  body.course-alevel .haemo-table :is(th,td){border-color:#364345}
+  /* Every diagram, photograph and graph sits on a white panel with dark labels. */
+  body.course-alevel main :is(figure.rp-diagram,figure.osm-figure,figure.kc-visual,figure.fig,figure.auxin-chart,.rp-card figure,svg.vennfig,.dp-question,.topic-diagram-activity){color-scheme:light;background:#fff;color:#24323e;--bg:#faf9f6;--card:#fff;--ink:#24323e;--muted:#4f5057;--line:#d3d1c8;--acc:#0a6b66;--acc-ink:#fff;--acc-soft:#e1f0ee;--brand:#0a6b66;--good:#17672f;--good-soft:#e4f3e8;--bad:#a3221a;--bad-soft:#fbe9e7;--warn-soft:#fff4d6;--grey-soft:#ecebe6;--focus:#1f4fd1;--tc:#0a6b66;--osm-paper:#fff;--osm-soft:#e6f2ef;--osm-ink:#183e3b;--osm-line:#cbd7d3;--osm-accent:#14766f;border-radius:8px}
+  body.course-alevel main :is(figure.rp-diagram,figure.osm-figure,figure.kc-visual,figure.fig,figure.auxin-chart,.rp-card figure){padding:.5rem}
+  body.course-alevel main figure :is(figure,svg.vennfig){padding:0}
+  body.course-alevel main img{background:#fff}
+}

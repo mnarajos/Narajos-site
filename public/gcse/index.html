@@ -3221,7 +3221,7 @@ DATA.p3={
    {"t":"two","tier":"F","q":"Water is heated from 20 °C to 60 °C. What happens to its internal energy?","opts":["It increases","It decreases","It stays the same"],"a":0,"opts2":["The particles gain kinetic energy","The particles lose kinetic energy","The number of particles increases","The particles gain mass"],"a2":0,"why":"A higher temperature means the particles have more kinetic energy."},
    {"t":"gen","tier":"F","g":"shc"},
    {"t":"cloze","tier":"F","q":"Complete the sentences about internal energy.","text":"Internal energy is the total kinetic energy and {potential} energy of the particles. Faster-moving particles have more {kinetic} energy. Heating can raise the temperature or cause a change of {state}.","extra":["mass","chemical","thermal"],"why":"Kinetic + potential energy of the particles."},
-   {"t":"mcq","tier":"F","fixed":true,"fig":"statesFig","q":"Look at the particle diagrams. Each box holds the same mass of the same substance. In which box is the internal energy greatest?","opts":["Box A","Box B","Box C","They are the same"],"a":2,"fb":["Box A is a solid. Its particles have the least energy.","Box B is a liquid. Its particles have more energy than in the solid, but less than in the gas.",null,"Energy must be supplied to melt a solid and to boil a liquid, so the internal energy differs."],"why":"Internal energy is the total kinetic and potential energy of the particles. It is greatest in the gas."},
+   {"t":"mcq","tier":"F","fixed":true,"fig":"statesMassFig","q":"The boxes show the same mass of the same substance as it is heated from a solid to a liquid and then to a gas. In which box is the internal energy greatest?","opts":["Box A","Box B","Box C","They are the same"],"a":2,"fb":["Box A is a solid. Its particles have the least energy.","Box B is a liquid. Its particles have more energy than in the solid, but less than in the gas.",null,"Energy must be supplied to melt a solid and to boil a liquid, so the internal energy differs."],"why":"Internal energy is the total kinetic and potential energy of the particles. It is greatest in the gas."},
    {"t":"gen","tier":"H","g":"shc","h":true}
   ]},
 
@@ -4055,6 +4055,13 @@ FIGS.statesFig=function(){var g="",i,j;
   [[146,100],[163,98],[180,101],[197,99],[214,100],[150,83],[168,82],[189,84],[207,83],[158,66],[177,67],[198,67],[214,72]].forEach(function(p){g+=circ(p[0],p[1],8,"f-dot");});
   [[268,30],[322,46],[290,78],[336,94],[262,98],[312,22]].forEach(function(p){g+=circ(p[0],p[1],8,"f-dot");});
   return svg("0 0 360 140","Three boxes of particles. Box A: particles touching in a regular grid pattern. Box B: particles touching but arranged randomly, filling the lower part of the box. Box C: a few particles spread far apart.",g);};
+FIGS.statesMassFig=function(){var g="";
+  [[20,76,64,64,"A"],[106,80,75,60,"B"],[215,20,120,120,"C"]].forEach(function(b){g+='<rect class="f-ink" x="'+b[0]+'" y="'+b[1]+'" width="'+b[2]+'" height="'+b[3]+'" rx="4"/><text class="f-txt" x="'+(b[0]+b[2]/2)+'" y="166" text-anchor="middle" style="font-size:18px">Box '+b[4]+'</text>';});
+  [[35,91],[52,91],[69,91],[35,108],[52,108],[69,108],[35,125],[52,125],[69,125]].forEach(function(p){g+=circ(p[0],p[1],8,"f-dot");});
+  [[124,96],[143,92],[161,97],[128,113],[146,109],[165,114],[122,129],[139,127],[157,130]].forEach(function(p){g+=circ(p[0],p[1],8,"f-dot");});
+  [[237,46],[275,39],[313,51],[256,75],[294,82],[232,109],[268,116],[313,121],[244,126]].forEach(function(p){g+=circ(p[0],p[1],8,"f-dot");});
+  g+='<text class="f-sm" x="180" y="190" text-anchor="middle" style="font-size:17px">Same number of particles</text><text class="f-sm" x="180" y="210" text-anchor="middle" style="font-size:17px">in each box</text>';
+  return svg("0 0 360 216","Three boxes, each holding the same nine particles, to show the same mass of one substance. Box A: a small box with the particles touching in a regular grid. Box B: a slightly larger box with the particles touching in an irregular arrangement. Box C: a much larger box with the particles spread far apart.",g);};
 FIGS.dotCross=function(){var g='<defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="f-head"/></marker></defs>';
   g+=circ(90,90,55,"f-thin")+'<text class="f-txt" x="90" y="96" text-anchor="middle">Na</text><text class="f-txt" x="90" y="41" text-anchor="middle" style="font-size:20px">×</text>';
   g+=circ(250,90,55,"f-thin")+'<text class="f-txt" x="250" y="96" text-anchor="middle">Cl</text>';
@@ -4881,8 +4888,9 @@ FIGS.twoWaves=function(){var d="M30 45",x,g="";for(x=0;x<=260;x+=5)d+="L"+(30+x)
  g+=arrowDef("twa")+'<line class="f-ray" x1="110" y1="172" x2="210" y2="172" marker-end="url(#twa)"/><text class="f-sm" x="160" y="190" text-anchor="middle">direction the waves travel</text>';
  return svg("0 0 320 196","Two waves travelling from left to right. Wave P is a smooth line that moves up and down in peaks and troughs. Wave Q is a row of vertical lines that are bunched close together in some places and spread out in others.",g);};
 FIGS.penetration=function(){var g=arrowDef("pna");[["paper",150,6],["aluminium",215,12],["lead",280,22]].forEach(function(b){g+='<rect class="f-n" x="'+b[1]+'" y="20" width="'+b[2]+'" height="130"/><text class="f-sm" x="'+(b[1]+b[2]/2)+'" y="166" text-anchor="middle">'+b[0]+'</text>';});
- [["X",45,146],["Y",85,211],["Z",125,290]].forEach(function(r){g+='<text class="f-txt" x="20" y="'+(r[1]+5)+'">'+r[0]+'</text><line class="f-ray" x1="40" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[1]+'" marker-end="url(#pna)"/>';});
- return svg("0 0 320 172","Three types of nuclear radiation, X, Y and Z, travel towards three barriers: a sheet of paper, then a sheet of aluminium, then a thick block of lead. X is stopped by the paper. Y passes through the paper but is stopped by the aluminium. Z passes through the paper and the aluminium and is mostly absorbed by the lead.",g);};
+ [["X",45,146],["Y",85,211]].forEach(function(r){g+='<text class="f-txt" x="20" y="'+(r[1]+5)+'">'+r[0]+'</text><line class="f-ray" x1="40" y1="'+r[1]+'" x2="'+r[2]+'" y2="'+r[1]+'" marker-end="url(#pna)"/>';});
+ g+='<text class="f-txt" x="20" y="130">Z</text><line class="f-ray" x1="40" y1="125" x2="280" y2="125"/><line class="f-ray" x1="280" y1="125" x2="302" y2="125" stroke-dasharray="4 3" style="opacity:.55"/><line class="f-ray" x1="302" y1="125" x2="328" y2="125" marker-end="url(#pna)" style="opacity:.45"/>';
+ return svg("0 0 336 172","Three types of nuclear radiation, X, Y and Z, travel towards three barriers: a sheet of paper, then a sheet of aluminium, then a thick block of lead. X is stopped by the paper. Y passes through the paper but is stopped by the aluminium. Z passes through the paper and the aluminium. The lead absorbs most of Z, but a much weaker amount still comes out the other side.",g);};
 FIGS.carbonCycle=function(){var a=' marker-end="url(#cca)"';return '<figcaption>Part of the carbon cycle</figcaption>'+svg("0 0 320 190","Part of the carbon cycle. Three boxes: carbon dioxide in the air, plants, and animals. Arrow A goes from carbon dioxide in the air to plants. Arrow B goes from plants to animals. Arrow C goes from animals to carbon dioxide in the air.",
  arrowDef("cca")+boxed(60,10,200,"Carbon dioxide in the air")+boxed(15,140,110,"Plants")+boxed(195,140,110,"Animals")+
  '<line class="f-ray" x1="105" y1="42" x2="72" y2="138"'+a+'/><text class="f-txt" x="62" y="92">A</text><line class="f-ray" x1="127" y1="155" x2="193" y2="155"'+a+'/><text class="f-txt" x="154" y="146">B</text><line class="f-ray" x1="248" y1="138" x2="215" y2="42"'+a+'/><text class="f-txt" x="244" y="92">C</text>');};
@@ -6964,6 +6972,7 @@ function startLesson(t,c){
   c=Object.assign({},c,{key:ks});}
  var qq=orderLesson(qs);
  L={t:t,c:c,queue:qq,total:qs.length,i:0,first:new Map(),retried:new Set(),phase:"intro",tier:S.tier};
+ restorePaused(t,c);
  L.phase="q";showQ();
 }
 
@@ -7626,7 +7635,7 @@ function nextConcept(t,c){var T=DATA[t],list=T.concepts,i=list.indexOf(c);
 function finish(){
  if(!L||L.over)return;
  NarajosAssessment.finishWrittenDrafts();
- L.over=true;
+ L.over=true;if(!L.slop&&L.c)clearPaused(L.t,L.c);
  var t=L.t,c=L.c,result=NarajosAssessment.lessonEvidence(L),pct=result.percent,ms=result.checked>0&&pct>=80;
  result.revealed=new Set([...(L.answerReveals||[]),...Array.from(L.first).filter(function(entry){return entry[1]==="revealed";}).map(function(entry){return entry[0];})]).size;
  var leads=c.unlocks.map(function(id){return DATA[t].byId[id];}).filter(avail);
@@ -7823,7 +7832,43 @@ function siteWorkActive(){
  var p=LIVE||L;
  return KGFC.isActive()||!!(p&&!p.over&&(document.body.dataset.view==="lesson"||!!document.querySelector(".ltop")));
 }
+/* Leaving saves the lesson so it resumes later; the confirmation box appears only when nothing could be saved. */
+var PAUSE_KEY="keystone-gcse-paused-lessons-v1";
+function pausedLessons(){try{return JSON.parse(localStorage.getItem(PAUSE_KEY)||"{}")||{};}catch(_){return {};}}
+function pauseKey(t,c){return t+":"+c.id;}
+function lessonPool(t,c){var base=DATA[t]&&DATA[t].concepts?DATA[t].concepts.filter(function(x){return x.id===c.id;})[0]:null;return (base&&base.qs)||c.qs||[];}
+function snapLesson(){
+ if(!L||L.slop||L.over||L.rvMode||!L.c)return false;
+ if(!L.first||!L.first.size)return true; // nothing answered yet: nothing to lose
+ var qs=lessonPool(L.t,L.c),ix=function(q){return qs.indexOf(q);},queue=L.queue.map(ix);
+ if(!qs.length||queue.some(function(i){return i<0;}))return false;
+ var snap={queue:queue,i:L.i,total:L.total,first:[],retried:[],extra:{}},ok=true;
+ L.first.forEach(function(v,k){var i=ix(k);if(i<0)ok=false;snap.first.push([i,v]);});
+ L.retried.forEach(function(k){var i=ix(k);if(i<0)ok=false;snap.retried.push(i);});
+ if(!ok)return false;
+ Object.keys(L).forEach(function(k){var v=L[k];if(["queue","first","retried","t","c","cur","i","total","phase"].indexOf(k)<0&&(typeof v==="number"||typeof v==="string"||typeof v==="boolean"))snap.extra[k]=v;});
+ var all=pausedLessons();all[pauseKey(L.t,L.c)]=snap;
+ try{localStorage.setItem(PAUSE_KEY,JSON.stringify(all));return JSON.parse(localStorage.getItem(PAUSE_KEY))[pauseKey(L.t,L.c)]!=null;}catch(_){return false;}
+}
+function clearPaused(t,c){var all=pausedLessons();if(all[pauseKey(t,c)]){delete all[pauseKey(t,c)];try{localStorage.setItem(PAUSE_KEY,JSON.stringify(all));}catch(_){}}}
+function restorePaused(t,c){
+ if(window.__ksNoResume)return false;
+ var snap=pausedLessons()[pauseKey(t,c)];if(!snap||!L)return false;
+ var qs=lessonPool(t,c),q=function(i){return qs[i];};
+ if(snap.queue.some(function(i){return !q(i);}))return false;
+ L.queue=snap.queue.map(q);L.i=Math.min(snap.i,L.queue.length-1);L.total=snap.total;
+ L.first=new Map(snap.first.map(function(p){return [q(p[0]),p[1]];}));L.retried=new Set(snap.retried.map(q));
+ Object.keys(snap.extra).forEach(function(k){L[k]=snap.extra[k];});
+ if(L.first.has(L.queue[L.i])&&L.i<L.queue.length-1)L.i++;
+ clearPaused(t,c);return true;
+}
+function siteWorkSaved(){
+ if(KGFC.isActive())return true;
+ if(!LIVE&&L&&!L.over&&!L.slop)return snapLesson();
+ return false;
+}
 function siteLeavePrompt(onLeave){
+ if(siteWorkSaved()){siteLeaveAllowed=true;onLeave();return;}
  if(document.querySelector(".navleave-overlay"))return;
  var previous=document.activeElement,cover=document.createElement("div");
  cover.className="navleave-overlay";
@@ -7851,7 +7896,7 @@ document.addEventListener("click",function(e){
  });
 },true);
 window.addEventListener("beforeunload",function(e){
- if(siteWorkActive()&&!siteLeaveAllowed){e.preventDefault();e.returnValue="";}
+ if(siteWorkActive()&&!siteLeaveAllowed&&!siteWorkSaved()){e.preventDefault();e.returnValue="";}
 });
 
 route(false);
