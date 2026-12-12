@@ -510,6 +510,9 @@
           field.append(label);
         });
         form.append(field);
+      } else if (c.kind === "square") {
+        if (saved.revealed && !saved.correct) window.ALevelCross.fill(c, saved);
+        form.append(window.ALevelCross.square(c, saved, persist, done));
       } else {
         const label = node("label", "Your answer" + (c.unit ? " (" + c.unit + ")" : ""));
         const input = node("input");
@@ -585,6 +588,17 @@
           saved.response = +picked.value;
           correct = saved.response === c.answer;
           feedback = c.options[saved.response][1];
+        } else if (c.kind === "square") {
+          const result = window.ALevelCross.mark(c, saved.cross || {});
+          if (result.empty) { announce("Fill every box before you check.", "improve"); return; }
+          saved.response = "square";
+          correct = result.correct;
+          saved.crossWrong = result.wrong;
+          if (!correct) {
+            const [i, j, g] = result.wrong[0].split("-").map(Number);
+            feedback = "Check the boxes marked ✗. For example, the box in row " + c.side[i] + " and column " + c.top[j] +
+              " takes " + c.side[i][g] + " from the row and " + c.top[j][g] + " from the column, with the capital letter first.";
+          }
         } else {
           const raw = form.elements.number.value;
           const reading = NarajosAssessment.parse(raw, c.unit, c.prompt);
