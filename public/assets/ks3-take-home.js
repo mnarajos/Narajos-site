@@ -23,7 +23,7 @@ export const ks3TakeHome = {
  "the-body": [
   "Oxygen from the air passes into the blood in the lungs by diffusion, from a higher concentration to a lower concentration.",
   "The blood carries oxygen to muscle cells.",
-  "The cells use oxygen in aerobic respiration, which transfers energy for their activity."
+  "The cells use the oxygen in respiration, which transfers energy for their activity."
  ],
  "energy-transfers": [
   "A lamp transfers energy to the surroundings by light and by heating; the transfer is useful if it helps with the job (light for lighting a room).",
@@ -77,8 +77,8 @@ export const ks3TakeHome = {
  ],
  "respiration": [
   "Breathing moves air in and out of the body; respiration is a different process that happens inside cells.",
-  "Aerobic respiration uses oxygen and glucose to transfer energy for cell activities, and produces carbon dioxide and water.",
-  "Plant cells and animal cells both respire: a germinating seed needs energy for growth, so its cells use oxygen in aerobic respiration even before leaves develop."
+  "Respiration with oxygen uses glucose to transfer energy for cell activities, and produces carbon dioxide and water.",
+  "Plant cells and animal cells both respire: a germinating seed needs energy for growth, so its cells use oxygen for respiration even before leaves develop."
  ],
  "earth-structure": [
   "Sediment settles in layers, and its grains are pressed and cemented together to form sedimentary rock.",
