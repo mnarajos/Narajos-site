@@ -2673,3 +2673,765 @@ Object.assign(window.ALevelTeachingFamilies, {
     schemaVersion: 1,
   },
 });
+
+Object.assign(window.ALevelTeachingFamilies, {
+  a4biodiv: {
+    "id": "a4biodiv",
+    "title": "Index of diversity",
+    "topics": [
+      "a4"
+    ],
+    "papers": [
+      "p2",
+      "p3"
+    ],
+    "principle": "Species richness only counts species. The index of diversity, d = N(N − 1) ÷ Σn(n − 1), also uses how many individuals each species has, so it shows how evenly they are spread.",
+    "stepFigures": [
+      null,
+      "idiv/0",
+      null,
+      null,
+      "idiv/1",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Richness is not enough",
+      "The formula",
+      "Find N(N − 1)",
+      "Find n(n − 1) for each species",
+      "Add them up",
+      "Divide",
+      "What d tells you",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "Species richness is the number of different species in a community. It ignores how many individuals each species has. Two communities can have the same richness and very different biodiversity.",
+      "The index of diversity is d = N(N − 1) ÷ Σn(n − 1). N is the total number of organisms of all species. n is the number of organisms of one species. Σ means add up the values for every species.",
+      "Start with the top of the fraction. Add up the individuals of every species to get N. Then work out N × (N − 1).",
+      "Now the bottom of the fraction. For each species, work out n × (n − 1). A species with only one individual gives n(n − 1) = 1 × 0 = 0.",
+      "Add the n(n − 1) values for all the species. That total is Σn(n − 1).",
+      "Divide the top by the bottom: d = N(N − 1) ÷ Σn(n − 1). Work out the top and the bottom first, then divide once.",
+      "A higher index of diversity means a more diverse community, with individuals spread more evenly across species. A low index means one or two species dominate.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "A pond has 12 frogs, 8 newts and 5 snails. What is the species richness?",
+        "options": [
+          [
+            "3",
+            ""
+          ],
+          [
+            "25",
+            "That is the total number of individuals. Richness counts species."
+          ],
+          [
+            "12",
+            "That is the biggest count. Richness is the number of different species."
+          ]
+        ],
+        "answer": 0,
+        "why": "There are three different species, so the species richness is 3.",
+        "hints": [
+          "Count the kinds of animal, not the animals."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Communities P and Q both have 3 species and 30 individuals in total. Q has 28 of one species and 1 of each of the others. Which statement is correct?",
+        "options": [
+          [
+            "Q has the same richness as P but is less diverse, because one species dominates",
+            ""
+          ],
+          [
+            "Q is more diverse than P because it has more individuals of one species",
+            "More individuals of one species does not mean more diversity."
+          ],
+          [
+            "Q and P are equally diverse because their richness is the same",
+            "Richness ignores how evenly the individuals are spread."
+          ]
+        ],
+        "answer": 0,
+        "why": "Richness is the same (3), but nearly all the individuals in Q belong to one species, so Q is less diverse.",
+        "hints": [
+          "Look at how evenly the 30 individuals are shared between the species."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "In d = N(N − 1) ÷ Σn(n − 1), what does n stand for?",
+        "options": [
+          [
+            "The number of individuals of one species",
+            ""
+          ],
+          [
+            "The total number of individuals of all species",
+            "That is N, with a capital letter."
+          ],
+          [
+            "The number of species",
+            "Species richness is not part of the formula. n is about individuals."
+          ]
+        ],
+        "answer": 0,
+        "why": "n is the number of individuals of a single species. Σ adds the n(n − 1) values for all the species.",
+        "hints": [
+          "Capital N is the whole sample. Lower-case n is one species."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A sample has three species with 6, 3 and 1 individuals. N = 10. Calculate N(N − 1).",
+        "answer": 90,
+        "why": "N − 1 = 9, so N(N − 1) = 10 × 9 = 90.",
+        "hints": [
+          "Multiply N by one less than N."
+        ],
+        "numberFeedback": {
+          "100": "That is N × N. The formula uses N × (N − 1).",
+          "10": "That is N. Multiply it by (N − 1) = 9."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "One species has 6 individuals. Calculate n(n − 1) for that species.",
+        "answer": 30,
+        "why": "n − 1 = 5, so n(n − 1) = 6 × 5 = 30.",
+        "hints": [
+          "Multiply 6 by one less than 6."
+        ],
+        "numberFeedback": {
+          "36": "That is n × n. The formula uses n × (n − 1).",
+          "6": "That is n. Multiply it by (n − 1) = 5."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The three species have n(n − 1) values of 30, 6 and 0. Calculate Σn(n − 1).",
+        "answer": 36,
+        "why": "30 + 6 + 0 = 36.",
+        "hints": [
+          "Add the three values."
+        ],
+        "numberFeedback": {
+          "90": "That is N(N − 1), the top of the fraction. Σn(n − 1) is the sum of the species values."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "For the same sample, N(N − 1) = 90 and Σn(n − 1) = 36. Calculate d.",
+        "answer": 2.5,
+        "why": "d = 90 ÷ 36 = 2.5.",
+        "hints": [
+          "Divide the top (90) by the bottom (36)."
+        ],
+        "numberFeedback": {
+          "0.4": "That divides the wrong way round. The top is N(N − 1) = 90.",
+          "54": "That subtracts. Divide 90 by 36."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Community P has d = 3.22 and community Q has d = 1.15. What does this show?",
+        "options": [
+          [
+            "P is more diverse than Q",
+            ""
+          ],
+          [
+            "Q is more diverse than P",
+            "A higher index means more diversity."
+          ],
+          [
+            "They are equally diverse",
+            "The indices are different, so the diversity is different."
+          ]
+        ],
+        "answer": 0,
+        "why": "A higher index of diversity means a more diverse community.",
+        "hints": [
+          "Which community has the bigger d?"
+        ]
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "A sample of beetles contains four species with 7, 5, 3 and 1 individuals. Calculate the index of diversity, d = N(N − 1) ÷ Σn(n − 1). Give your answer to 3 significant figures.",
+        "answer": 3.53,
+        "why": "N = 16, so N(N − 1) = 240. Σn(n − 1) = 42 + 20 + 6 + 0 = 68. d = 240 ÷ 68 = 3.53.",
+        "hints": [
+          "Find N first, then N(N − 1), then each n(n − 1)."
+        ],
+        "numberFeedback": {
+          "3.05": "That leaves out the minus 1 in the formula. Use N(N − 1) and n(n − 1).",
+          "240": "That is only the top of the fraction. Divide by Σn(n − 1).",
+          "68": "That is only the bottom of the fraction. Divide 240 by 68."
+        },
+        "worked": [
+          "Add the individuals: N = 7 + 5 + 3 + 1 = 16.",
+          "Top: N(N − 1) = 16 × 15 = 240.",
+          "Bottom: 7 × 6 = 42, 5 × 4 = 20, 3 × 2 = 6, 1 × 0 = 0.",
+          "Σn(n − 1) = 42 + 20 + 6 + 0 = 68.",
+          "d = 240 ÷ 68 = 3.53 (3 significant figures)."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A sample has four species with 9, 6, 3 and 2 individuals. Calculate d. Give your answer to 3 significant figures.",
+        "answer": 3.45,
+        "why": "N = 20, so N(N − 1) = 380. Σn(n − 1) = 72 + 30 + 6 + 2 = 110. d = 380 ÷ 110 = 3.45.",
+        "hints": [
+          "N(N − 1) ÷ Σn(n − 1), working out each part first."
+        ],
+        "numberFeedback": {
+          "3.08": "That leaves out the minus 1. Use N(N − 1) and n(n − 1).",
+          "380": "That is only the top of the fraction. Divide by Σn(n − 1)."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "A sample has two species with 4 and 2 individuals. Calculate Σn(n − 1).",
+        "answer": 14,
+        "hints": [
+          "4 × 3 plus 2 × 1."
+        ],
+        "why": "4 × 3 = 12 and 2 × 1 = 2, so Σn(n − 1) = 14."
+      },
+      {
+        "kind": "number",
+        "prompt": "A sample has three species with 8, 4 and 3 individuals. Calculate the index of diversity, d = N(N − 1) ÷ Σn(n − 1). Give your answer to 2 decimal places.",
+        "answer": 2.84,
+        "hints": [
+          "N = 15. Work out N(N − 1) and each n(n − 1)."
+        ],
+        "why": "N = 15, so N(N − 1) = 210. Σn(n − 1) = 56 + 12 + 6 = 74. d = 210 ÷ 74 = 2.84."
+      }
+    ],
+    "catchup": "a4-biodiv",
+    "specification": "3.4.6",
+    "schemaVersion": 1
+  },
+  a5prodeff: {
+    "id": "a5prodeff",
+    "title": "Production and efficiency of energy transfer",
+    "topics": [
+      "a5"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "Producers store energy in biomass. Net production is what is left after respiration, and it is the energy available to the next trophic level. Percentage efficiency compares the net production of one level with the level before it.",
+    "stepFigures": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Gross and net production",
+      "Consumers",
+      "Which energy passes on",
+      "Percentage efficiency",
+      "Calculate the efficiency",
+      "Why efficiency is low",
+      "Reading the units",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "Gross primary production (GPP) is the chemical energy store in the biomass that producers make by photosynthesis. Producers use some of it in respiration (R). What is left is net primary production: NPP = GPP − R.",
+      "Consumers do not photosynthesise. For a consumer, N = I − (F + R). I is the chemical energy in the food it takes in. F is the energy lost in faeces and urine. R is the energy lost in respiration. N is the net production of the consumer.",
+      "Only the net production of one trophic level is stored in biomass that the next level can eat. So the energy available to primary consumers is the producers' NPP, not their GPP.",
+      "Percentage efficiency of energy transfer = (net production of a trophic level ÷ net production of the level before) × 100.",
+      "Divide the lower trophic level's figure into the higher one's, then multiply by 100. Use the same units for both figures.",
+      "Efficiency is low because not all of the biomass is eaten, not all of what is eaten is absorbed (some is lost in faeces and urine), and some of the energy absorbed is lost in respiration, mostly as heat.",
+      "Productivity figures are rates. kJ m⁻² year⁻¹ means kilojoules of energy stored in biomass for each square metre of ground in one year.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "Why is only a small part of the energy at one trophic level passed on to the next?",
+        "options": [
+          [
+            "Some is not eaten, some is lost in waste and some is lost in respiration",
+            ""
+          ],
+          [
+            "Energy is destroyed as it passes along a food chain",
+            "Energy is not destroyed. It is transferred to the surroundings, mostly as heat."
+          ],
+          [
+            "Consumers do not need energy for respiration",
+            "Consumers respire, and this loses energy as heat."
+          ]
+        ],
+        "answer": 0,
+        "why": "Not all biomass is eaten or absorbed, and respiration transfers energy to the surroundings.",
+        "hints": [
+          "Think about what happens to the energy that is not stored in the consumer's biomass."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The gross primary production of a field is 18 000 kJ m⁻² year⁻¹. The producers lose 11 000 kJ m⁻² year⁻¹ in respiration. Calculate the net primary production.",
+        "answer": 7000,
+        "why": "NPP = GPP − R = 18 000 − 11 000 = 7 000 kJ m⁻² year⁻¹.",
+        "hints": [
+          "Subtract the respiratory loss from the gross production."
+        ],
+        "unit": "kJ m⁻² year⁻¹",
+        "numberFeedback": {
+          "29000": "That adds the two figures. NPP = GPP − R.",
+          "11000": "That is the respiratory loss, R. Subtract it from GPP."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A herbivore takes in food with 5 000 kJ of energy. It loses 2 000 kJ in faeces and urine and 2 200 kJ in respiration. Calculate its net production, N = I − (F + R).",
+        "answer": 800,
+        "why": "F + R = 2 000 + 2 200 = 4 200. N = 5 000 − 4 200 = 800 kJ.",
+        "hints": [
+          "Add F and R first, then subtract the total from I."
+        ],
+        "unit": "kJ",
+        "numberFeedback": {
+          "3000": "That subtracts only F. Subtract F and R.",
+          "2800": "That subtracts only R. Subtract F and R.",
+          "9200": "That adds everything. N = I − (F + R)."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which value is the energy available to primary consumers?",
+        "options": [
+          [
+            "The producers' net primary production",
+            ""
+          ],
+          [
+            "The producers' gross primary production",
+            "Producers lose some of their GPP in respiration, so not all of it is stored in biomass."
+          ],
+          [
+            "The primary consumers' respiratory loss",
+            "That is energy lost from the consumer, not energy available to it."
+          ]
+        ],
+        "answer": 0,
+        "why": "Primary consumers can only eat what is stored in the producers' biomass, which is the NPP.",
+        "hints": [
+          "Which figure is what is left after the producers' respiration?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "The producers' net production is 8 000 and the primary consumers' net production is 800. Which calculation gives the percentage efficiency of transfer from producers to primary consumers?",
+        "options": [
+          [
+            "800 ÷ 8 000 × 100",
+            ""
+          ],
+          [
+            "8 000 ÷ 800 × 100",
+            "That divides the wrong way round. Divide the higher trophic level by the lower."
+          ],
+          [
+            "8 000 − 800",
+            "That subtracts. Efficiency is a percentage, so divide and multiply by 100."
+          ]
+        ],
+        "answer": 0,
+        "why": "Efficiency = net production of the primary consumers ÷ net production of the producers × 100.",
+        "hints": [
+          "Which trophic level is the 'after' level?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The producers' net production is 20 000 kJ m⁻² year⁻¹. The primary consumers' net production is 1 600 kJ m⁻² year⁻¹. Calculate the percentage efficiency of transfer.",
+        "answer": 8,
+        "why": "1 600 ÷ 20 000 × 100 = 8%.",
+        "hints": [
+          "Divide the primary consumers' figure by the producers' figure, then × 100."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "12.5": "That divides the wrong way round. Divide 1 600 by 20 000.",
+          "0.08": "That is the fraction. Multiply by 100 for a percentage."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which is a reason why the percentage efficiency of energy transfer is low?",
+        "options": [
+          [
+            "Some of the energy absorbed is lost in respiration",
+            ""
+          ],
+          [
+            "Energy is destroyed when it is eaten",
+            "Energy cannot be destroyed. It is transferred, mostly as heat."
+          ],
+          [
+            "Consumers do not respire",
+            "All living organisms respire, and this loses energy as heat."
+          ]
+        ],
+        "answer": 0,
+        "why": "Respiration transfers energy to the surroundings. Some biomass is also not eaten, and some is lost in faeces and urine.",
+        "hints": [
+          "Think about respiration, faeces and the parts that are not eaten."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "The net primary production of a field is 6 500 kJ m⁻² year⁻¹. What does this mean?",
+        "options": [
+          [
+            "Each square metre of the producers stores 6 500 kJ of energy in new biomass each year",
+            ""
+          ],
+          [
+            "The whole field stores 6 500 kJ of energy in total",
+            "The units include 'per square metre', so it is a rate for each square metre."
+          ],
+          [
+            "The producers store 6 500 kJ of energy each square metre in a lifetime",
+            "The units are per year, so it is a yearly rate."
+          ]
+        ],
+        "answer": 0,
+        "why": "m⁻² means per square metre and year⁻¹ means per year.",
+        "hints": [
+          "Read the units one part at a time."
+        ]
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "In a grassland the gross primary production is 31 000 kJ m⁻² year⁻¹. The producers lose 19 000 kJ m⁻² year⁻¹ in respiration. The net production of the primary consumers is 600 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from the producers to the primary consumers.",
+        "answer": 5,
+        "why": "NPP = 31 000 − 19 000 = 12 000. Efficiency = 600 ÷ 12 000 × 100 = 5%.",
+        "hints": [
+          "First find the producers' net production. Then divide."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "1.9": "That uses GPP (31 000). The producers' net production is GPP − R = 12 000.",
+          "0.05": "That is the fraction. Multiply by 100 for a percentage.",
+          "20": "That divides the wrong way round. Divide 600 by 12 000."
+        },
+        "worked": [
+          "Producers' NPP = GPP − R = 31 000 − 19 000 = 12 000.",
+          "The energy available to primary consumers is the producers' NPP.",
+          "Efficiency = 600 ÷ 12 000 × 100.",
+          "= 5%."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "In another grassland the gross primary production is 25 000 kJ m⁻² year⁻¹ and the producers lose 15 500 kJ m⁻² year⁻¹ in respiration. The primary consumers' net production is 760 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from producers to primary consumers.",
+        "answer": 8,
+        "why": "NPP = 25 000 − 15 500 = 9 500. Efficiency = 760 ÷ 9 500 × 100 = 8%.",
+        "hints": [
+          "Find the producers' NPP first."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "3": "That uses GPP (25 000). Use the producers' NPP, which is GPP − R."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "The gross primary production of a crop is 30 000 kJ m⁻² year⁻¹ and the producers lose 18 500 kJ m⁻² year⁻¹ in respiration. Calculate the net primary production.",
+        "answer": 11500,
+        "unit": "kJ m⁻² year⁻¹",
+        "hints": [
+          "NPP = GPP − R."
+        ],
+        "why": "30 000 − 18 500 = 11 500 kJ m⁻² year⁻¹."
+      },
+      {
+        "kind": "number",
+        "prompt": "The producers' net production is 9 000 kJ m⁻² year⁻¹ and the primary consumers' net production is 720 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from producers to primary consumers.",
+        "answer": 8,
+        "unit": "%",
+        "hints": [
+          "Divide the primary consumers' figure by the producers' figure, then multiply by 100."
+        ],
+        "why": "720 ÷ 9 000 × 100 = 8%."
+      }
+    ],
+    "catchup": "a5-productivity",
+    "specification": "3.5.3",
+    "schemaVersion": 1
+  },
+  a6dilution: {
+    "id": "a6dilution",
+    "title": "Dilutions and calibration",
+    "topics": [
+      "a6"
+    ],
+    "papers": [
+      "p3"
+    ],
+    "principle": "A dilution series gives standard solutions of known concentration. The dilution factor tells you both how much weaker the new solution is and how much stock solution to use.",
+    "stepFigures": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      "dil/0",
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Dilution factor",
+      "New concentration",
+      "Volume of stock",
+      "A dilution series",
+      "Read from the standards",
+      "If the sample was diluted",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "Dilution factor = final volume ÷ volume of stock solution. For example, 2 cm³ of stock made up to 10 cm³ with water has a dilution factor of 10 ÷ 2 = 5.",
+      "Concentration after dilution = stock concentration ÷ dilution factor. A dilution factor of 5 makes the solution five times weaker.",
+      "To make a standard, work out the volume of stock: stock volume = final volume ÷ dilution factor. Then add water to reach the final volume. Water volume = final volume − stock volume.",
+      "In a dilution series each solution is made from the one before. In a twofold series each solution is half the concentration of the one before it: 8, 4, 2, 1 and so on.",
+      "In the glucose practical you treat each standard with Benedict's reagent and measure absorbance in a colorimeter. More glucose leaves a paler solution, so the absorbance falls as the concentration rises. Read the unknown's concentration from the standards.",
+      "If you diluted the unknown sample before testing it, the concentration you read off is for the diluted sample. Multiply it by the dilution factor to get the concentration of the original sample.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "A student mixes 1 cm³ of a coloured solution with 9 cm³ of water. Compared with the original, the new solution is…",
+        "options": [
+          [
+            "less concentrated, because the same solute is spread through a larger volume",
+            ""
+          ],
+          [
+            "more concentrated, because there is more liquid",
+            "Adding water lowers the concentration."
+          ],
+          [
+            "the same concentration, because the colour is the same",
+            "The colour would be paler. The concentration has fallen."
+          ]
+        ],
+        "answer": 0,
+        "why": "The amount of solute is the same but the volume is ten times larger, so the concentration is lower.",
+        "hints": [
+          "What does adding water do to the amount of solute in each cm³?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "3 cm³ of stock solution is made up to 12 cm³ with water. Calculate the dilution factor.",
+        "answer": 4,
+        "why": "Dilution factor = final volume ÷ stock volume = 12 ÷ 3 = 4.",
+        "hints": [
+          "Divide the final volume by the volume of stock."
+        ],
+        "numberFeedback": {
+          "9": "That is the volume of water added. Divide the final volume (12) by the stock volume (3).",
+          "36": "That multiplies. Divide 12 by 3."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A stock solution has a concentration of 20 mmol dm⁻³. It is diluted by a dilution factor of 4. What is the new concentration?",
+        "answer": 5,
+        "why": "20 ÷ 4 = 5 mmol dm⁻³.",
+        "hints": [
+          "Divide the stock concentration by the dilution factor."
+        ],
+        "unit": "mmol dm⁻³",
+        "numberFeedback": {
+          "80": "That multiplies. A dilution lowers the concentration, so divide."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A student needs 10 cm³ of solution at a dilution factor of 5. What volume of stock solution is needed?",
+        "answer": 2,
+        "why": "Stock volume = final volume ÷ dilution factor = 10 ÷ 5 = 2 cm³.",
+        "hints": [
+          "Divide the final volume by the dilution factor."
+        ],
+        "unit": "cm³",
+        "numberFeedback": {
+          "50": "That multiplies. Divide 10 by 5.",
+          "8": "That is the volume of water to add. The question asks for the stock volume."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A twofold dilution series starts with a 16 mmol dm⁻³ solution. Each solution is half the concentration of the one before. What is the concentration of the fourth solution?",
+        "answer": 2,
+        "why": "16, 8, 4, 2. The fourth solution is 2 mmol dm⁻³.",
+        "hints": [
+          "Halve three times."
+        ],
+        "unit": "mmol dm⁻³",
+        "numberFeedback": {
+          "4": "That is the third solution. Halve once more.",
+          "1": "That is the fifth solution. The first solution is the 16."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A treated unknown sample has an absorbance of 0.45. Use the standards in the table. What is its glucose concentration?",
+        "answer": 5,
+        "why": "The absorbance falls by 0.18 for every 2 mmol dm⁻³. 0.45 is halfway between 0.54 (4) and 0.36 (6), so the concentration is 5 mmol dm⁻³.",
+        "hints": [
+          "0.45 lies between the readings for 4 and 6."
+        ],
+        "unit": "mmol dm⁻³",
+        "numberFeedback": {
+          "4": "0.54 is the absorbance for 4. The unknown has a lower absorbance, so it has more glucose.",
+          "6": "0.36 is the absorbance for 6. The unknown has a higher absorbance, so it has less glucose.",
+          "0.45": "That is the absorbance. The question asks for the concentration."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The unknown sample was diluted 1 in 5 before it was tested. The concentration read from the standards was 2.4 mmol dm⁻³. What was the concentration of the original sample?",
+        "answer": 12,
+        "why": "The sample was diluted by a factor of 5, so multiply: 2.4 × 5 = 12 mmol dm⁻³.",
+        "hints": [
+          "Multiply the reading by the dilution factor."
+        ],
+        "unit": "mmol dm⁻³",
+        "numberFeedback": {
+          "0.48": "That divides. The reading is for the diluted sample, so multiply by the dilution factor.",
+          "2.4": "That is the reading for the diluted sample. Multiply by the dilution factor."
+        }
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "A student needs 25 cm³ of a 0.4 mmol dm⁻³ glucose standard. The stock solution is 10 mmol dm⁻³. What volume of stock solution is needed? Give your answer in cm³.",
+        "answer": 1,
+        "why": "Dilution factor = 10 ÷ 0.4 = 25. Stock volume = 25 ÷ 25 = 1 cm³.",
+        "hints": [
+          "Find the dilution factor from the two concentrations first."
+        ],
+        "unit": "cm³",
+        "numberFeedback": {
+          "25": "That is the final volume, and also the dilution factor here. The stock volume is the final volume ÷ the dilution factor.",
+          "24": "That is the volume of water to add. The question asks for the stock volume.",
+          "0.04": "That divides the concentrations the wrong way round. The dilution factor is stock ÷ new concentration."
+        },
+        "worked": [
+          "Dilution factor = stock concentration ÷ new concentration = 10 ÷ 0.4 = 25.",
+          "Stock volume = final volume ÷ dilution factor = 25 ÷ 25 = 1 cm³.",
+          "Water to add = 25 − 1 = 24 cm³."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A student needs 50 cm³ of a 0.5 mmol dm⁻³ glucose standard from a 20 mmol dm⁻³ stock. What volume of stock solution is needed? Give your answer in cm³.",
+        "answer": 1.25,
+        "why": "Dilution factor = 20 ÷ 0.5 = 40. Stock volume = 50 ÷ 40 = 1.25 cm³.",
+        "hints": [
+          "Dilution factor first, then final volume ÷ dilution factor."
+        ],
+        "unit": "cm³",
+        "numberFeedback": {
+          "40": "That is the dilution factor. Divide the final volume by it.",
+          "48.75": "That is the volume of water to add. The question asks for the stock volume."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "5 cm³ of stock solution is mixed with 20 cm³ of water. Calculate the dilution factor.",
+        "answer": 5,
+        "hints": [
+          "Final volume = 5 + 20 = 25 cm³. Divide by the stock volume."
+        ],
+        "why": "25 ÷ 5 = 5."
+      },
+      {
+        "kind": "number",
+        "prompt": "A student needs 20 cm³ of a 2 mmol dm⁻³ glucose standard from a 10 mmol dm⁻³ stock. What volume of stock solution is needed? Give your answer in cm³.",
+        "answer": 4,
+        "unit": "cm³",
+        "hints": [
+          "Dilution factor = 10 ÷ 2. Then final volume ÷ dilution factor."
+        ],
+        "why": "Dilution factor 5. Stock volume = 20 ÷ 5 = 4 cm³."
+      }
+    ],
+    "catchup": "a6-glucal",
+    "specification": "3.6.4.2",
+    "schemaVersion": 1
+  },
+});
