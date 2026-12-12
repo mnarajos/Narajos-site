@@ -753,6 +753,19 @@
         });
         start.classList.add("primary");
         panel.append(heading, node("p", family.principle));
+        // A lesson can keep the practice links that sat in its old key idea.
+        if (family.links?.length) {
+          const links = node("p", null, "al-key-links");
+          family.links.forEach((link, i) => {
+            if (i) links.append(" · ");
+            const anchor = document.createElement("a");
+            anchor.href = link.href;
+            anchor.textContent = link.text;
+            if (link.newTab) { anchor.target = "_blank"; anchor.rel = "noopener noreferrer"; }
+            links.append(anchor);
+          });
+          panel.append(links);
+        }
         // Keep explanatory models beside the principle, before the worked steps.
         if (family.id === "regulation") {
           const access = workedStepVisual(family, 2);
@@ -2448,6 +2461,9 @@
     "a7-varsel": "Review natural selection",
     "a7-fieldwork": "Review quadrat sampling",
     "a7-mrrc": "Review mark–release–recapture",
+    "a4-biodiv": "Review the index of diversity",
+    "a5-productivity": "Review production and efficiency",
+    "a6-glucal": "Review dilutions and calibration",
     "a7-codom": "Review codominance",
     "a7-linkage": "Review linkage",
     "a7-speciation": "Review speciation",
@@ -2503,6 +2519,9 @@
     "a7-varsel": "a7selection",
     "a7-fieldwork": "a7fieldwork",
     "a7-mrrc": "a7recapture",
+    "a4-biodiv": "a4biodiv",
+    "a5-productivity": "a5prodeff",
+    "a6-glucal": "a6dilution",
     "a7-codom": "a7codom",
     "a7-linkage": "a7linkage",
     "a7-speciation": "a7speciation",
