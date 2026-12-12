@@ -156,7 +156,11 @@ Local checks passed: four tasks, nine reviews, independent recalculation,
 Hint/answer timing, wrong/correct/retry, checked/unchecked Revise returns, Learn
 returns, reload, unavailable storage, the worked-calculation new tab, keyboard
 scrolling, scoped axe and reflow at 320/1280px, plus 150% base-text tables at 320px.
-All 17 existing Topic 4 mappings and RP6 journeys passed. Combined glucose,
+All 17 existing Topic 4 mappings and RP6 journeys passed. The initial CI
+validation exposed a stale figure contract requiring the removed duplicate at
+`biodiv/1`; it now requires the maintained `biodiv/0` image and an empty second
+placement. All eleven scripts in the complete validation step passed locally
+(the co-transport check used local-server permission). Combined glucose,
 support-layout, diversity, site and diff checks passed; rendered desktop/narrow
 pages were inspected. The branch includes #606 and #478 and has been reconciled
 against current main. Topic 8 remains untouched. CI, production, physical-device,
