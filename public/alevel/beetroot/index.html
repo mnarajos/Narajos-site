@@ -636,7 +636,7 @@ function gDraw(){const r=curRun();if(!r){$("#gsvg").innerHTML=`<text class="f-sm
 const GCTRL=[["gy","Show",[["cal","Calibration graph"],["res","Results graph"]]]];
 $("#gctrls").innerHTML=GCTRL.map(segHTML).join("")+`<div id="gline">${segHTML(["gline","Calibration line",[["curve","Curve of best fit"],["straight","Straight line"]]])}</div><div id="gres">${segHTML(["gres","Results: plot",[["E","% extract"],["A","Absorbance"]]])}</div>`;
 function gSync(){$$("#gctrls input[name=gy]").forEach(i=>i.checked=i.value===gY);$$("#gctrls input[name=gline]").forEach(i=>i.checked=i.value===gLine);$$("#gctrls input[name=gres]").forEach(i=>i.checked=i.value===gR);}
-$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gy")gY=i.value;if(i.name==="gline")gLine=i.value;if(i.name==="gres")gR=i.value;gSync();gDraw();renderResults();});
+$("#gctrls").addEventListener("change",e=>{const i=e.target;if(i.name==="gy")gY=i.value;if(i.name==="gline"){gLine=i.value;ST.calibrationFit=gLine;save();}if(i.name==="gres")gR=i.value;gSync();gDraw();renderResults();});
 $("#gguide").onclick=()=>{guides=!guides;if(extensionId)renderTasks();else {gDraw();renderResults();} $("#gguide").setAttribute("aria-pressed",String(guides));$("#gguide").textContent=guides?"Hide construction lines":"Show construction lines";};
 
 /* ---------- results table ---------- */
@@ -816,9 +816,9 @@ const N0=o=>({...CSTD,...o});
 const PUB={s:N0({iv:"eth"}),std:[0,20,40,60,80,100].map((c,i)=>({c,A:[0,.32,.61,.95,1.23,1.47][i]})),samp:[0,20,40,60,80,100].map((x,i)=>({x,A:[0,.37,.65,.90,1.04,1.31][i]}))};
 const PAIRS={
  rinse:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:3,txt:"Rinsed in several changes of water: almost no pigment at 20 and 30 °C."},b:{s:N0({rinse:"no"}),seed:3,txt:"Not rinsed: every reading is about 9% extract higher, from pigment released by the cells cut open when the discs were made."}},
- size:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:7,txt:"All discs 2 mm thick: the points follow a smooth trend."},b:{s:N0({size:"uneven"}),seed:7,txt:"Uneven thicknesses: thicker discs contain more cells, so the points scatter about the trend."}},
+ size:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:7,txt:"All discs 2 mm thick: the points follow a smooth trend."},b:{s:N0({size:"uneven"}),seed:7,txt:"Uneven thicknesses: the points scatter about the trend."}},
  time:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:5,txt:"5 minutes in the tubes."},b:{s:N0({time:"10"}),seed:5,txt:"10 minutes: more pigment leaks wherever membranes are damaged, so the high-temperature readings are higher."}},
- warm:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:9,txt:"Water warmed to each temperature before the discs went in."},b:{s:N0({warm:"no"}),seed:9,txt:"Water not warmed first: the discs spend part of the time below the stated temperature, so less pigment leaks at 50 to 70 °C."}},
+ warm:{same:"Temperature, the same beetroot.",g:"res",a:{s:N0({}),seed:9,txt:"Water warmed to each temperature before the discs went in."},b:{s:N0({warm:"no"}),seed:9,txt:"Water not warmed first: the readings are lower at 50 to 70 °C."}},
  filt:{same:"The same colour standards, read with two filters.",g:"cal",a:{s:N0({}),seed:2,txt:"520 nm (green): absorbance rises from 0 to about 1.5 across the standards."},b:{s:N0({filt:"470"}),seed:2,txt:"470 nm (blue): about half the absorbance for the same extract, so the calibration is less steep."}},
  eth:{same:"Ethanol at 30 °C, two discs, 5 minutes.",g:"res",Y:"A",a:{pub:true,txt:"<b>Published AQA example</b> (handbook sample results, absorbance at 520 nm)."},b:{s:N0({iv:"eth"}),seed:4,txt:"Simulated: this page's model, fitted to the published results, with random reading error."}}};
 let curPair=null;
@@ -857,6 +857,7 @@ let ST={area:"core",sec:null,res:{},adv:{},pick:{},vr:{},wr:{},lock:{},hint:{},t
 const SKEY="kst-rp4-v1";
 try{const d=JSON.parse(localStorage.getItem(SKEY)||"null");if(d&&d.st){ST={...ST,...d.st};if(Array.isArray(d.runs))cRuns=d.runs;cId=Math.max(d.cid||0,...cRuns.map(r=>r.id),0);
 }}catch(e){}
+if(ST.calibrationFit==="curve"||ST.calibrationFit==="straight")gLine=ST.calibrationFit;
 function save(){try{localStorage.setItem(SKEY,JSON.stringify({st:ST,runs:cRuns,cid:cId,ethanolCore:true}));}catch(e){$("#save-warning").hidden=false;}}
 function setOK(m,n){return cmatch(cr.s,n);}
 function latestRun(m,n,f){for(let i=cRuns.length-1;i>=0;i--){const r=cRuns[i];if(cmatch(r.s,n)&&(!f||f(r)))return r;}return null;}
@@ -884,13 +885,13 @@ const nw=id=>fresh===id?" new":"";
 const nextBtn=t=>`<div class="row"><button type="button" class="btn primary" data-act="adv" data-id="${t.id}">Continue</button></div>`;
 const praise=t=>window.KeystoneFeedback.markup("correct",{key:t.id,animate:fresh===t.id});
 const taskHints={
- p1:"Consider pigment already released at the cut surfaces.",p2:"Compare the amount of tissue in each tube.",p3:"Think about the amount of tissue releasing pigment into the same volume.",
- t1:"Consider how long pigment can pass into solution.",t2:"Compare actual exposure temperatures when the discs first enter.",t3:"Think about when the exposure should end.",
+ p1:"What do cutting and rinsing do before the discs enter the tubes?",p2:"Compare the amount of tissue in each tube.",p3:"Think about the amount of tissue releasing pigment into the same volume.",
+ t1:"How could a longer exposure affect the amount of pigment that has crossed the membranes?",t2:"Compare actual exposure temperatures when the discs first enter.",t3:"What might continue to happen between the end of the timed period and taking the reading?",
  f1:"Compare the beams reaching the detector.",f2:"Compare the change in absorbance for the same change in extract concentration.",
- m1:"Use the two nearest standards.",m2:"Think about how the reading is obtained.",x2:"Check the captions beneath both graphs.",
+ m1:"Use the two nearest standards.",m2:"How is a result obtained with each method, and what intermediate values does the visual scoring rule permit?",x2:"How was each dataset produced, and what does that mean about whether its readings were measured?",
  h2:"Which part of the first graph needs more detail?",h4:"What would show how much independent samples vary?",h5:"Relate the chosen intervals to the first readings.",
- k1:"Think about what an absorbance value measures directly.",a1:"Compare low and high temperature intervals separately.",a2:"Use the earlier reading as the denominator.",
- a3:"The reading was taken after thawing.",a4:"Compare tissue preparation and exposure across tubes.",a6:"Which effects of the buffers could alter the reading even without discs?",a7:"Distinguish what the instrument measured from the proposed mechanism."
+ k1:"Think about what an absorbance value measures directly.",a1:"Compare low and high temperature intervals separately.",a2:"Find the change between the readings. Which reading should be the starting value for a percentage increase?",
+ a3:"What physical changes during freezing could disrupt membranes and affect pigment release on thawing?",a4:"Compare tissue preparation and exposure across tubes.",a6:"Which effects of the buffers could alter the reading even without discs?",a7:"Distinguish what the instrument measured from the proposed mechanism."
 };
 function supportFor(t){
  if(ST.res[t.id]||t.type==="run"|| (t.type==="write"&&ST.self[t.id]&&!ST.self[t.id].rev) ||(t.type==="num"&&t.m&&!taskRun(t)))return "";
@@ -1092,7 +1093,7 @@ $("#tasks").addEventListener("click",e=>{const b=e.target.closest("button[data-a
  if(act==="multi"){const sel=ST.pick[t.id]||[];if(!sel.length){$("#m-"+t.id).textContent="Select at least one.";return;}fresh=t.id;
   const issues=[];t.opts.forEach((o,i)=>{const s=sel.includes(i);if(o.ok&&!s)issues.push(`Missing: ${o.t}. ${o.fb}`);if(!o.ok&&s)issues.push(`Not this one: ${o.t}. ${o.fb}`);});
   if(issues.length){ST.wr[t.id]=["Reconsider the selected steps and the comparison they would allow."];ST.tried[t.id]=1;}else{delete ST.wr[t.id];resolveCheck(t,!!ST.tried[t.id]);}
-  renderTasks();say(issues.length?"Not quite. "+issues.join(" "):"Correct.");return;}
+  renderTasks();say(issues.length?"Not quite. Reconsider the selected steps and the comparison they would allow.":"Correct.");return;}
  if(act==="ctl"){const v=t.get();fresh=t.id;if(v===t.ok){resolveCheck(t,!!ST.tried[t.id]);delete ST.wr[t.id];}else{ST.wr[t.id]=t.fb[v]||"Not quite.";ST.tried[t.id]=1;}renderTasks();say(ST.res[t.id]?"Correct.":"Not quite. "+ST.wr[t.id]);return;}
  if(act==="num"){const vi=ST.vr[t.id]||0,V=t.v?t.v[vi]:t,r=t.m?taskRun(t):null,v=parseNum(ST.txt[t.id+":"+vi]),key=t.id+":"+vi;fresh=t.id;
   if(isNaN(v)){ST.wr[key]="Type a number. Standard form such as 7.8 × 10^-3 or 7.8e-3 is fine.";renderTasks();return;}
@@ -1123,7 +1124,7 @@ const SECTIONS=[
  {id:"prep",name:"Disc preparation",area:"Method investigation",intro:"Compare the same temperature series with and without rinsing.",start:N({rinse:"no"}),model:"lab",tasks:[
   {id:"p1",type:"predict",m:"lab",need:N({rinse:"no"}),title:"Discs not rinsed",skill:"Predict the effect of not rinsing the discs",
   q:"Skip the rinsing. Predict the readings compared with rinsed discs.",
-  out:[K("Higher at every temperature, even 20 °C"),O("Higher only at the highest temperatures","Where does the extra pigment come from?"),O("No different from rinsed discs","Cut cells release pigment straight away.")],
+  out:[K("Higher at every temperature, even 20 °C"),O("Higher only at the highest temperatures","Where does the extra pigment come from?"),O("No different from rinsed discs","What happens to material released from cut cells when rinsing is skipped?")],
   why:[K("Pigment from cells cut open is still on the discs"),O("Unrinsed discs stay warmer, so their cells leak more","Rinsing does not change their temperature for long."),O("Rinsing water makes the membranes less permeable","Rinsing removes pigment; it does not change membranes.")],
   res:r=>`the 20 °C tube read ${f2(aAt(r,20))}; with rinsed discs it reads about ${f2(aAt(BASE,20))}.`,
   because:"The extra pigment comes from cells burst by cutting, not from leaky membranes, so it raises every reading."},
@@ -1131,13 +1132,13 @@ const SECTIONS=[
   v:[{q:"Why do B's points scatter about the trend?",opts:[K("Thicker discs contain more cells to leak pigment"),O("Thinner discs absorb more of the colorimeter's light beam","The discs are removed before reading."),O("Uneven discs change the water temperature","The water baths keep the temperature."),O("Thick discs contain less pigment per cell","The cells are the same: the number differs.")],
     why:"Disc size sets how many cells can leak, so it must be controlled: cut with the same cork borer to the same thickness."}]},
   {id:"p3",type:"mcq",title:"Number of discs",skill:"Explain why the number of discs is controlled",
-  v:[{q:"A student puts 4 discs in some tubes and 2 in others. What happens?",opts:[K("Four discs can give a higher reading at the same temperature"),O("Tubes with 4 discs read lower at the same temperature","More cells, more pigment."),O("No change: only temperature affects leakage","The number of cells affects how much pigment there is."),O("The colorimeter cannot read tubes that held 4 discs at all","The discs are removed before reading.")],
+  v:[{q:"A student puts 4 discs in some tubes and 2 in others. What happens?",opts:[K("Four discs can give a higher reading at the same temperature"),O("Tubes with 4 discs read lower at the same temperature","How does pigment concentration affect the absorbance reading?"),O("No change: only temperature affects leakage","The number of cells affects how much pigment there is."),O("The colorimeter cannot read tubes that held 4 discs at all","The discs are removed before reading.")],
     why:"With comparable discs, more tissue can release more pigment into the same volume. Keep the number of discs constant."}]}
  ]},
  {id:"time",name:"Exposure time and warming",area:"Method investigation",intro:"Compare a longer exposure with the five-minute method.",start:N({time:"10"}),model:"lab",tasks:[
   {id:"t1",type:"predict",m:"lab",need:N({time:"10"}),title:"10 minutes instead of 5",skill:"Predict the effect of a longer time",
   q:"Leave the discs for 10 minutes. Predict the readings compared with 5 minutes.",
-  out:[K("Higher where membranes are damaged"),O("Lower at every temperature","More time, more leakage."),O("No different from the 5-minute readings","Pigment keeps leaking while the discs are in the water.")],
+  out:[K("Higher where membranes are damaged"),O("Lower at every temperature","How does the amount of pigment released relate to the absorbance reading?"),O("No different from the 5-minute readings","Would leakage necessarily finish as soon as the five minutes has elapsed?")],
   why:[K("Pigment keeps leaking for as long as the discs are in"),O("Longer times let the membranes repair themselves","Damaged membranes do not repair in minutes."),O("The water evaporates, making the pigment more concentrated","In 5 extra minutes, evaporation is tiny.")],
   res:r=>`the 70 °C tube read ${f2(aAt(r,70))}; after 5 minutes it reads about ${f2(aAt(BASE,70))}.`,
   because:"Leakage goes on while damaged cells are in the water, so the time must be the same for every tube and the discs must be removed at the end."},
@@ -1164,7 +1165,7 @@ const SECTIONS=[
   {id:"m2",type:"mcq",title:"By eye or by colorimeter?",skill:"Compare the colorimeter with colour standards",
   v:[{q:"What advantage does absorbance measurement have over matching colours by eye?",opts:[K("It gives a number without judging the colour"),O("It can only be used with red-purple pigments","Colorimeters work with many coloured solutions."),O("It removes the need for any colour standards","The standards are still needed for the calibration."),O("It does not need the discs to be rinsed first","Rinsing is needed with either method.")],
     why:"Matching colours by eye involves judgement. The handbook scale permits halfway scores. The instrument gives a numerical reading under a defined filter and blank."},
-   {q:"Fresh question: with standards every 20% extract, what is the smallest step recorded with this scoring convention?",opts:[K("10 percentage points of stock extract (halfway between)"),O("About 1% extract (the nearest whole number)","The eye cannot judge colour that finely."),O("About 20% extract (one standard apart)","You can record the value halfway between."),O("About 50% extract (half the range)","Much finer than that is possible.")],
+   {q:"Fresh question: with standards every 20% extract, what is the smallest step recorded with this scoring convention?",opts:[K("10 percentage points of stock extract (halfway between)"),O("About 1% extract (the nearest whole number)","What increments does the stated scoring convention allow?"),O("About 20% extract (one standard apart)","What scores can the stated convention record between two standards?"),O("About 50% extract (half the range)","How does that interval compare with the spacing between neighbouring standards?")],
     why:"This scoring rule allows a halfway label, equivalent to 10 percentage points of the stock extract."}]}
  ]},
  {id:"cal",name:"Read the calibration",area:"Measurement",intro:"Use measured extract standards to estimate the relative concentration of a sample.",start:N({}),model:"lab",tasks:[
@@ -1174,12 +1175,12 @@ const SECTIONS=[
   {id:"k2",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the 50 °C sample",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
   q:r=>`Read the 50 °C sample's % extract using your selected calibration fit (absorbance ${f2(aAt(r,50))}). Whole number.`,
   ans:r=>eAt(r,50),errs:r=>[[eAt(r,60),"That is the 60 °C sample."]],
-  help:"Across from the 50 °C mark to the curve, then down.",why:r=>estimateFeedback("k2",r,50)},
+  help:"Which reading locates this sample on the calibration graph, and what does the horizontal axis show?",why:r=>estimateFeedback("k2",r,50)},
   {id:"c5",type:"num",m:"lab",need:N({}),filt:full,read:true,title:"Read the calibration graph",skill:"Read a % extract from a calibration graph",missing:"You need a run with the standard set-up.",unit:"% extract",tol:3,
   worked:"<p>The colour standards (0 to 100% extract) give the calibration graph. Find the sample's absorbance on the y-axis, go across to the curve, then down to % extract.</p>",
   q:r=>`The 60 °C sample's absorbance was ${f2(aAt(r,60))}. Read its % extract using your selected calibration fit. Give a whole number.`,
   ans:r=>eAt(r,60),errs:r=>[[eAt(r,50),"That is the 50 °C sample."],[aAt(r,60)*100,"That is the absorbance × 100. Read across to the curve, then down."]],
-  help:"Across from the 60 °C mark on the right-hand side to the curve, then down.",why:r=>estimateFeedback("c5",r,60)}
+  help:"Which quantity enters the calibration graph, and what does the horizontal axis show?",why:r=>estimateFeedback("c5",r,60)}
  ]},
  {id:"published",name:"Compare published and simulated results",area:"Measurement",intro:"Compare the handbook’s ethanol example with model output.",start:N({iv:"eth"}),model:"lab",tasks:[
   {id:"x2",type:"mcq",panel:{pair:"eth"},title:"Published or simulated?",skill:"Distinguish published data from simulated data",
@@ -1224,8 +1225,8 @@ const SECTIONS=[
   {id:"c8",type:"num",m:"lab",need:N({}),filt:full,title:"Percentage increase",skill:"Calculate a percentage change",missing:"You need a run with the standard set-up.",unit:"%",rel:.03,
   worked:"<p>Percentage increase = (new − original) ÷ original × 100.</p>",
   q:r=>`Absorbance was ${f2(aAt(r,40))} at 40 °C and ${f2(aAt(r,60))} at 60 °C. Calculate the percentage increase. Give a whole number.`,
-  ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Divide by the original value, the 40 °C reading."],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
-  help:"(60 °C reading − 40 °C reading) ÷ 40 °C reading × 100.",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}
+  ans:r=>(aAt(r,60)-aAt(r,40))/aAt(r,40)*100,errs:r=>{const a=aAt(r,40),b=aAt(r,60);return[[(b-a)/b*100,"Have you divided the change by the starting reading and converted the result to a percentage?"],[(b-a)/a,"Multiply by 100 to give a percentage."],[b/a*100,"That is the new value as a percentage of the old. Subtract the original first."]];},
+  help:"Which reading is the starting value, and how does the change compare with it?",why:r=>{const a=aAt(r,40),b=aAt(r,60);return`(${f2(b)} − ${f2(a)}) ÷ ${f2(a)} × 100 = ${Math.round((b-a)/a*100)}%.`;}}
  ]},
  {id:"design",name:"Design a pH investigation",area:"Challenge",intro:"Decide how to compare pigment release across buffers.",start:null,model:"lab",tasks:[
   {id:"a6",type:"multi",title:"Plan an investigation",skill:"Plan a valid investigation into a new variable",
@@ -1236,8 +1237,8 @@ const SECTIONS=[
  {id:"evaluate",name:"Evaluate a conclusion about membrane damage",area:"Challenge",intro:"Use the illustrative temperature data to assess what the evidence supports.",start:null,model:"lab",tasks:[
   {id:"a7",type:"write",panel:{diag:"tdata"},title:"Evaluate a conclusion",skill:"Evaluate a conclusion about membrane damage",
   q:"A student says their results prove that membrane proteins denature at exactly 50 °C. Evaluate this conclusion.",
-  crit:[{t:"Higher absorbance supports greater pigment release under comparable measurement conditions"},{t:"Leakage cannot show which part of the membrane changed (bilayer fluidity also increases)"},{t:"10 °C intervals cannot identify an exact temperature"},{t:"One run: repeats and smaller intervals would be needed"}],
-  model:"Absorbance rises steeply between 40 and 60 °C. With comparable samples and measurement conditions this supports greater pigment release. Changes in proteins or bilayer organisation could contribute; the reading does not identify which barrier or molecule changed. With 10 °C intervals, no exact temperature can be identified, and one run is not enough: repeats and smaller intervals would be needed."}
+  crit:[{t:"Higher absorbance supports greater pigment release under comparable measurement conditions"},{t:"Leakage cannot show which part of the membrane changed (bilayer fluidity also increases)"},{t:"20 °C intervals cannot identify an exact temperature"},{t:"One run: repeats and smaller intervals would be needed"}],
+  model:"Absorbance rises steeply between 40 and 60 °C. With comparable samples and measurement conditions this supports greater pigment release. Changes in proteins or bilayer organisation could contribute; the reading does not identify which barrier or molecule changed. With 20 °C intervals, no exact temperature can be identified, and one run is not enough: repeats and smaller intervals would be needed."}
  ]},
 ];
 window.__rp4.SECTIONS=SECTIONS;
