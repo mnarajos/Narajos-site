@@ -4710,9 +4710,9 @@ FIGS.phyloTree=function(){var g="",y={A:30,B:70,C:110,D:150,E:190};
  g+=Ln(230,150,230,190)+Ln(230,150,290,150)+Ln(230,190,290,190);
  g+=Ln(150,110,150,170)+Ln(150,110,290,110)+Ln(150,170,230,170);
  g+=Ln(80,50,80,140)+Ln(80,50,200,50)+Ln(80,140,150,140)+Ln(30,95,80,95);
- ["A","B","C","D","E"].forEach(function(k){g+='<text class="f-txt" x="296" y="'+(y[k]+5)+'">Species '+k+'</text>';});
- g+='<text class="f-sm" x="30" y="214">← Past</text><text class="f-sm" x="290" y="214" text-anchor="end">Present →</text>';
- return svg("0 0 384 220","A phylogenetic tree of five species. The common ancestor on the left splits into two branches. The upper branch splits late into species A and B. The lower branch first splits off species C, and then much later splits into species D and E.",g);};
+ ["A","B","C","D","E"].forEach(function(k){g+='<text class="f-txt" style="font-size:23px" x="296" y="'+(y[k]+7)+'">Species '+k+'</text>';});
+ g+='<text class="f-sm" style="font-size:23px" x="30" y="226">← Past</text><text class="f-sm" style="font-size:23px" x="290" y="226" text-anchor="end">Present →</text>';
+ return svg("0 0 420 236","A phylogenetic tree of five species. The common ancestor on the left splits into two branches. The upper branch splits late into species A and B. The lower branch first splits off species C, and then much later splits into species D and E.",g);};
 FIGS.dnaGraph=function(){return lineChart({label:"Graph of the mass of DNA in a cell against time. It is 20 units from 0 to 4 hours, rises steadily to 40 units between 4 and 8 hours, stays at 40 until 12 hours, drops suddenly to 20 at 12 hours, stays at 20 until 15 hours, then drops suddenly to 10 at 15 hours.",
  pts:[[0,20],[4,20],[8,40],[12,40],[12,20],[15,20],[15,10],[18,10]],nomark:true,x0:0,x1:18,xs:2,xm:1,xd:0,y0:0,y1:50,ys:10,ym:5,xt:"Time (hours)",yt:"Mass of DNA per cell (arbitrary units)"}).replace(/class="f-sm"(?= x=)/g,'class="f-sm" style="font-size:15px"');};
 function bell(m,sd,h){var p=[];for(var x=0;x<=20;x+=1)p.push([x,Math.round(h*Math.exp(-(x-m)*(x-m)/(2*sd*sd))*10)/10]);return p;}
