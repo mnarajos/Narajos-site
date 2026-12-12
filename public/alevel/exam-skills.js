@@ -753,6 +753,19 @@
         });
         start.classList.add("primary");
         panel.append(heading, node("p", family.principle));
+        // A lesson can keep the practice links that sat in its old key idea.
+        if (family.links?.length) {
+          const links = node("p", null, "al-key-links");
+          family.links.forEach((link, i) => {
+            if (i) links.append(" · ");
+            const anchor = document.createElement("a");
+            anchor.href = link.href;
+            anchor.textContent = link.text;
+            if (link.newTab) { anchor.target = "_blank"; anchor.rel = "noopener noreferrer"; }
+            links.append(anchor);
+          });
+          panel.append(links);
+        }
         // Keep explanatory models beside the principle, before the worked steps.
         if (family.id === "regulation") {
           const access = workedStepVisual(family, 2);

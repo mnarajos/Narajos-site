@@ -2686,6 +2686,10 @@ Object.assign(window.ALevelTeachingFamilies, {
       "p3"
     ],
     "principle": "Species richness only counts species. The index of diversity, d = N(N − 1) ÷ Σn(n − 1), also uses how many individuals each species has, so it shows how evenly they are spread.",
+    "keyFigure": "ALevelCatchupFigures:biodiv/0",
+    "links": [
+      { "text": "Worked calculation and practice (opens in a new tab)", "href": "#practice-indiv", "newTab": true }
+    ],
     "stepFigures": [
       null,
       "idiv/0",
