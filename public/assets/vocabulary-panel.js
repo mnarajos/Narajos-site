@@ -32,7 +32,11 @@
     const dismiss = button("vocabulary-control vocabulary-dismiss", "Close");
     const lookup = element("div", "vocabulary-lookup");
     const detail = element("div", "vocabulary-detail");
-    const relatedLookup = button("vocabulary-control vocabulary-lookup-again", "Look up another word");
+    // The Dictionary page is shared by every course; the link opens it on this course's terms.
+    const relatedLookup = element("a", "vocabulary-control vocabulary-lookup-again", "Dictionary");
+    const dictionaryCourse = { "course-ks3": "ks3", "course-gcse": "gcse", "course-alevel": "alevel-biology", "course-human-biology": "aaq" };
+    const courseClass = Object.keys(dictionaryCourse).find(name => document.body.classList.contains(name));
+    relatedLookup.href = "/dictionary/" + (courseClass ? "?course=" + dictionaryCourse[courseClass] : "");
     let lookupEntries = [];
     let restrictedLookup = false;
     let resultKey;
@@ -213,7 +217,7 @@
       if (entry.example) detail.append(element("p", "vocabulary-example", entry.example));
       if (entry.dictionaryCard) {
         const [id, course] = entry.dictionaryCard;
-        const action = button("vocabulary-control", "Add flashcard");
+        const action = button("vocabulary-control vocabulary-flashcard", "Add to flashcards");
         const status = element("p", "vocabulary-context");
         status.setAttribute("role", "status");
         try {
@@ -222,9 +226,9 @@
           const saved = raw ? JSON.parse(raw) : { version: 1, cards: [] };
           if (saved.version !== 1 || !Array.isArray(saved.cards)) throw new Error("Invalid saved data");
           const existing = saved.cards.some(card => card.id === id && card.course === course);
-          action.textContent = existing ? "Remove flashcard" : "Add flashcard";
+          action.textContent = existing ? "Remove from flashcards" : "Add to flashcards";
           action.addEventListener("click", async () => {
-            const shouldAdd = action.textContent === "Add flashcard";
+            const shouldAdd = action.textContent === "Add to flashcards";
             action.disabled = true;
             try {
               const storage = await import("/assets/dictionary-storage.js");
@@ -235,7 +239,7 @@
                 else return false;
               });
               const present = result.cards.some(card => card.id === id && card.course === course);
-              action.textContent = present ? "Remove flashcard" : "Add flashcard";
+              action.textContent = present ? "Remove from flashcards" : "Add to flashcards";
               status.textContent = present ? "Flashcard saved on this device." : "Flashcard removed.";
             } catch (_) { status.textContent = "Flashcard could not be saved on this device."; }
             finally { action.disabled = false; }
@@ -243,13 +247,9 @@
           detail.append(action, status);
         } catch (_) { status.textContent = "Flashcards are unavailable on this device."; detail.append(status); }
       }
-      if (excerpt) {
-        const quote = element("blockquote", "vocabulary-excerpt", excerpt);
-        quote.setAttribute("aria-label", "From the passage");
-        detail.append(quote);
-      }
+      // The sentence the pupil tapped is not repeated here; it is still on the page.
       if (entry.catchup) {
-        const link = element("a", "vocabulary-control vocabulary-catchup", "Open catch-up lesson");
+        const link = element("a", "vocabulary-control vocabulary-catchup", "Open lesson");
         link.href = entry.catchup;
         detail.append(link);
       }
@@ -284,7 +284,6 @@
       else showLookup(openButton);
     });
     dismiss.addEventListener("click", () => close());
-    relatedLookup.addEventListener("click", () => showLookup(relatedLookup));
     search.addEventListener("input", updateResults);
     searchForm.addEventListener("submit", event => {
       event.preventDefault();
