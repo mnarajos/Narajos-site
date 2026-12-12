@@ -1,6 +1,7 @@
 import { curriculum, motionLessons, extraChecks, rampAngleQuestion } from "./ks3-lessons.js";
 import { homeActivity } from "./ks3-home-activities.js";
 import { recallFor, linkForward } from "./ks3-connections.js";
+import { ks3TakeHomeBox } from "./ks3-take-home.js";
 import { scienceParagraph } from "./ks3-words.js";
 import { explore } from "./ks3-explorations.js";
 import { fairTestPractice, fairTestPlan } from "./ks3-fair-tests.js";
@@ -448,6 +449,8 @@ function renderLesson(lesson, year, index) {
   teaching.append(element("h2", lesson.title, "school-opening-hook"));
   // Activate prior knowledge before the new material.
   teaching.append(recallFor(lesson.id));
+  const takeHome = ks3TakeHomeBox(lesson.id);
+  if (takeHome) teaching.append(takeHome);
   const explanation = element("section", "", "ks3-explanation");
   explanation.append(element("h3", fairTests ? "Worked example · testing ramp angle" : "The key idea"));
   if (fairTests) {
@@ -559,23 +562,26 @@ function renderLesson(lesson, year, index) {
   finish.append(link("Choose another Year " + year + " topic", yearLink.href));
   const diagramTopic = { "separating-techniques": ["filtration", "distillation"], electricity: "circuits",
     "the-body": "breathing", photosynthesis: "leaf", "light-and-sound": "refraction" }[lesson.id];
-  // Diagram practice on ideas taught in this lesson sits with the other
-  // checks. Practice that uses terms the lesson does not teach (for example
-  // stoma, diaphragm, the normal or a condenser) is optional extension work.
+  // Keep further diagram and ordering practice available after the written
+  // application. Terms not yet taught remain in a separate extension.
   const taughtDiagrams = ["filtration", "circuits"];
-  const extension = [];
+  const extension = [], additionalPractice = [];
   if (diagramTopic) for (const id of [diagramTopic].flat()) {
     const practice = element("diagram-practice");
     practice.setAttribute("topic", id);
     if (["breathing","leaf"].includes(id)) practice.setAttribute("question-limit", "3");
     if (id === "distillation") practice.setAttribute("question-limit", "3");
-    if (taughtDiagrams.includes(id)) checks.append(practice);
+    if (taughtDiagrams.includes(id)) additionalPractice.push(practice);
     else extension.push(practice);
   }
-  if (extension.length) checks.append(disclosure("Going further (optional): uses ideas from later lessons",
-    element("p", "These diagram questions use words this lesson has not taught yet. Try them if you want a challenge."), ...extension));
-  if (lesson.id === "separating-techniques") checks.append(separationOrder());
+  if (lesson.id === "separating-techniques") additionalPractice.push(separationOrder());
+  const extensionPanel = extension.length ? disclosure("Going further (optional): uses ideas from later lessons",
+    element("p", "These diagram questions use words this lesson has not taught yet. Try them if you want a challenge."), ...extension) : null;
+  if (extensionPanel && !additionalPractice.length) checks.append(extensionPanel);
   checks.append(transfer);
+  const practicePanel = additionalPractice.length ? disclosure("More practice (optional)", ...additionalPractice) : null;
+  if (practicePanel) checks.append(practicePanel);
+  if (extensionPanel && additionalPractice.length) checks.append(extensionPanel);
   if (extraPractice.length) checks.append(disclosure("More practice", ...extraPractice));
   if (pilotExploration) checks.append(disclosure("Explore another example", ...explore(lesson, pilotExploration, renderVisual)));
   if (externalModels[lesson.id]) checks.append(externalActivity(lesson.id));
@@ -587,6 +593,20 @@ function renderLesson(lesson, year, index) {
   if (follow) checks.append(follow);
   lessonRoot.replaceChildren(teaching, checks, homeActivity(lesson.id), finish);
   addKS3Journey(teaching, lesson, year, renderVisual);
+  if (practicePanel) {
+    // Existing activity URLs must still open the diagram when it is nested in
+    // optional practice, including a hash change on an already open lesson.
+    const openLinkedPractice = () => {
+      const activity = practicePanel.querySelector("diagram-practice");
+      if (!activity) return;
+      const topic = activity.getAttribute("topic");
+      if (location.hash !== "#activity-" + topic && new URLSearchParams(location.search).get("activity") !== topic) return;
+      practicePanel.open = true;
+      requestAnimationFrame(() => activity.scrollIntoView({block: "start"}));
+    };
+    openLinkedPractice();
+    window.addEventListener("hashchange", openLinkedPractice);
+  }
 }
 
 const lessonRoot = document.querySelector("[data-ks3-lesson]");

@@ -25,7 +25,6 @@ export async function checkHumanReliability(browser, base, { touch = false, audi
     assert.equal(contextual.scope, "4.2.1");
     assert.deepEqual((await read("session")).queue, main.queue);
     await page.getByRole("link", { name: "Return to lesson" }).press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
     await page.waitForURL(url => url.hash === "#" + lesson);
     await page.getByRole("link", { name: "Resume question set" }).press("Enter");
     assert.deepEqual((await read(slot)).queue, contextual.queue);
@@ -49,7 +48,7 @@ export async function checkHumanReliability(browser, base, { touch = false, audi
     assert.equal(await page.locator(".k-feedback").count(), 0);
     assert.equal(Object.keys((await read(slot)).first).length, 0);
     if (touch) await byAction("check").tap(); else await byAction("check").press("Enter");
-    await page.getByRole("heading", { name: "Correct!", exact: true }).waitFor();
+    await page.getByRole("heading", { name: "That’s right.", exact: true }).waitFor();
     const correctFeedback = page.locator('[data-feedback-heading] [data-learning-feedback="correct"]');
     assert.equal(await correctFeedback.getAttribute("data-feedback-animate"), "");
     assert.equal(await page.locator("[data-feedback-heading]").evaluate(el => document.activeElement === el), true);

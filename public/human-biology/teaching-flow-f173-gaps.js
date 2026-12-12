@@ -95,7 +95,7 @@
       ask("pre", pre, "Check your prior understanding"),
       Object.assign(input("roles", "Laboratory disciplines", [lesson.explain[0]], [1]), { figures: () => recapFigs().slice(0, 1) }),
       ask("discipline", discipline),
-      Object.assign(input("samples", "Sample labelling, handling and storage", [lesson.explain[1]], [2]), { figures: () => recapFigs().slice(1) }),
+      Object.assign(input("samples", "Sample labelling, handling and storage", [lesson.explain[1]], [2]), { figures: () => recapFigs().slice(1), photos: () => [].concat(window.KeystoneCourseworkPhotos?.bloodTube || []) }),
       { type: "set", id: "handling", heading: "Why handling matters", reteachInput: "samples", qs: handling },
       Object.assign(input("reference", "Reference ranges", [lesson.explain[2]], [3]), { figures: [fig("f173-reference-range", 360, "A bell-shaped spread of values from healthy people, with dashed lines marking the middle 95%, the reference range. Some healthy people fall outside it.", "A value outside the range is not a diagnosis on its own.")] }),
       { type: "set", id: "ranges", heading: "Read a result against a range", reteachInput: "reference", qs: ranges },
@@ -115,7 +115,7 @@
   add("f173/a2", mc => [
     Object.assign(input("fluorescence", "Fluorescence and confocal microscopy", [
       "In fluorescence microscopy, a fluorescent dye or antibody binds a chosen molecule and glows when lit with light of a particular wavelength, so only the labelled structures show. A confocal microscope uses a laser and a pinhole to collect light from one thin plane, giving sharp optical sections that can be stacked into a 3D image."
-    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and the same cell with a DNA label against a dark background where only the nucleus glows.", "Only the labelled molecule glows; unlabelled parts stay dark.")] }),
+    ]), { figures: [fig("f173-fluorescence", 300, "A cell in normal light with a faint nucleus, and the same cell with a DNA label against a dark background where only the nucleus glows.", "Only the labelled molecule glows; unlabelled parts stay dark.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.fluorescence || []) }),
     ask("fluor", mc("fluor", "Link", "Why does a fluorescence image show only some structures in a cell?", 1,
       "Only structures bound by the fluorescent label glow.",
       [["The other structures are too small for any microscope.", "Size is not the reason. Unlabelled structures simply do not glow."],
@@ -126,7 +126,7 @@
     Object.assign(input("preparing", "Cells, tissues and blood", [
       "Cytology examines individual cells, for example cells brushed from the cervix (exfoliative sampling). Histopathology examines a piece of tissue, such as a biopsy, so the arrangement of cells can be seen. Tissue is fixed to preserve it, cut into thin sections so light passes through, and stained to make structures visible.",
       "A full blood count reports the numbers of red cells, white cells and platelets and the haemoglobin concentration, each compared with a reference range. A stained blood film lets a scientist look at the cells' size and shape. Antibody-based tests, such as ELISA, use antibodies that bind one specific molecule; a control with a known positive confirms the test worked. Used cultures and samples are sterilised, for example in an autoclave, before disposal so that microorganisms cannot spread."
-    ]), { figures: [fig("f173-tissue-prep", 346, "Four steps in order: fix the tissue, cut thin sections, stain them, then mount on a slide and examine.", "Thin sections let light pass through, and stains add contrast.")] }),
+    ]), { figures: [fig("f173-tissue-prep", 346, "Four steps in order: fix the tissue, cut thin sections, stain them, then mount on a slide and examine.", "Thin sections let light pass through, and stains add contrast.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.bloodFilm || []) }),
     ask("biopsy", mc("biopsy", "Link", "Why is a biopsy examined as a thin stained section rather than as a whole lump?", 3,
       "Light must pass through, and staining makes structures visible.",
       [["A whole lump would be too heavy for the slide.", "The issue is light passing through and contrast, not weight."],
@@ -150,7 +150,7 @@
       ["What does each colour mean?"], "Read the paragraph on tests for molecules.")),
     Object.assign(input("separation", "Separating and identifying molecules", [
       "Several methods separate the parts of a mixture. Gas and liquid chromatography (GC and LC) separate substances as they move with a gas or liquid past a stationary phase; a mass spectrometer can then identify them by their mass. Electrophoresis separates molecules such as DNA or proteins by size in a gel using an electric field; smaller pieces move further. Differential centrifugation spins a sample so heavier parts settle first."
-    ]), { figures: [fig("f173-gel-electrophoresis", 358, "Two DNA samples run from wells at the negative end towards the positive end of a gel. Bands further from the wells are smaller fragments.", "Smaller fragments move further in the same time.")] }),
+    ]), { figures: [fig("f173-gel-electrophoresis", 358, "Two DNA samples run from wells at the negative end towards the positive end of a gel. Bands further from the wells are smaller fragments.", "Smaller fragments move further in the same time.")], photos: () => [].concat(window.KeystoneCourseworkPhotos?.gel || []) }),
     ask("gel", mc("gel", "Interpret", "In a gel, DNA fragment X has moved further than fragment Y. What does this show?", 2,
       "X is smaller than Y.",
       [["X is larger than Y.", "Larger fragments move more slowly through the gel."],
