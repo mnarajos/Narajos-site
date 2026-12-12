@@ -13,7 +13,7 @@ Light skin only (they stay light when the device is dark): the A-level independe
 
 Shared pieces, built in `public/assets/learning-feedback.js` and `.css` and `public/assets/vocabulary-panel.js` and `.css`:
 
-- **Praise by course.** KS3 and GCSE use short informal lists; A-level is calmer; Human Biology always says "That's right." Each list is one line in `learning-feedback.js`, so wording is easy to swap.
+- **Praise by course.** KS3 and GCSE use short informal lists; A-level is calmer; Human Biology always says "That's right." In KS3, GCSE and A-level the first correct answer in a set says "Correct!" and later ones rotate through the course list. Each list is one line in `learning-feedback.js`, so wording is easy to swap.
 - **End-of-lesson celebration.** Wherever a lesson or set ends with the animated "complete" heading, a band above the heading shows confetti (KS3 twelve pieces, GCSE four), a double helix (A-level) or a pulse line (Human Biology). It plays once and is still under reduced motion.
 - **Key-term pop-up.** "Add to flashcards" (filled; shown only for terms with a reviewed Dictionary entry), then a "Dictionary" link to the Dictionary page for the course. The tapped sentence is not repeated. The pop-up takes the course corners, accent edge and heading font.
 - **Question label.** Questions spread down a Learn page are labelled "Question", with no count.

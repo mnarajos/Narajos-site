@@ -18,10 +18,12 @@
 
   // Praise wording by course; see docs/course-skin-standard.md. KS3 and GCSE
   // are informal, so keep these lists short and easy to swap as slang dates.
+  // The first line is used wherever a question has no number of its own, so it
+  // stays plain.
   const coursePraise = {
-    "course-ks3": ["Nailed it!", "Boom!", "Smashed it!", "Spot on!", "You got it!", "Great thinking!"],
-    "course-gcse": ["You cooked!", "Nailed it!", "Spot on!", "That’s the one!", "Clean!", "Well done!"],
-    "course-alevel": ["Nicely done!", "That’s right.", "Spot on.", "Correct."],
+    "course-ks3": ["Correct!", "Nailed it!", "Boom!", "Smashed it!", "Spot on!", "You got it!"],
+    "course-gcse": ["Correct!", "You cooked!", "Nailed it!", "Spot on!", "That’s the one!", "Well done!"],
+    "course-alevel": ["Correct!", "Nicely done!", "That’s right!", "Spot on!", "Well done!"],
     "course-human-biology": ["That’s right."]
   };
   function praiseList() {
