@@ -24,7 +24,6 @@ async function findQuestion(page, concept, target) {
       continue;
     }
     assert(await page.locator('#qf').count(), concept + ': ran out of questions');
-    await page.locator('#qhelp summary').click();
     await page.locator('#idk').click();
     await page.locator('#act').click();
   }

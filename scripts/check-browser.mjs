@@ -90,7 +90,8 @@ try{
  const selectedYear=yearNavigation.locator('[aria-current="page"]');
  assert.equal(await selectedYear.textContent(),"Year 7");
  const selectedStyle=await selectedYear.evaluate(el=>[getComputedStyle(el).backgroundColor,getComputedStyle(el,"::before").content]);
- assert.equal(selectedStyle[0],"rgb(23, 84, 102)");
+ // Year 7 takes the KS3 course accent (docs/course-skin-standard.md).
+ assert.equal(selectedStyle[0],"rgb(11, 122, 117)");
  assert.match(selectedStyle[1],/✓/);
  await selectedYear.press("Tab");
  await pilotPage.keyboard.press("Shift+Tab");
@@ -246,7 +247,8 @@ try{
   await catalogueWithoutGroupBy.goto(base+"/science-catch-up/?year="+year);
   const yearCurrent=catalogueWithoutGroupBy.locator(".school-years [aria-current=page]");
   assert.equal(await yearCurrent.textContent(),"Year "+year);
-  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),"rgb(23, 84, 102)");
+  // Years 7 and 8 use the KS3 accent; Years 9 to 11 use the GCSE accent.
+  assert.equal(await yearCurrent.evaluate(el=>getComputedStyle(el).backgroundColor),year<=8?"rgb(11, 122, 117)":"rgb(30, 125, 54)");
   assert.equal(await catalogueWithoutGroupBy.locator(".site-nav [aria-current=page]").textContent(),"Year "+year);
   const topic=catalogueWithoutGroupBy.locator(".school-topic-list").getByRole("link").first();
   await topic.click();
@@ -547,6 +549,14 @@ try{
  // Exercise the support controls and an answer choice by keyboard.
  await desktop.goto(base+"/human-biology/#skills/f170/units");
  await desktop.getByRole("button",{name:"Now try one"}).click();
+ // Show answer needs one checked attempt as well as Hint, so make a wrong attempt first.
+ for(let attempt=0;attempt<8;attempt++){
+  await desktop.locator('input[name="kchoice"]').last().check();
+  await desktop.getByRole("button",{name:"Check",exact:true}).click();
+  const again=desktop.getByRole("button",{name:"Try again",exact:true});
+  if(await again.count()){await again.click();break;}
+  await desktop.locator('[data-k-action="next"]').click();
+ }
  const hint=desktop.locator('[data-k-action="hint"]');
  assert(await hint.isVisible(),"Hint must be available immediately");
  await hint.focus();await desktop.keyboard.press("Enter");

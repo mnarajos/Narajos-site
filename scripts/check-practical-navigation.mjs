@@ -75,7 +75,6 @@ try {
             assert.match(await page.locator('#qf legend').first().innerText(),/which piece of equipment is used to sample plants in a field/i);
             assert.equal(await page.locator('a.exit').getAttribute('href'),'#practical-12');
             await page.locator('a.exit').press('Enter');
-            await page.locator('#site-leave-confirm').press('Enter');
             await page.waitForURL('**/#practical-12');
           };
           await checkFieldwork();

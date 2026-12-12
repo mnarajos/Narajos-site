@@ -150,11 +150,12 @@ async function reflows(page){
  const clipped=await page.locator('#qf legend,#qf label,#fb').evaluateAll(nodes=>nodes.filter(n=>n.clientWidth&&n.scrollWidth>n.clientWidth+2).map(n=>n.innerText));
  assert.deepEqual(clipped,[],'question and feedback fit their containers');
 }
-async function detourAndReturn(page,selected,feedback){
+async function detourAndReturn(page,selected,feedback,advance=true){
  await page.getByRole('link',{name:'Learn',exact:true}).press('Enter');
  await page.getByRole('link',{name:'Return to your question'}).press('Enter');
  assert(await selected.isChecked(),'teaching return restores the checked response');
  assert.equal(await page.locator('#fb').innerText(),feedback,'teaching return restores feedback');
+ if(!advance)return;
  await page.locator('#act').press('Enter');await page.locator('#qback').press('Enter');
  assert(await selected.isChecked(),'Back restores checked response');
  assert.equal(await page.locator('#fb').innerText(),feedback,'Back restores checked feedback');
@@ -208,15 +209,23 @@ try {
    await page.locator('#fb').waitFor({state:'visible'});
    let fb=await page.locator('#fb').innerText();
    assert.match(fb,/inhibiting the enzyme slows hydrolysis/i);
-   assert.match(fb,/remains available in the cleft longer.*continue binding/is);
+   // The correct option and its explanation stay concealed until a corrected attempt.
+   assert.doesNotMatch(fb,/remains available in the cleft longer/i);
+   assert.equal(await page.locator('#qf label.opt.right').count(),0,'correct option stays hidden');
    await reflows(page);
    if(width===320){
-    const correct=page.locator('#qf label.opt.right');
+    const correct=page.locator('#qf label.opt.wrong');
     const positions=await correct.evaluate(el=>{const text=el.querySelector('.otext').getBoundingClientRect(),mark=el.querySelector('.mark').getBoundingClientRect(),box=el.getBoundingClientRect();return {textBottom:text.bottom,markTop:mark.top,markRight:mark.right,boxRight:box.right};});
-    assert(positions.markTop>=positions.textBottom-1 && positions.markRight<=positions.boxRight, 'correct-answer label wraps below the option at narrow width');
+    assert(positions.markTop>=positions.textBottom-1 && positions.markRight<=positions.boxRight, 'answer label wraps below the option at narrow width');
    }
-   await detourAndReturn(page,wrong,fb);
+   await detourAndReturn(page,wrong,fb,false);
    await page.screenshot({path:`/tmp/narajos-a6-inhibition-wrong-${width}.png`,fullPage:true});
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   const corrected=await select(page,'Stimulation may last longer');
+   await page.locator('#act').press('Enter');await page.locator('#fb [data-learning-feedback]').waitFor();
+   fb=await page.locator('#fb').innerText();
+   assert.match(fb,/remains available in the cleft longer.*continue binding/is);
+   await detourAndReturn(page,corrected,fb);
 
    await seek(page,'synapse',synapsePrompt);
    const right=await select(page,'Stimulation may last longer');
@@ -262,6 +271,10 @@ try {
    await select(page,'Acetylcholine cannot be released, so the muscle fibre is stimulated over and over again');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
    assert.match(await page.locator('#fb').innerText(),/does not stop acetylcholine release/i);
+   assert.doesNotMatch(await page.locator('#fb').innerText(),/remains available in the cleft longer/i);
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   await select(page,'Acetylcholine remains available for longer and can continue to bind receptors');
+   await page.locator('#act').press('Enter');await page.locator('#fb [data-learning-feedback]').waitFor();
    assert.match(await page.locator('#fb').innerText(),/remains available in the cleft longer.*continue to bind/is);
    await seek(page,'ctx6',insectPrompt);
    await select(page,'Acetylcholine remains available for longer and can continue to bind receptors');
@@ -304,8 +317,12 @@ try {
    await select(page,'Nerve agents block acetylcholine receptors, so no depolarisation can occur at all');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
    assert.match(await page.locator('#fb').innerText(),/receptor blocking.*not inhibition of acetylcholinesterase/is);
-   assert.match(await page.locator('#fb').innerText(),/available longer.*prolong depolarising stimulation/is);
+   assert.doesNotMatch(await page.locator('#fb').innerText(),/available longer.*prolong depolarising stimulation/is);
    await reflows(page);
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   await select(page,'Acetylcholine is hydrolysed more slowly, so it can stimulate receptors for longer');
+   await page.locator('#act').press('Enter');await page.locator('#fb [data-learning-feedback]').waitFor();
+   assert.match(await page.locator('#fb').innerText(),/available longer.*prolong depolarising stimulation/is);
    await seek(page,'ebeyond',nervePrompt,'p3w');
    await select(page,'Acetylcholine is hydrolysed more slowly, so it can stimulate receptors for longer');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
@@ -323,8 +340,12 @@ try {
    await select(page,'41 of 60 is over two thirds of the patients, so this proves the toxin works');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});
    assert.match(await page.locator('#fb').innerText(),/high proportion does not show the toxin caused the improvement/i);
-   assert.match(await page.locator('#fb').innerText(),/does not say whether a placebo group was used/i);
+   assert.doesNotMatch(await page.locator('#fb').innerText(),/does not say whether a placebo group was used/i);
    await reflows(page);
+   await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+   await select(page,'The passage does not report a placebo group, so the result alone cannot show the cause');
+   await page.locator('#act').press('Enter');await page.locator('#fb [data-learning-feedback]').waitFor();
+   assert.match(await page.locator('#fb').innerText(),/does not say whether a placebo group was used/i);
    await seek(page,'pass6','The company says the trial');
    await select(page,'The passage does not report a placebo group, so the result alone cannot show the cause');
    await page.locator('#act').press('Enter');await page.locator('#fb').waitFor({state:'visible'});

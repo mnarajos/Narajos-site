@@ -359,7 +359,7 @@ a.topic[href^="#topic-b"] .code{color:var(--bio-s)}a.topic[href^="#topic-c"] .co
 .snd{color:var(--muted);border-radius:12px}.snd svg{display:block}
 .hintic{border-width:1px}
 .opt{border-width:1px;border-radius:.55rem}
-.opt:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt:not(.right):not(.wrong):has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
 .btn.primary.big{min-height:56px;font-size:1.1rem;letter-spacing:.02em}
 .fb{border-radius:18px}
 .ptile,.tile,.chip{border-width:1px}
@@ -465,13 +465,16 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/assets/gcse-course-href.js"></script>
 <script src="/assets/topic-finder.js"></script>
 <link rel="stylesheet" href="/assets/learning-publication.css">
+<link rel="stylesheet" href="/assets/cross-builder.css">
 <link rel="stylesheet" href="/gcse/course-navigation.css">
 <link rel="stylesheet" href="/assets/context-vocabulary.css">
 <link rel="stylesheet" href="/assets/vocabulary-panel.css">
 <script defer src="/assets/lesson-media.js"></script>
 <script defer src="/assets/lesson-animation.js"></script>
+<link rel="stylesheet" href="/assets/course-skins.css">
+<link rel="stylesheet" href="/gcse/gcse-skin.css">
 </head>
-<body class="course-gcse">
+<body class="course-gcse" data-skin-dark>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <div class="wrap top-inner">
@@ -512,6 +515,7 @@ table.eqs-t{width:auto;border-collapse:collapse}table.eqs-t th{text-align:left;f
 <script src="/assets/vocabulary-courses.js"></script>
 <script src="/assets/science-answer.js"></script>
 <script src="/assets/learning-feedback.js"></script>
+<script src="/alevel/cross-builder.js"></script>
 <script src="/assets/spaced-review.js"></script>
 <script src="/gcse/cards-biology.js"></script>
 <script src="/gcse/cards-chemistry.js"></script>
@@ -2210,7 +2214,9 @@ DATA.b6={
    {"t":"mcq","tier":"H","q":"Why do genetic crosses give a probability, not a certain result?","opts":["Which gametes fuse at fertilisation is random","The alleles change during fertilisation","Dominant alleles are passed on more often","The environment decides which alleles are inherited"],"a":0,"fb":[null,"Alleles do not change at fertilisation.","Each allele has an equal chance of being passed on.","The environment does not choose alleles."],"why":"Each fertilisation is an independent, random event."},
    {"t":"mcq","tier":"F","q":"In a model of mouse fur colour, one gene has alleles B and b. Which statement about these alleles is correct?","opts":["B and b are different forms of the same gene","Each allele is a separate chromosome in the nucleus","The fur-colour gene is made up of several chromosomes","A mouse inherits only one copy of this gene in total"],"a":0,"fb":[null,"A chromosome carries many genes. B and b are versions of one gene.","This gene is a section of DNA on a chromosome.","In this model, a mouse inherits one copy from each parent."],"mt":[null,"Mixed up","Mixed up","Wrong idea"],"why":"In this model, B and b are alternative forms of the same gene. A mouse inherits one allele from each parent.","seq":"gen"},
    {"t":"mcq","tier":"HT","q":"In a mouse-fur model, black fur (B) is dominant to white fur (b). Two Bb mice are crossed. What is the probability that an offspring has white fur?","opts":["0.25 (25%)","0.5 (50%)","0.75 (75%)","1.0 (100%)"],"a":0,"fb":[null,"Two of the four boxes are Bb. These mice have black fur.","Three of the four boxes give black fur. The question asks about white fur.","Only the bb box gives white fur."],"mt":[null,"Off the question","Off the question","Wrong idea"],"why":"The equally likely outcomes are BB, Bb, Bb and bb. Only bb gives white fur, so the probability for each offspring is 1/4 = 0.25 = 25%.","fixed":true,"seq":"gen"},
-   {"t":"mcq","tier":"HT","q":"Same idea, new context: cystic fibrosis is caused by a recessive allele (f). Both parents are carriers (Ff). What is the probability that their child is a carrier?","opts":["0.25 (25%)","0.5 (50%)","0.75 (75%)","1.0 (100%)"],"a":1,"fb":["0.25 is the chance of a child with cystic fibrosis (ff), not a carrier.",null,"0.75 is the chance of a child without the disorder (FF or Ff), but FF children are not carriers.","Only Ff children are carriers: 2 of the 4 boxes."],"mt":["Off the question",null,"Off the question","Wrong idea"],"why":"FF, Ff, Ff, ff: carriers are Ff, 2 out of 4 = 0.5 (50%).","fixed":true,"seq":"gen"}
+   {"t":"mcq","tier":"HT","q":"Same idea, new context: cystic fibrosis is caused by a recessive allele (f). Both parents are carriers (Ff). What is the probability that their child is a carrier?","opts":["0.25 (25%)","0.5 (50%)","0.75 (75%)","1.0 (100%)"],"a":1,"fb":["0.25 is the chance of a child with cystic fibrosis (ff), not a carrier.",null,"0.75 is the chance of a child without the disorder (FF or Ff), but FF children are not carriers.","Only Ff children are carriers: 2 of the 4 boxes."],"mt":["Off the question",null,"Off the question","Wrong idea"],"why":"FF, Ff, Ff, ff: carriers are Ff, 2 out of 4 = 0.5 (50%).","fixed":true,"seq":"gen"},
+   {"t":"square","tier":"F","q":"Two heterozygous mice (Bb × Bb) are crossed. B is the dominant allele for black fur. b is the recessive allele for white fur. Two boxes of the Punnett square are already filled in. Complete the other two boxes.","genes":["Bb"],"top":["B","b"],"side":["B","b"],"given":[[0,0],[1,1]],"caption":"Cross between two heterozygous mice (Bb × Bb). The gametes are along the top and down the side.","why":"Each box takes one allele from the gamete at the top and one from the gamete at the side. The two empty boxes are Bb and Bb."},
+   {"t":"square","tier":"HT","q":"A heterozygous black mouse (Bb) is crossed with a white mouse (bb). The Punnett square shows the gametes from each parent. Complete all four boxes.","genes":["Bb"],"top":["B","b"],"side":["b","b"],"caption":"Cross between a heterozygous black mouse (Bb) and a white mouse (bb).","why":"Every box takes one allele from the top and one from the side. The bb parent only makes b gametes, so the boxes are Bb, bb, Bb and bb."}
   ]},
 
  {id:"disorders",st:3,title:"Inherited disorders and sex determination",spec:"4.6.1.5 · 4.6.1.6",needs:["alleles"],key:["Some disorders are inherited. <b>Polydactyly</b> (extra fingers or toes) is caused by a <b>dominant</b> allele. <b>Cystic fibrosis</b> (a disorder of cell membranes) is caused by a <b>recessive</b> allele.","A person with one recessive cystic fibrosis allele is a <b>carrier</b>: they do not have the disorder but can pass the allele on.","<b>Embryo screening</b> can test embryos for the alleles that cause disorders. This raises economic, social, and ethical issues.","Human body cells have <b>23 pairs</b> of chromosomes. 22 pairs control characteristics only; one pair carries the genes that determine <b>sex</b>. Females have <b>XX</b>; males have <b>XY</b>."],gate:"Applies genetic crosses to real medical decisions.",
@@ -2222,7 +2228,9 @@ DATA.b6={
    {"t":"num","tier":"F","q":"What is the percentage probability that a baby will be female?","a":50,"unit":"%","why":"Half of sperm carry X and half carry Y. All eggs carry X. So half of babies are XX."},
    {"t":"cloze","tier":"F","q":"Complete the sentences about inheritance.","text":"Polydactyly is caused by a/an {dominant} allele. Cystic fibrosis is caused by a/an {recessive} allele. Human body cells have {23} pairs of chromosomes.","extra":["46","mutated"],"why":"Polydactyly – dominant. Cystic fibrosis – recessive."},
    {"t":"num","tier":"F","q":"Look at the Punnett square. What is the probability that a child is male? Give your answer as a percentage.","a":50,"unit":"%","why":"Two of the four boxes are XY (male), so the probability is 2 in 4, or 50%.","fig":"sexPunnett"},
-   {"t":"short","tier":"H","q":"Give arguments for and against embryo screening.","marks":["For: it can reduce suffering / prevent a child being born with a serious disorder","For: it avoids the high cost of treating a serious disorder","Against: embryos with the allele may be destroyed, which some people believe is wrong","Against: it could lead to people choosing other characteristics / it is expensive"]}
+   {"t":"short","tier":"H","q":"Give arguments for and against embryo screening.","marks":["For: it can reduce suffering / prevent a child being born with a serious disorder","For: it avoids the high cost of treating a serious disorder","Against: embryos with the allele may be destroyed, which some people believe is wrong","Against: it could lead to people choosing other characteristics / it is expensive"]},
+   {"t":"square","tier":"HT","q":"Cystic fibrosis is caused by a recessive allele (f). Two carriers (Ff × Ff) have children. Complete the Punnett square for their offspring.","genes":["Ff"],"top":["F","f"],"side":["F","f"],"caption":"Cross between two carriers of cystic fibrosis (Ff × Ff).","why":"Each box takes one allele from the top and one from the side: FF, Ff, Ff and ff. Only ff has cystic fibrosis."},
+   {"t":"square","tier":"F","q":"Look at the sex chromosomes. All eggs carry an X chromosome. Sperm carry either an X or a Y. Two boxes are already filled in. Complete the other two boxes to show the sex chromosomes of the children.","mode":"sexdet","genes":["XY"],"top":["X","X"],"side":["X","Y"],"given":[[0,0],[1,1]],"caption":"Sex chromosomes of the children of one mother (XX) and one father (XY).","why":"Each box takes one chromosome from the egg (top) and one from the sperm (side). A box with two X chromosomes is a girl (XX). A box with an X and a Y is a boy (XY)."}
   ]},
 
  {id:"variation",st:2,title:"Variation and mutation",spec:"4.6.2.1",needs:["dna"],key:["Differences in the characteristics of individuals in a population are called <b>variation</b>. It may be due to: the <b>genes</b> they inherited (genetic causes); the conditions in which they developed (<b>environmental</b> causes); or a <b>combination</b> of both.","There is usually extensive genetic variation within a population of a species.","All variants arise from <b>mutations</b> – changes to DNA. Mutations occur continuously. Most have <b>no effect</b> on the phenotype; some influence it; very few determine it.","Very rarely, a mutation leads to a new phenotype. If it suits an environmental change, it can lead to a relatively rapid change in the species."],gate:"Without variation there is nothing for natural selection to select.",
@@ -4479,6 +4487,7 @@ function qText(q){return [q.q,q.why,q.opts&&q.opts[q.a],q.opts2&&q.opts2[q.a2],q
 function bestKey(q){var ks=L.c&&L.c.key;if(!ks||!ks.length)return -1;var qs=stemSet(qText(q)),bi=0,bs=-1;
  ks.forEach(function(k,i){var sc=overlap(stemSet(k),qs);if(sc>bs){bs=sc;bi=i;}});return bi;}
 function dkAnswer(q){var A=function(t){return '<p><strong>Answer:</strong> '+t+'</p>';};
+ if(q.t==="square")return sqAnswer(q);
  if(q.t==="two")return A(fmt(q.opts[q.a]))+'<p><strong>Reason:</strong> '+fmt(q.opts2[q.a2])+'</p>';
  if(q.t==="match")return '<p><strong>Answer:</strong></p><ul>'+q.pairs.map(function(p){return '<li>'+fmt(p[0])+' – '+fmt(p[1])+'</li>';}).join("")+'</ul>';
  if(q.t==="cloze")return A('the missing words, in order: '+L.cur.gaps.map(function(w,g){return fmt(caseAt(w,(L.cur.gstart||[])[g]));}).join(", "));
@@ -4581,16 +4590,18 @@ function recordQuickCheck(independent){L.qcN=(L.qcN||0)+1;if(independent)L.qcOk=
 /* Each part starts with an immediate hint. Help is unlocked only after the hint is opened. */
 var HINT_FIRST=10,HINT_NEXT=10;
 function legacyHintWait(sec){var b=$("#hint");if(!b)return;clearTimeout(window.__hintT);var cur=L&&L.cur;
- b.hidden=false;b.disabled=true;b.textContent="Hint available shortly";b.classList.add("wait");b.style.setProperty("--wait",sec+"s");b.title="A hint will be ready in "+sec+" seconds";
- b.classList.remove("ring");void b.offsetWidth;b.classList.add("ring");
- window.__hintT=setTimeout(function(){if(!L||L.cur!==cur)return;b.disabled=false;b.textContent="Hint";b.classList.remove("wait","ring");b.title=b.getAttribute("aria-label")||"Hint";},sec*1000);}
+ /* The wait is silent: the button is greyed out, with no timer, countdown or fill (decided 12 December 2026). */
+ b.hidden=false;b.disabled=true;b.textContent="Hint";b.classList.add("wait");b.classList.remove("ring");b.removeAttribute("title");
+ window.__hintT=setTimeout(function(){if(!L||L.cur!==cur)return;b.disabled=false;b.textContent="Hint";b.classList.remove("wait","ring");},sec*1000);}
 
 function hintWait(sec){
  if(!L.cur.supportStandard)return legacyHintWait(sec);
  clearTimeout(window.__hintT);
  var hint=$("#hint"),help=$("#help-answer"),box=$("#hintbox"),answer=$("#helpbox");
- if(hint){hint.hidden=false;hint.disabled=false;}
- if(help)help.hidden=true;
+ var cur=L.cur;
+ if(hint){hint.hidden=false;hint.disabled=true;
+  window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&hint.isConnected)hint.disabled=false;},sec*1000);}
+ if(help)help.hidden=!window.__ksNoSupportWait;
  if(box)box.hidden=true;
  if(answer)answer.hidden=true;
 }
@@ -4644,6 +4655,7 @@ function legacyShowHint(){
   parts.push("There are "+q.marks.length+" marks, so make "+q.marks.length+" separate points.");
   if(kws.length)parts.push("Try to use these key words: "+shuffle(kws).slice(0,8).sort().join(", ")+".");}
  else if(q.t==="tap"&&q.mode!=="spot"){var fr=L.cur.place.map(function(l,k){return l===k?-1:k;}).filter(function(k){return k>=0;});if(fr.length){var hk=fr[0];parts.push("Position "+(hk+1)+" is the "+q.labels[hk]+".");}}
+ else if(q.t==="square")parts.push("Do one box at a time. Take one allele from the gamete at the top of its column and one from the gamete at the side of its row. Write the capital letter first.");
  else if(q.t==="build")parts.push("Your answer uses "+q.tiles.length+" tiles. It starts with “"+q.tiles[0]+"”.");
  else if(q.t==="balance")parts.push("Count the atoms of each element on both sides. Change one number at a time.");
  else if(q.t==="ions")parts.push("The total positive charge must equal the total negative charge.");
@@ -4657,7 +4669,22 @@ function legacyShowHint(){
  var kr=L.cur.kgReveal&&L.cur.kgReveal.step===(L.cur.step||0);box.innerHTML=h;box.hidden=false;if(kr){$("#hint").setAttribute("aria-label","Next hint: the key idea in full");hintWait(HINT_NEXT);}else $("#hint").hidden=true;L.hints=(L.hints||0)+1;box.focus({preventScroll:true});box.scrollIntoView({block:"center"});
 }
 
+/* Every multiple-choice question in a Revise lesson uses the agreed pattern (decided 12 December 2026): a wrong answer keeps
+   the correct option hidden and offers Try again, and the question returns at the end. A question without its own reviewed
+   hint (specificHint) uses the general hints it already had. */
+var GENERAL_MCQ_HINT="Before you look at the options, say the answer to yourself in your own words. Then find the option that matches it.";
 function standardHint(q){
+ var own=specificHint(q);if(own)return own;
+ return L&&L.c&&q.t==="mcq"?(q.hint||GENERAL_MCQ_HINT):"";
+}
+function generalHintParts(q){var kg=keyGapHint(q),parts=[kg&&kg.t?kg.t:GENERAL_MCQ_HINT];if(q.hint)parts.push(q.hint);return parts;}
+/* Show answer: 10 s after Hint, with no countdown; a multiple-choice question also needs one checked attempt. */
+function offerAnswer(cur){
+ if(!cur||!cur.hintAt||cur.answerRevealed||(cur.q.t==="mcq"&&!cur.attempted))return;
+ clearTimeout(window.__hintT);
+ window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&!cur.answerRevealed&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},window.__ksNoSupportWait?0:Math.max(0,10000-(Date.now()-cur.hintAt)));
+}
+function specificHint(q){
  if(!L||!L.c)return "";
  if(L.t==="b1"&&L.c.id==="cells"&&q.t==="mcq"&&q.q==="Root hair cells grow underground. Why do they have no chloroplasts?")return "What do chloroplasts do, and what conditions does that process need?";
  if(L.t==="b1"&&L.c.id==="osmosis"&&q.t==="tap"&&q.mode==="spot"&&q.fig==="osmoAnom"&&q.q==="A student plotted her osmosis results. Tap the anomalous result.")return q.hint;
@@ -4668,10 +4695,11 @@ function standardHint(q){
 function showHint(){
  if(!L.cur.supportStandard)return legacyShowHint();
  var box=$("#hintbox"),cur=L.cur;
- box.innerHTML='<p><strong>Hint</strong></p><p>'+fmt(standardHint(cur.q))+'</p>';box.hidden=false;
+ var own=specificHint(cur.q),parts=own?[own]:generalHintParts(cur.q);
+ box.innerHTML='<p><strong>Hint</strong></p>'+parts.map(function(p){return p.split("¶").map(function(x){return '<p>'+fmt(x)+'</p>';}).join("");}).join("");box.hidden=false;
  cur.hinted=true;L.hints=(L.hints||0)+1;$("#hint").hidden=true;
- clearTimeout(window.__hintT);
- window.__hintT=setTimeout(function(){if(L&&L.cur===cur&&(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect))){var b=$("#help-answer");if(b)b.hidden=false;}},10000);
+ if(!cur.hintAt)cur.hintAt=Date.now();
+ offerAnswer(cur);
  box.focus({preventScroll:true});
 }
 
@@ -4689,6 +4717,15 @@ function showAnswerHelp(){
  $("#help-answer").hidden=true;$("#act").hidden=true;
  var retry=$("#retry-current");if(retry)retry.hidden=true;
  $("#continue-help").hidden=false;box.focus({preventScroll:true});
+}
+/* Show answer on a multiple-choice question is a checked reveal: the answer and explanation appear in the feedback box,
+   the reveal is recorded, and the question comes back later in the lesson. */
+function showAnswerChecked(){
+ var cur=L.cur,f=$("#qf");if(!(L.phase==="q"||(L.phase==="fb"&&cur.lastIncorrect)))return;
+ L.phase="q";cur.lastIncorrect=false;cur.tryAgain=null;cur.hinted=true;cur.answerRevealed=true;
+ var b=$("#help-answer");if(b)b.hidden=true;var h=$("#hint");if(h)h.hidden=true;
+ dontKnow();
+ var right=$('.opt[data-i="'+cur.q.a+'"]',f);if(right){right.classList.add("right");var mk=$(".mark",right);if(mk)mk.textContent="✓ Correct answer";}
 }
 function teachingForQuestion(q,q0){
  if(!isSk()&&L.c&&L.c.key&&L.c.key.length)return '<details class="question-help"><summary>Reteach: lesson key ideas</summary><ul>'+L.c.key.map(function(k){return '<li>'+rich(k)+'</li>';}).join("")+'</ul></details>';
@@ -6043,12 +6080,29 @@ function pairLines(f){var P=f&&$(".pairs",f);if(!P)return;var sv=$(".plines",P);
   if(a.dataset.i===b.dataset.i){[a,b].forEach(function(x){x.classList.add("done");x.disabled=true;});L.cur.done++;pairLines(f);
    if(L.cur.done===q.pairs.length)setTimeout(function(){var c=$("#act");if(c&&c.textContent==="Check")c.click();},250);}
   else{L.cur.miss++;[a,b].forEach(function(x){x.classList.add("bad");setTimeout(function(){x.classList.remove("bad");},450);});}});}
+// Build-it Punnett square (question type "square"): shares the tap-to-fill builder with the A-level lessons.
+function sqCfg(q){return {genes:q.genes,mode:q.mode,allele:q.allele,top:q.top,side:q.side,given:q.given||[],caption:q.caption||""};}
+function sqHTML(q){L.cur.sq={cross:{}};return '<p class="hint">'+(q.mode==="sexdet"?'Press a box to choose its sex chromosomes. Press again to change it.':'Press a box to choose its genotype. Press again to change it. Write the capital letter first.')+'</p><div id="sqhost"></div>';}
+function wireSquare(q){var h=$("#sqhost");if(h&&window.ALevelCross)h.appendChild(ALevelCross.square(sqCfg(q),L.cur.sq,function(){var m=$("#msg");if(m)m.textContent="";},false));}
+function sqCheck(q){
+ var cfg=sqCfg(q),m=ALevelCross.mark(cfg,L.cur.sq.cross);
+ if(m.empty){$("#msg").textContent="Fill every empty box first.";return null;}
+ $("#msg").textContent="";L.cur.sq.crossWrong=m.wrong;
+ var h=$("#sqhost");h.innerHTML="";h.appendChild(ALevelCross.square(cfg,L.cur.sq,null,true));
+ if(m.correct)return {ok:true,head:""};
+ var seen={};m.wrong.forEach(function(k){seen[k.split("-").slice(0,2).join("-")]=1;});
+ var n=Object.keys(seen).length,p=m.wrong[0].split("-");
+ if(q.mode)return {ok:false,head:"✗ "+n+" box"+(n===1?"":"es")+" to check",note:"Check the boxes marked ✗. For example, in the row for "+ALevelCross.name(cfg,q.side[+p[0]])+" and the column for "+ALevelCross.name(cfg,q.top[+p[1]])+", take one sex chromosome from the row and one from the column."};
+ return {ok:false,head:"✗ "+n+" box"+(n===1?"":"es")+" to check",note:"Check the boxes marked ✗. For example, in the row for "+q.side[+p[0]]+" and the column for "+q.top[+p[1]]+", take one allele from the row and one from the column. Write the capital letter first."};
+}
+function sqAnswer(q){return '<p><strong>The completed Punnett square:</strong></p>'+ALevelCross.table(sqCfg(q));}
 function gPath(pts){return pts.map(function(p,i){return (i?"L":"M")+(16+p[0]*9.6).toFixed(1)+" "+(74-p[1]*6.6).toFixed(1);}).join(" ");}
 function gSvg(q,i){var g=q.graphs[i],ln=(g[0]&&typeof g[0][0]==="object")?g:[g];
  return '<svg class="gsk" viewBox="0 0 120 90" aria-hidden="true"><path class="ax" d="'+(q.axc?'M16 39 H116 M66 4 V74':'M16 4 V74 H116')+'"/>'+ln.map(function(l){return '<path class="ln" d="'+gPath(l)+'"/>';}).join("")+
   '<text x="66" y="86" text-anchor="middle">'+esc(q.ax[0])+'</text><text x="12" y="40" text-anchor="middle" transform="rotate(-90 12 40)">'+esc(q.ax[1])+'</text></svg><span class="sr-only">'+fmt(q.opts[i])+'</span>';}
 function renderExtra(q){
  if(q.t==="tick")return tickHTML(q);
+ if(q.t==="square")return sqHTML(q);
  if(q.t==="dotx")return dxHTML(q);
  if(q.t==="match"&&q.tp)return pairsHTML(q);
  if(q.t==="balance"){var k=0;
@@ -6096,6 +6150,7 @@ function markOpts(box,name,a){
  return v===a;
 }
 function checkExtra(q,f){
+ if(q.t==="square")return sqCheck(q);
  if(q.t==="dotx")return dxCheck(q,f);
  if(q.t==="match"&&q.tp){
   if(L.cur.done<q.pairs.length){$("#msg").textContent="Match every pair first.";return null;}
@@ -6972,6 +7027,7 @@ function startLesson(t,c){
   c=Object.assign({},c,{key:ks});}
  var qq=orderLesson(qs);
  L={t:t,c:c,queue:qq,total:qs.length,i:0,first:new Map(),retried:new Set(),phase:"intro",tier:S.tier};
+ restorePaused(t,c);
  L.phase="q";showQ();
 }
 
@@ -7063,7 +7119,7 @@ function showQ(){
   '<div id="hintbox" class="hintbox" tabindex="-1" hidden></div>'+(L.cur.supportStandard?'<div id="helpbox" class="hintbox" tabindex="-1" hidden></div>'+(!learnPair?teachingForQuestion(q,q0):''):'')+
 
   '<p id="msg" class="msg" aria-live="assertive"></p><div id="fb" class="fb" hidden></div>'+
-  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer" hidden>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="question-learn" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
+  '<div class="actions'+(q.graphs||q.dc||q.venn||['predPrey','heartRateGraph','antibodyGraph','glucoseGraph','thyGraph','enzymeGraph','photoGraph','shcGraph','twoLineGraph','co2Graph','emGap','airBar','travelBar','aluBar','isotopeBar','g1Bar','energyMix','mitosisBar','savBar','ionBar','drugTrial','smokeBar','transBar','malariaBar','speciesBar','breedBar','forestGraph','springGraph','limGraph'].indexOf(q.fig)!==-1?' flow':'')+'"><button class="btn primary big" id="act" type="submit">Check</button>'+(L.cur.supportStandard?'<button type="button" class="help-hint" id="hint">Hint</button><button type="button" class="help-hint" id="help-answer"'+(window.__ksNoSupportWait?'':' hidden')+'>Show answer</button><button type="button" class="btn primary big" id="continue-help" hidden>Continue</button>':'<details class="question-help" id="question-help"><summary>Hint and answer</summary><button type="button" class="help-hint" id="hint" aria-label="Hint" title="Hint">Hint</button><button type="button" class="dkbtn" id="dk">Show answer</button></details>')+'</div></form>'+(learnPair?'<p><button type="button" class="learning-secondary" id="question-learn" aria-label="Reteach: '+esc(learnPair.label||learnPair.title)+'">Reteach</button></p>':'');
  render(h);wireTop();
  var wordHelp=q.wordHelp||{},activity=L,current=L.cur,questionForm=$("#qf");
  var vocabPolicy={
@@ -7094,14 +7150,14 @@ function showQ(){
  }
  if(q.t==="short")L.cur.compareDraft=NarajosAssessment.bindWrittenDraft(q.q,$("#sa"));
  if(q.t==="order")drawOrder(false);
- var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
- $("#hint").onclick=showHint;if(L.cur.supportStandard){$("#help-answer").onclick=showAnswerHelp;$("#continue-help").onclick=function(){
+ var dkb=$("#dk");if(dkb)dkb.onclick=dontKnow;var rsb=$("#resbtn");if(rsb)rsb.onclick=function(){openRes(rsb.dataset.k);};if(q.t==="tap")wireTap(q);if(q.t==="build")wireBuild(q);if(q.t==="square")wireSquare(q);if(q.t==="match"&&q.tp)wirePairs(q);if(q.t==="dotx")wireDx(q);
+ $("#hint").onclick=showHint;if(L.cur.supportStandard){$("#help-answer").onclick=function(){if(current.q.t==="mcq"&&!L.rvMode)showAnswerChecked();else showAnswerHelp();};$("#continue-help").onclick=function(){
   if(!L.rvMode){
    if(!L.cur.pastRecorded){(L.past=L.past||[]).push({q:L.cur.q,q0:L.cur.q0});L.cur.pastRecorded=true;}
   }
   next();
  };}hintWait(HINT_FIRST);if($(".dgap"))wireDnd($("#qf"));
- $("#qf").onsubmit=function(e){e.preventDefault();if(current.supportStandard&&!$("#continue-help").hidden){$("#continue-help").click();return;}if(L.phase==="q")check();else next();};
+ $("#qf").onsubmit=function(e){e.preventDefault();if(current.supportStandard&&!$("#continue-help").hidden){$("#continue-help").click();return;}if(L.phase==="q")check();else if(L.phase==="fb"&&current.lastIncorrect&&current.tryAgain&&current.q.t==="mcq"&&!current.answerRevealed&&!L.rvMode)current.tryAgain();else next();};
 }
 
 function drawOrder(done){
@@ -7127,6 +7183,7 @@ document.addEventListener("click",function(e){var b=e.target.closest?e.target.cl
 function answerHTML(q){
  if(q.t==="pick")return "";
  if(q.t==="tap")return q.mode==="spot"?'<p><strong>The correct answer</strong> is shown in green on the diagram.</p>':"";
+ if(q.t==="square")return sqAnswer(q);
  if(q.t==="build")return '<p><strong>Answer:</strong> '+q.tiles.map(fmt).join(" ")+'</p>';
  if(q.t==="sort")return '<p><strong>Answer:</strong> '+q.cats.map(function(c,j){return fmt(c)+': '+q.items.filter(function(it){return it[1]===j;}).map(function(it){return fmt(it[0]);}).join(", ");}).join("; ")+'</p>';
  if(q.t==="mcq"&&q.dc)return '<p><strong>Answer:</strong> the diagram marked in green above ('+fmt(q.opts[q.a])+').</p>';
@@ -7185,6 +7242,7 @@ function legacyMarkOpts(box,name,a){
  return v===a;
 }
 function legacyCheckExtra(q,f){
+ if(q.t==="square")return sqCheck(q);
  if(q.t==="dotx")return legacyDxCheck(q,f);
  if(q.t==="match"&&q.tp){
   if(L.cur.done<q.pairs.length){$("#msg").textContent="Match every pair first.";return null;}
@@ -7446,7 +7504,8 @@ function check(){
   var retryNotes={mcq:"Reconsider your selected option against the question.",multi:"Review the selected statements and the number requested.",num:"Recheck the quantities, calculation and units.",order:"Recheck the positions marked above.",match:"Recheck the pairs marked above.",cloze:"Recheck the gaps marked above.",balance:"Count each element on both sides again.",ions:"Recheck the total positive and negative charges.",estruct:"Recheck the electron count and shell order.",build:"Recheck the tiles and their order.",tap:"Recheck your selection against the diagram."};
   note=retryNotes[q.t]||"Review your answer and the question before trying again.";
  }
- if(!ok&&q.q==="Root hair cells grow underground. Why do they have no chloroplasts?"&&whyNot)note=whyNot;
+ /* Every multiple-choice question shows its note about the chosen option; the correct option stays hidden. */
+ if(!ok&&q.t==="mcq"&&whyNot)note=whyNot;
  if(!ok&&q.t==="tap"&&(q.fig==="osmoAnom"||q.fig==="springAnom"))note="That point lies on the line of best fit. Look for a point that does not follow the pattern.";
  if(!ok&&q.t==="num"&&q.fig==="osmoAnom")note="No change in mass corresponds to 0% on the vertical axis. Find where the line crosses it and read the concentration on the horizontal axis.";
  $("#msg").textContent="";if(ok||L.dk){$("#hint").hidden=true;$("#help-answer").hidden=true;}else{$("#hint").disabled=false;$("#help-answer").disabled=false;}var dkb=$("#dk");if(dkb)dkb.hidden=true;
@@ -7477,13 +7536,13 @@ function check(){
  if((!ok||helped)&&!isQC){if(L.slop)L.qcNext=true;else if(!L.qc)scheduleQC(q0);}
  if(L.slop&&!L.cur.accounted){L.n++;if(independent)L.right++;var tl=$("#tally");if(tl&&!L.rvMode)tl.textContent="Score: "+L.right+" of "+L.n;L.lvMsg=L.rvMode?"":lvStep(independent,q0);}
  L.cur.accounted=true;
- L.cur.lastIncorrect=!ok&&!L.dk;L.phase="fb";
+ L.cur.lastIncorrect=!ok&&!L.dk;L.cur.attempted=true;L.cur.tryAgain=null;L.phase="fb";
  window.SiteVocabulary?.setAssessment(f,L.cur.lastIncorrect?L.cur.vocabPolicy:{completed:true});
  if(!L.rvMode&&!L.cur.pastRecorded){(L.past=L.past||[]).push({q:q,q0:q0});L.cur.pastRecorded=true;}
  var fb=$("#fb");fb.className="fb "+(written||L.dk?"dk":ok?"good":"bad");
  var explanation=q.why&&(L.dk||(ok&&!q.answerInWhy))?'<p>'+fmt(q.why)+'</p>':'';
  fb.innerHTML='<h2 tabindex="-1">'+(head||"Not quite.")+'</h2>'+
-  (L.dk?dkAnswer(q):'')+explanation+
+  (L.dk&&!(q.t==="mcq"&&L.cur.answerRevealed)?dkAnswer(q):'')+explanation+
   (!ok&&L.mtype?'<p><span class="mtype">'+esc(L.mtype)+'</span></p>':'')+
   (note?'<p>'+fmt(note)+'</p>':'')+
   (L.dk?reteachHTML(q0.t==="gen"?q:q0,Boolean(explanation)):'')+
@@ -7491,17 +7550,21 @@ function check(){
   (requeue&&!L.dk?'<p class="small">This question will come back at the end of the lesson.</p>':'');
  fb.hidden=false;
  if(!ok&&!L.dk&&q.t!=="two"&&q.t!=="pick"&&!(q.t==="match"&&q.tp)){
-  fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try this answer again</button>');
-  $("#retry-current").onclick=function(){
+  /* Multiple choice: Try again is the one filled action, the choice is kept and each option already tried stays marked. */
+  var mcqRetry=q.t==="mcq"&&!L.rvMode;
+  if(!mcqRetry)fb.insertAdjacentHTML("beforeend",'<button type="button" class="btn" id="retry-current">Try this answer again</button>');
+  L.cur.tryAgain=function(){
    enabledBefore.forEach(function(el){if(el.isConnected)el.disabled=false;});
-   $$(".right,.wrong,.missed,.should,.shouldnot",f).forEach(function(el){el.classList.remove("right","wrong","missed","should","shouldnot");});
-   $$(".mark,.gmark,.tmark",f).forEach(function(el){el.textContent="";});
+   if(mcqRetry)$$(".opt.wrong .mark",f).forEach(function(el){el.textContent="✗ Not this one";});
+   else{$$(".right,.wrong,.missed,.should,.shouldnot",f).forEach(function(el){el.classList.remove("right","wrong","missed","should","shouldnot");});
+   $$(".mark,.gmark,.tmark",f).forEach(function(el){el.textContent="";});}
    if(q.t==="order")drawOrder(false);
    if(q.t==="tap"){var tr=$("#tapres");if(tr)tr.hidden=true;}
    fb.hidden=true;L.cur.lastIncorrect=false;L.phase="q";$("#act").textContent="Check";
    var target=$("input:not([disabled]),select:not([disabled]),textarea:not([disabled]),.mv:not([disabled]),.tgt:not([disabled]),.tile:not([disabled])",f);
    if(target)target.focus();
   };
+  if(!mcqRetry)$("#retry-current").onclick=L.cur.tryAgain;
  }
  var old=$(".ltop .bar");if(old)old.outerHTML=bar(L.first.size,L.total,"Lesson progress");
  if(L.slop&&!L.rvMode&&!$("#act").nextElementSibling.classList.contains("finpr"))$("#act").insertAdjacentHTML("afterend",'<button type="button" class="btn big finpr fin2">Finish practice</button>'),$(".fin2").onclick=finishSlop;
@@ -7509,6 +7572,7 @@ function check(){
  $("#act").textContent=L.slop?(L.slop.mix&&L.n>=L.mixN?"See results":L.mastered?"Keep going":"Next question"):
   L.qc&&L.queue[L.i+1]===L.qc?"Try a quick check":L.i+1<L.queue.length?"Continue":"See results";
  if(L.rvMode)$("#act").textContent=rvAtEnd()?"Back to where I was":"Next";
+ if(L.cur.tryAgain&&q.t==="mcq"&&!L.rvMode){$("#act").textContent="Try again";offerAnswer(L.cur);}
  var fbt=$("#fast");if(fbt)fbt.onclick=fastFinish;var bbt=$("#back");if(bbt)bbt.onclick=backFinish;
  $("h2",fb).focus({preventScroll:true});
  var top=fb.getBoundingClientRect().top+window.scrollY-80;
@@ -7634,7 +7698,7 @@ function nextConcept(t,c){var T=DATA[t],list=T.concepts,i=list.indexOf(c);
 function finish(){
  if(!L||L.over)return;
  NarajosAssessment.finishWrittenDrafts();
- L.over=true;
+ L.over=true;if(!L.slop&&L.c)clearPaused(L.t,L.c);
  var t=L.t,c=L.c,result=NarajosAssessment.lessonEvidence(L),pct=result.percent,ms=result.checked>0&&pct>=80;
  result.revealed=new Set([...(L.answerReveals||[]),...Array.from(L.first).filter(function(entry){return entry[1]==="revealed";}).map(function(entry){return entry[0];})]).size;
  var leads=c.unlocks.map(function(id){return DATA[t].byId[id];}).filter(avail);
@@ -7831,7 +7895,43 @@ function siteWorkActive(){
  var p=LIVE||L;
  return KGFC.isActive()||!!(p&&!p.over&&(document.body.dataset.view==="lesson"||!!document.querySelector(".ltop")));
 }
+/* Leaving saves the lesson so it resumes later; the confirmation box appears only when nothing could be saved. */
+var PAUSE_KEY="keystone-gcse-paused-lessons-v1";
+function pausedLessons(){try{return JSON.parse(localStorage.getItem(PAUSE_KEY)||"{}")||{};}catch(_){return {};}}
+function pauseKey(t,c){return t+":"+c.id;}
+function lessonPool(t,c){var base=DATA[t]&&DATA[t].concepts?DATA[t].concepts.filter(function(x){return x.id===c.id;})[0]:null;return (base&&base.qs)||c.qs||[];}
+function snapLesson(){
+ if(!L||L.slop||L.over||L.rvMode||!L.c)return false;
+ if(!L.first||!L.first.size)return true; // nothing answered yet: nothing to lose
+ var qs=lessonPool(L.t,L.c),ix=function(q){return qs.indexOf(q);},queue=L.queue.map(ix);
+ if(!qs.length||queue.some(function(i){return i<0;}))return false;
+ var snap={queue:queue,i:L.i,total:L.total,first:[],retried:[],extra:{}},ok=true;
+ L.first.forEach(function(v,k){var i=ix(k);if(i<0)ok=false;snap.first.push([i,v]);});
+ L.retried.forEach(function(k){var i=ix(k);if(i<0)ok=false;snap.retried.push(i);});
+ if(!ok)return false;
+ Object.keys(L).forEach(function(k){var v=L[k];if(["queue","first","retried","t","c","cur","i","total","phase"].indexOf(k)<0&&(typeof v==="number"||typeof v==="string"||typeof v==="boolean"))snap.extra[k]=v;});
+ var all=pausedLessons();all[pauseKey(L.t,L.c)]=snap;
+ try{localStorage.setItem(PAUSE_KEY,JSON.stringify(all));return JSON.parse(localStorage.getItem(PAUSE_KEY))[pauseKey(L.t,L.c)]!=null;}catch(_){return false;}
+}
+function clearPaused(t,c){var all=pausedLessons();if(all[pauseKey(t,c)]){delete all[pauseKey(t,c)];try{localStorage.setItem(PAUSE_KEY,JSON.stringify(all));}catch(_){}}}
+function restorePaused(t,c){
+ if(window.__ksNoResume)return false;
+ var snap=pausedLessons()[pauseKey(t,c)];if(!snap||!L)return false;
+ var qs=lessonPool(t,c),q=function(i){return qs[i];};
+ if(snap.queue.some(function(i){return !q(i);}))return false;
+ L.queue=snap.queue.map(q);L.i=Math.min(snap.i,L.queue.length-1);L.total=snap.total;
+ L.first=new Map(snap.first.map(function(p){return [q(p[0]),p[1]];}));L.retried=new Set(snap.retried.map(q));
+ Object.keys(snap.extra).forEach(function(k){L[k]=snap.extra[k];});
+ if(L.first.has(L.queue[L.i])&&L.i<L.queue.length-1)L.i++;
+ clearPaused(t,c);return true;
+}
+function siteWorkSaved(){
+ if(KGFC.isActive())return true;
+ if(!LIVE&&L&&!L.over&&!L.slop)return snapLesson();
+ return false;
+}
 function siteLeavePrompt(onLeave){
+ if(siteWorkSaved()){siteLeaveAllowed=true;onLeave();return;}
  if(document.querySelector(".navleave-overlay"))return;
  var previous=document.activeElement,cover=document.createElement("div");
  cover.className="navleave-overlay";
@@ -7859,7 +7959,7 @@ document.addEventListener("click",function(e){
  });
 },true);
 window.addEventListener("beforeunload",function(e){
- if(siteWorkActive()&&!siteLeaveAllowed){e.preventDefault();e.returnValue="";}
+ if(siteWorkActive()&&!siteLeaveAllowed&&!siteWorkSaved()){e.preventDefault();e.returnValue="";}
 });
 
 route(false);

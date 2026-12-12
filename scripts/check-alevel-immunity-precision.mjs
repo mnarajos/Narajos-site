@@ -98,7 +98,6 @@ async function openQuestion(page, concept, text) {
     if (await page.locator('#rtgo').count()) { await page.locator('#rtgo').press('Enter'); continue; }
     assert(await page.locator('#qf').count(), `${concept}: ran out of questions`);
     if ((await page.locator('#qf legend').first().innerText()).includes(text)) return;
-    await page.locator('#qhelp summary').press('Enter');
     await page.locator('#idk').press('Enter');
     await page.locator('#act').press('Enter');
   }
@@ -130,17 +129,26 @@ try {
     await page.locator('#act').press('Enter');
     const feedback = await page.locator('#fb').innerText();
     assert.match(feedback, /This is passive immunity/);
-    assert.match(feedback, /Some transmission may still occur/);
+    // The correct answer and its explanation stay concealed until a corrected attempt or Show answer.
+    assert.doesNotMatch(feedback, /Some transmission may still occur/);
+    assert.equal(await page.locator('#qf label.opt.right').count(), 0, 'correct option stays hidden');
     await reflows(page);
     await page.screenshot({path:`/tmp/narajos-immunity-herd-${width}.png`,fullPage:true});
-    await page.getByRole('link',{name:'Revisit the catch-up explanation'}).press('Enter');
+    await page.locator('#qf .q-support').getByRole('link',{name:'Reteach',exact:true}).press('Enter');
     await page.getByRole('link',{name:'Return to your question'}).press('Enter');
     assert(await wrong.isChecked(), 'reteach restores selected answer');
     assert.equal(await page.locator('#fb').innerText(), feedback, 'reteach restores feedback');
+    await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+    assert(await wrong.isChecked(), 'Try again keeps the earlier choice');
+    assert(await page.locator('#fb').isHidden(), 'Try again returns to the question');
+    const corrected = await choose(page, 'Population immunity reduces spread and protects others');
+    await page.locator('#act').press('Enter');
+    const correctedFeedback = await page.locator('#fb').innerText();
+    assert.match(correctedFeedback, /Some transmission may still occur/);
     await page.locator('#act').press('Enter');
     await page.locator('#qback').press('Enter');
-    assert(await wrong.isChecked(), 'Back restores selected answer');
-    assert.equal(await page.locator('#fb').innerText(), feedback, 'Back restores feedback');
+    assert(await corrected.isChecked(), 'Back restores selected answer');
+    assert.equal(await page.locator('#fb').innerText(), correctedFeedback, 'Back restores feedback');
 
     // Correct population-immunity answer is accepted, with appropriately qualified feedback.
     await openQuestion(page, 'vaccines', 'What is herd immunity?');

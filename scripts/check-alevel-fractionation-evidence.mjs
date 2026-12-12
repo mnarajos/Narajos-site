@@ -173,7 +173,16 @@ try{
      const reason=page.locator('#qf input[name="b"][value="0"]');await reason.focus();await page.keyboard.press('Space');await page.locator('#act').press('Enter');
     }
     const feedback=await page.locator('#fb').innerText();
-    assert.match(feedback,correct?/correct/i:/not quite|not yet/i);assert.match(feedback,/swell and may burst/i);
+    assert.match(feedback,correct?/correct/i:/not quite|not yet/i);
+    if(correct||hash==='fract')assert.match(feedback,/swell and may burst/i);
+    else{
+     // A wrong multiple-choice answer conceals the correct option; the explanation follows a corrected attempt.
+     assert.doesNotMatch(feedback,/swell and may burst/i);assert.equal(await page.locator('#qf label.opt.right').count(),0);
+     await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+     assert(await first.isChecked(),'Try again keeps the earlier choice');
+     const second=page.locator('#qf input[name="a"][value="0"]');await second.focus();await page.keyboard.press('Space');await page.locator('#act').press('Enter');
+     assert.match(await page.locator('#fb').innerText(),/swell and may burst/i);
+    }
     if(correct){
      const last=page.locator('#qf label.opt:visible').last();await last.scrollIntoViewIfNeeded();
      assert(await last.evaluate(el=>{const r=el.getBoundingClientRect(),y=Math.max(0,Math.min(innerHeight-1,r.top+r.height/2));return el.contains(document.elementFromPoint(r.left+r.width/2,y));}),`${hash}: checked choice is not covered`);

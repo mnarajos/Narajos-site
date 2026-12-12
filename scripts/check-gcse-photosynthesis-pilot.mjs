@@ -360,7 +360,7 @@ export async function checkGCSEPhotosynthesisPilot(browser, base) {
     assert(await other.getByRole("button", { name: "Word help", exact: true }).isVisible(), "Other GCSE lessons retain the legacy glossary toolbar");
     const card = other.locator("[data-catchup-check]").first();
     await card.waitFor();
-    assert.equal(await card.locator(".ks3-question-label").innerText(), "Question 1 of 4", "Other GCSE lessons use the one-page layout");
+    assert.equal(await card.locator(".ks3-question-label").innerText(), "Question", "Other GCSE lessons use the one-page layout");
     await card.getByText("Hint", { exact: true }).press("Enter");
     assert(await card.getByText("Reread “Specific defences”", { exact: false }).isVisible(), "Other GCSE lessons give a question-specific hint");
   } finally { await other.close(); }

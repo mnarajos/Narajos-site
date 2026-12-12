@@ -20,6 +20,9 @@ load("human-biology/challenge-bank.js");
 load("human-biology/content-knowledge.js");
 load("human-biology/knowledge-revise-f172.js");
 load("human-biology/knowledge-revise-f173.js");
+load("human-biology/knowledge-revise-f174.js");
+load("human-biology/knowledge-revise-f175.js");
+load("human-biology/knowledge-mark-notes.js");
 load("human-biology/challenge-extension.js");
 load("human-biology/lesson-sets-f170.js");
 load("human-biology/lesson-sets-f171.js");
@@ -162,6 +165,16 @@ for(const q of db.questions){
 }
 assert(Object.keys(db.markNotes).every(id=>db.questions.some(q=>q.id===id&&q.type==="written")),"Marking notes refer to a missing written question");
 assert(db.questions.filter(q=>q.marks).every(q=>q.markNotes),"Every six- and nine-mark question needs marking notes");
+{const clean=t=>String(t).replace(/\s*\(.*\)\s*$/,"").trim().toLowerCase();
+ const ids=Object.keys(db.doNotCredit||{});
+ assert(ids.length>=30,"Do-not-credit wordings should cover a worthwhile set of questions");
+ ids.forEach(id=>{const q=db.questions.find(x=>x.id===id);assert(q&&q.markNotes,"Do-not-credit entry for an unknown or note-less question: "+id);
+  Object.keys(db.doNotCredit[id]).forEach(i=>{const list=db.doNotCredit[id][i],n=q.markNotes[i];
+   assert(n&&n.doNotCredit===list,"Do-not-credit point "+i+" must attach to "+id);
+   assert(Array.isArray(list)&&list.length&&list.every(t=>typeof t==="string"&&t.trim().length>8),"Do-not-credit wordings must be real sentences: "+id);
+   list.forEach(t=>{const c=clean(t);assert(![].concat(n.accept,n.notEnough).some(o=>clean(o)===c||clean(o).includes(c)||c.includes(clean(o))),"A do-not-credit wording must not repeat an accepted or not-enough wording: "+id+" / "+t);});});});}
+assert(Object.keys(db.markNotes).every(id=>db.questions.find(q=>q.id===id).markNotes),"Every entry in the marking notes file must attach to its question (knowledge-unit questions included)");
+{const bare=db.questions.filter(q=>q.type==="written"&&Array.isArray(q.markPoints)&&q.markPoints.length&&!q.markNotes).map(q=>q.id);console.log(bare.length?"Written questions still without marking notes: "+bare.join(", "):"Every written question with mark points has marking notes ("+db.questions.filter(q=>q.type==="written"&&q.markPoints&&q.markPoints.length).length+").");}
 assert.equal(db.questions.filter(q=>q.warmup).length,86,"Warm-up coverage");
 assert.equal(db.questions.filter(q=>q.type==="best").length,19,"Two-step reasoning coverage");
 assert.equal(db.questions.filter(q=>q.subtype==="error").length,4,"Misconception correction coverage");
@@ -333,6 +346,10 @@ clickAction("check");
 assert.match(main.innerHTML,/data-learning-feedback="correct" data-feedback-animate/,"Two-step answer should require both correct components");
 assert(main.innerHTML.includes("Expected answer"));
 assert(JSON.parse(data.get("narajos-human-challenge-v2-progress"))[best.id].independent===1,"Correct independent reasoning should be counted");
+const dncQuestion=forcedQuestion("var3-f171-dialysis-management");
+main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Dialysis helps."}:null;
+clickAction("reveal");
+assert(main.innerHTML.includes("Do not credit:")&&main.innerHTML.includes("dialysis repairs the kidneys"),"A mark point with a do-not-credit wording shows it in its note: "+dncQuestion.id);
 const written=forcedQuestion("health-parkinsons-therapy");
 main.querySelector=selector=>selector==="#k-number, #k-text, #k-written"?{value:"Treatment can reduce tremor."}:null;
 clickAction("reveal");
@@ -555,14 +572,22 @@ class ClockDate extends Date {static now(){return fakeNow;}}
 c.Date=ClockDate;c.setTimeout=(fn,delay=0)=>{const id=nextTimer++;timers.set(id,{fn,at:fakeNow+delay});return id;};c.clearTimeout=id=>timers.delete(id);
 function tick(ms){fakeNow+=ms;for(const [id,t] of [...timers])if(t.at<=fakeNow){timers.delete(id);t.fn();}}
 const helpButton={hidden:false,disabled:false,textContent:"",setAttribute(){}};
-main.querySelector=sel=>sel==='[data-k-action="help"]'?helpButton:null;
+main.querySelector=sel=>sel==='[data-k-action="help"],[data-k-action="help-reveal"]'?helpButton:null;
 main.querySelectorAll=()=>[];
 forcedQuestion("cell-ser");
 assert(main.innerHTML.includes('data-k-action="hint"'));
 assert(!main.innerHTML.includes('data-k-action="skip"'));
 clickAction("hint");
 assert(main.innerHTML.includes(db.questions.find(q=>q.id==="cell-ser").hintCue || db.questions.find(q=>q.id==="cell-ser").hints[0]),"Hint uses authored biological guidance");
-assert(helpButton.hidden,"Help is initially hidden after Hint");
+assert(helpButton.hidden,"Show answer is initially hidden after Hint");
+tick(10005);assert(helpButton.hidden,"Show answer needs a checked attempt as well as Hint");
+// After a wrong attempt, Show answer follows Hint by ten seconds.
+const helpQuestion=forcedQuestion("cell-ser");
+main.querySelectorAll=()=>[{value:String((helpQuestion.correct+1)%helpQuestion.options.length)}];
+clickAction("check");clickAction("retry");
+main.querySelectorAll=()=>[];
+clickAction("hint");
+assert(helpButton.hidden,"Show answer is hidden straight after Hint");
 clickAction("help");
 assert(!main.innerHTML.includes('data-help-content'),"Help cannot open before ten seconds");
 tick(9999);assert(helpButton.hidden);

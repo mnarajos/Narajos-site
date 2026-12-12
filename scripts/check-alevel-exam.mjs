@@ -86,7 +86,7 @@ export async function checkALevelExam(browser, base) {
     const practiceFamilies = families.filter(family => family.id !== "interpret");
     const relatedFamilies = ["practical", "precision", "evidence", "extended"];
     assert.equal(practiceFamilies.filter(family => !relatedFamilies.includes(family.id))
-      .reduce((total, family) => total + family.tasks.length, 0), 55);
+      .reduce((total, family) => total + family.tasks.length, 0), 56);
     assert.equal(practiceFamilies.filter(family => relatedFamilies.includes(family.id))
       .reduce((total, family) => total + family.tasks.length, 0), 14);
     const bank = await page.evaluate(() =>
@@ -163,8 +163,12 @@ export async function checkALevelExam(browser, base) {
         }
         if (family.id === "dihybrid" && i === 1)
           assert.match(await art.getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
-        if (family.id === "dihybrid" && i === 4)
-          assert.equal(await art.getByText("RRYY", { exact: true }).count(), 1);
+        // The full 16-box square is no longer drawn for the learner: this step has no figure and the check is the build-it square.
+        if (family.id === "dihybrid" && i === 4) {
+          assert.equal(await art.locator("figure").count(), 0);
+          assert.equal(await page.locator("table.gen-table.gen-two").count(), 1);
+          assert.equal(await page.locator("table.gen-table .gen-pick").count(), 8);
+        }
         if (family.id === "dihybrid" && i === 6) {
           const testCross = art.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
           assert(await testCross.isVisible());
@@ -663,14 +667,12 @@ export async function checkALevelExam(browser, base) {
     await page.goto(base + "/alevel/#lesson-a2-mitosis");
     const originalQuestion = page.locator("#qf fieldset.q > legend").first();
     const originalPrompt = await originalQuestion.innerText();
-    assert.equal(await page.locator("#qhelp").getAttribute("open"), null);
-    await page.locator("#qhelp > summary").press("Enter");
     assert(await page.locator("#hint").isDisabled());
     await page.clock.fastForward(10000);
     await page.locator("#hint").click();
     assert(await page.locator("#hintbox").isVisible());
     await page.getByRole("button", { name: "Show answer", exact: true }).click();
-    assert(await page.locator("#qhelp").isHidden());
+    assert(await page.locator("#hint").isHidden());
     await page.clock.resume();
     const offer = page.locator("#qf #fb button.al-question-skill");
     await offer.press("Enter");

@@ -15,7 +15,8 @@ export async function checkHumanSequencePilot(browser, base) {
     assert.equal(await page.getByRole("button", { name: "Review the key ideas" }).count(), 0);
     assert.equal(await page.locator("summary", { hasText: "Review the key ideas" }).count(), 0, "the recap disclosure is gone");
     const headings = await page.locator(".hb-sequence h2").allInnerTexts();
-    assert.deepEqual(headings.slice(0, 3), ["Check your prior understanding", "Red blood cells", "White blood cells"]);
+    assert.equal(headings[0], "Take home messages", "take home messages come first");
+    assert.deepEqual(headings.slice(1, 4), ["Check your prior understanding", "Red blood cells", "White blood cells"]);
     // Each question has the shared four controls.
     const first = page.locator('[data-hb-seq-card]').first();
     for (const name of ["Check", "Hint"]) assert.equal(await first.getByRole("button", { name, exact: true }).count(), 1, name);

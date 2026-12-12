@@ -72,6 +72,12 @@ try {
   const wrong=page.getByText('Cell membrane',{exact:true}).locator('..').locator('input');
   await wrong.focus();await page.keyboard.press('Space');
   await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
+  // The correct option stays hidden; a corrected attempt still returns the question once.
+  assert.equal(await page.locator('#qf label.opt.right').count(),0);
+  await page.getByRole('button',{name:'Try again',exact:true}).press('Enter');
+  await page.getByText('Nucleus',{exact:true}).locator('..').locator('input').focus();
+  await page.keyboard.press('Space');
+  await page.getByRole('button',{name:'Check',exact:true}).press('Enter');
   await page.getByRole('button',{name:'Continue',exact:true}).press('Enter');
   assert.match(await page.locator('#qf h1').innerText(),/An earlier question/);
   assert.equal(await page.getByRole('progressbar',{name:'Lesson progress'}).getAttribute('aria-valuemax'),'1');

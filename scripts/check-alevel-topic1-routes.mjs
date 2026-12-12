@@ -131,7 +131,6 @@ try {
     if (returnMethod === 'link') await p.getByRole('link',{name:'Return to your question',exact:true}).click();
     else await p.goBack();
     await p.locator('#qf').waitFor();
-    await p.locator('#qhelp summary').click();
     if (elapsed < 10000) {
       assert(await p.locator('#hint').isDisabled(),`${returnMethod}: Hint stays locked before its deadline`);
       await p.clock.runFor(10000 - elapsed - 1);

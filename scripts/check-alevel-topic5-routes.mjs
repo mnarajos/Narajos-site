@@ -180,7 +180,7 @@ try{
     if(!await p.locator('#qf').count())break;
     if(await p.locator(`#qf a[href="${href}"]${related?':has-text("(related)")':''}`).count())return href;
     if(alternate&&await p.locator(`#qf a[href="${alternate}"]`).count())return alternate;
-    await p.locator('#qhelp summary').press('Enter');await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
+    await p.locator('#idk').press('Enter');await p.locator('#act').press('Enter');
    }
    assert.fail(`${id}: ${href} question not reached`);
   };
@@ -230,7 +230,6 @@ try{
   assert.equal(await p.locator('#numin').inputValue(),'9.87');
   // Leaving the lesson ends its retained practice session; a fresh entry starts anew.
   await p.locator('a.exit').press('Enter');
-  await p.getByRole('dialog',{name:'Leave this activity?'}).getByRole('button',{name:'Leave',exact:true}).press('Enter');
   await p.waitForURL(/#topic-a5$/);
   await seekTarget('respiro','#practice-respvol');
   await p.locator('#numin').fill('1.23');

@@ -510,6 +510,9 @@
           field.append(label);
         });
         form.append(field);
+      } else if (c.kind === "square") {
+        if (saved.revealed && !saved.correct) window.ALevelCross.fill(c, saved);
+        form.append(window.ALevelCross.square(c, saved, persist, done));
       } else {
         const label = node("label", "Your answer" + (c.unit ? " (" + c.unit + ")" : ""));
         const input = node("input");
@@ -585,6 +588,21 @@
           saved.response = +picked.value;
           correct = saved.response === c.answer;
           feedback = c.options[saved.response][1];
+        } else if (c.kind === "square") {
+          const result = window.ALevelCross.mark(c, saved.cross || {});
+          if (result.empty) { announce("Fill every box before you check.", "improve"); return; }
+          saved.response = "square";
+          correct = result.correct;
+          saved.crossWrong = result.wrong;
+          if (!correct) {
+            const [i, j, g] = result.wrong[0].split("-").map(Number);
+            const name = token => window.ALevelCross.name(c, token);
+            feedback = c.mode
+              ? "Check the boxes marked ✗. For example, the box in row " + name(c.side[i]) + " and column " + name(c.top[j]) +
+                " takes one chromosome from the row and one from the column."
+              : "Check the boxes marked ✗. For example, the box in row " + c.side[i] + " and column " + c.top[j] +
+                " takes " + c.side[i][g] + " from the row and " + c.top[j][g] + " from the column, with the capital letter first.";
+          }
         } else {
           const raw = form.elements.number.value;
           const reading = NarajosAssessment.parse(raw, c.unit, c.prompt);
@@ -739,6 +757,19 @@
         });
         start.classList.add("primary");
         panel.append(heading, node("p", family.principle));
+        // A lesson can keep the practice links that sat in its old key idea.
+        if (family.links?.length) {
+          const links = node("p", null, "al-key-links");
+          family.links.forEach((link, i) => {
+            if (i) links.append(" · ");
+            const anchor = document.createElement("a");
+            anchor.href = link.href;
+            anchor.textContent = link.text;
+            if (link.newTab) { anchor.target = "_blank"; anchor.rel = "noopener noreferrer"; }
+            links.append(anchor);
+          });
+          panel.append(links);
+        }
         // Keep explanatory models beside the principle, before the worked steps.
         if (family.id === "regulation") {
           const access = workedStepVisual(family, 2);
@@ -843,6 +874,18 @@
         secondary.append(skip);
       }
       if (options.extra && state.phase !== "practice") secondary.append(options.extra);
+      // A step lesson can always be reopened from its questions, so the earlier steps
+      // (and the information in them) are never lost.
+      if (state.phase === "practice" && family.checks) {
+        const back = button("Back to the steps", () => {
+          state.phase = "model";
+          state.modelIndex = family.model.length - 1;
+          persist();
+          show(true);
+        });
+        back.classList.add("al-secondary");
+        secondary.prepend(back);
+      }
     }
     show();
   }
@@ -2434,6 +2477,11 @@
     "a7-varsel": "Review natural selection",
     "a7-fieldwork": "Review quadrat sampling",
     "a7-mrrc": "Review mark–release–recapture",
+    "a4-biodiv": "Review the index of diversity",
+    "a5-productivity": "Review production and efficiency",
+    "a6-glucal": "Review dilutions and calibration",
+    "a6-muscle": "Review sarcomere structure and calculations",
+    "a6-taxes": "Review taxes, kineses and choice-chamber data",
     "a7-codom": "Review codominance",
     "a7-linkage": "Review linkage",
     "a7-speciation": "Review speciation",
@@ -2489,6 +2537,11 @@
     "a7-varsel": "a7selection",
     "a7-fieldwork": "a7fieldwork",
     "a7-mrrc": "a7recapture",
+    "a4-biodiv": "a4biodiv",
+    "a5-productivity": "a5prodeff",
+    "a6-glucal": "a6dilution",
+    "a6-muscle": "a6sarcomere",
+    "a6-taxes": "a6taxes",
     "a7-codom": "a7codom",
     "a7-linkage": "a7linkage",
     "a7-speciation": "a7speciation",

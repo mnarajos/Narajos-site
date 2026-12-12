@@ -238,7 +238,7 @@ window.ALevelTeachingFamilies = {
       "Each gamete gets one allele of each gene. For genes on different chromosomes, the four gamete types are equally likely, so a cross between two double heterozygotes gives 16 equally likely boxes.",
     figureFamily: "dihy",
     keyFigure: 1,
-    stepFigures: [null, 0, 1, 2, 3, 4, 5, null, null, null],
+    stepFigures: [null, 0, 1, 2, null, 4, 5, null, null, null],
     stepHeadings: [
       "",
       "Two genes at once",
@@ -256,7 +256,7 @@ window.ALevelTeachingFamilies = {
       "A dihybrid cross follows two genes at the same time. In pea seeds, R (round) is dominant to r (wrinkled), and Y (yellow) is dominant to y (green). Each plant has two alleles of each gene, so its genotype has four letters, such as RrYy.",
       "Meiosis puts one allele of each gene into every gamete. So a gamete from RrYy carries R or r, and Y or y.",
       "If the two genes are on different chromosome pairs, the pairs line up independently in meiosis. So the four gametes RY, Ry, rY and ry are equally likely.",
-      "For RrYy × RrYy, write one parent's four gametes along the top and the other parent's four down the side. Fill each box with one gamete from each parent.",
+      "For RrYy × RrYy, write one parent's four gametes along the top and the other parent's four down the side: 4 × 4 = 16 boxes. Each box joins the row gamete with the column gamete, so it holds two alleles of each gene. Write each pair with the capital letter first. Gene 1 (R, r) is teal and orange. Gene 2 (Y, y) is blue and raspberry.",
       "Group the 16 boxes by phenotype. With complete dominance: 9 round yellow, 3 round green, 3 wrinkled yellow and 1 wrinkled green.",
       "Crossing RrYy with rryy is a test cross. rryy makes only ry gametes, so each offspring shows which gamete came from the other parent: 1 : 1 : 1 : 1.",
       "Real counts rarely match a ratio exactly, because fertilisation is random. A big difference can mean the genes are linked or that one gene affects the other. The next lessons cover both.",
@@ -268,7 +268,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "Which is a dihybrid genotype?", "options": [["RY", "That is a gamete: one allele of each gene."], ["Rr", "That shows only one gene."], ["RrYy", ""], ["RrY", "Each gene needs two alleles."]], "answer": 2, "why": "RrYy: two alleles of the shape gene and two of the colour gene.", "hints": ["Count the alleles for each gene."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which of these is NOT a possible gamete from RrYy?", "options": [["RY", "RY has one allele of each gene, so it is possible."], ["Rr", ""], ["ry", "ry has one allele of each gene, so it is possible."], ["rY", "rY has one allele of each gene, so it is possible."]], "answer": 1, "why": "Rr has two alleles of the same gene and none of the colour gene. A gamete has one allele of each gene.", "hints": ["A gamete needs one letter for shape and one for colour."]},
       {"label": "Quick check", "kind": "number", "prompt": "What fraction of the gametes from RrYy are ry? Give a decimal.", "answer": 0.25, "why": "Four equally likely gametes, so each is ¼ = 0.25.", "hints": ["There are four gamete types, all equally likely."], "unit": "fraction", "numberFeedback": {"0.5": "There are four gamete types, not two. Each is ¼."}},
-      {"label": "Quick check", "kind": "number", "prompt": "How many boxes does this Punnett square have?", "answer": 16, "why": "4 gametes × 4 gametes = 16 boxes.", "hints": ["Multiply the number of gametes from each parent."], "numberFeedback": {"8": "That adds 4 + 4. Multiply: 4 × 4.", "4": "Each parent makes four gametes, so 4 × 4."}},
+      {"label": "Quick check", "kind": "square", "prompt": "Some boxes of the RrYy × RrYy square are filled in. Fill in the four empty boxes. Press each part of a box to choose its genotype.", "genes": ["Rr", "Yy"], "top": ["RY", "Ry", "rY", "ry"], "side": ["RY", "Ry", "rY", "ry"], "given": [[0, 0], [0, 1], [0, 2], [0, 3], [1, 0], [1, 3], [2, 0], [2, 3], [3, 0], [3, 1], [3, 2], [3, 3]], "why": "Each box takes one allele of each gene from its row and one from its column: RRyy, RrYy, RrYy and rrYY.", "hints": ["Do one gene at a time. Take the R or r from the row and the column for the top part, then the Y or y for the lower part. Capital letter first."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What fraction of the offspring are wrinkled and green (rryy)?", "options": [["1/16", ""], ["1/4", "¼ is the chance of wrinkled alone (rr). It must also be green (yy)."], ["3/16", "3/16 is round green or wrinkled yellow."], ["9/16", "9/16 is round yellow, both dominant phenotypes."]], "answer": 0, "why": "Only 1 of the 16 boxes is rryy: ¼ × ¼ = 1/16.", "hints": ["Find the box that has rr and yy."]},
       {"label": "Quick check", "kind": "choice", "prompt": "What phenotype ratio do you expect from RrYy × rryy, if the genes are not linked?", "options": [["9 : 3 : 3 : 1", "That is for RrYy × RrYy."], ["1 : 1 : 1 : 1", ""], ["3 : 1", "That is a monohybrid ratio."], ["1 : 2 : 1", "That is a monohybrid genotype ratio."]], "answer": 1, "why": "Four equally likely gametes, each joined with ry, give four phenotypes in equal numbers.", "hints": ["How many different gametes does rryy make?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "A test cross gives far more parental-type offspring than 1 : 1 : 1 : 1 predicts. Which is the best explanation?", "options": [["The genes are on different chromosomes", "Then they would assort independently and give about 1 : 1 : 1 : 1."], ["The genes are linked on the same chromosome", ""], ["One allele is dominant", "Dominance does not change a test-cross ratio."]], "answer": 1, "why": "Linked genes tend to be inherited together, so parental combinations are more common.", "hints": ["Which idea keeps alleles together?"]},
@@ -298,7 +298,7 @@ window.ALevelTeachingFamilies = {
       {
         kind: "choice",
         ...withStimulus(
-          "A test cross AB/ab × ab/ab produces 82 AB/ab, 78 ab/ab, 21 Ab/ab and 19 aB/ab offspring. The alleles shown together are on the same chromosome.",
+          "A test cross AaBb × aabb produces 82 AaBb, 78 aabb, 21 Aabb and 19 aaBb offspring. In the AaBb parent, A and B are on one chromosome and a and b are on the other.",
           "Which interpretation best explains the results?",
         ),
         options: [
@@ -422,7 +422,7 @@ window.ALevelTeachingFamilies = {
       "p and q are allele frequencies, and p + q = 1. p², 2pq and q² are the frequencies of the genotypes AA, Aa and aa, and they also add up to 1.",
     figureFamily: "hardy",
     keyFigure: 1,
-    stepFigures: [null, 1, 0, 2, 3, 4, 5, 6],
+    stepFigures: [null, 1, 0, 2, 3, 4, 5, 11, 6],
     stepHeadings: [
       "Check of earlier learning",
       "Two equations",
@@ -431,6 +431,7 @@ window.ALevelTeachingFamilies = {
       "The genotype terms",
       "Putting numbers into the terms",
       "The genotypes add up to 1",
+      "Move q and watch the genotypes",
       "Allele or genotype?",
     ],
     model: [
@@ -441,6 +442,7 @@ window.ALevelTeachingFamilies = {
       "In p² + 2pq + q² = 1, each term is the frequency of one genotype: p² for homozygous dominant (AA), 2pq for heterozygous (Aa) and q² for homozygous recessive (aa).",
       "To use a term, put in the values of p and q. p² means p × p, q² means q × q, and 2pq means 2 × p × q.",
       "Every individual is AA, Aa or aa, so the three genotype frequencies add up to 1. If you know two of them, take them away from 1 to get the third.",
+      "Predict: when q = 0.3, which genotype is the most common: AA, Aa or aa? Move the slider to q = 0.3 to check. Then try smaller values of q and watch how 2pq and q² change.",
       "p and q are allele frequencies. p², 2pq and q² are genotype frequencies: they describe individuals. Mixing them up is the most common mistake.",
     ],
     checks: [
@@ -451,6 +453,7 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "choice", "prompt": "Which term is the frequency of heterozygous individuals (Aa)?", "options": [["p²", "p² is homozygous dominant (AA)."], ["pq", "The term is 2pq. The 2 is part of it."], ["2pq", ""], ["q²", "q² is homozygous recessive (aa)."]], "answer": 2, "why": "2pq is the frequency of heterozygotes (Aa).", "hints": ["Look at the middle box in the diagram."]},
       {"label": "Quick check", "kind": "number", "prompt": "p = 0.7 and q = 0.3. What is the frequency of heterozygotes (2pq)? Give a decimal.", "answer": 0.42, "unit": "frequency", "why": "2 × 0.7 × 0.3 = 0.42.", "hints": ["2pq means 2 × p × q."], "numberFeedback": {"0.21": "That is pq. Multiply by 2 as well: 2 × 0.7 × 0.3.", "1": "That adds p and q. 2pq means multiply: 2 × 0.7 × 0.3."}},
       {"label": "Quick check", "kind": "number", "prompt": "p² = 0.49 and q² = 0.09. What is 2pq?", "answer": 0.42, "unit": "frequency", "why": "1 − 0.49 − 0.09 = 0.42.", "hints": ["Take both known terms away from 1."], "numberFeedback": {"0.51": "That only takes away p². Take q² away too: 1 − 0.49 − 0.09.", "0.91": "That only takes away q². Take p² away too: 1 − 0.49 − 0.09.", "0.58": "That adds p² and q². Take them away from 1 instead."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "Set the slider to q = 0.10. Which group is larger?", "options": [["Carriers (Aa), frequency 2pq", ""], ["aa individuals, frequency q²", "At q = 0.10, q² = 0.01 but 2pq = 0.18. Read the table under the slider."], ["They are the same size", "Read the table: 2pq = 0.18 and q² = 0.01."]], "answer": 0, "why": "2pq = 2 × 0.9 × 0.1 = 0.18 and q² = 0.01, so there are 18 carriers for every aa individual. A rare recessive allele is mostly hidden in carriers.", "hints": ["Move the slider to 0.10 and read the 2pq and q² rows."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which of these is an allele frequency?", "options": [["q²", "q² is the frequency of aa individuals, a genotype frequency."], ["2pq", "2pq is the frequency of heterozygous individuals, a genotype frequency."], ["q", ""], ["p²", "p² is the frequency of AA individuals, a genotype frequency."]], "answer": 2, "why": "q is an allele frequency: the share of copies in the gene pool that are a.", "hints": ["Allele frequencies are the letters on their own."]},
     ],
     tasks: [
@@ -707,7 +710,7 @@ window.ALevelTeachingFamilies = {
       "Exam questions usually give the share with the recessive phenotype. That share is q², so work from q² to q, then to p, then to the term you need.",
     figureFamily: "hardy",
     keyFigure: 7,
-    stepFigures: [null, 7, 8, 2, 9, 10, null, null],
+    stepFigures: [null, 7, 8, 2, 9, 10, null, null, 12, null],
     stepHeadings: [
       "Check of earlier learning",
       "Start from the recessive phenotype",
@@ -717,16 +720,20 @@ window.ALevelTeachingFamilies = {
       "How many individuals?",
       "Put it together",
       "Try another",
+      "Estimates come from samples",
+      "When is the estimate valid?",
     ],
     model: [
       "",
-      "Exam questions usually tell you the share of a population with the recessive phenotype. Only aa individuals show it, so that share is q². Write a percentage as a decimal.",
+      "Exam questions usually tell you the share of a population with the recessive phenotype. Only aa individuals show it, so that share is q². Write the percentage as a decimal by dividing by 100: 9% is 0.09, because 1 means 100%.",
       "Take the square root of q² to find q: the number that gives q² when it is multiplied by itself.",
       "Then use p + q = 1 to find p.",
       "Now put p and q into the term you need. Carriers are heterozygous (Aa), so their frequency is 2pq.",
       "If the question asks how many individuals, multiply the frequency by the population size.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
       "The same method, with different numbers.",
+      "Real surveys only sample part of a population, so q is an estimate. Take several samples of each size from the same population, then show the true q and compare. Notice how much the estimates vary for each sample size.",
+      "The calculation only works if the population is in Hardy–Weinberg equilibrium: a large population, random mating, and no selection, mutation or migration. It also assumes that only aa individuals show the recessive phenotype."
     ],
     checks: [
       {"label": "Check of earlier learning", "kind": "choice", "prompt": "Which term is the frequency of homozygous recessive individuals (aa)?", "options": [["q", "q is the frequency of the recessive allele, not of aa individuals."], ["q²", ""], ["2pq", "2pq is the frequency of heterozygotes (Aa)."], ["p²", "p² is the frequency of homozygous dominant individuals (AA)."]], "answer": 1, "why": "q² is the frequency of aa individuals.", "hints": ["Homozygous recessive means two recessive alleles."]},
@@ -737,6 +744,8 @@ window.ALevelTeachingFamilies = {
       {"label": "Quick check", "kind": "number", "prompt": "0.42 of a population of 500 are carriers. How many people is that?", "answer": 210, "unit": "people", "why": "0.42 × 500 = 210 people.", "hints": ["Multiply the frequency by the population size."], "numberFeedback": {"0.42": "That is the frequency. Multiply it by the population size: 0.42 × 500."}},
       {"label": "Try this question", "kind": "number", "prompt": "1 in 100 people has a recessive condition. What percentage of the population are carriers?", "answer": 18, "why": "q² = 0.01, so q = 0.1 and p = 0.9. 2pq = 2 × 0.9 × 0.1 = 0.18 = 18%.", "hints": ["Start with q² = 1 ÷ 100."], "unit": "%", "numberFeedback": {"9": "That is pq. Carriers are 2pq.", "1": "That is the percentage affected (q²).", "10": "That is q as a percentage. Find p, then 2pq."}, "worked": ["Affected people are aa, so q² = 1 ÷ 100 = 0.01.", "q = √0.01 = 0.1.", "p = 1 − 0.1 = 0.9.", "Carriers are Aa: 2pq = 2 × 0.9 × 0.1 = 0.18.", "As a percentage: 0.18 × 100 = 18%."]},
       {"label": "Try another", "kind": "number", "prompt": "36% of a population show a recessive phenotype. What fraction of the population is heterozygous? Give a decimal.", "answer": 0.48, "why": "q = √0.36 = 0.6, p = 0.4, 2pq = 2 × 0.4 × 0.6 = 0.48.", "hints": ["q² = 0.36."], "numberFeedback": {"0.24": "That is pq. Heterozygotes are 2pq.", "0.6": "That is q. Find p, then 2pq."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "Two surveys of the same population estimate q. Survey A sampled 50 individuals and survey B sampled 1000. Which estimate is likely to be closer to the true q?", "options": [["Survey B, because larger samples vary less by chance", ""], ["Survey A, because a small sample is easier to count accurately", "Counting is not the problem. A small sample can, by chance, contain more or fewer aa individuals than the population does."], ["Both equally, because the population has only one q", "The population has one q, but each sample is random, so small samples give estimates that vary more."]], "answer": 0, "why": "Each sample is random, so estimates vary around the true value by chance. Larger samples vary less, so their estimates are usually closer.", "hints": ["Take several samples of 50 and several of 1000. Which set of estimates is more spread out?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "In which situation would q = √(frequency of the recessive phenotype) give a wrong estimate?", "options": [["aa individuals leave fewer offspring than the others", ""], ["The population is very large", "A large population is one of the Hardy–Weinberg conditions, so it supports the estimate."], ["Individuals mate at random", "Random mating is one of the Hardy–Weinberg conditions, so it supports the estimate."], ["The sample is chosen at random", "A random sample is what you want: it avoids bias."]], "answer": 0, "why": "If aa individuals leave fewer offspring, there is selection, so the population is not in Hardy–Weinberg equilibrium and the genotype frequencies do not follow p², 2pq and q².", "hints": ["Which option breaks one of the Hardy–Weinberg conditions?"]},
     ],
     tasks: [
       {
@@ -750,6 +759,10 @@ window.ALevelTeachingFamilies = {
         hints: ["Identify the recessive phenotype frequency before taking a square root.", "q² = 0.16, so q = √0.16 = 0.4."],
         guided: true,
         unit: "frequency",
+        numberFeedback: {
+          4: "You have taken the square root of 16. 16% is 0.16 (16 ÷ 100), so take the square root of 0.16.",
+          0.16: "0.16 is the share of the population with the recessive phenotype, which is q². Take the square root to find q.",
+        },
       },
       {
         kind: "number",
@@ -761,6 +774,24 @@ window.ALevelTeachingFamilies = {
         why: "q² = 0.04, q = 0.2, p = 0.8, and 2pq = 0.32.",
         hints: ["Find q and p separately before multiplying the two frequencies.", "q² = 0.04, q = 0.2, p = 0.8, and 2pq = 0.32."],
         unit: "frequency",
+      },
+      {
+        kind: "number",
+        ...withStimulus(
+          "In a population of beetles, 49% had red wing cases. Red wing cases are caused by a recessive allele. Assume the population is in Hardy–Weinberg equilibrium.",
+          "Use the Hardy–Weinberg equation to calculate the frequency of the recessive allele. Show your working.",
+          { examQuestion: true },
+        ),
+        answer: 0.7,
+        why: "Only beetles that are homozygous recessive have red wing cases. 49% is 0.49 as a decimal, so q² = 0.49. Then q = √0.49 = 0.7.",
+        hints: ["Write 49% as a decimal before you do anything else: divide by 100.", "Red wing cases need two copies of the recessive allele, so the 0.49 is q². Take its square root."],
+        unit: "frequency",
+        numberFeedback: {
+          7: "You have taken the square root of 49. Change 49% to a decimal first: 49 ÷ 100 = 0.49. Then take the square root of 0.49.",
+          70: "70 is 0.7 as a percentage. An allele frequency is a decimal, so give 0.7.",
+          0.49: "0.49 is the proportion of beetles with red wing cases, which is q². Take the square root to find q.",
+          0.3: "0.3 is p, the frequency of the dominant allele. The question asks for the recessive allele, q.",
+        },
       },
       {
         kind: "number",
@@ -1851,13 +1882,14 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Genes on the X chromosome are sex-linked. Males have one X, so one recessive allele makes them affected. Fathers pass their X to daughters and their Y to sons.",
     figureFamily: "sexl",
     keyFigure: 0,
-    stepFigures: [null, 0, 1, 1, null, 2, 2],
+    stepFigures: [null, 0, 1, 1, null, null, 2, 2],
     stepHeadings: [
       "",
       "Sex chromosomes",
       "Writing the genotypes",
       "Why more males are affected",
       "Who passes what",
+      "Build a square",
       "Put it together",
       "Try another",
     ],
@@ -1867,6 +1899,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Write sex-linked alleles as superscripts on the X: Xᴴ (dominant, unaffected) and Xʰ (recessive). A carrier female is XᴴXʰ. An affected male is XʰY.",
       "A male with one Xʰ is affected, because there is no second X to mask it. A female needs two Xʰ alleles to be affected.",
       "A father passes his Y to his sons and his X to his daughters. Sons get their X from their mother.",
+      "Build a Punnett square for an X-linked cross. The mother's eggs go along the top and the father's sperm go down the side. Each box takes one chromosome from its column and one from its row. A box with a Y is a son.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
       "Now the child is known to be a son.",
     ],
@@ -1876,6 +1909,7 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "Which genotype is a carrier female?", "options": [["XᴴXᴴ", "She has no recessive allele."], ["XᴴXʰ", ""], ["XʰXʰ", "She would be affected."]], "answer": 1, "why": "XᴴXʰ: one recessive allele, masked by Xᴴ.", "hints": ["A carrier has one recessive allele but is not affected."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Why are X-linked recessive conditions more common in males?", "options": [["Males need only one recessive allele to be affected", ""], ["The Y chromosome carries the recessive allele", "The allele is on the X chromosome."], ["Males inherit two X chromosomes", "Males have one X."]], "answer": 0, "why": "With one X, a single recessive allele is not masked.", "hints": ["How many X chromosomes does a male have?"]},
       {"label": "Quick check", "kind": "choice", "prompt": "Can an affected father (XʰY) pass the condition to his son?", "options": [["No: sons get his Y, not his X", ""], ["Yes: sons get his X", "Fathers pass their Y to sons."], ["Only if the son is a carrier", "Males cannot be carriers: they have one X."]], "answer": 0, "why": "Sons inherit their father's Y and their mother's X.", "hints": ["Which chromosome does a father give his son?"]},
+      {"label": "Quick check", "kind": "square", "mode": "sexlinked", "allele": "Hh", "genes": ["Hh"], "top": ["H", "H"], "side": ["h", "Y"], "prompt": "A father with the condition (XʰY) and a mother who does not carry the allele (XᴴXᴴ) have children. The mother's eggs are along the top and the father's sperm are down the side. Fill in every box.", "why": "Each box takes one chromosome from the mother and one from the father. Both daughters get the father's Xʰ and the mother's Xᴴ, so they are carriers (XᴴXʰ). Both sons get the father's Y and the mother's Xᴴ, so they are unaffected (XᴴY).", "hints": ["Do one box at a time: take the chromosome from the top and the one from the side. A box with a Y is a son."]},
       {"label": "Try this question", "kind": "number", "prompt": "A carrier mother (XᴴXʰ) and an unaffected father (XᴴY) have a child. What is the probability that the child is an affected son? Give a decimal.", "answer": 0.25, "why": "1 of the 4 equally likely boxes is XʰY: 0.25.", "hints": ["Draw the Punnett square and count XʰY."], "numberFeedback": {"0.5": "0.5 is the chance for a son we already know is a son. Of all children, it is 1 in 4."}, "worked": ["Mother's gametes: Xᴴ and Xʰ. Father's gametes: Xᴴ and Y.", "The four equally likely children: XᴴXᴴ, XᴴXʰ, XᴴY and XʰY.", "Only XʰY is an affected son: 1 out of 4.", "Probability = ¼ = 0.25."]},
       {"label": "Try another", "kind": "number", "prompt": "The same parents have a son. What is the probability that he is affected? Give a decimal.", "answer": 0.5, "why": "Sons are XᴴY or XʰY: 1 of 2 is affected, 0.5.", "hints": ["Only count the two boxes that are sons."], "numberFeedback": {"0.25": "We already know it is a son, so only count the two son boxes."}},
     ],
@@ -2035,40 +2069,46 @@ Object.assign(window.ALevelTeachingFamilies, {
       "Linked genes are on the same chromosome, so their alleles are usually inherited together. Crossing over between them makes a few recombinant gametes.",
     figureFamily: "link",
     keyFigure: 0,
-    stepFigures: [null, 0, 1, 2, 3, 4, null, null],
+    stepFigures: [null, null, 0, 1, 2, 3, 4, null, null, null],
     stepHeadings: [
       "",
+      "Where genes are",
       "Linked genes",
       "Parental gametes",
       "Crossing over",
       "A test cross",
       "Linked or not?",
+      "Percentage recombinants",
       "Put it together",
       "Try another",
     ],
     model: [
       "",
-      "Autosomal linkage means two genes are on the same autosome (a chromosome that is not a sex chromosome). Their alleles move together into gametes. One homologue might carry A and B, and the other a and b: written AB/ab.",
-      "Without crossing over between the genes, each gamete gets one whole homologue. From AB/ab, the gametes are AB or ab. These are the parental combinations.",
+      "Every gene has its own position, called a locus, on a chromosome. The two chromosomes of a homologous pair carry the same genes, but each can carry a different allele. In the dihybrid lessons the two genes were on different chromosome pairs. Each pair separates independently in meiosis I, so the four gametes AB, Ab, aB and ab were equally likely.",
+      "Sometimes the loci of two genes are on the same chromosome. The genes are then linked. If the chromosome is an autosome (not a sex chromosome), this is autosomal linkage. The genotype is still written AaBb. The figure shows where the alleles are: A and B on one chromosome, and a and b on its homologous partner. A chromosome goes into a gamete whole, so its alleles go together.",
+      "Without crossing over between the genes, each gamete gets one whole chromosome. The AaBb parent in the figure makes the gametes AB or ab. These are the parental gametes, because they keep the combinations of alleles on the parent's two chromosomes.",
       "In meiosis I, chromatids of a homologous pair can cross over and swap sections. If this happens between the two genes, it makes new combinations: Ab and aB. These recombinant gametes are less common, and rarer the closer together the genes are.",
-      "Cross AB/ab with ab/ab. The second parent only gives ab, so each offspring's phenotype shows which gamete came from AB/ab. Here: 42 AB, 40 ab, 9 Ab and 9 aB.",
-      "If the genes were on different chromosomes, the test cross would give about 25 of each. Here, the parental types are far more common than the recombinants.",
+      "A test cross crosses the AaBb parent with an aabb parent. The aabb parent only makes ab gametes, so each offspring's genotype shows which gamete came from the AaBb parent: AB gives AaBb, ab gives aabb, Ab gives Aabb and aB gives aaBb. Here there were 100 offspring: 42 AaBb, 40 aabb, 9 Aabb and 9 aaBb.",
+      "If the genes were on different chromosomes, the test cross would give about 25 of each genotype. Here the parental types (AaBb and aabb) are far more common than the recombinant types (Aabb and aaBb).",
+      "Percentage recombinants = (number of recombinant offspring ÷ total number of offspring) × 100. In the first test cross, 18 of the 100 offspring were recombinant, so 18%. The total is not always 100, so add up all four classes.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
       "The same method, with different numbers.",
     ],
     checks: [
       {"label": "Check of earlier learning", "kind": "choice", "prompt": "RrYy × rryy, with the genes on different chromosomes. What phenotype ratio do you expect?", "options": [["1 : 1 : 1 : 1", ""], ["9 : 3 : 3 : 1", "That is for RrYy × RrYy."], ["3 : 1", "That is a monohybrid ratio."]], "answer": 0, "why": "A test cross of a double heterozygote gives 1 : 1 : 1 : 1 when the genes assort independently.", "hints": ["rryy only makes ry gametes."]},
-      {"label": "Quick check", "kind": "choice", "prompt": "What is autosomal linkage?", "options": [["Two genes on the same autosome", ""], ["A gene on the X chromosome", "That is sex linkage."], ["Two genes on different chromosomes", "Those genes assort independently."], ["Two alleles of one gene", "That describes a heterozygote, not linkage."]], "answer": 0, "why": "Linked genes are on the same autosome, so they are usually inherited together.", "hints": ["Think about where the two genes are."]},
-      {"label": "Quick check", "kind": "choice", "prompt": "Which gametes are parental for AB/ab?", "options": [["Ab and aB", "Those mix alleles from the two homologues: they are recombinants."], ["AB and ab", ""], ["All four, equally", "That would happen if the genes were on different chromosomes."]], "answer": 1, "why": "AB and ab keep the allele combinations of the parent's two homologues.", "hints": ["Which allele combinations are already on the chromosomes?"]},
-      {"label": "Quick check", "kind": "choice", "prompt": "Which gametes from AB/ab are recombinant?", "options": [["AB and ab", "Those are the parental combinations."], ["Ab and aB", ""], ["Aa and Bb", "A gamete has one allele of each gene, not two of one gene."]], "answer": 1, "why": "Ab and aB need a crossover between the genes, so they are recombinants.", "hints": ["Which gametes mix alleles from both homologues?"]},
-      {"label": "Quick check", "kind": "number", "prompt": "How many of the 100 offspring are recombinant?", "answer": 18, "why": "9 Ab + 9 aB = 18 recombinants.", "hints": ["Add the two recombinant classes."], "numberFeedback": {"82": "That is the parental classes (42 + 40). Recombinants are Ab and aB.", "9": "There are two recombinant classes. Add them: 9 + 9."}},
+      {"label": "Quick check", "kind": "choice", "prompt": "In a dihybrid cross, why were the four types of gamete equally likely?", "options": [["The two genes were on different chromosome pairs, which separate independently in meiosis I", ""], ["Both genes had a dominant allele", "Dominance does not decide which gametes are made."], ["Crossing over always happened between the two genes", "Independent assortment does not need crossing over."]], "answer": 0, "why": "The two genes were on different chromosome pairs. Each pair separates independently in meiosis I, so all four combinations of alleles were equally likely.", "hints": ["Think about which chromosomes the two genes were on."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "What is autosomal linkage?", "options": [["Two genes on the same autosome", ""], ["A gene on the X chromosome", "That is sex linkage."], ["Two genes on different chromosomes", "Those genes assort independently."], ["Two alleles of one gene", "That describes a heterozygote, not linkage."]], "answer": 0, "why": "Linked genes are on the same chromosome, and an autosome is a chromosome that is not a sex chromosome.", "hints": ["Where are the loci of the two genes?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "A parent is AaBb. A and B are on one chromosome, and a and b are on the homologous chromosome. Which gametes are parental?", "options": [["Ab and aB", "Those mix alleles from the two chromosomes: they are recombinants."], ["AB and ab", ""], ["All four, equally", "That would happen if the genes were on different chromosomes."]], "answer": 1, "why": "AB and ab keep the allele combinations of the parent's two chromosomes.", "hints": ["Which gametes carry a whole chromosome unchanged?"]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which gametes from this AaBb parent are recombinant?", "options": [["AB and ab", "Those are the parental combinations."], ["Ab and aB", ""], ["Aa and Bb", "A gamete has one allele of each gene, not two of one gene."]], "answer": 1, "why": "Ab and aB need a crossover between the genes, so they are recombinants.", "hints": ["Which gametes mix alleles from the two chromosomes?"]},
+      {"label": "Quick check", "kind": "number", "prompt": "How many of the 100 offspring are recombinant?", "answer": 18, "why": "9 Aabb + 9 aaBb = 18 recombinants.", "hints": ["Add the two recombinant classes."], "numberFeedback": {"82": "That is the parental classes (42 + 40). Recombinants are Aabb and aaBb.", "9": "There are two recombinant classes. Add them: 9 + 9."}},
       {"label": "Quick check", "kind": "choice", "prompt": "What do the counts 42 : 40 : 9 : 9 suggest?", "options": [["The genes are linked", ""], ["The genes assort independently", "That would give about 25 of each class."], ["One gene masks the other", "That is epistasis, which changes phenotypes, not the parental/recombinant pattern."]], "answer": 0, "why": "Far more parental than recombinant offspring means the genes are linked, with some crossing over.", "hints": ["Compare the counts with 25 each."]},
-      {"label": "Try this question", "kind": "number", "prompt": "AB/ab × ab/ab gives 88 AB, 84 ab, 15 Ab and 13 aB offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "(15 + 13) ÷ 200 × 100 = 14%.", "hints": ["Recombinants are Ab and aB. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of parental types (AB and ab).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["Parental classes are the two largest: AB (88) and ab (84).", "Recombinant classes are Ab (15) and aB (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "Percentage = 28 ÷ 200 × 100 = 14%."]},
-      {"label": "Try another", "kind": "number", "prompt": "AB/ab × ab/ab gives 41 AB, 43 ab, 9 Ab and 7 aB offspring. What percentage are recombinants?", "answer": 16, "why": "(9 + 7) ÷ 100 × 100 = 16%.", "hints": ["Add Ab and aB, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the parental percentage."}},
+      {"label": "Quick check", "kind": "number", "prompt": "A test cross gives 38 AaBb, 36 aabb, 4 Aabb and 2 aaBb offspring. What percentage of the offspring are recombinants? Give your answer to 1 decimal place.", "answer": 7.5, "unit": "%", "why": "Recombinants: 4 + 2 = 6. Total: 38 + 36 + 4 + 2 = 80. 6 ÷ 80 × 100 = 7.5%.", "hints": ["Add the recombinant classes, divide by the total number of offspring, then multiply by 100."], "numberFeedback": {"6": "That is the number of recombinants. Divide by the total (80) and multiply by 100.", "92.5": "That is the percentage of parental types (AaBb and aabb).", "0.075": "That is the answer as a fraction. Multiply by 100 to give a percentage."}},
+      {"label": "Try this question", "kind": "number", "prompt": "An AaBb × aabb test cross, with the genes linked, gives 88 AaBb, 84 aabb, 15 Aabb and 13 aaBb offspring. What percentage of the offspring are recombinants?", "answer": 14, "why": "(15 + 13) ÷ 200 × 100 = 14%.", "hints": ["Recombinants are Aabb and aaBb. Divide by the total and × 100."], "unit": "%", "numberFeedback": {"28": "That is the number of recombinants. Divide by the total (200) and × 100.", "86": "That is the percentage of parental types (AaBb and aabb).", "13": "Add both recombinant classes: 15 + 13."}, "worked": ["Parental classes are the two largest: AaBb (88) and aabb (84).", "Recombinant classes are Aabb (15) and aaBb (13).", "Recombinants: 15 + 13 = 28.", "Total: 88 + 84 + 15 + 13 = 200.", "Percentage = 28 ÷ 200 × 100 = 14%."]},
+      {"label": "Try another", "kind": "number", "prompt": "An AaBb × aabb test cross gives 41 AaBb, 43 aabb, 9 Aabb and 7 aaBb offspring. What percentage are recombinants?", "answer": 16, "why": "(9 + 7) ÷ 100 × 100 = 16%.", "hints": ["Add Aabb and aaBb, then divide by the total."], "unit": "%", "numberFeedback": {"84": "That is the parental percentage."}}
     ],
     tasks:[
-      {kind:"choice", guided:true, prompt:"For a parent AB/ab, which gametes have recombinant allele combinations?", options:["Ab and aB", "AB and ab", "AB and Ab"], answer:0, hints:["Compare each pair of alleles with the two original homologues."], why:"Ab and aB combine alleles that were on different homologues in this parent."},
-      {kind:"number", prompt:"An AB/ab × ab/ab test cross gives 45 AB/ab, 43 ab/ab, 7 Ab/ab and 5 aB/ab offspring. Calculate the percentage of recombinant offspring.", answer:12, unit:"%", hints:["Add the recombinant classes and divide by the total."], why:"There are 7 + 5 = 12 recombinants out of 100 offspring, so 12%."},
+      {kind:"choice", guided:true, prompt:"A parent is AaBb, with A and B on one chromosome and a and b on the other. Which gametes have recombinant allele combinations?", options:["Ab and aB", "AB and ab", "AB and Ab"], answer:0, hints:["Compare each pair of alleles with the two original chromosomes."], why:"Ab and aB combine alleles that were on different homologues in this parent."},
+      {kind:"number", prompt:"An AaBb × aabb test cross gives 45 AaBb, 43 aabb, 7 Aabb and 5 aaBb offspring. The genes are linked. Calculate the percentage of recombinant offspring.", answer:12, unit:"%", hints:["Add the recombinant classes and divide by the total."], why:"There are 7 + 5 = 12 recombinants out of 100 offspring, so 12%."},
       {kind:"writing", hints:["Compare the parental and recombinant classes and consider crossing over."], prompt:"Explain why observing all four offspring classes in that test cross does not rule out linkage.", points:["Crossing over between linked loci can produce recombinant gametes.","The two parental classes are much more frequent than the two recombinant classes, consistent with linkage.","Counts are subject to chance; a statistical comparison can assess evidence against independent assortment."]}
     ], catchup:"a7-linkage", specification:"3.7.1", schemaVersion:1
   },
@@ -2146,13 +2186,17 @@ Object.assign(window.ALevelTeachingFamilies, {
     principle:
       "Each parent passes on one allele of a gene in each gamete. Combine one gamete from each parent to predict the offspring.",
     keyFigure: "mono/0",
-    stepFigures: [null, "mono/0", null, null, "mono/1", null, 1],
+    stepFigures: [null, "mono/0", null, null, "mono/1", null, "mono/2", "mono/3", null, null, 1],
     stepHeadings: [
       "",
       "Genes and alleles",
       "Genotype and phenotype",
       "Dominant and recessive",
       "Gametes",
+      "Build the Punnett square",
+      "Read the genotypes",
+      "Read the phenotypes",
+      "From fractions to numbers",
       "Put it together",
       "Try another",
     ],
@@ -2162,6 +2206,10 @@ Object.assign(window.ALevelTeachingFamilies, {
       "The genotype is the alleles an organism has, such as Tt. The phenotype is its characteristics, such as tall, which come from the genotype and the environment.",
       "A dominant allele (T) is expressed whenever it is present. A recessive allele (t) is expressed only with no dominant allele: tt. TT and tt are homozygous; Tt is heterozygous.",
       "Each gamete gets one allele of the gene. A Tt parent makes T and t gametes in equal numbers. A tt parent makes only t gametes.",
+      "To predict the offspring, write one parent's gametes along the top of a square and the other parent's down the side. Each box joins one allele from its column with one allele from its row, so it shows an offspring genotype. Write the capital letter first. The colours match the legend: dominant T is teal and recessive t is orange.",
+      "Count the boxes. Tt × Tt gives TT, Tt, Tt and tt, so the genotype ratio is 1 TT : 2 Tt : 1 tt. The four boxes are equally likely, so each is ¼ of the offspring. A genotype that fills two boxes has probability ½.",
+      "T is dominant, so TT and Tt are both tall. Only tt is dwarf. Three of the four boxes are tall and one is dwarf: a phenotype ratio of 3 tall : 1 dwarf. The probability of tall is ¾ and the probability of dwarf is ¼.",
+      "Multiply the fraction by the number of offspring: expected number = fraction × total. Real counts vary from the expected number because fertilisation is random, so expected numbers are predictions, not guarantees.",
       "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
       "The same method, with different numbers.",
     ],
@@ -2170,7 +2218,11 @@ Object.assign(window.ALevelTeachingFamilies, {
       {"label": "Quick check", "kind": "choice", "prompt": "What are alleles?", "options": [["Different versions of the same gene", ""], ["Two different genes", "Alleles are versions of one gene."], ["The two chromosomes of a pair", "Those are homologous chromosomes."]], "answer": 0, "why": "Alleles are different versions of one gene, at the same locus.", "hints": ["Look at T and t in the diagram."]},
       {"label": "Quick check", "kind": "choice", "prompt": "Which is a phenotype?", "options": [["Tt", "That is a genotype."], ["Tall", ""], ["T", "That is an allele."]], "answer": 1, "why": "Tall is a characteristic, so it is a phenotype.", "hints": ["A phenotype is something you can observe."]},
       {"label": "Quick check", "kind": "choice", "prompt": "A plant is Tt. Which describes it?", "options": [["Homozygous dominant", "That would be TT."], ["Heterozygous and tall", ""], ["Homozygous recessive and dwarf", "That would be tt."]], "answer": 1, "why": "Tt has two different alleles (heterozygous), and T is dominant, so it is tall.", "hints": ["Are the two alleles the same or different?"]},
-      {"label": "Quick check", "kind": "choice", "prompt": "Which gametes can a TT parent make?", "options": [["T only", ""], ["T and t", "TT has no t allele to pass on."], ["TT", "A gamete carries one allele, not two."]], "answer": 0, "why": "Both alleles are T, so every gamete carries T.", "hints": ["A gamete carries one allele."]},
+      {"label": "Quick check", "kind": "choice", "prompt": "Which gametes can a Tt parent make?", "options": [["T and t, in equal numbers", ""], ["Tt", "A gamete carries one allele, not two."], ["T only", "Tt also has a t allele to pass on."]], "answer": 0, "why": "The parent has one T and one t allele. Each gamete gets one of them, so half carry T and half carry t.", "hints": ["A gamete carries one allele of the gene."]},
+      {"label": "Quick check", "kind": "square", "prompt": "Build the Punnett square for Tt × Tt. Press each box to choose its genotype.", "genes": ["Tt"], "top": ["T", "t"], "side": ["T", "t"], "given": [], "why": "Each box joins the allele from its column with the allele from its row: TT, Tt, Tt and tt.", "hints": ["Take one allele from the column and one from the row. Put the capital letter first."]},
+      {"label": "Quick check", "kind": "number", "prompt": "In the square, what fraction of the offspring are heterozygous (Tt)? Give a decimal.", "answer": 0.5, "unit": "fraction", "why": "Tt appears in two of the four boxes: 2 ÷ 4 = ½ = 0.5.", "hints": ["Count the boxes that show Tt."], "numberFeedback": {"0.25": "That is one box. Tt appears in two boxes, so the fraction is 2 out of 4.", "0.75": "That is the fraction with at least one T (TT or Tt). Heterozygous means Tt only."}},
+      {"label": "Quick check", "kind": "number", "prompt": "What fraction of the offspring are tall? Give a decimal.", "answer": 0.75, "unit": "fraction", "why": "TT and Tt are both tall: 3 of the 4 boxes, so ¾ = 0.75.", "hints": ["T is dominant, so tall is TT or Tt. Count those boxes."], "numberFeedback": {"0.25": "That is the dwarf fraction (tt). Tall includes TT and both Tt boxes.", "0.5": "That is the heterozygous fraction. Tall is TT as well as Tt."}},
+      {"label": "Quick check", "kind": "number", "prompt": "Two Tt plants are crossed and produce 80 offspring. How many are expected to be dwarf?", "answer": 20, "why": "Dwarf is tt, 1 of the 4 boxes: ¼ × 80 = 20.", "hints": ["Find the fraction that are dwarf first, then multiply by 80."], "numberFeedback": {"60": "That is the number expected to be tall (¾ × 80). Dwarf is tt, ¼ of the offspring.", "0.25": "That is the fraction. The question asks for a number of offspring, so multiply by 80."}},
       {"label": "Try this question", "kind": "number", "prompt": "A heterozygous tall plant (Tt) is crossed with a dwarf plant (tt). What fraction of the offspring are expected to be dwarf? Give a decimal.", "answer": 0.5, "why": "Tt gives T or t; tt gives t. Offspring: Tt, Tt, tt, tt, so half are dwarf.", "hints": ["Write the gametes of each parent, then a Punnett square."], "unit": "fraction", "numberFeedback": {"0.25": "That is the answer for Tt × Tt. Here one parent is tt, so it only gives t.", "0.75": "That is the tall fraction for Tt × Tt."}, "worked": ["Gametes from Tt: T and t. Gametes from tt: t only.", "Combine them: T with t gives Tt; t with t gives tt.", "Half the offspring are Tt (tall) and half are tt (dwarf).", "Fraction dwarf = ½ = 0.5."]},
       {"label": "Try another", "kind": "number", "prompt": "Two Tt plants are crossed and produce 200 offspring. How many are expected to be tall?", "answer": 150, "why": "Tt × Tt gives 3 tall : 1 dwarf, so ¾ × 200 = 150.", "hints": ["Tall is TT or Tt: 3 of the 4 boxes."], "numberFeedback": {"50": "That is the dwarf (tt) number. Tall is ¾.", "100": "Tall includes TT and both Tt boxes: ¾."}},
     ],
@@ -2628,5 +2680,1324 @@ Object.assign(window.ALevelTeachingFamilies, {
     misconception: "Saying antibodies digest pathogens, or confusing antigens and antibodies.",
     specification: "3.2.4",
     schemaVersion: 1,
+  },
+});
+
+Object.assign(window.ALevelTeachingFamilies, {
+  a4biodiv: {
+    "id": "a4biodiv",
+    "title": "Index of diversity",
+    "topics": [
+      "a4"
+    ],
+    "papers": [
+      "p2",
+      "p3"
+    ],
+    "principle": "Species richness only counts species. The index of diversity, d = N(N − 1) ÷ Σn(n − 1), also uses how many individuals each species has, so it shows how evenly they are spread.",
+    "keyFigure": "ALevelCatchupFigures:biodiv/0",
+    "links": [
+      { "text": "Worked calculation and practice (opens in a new tab)", "href": "#practice-indiv", "newTab": true }
+    ],
+    "stepFigures": [
+      null,
+      "idiv/0",
+      null,
+      null,
+      "idiv/1",
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Richness is not enough",
+      "The formula",
+      "Find N(N − 1)",
+      "Find n(n − 1) for each species",
+      "Add them up",
+      "Divide",
+      "What d tells you",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "Species richness is the number of different species in a community. It ignores how many individuals each species has. Two communities can have the same richness and very different biodiversity.",
+      "The index of diversity is d = N(N − 1) ÷ Σn(n − 1). N is the total number of organisms of all species. n is the number of organisms of one species. Σ means add up the values for every species.",
+      "Start with the top of the fraction. Add up the individuals of every species to get N. Then work out N × (N − 1).",
+      "Now the bottom of the fraction. For each species, work out n × (n − 1). A species with only one individual gives n(n − 1) = 1 × 0 = 0.",
+      "Add the n(n − 1) values for all the species. That total is Σn(n − 1).",
+      "Divide the top by the bottom: d = N(N − 1) ÷ Σn(n − 1). Work out the top and the bottom first, then divide once.",
+      "A higher index of diversity means a more diverse community, with individuals spread more evenly across species. A low index means one or two species dominate.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "A pond has 12 frogs, 8 newts and 5 snails. What is the species richness?",
+        "options": [
+          [
+            "3",
+            ""
+          ],
+          [
+            "25",
+            "That is the total number of individuals. Richness counts species."
+          ],
+          [
+            "12",
+            "That is the biggest count. Richness is the number of different species."
+          ]
+        ],
+        "answer": 0,
+        "why": "There are three different species, so the species richness is 3.",
+        "hints": [
+          "Count the kinds of animal, not the animals."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Communities P and Q both have 3 species and 30 individuals in total. Q has 28 of one species and 1 of each of the others. Which statement is correct?",
+        "options": [
+          [
+            "Q has the same richness as P but is less diverse, because one species dominates",
+            ""
+          ],
+          [
+            "Q is more diverse than P because it has more individuals of one species",
+            "More individuals of one species does not mean more diversity."
+          ],
+          [
+            "Q and P are equally diverse because their richness is the same",
+            "Richness ignores how evenly the individuals are spread."
+          ]
+        ],
+        "answer": 0,
+        "why": "Richness is the same (3), but nearly all the individuals in Q belong to one species, so Q is less diverse.",
+        "hints": [
+          "Look at how evenly the 30 individuals are shared between the species."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "In d = N(N − 1) ÷ Σn(n − 1), what does n stand for?",
+        "options": [
+          [
+            "The number of individuals of one species",
+            ""
+          ],
+          [
+            "The total number of individuals of all species",
+            "That is N, with a capital letter."
+          ],
+          [
+            "The number of species",
+            "Species richness is not part of the formula. n is about individuals."
+          ]
+        ],
+        "answer": 0,
+        "why": "n is the number of individuals of a single species. Σ adds the n(n − 1) values for all the species.",
+        "hints": [
+          "Capital N is the whole sample. Lower-case n is one species."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A sample has three species with 6, 3 and 1 individuals. N = 10. Calculate N(N − 1).",
+        "answer": 90,
+        "why": "N − 1 = 9, so N(N − 1) = 10 × 9 = 90.",
+        "hints": [
+          "Multiply N by one less than N."
+        ],
+        "numberFeedback": {
+          "100": "That is N × N. The formula uses N × (N − 1).",
+          "10": "That is N. Multiply it by (N − 1) = 9."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "One species has 6 individuals. Calculate n(n − 1) for that species.",
+        "answer": 30,
+        "why": "n − 1 = 5, so n(n − 1) = 6 × 5 = 30.",
+        "hints": [
+          "Multiply 6 by one less than 6."
+        ],
+        "numberFeedback": {
+          "36": "That is n × n. The formula uses n × (n − 1).",
+          "6": "That is n. Multiply it by (n − 1) = 5."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The three species have n(n − 1) values of 30, 6 and 0. Calculate Σn(n − 1).",
+        "answer": 36,
+        "why": "30 + 6 + 0 = 36.",
+        "hints": [
+          "Add the three values."
+        ],
+        "numberFeedback": {
+          "90": "That is N(N − 1), the top of the fraction. Σn(n − 1) is the sum of the species values."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "For the same sample, N(N − 1) = 90 and Σn(n − 1) = 36. Calculate d.",
+        "answer": 2.5,
+        "why": "d = 90 ÷ 36 = 2.5.",
+        "hints": [
+          "Divide the top (90) by the bottom (36)."
+        ],
+        "numberFeedback": {
+          "0.4": "That divides the wrong way round. The top is N(N − 1) = 90.",
+          "54": "That subtracts. Divide 90 by 36."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Community P has d = 3.22 and community Q has d = 1.15. What does this show?",
+        "options": [
+          [
+            "P is more diverse than Q",
+            ""
+          ],
+          [
+            "Q is more diverse than P",
+            "A higher index means more diversity."
+          ],
+          [
+            "They are equally diverse",
+            "The indices are different, so the diversity is different."
+          ]
+        ],
+        "answer": 0,
+        "why": "A higher index of diversity means a more diverse community.",
+        "hints": [
+          "Which community has the bigger d?"
+        ]
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "A sample of beetles contains four species with 7, 5, 3 and 1 individuals. Calculate the index of diversity, d = N(N − 1) ÷ Σn(n − 1). Give your answer to 3 significant figures.",
+        "answer": 3.53,
+        "why": "N = 16, so N(N − 1) = 240. Σn(n − 1) = 42 + 20 + 6 + 0 = 68. d = 240 ÷ 68 = 3.53.",
+        "hints": [
+          "Find N first, then N(N − 1), then each n(n − 1)."
+        ],
+        "numberFeedback": {
+          "3.05": "That leaves out the minus 1 in the formula. Use N(N − 1) and n(n − 1).",
+          "240": "That is only the top of the fraction. Divide by Σn(n − 1).",
+          "68": "That is only the bottom of the fraction. Divide 240 by 68."
+        },
+        "worked": [
+          "Add the individuals: N = 7 + 5 + 3 + 1 = 16.",
+          "Top: N(N − 1) = 16 × 15 = 240.",
+          "Bottom: 7 × 6 = 42, 5 × 4 = 20, 3 × 2 = 6, 1 × 0 = 0.",
+          "Σn(n − 1) = 42 + 20 + 6 + 0 = 68.",
+          "d = 240 ÷ 68 = 3.53 (3 significant figures)."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A sample has four species with 9, 6, 3 and 2 individuals. Calculate d. Give your answer to 3 significant figures.",
+        "answer": 3.45,
+        "why": "N = 20, so N(N − 1) = 380. Σn(n − 1) = 72 + 30 + 6 + 2 = 110. d = 380 ÷ 110 = 3.45.",
+        "hints": [
+          "N(N − 1) ÷ Σn(n − 1), working out each part first."
+        ],
+        "numberFeedback": {
+          "3.08": "That leaves out the minus 1. Use N(N − 1) and n(n − 1).",
+          "380": "That is only the top of the fraction. Divide by Σn(n − 1)."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "A sample has two species with 4 and 2 individuals. Calculate Σn(n − 1).",
+        "answer": 14,
+        "hints": [
+          "4 × 3 plus 2 × 1."
+        ],
+        "why": "4 × 3 = 12 and 2 × 1 = 2, so Σn(n − 1) = 14."
+      },
+      {
+        "kind": "number",
+        "prompt": "A sample has three species with 8, 4 and 3 individuals. Calculate the index of diversity, d = N(N − 1) ÷ Σn(n − 1). Give your answer to 2 decimal places.",
+        "answer": 2.84,
+        "hints": [
+          "N = 15. Work out N(N − 1) and each n(n − 1)."
+        ],
+        "why": "N = 15, so N(N − 1) = 210. Σn(n − 1) = 56 + 12 + 6 = 74. d = 210 ÷ 74 = 2.84."
+      }
+    ],
+    "catchup": "a4-biodiv",
+    "specification": "3.4.6",
+    "schemaVersion": 1
+  },
+  a5prodeff: {
+    "id": "a5prodeff",
+    "title": "Production and efficiency of energy transfer",
+    "topics": [
+      "a5"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "Producers store energy in biomass. Net production is what is left after respiration, and it is the energy available to the next trophic level. Percentage efficiency compares the net production of one level with the level before it.",
+    "stepFigures": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Gross and net production",
+      "Consumers",
+      "Which energy passes on",
+      "Percentage efficiency",
+      "Calculate the efficiency",
+      "Why efficiency is low",
+      "Reading the units",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "Gross primary production (GPP) is the chemical energy store in the biomass that producers make by photosynthesis. Producers use some of it in respiration (R). What is left is net primary production: NPP = GPP − R.",
+      "Consumers do not photosynthesise. For a consumer, N = I − (F + R). I is the chemical energy in the food it takes in. F is the energy lost in faeces and urine. R is the energy lost in respiration. N is the net production of the consumer.",
+      "Only the net production of one trophic level is stored in biomass that the next level can eat. So the energy available to primary consumers is the producers' NPP, not their GPP.",
+      "Percentage efficiency of energy transfer = (net production of a trophic level ÷ net production of the level before) × 100.",
+      "Divide the lower trophic level's figure into the higher one's, then multiply by 100. Use the same units for both figures.",
+      "Efficiency is low because not all of the biomass is eaten, not all of what is eaten is absorbed (some is lost in faeces and urine), and some of the energy absorbed is lost in respiration, mostly as heat.",
+      "Productivity figures are rates. kJ m⁻² year⁻¹ means kilojoules of energy stored in biomass for each square metre of ground in one year.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "Why is only a small part of the energy at one trophic level passed on to the next?",
+        "options": [
+          [
+            "Some is not eaten, some is lost in waste and some is lost in respiration",
+            ""
+          ],
+          [
+            "Energy is destroyed as it passes along a food chain",
+            "Energy is not destroyed. It is transferred to the surroundings, mostly as heat."
+          ],
+          [
+            "Consumers do not need energy for respiration",
+            "Consumers respire, and this loses energy as heat."
+          ]
+        ],
+        "answer": 0,
+        "why": "Not all biomass is eaten or absorbed, and respiration transfers energy to the surroundings.",
+        "hints": [
+          "Think about what happens to the energy that is not stored in the consumer's biomass."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The gross primary production of a field is 18 000 kJ m⁻² year⁻¹. The producers lose 11 000 kJ m⁻² year⁻¹ in respiration. Calculate the net primary production.",
+        "answer": 7000,
+        "why": "NPP = GPP − R = 18 000 − 11 000 = 7 000 kJ m⁻² year⁻¹.",
+        "hints": [
+          "Subtract the respiratory loss from the gross production."
+        ],
+        "unit": "kJ m⁻² year⁻¹",
+        "numberFeedback": {
+          "29000": "That adds the two figures. NPP = GPP − R.",
+          "11000": "That is the respiratory loss, R. Subtract it from GPP."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A herbivore takes in food with 5 000 kJ of energy. It loses 2 000 kJ in faeces and urine and 2 200 kJ in respiration. Calculate its net production, N = I − (F + R).",
+        "answer": 800,
+        "why": "F + R = 2 000 + 2 200 = 4 200. N = 5 000 − 4 200 = 800 kJ.",
+        "hints": [
+          "Add F and R first, then subtract the total from I."
+        ],
+        "unit": "kJ",
+        "numberFeedback": {
+          "3000": "That subtracts only F. Subtract F and R.",
+          "2800": "That subtracts only R. Subtract F and R.",
+          "9200": "That adds everything. N = I − (F + R)."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which value is the energy available to primary consumers?",
+        "options": [
+          [
+            "The producers' net primary production",
+            ""
+          ],
+          [
+            "The producers' gross primary production",
+            "Producers lose some of their GPP in respiration, so not all of it is stored in biomass."
+          ],
+          [
+            "The primary consumers' respiratory loss",
+            "That is energy lost from the consumer, not energy available to it."
+          ]
+        ],
+        "answer": 0,
+        "why": "Primary consumers can only eat what is stored in the producers' biomass, which is the NPP.",
+        "hints": [
+          "Which figure is what is left after the producers' respiration?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "The producers' net production is 8 000 and the primary consumers' net production is 800. Which calculation gives the percentage efficiency of transfer from producers to primary consumers?",
+        "options": [
+          [
+            "800 ÷ 8 000 × 100",
+            ""
+          ],
+          [
+            "8 000 ÷ 800 × 100",
+            "That divides the wrong way round. Divide the higher trophic level by the lower."
+          ],
+          [
+            "8 000 − 800",
+            "That subtracts. Efficiency is a percentage, so divide and multiply by 100."
+          ]
+        ],
+        "answer": 0,
+        "why": "Efficiency = net production of the primary consumers ÷ net production of the producers × 100.",
+        "hints": [
+          "Which trophic level is the 'after' level?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The producers' net production is 20 000 kJ m⁻² year⁻¹. The primary consumers' net production is 1 600 kJ m⁻² year⁻¹. Calculate the percentage efficiency of transfer.",
+        "answer": 8,
+        "why": "1 600 ÷ 20 000 × 100 = 8%.",
+        "hints": [
+          "Divide the primary consumers' figure by the producers' figure, then × 100."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "12.5": "That divides the wrong way round. Divide 1 600 by 20 000.",
+          "0.08": "That is the fraction. Multiply by 100 for a percentage."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which is a reason why the percentage efficiency of energy transfer is low?",
+        "options": [
+          [
+            "Some of the energy absorbed is lost in respiration",
+            ""
+          ],
+          [
+            "Energy is destroyed when it is eaten",
+            "Energy cannot be destroyed. It is transferred, mostly as heat."
+          ],
+          [
+            "Consumers do not respire",
+            "All living organisms respire, and this loses energy as heat."
+          ]
+        ],
+        "answer": 0,
+        "why": "Respiration transfers energy to the surroundings. Some biomass is also not eaten, and some is lost in faeces and urine.",
+        "hints": [
+          "Think about respiration, faeces and the parts that are not eaten."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "The net primary production of a field is 6 500 kJ m⁻² year⁻¹. What does this mean?",
+        "options": [
+          [
+            "Each square metre of the producers stores 6 500 kJ of energy in new biomass each year",
+            ""
+          ],
+          [
+            "The whole field stores 6 500 kJ of energy in total",
+            "The units include 'per square metre', so it is a rate for each square metre."
+          ],
+          [
+            "The producers store 6 500 kJ of energy each square metre in a lifetime",
+            "The units are per year, so it is a yearly rate."
+          ]
+        ],
+        "answer": 0,
+        "why": "m⁻² means per square metre and year⁻¹ means per year.",
+        "hints": [
+          "Read the units one part at a time."
+        ]
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "In a grassland the gross primary production is 31 000 kJ m⁻² year⁻¹. The producers lose 19 000 kJ m⁻² year⁻¹ in respiration. The net production of the primary consumers is 600 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from the producers to the primary consumers.",
+        "answer": 5,
+        "why": "NPP = 31 000 − 19 000 = 12 000. Efficiency = 600 ÷ 12 000 × 100 = 5%.",
+        "hints": [
+          "First find the producers' net production. Then divide."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "1.9": "That uses GPP (31 000). The producers' net production is GPP − R = 12 000.",
+          "0.05": "That is the fraction. Multiply by 100 for a percentage.",
+          "20": "That divides the wrong way round. Divide 600 by 12 000."
+        },
+        "worked": [
+          "Producers' NPP = GPP − R = 31 000 − 19 000 = 12 000.",
+          "The energy available to primary consumers is the producers' NPP.",
+          "Efficiency = 600 ÷ 12 000 × 100.",
+          "= 5%."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "In another grassland the gross primary production is 25 000 kJ m⁻² year⁻¹ and the producers lose 15 500 kJ m⁻² year⁻¹ in respiration. The primary consumers' net production is 760 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from producers to primary consumers.",
+        "answer": 8,
+        "why": "NPP = 25 000 − 15 500 = 9 500. Efficiency = 760 ÷ 9 500 × 100 = 8%.",
+        "hints": [
+          "Find the producers' NPP first."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "3": "That uses GPP (25 000). Use the producers' NPP, which is GPP − R."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "The gross primary production of a crop is 30 000 kJ m⁻² year⁻¹ and the producers lose 18 500 kJ m⁻² year⁻¹ in respiration. Calculate the net primary production.",
+        "answer": 11500,
+        "unit": "kJ m⁻² year⁻¹",
+        "hints": [
+          "NPP = GPP − R."
+        ],
+        "why": "30 000 − 18 500 = 11 500 kJ m⁻² year⁻¹."
+      },
+      {
+        "kind": "number",
+        "prompt": "The producers' net production is 9 000 kJ m⁻² year⁻¹ and the primary consumers' net production is 720 kJ m⁻² year⁻¹. Calculate the percentage efficiency of energy transfer from producers to primary consumers.",
+        "answer": 8,
+        "unit": "%",
+        "hints": [
+          "Divide the primary consumers' figure by the producers' figure, then multiply by 100."
+        ],
+        "why": "720 ÷ 9 000 × 100 = 8%."
+      }
+    ],
+    "catchup": "a5-productivity",
+    "specification": "3.5.3",
+    "schemaVersion": 1
+  },
+  a6dilution: {
+    "id": "a6dilution",
+    "title": "Dilutions and calibration",
+    "topics": [
+      "a6"
+    ],
+    "papers": [
+      "p3"
+    ],
+    "principle": "A dilution series gives standard solutions of known concentration. The dilution factor tells you both how much weaker the new solution is and how much stock solution to use.",
+    "stepFigures": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      "dil/0",
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Dilution factor",
+      "New concentration",
+      "Volume of stock",
+      "A dilution series",
+      "Read from the standards",
+      "If the sample was diluted",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "Dilution factor = final volume ÷ volume of stock solution. For example, 2 cm³ of stock made up to 10 cm³ with water has a dilution factor of 10 ÷ 2 = 5.",
+      "Concentration after dilution = stock concentration ÷ dilution factor. A dilution factor of 5 makes the solution five times weaker.",
+      "To make a standard, work out the volume of stock: stock volume = final volume ÷ dilution factor. Then add water to reach the final volume. Water volume = final volume − stock volume.",
+      "In a dilution series each solution is made from the one before. In a twofold series each solution is half the concentration of the one before it: 8, 4, 2, 1 and so on.",
+      "In the glucose practical you treat each standard with Benedict's reagent and measure absorbance in a colorimeter. More glucose leaves a paler solution, so the absorbance falls as the concentration rises. Read the unknown's concentration from the standards.",
+      "If you diluted the unknown sample before testing it, the concentration you read off is for the diluted sample. Multiply it by the dilution factor to get the concentration of the original sample.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "A student mixes 1 cm³ of a coloured solution with 9 cm³ of water. Compared with the original, the new solution is…",
+        "options": [
+          [
+            "less concentrated, because the same solute is spread through a larger volume",
+            ""
+          ],
+          [
+            "more concentrated, because there is more liquid",
+            "Adding water lowers the concentration."
+          ],
+          [
+            "the same concentration, because the colour is the same",
+            "The colour would be paler. The concentration has fallen."
+          ]
+        ],
+        "answer": 0,
+        "why": "The amount of solute is the same but the volume is ten times larger, so the concentration is lower.",
+        "hints": [
+          "What does adding water do to the amount of solute in each cm³?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "3 cm³ of stock solution is made up to 12 cm³ with water. Calculate the dilution factor.",
+        "answer": 4,
+        "why": "Dilution factor = final volume ÷ stock volume = 12 ÷ 3 = 4.",
+        "hints": [
+          "Divide the final volume by the volume of stock."
+        ],
+        "numberFeedback": {
+          "9": "That is the volume of water added. Divide the final volume (12) by the stock volume (3).",
+          "36": "That multiplies. Divide 12 by 3."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A stock solution has a concentration of 20 mmol dm⁻³. It is diluted by a dilution factor of 4. What is the new concentration?",
+        "answer": 5,
+        "why": "20 ÷ 4 = 5 mmol dm⁻³.",
+        "hints": [
+          "Divide the stock concentration by the dilution factor."
+        ],
+        "unit": "mmol dm⁻³",
+        "numberFeedback": {
+          "80": "That multiplies. A dilution lowers the concentration, so divide."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A student needs 10 cm³ of solution at a dilution factor of 5. What volume of stock solution is needed?",
+        "answer": 2,
+        "why": "Stock volume = final volume ÷ dilution factor = 10 ÷ 5 = 2 cm³.",
+        "hints": [
+          "Divide the final volume by the dilution factor."
+        ],
+        "unit": "cm³",
+        "numberFeedback": {
+          "50": "That multiplies. Divide 10 by 5.",
+          "8": "That is the volume of water to add. The question asks for the stock volume."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A twofold dilution series starts with a 16 mmol dm⁻³ solution. Each solution is half the concentration of the one before. What is the concentration of the fourth solution?",
+        "answer": 2,
+        "why": "16, 8, 4, 2. The fourth solution is 2 mmol dm⁻³.",
+        "hints": [
+          "Halve three times."
+        ],
+        "unit": "mmol dm⁻³",
+        "numberFeedback": {
+          "4": "That is the third solution. Halve once more.",
+          "1": "That is the fifth solution. The first solution is the 16."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A treated unknown sample has an absorbance of 0.45. Use the standards in the table. What is its glucose concentration?",
+        "answer": 5,
+        "why": "The absorbance falls by 0.18 for every 2 mmol dm⁻³. 0.45 is halfway between 0.54 (4) and 0.36 (6), so the concentration is 5 mmol dm⁻³.",
+        "hints": [
+          "0.45 lies between the readings for 4 and 6."
+        ],
+        "unit": "mmol dm⁻³",
+        "numberFeedback": {
+          "4": "0.54 is the absorbance for 4. The unknown has a lower absorbance, so it has more glucose.",
+          "6": "0.36 is the absorbance for 6. The unknown has a higher absorbance, so it has less glucose.",
+          "0.45": "That is the absorbance. The question asks for the concentration."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The unknown sample was diluted 1 in 5 before it was tested. The concentration read from the standards was 2.4 mmol dm⁻³. What was the concentration of the original sample?",
+        "answer": 12,
+        "why": "The sample was diluted by a factor of 5, so multiply: 2.4 × 5 = 12 mmol dm⁻³.",
+        "hints": [
+          "Multiply the reading by the dilution factor."
+        ],
+        "unit": "mmol dm⁻³",
+        "numberFeedback": {
+          "0.48": "That divides. The reading is for the diluted sample, so multiply by the dilution factor.",
+          "2.4": "That is the reading for the diluted sample. Multiply by the dilution factor."
+        }
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "A student needs 25 cm³ of a 0.4 mmol dm⁻³ glucose standard. The stock solution is 10 mmol dm⁻³. What volume of stock solution is needed? Give your answer in cm³.",
+        "answer": 1,
+        "why": "Dilution factor = 10 ÷ 0.4 = 25. Stock volume = 25 ÷ 25 = 1 cm³.",
+        "hints": [
+          "Find the dilution factor from the two concentrations first."
+        ],
+        "unit": "cm³",
+        "numberFeedback": {
+          "25": "That is the final volume, and also the dilution factor here. The stock volume is the final volume ÷ the dilution factor.",
+          "24": "That is the volume of water to add. The question asks for the stock volume.",
+          "0.04": "That divides the concentrations the wrong way round. The dilution factor is stock ÷ new concentration."
+        },
+        "worked": [
+          "Dilution factor = stock concentration ÷ new concentration = 10 ÷ 0.4 = 25.",
+          "Stock volume = final volume ÷ dilution factor = 25 ÷ 25 = 1 cm³.",
+          "Water to add = 25 − 1 = 24 cm³."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A student needs 50 cm³ of a 0.5 mmol dm⁻³ glucose standard from a 20 mmol dm⁻³ stock. What volume of stock solution is needed? Give your answer in cm³.",
+        "answer": 1.25,
+        "why": "Dilution factor = 20 ÷ 0.5 = 40. Stock volume = 50 ÷ 40 = 1.25 cm³.",
+        "hints": [
+          "Dilution factor first, then final volume ÷ dilution factor."
+        ],
+        "unit": "cm³",
+        "numberFeedback": {
+          "40": "That is the dilution factor. Divide the final volume by it.",
+          "48.75": "That is the volume of water to add. The question asks for the stock volume."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "5 cm³ of stock solution is mixed with 20 cm³ of water. Calculate the dilution factor.",
+        "answer": 5,
+        "hints": [
+          "Final volume = 5 + 20 = 25 cm³. Divide by the stock volume."
+        ],
+        "why": "25 ÷ 5 = 5."
+      },
+      {
+        "kind": "number",
+        "prompt": "A student needs 20 cm³ of a 2 mmol dm⁻³ glucose standard from a 10 mmol dm⁻³ stock. What volume of stock solution is needed? Give your answer in cm³.",
+        "answer": 4,
+        "unit": "cm³",
+        "hints": [
+          "Dilution factor = 10 ÷ 2. Then final volume ÷ dilution factor."
+        ],
+        "why": "Dilution factor 5. Stock volume = 20 ÷ 5 = 4 cm³."
+      }
+    ],
+    "catchup": "a6-glucal",
+    "specification": "3.6.4.2",
+    "schemaVersion": 1
+  },
+  a6sarcomere: {
+    "id": "a6sarcomere",
+    "title": "Sarcomeres: structure and calculations",
+    "topics": [
+      "a6"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "A sarcomere runs from one Z line to the next. When it contracts, actin slides over myosin, so the sarcomere, the I band and the H zone get shorter. The A band stays the same length.",
+    "stepFigures": [
+      null,
+      "sarc/0",
+      "sarc/0",
+      null,
+      null,
+      null,
+      "sarc/1",
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Parts of a sarcomere",
+      "What changes in contraction",
+      "Sarcomere length",
+      "Find a band length",
+      "How much it shortens",
+      "Percentage change",
+      "Lengths from a micrograph",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "A muscle is made of muscle fibres. Each fibre contains myofibrils, and each myofibril is a row of repeating units called sarcomeres. A sarcomere runs from one Z line to the next. Thin actin filaments are attached to the Z lines. Thick myosin filaments are in the middle. The A band is the length of the myosin. The I band has actin only. The H zone has myosin only.",
+      "When the muscle contracts, myosin heads pull the actin filaments inwards, so the filaments slide past each other. The filaments do not get shorter. The Z lines move closer together, so the sarcomere, the I band and the H zone get shorter. The A band stays the same length because the myosin filaments do not change length.",
+      "Sarcomere length is the distance from one Z line to the next. Each sarcomere has one whole A band. Each end has half an I band, and the two halves make one whole I band. So sarcomere length = A band + I band.",
+      "The A band does not change during contraction, so you can use one A band length for the relaxed and the contracted sarcomere. To find the I band, subtract: I band = sarcomere length − A band.",
+      "To find how much a sarcomere shortens, subtract: shortening = relaxed length − contracted length. Use the same units for both lengths.",
+      "Percentage change = change ÷ original value × 100. The original value is the relaxed length, so percentage shortening = shortening ÷ relaxed length × 100. The table shows the lengths used in this lesson.",
+      "An electron micrograph shows a sarcomere larger than it really is. Actual length = image length ÷ magnification. Convert the image length to the unit you want first: 1 mm = 1000 µm.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "Muscles are arranged in antagonistic pairs. What does this mean?",
+        "options": [
+          [
+            "When one muscle contracts, the other relaxes",
+            ""
+          ],
+          [
+            "Both muscles contract together to push the bone",
+            "Muscles can only pull. They cannot push."
+          ],
+          [
+            "Each muscle can contract and relax without the other",
+            "In an antagonistic pair the two muscles work against each other. One contracts while the other relaxes."
+          ]
+        ],
+        "answer": 0,
+        "why": "Muscles can only pull. In an antagonistic pair, one contracts and pulls the bone while the other relaxes, and then the roles swap to move the bone back.",
+        "hints": [
+          "Muscles can only pull, not push. How could a bone be moved back?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which region of a sarcomere contains only actin filaments?",
+        "options": [
+          [
+            "The I band",
+            ""
+          ],
+          [
+            "The H zone",
+            "The H zone has myosin only."
+          ],
+          [
+            "The A band",
+            "The A band is the whole length of the myosin. Part of it also contains actin."
+          ]
+        ],
+        "answer": 0,
+        "why": "The I band is the region where there is only actin. The H zone has only myosin. The A band is the length of the myosin.",
+        "hints": [
+          "Which band is on either side of a Z line?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "During contraction, which of these stays the same length?",
+        "options": [
+          [
+            "The A band",
+            ""
+          ],
+          [
+            "The I band",
+            "The I band gets shorter because the actin slides over the myosin."
+          ],
+          [
+            "The H zone",
+            "The H zone gets shorter and may disappear."
+          ],
+          [
+            "The sarcomere",
+            "The Z lines move closer together, so the sarcomere gets shorter."
+          ]
+        ],
+        "answer": 0,
+        "why": "The A band is the length of the myosin filaments. They do not get shorter, so the A band stays the same.",
+        "hints": [
+          "Which part is made by the filaments that do not change length?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A relaxed sarcomere has an A band of 1.6 µm and an I band of 0.8 µm. Calculate the length of the sarcomere in µm.",
+        "answer": 2.4,
+        "why": "Sarcomere length = A band + I band = 1.6 + 0.8 = 2.4 µm.",
+        "hints": [
+          "Add the A band and the I band."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "0.8": "That is the I band. Add the A band as well.",
+          "1.6": "That is the A band. Add the I band as well."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A contracted sarcomere is 1.8 µm long. Its A band is 1.6 µm. Calculate the length of its I band in µm.",
+        "answer": 0.2,
+        "why": "I band = sarcomere length − A band = 1.8 − 1.6 = 0.2 µm.",
+        "hints": [
+          "Subtract the A band from the sarcomere length."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "3.4": "That adds the two lengths. Subtract the A band from the sarcomere length.",
+          "1.6": "That is the A band, which does not change. Subtract it from 1.8."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A sarcomere is 2.4 µm long when relaxed and 1.8 µm long when contracted. By how many µm does it shorten?",
+        "answer": 0.6,
+        "why": "Shortening = 2.4 − 1.8 = 0.6 µm.",
+        "hints": [
+          "Subtract the contracted length from the relaxed length."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "4.2": "That adds the two lengths. Subtract them.",
+          "1.8": "That is the contracted length. Subtract it from 2.4."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "The sarcomere shortens by 0.6 µm from a relaxed length of 2.4 µm. Calculate the percentage decrease in its length.",
+        "answer": 25,
+        "why": "0.6 ÷ 2.4 × 100 = 25%.",
+        "hints": [
+          "Divide the change by the relaxed length, then multiply by 100."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "33.3": "That divides by the contracted length (1.8 µm). Use the relaxed length, the original value.",
+          "0.25": "That is the answer as a fraction. Multiply by 100 to give a percentage.",
+          "0.6": "That is the shortening in µm. Divide it by 2.4 and multiply by 100."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A sarcomere measures 36 mm on a micrograph with a magnification of ×15 000. Calculate its actual length in µm.",
+        "answer": 2.4,
+        "why": "36 mm = 36 000 µm. Actual length = 36 000 ÷ 15 000 = 2.4 µm.",
+        "hints": [
+          "Change mm to µm first, then divide by the magnification."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "0.0024": "That is the length in mm. Multiply by 1000 to give µm.",
+          "540000": "That multiplies by the magnification. Actual length = image length ÷ magnification."
+        }
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "A relaxed sarcomere measures 44 mm on a micrograph with a magnification of ×20 000. When the muscle contracts, the sarcomere is 1.7 µm long. Calculate the percentage decrease in the length of the sarcomere. Give your answer to 3 significant figures.",
+        "answer": 22.7,
+        "why": "Relaxed length = 44 000 µm ÷ 20 000 = 2.2 µm. Shortening = 2.2 − 1.7 = 0.5 µm. Percentage decrease = 0.5 ÷ 2.2 × 100 = 22.7%.",
+        "hints": [
+          "Find the actual relaxed length first. Then find the shortening, then the percentage."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "29.4": "That divides by the contracted length (1.7 µm). Use the relaxed length, the original value.",
+          "0.227": "That is the answer as a fraction. Multiply by 100 to give a percentage.",
+          "0.5": "That is the shortening in µm. Divide it by the relaxed length and multiply by 100."
+        },
+        "worked": [
+          "Convert 44 mm to µm: 44 × 1000 = 44 000 µm.",
+          "Actual relaxed length = 44 000 ÷ 20 000 = 2.2 µm.",
+          "Shortening = 2.2 − 1.7 = 0.5 µm.",
+          "Percentage decrease = 0.5 ÷ 2.2 × 100 = 22.7% (3 significant figures)."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "A relaxed sarcomere is 2.5 µm long and its A band is 1.6 µm long. When the muscle contracts, the sarcomere shortens by 28%. Calculate the length of the I band in the contracted sarcomere in µm.",
+        "answer": 0.2,
+        "why": "Shortening = 28% of 2.5 = 0.7 µm. Contracted length = 2.5 − 0.7 = 1.8 µm. I band = 1.8 − 1.6 = 0.2 µm.",
+        "hints": [
+          "Find 28% of 2.5 µm. Subtract it to get the contracted length, then subtract the A band."
+        ],
+        "unit": "µm",
+        "numberFeedback": {
+          "0.7": "That is the shortening. Subtract it from 2.5, then subtract the A band.",
+          "1.8": "That is the contracted sarcomere length. Subtract the A band to find the I band.",
+          "0.9": "That is the I band of the relaxed sarcomere. Use the contracted length."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "A sarcomere is 2.2 µm long when relaxed and 1.6 µm long when contracted. By how many µm does it shorten?",
+        "answer": 0.6,
+        "unit": "µm",
+        "hints": [
+          "Subtract the contracted length from the relaxed length."
+        ],
+        "why": "2.2 − 1.6 = 0.6 µm."
+      },
+      {
+        "kind": "number",
+        "prompt": "A sarcomere is 2.0 µm long when relaxed and 1.5 µm long when contracted. Calculate the percentage decrease in its length.",
+        "answer": 25,
+        "unit": "%",
+        "hints": [
+          "Shortening = 0.5 µm. Divide by the relaxed length, then multiply by 100."
+        ],
+        "why": "Shortening = 2.0 − 1.5 = 0.5 µm. 0.5 ÷ 2.0 × 100 = 25%."
+      }
+    ],
+    "catchup": "a6-muscle",
+    "specification": "3.6.3",
+    "schemaVersion": 1
+  },
+  a6taxes: {
+    "id": "a6taxes",
+    "title": "Taxes, kineses and choice-chamber data",
+    "topics": [
+      "a6"
+    ],
+    "papers": [
+      "p1",
+      "p3"
+    ],
+    "principle": "A taxis is a directional movement towards or away from a stimulus. A kinesis is a change in the speed or turning of movement that does not depend on direction. A choice chamber records where animals end up, so the counts alone cannot tell you which response happened.",
+    "stepFigures": [
+      null,
+      null,
+      null,
+      null,
+      "wood/0",
+      null,
+      "wood/1",
+      null,
+      null,
+      null
+    ],
+    "stepHeadings": [
+      "",
+      "Taxis and kinesis",
+      "Woodlice and kinesis",
+      "The choice chamber (RP10)",
+      "Counts to percentages",
+      "What no preference looks like",
+      "Repeats and the mean",
+      "What the counts cannot show",
+      "Put it together",
+      "Try another"
+    ],
+    "model": [
+      "",
+      "A taxis is a movement of the whole organism towards a stimulus (positive taxis) or away from it (negative taxis). The movement is directional. A kinesis is not directional. The animal changes how fast it moves or how often it turns, depending on how strong the stimulus is.",
+      "Woodlice lose water easily. In dry air they move faster and turn less, so they leave dry places quickly. In damp air they move more slowly and turn more, so they stay. This is a kinesis. Over time more woodlice end up in the damp places, even though no animal heads towards the damp on purpose.",
+      "In required practical 10 you put animals in a choice chamber with two sides that differ in one factor, such as damp and dry. You count how many are on each side at set times. Keep everything else the same, such as temperature, light and the number of animals. Handle the animals gently and return them to their habitat afterwards.",
+      "Counts depend on how many animals you used, so change them to percentages. Percentage on one side = number on that side ÷ total number of animals × 100. The table shows one student's results for 10 woodlice.",
+      "If the animals had no preference for either side, you would expect about half on each side by chance: 50%. Results that are very different from 50%, and that are repeated, suggest the animals do respond to the difference between the two sides.",
+      "One trial can be affected by chance, so repeat it and calculate a mean. Mean = total of the repeats ÷ number of repeats. Use the same total number of animals in each repeat so you can compare them. The table shows three repeats.",
+      "The counts show where the animals ended up. They do not show how they got there. To decide between a taxis and a kinesis you need extra observations, such as the speed of movement or the number of turns on each side.",
+      "Now put the steps together on an exam-style question. Try it first. If you get stuck, open Show an example.",
+      "The same method, with different numbers."
+    ],
+    "checks": [
+      {
+        "label": "Check of earlier learning",
+        "kind": "choice",
+        "prompt": "A woodlouse is placed in a dry chamber. It moves around quickly and settles in a damp corner. What is a likely reason it ends up in the damp corner?",
+        "options": [
+          [
+            "It moves more slowly in damp air, so it stays there",
+            ""
+          ],
+          [
+            "Its legs only work in damp air",
+            "Woodlice can move in dry air. They move faster there."
+          ],
+          [
+            "Damp air pulls it towards the corner",
+            "Nothing pulls the woodlouse. It changes how it moves in response to the conditions."
+          ]
+        ],
+        "answer": 0,
+        "why": "Woodlice move faster in dry air and slower in damp air, so they tend to stay in damp places.",
+        "hints": [
+          "How does a woodlouse move differently in dry and in damp air?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "An animal turns more often and moves more slowly when the stimulus is strong. It does not head in any one direction. This is a…",
+        "options": [
+          [
+            "kinesis",
+            ""
+          ],
+          [
+            "positive taxis",
+            "A taxis is a directional movement towards a stimulus."
+          ],
+          [
+            "negative taxis",
+            "A taxis is a directional movement away from a stimulus."
+          ]
+        ],
+        "answer": 0,
+        "why": "The animal changes its speed and turning rate with the strength of the stimulus. It does not move in a particular direction, so this is a kinesis.",
+        "hints": [
+          "Is the movement directional, or does only the speed or turning change?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "Which statement about woodlice is best?",
+        "options": [
+          [
+            "They move faster in dry air and slower in damp air, so more end up in damp places",
+            ""
+          ],
+          [
+            "They sense the damp side and move straight towards it",
+            "That describes a taxis. Woodlice show a kinesis."
+          ],
+          [
+            "They stop moving as soon as they reach any damp place",
+            "They slow down and turn more in damp air. They do not stop completely."
+          ]
+        ],
+        "answer": 0,
+        "why": "Faster movement in dry air and slower movement in damp air lets woodlice gather in damp places without moving towards them in a particular direction.",
+        "hints": [
+          "Remember what happens to their speed in dry and in damp air."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "In a choice chamber experiment on humidity, which of these should be kept the same on both sides?",
+        "options": [
+          [
+            "The temperature and the light level",
+            ""
+          ],
+          [
+            "The humidity",
+            "Humidity is the variable being investigated, so it differs between the two sides."
+          ],
+          [
+            "Nothing, because the animals move around",
+            "Control variables should still be the same on both sides."
+          ]
+        ],
+        "answer": 0,
+        "why": "Only the humidity should differ. Temperature, light and the number of animals are control variables.",
+        "hints": [
+          "Which factor is being tested, and which factors are not?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "After 10 minutes, 8 of the 10 woodlice are on the damp side. Calculate the percentage on the damp side.",
+        "answer": 80,
+        "why": "8 ÷ 10 × 100 = 80%.",
+        "hints": [
+          "Divide the number on the damp side by the total number of woodlice and multiply by 100."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "0.8": "That is the answer as a fraction. Multiply by 100 to give a percentage.",
+          "8": "That is the number of woodlice. Divide by the total (10) and multiply by 100.",
+          "20": "That is the percentage on the dry side. Use the damp side."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "With no preference, how many of 10 woodlice would you expect on the damp side?",
+        "options": [
+          [
+            "About 5",
+            ""
+          ],
+          [
+            "All 10",
+            "If the animals have no preference, the numbers on each side should be similar."
+          ],
+          [
+            "None",
+            "If the animals have no preference, the numbers on each side should be similar."
+          ]
+        ],
+        "answer": 0,
+        "why": "With no preference you expect about half on each side: about 5 of 10, which is 50%.",
+        "hints": [
+          "How would a coin toss split 10 animals?"
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "In three repeats, 6, 8 and 7 of 10 woodlice are on the damp side. Calculate the mean number on the damp side.",
+        "answer": 7,
+        "why": "Total = 6 + 8 + 7 = 21. Mean = 21 ÷ 3 = 7.",
+        "hints": [
+          "Add the three numbers and divide by 3."
+        ],
+        "numberFeedback": {
+          "21": "That is the total. Divide it by the number of repeats (3).",
+          "8": "That is the largest value. Add all three and divide by 3."
+        }
+      },
+      {
+        "label": "Quick check",
+        "kind": "choice",
+        "prompt": "More woodlice end up on the damp side. Which extra observation would help to show that this is a kinesis and not a taxis?",
+        "options": [
+          [
+            "Measure how fast they move and how often they turn on each side",
+            ""
+          ],
+          [
+            "Count them again after 15 minutes",
+            "Another count gives only positions. It does not show how they move."
+          ],
+          [
+            "Use more woodlice",
+            "More woodlice improve reliability. They do not show the type of response."
+          ]
+        ],
+        "answer": 0,
+        "why": "A kinesis is a change in speed or turning. Measuring speed and turning on each side shows whether the movement changes with the humidity.",
+        "hints": [
+          "A kinesis is about how the animal moves, not just where it ends up."
+        ]
+      },
+      {
+        "label": "Try this question",
+        "kind": "number",
+        "prompt": "A student puts 20 woodlice in a choice chamber with a damp side and a dry side. After 10 minutes, 14 woodlice are on the damp side. The student repeats the test twice. In the repeats there are 15 and 16 woodlice on the damp side. Calculate the mean percentage of the woodlice on the damp side.",
+        "answer": 75,
+        "why": "Mean number on the damp side = (14 + 15 + 16) ÷ 3 = 15. Percentage = 15 ÷ 20 × 100 = 75%.",
+        "hints": [
+          "Find the mean number on the damp side first. Then change it to a percentage of 20."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "15": "That is the mean number of woodlice. Divide by 20 and multiply by 100 to give a percentage.",
+          "0.75": "That is the answer as a fraction. Multiply by 100 to give a percentage.",
+          "45": "That is the total number on the damp side. Find the mean, then change it to a percentage of 20."
+        },
+        "worked": [
+          "Total on the damp side = 14 + 15 + 16 = 45.",
+          "Mean = 45 ÷ 3 = 15 woodlice.",
+          "Percentage = 15 ÷ 20 × 100 = 75%."
+        ]
+      },
+      {
+        "label": "Quick check",
+        "kind": "number",
+        "prompt": "In a choice chamber with 12 maggots, the numbers on the dark side in three repeats are 10, 11 and 9. Calculate the mean percentage of maggots on the dark side. Give your answer to 3 significant figures.",
+        "answer": 83.3,
+        "why": "Mean = (10 + 11 + 9) ÷ 3 = 10. Percentage = 10 ÷ 12 × 100 = 83.3%.",
+        "hints": [
+          "Mean first, then the percentage of 12."
+        ],
+        "unit": "%",
+        "numberFeedback": {
+          "10": "That is the mean number. Divide by 12 and multiply by 100.",
+          "30": "That is the total. Find the mean, then change it to a percentage of 12.",
+          "0.833": "That is the answer as a fraction. Multiply by 100 to give a percentage."
+        }
+      }
+    ],
+    "tasks": [
+      {
+        "kind": "number",
+        "guided": true,
+        "prompt": "In a choice chamber, 7 of 8 woodlice are on the damp side. Calculate the percentage on the damp side.",
+        "answer": 87.5,
+        "unit": "%",
+        "hints": [
+          "Divide 7 by 8, then multiply by 100."
+        ],
+        "why": "7 ÷ 8 × 100 = 87.5%."
+      },
+      {
+        "kind": "number",
+        "prompt": "Three repeats of a choice chamber test with 10 woodlice give 7, 9 and 8 on the damp side. Calculate the mean percentage on the damp side.",
+        "answer": 80,
+        "unit": "%",
+        "hints": [
+          "Find the mean number first. Then divide by 10 and multiply by 100."
+        ],
+        "why": "Mean = (7 + 9 + 8) ÷ 3 = 8. 8 ÷ 10 × 100 = 80%."
+      }
+    ],
+    "catchup": "a6-taxes",
+    "specification": "3.6.1.1",
+    "schemaVersion": 1
   },
 });
