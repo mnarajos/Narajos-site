@@ -407,7 +407,11 @@ SECTIONS.push(
  {id:"w5",type:"num",title:"The median",skill:"Find a median",panel:{diag:"anom"},
 //@@ end
   q:"Find the median diameter of the clear zones.",unit:"mm",tol:.01,
+//@@ alevel
+  ans:()=>15,errs:()=>[[12.6,"That is the mean. For the median, put the values in order and take the middle one."],[3,"Does the smallest value occupy the middle position when all five are ordered?"]],
+//@@ human
   ans:()=>15,errs:()=>[[12.6,"That is the mean. For the median, put the values in order and take the middle one."],[3,"Put the values in order first: 3, 14, 15, 15, 16."]],
+//@@ end
   why:()=>"In order: 3, 14, 15, 15, 16. The middle value is <b>15 mm</b>. The mean is 12.6 mm."},
 //@@ alevel
  {id:"w6",type:"mcq",title:"Mean or median?",skill:"Choose an average",panel:{diag:"anom"},hint:"How does an extreme value affect the two averages differently?",v:[
@@ -427,7 +431,11 @@ SECTIONS.push(
  {id:"k1",type:"num",title:"Make the dilutions",skill:"Calculate volumes for a dilution",panel:{diag:"dilt"},
 //@@ end
   q:"Using a 10% stock, how much stock solution do you need to make 20 cm³ of 2.5% disinfectant?",unit:"cm³",tol:.01,
+//@@ alevel
+  ans:()=>5,errs:()=>[[15,"That is the volume of water. Which volume did the question ask you to calculate?"],[2.5,"Is the percentage a volume? How can the stock and target concentrations guide the dilution?"],[8,"Which concentration is the stock, and how does it compare with the target?"]],
+//@@ human
   ans:()=>5,errs:()=>[[15,"That is the volume of water. The stock is 4 times more concentrated, so you need a quarter of 20 cm³."],[2.5,"2.5% is a quarter of 10%, so use a quarter of 20 cm³."],[8,"The stock is 4 times more concentrated than you need: 20 ÷ 4."]],
+//@@ end
   why:()=>"2.5% is a quarter of 10%, so a quarter of the 20 cm³ is stock: <b>5 cm³</b> of stock and 15 cm³ of sterile water."},
  {id:"k2",type:"run",title:"Run it",skill:"Collect results",m:"x",need:{ev:"conc"},panel:{diag:"w:conc"},
   text:"In the Activity tab, make the plate and incubate it. The results table and graph appear after 48 hours.",
@@ -479,7 +487,7 @@ SECTIONS.push({id:"apply",area:"apply",name:"Apply",model:"lab",intro:"New antim
   ans:()=>4.25e5,errs:()=>[[8.5e4,"Divide by the volume spread (0.2 cm³) to get the number per cm³."],[1.7e4,"Divide by 0.2; do not multiply by it."],[425,"Multiply by the dilution factor, 10³, too."]],
   why:()=>"85 ÷ 0.2 = 425 per cm³ of the dilution. × 10³ = <b>4.25 × 10⁵</b> per cm³ of the culture."},
  {id:"a5",type:"num",title:"Population growth",skill:"Calculate the number of generations and the population",hint:"Make the time units match. How many generations occur, and what happens to the population each time?",q:"A bacterium divides every 20 minutes. Starting from one cell, how many bacteria will there be after 4 hours, if none die?",unit:"bacteria",tol:.5,
-  ans:()=>4096,errs:()=>[[24,"There are 12 divisions in 4 hours, and the number doubles each time: 2¹²."],[12,"That is the number of divisions. The population doubles each time."],[2048,"4 hours is 240 minutes: 240 ÷ 20 = 12 divisions, so 2¹²."]],
+  ans:()=>4096,errs:()=>[[24,"Does each division add the same number, or multiply the existing population?"],[12,"That is the number of divisions. The population doubles each time."],[2048,"Check your hours-to-minutes conversion and count the 20-minute periods before doubling."]],
   why:()=>"240 ÷ 20 = 12 divisions. The number doubles each time: 2¹² = <b>4096</b>."},
  {id:"a6",type:"write",title:"Evaluate a conclusion",skill:"Evaluate a conclusion",hint:"What else affects zone size, and what can one plate not tell you about treatment in a person?",q:"Antibiotic H gave the largest clear zone on a student's plate. She concludes: “H is the best antibiotic to treat infections caused by these bacteria.” Evaluate her conclusion. (3 marks)",
   crit:[{t:"Zone size also depends on how fast the antibiotic diffuses through agar, not just how effective it is"},{t:"Only one plate, or no repeats: the difference may be due to chance (no statistical test)"},{t:"Conditions on a plate are different from inside the body (and the effect on human cells or side effects is unknown)"},{t:"Only one strain was tested; bacteria causing the infection may be different or resistant"},{t:"Supporting point: the largest zone does suggest H stopped growth over the largest area"}],
