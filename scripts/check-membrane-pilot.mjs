@@ -288,7 +288,7 @@ try {
       await term.press("Enter");
       const panel = words.locator("dialog.vocabulary-panel[open]");
       await panel.locator(".vocabulary-meaning").waitFor();
-      assert.equal(await panel.getByRole("button", { name: "Look up another word" }).isVisible(), false);
+      assert.equal(await panel.getByRole("link", { name: "Dictionary" }).isVisible(), false);
       if (task === "revise-barriers") assert.doesNotMatch(await panel.innerText(), /tonoplast|cell-surface membrane/i);
       if (task === "revise-evidence") assert.doesNotMatch(await panel.innerText(), /which membrane|tonoplast/i);
       await words.keyboard.press("Escape");

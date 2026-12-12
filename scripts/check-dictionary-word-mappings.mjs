@@ -38,7 +38,7 @@ try {
    }
    const trigger=page.locator(`button[data-vocabulary-term="${id}"]`).first(); await trigger.waitFor(); await trigger.press('Enter');
    const dialog=page.locator('dialog.vocabulary-panel[open]');
-   await dialog.getByRole('button',{name:'Add flashcard',exact:true}).click();
+   await dialog.getByRole('button',{name:'Add to flashcards',exact:true}).click();
    await dialog.getByText('Flashcard saved on this device.').waitFor();
    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('narajos-dictionary-cards-v1')).cards);
    assert(saved.some(card=>card.id===dictId && card.course===course),`${id}: correct course and meaning must be saved`);
@@ -50,9 +50,9 @@ try {
  await assessment.goto(base+'/gcse/#lesson-b1-diffusion');
  await assessment.locator('button[data-vocabulary-term="gcse-diffusion"]').press('Enter');
  const protectedPanel=assessment.locator('dialog.vocabulary-panel[open]');
- assert.equal(await protectedPanel.getByRole('button',{name:'Add flashcard',exact:true}).count(),0);
+ assert.equal(await protectedPanel.getByRole('button',{name:'Add to flashcards',exact:true}).count(),0);
  await protectedPanel.getByRole('button',{name:'Show definition with help'}).click();
- assert.equal(await protectedPanel.getByRole('button',{name:'Add flashcard',exact:true}).count(),0,'an unfinished assessment must not expose dictionary cards');
+ assert.equal(await protectedPanel.getByRole('button',{name:'Add to flashcards',exact:true}).count(),0,'an unfinished assessment must not expose dictionary cards');
  await assessment.close();
  console.log('Reviewed Word help mappings: IDs, course and meaning, keyboard saves and layouts passed.');
 } finally {await browser.close();server.close();}

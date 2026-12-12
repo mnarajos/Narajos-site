@@ -97,7 +97,8 @@ function addInlineSupport(model, hints, lessonId) {
       const label = document.createElement("p");
       label.className = "ks3-question-label";
       const position = main.findIndex(([item]) => item === card);
-      label.textContent = position >= 0 ? `Question ${position + 1} of ${total}` : "Extra question";
+      // No count: these questions are spread down the page (docs/course-skin-standard.md).
+      label.textContent = position >= 0 ? "Question" : "Extra question";
       card.prepend(label);
     }
     const hint = document.createElement("details"), summary = document.createElement("summary");

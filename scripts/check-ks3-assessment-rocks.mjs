@@ -20,7 +20,7 @@ try {
       'Metamorphic rock'
     ].entries()) {
       const card=checks.nth(index);
-      assert.equal((await card.locator('.ks3-question-label').innerText()).trim(),`Question ${index+1} of 3`);
+      assert.equal((await card.locator('.ks3-question-label').innerText()).trim(),'Question');
       if(index===2) for(const [choice,feedback] of [
         ['Igneous rock, because the rock must melt first.','Here the rock stays solid'],
         ['Sedimentary rock, because heat and pressure always form layers of loose grains.','deposited grains are compacted and cemented']

@@ -67,7 +67,7 @@ try {
     const total = report.checks.length;
     assert(total >= 3 || id === 'energy-stores', `${id}: at least three questions`);
     report.checks.forEach((check, index) => {
-      assert.equal(check.label, `Question ${index + 1} of ${total}`, `${id}: question ${index + 1} is labelled`);
+      assert.equal(check.label, "Question", `${id}: question ${index + 1} is labelled`);
       assert.equal(check.check, 'Check', `${id}: question ${index + 1} has Check`);
       assert.equal(check.hint, 'Hint', `${id}: question ${index + 1} has Hint`);
       assert(check.hintText.length > 20, `${id}: question ${index + 1} has hint text`);

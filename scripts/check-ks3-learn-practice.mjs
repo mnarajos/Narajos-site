@@ -18,7 +18,7 @@ try {
     const inline = page.locator(".ks3-lesson [data-catchup-check]");
     assert.equal(await inline.count(), 2, `${id}: two inline checks`);
     for (const card of await inline.all()) {
-      assert.match(await card.locator(".ks3-question-label").innerText(), /^Question \d of 2$/, `${id}: marked as a question`);
+      assert.match(await card.locator(".ks3-question-label").innerText(), /^Question$/, `${id}: marked as a question`);
       await card.locator("button[data-correct]").click();
       assert.equal(await card.locator(".ks3-check-button").count(), 1, `${id}: one Check action`);
       await card.locator(".ks3-check-button").click();
