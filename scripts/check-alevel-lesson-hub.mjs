@@ -1,0 +1,122 @@
+// Lesson hub pilot (A-level Topic 2): one row per lesson with a Revise shortcut, "More for this lesson" on Learn pages,
+// an Independent Practice button after the teaching, and every earlier address still opening its page.
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {chromium} from 'playwright';
+import {servePublic} from './browser-test-site.mjs';
+
+const site=await servePublic();
+const browser=await chromium.launch(!existsSync(chromium.executablePath())&&existsSync('/usr/bin/chromium')?{executablePath:'/usr/bin/chromium'}:{});
+const app=site.base+'/alevel/';
+// Every address the Topic 2 lesson cards linked to before the pilot.
+const earlier=['#catchup-a2-euk','#lesson-a2-euk','#catchup-a2-prok','#lesson-a2-prok','#catchup-a2-membrane','#lesson-a2-membrane','#practical-4',
+ '#catchup-a2-mitosis','#lesson-a2-mitosis','#catchup-a2-diffusion','#lesson-a2-diffusion','#theory-a2-osmosis','#lesson-a2-osmosis','#theory-a2-osmosis?route=challenge','#practical-3',
+ '#catchup-a2-active','#lesson-a2-active','#catchup-a2-phago','#lesson-a2-phago','#immunity-cellmed?route=learn','#lesson-a2-cellmed','#immunity-cellmed?route=challenge',
+ '#immunity-humoral?route=learn','#lesson-a2-humoral','#immunity-humoral?route=challenge','#immunity-vaccines?route=learn','#lesson-a2-vaccines','#immunity-vaccines?route=challenge',
+ '#catchup-a2-hiv','#lesson-a2-hiv','#challenge-a2-hiv','#catchup-a2-micro','#lesson-a2-micro','#catchup-a2-fract','#lesson-a2-fract','#challenge-a2-fract',
+ '#catchup-a2-mitindex','#lesson-a2-mitindex','#practical-2','#lesson-a2-traps2','#catchup-a2-traps2','#lesson-a2-ctx2','#catchup-a2-ctx2','#lesson-a2-pass2','#catchup-a2-pass2',
+ '#lesson-a2-pass2b','#catchup-a2-pass2b','#lesson-a2-osmchain','#catchup-a2-osmchain'];
+const practicePages=['/alevel/independent-practice/co-transport/','/alevel/independent-practice/immunity-evidence/','/alevel/independent-practice/hiv-evidence/','/alevel/independent-practice/fractionation-evidence/'];
+const fits=page=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1);
+const visibleCount=(page,selector)=>page.locator(selector).evaluateAll(nodes=>nodes.filter(n=>n.offsetParent).length);
+
+try{
+ for(const width of [320,390,1280]){
+  const page=await browser.newPage({viewport:{width,height:850},reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.route(/^https:\/\/fonts\.(?:googleapis|gstatic)\.com\//,route=>route.abort());
+  // Saved progress on this device still shows on the row.
+  await page.addInitScript(()=>{const key='keystone-aqa-alevel-biology-v1';if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify({tier:'FH',tierSet:true,best:{'a2:euk':{FH:80,checkedIndependent:{FH:80}}},slop:{}}));});
+
+  // Topic page: every lesson is one row with exactly two links.
+  await page.goto(app+'#topic-a2');
+  const rows=page.locator('main li.lesson-row');
+  await rows.first().waitFor();
+  const data=await rows.evaluateAll(items=>items.map(li=>{
+   const links=[...li.querySelectorAll('a')],title=li.querySelector('.lesson-row-title'),second=li.querySelector('.lesson-row-revise');
+   const visible=li.offsetParent!==null;
+   return {links:links.length,title:title.textContent.trim(),titleHref:title.getAttribute('href'),second:second.textContent.replace(/\s+/g,' ').trim(),secondHref:second.getAttribute('href'),
+    titleHeight:visible?title.getBoundingClientRect().height:48,secondHeight:visible?second.getBoundingClientRect().height:44,also:li.querySelector('.lesson-row-also')?.textContent||'',meta:li.querySelector('.lesson-row-meta')?.textContent||''};
+  }));
+  assert.equal(data.length,20,'Topic 2 lists its 20 lessons');
+  for(const row of data){
+   assert.equal(row.links,2,`${row.title}: a title and one shortcut`);
+   assert.notEqual(row.titleHref,row.secondHref,`${row.title}: the two links go to different pages`);
+   assert(row.titleHeight>=48&&row.secondHeight>=44,`${row.title}: touch-sized targets`);
+   assert(row.second.endsWith(': '+row.title),`${row.title}: the shortcut is named for its lesson`);
+  }
+  const by=title=>data.find(row=>row.title===title);
+  assert.deepEqual([by('Eukaryotic cell structure').titleHref,by('Eukaryotic cell structure').secondHref],['#catchup-a2-euk','#lesson-a2-euk']);
+  assert.match(by('Eukaryotic cell structure').second,/^Revise/);
+  assert.match(by('Eukaryotic cell structure').meta,/Recorded best 80%/,'saved progress is still shown');
+  assert.equal(by('Eukaryotic cell structure').also,'');
+  assert.equal(by('Osmosis and water potential (RP3)').also,'Also: Challenge, required practical 3');
+  assert.equal(by('Active transport and co-transport').also,'Also: Independent Practice');
+  assert.equal(by('B lymphocytes and antibodies').titleHref,'#immunity-humoral?route=learn');
+  assert.equal(by('B lymphocytes and antibodies').also,'Also: Challenge, Independent Practice');
+  const questionSets=data.filter(row=>/Questions only/.test(row.meta));
+  assert(questionSets.length>=3&&questionSets.every(row=>row.titleHref.startsWith('#lesson-a2-')&&!/^Revise/.test(row.second)),'question sets open their questions and offer their guidance');
+  assert.equal(await page.locator('main li.lesson-row .concept-links').count(),0,'no extra links on a row');
+  assert(await fits(page),'topic page fits the screen');
+  // Keyboard: the title comes before its shortcut.
+  await page.locator('.lesson-row-title').first().focus();await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(()=>document.activeElement.className),'lesson-row-revise');
+  await page.screenshot({path:`/tmp/alevel-lesson-hub-topic-${width}.png`});
+
+  // Topics outside the pilot keep their present cards.
+  await page.goto(app+'#topic-a6');await page.locator('main li.concept').first().waitFor();
+  assert.equal(await page.locator('main li.lesson-row').count(),0);assert(await page.locator('main li.concept .concept-links').count()>10);
+
+  // Learn page with Independent Practice: a quiet link under the tabs and a button after the teaching, each once.
+  await page.goto(app+'#catchup-a2-active');
+  const more=page.getByRole('navigation',{name:'More for this lesson'});await more.waitFor();
+  assert.equal(await more.locator('a').count(),1);
+  assert.equal(await more.getByRole('link',{name:/^Independent Practice\s*: co-transport$/}).getAttribute('href'),'/alevel/independent-practice/co-transport/');
+  assert(await more.evaluate(el=>el.previousElementSibling.matches('nav.learning-routes')),'the line sits directly under the route tabs');
+  assert.equal(await page.getByRole('navigation',{name:'Learning routes'}).locator('a').count(),3,'the three route tabs stay');
+  const next=page.locator('.lesson-next');
+  assert.equal(await next.count(),1);assert.match(await next.innerText(),/approximately 20–25 minutes/);
+  assert.match(await next.locator('a').getAttribute('class'),/\bprimary\b/);
+  assert(await next.evaluate(el=>{const pager=document.querySelector('main .lesson-pager');return !pager||Boolean(el.compareDocumentPosition(pager)&Node.DOCUMENT_POSITION_FOLLOWING);}),'the button comes after the teaching and before the lesson pager');
+  assert.equal(await visibleCount(page,'main a[href="/alevel/independent-practice/co-transport/"]'),2,'Independent Practice is offered at the top and the bottom only');
+  assert(await fits(page));
+  await page.screenshot({path:`/tmp/alevel-lesson-hub-learn-${width}.png`});
+
+  // Learn page with a linked practical, and a step-by-step Learn page that redraws itself.
+  await page.goto(app+'#catchup-a2-membrane');
+  assert.equal(await page.getByRole('navigation',{name:'More for this lesson'}).getByRole('link',{name:'Required practical 4'}).getAttribute('href'),'#practical-4');
+  assert.equal(await visibleCount(page,'main a[href="#practical-4"]'),1);assert.equal(await page.locator('.lesson-next').count(),0);
+  await page.goto(app+'#immunity-humoral?route=learn');
+  const stepMore=page.getByRole('navigation',{name:'More for this lesson'});await stepMore.waitFor();
+  await page.goto(app+'#immunity-humoral?route=learn&task=learn-clone');
+  await page.waitForFunction(()=>document.querySelectorAll('main .lesson-more').length===1);
+  assert.equal(await stepMore.locator('a').getAttribute('href'),'/alevel/independent-practice/immunity-evidence/');
+
+  // Nothing is added where there is nothing to offer, or away from Learn.
+  for(const hash of ['#catchup-a2-euk','#immunity-humoral?route=challenge','#lesson-a2-active','#catchup-a6-reflex','#topic-a2']){
+   await page.goto(app+hash);await page.locator('main h1').first().waitFor({state:'attached'});await page.waitForTimeout(150);
+   assert.equal(await page.locator('main .lesson-more, main .lesson-next').count(),0,hash);
+  }
+
+  if(width===390){
+   // Every earlier address still opens a real page, and the practice pages still exist.
+   for(const hash of earlier){
+    await page.goto(app+hash);await page.locator('main h1').first().waitFor({state:'attached'});
+    const heading=(await page.locator('main h1').first().textContent()).trim();
+    assert(heading&&!/not found/i.test(heading),`${hash} opens a page`);
+    assert.doesNotMatch(await page.locator('main').innerText(),/(page|topic|lesson) (was )?not found/i,hash);
+   }
+   for(const path of practicePages){const response=await page.goto(site.base+path);assert.equal(response.status(),200,path);await page.locator('h1').waitFor();}
+   // Return to a question after opening Learn still restores the answer.
+   await page.goto(app+'#lesson-a2-euk');
+   if(await page.locator('#go').count())await page.locator('#go').press('Enter');
+   const first=page.locator('#qf input[name=a]').first();await first.focus();await page.keyboard.press('Space');
+   const prompt=await page.locator('#qf legend').innerText();
+   await page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true}).press('Enter');
+   await page.getByRole('link',{name:'Return to your question'}).first().press('Enter');
+   assert.equal(await page.locator('#qf legend').innerText(),prompt);assert(await first.isChecked(),'the answer is restored');
+  }
+  assert.deepEqual(errors,[]);await page.close();
+ }
+ console.log('A-level lesson hub pilot: Topic 2 rows, Revise shortcuts, More for this lesson, Independent Practice button, earlier addresses and question return passed at 320/390/1280px.');
+}finally{await browser.close();site.server.close();}

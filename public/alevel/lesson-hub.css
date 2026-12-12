@@ -1,0 +1,16 @@
+/* Lesson hub pilot: one row per lesson on a topic page, and "More for this lesson" on a Learn page. */
+.concept.lesson-row{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.75rem;row-gap:.15rem;align-items:center;padding:.5rem .75rem .6rem 1rem}
+.lesson-row h3{margin:0;font-size:1.06rem;grid-column:1}
+.lesson-row-title{display:flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.2em}
+.lesson-row-title:hover,.lesson-row-title:focus-visible{text-decoration-color:currentColor}
+.lesson-row-revise{grid-column:2;grid-row:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:4.75rem;padding:.3rem .8rem;border:1px solid var(--acc);border-radius:.55rem;background:var(--card);color:var(--acc);font-weight:700;text-decoration:none}
+.lesson-row-revise:hover,.lesson-row-revise:focus-visible{background:var(--acc-soft,var(--card));text-decoration:underline}
+.lesson-row-meta,.lesson-row-also{grid-column:1 / -1;margin:0;font-size:.9rem;color:var(--muted)}
+.lesson-row-meta:empty{display:none}
+.lesson-more{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1rem;margin:.6rem 0 1rem}
+.lesson-more-label{font-weight:600;color:var(--muted)}
+.lesson-more a{display:inline-flex;align-items:center;min-height:44px}
+.lesson-next{margin:1.75rem 0 1rem;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.lesson-next h2{margin:0 0 .35rem;font-size:1.15rem}
+.lesson-next p{margin:.35rem 0}
+.lesson-next-time{display:inline-block;margin-left:.5rem;color:var(--muted);font-size:.95rem}
