@@ -649,15 +649,9 @@ window.KeystoneHumanLessons = {
       ]
     },
     "f170/1.1.1.surfaces": {
-      revision: 1, title: "Epithelial surfaces and tissue support",
-      goal: "Explain how epithelial surfaces move, absorb or secrete material, and how the lining is supported.",
-      explain: ["Find the lumen, the space beside the lining. Short microvilli give the cell more membrane for transport. Longer motile cilia beat to move material along the surface. A single thin layer gives a short diffusion distance.",
-        "Epithelial cells form sheets that cover surfaces or line spaces. Cells at the base attach by their basal surface to a thin, non-cellular layer called the basement membrane. This layer lies between the epithelium and the underlying connective tissue. It helps anchor and support the sheet. In a lining with several cell layers, cells above the base do not all touch the membrane.",
-        "Worked example: a superficial injury removes some cells from a lining but leaves the basement membrane and viable epithelial cells intact. Surviving cells can spread over the support and some can divide to replace lost cells. The membrane helps support the new lining; it does not divide to make cells. Repair varies with the tissue and injury. A damaged basement membrane can also be rebuilt, sometimes with temporary support from other material.",
-        "Squamous describes flattened cells; simple means one layer. Simple squamous epithelium gives a short path for diffusion, while some squamous epithelia have several protective layers. In a section, simple cuboidal epithelium has one layer of cells roughly as tall as they are wide. Some cells in kidney tubules absorb and secrete substances."],
-      explainDiagrams: {1: [{src:"/human-biology/f170-epithelial-support.svg", width:280, height:235, compact:true,
-        alt:"Schematic section: an epithelial sheet rests on a thin basement membrane, with connective tissue beneath it. The exposed surface faces a space above the cells.",
-        caption:"Locate the basement membrane between the basal surface of the epithelial cells and the connective tissue. The section is simplified and not to scale."}]},
+      revision: 1, title: "Transporting and protective cell surfaces",
+      goal: "Use the surface facing a space to explain how a cell absorbs, moves or secretes material.",
+      explain: ["Find the lumen, the space beside the lining. Short microvilli give the cell more membrane for transport. Longer motile cilia beat to move material along the surface. A single thin layer gives a short diffusion distance."],
       compare: {caption: "Match the structure to the movement", head: ["Cell and site", "How the feature helps"], rows: [
         ["Proximal renal tubule", "Microvilli increase the membrane area facing the filtrate. Many mitochondria supply ATP for ion pumps. The gradients these pumps maintain also support glucose reabsorption."],
         ["Hepatocyte", "Ribosomes on rough ER make plasma proteins for secretion. Smooth ER contains enzymes that help process lipids and some drugs. Glycogen granules store a supply of glucose units."],
@@ -677,7 +671,7 @@ window.KeystoneHumanLessons = {
         "In A, ciliary transport is impaired even though muscle may still move the oocyte. In B, mucus can remain inside vesicles. Less reaches the surface, weakening the protective layer.",
         ["Trace where movement or delivery stops in each lining."]),
       practice: "f170-tubule-liver-evidence",
-      further: [["cards/1.2.2", "Recall epithelial tissue and support"], ["challenge/f170/f170-microvilli-transfer","Compare two absorptive surfaces"]]
+      further: [["challenge/f170/f170-microvilli-transfer","Compare two absorptive surfaces"]]
     },
     "f170/1.1.1.signals": {
       revision: 1, title: "From light detection to a nerve signal",
