@@ -17,5 +17,12 @@ try{
   await page.locator(".ks3-take-home").first().waitFor({timeout:8000}).catch(e=>{throw new Error(id+": "+e.message.split("\n")[0])});
   assert.equal(await page.locator(".ks3-take-home li").count(),ks3TakeHome[id].length,id+" shows its take home messages");
  }
+ for(const slug of ["cells","particles","adaptation"]){
+  await page.goto(base+"/ks3/"+slug+"/");
+  await page.reload();
+  await page.locator(".ks3-take-home").first().waitFor({timeout:8000});
+  const n=await page.locator(".ks3-take-home li").count();
+  assert(n>=2&&n<=3,slug+" shows "+n+" take home messages");
+ }
  console.log("KS3 take home checks passed for "+ids.length+" lessons.");
 }finally{await browser.close();server.close();}
