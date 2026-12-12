@@ -9,7 +9,14 @@ Status: approved by the teacher on 11 December 2026. Built in light and dark:
 
 `course-skin-learn-generated.css` is built by `sh scripts/generate-course-skin-learn.sh` from the shared Learn stylesheets. It maps the shared teal to the course accent and gives every hard-coded colour a dark equivalent. Run it again after changing a colour in one of those stylesheets; `scripts/check-course-skins.mjs` fails if the file is out of date. Pictures and models are "light islands" (listed in `scripts/course-skin-colours.py` and in `course-skin-learn.css`): the generated dark rules skip them and they keep a white panel with dark labels. A new kind of picture container must be added to both lists.
 
-Light skin only (they stay light when the device is dark): the A-level independent-practice, evidence and pilot pages and the GCSE practicals page, because their own stylesheets have not been mapped. Not skinned: the practical simulations, the KS3 topic tiles with icons, and the course-specific praise, celebration and pop-up changes.
+Light skin only (they stay light when the device is dark): the A-level independent-practice, evidence and pilot pages and the GCSE practicals page, because their own stylesheets have not been mapped. Not skinned: the practical simulations and the KS3 topic tiles with icons.
+
+Shared pieces, built in `public/assets/learning-feedback.js` and `.css` and `public/assets/vocabulary-panel.js` and `.css`:
+
+- **Praise by course.** KS3 and GCSE use short informal lists; A-level is calmer; Human Biology always says "That's right." Each list is one line in `learning-feedback.js`, so wording is easy to swap.
+- **End-of-lesson celebration.** Wherever a lesson or set ends with the animated "complete" heading, a band above the heading shows confetti (KS3 twelve pieces, GCSE four), a double helix (A-level) or a pulse line (Human Biology). It plays once and is still under reduced motion.
+- **Key-term pop-up.** "Add to flashcards" (filled; shown only for terms with a reviewed Dictionary entry), then a "Dictionary" link to the Dictionary page for the course. The tapped sentence is not repeated. The pop-up takes the course corners, accent edge and heading font.
+- **Question label.** Questions spread down a Learn page are labelled "Question", with no count.
 
 Most students use one course. Each course should feel like a place of its own, so a student who lands in the wrong course notices and their own course feels familiar. Younger courses are more playful; sixth-form courses are calmer. The way the site works must not change between courses.
 

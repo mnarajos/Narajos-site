@@ -272,7 +272,7 @@ html:has(.vocabulary-panel[data-modal][open]) {
   font-weight: var(--skin-heading-weight);
 }
 /* "Add to flashcards" is the one filled button in the pop-up. */
-:is(body.course-ks3, body.course-gcse, body.course-alevel, body.course-human-biology) .vocabulary-flashcard {
+:is(body.course-ks3, body.course-gcse, body.course-alevel, body.course-human-biology) .vocabulary-panel .vocabulary-control.vocabulary-flashcard {
   justify-content: center;
   min-inline-size: min(100%, 14rem);
   margin-block: .35rem;
