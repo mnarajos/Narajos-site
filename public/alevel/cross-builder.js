@@ -31,9 +31,9 @@
     const rows = side.map(s => `<tr><th scope="row">${colour(s, genes)}</th>${top.map(t => {
       const boxes = genes.map((_, g) => genotype(s, t, g));
       const label = config.labels ? config.labels(boxes) : "";
-      return `<td>${boxes.map(b => colour(b, genes)).join("")}${label ? `<small>${label}</small>` : ""}</td>`;
+      return `<td style="border-color:#6d8680">${boxes.map(b => colour(b, genes)).join("")}${label ? `<small style="font-size:.875rem">${label}</small>` : ""}</td>`;
     }).join("")}</tr>`).join("");
-    return `<table class="gen-table"><caption>${caption || ""}</caption><thead><tr><td></td>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+    return `<table class="gen-table"><caption style="font-size:.875rem">${caption || ""}</caption><thead><tr><td></td>${head}</tr></thead><tbody>${rows}</tbody></table>`;
   }
 
   // Mark a set of answers against the gametes. Returns the wrong box keys.
