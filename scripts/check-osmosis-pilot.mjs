@@ -342,7 +342,7 @@ export async function checkOsmosisPilot(browser, base) {
     const term = host.locator('.osm-hints button.context-vocabulary-term[data-vocabulary-term="sucrose"]');
     await term.press("Enter");
     assert(await panel.locator(".vocabulary-meaning").isVisible());
-    assert.equal(await panel.getByRole("button", { name: "Look up another word" }).isVisible(), false);
+    assert.equal(await panel.getByRole("link", { name: "Dictionary" }).isVisible(), false);
     await words.keyboard.press("Escape");
     assert(await term.evaluate(el => el === document.activeElement), "closing a definition returns focus to its trigger");
     assert.equal(await host.locator('.osm-hints [data-vocabulary-term="water-potential"], .osm-hints [data-vocabulary-term="osmosis"]').count(), 0);
