@@ -59,3 +59,4 @@
 .gen-pick:hover{background:#eef3f1}.gen-pick:focus-visible{outline:3px solid #233e4c;outline-offset:2px}
 .gen-pick.gen-wrong{border:3px solid #1d2b2a;background:#fff4cf}.gen-pick.gen-wrong::after{content:" ✗";color:#1d2b2a}
 .gen-given{display:block;padding:.35rem 0}
+.gen-two{border-spacing:2px;font-size:.95rem}.gen-two th,.gen-two td{min-width:2.4rem;padding:.1rem}.gen-two .gen-pick{min-width:2.4rem;min-height:1.9rem}.gen-two .gen-given{padding:.15rem 0;line-height:1.2}
