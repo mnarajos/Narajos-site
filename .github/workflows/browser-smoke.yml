@@ -34,6 +34,22 @@ jobs:
       - name: Check Human Biology skin contrast in dark and light
         run: node scripts/check-human-biology-skin.mjs
 
+  course-skins:
+    runs-on: ubuntu-24.04
+    # A-level, GCSE and KS3 skins. Kept apart so chromium-checks stays inside its time limit.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Check A-level, GCSE and KS3 skin contrast in dark and light
+        run: node scripts/check-course-skins.mjs
+
   chromium-checks:
     runs-on: ubuntu-24.04
     # The full route suite and fresh browser installation can exceed 18 minutes.
