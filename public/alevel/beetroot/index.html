@@ -1199,7 +1199,7 @@ const SECTIONS=[
   errs:r=>{let b=0;for(let i=1;i<r.samp.length-1;i++)if(r.samp[i+1].A-r.samp[i].A>r.samp[b+1].A-r.samp[b].A)b=i;return[[r.samp[b+1].x,"That is the upper of the two temperatures."]];},
   help:"Subtract each reading from the next one, and find the biggest difference.",why:r=>{let b=0;for(let i=1;i<r.samp.length-1;i++)if(r.samp[i+1].A-r.samp[i].A>r.samp[b+1].A-r.samp[b].A)b=i;return`The biggest rise was from ${r.samp[b].x} to ${r.samp[b+1].x} °C (${f2(r.samp[b].A)} to ${f2(r.samp[b+1].A)}).`;}},
   {id:"h4",type:"mcq",title:"More reliable",skill:"Suggest how to make results more reliable",
-  v:[{q:"How could you make the 40 to 60 °C results more reliable?",opts:[K("Repeat each temperature and calculate a mean"),O("Use a different beetroot for each temperature","That adds variation between roots."),O("Use ten discs in some of the tubes","Every tube needs the same number."),O("Read only the 60 °C tube very carefully","Every temperature needs repeats.")],
+  v:[{q:"How could you make the 40 to 60 °C results more reliable?",opts:[K("Repeat each temperature and calculate a mean"),O("Use a different beetroot for each temperature","That adds variation between roots."),O("Use ten discs in some of the tubes","Every tube needs the same number."),O("Read only the 60 °C tube very carefully","Would one carefully read temperature show variation among measurements across the full range?")],
     why:"Repeats let you spot anomalies and reduce the effect of random error."}]},
   {id:"h5",type:"write",title:"Justify the design",skill:"Justify the choice of range and interval",
   q:"Explain why you chose temperatures every 4 °C from 40 to 60 °C, and what else you would do.",
@@ -1208,7 +1208,7 @@ const SECTIONS=[
  ]},
  {id:"data",name:"Interpret unfamiliar beetroot data",area:"Independent Practice",intro:"These illustrative data and method describe a different investigation.",start:null,model:"lab",tasks:[
   {id:"a1",type:"mcq",panel:{diag:"tdata"},title:"Describe the data",skill:"Describe a trend from a table",
-  v:[{q:"Describe how absorbance changes from 0 to 80 °C.",opts:[K("Little change up to 40 °C, then a steep rise"),O("A steady rise in a straight line throughout","The change from 20 to 40 °C is much smaller than from 40 to 60 °C."),O("A rise to a peak at 60 °C, then a fall","The value keeps rising to 80 °C."),O("No clear pattern across the temperatures","There is a clear rise above 40 °C.")],
+  v:[{q:"Describe how absorbance changes from 0 to 80 °C.",opts:[K("Little change up to 40 °C, then a steep rise"),O("A steady rise in a straight line throughout","The change from 20 to 40 °C is much smaller than from 40 to 60 °C."),O("A rise to a peak at 60 °C, then a fall","The value keeps rising to 80 °C."),O("No clear pattern across the temperatures","Do the absorbance values change equally between successive temperature intervals?")],
     why:"Absorbance stays low (0.06 to 0.15) up to 40 °C, then rises steeply to 0.85 at 60 °C and 1.12 at 80 °C."}]},
   {id:"a2",type:"num",panel:{diag:"tdata"},title:"Percentage increase",skill:"Calculate a percentage change from given data",unit:"%",rel:.01,
   v:[{q:"Calculate the percentage increase in absorbance from 40 °C to 60 °C. Whole number.",ans:()=>(.85-.15)/.15*100,errs:()=>[[(.85-.15)/.85*100,"Divide by the original value, 0.15."],[(.85-.15)/.15,"Multiply by 100."]],why:()=>"(0.85 − 0.15) ÷ 0.15 × 100 = 467%."}]},
