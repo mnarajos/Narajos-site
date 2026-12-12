@@ -134,3 +134,12 @@ body.course-human-biology {
     --skin-header-ink: #fff;
   }
 }
+
+/* Take home messages (top of a Learn lesson): a pale course tint and a bar in
+   the course colour, so the box stands out from plain reading text but stays
+   calmer than a question panel. */
+html body:is(.course-ks3, .course-gcse, .course-alevel, .course-human-biology)[class] :is(.al-take-home, .hb-take-home, .ks3-take-home) {
+  background: var(--skin-accent-soft);
+  border-left-color: var(--skin-accent);
+  border-radius: var(--skin-radius-option);
+}
