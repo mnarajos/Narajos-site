@@ -35,6 +35,36 @@ try {
       assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2));
       await page.close();
     }
+    // Main added a square check after this draft began. Exercise it when present;
+    // older bases can still run the choice/number checks before integration.
+    const squarePage = await browser.newPage({viewport:{width,height:900}, reducedMotion:'reduce'});
+    const squareErrors = [];
+    squarePage.on('pageerror', error => squareErrors.push(error.message));
+    await squarePage.goto(`${base}/alevel/#catchup-a7-genterms`);
+    const squareStep = await squarePage.evaluate(() => (window.ALevelTeachingFamilies.a7mono?.checks || []).findIndex(check => check.kind === 'square'));
+    if (squareStep >= 0) {
+      const host = squarePage.locator('.al-catchup-journey');
+      await host.getByRole('button',{name:/^(See worked example|Start step by step)$/}).press('Enter');
+      for (let i=0; i<squareStep; i++) await host.getByRole('button',{name:'Next step'}).press('Enter');
+      const box = host.locator('.al-step-check'), picks = box.locator('.gen-pick');
+      await picks.first().press('Enter');
+      assert.equal((await picks.first().innerText()).trim(), 'TT');
+      await box.getByRole('button',{name:'Hint',exact:true}).press('Enter');
+      assert.match(await box.innerText(), /Clue.*one allele from the column/s);
+      assert.equal((await picks.first().innerText()).trim(), 'TT');
+      await squarePage.reload();
+      assert.equal((await picks.first().innerText()).trim(), 'TT');
+      await host.getByRole('button',{name:'Next step'}).press('Enter');
+      await host.getByRole('button',{name:'Previous step'}).press('Enter');
+      assert.equal((await picks.first().innerText()).trim(), 'TT');
+      const want = ['TT','Tt','Tt','tt'];
+      for (let i=0; i<want.length; i++) while ((await picks.nth(i).innerText()).trim() !== want[i]) await picks.nth(i).press('Enter');
+      await box.getByRole('button',{name:'Check',exact:true}).press('Enter');
+      assert.match(await box.innerText(), /Each box joins/);
+      assert.deepEqual(squareErrors, []);
+      assert(await squarePage.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+2));
+    } else console.log(`No square check on this base at ${width}px; square compatibility not exercised.`);
+    await squarePage.close();
   }
   console.log('Teaching hints preserve unsubmitted choices and numeric drafts at 320 and 1280 px.');
 } finally { await browser.close(); await new Promise(resolve=>server.close(resolve)); }
