@@ -211,7 +211,7 @@ async function checkPhone(page) {
   const bounds = await sheet.boundingBox();
   assert.equal(await sheet.getAttribute("data-modal"), "");
   assert(bounds.y > 0 && Math.abs(bounds.y + bounds.height - 844) < 3, "Phone sheet is anchored to the bottom");
-  assert.match(await sheet.locator(".vocabulary-excerpt").innerText(), /hydrolysis/i);
+  assert.equal(await sheet.locator(".vocabulary-excerpt").count(), 0, "The pop-up does not repeat the sentence the pupil tapped");
   assert.match(await sheet.innerText(), /water.*break.*bond/i);
   // Chromium briefly paints the touch highlight for the trigger behind the sheet.
   await page.waitForTimeout(350);

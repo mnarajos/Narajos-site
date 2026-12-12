@@ -8,6 +8,8 @@
    of that course has been checked for contrast in dark mode. */
 
 body.course-ks3 {
+  --skin-popup-radius: 26px;
+  --skin-popup-edge: 4px;
   --skin-accent: #0b7a75;
   --skin-accent-soft: #e3f5f3;
   --skin-on-accent: #fff;
@@ -25,6 +27,8 @@ body.course-ks3 {
 }
 
 body.course-gcse {
+  --skin-popup-radius: 18px;
+  --skin-popup-edge: 4px;
   --skin-accent: #1e7d36;
   --skin-accent-soft: #e6f3e9;
   --skin-on-accent: #fff;
@@ -45,6 +49,8 @@ body.course-gcse[data-sci="c"] { --skin-accent: #6a3fc0; --skin-accent-soft: #ee
 body.course-gcse[data-sci="p"] { --skin-accent: #1a66c2; --skin-accent-soft: #e2ecf9; }
 
 body.course-alevel {
+  --skin-popup-radius: 12px;
+  --skin-popup-edge: 2px;
   --skin-accent: #0a6b66;
   --skin-accent-soft: #e1f0ee;
   --skin-on-accent: #fff;
@@ -62,6 +68,8 @@ body.course-alevel {
 }
 
 body.course-human-biology {
+  --skin-popup-radius: 14px;
+  --skin-popup-edge: 2px;
   --skin-accent: #1f3a5f;
   --skin-accent-soft: #e5ecf4;
   --skin-on-accent: #fff;

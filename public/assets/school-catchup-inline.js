@@ -136,7 +136,7 @@ export function mountInlineJourney(host, model, lesson) {
     if (step.worked) add(workedExample(step.worked));
     if (step.guide) add(labelled("Do this first", step.guide, "school-guided-prompt"));
     const hintText = hints.steps?.[index] || step.clue || step.hint;
-    const card = questionCard(step, hintText, index + 1, `Question ${index + 1} of ${steps.length}`, id, lastTeachId);
+    const card = questionCard(step, hintText, index + 1, "Question", id, lastTeachId);
     cards.push(card);
     add(card);
   });

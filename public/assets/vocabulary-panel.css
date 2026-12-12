@@ -260,3 +260,25 @@ html:has(.vocabulary-panel[data-modal][open]) {
     margin-inline: 0 -20rem;
   }
 }
+
+/* Course skin: the pop-up sits on top of the lesson, so it takes the course's
+   corners, accent edge and heading font. See docs/course-skin-standard.md. */
+:is(body.course-ks3, body.course-gcse, body.course-alevel, body.course-human-biology) .vocabulary-panel[data-modal] {
+  border-radius: var(--skin-popup-radius) var(--skin-popup-radius) 0 0;
+  border-block-start: var(--skin-popup-edge) solid var(--skin-accent);
+}
+:is(body.course-ks3, body.course-gcse, body.course-alevel, body.course-human-biology) .vocabulary-panel-header h2 {
+  font-family: var(--skin-heading-font);
+  font-weight: var(--skin-heading-weight);
+}
+/* "Add to flashcards" is the one filled button in the pop-up. */
+:is(body.course-ks3, body.course-gcse, body.course-alevel, body.course-human-biology) .vocabulary-flashcard {
+  justify-content: center;
+  min-inline-size: min(100%, 14rem);
+  margin-block: .35rem;
+  padding: .45rem 1rem;
+  border-radius: var(--skin-radius-control);
+  background: var(--skin-accent);
+  color: var(--skin-on-accent);
+  text-decoration: none;
+}
