@@ -1,3 +1,4 @@
+import { mountInlineJourney } from "./school-catchup-inline.js";
 import {appendTransfer} from "./school-catchup-transfer.js";
 import { readCatchup, saveCatchup } from "./school-catchup-progress.js";
 import { mountElectrolysisRevise } from "./school-catchup-electrolysis.js";
@@ -111,16 +112,27 @@ export function mountJourney(host, model, lesson) {
         element("h2", "Site in development"),
         element("p", "The Challenge route for " + (electrolysis ? "electrolysis" : "respiration and exercise") + " is in development."),
         actions,
-        element("p", "These science resources are free to use. If you’re an adult and have found them useful, you can make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."),
-        link("Support on Ko-fi", "/support/", "school-secondary")
+        (() => { const aside=element("aside","","support-callout");aside.setAttribute("aria-labelledby","catchup-support-development-heading");aside.append(element("h3","Support the development of these resources"),element("p","These science resources cost money to produce but are free to use. If you’re an educator or supporting someone’s learning and you have found them useful, you are welcome to make an optional contribution towards their development and maintenance. Contributions are neither requested nor accepted from students."),link("Support on Ko-fi","/support/","school-secondary"));return aside; })()
       );
       host.replaceChildren(nav, section);
       return;
     }
     model.before(nav);
+    if (route === "learn") {
+      // Learn uses the same one-page input-then-check layout as the other lessons.
+      mountInlineJourney(host, model, lesson);
+      return;
+    }
   }
   if (lesson.commonSupportPilot && lesson.id === "photosynthesis-limits") {
     if (!document.documentElement.dataset.catchupYear) identifyCatchupYear(lesson.year);
+    const entry = new URLSearchParams(location.search);
+    // The plain Learn route uses the one-page layout; a direct task link or a
+    // return to a revision question keeps the task-by-task flow.
+    if (!entry.has("task") && entry.get("from") !== "gcse") {
+      mountInlineJourney(host, model, lesson);
+      return;
+    }
     host.dataset.journeyMounted = "true";
     mountPhotosynthesisPilot(host, model, lesson);
     return;
@@ -272,9 +284,11 @@ export function mountJourney(host, model, lesson) {
       const stage = element("section", "", "school-current-stage");
       let stageName = lessonStages[state.step];
       if (hasScaffolding) {
-        if (step.guide) stageName = inlineCheck ? "Guided practice" : "We do · Guided practice";
-        else if (step.worked) stageName = inlineCheck ? "Worked example" : "I do · Worked example";
-        else if (state.step === steps.length - 1) stageName = inlineCheck ? "Independent practice" : "You do · On your own";
+        // Plain stage names: the "I do / We do / You do" labels are teacher
+        // planning terms and are not self-explanatory to pupils.
+        if (step.guide) stageName = "Guided practice";
+        else if (step.worked) stageName = "Worked example";
+        else if (state.step === steps.length - 1) stageName = inlineCheck ? "Independent practice" : "On your own";
         else if (Number(year) >= 10) stageName = "Apply it";
       }
       const heading = element("h3", stageName);
@@ -513,9 +527,9 @@ export function mountJourney(host, model, lesson) {
       form.append(note);
     }
     const support = element(inlineCheck ? "details" : "div", "", "school-check-support");
-    if (inlineCheck) support.append(element("summary", "Need help?"));
+    if (inlineCheck) support.append(element("summary", "Hint and answer"));
     support.hidden = Boolean(state.correct);
-    const clue = button("Need a clue?", () => {
+    const clue = button("Hint", () => {
       state.clues++;
       state.helped = true;
       write();
@@ -537,7 +551,7 @@ export function mountJourney(host, model, lesson) {
       clueText.hidden = !state.clues;
       clueText.textContent = state.clues > 1 && second ? second : first;
       clue.hidden = state.clues >= (second ? 2 : 1);
-      clue.textContent = state.clues ? "Another clue" : "Need a clue?";
+      clue.textContent = state.clues ? "Another hint" : "Hint";
     }
     renderClues();
     support.append(clue, button("I don’t know — explain it", () => {

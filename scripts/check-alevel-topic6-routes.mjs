@@ -35,15 +35,15 @@ try {
   const page = await openPage(1280);
   const topic = course + '#topic-a6';
   await page.goto(topic);
-  const learnCards = page.locator('.concept-links a[href^="#catchup-a6-"]').filter({hasText:/^Learn/});
-  assert.deepEqual(await learnCards.evaluateAll(links => links.map(a => a.hash.slice('#catchup-a6-'.length)).sort()), [...ids].sort());
+  const learnCards = page.locator('.concept-links a').filter({hasText:/^Learn/});
+  assert.deepEqual(await learnCards.evaluateAll(links => links.map(a => a.hash.startsWith('#auxin-evidence') ? 'tropisms' : a.hash.slice('#catchup-a6-'.length)).sort()), [...ids].sort());
   for (const id of ids) {
-    const learn = '#catchup-a6-' + id, revise = '#lesson-a6-' + id;
+    const recap = '#catchup-a6-' + id, learn = id === 'tropisms' ? '#auxin-evidence?route=learn' : recap, revise = '#lesson-a6-' + id;
     const card = page.locator('.concept').filter({has:page.locator('h3 a[href="' + learn + '"]')});
     const title = await card.locator('h3 a').innerText();
     assert.equal(await card.locator('.concept-links').getByRole('link',{name:/^Revise/}).getAttribute('href'), revise);
     await card.locator('.concept-links').getByRole('link',{name:/^Learn/}).click();
-    await page.getByRole('heading',{level:1, name:title, exact:true}).waitFor();
+    await page.getByRole('heading',{level:1, name:id === 'tropisms' ? 'IAA and growth' : title, exact:true}).waitFor();
     assert.equal(new URL(page.url()).hash, learn);
     const routes = page.getByRole('navigation',{name:'Learning routes'});
     assert.equal(await routes.getByRole('link',{name:'Learn', exact:true}).getAttribute('aria-current'), 'page');

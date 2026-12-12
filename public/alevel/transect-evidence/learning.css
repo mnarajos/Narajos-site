@@ -1,0 +1,9 @@
+@media (max-width:30rem) {
+  #transect-evidence-pilot .osm-table-wrap table { min-width:0; width:100%; table-layout:fixed; }
+  #transect-evidence-pilot .osm-table-wrap th:nth-child(1) { width:22%; }
+  #transect-evidence-pilot .osm-table-wrap th:nth-child(2) { width:23%; }
+  #transect-evidence-pilot .osm-table-wrap th:nth-child(3) { width:30%; }
+  #transect-evidence-pilot .osm-table-wrap th:nth-child(4) { width:25%; }
+  #transect-evidence-pilot .osm-table-wrap th,
+  #transect-evidence-pilot .osm-table-wrap td { padding:.5rem .3rem; overflow-wrap:anywhere; }
+}

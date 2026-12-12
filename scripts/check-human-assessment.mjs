@@ -40,8 +40,7 @@ export async function checkHumanAssessment(browser, base) {
     assert.equal((await read(session)).outcomes[0], "incorrect");
 
     await page.getByRole("link", { name: "Reteach", exact: true }).press("Enter");
-    await page.locator("#leave-confirm").press("Enter");
-    await page.getByText("False positive", { exact: true }).last().waitFor();
+    await page.locator(".hb-sequence").waitFor({ state: "visible" });
     const resume = page.getByRole("link", { name: "Resume question set" });
     await resume.press("Enter");
     await note.waitFor();
@@ -57,7 +56,11 @@ export async function checkHumanAssessment(browser, base) {
     await action("check").press("Enter");
     await page.getByText("This uses 68 as the denominator. The baseline count is 80.", { exact: true }).waitFor();
     assert.equal(await page.locator(".k-model").count(), 0, "Numeric feedback must not expose the model answer");
-    await action("next").press("Enter");
+    // A wrong answer offers Try again, Hint and Reteach. Moving on without a right answer goes through Hint and Show answer.
+    assert.equal(await page.locator('.k-foot-actions [data-k-action="next"]').count(), 0);
+    await action("hint-retry").press("Enter");
+    await action("help").click({timeout: 15000});
+    await action("continue-help").press("Enter");
     await page.getByRole("img", { name: /Cumulative beats/ }).waitFor();
     await page.getByText("Graph values in a table", { exact: true }).press("Enter");
     await page.getByRole("table", { name: "Fictional cumulative heartbeat count" }).waitFor();

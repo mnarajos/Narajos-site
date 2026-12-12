@@ -14,22 +14,31 @@ try {
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       await page.goto(`${base}/alevel/#${route}`, { waitUntil: 'domcontentloaded' });
-      const worked = page.getByRole('button', { name: 'See worked example' });
+      // Step-by-step lesson: every step has a checked question and phone-width figures.
+      const worked = page.getByRole('button', { name: /^(See worked example|Start step by step)$/ });
       await worked.focus();
       await page.keyboard.press('Enter');
-      for (let step = 0; step < 4; step++) {
-        const svg = page.locator('figure').filter({ hasText: 'Probability of an affected son' }).first().locator('svg');
-        assert.ok((await svg.boundingBox()).width <= 320);
-        assert.match(await svg.getAttribute('aria-label'), /heterozygous mother/);
-        assert.equal(await page.getByText("An affected daughter and her father's X", { exact: true }).count(), 0);
-        if (step < 3) {
+      const steps = await page.evaluate(() => window.ALevelTeachingFamilies.a7pedigree.model.length);
+      for (let step = 0; step < steps; step++) {
+        assert.equal(await page.locator('.al-model .al-step-check').count(), 1, 'every step has a check');
+        for (const svg of await page.locator('.al-model figure svg').all()) {
+          assert.ok((await svg.boundingBox()).width <= 320);
+          assert.ok((await svg.getAttribute('aria-label')).length > 40);
+        }
+        if (step < steps - 1) {
           await page.getByRole('button', { name: 'Next step', exact: true }).focus();
           await page.keyboard.press('Enter');
         }
       }
+      // The affected-son cross is the posed question, with its worked example closed until needed.
+      assert.match(await page.locator('.al-model').innerText(), /son/);
       await page.getByRole('button', { name: 'Previous step', exact: true }).focus();
       await page.keyboard.press('Enter');
-      assert.ok(await page.getByText('3 of 4', { exact: true }).isVisible());
+      const example = page.locator('.al-step-worked');
+      assert.equal(await example.count(), 1);
+      assert.equal(await example.evaluate(el => el.open), false);
+      const cross = page.locator('figure').filter({ hasText: 'A sex-linked cross' }).first().locator('svg');
+      assert.match(await cross.getAttribute('aria-label'), /carrier mother/);
       assert.deepEqual(errors, []);
       await page.close();
     }

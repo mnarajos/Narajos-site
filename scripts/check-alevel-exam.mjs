@@ -86,7 +86,7 @@ export async function checkALevelExam(browser, base) {
     const practiceFamilies = families.filter(family => family.id !== "interpret");
     const relatedFamilies = ["practical", "precision", "evidence", "extended"];
     assert.equal(practiceFamilies.filter(family => !relatedFamilies.includes(family.id))
-      .reduce((total, family) => total + family.tasks.length, 0), 53);
+      .reduce((total, family) => total + family.tasks.length, 0), 56);
     assert.equal(practiceFamilies.filter(family => relatedFamilies.includes(family.id))
       .reduce((total, family) => total + family.tasks.length, 0), 14);
     const bank = await page.evaluate(() =>
@@ -105,13 +105,42 @@ export async function checkALevelExam(browser, base) {
       assert.equal(await scope.locator(".al-journey-stage .al-stages").count(), 0);
       if (["regulation", "calvin", "osmosis", "hardy"].includes(family.id))
         assert.equal(await scope.locator(".al-key .al-guided-visual figure.kc-visual").count(), ["regulation", "osmosis"].includes(family.id) ? 2 : 1);
-      await scope.getByRole("button", { name: "See worked example", exact: true }).press("Enter");
-      assert.equal(await scope.locator(".al-journey-stage > .al-model > h2").innerText(), "Worked example");
+      await scope.getByRole("button", { name: family.checks ? "Start step by step" : "See worked example", exact: true }).press("Enter");
+      assert.equal(await scope.locator(".al-journey-stage > .al-model > h2").innerText(), family.checks ? "Step by step" : "Worked example");
       assert(await scope.getByRole("button", { name: "Key idea", exact: true }).isVisible());
       assert(await scope.getByRole("button", { name: "Go straight to questions", exact: true }).isVisible());
       const art = scope.locator(".al-model-visual");
+      // Step-by-step lessons open with a check of earlier learning that has no figure.
+      const figureCount = i => family.stepFigures && family.stepFigures[i] == null ? 0 : 1;
+      if (family.checks) {
+        assert.equal(await scope.locator(".al-model .al-step-check").count(), 1);
+        assert.equal(await scope.locator(".al-model .al-step-check .al-task-prompt").innerText(), family.checks[0].prompt);
+        // Input then check: a likely slip gets targeted feedback, the right answer is accepted,
+        // and Next step becomes the main action only once the question is answered.
+        const card = scope.locator(".al-model .al-step-check");
+        const nextStep = scope.getByRole("button", { name: "Next step", exact: true });
+        assert.equal(await nextStep.evaluate(el => el.classList.contains("primary")), false);
+        const first = family.checks[0];
+        let expected;
+        if (first.kind === "choice") {
+          const wrong = first.answer === 0 ? 1 : 0;
+          await card.getByRole("radio").nth(wrong).check();
+          expected = first.options[wrong][1];
+        } else {
+          const slip = Object.keys(first.numberFeedback)[0];
+          await card.getByRole("textbox").fill(slip);
+          expected = first.numberFeedback[slip];
+        }
+        await card.getByRole("button", { name: "Check", exact: true }).click();
+        assert.match(await card.locator(".al-feedback").innerText(), new RegExp(expected.slice(0, 20).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+        if (first.kind === "choice") await card.getByRole("radio").nth(first.answer).check();
+        else await card.getByRole("textbox").fill(String(first.answer));
+        await card.getByRole("button", { name: "Try again", exact: true }).click();
+        assert.equal(await card.locator('.al-feedback[data-kind="correct"]').count(), 1);
+        assert.equal(await nextStep.evaluate(el => el.classList.contains("primary")), true);
+      }
       if (["regulation", "calvin", "osmosis", "hardy"].includes(family.id))
-        assert.equal(await art.locator("figure.kc-visual").count(), 1);
+        assert.equal(await art.locator("figure.kc-visual").count(), figureCount(0));
       if (family.id === "calvin") {
         const supply = art.locator("figure.kc-visual").filter({hasText: "From light-dependent reactions to the cycle"});
         assert.match(await supply.getByRole("img").getAttribute("aria-label"), /ATP and reduced NADP.*Calvin cycle in the stroma/i);
@@ -120,26 +149,26 @@ export async function checkALevelExam(browser, base) {
         const access = art.locator("figure.kc-visual").filter({hasText: "Access and transcription"});
         assert.match(await access.getByRole("img").getAttribute("aria-label"), /packed chromatin.*factor.*polymerase.*RNA/i);
       }
-      if (family.id === "dihybrid") {
-        assert.equal(await art.getByRole("table").count(), 0);
-        assert(await art.getByRole("img", {name: /Both parents therefore have genotype AaBb/}).isVisible());
-      }
+      if (family.id === "dihybrid") assert.equal(await art.locator("figure").count(), 0);
       for (let i = 1; i < family.model.length; i++) {
         await scope.getByRole("button", { name: "Next step", exact: true }).click();
-        if (["regulation", "calvin", "hardy"].includes(family.id) || (family.id === "osmosis" && i < 2))
-          assert.equal(await art.locator("figure.kc-visual").count(), 1);
-        if (family.id === "osmosis" && i >= 2)
-          assert.equal(await art.locator("figure.al-science-plot").count(), 1);
-        if (family.id === "dihybrid" && i === 2)
-          assert.equal(await art.getByText("AABB", { exact: true }).count(), 0);
-        if (family.id === "dihybrid" && i === 3)
-          assert.equal(await art.getByText("AABB", { exact: true }).count(), 1);
+        if (["regulation", "calvin", "hardy"].includes(family.id))
+          assert.equal(await art.locator("figure.kc-visual").count(), figureCount(i));
+        // Osmosis steps use the membrane diagrams (figures 0–1) or the calibration graph (2–3).
+        if (family.id === "osmosis") {
+          const chosen = family.stepFigures[i];
+          if (chosen === 0 || chosen === 1) assert(await art.locator("figure.kc-visual").count() >= 1);
+          if (chosen >= 2) assert.equal(await art.locator("figure.al-science-plot").count(), 1);
+          if (chosen == null) assert.equal(await art.locator("figure").count(), 0);
+        }
+        if (family.id === "dihybrid" && i === 1)
+          assert.match(await art.getByRole("img").getAttribute("aria-label"), /genotype is RrYy/);
         if (family.id === "dihybrid" && i === 4)
-          assert.equal(await art.getByText("AaBb", { exact: true }).count(), 4);
-        if (family.id === "dihybrid" && i === 5) {
+          assert.equal(await art.getByText("RRYY", { exact: true }).count(), 1);
+        if (family.id === "dihybrid" && i === 6) {
           const testCross = art.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
           assert(await testCross.isVisible());
-          assert.match(await testCross.getByRole("img").getAttribute("aria-label"), /independently.*complete dominance.*non-interacting traits/i);
+          assert.match(await testCross.getByRole("img").getAttribute("aria-label"), /1 to 1 to 1 to 1/);
         }
         if (family.id === "pressures" && [1, 3, 4, 5].includes(i)) {
           const crossover = {1:"B", 3:"C", 4:"D", 5:"E"}[i];
@@ -261,7 +290,7 @@ export async function checkALevelExam(browser, base) {
     await beginGuided(families.find(family => family.id === "hardy"));
     await page.locator(".al-practice-help > summary").click();
     await page
-      .getByRole("button", { name: "Need a clue?", exact: true })
+      .getByRole("button", { name: "Hint", exact: true })
       .click();
     await page.getByRole("textbox").fill("0.4");
     await page.reload();
@@ -364,7 +393,7 @@ export async function checkALevelExam(browser, base) {
     await page.evaluate(key => { const state = JSON.parse(localStorage.getItem(key)); delete state.dihybrid; localStorage.setItem(key, JSON.stringify(state)); }, key);
     await page.goto(base + "/alevel/#catchup-a7-dihybrid");
     await page.getByRole("heading", { name: /Dihybrid/, level: 1 }).waitFor();
-    await page.getByRole("button", { name: "Try without support", exact: true }).press("Enter");
+    await page.getByRole("button", { name: "Go straight to questions", exact: true }).press("Enter");
     assert.equal(await page.locator(".al-journey-stage > .al-practice > h2").innerText(), "Your turn");
     assert.match(await page.locator(".al-practice").innerText(), /In an unlinked AaBb × aabb test cross, what fraction is expected to be aabb/);
     await page.locator(".al-practice input").first().fill("9");
@@ -373,7 +402,7 @@ export async function checkALevelExam(browser, base) {
     await page.locator(".al-review-example .al-model").waitFor();
     assert.equal(await page.locator(".al-practice input").first().inputValue(), "9");
     const crossReview = page.locator(".al-review-example");
-    for (let i = 0; i < 5; i++) await crossReview.getByRole("button", {name: "Next step", exact: true}).click();
+    for (let i = 0; i < 6; i++) await crossReview.getByRole("button", {name: "Next step", exact: true}).click();
     const reviewTestCross = crossReview.locator("figure.kc-visual").filter({hasText: "A dihybrid test cross"});
     assert(await reviewTestCross.isVisible());
     await crossReview.locator(":scope > summary").press("Enter");
@@ -600,7 +629,7 @@ export async function checkALevelExam(browser, base) {
 
     await page.getByRole("button", { name: "Next task", exact: true }).click();
     await page.locator(".al-practice-help > summary").click();
-    await page.getByRole("button", { name: "Show explanation", exact: true }).press("Enter");
+    await page.getByRole("button", { name: "Show answer", exact: true }).press("Enter");
     assert.match(await page.locator(".al-practice [role=status]").innerText(), /Explanation revealed/);
     await page.getByRole("button", { name: "Next task", exact: true }).click();
     const last = page.locator(".al-practice form");
@@ -640,7 +669,7 @@ export async function checkALevelExam(browser, base) {
     await page.clock.fastForward(10000);
     await page.locator("#hint").click();
     assert(await page.locator("#hintbox").isVisible());
-    await page.getByRole("button", { name: "I don’t know – show me", exact: true }).click();
+    await page.getByRole("button", { name: "Show answer", exact: true }).click();
     assert(await page.locator("#qhelp").isHidden());
     await page.clock.resume();
     const offer = page.locator("#qf #fb button.al-question-skill");

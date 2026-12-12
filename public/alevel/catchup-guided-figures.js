@@ -32,33 +32,470 @@
    caption: "Compare the four gametes. Each receives one allele at each locus; equal frequencies here assume unlinked loci and normal segregation.",
    art: `<text x="150" y="27" text-anchor="middle">Possible gametes from AaBb</text><g fill="#f2f8f6" stroke="#32776d" stroke-width="2"><circle cx="75" cy="91" r="45"/><circle cx="225" cy="91" r="45"/><circle cx="75" cy="208" r="45"/><circle cx="225" cy="208" r="45"/></g><g stroke="#537a94" stroke-width="5" stroke-linecap="round"><path d="M63 76v33M87 76v33M213 76v33M237 76v33M63 193v33M87 193v33M213 193v33M237 193v33"/></g><g text-anchor="middle"><text x="63" y="71">A</text><text x="87" y="71">B</text><text x="213" y="71">A</text><text x="237" y="71">b</text><text x="63" y="188">a</text><text x="87" y="188">B</text><text x="213" y="188">a</text><text x="237" y="188">b</text><text x="150" y="280">Four equally likely combinations</text></g>`
   },
+  // BEGIN step-lesson figures (generated)
+  "dihy/0": {
+   h: 262,
+   title: "Two genes on two chromosome pairs",
+   alt: "Two pairs of homologous chromosomes. The first pair carries the seed-shape gene, with allele R on one chromosome and r on the other. The second pair carries the seed-colour gene, with Y on one and y on the other. The genotype is RrYy.",
+   caption: "Each gene has two alleles, so a dihybrid genotype has four letters.",
+   art: `<text x="150" y="22" text-anchor="middle">Genotype RrYy</text><rect x="41" y="40" width="18" height="130" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="41" y="75" width="18" height="10" fill="#32776d"/><text x="72" y="86" text-anchor="start" font-weight="700">R</text><rect x="107" y="40" width="18" height="130" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="107" y="75" width="18" height="10" fill="#a76125"/><text x="138" y="86" text-anchor="start" font-weight="700">r</text><rect x="181" y="40" width="18" height="130" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="181" y="115" width="18" height="10" fill="#32776d"/><text x="212" y="126" text-anchor="start" font-weight="700">Y</text><rect x="247" y="40" width="18" height="130" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="247" y="115" width="18" height="10" fill="#a76125"/><text x="278" y="126" text-anchor="start" font-weight="700">y</text><text x="85" y="200" text-anchor="middle">Seed shape</text><text x="225" y="200" text-anchor="middle">Seed colour</text><text x="150" y="228" text-anchor="middle">R round, r wrinkled</text><text x="150" y="252" text-anchor="middle">Y yellow, y green</text>`
+  },
+  "dihy/1": {
+   h: 200,
+   title: "One allele of each gene in each gamete",
+   alt: "A parent with genotype RrYy makes gametes that each carry one allele of the shape gene and one of the colour gene: RY, Ry, rY and ry.",
+   caption: "",
+   art: `<text x="150" y="24" text-anchor="middle" font-weight="700">Parent RrYy</text><path d="M150 36L150 62M146.2 55.0L150 62L153.8 55.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="150" y="86" text-anchor="middle">Each gamete gets one of R or r</text><text x="150" y="110" text-anchor="middle">and one of Y or y</text><rect x="17.0" y="144" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="42" y="166" text-anchor="middle" font-weight="700">RY</text><rect x="89.0" y="144" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="114" y="166" text-anchor="middle" font-weight="700">Ry</text><rect x="161.0" y="144" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="186" y="166" text-anchor="middle" font-weight="700">rY</text><rect x="233.0" y="144" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="258" y="166" text-anchor="middle" font-weight="700">ry</text>`
+  },
+  "dihy/2": {
+   h: 284,
+   title: "Independent assortment",
+   alt: "Two ways the two chromosome pairs can line up either side of the equator in meiosis I. If R and Y are on the same side, the gametes are RY and ry. If R and y are on the same side, the gametes are Ry and rY. Both arrangements are equally likely, so each of the four gametes has a chance of one quarter.",
+   caption: "Genes on different chromosome pairs are sorted independently.",
+   art: `<text x="150" y="22" text-anchor="middle">Two ways to line up at meiosis I</text><rect x="16" y="58" width="16" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="16" y="75" width="16" height="10" fill="#32776d"/><text x="24" y="52" text-anchor="middle" font-weight="700">R</text><rect x="44" y="58" width="16" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="44" y="75" width="16" height="10" fill="#32776d"/><text x="52" y="52" text-anchor="middle" font-weight="700">Y</text><path d="M80 34V110" stroke="#80938d" stroke-width="2" stroke-dasharray="4 4"/><rect x="100" y="58" width="16" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="100" y="75" width="16" height="10" fill="#a76125"/><text x="108" y="52" text-anchor="middle" font-weight="700">r</text><rect x="128" y="58" width="16" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="128" y="75" width="16" height="10" fill="#a76125"/><text x="136" y="52" text-anchor="middle" font-weight="700">y</text><path d="M154 80L182 80M175.0 83.8L182 80L175.0 76.2" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="189.0" y="64" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="214" y="86" text-anchor="middle" font-weight="700">RY</text><rect x="243.0" y="64" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="268" y="86" text-anchor="middle" font-weight="700">ry</text><rect x="16" y="162" width="16" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="16" y="179" width="16" height="10" fill="#32776d"/><text x="24" y="156" text-anchor="middle" font-weight="700">R</text><rect x="44" y="162" width="16" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="44" y="179" width="16" height="10" fill="#a76125"/><text x="52" y="156" text-anchor="middle" font-weight="700">y</text><path d="M80 138V214" stroke="#80938d" stroke-width="2" stroke-dasharray="4 4"/><rect x="100" y="162" width="16" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="100" y="179" width="16" height="10" fill="#a76125"/><text x="108" y="156" text-anchor="middle" font-weight="700">r</text><rect x="128" y="162" width="16" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="128" y="179" width="16" height="10" fill="#32776d"/><text x="136" y="156" text-anchor="middle" font-weight="700">Y</text><path d="M154 184L182 184M175.0 187.8L182 184L175.0 180.2" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="189.0" y="168" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="214" y="190" text-anchor="middle" font-weight="700">Ry</text><rect x="243.0" y="168" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="268" y="190" text-anchor="middle" font-weight="700">rY</text><text x="150" y="272" text-anchor="middle" font-weight="700">Each gamete type: ¼</text>`
+  },
+  "dihy/3": {
+   h: 292,
+   title: "A 4 × 4 Punnett square",
+   alt: "A Punnett square with the four gametes of one RrYy parent across the top and the four gametes of the other down the side. The first box, RY with RY, is RRYY. The other boxes are left blank. There are 16 boxes.",
+   caption: "Each box is one gamete from each parent.",
+   art: `<text x="86" y="30" text-anchor="middle" font-weight="700">RY</text><text x="30" y="70" text-anchor="middle" font-weight="700">RY</text><text x="138" y="30" text-anchor="middle" font-weight="700">Ry</text><text x="30" y="122" text-anchor="middle" font-weight="700">Ry</text><text x="190" y="30" text-anchor="middle" font-weight="700">rY</text><text x="30" y="174" text-anchor="middle" font-weight="700">rY</text><text x="242" y="30" text-anchor="middle" font-weight="700">ry</text><text x="30" y="226" text-anchor="middle" font-weight="700">ry</text><rect x="60" y="44" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><text x="86" y="76" text-anchor="middle">RRYY</text><rect x="112" y="44" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="164" y="44" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="216" y="44" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="60" y="96" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="112" y="96" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="164" y="96" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="216" y="96" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="60" y="148" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="112" y="148" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="164" y="148" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="216" y="148" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="60" y="200" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="112" y="200" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="164" y="200" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><rect x="216" y="200" width="52" height="52" fill="#fff" stroke="#97aaa5" stroke-width="1.5"/><text x="165" y="282" text-anchor="middle" font-weight="700">4 × 4 = 16 boxes</text>`
+  },
+  "dihy/4": {
+   h: 372,
+   title: "Grouping the 16 boxes by phenotype",
+   alt: "The Punnett square coloured by phenotype. 9 boxes are round and yellow, 3 are round and green, 3 are wrinkled and yellow and 1 is wrinkled and green.",
+   caption: "With complete dominance this gives a 9 : 3 : 3 : 1 phenotype ratio.",
+   art: `<text x="86" y="30" text-anchor="middle" font-weight="700">RY</text><text x="30" y="70" text-anchor="middle" font-weight="700">RY</text><text x="138" y="30" text-anchor="middle" font-weight="700">Ry</text><text x="30" y="122" text-anchor="middle" font-weight="700">Ry</text><text x="190" y="30" text-anchor="middle" font-weight="700">rY</text><text x="30" y="174" text-anchor="middle" font-weight="700">rY</text><text x="242" y="30" text-anchor="middle" font-weight="700">ry</text><text x="30" y="226" text-anchor="middle" font-weight="700">ry</text><rect x="60" y="44" width="52" height="52" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><text x="86" y="76" text-anchor="middle">RRYY</text><rect x="112" y="44" width="52" height="52" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><rect x="164" y="44" width="52" height="52" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><rect x="216" y="44" width="52" height="52" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><rect x="60" y="96" width="52" height="52" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><rect x="112" y="96" width="52" height="52" fill="#e4f1ee" stroke="#32776d" stroke-width="1.5"/><rect x="164" y="96" width="52" height="52" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><rect x="216" y="96" width="52" height="52" fill="#e4f1ee" stroke="#32776d" stroke-width="1.5"/><rect x="60" y="148" width="52" height="52" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><rect x="112" y="148" width="52" height="52" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><rect x="164" y="148" width="52" height="52" fill="#f8efe1" stroke="#a76125" stroke-width="1.5"/><rect x="216" y="148" width="52" height="52" fill="#f8efe1" stroke="#a76125" stroke-width="1.5"/><rect x="60" y="200" width="52" height="52" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><rect x="112" y="200" width="52" height="52" fill="#e4f1ee" stroke="#32776d" stroke-width="1.5"/><rect x="164" y="200" width="52" height="52" fill="#f8efe1" stroke="#a76125" stroke-width="1.5"/><rect x="216" y="200" width="52" height="52" fill="#edf1f6" stroke="#537a94" stroke-width="1.5"/><rect x="40" y="258" width="18" height="18" fill="#fff3c4" stroke="#a08300" stroke-width="1.5"/><text x="66" y="272" text-anchor="start">round yellow 9</text><rect x="40" y="284" width="18" height="18" fill="#e4f1ee" stroke="#32776d" stroke-width="1.5"/><text x="66" y="298" text-anchor="start">round green 3</text><rect x="40" y="310" width="18" height="18" fill="#f8efe1" stroke="#a76125" stroke-width="1.5"/><text x="66" y="324" text-anchor="start">wrinkled yellow 3</text><rect x="40" y="336" width="18" height="18" fill="#edf1f6" stroke="#537a94" stroke-width="1.5"/><text x="66" y="350" text-anchor="start">wrinkled green 1</text>`
+  },
+  "dihy/5": {
+   h: 264,
+   title: "A dihybrid test cross",
+   alt: "Each of the four gametes from the RrYy parent joins an ry gamete from the rryy parent. The offspring are RrYy round yellow, Rryy round green, rrYy wrinkled yellow and rryy wrinkled green, in a 1 to 1 to 1 to 1 ratio.",
+   caption: "rryy makes only ry gametes, so each offspring shows which gamete came from the other parent.",
+   art: `<text x="76" y="24" text-anchor="middle">RrYy gametes</text><text x="232" y="24" text-anchor="middle">rryy gamete</text><rect x="15.0" y="42" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="40" y="64" text-anchor="middle" font-weight="700">RY</text><text x="84" y="64" text-anchor="middle">+</text><rect x="93.0" y="42" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="118" y="64" text-anchor="middle" font-weight="700">ry</text><text x="152" y="64" text-anchor="start">→</text><text x="176" y="56" text-anchor="start" font-weight="700">RrYy</text><text x="176" y="76" text-anchor="start">round yellow</text><rect x="15.0" y="88" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="40" y="110" text-anchor="middle" font-weight="700">Ry</text><text x="84" y="110" text-anchor="middle">+</text><rect x="93.0" y="88" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="118" y="110" text-anchor="middle" font-weight="700">ry</text><text x="152" y="110" text-anchor="start">→</text><text x="176" y="102" text-anchor="start" font-weight="700">Rryy</text><text x="176" y="122" text-anchor="start">round green</text><rect x="15.0" y="134" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="40" y="156" text-anchor="middle" font-weight="700">rY</text><text x="84" y="156" text-anchor="middle">+</text><rect x="93.0" y="134" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="118" y="156" text-anchor="middle" font-weight="700">ry</text><text x="152" y="156" text-anchor="start">→</text><text x="176" y="148" text-anchor="start" font-weight="700">rrYy</text><text x="176" y="168" text-anchor="start">wrinkled yellow</text><rect x="15.0" y="180" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="40" y="202" text-anchor="middle" font-weight="700">ry</text><text x="84" y="202" text-anchor="middle">+</text><rect x="93.0" y="180" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="118" y="202" text-anchor="middle" font-weight="700">ry</text><text x="152" y="202" text-anchor="start">→</text><text x="176" y="194" text-anchor="start" font-weight="700">rryy</text><text x="176" y="214" text-anchor="start">wrinkled green</text><text x="150" y="252" text-anchor="middle" font-weight="700">1 : 1 : 1 : 1</text>`
+  },
+  "link/0": {
+   h: 234,
+   title: "Two linked genes",
+   alt: "One pair of homologous chromosomes. Both genes are on the same chromosome. One homologue carries A and B; the other carries a and b. This is written AB/ab.",
+   caption: "Linked genes are on the same chromosome, so their alleles tend to be inherited together.",
+   art: `<text x="150" y="22" text-anchor="middle">A homologous pair</text><rect x="106" y="40" width="18" height="150" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="106" y="75" width="18" height="10" fill="#32776d"/><text x="137" y="86" text-anchor="start" font-weight="700">A</text><rect x="106" y="140" width="18" height="10" fill="#32776d"/><text x="137" y="151" text-anchor="start" font-weight="700">B</text><rect x="176" y="40" width="18" height="150" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="176" y="75" width="18" height="10" fill="#a76125"/><text x="207" y="86" text-anchor="start" font-weight="700">a</text><rect x="176" y="140" width="18" height="10" fill="#a76125"/><text x="207" y="151" text-anchor="start" font-weight="700">b</text><text x="150" y="222" text-anchor="middle" font-weight="700">Written AB/ab</text>`
+  },
+  "link/1": {
+   h: 282,
+   title: "Parental gametes",
+   alt: "Without crossing over between the two genes, the chromosome with A and B goes into one gamete and the chromosome with a and b into another, giving the parental gametes AB and ab.",
+   caption: "",
+   art: `<text x="150" y="22" text-anchor="middle">Parent AB/ab</text><rect x="76" y="36" width="18" height="110" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="76" y="61" width="18" height="10" fill="#32776d"/><text x="107" y="72" text-anchor="start" font-weight="700">A</text><rect x="76" y="111" width="18" height="10" fill="#32776d"/><text x="107" y="122" text-anchor="start" font-weight="700">B</text><rect x="206" y="36" width="18" height="110" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="206" y="61" width="18" height="10" fill="#a76125"/><text x="237" y="72" text-anchor="start" font-weight="700">a</text><rect x="206" y="111" width="18" height="10" fill="#a76125"/><text x="237" y="122" text-anchor="start" font-weight="700">b</text><path d="M85 156L85 184M81.2 177.0L85 184L88.8 177.0" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M215 156L215 184M211.2 177.0L215 184L218.8 177.0" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="60.0" y="198" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="85" y="220" text-anchor="middle" font-weight="700">AB</text><rect x="190.0" y="198" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="215" y="220" text-anchor="middle" font-weight="700">ab</text><text x="150" y="268" text-anchor="middle" font-weight="700">Parental gametes</text>`
+  },
+  "link/2": {
+   h: 276,
+   title: "Crossing over makes recombinants",
+   alt: "A cross between chromatids of the two homologues, between gene A and gene B. Four gametes result: parental AB and ab, and recombinant Ab and aB, shown with dashed outlines.",
+   caption: "Recombinants are less common than parental gametes, and rarer the closer the two genes are.",
+   art: `<text x="150" y="22" text-anchor="middle">Crossing over between the genes</text><rect x="91" y="36" width="18" height="120" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="91" y="59" width="18" height="10" fill="#32776d"/><text x="122" y="70" text-anchor="start" font-weight="700">A</text><rect x="91" y="123" width="18" height="10" fill="#32776d"/><text x="122" y="134" text-anchor="start" font-weight="700">B</text><rect x="191" y="36" width="18" height="120" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="191" y="59" width="18" height="10" fill="#a76125"/><text x="222" y="70" text-anchor="start" font-weight="700">a</text><rect x="191" y="123" width="18" height="10" fill="#a76125"/><text x="222" y="134" text-anchor="start" font-weight="700">b</text><path d="M108 66 Q150 96 192 126 M108 126 Q150 96 192 66" stroke="#a76125" stroke-width="3" fill="none"/><rect x="15.0" y="198" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="40" y="220" text-anchor="middle" font-weight="700">AB</text><rect x="88.0" y="198" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2" stroke-dasharray="5 4"/><text x="113" y="220" text-anchor="middle" font-weight="700">Ab</text><rect x="162.0" y="198" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2" stroke-dasharray="5 4"/><text x="187" y="220" text-anchor="middle" font-weight="700">aB</text><rect x="235.0" y="198" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="260" y="220" text-anchor="middle" font-weight="700">ab</text><text x="150" y="264" text-anchor="middle" font-weight="700">Dashed: recombinant gametes</text>`
+  },
+  "link/3": {
+   h: 250,
+   title: "A test cross with linked genes",
+   alt: "Offspring of AB/ab crossed with ab/ab. Offspring from AB gametes: 42. From ab gametes: 40. From recombinant Ab gametes: 9. From recombinant aB gametes: 9. Total 100.",
+   caption: "The ab/ab parent adds only ab, so each offspring shows which gamete came from AB/ab.",
+   art: `<text x="44" y="24" text-anchor="middle">Gamete</text><text x="250" y="24" text-anchor="middle">Offspring</text><rect x="10" y="36" width="280" height="36" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><rect x="19.0" y="38" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="44" y="60" text-anchor="middle" font-weight="700">AB</text><text x="150" y="60" text-anchor="middle">parental</text><text x="262" y="60" text-anchor="middle" font-weight="700">42</text><rect x="10" y="78" width="280" height="36" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><rect x="19.0" y="80" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="44" y="102" text-anchor="middle" font-weight="700">ab</text><text x="150" y="102" text-anchor="middle">parental</text><text x="262" y="102" text-anchor="middle" font-weight="700">40</text><rect x="10" y="120" width="280" height="36" rx="8" fill="#f8efe1" stroke="#a76125" stroke-width="2" stroke-dasharray="5 4"/><rect x="19.0" y="122" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="44" y="144" text-anchor="middle" font-weight="700">Ab</text><text x="150" y="144" text-anchor="middle">recombinant</text><text x="262" y="144" text-anchor="middle" font-weight="700">9</text><rect x="10" y="162" width="280" height="36" rx="8" fill="#f8efe1" stroke="#a76125" stroke-width="2" stroke-dasharray="5 4"/><rect x="19.0" y="164" width="50" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="44" y="186" text-anchor="middle" font-weight="700">aB</text><text x="150" y="186" text-anchor="middle">recombinant</text><text x="262" y="186" text-anchor="middle" font-weight="700">9</text><text x="150" y="236" text-anchor="middle" font-weight="700">Total 100</text>`
+  },
+  "link/4": {
+   h: 268,
+   title: "Linked or unlinked?",
+   alt: "A bar chart of the test-cross offspring: 42 AB, 40 ab, 9 Ab and 9 aB. A dashed line at 25 shows what a 1 to 1 to 1 to 1 ratio would give for 100 offspring.",
+   caption: "Far more parental types than recombinants suggests the genes are linked.",
+   art: `<rect x="40" y="74" width="44" height="126" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="62" y="222" text-anchor="middle" font-weight="700">AB</text><text x="62" y="66" text-anchor="middle">42</text><rect x="104" y="80" width="44" height="120" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="126" y="222" text-anchor="middle" font-weight="700">ab</text><text x="126" y="72" text-anchor="middle">40</text><rect x="168" y="173" width="44" height="27" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="190" y="222" text-anchor="middle" font-weight="700">Ab</text><text x="190" y="165" text-anchor="middle">9</text><rect x="232" y="173" width="44" height="27" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="254" y="222" text-anchor="middle" font-weight="700">aB</text><text x="254" y="165" text-anchor="middle">9</text><path d="M30 125H290" stroke="#344958" stroke-width="2" stroke-dasharray="6 4"/><text x="150" y="256" text-anchor="middle">Dashed line: 25 each if unlinked</text>`
+  },
+  "epi/0": {
+   h: 246,
+   title: "A pathway with two genes",
+   alt: "A two-step pathway. A colourless substance is turned into pigment by an enzyme made by gene E. Gene B then decides the colour: B underscore gives black and bb gives brown. An ee animal makes no enzyme and no pigment, so it is white.",
+   caption: "",
+   art: `<rect x="80" y="10" width="140" height="40" rx="8" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="150" y="36" text-anchor="middle">Colourless</text><path d="M150 52L150 84M146.2 77.0L150 84L153.8 77.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="160" y="74" text-anchor="start">enzyme from E</text><rect x="80" y="86" width="140" height="40" rx="8" fill="#f1ecf7" stroke="#6b4f8f" stroke-width="2"/><text x="150" y="112" text-anchor="middle">Pigment</text><path d="M150 128L150 160M146.2 153.0L150 160L153.8 153.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="160" y="150" text-anchor="start">gene B</text><rect x="14" y="162" width="128" height="40" rx="8" fill="#e6e6e6" stroke="#344958" stroke-width="2"/><text x="78" y="188" text-anchor="middle">B_ black</text><rect x="158" y="162" width="128" height="40" rx="8" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="222" y="188" text-anchor="middle">bb brown</text><text x="150" y="234" text-anchor="middle" font-weight="700">ee: no enzyme, so white</text>`
+  },
+  "epi/1": {
+   h: 156,
+   title: "Four genotype classes",
+   alt: "Four boxes for the genotype classes of EeBb crossed with EeBb: 9 E_B_, 3 E_bb, 3 eeB_ and 1 eebb. Their colours are left as question marks.",
+   caption: "Out of 16, as in any dihybrid cross.",
+   art: `<text x="150" y="20" text-anchor="middle">EeBb × EeBb</text><rect x="6" y="30" width="68" height="108" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="40" y="58" text-anchor="middle" font-weight="700">9</text><text x="40" y="86" text-anchor="middle">E_B_</text><text x="40" y="118" text-anchor="middle">?</text><rect x="79" y="30" width="68" height="108" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="113" y="58" text-anchor="middle" font-weight="700">3</text><text x="113" y="86" text-anchor="middle">E_bb</text><text x="113" y="118" text-anchor="middle">?</text><rect x="152" y="30" width="68" height="108" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="186" y="58" text-anchor="middle" font-weight="700">3</text><text x="186" y="86" text-anchor="middle">eeB_</text><text x="186" y="118" text-anchor="middle">?</text><rect x="225" y="30" width="68" height="108" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="259" y="58" text-anchor="middle" font-weight="700">1</text><text x="259" y="86" text-anchor="middle">eebb</text><text x="259" y="118" text-anchor="middle">?</text>`
+  },
+  "epi/2": {
+   h: 196,
+   title: "Masking changes the ratio",
+   alt: "The same four boxes coloured: 9 E_B_ black, 3 E_bb brown, 3 eeB_ white and 1 eebb white. A bracket joins the two white classes: 3 plus 1 is 4.",
+   caption: "ee masks gene B: 9 black : 3 brown : 4 white.",
+   art: `<text x="150" y="20" text-anchor="middle">EeBb × EeBb</text><rect x="6" y="30" width="68" height="108" rx="8" fill="#e6e6e6" stroke="#344958" stroke-width="2"/><text x="40" y="58" text-anchor="middle" font-weight="700">9</text><text x="40" y="86" text-anchor="middle">E_B_</text><text x="40" y="118" text-anchor="middle">black</text><rect x="79" y="30" width="68" height="108" rx="8" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="113" y="58" text-anchor="middle" font-weight="700">3</text><text x="113" y="86" text-anchor="middle">E_bb</text><text x="113" y="118" text-anchor="middle">brown</text><rect x="152" y="30" width="68" height="108" rx="8" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="186" y="58" text-anchor="middle" font-weight="700">3</text><text x="186" y="86" text-anchor="middle">eeB_</text><text x="186" y="118" text-anchor="middle">white</text><rect x="225" y="30" width="68" height="108" rx="8" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="259" y="58" text-anchor="middle" font-weight="700">1</text><text x="259" y="86" text-anchor="middle">eebb</text><text x="259" y="118" text-anchor="middle">white</text><path d="M152 146 V158 H286 V146" stroke="#344958" stroke-width="2" fill="none"/><text x="219" y="182" text-anchor="middle" font-weight="700">3 + 1 = 4</text>`
+  },
+  "epi/3": {
+   h: 196,
+   title: "Dominant epistasis",
+   alt: "Four boxes for WwYy crossed with WwYy, where any dominant W gives white: 9 W_Y_ white, 3 W_yy white, 3 wwY_ yellow and 1 wwyy green. A bracket joins the two white classes: 9 plus 3 is 12.",
+   caption: "A dominant allele masks the other gene: 12 : 3 : 1.",
+   art: `<text x="150" y="20" text-anchor="middle">WwYy × WwYy</text><rect x="6" y="30" width="68" height="108" rx="8" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="40" y="58" text-anchor="middle" font-weight="700">9</text><text x="40" y="86" text-anchor="middle">W_Y_</text><text x="40" y="118" text-anchor="middle">white</text><rect x="79" y="30" width="68" height="108" rx="8" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="113" y="58" text-anchor="middle" font-weight="700">3</text><text x="113" y="86" text-anchor="middle">W_yy</text><text x="113" y="118" text-anchor="middle">white</text><rect x="152" y="30" width="68" height="108" rx="8" fill="#fff3c4" stroke="#a08300" stroke-width="2"/><text x="186" y="58" text-anchor="middle" font-weight="700">3</text><text x="186" y="86" text-anchor="middle">wwY_</text><text x="186" y="118" text-anchor="middle">yellow</text><rect x="225" y="30" width="68" height="108" rx="8" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="259" y="58" text-anchor="middle" font-weight="700">1</text><text x="259" y="86" text-anchor="middle">wwyy</text><text x="259" y="118" text-anchor="middle">green</text><path d="M6 146 V158 H147 V146" stroke="#344958" stroke-width="2" fill="none"/><text x="76" y="182" text-anchor="middle" font-weight="700">9 + 3 = 12</text>`
+  },
+  "chi/0": {
+   h: 154,
+   title: "Observed and expected",
+   alt: "A table of 40 offspring. Tall: observed 28, expected 30. Dwarf: observed 12, expected 10.",
+   caption: "Expected counts come from the predicted ratio, here 3 : 1.",
+   art: `<text x="50" y="24" text-anchor="middle" font-weight="700"></text><text x="150" y="24" text-anchor="middle" font-weight="700">Observed</text><text x="250" y="24" text-anchor="middle" font-weight="700">Expected</text><path d="M6 36H294" stroke="#c9d3d0"/><text x="50" y="62" text-anchor="middle">Tall</text><text x="150" y="62" text-anchor="middle">28</text><text x="250" y="62" text-anchor="middle">30</text><path d="M6 74H294" stroke="#c9d3d0"/><text x="50" y="100" text-anchor="middle">Dwarf</text><text x="150" y="100" text-anchor="middle">12</text><text x="250" y="100" text-anchor="middle">10</text><text x="150" y="140" text-anchor="middle" font-weight="700">Is the difference due to chance?</text>`
+  },
+  "chi/1": {
+   h: 166,
+   title: "Expected counts",
+   alt: "A bar split three quarters to one quarter for 40 offspring. 40 times three quarters is 30. 40 times one quarter is 10.",
+   caption: "Multiply the total by each fraction of the ratio.",
+   art: `<text x="150" y="26" text-anchor="middle">40 offspring, ratio 3 : 1</text><rect x="20" y="44" width="195" height="40" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><rect x="215" y="44" width="65" height="40" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="117" y="70" text-anchor="middle">¾</text><text x="247" y="70" text-anchor="middle">¼</text><text x="150" y="120" text-anchor="middle">40 × ¾ = 30</text><text x="150" y="150" text-anchor="middle">40 × ¼ = 10</text>`
+  },
+  "chi/2": {
+   h: 154,
+   title: "Calculating χ²",
+   alt: "A table. First row: observed 28, expected 30, O minus E squared is 4, divided by E is 0.13. Second row: observed 12, expected 10, O minus E squared is 4, divided by E is left for you. Chi-squared is 0.13 plus the second value.",
+   caption: "Work out (O − E)² ÷ E for each category, then add.",
+   art: `<text x="40" y="24" text-anchor="middle" font-weight="700">O</text><text x="100" y="24" text-anchor="middle" font-weight="700">E</text><text x="175" y="24" text-anchor="middle" font-weight="700">(O−E)²</text><text x="255" y="24" text-anchor="middle" font-weight="700">÷ E</text><path d="M6 36H294" stroke="#c9d3d0"/><text x="40" y="62" text-anchor="middle">28</text><text x="100" y="62" text-anchor="middle">30</text><text x="175" y="62" text-anchor="middle">4</text><text x="255" y="62" text-anchor="middle">0.13</text><path d="M6 74H294" stroke="#c9d3d0"/><text x="40" y="100" text-anchor="middle">12</text><text x="100" y="100" text-anchor="middle">10</text><text x="175" y="100" text-anchor="middle">4</text><text x="255" y="100" text-anchor="middle">?</text><text x="150" y="140" text-anchor="middle" font-weight="700">χ² = 0.13 + ?</text>`
+  },
+  "chi/3": {
+   h: 150,
+   title: "Degrees of freedom",
+   alt: "Degrees of freedom equal the number of categories minus 1. A 3 to 1 ratio has 2 categories, so 1 degree of freedom. A 9 to 3 to 3 to 1 ratio is left for you.",
+   caption: "",
+   art: `<text x="150" y="30" text-anchor="middle">Degrees of freedom</text><text x="150" y="58" text-anchor="middle" font-weight="700">= categories − 1</text><text x="150" y="104" text-anchor="middle">3 : 1  →  2 − 1 = 1</text><text x="150" y="136" text-anchor="middle">9 : 3 : 3 : 1  →  ?</text>`
+  },
+  "chi/4": {
+   h: 204,
+   title: "Compare with the critical value",
+   alt: "A number line. The critical value 3.84, for 1 degree of freedom at p equals 0.05, divides it. Values below are not significant and the difference is due to chance; values above are significant. The calculated value 0.53 is marked below 3.84.",
+   caption: "",
+   art: `<path d="M20 80H280" stroke="#344958" stroke-width="3"/><rect x="20" y="62" width="160" height="36" fill="#e4f1ee" opacity=".7"/><rect x="180" y="62" width="100" height="36" fill="#f8efe1" opacity=".8"/><path d="M180 54V106" stroke="#a76125" stroke-width="3"/><text x="180" y="44" text-anchor="middle">3.84</text><circle cx="43" cy="80" r="7" fill="#32776d"/><text x="43" y="128" text-anchor="middle">0.53</text><text x="95" y="154" text-anchor="middle">not significant</text><text x="240" y="154" text-anchor="middle">significant</text><text x="150" y="190" text-anchor="middle">1 degree of freedom, p = 0.05</text>`
+  },
+  "act/0": {
+   h: 244,
+   title: "Active transport",
+   alt: "A membrane with a carrier protein. Molecules are few on the low-concentration side and many on the high-concentration side. An arrow shows the carrier moving a molecule from low to high concentration, using energy from ATP hydrolysed to ADP and phosphate.",
+   caption: "Against the concentration gradient, using a carrier protein and ATP.",
+   art: `<text x="150" y="22" text-anchor="middle">Low concentration</text><circle cx="55" cy="66" r="5" fill="#32776d"/><circle cx="219" cy="42" r="5" fill="#32776d"/><circle cx="149" cy="50" r="5" fill="#32776d"/><circle cx="189" cy="64" r="5" fill="#32776d"/><rect x="0" y="84" width="300" height="40" fill="#f8efe1"/><path d="M0 84H300M0 124H300" stroke="#a76125" stroke-width="2"/><rect x="88" y="76" width="44" height="56" rx="12" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><path d="M110 60L110 170M106.2 163.0L110 170L113.8 163.0" stroke="#32776d" stroke-width="3" fill="none"/><circle cx="37" cy="179" r="5" fill="#32776d"/><circle cx="46" cy="182" r="5" fill="#32776d"/><circle cx="64" cy="150" r="5" fill="#32776d"/><circle cx="21" cy="196" r="5" fill="#32776d"/><circle cx="38" cy="160" r="5" fill="#32776d"/><circle cx="90" cy="174" r="5" fill="#32776d"/><circle cx="79" cy="175" r="5" fill="#32776d"/><circle cx="183" cy="152" r="5" fill="#32776d"/><circle cx="205" cy="155" r="5" fill="#32776d"/><circle cx="159" cy="170" r="5" fill="#32776d"/><circle cx="279" cy="194" r="5" fill="#32776d"/><circle cx="257" cy="159" r="5" fill="#32776d"/><circle cx="225" cy="163" r="5" fill="#32776d"/><circle cx="174" cy="152" r="5" fill="#32776d"/><circle cx="180" cy="202" r="5" fill="#32776d"/><circle cx="266" cy="194" r="5" fill="#32776d"/><circle cx="262" cy="158" r="5" fill="#32776d"/><text x="150" y="232" text-anchor="middle">High concentration</text><text x="146" y="111" text-anchor="start">ATP → ADP + Pi</text>`
+  },
+  "act/1": {
+   h: 258,
+   title: "Co-transport",
+   alt: "A carrier protein in a membrane moves sodium ions and glucose together. Sodium ions move from high to low concentration, down their gradient. This carries glucose from low to high concentration, against its gradient.",
+   caption: "",
+   art: `<text x="150" y="22" text-anchor="middle">One carrier, two substances</text><rect x="0" y="90" width="300" height="40" fill="#f8efe1"/><path d="M0 90H300M0 130H300" stroke="#a76125" stroke-width="2"/><rect x="118" y="80" width="64" height="60" rx="12" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><path d="M132 48L132 186M128.2 179.0L132 186L135.8 179.0" stroke="#537a94" stroke-width="3" fill="none"/><text x="80" y="60" text-anchor="middle">Na⁺</text><text x="80" y="84" text-anchor="middle">high</text><text x="80" y="204" text-anchor="middle">low</text><path d="M168 186L168 48M171.8 55.0L168 48L164.2 55.0" stroke="#a76125" stroke-width="3" fill="none"/><text x="222" y="204" text-anchor="middle">glucose</text><text x="222" y="180" text-anchor="middle">high</text><text x="222" y="60" text-anchor="middle">low</text><text x="150" y="246" text-anchor="middle">Na⁺ moves down; glucose moves up</text>`
+  },
+  "act/2": {
+   h: 310,
+   title: "Glucose absorption in the ileum",
+   alt: "An epithelial cell between the lumen and the blood. 1: on the blood side, the sodium–potassium pump uses ATP to move sodium out and potassium in. 2: on the lumen side, a co-transporter moves sodium and glucose into the cell. 3: on the blood side, glucose leaves by facilitated diffusion. Inside the cell, sodium is low and glucose is high.",
+   caption: "glc = glucose.",
+   art: `<text x="40" y="22" text-anchor="middle">Lumen</text><text x="150" y="22" text-anchor="middle">Epithelial cell</text><text x="260" y="22" text-anchor="middle">Blood</text><rect x="80" y="34" width="140" height="210" rx="10" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><circle cx="80" cy="90" r="16" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="80" y="96" text-anchor="middle">2</text><circle cx="220" cy="90" r="16" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="220" y="96" text-anchor="middle">1</text><circle cx="220" cy="190" r="16" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="220" y="196" text-anchor="middle">3</text><path d="M30 80L60 84M52.5 86.9L60 84L53.5 79.3" stroke="#344958" stroke-width="2.5" fill="none"/><text x="30" y="66" text-anchor="middle">Na⁺</text><path d="M30 104L60 100M53.5 104.7L60 100L52.5 97.1" stroke="#a76125" stroke-width="2.5" fill="none"/><text x="30" y="128" text-anchor="middle">glc</text><path d="M238 82L282 82M275.0 85.8L282 82L275.0 78.2" stroke="#344958" stroke-width="2.5" fill="none"/><text x="262" y="70" text-anchor="middle">Na⁺</text><path d="M282 104L238 100M245.3 96.8L238 100L244.6 104.5" stroke="#a76125" stroke-width="2.5" fill="none"/><text x="262" y="126" text-anchor="middle">K⁺</text><path d="M238 190L282 190M275.0 193.8L282 190L275.0 186.2" stroke="#32776d" stroke-width="2.5" fill="none"/><text x="262" y="214" text-anchor="middle">glc</text><text x="150" y="150" text-anchor="middle">Na⁺ low</text><text x="150" y="174" text-anchor="middle">glucose high</text><text x="150" y="272" text-anchor="middle">1 pump (ATP)  2 co-transporter</text><text x="150" y="298" text-anchor="middle">3 facilitated diffusion</text>`
+  },
+  "tcell/0": {
+   h: 246,
+   title: "An antigen-presenting cell",
+   alt: "A phagocyte that has engulfed a pathogen, with the pathogen's antigens, shown as orange triangles, displayed on its cell-surface membrane.",
+   caption: "",
+   art: `<circle cx="150" cy="120" r="70" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="126" text-anchor="middle">Phagocyte</text><path d="M150 39L157 52L143 52Z" fill="#a76125" transform="rotate(0 150 46)"/><path d="M222 113L229 126L215 126Z" fill="#a76125" transform="rotate(90 222 120)"/><path d="M78 113L85 126L71 126Z" fill="#a76125" transform="rotate(-90 78 120)"/><path d="M150 187L157 200L143 200Z" fill="#a76125" transform="rotate(180 150 194)"/><text x="150" y="232" text-anchor="middle" font-weight="700">Pathogen antigens on its surface</text>`
+  },
+  "tcell/1": {
+   h: 244,
+   title: "A matching helper T cell",
+   alt: "An antigen-presenting cell with an antigen on its surface binds a helper T cell whose receptor is complementary to that antigen. Another T cell, with a receptor that does not fit, is not activated.",
+   caption: "",
+   art: `<circle cx="70" cy="120" r="52" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="70" y="126" text-anchor="middle">APC</text><path d="M122 113L129 126L115 126Z" fill="#a76125" transform="rotate(90 122 120)"/><path d="M132 108 L152 120 L132 132" stroke="#32776d" stroke-width="3" fill="none"/><circle cx="196" cy="120" r="40" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="196" y="126" text-anchor="middle">Helper T</text><circle cx="256" cy="40" r="26" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="256" y="46" text-anchor="middle">T</text><text x="256" y="82" text-anchor="middle">no fit</text><text x="150" y="206" text-anchor="middle">Only the T cell with a</text><text x="150" y="230" text-anchor="middle" font-weight="700">complementary receptor binds</text>`
+  },
+  "tcell/2": {
+   h: 248,
+   title: "Clonal expansion",
+   alt: "One activated helper T cell divides by mitosis to form a clone of identical T cells.",
+   caption: "",
+   art: `<circle cx="40" cy="120" r="26" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="40" y="126" text-anchor="middle">T</text><path d="M70 120L118 120M111.0 123.8L118 120L111.0 116.2" stroke="#344958" stroke-width="2.5" fill="none"/><text x="94" y="96" text-anchor="middle">mitosis</text><circle cx="160" cy="60" r="22" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="160" y="66" text-anchor="middle">T</text><circle cx="220" cy="60" r="22" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="220" y="66" text-anchor="middle">T</text><circle cx="160" cy="120" r="22" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="160" y="126" text-anchor="middle">T</text><circle cx="220" cy="120" r="22" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="220" y="126" text-anchor="middle">T</text><circle cx="160" cy="180" r="22" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="160" y="186" text-anchor="middle">T</text><circle cx="220" cy="180" r="22" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="220" y="186" text-anchor="middle">T</text><circle cx="276" cy="120" r="22" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="276" y="126" text-anchor="middle">T</text><text x="150" y="236" text-anchor="middle" font-weight="700">A clone of identical T cells</text>`
+  },
+  "tcell/3": {
+   h: 282,
+   title: "What activated helper T cells do",
+   alt: "An activated helper T cell, Th, stimulates three types of cell: phagocytes to engulf more pathogens, B cells to divide and make antibodies, and cytotoxic T cells, which kill infected body cells using perforin.",
+   caption: "",
+   art: `<circle cx="150" cy="36" r="26" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="150" y="42" text-anchor="middle">Th</text><path d="M150 62V226" stroke="#344958" stroke-width="2.5"/><rect x="8" y="84" width="284" height="40" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="110" text-anchor="middle">Phagocytes: engulf more</text><rect x="8" y="140" width="284" height="40" rx="8" fill="#f1ecf7" stroke="#6b4f8f" stroke-width="2"/><text x="150" y="166" text-anchor="middle">B cells: make antibodies</text><rect x="8" y="196" width="284" height="40" rx="8" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="150" y="222" text-anchor="middle">Cytotoxic T: kill infected cells</text><text x="150" y="268" text-anchor="middle">Cytotoxic T cells use perforin</text>`
+  },
+  "bcell/0": {
+   h: 244,
+   title: "Clonal selection",
+   alt: "Three B cells with differently shaped antibodies on their surfaces. Only the middle B cell's antibody is complementary to the antigen. It binds the antigen and, stimulated by a helper T cell (Th), is selected.",
+   caption: "",
+   art: `<text x="150" y="22" text-anchor="middle">Antigen</text><path d="M142 36 L158 36 L150 50 Z" fill="#a76125"/><circle cx="60" cy="110" r="26" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="60" y="116" text-anchor="middle">B</text><path d="M52 84 V72 H68 V84" stroke="#80938d" stroke-width="2.5" fill="none"/><circle cx="150" cy="110" r="26" fill="#f1ecf7" stroke="#6b4f8f" stroke-width="2"/><text x="150" y="116" text-anchor="middle">B</text><path d="M142 84 L150 70 L158 84" stroke="#6b4f8f" stroke-width="2.5" fill="none"/><circle cx="240" cy="110" r="26" fill="#fff" stroke="#80938d" stroke-width="2"/><text x="240" y="116" text-anchor="middle">B</text><path d="M231 84 Q240 66 249 84" stroke="#80938d" stroke-width="2.5" fill="none"/><text x="150" y="168" text-anchor="middle" font-weight="700">Complementary: selected</text><circle cx="240" cy="210" r="20" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="240" y="216" text-anchor="middle">Th</text><path d="M222 198L172 128M179.2 131.5L172 128L173.0 135.9" stroke="#32776d" stroke-width="2.5" fill="none"/>`
+  },
+  "bcell/1": {
+   h: 236,
+   title: "Plasma cells and memory cells",
+   alt: "The selected B cell divides by mitosis. Some daughter cells become plasma cells, which secrete antibodies. Others become memory cells, which stay in the body.",
+   caption: "",
+   art: `<circle cx="40" cy="120" r="26" fill="#f1ecf7" stroke="#6b4f8f" stroke-width="2"/><text x="40" y="126" text-anchor="middle">B</text><path d="M32 94 L40 80 L48 94" stroke="#6b4f8f" stroke-width="2.5" fill="none"/><path d="M70 120L104 120M97.0 123.8L104 120L97.0 116.2" stroke="#344958" stroke-width="2.5" fill="none"/><text x="82" y="88" text-anchor="middle">mitosis</text><circle cx="140" cy="64" r="26" fill="#f1ecf7" stroke="#6b4f8f" stroke-width="2"/><text x="140" y="70" text-anchor="middle">P</text><path d="M132 38 L140 24 L148 38" stroke="#6b4f8f" stroke-width="2.5" fill="none"/><text x="176" y="58" text-anchor="start">plasma cells</text><text x="176" y="82" text-anchor="start">make antibody</text><circle cx="140" cy="184" r="26" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="140" y="190" text-anchor="middle">M</text><path d="M132 158 L140 144 L148 158" stroke="#32776d" stroke-width="2.5" fill="none"/><text x="176" y="178" text-anchor="start">memory cells</text><text x="176" y="202" text-anchor="start">stay in body</text>`
+  },
+  "bcell/2": {
+   h: 248,
+   title: "Antibody structure",
+   alt: "An antibody: four polypeptide chains. Two heavy chains run side by side down the stem and into the arms, joined by disulfide bridges. A light chain lies on the outer side of each arm, joined to its heavy chain by a disulfide bridge. The variable regions at the tips of the arms form the two antigen-binding sites; the rest is the constant region.",
+   caption: "Four polypeptide chains: two heavy and two light, held together by disulfide bridges.",
+   art: `<g transform="translate(30 24) scale(0.8)"><path style="fill:none;stroke-linecap:round;stroke-width:9;stroke:#537a94" d="M141 230V128L110.2 69.5M159 230V128L189.8 69.5"/><path style="fill:none;stroke-linecap:round;stroke-width:9;stroke:#6b4f8f" d="M119.3 114.5L98.7 75.5M180.7 114.5L201.3 75.5"/><path style="fill:none;stroke-linecap:round;stroke-width:9;stroke:#c2410c" d="M110.2 69.5L100 50M189.8 69.5L200 50M98.7 75.5L88.5 56M201.3 75.5L211.5 56"/><path style="fill:none;stroke:#1f2a33;stroke-width:3;stroke-linecap:round" d="M145 137H155M145 146H155M125 102L116.5 106.5M175 102L183.5 106.5"/><path style="fill:none;stroke:#344958;stroke-width:2" d="M82 49Q85 36 99 40M218 49Q215 36 201 40"/></g><path d="M96 50L70 28M104 77L76 92M188 101L250 96M155 138L222 146M138 176L54 184M161 196L222 214" stroke="#344958" stroke-width="1.5" fill="none"/><text x="4" y="22" text-anchor="start">antigen-binding site</text><text x="4" y="96" text-anchor="start">variable</text><text x="4" y="114" text-anchor="start">region</text><text x="296" y="92" text-anchor="end">light</text><text x="296" y="110" text-anchor="end">chain</text><text x="296" y="146" text-anchor="end">disulfide</text><text x="296" y="164" text-anchor="end">bridge</text><text x="4" y="186" text-anchor="start">heavy</text><text x="4" y="204" text-anchor="start">chain</text><text x="296" y="214" text-anchor="end">constant</text><text x="296" y="232" text-anchor="end">region</text>`
+  },
+  "bcell/3": {
+   h: 270,
+   title: "Agglutination",
+   alt: "Three pathogens linked into a clump by Y-shaped antibodies. Each antibody binds one pathogen with each of its two antigen-binding sites.",
+   caption: "Phagocytes engulf the clump more easily.",
+   art: `<circle cx="70" cy="80" r="30" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><circle cx="230" cy="80" r="30" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><circle cx="150" cy="200" r="30" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><path d="M100 80L150 72L200 80M150 72V50M86.6 105L102.8 143.6L133.4 175M102.8 143.6L83.2 153.4M213.4 105L197.2 143.6L166.6 175M197.2 143.6L216.8 153.4" stroke="#537a94" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M49 59L40 34M219 155L232 164" stroke="#344958" stroke-width="1.5" fill="none"/><text x="4" y="26" text-anchor="start">pathogen</text><text x="296" y="180" text-anchor="end">antibody</text><text x="150" y="258" text-anchor="middle" font-weight="700">Pathogens clumped together</text>`
+  },
+  "bcell/4": {
+   h: 280,
+   title: "Primary and secondary responses",
+   alt: "A graph of antibody concentration against time. The primary response is slow and small. After a second infection, the secondary response is faster and much larger.",
+   caption: "",
+   art: `<path d="M40 20V220H290" stroke="#344958" stroke-width="2" fill="none"/><text transform="rotate(-90 26 120)" x="26" y="120" text-anchor="middle">antibody</text><path d="M50 218 C80 216 90 180 110 180 C130 180 140 216 170 216" stroke="#537a94" stroke-width="3" fill="none"/><path d="M180 218 C192 214 198 40 220 40 C240 40 250 200 286 210" stroke="#a76125" stroke-width="3" fill="none" stroke-dasharray="6 4"/><text x="110" y="166" text-anchor="middle">primary</text><text x="206" y="50" text-anchor="end">secondary</text><text x="288" y="244" text-anchor="end">time</text><path d="M176 222V230" stroke="#344958"/><text x="176" y="268" text-anchor="middle">second infection</text>`
+  },
+  "micro/0": {
+   h: 292,
+   title: "The magnification triangle",
+   alt: "A triangle split into three parts: I, image size, at the top; A, actual size, and M, magnification, at the bottom. Magnification equals image size divided by actual size.",
+   caption: "Cover the one you want: M = I ÷ A, A = I ÷ M, I = A × M.",
+   art: `<path d="M150 20 L270 220 L30 220 Z" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><path d="M70 150H230M150 150V220" stroke="#537a94" stroke-width="2"/><text x="150" y="124" text-anchor="middle" font-weight="700">I</text><text x="110" y="196" text-anchor="middle" font-weight="700">A</text><text x="190" y="196" text-anchor="middle" font-weight="700">M</text><text x="150" y="254" text-anchor="middle">I = image size, A = actual size</text><text x="150" y="280" text-anchor="middle">M = magnification</text>`
+  },
+  "micro/1": {
+   h: 310,
+   title: "Converting units",
+   alt: "A ladder of units. Millimetres to micrometres: multiply by 1000. Micrometres to nanometres: multiply by 1000. Going up the ladder, divide by 1000.",
+   caption: "Both sizes must be in the same unit before you divide.",
+   art: `<rect x="40" y="14" width="90" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="85" y="42" text-anchor="middle" font-weight="700">mm</text><rect x="40" y="104" width="90" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="85" y="132" text-anchor="middle" font-weight="700">µm</text><rect x="40" y="194" width="90" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="85" y="222" text-anchor="middle" font-weight="700">nm</text><path d="M150 50L150 118M146.2 111.0L150 118L153.8 111.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="162" y="88" text-anchor="start">× 1000</text><path d="M150 140L150 208M146.2 201.0L150 208L153.8 201.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="162" y="178" text-anchor="start">× 1000</text><text x="150" y="272" text-anchor="middle">To a smaller unit: × 1000</text><text x="150" y="298" text-anchor="middle">To a larger unit: ÷ 1000</text>`
+  },
+  "micro/2": {
+   h: 180,
+   title: "Resolution",
+   alt: "Two objects the same distance apart. With low resolution they blur into one. With high resolution they are seen as two separate objects.",
+   caption: "Resolution: the smallest distance apart two objects can be and still be seen as separate.",
+   art: `<text x="80" y="24" text-anchor="middle">Low resolution</text><text x="222" y="24" text-anchor="middle">High resolution</text><ellipse cx="80" cy="100" rx="50" ry="32" fill="#c9d3d0" opacity=".9"/><circle cx="66" cy="100" r="18" fill="#80938d" opacity=".7"/><circle cx="94" cy="100" r="18" fill="#80938d" opacity=".7"/><circle cx="202" cy="100" r="14" fill="#537a94"/><circle cx="242" cy="100" r="14" fill="#537a94"/><text x="80" y="164" text-anchor="middle">one blur</text><text x="222" y="164" text-anchor="middle">two objects</text>`
+  },
+  "micro/3": {
+   h: 228,
+   title: "TEM and SEM",
+   alt: "A table comparing electron microscopes. TEM gives a two-dimensional image, the highest resolution and needs thin specimens. SEM gives a three-dimensional image of the surface, lower resolution, and can use whole specimens. Both need a vacuum, so specimens must be dead.",
+   caption: "",
+   art: `<text x="62" y="24" text-anchor="middle" font-weight="700"></text><text x="168" y="24" text-anchor="middle" font-weight="700">TEM</text><text x="254" y="24" text-anchor="middle" font-weight="700">SEM</text><path d="M6 36H294" stroke="#c9d3d0"/><text x="62" y="62" text-anchor="middle">Image</text><text x="168" y="62" text-anchor="middle">2D</text><text x="254" y="62" text-anchor="middle">3D</text><path d="M6 74H294" stroke="#c9d3d0"/><text x="62" y="100" text-anchor="middle">Resolution</text><text x="168" y="100" text-anchor="middle">highest</text><text x="254" y="100" text-anchor="middle">lower</text><path d="M6 112H294" stroke="#c9d3d0"/><text x="62" y="138" text-anchor="middle">Specimen</text><text x="168" y="138" text-anchor="middle">thin</text><text x="254" y="138" text-anchor="middle">whole</text><text x="150" y="190" text-anchor="middle">Both need a vacuum, so</text><text x="150" y="214" text-anchor="middle">specimens must be dead</text>`
+  },
+  "hiv/0": {
+   h: 250,
+   title: "The structure of HIV",
+   alt: "A virus particle: an outer lipid envelope with attachment proteins sticking out; inside, a protein capsid holding two RNA strands and the enzyme reverse transcriptase.",
+   caption: "Not to scale.",
+   art: `<circle cx="150" cy="118" r="72" fill="#f8efe1" stroke="#a76125" stroke-width="3"/><path d="M216.5 145.6L229.5 150.9" stroke="#6b4f8f" stroke-width="4"/><circle cx="229.5" cy="150.9" r="6" fill="#6b4f8f"/><path d="M177.6 184.5L182.9 197.5" stroke="#6b4f8f" stroke-width="4"/><circle cx="182.9" cy="197.5" r="6" fill="#6b4f8f"/><path d="M122.4 184.5L117.1 197.5" stroke="#6b4f8f" stroke-width="4"/><circle cx="117.1" cy="197.5" r="6" fill="#6b4f8f"/><path d="M83.5 145.6L70.5 150.9" stroke="#6b4f8f" stroke-width="4"/><circle cx="70.5" cy="150.9" r="6" fill="#6b4f8f"/><path d="M83.5 90.4L70.5 85.1" stroke="#6b4f8f" stroke-width="4"/><circle cx="70.5" cy="85.1" r="6" fill="#6b4f8f"/><path d="M122.4 51.5L117.1 38.5" stroke="#6b4f8f" stroke-width="4"/><circle cx="117.1" cy="38.5" r="6" fill="#6b4f8f"/><path d="M177.6 51.5L182.9 38.5" stroke="#6b4f8f" stroke-width="4"/><circle cx="182.9" cy="38.5" r="6" fill="#6b4f8f"/><path d="M216.5 90.4L229.5 85.1" stroke="#6b4f8f" stroke-width="4"/><circle cx="229.5" cy="85.1" r="6" fill="#6b4f8f"/><path d="M150 70 L188 158 L112 158 Z" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><path d="M136 112q6 -8 12 0t12 0M136 126q6 -8 12 0t12 0" stroke="#32776d" stroke-width="3" fill="none"/><circle cx="150" cy="142" r="6" fill="#32776d"/><path d="M186 32L200 22M99 169L62 214M181 140L240 146M136 112L44 101M155 144L238 202" stroke="#344958" stroke-width="1.5" fill="none"/><text x="296" y="17" text-anchor="end">attachment protein</text><text x="4" y="232" text-anchor="start">lipid envelope</text><text x="296" y="152" text-anchor="end">capsid</text><text x="4" y="106" text-anchor="start">RNA</text><text x="296" y="214" text-anchor="end">reverse</text><text x="296" y="234" text-anchor="end">transcriptase</text>`
+  },
+  "hiv/1": {
+   h: 296,
+   title: "How HIV replicates",
+   alt: "Five steps. 1, an attachment protein binds to a CD4 receptor on a helper T cell. 2, the RNA and reverse transcriptase enter the cell. 3, reverse transcriptase makes DNA from the viral RNA. 4, the DNA is inserted into the cell's DNA. 5, the cell makes new viruses.",
+   caption: "",
+   art: `<rect x="8" y="14" width="284" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="28" y="42" text-anchor="middle" font-weight="700">1</text><text x="160" y="33" text-anchor="middle">Attachment protein binds</text><text x="160" y="51" text-anchor="middle">CD4 on a helper T cell</text><rect x="8" y="70" width="284" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="28" y="98" text-anchor="middle" font-weight="700">2</text><text x="160" y="89" text-anchor="middle">RNA and reverse</text><text x="160" y="107" text-anchor="middle">transcriptase enter</text><rect x="8" y="126" width="284" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="28" y="154" text-anchor="middle" font-weight="700">3</text><text x="160" y="145" text-anchor="middle">Reverse transcriptase</text><text x="160" y="163" text-anchor="middle">makes DNA from the RNA</text><rect x="8" y="182" width="284" height="44" rx="8" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="28" y="210" text-anchor="middle" font-weight="700">4</text><text x="160" y="201" text-anchor="middle">The DNA joins the cell's</text><text x="160" y="219" text-anchor="middle">DNA</text><rect x="8" y="238" width="284" height="44" rx="8" fill="#f7f9fa" stroke="#537a94" stroke-width="2"/><text x="28" y="266" text-anchor="middle" font-weight="700">5</text><text x="160" y="257" text-anchor="middle">The cell makes new</text><text x="160" y="275" text-anchor="middle">viruses</text>`
+  },
+  "hiv/2": {
+   h: 286,
+   title: "Indirect ELISA",
+   alt: "A well with antigen fixed to the bottom. A patient's antibody binds the antigen. A second antibody, joined to an enzyme, binds the patient's antibody. When substrate is added, the enzyme makes a colour change, showing the patient's antibody is present.",
+   caption: "Wash between each step so unbound antibodies are removed.",
+   art: `<path d="M20 30 V210 H140 V30" stroke="#537a94" stroke-width="3" fill="#f7f9fa"/><text x="80" y="236" text-anchor="middle">Well</text><path d="M70 210 l10 -14 l10 14 Z" fill="#a76125"/><text x="154" y="206" text-anchor="start">antigen</text><path d="M80 196 V172 M80 172 L68 158 M80 172 L92 158" stroke="#537a94" stroke-width="4" fill="none"/><text x="154" y="172" text-anchor="start">patient antibody</text><path d="M80 150 V128 M80 128 L68 114 M80 128 L92 114" stroke="#6b4f8f" stroke-width="4" fill="none"/><circle cx="80" cy="104" r="8" fill="#32776d"/><text x="154" y="104" text-anchor="start">2nd antibody</text><text x="154" y="128" text-anchor="start">with enzyme</text><text x="150" y="272" text-anchor="middle" font-weight="700">Substrate added: colour = positive</text>`
+  },
+  "sexl/0": {
+   h: 262,
+   title: "Sex chromosomes",
+   alt: "A female has two X chromosomes. A male has one X and a shorter Y chromosome. Genes on the X chromosome therefore have two alleles in females and one in males.",
+   caption: "",
+   art: `<text x="80" y="22" text-anchor="middle">Female</text><text x="220" y="22" text-anchor="middle">Male</text><rect x="45" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="55" y="182" text-anchor="middle" font-weight="700">X</text><rect x="95" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="105" y="182" text-anchor="middle" font-weight="700">X</text><rect x="190" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="200" y="182" text-anchor="middle" font-weight="700">X</text><rect x="240" y="40" width="20" height="60" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="250" y="122" text-anchor="middle" font-weight="700">Y</text><text x="150" y="226" text-anchor="middle">Males have one X: one allele</text><text x="150" y="250" text-anchor="middle">of each X-linked gene</text>`
+  },
+  "sexl/1": {
+   h: 262,
+   title: "Writing sex-linked genotypes",
+   alt: "A carrier female has one X with the dominant allele H and one with the recessive allele h: XᴴXʰ. An affected male has one X, carrying h, and a Y: XʰY.",
+   caption: "The allele is written as a superscript on the X.",
+   art: `<text x="80" y="22" text-anchor="middle">Carrier female</text><text x="222" y="22" text-anchor="middle">Affected male</text><rect x="45" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="55" y="182" text-anchor="middle" font-weight="700">X</text><rect x="45" y="70" width="20" height="10" fill="#a76125"/><text x="71" y="80" text-anchor="start" font-weight="700">Xᴴ</text><rect x="108" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="118" y="182" text-anchor="middle" font-weight="700">X</text><rect x="108" y="70" width="20" height="10" fill="#a76125"/><text x="134" y="80" text-anchor="start" font-weight="700">Xʰ</text><rect x="190" y="40" width="20" height="120" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="200" y="182" text-anchor="middle" font-weight="700">X</text><rect x="190" y="70" width="20" height="10" fill="#a76125"/><text x="216" y="80" text-anchor="start" font-weight="700">Xʰ</text><rect x="252" y="40" width="20" height="60" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="262" y="122" text-anchor="middle" font-weight="700">Y</text><text x="150" y="226" text-anchor="middle"></text><text x="80" y="250" text-anchor="middle" font-weight="700">XᴴXʰ</text><text x="222" y="250" text-anchor="middle" font-weight="700">XʰY</text>`
+  },
+  "sexl/2": {
+   h: 262,
+   title: "A sex-linked cross",
+   alt: "A Punnett square for a carrier mother, XᴴXʰ, and an unaffected father, XᴴY. The four boxes are XᴴXᴴ daughter, XᴴY son, XᴴXʰ carrier daughter and XʰY affected son.",
+   caption: "Each box has a chance of ¼.",
+   art: `<text x="116" y="24" text-anchor="middle" font-weight="700">Xᴴ</text><text x="206" y="24" text-anchor="middle" font-weight="700">Y</text><text x="40" y="74" text-anchor="middle" font-weight="700">Xᴴ</text><text x="40" y="154" text-anchor="middle" font-weight="700">Xʰ</text><rect x="70" y="36" width="92" height="80" fill="#f7f9fa" stroke="#537a94" stroke-width="1.5"/><text x="116" y="70" text-anchor="middle" font-weight="700">XᴴXᴴ</text><text x="116" y="94" text-anchor="middle">daughter</text><rect x="162" y="36" width="92" height="80" fill="#f7f9fa" stroke="#537a94" stroke-width="1.5"/><text x="208" y="70" text-anchor="middle" font-weight="700">XᴴY</text><text x="208" y="94" text-anchor="middle">son</text><rect x="70" y="116" width="92" height="80" fill="#f7f9fa" stroke="#537a94" stroke-width="1.5"/><text x="116" y="150" text-anchor="middle" font-weight="700">XᴴXʰ</text><text x="116" y="174" text-anchor="middle">carrier</text><rect x="162" y="116" width="92" height="80" fill="#f8efe1" stroke="#a76125" stroke-width="1.5"/><text x="208" y="150" text-anchor="middle" font-weight="700">XʰY</text><text x="208" y="174" text-anchor="middle">affected</text><text x="150" y="226" text-anchor="middle">Father's gametes along the top,</text><text x="150" y="250" text-anchor="middle">mother's down the side</text>`
+  },
+  "mono/0": {
+   h: 236,
+   title: "Alleles at a locus",
+   alt: "A pair of homologous chromosomes. The same gene sits at the same position, its locus, on both. One chromosome carries allele T and the other allele t.",
+   caption: "",
+   art: `<text x="150" y="22" text-anchor="middle">A homologous pair</text><rect x="106" y="40" width="18" height="150" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="106" y="105" width="18" height="10" fill="#32776d"/><text x="137" y="116" text-anchor="start" font-weight="700">T</text><rect x="176" y="40" width="18" height="150" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><rect x="176" y="105" width="18" height="10" fill="#a76125"/><text x="207" y="116" text-anchor="start" font-weight="700">t</text><path d="M60 115H96" stroke="#344958" stroke-width="2"/><text x="56" y="108" text-anchor="end">same</text><text x="56" y="130" text-anchor="end">locus</text><text x="150" y="222" text-anchor="middle" font-weight="700">T and t: two alleles of one gene</text>`
+  },
+  "mono/1": {
+   h: 156,
+   title: "Gametes carry one allele",
+   alt: "A Tt parent makes gametes with T or t, half each. A tt parent makes only t gametes.",
+   caption: "",
+   art: `<text x="80" y="24" text-anchor="middle" font-weight="700">Tt parent</text><text x="222" y="24" text-anchor="middle" font-weight="700">tt parent</text><path d="M80 36L50 70M51.8 62.2L50 70L57.5 67.3" stroke="#344958" stroke-width="2.5" fill="none"/><path d="M80 36L110 70M102.5 67.3L110 70L108.2 62.2" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="27.0" y="76" width="46" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="50" y="98" text-anchor="middle" font-weight="700">T</text><rect x="87.0" y="76" width="46" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="110" y="98" text-anchor="middle" font-weight="700">t</text><path d="M222 36L222 70M218.2 63.0L222 70L225.8 63.0" stroke="#344958" stroke-width="2.5" fill="none"/><rect x="199.0" y="76" width="46" height="32" rx="16" fill="#fff" stroke="#537a94" stroke-width="2"/><text x="222" y="98" text-anchor="middle" font-weight="700">t</text><text x="80" y="140" text-anchor="middle">T and t: ½ each</text><text x="222" y="140" text-anchor="middle">only t</text>`
+  },
+  "codom/0": {
+   h: 196,
+   title: "ABO blood groups",
+   alt: "A table. Genotypes IᴬIᴬ and IᴬIᴼ give blood group A. IᴮIᴮ and IᴮIᴼ give group B. IᴬIᴮ gives group AB. IᴼIᴼ gives group O.",
+   caption: "Iᴬ and Iᴮ are codominant; Iᴼ is recessive to both.",
+   art: `<text x="90" y="24" text-anchor="middle" font-weight="700">Genotype</text><text x="230" y="24" text-anchor="middle" font-weight="700">Blood group</text><path d="M6 36H294" stroke="#c9d3d0"/><text x="90" y="62" text-anchor="middle">IᴬIᴬ, IᴬIᴼ</text><text x="230" y="62" text-anchor="middle">A</text><path d="M6 74H294" stroke="#c9d3d0"/><text x="90" y="100" text-anchor="middle">IᴮIᴮ, IᴮIᴼ</text><text x="230" y="100" text-anchor="middle">B</text><path d="M6 112H294" stroke="#c9d3d0"/><text x="90" y="138" text-anchor="middle">IᴬIᴮ</text><text x="230" y="138" text-anchor="middle">AB</text><path d="M6 150H294" stroke="#c9d3d0"/><text x="90" y="176" text-anchor="middle">IᴼIᴼ</text><text x="230" y="176" text-anchor="middle">O</text>`
+  },
+  "sel/0": {
+   h: 300,
+   title: "Two types of selection",
+   alt: "Two graphs of how common each phenotype is. Directional selection: after selection, the dashed curve has shifted towards one extreme. Stabilising selection: after selection, the dashed curve is narrower and taller around the middle; the average stays the same.",
+   caption: "",
+   art: `<text x="150" y="20" text-anchor="middle">Directional selection</text><path d="M20 120H280" stroke="#344958" stroke-width="2"/><path d="M20 118 L26 118 L33 118 L40 118 L46 118 L52 117 L59 117 L66 115 L72 114 L78 111 L85 108 L92 103 L98 96 L104 89 L111 80 L118 70 L124 60 L130 51 L137 44 L144 40 L150 38 L156 40 L163 44 L170 51 L176 60 L182 70 L189 80 L196 89 L202 96 L208 103 L215 108 L222 111 L228 114 L234 115 L241 117 L248 117 L254 118 L260 118 L267 118 L274 118 L280 118" fill="none" stroke="#537a94" stroke-width="3"/><path d="M20 118 L26 118 L33 118 L40 118 L46 118 L52 118 L59 118 L66 118 L72 118 L78 118 L85 118 L92 118 L98 117 L104 117 L111 115 L118 114 L124 111 L130 108 L137 103 L144 96 L150 89 L156 80 L163 70 L170 60 L176 51 L182 44 L189 40 L196 38 L202 40 L208 44 L215 51 L222 60 L228 70 L234 80 L241 89 L248 96 L254 103 L260 108 L267 111 L274 114 L280 115" fill="none" stroke="#a76125" stroke-width="3" stroke-dasharray="6 4"/><path d="M150 50L196 50M189.0 53.8L196 50L189.0 46.2" stroke="#a76125" stroke-width="2.5" fill="none"/><text x="150" y="160" text-anchor="middle">Stabilising selection</text><path d="M20 262H280" stroke="#344958" stroke-width="2"/><path d="M20 260 L26 260 L33 260 L40 260 L46 260 L52 259 L59 259 L66 258 L72 257 L78 255 L85 252 L92 249 L98 244 L104 238 L111 231 L118 224 L124 217 L130 210 L137 205 L144 201 L150 200 L156 201 L163 205 L170 210 L176 217 L182 224 L189 231 L196 238 L202 244 L208 249 L215 252 L222 255 L228 257 L234 258 L241 259 L248 259 L254 260 L260 260 L267 260 L274 260 L280 260" fill="none" stroke="#537a94" stroke-width="3"/><path d="M20 260 L26 260 L33 260 L40 260 L46 260 L52 260 L59 260 L66 260 L72 260 L78 260 L85 260 L92 260 L98 259 L104 257 L111 252 L118 243 L124 229 L130 211 L137 191 L144 176 L150 170 L156 176 L163 191 L170 211 L176 229 L182 243 L189 252 L196 257 L202 259 L208 260 L215 260 L222 260 L228 260 L234 260 L241 260 L248 260 L254 260 L260 260 L267 260 L274 260 L280 260" fill="none" stroke="#a76125" stroke-width="3" stroke-dasharray="6 4"/><text x="150" y="288" text-anchor="middle">Solid: before · dashed: after</text>`
+  },
+  // END step-lesson figures
   "hardy/0": {
-   title: "Recessive phenotype and q²",
-   alt: "Under Hardy–Weinberg equilibrium and complete dominance, the recessive phenotype has genotype aa, with frequency q squared. A nine percent recessive phenotype frequency is 0.09, so q squared is 0.09.",
-   caption: "Start with the recessive phenotype: under the stated assumptions it represents aa, or q². Convert 9% to 0.09.",
-   art: `<text x="150" y="30" text-anchor="middle">Recessive phenotype</text><path d="M150 42v29m-6-7 6 7 6-7" stroke="#344958" stroke-width="3" fill="none"/><rect x="65" y="81" width="170" height="52" rx="9" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="150" y="113" text-anchor="middle">Genotype aa · q²</text><path d="M150 145v29m-6-7 6 7 6-7" stroke="#344958" stroke-width="3" fill="none"/><text x="150" y="209" text-anchor="middle">9% = 0.09</text><text x="150" y="243" text-anchor="middle">q² = 0.09</text>`
+   h: 170,
+   title: "Letters for allele frequencies",
+   alt: "A gene pool of 7 A and 3 a. The letter p stands for the frequency of the dominant allele A. The letter q stands for the frequency of the recessive allele a. p plus q equals 1.",
+   caption: "p and q are just names for the two allele frequencies.",
+   art: `<rect x="14" y="10" width="272" height="42" rx="10" fill="#fff" stroke="#80938d" stroke-width="2" stroke-dasharray="5 4"/><circle cx="33" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="33" y="36" text-anchor="middle">A</text><circle cx="59" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="59" y="36" text-anchor="middle">A</text><circle cx="85" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="85" y="36" text-anchor="middle">A</text><circle cx="111" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="111" y="36" text-anchor="middle">A</text><circle cx="137" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="137" y="36" text-anchor="middle">A</text><circle cx="163" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="163" y="36" text-anchor="middle">A</text><circle cx="189" cy="31" r="11" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="189" y="36" text-anchor="middle">A</text><circle cx="215" cy="31" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="215" y="36" text-anchor="middle">a</text><circle cx="241" cy="31" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="241" y="36" text-anchor="middle">a</text><circle cx="267" cy="31" r="11" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="267" y="36" text-anchor="middle">a</text><text x="150" y="84" text-anchor="middle"><tspan class="hwc-p">p</tspan> = frequency of A (dominant)</text><text x="150" y="112" text-anchor="middle"><tspan class="hwc-q">q</tspan> = frequency of a (recessive)</text><text x="150" y="148" text-anchor="middle" font-weight="700"><tspan class="hwc-p">p</tspan> + <tspan class="hwc-q">q</tspan> = 1</text>`
   },
   "hardy/1": {
-   title: "Find the allele frequency",
-   alt: "The recessive genotype frequency q squared is 0.09. Taking its square root gives recessive allele frequency q equals 0.3.",
-   caption: "Take the square root to move from genotype frequency q² to allele frequency q.",
-   art: `<text x="150" y="54" text-anchor="middle">Recessive genotype frequency</text><text x="150" y="91" text-anchor="middle">q² = 0.09</text><path d="M150 109v39m-6-7 6 7 6-7" stroke="#32776d" stroke-width="3" fill="none"/><text x="150" y="180" text-anchor="middle">Square root</text><text x="150" y="224" text-anchor="middle">q = √0.09 = 0.3</text><text x="150" y="256" text-anchor="middle">Recessive allele frequency</text>`
+   title: "Two equations",
+   caption: "",
+   // HTML, not a drawing: each term is a button that explains itself.
+   html: `<div class="hw-eqs"><div class="hw-box hw-box-alleles"><span class="hw-label">Alleles</span><p class="hw-line"><button type="button" class="hw-term hw-p" aria-label="p: what it means" data-meaning="<strong>p</strong> is the frequency of the dominant allele (A): the proportion of all the alleles of this gene in the gene pool that are A. For example, p = 0.7 means 70% of the alleles are A.">p</button> + <button type="button" class="hw-term hw-q" aria-label="q: what it means" data-meaning="<strong>q</strong> is the frequency of the recessive allele (a): the proportion of all the alleles of this gene in the gene pool that are a. For example, q = 0.3 means 30% of the alleles are a.">q</button> = <button type="button" class="hw-term hw-one" aria-label="1 in p + q = 1: what it means" data-meaning="<strong>1</strong> means 100% of the alleles of this gene in the gene pool. Every copy is A or a, so the two allele frequencies add up to 100%: p + q = 1.">1</button></p></div><div class="hw-box hw-box-genotypes"><span class="hw-label">Genotypes</span><p class="hw-line"><button type="button" class="hw-term hw-p2" aria-label="p squared: what it means" data-meaning="<strong>p²</strong> is the frequency of homozygous dominant individuals (AA): p × p, because both alleles are A.">p²</button> + <button type="button" class="hw-term hw-pq" aria-label="2pq: what it means" data-meaning="<strong>2pq</strong> is the frequency of heterozygous individuals (Aa), the carriers. Aa can form two ways: A from the mother and a from the father, or a from the mother and A from the father. So pq + qp = 2pq.">2pq</button> + <button type="button" class="hw-term hw-q2" aria-label="q squared: what it means" data-meaning="<strong>q²</strong> is the frequency of homozygous recessive individuals (aa): q × q, because both alleles are a. These individuals show the recessive phenotype.">q²</button> = <button type="button" class="hw-term hw-one" aria-label="1 in p² + 2pq + q² = 1: what it means" data-meaning="<strong>1</strong> means 100% of the population. Every individual is AA, Aa or aa, so the three genotype frequencies add up to 100%: p² + 2pq + q² = 1.">1</button></p></div><p class="hw-meaning" aria-live="polite">Tap or point to a term to see what it means.</p></div>`
   },
   "hardy/2": {
-   title: "Calculate heterozygote frequency",
-   alt: "Recessive allele frequency q is 0.3. Because p plus q equals one, p is 0.7. Heterozygote frequency is 2 p q, or two times 0.7 times 0.3, which equals 0.42 or 42 percent.",
-   caption: "Find p from p + q = 1, then use both allele frequencies in 2pq.",
-   art: `<text x="150" y="35" text-anchor="middle">q = 0.3</text><text x="150" y="75" text-anchor="middle">p = 1 − 0.3 = 0.7</text><path d="M150 87v29m-6-7 6 7 6-7" stroke="#344958" stroke-width="3" fill="none"/><text x="150" y="155" text-anchor="middle">Heterozygotes · 2pq</text><text x="150" y="192" text-anchor="middle">2 × 0.7 × 0.3</text><text x="150" y="230" text-anchor="middle">= 0.42 = 42%</text>`
+   h: 130,
+   title: "From q to p",
+   alt: "p plus q equals 1. q equals 0.3. p equals 1 minus 0.3, left for you to work out.",
+   caption: "The two allele frequencies always add to 1.",
+   art: `<text x="150" y="32" text-anchor="middle"><tspan class="hwc-p">p</tspan> + <tspan class="hwc-q">q</tspan> = 1</text><text x="150" y="66" text-anchor="middle"><tspan class="hwc-q">q</tspan> = 0.3</text><text x="150" y="104" text-anchor="middle" font-weight="700"><tspan class="hwc-p">p</tspan> = 1 − 0.3 = ?</text>`
   },
   "hardy/3": {
-   title: "Check the genotype frequencies",
-   alt: "Under the model, dominant homozygotes p squared have frequency 0.49, heterozygotes 2 p q 0.42, and recessive homozygotes q squared 0.09. These three genotype frequencies add to one.",
-   caption: "Add the three genotype frequencies to check that they total 1. Multiply by population size only when a number of individuals is needed.",
-   art: `<text x="150" y="30" text-anchor="middle">Genotype frequencies</text><rect x="25" y="57" width="250" height="46" rx="6" fill="#e4f1ee" stroke="#32776d"/><text x="150" y="86" text-anchor="middle">p² = 0.49</text><rect x="25" y="116" width="250" height="46" rx="6" fill="#edf1f6" stroke="#537a94"/><text x="150" y="145" text-anchor="middle">2pq = 0.42</text><rect x="25" y="175" width="250" height="46" rx="6" fill="#f8efe1" stroke="#a76125"/><text x="150" y="204" text-anchor="middle">q² = 0.09</text><text x="150" y="258" text-anchor="middle">Total = 1.00</text>`
+   h: 168,
+   title: "Each genotype has its own term",
+   alt: "Three rows. AA, homozygous dominant, has frequency p squared. Aa, heterozygous, has frequency 2pq. aa, homozygous recessive, has frequency q squared.",
+   caption: "Each term is the frequency (share) of one genotype in the population.",
+   art: `<rect x="6" y="10" width="288" height="44" rx="9" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="34" y="38" text-anchor="middle" font-weight="700">AA</text><text x="150" y="38" text-anchor="middle" font-size="14">homozygous dominant</text><text x="262" y="38" text-anchor="middle" font-weight="700"><tspan class="hwc-p2">p²</tspan></text><rect x="6" y="62" width="288" height="44" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="34" y="90" text-anchor="middle" font-weight="700">Aa</text><text x="150" y="90" text-anchor="middle" font-size="14">heterozygous</text><text x="262" y="90" text-anchor="middle" font-weight="700"><tspan class="hwc-pq">2pq</tspan></text><rect x="6" y="114" width="288" height="44" rx="9" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="34" y="142" text-anchor="middle" font-weight="700">aa</text><text x="150" y="142" text-anchor="middle" font-size="14">homozygous recessive</text><text x="262" y="142" text-anchor="middle" font-weight="700"><tspan class="hwc-q2">q²</tspan></text>`
+  },
+  "hardy/4": {
+   h: 170,
+   title: "Putting numbers into the terms",
+   alt: "With p equal to 0.7 and q equal to 0.3: AA is p squared, 0.7 times 0.7, which is 0.49. Aa is 2pq, 2 times 0.7 times 0.3, left for you to work out. aa is q squared, 0.3 times 0.3, which is 0.09.",
+   caption: "Squaring means multiplying a number by itself. Don't forget the 2 in 2pq.",
+   art: `<text x="150" y="24" text-anchor="middle" font-weight="700"><tspan class="hwc-p">p</tspan> = 0.7,  <tspan class="hwc-q">q</tspan> = 0.3</text><text x="30" y="66" text-anchor="middle" font-weight="700">AA</text><text x="82" y="66" text-anchor="middle"><tspan class="hwc-p2">p²</tspan></text><text x="180" y="66" text-anchor="middle" font-size="15">0.7 × 0.7</text><text x="266" y="66" text-anchor="middle" font-size="15">= 0.49</text><text x="30" y="110" text-anchor="middle" font-weight="700">Aa</text><text x="82" y="110" text-anchor="middle"><tspan class="hwc-pq">2pq</tspan></text><text x="180" y="110" text-anchor="middle" font-size="15">2 × 0.7 × 0.3</text><text x="266" y="110" text-anchor="middle" font-size="15">= ?</text><text x="30" y="154" text-anchor="middle" font-weight="700">aa</text><text x="82" y="154" text-anchor="middle"><tspan class="hwc-q2">q²</tspan></text><text x="180" y="154" text-anchor="middle" font-size="15">0.3 × 0.3</text><text x="266" y="154" text-anchor="middle" font-size="15">= 0.09</text>`
+  },
+  "hardy/5": {
+   h: 136,
+   title: "The genotypes add up to 1",
+   alt: "AA plus Aa plus aa is everyone in the population, so p squared plus 2pq plus q squared equals 1. 0.49 plus an unknown plus 0.09 equals 1.",
+   caption: "Every individual is AA, Aa or aa.",
+   art: `<text x="150" y="30" text-anchor="middle">AA + Aa + aa = everyone</text><text x="150" y="70" text-anchor="middle" font-weight="700"><tspan class="hwc-p2">p²</tspan> + <tspan class="hwc-pq">2pq</tspan> + <tspan class="hwc-q2">q²</tspan> = 1</text><text x="150" y="116" text-anchor="middle">0.49 + ? + 0.09 = 1</text>`
+  },
+  "hardy/6": {
+   h: 184,
+   title: "Allele or genotype?",
+   alt: "Two boxes. Allele frequencies are p and q. Genotype frequencies are p squared, 2pq and q squared.",
+   caption: "A squared term or a 2pq is always about genotypes (individuals), not alleles.",
+   art: `<rect x="10" y="14" width="130" height="156" rx="10" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="75" y="40" text-anchor="middle" font-weight="700">Allele</text><text x="75" y="62" text-anchor="middle" font-size="13">frequencies</text><text x="75" y="106" text-anchor="middle"><tspan class="hwc-p">p</tspan></text><text x="75" y="138" text-anchor="middle"><tspan class="hwc-q">q</tspan></text><rect x="160" y="14" width="130" height="156" rx="10" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="225" y="40" text-anchor="middle" font-weight="700">Genotype</text><text x="225" y="62" text-anchor="middle" font-size="13">frequencies</text><text x="225" y="98" text-anchor="middle"><tspan class="hwc-p2">p²</tspan></text><text x="225" y="126" text-anchor="middle"><tspan class="hwc-pq">2pq</tspan></text><text x="225" y="154" text-anchor="middle"><tspan class="hwc-q2">q²</tspan></text>`
+  },
+  "hardy/7": {
+   h: 198,
+   title: "Who shows the recessive phenotype?",
+   alt: "Three boxes. AA has the dominant phenotype and frequency p squared. Aa has the dominant phenotype and frequency 2pq. aa has the recessive phenotype and frequency q squared. 9% of the population show the recessive phenotype.",
+   caption: "Change 9% to a decimal: 9 ÷ 100 = 0.09. A frequency of 1 is 100%, so 0.09 is 9%.",
+   art: `<text x="150" y="18" text-anchor="middle" font-size="14">Phenotype shown by each genotype</text><rect x="6" y="28" width="90" height="98" rx="9" fill="#e4f1ee" stroke="#32776d" stroke-width="2"/><text x="51" y="54" text-anchor="middle" font-weight="700">AA</text><text x="51" y="84" text-anchor="middle">dominant</text><text x="51" y="113" text-anchor="middle"><tspan class="hwc-p2">p²</tspan></text><rect x="105" y="28" width="90" height="98" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="54" text-anchor="middle" font-weight="700">Aa</text><text x="150" y="84" text-anchor="middle">dominant</text><text x="150" y="113" text-anchor="middle"><tspan class="hwc-pq">2pq</tspan></text><rect x="204" y="28" width="90" height="98" rx="9" fill="#f8efe1" stroke="#a76125" stroke-width="2"/><text x="249" y="54" text-anchor="middle" font-weight="700">aa</text><text x="249" y="84" text-anchor="middle">recessive</text><text x="249" y="113" text-anchor="middle"><tspan class="hwc-q2">q²</tspan></text><text x="150" y="156" text-anchor="middle">9% show the recessive phenotype</text><text x="150" y="184" text-anchor="middle" font-weight="700">Which term equals 0.09?</text>`
+  },
+  "hardy/8": {
+   h: 160,
+   title: "From q² to q",
+   alt: "q squared equals 0.09. q equals the square root of 0.09, left for you to work out. The square root is the number that gives 0.09 when multiplied by itself.",
+   caption: "",
+   art: `<text x="150" y="34" text-anchor="middle"><tspan class="hwc-q2">q²</tspan> = 0.09</text><path d="M150 48L150 82M146.2 75.0L150 82L153.8 75.0" stroke="#344958" stroke-width="2.5" fill="none"/><text x="178" y="70" text-anchor="start" font-size="14">square root</text><text x="150" y="114" text-anchor="middle" font-weight="700"><tspan class="hwc-q">q</tspan> = √0.09 = ?</text><text x="150" y="146" text-anchor="middle" font-size="14">? × ? = 0.09</text>`
+  },
+  "hardy/9": {
+   h: 170,
+   title: "Carriers",
+   alt: "Carriers are heterozygous, genotype Aa, with frequency 2pq. 2pq equals 2 times 0.7 times 0.3, left for you to work out.",
+   caption: "",
+   art: `<rect x="70" y="14" width="160" height="58" rx="9" fill="#edf1f6" stroke="#537a94" stroke-width="2"/><text x="150" y="38" text-anchor="middle" font-weight="700">Carriers: Aa</text><text x="150" y="60" text-anchor="middle" font-size="14">frequency <tspan class="hwc-pq">2pq</tspan></text><text x="150" y="106" text-anchor="middle" font-weight="700"><tspan class="hwc-pq">2pq</tspan> = 2 × 0.7 × 0.3 = ?</text><text x="150" y="146" text-anchor="middle" font-size="14"><tspan class="hwc-p">p</tspan> = 0.7, <tspan class="hwc-q">q</tspan> = 0.3</text>`
+  },
+  "hardy/10": {
+   h: 150,
+   title: "From a frequency to a number",
+   alt: "The frequency of carriers is 0.42. The population is 500 people. The number of carriers is 0.42 times 500, left for you to work out.",
+   caption: "Multiply by the population size only when the question asks how many individuals. For a percentage, multiply the frequency by 100: 0.42 is 42%.",
+   art: `<text x="150" y="32" text-anchor="middle">Frequency of carriers = 0.42</text><text x="150" y="64" text-anchor="middle">Population = 500</text><text x="150" y="110" text-anchor="middle" font-weight="700">Number = 0.42 × 500 = ?</text>`
+  },
+  "hardy/11": {
+   title: "Move q and watch the genotypes",
+   caption: "The bar shows the whole population as 1 (100%).",
+   html: `<div class="hw-live" data-hw-live><label class="hw-live-label">Frequency of the recessive allele, <span class="hwc-q">q</span>: <output data-out="q">0.30</output><input type="range" min="0.05" max="0.95" step="0.05" value="0.3" aria-label="Frequency of the recessive allele, q"></label><table class="hw-live-table"><caption class="sr-only">Allele and genotype frequencies for the chosen q</caption><tbody><tr><th scope="row"><span class="hwc-p">p</span></th><td>allele A</td><td data-out="p">0.70</td></tr><tr><th scope="row"><span class="hwc-q">q</span></th><td>allele a</td><td data-out="qq">0.30</td></tr><tr><th scope="row"><span class="hwc-p2">p²</span></th><td>AA</td><td data-out="AA">0.49</td></tr><tr><th scope="row"><span class="hwc-pq">2pq</span></th><td>Aa (carriers)</td><td data-out="Aa">0.42</td></tr><tr><th scope="row"><span class="hwc-q2">q²</span></th><td>aa</td><td data-out="aa">0.09</td></tr></tbody></table><div class="hw-live-bar" aria-hidden="true"><span class="hw-seg hw-seg-AA" style="width:49%"></span><span class="hw-seg hw-seg-Aa" style="width:42%"></span><span class="hw-seg hw-seg-aa" style="width:9%"></span></div><p class="hw-live-note" data-out="note" aria-live="polite"></p></div>`
+  },
+  "hardy/12": {
+   title: "Estimate q from a sample",
+   caption: "Simulated population. You can see phenotypes only, as in a real survey.",
+   html: `<div class="hw-sample" data-hw-sample><label>Sample size <select><option value="50">50 individuals</option><option value="200">200 individuals</option><option value="1000">1000 individuals</option></select></label><div class="hw-sample-buttons"><button type="button" class="btn" data-act="take">Take a sample</button><button type="button" class="btn" data-act="reveal">Show the true q</button><button type="button" class="btn" data-act="new">New population</button></div><div class="hw-sample-out" aria-live="polite"><p>Take a sample to see an estimate of q.</p></div><ul class="hw-sample-log" aria-label="Your estimates so far"></ul></div>`
   }
  };
  window.ALevelGuidedFigures = {render(family,index) {
   const f=figures[family+"/"+index]; if(!f)return "";
-  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 290" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c${["osmosis", "dihybrid", "hardy"].includes(family) || (family === "pressures" && index === 0) ? ";max-width:320px;margin:auto" : ""}">${f.art}</svg></div><figcaption>${f.caption}</figcaption></figure>`;
+  if(f.html)return `<figure class="kc-visual hw-figure"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact">${f.html}</div>${f.caption ? `<figcaption>${f.caption}</figcaption>` : ""}</figure>`;
+  return `<figure class="kc-visual"><div class="kc-visual-heading"><strong>${f.title}</strong></div><div class="kc-visual-art kc-visual-art-compact"><svg viewBox="0 0 300 ${f.h||290}" role="img" aria-label="${f.alt}" xmlns="http://www.w3.org/2000/svg" style="font:16px system-ui,sans-serif;fill:#233e4c${["osmosis", "dihybrid", "hardy"].includes(family) || (family === "pressures" && index === 0) ? ";max-width:320px;margin:auto" : ""}">${f.art}</svg></div>${f.caption ? `<figcaption>${f.caption}</figcaption>` : ""}</figure>`;
  }};
+})();
+
+// Hardy–Weinberg terms: tap, click, hover or focus a term to show its meaning under the equations.
+(function () {
+ function show(term) {
+  const box = term.closest(".hw-eqs");
+  if (!box) return;
+  box.querySelectorAll(".hw-term[aria-pressed]").forEach(other => other.removeAttribute("aria-pressed"));
+  term.setAttribute("aria-pressed", "true");
+  const meaning = box.querySelector(".hw-meaning");
+  meaning.innerHTML = term.dataset.meaning;
+  meaning.className = "hw-meaning " + [...term.classList].find(name => name !== "hw-term" && name.startsWith("hw-"));
+ }
+ if (typeof document === "undefined") return;
+ for (const type of ["click", "focusin", "mouseover"])
+  document.addEventListener(type, event => {
+   const term = event.target.closest?.(".hw-term");
+   if (term) show(term);
+  });
+})();
+
+// Hardy–Weinberg live slider and sampling figures (moved from the retired explorer page, December 2026).
+(function () {
+ if (typeof document === "undefined") return;
+ const f = (x, d = 2) => x.toFixed(d);
+ function live(root) {
+  const q = Math.round(parseFloat(root.querySelector("input").value) * 100) / 100, p = 1 - q;
+  const g = {AA: p * p, Aa: 2 * p * q, aa: q * q};
+  const out = name => root.querySelector(`[data-out="${name}"]`);
+  out("q").textContent = f(q); out("p").textContent = f(p); out("qq").textContent = f(q);
+  for (const k of ["AA", "Aa", "aa"]) { out(k).textContent = f(g[k]); root.querySelector(".hw-seg-" + k).style.width = (g[k] * 100) + "%"; }
+  out("note").textContent = `aa (recessive phenotype): ${f(g.aa * 100, 0)}% of the population. Carriers (Aa): ${f(g.Aa * 100, 0)}%.`;
+ }
+ function sample(root, act) {
+  const st = root._hw || (root._hw = {});
+  if (act === "new" || st.q == null) { st.q = Math.round((0.1 + Math.floor(Math.random() * 9) * 0.05) * 100) / 100; root.querySelector(".hw-sample-log").innerHTML = ""; }
+  const box = root.querySelector(".hw-sample-out");
+  if (act === "new") { box.innerHTML = "<p>A new population is ready. Take a sample.</p>"; return; }
+  if (act === "reveal") { box.insertAdjacentHTML("beforeend", `<p><strong>True q for this population: ${f(st.q)}.</strong> Compare it with your estimates.</p>`); return; }
+  const n = parseInt(root.querySelector("select").value, 10), aa = st.q * st.q;
+  let rec = 0; for (let i = 0; i < n; i++) if (Math.random() < aa) rec++;
+  const q2 = rec / n, qe = Math.sqrt(q2);
+  box.innerHTML = `<p>Sample of <strong>${n}</strong>: <strong>${rec}</strong> show the recessive phenotype.</p><p><span class="hwc-q2">q²</span> = ${rec} ÷ ${n} = ${f(q2, 3)}, so <span class="hwc-q">q</span> = √${f(q2, 3)} = <strong>${f(qe)}</strong>.</p>`;
+  root.querySelector(".hw-sample-log").insertAdjacentHTML("beforeend", `<li>${n} individuals: q ≈ ${f(qe)}</li>`);
+ }
+ document.addEventListener("input", e => { const r = e.target.closest?.("[data-hw-live]"); if (r) live(r); });
+ document.addEventListener("click", e => { const b = e.target.closest?.("[data-hw-sample] [data-act]"); if (b) sample(b.closest("[data-hw-sample]"), b.dataset.act); });
+ const css = document.createElement("style");
+ css.textContent = `.hw-live label,.hw-sample label{display:block;font-weight:600;margin:.25rem 0 .5rem}.hw-live input[type=range]{display:block;width:100%;margin-top:.35rem;accent-color:#b0461a}.hw-live-table{border-collapse:collapse;width:100%;margin:.25rem 0}.hw-live .hw-live-table th,.hw-live .hw-live-table td{padding:.2rem .4rem;border:0;border-bottom:1px solid #d8dfdc;text-align:left;background:none}.hw-live .hw-live-table td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.hw-live-bar{display:flex;height:18px;border-radius:6px;overflow:hidden;margin:.5rem 0}.hw-seg-AA{background:#2a5aa6}.hw-seg-Aa{background:#7b3c9e}.hw-seg-aa{background:#a3264f}.hw-live-note{margin:.25rem 0 0}.hw-sample select{margin-left:.4rem;font:inherit}.hw-sample-buttons{display:flex;flex-wrap:wrap;gap:.5rem;margin:.5rem 0}.hw-sample-out p{margin:.3rem 0}.hw-sample-log{margin:.3rem 0 0;padding-left:1.2rem}`;
+ document.head.append(css);
 })();

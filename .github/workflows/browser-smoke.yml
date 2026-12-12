@@ -18,6 +18,22 @@ permissions:
   contents: read
 
 jobs:
+  human-biology-skin:
+    runs-on: ubuntu-24.04
+    # Kept apart from chromium-checks so that job stays inside its time limit.
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chromium test runner
+        run: |
+          npm install --no-save playwright@1.56.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Check Human Biology skin contrast in dark and light
+        run: node scripts/check-human-biology-skin.mjs
+
   chromium-checks:
     runs-on: ubuntu-24.04
     # The full route suite and fresh browser installation can exceed 18 minutes.
@@ -43,6 +59,12 @@ jobs:
         run: node scripts/check-revision-table-layout.mjs
       - name: Test A-level Topic 1 learning routes
         run: node scripts/check-alevel-topic1-routes.mjs
+      - name: Check A-level Topic 1 scientific precision
+        run: node scripts/check-alevel-topic1-precision.mjs
+      - name: Check A-level ATP assay and synthase precision
+        run: node scripts/check-alevel-atp-precision.mjs
+      - name: Test A-level polymer and enzyme evidence
+        run: node scripts/check-alevel-polymer-evidence.mjs
       - name: Test A-level Topic 2 learning routes
         run: node scripts/check-alevel-topic2-routes.mjs
       - name: Test A-level immunity accuracy and returns
@@ -51,14 +73,51 @@ jobs:
         run: node scripts/check-alevel-immunity-learning.mjs
       - name: Test A-level fractionation learning
         run: node scripts/check-alevel-fractionation.mjs
+      - name: Test A-level fractionation evidence
+        run: node scripts/check-alevel-fractionation-evidence.mjs
+      - name: Test A-level ADH evidence
+        run: node scripts/check-alevel-adh-evidence.mjs
       - name: Check mitotic-index assumptions
         run: node scripts/check-mitotic-assumptions.mjs
+      - name: Test A-level haemoglobin evidence
+        run: node scripts/check-haemoglobin-evidence.mjs
+      - name: Test A-level haemoglobin route returns
+        run: node scripts/check-haemoglobin-integrated.mjs
       - name: Test A-level Topic 3 learning routes
         run: node scripts/check-alevel-topic3-routes.mjs
       - name: Test A-level Topic 4 learning routes
         run: node scripts/check-alevel-topic4-routes.mjs
+      - name: Test Topic 4 strand-to-protein learning and evidence
+        run: |
+          node scripts/check-gene-expression-learn.mjs
+          node scripts/check-gene-expression-challenge.mjs
+          node scripts/check-gene-expression-integration.mjs
       - name: Test A-level Topic 5 learning routes
         run: node scripts/check-alevel-topic5-routes.mjs
+      - name: Check A-level productivity scientific precision
+        run: node scripts/check-alevel-productivity-precision.mjs
+      - name: Test productivity and farming evidence
+        run: node scripts/check-alevel-productivity-evidence.mjs
+      - name: Test enzyme-rate evidence
+        run: |
+          node scripts/check-alevel-enzyme-evidence.mjs
+          node scripts/check-enzyme-integration.mjs
+      - name: Test HIV intervention evidence
+        run: node scripts/check-alevel-hiv-evidence.mjs
+      - name: Check retina scientific precision
+        run: node scripts/check-alevel-retina-precision.mjs
+      - name: Check inhibitor scientific precision
+        run: node scripts/check-alevel-inhibitor-precision.mjs
+      - name: Check phage scientific precision
+        run: node scripts/check-alevel-phage-precision.mjs
+      - name: Test transect evidence
+        run: |
+          node scripts/check-alevel-transect-evidence.mjs
+          node scripts/check-transect-integration.mjs
+      - name: Test auxin concentration evidence
+        run: |
+          node scripts/check-alevel-auxin-evidence.mjs
+          node scripts/check-auxin-integration.mjs
       - name: Test A-level energy transfers practice
         run: node scripts/check-alevel-energy-transfers.mjs
       - name: Test A-level nutrient-cycle learning and practice
@@ -67,12 +126,22 @@ jobs:
         run: |
           node scripts/check-alevel-probe-screening.mjs
           node scripts/check-alevel-probe-integration.mjs
+      - name: Test population evidence practice
+        run: node scripts/check-alevel-population-evidence.mjs
+      - name: Test replication evidence practice
+        run: node scripts/check-alevel-replication-evidence.mjs
+      - name: Test neural signalling evidence practice
+        run: node scripts/check-alevel-neural-evidence.mjs
       - name: Test A-level Topic 7 learning routes
         run: node scripts/check-alevel-topic7-routes.mjs
+      - name: Test A-level speciation precision
+        run: node scripts/check-alevel-speciation-precision.mjs
       - name: Check topic skills disclosure
         run: node scripts/check-topic-skills-disclosure.mjs
       - name: Test embedded lesson videos
         run: node scripts/check-lesson-media.mjs
+      - name: Test lesson animations
+        run: node scripts/check-lesson-animations.mjs
       - name: Test PhET Neuron links
         run: node scripts/check-phet-neuron.mjs
       - name: Test A-level Topic 7 Learn journeys
@@ -80,11 +149,14 @@ jobs:
       - name: Test A-level Family trees Learn
         run: node scripts/check-alevel-family-trees.mjs
       - name: Test A-level Topic 7 navigation journeys
-        run: node scripts/check-alevel-topic7-navigation.mjs
+        run: |
+          node scripts/check-alevel-topic7-navigation.mjs
+          node scripts/check-topic-section-navigation.mjs
       - name: Test A-level Topic 6 learning routes and precision
         run: |
           node scripts/check-alevel-topic6-routes.mjs
           node scripts/check-alevel-topic6-precision.mjs
+          node scripts/check-alevel-topic6-answer-returns.mjs
       - name: Test A-level pilot transfers
         run: node scripts/check-alevel-pilot-transfer.mjs
       - name: Test A-level practical activities
@@ -113,12 +185,26 @@ jobs:
         run: node scripts/check-plant-transport-pilot.mjs
       - name: Test A-level Topic 8 learning routes
         run: node scripts/check-alevel-topic8-routes.mjs
+      - name: Check A-level Topic 8 gene-technology precision
+        run: node scripts/check-alevel-topic8-precision.mjs
+      - name: Check the A-level CRAS profile is up to date
+        run: node scripts/alevel-cras-profile.mjs --check
+      - name: Test A-level Punnett, flow-diagram and table questions
+        run: node scripts/check-alevel-new-formats.mjs
+      - name: Test A-level genetic fingerprint evidence
+        run: node scripts/check-alevel-fingerprint-evidence.mjs
       - name: Test muscle contraction simulation
         run: node scripts/check-muscle-contraction.mjs
       - name: Test required-practical navigation
         run: |
+          node scripts/check-lesson-resume.mjs
+          node scripts/check-take-home.mjs
+          node scripts/check-alevel-take-home.mjs
+          node scripts/check-ks3-take-home.mjs
           node scripts/check-practical-navigation.mjs
           node scripts/check-rp6-evidence.mjs
+      - name: Test RP5 heart-dissection evidence
+        run: node scripts/check-rp5-heart-evidence.mjs
       - name: Test RP7 chromatography simulation
         run: |
           node scripts/check-rp7-chromatography.mjs
@@ -140,8 +226,12 @@ jobs:
         run: node scripts/check-rp11-simulation.mjs
       - name: Test RP11 Catch up return
         run: node scripts/check-rp11-catchup-return.mjs
+      - name: Test RP11 Challenge and practice routes
+        run: node scripts/check-rp11-challenge-routes.mjs
       - name: Test A-level vocabulary support
-        run: node scripts/check-alevel-vocabulary.mjs
+        run: |
+          node scripts/check-alevel-vocabulary.mjs
+          node scripts/check-glucose-carrier-vocabulary.mjs
       - name: Test vocabulary across courses
         run: node scripts/check-site-vocabulary.mjs
       - name: Test science dictionary and personal flashcards
@@ -188,6 +278,16 @@ jobs:
         run: node scripts/check-ks3-energy-light-electricity-routes.mjs
       - name: Test KS3 guided and written practice
         run: node scripts/check-ks3-learn-practice.mjs
+      - name: Test KS3 shared writing routes
+        run: node scripts/check-ks3-shared-writing.mjs
+      - name: Test KS3 practice flow
+        run: node scripts/check-ks3-practice-flow.mjs
+      - name: Test longer KS3 lesson journeys
+        run: node scripts/check-ks3-long-journeys.mjs
+      - name: Test Year 9 lesson structure
+        run: node scripts/check-ks3-year9-structure.mjs
+      - name: Test Year 9 enquiries
+        run: node scripts/check-ks3-year9-enquiries.mjs
       - name: Test KS3 Help restoration
         run: node scripts/check-ks3-help-return.mjs
       - name: Test KS3 Learn return to question

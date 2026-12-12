@@ -9,7 +9,7 @@ const browser = await chromium.launch(!existsSync(chromium.executablePath()) && 
 const root = `${base}/human-biology/`;
 const key = scope => `narajos-human-challenge-v2-session-revise-f170/${scope}`;
 const cases = [
-  {section:'2.2.1', scope:'focus-system-hierarchy', label:/cells.*tissues.*organs.*systems/i, origin:'catchup/f170/2.2.1/1', target:'catchup/f170/2.2.1', teaching:/cells.*tissues.*organs.*systems/i},
+  {section:'2.2.1', scope:'focus-system-hierarchy', label:/cells.*tissues.*organs.*systems/i, origin:'catchup/f170/2.2.1', target:'catchup/f170/2.2.1?review=1', teaching:/cells.*tissues.*organs.*systems/i},
   {section:'2.2.2', scope:'p-phys-homeostasis-cross', label:/oxygen.*working muscle/i, origin:'catchup/f170/2.2.2/1', target:'catchup/f170/2.2.2?review=3', teaching:/blood.*muscle/i},
   {section:'2.2.3', scope:'focus-ventilation', label:/calculat.*pulmonary ventilation/i, origin:'catchup/f170/2.2.3/1', target:'catchup/f170/2.2.3?review=2', teaching:/6\.0 L per minute/i}
 ];
@@ -64,7 +64,7 @@ try {
         const before=await saved(page,item.scope);
         assert.equal(before.phase,'feedback');
         const prompt=await page.locator('.k-question-paper h1').innerText(), feedback=await page.locator('.k-feedback').innerText();
-        await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter'); await page.locator('#leave-confirm').press('Enter');
+        await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');
         await page.locator('.k-catchup-concept').waitFor();
         assert.equal(new URL(page.url()).hash,`#${item.target}`,`${item.section} opens targeted teaching`);
         await page.getByText(item.teaching).first().waitFor({state:'visible'});
@@ -76,7 +76,7 @@ try {
         assert.equal(await page.locator('.k-question-paper h1').innerText(),prompt); assert.equal(await page.locator('.k-feedback').innerText(),feedback);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'phone viewport fits');
         const learn=page.getByRole('navigation',{name:'Learning routes'}).getByRole('link',{name:'Learn',exact:true});
-        assert.equal(await learn.getAttribute('href'),`#${item.origin}`); await learn.press('Enter'); await page.locator('#leave-confirm').press('Enter');
+        assert.equal(await learn.getAttribute('href'),`#${item.origin}`); await learn.press('Enter');
         await page.locator('.k-catchup-concept').waitFor(); assert.equal(new URL(page.url()).hash,`#${item.origin}`,'Learn opens the originating step');
       } finally { await page.close(); }
     }
@@ -94,13 +94,13 @@ try {
       const draft='Ventilation renews alveolar air and blood carries oxygen to working muscle.';
       await page.locator('#k-written').fill(draft);
       await page.getByRole('link',{name:'Reteach',exact:true}).press('Enter');
-      await page.locator('#leave-confirm').press('Enter');
       await page.locator('.k-catchup-concept').waitFor();
       assert.equal(new URL(page.url()).hash,'#catchup/f170/2.2.2?review=3','written question opens the worked explanation');
-      const carbonDioxide=page.getByText(/Carbon dioxide produced by respiring muscle cells diffuses into the blood\. Blood carries it back to the lungs, where it diffuses into the alveoli and is breathed out\./);
+      const carbonDioxide=page.getByText(/Carbon dioxide produced by respiring muscle cells diffuses into the blood\./);
       await carbonDioxide.waitFor({state:'visible'});
-      const target=page.locator('[data-hb-model-step="3"] [aria-current="step"]');
-      assert(await target.evaluate(el=>document.activeElement===el),'Reteach focuses the relevant worked-example step');
+      // 2.2.2 is a one-page lesson: Reteach focuses the teaching section for that worked step.
+      const target=page.locator('.hb-seq-input[data-hb-review~="3"]');
+      assert(await target.evaluate(el=>document.activeElement===el),'Reteach focuses the relevant teaching section');
       await page.locator('[data-hb-resume]').press('Enter');
       const restored=page.locator('#k-written'); await restored.waitFor({state:'visible'});
       assert.equal(await restored.inputValue(),draft,'Reteach restores the editable written draft');
