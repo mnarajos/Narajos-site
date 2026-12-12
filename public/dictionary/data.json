@@ -3841,7 +3841,7 @@
       "id": "SCI-1109",
       "term": "denaturation",
       "sense": "enzymes",
-      "definition": "The permanent change in the shape of a protein, such as an enzyme, so that it stops working; high temperature and extreme pH can cause it.",
+      "definition": "A change in a protein’s three-dimensional structure that disrupts its function, for example when heat or extreme pH disrupts bonds maintaining its shape. It can be reversible or irreversible.",
       "subject": "Biology",
       "courses": [
         "alevel-biology"
