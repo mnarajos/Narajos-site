@@ -81,6 +81,9 @@ try {
     let visited = 0, measured = 0, light = 0, active = 0;
 
     async function contrast(page, label) {
+      // Measure resting colours, not the hover colour left by the last click.
+      await page.mouse.move(0, 0);
+      await page.waitForTimeout(200);
       const found = await page.evaluate(async () => (await axe.run({ runOnly: ["color-contrast"] })).violations
         .flatMap(rule => rule.nodes.map(node => `${node.target.join(" ").slice(0, 120)} :: ${(node.any[0]?.message || "").slice(0, 110)}`)));
       for (const item of found) issues.push(`${label} :: ${item}`);
