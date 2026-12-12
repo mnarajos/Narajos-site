@@ -132,28 +132,62 @@ function cartModel(work) {
 }
 
 function respiration(root) {
-  const mito = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="21" ry="11" fill="#f3c27a" stroke="${rust}" stroke-width="2"/>` +
-    `<path d="M${x - 12} ${y}q3-7 6 0t6 0t6 0t6 0" fill="none" stroke="${rust}" stroke-width="1.8"/>`;
-  const cell = root
-    ? `<rect x="30" y="70" width="260" height="94" rx="12" fill="#d6ecdd" stroke="${teal}" stroke-width="6"/>`
-    : `<rect x="20" y="70" width="280" height="94" rx="40" fill="#f3ded9" stroke="${rust}" stroke-width="3"/>` +
-      [104, 120, 136, 152, 168, 184, 200, 216, 232, 248, 264].map(x => `<line x1="${x}" y1="79" x2="${x}" y2="155" stroke="#e5c2b8" stroke-width="6"/>`).join("");
-  const top = root ? 81 : 89, nx = root ? 74 : 62;
-  const mitochondria = root ? [[150, 92], [130, 140], [190, 118]] : [[150, 100], [210, 134], [252, 102], [130, 140]];
-  return picture(root ? "Inside a root cell" : "Inside a muscle cell",
-    diagram("In " + (root ? "a root cell" : "a muscle cell") + ", oxygen and glucose enter the cell. Aerobic respiration happens mostly in the mitochondria. Carbon dioxide and water leave the cell. The cell also has a nucleus.", `
-    ${cell}
-    <ellipse cx="${nx}" cy="117" rx="30" ry="22" fill="#e1ccea" stroke="${violet}" stroke-width="2.5"/>${circle(nx,117,7,"#b99acb",violet,1.5)}
-    ${mitochondria.map(([x, y]) => mito(x, y)).join("")}
-    ${text(42,22,"Oxygen",red,17)}${text(272,22,"Glucose",teal,17)}
-    ${arrow(42,32,42,69,red)}${arrow(272,32,272,69,teal)}
-    ${text(160,22,"Mitochondrion",rust,17)}${line(150,29,150,top,ink,1.5)}${circle(150,top,2.5,ink,ink)}
-    ${arrow(165,168,165,200,ink)}${arrow(278,166,278,200,blue)}
-    ${text(165,223,"Carbon dioxide",ink,17)}${text(278,223,"Water",blue,17)}
-    ${text(46,223,"Nucleus",violet,17)}${line(54,189,nx,141,ink,1.5)}${circle(nx,141,2.5,ink,ink)}
-    `,320,236),
-    root ? "Oxygen reaches the root cell from the soil. Aerobic respiration, mostly in the mitochondria, transfers energy for the cell’s activities."
-      : "Oxygen and glucose arrive in the blood. Aerobic respiration, mostly in the mitochondria, transfers energy for muscle cell activities.");
+  // Colour belongs to the drawing. Labels and label lines are black, thin and straight. Substances that
+  // move in or out are thick coloured arrows that cross the membrane (and the wall in a plant cell).
+  const gold = "#a77b12";
+  const label = (x1, y1, x2, y2) => line(x1, y1, x2, y2, ink, 1.3);
+  const block = (x1, y1, x2, y2, color, w = 6) => {
+    const length = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / length, uy = (y2 - y1) / length;
+    const nx = -uy, ny = ux, head = 2.4 * w, half = 1.5 * w, neck = length - head;
+    const point = (along, across) => `${(x1 + ux * along + nx * across).toFixed(1)} ${(y1 + uy * along + ny * across).toFixed(1)}`;
+    return `<path d="M${point(0, -w / 2)}L${point(neck, -w / 2)}L${point(neck, -half)}L${point(length, 0)}L${point(neck, half)}L${point(neck, w / 2)}L${point(0, w / 2)}Z" fill="${color}" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>`;
+  };
+  const mito = (x, y, turn = 0, size = 1) => `<g transform="translate(${x} ${y}) rotate(${turn}) scale(${size})">` +
+    `<ellipse rx="12" ry="6.5" fill="#f3c27a" stroke="${rust}" stroke-width="1.8"/>` +
+    `<path d="M-7 0q2-4 4 0t4 0t4 0t4 0" fill="none" stroke="${rust}" stroke-width="1.4"/></g>`;
+  const dna = (x, y, width, flip = 1) => `<path d="M${x} ${y}q${width / 8} ${-8 * flip} ${width / 4} 0t${width / 4} 0t${width / 4} 0t${width / 4} 0" fill="none" stroke="${violet}" stroke-width="1.8" stroke-linecap="round"/>`;
+  if (!root) {
+    const cell = `<path d="M14 112C66 46 254 46 306 112C254 178 66 178 14 112Z" fill="#f3ded9" stroke="${rust}" stroke-width="3"/>`;
+    const nucleus = `<ellipse cx="160" cy="112" rx="36" ry="22" fill="#e1ccea" stroke="${violet}" stroke-width="2.5"/>` +
+      dna(134, 104, 52) + dna(138, 113, 52, -1) + dna(134, 122, 52);
+    const mitochondria = [[98, 88, -8], [82, 114, 0], [102, 130, 8], [106, 108, 4], [222, 88, 8], [238, 114, 0], [218, 130, -8], [214, 108, -4], [160, 82, 0], [138, 147, 0]]
+      .map(([x, y, turn]) => mito(x, y, turn, 1.05)).join("");
+    return picture("Inside a muscle cell",
+      diagram("A long, spindle-shaped muscle cell. Oxygen and glucose enter through the cell membrane. The nucleus contains DNA and is surrounded by many mitochondria, where aerobic respiration happens mostly. Carbon dioxide leaves through the cell membrane.", `
+      ${cell}${nucleus}${mitochondria}
+      ${block(46, 34, 46, 106, red)}${block(124, 34, 124, 88, teal)}${block(248, 124, 248, 182, ink)}
+      ${text(46, 20, "Oxygen", ink, 17)}${text(124, 20, "Glucose", ink, 17)}
+      ${text(248, 206, "Carbon dioxide", ink, 17)}
+      ${text(314, 20, "Cell membrane", ink, 17, "end")}${label(256, 28, 258, 80)}
+      ${text(8, 240, "Mitochondrion", ink, 17, "start")}${label(60, 224, 96, 134)}
+      ${text(196, 240, "Nucleus", ink, 17)}${label(180, 224, 166, 134)}
+      `, 320, 252),
+      "Oxygen and glucose arrive in the blood. Aerobic respiration, mostly in the many mitochondria, transfers energy for muscle cell activities.");
+  }
+  const outline = (i) => {
+    const l = 92 + i, r = 192 - i, t = 56 + i, b = 166 - i, hl = 116 + i, hr = 168 - i, tip = 306 - i, rr = 26 - i;
+    return `M${l + 14} ${t}H${r - 14}Q${r} ${t} ${r} ${t + 14}V${b - 14}Q${r} ${b} ${r - 14} ${b}H${hr}V${tip - rr}A${rr} ${rr} 0 0 1 ${hl} ${tip - rr}V${b}H${l + 14}Q${l} ${b} ${l} ${b - 14}V${t + 14}Q${l} ${t} ${l + 14} ${t}Z`;
+  };
+  const cellDrawing = `
+    <path d="${outline(0)}" fill="#d6ecdd" stroke="${teal}" stroke-width="6" stroke-linejoin="round"/>
+    <path d="${outline(7)}" fill="none" stroke="#3b8a68" stroke-width="1.8" stroke-linejoin="round"/>
+    <rect x="112" y="78" width="60" height="74" rx="18" fill="#dfeaf6" stroke="#7fa5cc" stroke-width="1.8"/>
+    ${[[105, 100, 90], [105, 130, 90], [179, 98, 90], [179, 128, 90], [156, 196, 90], [156, 228, 90]].map(([x, y, turn]) => mito(x, y, turn, .8)).join("")}
+    <ellipse cx="142" cy="282" rx="17" ry="12" fill="#e1ccea" stroke="${violet}" stroke-width="2.2"/>${dna(130, 280, 24)}${dna(130, 287, 24, -1)}`;
+  const drawing = `<g transform="translate(-16 0)">${cellDrawing}</g>
+    ${block(92, 34, 92, 80, teal)}${block(156, 80, 156, 24, ink)}
+    ${block(14, 188, 126, 188, red)}${block(14, 220, 126, 220, blue)}${block(14, 252, 126, 252, gold)}
+    ${text(92, 20, "Glucose", ink, 17)}${text(172, 36, "Carbon dioxide", ink, 17, "start")}
+    ${text(12, 176, "Oxygen", ink, 17, "start")}${text(12, 208, "Water", ink, 17, "start")}${text(12, 240, "Minerals", ink, 17, "start")}
+    ${text(186, 74, "Cell wall", ink, 17, "start")}${label(183, 67, 178, 80)}
+    ${text(186, 106, "Cell membrane", ink, 17, "start")}${label(183, 100, 169, 114)}
+    ${text(186, 140, "Vacuole", ink, 17, "start")}${label(183, 135, 150, 135)}
+    ${text(186, 200, "Mitochondrion", ink, 17, "start")}${label(183, 195, 147, 195)}
+    ${text(186, 240, "Root hair", ink, 17, "start")}${label(183, 235, 155, 235)}
+    ${text(186, 286, "Nucleus", ink, 17, "start")}${label(183, 281, 144, 281)}`;
+  return picture("Inside a root hair cell",
+    diagram("A root hair cell has a cell wall, a cell membrane and a large vacuole, and a long root hair that reaches into the soil. Oxygen, water and minerals enter through the root hair. Glucose enters the cell. The cell has a nucleus and mitochondria, where aerobic respiration happens mostly. Carbon dioxide leaves the cell.", drawing, 320, 322),
+    "A root hair cell takes in oxygen, water and minerals from the soil. Aerobic respiration, mostly in the mitochondria, transfers energy for the cell’s activities.");
 }
 
 function rocks(changed) {
