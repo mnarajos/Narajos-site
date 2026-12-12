@@ -1,0 +1,122 @@
+/* Course skins.
+   The skeleton (layout, text sizes, control names and order, right and wrong
+   colours) is the same in every course. A skin changes only the values below.
+   See docs/course-skin-standard.md.
+
+   A course takes a skin when its <body> carries the course class. A course
+   opts in to its dark values by also carrying data-skin-dark, once every page
+   of that course has been checked for contrast in dark mode. */
+
+body.course-ks3 {
+  --skin-accent: #0b7a75;
+  --skin-accent-soft: #e3f5f3;
+  --skin-on-accent: #fff;
+  --skin-bg: #fff1cc;
+  --skin-panel: #fff;
+  --skin-line: #d9d3c3;
+  --skin-border: 2px;
+  --skin-radius-panel: 22px;
+  --skin-radius-option: 16px;
+  --skin-radius-control: 999px;
+  --skin-header-bg: #0b7a75;
+  --skin-header-ink: #fff;
+  --skin-heading-font: Fredoka, Poppins, system-ui, sans-serif;
+  --skin-heading-weight: 700;
+}
+
+body.course-gcse {
+  --skin-accent: #1e7d36;
+  --skin-accent-soft: #e6f3e9;
+  --skin-on-accent: #fff;
+  --skin-bg: #faf9f6;
+  --skin-panel: #fff;
+  --skin-line: #d3d1c8;
+  --skin-border: 1.5px;
+  --skin-radius-panel: 14px;
+  --skin-radius-option: 12px;
+  --skin-radius-control: 12px;
+  --skin-header-bg: #fff;
+  --skin-header-ink: #24323e;
+  --skin-heading-font: Poppins, system-ui, sans-serif;
+  --skin-heading-weight: 800;
+}
+
+body.course-alevel {
+  --skin-accent: #0a6b66;
+  --skin-accent-soft: #e1f0ee;
+  --skin-on-accent: #fff;
+  --skin-bg: #faf9f6;
+  --skin-panel: #fff;
+  --skin-line: #d3d1c8;
+  --skin-border: 1px;
+  --skin-radius-panel: 8px;
+  --skin-radius-option: 8px;
+  --skin-radius-control: 8px;
+  --skin-header-bg: #fff;
+  --skin-header-ink: #24323e;
+  --skin-heading-font: Poppins, system-ui, sans-serif;
+  --skin-heading-weight: 700;
+}
+
+body.course-human-biology {
+  --skin-accent: #1f3a5f;
+  --skin-accent-soft: #e5ecf4;
+  --skin-on-accent: #fff;
+  --skin-bg: #f6f8fa;
+  --skin-panel: #fff;
+  --skin-line: #cbd3dc;
+  --skin-border: 1px;
+  --skin-radius-panel: 10px;
+  --skin-radius-option: 10px;
+  --skin-radius-control: 10px;
+  --skin-header-bg: #1f3a5f;
+  --skin-header-ink: #fff;
+  --skin-heading-font: Poppins, system-ui, sans-serif;
+  --skin-heading-weight: 600;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.course-ks3[data-skin-dark] {
+    --skin-accent: #5fd4c9;
+    --skin-accent-soft: #1e3440;
+    --skin-on-accent: #0f1a1e;
+    --skin-bg: #14232b;
+    --skin-panel: #1e3440;
+    --skin-line: #3f5866;
+    --skin-header-bg: #0b7a75;
+    --skin-header-ink: #fff;
+  }
+
+  body.course-gcse[data-skin-dark] {
+    --skin-accent: #63c97a;
+    --skin-accent-soft: #1f262c;
+    --skin-on-accent: #0f1a1e;
+    --skin-bg: #151a1e;
+    --skin-panel: #1f262c;
+    --skin-line: #3a444c;
+    --skin-header-bg: #1f262c;
+    --skin-header-ink: #e8ecef;
+  }
+
+  body.course-alevel[data-skin-dark] {
+    --skin-accent: #5ccfc4;
+    --skin-accent-soft: #1b2526;
+    --skin-on-accent: #0f1a1e;
+    --skin-bg: #121a1b;
+    --skin-panel: #1b2526;
+    --skin-line: #364345;
+    --skin-header-bg: #1b2526;
+    --skin-header-ink: #e8ecef;
+  }
+
+  body.course-human-biology[data-skin-dark] {
+    --skin-accent: #8fb4e8;
+    --skin-accent-soft: #182435;
+    --skin-on-accent: #0f1a1e;
+    --skin-bg: #0f1722;
+    --skin-panel: #182435;
+    --skin-line: #34455c;
+    --skin-header-bg: #1f3a5f;
+    --skin-header-ink: #fff;
+  }
+}

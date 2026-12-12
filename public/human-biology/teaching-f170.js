@@ -698,7 +698,7 @@ window.KeystoneHumanLessons = {
     "f170/1.1.1.muscle": {
       revision: 1, title: "How muscle cells produce force together",
       goal: "Use cell shape and connections to explain how three muscle tissues produce movement.",
-      explain: ["Actin and myosin filaments slide to generate force. In skeletal and cardiac muscle, repeating sarcomeres give the cells a banded appearance. The way cells are arranged affects where force is applied."],
+      explain: ["Muscle cells contract to generate force. In skeletal and cardiac muscle, the regular arrangement of contractile filaments gives the cells a banded appearance. The way cells are arranged affects where force is applied."],
       compare: {caption: "Three arrangements of contractile cells", head: ["Muscle", "Structure and consequence"], rows: [
         ["Skeletal", "Long, multinucleate striated fibres contain parallel myofibrils. Shortening along the fibres pulls on a tendon."],
         ["Cardiac", "Branched, striated cells meet at intercalated discs. Mechanical junctions transmit force and gap junctions allow excitation to spread between cells."],
@@ -708,7 +708,7 @@ window.KeystoneHumanLessons = {
       model: ["Imagine a ring of smooth muscle around a lumen. Shortening around the ring makes the lumen narrower.",
         "The absence of stripes does not mean these cells lack contractile proteins. It reflects how the filaments are organised."],
       guided: choice("A sample has striations. What further observation most strongly supports cardiac rather than skeletal muscle?", 2,
-        [["It contains actin and myosin.", "Both tissues contain those filaments."], ["It shortens when stimulated.", "Both muscle types can shorten."], ["Branched cells join end to end at intercalated discs.", ""]],
+        [["It contains contractile filaments.", "Both tissues contain contractile filaments."], ["It shortens when stimulated.", "Both muscle types can shorten."], ["Branched cells join end to end at intercalated discs.", ""]],
         "Striations occur in both. Look at the boundaries between cells.", ["Which feature links one cell to its neighbours?"]),
       apply: written("In an experimental strip of heart muscle, a single cell still shortens when directly stimulated. Electrical signals spread poorly across its junctions with neighbouring cells. Explain how the strip can produce a weaker coordinated contraction.",
         ["Direct stimulation shows that the cell can still generate force.", "Poor electrical coupling impairs excitation of neighbouring cells.", "Fewer cells contract together, reducing coordinated force."],

@@ -38,11 +38,11 @@
 
   function inputHTML(lesson, item, headingId, context) {
     const parts = [];
-    (item.paragraphs || []).forEach(text => parts.push('<p>' + esc(text) + '</p>'));
+    (item.paragraphs || []).forEach(text => window.KeystoneSplitParagraph(text).forEach(part => parts.push('<p>' + esc(part) + '</p>')));
     (typeof item.figures === "function" ? item.figures() : item.figures || []).forEach(figure => parts.push(T().renderDiagram(figure)));
     (typeof item.photos === "function" ? item.photos() : item.photos || []).forEach(photo => parts.push(T().renderPhoto(photo)));
     (item.explain || []).forEach(index => {
-      parts.push('<p>' + esc(lesson.explain[index]) + '</p>');
+      window.KeystoneSplitParagraph(lesson.explain[index]).forEach(part => parts.push('<p>' + esc(part) + '</p>'));
       (lesson.explainPhotos?.[index] || []).forEach(photo => parts.push(T().renderPhoto(photo)));
       (lesson.explainDiagrams?.[index] || []).forEach(diagram => parts.push(T().renderDiagram(diagram)));
     });
@@ -108,7 +108,7 @@
         (item.intro ? '<p>' + esc(item.intro) + '</p>' : '') +
         item.qs.map((q, i) => card(q, q.id || base + "-" + i, back, i > 0)).join("") + '</section>';
     }).join("");
-    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + body +
+    return '<div class="hb-teaching hb-sequence"><p class="lead hb-objective">' + esc(lesson.goal) + '</p>' + window.KeystoneTakeHome(lesson, esc) + body +
       (context.method || "") + (context.related || "") + '</div>';
   }
 
@@ -131,6 +131,14 @@
       const next = form.querySelector(".hb-seq-next");
       const field = choice ? null : form.querySelector("textarea");
 
+      const HELP_DELAY = 10000, hasHints = (q.hints || []).length > 0;
+      let helpTimer = 0;
+      function helpReady() {
+        if (!hasHints) return Boolean(state.wrong || state.vocabularyHelp);
+        if (!state.hint) return false;
+        // A hint opened before this rule existed has no time recorded; treat it as ready.
+        return typeof state.hintAt !== "number" || Date.now() - state.hintAt >= HELP_DELAY;
+      }
       function modelAnswer() {
         return choice ? q.options[q.answer][0] + " " + (q.explanation || "") : q.explanation;
       }
@@ -139,7 +147,15 @@
       function paint() {
         hintList.innerHTML = (q.hints || []).slice(0, state.hint || 0).map(h => "<li>" + esc(h) + "</li>").join("");
         hintList.hidden = !state.hint;
-        answerButton.hidden = !(state.hint || state.wrong || state.attempted || state.vocabularyHelp);
+        // Show answer follows Hint by ten seconds. A question with no hints offers it after a wrong answer.
+        const ready = helpReady();
+        answerButton.hidden = !ready;
+        window.clearTimeout(helpTimer);
+        if (!ready && hasHints && state.hint && !state.solved && !state.revealed) {
+          helpTimer = window.setTimeout(() => {
+            if (form.isConnected && !state.solved && !state.revealed) answerButton.hidden = false;
+          }, Math.max(0, HELP_DELAY - (Date.now() - state.hintAt)) + 20);
+        }
         let html = "";
         if (state.note) html = "<p>" + esc(state.note) + "</p>";
         if (state.solved) {
@@ -205,7 +221,10 @@
           button.setAttribute("aria-expanded", String(!panel.hidden));
           return;
         }
-        if (button.dataset.hbSeq === "hint") state.hint = Math.min((state.hint || 0) + 1, q.hints.length);
+        if (button.dataset.hbSeq === "hint") {
+          if (!state.hint) state.hintAt = Date.now();
+          state.hint = Math.min((state.hint || 0) + 1, q.hints.length);
+        }
         else if (button.dataset.hbSeq === "answer") { state.revealed = true; state.note = ""; }
         else if (button.dataset.hbSeq === "next") { advance(form); return; }
         save(); paint();

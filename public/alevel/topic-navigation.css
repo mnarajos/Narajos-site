@@ -1,0 +1,19 @@
+.topic-jump{position:sticky;top:var(--topic-jump-top,1rem);z-index:4;margin:1rem 0;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 3px 12px #0001}
+.topic-jump summary{padding:.7rem 1rem;cursor:pointer;font-weight:700;color:var(--acc);min-height:44px;box-sizing:border-box}
+.topic-jump-title{display:none}
+.topic-jump ul{list-style:none;margin:0;padding:.4rem;max-height:55vh;overflow-y:auto;overscroll-behavior:contain}
+.topic-jump a{display:block;padding:.6rem .7rem;min-height:44px;box-sizing:border-box;color:var(--ink);text-decoration:none;border-left:3px solid transparent;border-radius:4px;font-weight:700;line-height:1.35}
+.topic-jump .topic-jump-subtopic a{font-weight:400;padding-left:1.3rem}
+.topic-jump a:hover{background:var(--bg)}
+.topic-jump a[aria-current]{border-left-color:var(--acc);background:var(--bg);font-weight:800;text-decoration:underline;text-underline-offset:.2em}
+.topic-jump a:focus-visible,.topic-jump summary:focus-visible{outline:3px solid var(--focus);outline-offset:-3px}
+#main .stage h2,#main .chead h3{scroll-margin-top:calc(var(--topic-jump-top,1rem) + 4.5rem)}
+@media(min-width:75rem){
+ .topic-jump{position:fixed;left:1rem;top:var(--topic-jump-top,6rem);width:calc((100vw - 800px)/2 - 2rem);max-width:240px;margin:0}
+ .topic-jump summary{display:none}
+ .topic-jump-title{display:block;padding:.9rem 1rem .3rem}
+ .topic-jump ul{max-height:calc(100vh - var(--topic-jump-top,6rem) - 5rem)}
+}
+@media print{.topic-jump{display:none}}
+/* A transformed page entrance would temporarily anchor the fixed sidebar to main. */
+main.pgin:has(.topic-jump){animation:none}

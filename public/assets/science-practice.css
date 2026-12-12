@@ -521,3 +521,5 @@ details.ks3-home-activity{margin:1rem 0;padding-block:.25rem}
 .ks3-lesson .school-worked-example > h3 { margin-top: 0; }
 .ks3-figure-ref { font-style: italic; color: #39535e; }
 .school-transfer [hidden] { display: none !important; }
+
+.ks3-take-home{margin:.9rem 0 1.1rem;padding:.8rem 1rem .9rem;border:1px solid var(--line,#cfd8dc);border-left:4px solid var(--accent,currentColor);border-radius:8px;overflow-wrap:anywhere;min-width:0}.ks3-take-home h3{margin:0 0 .4rem;font-size:1.05rem}.ks3-take-home ul{margin:0;padding-left:1.25em}.ks3-take-home li+li{margin-top:.35em}
