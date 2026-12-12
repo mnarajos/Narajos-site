@@ -9,7 +9,7 @@ try {
   const page=await browser.newPage({viewport:{width,height:1000},colorScheme,reducedMotion:'reduce'});
   await page.goto(base+'/alevel/#'+route);
   await page.getByRole('button',{name:'Start step by step',exact:true}).press('Enter');
-  for(let i=0;i<4;i++)await page.getByRole('button',{name:'Next step',exact:true}).press('Enter');
+  for(let i=0;i<4;i++){await page.getByRole('button',{name:'Next step',exact:true}).press('Enter');if(i===2){assert.equal(await page.locator('.al-model-visual svg').getByText('Repeated',{exact:true}).count(),1);assert.match(await page.locator('.al-model-visual svg').getAttribute('aria-label'),/repeated mitotic divisions.*not the result of one division/);}}
   const svg=page.locator('.al-model-visual svg');
   await svg.waitFor();
   const data=await svg.evaluate(el=>({branches:[...el.querySelectorAll('path')].filter(p=>/^M16 (112|184|256)H40/.test(p.getAttribute('d'))).length,fits:[...el.querySelectorAll('text')].every(t=>{const b=t.getBBox(),v=el.viewBox.baseVal;return b.x>=0&&b.y>=0&&b.x+b.width<=v.width&&b.y+b.height<=v.height;})}));
