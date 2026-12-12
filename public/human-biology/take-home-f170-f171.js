@@ -6,8 +6,8 @@
   const TH = {
   "f170/1.2.1": [
     "Cells make tissues, tissues make organs, and organs work together in organ systems.",
-    "To explain damage, start with the job the affected tissue normally does.",
-    "Then trace what changes in the organ, and then in the whole system."
+    "To explain damage, start with the job of the affected tissue, for example epithelium lining a surface or muscle contracting.",
+    "Then say how the damaged organ stops doing its job, and which other organs in the system are affected as a result."
   ],
   "f170/4.1.5": [
     "A virus is not a cell: it is genetic material (DNA or RNA) inside a protein coat called a capsid.",
@@ -50,9 +50,9 @@
     "Active transport uses energy and membrane proteins to move a substance against its gradient."
   ],
   "f170/2.1.2": [
-    "The right side of the heart pumps blood to the lungs; the left side pumps it to the body.",
-    "Blood flows from higher pressure to lower pressure, so a hole in the septum lets blood cross from left to right.",
-    "Oxygen delivery needs ventilation, diffusion and circulation to work together."
+    "The right side of the heart pumps deoxygenated blood to the lungs; the left side pumps oxygenated blood to the body.",
+    "Blood flows from higher pressure to lower pressure, so a hole in the septum lets blood flow from the left side to the right side, because the left ventricle pumps at higher pressure.",
+    "Oxygen delivery needs ventilation of the alveoli, diffusion into the blood and circulation by the heart to work together."
   ],
   "f170/2.1.3": [
     "Ventilation renews the air in the alveoli.",
@@ -65,9 +65,9 @@
     "Hepatocytes also make albumin, which helps hold water in the blood vessels."
   ],
   "f170/2.2.2": [
-    "Oxygen reaches muscles in three transfers: air into alveoli, oxygen into blood, blood to tissues.",
-    "During exercise, breathing and circulation both increase to supply more oxygen.",
-    "Changing one process does not guarantee the others keep pace."
+    "Oxygen reaches muscles in three transfers: ventilation moves air into the alveoli, oxygen diffuses from the alveoli into the blood, and the heart pumps oxygenated blood to the muscles.",
+    "During exercise, muscle cells respire faster, so breathing rate and heart rate both increase to supply more oxygen and remove more carbon dioxide.",
+    "If one of the three transfers is reduced, for example by damaged alveoli or a weak heart, less oxygen reaches the muscles."
   ],
   "f170/2.2.3": [
     "Pulmonary ventilation = tidal volume × breathing rate.",
@@ -75,19 +75,19 @@
     "Record the highest of repeated good blows, using the same procedure each time."
   ],
   "f170/3.1.1": [
-    "In negative feedback, the response opposes the change.",
-    "When blood glucose rises, insulin is released and blood glucose falls back.",
-    "A weaker insulin response means blood glucose stays high for longer."
+    "In negative feedback, the body responds to return the conditions to the set-point.",
+    "When blood glucose rises, the pancreas releases insulin, which lowers blood glucose.",
+    "Problems in releasing insulin, or in the body's response to insulin, mean blood glucose stays higher for longer."
   ],
   "f170/3.1.2": [
-    "A glucose-tolerance test tracks blood glucose after a measured glucose drink.",
-    "Type 1 diabetes: beta cells are damaged, so little insulin is made. Type 2: tissues respond poorly to insulin.",
-    "A glucose curve shows a slower return but cannot by itself identify the type of diabetes."
+    "A glucose-tolerance test measures blood glucose at intervals after a measured glucose drink.",
+    "Type 1 diabetes: the beta cells of the pancreas are damaged, so little or no insulin is released. Type 2 diabetes: body cells respond less well to insulin.",
+    "A curve that returns to the starting level more slowly shows insulin release or response is impaired, but it cannot by itself show which type of diabetes it is."
   ],
   "f170/3.2.1": [
     "Reflex pathway: receptor → sensory neurone → relay neurone → motor neurone → effector.",
-    "Myelin speeds up impulses, which jump between nodes of Ranvier (saltatory conduction).",
-    "If one link is damaged, the steps before it still happen but the steps after it do not."
+    "Myelin speeds up impulses, because action potentials jump between the nodes of Ranvier (saltatory conduction).",
+    "If one neurone in the pathway is damaged, the steps before it still happen but the impulse cannot reach the effector, so there is no response."
   ],
   "f170/3.3.1": [
     "The endometrium is the uterine lining and contains glands.",
@@ -152,7 +152,7 @@
   "f170/2.1.1": [
     "Anatomy is the body's structure; physiology is how it functions and is regulated.",
     "Physiological variables such as pulse rate change with activity, posture and time of day.",
-    "Measure under standard conditions and repeat readings to make fair comparisons."
+    "Measure under the same conditions each time (for example resting, sitting) and repeat readings to make fair comparisons."
   ],
   "f170/2.1.4": [
     "A transplant replaces a failing organ, but the immune system can reject it; matching and immunosuppressants reduce the risk.",
@@ -160,9 +160,9 @@
     "Corrective surgery repairs the patient's own organ, so there is no donor tissue to reject."
   ],
   "f170/2.2.1": [
-    "Organ systems work together, and the circulation links them.",
-    "Each system has a shared job, such as transport, gas exchange, digestion, excretion or movement.",
-    "To trace a change, name what is transferred between systems."
+    "Organ systems work together, and the circulatory system links them by transporting substances in the blood.",
+    "Each system has a job: the respiratory system exchanges gases, the digestive system absorbs nutrients, the excretory system removes waste and the muscular system moves the body.",
+    "To trace a change, name the substance transferred between systems, for example oxygen from the lungs to the muscles."
   ],
   "f170/3.2.2": [
     "The CNS is the brain and spinal cord.",
@@ -181,8 +181,8 @@
   ],
   "f170/4.1.3": [
     "Microbes live on the skin, teeth, gut and reproductive tracts, and in the environment.",
-    "A sample is only an estimate, and contamination or technique can change the result.",
-    "Aseptic technique reduces transfer of microbes but cannot make a clinical sample safe."
+    "A sample is only an estimate of the microbes present, and contamination or poor technique can change the result.",
+    "Aseptic technique reduces the transfer of microbes (for example by flaming, sterile equipment and working near a flame), but it cannot make a clinical sample safe."
   ],
   "f171/a1": [
     "The WHO describes health as complete physical, mental and social well-being.",
@@ -210,14 +210,14 @@
     "Kidney function can decline even while a person still passes urine."
   ],
   "f171/4.1": [
-    "Diagnosis starts with a medical history, then examination: inspection, palpation, percussion and auscultation.",
-    "Each measurement answers a different question; for example, BMI = mass (kg) ÷ height (m)².",
-    "Choose further tests for the information that is still missing."
+    "Diagnosis starts with a medical history, then examination: inspection (looking), palpation (feeling), percussion (tapping) and auscultation (listening, for example with a stethoscope).",
+    "Each measurement answers a different question; for example, BMI = mass (kg) ÷ height (m)² compares body mass with height.",
+    "Choose further tests (for example blood tests or imaging) that give the information the history and examination have not."
   ],
   "f171/2.1": [
-    "Identify the problem and the goal before comparing treatments.",
-    "Antibiotics kill bacteria or stop them growing; resistant bacteria survive and become more common.",
-    "Using antibiotics only when needed, as prescribed, slows the spread of resistance."
+    "Identify the problem and the goal of treatment before comparing treatments.",
+    "Antibiotics kill bacteria or stop them growing; bacteria with resistance survive treatment and reproduce, so resistant bacteria become more common.",
+    "Using antibiotics only when needed and finishing the prescribed course slows the spread of resistance."
   ],
   "f171/2.2": [
     "Management therapy reduces symptoms or improves function, even when the disease continues.",
@@ -225,8 +225,8 @@
     "Physiotherapy, occupational therapy and speech and language therapy each target a different part of daily life."
   ],
   "f171/2.3": [
-    "Prevention reduces risk; screening finds people who need further assessment.",
-    "Diagnosis checks whether a condition is present; monitoring tracks change over time.",
+    "Prevention reduces the risk of disease (for example vaccination); screening finds people who need further assessment.",
+    "Diagnosis checks whether a condition is present; monitoring tracks how it changes over time.",
     "Repeated check-ups show patterns, such as whether a child's growth follows the expected curve."
   ],
   "f171/4.2.1": [
@@ -235,7 +235,7 @@
     "This gives four groups: true positive, false positive, true negative and false negative."
   ],
   "f171/4.2.2": [
-    "Check units, conditions and equipment before deciding something has changed.",
+    "Check the units, the conditions and the equipment before deciding that a measurement has changed.",
     "Small differences can be normal variation, and a missing value is unknown, not zero.",
     "For peak flow, take three attempts and record the highest valid reading."
   ],
@@ -251,21 +251,21 @@
   ],
   "f171/3.2.2": [
     "A vaccine can deliver an antigen, instructions to make an antigen, or a weakened or inactivated organism.",
-    "Each type prepares adaptive immunity for a later infection.",
-    "Which vaccine is suitable depends on the vaccine and the person receiving it."
+    "Each type makes the immune system produce memory cells, so the response to a later infection is faster.",
+    "Whether a vaccine is suitable depends on the person, for example a live weakened vaccine may not be suitable for someone with a weakened immune system."
   ],
   "f171/a5": [
-    "Compare groups on the outcome, then ask how the groups were formed and what else differed.",
-    "Random allocation reduces systematic differences, but small samples still limit conclusions.",
-    "A blank value is unknown, not zero, and finding a pattern does not prove a cause."
+    "Compare the groups on the outcome, then ask how the groups were formed and what else differed between them.",
+    "Random allocation reduces systematic differences between groups, but small samples still limit conclusions.",
+    "A blank value is unknown, not zero, and a correlation between two variables does not prove that one causes the other."
   ],
   "f171/a2": [
-    "Identify the problem and the goal before comparing treatments.",
-    "Antibiotics kill bacteria or stop them growing; resistant bacteria survive and become more common.",
-    "Using antibiotics only when needed, as prescribed, slows the spread of resistance."
+    "Identify the problem and the goal of treatment before comparing treatments.",
+    "Antibiotics kill bacteria or stop them growing; bacteria with resistance survive treatment and reproduce, so resistant bacteria become more common.",
+    "Using antibiotics only when needed and finishing the prescribed course slows the spread of resistance."
   ],
   "f171/a4": [
-    "Check units, conditions and equipment before deciding something has changed.",
+    "Check the units, the conditions and the equipment before deciding that a measurement has changed.",
     "Small differences can be normal variation, and a missing value is unknown, not zero.",
     "For peak flow, take three attempts and record the highest valid reading."
   ],
@@ -281,13 +281,13 @@
   ],
   "f171/1.2.1.airways": [
     "In asthma, inflamed airways narrow in episodes, causing wheeze, cough or chest tightness.",
-    "In COPD, airflow obstruction is persistent; in emphysema, alveolar walls are lost.",
-    "A risk factor raises the probability of a condition but does not make it certain."
+    "In COPD, airflow obstruction is persistent; in emphysema, the alveolar walls are lost, so less surface is available for gas exchange.",
+    "A risk factor, such as smoking, raises the probability of a condition but does not make it certain."
   ],
   "f171/1.2.1.digestive": [
     "Crohn's disease inflames parts of the gut and can reduce nutrient absorption.",
-    "In a hiatus hernia, part of the stomach moves up through the diaphragm, which can cause reflux.",
-    "Symptoms can disrupt meals, travel, work and school."
+    "In a hiatus hernia, part of the stomach moves up through the diaphragm, which can cause reflux of stomach contents into the oesophagus.",
+    "Symptoms such as pain, diarrhoea or reflux can disrupt meals, travel, work and school."
   ],
   "f171/1.2.1.renal": [
     "Glomeruli filter blood, keeping blood cells and most proteins in the blood.",
@@ -305,9 +305,9 @@
     "Rickets is poor bone mineralisation, often linked to vitamin D deficiency."
   ],
   "f171/1.3.1.viruses": [
-    "Viruses are pathogens that reach the body by different routes.",
-    "COVID-19 is caused by SARS-CoV-2; HIV can lead to AIDS, an advanced stage of infection.",
-    "Signs and symptoms guide assessment but cannot identify the infection on their own."
+    "Viruses are pathogens that reach the body by different routes, such as droplets in the air or body fluids.",
+    "COVID-19 is caused by SARS-CoV-2; HIV is a virus that can lead to AIDS, an advanced stage of infection.",
+    "Signs and symptoms guide assessment but cannot identify the infecting pathogen on their own."
   ],
   "f171/1.3.1.bacteria": [
     "The pathogen causes the disease; a vector carries it between hosts.",
@@ -316,8 +316,8 @@
   ],
   "f171/1.3.1.fungi": [
     "Fungi include yeasts.",
-    "Some fungal infections come from overgrowth of fungi already in the body.",
-    "Others come from fungi met in the environment."
+    "Some fungal infections come from overgrowth of fungi already in the body, such as candidiasis (thrush).",
+    "Others come from fungi met in the environment, such as athlete's foot and aspergillosis."
   ],
   "f171/1.3.1.protozoa": [
     "Protozoans are single-celled parasites.",
